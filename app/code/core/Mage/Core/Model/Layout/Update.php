@@ -67,6 +67,13 @@ class Mage_Core_Model_Layout_Update
      */
     protected $_subst = [];
 
+    /**
+     * The flag of each config path that an <update ifconfig> read during the merge
+     *
+     * @var array<string, bool>
+     */
+    protected array $_ifconfigFlags = [];
+
     public function __construct()
     {
         $subst = Mage::getConfig()->getPathVars();
@@ -204,8 +211,15 @@ class Mage_Core_Model_Layout_Update
         }
 
         // The cache key is just a hash of the real content to de-duplicate the often large XML strings
-        if (strlen($result) === 40) { // sha1
-            if (!$result = Mage::app()->loadCache(self::XML_KEY_PREFIX . $result)) {
+        if (preg_match('/^([0-9a-f]{40})(\{.*\})?$/s', $result, $matches)) {
+            // A config change since the merge can add or remove an <update ifconfig> handle
+            $flags = isset($matches[2]) ? json_decode($matches[2], true) : [];
+            foreach (is_array($flags) ? $flags : [] as $configPath => $flag) {
+                if (Mage::getStoreConfigFlag((string) $configPath) !== $flag) {
+                    return false;
+                }
+            }
+            if (!$result = Mage::app()->loadCache(self::XML_KEY_PREFIX . $matches[1])) {
                 return false;
             }
         }
@@ -229,7 +243,8 @@ class Mage_Core_Model_Layout_Update
         // Cache key is sha1 hash of actual XML string
         $hash = sha1($str);
         $tags[] = self::LAYOUT_GENERAL_CACHE_TAG;
-        $returnValue = Mage::app()->saveCache($hash, $this->getCacheId(), $tags, null);
+        $pointer = $this->_ifconfigFlags ? $hash . json_encode($this->_ifconfigFlags, JSON_THROW_ON_ERROR) : $hash;
+        $returnValue = Mage::app()->saveCache($pointer, $this->getCacheId(), $tags, null);
 
         // Only save actual XML to cache if it doesn't already exist
         if (!Mage::app()->testCache(self::XML_KEY_PREFIX . $hash)) {
@@ -393,6 +408,7 @@ class Mage_Core_Model_Layout_Update
                 $allow = true;
                 if (isset($child['ifconfig']) && ($configPath = (string) $child['ifconfig'])) {
                     $allow = Mage::getStoreConfigFlag($configPath);
+                    $this->_ifconfigFlags[$configPath] = $allow;
                 }
                 if ($allow) {
                     $this->merge((string) $child['handle']);
