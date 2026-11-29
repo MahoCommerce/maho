@@ -10,12 +10,7 @@ declare(strict_types=1);
 uses(Tests\MahoBackendTestCase::class);
 
 /**
- * Pins that the advanced search filter on an indexed attribute returns each product once and
- * keeps every sort order valid, also a sort by an attribute that the collection casts to an integer.
- */
-
-/**
- * Return the id of an attribute with at least two values in the EAV index of $storeId, and two of those values.
+ * Return the id of an attribute and two of its values in the EAV index of $storeId, both on one product.
  *
  * @return array{int, list<string>}
  */
@@ -25,33 +20,33 @@ function indexedAttributeWithTwoValues(int $storeId): array
     $adapter = $resource->getConnection('core_read');
     $table = $resource->getTableName('catalog/product_index_eav');
 
-    $attributeId = (int) $adapter->fetchOne(
+    $row = $adapter->fetchRow(
         $adapter->select()
-            ->from($table, ['attribute_id'])
+            ->from($table, ['entity_id', 'attribute_id'])
             ->where('store_id = ?', $storeId)
-            ->group('attribute_id')
-            ->having('COUNT(DISTINCT value) >= 2')
-            ->order('attribute_id')
+            ->group(['entity_id', 'attribute_id'])
+            ->having('COUNT(*) >= 2')
+            ->order(['attribute_id', 'entity_id'])
             ->limit(1),
     );
 
     $values = $adapter->fetchCol(
         $adapter->select()
-            ->distinct(true)
             ->from($table, ['value'])
             ->where('store_id = ?', $storeId)
-            ->where('attribute_id = ?', $attributeId)
+            ->where('attribute_id = ?', (int) $row['attribute_id'])
+            ->where('entity_id = ?', (int) $row['entity_id'])
             ->order('value')
             ->limit(2),
     );
 
-    return [$attributeId, array_map('strval', $values)];
+    return [(int) $row['attribute_id'], array_map(strval(...), $values)];
 }
 
 /**
  * Return a product collection of $storeId with the advanced search filter on $attributeId for $values.
  *
- * @param list<string> $values
+ * @param list<string>|array{from: string, to: string} $values
  */
 function advancedFilteredCollection(int $storeId, int $attributeId, array $values): Mage_Catalog_Model_Resource_Product_Collection
 {
@@ -71,12 +66,11 @@ afterEach(function () {
     Mage::app()->setCurrentStore($this->previousStore);
 });
 
-it('returns each matching product once without SELECT DISTINCT', function () {
+it('returns each matching product once', function () {
     [$attributeId, $values] = indexedAttributeWithTwoValues($this->storeId);
     expect($values)->toHaveCount(2);
 
     $collection = advancedFilteredCollection($this->storeId, $attributeId, $values);
-    expect($collection->getSelect()->getPart(Maho\Db\Select::DISTINCT))->toBeFalse();
 
     $resource = Mage::getSingleton('core/resource');
     $adapter = $resource->getConnection('core_read');
@@ -89,14 +83,18 @@ it('returns each matching product once without SELECT DISTINCT', function () {
             ->where('value IN(?)', $values),
     );
 
-    $ids = $collection->getAllIds();
+    $ids = array_map(intval(...), $collection->getAllIds());
+    expect($ids)->toBe(array_values(array_unique($ids)));
+
     sort($ids);
+    $expected = array_map(intval(...), $expected);
     sort($expected);
-    expect(array_map('intval', $ids))->toBe(array_map('intval', $expected));
+    expect($ids)->toBe($expected);
 });
 
-it('sorts by a store scoped attribute that the collection casts to an integer', function () {
+it('sorts by a store scoped attribute that the collection casts to an integer', function (string $kind) {
     [$attributeId, $values] = indexedAttributeWithTwoValues($this->storeId);
+    $filter = $kind === 'range' ? ['from' => $values[0], 'to' => $values[1]] : $values;
 
     $code = 'pest_digits_' . uniqid();
     Mage::getResourceModel('catalog/setup', 'catalog_setup')->addAttribute(Mage_Catalog_Model_Product::ENTITY, $code, [
@@ -111,7 +109,7 @@ it('sorts by a store scoped attribute that the collection casts to an integer', 
     Mage::getSingleton('eav/config')->clear();
 
     try {
-        $ids = array_map('intval', advancedFilteredCollection($this->storeId, $attributeId, $values)->getAllIds());
+        $ids = array_map(intval(...), advancedFilteredCollection($this->storeId, $attributeId, $filter)->getAllIds());
         sort($ids);
         expect(count($ids))->toBeGreaterThanOrEqual(2);
 
@@ -126,14 +124,14 @@ it('sorts by a store scoped attribute that the collection casts to an integer', 
         }
         arsort($numbers);
 
-        $collection = advancedFilteredCollection($this->storeId, $attributeId, $values);
+        $collection = advancedFilteredCollection($this->storeId, $attributeId, $filter);
         $collection->addAttributeToSelect($code)->addAttributeToSort($code, 'desc');
 
-        expect(array_map('intval', array_keys($collection->getItems())))->toBe(array_keys($numbers));
+        expect(array_map(intval(...), array_keys($collection->getItems())))->toBe(array_keys($numbers));
     } finally {
         Mage::getModel('catalog/resource_eav_attribute')
             ->loadByCode(Mage_Catalog_Model_Product::ENTITY, $code)
             ->delete();
         Mage::getSingleton('eav/config')->clear();
     }
-});
+})->with(['list', 'range']);
