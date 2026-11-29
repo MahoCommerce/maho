@@ -301,8 +301,6 @@ class Mage_Core_Service_Config
         if ($changes === []) {
             return;
         }
-        // A config value can change the layout, such as an <update ifconfig> or Disable Modules Output
-        Mage::app()->cleanCache(['layout', Mage_Core_Model_Layout_Update::LAYOUT_GENERAL_CACHE_TAG]);
         Mage::getConfig()->reinit();
         foreach ($changes as [$section, $website, $store]) {
             Mage::dispatchEvent('admin_system_config_section_save_after', [

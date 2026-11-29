@@ -483,7 +483,10 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
         $this->_allowCacheForInit = false;
         $this->_useCache = false;
         $this->shippedDefaults = null;
-        return $this->init($options);
+        $this->init($options);
+        // A config value can change the layout, such as an <update ifconfig> or Disable Modules Output
+        Mage::app()->cleanCache(['layout', Mage_Core_Model_Layout_Update::LAYOUT_GENERAL_CACHE_TAG]);
+        return $this;
     }
 
     /**
