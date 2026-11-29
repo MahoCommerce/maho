@@ -98,16 +98,42 @@ it('returns each matching product once without SELECT DISTINCT', function () {
 it('sorts by a store scoped attribute that the collection casts to an integer', function () {
     [$attributeId, $values] = indexedAttributeWithTwoValues($this->storeId);
 
-    $name = Mage::getSingleton('eav/config')->getAttribute(Mage_Catalog_Model_Product::ENTITY, 'name');
-    $frontendClass = $name->getFrontendClass();
-    $name->setFrontendClass('validate-digits');
+    $code = 'pest_digits_' . uniqid();
+    Mage::getResourceModel('catalog/setup', 'catalog_setup')->addAttribute(Mage_Catalog_Model_Product::ENTITY, $code, [
+        'type' => 'varchar',
+        'input' => 'text',
+        'label' => $code,
+        'frontend_class' => 'validate-digits',
+        'global' => Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_STORE,
+        'required' => false,
+        'user_defined' => true,
+    ]);
+    Mage::getSingleton('eav/config')->clear();
 
     try {
+        $ids = array_map('intval', advancedFilteredCollection($this->storeId, $attributeId, $values)->getAllIds());
+        sort($ids);
+        expect(count($ids))->toBeGreaterThanOrEqual(2);
+
+        $numbers = [];
+        foreach ($ids as $index => $id) {
+            $numbers[$id] = ($index + 1) * 7;
+            $product = Mage::getModel('catalog/product')
+                ->setId($id)
+                ->setStoreId($this->storeId)
+                ->setData($code, (string) $numbers[$id]);
+            $product->getResource()->saveAttribute($product, $code);
+        }
+        arsort($numbers);
+
         $collection = advancedFilteredCollection($this->storeId, $attributeId, $values);
-        $collection->addAttributeToSelect('name')->addAttributeToSort('name', 'desc');
-        expect(fn() => $collection->load())->not->toThrow(Throwable::class);
-        expect($collection->count())->toBeGreaterThan(0);
+        $collection->addAttributeToSelect($code)->addAttributeToSort($code, 'desc');
+
+        expect(array_map('intval', array_keys($collection->getItems())))->toBe(array_keys($numbers));
     } finally {
-        $name->setFrontendClass($frontendClass);
+        Mage::getModel('catalog/resource_eav_attribute')
+            ->loadByCode(Mage_Catalog_Model_Product::ENTITY, $code)
+            ->delete();
+        Mage::getSingleton('eav/config')->clear();
     }
 });
