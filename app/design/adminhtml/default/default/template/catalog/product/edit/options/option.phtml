@@ -26,7 +26,7 @@ var firstStepTemplate = '<div class="option-box" id="option_{{id}}">'+
                     '<th class="opt-type"><?= $this->jsQuoteEscape(Mage::helper('catalog')->__('Input Type')) ?> <span class="required">*</span></th>'+
                     '<th class="opt-req"><?= $this->jsQuoteEscape(Mage::helper('catalog')->__('Is Required')) ?></th>'+
                     '<th class="opt-order"><?= $this->jsQuoteEscape(Mage::helper('catalog')->__('Sort Order')) ?></th>'+
-                    '<th class="a-right"><?= $this->jsQuoteEscape($this->jsQuoteEscape($this->getDeleteButtonHtml())) ?></th>'+
+                    '<th class="a-right"><?= $this->jsQuoteEscape($this->getDeleteButtonHtml()) ?></th>'+
                 '</tr>'+
             '</thead>'+
             '<tr>'+
