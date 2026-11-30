@@ -44,12 +44,8 @@ class Mage_Catalog_Model_Product_Attribute_Set_Api extends Mage_Api_Model_Resour
      */
     public function create($attributeSetName, $skeletonSetId)
     {
-        // check if set with requested $skeletonSetId exists
-        if (!Mage::getModel('eav/entity_attribute_set')->load($skeletonSetId)->getId()) {
-            $this->_fault('invalid_skeleton_set_id');
-        }
-        // get catalog product entity type id
-        $entityTypeId = Mage::getModel('catalog/product')->getResource()->getTypeId();
+        $this->_initProductAttributeSet($skeletonSetId, 'invalid_skeleton_set_id');
+        $entityTypeId = $this->_getProductEntityTypeId();
         /** @var Mage_Eav_Model_Entity_Attribute_Set $attributeSet */
         $attributeSet = Mage::getModel('eav/entity_attribute_set')
                 ->setEntityTypeId($entityTypeId)
@@ -77,19 +73,15 @@ class Mage_Catalog_Model_Product_Attribute_Set_Api extends Mage_Api_Model_Resour
      */
     public function remove($attributeSetId, $forceProductsRemove = false)
     {
+        $attributeSet = $this->_initProductAttributeSet($attributeSetId);
         // if attribute set has related goods and $forceProductsRemove is not set throw exception
         if (!$forceProductsRemove) {
             /** @var Mage_Catalog_Model_Resource_Product_Collection $catalogProductsCollection */
             $catalogProductsCollection = Mage::getModel('catalog/product')->getCollection()
-                    ->addFieldToFilter('attribute_set_id', $attributeSetId);
+                    ->addFieldToFilter('attribute_set_id', (int) $attributeSet->getId());
             if (count($catalogProductsCollection)) {
                 $this->_fault('attribute_set_has_related_products');
             }
-        }
-        $attributeSet = Mage::getModel('eav/entity_attribute_set')->load($attributeSetId);
-        // check if set with requested id exists
-        if (!$attributeSet->getId()) {
-            $this->_fault('invalid_attribute_set_id');
         }
         try {
             $attributeSet->delete();
@@ -110,23 +102,10 @@ class Mage_Catalog_Model_Product_Attribute_Set_Api extends Mage_Api_Model_Resour
      */
     public function attributeAdd($attributeId, $attributeSetId, $attributeGroupId = null, $sortOrder = '0')
     {
-        // check if attribute with requested id exists
-        /** @var Mage_Eav_Model_Entity_Attribute $attribute */
-        $attribute = Mage::getModel('eav/entity_attribute')->load($attributeId);
-        if (!$attribute->getId()) {
-            $this->_fault('invalid_attribute_id');
-        }
-        // check if attribute set with requested id exists
-        /** @var Mage_Eav_Model_Entity_Attribute_Set $attributeSet */
-        $attributeSet = Mage::getModel('eav/entity_attribute_set')->load($attributeSetId);
-        if (!$attributeSet->getId()) {
-            $this->_fault('invalid_attribute_set_id');
-        }
+        $attribute = $this->_initProductAttribute($attributeId);
+        $attributeSet = $this->_initProductAttributeSet($attributeSetId);
         if (!empty($attributeGroupId)) {
-            // check if attribute group with requested id exists
-            if (!Mage::getModel('eav/entity_attribute_group')->load($attributeGroupId)->getId()) {
-                $this->_fault('invalid_attribute_group_id');
-            }
+            $this->_initProductAttributeGroup($attributeGroupId, (int) $attributeSet->getId());
         } else {
             // define default attribute group id for current attribute set
             $attributeGroupId = $attributeSet->getDefaultGroupId();
@@ -137,7 +116,7 @@ class Mage_Catalog_Model_Product_Attribute_Set_Api extends Mage_Api_Model_Resour
         }
         try {
             $attribute->setEntityTypeId($attributeSet->getEntityTypeId())
-                    ->setAttributeSetId($attributeSetId)
+                    ->setAttributeSetId($attributeSet->getId())
                     ->setAttributeGroupId($attributeGroupId)
                     ->setSortOrder($sortOrder)
                     ->save();
@@ -156,18 +135,8 @@ class Mage_Catalog_Model_Product_Attribute_Set_Api extends Mage_Api_Model_Resour
      */
     public function attributeRemove($attributeId, $attributeSetId)
     {
-        // check if attribute with requested id exists
-        /** @var Mage_Eav_Model_Entity_Attribute $attribute */
-        $attribute = Mage::getModel('eav/entity_attribute')->load($attributeId);
-        if (!$attribute->getId()) {
-            $this->_fault('invalid_attribute_id');
-        }
-        // check if attribute set with requested id exists
-        /** @var Mage_Eav_Model_Entity_Attribute_Set $attributeSet */
-        $attributeSet = Mage::getModel('eav/entity_attribute_set')->load($attributeSetId);
-        if (!$attributeSet->getId()) {
-            $this->_fault('invalid_attribute_set_id');
-        }
+        $attribute = $this->_initProductAttribute($attributeId);
+        $attributeSet = $this->_initProductAttributeSet($attributeSetId);
         // check if attribute is in set
         $attribute->setAttributeSetId($attributeSet->getId())->loadEntityAttributeIdBySet();
         if (!$attribute->getEntityAttributeId()) {
@@ -193,12 +162,12 @@ class Mage_Catalog_Model_Product_Attribute_Set_Api extends Mage_Api_Model_Resour
      */
     public function groupAdd($attributeSetId, $groupName)
     {
+        $attributeSet = $this->_initProductAttributeSet($attributeSetId);
+
         /** @var Mage_Eav_Model_Entity_Attribute_Group $group */
         $group = Mage::getModel('eav/entity_attribute_group');
-        $group->setAttributeSetId($attributeSetId)
-                ->setAttributeGroupName(
-                    Mage::helper('catalog')->stripTags($groupName),
-                );
+        $group->setAttributeSetId($attributeSet->getId())
+                ->setAttributeGroupName($this->_prepareGroupName($groupName));
         if ($group->itemExists()) {
             $this->_fault('group_already_exists');
         }
@@ -219,15 +188,8 @@ class Mage_Catalog_Model_Product_Attribute_Set_Api extends Mage_Api_Model_Resour
      */
     public function groupRename($groupId, $groupName)
     {
-        $model = Mage::getModel('eav/entity_attribute_group')->load($groupId);
-
-        if (!$model->getAttributeGroupName()) {
-            $this->_fault('invalid_attribute_group_id');
-        }
-
-        $model->setAttributeGroupName(
-            Mage::helper('catalog')->stripTags($groupName),
-        );
+        $model = $this->_initProductAttributeGroup($groupId);
+        $model->setAttributeGroupName($this->_prepareGroupName($groupName));
         try {
             $model->save();
         } catch (Exception $e) {
@@ -244,11 +206,7 @@ class Mage_Catalog_Model_Product_Attribute_Set_Api extends Mage_Api_Model_Resour
      */
     public function groupRemove($attributeGroupId)
     {
-        /** @var Mage_Catalog_Model_Product_Attribute_Group $group */
-        $group = Mage::getModel('catalog/product_attribute_group')->load($attributeGroupId);
-        if (!$group->getId()) {
-            $this->_fault('invalid_attribute_group_id');
-        }
+        $group = $this->_initProductAttributeGroup($attributeGroupId);
         if ($group->hasConfigurableAttributes()) {
             $this->_fault('group_has_configurable_attributes');
         }
@@ -261,5 +219,92 @@ class Mage_Catalog_Model_Product_Attribute_Set_Api extends Mage_Api_Model_Resour
             $this->_fault('group_remove_error', $e->getMessage());
         }
         return true;
+    }
+
+    /**
+     * Return the product attribute set $attributeSetId. Fault with $fault when it does not exist or
+     * belongs to another entity type.
+     *
+     * @throws Mage_Api_Exception
+     */
+    protected function _initProductAttributeSet(mixed $attributeSetId, string $fault = 'invalid_attribute_set_id'): Mage_Eav_Model_Entity_Attribute_Set
+    {
+        if (!is_numeric($attributeSetId)) {
+            $this->_fault($fault);
+        }
+
+        try {
+            return Mage::getService('eav/attribute_set')->getById((int) $attributeSetId, Mage_Catalog_Model_Product::ENTITY);
+        } catch (Mage_Core_Exception_NoSuchEntity) {
+            $this->_fault($fault);
+        }
+    }
+
+    /**
+     * Return the group $attributeGroupId of a product attribute set. Fault when it does not exist,
+     * or when $attributeSetId is given and the group belongs to another set.
+     *
+     * @throws Mage_Api_Exception
+     */
+    protected function _initProductAttributeGroup(mixed $attributeGroupId, ?int $attributeSetId = null): Mage_Catalog_Model_Product_Attribute_Group
+    {
+        /** @var Mage_Catalog_Model_Product_Attribute_Group $group */
+        $group = Mage::getModel('catalog/product_attribute_group');
+        if (is_numeric($attributeGroupId)) {
+            $group->load((int) $attributeGroupId);
+        }
+        if (!$group->getId()
+            || ($attributeSetId !== null && (int) $group->getAttributeSetId() !== $attributeSetId)
+        ) {
+            $this->_fault('invalid_attribute_group_id');
+        }
+
+        $this->_initProductAttributeSet($group->getAttributeSetId(), 'invalid_attribute_group_id');
+
+        return $group;
+    }
+
+    /**
+     * Return the product attribute $attributeId. Fault when it does not exist or belongs to another entity type.
+     *
+     * @throws Mage_Api_Exception
+     */
+    protected function _initProductAttribute(mixed $attributeId): Mage_Eav_Model_Entity_Attribute
+    {
+        /** @var Mage_Eav_Model_Entity_Attribute $attribute */
+        $attribute = Mage::getModel('eav/entity_attribute');
+        if (is_numeric($attributeId)) {
+            $attribute->load((int) $attributeId);
+        }
+        if (!$attribute->getId() || (int) $attribute->getEntityTypeId() !== $this->_getProductEntityTypeId()) {
+            $this->_fault('invalid_attribute_id');
+        }
+
+        return $attribute;
+    }
+
+    /**
+     * Return $groupName without tags and quotes. A template that prints the name in an HTML attribute
+     * without escaping then cannot end that attribute. Fault when the name is not a scalar or is empty.
+     *
+     * @throws Mage_Api_Exception
+     */
+    protected function _prepareGroupName(mixed $groupName): string
+    {
+        if (!is_scalar($groupName)) {
+            $this->_fault('invalid_data');
+        }
+
+        $groupName = trim(str_replace(['"', "'", '`'], '', Mage::helper('catalog')->stripTags((string) $groupName)));
+        if ($groupName === '') {
+            $this->_fault('invalid_data');
+        }
+
+        return $groupName;
+    }
+
+    protected function _getProductEntityTypeId(): int
+    {
+        return (int) Mage::getModel('catalog/product')->getResource()->getTypeId();
     }
 }

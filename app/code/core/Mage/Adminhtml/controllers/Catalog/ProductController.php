@@ -33,6 +33,24 @@ class Mage_Adminhtml_Catalog_ProductController extends Mage_Adminhtml_Controller
     }
 
     /**
+     * Each tab action needs the permission that shows its tab in Mage_Adminhtml_Block_Catalog_Product_Edit_Tabs.
+     */
+    #[\Override]
+    protected function _isAllowed(): bool
+    {
+        if (!parent::_isAllowed()) {
+            return false;
+        }
+
+        $session = Mage::getSingleton('admin/session');
+        return match (strtolower($this->getRequest()->getActionName())) {
+            'reviews' => $session->isAllowed('catalog/reviews_ratings/reviews/all'),
+            'taggrid', 'tagcustomergrid' => $session->isAllowed('catalog/tag/all'),
+            default => true,
+        };
+    }
+
+    /**
      * Initialize product from request parameters
      *
      * @return Mage_Catalog_Model_Product
@@ -285,22 +303,6 @@ class Mage_Adminhtml_Catalog_ProductController extends Mage_Adminhtml_Controller
     {
         $this->loadLayout();
         $this->renderLayout();
-    }
-
-    /**
-     * Get specified tab grid
-     * @throws Mage_Core_Exception
-     */
-    #[Maho\Config\Route('/admin/catalog_product/gridOnly')]
-    public function gridOnlyAction(): void
-    {
-        $this->_initProduct();
-        $this->loadLayout();
-        $this->getResponse()->setBody(
-            $this->getLayout()
-                ->createBlock('adminhtml/catalog_product_edit_tab_' . $this->getRequest()->getParam('gridOnlyBlock'))
-                ->toHtml(),
-        );
     }
 
     /**

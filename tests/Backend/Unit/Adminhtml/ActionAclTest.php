@@ -110,13 +110,59 @@ it('checks the leaf of each action', function (string $class, string $action, ar
         yield "order $action allowed with edit" => [$order, $action, [], ['sales/order/actions/edit'], true];
     }
     yield 'order pdfcreditmemos denied without credit memos' => [$order, 'pdfcreditmemos', [], $view, false];
-    yield 'order pdfcreditmemos allowed with order credit memos' => [$order, 'pdfcreditmemos', [], ['sales/order/actions/creditmemo'], true];
-    yield 'order pdfcreditmemos allowed with credit memo grid' => [$order, 'pdfcreditmemos', [], ['sales/order', 'sales/creditmemo'], true];
+    yield 'order pdfcreditmemos denied to order credit memos without view' => [$order, 'pdfcreditmemos', [], ['sales/order/actions/creditmemo'], false];
+    yield 'order pdfcreditmemos allowed with view and order credit memos' => [$order, 'pdfcreditmemos', [], [...$view, 'sales/order/actions/creditmemo'], true];
+    yield 'order pdfcreditmemos allowed with view and credit memo grid' => [$order, 'pdfcreditmemos', [], [...$view, 'sales/creditmemo'], true];
     yield 'order pdfinvoices denied without invoices' => [$order, 'pdfinvoices', [], $view, false];
-    yield 'order pdfinvoices allowed with invoice grid' => [$order, 'pdfinvoices', [], ['sales/order', 'sales/invoice'], true];
+    yield 'order pdfinvoices denied to invoice grid without view' => [$order, 'pdfinvoices', [], ['sales/order', 'sales/invoice'], false];
+    yield 'order pdfinvoices allowed with view and invoice grid' => [$order, 'pdfinvoices', [], [...$view, 'sales/invoice'], true];
     yield 'order pdfshipments denied without shipments' => [$order, 'pdfshipments', [], $view, false];
-    yield 'order pdfshipments allowed with order ship' => [$order, 'pdfshipments', [], ['sales/order/actions/ship'], true];
+    yield 'order pdfshipments denied to order ship without view' => [$order, 'pdfshipments', [], ['sales/order/actions/ship'], false];
+    yield 'order pdfshipments allowed with view and order ship' => [$order, 'pdfshipments', [], [...$view, 'sales/order/actions/ship'], true];
     yield 'order pdfdocs allowed to order viewers' => [$order, 'pdfdocs', [], $view, true];
+    yield 'order pdfdocs denied without view' => [$order, 'pdfdocs', [], ['sales/order/actions/hold'], false];
+    yield 'order commentsHistory denied without view' => [$order, 'commentsHistory', [], ['sales/order/actions/hold'], false];
+    yield 'order commentsHistory allowed with view' => [$order, 'commentsHistory', [], $view, true];
+    yield 'order addComment denied to comment without view' => [$order, 'addComment', [], ['sales/order/actions/comment'], false];
+    yield 'order addComment denied to view without comment' => [$order, 'addComment', [], $view, false];
+    yield 'order addComment allowed with view and comment' => [$order, 'addComment', [], [...$view, 'sales/order/actions/comment'], true];
+    foreach (['invoices' => 'sales/invoice', 'shipments' => 'sales/shipment', 'creditmemos' => 'sales/creditmemo', 'transactions' => 'sales/transactions'] as $action => $grid) {
+        yield "order $action denied to view without $grid" => [$order, $action, [], $view, false];
+        yield "order $action denied to $grid without view" => [$order, $action, [], ['sales/order/actions/hold', $grid], false];
+        yield "order $action allowed with view and $grid" => [$order, $action, [], [...$view, $grid], true];
+    }
+    yield 'order creditmemos denied to order credit memos without the grid' => [$order, 'creditmemos', [], [...$view, 'sales/order/actions/creditmemo'], false];
+
+    $customer = Mage_Adminhtml_CustomerController::class;
+    $manage = ['customer/manage'];
+    yield 'customer edit allowed with manage' => [$customer, 'edit', [], $manage, true];
+    foreach (['orders', 'lastOrders'] as $action) {
+        yield "customer $action denied without order view" => [$customer, $action, [], [...$manage, 'sales/order/actions/hold'], false];
+        yield "customer $action allowed with order view" => [$customer, $action, [], [...$manage, 'sales/order/actions/view'], true];
+        yield "customer $action denied to order view without manage" => [$customer, $action, [], ['sales/order/actions/view'], false];
+    }
+    yield 'customer newsletter denied without subscribers' => [$customer, 'newsletter', [], $manage, false];
+    yield 'customer newsletter allowed with subscribers' => [$customer, 'newsletter', [], [...$manage, 'newsletter/subscriber'], true];
+    yield 'customer productReviews denied to pending reviews' => [$customer, 'productReviews', [], [...$manage, 'catalog/reviews_ratings/reviews/pending'], false];
+    yield 'customer productReviews allowed with all reviews' => [$customer, 'productReviews', [], [...$manage, 'catalog/reviews_ratings/reviews/all'], true];
+    foreach (['productTags', 'tagGrid'] as $action) {
+        yield "customer $action denied to pending tags" => [$customer, $action, [], [...$manage, 'catalog/tag/pending'], false];
+        yield "customer $action allowed with all tags" => [$customer, $action, [], [...$manage, 'catalog/tag/all'], true];
+    }
+
+    $product = Mage_Adminhtml_Catalog_ProductController::class;
+    $products = ['catalog/products'];
+    yield 'product edit allowed with products' => [$product, 'edit', [], $products, true];
+    yield 'product reviews denied to pending reviews' => [$product, 'reviews', [], [...$products, 'catalog/reviews_ratings/reviews/pending'], false];
+    yield 'product reviews allowed with all reviews' => [$product, 'reviews', [], [...$products, 'catalog/reviews_ratings/reviews/all'], true];
+    foreach (['tagGrid', 'tagCustomerGrid'] as $action) {
+        yield "product $action denied to pending tags" => [$product, $action, [], [...$products, 'catalog/tag/pending'], false];
+        yield "product $action allowed with all tags" => [$product, $action, [], [...$products, 'catalog/tag/all'], true];
+    }
+
+    $giftmessage = Mage_Adminhtml_Sales_Order_View_GiftmessageController::class;
+    yield 'order gift message save denied without view' => [$giftmessage, 'save', [], ['sales/order/actions/hold'], false];
+    yield 'order gift message save allowed with view' => [$giftmessage, 'save', [], $view, true];
     yield 'order grid allowed to order viewers' => [$order, 'index', [], $view, true];
     yield 'order export allowed to order viewers' => [$order, 'exportCsv', [], $view, true];
     yield 'order cancel denied without cancel' => [$order, 'cancel', [], $view, false];
@@ -383,6 +429,121 @@ it('refuses an order edit step whose order[comment] names another customer or st
     'another customer denied' => [['customer_id' => '4'], false],
     'a store that is not a scalar denied' => [['store_id' => ['1']], false],
 ]);
+
+it('keeps a reorder to the customer and the store of the reordered order, unless the admin may create orders', function (string $action, array $params, array $granted, bool $expected): void {
+    actionAclLogin($granted);
+    $controller = new Mage_Adminhtml_Sales_Order_CreateController(actionAclRequest($action, $params), new Mage_Core_Controller_Response_Http());
+
+    actionAclWithQuoteSession(
+        ['reordered' => 12, 'customer_id' => 3, 'store_id' => 1],
+        fn() => expect(actionAclIsAllowed($controller))->toBe($expected),
+    );
+})->with(function (): Generator {
+    $reorder = ['sales/order/actions/reorder'];
+    $create = ['sales/order/actions/create'];
+    $sameOrder = ['customer_id' => '3', 'store_id' => '1'];
+
+    foreach (['index', 'loadBlock', 'processData', 'save'] as $action) {
+        yield "$action for the same customer and store allowed with reorder" => [$action, $sameOrder, $reorder, true];
+        yield "$action for another customer denied to reorder" => [$action, ['customer_id' => '4'], $reorder, false];
+        yield "$action for another store denied to reorder" => [$action, ['store_id' => '2'], $reorder, false];
+        yield "$action for another customer allowed with reorder and create" => [$action, ['customer_id' => '4'], [...$reorder, ...$create], true];
+    }
+});
+
+it('loads the customer grid of order creation only with the Create permission', function (string $class, array $session, array $granted, bool $expected): void {
+    actionAclLogin($granted);
+    $controller = new $class(actionAclRequest('loadBlock', ['block' => 'search, customer_grid']), new Mage_Core_Controller_Response_Http());
+
+    actionAclWithQuoteSession($session, fn() => expect(actionAclIsAllowed($controller))->toBe($expected));
+})->with(function (): Generator {
+    $create = Mage_Adminhtml_Sales_Order_CreateController::class;
+    $edit = Mage_Adminhtml_Sales_Order_EditController::class;
+    $reordering = ['reordered' => 12, 'customer_id' => 3, 'store_id' => 1];
+    $editing = ['order_id' => 12, 'customer_id' => 3, 'store_id' => 1];
+
+    yield 'new order allowed with create' => [$create, [], ['sales/order/actions/create'], true];
+    yield 'reorder denied to reorder' => [$create, $reordering, ['sales/order/actions/reorder'], false];
+    yield 'reorder allowed with reorder and create' => [$create, $reordering, ['sales/order/actions/reorder', 'sales/order/actions/create'], true];
+    yield 'order edit denied to edit' => [$edit, $editing, ['sales/order/actions/edit'], false];
+    yield 'order edit allowed with edit and create' => [$edit, $editing, ['sales/order/actions/edit', 'sales/order/actions/create'], true];
+});
+
+it('refuses a loadBlock request whose block parameter is not a string', function (): void {
+    actionAclLogin(['sales/order/actions/create']);
+    $controller = new Mage_Adminhtml_Sales_Order_CreateController(
+        actionAclRequest('loadBlock', ['block' => ['customer_grid']]),
+        new Mage_Core_Controller_Response_Http(),
+    );
+
+    actionAclWithQuoteSession([], fn() => expect(actionAclIsAllowed($controller))->toBeFalse());
+});
+
+it('has no product gridOnly action that builds a block from the request', function (): void {
+    expect(method_exists(Mage_Adminhtml_Catalog_ProductController::class, 'gridOnlyAction'))->toBeFalse();
+});
+
+it('saves only the gift messages of the order that the request names, with only the message fields', function (): void {
+    $controller = new Mage_Adminhtml_Sales_Order_View_GiftmessageController(
+        actionAclRequest('save'),
+        new Mage_Core_Controller_Response_Http(),
+    );
+    $filter = fn(array $messages, ?array $order): ?array => (fn() => $this->_filterGiftmessages($messages, $order))->call($controller);
+    $order = ['order_id' => 12, 'item_ids' => [21, 22]];
+    $message = ['sender' => 'A', 'recipient' => 'B', 'message' => 'Hi'];
+
+    expect($filter([12 => ['type' => 'order', ...$message, 'gift_message_id' => '99']], $order))
+        ->toBe([12 => ['type' => 'order', ...$message]])
+        ->and($filter([22 => ['type' => 'order_item', ...$message]], $order))->toBe([22 => ['type' => 'order_item', ...$message]])
+        ->and($filter([13 => ['type' => 'order', ...$message]], $order))->toBeNull()
+        ->and($filter([23 => ['type' => 'order_item', ...$message]], $order))->toBeNull()
+        ->and($filter([12 => ['type' => 'order_item', ...$message]], $order))->toBeNull()
+        ->and($filter([12 => ['type' => 'main', ...$message]], $order))->toBeNull()
+        ->and($filter([21 => ['type' => 'item', ...$message]], $order))->toBeNull()
+        ->and($filter(['12abc' => ['type' => 'order', ...$message]], $order))->toBeNull()
+        ->and($filter([12 => 'text'], $order))->toBeNull()
+        ->and($filter([12 => ['type' => 'order', ...$message]], null))->toBeNull();
+});
+
+it('shows the Recent Orders of the customer view only with the order View permission', function (array $granted, bool $expected): void {
+    actionAclLogin($granted);
+    Mage::unregister('current_customer');
+    Mage::register('current_customer', Mage::getModel('customer/customer')->setData('shared_website_ids', []));
+    try {
+        $accordion = Mage::app()->getLayout()->createBlock('adminhtml/customer_edit_tab_view_accordion');
+        expect(array_key_exists('lastOrders', $accordion->getItems()))->toBe($expected);
+    } finally {
+        Mage::unregister('current_customer');
+    }
+})->with([
+    'hidden without order view' => [['customer/manage'], false],
+    'shown with order view' => [['customer/manage', 'sales/order/actions/view'], true],
+]);
+
+it('shows the print mass actions of the order grid only with the permissions of their actions', function (array $granted, array $expectedKeys): void {
+    actionAclLogin($granted);
+    $grid = Mage::app()->getLayout()->createBlock('adminhtml/sales_order_grid');
+    (fn() => $this->_prepareMassaction())->call($grid);
+    $printKeys = array_values(array_filter(
+        array_keys($grid->getMassactionBlock()->getItems()),
+        static fn(string $key): bool => str_starts_with($key, 'pdf') || str_contains($key, 'print'),
+    ));
+
+    expect($printKeys)->toBe($expectedKeys);
+})->with(function (): Generator {
+    $all = ['pdfinvoices_order', 'pdfshipments_order', 'pdfcreditmemos_order', 'pdfdocs_order'];
+    yield 'nothing without view' => [['sales/order/actions/hold'], []];
+    yield 'nothing to view without a document permission' => [['sales/order/actions/view'], []];
+    yield 'invoices with view and invoice grid' => [['sales/order/actions/view', 'sales/invoice'], ['pdfinvoices_order', 'pdfdocs_order']];
+    yield 'every document with view and each document action' => [
+        ['sales/order/actions/view', 'sales/order/actions/invoice', 'sales/order/actions/ship', 'sales/order/actions/creditmemo'],
+        $all,
+    ];
+    yield 'packing slips and labels with view and shipment grid' => [
+        ['sales/order/actions/view', 'sales/shipment'],
+        ['pdfshipments_order', 'pdfdocs_order', 'print_shipping_label'],
+    ];
+});
 
 it('opens the order after the cancel of an order edit', function (): void {
     $request = actionAclRequest('cancel');

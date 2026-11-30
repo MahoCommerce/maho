@@ -551,17 +551,50 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
     }
 
     #[\Override]
-    protected function _isAllowed()
+    protected function _isAllowed(): bool
     {
+        $session = Mage::getSingleton('admin/session');
         $action = strtolower($this->getRequest()->getActionName());
-        if (in_array($action, self::QUOTE_ACTIONS, true)
-            && $this->_isOrderEditInProgress()
-            && !$this->_isRequestForEditedOrder()
-        ) {
+        if ($action === 'loadblock' && !$this->_isLoadBlockAllowed()) {
             return false;
         }
 
-        return Mage::getSingleton('admin/session')->isAllowed($this->_getAclResourse());
+        if (in_array($action, self::QUOTE_ACTIONS, true) && !$this->_isRequestForEditedOrder()) {
+            if ($this->_isOrderEditInProgress()) {
+                return false;
+            }
+
+            // A reorder for another customer or store is a new order, so it needs the Create permission too
+            if ($this->_getSession()->getReordered() && !$session->isAllowed('sales/order/actions/create')) {
+                return false;
+            }
+        }
+
+        return $session->isAllowed($this->_getAclResourse());
+    }
+
+    /**
+     * Return true when the admin may load each block that the loadBlock request names.
+     *
+     * The customer grid lists every customer. Only a new order selects its customer, so the
+     * grid needs the Create permission, also in an order edit or a reorder.
+     */
+    protected function _isLoadBlockAllowed(): bool
+    {
+        $block = $this->getRequest()->getParam('block');
+        if ($block !== null && !is_scalar($block)) {
+            return false;
+        }
+
+        $blocks = array_map(
+            static fn(string $name): string => strtolower(trim($name)),
+            explode(',', (string) $block),
+        );
+        if (in_array('customer_grid', $blocks, true)) {
+            return Mage::getSingleton('admin/session')->isAllowed('sales/order/actions/create');
+        }
+
+        return true;
     }
 
     /**
@@ -673,10 +706,10 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
     }
 
     /**
-     * Return true when the request keeps the customer and the store of the order edit.
+     * Return true when the request keeps the customer and the store of the order edit or the reorder.
      *
-     * The edit form posts the customer and the store of the edit. A request with another
-     * customer or store moves the edited order to it. importPostData() copies order[comment]
+     * initFromOrder() copies the customer and the store of the order into the session, and the
+     * form posts them. A request with another customer or store moves the order to it. importPostData() copies order[comment]
      * into the quote, so the check reads that array too.
      */
     protected function _isRequestForEditedOrder(): bool

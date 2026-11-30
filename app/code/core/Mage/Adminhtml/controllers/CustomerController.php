@@ -13,6 +13,26 @@ class Mage_Adminhtml_CustomerController extends Mage_Adminhtml_Controller_Action
     public const string ADMIN_RESOURCE = 'customer/manage';
 
     /**
+     * Each tab action needs the permission that shows its tab in Mage_Adminhtml_Block_Customer_Edit_Tabs.
+     */
+    #[\Override]
+    protected function _isAllowed(): bool
+    {
+        if (!parent::_isAllowed()) {
+            return false;
+        }
+
+        $session = Mage::getSingleton('admin/session');
+        return match (strtolower($this->getRequest()->getActionName())) {
+            'orders', 'lastorders' => $session->isAllowed('sales/order/actions/view'),
+            'newsletter' => $session->isAllowed('newsletter/subscriber'),
+            'productreviews' => $session->isAllowed('catalog/reviews_ratings/reviews/all'),
+            'producttags', 'taggrid' => $session->isAllowed('catalog/tag/all'),
+            default => true,
+        };
+    }
+
+    /**
      * @param string $idFieldName
      * @return $this
      * @throws Mage_Core_Exception
