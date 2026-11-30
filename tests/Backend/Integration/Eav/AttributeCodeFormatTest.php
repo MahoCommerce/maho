@@ -90,6 +90,24 @@ it('refuses a change of a stored code to a code that is not an identifier', func
     expect(fn() => $loaded->save())->toThrow(Mage_Eav_Exception::class);
 });
 
+it('refuses a change of the code of a model that has no original data', function (): void {
+    $attribute = attributeCodeFormatNew('pest_fmt_hydrated');
+    $attribute->save();
+    $resource = Mage::getSingleton('core/resource');
+    $row = $resource->getConnection('core_read')->fetchRow(
+        $resource->getConnection('core_read')->select()
+            ->from($resource->getTableName('eav/attribute'))
+            ->where('attribute_id = ?', (int) $attribute->getId()),
+    );
+
+    // Mage_Eav_Model_Config builds its models with setData(), so they have no original data
+    $hydrated = Mage::getModel('catalog/resource_eav_attribute')->setData($row);
+    $hydrated->setAttributeCode('pest_fmt-hydrated');
+
+    expect($hydrated->getOrigData('attribute_code'))->toBeNull()
+        ->and(fn() => $hydrated->save())->toThrow(Mage_Eav_Exception::class);
+});
+
 it('saves an attribute whose stored code is not an identifier while the code does not change', function (): void {
     $attribute = attributeCodeFormatNew('pest_fmt_legacy');
     $attribute->save();

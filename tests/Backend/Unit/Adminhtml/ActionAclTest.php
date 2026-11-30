@@ -429,6 +429,8 @@ it('refuses an order edit step whose order[comment] names another customer or st
     'another store denied' => [['store_id' => '2'], false],
     'another customer denied' => [['customer_id' => '4'], false],
     'a store that is not a scalar denied' => [['store_id' => ['1']], false],
+    'an empty store denied' => [['store_id' => ''], false],
+    'an empty customer denied' => [['customer_id' => ''], false],
 ]);
 
 it('keeps a reorder to the customer and the store of the reordered order, unless the admin may create orders', function (string $action, array $params, array $granted, bool $expected): void {
@@ -523,7 +525,9 @@ it('shows the Recent Orders of the customer view only with the order View permis
 
 it('shows the print mass actions of the order grid only with the permissions of their actions', function (array $granted, array $expectedKeys): void {
     actionAclLogin($granted);
-    $grid = Mage::app()->getLayout()->createBlock('adminhtml/sales_order_grid');
+    $layout = Mage::app()->getLayout();
+    $grid = $layout->createBlock('adminhtml/sales_order_grid');
+    $grid->setChild('massaction', $layout->createBlock($grid->getMassactionBlockName()));
     (fn() => $this->_prepareMassaction())->call($grid);
     $printKeys = array_values(array_filter(
         array_keys($grid->getMassactionBlock()->getItems()),

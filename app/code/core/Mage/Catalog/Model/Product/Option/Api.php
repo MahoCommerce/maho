@@ -58,6 +58,15 @@ class Mage_Catalog_Model_Product_Option_Api extends Mage_Catalog_Model_Api_Resou
             foreach ($data[$rowsKey] as $index => $row) {
                 if (is_array($row)) {
                     unset($row['option_id'], $row['option_type_id'], $row['value_id']);
+                    // _prepareAdditionalFields() copies the keys of a non-select row, a nested "values" too, to the option
+                    if (isset($row['values']) && is_array($row['values'])) {
+                        foreach ($row['values'] as $valueIndex => $valueRow) {
+                            if (is_array($valueRow)) {
+                                unset($valueRow['option_id'], $valueRow['option_type_id'], $valueRow['value_id']);
+                                $row['values'][$valueIndex] = $valueRow;
+                            }
+                        }
+                    }
                     $data[$rowsKey][$index] = $row;
                 }
             }

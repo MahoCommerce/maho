@@ -124,7 +124,7 @@ abstract class Mage_Adminhtml_Block_System_Config_Form_Field_Array_Abstract exte
                 foreach ($row as $key => $value) {
                     $row[$key] = $this->escapeHtml($value);
                 }
-                $rowId = Mage_Adminhtml_Model_System_Config_Backend_Serialized_Array::getSafeRowKey($rowId);
+                $rowId = Mage_Adminhtml_Model_System_Config_Backend_Serialized_Array::getUniqueSafeRowKey($rowId, $result);
                 $row['_id'] = $rowId;
                 $result[$rowId] = new \Maho\DataObject($row);
                 $this->_prepareArrayRow($result[$rowId]);

@@ -129,6 +129,25 @@ describe(Mage_Core_Model_Layout_Validator::class, function () {
             ->and($this->validator->getMessages())->toBe(['Disallowed block name for frontend.']);
     });
 
+    it('refuses an admin area that a translate path with an unused suffix gives', function () {
+        $xml = '<reference name="content"><action method="setData" translate="v.unused" module="core"><k>area</k><v>Store Area</v></action></reference>';
+
+        expect($this->validator->isValid($xml))->toBeTrue()
+            ->and(withLayoutValidatorTranslation('Store Area', 'adminhtml', fn() => $this->validator->isValid($xml)))->toBeFalse();
+    });
+
+    it('refuses an admin area that a repeated translate path gives on its second translation', function () {
+        $xml = '<reference name="content"><action method="setData" translate="v v" module="core"><k>area</k><v>First Area</v></action></reference>';
+
+        $isValid = withLayoutValidatorTranslation(
+            'First Area',
+            'Second Area',
+            fn() => withLayoutValidatorTranslation('Second Area', 'adminhtml', fn() => $this->validator->isValid($xml)),
+        );
+
+        expect($isValid)->toBeFalse();
+    });
+
     it('does not apply a stored update that switches a block to the admin area', function () {
         expect($this->validator->getValidLayoutUpdate('<reference name="content"><action method="setData"><k>area</k><v>adminhtml</v></action></reference>'))->toBe('');
     });

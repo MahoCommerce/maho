@@ -159,7 +159,7 @@ class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Re
         }
 
         $code = $data['attribute_code'];
-        if (!is_string($code) || !preg_match('/^[a-z][a-z_0-9]{0,254}$/D', $code)) {
+        if (!is_string($code) || !preg_match(Mage_Eav_Model_Entity_Attribute::ATTRIBUTE_CODE_PATTERN, $code)) {
             $this->_fault('invalid_code');
         }
 

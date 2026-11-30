@@ -28,7 +28,7 @@ class Mage_Adminhtml_Model_System_Config_Backend_Serialized_Array extends Mage_A
             unset($value['__empty']);
             $rows = [];
             foreach ($value as $rowKey => $row) {
-                $rows[self::getSafeRowKey($rowKey)] = $row;
+                $rows[self::getUniqueSafeRowKey($rowKey, $rows)] = $row;
             }
             $value = $rows;
         }
@@ -48,5 +48,20 @@ class Mage_Adminhtml_Model_System_Config_Backend_Serialized_Array extends Mage_A
             return $rowKey;
         }
         return '_' . md5($rowKey);
+    }
+
+    /**
+     * Return getSafeRowKey() of $rowKey. If $rows already has that key, hash the key again until $rows does not
+     * have it. Two keys can give the same safe key: "_" and the MD5 hash of a key is itself a safe key.
+     *
+     * @param array<array-key, mixed> $rows
+     */
+    public static function getUniqueSafeRowKey(int|string $rowKey, array $rows): string
+    {
+        $safeKey = self::getSafeRowKey($rowKey);
+        while (array_key_exists($safeKey, $rows)) {
+            $safeKey = '_' . md5($safeKey);
+        }
+        return $safeKey;
     }
 }

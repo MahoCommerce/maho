@@ -148,6 +148,27 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
     }
 
     /**
+     * Return the code that the database holds for this attribute. A model that Mage_Eav_Model_Config builds has no
+     * original data, so getOrigData() cannot give it.
+     */
+    protected function getStoredAttributeCode(): ?string
+    {
+        $storedCode = $this->getOrigData('attribute_code');
+        if ($storedCode !== null || !$this->getId()) {
+            return $storedCode === null ? null : (string) $storedCode;
+        }
+
+        $resource = $this->_getResource();
+        $storedCode = $resource->getReadConnection()->fetchOne(
+            $resource->getReadConnection()->select()
+                ->from($resource->getMainTable(), ['attribute_code'])
+                ->where('attribute_id = ?', (int) $this->getId()),
+        );
+
+        return $storedCode === false ? null : (string) $storedCode;
+    }
+
+    /**
      * The column limits the length of the code. A new code, and a code that changed since the load, must match
      * ATTRIBUTE_CODE_IDENTIFIER_PATTERN. Mage_Eav_Service_Attribute checks the rules of the admin form and of the
      * API with getValidationErrors(), so a setup script can save a code that the form refuses.
@@ -158,9 +179,8 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
     protected function _beforeSave()
     {
         $code = $this->_data['attribute_code'] ?? null;
-        $storedCode = $this->getOrigData('attribute_code');
-        if ($code !== null && ($this->isObjectNew() || ($storedCode !== null && $code !== $storedCode))
-            && (!is_string($code) || !preg_match(self::ATTRIBUTE_CODE_IDENTIFIER_PATTERN, $code))
+        if ($code !== null && (!is_string($code) || !preg_match(self::ATTRIBUTE_CODE_IDENTIFIER_PATTERN, $code))
+            && ($this->isObjectNew() || $code !== $this->getStoredAttributeCode())
         ) {
             throw Mage::exception('Mage_Eav', Mage::helper('eav')->__('The attribute code can contain only letters (a-z, A-Z), digits (0-9) and underscores (_). The first character must be a letter.'));
         }

@@ -263,31 +263,64 @@ class Mage_Core_Model_Layout_Validator
         }
 
         foreach ($xml->xpath('//*[@translate]') ?: [] as $node) {
-            $moduleName = isset($node['module']) ? (string) $node['module'] : 'core';
-            foreach (explode(' ', (string) $node['translate']) as $argumentPath) {
-                $arguments = [$node];
-                foreach (explode('.', $argumentPath) as $argumentName) {
-                    $children = [];
-                    foreach ($arguments as $argument) {
-                        foreach ($argument->children() as $childName => $child) {
-                            if ($childName === $argumentName) {
-                                $children[] = $child;
-                            }
-                        }
-                    }
-                    $arguments = $children;
-                }
-                foreach ($arguments as $argument) {
-                    try {
-                        $values[(string) Mage::helper($moduleName)->__((string) $argument)] = true;
-                    } catch (Throwable) {
-                        // The layout fails on the same helper before it calls the action
-                    }
-                }
+            foreach ($this->getTranslatedValues($node) as $value) {
+                $values[$value] = true;
             }
         }
 
         return array_map(strval(...), array_keys($values));
+    }
+
+    /**
+     * Return each value that Mage_Core_Model_Layout::_translateLayoutNode() writes into the arguments
+     * of $node, in the same order. The arguments are built as Mage_Core_Model_Layout::_generateAction()
+     * builds them, so a path with an unused suffix and a path that the attribute repeats give the same
+     * values as in the layout.
+     *
+     * @return list<string>
+     */
+    protected function getTranslatedValues(\Maho\Simplexml\Element $node): array
+    {
+        $moduleName = isset($node['module']) ? (string) $node['module'] : 'core';
+        $args = (array) $node->children();
+        unset($args['@attributes']);
+        foreach ($args as $key => $arg) {
+            if ($arg instanceof \Maho\Simplexml\Element) {
+                $arr = [];
+                foreach ($arg as $subkey => $value) {
+                    $arr[(string) $subkey] = $value->asArray();
+                }
+                if ($arr !== []) {
+                    $args[$key] = $arr;
+                }
+            }
+        }
+
+        $values = [];
+        foreach (explode(' ', (string) $node['translate']) as $argumentPath) {
+            $argumentHierarchy = explode('.', $argumentPath);
+            $argumentStack = &$args;
+            $canTranslate = true;
+            while (is_array($argumentStack) && count($argumentStack) > 0) {
+                $argumentName = array_shift($argumentHierarchy) ?? '';
+                if (!isset($argumentStack[$argumentName])) {
+                    $canTranslate = false;
+                    break;
+                }
+                $argumentStack = &$argumentStack[$argumentName];
+            }
+            if ($canTranslate && is_string($argumentStack)) {
+                try {
+                    $argumentStack = Mage::helper($moduleName)->__($argumentStack);
+                    $values[] = $argumentStack;
+                } catch (Throwable) {
+                    // The layout fails on the same helper before it calls the action
+                }
+            }
+            unset($argumentStack);
+        }
+
+        return $values;
     }
 
     /**

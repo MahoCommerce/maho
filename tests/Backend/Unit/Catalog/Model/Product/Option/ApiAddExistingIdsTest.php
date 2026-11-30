@@ -70,6 +70,13 @@ describe('Mage_Catalog_Model_Product_Option_Api::add()', function () {
                 ['option_id' => 7, 'price' => 1, 'price_type' => 'fixed', 'max_characters' => 10],
             ],
         ], 0],
+        'text option with nested values rows in additional_fields' => [[
+            'title' => 'Engraving',
+            'type' => 'field',
+            'additional_fields' => [
+                ['price' => 1, 'price_type' => 'fixed', 'values' => [['option_type_id' => 14, 'value_id' => 14, 'title' => 'X']]],
+            ],
+        ], 1],
         'select option with values rows' => [[
             'title' => 'Color',
             'type' => 'drop_down',

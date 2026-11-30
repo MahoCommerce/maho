@@ -23,7 +23,7 @@ describe('admin blocks escape stored values', function () {
         $html = (new ReflectionMethod($element, '_getDeleteCheckbox'))->invoke($element);
 
         expect($html)->not->toContain('<img')
-            ->toContain('value="&quot;&gt;&lt;img src=x onerror=alert(1)&gt;"');
+            ->toContain('value="&quot;&gt;&lt;img src=x onerror=alert(1)&gt;" id="image_hidden"');
     });
 
     it('escapes the store name of an order from a deleted store', function () {
@@ -89,6 +89,21 @@ describe('rows of an array config field', function () {
 
         expect(array_keys(Mage::helper('core')->jsonDecode($backend->getValue())))
             ->toBe(['_' . md5($unsafeKey), '_1700000000_123']);
+    });
+
+    it('keeps two rows whose keys give the same safe key', function () {
+        $unsafeKey = "x');alert(1);//";
+        $backend = Mage::getModel('adminhtml/system_config_backend_serialized_array');
+        $backend->setValue([
+            $unsafeKey => ['pattern' => 'a'],
+            '_' . md5($unsafeKey) => ['pattern' => 'b'],
+        ]);
+
+        (new ReflectionMethod($backend, '_beforeSave'))->invoke($backend);
+        $rows = Mage::helper('core')->jsonDecode($backend->getValue());
+
+        expect(array_column($rows, 'pattern'))->toBe(['a', 'b'])
+            ->and(array_keys($rows))->toBe(['_' . md5($unsafeKey), '_' . md5('_' . md5($unsafeKey))]);
     });
 });
 

@@ -719,10 +719,13 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
         $order = $request->getPost('order');
         $comment = is_array($order) && is_array($order['comment'] ?? null) ? $order['comment'] : [];
         foreach (['customer_id' => (int) $session->getCustomerId(), 'store_id' => (int) $session->getStoreId()] as $param => $current) {
-            foreach ([$request->getParam($param), $comment[$param] ?? null] as $requested) {
-                if ($requested !== null && $requested !== '' && (!is_scalar($requested) || (int) $requested !== $current)) {
-                    return false;
-                }
+            $requestValue = $request->getParam($param);
+            if ($requestValue !== null && $requestValue !== '' && (!is_scalar($requestValue) || (int) $requestValue !== $current)) {
+                return false;
+            }
+            // importPostData() copies the comment fields into the quote, so an empty value changes it too
+            if (array_key_exists($param, $comment) && (!is_scalar($comment[$param]) || (int) $comment[$param] !== $current)) {
+                return false;
             }
         }
 
