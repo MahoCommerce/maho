@@ -127,15 +127,64 @@ class Mage_Dataflow_Model_Batch extends Mage_Core_Model_Abstract
 
     /**
      * Run finish actions for Adapter
+     *
+     * @throws Exception
      */
     public function beforeFinish(): void
     {
         if ($this->getAdapter()) {
-            $adapter = Mage::getModel($this->getAdapter());
+            $adapter = $this->getAdapterInstance();
             if (method_exists($adapter, 'finish')) {
                 $adapter->finish();
             }
         }
+    }
+
+    /**
+     * Create the import adapter that this batch names.
+     *
+     * @throws Mage_Core_Exception
+     */
+    public function getAdapterInstance(): Mage_Dataflow_Model_Convert_Adapter_Interface
+    {
+        return self::createAdapter($this->getAdapter());
+    }
+
+    /**
+     * Create a Dataflow adapter from a model alias or a class name.
+     *
+     * The name comes from the profile XML, so check the class before it is created.
+     *
+     * @throws Mage_Core_Exception
+     */
+    public static function createAdapter(mixed $adapter): Mage_Dataflow_Model_Convert_Adapter_Interface
+    {
+        $instance = is_string($adapter) && self::isAdapterAllowed($adapter) ? Mage::getModel($adapter) : null;
+        if (!$instance instanceof Mage_Dataflow_Model_Convert_Adapter_Interface) {
+            Mage::throwException(
+                Mage::helper('dataflow')->__('The declared adapter was not found or is not a Dataflow adapter.'),
+            );
+        }
+        return $instance;
+    }
+
+    /**
+     * Tell if a model alias or a class name gives a Dataflow adapter that can be created. Do not create it.
+     */
+    public static function isAdapterAllowed(mixed $adapter): bool
+    {
+        if (!is_string($adapter) || trim($adapter) === '') {
+            return false;
+        }
+
+        $className = Mage::getConfig()->getModelClassName($adapter);
+        if (!preg_match('/^[A-Za-z_][A-Za-z0-9_\\\\]*$/', $className)
+            || !is_subclass_of($className, Mage_Dataflow_Model_Convert_Adapter_Interface::class)
+        ) {
+            return false;
+        }
+
+        return new ReflectionClass($className)->isInstantiable();
     }
 
     /**

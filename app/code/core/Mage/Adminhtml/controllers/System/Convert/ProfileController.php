@@ -223,7 +223,15 @@ class Mage_Adminhtml_System_Convert_ProfileController extends Mage_Adminhtml_Con
             }
 
             $batchImportModel = $batchModel->getBatchImportModel();
-            $adapter = Mage::getModel($batchModel->getAdapter());
+            try {
+                $adapter = $batchModel->getAdapterInstance();
+            } catch (Mage_Core_Exception $e) {
+                $this->getResponse()->setBody(Mage::helper('core')->jsonEncode([
+                    'savedRows' => 0,
+                    'errors'    => [$e->getMessage()],
+                ]));
+                return;
+            }
             assert($adapter instanceof \Mage_Catalog_Model_Convert_Adapter_Product);
             $adapter->setBatchParams($batchModel->getParams());
 

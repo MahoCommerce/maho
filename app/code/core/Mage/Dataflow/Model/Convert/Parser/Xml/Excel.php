@@ -37,10 +37,9 @@ class Mage_Dataflow_Model_Convert_Parser_Xml_Excel extends Mage_Dataflow_Model_C
         }
 
         try {
-            $adapter = Mage::getModel($adapterName);
-        } catch (Exception) {
-            $message = Mage::helper('dataflow')->__('Declared adapter %s was not found.', $adapterName);
-            $this->addException($message, Mage_Dataflow_Model_Convert_Exception::FATAL);
+            $adapter = Mage_Dataflow_Model_Batch::createAdapter($adapterName);
+        } catch (Mage_Core_Exception $e) {
+            $this->addException($e->getMessage(), Mage_Dataflow_Model_Convert_Exception::FATAL);
             return $this;
         }
 
