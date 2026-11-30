@@ -129,6 +129,8 @@ final class ConfigSettingProcessor extends \Maho\ApiPlatform\Processor
         $website = $scope['scope'] === ConfigSetting::SCOPE_WEBSITES ? $scope['scopeCode'] : null;
         $store = $scope['scope'] === ConfigSetting::SCOPE_STORES ? $scope['scopeCode'] : null;
 
+        // A config value can change the layout, such as an <update ifconfig> or Disable Modules Output
+        \Mage::app()->cleanCache(['layout', \Mage_Core_Model_Layout_Update::LAYOUT_GENERAL_CACHE_TAG]);
         \Mage::getConfig()->reinit();
         \Mage::dispatchEvent('admin_system_config_section_save_after', [
             'website' => $website,
