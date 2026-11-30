@@ -16,6 +16,14 @@ class Mage_Customer_Model_Customer_Api extends Mage_Customer_Model_Api_Resource
     protected $_mapAttributes = [
         'customer_id' => 'entity_id',
     ];
+
+    /**
+     * Input keys that create() accepts in addition to the allowed customer attributes.
+     *
+     * @var string[]
+     */
+    protected array $_createOnlyFields = ['password'];
+
     /**
      * Prepare data to insert/update.
      * Creating array for stdClass Object
@@ -35,27 +43,77 @@ class Mage_Customer_Model_Customer_Api extends Mage_Customer_Model_Api_Resource
     }
 
     /**
-     * Create new customer
+     * Create new customer. A customer ID in the input is refused, see _prepareDataForCreate().
      *
-     * @param array $customerData
+     * @param array<string, mixed>|stdClass $customerData
      * @return int
+     * @throws Mage_Api_Exception
      */
     public function create($customerData)
     {
         $customer = Mage::getModel('customer/customer');
-        $customerData = $this->_prepareData($customerData);
-        if (is_array($customerData) && array_key_exists('confirmation', $customerData)) {
-            $customerData['confirmation'] = $this->_prepareConfirmationForWrite($customer, $customerData['confirmation']);
+        $customer->setData($this->_prepareDataForCreate($customer, $customerData));
+        if ($customer->getId() !== null) {
+            $this->_fault('data_invalid', $this->_getCustomerIdOnCreateMessage());
         }
 
         try {
-            $customer
-                ->setData($customerData)
-                ->save();
+            $customer->save();
         } catch (Mage_Core_Exception $e) {
             $this->_fault('data_invalid', $e->getMessage());
         }
         return $customer->getId();
+    }
+
+    /**
+     * Return the data that create() sets on the new customer.
+     *
+     * A customer ID (customer_id or entity_id) is refused, so that a client that expects an update of an existing
+     * customer gets a fault and not a second account. As in update(), only the attributes of getAllowedAttributes()
+     * and $_createOnlyFields are copied. The ID check reads the raw input, because _prepareData() lets an empty
+     * customer_id replace a non-empty entity_id.
+     *
+     * @param array<string, mixed>|stdClass $customerData
+     * @return array<string, mixed>
+     * @throws Mage_Api_Exception
+     */
+    protected function _prepareDataForCreate(Mage_Customer_Model_Customer $customer, mixed $customerData): array
+    {
+        $input = is_object($customerData) ? get_object_vars($customerData) : $customerData;
+        if (!is_array($input)) {
+            $this->_fault('data_invalid');
+        }
+
+        $idKeys = ['entity_id', ...array_keys($this->_mapAttributes)];
+        foreach ($idKeys as $idKey) {
+            if (!in_array($input[$idKey] ?? null, [null, '', 0, '0'], true)) {
+                $this->_fault('data_invalid', $this->_getCustomerIdOnCreateMessage());
+            }
+        }
+
+        $customerData = $this->_prepareData($customerData);
+        $fields = array_diff(
+            [...array_keys($this->getAllowedAttributes($customer)), ...$this->_createOnlyFields],
+            $idKeys,
+        );
+
+        $data = [];
+        foreach ($fields as $field) {
+            if (array_key_exists($field, $customerData)) {
+                $data[$field] = $customerData[$field];
+            }
+        }
+
+        if (array_key_exists('confirmation', $data)) {
+            $data['confirmation'] = $this->_prepareConfirmationForWrite($customer, $data['confirmation']);
+        }
+
+        return $data;
+    }
+
+    protected function _getCustomerIdOnCreateMessage(): string
+    {
+        return Mage::helper('customer')->__('A customer ID cannot be set when creating a customer. Update the existing customer instead.');
     }
 
     /**

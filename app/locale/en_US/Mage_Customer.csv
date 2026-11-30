@@ -13,6 +13,7 @@
 "Account Sharing Options","Account Sharing Options"
 "Action","Action"
 "A customer group shows the attribute when its set holds the attribute.","A customer group shows the attribute when its set holds the attribute."
+"A customer ID cannot be set when creating a customer. Update the existing customer instead.","A customer ID cannot be set when creating a customer. Update the existing customer instead."
 "A customer sees the field only on a form, in a customer group and on a website that show it.","A customer sees the field only on a form, in a customer group and on a website that show it."
 "Added From","Added From"
 "Additional Address Entries","Additional Address Entries"
