@@ -142,6 +142,7 @@ describe('Methods that a template expression can call', function () {
         'getConfigData with arguments' => ['{{var object.getConfigData("payment/authorizenet/trans_key")}}', '', 'getConfigData'],
         'getConfigData in another letter case' => ['{{var object.GETCONFIGDATA("trans_key")}}', '', 'GETCONFIGDATA'],
         'getDataUsingMethod' => ['{{var object.getDataUsingMethod("secret", "x")}}', '', 'getDataUsingMethod'],
+        'getter with no arguments that requires one' => ['{{var object.getDataUsingMethod()}}', '', 'getDataUsingMethod'],
         'getDataUsingMethod in another letter case' => ['{{var object.getdatausingmethod("config_data", "trans_key")}}', '', 'getdatausingmethod'],
         'setter' => ['{{var object.setData("code", "x").getSecret()}}', '', 'setData'],
         'method with no arguments that is not a getter' => ['{{var object.unsetData().getSecret()}}', '', 'unsetData'],

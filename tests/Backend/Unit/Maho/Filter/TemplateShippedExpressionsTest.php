@@ -39,9 +39,20 @@ function shippedTemplateFiles(): array
 describe('Template expressions that Maho ships', function () {
     it('call only the methods that the filter allows', function () {
         $declared = [];
-        foreach ((new \Maho\Filter\Template())->getAllowedVariableMethods() as [, $method]) {
-            $declared[$method] = true;
+        foreach ((new \Maho\Filter\Template())->getAllowedVariableMethods() as [$class, $method]) {
+            $declared[$method][] = $class;
         }
+        // The class of each receiver of a call with arguments in the shipped templates
+        $receivers = [
+            'order' => Mage_Sales_Model_Order::class,
+            'store' => Mage_Core_Model_Store::class,
+            'billing_address' => Mage_Customer_Model_Address_Abstract::class,
+            'billingaddress' => Mage_Customer_Model_Address_Abstract::class,
+            'getbillingaddress' => Mage_Customer_Model_Address_Abstract::class,
+            'shipping_address' => Mage_Customer_Model_Address_Abstract::class,
+            'shippingaddress' => Mage_Customer_Model_Address_Abstract::class,
+            'getshippingaddress' => Mage_Customer_Model_Address_Abstract::class,
+        ];
 
         $files = shippedTemplateFiles();
         expect(count($files))->toBeGreaterThan(0);
@@ -55,16 +66,21 @@ describe('Template expressions that Maho ships', function () {
                 $expression = trim($match[2] ?? '') !== '' ? trim($match[2]) : trim($match[1]);
                 $tokenizer = new \Maho\Filter\Template\Tokenizer\Variable();
                 $tokenizer->setString($expression);
-                foreach ($tokenizer->tokenize() as $token) {
+                $tokens = $tokenizer->tokenize();
+                foreach ($tokens as $index => $token) {
                     if ($token['type'] !== 'method') {
                         continue;
                     }
                     $calls++;
                     $args = $token['args'] ?? [];
-                    $allowed = isset($declared[strtolower($token['name'])])
-                        || ($args === [] && preg_match(\Maho\Filter\Template::VARIABLE_GETTER_PATTERN, $token['name']) === 1);
+                    $receiverClass = $receivers[strtolower($tokens[$index - 1]['name'] ?? '')] ?? null;
+                    $allowed = ($args === [] && preg_match(\Maho\Filter\Template::VARIABLE_GETTER_PATTERN, $token['name']) === 1)
+                        || ($receiverClass !== null && array_any(
+                            $declared[strtolower($token['name'])] ?? [],
+                            static fn(string $class): bool => is_a($receiverClass, $class, true),
+                        ));
                     if (!$allowed) {
-                        $refused[] = basename($file) . ': ' . $token['name'] . '()';
+                        $refused[] = basename($file) . ': ' . ($tokens[$index - 1]['name'] ?? '?') . '.' . $token['name'] . '()';
                     }
                 }
             }

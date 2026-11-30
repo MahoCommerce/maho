@@ -149,4 +149,18 @@ describe('Secrets in a template expression', function () {
             ->and($filter->filter('{{var payment.getCcNumber()}}'))->toBe('')
             ->and(Mage::helper('core')->decrypt(Mage::helper('core')->encrypt('decrypted')))->toBe('decrypted');
     });
+
+    it('hides a card number that an earlier read decrypted into the payment data', function () {
+        $payment = Mage::getModel('payment/info');
+        $payment->setData('cc_number_enc', Mage::helper('core')->encrypt('4111111111111111'));
+        $payment->setData('cc_cid_enc', Mage::helper('core')->encrypt('123'));
+        $filter = ($this->createFilter)(['payment' => $payment]);
+
+        expect($payment->getCcNumber())->toBe('4111111111111111')
+            ->and($payment->getData('cc_cid'))->toBe('123')
+            ->and($filter->filter('{{var payment.cc_number}}'))->toBe('')
+            ->and($filter->filter('{{var payment.getCcNumber()}}'))->toBe('')
+            ->and($filter->filter('{{var payment.cc_cid}}'))->toBe('')
+            ->and($payment->getCcNumber())->toBe('4111111111111111');
+    });
 });

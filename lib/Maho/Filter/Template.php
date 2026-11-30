@@ -356,6 +356,13 @@ class Template
             return false;
         }
 
+        // A call with too few arguments throws ArgumentCountError, which the filters do not catch
+        if (method_exists($object, $method)
+            && new \ReflectionMethod($object, $method)->getNumberOfRequiredParameters() > count($args)
+        ) {
+            return false;
+        }
+
         $methodKey = strtolower($method);
         foreach ($this->getAllowedVariableMethods() as [$class, $allowedMethod]) {
             if ($allowedMethod === $methodKey && $object instanceof $class) {
