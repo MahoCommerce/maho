@@ -118,9 +118,13 @@ abstract class Mage_Adminhtml_Block_System_Config_Form_Field_Array_Abstract exte
         $element = $this->getElement();
         if ($element->getValue() && is_array($element->getValue())) {
             foreach ($element->getValue() as $rowId => $row) {
+                if (!is_array($row)) {
+                    continue;
+                }
                 foreach ($row as $key => $value) {
                     $row[$key] = $this->escapeHtml($value);
                 }
+                $rowId = Mage_Adminhtml_Model_System_Config_Backend_Serialized_Array::getSafeRowKey($rowId);
                 $row['_id'] = $rowId;
                 $result[$rowId] = new \Maho\DataObject($row);
                 $this->_prepareArrayRow($result[$rowId]);

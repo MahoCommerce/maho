@@ -332,15 +332,15 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
     }
 
     /**
+     * Return the tab title, escaped for an HTML attribute. Existing entities are not encoded again.
+     *
      * @param \Maho\DataObject|Mage_Adminhtml_Block_Widget_Tab_Interface $tab
      * @return string
      */
     public function getTabTitle($tab)
     {
-        if ($tab instanceof Mage_Adminhtml_Block_Widget_Tab_Interface) {
-            return $tab->getTabTitle();
-        }
-        return $tab->getTitle();
+        $title = $tab instanceof Mage_Adminhtml_Block_Widget_Tab_Interface ? $tab->getTabTitle() : $tab->getTitle();
+        return (string) $this->quoteEscape((string) $title);
     }
 
     /**

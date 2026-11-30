@@ -200,18 +200,26 @@ abstract class Mage_Core_Helper_Abstract
     /**
      * Remove html tags, but leave "<" and ">" signs
      *
+     * Repeat the pass until the result does not change: the decode after strip_tags() can make
+     * new tags from encoded markup, such as "&lt;img&gt;".
+     *
      * @param   string $html
      * @return  string
      */
     public function removeTags($html)
     {
-        $html = preg_replace_callback(
-            "# <(?![/a-z]) | (?<=\s)>(?![a-z]) #xi",
-            fn($matches) => htmlentities($matches[0]),
-            $html,
-        );
-        $html =  strip_tags($html);
-        return htmlspecialchars_decode($html);
+        $html = (string) $html;
+        do {
+            $previous = $html;
+            $html = (string) preg_replace_callback(
+                "# <(?![/a-z]) | (?<=\s)>(?![a-z]) #xi",
+                fn($matches) => htmlentities($matches[0]),
+                $html,
+            );
+            $html = htmlspecialchars_decode(strip_tags($html));
+        } while ($html !== $previous);
+
+        return $html;
     }
 
     /**

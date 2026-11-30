@@ -186,11 +186,11 @@ class Checkboxes extends AbstractElement
         $html = '<li><input id="' . $id . '"';
         foreach ($this->getHtmlAttributes() as $attribute) {
             if ($value = $this->getDataUsingMethod($attribute, $option['value'])) {
-                $html .= ' ' . $attribute . '="' . $value . '"';
+                $html .= ' ' . $attribute . '="' . $this->_escapeAttribute($value) . '"';
             }
         }
-        $html .= ' value="' . $option['value'] . '">'
-            . ' <label for="' . $id . '">' . $option['label'] . '</label></li>'
+        $html .= ' value="' . $this->_escapeAttribute($option['value']) . '">'
+            . ' <label for="' . $id . '">' . $this->_escape($option['label']) . '</label></li>'
             . "\n";
         return $html;
     }

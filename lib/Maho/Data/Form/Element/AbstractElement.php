@@ -262,6 +262,14 @@ abstract class AbstractElement extends AbstractForm
         return htmlspecialchars((string) $string, ENT_QUOTES, 'UTF-8');
     }
 
+    /**
+     * Escape a value for a quoted HTML attribute. Existing entities are not encoded again.
+     */
+    protected function _escapeAttribute(mixed $value): string
+    {
+        return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', false);
+    }
+
     public function getEscapedValue(?int $index = null): string
     {
         $value = $this->getValue($index);

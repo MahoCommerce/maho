@@ -55,7 +55,7 @@ class Select extends AbstractElement
                         $value,
                     );
                 } elseif (is_array($option['value'])) {
-                    $html .= '<optgroup label="' . $option['label'] . '">' . "\n";
+                    $html .= '<optgroup label="' . $this->_escapeAttribute($option['label']) . '">' . "\n";
                     foreach ($option['value'] as $groupItem) {
                         $html .= $this->_optionToHtml($groupItem, $value);
                     }
@@ -79,7 +79,7 @@ class Select extends AbstractElement
     protected function _optionToHtml($option, $selected)
     {
         if (is_array($option['value'])) {
-            $html = '<optgroup label="' . $option['label'] . '">' . "\n";
+            $html = '<optgroup label="' . $this->_escapeAttribute($option['label']) . '">' . "\n";
             foreach ($option['value'] as $groupItem) {
                 $html .= $this->_optionToHtml($groupItem, $selected);
             }
@@ -87,7 +87,7 @@ class Select extends AbstractElement
         } else {
             $html = '<option value="' . $this->_escape($option['value']) . '"';
             $html .= isset($option['title']) ? 'title="' . $this->_escape($option['title']) . '"' : '';
-            $html .= isset($option['style']) ? 'style="' . $option['style'] . '"' : '';
+            $html .= isset($option['style']) ? 'style="' . $this->_escapeAttribute($option['style']) . '"' : '';
             if (in_array($option['value'], $selected)) {
                 $html .= ' selected="selected"';
             }

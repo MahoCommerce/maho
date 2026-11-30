@@ -744,7 +744,9 @@ class DataObject implements ArrayAccess, JsonSerializable
     }
 
     /**
-     * serialize object attributes
+     * Serialize object attributes as HTML attributes (key="value" pairs)
+     *
+     * Each value is HTML-escaped, quotes included. Existing entities are not encoded again.
      *
      * @param   list<string> $attributes
      * @param   string $valueSeparator
@@ -761,6 +763,7 @@ class DataObject implements ArrayAccess, JsonSerializable
 
         foreach ($this->_data as $key => $value) {
             if (in_array($key, $attributes)) {
+                $value = htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', false);
                 $data[] = $key . $valueSeparator . $quote . $value . $quote;
             }
         }
