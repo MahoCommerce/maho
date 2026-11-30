@@ -174,7 +174,8 @@ class Mage_Adminhtml_System_ConfigController extends Mage_Adminhtml_Controller_A
                 ->setGroupsSelector($groups)
                 ->save();
 
-            // reinit configuration
+            // A config value can change the layout, such as an <update ifconfig> or Disable Modules Output
+            Mage::app()->cleanCache(['layout', Mage_Core_Model_Layout_Update::LAYOUT_GENERAL_CACHE_TAG]);
             Mage::getConfig()->reinit();
             Mage::dispatchEvent('admin_system_config_section_save_after', [
                 'website' => $website,
