@@ -312,7 +312,7 @@ class Maho_CatalogLinkRule_Model_Rule extends Mage_Rule_Model_Abstract
             ->addAttributeToFilter('visibility', ['in' => Mage_Catalog_Model_Product_Visibility::getVisibleInCatalogIds()]);
 
         if ($websiteIds !== null) {
-            $this->_addWebsiteFilter($productCollection, $websiteIds);
+            $productCollection->addWebsiteFilter($websiteIds);
         }
 
         /** @var Maho_CatalogLinkRule_Model_Rule_Target_Combine $targetConditions */
@@ -343,21 +343,5 @@ class Maho_CatalogLinkRule_Model_Rule extends Mage_Rule_Model_Abstract
         }
 
         return $productIds;
-    }
-
-    /**
-     * Keep the products that are in one of $websiteIds. EXISTS instead of a join: a join needs
-     * DISTINCT for a product in two websites, and PostgreSQL rejects DISTINCT with the attribute sort.
-     *
-     * @param int[] $websiteIds
-     */
-    protected function _addWebsiteFilter(Mage_Catalog_Model_Resource_Product_Collection $productCollection, array $websiteIds): void
-    {
-        $inWebsite = $productCollection->getConnection()->select()
-            ->from(['pw' => $productCollection->getTable('catalog/product_website')], [new Maho\Db\Expr('1')])
-            ->where('pw.product_id = e.entity_id')
-            ->where('pw.website_id IN (?)', array_map(intval(...), $websiteIds));
-
-        $productCollection->getSelect()->where('EXISTS (' . $inWebsite . ')');
     }
 }

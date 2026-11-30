@@ -1256,6 +1256,10 @@ class Mysql extends AbstractPdoAdapter
             return 'NULL';
         }
 
+        if ($value instanceof \Maho\Db\Select) {
+            return parent::quote($value, $type);
+        }
+
         // Handle \Maho\Db\Expr (raw SQL expressions)
         if ($value instanceof \Maho\Db\Expr) {
             return $value->__toString();
