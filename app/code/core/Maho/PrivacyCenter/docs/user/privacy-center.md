@@ -38,7 +38,25 @@ The export is a ZIP file with two files:
 - `data.html`, for a person to read.
 - `data.json`, for another service to read.
 
-It holds the account, the address book, the orders, the product reviews, the wishlist, the newsletter subscription, the product alerts, the accepted terms, the privacy requests, the revocation requests, the social login links and the gift cards that the customer sent or received. The orders, the newsletter subscriptions and the revocation requests include the ones of the email without an account. It never holds a password, a security token or the code of a gift card. A gift card that the customer sent shows no balance, because the balance belongs to the recipient. For a guest, it holds the guest orders, the newsletter subscription, the accepted terms, the revocation requests and the gift cards of the email.
+It holds these sections:
+
+- **Account**: the fields of the account, and a new email that waits for its confirmation link.
+- **Address Book**.
+- **Orders**: each order with its addresses, products, gift messages and coupon code. Each order also holds its invoices, its shipments with the tracking numbers, and its credit memos. An order holds only the comments that the customer saw on the storefront or got by email. A comment that only the staff saw stays out.
+- **Downloadable Products**: the links of the orders, with the number of downloads.
+- **Billing Agreements**.
+- **Shopping Cart**: the open carts, with their products and addresses.
+- **Product Reviews**: each review with its rating votes.
+- **Product Tags**, **Wishlist** and **Product Alerts**.
+- **Newsletter**: each subscription, and the newsletters that the store sent to it.
+- **Browsing History**: the products that the customer viewed and compared, and the events that the reports read.
+- **Sign-ins and Password Resets**: the time, the IP address and the browser of each visit log, and the password reset requests of the email.
+- **Emails Sent**: the date, the subject and the recipients of each email in the email log. The text of the emails stays out.
+- **Authorized Applications**: the OAuth applications that the customer let use the account.
+- **Accepted Terms and Conditions** and **Privacy Requests**.
+- The sections of other modules: the revocation requests, the social login links, the gift cards that the customer sent or received, the payment methods saved with PayPal, and the customer segments with their automated emails and coupons.
+
+The orders, the carts, the newsletter subscriptions, the password reset requests, the emails and the revocation requests include the ones of the email without an account. The export never holds a password, a security token, a saved card number or the code of a gift card. A gift card that the customer sent shows no balance, because the balance belongs to the recipient. For a guest, the export holds the sections that the email finds: the orders, the carts, the newsletter subscription, the emails, the accepted terms, the revocation requests and the gift cards.
 
 The download link works for the time in **Download Link Lifetime (Hours)**. Then the cron deletes the file.
 

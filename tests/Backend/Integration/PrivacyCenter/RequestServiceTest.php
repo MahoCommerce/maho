@@ -129,6 +129,11 @@ function privacyGiftcard(array $data): Maho_Giftcard_Model_Giftcard
     return $giftcard->save();
 }
 
+final class PestPagedOrdersExporter extends Maho_PrivacyCenter_Model_Export_Orders
+{
+    protected const int PAGE_SIZE = 2;
+}
+
 final class PestFailingEraser extends Maho_PrivacyCenter_Model_Eraser_AbstractEraser
 {
     #[\Override]
@@ -403,7 +408,7 @@ describe('an export', function () {
         $email = 'privacy-guest-' . uniqid() . '@example.com';
         $this->orders[] = $order = privacyGuestOrder(strtoupper($email), Mage_Sales_Model_Order::STATE_COMPLETE);
 
-        $data = Mage::getModel('privacycenter/export_orders')->export(new Maho_PrivacyCenter_Model_Subject(null, $email, 1));
+        $data = iterator_to_array(Mage::getModel('privacycenter/export_orders')->export(new Maho_PrivacyCenter_Model_Subject(null, $email, 1)), false);
 
         expect(array_column($data, 'increment_id'))->toBe([$order->getIncrementId()]);
     });
@@ -412,7 +417,7 @@ describe('an export', function () {
         $this->customers[] = $customer = privacyCustomer();
         $this->orders[] = $order = privacyGuestOrder((string) $customer->getEmail(), Mage_Sales_Model_Order::STATE_COMPLETE);
 
-        $data = Mage::getModel('privacycenter/export_orders')->export(privacySubject($customer));
+        $data = iterator_to_array(Mage::getModel('privacycenter/export_orders')->export(privacySubject($customer)), false);
 
         expect(array_column($data, 'increment_id'))->toBe([$order->getIncrementId()]);
     });
@@ -469,6 +474,120 @@ describe('an export', function () {
             ->and($byRecipient[$email])->toHaveKey('balance')
             ->and(json_encode($data))->not->toContain((string) $sent->getCode())
             ->and(json_encode($data))->not->toContain((string) $received->getCode());
+    });
+
+    it('holds the invoices, the shipments with their tracking numbers, the credit memos and the gift messages of an order, and only the comments that the customer saw', function () {
+        $this->customers[] = $customer = privacyCustomer();
+        $this->orders[] = $order = privacyOrder($customer, Mage_Sales_Model_Order::STATE_COMPLETE);
+        $orderId = (int) $order->getId();
+        $increment = (string) $order->getIncrementId();
+        $resource = Mage::getSingleton('core/resource');
+        $adapter = $resource->getConnection('core_write');
+        $insert = function (string $alias, array $row) use ($adapter, $resource): int {
+            $table = $resource->getTableName($alias);
+            $adapter->insert($table, $row);
+            return (int) $adapter->lastInsertId($table);
+        };
+
+        $giftMessageId = $insert('giftmessage/message', ['sender' => 'Pri', 'recipient' => 'Friend', 'message' => 'Happy birthday']);
+        $adapter->update($resource->getTableName('sales/order'), ['gift_message_id' => $giftMessageId], ['entity_id = ?' => $orderId]);
+        $itemId = $insert('sales/order_item', ['order_id' => $orderId, 'sku' => 'privacy-sku', 'name' => 'Privacy Product', 'product_type' => 'configurable', 'qty_ordered' => 1, 'price' => 10, 'row_total' => 10]);
+        $childId = $insert('sales/order_item', ['order_id' => $orderId, 'parent_item_id' => $itemId, 'sku' => 'privacy-sku', 'name' => 'Privacy Child', 'product_type' => 'simple', 'qty_ordered' => 1]);
+        $insert('sales/order_status_history', ['parent_id' => $orderId, 'comment' => 'Your parcel left', 'is_visible_on_front' => 1, 'is_customer_notified' => 0, 'entity_name' => 'order']);
+        $insert('sales/order_status_history', ['parent_id' => $orderId, 'comment' => 'The customer called', 'is_visible_on_front' => 0, 'is_customer_notified' => 0, 'entity_name' => 'order']);
+
+        $invoiceId = $insert('sales/invoice', ['order_id' => $orderId, 'store_id' => 1, 'increment_id' => "I{$increment}", 'grand_total' => 10]);
+        $insert('sales/invoice_item', ['parent_id' => $invoiceId, 'order_item_id' => $itemId, 'sku' => 'privacy-sku', 'name' => 'Privacy Product', 'qty' => 1, 'row_total' => 10]);
+        $insert('sales/invoice_item', ['parent_id' => $invoiceId, 'order_item_id' => $childId, 'sku' => 'privacy-sku', 'name' => 'Privacy Child', 'qty' => 1]);
+        $insert('sales/invoice_comment', ['parent_id' => $invoiceId, 'comment' => 'Thank you', 'is_visible_on_front' => 0, 'is_customer_notified' => 1]);
+        $insert('sales/invoice_comment', ['parent_id' => $invoiceId, 'comment' => 'Fraud check passed', 'is_visible_on_front' => 0, 'is_customer_notified' => 0]);
+
+        $shipmentId = $insert('sales/shipment', ['order_id' => $orderId, 'store_id' => 1, 'increment_id' => "S{$increment}", 'total_qty' => 1]);
+        $insert('sales/shipment_item', ['parent_id' => $shipmentId, 'order_item_id' => $itemId, 'sku' => 'privacy-sku', 'name' => 'Privacy Product', 'qty' => 1]);
+        $insert('sales/shipment_track', ['parent_id' => $shipmentId, 'order_id' => $orderId, 'track_number' => 'TRACK123', 'title' => 'Courier']);
+
+        $creditmemoId = $insert('sales/creditmemo', ['order_id' => $orderId, 'store_id' => 1, 'increment_id' => "C{$increment}", 'grand_total' => 10]);
+        $insert('sales/creditmemo_item', ['parent_id' => $creditmemoId, 'order_item_id' => $itemId, 'sku' => 'privacy-sku', 'name' => 'Privacy Product', 'qty' => 1, 'row_total' => 10]);
+
+        $data = iterator_to_array(Mage::getModel('privacycenter/export_orders')->export(privacySubject($customer)), false);
+        $adapter->delete($resource->getTableName('giftmessage/message'), ['gift_message_id = ?' => $giftMessageId]);
+
+        [$row] = $data;
+        expect($row['gift_message'])->toBe(['sender' => 'Pri', 'recipient' => 'Friend', 'message' => 'Happy birthday'])
+            ->and(array_column($row['items'], 'name'))->toBe(['Privacy Product'])
+            ->and(array_column($row['comments'], 'comment'))->toBe(['Your parcel left'])
+            ->and(array_column($row['invoices'], 'increment_id'))->toBe(["I{$increment}"])
+            ->and(array_column($row['invoices'][0]['items'], 'name'))->toBe(['Privacy Product'])
+            ->and(array_column($row['invoices'][0]['comments'], 'comment'))->toBe(['Thank you'])
+            ->and(array_column($row['shipments'], 'increment_id'))->toBe(["S{$increment}"])
+            ->and($row['shipments'][0]['tracking'][0])->toMatchArray(['carrier' => 'Courier', 'track_number' => 'TRACK123'])
+            ->and(array_column($row['shipments'][0]['items'], 'name'))->toBe(['Privacy Product'])
+            ->and(array_column($row['credit_memos'], 'increment_id'))->toBe(["C{$increment}"])
+            ->and(array_column($row['credit_memos'][0]['items'], 'name'))->toBe(['Privacy Product']);
+    });
+
+    it('holds the open cart, the sign-ins, the password resets and the emails of the customer, without the text of the emails', function () {
+        $this->customers[] = $customer = privacyCustomer();
+        $customerId = (int) $customer->getId();
+        $email = (string) $customer->getEmail();
+        $resource = Mage::getSingleton('core/resource');
+        $adapter = $resource->getConnection('core_write');
+        $cart = fn(bool $active) => Mage::getModel('sales/quote')->setStoreId(1)->setCustomerId($customerId)
+            ->setCustomerEmail($email)->setIsActive($active)->setRemoteIp($active ? '192.0.2.10' : '192.0.2.11')->save();
+        $carts = [$cart(true), $cart(false)];
+        $visitorId = random_int(900000000, 999999999);
+        $adapter->insert($resource->getTableName('log/customer'), ['visitor_id' => $visitorId, 'customer_id' => $customerId, 'login_at' => '2026-01-02 03:04:05', 'store_id' => 1]);
+        $adapter->insert($resource->getTableName('log/visitor_info'), ['visitor_id' => $visitorId, 'remote_addr' => inet_pton('192.0.2.20'), 'http_user_agent' => 'PestBrowser']);
+        $adapter->insert($resource->getTableName('customer/flowpassword'), ['ip' => '192.0.2.30', 'email' => strtoupper($email), 'requested_date' => '2026-01-03 00:00:00']);
+        $logTable = $resource->getTableName('core/email_log');
+        $adapter->insert($logTable, ['subject' => 'Welcome', 'email_to' => "Pri Vacy <{$email}>", 'email_body' => 'Secret body']);
+
+        $subject = privacySubject($customer);
+        $cartData = Mage::getModel('privacycenter/export_carts')->export($subject);
+        $visits = Mage::getModel('privacycenter/export_visits')->export($subject);
+        $emails = iterator_to_array(Mage::getModel('privacycenter/export_emails')->export($subject), false);
+        // The eraser deletes the log rows of the customer, which no foreign key deletes
+        Mage::getModel('privacycenter/eraser_logs')->erase($subject);
+        foreach ($carts as $quote) {
+            $quote->delete();
+        }
+
+        expect(array_column($cartData, 'remote_ip'))->toBe(['192.0.2.10'])
+            ->and($visits['sign_ins'][0])->toMatchArray(['remote_addr' => '192.0.2.20', 'http_user_agent' => 'PestBrowser'])
+            ->and(array_column($visits['password_reset_requests'], 'ip'))->toBe(['192.0.2.30'])
+            ->and(array_column($emails, 'subject'))->toBe(['Welcome'])
+            ->and($emails[0])->not->toHaveKey('email_body');
+    });
+
+    it('writes the orders page by page, in the order of their dates, as valid JSON and HTML', function () {
+        $this->customers[] = $customer = privacyCustomer();
+        foreach (range(1, 3) as $i) {
+            $this->orders[] = privacyOrder($customer, Mage_Sales_Model_Order::STATE_COMPLETE);
+        }
+        $request = privacyConfirmedExport($customer);
+        $storage = Mage::helper('privacycenter')->getStorage();
+
+        $path = Mage::getModel('privacycenter/export_archive')->write($request, privacySubject($customer), [
+            'profile' => Mage::getModel('privacycenter/export_profile'),
+            'orders' => new PestPagedOrdersExporter(),
+            'emails' => Mage::getModel('privacycenter/export_emails'),
+        ]);
+        $zipFile = (string) tempnam(sys_get_temp_dir(), 'privacy-test');
+        file_put_contents($zipFile, stream_get_contents($storage->readStream($path)));
+        $storage->delete($path);
+        $zip = new ZipArchive();
+        $zip->open($zipFile);
+        $data = json_decode((string) $zip->getFromName('data.json'), true, flags: JSON_THROW_ON_ERROR);
+        $html = (string) $zip->getFromName('data.html');
+        $zip->close();
+        unlink($zipFile);
+
+        $incrementIds = array_map(fn(Mage_Sales_Model_Order $order): string => (string) $order->getIncrementId(), $this->orders);
+        expect($data['sections']['profile']['email'])->toBe($customer->getEmail())
+            ->and(array_column($data['sections']['orders'], 'increment_id'))->toBe($incrementIds)
+            ->and($data['sections']['emails'])->toBe([])
+            ->and($html)->toContain($incrementIds[2])
+            ->and($html)->toContain('No data.');
     });
 
     it('deletes the file when the download link expires', function () {

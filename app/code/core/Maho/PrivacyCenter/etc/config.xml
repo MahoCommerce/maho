@@ -58,10 +58,18 @@ SPDX-License-Identifier: AFL-3.0
                 <profile>privacycenter/export_profile</profile>
                 <addresses>privacycenter/export_addresses</addresses>
                 <orders>privacycenter/export_orders</orders>
+                <downloadable_products>privacycenter/export_downloadableProducts</downloadable_products>
+                <billing_agreements>privacycenter/export_billingAgreements</billing_agreements>
+                <carts>privacycenter/export_carts</carts>
                 <reviews>privacycenter/export_reviews</reviews>
+                <tags>privacycenter/export_tags</tags>
                 <wishlist>privacycenter/export_wishlist</wishlist>
                 <newsletter>privacycenter/export_newsletter</newsletter>
                 <product_alerts>privacycenter/export_productAlerts</product_alerts>
+                <browsing_history>privacycenter/export_browsingHistory</browsing_history>
+                <visits>privacycenter/export_visits</visits>
+                <emails>privacycenter/export_emails</emails>
+                <applications>privacycenter/export_applications</applications>
                 <agreements>privacycenter/export_agreements</agreements>
                 <privacy_requests>privacycenter/export_requests</privacy_requests>
             </exporters>

@@ -20,6 +20,9 @@ class Maho_SocialLogin_Model_Privacy_Exporter extends Maho_PrivacyCenter_Model_E
         return Mage::helper('sociallogin')->__('Social Login');
     }
 
+    /**
+     * @return array<array-key, mixed>
+     */
     #[\Override]
     public function export(Subject $subject): array
     {

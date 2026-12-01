@@ -20,6 +20,9 @@ class Maho_PrivacyCenter_Model_Export_Agreements extends Maho_PrivacyCenter_Mode
         return Mage::helper('privacycenter')->__('Accepted Terms and Conditions');
     }
 
+    /**
+     * @return array<array-key, mixed>
+     */
     #[\Override]
     public function export(Subject $subject): array
     {

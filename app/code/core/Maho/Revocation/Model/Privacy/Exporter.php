@@ -29,6 +29,9 @@ class Maho_Revocation_Model_Privacy_Exporter extends Maho_PrivacyCenter_Model_Ex
      * The requests of the email, which the confirmation link of the privacy request proves, and the requests of the
      * orders of the subject.
      */
+    /**
+     * @return array<array-key, mixed>
+     */
     #[\Override]
     public function export(Subject $subject): array
     {

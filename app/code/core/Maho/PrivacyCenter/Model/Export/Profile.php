@@ -20,6 +20,9 @@ class Maho_PrivacyCenter_Model_Export_Profile extends Maho_PrivacyCenter_Model_E
         return Mage::helper('privacycenter')->__('Account');
     }
 
+    /**
+     * @return array<array-key, mixed>
+     */
     #[\Override]
     public function export(Subject $subject): array
     {
@@ -30,6 +33,8 @@ class Maho_PrivacyCenter_Model_Export_Profile extends Maho_PrivacyCenter_Model_E
         if (!$customer->getId()) {
             return [];
         }
-        return $this->clean($customer->getData());
+        $data = $customer->getData();
+        $data['pending_email'] = Mage::getResourceSingleton('customer/email_change')->getPendingEmail((int) $customer->getId());
+        return $this->clean($data);
     }
 }

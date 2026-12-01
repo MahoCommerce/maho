@@ -20,6 +20,9 @@ class Maho_PrivacyCenter_Model_Export_Addresses extends Maho_PrivacyCenter_Model
         return Mage::helper('privacycenter')->__('Address Book');
     }
 
+    /**
+     * @return array<array-key, mixed>
+     */
     #[\Override]
     public function export(Subject $subject): array
     {

@@ -20,6 +20,9 @@ class Maho_PrivacyCenter_Model_Export_Wishlist extends Maho_PrivacyCenter_Model_
         return Mage::helper('privacycenter')->__('Wishlist');
     }
 
+    /**
+     * @return array<array-key, mixed>
+     */
     #[\Override]
     public function export(Subject $subject): array
     {

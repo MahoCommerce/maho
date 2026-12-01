@@ -28,6 +28,9 @@ class Maho_Giftcard_Model_Privacy_Exporter extends Maho_PrivacyCenter_Model_Expo
         return Mage::helper('giftcard')->__('Gift Cards');
     }
 
+    /**
+     * @return array<array-key, mixed>
+     */
     #[\Override]
     public function export(Subject $subject): array
     {

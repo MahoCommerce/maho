@@ -20,6 +20,9 @@ class Maho_PrivacyCenter_Model_Export_ProductAlerts extends Maho_PrivacyCenter_M
         return Mage::helper('privacycenter')->__('Product Alerts');
     }
 
+    /**
+     * @return array<array-key, mixed>
+     */
     #[\Override]
     public function export(Subject $subject): array
     {

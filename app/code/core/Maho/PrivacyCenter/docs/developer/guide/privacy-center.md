@@ -18,10 +18,13 @@ Each exporter and each eraser gets a `Maho_PrivacyCenter_Model_Subject`:
 - `isGuest()`: `true` when the request has no customer account.
 - `getRowsCondition()`: the SQL condition that selects the rows of the customer and the guest rows of the email.
 - `getOrderIds()`: the orders of the customer and the guest orders of the email.
+- `getEmailLogIds()`: the rows of the email log that have the email in the To, Cc or Bcc field.
 
 ## Add an exporter
 
-An exporter extends `Maho_PrivacyCenter_Model_Export_AbstractExporter`. `getLabel()` is the title of its section in `data.html`, and the **My Personal Data** page of the customer account lists it. `export()` returns a list of records, or one record. A value is a scalar, `null` or an array of the same shape. `clean()` removes the fields that hold a secret, such as `password_hash`.
+An exporter extends `Maho_PrivacyCenter_Model_Export_AbstractExporter`. `getLabel()` is the title of its section in `data.html`, and the **My Personal Data** page of the customer account lists it. `export()` returns one record as an array with string keys, or a list of records as a list or a generator. A value is a scalar, `null` or an array of the same shape. `clean()` removes the fields that hold a secret, such as `password_hash`.
+
+The export writes each record of a generator to the file before it reads the next one. So when a section can hold many records, such as the orders of a large customer, read the rows in pages and `yield` each record. Then only one page is in memory. The orders exporter reads 100 orders for each page.
 
 `clean()` knows only the secrets of the core. Leave out the secrets of your module yourself, such as a code that gives access to a value, and the data of other persons. The gift card exporter, for example, leaves out the code of each card, and the balance of a card that the customer sent to another person.
 
@@ -35,19 +38,23 @@ class My_Module_Model_Privacy_Exporter extends Maho_PrivacyCenter_Model_Export_A
     }
 
     #[\Override]
-    public function export(Maho_PrivacyCenter_Model_Subject $subject): array
+    public function export(Maho_PrivacyCenter_Model_Subject $subject): Generator
     {
-        $points = Mage::getResourceModel('my_module/points_collection');
+        $points = Mage::getResourceModel('my_module/points_collection')
+            ->setOrder('main_table.entity_id', 'ASC')
+            ->setPageSize(500);
         // The rows of the customer, and the guest rows of the email
         $points->getSelect()->where(
             $subject->getRowsCondition($points->getConnection(), 'main_table.customer_id', 'main_table.email'),
             $subject->email,
         );
-        $data = [];
-        foreach ($points as $row) {
-            $data[] = $this->clean($row->getData());
+        $pages = $points->getLastPageNumber();
+        for ($page = 1; $page <= $pages; $page++) {
+            $points->clear()->setCurPage($page);
+            foreach ($points as $row) {
+                yield $this->clean($row->getData());
+            }
         }
-        return $data;
     }
 }
 ```

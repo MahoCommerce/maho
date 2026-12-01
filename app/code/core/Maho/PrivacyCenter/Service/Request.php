@@ -278,15 +278,11 @@ class Maho_PrivacyCenter_Service_Request
             throw new Mage_Core_Exception_Conflict(Mage::helper('privacycenter')->__('Only a confirmed export request can be exported.'));
         }
         $helper = Mage::helper('privacycenter');
-        $subject = Subject::fromRequest($request);
-        $sections = [];
-        foreach ($this->getExporters() as $code => $exporter) {
-            $sections[$code] = ['label' => $exporter->getLabel(), 'data' => $exporter->export($subject)];
-        }
+        $file = Mage::getModel('privacycenter/export_archive')->write($request, Subject::fromRequest($request), $this->getExporters());
 
         $this->deleteExportFile($request);
         $token = $helper->generateToken();
-        $request->setExportFile(Mage::getModel('privacycenter/export_archive')->write($request, $sections))
+        $request->setExportFile($file)
             ->setStatus(Request::STATUS_COMPLETED)
             ->setProcessedAt(Mage::app()->getLocale()->formatDateForDb('now'))
             ->setTokenHash($helper->hashToken($token))

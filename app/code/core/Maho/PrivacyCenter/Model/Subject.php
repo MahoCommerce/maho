@@ -64,4 +64,37 @@ final readonly class Maho_PrivacyCenter_Model_Subject
                 ->where($this->getRowsCondition($adapter, 'customer_id', 'customer_email'), $this->email),
         ));
     }
+
+    /**
+     * The logged emails that have the email of this subject in the To, Cc or Bcc field. The log writes each field as
+     * a list of "address" or "Name <address>", with a comma between two recipients.
+     *
+     * @return list<int>
+     */
+    public function getEmailLogIds(): array
+    {
+        $resource = Mage::getSingleton('core/resource');
+        $adapter = $resource->getConnection('core_read');
+        $email = mb_strtolower($this->email);
+        $like = Mage::getResourceHelper('core')->addLikeEscape($email, ['position' => 'any']);
+        $columns = ['email_to', 'email_cc', 'email_bcc'];
+        $select = $adapter->select()->from($resource->getTableName('core/email_log'), ['log_id', ...$columns]);
+        foreach ($columns as $column) {
+            $select->orWhere("LOWER({$column}) LIKE ?", $like);
+        }
+
+        $logIds = [];
+        foreach ($adapter->fetchAll($select) as $row) {
+            foreach ($columns as $column) {
+                foreach (explode(',', (string) $row[$column]) as $recipient) {
+                    $address = preg_match('/<([^>]*)>\s*$/', $recipient, $match) ? $match[1] : $recipient;
+                    if (mb_strtolower(trim($address)) === $email) {
+                        $logIds[] = (int) $row['log_id'];
+                        continue 3;
+                    }
+                }
+            }
+        }
+        return $logIds;
+    }
 }
