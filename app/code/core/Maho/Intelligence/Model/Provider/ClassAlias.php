@@ -33,13 +33,12 @@ class Maho_Intelligence_Model_Provider_ClassAlias
      */
     public function resolveAlias(string $type, string $alias): array
     {
-        $config = Mage::getConfig();
         $classArr = explode('/', trim($alias));
         $group = $classArr[0];
         $class = $classArr[1] ?? ($type === 'helper' ? 'data' : null);
 
         if ($type === 'resource_model') {
-            return $this->resolveResourceModelAlias($config, $alias, $group, $class);
+            return $this->resolveResourceModelAlias($alias, $group, $class);
         }
 
         return $this->resolveGroupedAlias($alias, $type, $group, $class);
@@ -72,12 +71,9 @@ class Maho_Intelligence_Model_Provider_ClassAlias
     /**
      * @return ResolvedAlias
      */
-    private function resolveResourceModelAlias(
-        Mage_Core_Model_Config $config,
-        string $alias,
-        string $group,
-        ?string $class,
-    ): array {
+    private function resolveResourceModelAlias(string $alias, string $group, ?string $class): array
+    {
+        $config = Mage::getConfig();
         $groupNode = $config->getNode("global/models/{$group}");
 
         // Follow the resourceModel indirection: catalog → catalog_resource
