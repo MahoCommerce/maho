@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2018-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2018-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Adminhtml
@@ -227,7 +227,15 @@ class Mage_Adminhtml_System_Convert_ProfileController extends Mage_Adminhtml_Con
             }
 
             $batchImportModel = $batchModel->getBatchImportModel();
-            $adapter = Mage::getModel($batchModel->getAdapter());
+            try {
+                $adapter = $batchModel->getAdapterInstance();
+            } catch (Mage_Core_Exception $e) {
+                $this->getResponse()->setBody(Mage::helper('core')->jsonEncode([
+                    'savedRows' => 0,
+                    'errors'    => [$e->getMessage()],
+                ]));
+                return;
+            }
             assert($adapter instanceof \Mage_Catalog_Model_Convert_Adapter_Product);
             $adapter->setBatchParams($batchModel->getParams());
 

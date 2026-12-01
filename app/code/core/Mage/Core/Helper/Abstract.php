@@ -200,18 +200,26 @@ abstract class Mage_Core_Helper_Abstract
     /**
      * Remove html tags, but leave "<" and ">" signs
      *
+     * Repeat the pass until the result does not change: the decode after strip_tags() can make
+     * new tags from encoded markup, such as "&lt;img&gt;".
+     *
      * @param   string $html
      * @return  string
      */
     public function removeTags($html)
     {
-        $html = preg_replace_callback(
-            "# <(?![/a-z]) | (?<=\s)>(?![a-z]) #xi",
-            fn($matches) => htmlentities($matches[0]),
-            $html,
-        );
-        $html =  strip_tags($html);
-        return htmlspecialchars_decode($html);
+        $html = (string) $html;
+        do {
+            $previous = $html;
+            $html = (string) preg_replace_callback(
+                "# <(?![/a-z]) | (?<=\s)>(?![a-z]) #xi",
+                fn($matches) => htmlentities($matches[0]),
+                $html,
+            );
+            $html = htmlspecialchars_decode(strip_tags($html));
+        } while ($html !== $previous);
+
+        return $html;
     }
 
     /**
@@ -293,14 +301,34 @@ abstract class Mage_Core_Helper_Abstract
     }
 
     /**
-     * Put a backslash before each $quote in $data. Use the result inside a JavaScript string
-     * that the template quotes with the same $quote. The result has no quotes of its own.
-     * The result is not HTML-safe. Backslashes and newlines are not escaped.
-     * Prefer jsEscape(): it returns a complete and HTML-safe JavaScript literal.
+     * Escape $data for use inside a JavaScript string that the template quotes with $quote.
+     * The result has no quotes of its own. It cannot end the string or the script element.
+     * The function escapes the backslash, $quote, CR, LF, U+2028, U+2029, "</" and "<!--".
+     * A backslash before "n", "r" or "t" stays, so a translation can use these sequences.
+     * The result is not HTML-safe. Prefer jsEscape(): it returns a complete and HTML-safe literal.
      */
     public function jsQuoteEscape(string $data, string $quote = '\''): string
     {
-        return str_replace($quote, '\\' . $quote, $data);
+        // No /u modifier: the pattern matches U+2028 and U+2029 as bytes, so invalid UTF-8 does not make preg fail
+        $pattern = '#\\\\(?![nrt])|\r|\n|\xE2\x80\xA8|\xE2\x80\xA9|</|<!--';
+        if ($quote !== '' && $quote !== '\\') {
+            $pattern .= '|' . preg_quote($quote, '#');
+        }
+
+        return (string) preg_replace_callback(
+            $pattern . '#',
+            static fn(array $match): string => match ($match[0]) {
+                '\\' => '\\\\',
+                "\r" => '\r',
+                "\n" => '\n',
+                "\u{2028}" => '\u2028',
+                "\u{2029}" => '\u2029',
+                '</' => '<\/',
+                '<!--' => '\u003C!--',
+                default => '\\' . $match[0],
+            },
+            $data,
+        );
     }
 
     /**

@@ -29,10 +29,10 @@ class Mage_Dataflow_Model_Session_Adapter_Iterator extends Mage_Dataflow_Model_C
         $total = $import->loadTotalBySessionId($sessionId);
 
         $callbacks = [];
-        if ($mapperCb = $this->_parseCallback($this->getVar('mapper'), 'mapRow')) {
+        if ($mapperCb = $this->_parseCallback($this->getVar('mapper'), 'mapRow', Mage_Dataflow_Model_Convert_Mapper_Interface::class)) {
             $callbacks[] = $mapperCb;
         }
-        if ($adapterCb = $this->_parseCallback($this->getVar('adapter'), 'saveRow')) {
+        if ($adapterCb = $this->_parseCallback($this->getVar('adapter'), 'saveRow', Mage_Dataflow_Model_Convert_Adapter_Interface::class)) {
             $callbacks[] = $adapterCb;
         }
         $callbacks[] = $this->updateProgress(...);
@@ -107,15 +107,29 @@ function updateProgress(sessionId, idx, time, memory) {
         return [];
     }
 
+<<<<<<< HEAD
     protected function _parseCallback($callback, $defaultMethod = null)
+=======
+    /**
+     * Create the model that $callback names, when it implements $interface. Do not create any other class.
+     *
+     * @param class-string $interface
+     */
+    protected function _parseCallback(mixed $callback, ?string $defaultMethod, string $interface): array|false
+>>>>>>> 358034a5 (Fixed the security issues that OpenMage 20.19.2 fixed: admin permissions, escaping, attribute codes, legacy API, layout updates and Dataflow profiles (#2045))
     {
-        if (!preg_match('#^([a-z0-9_/]+)(::([a-z0-9_]+))?$#i', $callback, $match)) {
+        if (!is_string($callback) || !preg_match('#^([a-z0-9_/]+)(::([a-z0-9_]+))?$#i', $callback, $match)) {
             return false;
         }
-        if (!($model = Mage::getModel($match[1]))) {
+        $className = Mage::getConfig()->getModelClassName($match[1]);
+        if (!is_subclass_of($className, $interface) || !new ReflectionClass($className)->isInstantiable()) {
             return false;
         }
-        if (!($method = $match[3] ?: $defaultMethod)) {
+        $model = Mage::getModel($match[1]);
+        if (!$model instanceof $interface) {
+            return false;
+        }
+        if (!($method = ($match[3] ?? '') ?: $defaultMethod)) {
             return false;
         }
         return [$model, $method];

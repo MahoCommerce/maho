@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2025-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_CatalogSearch
@@ -28,7 +28,7 @@ class Mage_CatalogSearch_Model_Resource_Advanced_Collection extends Mage_Catalog
                     $conditionData = [];
 
                     if (!is_numeric($attributeId)) {
-                        $field = 't1.' . $attributeId;
+                        $field = $conn->quoteIdentifier(['t1', (string) $attributeId]);
                     } else {
                         $storeId = $this->getStoreId();
                         $onCondition = 't1.entity_id = t2.entity_id'

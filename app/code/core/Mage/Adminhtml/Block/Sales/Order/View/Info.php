@@ -34,7 +34,7 @@ class Mage_Adminhtml_Block_Sales_Order_View_Info extends Mage_Adminhtml_Block_Sa
             $storeId = $this->getOrder()->getStoreId();
             if (is_null($storeId)) {
                 $deleted = Mage::helper('adminhtml')->__(' [deleted]');
-                return nl2br($this->getOrder()->getStoreName()) . $deleted;
+                return nl2br((string) $this->escapeHtml((string) $this->getOrder()->getStoreName())) . $deleted;
             }
             $store = Mage::app()->getStore($storeId);
             $name = [

@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
-// SPDX-FileCopyrightText: 2022-2023 The OpenMage Contributors <https://openmage.org>
+// SPDX-FileCopyrightText: 2022-2026 The OpenMage Contributors <https://openmage.org>
 // SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
 // SPDX-License-Identifier: AFL-3.0
 
@@ -653,7 +653,11 @@ createValueRow(container, value) {
         var li = document.createElement('LI');
         li.className = 'attribute-value';
         li.id = templateVariables.get('html_id');
-        li.innerHTML = this.addValueTemplate(Object.fromEntries(templateVariables));
+        // Escape only the copy for the template: the value object keeps the raw values that the save posts back
+        li.innerHTML = this.addValueTemplate(Object.fromEntries(Array.from(templateVariables, ([key, val]) => [
+            key,
+            typeof val === 'string' ? escapeHtml(val, true) : val,
+        ])));
         li.valueObject = value;
         if (typeof li.valueObject.is_percent == 'undefined') {
             li.valueObject.is_percent = 0;

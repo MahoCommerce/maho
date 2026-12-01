@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2020-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  */
@@ -193,10 +193,21 @@ abstract class AbstractElement extends AbstractForm
     }
 
     /**
+<<<<<<< HEAD
      * @param string|null $index
      * @return string
      */
     public function getEscapedValue($index = null)
+=======
+     * Escape a value for a quoted HTML attribute. Existing entities are not encoded again.
+     */
+    protected function _escapeAttribute(mixed $value): string
+    {
+        return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', false);
+    }
+
+    public function getEscapedValue(?int $index = null): string
+>>>>>>> 358034a5 (Fixed the security issues that OpenMage 20.19.2 fixed: admin permissions, escaping, attribute codes, legacy API, layout updates and Dataflow profiles (#2045))
     {
         $value = $this->getValue($index);
 
