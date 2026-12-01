@@ -29,7 +29,13 @@ The **Privacy Center** of the customer account has three pages:
 - **Terms and Conditions**: the terms that the customer accepted, with the version and the date. A customer accepts here the registration terms that wait for an acceptance.
 - **Delete My Account**: the customer asks for the erasure of the account. An erasure always waits for the link of its confirmation email. The customer can cancel it until it runs.
 
+![The Privacy Center of the customer account, with the My Personal Data, Terms and Conditions and Delete My Account cards](images/privacy-center-account.webp)
+
+![The Terms and Conditions page of the Privacy Center, with each accepted text, its version and its date](images/privacy-center-terms.webp)
+
 A guest uses the form at `/privacy/request`. The guest gives an email and the type of request, then confirms the request with the link of an email. A request for the email of a customer account is a request of that customer. The form gives the same answer for any email, so it does not tell who has an account.
+
+![The Privacy Request form for guests, with the email and the type of request](images/privacy-request-form.webp)
 
 ## The export
 
@@ -37,6 +43,8 @@ The export is a ZIP file with two files:
 
 - `data.html`, for a person to read.
 - `data.json`, for another service to read.
+
+![The My Personal Data page, with the sections of the export and the Request My Data button](images/privacy-center-data.webp)
 
 It holds these sections:
 
@@ -69,6 +77,8 @@ An erasure runs when each of these conditions is true:
 3. A user approved the erasure, when **Erasures Need Approval** is **Yes**.
 4. The customer has no open order. An order is open until it is complete, closed or canceled.
 
+![The Delete My Account page, with what the erasure deletes, what the law keeps and a scheduled erasure](images/privacy-center-delete.webp)
+
 The erasure deletes the customer account with its addresses, wishlist, carts, product alerts, newsletter subscription, saved PayPal payment methods and social login links. It deletes the gift messages of the carts, the visits of the customer with their IP address and browser, and the other logs that name the customer. It removes the name of the customer from the reviews, or deletes the reviews, as **Reviews of an Erased Customer** says.
 
 The erasure also removes the data that no law requires from the records that it keeps:
@@ -100,6 +110,8 @@ A customer who has another request, such as an objection to other processing, wr
 
 This grid lists every request. The counters above the grid show the requests that wait for a confirmation, the erasures that wait for an approval, the requests that are open for more than 23 days, and the requests completed in the last 30 days. The GDPR gives the store one month to answer a request.
 
+![Customers > Privacy Requests, with the counters above the grid](images/privacy-requests-grid.webp)
+
 Open a request to act on it:
 
 - **Approve**: the erasure runs at the end of its cooling-off period.
@@ -110,7 +122,11 @@ Open a request to act on it:
 
 The **History** box shows each step of the request, with the result of each part of an erasure.
 
+![A privacy request with the Approve Erasure, Erase Now and Reject buttons, the data of the request and its history](images/privacy-request-view.webp)
+
 A customer who asks by letter or by phone gets a request from the **Privacy** tab of the customer page. Check the identity of the customer first: the request starts confirmed.
+
+![The Privacy tab of the customer page, with the requests, the form for a new request and the accepted terms](images/privacy-customer-tab.webp)
 
 ## Versions of the terms and conditions
 
@@ -121,5 +137,7 @@ The **Placement and Consent** box of the edit page has three settings:
 - **Show in the Checkout**: the customer accepts the terms to place an order.
 - **Show in the Registration Form**: the customer accepts the terms in the registration form. An account from the checkout, from Social Login or from a guest order does not use this form. A customer with no acceptance of the terms sees a notice in the customer account and accepts them there. An acceptance of the same terms in the checkout also counts.
 - **Ask Again When the Text Changes**: with **Yes**, a customer who accepted an older version must accept the new version.
+
+![The Placement and Consent box of a terms and conditions text, with its versions and the acceptances of each](images/terms-and-conditions-versions.webp)
 
 The store saves an acceptance in the checkout, in the registration form, in the customer account and through the API. Each acceptance keeps the version, the date, the order, the IP address and the browser of the customer. The **Privacy** tab of the customer page lists them.
