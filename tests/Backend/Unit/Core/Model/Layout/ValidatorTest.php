@@ -102,7 +102,7 @@ describe(Mage_Core_Model_Layout_Validator::class, function () {
             ->and($this->validator->getMessages())->toBe(['Disallowed block name for frontend.']);
     });
 
-    it('refuses a switch of a block to the admin area', function (string $xml) {
+    it('refuses a call of setArea()', function (string $xml) {
         expect($this->validator->isValid($xml))->toBeFalse()
             ->and($this->validator->getMessages())->toBe(['Disallowed block name for frontend.']);
     })->with([
@@ -110,46 +110,33 @@ describe(Mage_Core_Model_Layout_Validator::class, function () {
         'setArea in lower case to another area' => ['<reference name="content"><action method="setarea"><a>install</a></action></reference>'],
         'setArea as Class::method' => ['<reference name="content"><action method="Mage_Core_Block_Template::SETAREA"><a>frontend</a></action></reference>'],
         'setArea with spaces' => ['<reference name="content"><action method=" setArea "><a>frontend</a></action></reference>'],
-        'setData' => ['<reference name="content"><action method="setData"><k>area</k><v>adminhtml</v></action></reference>'],
-        'setData in upper case' => ['<reference name="content"><action method="setData"><k>area</k><v>ADMINHTML</v></action></reference>'],
-        'setData with a relative path' => ['<reference name="content"><action method="setData"><k>area</k><v>./adminhtml/</v></action></reference>'],
-        'setData with a parent directory' => ['<reference name="content"><action method="setData"><k>area</k><v>frontend/../adminhtml</v></action></reference>'],
-        'setDataUsingMethod' => ['<reference name="content"><action method="setDataUsingMethod"><k>area</k><v> adminhtml </v></action></reference>'],
-        'addData' => ['<reference name="content"><action method="addData"><data><area>adminhtml</area></data></action></reference>'],
     ]);
 
-    it('refuses an argument that names the admin area after translation', function () {
-        $xml = '<reference name="content"><action method="setData" translate="v" module="core"><k>area</k><v>Store Area</v></action></reference>';
-
+    it('accepts a text that contains the name of the admin area', function (string $xml) {
         expect($this->validator->isValid($xml))->toBeTrue();
+    })->with([
+        'title' => ['<reference name="head"><action method="setTitle"><title>Read adminhtml/default first</title></action></reference>'],
+        'text' => ['<reference name="content"><block type="core/text" name="t"><action method="setText"><text>Path: app/design/adminhtml</text></action></block></reference>'],
+        'area data, which the block ignores outside the admin' => ['<reference name="content"><action method="setData"><k>area</k><v>adminhtml</v></action></reference>'],
+    ]);
 
-        $isValid = withLayoutValidatorTranslation('Store Area', 'adminhtml', fn() => $this->validator->isValid($xml));
-
-        expect($isValid)->toBeFalse()
-            ->and($this->validator->getMessages())->toBe(['Disallowed block name for frontend.']);
-    });
-
-    it('refuses an admin area that a translate path with an unused suffix gives', function () {
-        $xml = '<reference name="content"><action method="setData" translate="v.unused" module="core"><k>area</k><v>Store Area</v></action></reference>';
+    it('refuses a disallowed block that a translate path with an unused suffix gives', function () {
+        $xml = '<reference name="content"><action method="addItemRender" translate="b.unused" module="core"><a>simple</a><b>Simple Renderer</b></action></reference>';
 
         expect($this->validator->isValid($xml))->toBeTrue()
-            ->and(withLayoutValidatorTranslation('Store Area', 'adminhtml', fn() => $this->validator->isValid($xml)))->toBeFalse();
+            ->and(withLayoutValidatorTranslation('Simple Renderer', 'rss/order_new', fn() => $this->validator->isValid($xml)))->toBeFalse();
     });
 
-    it('refuses an admin area that a repeated translate path gives on its second translation', function () {
-        $xml = '<reference name="content"><action method="setData" translate="v v" module="core"><k>area</k><v>First Area</v></action></reference>';
+    it('refuses a disallowed block that a repeated translate path gives on its second translation', function () {
+        $xml = '<reference name="content"><action method="addItemRender" translate="b b" module="core"><a>simple</a><b>First Renderer</b></action></reference>';
 
         $isValid = withLayoutValidatorTranslation(
-            'First Area',
-            'Second Area',
-            fn() => withLayoutValidatorTranslation('Second Area', 'adminhtml', fn() => $this->validator->isValid($xml)),
+            'First Renderer',
+            'Second Renderer',
+            fn() => withLayoutValidatorTranslation('Second Renderer', 'rss/order_new', fn() => $this->validator->isValid($xml)),
         );
 
         expect($isValid)->toBeFalse();
-    });
-
-    it('does not apply a stored update that switches a block to the admin area', function () {
-        expect($this->validator->getValidLayoutUpdate('<reference name="content"><action method="setData"><k>area</k><v>adminhtml</v></action></reference>'))->toBe('');
     });
 
     it('refuses an admin block in any form that the layout instantiates', function (string $xml) {

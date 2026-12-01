@@ -183,7 +183,7 @@ class Mage_Core_Model_Layout_Validator
         }
 
         // Disallowed blocks
-        if ($this->_hasDisallowedBlock($value) || $this->hasAdminhtmlArea($value)) {
+        if ($this->_hasDisallowedBlock($value) || $this->hasSetAreaAction($value)) {
             $this->_error(self::INVALID_BLOCK_NAME);
             return false;
         }
@@ -229,22 +229,14 @@ class Mage_Core_Model_Layout_Validator
     }
 
     /**
-     * Return true when an action calls setArea(), or when a value names the admin design area.
-     * Mage_Core_Block_Template::getTemplateFile() reads the area from the "area" data key, so
-     * setData(), addData() and setDataUsingMethod() can also set it. A storefront block in the admin
-     * area renders an admin template. The area is a directory, so "./adminhtml" names it too.
+     * Return true when an action calls setArea(). Mage_Core_Block_Template::getTemplateArea() ignores the admin
+     * area outside the admin, also when setData() or addData() writes the "area" key.
      */
-    protected function hasAdminhtmlArea(\Maho\Simplexml\Element $xml): bool
+    protected function hasSetAreaAction(\Maho\Simplexml\Element $xml): bool
     {
-        foreach ($xml->xpath('//@method') ?: [] as $method) {
-            if ($this->getMethodName((string) $method) === 'setarea') {
-                return true;
-            }
-        }
-
         return array_any(
-            $this->getValueCandidates($xml),
-            fn(string $value) => preg_match('#(?:^|[/\\\\])adminhtml(?:[/\\\\]|$)#i', trim($value)) === 1,
+            $xml->xpath('//@method') ?: [],
+            fn($method) => $this->getMethodName((string) $method) === 'setarea',
         );
     }
 
