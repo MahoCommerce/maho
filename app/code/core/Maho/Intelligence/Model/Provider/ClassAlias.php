@@ -312,12 +312,7 @@ class Maho_Intelligence_Model_Provider_ClassAlias
         $relativePart = str_replace('_', DIRECTORY_SEPARATOR, $prefix);
         $classes = [];
 
-        foreach (['core', 'community', 'local'] as $pool) {
-            $dir = BP . "/app/code/{$pool}/" . $relativePart;
-            if (!is_dir($dir)) {
-                continue;
-            }
-
+        foreach (array_unique(Maho::globPackages("app/code/*/{$relativePart}", GLOB_ONLYDIR)) as $dir) {
             $iterator = new \RecursiveIteratorIterator(
                 new \RecursiveDirectoryIterator($dir, \RecursiveDirectoryIterator::SKIP_DOTS),
             );
