@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Payment
@@ -28,6 +28,10 @@ class Mage_Payment_Model_Info extends Mage_Core_Model_Abstract
     #[\Override]
     public function getData($key = '', $index = null)
     {
+        // An earlier read keeps the decrypted value in _data, so the guard in decrypt() does not run again
+        if (($key === 'cc_number' || $key === 'cc_cid') && \Maho\Filter\Template::isProcessingVariable()) {
+            return null;
+        }
         if ($key === 'cc_number') {
             if (empty($this->_data['cc_number']) && !empty($this->_data['cc_number_enc'])) {
                 $this->_data['cc_number'] = $this->decrypt($this->getCcNumberEnc());

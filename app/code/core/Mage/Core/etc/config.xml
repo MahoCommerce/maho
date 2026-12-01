@@ -254,6 +254,29 @@ SPDX-License-Identifier: AFL-3.0
                     <type>text</type>
                 </design_email_footer>
             </email>
+            <!--
+                The methods that a {{var}}, {{depend}} or {{if}} expression can call with arguments.
+                Without arguments, an expression can call only a method whose name starts with get, is or has.
+                An entry allows the method on the class and on its subclasses.
+            -->
+            <variable_methods>
+                <core_store_getconfig>
+                    <class>Mage_Core_Model_Store</class>
+                    <method>getConfig</method>
+                </core_store_getconfig>
+                <core_store_geturl>
+                    <class>Mage_Core_Model_Store</class>
+                    <method>getUrl</method>
+                </core_store_geturl>
+                <customer_address_format>
+                    <class>Mage_Customer_Model_Address_Abstract</class>
+                    <method>format</method>
+                </customer_address_format>
+                <sales_order_getcreatedatformated>
+                    <class>Mage_Sales_Model_Order</class>
+                    <method>getCreatedAtFormated</method>
+                </sales_order_getcreatedatformated>
+            </variable_methods>
         </template>
         <cache>
             <types>

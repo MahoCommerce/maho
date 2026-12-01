@@ -134,10 +134,6 @@ class Mage_CatalogSearch_Model_Resource_Advanced extends Mage_Core_Model_Resourc
             $table = $this->getTable('catalog/product_index_eav');
         }
 
-        $tableAlias = 'a_' . $attribute->getAttributeId();
-        $storeId    = Mage::app()->getStore()->getId();
-        $select     = $collection->getSelect();
-
         if (is_array($value)) {
             if (isset($value['from']) && isset($value['to'])) {
                 if (empty($value['from']) && empty($value['to'])) {
@@ -146,26 +142,23 @@ class Mage_CatalogSearch_Model_Resource_Advanced extends Mage_Core_Model_Resourc
             }
         }
 
-        $select->distinct(true);
-        $select->join(
-            [$tableAlias => $table],
-            "e.entity_id={$tableAlias}.entity_id "
-                . " AND {$tableAlias}.attribute_id={$attribute->getAttributeId()}"
-                . " AND {$tableAlias}.store_id={$storeId}",
-            [],
-        );
+        $indexSelect = $this->_getReadAdapter()->select()
+            ->from($table, ['entity_id'])
+            ->where('attribute_id = ?', (int) $attribute->getAttributeId())
+            ->where('store_id = ?', (int) Mage::app()->getStore()->getId());
 
         if (is_array($value) && (isset($value['from']) || isset($value['to']))) {
             if (isset($value['from']) && !empty($value['from'])) {
-                $select->where("{$tableAlias}.value >= ?", $value['from']);
+                $indexSelect->where('value >= ?', $value['from']);
             }
             if (isset($value['to']) && !empty($value['to'])) {
-                $select->where("{$tableAlias}.value <= ?", $value['to']);
+                $indexSelect->where('value <= ?', $value['to']);
             }
-            return true;
+        } else {
+            $indexSelect->where('value IN(?)', $value);
         }
 
-        $select->where("{$tableAlias}.value IN(?)", $value);
+        $collection->getSelect()->where("e.entity_id IN ({$indexSelect})");
 
         return true;
     }

@@ -1310,14 +1310,20 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
         $joinWebsite = false;
         $filters     = $this->_productLimitationFilters;
         $conditions  = ['product_website.product_id = e.entity_id'];
+        $table       = $this->getTable('catalog/product_website');
 
         if (isset($filters['website_ids'])) {
             $joinWebsite = true;
             if (count($filters['website_ids']) > 1) {
-                $this->getSelect()->distinct(true);
+                // One row for each product: a DISTINCT on the collection breaks a sort by an expression
+                $table = $this->getConnection()->select()
+                    ->distinct(true)
+                    ->from($table, ['product_id'])
+                    ->where('website_id IN(?)', $filters['website_ids']);
+            } else {
+                $conditions[] = $this->getConnection()
+                    ->quoteInto('product_website.website_id IN(?)', $filters['website_ids']);
             }
-            $conditions[] = $this->getConnection()
-                ->quoteInto('product_website.website_id IN(?)', $filters['website_ids']);
         } elseif (isset($filters['store_id'])
             && (!isset($filters['visibility']) && !isset($filters['category_id']))
         ) {
@@ -1332,12 +1338,13 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
             if (!$joinWebsite) {
                 unset($fromPart['product_website']);
             } else {
+                $fromPart['product_website']['tableName'] = $table;
                 $fromPart['product_website']['joinCondition'] = implode(' AND ', $conditions);
             }
             $this->getSelect()->setPart(Maho\Db\Select::FROM, $fromPart);
         } elseif ($joinWebsite) {
             $this->getSelect()->join(
-                ['product_website' => $this->getTable('catalog/product_website')],
+                ['product_website' => $table],
                 implode(' AND ', $conditions),
                 [],
             );

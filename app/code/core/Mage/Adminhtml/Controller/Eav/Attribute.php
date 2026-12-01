@@ -250,6 +250,7 @@ abstract class Mage_Adminhtml_Controller_Eav_Attribute extends Mage_Adminhtml_Co
             $data['backend_model'],
             $data['source_model'],
             $data['frontend_model'],
+            $data['frontend_input_renderer'],
             $data['attribute_model'],
             $data['data_model'],
             $data['is_user_defined'],

@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2022-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2022-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Adminhtml
@@ -17,11 +17,13 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View_Accordion extends Mage_Adminht
 
         $this->setId('customerViewAccordion');
 
-        $this->addItem('lastOrders', [
-            'title'       => Mage::helper('customer')->__('Recent Orders'),
-            'ajax'        => true,
-            'content_url' => $this->getUrl('*/*/lastOrders', ['_current' => true]),
-        ]);
+        if (Mage::getSingleton('admin/session')->isAllowed('sales/order/actions/view')) {
+            $this->addItem('lastOrders', [
+                'title'       => Mage::helper('customer')->__('Recent Orders'),
+                'ajax'        => true,
+                'content_url' => $this->getUrl('*/*/lastOrders', ['_current' => true]),
+            ]);
+        }
 
         // add shopping cart block of each website
         foreach (Mage::registry('current_customer')->getSharedWebsiteIds() as $websiteId) {

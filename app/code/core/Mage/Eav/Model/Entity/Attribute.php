@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Eav
@@ -42,7 +42,13 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
     public const int ATTRIBUTE_CODE_MAX_LENGTH                 = 64;
 
     /** The code of a new attribute: a letter a-z, then letters a-z, digits and underscores. "event" is not a valid code. */
-    public const string ATTRIBUTE_CODE_PATTERN = '/^(?!event$)[a-z][a-z_0-9]{1,254}$/';
+    public const string ATTRIBUTE_CODE_PATTERN = '/^(?!event$)[a-z][a-z_0-9]{1,254}$/D';
+
+    /**
+     * The code that a save of the model accepts for a new or changed attribute: a letter, then letters, digits and
+     * underscores. SQL uses the code of a static attribute as a column name.
+     */
+    public const string ATTRIBUTE_CODE_IDENTIFIER_PATTERN = '/^[a-zA-Z][a-zA-Z0-9_]*$/D';
 
     public const int LABEL_MAX_LENGTH = 255;
 
@@ -142,14 +148,43 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
     }
 
     /**
-     * The column limits the length of the code. Mage_Eav_Service_Attribute checks the rules of the admin form
-     * and of the API with getValidationErrors(), so a setup script can save a code that the form refuses.
+     * Return the code that the database holds for this attribute. A model that Mage_Eav_Model_Config builds has no
+     * original data, so getOrigData() cannot give it.
+     */
+    protected function getStoredAttributeCode(): ?string
+    {
+        $storedCode = $this->getOrigData('attribute_code');
+        if ($storedCode !== null || !$this->getId()) {
+            return $storedCode === null ? null : (string) $storedCode;
+        }
+
+        $resource = $this->_getResource();
+        $storedCode = $resource->getReadConnection()->fetchOne(
+            $resource->getReadConnection()->select()
+                ->from($resource->getMainTable(), ['attribute_code'])
+                ->where('attribute_id = ?', (int) $this->getId()),
+        );
+
+        return $storedCode === false ? null : (string) $storedCode;
+    }
+
+    /**
+     * The column limits the length of the code. A new code, and a code that changed since the load, must match
+     * ATTRIBUTE_CODE_IDENTIFIER_PATTERN. Mage_Eav_Service_Attribute checks the rules of the admin form and of the
+     * API with getValidationErrors(), so a setup script can save a code that the form refuses.
      *
      * @throws Mage_Eav_Exception
      */
     #[\Override]
     protected function _beforeSave()
     {
+        $code = $this->_data['attribute_code'] ?? null;
+        if ($code !== null && (!is_string($code) || !preg_match(self::ATTRIBUTE_CODE_IDENTIFIER_PATTERN, $code))
+            && ($this->isObjectNew() || $code !== $this->getStoredAttributeCode())
+        ) {
+            throw Mage::exception('Mage_Eav', Mage::helper('eav')->__('The attribute code can contain only letters (a-z, A-Z), digits (0-9) and underscores (_). The first character must be a letter.'));
+        }
+
         if (isset($this->_data['attribute_code'])
             && !Mage::helper('core')->isValidLength($this->_data['attribute_code'], null, self::ATTRIBUTE_CODE_MAX_LENGTH)
         ) {

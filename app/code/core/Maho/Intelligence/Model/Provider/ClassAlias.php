@@ -33,62 +33,47 @@ class Maho_Intelligence_Model_Provider_ClassAlias
      */
     public function resolveAlias(string $type, string $alias): array
     {
-        $config = Mage::getConfig();
         $classArr = explode('/', trim($alias));
         $group = $classArr[0];
         $class = $classArr[1] ?? ($type === 'helper' ? 'data' : null);
 
         if ($type === 'resource_model') {
-            return $this->resolveResourceModelAlias($config, $alias, $group, $class);
+            return $this->resolveResourceModelAlias($alias, $group, $class);
         }
 
-        $groupNode = $config->getNode("global/{$type}s/{$group}");
-        if (!$groupNode) {
-            return [
-                'alias' => $alias,
-                'class' => null,
-                'file' => null,
-                'rewritten_by' => null,
-                'error' => "Unknown group: {$group}",
-            ];
-        }
-
-        $rewrittenBy = null;
-        $className = '';
-
-        if ($class && isset($groupNode->rewrite->$class)) {
-            $className = (string) $groupNode->rewrite->$class;
-            $rewrittenBy = $className;
-        }
-
-        if (empty($className)) {
-            $classPrefix = $groupNode->getClassName();
-            if (empty($classPrefix)) {
-                $classPrefix = 'mage_' . $group . '_' . $type;
-            }
-            if (!empty($class)) {
-                $classPrefix .= '_' . $class;
-            }
-            $className = uc_words($classPrefix);
-        }
-
-        return [
-            'alias' => $alias,
-            'class' => $className,
-            'file' => $this->findClassFile($className),
-            'rewritten_by' => $rewrittenBy,
-        ];
+        return $this->resolveGroupedAlias($alias, $type, $group, $class);
     }
 
     /**
      * @return ResolvedAlias
      */
-    private function resolveResourceModelAlias(
-        Mage_Core_Model_Config $config,
-        string $alias,
-        string $group,
-        ?string $class,
-    ): array {
+    private function resolveGroupedAlias(string $alias, string $type, string $group, ?string $class): array
+    {
+        $config = Mage::getConfig();
+        $className = $config->getGroupedClassName($type, "{$group}/{$class}");
+        $groupNode = $config->getNode("global/{$type}s/{$group}");
+        $isRewritten = $class && $groupNode && trim((string) $groupNode->rewrite->$class) !== '';
+
+        $file = $this->findClassFile($className);
+        $result = [
+            'alias' => $alias,
+            'class' => $className,
+            'file' => $file,
+            'rewritten_by' => $isRewritten ? $className : null,
+        ];
+        if ($file === null) {
+            $result['error'] = "Class not found: {$className}";
+        }
+
+        return $result;
+    }
+
+    /**
+     * @return ResolvedAlias
+     */
+    private function resolveResourceModelAlias(string $alias, string $group, ?string $class): array
+    {
+        $config = Mage::getConfig();
         $groupNode = $config->getNode("global/models/{$group}");
 
         // Follow the resourceModel indirection: catalog → catalog_resource
@@ -111,31 +96,7 @@ class Maho_Intelligence_Model_Provider_ClassAlias
             ];
         }
 
-        $rewrittenBy = null;
-        $className = '';
-
-        if ($class && isset($resourceNode->rewrite->$class)) {
-            $className = (string) $resourceNode->rewrite->$class;
-            $rewrittenBy = $className;
-        }
-
-        if (empty($className)) {
-            $classPrefix = $resourceNode->getClassName();
-            if (empty($classPrefix)) {
-                $classPrefix = 'mage_' . $resourceGroup . '_model';
-            }
-            if (!empty($class)) {
-                $classPrefix .= '_' . $class;
-            }
-            $className = uc_words($classPrefix);
-        }
-
-        return [
-            'alias' => $alias,
-            'class' => $className,
-            'file' => $this->findClassFile($className),
-            'rewritten_by' => $rewrittenBy,
-        ];
+        return $this->resolveGroupedAlias($alias, 'model', $resourceGroup, $class);
     }
 
     /**
@@ -152,21 +113,23 @@ class Maho_Intelligence_Model_Provider_ClassAlias
         if ($type === 'resource_model') {
             return $this->cachedAliases[$type] = $this->getAllResourceModelAliases();
         }
+        if (!in_array($type, self::TYPES, true)) {
+            return [];
+        }
 
         $config = Mage::getConfig();
         $result = [];
 
+        $classPrefixes = $this->getFallbackClassPrefixes($type);
         $groupsNode = $config->getNode("global/{$type}s");
-        if (!$groupsNode) {
-            return [];
+        foreach ($groupsNode ? $groupsNode->children() : [] as $group => $groupConfig) {
+            $classPrefix = $groupConfig->getClassName();
+            if (!empty($classPrefix)) {
+                $classPrefixes[$group] = $classPrefix;
+            }
         }
 
-        foreach ($groupsNode->children() as $group => $groupConfig) {
-            $classPrefix = (string) ($groupConfig->class ?? '');
-            if (empty($classPrefix)) {
-                continue;
-            }
-
+        foreach ($classPrefixes as $group => $classPrefix) {
             $classes = $this->findClassesWithPrefix($classPrefix);
             foreach ($classes as $className) {
                 $suffix = substr($className, strlen($classPrefix) + 1);
@@ -185,6 +148,28 @@ class Maho_Intelligence_Model_Provider_ClassAlias
         ksort($result);
         $this->cachedAliases[$type] = $result;
         return $result;
+    }
+
+    /**
+     * Return the class prefixes that the core fallback mage_{group}_{type} gives, keyed by group.
+     * Skip a Mage folder with a capital letter after the first letter, such as CatalogInventory.
+     * The fallback gives its group the prefix Mage_Cataloginventory_*, which matches no folder.
+     *
+     * @return array<string, string>
+     */
+    private function getFallbackClassPrefixes(string $type): array
+    {
+        $typeFolder = ucfirst($type);
+        $prefixes = [];
+
+        foreach (Maho::globPackages("app/code/*/Mage/*/{$typeFolder}", GLOB_ONLYDIR) as $typeDir) {
+            $module = basename(dirname($typeDir));
+            if (ucfirst(strtolower($module)) === $module) {
+                $prefixes[strtolower($module)] = "Mage_{$module}_{$typeFolder}";
+            }
+        }
+
+        return $prefixes;
     }
 
     /**
@@ -305,12 +290,7 @@ class Maho_Intelligence_Model_Provider_ClassAlias
         $relativePart = str_replace('_', DIRECTORY_SEPARATOR, $prefix);
         $classes = [];
 
-        foreach (['core', 'community', 'local'] as $pool) {
-            $dir = BP . "/app/code/{$pool}/" . $relativePart;
-            if (!is_dir($dir)) {
-                continue;
-            }
-
+        foreach (array_unique(Maho::globPackages("app/code/*/{$relativePart}", GLOB_ONLYDIR)) as $dir) {
             $iterator = new \RecursiveIteratorIterator(
                 new \RecursiveDirectoryIterator($dir, \RecursiveDirectoryIterator::SKIP_DOTS),
             );

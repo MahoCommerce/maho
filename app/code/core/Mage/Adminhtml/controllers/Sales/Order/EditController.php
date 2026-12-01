@@ -91,6 +91,10 @@ class Mage_Adminhtml_Sales_Order_EditController extends Mage_Adminhtml_Sales_Ord
             return false;
         }
 
+        if ($action === 'loadblock' && !$this->_isLoadBlockAllowed()) {
+            return false;
+        }
+
         if (in_array($action, ['start', 'cancel'], true)) {
             return true;
         }

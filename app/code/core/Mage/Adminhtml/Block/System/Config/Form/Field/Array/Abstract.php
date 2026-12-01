@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2022-2023 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2022-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Adminhtml
@@ -118,9 +118,13 @@ abstract class Mage_Adminhtml_Block_System_Config_Form_Field_Array_Abstract exte
         $element = $this->getElement();
         if ($element->getValue() && is_array($element->getValue())) {
             foreach ($element->getValue() as $rowId => $row) {
+                if (!is_array($row)) {
+                    continue;
+                }
                 foreach ($row as $key => $value) {
                     $row[$key] = $this->escapeHtml($value);
                 }
+                $rowId = Mage_Adminhtml_Model_System_Config_Backend_Serialized_Array::getUniqueSafeRowKey($rowId, $result);
                 $row['_id'] = $rowId;
                 $result[$rowId] = new \Maho\DataObject($row);
                 $this->_prepareArrayRow($result[$rowId]);

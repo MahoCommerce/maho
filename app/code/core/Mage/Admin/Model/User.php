@@ -876,7 +876,7 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
     public function getTwofaSecret(): ?string
     {
         if ($this->hasData('twofa_secret')) {
-            return Mage::helper('core')->getEncryptor()->decrypt($this->_getData('twofa_secret'));
+            return Mage::helper('core')->decrypt($this->_getData('twofa_secret'));
         }
         return null;
     }
