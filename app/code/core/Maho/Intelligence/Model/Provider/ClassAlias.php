@@ -42,24 +42,25 @@ class Maho_Intelligence_Model_Provider_ClassAlias
             return $this->resolveResourceModelAlias($config, $alias, $group, $class);
         }
 
-        $className = $config->getGroupedClassName($type, "{$group}/{$class}");
-        $groupNode = $config->getNode("global/{$type}s/{$group}");
-        $isRewritten = $class && $groupNode && trim((string) $groupNode->rewrite->$class) !== '';
-
-        return $this->buildResolvedAlias($alias, $className, $isRewritten ? $className : null);
+        return $this->resolveGroupedAlias($alias, $type, $group, $class);
     }
 
     /**
      * @return ResolvedAlias
      */
-    private function buildResolvedAlias(string $alias, string $className, ?string $rewrittenBy): array
+    private function resolveGroupedAlias(string $alias, string $type, string $group, ?string $class): array
     {
+        $config = Mage::getConfig();
+        $className = $config->getGroupedClassName($type, "{$group}/{$class}");
+        $groupNode = $config->getNode("global/{$type}s/{$group}");
+        $isRewritten = $class && $groupNode && trim((string) $groupNode->rewrite->$class) !== '';
+
         $file = $this->findClassFile($className);
         $result = [
             'alias' => $alias,
             'class' => $className,
             'file' => $file,
-            'rewritten_by' => $rewrittenBy,
+            'rewritten_by' => $isRewritten ? $className : null,
         ];
         if ($file === null) {
             $result['error'] = "Class not found: {$className}";
@@ -99,26 +100,7 @@ class Maho_Intelligence_Model_Provider_ClassAlias
             ];
         }
 
-        $rewrittenBy = null;
-        $className = '';
-
-        if ($class && isset($resourceNode->rewrite->$class)) {
-            $className = (string) $resourceNode->rewrite->$class;
-            $rewrittenBy = $className;
-        }
-
-        if (empty($className)) {
-            $classPrefix = $resourceNode->getClassName();
-            if (empty($classPrefix)) {
-                $classPrefix = 'mage_' . $resourceGroup . '_model';
-            }
-            if (!empty($class)) {
-                $classPrefix .= '_' . $class;
-            }
-            $className = uc_words($classPrefix);
-        }
-
-        return $this->buildResolvedAlias($alias, $className, $rewrittenBy);
+        return $this->resolveGroupedAlias($alias, 'model', $resourceGroup, $class);
     }
 
     /**

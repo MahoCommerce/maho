@@ -52,6 +52,10 @@ it('keeps the rewrites of the group in the context of an alias whose class file 
         ->toHaveKey('adminhtml/sales_order_totals', 'Maho_Giftcard_Block_Adminhtml_Sales_Order_Totals');
 });
 
+it('lists no alias for a type that is not model, block or helper', function (): void {
+    expect(new Maho_Intelligence_Model_Provider_ClassAlias()->getAllAliases('helper/../../..'))->toBe([]);
+});
+
 it('lists the aliases of a group without a class prefix in the config for completion', function (string $alias, string $class): void {
     $groupNode = Mage::getConfig()->getNode('global/helpers/' . explode('/', $alias)[0]);
     expect($groupNode ? $groupNode->getClassName() : false)->toBeEmpty();
