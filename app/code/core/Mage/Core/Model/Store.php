@@ -422,9 +422,6 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
         $sValue = (string) $node;
         if (!empty($node['backend_model']) && !empty($sValue)) {
-<<<<<<< HEAD
-            $backend = Mage::getModel((string) $node['backend_model']);
-=======
             $backendModel = (string) $node['backend_model'];
             if ($this->isEncryptedBackendModel($backendModel)) {
                 $this->encryptedConfigPaths[$path] = true;
@@ -434,7 +431,6 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
             }
             /** @var Mage_Core_Model_Config_Data $backend */
             $backend = Mage::getModel($backendModel);
->>>>>>> bf03add6 (Fixed email, newsletter and CMS templates calling any method of a variable, such as changing the password of a customer or decrypting a stored secret (#2049))
             $backend->setPath($path)->setValue($sValue)->afterLoad();
             $sValue = $backend->getValue();
         }
