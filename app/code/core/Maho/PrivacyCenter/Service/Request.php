@@ -531,9 +531,15 @@ class Maho_PrivacyCenter_Service_Request
      */
     protected function collect(string $kind, string $class): array
     {
-        $items = [];
+        $aliases = [];
         foreach (Mage::getConfig()->getNode("global/privacycenter/{$kind}")?->children() ?? [] as $code => $alias) {
-            $model = Mage::getModel((string) $alias);
+            $aliases[(string) $code] = (string) $alias;
+        }
+        // The merged config lists the modules in load order, so put the core sections first
+        $own = array_filter($aliases, fn(string $alias): bool => str_starts_with($alias, 'privacycenter/'));
+        $items = [];
+        foreach ($own + $aliases as $code => $alias) {
+            $model = Mage::getModel($alias);
             if ($model instanceof $class) {
                 $items[(string) $code] = $model;
             }
