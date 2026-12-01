@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2017-2025 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2017-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Core
@@ -38,8 +38,8 @@ class Mage_Core_Block_Html_Date extends Mage_Core_Block_Template
         // Determine input type based on whether time is needed
         $inputType = $this->getTime() ? 'datetime-local' : 'date';
 
-        $html = '<input type="' . $inputType . '" name="' . $this->getName() . '" id="' . $this->getId() . '" ';
-        $html .= 'value="' . $this->escapeHtml($isoValue) . '" class="' . $this->getClass() . '" ';
+        $html = '<input type="' . $inputType . '" name="' . $this->escapeHtml((string) $this->getName()) . '" id="' . $this->escapeHtml((string) $this->getId()) . '" ';
+        $html .= 'value="' . $this->escapeHtml($isoValue) . '" class="' . $this->escapeHtml((string) $this->getClass()) . '" ';
 
         // Add min/max attributes if year range is specified
         $calendarYearsRange = $this->getYearsRange();

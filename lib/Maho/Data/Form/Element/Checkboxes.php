@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2020-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  */
@@ -186,11 +186,11 @@ class Checkboxes extends AbstractElement
         $html = '<li><input id="' . $id . '"';
         foreach ($this->getHtmlAttributes() as $attribute) {
             if ($value = $this->getDataUsingMethod($attribute, $option['value'])) {
-                $html .= ' ' . $attribute . '="' . $value . '"';
+                $html .= ' ' . $attribute . '="' . $this->_escapeAttribute($value) . '"';
             }
         }
-        $html .= ' value="' . $option['value'] . '">'
-            . ' <label for="' . $id . '">' . $option['label'] . '</label></li>'
+        $html .= ' value="' . $this->_escapeAttribute($option['value']) . '">'
+            . ' <label for="' . $id . '">' . $this->_escape($option['label']) . '</label></li>'
             . "\n";
         return $html;
     }

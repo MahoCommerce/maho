@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2020-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Catalog
@@ -93,13 +93,34 @@ class Mage_Catalog_Model_Product_Option_Value_Api extends Mage_Catalog_Model_Api
                 $value = Mage::helper('catalog')->stripTags($value);
             }
         }
-        $optionValueModel->setValues($data);
+        unset($optionValue, $value);
+        $optionValueModel->setValues($this->_removeExistingIds($data));
         try {
             $optionValueModel->saveValues();
         } catch (Exception $e) {
             $this->_fault('add_option_value_error', $e->getMessage());
         }
         return true;
+    }
+
+    /**
+     * Remove the IDs that make add() save over an existing option value.
+     *
+     * The value model updates or deletes the value that an option_type_id names, and moves it to this option.
+     * add() drops the IDs and does not refuse them, because info() and items() return a value_id.
+     */
+    protected function _removeExistingIds(mixed $data): mixed
+    {
+        if (!is_array($data)) {
+            return $data;
+        }
+        foreach ($data as $index => $row) {
+            if (is_array($row)) {
+                unset($row['option_type_id'], $row['value_id']);
+                $data[$index] = $row;
+            }
+        }
+        return $data;
     }
 
     /**

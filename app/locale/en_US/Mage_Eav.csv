@@ -166,6 +166,7 @@ Save the Set,Save the Set
 "System","System"
 "Text Area","Text Area"
 "Text Field","Text Field"
+"The attribute code can contain only letters (a-z, A-Z), digits (0-9) and underscores (_). The first character must be a letter.","The attribute code can contain only letters (a-z, A-Z), digits (0-9) and underscores (_). The first character must be a letter."
 "The attribute code cannot change after the attribute is created.","The attribute code cannot change after the attribute is created."
 "The attribute has been deleted.","The attribute has been deleted."
 "The attribute has been saved.","The attribute has been saved."
