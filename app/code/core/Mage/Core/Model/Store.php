@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2025 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Core
@@ -138,6 +138,14 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      * @var array|null
      */
     protected $_configCache = null;
+
+    /**
+     * Config paths that this store read, whose value is or contains a value with an encrypted backend model.
+     * The cache keeps these values decrypted.
+     *
+     * @var array<string, true>
+     */
+    protected array $encryptedConfigPaths = [];
 
     /**
      * Base nodes of store configuration cache
@@ -291,7 +299,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      */
     public function getConfig($path)
     {
-        if (isset($this->_configCache[$path])) {
+        if (isset($this->_configCache[$path]) && !$this->isConfigValueHidden((string) $path)) {
             return $this->_configCache[$path];
         }
 
@@ -386,22 +394,43 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      */
     protected function _processConfigValue($fullPath, $path, $node)
     {
-        if (isset($this->_configCache[$path])) {
+        $isHidden = $this->isConfigValueHidden($path);
+        if (isset($this->_configCache[$path]) && !$isHidden) {
             return $this->_configCache[$path];
         }
 
+        // While a template expression runs, decrypt() returns an empty string, so do not cache what this call reads
+        $isCacheable = !\Maho\Filter\Template::isProcessingVariable();
         if ($node->hasChildren()) {
             $aValue = [];
             foreach ($node->children() as $k => $v) {
-                $aValue[$k] = $this->_processConfigValue($fullPath . '/' . $k, $path . '/' . $k, $v);
+                $childPath = $path . '/' . $k;
+                $aValue[$k] = $this->_processConfigValue($fullPath . '/' . $k, $childPath, $v);
+                if (isset($this->encryptedConfigPaths[$childPath])) {
+                    $this->encryptedConfigPaths[$path] = true;
+                }
             }
-            $this->_configCache[$path] = $aValue;
+            if ($isCacheable) {
+                $this->_configCache[$path] = $aValue;
+            }
             return $aValue;
+        }
+
+        if ($isHidden) {
+            return '';
         }
 
         $sValue = (string) $node;
         if (!empty($node['backend_model']) && !empty($sValue)) {
-            $backend = Mage::getModel((string) $node['backend_model']);
+            $backendModel = (string) $node['backend_model'];
+            if ($this->isEncryptedBackendModel($backendModel)) {
+                $this->encryptedConfigPaths[$path] = true;
+                if (!$isCacheable) {
+                    return '';
+                }
+            }
+            /** @var Mage_Core_Model_Config_Data $backend */
+            $backend = Mage::getModel($backendModel);
             $backend->setPath($path)->setValue($sValue)->afterLoad();
             $sValue = $backend->getValue();
         }
@@ -418,9 +447,40 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
             }
         }
 
-        $this->_configCache[$path] = $sValue;
+        if ($isCacheable) {
+            $this->_configCache[$path] = $sValue;
+        }
 
         return $sValue;
+    }
+
+    /**
+     * Return true when a template filter evaluates an expression and the value of $path is or contains a secret.
+     *
+     * An admin role that can edit a template cannot always see the configuration, and a template has no use
+     * for a secret. So a secret reads as empty, through any method that the template calls. A path that is
+     * not plain, such as a path with a `node@attribute=value` selector, is a secret too.
+     */
+    protected function isConfigValueHidden(string $path): bool
+    {
+        if (!\Maho\Filter\Template::isProcessingVariable()) {
+            return false;
+        }
+
+        return isset($this->encryptedConfigPaths[$path])
+            || Mage::getSingleton('adminhtml/email_pathValidator')->isValid($path);
+    }
+
+    /**
+     * Return true when the backend model $backendModel, an alias or a class name, stores the value encrypted.
+     */
+    protected function isEncryptedBackendModel(string $backendModel): bool
+    {
+        return is_a(
+            Mage::getConfig()->getModelClassName($backendModel),
+            Mage_Adminhtml_Model_System_Config_Backend_Encrypted::class,
+            true,
+        );
     }
 
     /**
