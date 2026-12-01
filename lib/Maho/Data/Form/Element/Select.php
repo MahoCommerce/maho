@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2020-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  */
@@ -52,7 +52,7 @@ class Select extends AbstractElement
                         $value,
                     );
                 } elseif (is_array($option['value'])) {
-                    $html .= '<optgroup label="' . $option['label'] . '">' . "\n";
+                    $html .= '<optgroup label="' . $this->_escapeAttribute($option['label']) . '">' . "\n";
                     foreach ($option['value'] as $groupItem) {
                         $html .= $this->_optionToHtml($groupItem, $value);
                     }
@@ -76,7 +76,7 @@ class Select extends AbstractElement
     protected function _optionToHtml($option, $selected)
     {
         if (is_array($option['value'])) {
-            $html = '<optgroup label="' . $option['label'] . '">' . "\n";
+            $html = '<optgroup label="' . $this->_escapeAttribute($option['label']) . '">' . "\n";
             foreach ($option['value'] as $groupItem) {
                 $html .= $this->_optionToHtml($groupItem, $selected);
             }
@@ -84,7 +84,7 @@ class Select extends AbstractElement
         } else {
             $html = '<option value="' . $this->_escape($option['value']) . '"';
             $html .= isset($option['title']) ? 'title="' . $this->_escape($option['title']) . '"' : '';
-            $html .= isset($option['style']) ? 'style="' . $option['style'] . '"' : '';
+            $html .= isset($option['style']) ? 'style="' . $this->_escapeAttribute($option['style']) . '"' : '';
             if (in_array($option['value'], $selected)) {
                 $html .= ' selected="selected"';
             }

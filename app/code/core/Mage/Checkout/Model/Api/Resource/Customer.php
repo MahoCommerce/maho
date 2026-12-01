@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2018-2023 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2018-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Checkout
@@ -103,15 +103,21 @@ class Mage_Checkout_Model_Api_Resource_Customer extends Mage_Checkout_Model_Api_
      * Prepare quote for customer registration and customer order submit
      *
      * @return $this
+     * @throws Mage_Api_Exception
      */
     protected function _prepareNewCustomerQuote(Mage_Sales_Model_Quote $quote)
     {
+        $customer = $quote->getCustomer();
+        if ($customer->getId() !== null) {
+            $this->_fault(
+                'create_order_fault',
+                Mage::helper('checkout')->__('The quote is set to register a new customer but is assigned to an existing customer.'),
+            );
+        }
+
         $billing    = $quote->getBillingAddress();
         $shipping   = $quote->isVirtual() ? null : $quote->getShippingAddress();
 
-        //$customer = Mage::getModel('customer/customer');
-        $customer = $quote->getCustomer();
-        /** @var Mage_Customer_Model_Customer $customer */
         $customerBilling = $billing->exportCustomerAddress();
         $customer->addAddress($customerBilling);
         $billing->setCustomerAddress($customerBilling);

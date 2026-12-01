@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2020-2025 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2020-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  */
@@ -726,7 +726,9 @@ class DataObject implements ArrayAccess, JsonSerializable
     }
 
     /**
-     * serialize object attributes
+     * Serialize object attributes as HTML attributes (key="value" pairs)
+     *
+     * Each value is HTML-escaped, quotes included. Existing entities are not encoded again.
      *
      * @param   array $attributes
      * @param   string $valueSeparator
@@ -743,6 +745,7 @@ class DataObject implements ArrayAccess, JsonSerializable
 
         foreach ($this->_data as $key => $value) {
             if (in_array($key, $attributes)) {
+                $value = htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', false);
                 $data[] = $key . $valueSeparator . $quote . $value . $quote;
             }
         }

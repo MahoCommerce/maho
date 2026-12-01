@@ -1,7 +1,7 @@
 <?php
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2021-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2021-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: AFL-3.0
  * @package default_default
@@ -17,7 +17,7 @@
             <label class="normal" for="history_status"><?= Mage::helper('sales')->__('Status') ?></label><br>
             <select name="history[status]" class="select" id="history_status">
             <?php foreach ($this->getStatuses() as $_code => $_label): ?>
-                <option value="<?= $_code ?>"<?php if ($_code == $this->getOrder()->getStatus()): ?> selected="selected"<?php endif ?>><?= $_label ?></option>
+                <option value="<?= $this->escapeHtml($_code) ?>"<?php if ($_code == $this->getOrder()->getStatus()): ?> selected="selected"<?php endif ?>><?= $this->escapeHtml($_label) ?></option>
             <?php endforeach ?>
             </select>
         </span>
@@ -47,7 +47,7 @@
                     <strong><?= $this->helper('core')->formatDate($_item->getCreatedAtDate(), 'medium') ?></strong>
                     <?= $this->helper('core')->formatTime($_item->getCreatedAtDate(), 'medium') ?>
                 </span>
-                <strong><?= $_item->getStatusLabel() ?></strong>
+                <strong><?= $this->escapeHtml($_item->getStatusLabel()) ?></strong>
                 <?php if ($this->isCustomerNotificationNotApplicable($_item)): ?>
                 <span class="icon" title="<?= $this->helper('sales')->__('Customer Notification Not Applicable') ?>"><?= $this->getIconSvg('message-question') ?></span>
                 <?php elseif ($_item->getIsCustomerNotified()): ?>

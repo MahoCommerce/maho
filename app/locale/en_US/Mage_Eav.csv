@@ -100,6 +100,8 @@
 "System","System"
 "Text Area","Text Area"
 "Text Field","Text Field"
+"The attribute code can contain only letters (a-z, A-Z), digits (0-9) and underscores (_). The first character must be a letter.","The attribute code can contain only letters (a-z, A-Z), digits (0-9) and underscores (_). The first character must be a letter."
+"The input validation must be one of: %s","The input validation must be one of: %s"
 "The value of attribute ""%s"" contains invalid data.","The value of attribute ""%s"" contains invalid data."
 "The value of attribute ""%s"" must be unique","The value of attribute ""%s"" must be unique"
 "The value of attribute ""%s"" must be unique.","The value of attribute ""%s"" must be unique."

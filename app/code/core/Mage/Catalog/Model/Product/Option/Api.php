@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2025-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Catalog
@@ -30,12 +30,48 @@ class Mage_Catalog_Model_Product_Option_Api extends Mage_Catalog_Model_Api_Resou
         if (!$this->_isTypeAllowed($data['type'])) {
             $this->_fault('invalid_type');
         }
+        $data = $this->_removeExistingIds($data);
         $this->_prepareAdditionalFields(
             $data,
             $product->getOptionInstance()->getGroupByType($data['type']),
         );
         $this->_saveProductCustomOption($product, $data);
         return true;
+    }
+
+    /**
+     * Remove the IDs that make add() save over an existing option or option value.
+     *
+     * The option model updates or deletes the option or the value that an ID names, on any product.
+     * add() drops the IDs and does not refuse them, because info() returns a value_id for each row.
+     *
+     * @param array<string, mixed> $data
+     * @return array<string, mixed>
+     */
+    protected function _removeExistingIds(array $data): array
+    {
+        unset($data['option_id']);
+        foreach (['additional_fields', 'values'] as $rowsKey) {
+            if (!isset($data[$rowsKey]) || !is_array($data[$rowsKey])) {
+                continue;
+            }
+            foreach ($data[$rowsKey] as $index => $row) {
+                if (is_array($row)) {
+                    unset($row['option_id'], $row['option_type_id'], $row['value_id']);
+                    // _prepareAdditionalFields() copies the keys of a non-select row, a nested "values" too, to the option
+                    if (isset($row['values']) && is_array($row['values'])) {
+                        foreach ($row['values'] as $valueIndex => $valueRow) {
+                            if (is_array($valueRow)) {
+                                unset($valueRow['option_id'], $valueRow['option_type_id'], $valueRow['value_id']);
+                                $row['values'][$valueIndex] = $valueRow;
+                            }
+                        }
+                    }
+                    $data[$rowsKey][$index] = $row;
+                }
+            }
+        }
+        return $data;
     }
 
     /**

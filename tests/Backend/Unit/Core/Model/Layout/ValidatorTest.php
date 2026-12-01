@@ -2,6 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-FileCopyrightText: 2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-License-Identifier: OSL-3.0
  */
 
@@ -12,6 +13,19 @@ uses(Tests\MahoBackendTestCase::class);
 class LayoutValidatorTestCompleteBlock extends Mage_Install_Block_Complete {}
 
 class LayoutValidatorTestAdminBlock extends Mage_Adminhtml_Block_Template {}
+
+function withLayoutValidatorTranslation(string $text, string $translation, callable $callback): mixed
+{
+    $translator = Mage::app()->getTranslator();
+    $original = (fn() => $this->_data)->call($translator);
+    (fn() => $this->_data = [$text => $translation] + ($original ?? []))->call($translator);
+
+    try {
+        return $callback();
+    } finally {
+        (fn() => $this->_data = $original)->call($translator);
+    }
+}
 
 describe(Mage_Core_Model_Layout_Validator::class, function () {
     beforeEach(function () {
@@ -29,6 +43,8 @@ describe(Mage_Core_Model_Layout_Validator::class, function () {
         'setDataUsingMethod without template' => ['<reference name="content"><action method="setDataUsingMethod"><k>title</k><v>x</v></action></reference>'],
         'remove' => ['<remove name="right.poll"/>'],
         'renderer with an allowed block' => ['<reference name="product.info.options"><action method="addOptionRenderer"><a>text</a><b>catalog/product_view_options_type_text</b></action></reference>'],
+        'storefront area' => ['<reference name="content"><action method="setData"><k>area</k><v>frontend</v></action></reference>'],
+        'translated title' => ['<reference name="head"><action method="setTitle" translate="title" module="core"><title>Home</title></action></reference>'],
     ]);
 
     it('refuses a namespaced element or attribute', function (string $xml) {
@@ -68,7 +84,60 @@ describe(Mage_Core_Model_Layout_Validator::class, function () {
         'subclass in the class attribute' => ['<block type="core/text" class="layoutvalidatortestcompleteblock" name="z"/>'],
         'action argument as alias' => ['<reference name="product.info.options"><action method="addOptionRenderer"><a>text</a><b>rss/order_new</b></action></reference>'],
         'action argument as class name' => ['<reference name="content"><action method="addItemRender"><a>simple</a><b>Mage_Rss_Block_Order_New</b></action></reference>'],
+        'low stock feed by alias' => ['<reference name="content"><block type="rss/catalog_notifystock" name="z"/></reference>'],
+        'low stock feed by class name' => ['<reference name="content"><block type="Mage_Rss_Block_Catalog_NotifyStock" name="z"/></reference>'],
+        'pending review feed by alias' => ['<reference name="content"><block type="rss/catalog_review" name="z"/></reference>'],
+        'pending review feed by class name' => ['<reference name="content"><block type="core/text" class="mage_rss_block_catalog_review" name="z"/></reference>'],
+        'attribute value' => ['<reference name="content"><block type="core/text" name="z" before="rss/order_new"/></reference>'],
     ]);
+
+    it('refuses a disallowed block that an argument names after translation', function () {
+        $xml = '<reference name="content"><action method="addItemRender" translate="b" module="core"><a>simple</a><b>Simple Renderer</b></action></reference>';
+
+        expect($this->validator->isValid($xml))->toBeTrue();
+
+        $isValid = withLayoutValidatorTranslation('Simple Renderer', 'rss/order_new', fn() => $this->validator->isValid($xml));
+
+        expect($isValid)->toBeFalse()
+            ->and($this->validator->getMessages())->toBe(['Disallowed block name for frontend.']);
+    });
+
+    it('refuses a call of setArea()', function (string $xml) {
+        expect($this->validator->isValid($xml))->toBeFalse()
+            ->and($this->validator->getMessages())->toBe(['Disallowed block name for frontend.']);
+    })->with([
+        'setArea' => ['<reference name="content"><action method="setArea"><a>adminhtml</a></action></reference>'],
+        'setArea in lower case to another area' => ['<reference name="content"><action method="setarea"><a>install</a></action></reference>'],
+        'setArea as Class::method' => ['<reference name="content"><action method="Mage_Core_Block_Template::SETAREA"><a>frontend</a></action></reference>'],
+        'setArea with spaces' => ['<reference name="content"><action method=" setArea "><a>frontend</a></action></reference>'],
+    ]);
+
+    it('accepts a text that contains the name of the admin area', function (string $xml) {
+        expect($this->validator->isValid($xml))->toBeTrue();
+    })->with([
+        'title' => ['<reference name="head"><action method="setTitle"><title>Read adminhtml/default first</title></action></reference>'],
+        'text' => ['<reference name="content"><block type="core/text" name="t"><action method="setText"><text>Path: app/design/adminhtml</text></action></block></reference>'],
+        'area data, which the block ignores outside the admin' => ['<reference name="content"><action method="setData"><k>area</k><v>adminhtml</v></action></reference>'],
+    ]);
+
+    it('refuses a disallowed block that a translate path with an unused suffix gives', function () {
+        $xml = '<reference name="content"><action method="addItemRender" translate="b.unused" module="core"><a>simple</a><b>Simple Renderer</b></action></reference>';
+
+        expect($this->validator->isValid($xml))->toBeTrue()
+            ->and(withLayoutValidatorTranslation('Simple Renderer', 'rss/order_new', fn() => $this->validator->isValid($xml)))->toBeFalse();
+    });
+
+    it('refuses a disallowed block that a repeated translate path gives on its second translation', function () {
+        $xml = '<reference name="content"><action method="addItemRender" translate="b b" module="core"><a>simple</a><b>First Renderer</b></action></reference>';
+
+        $isValid = withLayoutValidatorTranslation(
+            'First Renderer',
+            'Second Renderer',
+            fn() => withLayoutValidatorTranslation('Second Renderer', 'rss/order_new', fn() => $this->validator->isValid($xml)),
+        );
+
+        expect($isValid)->toBeFalse();
+    });
 
     it('refuses an admin block in any form that the layout instantiates', function (string $xml) {
         expect($this->validator->isValid($xml))->toBeFalse()

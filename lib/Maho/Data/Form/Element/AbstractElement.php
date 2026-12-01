@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2020-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  */
@@ -190,6 +190,14 @@ abstract class AbstractElement extends AbstractForm
     protected function _escape($string)
     {
         return htmlspecialchars((string) $string, ENT_QUOTES, 'UTF-8');
+    }
+
+    /**
+     * Escape a value for a quoted HTML attribute. Existing entities are not encoded again.
+     */
+    protected function _escapeAttribute(mixed $value): string
+    {
+        return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', false);
     }
 
     /**

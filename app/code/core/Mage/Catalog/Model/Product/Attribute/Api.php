@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2020-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Catalog
@@ -13,6 +13,37 @@
  */
 class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Resource
 {
+    /**
+     * The fields that create() and update() take from the input and from additional_fields. The code, the input
+     * type, the labels and the scope have their own input. The entity type, the storage and the models come from
+     * the server.
+     */
+    public const array ALLOWED_FIELDS = [
+        'apply_to',
+        'default_value',
+        'frontend_class',
+        'is_comparable',
+        'is_configurable',
+        'is_filterable',
+        'is_filterable_in_search',
+        'is_filterable_multiple',
+        'is_global',
+        'is_html_allowed_on_front',
+        'is_required',
+        'is_searchable',
+        'is_unique',
+        'is_used_for_price_rules',
+        'is_used_for_promo_rules',
+        'is_visible',
+        'is_visible_in_advanced_search',
+        'is_visible_on_front',
+        'is_wysiwyg_enabled',
+        'note',
+        'position',
+        'used_for_sort_by',
+        'used_in_product_listing',
+    ];
+
     /**
      * Product entity type id
      *
@@ -123,48 +154,36 @@ class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Re
      */
     public function create($data)
     {
+        if (!is_array($data) || empty($data['attribute_code']) || (isset($data['frontend_label']) && !is_array($data['frontend_label']))) {
+            $this->_fault('invalid_parameters');
+        }
+
+        $code = $data['attribute_code'];
+        if (!is_string($code) || !preg_match(Mage_Eav_Model_Entity_Attribute::ATTRIBUTE_CODE_PATTERN, $code)) {
+            $this->_fault('invalid_code');
+        }
+
+        $frontendInput = $data['frontend_input'] ?? null;
+        if (!in_array($frontendInput, array_column($this->types(), 'value'), true)) {
+            $this->_fault('invalid_frontend_input');
+        }
+
+        $this->_prepareDataForSave($data);
+        $this->checkFrontendClass($data);
+
         /** @var Mage_Catalog_Model_Resource_Eav_Attribute $model */
         $model = Mage::getModel('catalog/resource_eav_attribute');
         /** @var Mage_Catalog_Helper_Product $helper */
         $helper = Mage::helper('catalog/product');
-
-        if (empty($data['attribute_code']) || (isset($data['frontend_label']) && !is_array($data['frontend_label']))) {
-            $this->_fault('invalid_parameters');
-        }
-
-        //validate attribute_code
-        if (!preg_match('/^[a-z][a-z_0-9]{0,254}$/', $data['attribute_code'])) {
-            $this->_fault('invalid_code');
-        }
-
-        //validate frontend_input
-        $allowedTypes = [];
-        foreach ($this->types() as $type) {
-            $allowedTypes[] = $type['value'];
-        }
-        if (!in_array($data['frontend_input'], $allowedTypes)) {
-            $this->_fault('invalid_frontend_input');
-        }
-
-        $data['source_model'] = $helper->getAttributeSourceModelByInputType($data['frontend_input']);
-        $data['backend_model'] = $helper->getAttributeBackendModelByInputType($data['frontend_input']);
-        if (!$model->getBackendType() && (is_null($model->getIsUserDefined()) || $model->getIsUserDefined() != 0)) {
-            $data['backend_type'] = $model->getBackendTypeByInput($data['frontend_input']);
-        }
-
-        $this->_prepareDataForSave($data);
-
-        $model->addData($data);
-        $model->setEntityTypeId($this->_entityTypeId);
-        $model->setIsUserDefined(1);
-
-        try {
-            $model->save();
-            // clear translation cache because attribute labels are stored in translation
-            Mage::app()->cleanCache([Mage_Core_Model_Translate::CACHE_TAG]);
-        } catch (Exception $e) {
-            $this->_fault('unable_to_save', $e->getMessage());
-        }
+        $model->addData($data)
+            ->setAttributeCode($code)
+            ->setData('frontend_input', $frontendInput)
+            ->setData('source_model', $helper->getAttributeSourceModelByInputType($frontendInput))
+            ->setData('backend_model', $helper->getAttributeBackendModelByInputType($frontendInput))
+            ->setData('backend_type', $model->getBackendTypeByInput($frontendInput))
+            ->setData('is_user_defined', 1)
+            ->setEntityTypeId($this->_entityTypeId);
+        $this->saveAttribute($model);
 
         return (int) $model->getId();
     }
@@ -184,20 +203,14 @@ class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Re
             $this->_fault('can_not_edit');
         }
 
-        $data['attribute_code'] = $model->getAttributeCode();
-        $data['is_user_defined'] = $model->getIsUserDefined();
-        $data['frontend_input'] = $model->getFrontendInput();
+        if (!is_array($data)) {
+            $this->_fault('invalid_parameters');
+        }
 
         $this->_prepareDataForSave($data);
-
-        $model->addData($data);
-        try {
-            $model->save();
-            // clear translation cache because attribute labels are stored in translation
-            Mage::app()->cleanCache([Mage_Core_Model_Translate::CACHE_TAG]);
-        } catch (Exception $e) {
-            $this->_fault('unable_to_save', $e->getMessage());
-        }
+        $this->checkFrontendClass($data);
+        $model->addData($this->removeLockedFields($model, $data));
+        $this->saveAttribute($model);
         return true;
     }
 
@@ -417,7 +430,8 @@ class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Re
     }
 
     /**
-     * Prepare request input data for saving
+     * Prepare request input data for saving. $data keeps only the fields of ALLOWED_FIELDS, from the input and
+     * from additional_fields, with the scope and the labels in the form of the model.
      *
      * @param array $data input data
      */
@@ -425,36 +439,90 @@ class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Re
     {
         /** @var Mage_Catalog_Helper_Data $helperCatalog */
         $helperCatalog = Mage::helper('catalog');
+        $input = $data;
+        $allowed = array_flip(static::ALLOWED_FIELDS);
+        $data = array_intersect_key($input, $allowed);
 
-        if ($data['scope'] == 'global') {
-            $data['is_global'] = Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_GLOBAL;
-        } elseif ($data['scope'] == 'website') {
-            $data['is_global'] = Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_WEBSITE;
-        } else {
-            $data['is_global'] = Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_STORE;
-        }
+        $data['is_global'] = match ($input['scope'] ?? null) {
+            'global' => Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_GLOBAL,
+            'website' => Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_WEBSITE,
+            default => Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_STORE,
+        };
         $data['is_configurable'] ??= 0;
         $data['is_filterable'] ??= 0;
         $data['is_filterable_in_search'] ??= 0;
         $data['apply_to'] ??= [];
-        // set frontend labels array with store_id as keys
-        if (isset($data['frontend_label']) && is_array($data['frontend_label'])) {
+
+        $label = $input['frontend_label'] ?? null;
+        if (is_array($label)) {
             $labels = [];
-            foreach ($data['frontend_label'] as $label) {
-                $storeId = $label['store_id'];
-                $labelText = $helperCatalog->stripTags($label['label']);
-                $labels[$storeId] = $labelText;
+            foreach ($label as $storeLabel) {
+                if (is_array($storeLabel) && isset($storeLabel['store_id'], $storeLabel['label'])) {
+                    $labels[$storeLabel['store_id']] = $helperCatalog->stripTags((string) $storeLabel['label']);
+                }
             }
             $data['frontend_label'] = $labels;
+        } elseif (is_scalar($label)) {
+            $data['frontend_label'] = $helperCatalog->stripTags((string) $label);
         }
-        // set additional fields
-        if (isset($data['additional_fields']) && is_array($data['additional_fields'])) {
-            $data = array_merge($data, $data['additional_fields']);
-            unset($data['additional_fields']);
+
+        if (is_array($input['additional_fields'] ?? null)) {
+            $data = array_merge($data, array_intersect_key($input['additional_fields'], $allowed));
         }
-        //default value
-        if (!empty($data['default_value'])) {
+
+        if (!empty($data['default_value']) && is_string($data['default_value'])) {
             $data['default_value'] = $helperCatalog->stripTags($data['default_value']);
+        }
+    }
+
+    /**
+     * Fault when $data sets an input validation class that the admin form does not offer. The templates print
+     * the class in an HTML class attribute.
+     *
+     * @param array<string, mixed> $data
+     * @throws Mage_Api_Exception
+     */
+    protected function checkFrontendClass(array $data): void
+    {
+        $class = $data['frontend_class'] ?? null;
+        if ($class === null || $class === '') {
+            return;
+        }
+
+        $helper = Mage::helper('eav');
+        $classes = array_values(array_filter(
+            array_column($helper->getFrontendClasses(Mage_Catalog_Model_Product::ENTITY), 'value'),
+            boolval(...),
+        ));
+        if (!in_array($class, $classes, true)) {
+            $this->_fault('invalid_parameters', $helper->__('The input validation must be one of: %s', implode(', ', $classes)));
+        }
+    }
+
+    /**
+     * Return $data without the fields that the admin form locks for this attribute.
+     *
+     * @param array<string, mixed> $data
+     * @return array<string, mixed>
+     */
+    protected function removeLockedFields(Mage_Catalog_Model_Resource_Eav_Attribute $model, array $data): array
+    {
+        $locked = Mage::helper('eav')->getAttributeLockedFields(Mage_Catalog_Model_Product::ENTITY)[$model->getAttributeCode()] ?? [];
+        return array_diff_key($data, array_flip($locked));
+    }
+
+    /**
+     * Save $model and clear the translation cache, which holds the attribute labels.
+     *
+     * @throws Mage_Api_Exception
+     */
+    protected function saveAttribute(Mage_Catalog_Model_Resource_Eav_Attribute $model): void
+    {
+        try {
+            $model->save();
+            Mage::app()->cleanCache([Mage_Core_Model_Translate::CACHE_TAG]);
+        } catch (Exception $e) {
+            $this->_fault('unable_to_save', $e->getMessage());
         }
     }
 
