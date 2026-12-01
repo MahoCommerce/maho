@@ -577,19 +577,15 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      * @param string $value raw parameters
      * @param string $default default value
      * @return string
-     * @throws Mage_Core_Exception
      */
     #[\Override]
     protected function _getVariable($value, $default = '{no_value_defined}')
     {
-        Mage::register('varProcessing', true);
         try {
-            $result = parent::_getVariable($value, $default);
+            return parent::_getVariable($value, $default);
         } catch (Exception $e) {
-            $result = '';
             Mage::logException($e);
+            return '';
         }
-        Mage::unregister('varProcessing');
-        return $result;
     }
 }

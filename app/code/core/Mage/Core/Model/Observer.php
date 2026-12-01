@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2023 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Core
@@ -59,16 +59,16 @@ class Mage_Core_Model_Observer
     }
 
     /**
-     * Checks method availability for processing in variable
+     * Refuse to save or delete a model while a template filter evaluates an expression
      *
-     * @throws Exception
+     * @throws Mage_Core_Exception
      * @return Mage_Core_Model_Observer
      */
     #[Maho\Config\Observer('model_save_before')]
     #[Maho\Config\Observer('model_delete_before')]
     public function secureVarProcessing(\Maho\Event\Observer $observer)
     {
-        if (Mage::registry('varProcessing')) {
+        if (\Maho\Filter\Template::isProcessingVariable()) {
             Mage::throwException(Mage::helper('core')->__('Disallowed template variable method.'));
         }
         return $this;

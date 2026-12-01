@@ -19,6 +19,47 @@ your order {{var order.increment_id}} has shipped.
 
 For object properties (`order.increment_id`), Maho first looks for a real getter method (`getIncrementId()`) and falls back to raw data access, so computed values like `order.billing_address` resolve the same way they do in PHP code.
 
+### Methods that a template can call
+
+A template is edited in the admin, and an admin role that can edit a template cannot always run code or see the store configuration. So an expression in `{{var}}`, `{{depend}}`, `{{if}}` or a `$` parameter can call only these methods:
+
+- A method whose name starts with `get`, `is` or `has`, with no arguments: `order.getCustomerName()`, `order.getIsNotVirtual()`.
+- A method that a module declares under `global/template/variable_methods`, with or without arguments. The declaration allows the method on the class and on its subclasses.
+
+Maho declares these methods:
+
+| Class | Method | Example |
+|-------|--------|---------|
+| `Mage_Core_Model_Store` | `getConfig` | `{{var store.getConfig('general/store_information/name')}}` |
+| `Mage_Core_Model_Store` | `getUrl` | `{{var store.getUrl('customer/account')}}` |
+| `Mage_Customer_Model_Address_Abstract` | `format` | `{{var order.getBillingAddress().format('html')}}` |
+| `Mage_Sales_Model_Order` | `getCreatedAtFormated` | `{{var order.getCreatedAtFormated('long')}}` |
+
+The filter does not call any other method: a setter, `getDataUsingMethod()`, a getter with arguments such as `getConfigData('field')`, or a method that saves, sends or decrypts. The expression renders as empty, and the system log gets a line that names the class and the method.
+
+A module whose template must call a method with arguments declares the method in its `config.xml`:
+
+```xml
+<config>
+    <global>
+        <template>
+            <variable_methods>
+                <mymodule_item_getlabel>
+                    <class>Mymodule_Model_Item</class>
+                    <method>getLabel</method>
+                </mymodule_item_getlabel>
+            </variable_methods>
+        </template>
+    </global>
+</config>
+```
+
+While an expression runs, a template cannot get a secret through any method:
+
+- `Mage::helper('core')->decrypt()` and `tryDecrypt()` return an empty string.
+- `Mage_Core_Model_Store::getConfig()` returns an empty value for an encrypted config path, such as an API password. A group that contains an encrypted path returns its other values. A path with an attribute selector, such as `system/smtp@x=/password`, returns an empty value.
+- A save or a delete of a model throws an exception.
+
 ## Conditions: `{{if}}` and `{{depend}}`
 
 `{{if}}` renders one of two branches, `{{depend}}` renders its body only when the condition holds:
@@ -73,7 +114,7 @@ The full syntax is documented in the [ExpressionLanguage reference](https://symf
 Template authors get the same power in conditions as in `{{var}}`, no more:
 
 - The ExpressionLanguage `constant()` function is disabled, so templates cannot read PHP or class constants.
-- `getConfig()` calls against encrypted configuration paths (API passwords, keys) are neutralized, mirroring the protection applied to `{{var}}` output.
+- A condition calls only the methods that `{{var}}` can call, and reads no secret. See [Methods that a template can call](#methods-that-a-template-can-call).
 
 ## Includes: `{{include}}` and `{{template}}`
 
