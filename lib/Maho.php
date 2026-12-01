@@ -203,11 +203,12 @@ final class Maho
     }
 
     /**
-     * Return the absolute path to a class file
+     * Return the absolute path to a class file, or false when the autoloader does not know the class
      */
     public static function findClassFile(string $class): string|false
     {
-        return realpath(self::getComposerAutoloader()->findFile($class));
+        $file = self::getComposerAutoloader()->findFile($class);
+        return $file === false ? false : realpath($file);
     }
 
     /**
