@@ -25,15 +25,25 @@ it('resolves an alias of a group without a config node to the class that core us
     'block' => ['block', 'tax/checkout_tax'],
 ]);
 
-it('reports an alias as unresolved when the class file does not exist', function (string $alias, string $class): void {
+it('reports an alias as unresolved when the class file does not exist', function (string $alias, string $class, bool $declared): void {
+    expect((bool) Mage::getConfig()->getNode('global/helpers/' . explode('/', $alias)[0]))->toBe($declared);
+
     $resolved = new Maho_Intelligence_Model_Provider_ClassAlias()->resolveAlias('helper', $alias);
 
     expect($resolved['file'])->toBeNull()
         ->and($resolved['error'])->toBe("Class not found: {$class}");
 })->with([
-    'group without a config node' => ['nosuchgroup/thing', 'Mage_Nosuchgroup_Helper_Thing'],
-    'declared group' => ['cms/nosuchhelper', 'Mage_Cms_Helper_Nosuchhelper'],
+    'group without a config node' => ['nosuchgroup/thing', 'Mage_Nosuchgroup_Helper_Thing', false],
+    'declared group' => ['giftcard/nosuchhelper', 'Maho_Giftcard_Helper_Nosuchhelper', true],
 ]);
+
+it('keeps the rewrites of the group in the context of an alias whose class file does not exist', function (): void {
+    $context = Mage::getModel('intelligence/provider_classContext')->getContext('block', 'adminhtml/nosuchblock');
+
+    expect($context['error'])->toBe('Class not found: Mage_Adminhtml_Block_Nosuchblock')
+        ->and($context['all_rewrites_for_group'] ?? [])
+        ->toHaveKey('adminhtml/sales_order_totals', 'Maho_Giftcard_Block_Adminhtml_Sales_Order_Totals');
+});
 
 it('lists the aliases of a group without a config node for completion', function (): void {
     $aliases = new Maho_Intelligence_Model_Provider_ClassAlias()->getAllAliases('helper');

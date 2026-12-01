@@ -34,12 +34,14 @@ class Maho_Intelligence_Model_Provider_ClassContext
 
         if (isset($resolved['error'])) {
             $result['error'] = $resolved['error'];
-            return $result;
         }
 
         $className = $resolved['class'];
+        if ($className === null) {
+            return $result;
+        }
 
-        if ($className && class_exists($className)) {
+        if (class_exists($className)) {
             $result['hierarchy'] = $this->getClassHierarchy($className);
             $result['module'] = $this->detectModule($className);
         }
