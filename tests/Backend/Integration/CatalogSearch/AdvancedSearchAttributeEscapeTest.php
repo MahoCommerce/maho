@@ -25,7 +25,7 @@ function advancedSearchFormHtml(Mage_Catalog_Model_Resource_Eav_Attribute $attri
     $collection->addItem($attribute);
 
     $design = Mage::getDesign();
-    $state = $design->getState();
+    [$area, $package, $theme] = [$design->getArea(), $design->getPackageName(), $design->getTheme('skin')];
     $design->setArea(Mage_Core_Model_App_Area::AREA_FRONTEND)->setPackageName('base')->setTheme('default');
     try {
         $block = new class extends Mage_CatalogSearch_Block_Advanced_Form {
@@ -43,7 +43,7 @@ function advancedSearchFormHtml(Mage_Catalog_Model_Resource_Eav_Attribute $attri
         $block->setTemplate('catalogsearch/advanced/form.phtml');
         return $block->toHtml();
     } finally {
-        $design->setState($state);
+        $design->setArea($area)->setPackageName($package)->setTheme($theme);
     }
 }
 
