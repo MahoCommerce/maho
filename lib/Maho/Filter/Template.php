@@ -27,6 +27,29 @@ class Template
     public const string CONSTRUCTION_IF_PATTERN = '/{{if\s*(.*?)}}(.*?)({{else}}(.*?))?{{\\/if\s*}}/si';
 
     /**
+     * Config node with the methods that a template expression can call with arguments.
+     *
+     * Each child declares one method of one class, and the subclasses get it too:
+     * <entry_name><class>Mage_Sales_Model_Order</class><method>getCreatedAtFormated</method></entry_name>
+     */
+    public const string XML_PATH_VARIABLE_METHODS = 'global/template/variable_methods';
+
+    /**
+     * Name of a method that a template expression can call with no arguments
+     */
+    public const string VARIABLE_GETTER_PATTERN = '/^(?:get|is|has)/i';
+
+    /**
+     * Number of template expressions that the filters evaluate now. A getter can render a template of its own.
+     */
+    protected static int $variableProcessingDepth = 0;
+
+    /**
+     * @var list<array{0: string, 1: string}>|null pairs of a class name and a lower-case method name
+     */
+    protected ?array $allowedVariableMethods = null;
+
+    /**
      * Assigned template variables
      *
      * @var array<string, mixed>
@@ -274,63 +297,126 @@ class Template
     protected function _getVariable($value, $default = '{no_value_defined}')
     {
         \Maho\Profiler::start('email_template_proccessing_variables');
-        $tokenizer = new Variable();
-        $tokenizer->setString($value);
-        $stackVars = $tokenizer->tokenize();
         $result = $default;
-        $last = 0;
-        /** @var \Mage_Adminhtml_Model_Email_PathValidator $emailPathValidator */
-        $emailPathValidator = $this->getEmailPathValidator();
-        for ($i = 0; $i < count($stackVars); $i++) {
-            if ($i == 0 && isset($this->_templateVars[$stackVars[$i]['name']])) {
-                // Getting of template value
-                $stackVars[$i]['variable'] = & $this->_templateVars[$stackVars[$i]['name']];
-            } elseif (isset($stackVars[$i - 1]['variable']) && $stackVars[$i - 1]['variable'] instanceof DataObject) {
-                // If object calling methods or getting properties
-                if ($stackVars[$i]['type'] == 'property') {
-                    $caller = 'get' . uc_words($stackVars[$i]['name'], '');
-                    $stackVars[$i]['variable'] = method_exists($stackVars[$i - 1]['variable'], $caller)
-                        ? $stackVars[$i - 1]['variable']->$caller()
-                        : $stackVars[$i - 1]['variable']->getData($stackVars[$i]['name']);
-                } elseif ($stackVars[$i]['type'] == 'method') {
-                    // Calling of object method
-                    if (method_exists($stackVars[$i - 1]['variable'], $stackVars[$i]['name'])
-                        || str_starts_with($stackVars[$i]['name'], 'get')
-                    ) {
-                        // These methods can return a decrypted config value: getDataUsingMethod() calls a getter by name
-                        if (in_array(strtolower($stackVars[$i]['name']), ['getconfigdata', 'getdatausingmethod'], true)) {
-                            $stackVars[$i]['variable'] = null;
-                            $last = $i;
-                            continue;
+        self::$variableProcessingDepth++;
+        try {
+            $tokenizer = new Variable();
+            $tokenizer->setString($value);
+            $stackVars = $tokenizer->tokenize();
+            $last = 0;
+            for ($i = 0; $i < count($stackVars); $i++) {
+                if ($i == 0 && isset($this->_templateVars[$stackVars[$i]['name']])) {
+                    // Getting of template value
+                    $stackVars[$i]['variable'] = & $this->_templateVars[$stackVars[$i]['name']];
+                } elseif (isset($stackVars[$i - 1]['variable']) && $stackVars[$i - 1]['variable'] instanceof DataObject) {
+                    $object = $stackVars[$i - 1]['variable'];
+                    if ($stackVars[$i]['type'] == 'property') {
+                        $caller = 'get' . uc_words($stackVars[$i]['name'], '');
+                        $stackVars[$i]['variable'] = method_exists($object, $caller)
+                            ? $object->$caller()
+                            : $object->getData($stackVars[$i]['name']);
+                    } elseif ($stackVars[$i]['type'] == 'method') {
+                        $method = $stackVars[$i]['name'];
+                        $args = $stackVars[$i]['args'] ?? [];
+                        if (method_exists($object, $method) || str_starts_with($method, 'get')) {
+                            if ($this->isMethodCallAllowed($object, $method, $args)) {
+                                $stackVars[$i]['variable'] = $object->{$method}(...$args);
+                            } else {
+                                $this->logDisallowedMethodCall($object, $method);
+                            }
                         }
-                        $isEncrypted = false;
-                        if (strcasecmp($stackVars[$i]['name'], 'getConfig') === 0) {
-                            $isEncrypted = $emailPathValidator->isValid($stackVars[$i]['args']);
-                        }
-                        $stackVars[$i]['variable'] = $stackVars[$i - 1]['variable']->{$stackVars[$i]['name']}(
-                            ...($isEncrypted ? [null] : $stackVars[$i]['args']),
-                        );
                     }
+                    $last = $i;
                 }
-                $last = $i;
             }
-        }
 
-        if (isset($stackVars[$last]['variable'])) {
-            // If value for construction exists set it
-            $result = $stackVars[$last]['variable'];
+            if (isset($stackVars[$last]['variable'])) {
+                // If value for construction exists set it
+                $result = $stackVars[$last]['variable'];
+            }
+        } finally {
+            self::$variableProcessingDepth--;
+            \Maho\Profiler::stop('email_template_proccessing_variables');
         }
-        \Maho\Profiler::stop('email_template_proccessing_variables');
         return $result;
     }
 
     /**
-     * Retrieve model object
+     * Return true when a template expression can call $method on $object with $args.
      *
-     * @return \Mage_Adminhtml_Model_Email_PathValidator
+     * A method that a module declares under XML_PATH_VARIABLE_METHODS for the class of $object, or
+     * for a parent class, takes any arguments. Any other method must have a name that starts with
+     * get, is or has, and the template must give it no arguments.
+     *
+     * @param list<float|string> $args
      */
-    protected function getEmailPathValidator()
+    protected function isMethodCallAllowed(object $object, string $method, array $args): bool
     {
-        return \Mage::getModel('adminhtml/email_pathValidator');
+        if (preg_match('/^[A-Za-z_][A-Za-z0-9_]*$/', $method) !== 1) {
+            return false;
+        }
+
+        // A call with too few arguments throws ArgumentCountError, which the filters do not catch
+        if (method_exists($object, $method)
+            && new \ReflectionMethod($object, $method)->getNumberOfRequiredParameters() > count($args)
+        ) {
+            return false;
+        }
+
+        $methodKey = strtolower($method);
+        foreach ($this->getAllowedVariableMethods() as [$class, $allowedMethod]) {
+            if ($allowedMethod === $methodKey && $object instanceof $class) {
+                return true;
+            }
+        }
+
+        return $args === [] && preg_match(self::VARIABLE_GETTER_PATTERN, $method) === 1;
+    }
+
+    /**
+     * Return the methods that a template expression can call with arguments.
+     *
+     * @return list<array{0: string, 1: string}> pairs of a class name and a lower-case method name
+     */
+    public function getAllowedVariableMethods(): array
+    {
+        if ($this->allowedVariableMethods === null) {
+            $this->allowedVariableMethods = [];
+            $node = \Mage::getConfig()?->getNode(self::XML_PATH_VARIABLE_METHODS);
+            if ($node) {
+                foreach ($node->children() as $entry) {
+                    $class = trim((string) $entry->class);
+                    $method = trim((string) $entry->method);
+                    if ($class !== '' && $method !== '') {
+                        $this->allowedVariableMethods[] = [$class, strtolower($method)];
+                    }
+                }
+            }
+        }
+
+        return $this->allowedVariableMethods;
+    }
+
+    /**
+     * Return true while a filter evaluates a template expression.
+     *
+     * Code that returns a secret, such as a decrypted value, returns nothing while this is true.
+     */
+    public static function isProcessingVariable(): bool
+    {
+        return self::$variableProcessingDepth > 0;
+    }
+
+    /**
+     * Write a refused method call to the system log, so that the merchant can find the template.
+     */
+    protected function logDisallowedMethodCall(object $object, string $method): void
+    {
+        \Mage::log(sprintf(
+            'Security problem: a template called %s::%s(), which is not allowed. To allow it, declare the method under %s.',
+            $object::class,
+            preg_replace('/[^A-Za-z0-9_]/', '?', $method),
+            self::XML_PATH_VARIABLE_METHODS,
+        ), \Mage::LOG_WARNING);
     }
 }
