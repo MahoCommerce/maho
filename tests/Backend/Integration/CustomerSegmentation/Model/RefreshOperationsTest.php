@@ -11,8 +11,15 @@ uses(Tests\MahoBackendTestCase::class);
 
 describe('Segment Refresh Operations', function () {
     beforeEach(function () {
-        createRefreshTestCustomers();
-        createRefreshTestOrders();
+        $this->customers = createRefreshTestCustomers();
+    });
+
+    afterEach(function () {
+        Mage::register('isSecureArea', true, true);
+        foreach ($this->customers as $customer) {
+            $customer->delete();
+        }
+        Mage::unregister('isSecureArea');
     });
 
     test('can refresh segment manually', function () {
@@ -164,7 +171,10 @@ describe('Segment Refresh Operations', function () {
     });
 
     // Helper methods
-    function createRefreshTestCustomers(): void
+    /**
+     * @return list<Mage_Customer_Model_Customer>
+     */
+    function createRefreshTestCustomers(): array
     {
         $uniqueId = uniqid('refresh_', true);
         $customers = [
@@ -191,38 +201,11 @@ describe('Segment Refresh Operations', function () {
             ],
         ];
 
+        $created = [];
         foreach ($customers as $customerData) {
-            $customer = Mage::getModel('customer/customer');
-            $customer->setData($customerData);
-            $customer->save();
+            $created[] = Mage::getModel('customer/customer')->setData($customerData)->save();
         }
-    }
-
-    function createRefreshTestOrders(): void
-    {
-        $customerCollection = Mage::getModel('customer/customer')->getCollection();
-
-        $orderData = [
-            ['grand_total' => 75.50, 'status' => 'pending'],
-            ['grand_total' => 150.00, 'status' => 'processing'],
-            ['grand_total' => 25.00, 'status' => 'pending'],
-        ];
-
-        $orderIndex = 0;
-        foreach ($customerCollection as $customer) {
-            if ($orderIndex < count($orderData)) {
-                $order = Mage::getModel('sales/order');
-                $order->setCustomerId($customer->getId());
-                $order->setCustomerEmail($customer->getEmail());
-                $order->setGrandTotal($orderData[$orderIndex]['grand_total']);
-                $order->setBaseGrandTotal($orderData[$orderIndex]['grand_total']);
-                $order->setData('state', orderStateForStatus($orderData[$orderIndex]['status']));
-                $order->setStatus($orderData[$orderIndex]['status']);
-                $order->save();
-
-                $orderIndex++;
-            }
-        }
+        return $created;
     }
 
     function createRefreshTestSegment(string $name, array $conditions): Maho_CustomerSegmentation_Model_Segment
