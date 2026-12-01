@@ -10,21 +10,13 @@
 
 class Mage_Adminhtml_Sales_Order_View_GiftmessageController extends Mage_Adminhtml_Controller_Action
 {
-<<<<<<< HEAD
-    /**
-     * ACL resource
-     * @see Mage_Adminhtml_Controller_Action::_isAllowed()
-     */
-    public const ADMIN_RESOURCE = 'sales/order';
-=======
-    public const string ADMIN_RESOURCE = 'sales/order/actions/view';
+    public const ADMIN_RESOURCE = 'sales/order/actions/view';
 
     /**
      * The gift message fields that the order view posts. Another field, such as gift_message_id,
      * changes which message the save writes.
      */
     protected const array GIFTMESSAGE_FIELDS = ['type', 'sender', 'recipient', 'message'];
->>>>>>> 358034a5 (Fixed the security issues that OpenMage 20.19.2 fixed: admin permissions, escaping, attribute codes, legacy API, layout updates and Dataflow profiles (#2045))
 
     /**
      * Additional initialization

@@ -107,16 +107,12 @@ function updateProgress(sessionId, idx, time, memory) {
         return [];
     }
 
-<<<<<<< HEAD
-    protected function _parseCallback($callback, $defaultMethod = null)
-=======
     /**
      * Create the model that $callback names, when it implements $interface. Do not create any other class.
      *
      * @param class-string $interface
      */
     protected function _parseCallback(mixed $callback, ?string $defaultMethod, string $interface): array|false
->>>>>>> 358034a5 (Fixed the security issues that OpenMage 20.19.2 fixed: admin permissions, escaping, attribute codes, legacy API, layout updates and Dataflow profiles (#2045))
     {
         if (!is_string($callback) || !preg_match('#^([a-z0-9_/]+)(::([a-z0-9_]+))?$#i', $callback, $match)) {
             return false;

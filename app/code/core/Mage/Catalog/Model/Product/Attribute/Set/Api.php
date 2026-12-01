@@ -229,15 +229,16 @@ class Mage_Catalog_Model_Product_Attribute_Set_Api extends Mage_Api_Model_Resour
      */
     protected function _initProductAttributeSet(mixed $attributeSetId, string $fault = 'invalid_attribute_set_id'): Mage_Eav_Model_Entity_Attribute_Set
     {
-        if (!is_numeric($attributeSetId)) {
+        /** @var Mage_Eav_Model_Entity_Attribute_Set $attributeSet */
+        $attributeSet = Mage::getModel('eav/entity_attribute_set');
+        if (is_numeric($attributeSetId)) {
+            $attributeSet->load((int) $attributeSetId);
+        }
+        if (!$attributeSet->getId() || (int) $attributeSet->getEntityTypeId() !== $this->_getProductEntityTypeId()) {
             $this->_fault($fault);
         }
 
-        try {
-            return Mage::getService('eav/attribute_set')->getById((int) $attributeSetId, Mage_Catalog_Model_Product::ENTITY);
-        } catch (Mage_Core_Exception_NoSuchEntity) {
-            $this->_fault($fault);
-        }
+        return $attributeSet;
     }
 
     /**

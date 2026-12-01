@@ -15,7 +15,7 @@ function useTemplateAreaTestDesign(string $area): void
 {
     $design = Mage::getModel('core/design_package');
     if ($area === Mage_Core_Model_App_Area::AREA_ADMINHTML) {
-        $design->applyAdminDesign();
+        $design->setArea($area)->setPackageName('default')->setTheme('default');
     } else {
         $design->setArea($area);
     }

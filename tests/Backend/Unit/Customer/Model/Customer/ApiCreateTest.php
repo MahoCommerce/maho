@@ -22,7 +22,7 @@ function customerCreateApiFault(callable $call): Mage_Api_Exception
 
 function customerCreateApiPrepare(object $subject, mixed ...$args): mixed
 {
-    return (new ReflectionMethod($subject, '_prepareDataForCreate'))->invoke($subject, ...$args);
+    return new ReflectionMethod($subject, '_prepareDataForCreate')->invoke($subject, ...$args);
 }
 
 describe('Mage_Customer_Model_Customer_Api::create()', function () {

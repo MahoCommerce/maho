@@ -28,7 +28,7 @@ class OrderTemplateEscapingHistoryStub extends Mage_Adminhtml_Block_Sales_Order_
     #[\Override]
     public function getOrder(): Mage_Sales_Model_Order
     {
-        return $this->order ??= (new OrderTemplateEscapingOrderStub())->setData('status', 'pending');
+        return $this->order ??= new OrderTemplateEscapingOrderStub()->setData('status', 'pending');
     }
 
     #[\Override]

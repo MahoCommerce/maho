@@ -169,11 +169,20 @@ class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Re
         }
 
         $this->_prepareDataForSave($data);
+        $this->checkFrontendClass($data);
+
         /** @var Mage_Catalog_Model_Resource_Eav_Attribute $model */
-        $model = $this->getAttributeService()->newAttribute(Mage_Catalog_Model_Product::ENTITY);
+        $model = Mage::getModel('catalog/resource_eav_attribute');
+        /** @var Mage_Catalog_Helper_Product $helper */
+        $helper = Mage::helper('catalog/product');
         $model->addData($data)
             ->setAttributeCode($code)
-            ->setData('frontend_input', $frontendInput);
+            ->setData('frontend_input', $frontendInput)
+            ->setData('source_model', $helper->getAttributeSourceModelByInputType($frontendInput))
+            ->setData('backend_model', $helper->getAttributeBackendModelByInputType($frontendInput))
+            ->setData('backend_type', $model->getBackendTypeByInput($frontendInput))
+            ->setData('is_user_defined', 1)
+            ->setEntityTypeId($this->_entityTypeId);
         $this->saveAttribute($model);
 
         return (int) $model->getId();
@@ -199,7 +208,8 @@ class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Re
         }
 
         $this->_prepareDataForSave($data);
-        $model->addData($data);
+        $this->checkFrontendClass($data);
+        $model->addData($this->removeLockedFields($model, $data));
         $this->saveAttribute($model);
         return true;
     }
@@ -466,23 +476,54 @@ class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Re
     }
 
     /**
-     * Save $model through the attribute service, which checks it as the admin form and the REST API do.
+     * Fault when $data sets an input validation class that the admin form does not offer. The templates print
+     * the class in an HTML class attribute.
+     *
+     * @param array<string, mixed> $data
+     * @throws Mage_Api_Exception
+     */
+    protected function checkFrontendClass(array $data): void
+    {
+        $class = $data['frontend_class'] ?? null;
+        if ($class === null || $class === '') {
+            return;
+        }
+
+        $helper = Mage::helper('eav');
+        $classes = array_values(array_filter(
+            array_column($helper->getFrontendClasses(Mage_Catalog_Model_Product::ENTITY), 'value'),
+            boolval(...),
+        ));
+        if (!in_array($class, $classes, true)) {
+            $this->_fault('invalid_parameters', $helper->__('The input validation must be one of: %s', implode(', ', $classes)));
+        }
+    }
+
+    /**
+     * Return $data without the fields that the admin form locks for this attribute.
+     *
+     * @param array<string, mixed> $data
+     * @return array<string, mixed>
+     */
+    protected function removeLockedFields(Mage_Catalog_Model_Resource_Eav_Attribute $model, array $data): array
+    {
+        $locked = Mage::helper('eav')->getAttributeLockedFields(Mage_Catalog_Model_Product::ENTITY)[$model->getAttributeCode()] ?? [];
+        return array_diff_key($data, array_flip($locked));
+    }
+
+    /**
+     * Save $model and clear the translation cache, which holds the attribute labels.
      *
      * @throws Mage_Api_Exception
      */
     protected function saveAttribute(Mage_Catalog_Model_Resource_Eav_Attribute $model): void
     {
         try {
-            $this->getAttributeService()->save($model);
+            $model->save();
+            Mage::app()->cleanCache([Mage_Core_Model_Translate::CACHE_TAG]);
         } catch (Exception $e) {
             $this->_fault('unable_to_save', $e->getMessage());
         }
-    }
-
-    protected function getAttributeService(): Mage_Eav_Service_Attribute
-    {
-        /** @var Mage_Eav_Service_Attribute */
-        return Mage::getService('eav/attribute');
     }
 
     /**

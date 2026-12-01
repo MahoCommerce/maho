@@ -8,7 +8,7 @@
 
 declare(strict_types=1);
 
-use Tests\Helpers\AdminApiParity;
+use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
 
 uses(Tests\MahoBackendTestCase::class);
 
@@ -20,8 +20,8 @@ uses(Tests\MahoBackendTestCase::class);
 function attributeCodeFormatNew(mixed $code): Mage_Catalog_Model_Resource_Eav_Attribute
 {
     /** @var Mage_Catalog_Model_Resource_Eav_Attribute $attribute */
-    $attribute = Mage::getService('eav/attribute')->newAttribute(Mage_Catalog_Model_Product::ENTITY);
-    return $attribute->addData([
+    $attribute = Mage::getModel('catalog/resource_eav_attribute');
+    return $attribute->setEntityTypeId(attributeCodeFormatProductTypeId())->addData([
         'attribute_code' => $code,
         'frontend_input' => 'text',
         'frontend_label' => 'Pest Code Format',
@@ -29,6 +29,49 @@ function attributeCodeFormatNew(mixed $code): Mage_Catalog_Model_Resource_Eav_At
         'is_user_defined' => 1,
     ]);
 }
+
+function attributeCodeFormatProductTypeId(): int
+{
+    return (int) Mage::getSingleton('eav/config')->getEntityType(Mage_Catalog_Model_Product::ENTITY)->getId();
+}
+
+/**
+ * Post $post to the save action of the admin attribute form. Return the error messages of the session.
+ *
+ * @param array<string, mixed> $post
+ * @return list<string>
+ */
+function attributeCodeFormatAdminSave(array $post, ?int $attributeId = null): array
+{
+    $request = new Mage_Core_Controller_Request_Http(SymfonyRequest::create('/index.php/admin/catalog_product_attribute/save', 'POST', $post));
+    $request->setActionName('save')->setParams($attributeId === null ? [] : ['attribute_id' => $attributeId]);
+    $controller = new Mage_Adminhtml_Catalog_Product_AttributeController($request, new Mage_Core_Controller_Response_Http());
+    (fn() => $this->_entityTypeId = attributeCodeFormatProductTypeId())->call($controller);
+
+    $session = Mage::getSingleton('adminhtml/session');
+    $session->getMessages(true);
+    $controller->saveAction();
+
+    return array_values(array_map(
+        static fn(Mage_Core_Model_Message_Abstract $message): string => (string) $message->getText(),
+        $session->getMessages(true)->getErrors(),
+    ));
+}
+
+/**
+ * The fields that the admin form must not set, with values that the saved attribute must not get.
+ */
+const ATTRIBUTE_CODE_FORMAT_PROTECTED_POST = [
+    'attribute_model' => 'core/session',
+    'backend_model' => 'core/session',
+    'backend_table' => 'admin_user',
+    'backend_type' => 'static',
+    'data_model' => 'core/session',
+    'frontend_input_renderer' => 'core/text',
+    'frontend_model' => 'core/session',
+    'is_user_defined' => 0,
+    'source_model' => 'core/session',
+];
 
 function attributeCodeFormatCleanup(): void
 {
@@ -47,11 +90,6 @@ beforeEach(function (): void {
 afterEach(function (): void {
     attributeCodeFormatCleanup();
     Mage::unregister('entity_attribute');
-});
-
-it('refuses a code with a line break at the end in the attribute service', function (): void {
-    expect(fn() => Mage::getService('eav/attribute')->save(attributeCodeFormatNew("pest_fmt_service\n")))
-        ->toThrow(Mage_Core_Exception_Input::class);
 });
 
 it('refuses a new code that is not an identifier in a direct save of the model', function (mixed $code): void {
@@ -126,16 +164,43 @@ it('saves an attribute whose stored code is not an identifier while the code doe
         ->toBe('Pest Code Format changed');
 });
 
-it('ignores an input renderer class that the admin form posts', function (): void {
-    $result = AdminApiParity::admin(Mage_Adminhtml_Catalog_Product_AttributeController::class, 'save', [
+it('ignores the storage and the model classes that the admin form posts for a new attribute', function (): void {
+    $errors = attributeCodeFormatAdminSave([
         'attribute_code' => 'pest_fmt_renderer',
         'frontend_input' => 'text',
         'frontend_label' => ['Pest Renderer'],
-        'frontend_input_renderer' => 'core/text',
-    ]);
+    ] + ATTRIBUTE_CODE_FORMAT_PROTECTED_POST);
 
     $attribute = Mage::getModel('catalog/resource_eav_attribute')->loadByCode(Mage_Catalog_Model_Product::ENTITY, 'pest_fmt_renderer');
-    expect($result['errors'])->toBe([])
+    expect($errors)->toBe([])
         ->and($attribute->getId())->not->toBeNull()
+        ->and($attribute->getBackendType())->toBe('varchar')
+        ->and($attribute->getIsUserDefined())->toBeTrue()
+        ->and($attribute->getData('backend_table'))->toBeNull()
+        ->and($attribute->getData('backend_model'))->toBeNull()
+        ->and($attribute->getData('source_model'))->toBeNull()
+        ->and($attribute->getData('frontend_model'))->toBeNull()
+        ->and($attribute->getData('attribute_model'))->toBeNull()
+        ->and($attribute->getData('data_model'))->toBeNull()
         ->and($attribute->getData('frontend_input_renderer'))->toBeNull();
+});
+
+it('ignores the storage and the model classes that the admin form posts for an existing attribute', function (): void {
+    $attribute = attributeCodeFormatNew('pest_fmt_existing');
+    $attribute->save();
+
+    $errors = attributeCodeFormatAdminSave(['frontend_label' => ['Pest Existing']] + ATTRIBUTE_CODE_FORMAT_PROTECTED_POST, (int) $attribute->getId());
+
+    $loaded = Mage::getModel('catalog/resource_eav_attribute')->load($attribute->getId());
+    expect($errors)->toBe([])
+        ->and($loaded->getFrontendLabel())->toBe('Pest Existing')
+        ->and($loaded->getBackendType())->toBe('varchar')
+        ->and($loaded->getIsUserDefined())->toBeTrue()
+        ->and($loaded->getData('backend_table'))->toBeNull()
+        ->and($loaded->getData('backend_model'))->toBeNull()
+        ->and($loaded->getData('source_model'))->toBeNull()
+        ->and($loaded->getData('frontend_model'))->toBeNull()
+        ->and($loaded->getData('attribute_model'))->toBeNull()
+        ->and($loaded->getData('data_model'))->toBeNull()
+        ->and($loaded->getData('frontend_input_renderer'))->toBeNull();
 });

@@ -193,12 +193,6 @@ abstract class AbstractElement extends AbstractForm
     }
 
     /**
-<<<<<<< HEAD
-     * @param string|null $index
-     * @return string
-     */
-    public function getEscapedValue($index = null)
-=======
      * Escape a value for a quoted HTML attribute. Existing entities are not encoded again.
      */
     protected function _escapeAttribute(mixed $value): string
@@ -206,8 +200,11 @@ abstract class AbstractElement extends AbstractForm
         return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', false);
     }
 
-    public function getEscapedValue(?int $index = null): string
->>>>>>> 358034a5 (Fixed the security issues that OpenMage 20.19.2 fixed: admin permissions, escaping, attribute codes, legacy API, layout updates and Dataflow profiles (#2045))
+    /**
+     * @param string|null $index
+     * @return string
+     */
+    public function getEscapedValue($index = null)
     {
         $value = $this->getValue($index);
 

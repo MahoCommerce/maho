@@ -9523,24 +9523,6 @@ parameters:
 			path: app/code/core/Mage/Dataflow/Model/Convert/Iterator.php
 
 		-
-			rawMessage: 'Method Mage_Dataflow_Model_Session_Adapter_Iterator::_parseCallback() has no return type specified.'
-			identifier: missingType.return
-			count: 1
-			path: app/code/core/Mage/Dataflow/Model/Convert/Iterator.php
-
-		-
-			rawMessage: 'Method Mage_Dataflow_Model_Session_Adapter_Iterator::_parseCallback() has parameter $callback with no type specified.'
-			identifier: missingType.parameter
-			count: 1
-			path: app/code/core/Mage/Dataflow/Model/Convert/Iterator.php
-
-		-
-			rawMessage: 'Method Mage_Dataflow_Model_Session_Adapter_Iterator::_parseCallback() has parameter $defaultMethod with no type specified.'
-			identifier: missingType.parameter
-			count: 1
-			path: app/code/core/Mage/Dataflow/Model/Convert/Iterator.php
-
-		-
 			rawMessage: 'Method Mage_Dataflow_Model_Session_Adapter_Iterator::load() has no return type specified.'
 			identifier: missingType.return
 			count: 1

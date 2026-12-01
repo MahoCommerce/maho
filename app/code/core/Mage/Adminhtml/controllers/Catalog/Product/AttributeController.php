@@ -198,6 +198,19 @@ class Mage_Adminhtml_Catalog_Product_AttributeController extends Mage_Adminhtml_
 
             $id = $this->getRequest()->getParam('attribute_id');
 
+            // The storage and the models come from the server, never from the form. The product form creates these classes.
+            unset(
+                $data['backend_type'],
+                $data['backend_table'],
+                $data['backend_model'],
+                $data['source_model'],
+                $data['frontend_model'],
+                $data['frontend_input_renderer'],
+                $data['attribute_model'],
+                $data['data_model'],
+                $data['is_user_defined'],
+            );
+
             //validate attribute_code
             if (isset($data['attribute_code'])) {
                 if (!Mage::helper('core')->isValidRegex($data['attribute_code'], '/^(?!event$)[a-z][a-z_0-9]{1,254}$/')) {

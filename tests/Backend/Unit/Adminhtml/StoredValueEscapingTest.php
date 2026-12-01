@@ -20,7 +20,7 @@ describe('admin blocks escape stored values', function () {
         $element->setEntityAttribute(new Maho\DataObject(['is_required' => true]));
         $element->setValue(STORED_VALUE_PAYLOAD);
 
-        $html = (new ReflectionMethod($element, '_getDeleteCheckbox'))->invoke($element);
+        $html = new ReflectionMethod($element, '_getDeleteCheckbox')->invoke($element);
 
         expect($html)->not->toContain('<img')
             ->toContain('value="&quot;&gt;&lt;img src=x onerror=alert(1)&gt;" id="image_hidden"');
@@ -85,7 +85,7 @@ describe('rows of an array config field', function () {
             '_1700000000_123' => ['pattern' => 'b'],
         ]);
 
-        (new ReflectionMethod($backend, '_beforeSave'))->invoke($backend);
+        new ReflectionMethod($backend, '_beforeSave')->invoke($backend);
 
         expect(array_keys(Mage::helper('core')->jsonDecode($backend->getValue())))
             ->toBe(['_' . md5($unsafeKey), '_1700000000_123']);
@@ -99,7 +99,7 @@ describe('rows of an array config field', function () {
             '_' . md5($unsafeKey) => ['pattern' => 'b'],
         ]);
 
-        (new ReflectionMethod($backend, '_beforeSave'))->invoke($backend);
+        new ReflectionMethod($backend, '_beforeSave')->invoke($backend);
         $rows = Mage::helper('core')->jsonDecode($backend->getValue());
 
         expect(array_column($rows, 'pattern'))->toBe(['a', 'b'])
@@ -110,7 +110,7 @@ describe('rows of an array config field', function () {
 describe('the config form checks numeric and Yes/No values on the server', function () {
     $validate = function (string $fieldXml, mixed $value): void {
         $model = Mage::getModel('adminhtml/config_data');
-        (new ReflectionMethod($model, 'validateFieldValue'))->invoke($model, new Mage_Core_Model_Config_Element($fieldXml), $value);
+        new ReflectionMethod($model, 'validateFieldValue')->invoke($model, new Mage_Core_Model_Config_Element($fieldXml), $value);
     };
 
     it('accepts a valid value', function (string $fieldXml, mixed $value) use ($validate) {

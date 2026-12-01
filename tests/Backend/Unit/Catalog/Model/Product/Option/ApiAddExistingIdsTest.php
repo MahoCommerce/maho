@@ -112,7 +112,7 @@ describe('Mage_Catalog_Model_Product_Option_Value_Api::add()', function () {
 
     it('removes option_type_id and value_id from each row', function (mixed $rows, mixed $expected): void {
         $subject = new Mage_Catalog_Model_Product_Option_Value_Api();
-        expect((new ReflectionMethod($subject, '_removeExistingIds'))->invoke($subject, $rows))->toBe($expected);
+        expect(new ReflectionMethod($subject, '_removeExistingIds')->invoke($subject, $rows))->toBe($expected);
     })->with([
         'rows with IDs' => [
             [
