@@ -37,6 +37,13 @@ it('reports an alias as unresolved when the class file does not exist', function
     'declared group' => ['giftcard/nosuchhelper', 'Maho_Giftcard_Helper_Nosuchhelper', true],
 ]);
 
+it('reports a resource model alias as unresolved when the class file does not exist', function (): void {
+    $resolved = new Maho_Intelligence_Model_Provider_ClassAlias()->resolveAlias('resource_model', 'catalog/nosuchthing');
+
+    expect($resolved['file'])->toBeNull()
+        ->and($resolved['error'] ?? null)->toBe('Class not found: Mage_Catalog_Model_Resource_Nosuchthing');
+});
+
 it('keeps the rewrites of the group in the context of an alias whose class file does not exist', function (): void {
     $context = Mage::getModel('intelligence/provider_classContext')->getContext('block', 'adminhtml/nosuchblock');
 
@@ -45,8 +52,14 @@ it('keeps the rewrites of the group in the context of an alias whose class file 
         ->toHaveKey('adminhtml/sales_order_totals', 'Maho_Giftcard_Block_Adminhtml_Sales_Order_Totals');
 });
 
-it('lists the aliases of a group without a config node for completion', function (): void {
+it('lists the aliases of a group without a class prefix in the config for completion', function (string $alias, string $class): void {
+    $groupNode = Mage::getConfig()->getNode('global/helpers/' . explode('/', $alias)[0]);
+    expect($groupNode ? $groupNode->getClassName() : false)->toBeEmpty();
+
     $aliases = new Maho_Intelligence_Model_Provider_ClassAlias()->getAllAliases('helper');
 
-    expect($aliases['cms/page']['class'] ?? null)->toBe('Mage_Cms_Helper_Page');
-});
+    expect($aliases[$alias]['class'] ?? null)->toBe($class);
+})->with([
+    'group without a config node' => ['cms/page', 'Mage_Cms_Helper_Page'],
+    'config node without a class' => ['core/data', 'Mage_Core_Helper_Data'],
+]);
