@@ -315,3 +315,44 @@ it('shows the image of an out-of-stock child that matches the selected labels', 
 
     expect($result)->toBe('/c22.jpg');
 });
+
+// Child 33 is out of stock, so the product lists of option.config leave it out. The option map of the swatches keeps it.
+it('shows the image of an out-of-stock child when two swatch attributes share a label', function () {
+    $page = swatchScriptPage();
+
+    $result = $page->script("(() => {
+        ConfigurableMediaImages.setImageFallback(999997, {
+            option_labels: {
+                nero: {configurable_product: {base_image: null}, products: [31, 33, 32]},
+                bianco: {configurable_product: {base_image: null}, products: [32, 31]},
+            },
+            option_products: {101: [31, 33], 201: [32, 33]},
+            base_image: {31: '/c31.jpg', 32: '/c32.jpg', 33: '/c33.jpg'},
+        });
+        ConfigurableMediaImages.imageType = 'base_image';
+        window.optionsPrice = {productId: 999997};
+        const options = document.createElement('div');
+        options.className = 'product-options';
+        const selects = [
+            {id: 101, products: [31]},
+            {id: 201, products: [32]},
+        ].map((selected) => {
+            const select = document.createElement('select');
+            select.className = 'super-attribute-select';
+            select.add(new Option('', ''));
+            const option = new Option('nero', selected.id, true, true);
+            option.setAttribute('data-label', 'nero');
+            option.config = {id: selected.id, products: selected.products};
+            select.add(option);
+            options.append(select);
+            return select;
+        });
+        document.body.append(options);
+        let shown = null;
+        ConfigurableMediaImages.swapImage = (image) => { shown = image.getAttribute('src'); };
+        ConfigurableMediaImages.updateImage(selects[1]);
+        return shown;
+    })()");
+
+    expect($result)->toBe('/c33.jpg');
+});

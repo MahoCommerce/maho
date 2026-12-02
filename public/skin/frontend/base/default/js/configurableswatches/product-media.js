@@ -134,13 +134,15 @@ var ConfigurableMediaImages = {
         // Find all selected labels, and the child products of each selected option
         var selectedLabels = [];
         var productSets = [];
+        var optionProducts = ConfigurableMediaImages.productImages[productId]?.option_products;
 
         var superAttributeSelects = document.querySelectorAll('.product-options .super-attribute-select');
         superAttributeSelects.forEach(function(option) {
             if (option.value !== '') {
                 var selectedOption = option.options[option.selectedIndex];
                 selectedLabels.push(selectedOption.getAttribute('data-label'));
-                productSets.push(selectedOption.config?.products);
+                // The option map of a swatch keeps the children out of stock that the store shows. option.config drops them.
+                productSets.push(optionProducts?.[option.value] ?? selectedOption.config?.products);
             }
         });
 
