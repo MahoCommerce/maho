@@ -762,7 +762,11 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
                 $result['success'] = 1;
                 $result['message'] = $this->__('Item was removed successfully.');
                 Mage::dispatchEvent('ajax_cart_remove_item_success', ['id' => $id]);
-            } catch (Exception) {
+            } catch (Mage_Core_Exception $e) {
+                $result['success'] = 0;
+                $result['error'] = $e->getMessage();
+            } catch (Exception $e) {
+                Mage::logException($e);
                 $result['success'] = 0;
                 $result['error'] = $this->__('Can not remove the item.');
             }
@@ -809,7 +813,11 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
                     $result['notice'] = $quoteItem->getMessage();
                 }
                 $result['success'] = 1;
-            } catch (Exception) {
+            } catch (Mage_Core_Exception $e) {
+                $result['success'] = 0;
+                $result['error'] = $e->getMessage();
+            } catch (Exception $e) {
+                Mage::logException($e);
                 $result['success'] = 0;
                 $result['error'] = $this->__('Can not save item.');
             }
