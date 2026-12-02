@@ -18,6 +18,7 @@ function setAccountRequest(string $action, array $query): Mage_Core_Controller_R
     $request = new Mage_Core_Controller_Request_Http(
         SymfonyRequest::create('/customer/account/' . $action, 'GET', $query),
     );
+    $request->setQuery($query);
     $request->setRouteName('customer')
         ->setControllerName('account')
         ->setActionName($action)
@@ -62,9 +63,12 @@ beforeEach(function () {
         ->setLastname('Limit')
         ->setPassword('Password123!')
         ->save();
+    // The test store requires a confirmation, and setCustomerAsLoggedIn() logs out an unconfirmed customer
+    $this->customer->setConfirmation(null)->save();
 });
 
 afterEach(function () {
+    $_GET = [];
     tokenLimiter()->clear();
     Mage::register('isSecureArea', true, true);
     $this->customer->delete();

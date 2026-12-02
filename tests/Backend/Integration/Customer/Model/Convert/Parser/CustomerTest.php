@@ -34,7 +34,7 @@ it('leaves the reset token and the confirmation key out of the Dataflow customer
         }
     };
     $parser = Mage::getModel('customer/convert_parser_customer');
-    new ReflectionProperty($parser, '_batchExport')->setValue($parser, $export);
+    new ReflectionProperty($parser, '_batchExport')->setValue($parser, \Maho\DataObject\Cache::singleton()->save($export));
 
     try {
         $parser->setData([(int) $customer->getId()])->unparse();
