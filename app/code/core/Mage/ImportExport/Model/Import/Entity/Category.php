@@ -586,7 +586,8 @@ class Mage_ImportExport_Model_Import_Entity_Category extends Mage_ImportExport_M
     protected function _applyValues(Mage_Catalog_Model_Category $category, array $rowData): void
     {
         foreach ($rowData as $attrCode => $value) {
-            $value = (string) $value;
+            // The validation checks the trimmed image name, so the import uses the same name
+            $value = $attrCode === 'image' ? $this->_value($rowData, $attrCode) : (string) $value;
             if ($value === '' || in_array($attrCode, self::SKIPPED_COLUMNS, true)) {
                 continue;
             }
@@ -611,7 +612,7 @@ class Mage_ImportExport_Model_Import_Entity_Category extends Mage_ImportExport_M
             return $this->_getLandingPageIds()[$value];
         }
         if ($attrCode === 'image') {
-            return $this->_importImage(trim($value));
+            return $this->_importImage($value);
         }
         return $this->_convertLabelToValue($attrCode, $value);
     }

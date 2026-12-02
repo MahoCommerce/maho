@@ -85,10 +85,12 @@ describe('category images of an import outside its media folder', function () {
                 return $this->_getImageSource($image);
             }
 
-            public function convertImage(string $image): mixed
+            public function applyImage(string $image): mixed
             {
                 $this->_parameters = [];
-                return $this->_convertValue('image', $image);
+                $category = Mage::getModel('catalog/category');
+                $this->_applyValues($category, ['image' => $image]);
+                return $category->getData('image');
             }
         };
     });
@@ -109,7 +111,10 @@ describe('category images of an import outside its media folder', function () {
         'NUL byte' => ["a.png\0"],
     ]);
 
-    it('imports the image name that the validation checked, without spaces around it', function (): void {
-        expect($this->entity->convertImage(' a.png '))->toBe('a.png');
-    });
+    it('imports the image name that the validation checked, without spaces around it', function (string $image, ?string $expected): void {
+        expect($this->entity->applyImage($image))->toBe($expected);
+    })->with([
+        'spaces around the name' => [' a.png ', 'a.png'],
+        'only spaces' => ['   ', null],
+    ]);
 });
