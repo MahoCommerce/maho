@@ -431,7 +431,8 @@ class Mage_Checkout_Service_Cart
             throw new \Mage_Core_Exception('Custom price cannot be negative');
         }
 
-        $item = $quote->getItemById($itemId);
+        // A child item of a bundle or a configurable product is not a cart line
+        $item = $quote->getVisibleItemById($itemId);
 
         if (!$item) {
             throw new \Mage_Core_Exception_NoSuchEntity("Cart item with ID '{$itemId}' not found");
@@ -470,7 +471,7 @@ class Mage_Checkout_Service_Cart
     {
         // removeItem() is a silent no-op for an unknown ID, so guard explicitly
         // to return a 404 instead of a false-positive 200 (mirrors updateItem()).
-        if (!$quote->getItemById($itemId)) {
+        if (!$quote->getVisibleItemById($itemId)) {
             throw new \Mage_Core_Exception_NoSuchEntity("Cart item with ID '{$itemId}' not found");
         }
 
@@ -920,7 +921,7 @@ class Mage_Checkout_Service_Cart
             if (!$skipValidation) {
                 $address->collectShippingRates();
                 $rate = $address->getShippingRateByCode($shippingMethod);
-                if (!$rate || $rate->getErrorMessage()) {
+                if (!$rate || !$rate->isSelectable()) {
                     throw new \Mage_Core_Exception('Shipping method is not available for this address');
                 }
             }
@@ -1092,12 +1093,13 @@ class Mage_Checkout_Service_Cart
     }
 
     /**
-     * Assignment changes the quote's customer group, so totals must be recollected.
+     * Assignment changes the quote's customer group, so collect the totals and the shipping rates again.
      */
     public function assignCustomer(\Mage_Sales_Model_Quote $quote, \Mage_Customer_Model_Customer $customer): \Mage_Sales_Model_Quote
     {
         $quote->assignCustomer($customer);
         $quote->setCustomerIsGuest(false);
+        $quote->getShippingAddress()->setCollectShippingRates(true);
         $this->collectAndSave($quote);
 
         return $quote;

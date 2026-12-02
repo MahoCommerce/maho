@@ -183,7 +183,7 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
     #[\Override]
     public function unparse()
     {
-        $systemFields = [];
+        $systemFields = Mage::helper('customer')->getAccountTokenAttributeCodes();
         foreach ($this->getFields() as $code => $node) {
             if ($node->is('system')) {
                 $systemFields[] = $code;

@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2018-2023 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2018-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Wishlist
@@ -47,7 +47,7 @@ class Mage_Wishlist_Model_Observer extends Mage_Core_Model_Abstract
          */
         foreach ($data as $itemId => $itemInfo) {
             if (!empty($itemInfo['wishlist'])) {
-                if ($item = $cart->getQuote()->getItemById($itemId)) {
+                if ($item = $cart->getQuote()->getVisibleItemById((int) $itemId)) {
                     $productId  = $item->getProductId();
                     $buyRequest = $item->getBuyRequest();
 
@@ -57,7 +57,7 @@ class Mage_Wishlist_Model_Observer extends Mage_Core_Model_Abstract
                     $wishlist->addNewItem($productId, $buyRequest);
 
                     $productIds[] = $productId;
-                    $cart->getQuote()->removeItem($itemId);
+                    $cart->getQuote()->removeItem((int) $itemId);
                 }
             }
         }

@@ -368,8 +368,9 @@ class Mage_ImportExport_Model_Import_Entity_Category extends Mage_ImportExport_M
         $image = $this->_value($rowData, 'image');
         if ($image !== '' && isset($this->_parameters[self::PARAM_MEDIA_DIR])) {
             $source = $this->_getImageSource($image);
-            $extension = strtolower(pathinfo($source, PATHINFO_EXTENSION));
-            if (!is_file($source) || !in_array($extension, \Maho\Io\File::ALLOWED_IMAGES_EXTENSIONS, true)) {
+            if ($source === null || !is_file($source)
+                || !in_array(strtolower(pathinfo($source, PATHINFO_EXTENSION)), \Maho\Io\File::ALLOWED_IMAGES_EXTENSIONS, true)
+            ) {
                 $this->addRowError(self::ERROR_IMAGE_NOT_FOUND, $rowNum, $image);
                 return false;
             }
@@ -448,7 +449,8 @@ class Mage_ImportExport_Model_Import_Entity_Category extends Mage_ImportExport_M
     protected function _applyValues(Mage_Catalog_Model_Category $category, array $rowData): void
     {
         foreach ($rowData as $attrCode => $value) {
-            $value = (string) $value;
+            // The validation checks the trimmed image name, so the import uses the same name
+            $value = $attrCode === 'image' ? $this->_value($rowData, $attrCode) : (string) $value;
             if ($value === '' || in_array($attrCode, self::SKIPPED_COLUMNS, true)) {
                 continue;
             }
@@ -590,9 +592,15 @@ class Mage_ImportExport_Model_Import_Entity_Category extends Mage_ImportExport_M
         return $this->_landingPageIds;
     }
 
-    protected function _getImageSource(string $image): string
+    /**
+     * Return the path of the image $image in the media folder of the import, or null when $image leaves the folder.
+     */
+    protected function _getImageSource(string $image): ?string
     {
-        return rtrim((string) $this->_parameters[self::PARAM_MEDIA_DIR], '/') . '/' . ltrim($image, '/');
+        return \Maho\Io::getPathWithinDir(
+            (string) $this->_parameters[self::PARAM_MEDIA_DIR],
+            ltrim(str_replace('\\', '/', $image), '/'),
+        );
     }
 
     /**
@@ -604,6 +612,7 @@ class Mage_ImportExport_Model_Import_Entity_Category extends Mage_ImportExport_M
             return $image;
         }
         $source = $this->_getImageSource($image);
+        assert($source !== null);
         $path = Mage_Catalog_Model_Category_Attribute_Backend_Image::STORAGE_PATH . '/' . basename($source);
         $mount = Mage::getStorage('media');
         $root = $mount->localRoot();

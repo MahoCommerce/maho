@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2017-2023 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2017-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Checkout
@@ -340,7 +340,7 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
                 continue;
             }
 
-            $quoteItem = $this->getQuote()->getItemById($itemId);
+            $quoteItem = $this->getQuote()->getVisibleItemById((int) $itemId);
             if (!$quoteItem) {
                 continue;
             }
@@ -376,7 +376,7 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
         $session = $this->getCheckoutSession();
         $qtyRecalculatedFlag = false;
         foreach ($data as $itemId => $itemInfo) {
-            $item = $this->getQuote()->getItemById($itemId);
+            $item = $this->getQuote()->getVisibleItemById((int) $itemId);
             if (!$item) {
                 continue;
             }
@@ -422,7 +422,10 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
      */
     public function removeItem($itemId)
     {
-        $this->getQuote()->removeItem($itemId);
+        // A child item of a bundle or a configurable product is not a cart line, so it never goes alone
+        if ($this->getQuote()->getVisibleItemById((int) $itemId)) {
+            $this->getQuote()->removeItem($itemId);
+        }
         return $this;
     }
 
@@ -547,7 +550,7 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
     public function updateItem($itemId, $requestInfo = null, $updatingParams = null)
     {
         try {
-            $item = $this->getQuote()->getItemById($itemId);
+            $item = $this->getQuote()->getVisibleItemById((int) $itemId);
             if (!$item) {
                 Mage::throwException(Mage::helper('checkout')->__('Quote item does not exist.'));
             }

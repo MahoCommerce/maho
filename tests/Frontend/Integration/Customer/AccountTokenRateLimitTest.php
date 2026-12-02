@@ -18,6 +18,7 @@ function setAccountRequest(string $action, array $query): Mage_Core_Controller_R
     $request = new Mage_Core_Controller_Request_Http(
         SymfonyRequest::create('/customer/account/' . $action, 'GET', $query),
     );
+    $request->setQuery($query);
     $request->setRouteName('customer')
         ->setControllerName('account')
         ->setActionName($action)
@@ -62,9 +63,12 @@ beforeEach(function () {
         ->setLastname('Limit')
         ->setPassword('Password123!')
         ->save();
+    // The test store requires a confirmation, and setCustomerAsLoggedIn() logs out an unconfirmed customer
+    $this->customer->setConfirmation(null)->save();
 });
 
 afterEach(function () {
+    $_GET = [];
     tokenLimiter()->clear();
     Mage::register('isSecureArea', true, true);
     $this->customer->delete();
@@ -121,4 +125,28 @@ it('rejects a valid reset link after too many failed attempts', function () {
 
     $session = Mage::getSingleton('customer/session');
     expect($session->getData(Mage_Customer_AccountController::TOKEN_SESSION_NAME))->toBeNull();
+});
+
+it('logs in with the token of a magic link and refuses the stored hash', function () {
+    Mage::app()->getStore()->setConfig('customer/login/magic_link_enabled', '1');
+    $token = $this->customer->generateMagicLinkToken();
+    $this->customer->changeResetPasswordLinkToken($token);
+
+    dispatchAccountAction('magicLinkLogin', ['token' => hash('sha256', $token)]);
+    expect(Mage::getSingleton('customer/session')->isLoggedIn())->toBeFalse();
+
+    dispatchAccountAction('magicLinkLogin', ['token' => $token]);
+    expect((int) Mage::getSingleton('customer/session')->getCustomerId())->toBe((int) $this->customer->getId());
+});
+
+it('opens the reset form with the token of a reset link and refuses the stored hash', function () {
+    $token = Mage::helper('customer')->generateResetPasswordLinkToken();
+    $this->customer->changeResetPasswordLinkToken($token);
+    $session = Mage::getSingleton('customer/session');
+
+    dispatchAccountAction('resetPassword', ['id' => $this->customer->getId(), 'token' => hash('sha256', $token)]);
+    expect($session->getData(Mage_Customer_AccountController::TOKEN_SESSION_NAME))->toBeNull();
+
+    dispatchAccountAction('resetPassword', ['id' => $this->customer->getId(), 'token' => $token]);
+    expect($session->getData(Mage_Customer_AccountController::TOKEN_SESSION_NAME))->toBe($token);
 });

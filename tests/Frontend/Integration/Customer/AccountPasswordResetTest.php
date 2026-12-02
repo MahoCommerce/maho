@@ -65,7 +65,7 @@ it('stores a new reset token and customer id when the form is submitted', functi
     dispatchPasswordResetPost('forgotPasswordPost', ['email' => $this->customer->getEmail()]);
 
     $reloaded = Mage::getModel('customer/customer')->load($this->customer->getId());
-    expect($reloaded->getRpToken())->toMatch('/^[0-9a-f]{32}$/')
+    expect($reloaded->getRpToken())->toMatch('/^[0-9a-f]{64}$/')
         ->and($reloaded->getRpCustomerId())->toMatch('/^[0-9a-f]{32}$/')
         ->and($reloaded->isResetPasswordLinkTokenExpired())->toBeFalse();
 });
@@ -107,5 +107,5 @@ it('keeps the old password when the new one is too long', function () {
 
     $reloaded = Mage::getModel('customer/customer')->load($this->customer->getId());
     expect($reloaded->validatePassword('OldPassword1'))->toBeTrue()
-        ->and($reloaded->getRpToken())->toBe($token);
+        ->and($reloaded->validateResetPasswordLinkToken($token))->toBeTrue();
 });

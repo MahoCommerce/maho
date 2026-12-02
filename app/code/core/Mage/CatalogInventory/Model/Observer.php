@@ -182,7 +182,10 @@ class Mage_CatalogInventory_Model_Observer
      */
     protected function _prepareItemForSave($item, $product)
     {
-        $item->addData($product->getStockData())
+        $stockData = $product->getStockData();
+        // The keys of the row stay those of $item, so the save never writes the stock item of another product
+        unset($stockData['item_id'], $stockData['product_id'], $stockData['stock_id']);
+        $item->addData($stockData)
             ->setProduct($product)
             ->setProductId($product->getId())
             ->setStockId($item->getStockId());

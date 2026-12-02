@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2017-2025 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2017-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Catalog
@@ -16,6 +16,16 @@ class Mage_Catalog_Model_Category_Api extends Mage_Catalog_Model_Api_Resource
     public function __construct()
     {
         $this->_storeIdSessionField = 'category_store_id';
+    }
+
+    /**
+     * Return true when create() and update() can set $attribute from the input. The place of a category in the tree
+     * changes only with move(), which has its own permission.
+     */
+    protected function _isAllowedAttributeForWrite(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): bool
+    {
+        return $this->_isAllowedAttribute($attribute)
+            && !in_array($attribute->getAttributeCode(), ['path', 'parent_id', 'level', 'children_count'], true);
     }
 
     /**
@@ -231,7 +241,7 @@ class Mage_Catalog_Model_Category_Api extends Mage_Catalog_Model_Api_Resource
 
         $useConfig = [];
         foreach ($category->getAttributes() as $attribute) {
-            if ($this->_isAllowedAttribute($attribute)
+            if ($this->_isAllowedAttributeForWrite($attribute)
                 && isset($categoryData[$attribute->getAttributeCode()])
             ) {
                 // check whether value is 'use_config'
@@ -292,7 +302,7 @@ class Mage_Catalog_Model_Category_Api extends Mage_Catalog_Model_Api_Resource
         $category = $this->_initCategory($categoryId, $store);
 
         foreach ($category->getAttributes() as $attribute) {
-            if ($this->_isAllowedAttribute($attribute)
+            if ($this->_isAllowedAttributeForWrite($attribute)
                 && isset($categoryData[$attribute->getAttributeCode()])
             ) {
                 $category->setData(

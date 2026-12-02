@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Catalog
@@ -302,15 +302,22 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
      */
     public function saveOptions()
     {
-        foreach ($this->getOptions() as $option) {
+        $options = $this->getOptions();
+        if ($options === []) {
+            return $this;
+        }
+        // An ID that is not an option of this product makes a new option, so a save never changes another product
+        $ownOptionIds = array_map(intval(...), $this->getCollection()->addProductToFilter($this->getProduct())->getAllIds());
+        foreach ($options as $option) {
             $this->setData($option)
                 ->setData('product_id', $this->getProduct()->getId())
                 ->setData('store_id', $this->getProduct()->getStoreId());
 
-            if ($this->getData('option_id') == '0') {
-                $this->unsetData('option_id');
+            $optionId = (int) $this->getData('option_id');
+            if (in_array($optionId, $ownOptionIds, true)) {
+                $this->setId($optionId);
             } else {
-                $this->setId($this->getData('option_id'));
+                $this->unsetData('option_id');
             }
             $isEdit = (bool) $this->getId() ? true : false;
 

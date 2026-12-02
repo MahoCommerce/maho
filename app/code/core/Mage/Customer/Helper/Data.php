@@ -607,6 +607,17 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
+     * Return the codes of the customer attributes that an export never writes: their values let the reader of the
+     * file take over the account.
+     *
+     * @return string[]
+     */
+    public function getAccountTokenAttributeCodes(): array
+    {
+        return [...array_diff($this->getApiSecretAttributeCodes(), ['password_hash']), 'confirmation'];
+    }
+
+    /**
      * Return the codes of the customer attributes that hold a credential. An API read never returns them and never
      * filters on them.
      *

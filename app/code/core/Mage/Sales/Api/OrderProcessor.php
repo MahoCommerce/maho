@@ -173,7 +173,7 @@ final class OrderProcessor extends \Maho\ApiPlatform\Processor
             $rate = $quote->getShippingAddress()->getShippingRateByCode($shippingMethod);
             // A carrier failure produces a rate whose code is the carrier's
             // error entry; it must not be orderable (it would price at 0)
-            if (!$rate || $rate->getErrorMessage()) {
+            if (!$rate || !$rate->isSelectable()) {
                 throw new UnprocessableEntityHttpException('Shipping method is not available for this address');
             }
         }

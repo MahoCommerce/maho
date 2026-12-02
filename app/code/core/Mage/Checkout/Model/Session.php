@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Checkout
@@ -231,7 +231,8 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
             $this->_quote = $customerQuote;
         } else {
             $this->getQuote()->getBillingAddress();
-            $this->getQuote()->getShippingAddress();
+            // The customer group can change the shipping rates
+            $this->getQuote()->getShippingAddress()->setCollectShippingRates(true);
             $this->getQuote()->setCustomer(Mage::getSingleton('customer/session')->getCustomer())
                 ->setTotalsCollectedFlag(false)
                 ->collectTotals()
