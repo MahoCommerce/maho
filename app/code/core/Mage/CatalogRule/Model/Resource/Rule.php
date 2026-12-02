@@ -618,9 +618,9 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
     }
 
     private function activeRulePriceSelect(
-        string|int|DateTimeInterface|null $date,
-        int|string|null $websiteId,
-        int|string|null $customerGroupId,
+        int|string|DateTimeInterface $date,
+        int $websiteId,
+        int $customerGroupId,
     ): Maho\Db\Select {
         return $this->_getReadAdapter()->select()
             ->from($this->getTable('catalogrule/rule_product_price'), ['product_id', 'rule_price'])
