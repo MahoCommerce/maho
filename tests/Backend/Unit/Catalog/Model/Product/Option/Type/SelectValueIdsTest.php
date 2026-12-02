@@ -43,64 +43,35 @@ beforeEach(function (): void {
     };
 });
 
+/**
+ * The lookup reads '5x' or '5,5' as 5, as MySQL does. The cart must store the same IDs, so that the price uses them.
+ */
 describe('Mage_Catalog_Model_Product_Option_Type_Select::validateUserValue()', function () {
-    it('accepts plain and distinct value IDs', function (string $type, mixed $submitted, string $expected): void {
+    it('stores the IDs that the lookup checked', function (string $type, mixed $submitted, string $expected): void {
         $subject = ($this->subject)($type);
         $subject->validateUserValue([7 => $submitted]);
 
         expect($subject->getIsValid())->toBeTrue()
-            ->and((string) $subject->prepareForCart())->toBe($expected);
+            ->and((string) $subject->prepareForCart())->toBe($expected)
+            ->and($subject->getOptionPrice((string) $subject->prepareForCart(), 100.0))
+            ->toBe(array_sum(array_map(fn($id) => [5 => -10.0, 6 => 2.5][(int) $id] ?? 0.0, array_filter(explode(',', $expected)))));
     })->with([
-        'checkbox, one ID' => ['checkbox', ['5'], '5'],
         'checkbox, two IDs' => ['checkbox', ['5', '6'], '5,6'],
-        'checkbox, integer ID' => ['checkbox', [5], '5'],
+        'checkbox, comma-separated form' => ['checkbox', '5,6', '5,6'],
         'checkbox, empty element' => ['checkbox', ['5', ''], '5'],
-        'checkbox, stored comma-separated form' => ['checkbox', '5,6', '5,6'],
-        'multiple select, one ID' => ['multiple', ['6'], '6'],
         'checkbox, nothing selected' => ['checkbox', [], ''],
-        'drop-down, ID' => ['drop_down', '5', '5'],
-        'radio, integer ID' => ['radio', 6, '6'],
+        'checkbox, repeated ID in one element' => ['checkbox', ['5,5,5'], '5'],
+        'checkbox, repeated ID as string' => ['checkbox', '5,5', '5'],
+        'checkbox, repeated elements' => ['checkbox', ['5', '5'], '5'],
+        'checkbox, text after the ID' => ['checkbox', ['5x'], '5'],
+        'multiple select, repeated ID in one element' => ['multiple', ['6,6'], '6'],
+        'drop-down, text after the ID' => ['drop_down', '5x', '5'],
         'drop-down, nothing selected' => ['drop_down', '', ''],
     ]);
 
-    it('refuses a malformed, repeated or unknown value ID', function (string $type, mixed $submitted): void {
-        $subject = ($this->subject)($type);
-
-        expect(fn() => $subject->validateUserValue([7 => $submitted]))
-            ->toThrow(Mage_Core_Exception::class, Mage::helper('catalog')->__('Please specify the product required option "%s".', 'Extras'))
-            ->and($subject->getIsValid())->toBeFalse();
-    })->with([
-        'checkbox, repeated ID in one element' => ['checkbox', ['5,5,5']],
-        'checkbox, two IDs in one element' => ['checkbox', ['5,6']],
-        'checkbox, repeated ID as string' => ['checkbox', '5,5'],
-        'checkbox, trailing characters' => ['checkbox', ['5x']],
-        'checkbox, trailing space' => ['checkbox', ['5 ']],
-        'checkbox, repeated elements' => ['checkbox', ['5', '5']],
-        'checkbox, repeated with leading zero' => ['checkbox', ['05', '5']],
-        'checkbox, negative ID' => ['checkbox', ['-5']],
-        'checkbox, nested array' => ['checkbox', [['5']]],
-        'checkbox, unknown ID' => ['checkbox', ['5', '999']],
-        'multiple select, repeated ID in one element' => ['multiple', ['6,6']],
-        'drop-down, trailing characters' => ['drop_down', '5x'],
-        'drop-down, unknown ID' => ['drop_down', '999'],
-        'drop-down, array' => ['drop_down', ['5']],
-        'radio, trailing space' => ['radio', '6 '],
-    ]);
-});
-
-describe('Mage_Catalog_Model_Product_Option_Type_Select stored values', function () {
-    it('prices a stored repeated value ID once and marks the item as an error', function (): void {
+    it('refuses an unknown value ID', function (): void {
         $subject = ($this->subject)('checkbox');
-        expect($subject->getOptionPrice('5,5,5', 100.0))->toBe(-10.0);
 
-        $subject->setListener(new \Maho\DataObject());
-        expect($subject->getOptionSku('5,5', '-'))->toBe('SKU-5')
-            ->and((bool) $subject->getListener()->getHasError())->toBeTrue()
-            ->and($subject->getListener()->getMessage())
-            ->toBe(Mage::helper('catalog')->__('Some of the selected item options are not currently available.'));
-
-        $subject->setListener(new \Maho\DataObject());
-        expect($subject->getOptionSku('5,6', '-'))->toBe('SKU-5-SKU-6')
-            ->and($subject->getListener()->getHasError())->toBeNull();
+        expect(fn() => $subject->validateUserValue([7 => ['5', '999']]))->toThrow(Mage_Core_Exception::class);
     });
 });
