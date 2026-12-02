@@ -341,20 +341,8 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
             /** @var Mage_Catalog_Model_Product $product */
             $product = $this->_factory->getModel('catalog/product')->load($product);
         }
-        try {
-            if ($websiteIds === null) {
-                $this->getResource()->applyToProductOnAllWebsites(
-                    $this,
-                    $product,
-                    array_intersect($this->getWebsiteIds(), $product->getWebsiteIds()),
-                );
-            } else {
-                $product->unsetData('matched_rules');
-                $this->getResource()->applyToProduct($this, $product, $websiteIds);
-            }
-        } finally {
-            $product->unsetData('matched_rules');
-        }
+        $websiteIds ??= array_intersect($this->getWebsiteIds(), $product->getWebsiteIds());
+        $this->getResource()->applyToProduct($this, $product, $websiteIds);
         $this->getResource()->applyAllRules($product);
         $this->_cleanProductCache($product);
     }
@@ -427,14 +415,9 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
         if ($rules->count() === 0) {
             return $this;
         }
-        $this->loadProductRules($product);
-        try {
-            foreach ($rules as $rule) {
-                $websiteIds = array_intersect($productWebsiteIds, $rule->getWebsiteIds());
-                $this->getResource()->applyToProductOnAllWebsites($rule, $product, $websiteIds);
-            }
-        } finally {
-            $product->unsetData('matched_rules');
+        foreach ($rules as $rule) {
+            $websiteIds = array_intersect($productWebsiteIds, $rule->getWebsiteIds());
+            $this->getResource()->applyToProduct($rule, $product, $websiteIds);
         }
 
         $this->getResource()->applyAllRules($product);
@@ -549,19 +532,6 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
     protected function _cleanProductCache(Mage_Catalog_Model_Product $product)
     {
         $this->_app->cleanCache([Mage_Catalog_Model_Product::CACHE_TAG . '_' . $product->getId()]);
-        return $this;
-    }
-
-    /**
-     * Load matched product rules to the product
-     *
-     * @return $this
-     */
-    public function loadProductRules(Mage_Catalog_Model_Product $product)
-    {
-        if (!$product->hasData('matched_rules')) {
-            $product->setMatchedRules($this->getResource()->getProductRuleIds($product->getId()));
-        }
         return $this;
     }
 

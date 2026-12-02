@@ -50,7 +50,7 @@ function seedRuleChain(
     int $websiteId,
     array $steps,
     string $fromDate = '2026-01-01',
-    string $toDate = '2026-12-31',
+    string $toDate = '2099-12-31',
 ): int {
     $write = chainWrite();
 
@@ -147,7 +147,7 @@ it('applies each rule to the price the previous one produced', function () {
     foreach ($rows as $row) {
         expect((float) $row['rule_price'])->toEqualWithDelta($basePrice * 0.9 - 5, 0.0001)
             ->and($row['latest_start_date'])->toBe('2026-01-01')
-            ->and($row['earliest_end_date'])->toBe('2026-12-31');
+            ->and($row['earliest_end_date'])->toBe('2099-12-31');
     }
 });
 
@@ -177,14 +177,9 @@ it('indexes nothing for a rule whose window has passed', function () {
     $productId = (int) $product->getId();
     $websiteId = (int) Mage::app()->getWebsite(true)->getId();
 
-    $ruleId = seedRuleChain($productId, $websiteId, [
+    seedRuleChain($productId, $websiteId, [
         ['sort_order' => 0, 'action_operator' => 'by_percent', 'action_amount' => 10, 'action_stop' => 0],
-    ]);
-    chainWrite()->update(
-        chainTable('catalogrule/rule_product'),
-        ['from_time' => strtotime('2020-01-01 UTC'), 'to_time' => strtotime('2020-12-31 UTC')],
-        ['rule_id = ?' => $ruleId],
-    );
+    ], '2020-01-01', '2020-12-31');
 
     runCatalogRuleIndexer();
 
@@ -285,7 +280,7 @@ it('matches scheduled rules for the indexed dates with the bounds of each websit
     }
 })->with(['rule refresh' => false, 'product refresh' => true]);
 
-it('replaces only the requested website until the product is reapplied completely', function (bool $preloaded): void {
+it('replaces the rule rows of a product on every website', function (bool $productLeaves): void {
     $otherWebsite = createPriceWebsite('rule_refresh_scope');
     $product = createPriceWebsiteProduct('rule-refresh-scope', 100.0, $otherWebsite);
     $productId = (int) $product->getId();
@@ -298,38 +293,27 @@ it('replaces only the requested website until the product is reapplied completel
         $rule->setProductsFilter([$productId]);
         $resource = Mage::getResourceSingleton('catalogrule/rule');
         $resource->updateRuleProductData($rule);
-        $rule->setWebsiteIds([$websiteId])->setDiscountAmount(10)->save();
 
-        if ($preloaded) {
-            $rule->loadProductRules($product);
-        }
-        $rule->applyToProduct($preloaded ? $product : $productId, [$websiteId]);
-        $date = gmdate('Y-m-d');
-        expect((float) $resource->getRulePrice($date, $websiteId, 0, $productId))->toBe(90.0)
-            ->and((float) $resource->getRulePrice($date, $otherWebsiteId, 0, $productId))->toBe(95.0);
+        $failingResource = new class extends Mage_CatalogRule_Model_Resource_Rule {
+            #[\Override]
+            public function validateProduct(Mage_CatalogRule_Model_Rule $rule, Maho\DataObject $product, $websiteIds = [])
+            {
+                throw new RuntimeException('Rule validation failed');
+            }
+        };
+        expect(fn() => $failingResource->applyToProduct($rule, $product, [$websiteId]))
+            ->toThrow(RuntimeException::class, 'Rule validation failed')
+            ->and($resource->getRuleProductIds($rule->getId()))->toHaveCount(2);
 
-        $rule->setDiscountAmount(20)->save();
-        if ($preloaded) {
-            $rule->setWebsiteIds([$websiteId, $otherWebsiteId])->save();
-            $observer = Mage::getModel('catalogrule/observer');
-            $event = new Maho\Event\Observer(['event' => new Maho\Event(['product' => $product])]);
-            $observer->loadProductRules($event);
-            $failingResource = new class extends Mage_CatalogRule_Model_Resource_Rule {
-                #[\Override]
-                public function validateProduct(Mage_CatalogRule_Model_Rule $rule, Maho\DataObject $product, $websiteIds = [])
-                {
-                    throw new RuntimeException('Rule validation failed');
-                }
-            };
-            expect(fn() => $failingResource->applyToProductOnAllWebsites($rule, $product, [$websiteId]))
-                ->toThrow(RuntimeException::class, 'Rule validation failed')
-                ->and($resource->getRuleProductIds($rule->getId()))->toHaveCount(2);
-
+        $rule->setDiscountAmount(20);
+        if ($productLeaves) {
+            $rule->save();
             $product->setWebsiteIds([$websiteId])->save();
-            $observer->applyAllRulesOnProduct($event);
         } else {
-            $rule->applyAllRulesToProduct($productId);
+            $rule->setWebsiteIds([$websiteId])->save();
         }
+        $rule->applyAllRulesToProduct($productId);
+        $date = gmdate('Y-m-d');
         expect((float) $resource->getRulePrice($date, $websiteId, 0, $productId))->toBe(80.0)
             ->and($resource->getRulePrice($date, $otherWebsiteId, 0, $productId))->toBeFalse();
     } finally {
@@ -337,8 +321,8 @@ it('replaces only the requested website until the product is reapplied completel
         deletePriceWebsite('rule_refresh_scope');
     }
 })->with([
-    'product ID' => [false],
-    'preloaded product and admin observers' => [true],
+    'the rule leaves a website' => [false],
+    'the product leaves a website' => [true],
 ]);
 
 it('rebuilds a filtered rule from comma-separated website IDs and drops a removed product website', function (
@@ -414,18 +398,13 @@ it('serves the price for the rules active on the store date', function (
     $localeProperty = new ReflectionProperty($app, '_locale');
 
     try {
+        $day = static fn(string $modifier): string => $time->modify($modifier)->format('Y-m-d');
         seedRuleChain($productId, $websiteId, [
-            [
-                'sort_order' => 0, 'action_operator' => 'by_percent', 'action_amount' => 10, 'action_stop' => (int) $stop,
-                'from_time' => $time->modify('-2 days')->getTimestamp(),
-                'to_time' => $time->modify($firstEnd)->getTimestamp(),
-            ],
-            [
-                'sort_order' => 1, 'action_operator' => 'by_percent', 'action_amount' => 5, 'action_stop' => 0,
-                'from_time' => $time->modify($secondStart)->getTimestamp(),
-                'to_time' => $time->modify('+1 day')->getTimestamp(),
-            ],
-        ]);
+            ['sort_order' => 0, 'action_operator' => 'by_percent', 'action_amount' => 10, 'action_stop' => (int) $stop],
+        ], $day('-2 days'), $day($firstEnd));
+        seedRuleChain($productId, $websiteId, [
+            ['sort_order' => 1, 'action_operator' => 'by_percent', 'action_amount' => 5, 'action_stop' => 0],
+        ], $day($secondStart), $day('+1 day'));
         runCatalogRuleIndexer($time->getTimestamp(), $productId);
         $prices = array_map(static fn(array $row): float => (float) $row['rule_price'], indexedPrices($productId));
 
@@ -451,19 +430,12 @@ it('serves the price for the rules active on the store date', function (
         $product->delete();
     }
 })->with([
-    'expired discount' => [false, 'today 23:59:59', '-1 day', [85.5, 85.5, 95.0]],
-    'expired discount that stops the chain' => [true, 'today 23:59:59', '-1 day', [90.0, 90.0, 95.0]],
-    'inclusive start and end at the index time' => [false, '+0 seconds', '+0 seconds', [90.0, 85.5, 95.0]],
+    'expired discount' => [false, '+0 days', '-1 day', [85.5, 85.5, 95.0]],
+    'expired discount that stops the chain' => [true, '+0 days', '-1 day', [90.0, 90.0, 95.0]],
+    'start and end on the same date' => [false, '+0 days', '+0 days', [90.0, 85.5, 95.0]],
 ]);
 
-it('uses the store calendar for native date bounds and timestamps for custom bounds', function (
-    string $promotionDay,
-    string $nextDay,
-    string $startUtc,
-    string $endUtc,
-    array $overrides,
-    array $expectedPrices,
-): void {
+it('uses the store calendar for the rule dates', function (string $promotionDay, string $nextDay): void {
     $app = Mage::app();
     $store = $app->getDefaultStoreView();
     $previousStore = $app->getStore();
@@ -484,20 +456,9 @@ it('uses the store calendar for native date bounds and timestamps for custom bou
         $app->setCurrentStore($store);
         $app->loadAreaPart(Mage_Core_Model_App_Area::AREA_FRONTEND, Mage_Core_Model_App_Area::PART_EVENTS);
 
-        $start = $locale->storeToUtc($store, $promotionDay);
-        $end = $locale->storeToUtc($store, $promotionDay . ' 23:59:59');
-        expect($start->format('Y-m-d H:i:s'))->toBe($startUtc)
-            ->and($end->format('Y-m-d H:i:s'))->toBe($endUtc);
-
-        $promotion = [
-            'sort_order' => 0, 'action_operator' => 'by_percent', 'action_amount' => 10, 'action_stop' => 0,
-            'from_time' => $start->getTimestamp(),
-            'to_time' => $end->getTimestamp(),
-        ];
-        foreach ($overrides as $bound => $date) {
-            $promotion[$bound] = (new DateTimeImmutable($date))->getTimestamp();
-        }
-        seedRuleChain($productId, $websiteId, [$promotion], $promotionDay, $promotionDay);
+        seedRuleChain($productId, $websiteId, [
+            ['sort_order' => 0, 'action_operator' => 'by_percent', 'action_amount' => 10, 'action_stop' => 0],
+        ], $promotionDay, $promotionDay);
         seedRuleChain($productId, $websiteId, [
             ['sort_order' => 1, 'action_operator' => 'by_percent', 'action_amount' => 5, 'action_stop' => 0],
         ]);
@@ -512,7 +473,7 @@ it('uses the store calendar for native date bounds and timestamps for custom bou
             );
             $localeProperty->setValue($app, $fixedLocale);
             $storeProduct = Mage::getModel('catalog/product')->setStoreId($storeId)->load($productId)->setCustomerGroupId(0);
-            expect((float) $storeProduct->getFinalPrice(1))->toBe($expectedPrices[$i]);
+            expect((float) $storeProduct->getFinalPrice(1))->toBe([85.5, 95.0][$i]);
         }
     } finally {
         $localeProperty->setValue($app, $locale);
@@ -522,27 +483,9 @@ it('uses the store calendar for native date bounds and timestamps for custom bou
         $product->delete();
     }
 })->with([
-    'Los Angeles midnight' => [
-        '2026-11-22', '2026-11-23', '2026-11-22 08:00:00', '2026-11-23 07:59:59', [], [85.5, 95.0],
-    ],
-    'Los Angeles spring DST transition' => [
-        '2026-03-08', '2026-03-09', '2026-03-08 08:00:00', '2026-03-09 06:59:59', [], [85.5, 95.0],
-    ],
-    'Los Angeles autumn DST transition' => [
-        '2026-11-01', '2026-11-02', '2026-11-01 07:00:00', '2026-11-02 07:59:59', [], [85.5, 95.0],
-    ],
-    'custom start keeps native end' => [
-        '2026-11-22', '2026-11-23', '2026-11-22 08:00:00', '2026-11-23 07:59:59',
-        ['from_time' => '2026-11-22 00:00:00 UTC'], [85.5, 95.0],
-    ],
-    'custom end keeps native start' => [
-        '2026-11-22', '2026-11-23', '2026-11-22 08:00:00', '2026-11-23 07:59:59',
-        ['to_time' => '2026-11-23 09:59:59 UTC'], [85.5, 85.5],
-    ],
-    'custom start follows the index timestamp' => [
-        '2026-11-22', '2026-11-23', '2026-11-22 08:00:00', '2026-11-23 07:59:59',
-        ['from_time' => '2026-11-22 03:00:00 UTC'], [95.0, 95.0],
-    ],
+    'Los Angeles midnight' => ['2026-11-22', '2026-11-23'],
+    'Los Angeles spring DST transition' => ['2026-03-08', '2026-03-09'],
+    'Los Angeles autumn DST transition' => ['2026-11-01', '2026-11-02'],
 ]);
 
 it('prices a configurable option at the exact active rule boundaries', function (): void {
@@ -597,75 +540,5 @@ it('prices a configurable option at the exact active rule boundaries', function 
         $localeProperty->setValue($app, $locale);
         $app->setCurrentStore($previousStore);
         $connection->rollBack();
-    }
-});
-
-it('indexes native and older rule windows on the website date', function (): void {
-    $app = Mage::app();
-    $previousStore = $app->getStore()->getCode();
-    $eastWebsite = createPriceWebsite('catalog_rule_boundary_east');
-    $admin = $app->getStore(Mage_Core_Model_App::ADMIN_STORE_ID);
-    $timezonePath = Mage_Core_Model_Locale::XML_PATH_DEFAULT_TIMEZONE;
-    $previousAdminZone = $admin->getConfig($timezonePath);
-    $currentWebsite = $app->getWebsite($app->getDefaultStoreView()->getWebsiteId());
-    $eastStore = $app->getStore($eastWebsite->getDefaultStore()->getId());
-    $previousEastStoreZone = $eastStore->getConfig($timezonePath);
-    $westPath = 'websites/' . $currentWebsite->getCode() . '/' . $timezonePath;
-    $eastPath = 'websites/' . $eastWebsite->getCode() . '/' . $timezonePath;
-    $previousWestZone = (string) Mage::getConfig()->getNode($westPath);
-    $previousEastZone = (string) Mage::getConfig()->getNode($eastPath);
-    $product = createPriceWebsiteProduct('catalog-site-website-date', 100.0, $eastWebsite);
-    try {
-        $admin->setConfig($timezonePath, 'America/New_York');
-        $app->setCurrentStore($admin);
-        Mage::getConfig()->setNode($westPath, 'America/Los_Angeles');
-        Mage::getConfig()->setNode($eastPath, 'Pacific/Kiritimati');
-        $resource = Mage::getResourceSingleton('catalogrule/rule');
-        $indexer = Mage::getModel('catalogrule/action_index_refresh_row', [
-            'connection' => chainWrite(), 'factory' => Mage::getModel('core/factory'),
-            'resource' => $resource, 'app' => $app, 'value' => $product->getId(),
-        ]);
-        $reindex = new ReflectionMethod($indexer, '_reindex');
-        foreach ([[$currentWebsite, 'America/Los_Angeles'], [$eastWebsite, 'Pacific/Kiritimati']] as [$website, $zone]) {
-            expect($website->getConfig($timezonePath))->toBe($zone);
-            $websiteId = (int) $website->getId();
-            $timezone = new DateTimeZone($zone);
-            foreach ([$timezone, new DateTimeZone('America/New_York')] as $writerZone) {
-                $ruleId = seedRuleChain((int) $product->getId(), $websiteId, [[
-                    'sort_order' => 0, 'action_operator' => 'by_percent', 'action_amount' => 10, 'action_stop' => 0,
-                    'from_time' => new DateTimeImmutable('2026-06-01', $writerZone)->getTimestamp(),
-                    'to_time' => new DateTimeImmutable('2026-06-01 23:59:59', $writerZone)->getTimestamp(),
-                ]], '2026-06-01', '2026-06-01');
-                $hour = $website === $eastWebsite ? '20' : '01';
-                $reindex->invoke($indexer, $website, strtotime("2026-06-01 $hour:00:00 UTC"));
-                expect((float) $resource->getRulePrice('2026-06-01', $websiteId, 0, (int) $product->getId()))->toBe(90.0)
-                    ->and($resource->getRulePrice('2026-05-31', $websiteId, 0, (int) $product->getId()))->toBeFalse()
-                    ->and($resource->getRulePrice('2026-06-02', $websiteId, 0, (int) $product->getId()))->toBeFalse();
-                chainWrite()->delete(chainTable('catalogrule/rule_product'), ['rule_id = ?' => $ruleId]);
-            }
-        }
-
-        $admin->setConfig($timezonePath, 'UTC');
-        $westWebsiteId = (int) $currentWebsite->getId();
-        $productId = (int) $product->getId();
-        seedRuleChain($productId, $westWebsiteId, [[
-            'sort_order' => 0, 'action_operator' => 'by_percent', 'action_amount' => 10, 'action_stop' => 0,
-            'from_time' => strtotime('2026-06-01 04:00:00 UTC'),
-        ]], '2026-06-01');
-        $eastStore->setConfig($timezonePath, 'America/New_York');
-        foreach ([$admin, $eastStore] as $store) {
-            $app->setCurrentStore($store);
-            $reindex->invoke($indexer, $currentWebsite, strtotime('2026-06-01 01:00:00 UTC'));
-            expect($resource->getRulePrice('2026-06-01', $westWebsiteId, 0, $productId))->toBeFalse()
-                ->and((float) $resource->getRulePrice('2026-06-02', $westWebsiteId, 0, $productId))->toBe(90.0);
-        }
-    } finally {
-        $eastStore->setConfig($timezonePath, $previousEastStoreZone);
-        $admin->setConfig($timezonePath, $previousAdminZone);
-        Mage::getConfig()->setNode($westPath, $previousWestZone);
-        Mage::getConfig()->setNode($eastPath, $previousEastZone);
-        $app->setCurrentStore($previousStore);
-        $product->delete();
-        deletePriceWebsite('catalog_rule_boundary_east');
     }
 });

@@ -72,14 +72,14 @@ function catalogRuleSeedTemporaryTable(string $tmpTable, int $productId): void
 
     $adapter->insert($tmpTable, $common + [
         'from_date'       => '2024-01-01',
-        'to_date'         => '2026-12-31',
+        'to_date'         => '2099-12-31',
         'action_amount'   => 50.0000,
         'sort_order'      => 1,
         'rule_product_id' => 1,
     ]);
     $adapter->insert($tmpTable, $common + [
         'from_date'       => '2024-02-01',
-        'to_date'         => '2026-06-30',
+        'to_date'         => '2099-06-30',
         'action_amount'   => 30.0000,
         'sort_order'      => 2,
         'rule_product_id' => 2,
@@ -131,8 +131,8 @@ it('collapses the rule rows of one group into one index row per rule date', func
             $ruleDates[] = $row['rule_date'];
             // Latest of ('2024-01-01', '2024-02-01'), as the alias says.
             expect($row['latest_start_date'])->toBe('2024-02-01');
-            // Earliest of ('2026-12-31', '2026-06-30'), as the alias says.
-            expect($row['earliest_end_date'])->toBe('2026-06-30');
+            // Earliest of ('2099-12-31', '2099-06-30'), as the alias says.
+            expect($row['earliest_end_date'])->toBe('2099-06-30');
             // to_fixed rows: min(50, 100) = 50, then min(30, 50) = 30, so the cheapest is 30.
             expect((float) $row['rule_price'])->toBe(30.0);
         }

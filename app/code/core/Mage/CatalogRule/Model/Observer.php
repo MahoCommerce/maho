@@ -39,25 +39,6 @@ class Mage_CatalogRule_Model_Observer
     }
 
     /**
-     * Load matched catalog price rules for specific product.
-     * Is used for comparison in Mage_CatalogRule_Model_Resource_Rule::applyToProduct method
-     *
-     * @param \Maho\Event\Observer $observer
-     * @return  $this
-     */
-    #[Maho\Config\Observer('catalog_product_save_before', area: 'adminhtml', type: 'singleton')]
-    public function loadProductRules($observer)
-    {
-        /** @var Mage_Catalog_Model_Product $product */
-        $product = $observer->getEvent()->getProduct();
-        if (!$product instanceof Mage_Catalog_Model_Product) {
-            return $this;
-        }
-        Mage::getModel('catalogrule/rule')->loadProductRules($product);
-        return $this;
-    }
-
-    /**
      * Apply all price rules for current date.
      * Handle catalog_product_import_after event
      *

@@ -680,40 +680,8 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
     }
 
     /**
-     * Apply the rule to the product on $websiteIds. If the rule is active and the product matches it,
-     * first delete the rule rows of the product on all other websites.
-     *
-     * @param array<int|string> $websiteIds
-     */
-    public function applyToProductOnAllWebsites(
-        Mage_CatalogRule_Model_Rule $rule,
-        Mage_Catalog_Model_Product $product,
-        array $websiteIds,
-    ): void {
-        $ruleId = $rule->getId();
-        if (!$rule->getIsActive() || ($product->getMatchedRules() !== null && !$this->_isProductMatchedRule($ruleId, $product))) {
-            $this->applyToProduct($rule, $product, $websiteIds);
-            return;
-        }
-
-        $write = $this->_getWriteAdapter();
-        $write->beginTransaction();
-        try {
-            $conditions = ['rule_id = ?' => $ruleId, 'product_id = ?' => $product->getId()];
-            if ($websiteIds) {
-                $conditions['website_id NOT IN (?)'] = $websiteIds;
-            }
-            $write->delete($this->getTable('catalogrule/rule_product'), $conditions);
-            $this->applyToProduct($rule, $product, $websiteIds);
-            $write->commit();
-        } catch (Throwable $e) {
-            $write->rollBack();
-            throw $e;
-        }
-    }
-
-    /**
-     * Apply catalog rule to product
+     * Delete the rows of the rule for the product on every website. Then add the rows for
+     * $websiteIds when the product matches the rule.
      *
      * @param Mage_CatalogRule_Model_Rule $rule
      * @param Mage_Catalog_Model_Product $product
@@ -734,21 +702,13 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
         $write = $this->_getWriteAdapter();
         $write->beginTransaction();
         try {
-            if ($websiteIds && ($product->getMatchedRules() === null || $this->_isProductMatchedRule($ruleId, $product))) {
-                $write->delete($this->getTable('catalogrule/rule_product'), [
-                    'rule_id = ?' => $ruleId,
-                    'product_id = ?' => $productId,
-                    'website_id IN (?)' => $websiteIds,
-                ]);
-            }
-            if ($this->validateProduct($rule, $product, $websiteIds)) {
+            $write->delete($this->getTable('catalogrule/rule_product'), [
+                'rule_id = ?' => $ruleId,
+                'product_id = ?' => $productId,
+            ]);
+            if ($websiteIds && $this->validateProduct($rule, $product, $websiteIds)) {
                 $this->insertRuleData($rule, $websiteIds, [
                     $productId => array_combine(array_values($websiteIds), array_values($websiteIds))]);
-            } elseif ($websiteIds) {
-                $write->delete($this->getTable('catalogrule/rule_product_price'), [
-                    'product_id = ?' => $productId,
-                    'website_id IN (?)' => $websiteIds,
-                ]);
             }
 
             $write->commit();
@@ -772,18 +732,5 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
         // A product that is not saved yet has the id ''
         $select->where('product_id = ?', (int) $productId);
         return array_flip($read->fetchCol($select));
-    }
-
-    /**
-     * Is product has been matched the rule
-     *
-     * @param int $ruleId
-     * @param Mage_Catalog_Model_Product $product
-     * @return bool
-     */
-    protected function _isProductMatchedRule($ruleId, $product)
-    {
-        $rules = $product->getMatchedRules();
-        return isset($rules[$ruleId]);
     }
 }

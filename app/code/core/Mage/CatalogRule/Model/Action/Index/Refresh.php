@@ -356,8 +356,7 @@ class Mage_CatalogRule_Model_Action_Index_Refresh
     {
         $table = $this->_resource->getTable('catalogrule/rule_product_price');
         $websiteId = (int) $website->getId();
-        $dates = $this->_getRuleDates($time);
-        [$dayStarts, $dayEnds] = $this->getDayBoundaryTimes($dates, $website);
+        $dates = array_keys($this->_getRuleDates($time));
 
         $statement = $this->_connection->query(
             $this->_connection->select()
@@ -382,18 +381,8 @@ class Mage_CatalogRule_Model_Action_Index_Refresh
                     $chains = [];
                 }
 
-                $activeRow = $row;
-                $start = $dayStarts[(string) $row['from_date']][(int) $row['from_time']] ?? null;
-                if ($start !== null) {
-                    $activeRow['day_from_time'] = $start;
-                }
-                $end = $dayEnds[(string) $row['to_date']][(int) $row['to_time']] ?? null;
-                if ($end !== null) {
-                    $activeRow['day_to_time'] = $end;
-                }
-
-                foreach ($dates as $date => $timestamp) {
-                    if (!$this->_isRuleActiveAt($activeRow, $timestamp)) {
+                foreach ($dates as $date) {
+                    if (!$this->_isRuleActiveAt($row, $date)) {
                         continue;
                     }
 
@@ -444,58 +433,13 @@ class Mage_CatalogRule_Model_Action_Index_Refresh
     }
 
     /**
-     * Map the start and end of each day in the website time zone and the admin time zone
-     * to the start and end of the same day in UTC. Cover each indexed date and one day on each side.
+     * Tell whether the rule of $row is active on $date, a 'Y-m-d' date.
      *
-     * @param array<string, int> $dates
-     * @return array{array<string, array<int, int>>, array<string, array<int, int>>}
-     */
-    private function getDayBoundaryTimes(array $dates, Mage_Core_Model_Website $website): array
-    {
-        $timezonePath = Mage_Core_Model_Locale::XML_PATH_DEFAULT_TIMEZONE;
-        $utc = Mage_Core_Model_Locale::DEFAULT_TIMEZONE;
-        // Also match rows that were saved with the admin time zone.
-        $timezones = array_unique([
-            $website->getConfig($timezonePath) ?: $utc,
-            $this->_app->getStore(Mage_Core_Model_App::ADMIN_STORE_ID)->getConfig($timezonePath) ?: $utc,
-        ]);
-        $utcZone = new DateTimeZone($utc);
-        $locale = $this->_app->getLocale();
-        $days = [];
-        foreach (array_keys($dates) as $date) {
-            $day = new DateTimeImmutable($date, $utcZone);
-            foreach ([$day->modify('-1 day'), $day, $day->modify('+1 day')] as $around) {
-                $days[$locale->formatDateForDb($around, withTime: false)] = true;
-            }
-        }
-
-        $zones = array_map(static fn(string $timezone): DateTimeZone => new DateTimeZone($timezone), $timezones);
-        $starts = $ends = [];
-        foreach (array_keys($days) as $date) {
-            $midnight = new DateTimeImmutable($date, $utcZone)->getTimestamp();
-            $endOfDay = new DateTimeImmutable($date . ' 23:59:59', $utcZone)->getTimestamp();
-            foreach ($zones as $zone) {
-                $start = new DateTimeImmutable($date, $zone)->getTimestamp();
-                $end = new DateTimeImmutable($date . ' 23:59:59', $zone)->getTimestamp();
-                if ($start !== $midnight) {
-                    $starts[$date][$start] = $midnight;
-                }
-                if ($end !== 0 && $end !== $endOfDay) {
-                    $ends[$date][$end] = $endOfDay;
-                }
-            }
-        }
-
-        return [$starts, $ends];
-    }
-
-    /**
      * @param array<string, mixed> $row
      */
-    protected function _isRuleActiveAt(array $row, int $timestamp): bool
+    protected function _isRuleActiveAt(array $row, string $date): bool
     {
-        $toTime = (int) ($row['day_to_time'] ?? $row['to_time']);
-        return $timestamp >= (int) ($row['day_from_time'] ?? $row['from_time']) && ($toTime === 0 || $timestamp <= $toTime);
+        return (string) $row['from_date'] <= $date && (empty($row['to_date']) || $date <= $row['to_date']);
     }
 
     /**
