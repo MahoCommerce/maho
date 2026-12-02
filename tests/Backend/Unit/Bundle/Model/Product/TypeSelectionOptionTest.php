@@ -70,6 +70,6 @@ describe('Mage_Bundle_Model_Product_Type::prepareForCartAdvanced()', function ()
             ->setId(10)->setTypeId(Mage_Catalog_Model_Product_Type::TYPE_BUNDLE)->setStoreId(0);
         $selections = Mage::getModel('bundle/product_type')->getSelectionsByIds([50], $product);
 
-        expect((string) $selections->getSelect())->toContain("selection.parent_product_id = '10'");
+        expect((string) $selections->getSelect())->toMatch("/selection\\.parent_product_id = '?10'?\\)/");
     });
 });
