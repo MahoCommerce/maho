@@ -581,6 +581,8 @@ class Mage_Checkout_Service_Cart
     }
 
     /**
+     * Return the cart line $itemId. A child item of a bundle or a configurable product is not a cart line.
+     *
      * @throws \Mage_Core_Exception_Input when $itemId is empty
      * @throws \Mage_Core_Exception_NoSuchEntity when the cart has no line $itemId
      */
@@ -590,7 +592,7 @@ class Mage_Checkout_Service_Cart
         if ($itemId <= 0) {
             throw new \Mage_Core_Exception_Input()->addError('item_id', $helper->__('Item ID is required'));
         }
-        $item = $quote->getItemById($itemId);
+        $item = $quote->getVisibleItemById($itemId);
         if (!$item) {
             throw new \Mage_Core_Exception_NoSuchEntity($helper->__("Cart item with ID '%s' not found", $itemId));
         }

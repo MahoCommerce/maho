@@ -768,6 +768,26 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     }
 
     /**
+     * Return the cart line $itemId, or null when the quote has no such line.
+     *
+     * A bundle or a configurable product keeps its child items in the quote too. The parent item declares
+     * their qty and their options, so a child item is not a cart line, and the cart never changes it alone.
+     */
+    public function getVisibleItemById(?int $itemId): ?Mage_Sales_Model_Quote_Item
+    {
+        if ($itemId === null || $itemId <= 0) {
+            return null;
+        }
+
+        $item = $this->getItemById($itemId);
+        if ($item === null || $item->isDeleted() || $item->getParentItemId() || $item->getParentItem() !== null) {
+            return null;
+        }
+
+        return $item;
+    }
+
+    /**
      * Delete quote item. If it does not have identifier then it will be only removed from collection
      *
      * @return  $this

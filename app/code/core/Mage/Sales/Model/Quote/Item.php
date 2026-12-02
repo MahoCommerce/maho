@@ -180,7 +180,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
     #[\Override]
     public function setQty($qty): static
     {
-        $qty = $this->_prepareQty($qty);
+        $qty = $this->getDeclaredChildQty() ?? $this->_prepareQty($qty);
         $oldQty = $this->_getData('qty');
         $this->setData('qty', $qty);
 
@@ -190,10 +190,39 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
             return $this;
         }
         if ($this->getUseOldQty()) {
-            $this->setData('qty', $oldQty);
+            $this->setData('qty', $this->getDeclaredChildQty() ?? $oldQty);
         }
 
         return $this;
+    }
+
+    /**
+     * Return the qty of this child item for one unit of its parent, as the parent declared it.
+     *
+     * A bundle declares it in its selection_qty_<selection ID> option, and a configurable product in its
+     * product_qty_<child product ID> option. The price of a fixed-price bundle comes from these values.
+     * So the child item keeps this qty, whatever qty the caller gives.
+     * Return null when the item has no parent, or when the parent declares no qty for it.
+     */
+    public function getDeclaredChildQty(): ?float
+    {
+        $parentItem = $this->getParentItem();
+        if (!$parentItem instanceof Mage_Sales_Model_Quote_Item) {
+            return null;
+        }
+
+        $declaredOption = null;
+        $selectionOption = $this->getOptionByCode('selection_id');
+        if ($selectionOption !== null) {
+            $declaredOption = $parentItem->getOptionByCode('selection_qty_' . $selectionOption->getValue());
+        }
+        $declaredOption ??= $parentItem->getOptionByCode('product_qty_' . $this->getProductId());
+        if ($declaredOption === null) {
+            return null;
+        }
+
+        $declaredQty = (float) $declaredOption->getValue();
+        return $declaredQty > 0 ? $declaredQty : null;
     }
 
     /**

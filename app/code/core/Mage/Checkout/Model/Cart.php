@@ -321,7 +321,7 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
                 continue;
             }
 
-            $quoteItem = $this->getQuote()->getItemById($itemId);
+            $quoteItem = $this->getVisibleItemById($itemId);
             if (!$quoteItem) {
                 continue;
             }
@@ -358,7 +358,7 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
         $qtyRecalculatedFlag = false;
         $qtyByItemId = [];
         foreach ($data as $itemId => $itemInfo) {
-            $item = $this->getQuote()->getItemById($itemId);
+            $item = $this->getVisibleItemById($itemId);
             if (!$item) {
                 continue;
             }
@@ -406,6 +406,20 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
             // The cart has no such line, so the outcome is the same
         }
         return $this;
+    }
+
+    /**
+     * Return the cart line $itemId, or null when the cart has no such line or $itemId is not a plain ID.
+     *
+     * @see Mage_Sales_Model_Quote::getVisibleItemById()
+     */
+    public function getVisibleItemById(int|string|null $itemId): ?Mage_Sales_Model_Quote_Item
+    {
+        if (is_string($itemId) && ctype_digit($itemId)) {
+            $itemId = (int) $itemId;
+        }
+
+        return is_int($itemId) ? $this->getQuote()->getVisibleItemById($itemId) : null;
     }
 
     /**
@@ -526,7 +540,7 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
      */
     public function updateItem($itemId, $requestInfo = null, $updatingParams = null)
     {
-        $item = $this->getQuote()->getItemById($itemId);
+        $item = $this->getVisibleItemById($itemId);
         if (!$item) {
             $this->getCheckoutSession()->setUseNotice(false);
             Mage::throwException(Mage::helper('checkout')->__('Quote item does not exist.'));

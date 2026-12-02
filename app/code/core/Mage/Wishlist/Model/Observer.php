@@ -47,7 +47,7 @@ class Mage_Wishlist_Model_Observer extends Mage_Core_Model_Abstract
          */
         foreach ($data as $itemId => $itemInfo) {
             if (!empty($itemInfo['wishlist'])) {
-                if ($item = $cart->getQuote()->getItemById($itemId)) {
+                if ($item = $cart->getVisibleItemById($itemId)) {
                     $productId  = $item->getProductId();
                     $buyRequest = $item->getBuyRequest();
 
