@@ -501,7 +501,13 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
             }
         } else {
             if (isset($this->_joinFields[$attribute])) {
-                $this->getSelect()->group($this->_getAttributeFieldName($attribute));
+                $field = $this->_getAttributeFieldName($attribute);
+                if (!$this->_joinFields[$attribute]['table']) {
+                    // The expression of addExpressionAttributeToSelect() is SQL, not a column name to quote
+                    $expression = $this->_prepareOrderExpression($attribute);
+                    $field = $expression instanceof Maho\Db\Expr ? $expression : $field;
+                }
+                $this->getSelect()->group($field);
                 return $this;
             }
 
