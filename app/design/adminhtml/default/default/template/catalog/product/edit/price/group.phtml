@@ -1,7 +1,7 @@
 <?php
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2017-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2017-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: AFL-3.0
  * @package default_default
@@ -49,12 +49,12 @@ var groupPriceRowTemplate = '<tr>'
     + '<td<?php if (!$_showWebsite): ?> style="display:none"<?php endif ?>>'
     + '<select class="<?= $_htmlClass ?> required-entry" name="<?= $_htmlName ?>[{{index}}][website_id]" id="group_price_row_{{index}}_website">'
     <?php foreach ($this->getWebsites() as $_websiteId => $_info): ?>
-    + '<option value="<?= $_websiteId ?>"><?= $this->jsQuoteEscape($this->escapeHtml($_info['name'])) ?><?php if (!empty($_info['currency'])): ?> [<?= $this->escapeHtml($_info['currency']) ?>]<?php endif ?></option>'
+    + '<option value="<?= (int) $_websiteId ?>"><?= $this->jsQuoteEscape($this->escapeHtml($_info['name'])) ?><?php if (!empty($_info['currency'])): ?> [<?= $this->escapeHtml($_info['currency']) ?>]<?php endif ?></option>'
     <?php endforeach ?>
     + '</select></td>'
     + '<td><select class="<?= $_htmlClass ?> custgroup required-entry" name="<?= $_htmlName ?>[{{index}}][cust_group]" id="group_price_row_{{index}}_cust_group">'
     <?php foreach ($this->getCustomerGroups() as $_groupId => $_groupName): ?>
-    + '<option value="<?= $_groupId ?>"><?= $this->jsQuoteEscape($this->escapeHtml($_groupName)) ?></option>'
+    + '<option value="<?= (int) $_groupId ?>"><?= $this->jsQuoteEscape($this->escapeHtml($_groupName)) ?></option>'
     <?php endforeach ?>
     + '</select></td>'
     + '<td><input class="<?= $_htmlClass ?> required-entry <?= $_priceValueValidation ?>" type="text" name="<?= $_htmlName ?>[{{index}}][price]" value="{{price}}" id="group_price_row_{{index}}_price">'
@@ -171,7 +171,7 @@ const groupPriceControl = {
     }
 };
 <?php foreach ($this->getValues() as $_item): ?>
-groupPriceControl.addItem('<?= $_item['website_id'] ?>', '<?= $_item['cust_group'] ?>', '<?= sprintf('%.2f', $_item['price']) ?>', <?= (int) !empty($_item['readonly']) ?>);
+groupPriceControl.addItem('<?= (int) $_item['website_id'] ?>', '<?= (int) $_item['cust_group'] ?>', '<?= sprintf('%.2f', $_item['price']) ?>', <?= (int) !empty($_item['readonly']) ?>);
 <?php endforeach ?>
 <?php if ($_readonly): ?>
 document.getElementById('<?= $_htmlId ?>_container').closest('table').querySelectorAll('button')

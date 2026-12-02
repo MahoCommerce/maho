@@ -677,7 +677,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
 
     /**
      * Request shipping rates for entire address or specified item
-     * Returns true if current selected shipping method code corresponds to one of the found rates
+     * Returns true if current selected shipping method code corresponds to one of the found rates that isSelectable() accepts
      *
      * @return bool
      */
@@ -745,7 +745,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
                     $this->addShippingRate($rate);
                 }
 
-                if ($this->getShippingMethod() == $rate->getCode()) {
+                if ($this->getShippingMethod() == $rate->getCode() && $rate->isSelectable()) {
                     if ($item) {
                         $item->setBaseShippingAmount($rate->getPrice());
                     } else {

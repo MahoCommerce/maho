@@ -239,7 +239,7 @@ class Mage_Wishlist_Service_Wishlist
      */
     public function moveFromCart(Wishlist $wishlist, \Mage_Sales_Model_Quote $quote, int $itemId): Item
     {
-        $cartItem = $quote->getItemById($itemId);
+        $cartItem = $quote->getVisibleItemById($itemId);
         if (!$cartItem) {
             throw new Mage_Core_Exception_NoSuchEntity(Mage::helper('wishlist')->__("Requested cart item doesn't exist"));
         }

@@ -38,4 +38,36 @@ describe(\Maho\Filter\Template::class, function () {
     test('a null value renders as an empty string', function () {
         expect($this->filter->filter(null))->toBe('');
     });
+
+    $conditionValues = [
+        'null' => [null, false],
+        'false' => [false, false],
+        'empty string' => ['', false],
+        'int zero' => [0, false],
+        'string zero' => ['0', false],
+        'float zero' => [0.0, false],
+        'empty array' => [[], false],
+        'true' => [true, true],
+        'int one' => [1, true],
+        'string one' => ['1', true],
+        'decimal string zero' => ['0.0000', true],
+        'space' => [' ', true],
+        'text' => ['abc', true],
+        'array with a value' => [[0], true],
+        'object' => [new \Maho\DataObject(), true],
+    ];
+
+    // Quote::getIsVirtual() returns the int 0, and a value from the database is the string "0"
+    test('a depend block treats 0 and "0" as false', function (mixed $value, bool $isTrue) {
+        $this->filter->setVariables(['order' => new \Maho\DataObject(['is_virtual' => $value])]);
+
+        expect($this->filter->filter('{{depend order.getIsVirtual()}}yes{{/depend}}'))->toBe($isTrue ? 'yes' : '');
+    })->with($conditionValues);
+
+    test('an if block treats 0 and "0" as false', function (mixed $value, bool $isTrue) {
+        $this->filter->setVariables(['order' => new \Maho\DataObject(['is_virtual' => $value])]);
+
+        expect($this->filter->filter('{{if order.getIsVirtual()}}yes{{else}}no{{/if}}'))->toBe($isTrue ? 'yes' : 'no')
+            ->and($this->filter->filter('{{if order.getIsVirtual()}}yes{{/if}}'))->toBe($isTrue ? 'yes' : '');
+    })->with($conditionValues);
 });

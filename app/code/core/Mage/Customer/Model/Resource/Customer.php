@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2018-2023 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2018-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Customer
@@ -316,7 +316,8 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
     /**
      * Change reset password link token
      *
-     * Stores new reset password link token and its creation time
+     * Stores the hash of a new reset password link token and its creation time. The rp_token of the customer is
+     * the hash too. The store never keeps the token itself.
      *
      * @param string $newResetPasswordLinkToken
      * @return $this
@@ -324,7 +325,7 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
     public function changeResetPasswordLinkToken(Mage_Customer_Model_Customer $customer, $newResetPasswordLinkToken)
     {
         if (is_string($newResetPasswordLinkToken) && !empty($newResetPasswordLinkToken)) {
-            $customer->setRpToken($newResetPasswordLinkToken);
+            $customer->setRpToken(hash('sha256', $newResetPasswordLinkToken));
             $currentDate = Mage::app()->getLocale()->formatDateForDb('now');
             $customer->setRpTokenCreatedAt($currentDate);
             $this->saveAttribute($customer, 'rp_token');

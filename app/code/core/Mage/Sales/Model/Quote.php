@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Sales
@@ -761,6 +761,19 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
         }
         foreach ($this->getItemsCollection() as $item) {
             if ($item->getId() == $itemId) {
+                return $item;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Return the cart line $itemId, or null. The items inside a bundle or a configurable product are not cart lines.
+     */
+    public function getVisibleItemById(int $itemId): ?Mage_Sales_Model_Quote_Item
+    {
+        foreach ($this->getAllVisibleItems() as $item) {
+            if ((int) $item->getId() === $itemId) {
                 return $item;
             }
         }
@@ -1691,6 +1704,10 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
         if ($quote->getCouponCode()) {
             $this->setCouponCode($quote->getCouponCode());
         }
+
+        // The merged items change the totals and can change the shipping rates, so collect them again
+        $this->setTotalsCollectedFlag(false);
+        $this->getShippingAddress()->setCollectShippingRates(true);
 
         Mage::dispatchEvent(
             $this->_eventPrefix . '_merge_after',

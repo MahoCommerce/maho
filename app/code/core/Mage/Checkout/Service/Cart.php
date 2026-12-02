@@ -581,6 +581,8 @@ class Mage_Checkout_Service_Cart
     }
 
     /**
+     * Return the cart line $itemId. A child item of a bundle or a configurable product is not a cart line.
+     *
      * @throws \Mage_Core_Exception_Input when $itemId is empty
      * @throws \Mage_Core_Exception_NoSuchEntity when the cart has no line $itemId
      */
@@ -590,7 +592,7 @@ class Mage_Checkout_Service_Cart
         if ($itemId <= 0) {
             throw new \Mage_Core_Exception_Input()->addError('item_id', $helper->__('Item ID is required'));
         }
-        $item = $quote->getItemById($itemId);
+        $item = $quote->getVisibleItemById($itemId);
         if (!$item) {
             throw new \Mage_Core_Exception_NoSuchEntity($helper->__("Cart item with ID '%s' not found", $itemId));
         }
@@ -1390,7 +1392,7 @@ class Mage_Checkout_Service_Cart
     public function assertShippingMethodAvailable(\Mage_Sales_Model_Quote $quote, string $shippingMethod): void
     {
         $rate = $quote->getShippingAddress()->getShippingRateByCode($shippingMethod);
-        if (!$rate || $rate->getErrorMessage()) {
+        if (!$rate || !$rate->isSelectable()) {
             throw new \Mage_Core_Exception(\Mage::helper('checkout')->__('Shipping method is not available for this address'));
         }
     }
@@ -1519,7 +1521,7 @@ class Mage_Checkout_Service_Cart
     }
 
     /**
-     * Assignment changes the quote's customer group, so totals must be recollected.
+     * Assignment changes the quote's customer group, so collect the totals and the shipping rates again.
      *
      * @throws \Mage_Core_Exception_Input when $customer does not exist
      */
@@ -1530,9 +1532,8 @@ class Mage_Checkout_Service_Cart
         }
         $quote->assignCustomer($customer);
         $quote->setCustomerIsGuest(false);
-        $this->collectAndSave($quote);
 
-        return $quote;
+        return $this->refreshShippingRates($quote);
     }
 
     /**

@@ -620,6 +620,10 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
     protected function _prepareProduct(\Maho\DataObject $buyRequest, ?Mage_Catalog_Model_Product $product, string $processMode): array|string
     {
         $attributes = $buyRequest->getSuperAttribute();
+        // MySQL reads '4x' as 4 when it finds the child, so the cart and the price must keep the same ID
+        if (is_array($attributes)) {
+            $attributes = array_map(static fn(mixed $value): string => (string) (int) $value, $attributes);
+        }
         if ($attributes || !$this->_isStrictProcessMode($processMode)) {
             if (!$this->_isStrictProcessMode($processMode)) {
                 if (is_array($attributes)) {

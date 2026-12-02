@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2023 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Catalog
@@ -117,15 +117,18 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
      */
     public function saveValues()
     {
+        // An ID that is not a value of this option makes a new value, so a save never changes another option
+        $ownValueIds = array_map(intval(...), $this->getCollection()->addOptionToFilter($this->getOption())->getAllIds());
         foreach ($this->getValues() as $value) {
             $this->setData($value)
                 ->setData('option_id', $this->getOption()->getId())
                 ->setData('store_id', $this->getOption()->getStoreId());
 
-            if ($this->getData('option_type_id') == '-1') {//change to 0
-                $this->unsetData('option_type_id');
+            $valueId = (int) $this->getData('option_type_id');
+            if (in_array($valueId, $ownValueIds, true)) {
+                $this->setId($valueId);
             } else {
-                $this->setId($this->getData('option_type_id'));
+                $this->unsetData('option_type_id');
             }
 
             if ($this->getData('is_delete') == '1') {

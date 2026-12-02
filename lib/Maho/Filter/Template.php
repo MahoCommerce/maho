@@ -244,7 +244,7 @@ class Template
             return $construction[0];
         }
 
-        if ($this->_getVariable($construction[1], '') == '') {
+        if (!$this->_getVariable($construction[1], '')) {
             return '';
         }
         return $construction[2];
@@ -259,7 +259,7 @@ class Template
             return $construction[0];
         }
 
-        if ($this->_getVariable($construction[1], '') == '') {
+        if (!$this->_getVariable($construction[1], '')) {
             if (isset($construction[3]) && isset($construction[4])) {
                 return $construction[4];
             }

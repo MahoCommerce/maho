@@ -641,13 +641,6 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
 
             $product->getTypeInstance(true)->setStoreFilter($product->getStoreId(), $product);
             $optionsCollection = $this->getOptionsCollection($product);
-            if (!$this->getProduct($product)->getSkipCheckRequiredOption() && $isStrictProcessMode) {
-                foreach ($optionsCollection->getItems() as $option) {
-                    if ($option->getRequired() && !isset($options[$option->getId()])) {
-                        return Mage::helper('bundle')->__('Required options are not selected.');
-                    }
-                }
-            }
             $selectionIds = [];
 
             foreach ($options as $selectionId) {
@@ -671,7 +664,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
                 foreach ($selections->getItems() as $selection) {
                     if (!$selection->isSalable() && !$skipSaleableCheck) {
                         $selectedOption = $optionsCollection->getItemById($selection->getOptionId());
-                        if (is_array($options[$selectedOption->getId()]) && count($options[$selectedOption->getId()]) > 1) {
+                        if (is_array($options[$selectedOption->getId()] ?? null) && count($options[$selectedOption->getId()]) > 1) {
                             $moreSelections = true;
                         } else {
                             $moreSelections = false;
@@ -689,6 +682,19 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
                 $selections = $selections->getItems();
             } else {
                 $selections = [];
+            }
+
+            // The request can post a selection under any option, so the options come from the loaded selections
+            $selectedOptionIds = array_values(array_unique(array_map(fn(Mage_Catalog_Model_Product $selection) => (int) $selection->getOptionId(), $selections)));
+            if (!$this->getProduct($product)->getSkipCheckRequiredOption() && $isStrictProcessMode) {
+                foreach ($optionsCollection->getItems() as $option) {
+                    if ($option->getRequired() && !in_array((int) $option->getId(), $selectedOptionIds, true)) {
+                        return Mage::helper('bundle')->__('Required options are not selected.');
+                    }
+                }
+            }
+            if ($selectedOptionIds !== []) {
+                $optionIds = $selectedOptionIds;
             }
         } else {
             $product->setOptionsValidationFail();
@@ -820,6 +826,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
                 ->setPositionOrder()
                 ->addFilterByRequiredOptions()
                 ->setSelectionIdsFilter($selectionIds);
+            $usedSelections->getSelect()->where('selection.parent_product_id = ?', (int) $this->getProduct($product)->getId());
 
             if (!Mage::helper('catalog')->isPriceGlobal() && $storeId) {
                 $websiteId = Mage::app()->getStore($storeId)->getWebsiteId();
