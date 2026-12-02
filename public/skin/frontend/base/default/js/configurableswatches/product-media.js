@@ -45,7 +45,7 @@ var ConfigurableMediaImages = {
         return !!fallbackImageUrl;
     },
 
-    // selectedProducts holds the IDs of the child products that match the selected options. If it is null, the labels give the IDs.
+    // selectedProducts holds the IDs of the child products that match the selected options. If it is empty or null, the labels give the IDs.
     getSwatchImage: function(productId, optionLabel, selectedLabels, selectedProducts) {
         var fallback = ConfigurableMediaImages.productImages[productId];
         if (!fallback) {
@@ -61,8 +61,9 @@ var ConfigurableMediaImages = {
             }
         }
 
-        var compatibleProducts = selectedProducts
-            ?? ConfigurableMediaImages.getCompatibleProductImages(fallback, selectedLabels);
+        var compatibleProducts = selectedProducts?.length
+            ? selectedProducts
+            : ConfigurableMediaImages.getCompatibleProductImages(fallback, selectedLabels);
 
         if (compatibleProducts.length === 0) { // No compatible products
             return null; // Bail

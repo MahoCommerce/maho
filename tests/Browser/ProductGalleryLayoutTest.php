@@ -296,3 +296,22 @@ it('shows the image of the child that matches every selected option when two att
 
     expect($result)->toBe('/c12.jpg');
 });
+
+// The product lists of the options hold only the children in stock, so an out-of-stock selection gives an empty list.
+it('shows the image of an out-of-stock child that matches the selected labels', function () {
+    $page = swatchScriptPage();
+
+    $result = $page->script("(() => {
+        ConfigurableMediaImages.setImageFallback(999998, {
+            option_labels: {
+                rosso: {configurable_product: {base_image: null}, products: [21, 22]},
+                m: {configurable_product: {base_image: null}, products: [22, 23]},
+            },
+            base_image: {21: '/c21.jpg', 22: '/c22.jpg', 23: '/c23.jpg'},
+        });
+        ConfigurableMediaImages.imageType = 'base_image';
+        return ConfigurableMediaImages.getSwatchImage(999998, 'm', ['rosso', 'm'], []);
+    })()");
+
+    expect($result)->toBe('/c22.jpg');
+});

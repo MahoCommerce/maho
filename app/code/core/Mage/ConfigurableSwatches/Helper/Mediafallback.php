@@ -114,6 +114,7 @@ class Mage_ConfigurableSwatches_Helper_Mediafallback extends Mage_Core_Helper_Ab
             foreach (array_keys($mapping) as $key) {
                 $mapping[$key]['product_ids'] = array_values(array_unique($mapping[$key]['product_ids']));
             }
+            $optionProducts = array_map(fn(array $ids): array => array_values(array_unique($ids)), $optionProducts);
 
             $listAttributeId = $this->_getListSwatchAttributeId(
                 array_keys($productListAttributes[(int) $parentProduct->getId()] ?? []),

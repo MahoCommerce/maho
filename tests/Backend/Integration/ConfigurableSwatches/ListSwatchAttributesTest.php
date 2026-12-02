@@ -99,7 +99,8 @@ describe('the listing swatches with more than one attribute', function (): void 
             ->toHtml();
 
         expect($html)->toContain('configurable-swatch-volume')
-            ->and($html)->not->toContain('configurable-swatch-color');
+            ->and($html)->not->toContain('configurable-swatch-color')
+            ->and($html)->toContain('data-option-id="' . array_key_first($products[$volumeId]->getListSwatchAttrValues()) . '"');
     });
 
     it('shows the color picker for an attribute that is only in the listing setting', function (): void {
@@ -166,6 +167,38 @@ describe('the listing swatches with more than one attribute', function (): void 
 
         expect($pair[1]->getSwatchPrices())->not->toBeEmpty()
             ->and(array_diff(array_keys($pair[1]->getSwatchPrices()), $pair[1]->getListSwatchAttrValues()))->toBe([]);
+    });
+
+    it('lists each child product of an option once when two products of the page use the same attribute', function (): void {
+        Mage::app()->getStore()->setConfig(
+            Mage_ConfigurableSwatches_Helper_Data::CONFIG_PATH_LIST_SWATCH_ATTRIBUTE,
+            (string) listSwatchAttributeId('color'),
+        );
+        [$firstId, $secondId] = listSwatchParentIds('color');
+        $colorId = listSwatchOptionIds('color', 1)[0];
+        $first = Mage::getModel('catalog/product')->setId($firstId)
+            ->setChildrenProducts([listSwatchChild(900000, ['color' => $colorId])]);
+        $second = Mage::getModel('catalog/product')->setId($secondId)
+            ->setChildrenProducts([listSwatchChild(900001, ['color' => $colorId])]);
+
+        Mage::helper('configurableswatches/mediafallback')->attachProductChildrenAttributeMapping(
+            [$firstId => $first, $secondId => $second],
+            (int) Mage::app()->getStore()->getId(),
+            true,
+        );
+
+        expect($first->getChildOptionProductMapping())->toBe([$colorId => [900000]])
+            ->and($second->getChildOptionProductMapping())->toBe([$colorId => [900001]]);
+    });
+
+    it('sends the child products of each option to the page with the swatch images', function (): void {
+        $product = Mage::getModel('catalog/product')->setId(listSwatchParentIds('color')[0])
+            ->setMediaGallery(['images' => []])
+            ->setChildOptionProductMapping([5 => [7, 8]]);
+
+        $array = Mage::helper('configurableswatches/mediafallback')->getConfigurableImagesFallbackArray($product, ['image']);
+
+        expect($array['option_products'] ?? null)->toBe([5 => [7, 8]]);
     });
 });
 
