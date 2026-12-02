@@ -54,6 +54,9 @@ class Mage_CatalogInventory_Service_Stock
 
     private const array NON_NEGATIVE_COLUMNS = ['min_qty', 'min_sale_qty', 'max_sale_qty', 'notify_stock_qty', 'qty_increments'];
 
+    /** The columns that identify the stock item row. A stock change never sets them. */
+    private const array ROW_KEYS = ['item_id', 'product_id', 'stock_id'];
+
     /**
      * Return the column of COLUMNS that the key $key names, in snake case or in camel case, or null for another key.
      */
@@ -106,13 +109,13 @@ class Mage_CatalogInventory_Service_Stock
 
     /**
      * Put the stock change $data into $item. A value of USE_CONFIG_FLAGS without its flag stops the item from taking
-     * the configuration.
+     * the configuration. The change does not set the columns of ROW_KEYS, so the save always writes the row of $item.
      *
      * @param array<string, mixed> $data
      */
     public function applyTo(StockItem $item, array $data): void
     {
-        $item->addData($data);
+        $item->addData(array_diff_key($data, array_flip(self::ROW_KEYS)));
         foreach (self::USE_CONFIG_FLAGS as $column => $flag) {
             if (isset($data[$column]) && !isset($data[$flag])) {
                 $item->setData($flag, 0);

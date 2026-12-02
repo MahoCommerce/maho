@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2017-2025 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2017-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Catalog
@@ -13,9 +13,24 @@
  */
 class Mage_Catalog_Model_Category_Api extends Mage_Catalog_Model_Api_Resource
 {
+    /**
+     * The attributes that place a category in the tree. create() and update() never take them from the caller:
+     * create() puts the category below $parentId, and move() changes the place with its own ACL resource.
+     */
+    protected const array TREE_ATTRIBUTE_CODES = ['path', 'parent_id', 'level', 'children_count'];
+
     public function __construct()
     {
         $this->_storeIdSessionField = 'category_store_id';
+    }
+
+    /**
+     * Return true when create() and update() can set the value of $attribute from the input.
+     */
+    protected function _isAllowedAttributeForWrite(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): bool
+    {
+        return $this->_isAllowedAttribute($attribute)
+            && !in_array($attribute->getAttributeCode(), static::TREE_ATTRIBUTE_CODES, true);
     }
 
     /**
@@ -231,7 +246,7 @@ class Mage_Catalog_Model_Category_Api extends Mage_Catalog_Model_Api_Resource
 
         $useConfig = [];
         foreach ($category->getAttributes() as $attribute) {
-            if ($this->_isAllowedAttribute($attribute)
+            if ($this->_isAllowedAttributeForWrite($attribute)
                 && isset($categoryData[$attribute->getAttributeCode()])
             ) {
                 // check whether value is 'use_config'
@@ -292,7 +307,7 @@ class Mage_Catalog_Model_Category_Api extends Mage_Catalog_Model_Api_Resource
         $category = $this->_initCategory($categoryId, $store);
 
         foreach ($category->getAttributes() as $attribute) {
-            if ($this->_isAllowedAttribute($attribute)
+            if ($this->_isAllowedAttributeForWrite($attribute)
                 && isset($categoryData[$attribute->getAttributeCode()])
             ) {
                 $category->setData(
