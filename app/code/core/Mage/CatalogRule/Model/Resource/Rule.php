@@ -154,7 +154,8 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
         $fromDate = (string) $rule->getFromDate();
         $toDate = (string) $rule->getToDate();
         $timestamp = time();
-        // Match every civil date the price index builds, including yesterday and tomorrow in UTC.
+        // Skip a rule that ends before yesterday or starts after tomorrow in UTC.
+        // The price index builds only these three days.
         if ($fromDate > gmdate('Y-m-d', $timestamp + 86400)
             || ($toDate !== '' && $toDate < gmdate('Y-m-d', $timestamp - 86400))
         ) {
@@ -679,7 +680,8 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
     }
 
     /**
-     * Rebuild every website while passing the existing website array to resource rewrites.
+     * Apply the rule to the product on $websiteIds. If the rule is active and the product matches it,
+     * first delete the rule rows of the product on all other websites.
      *
      * @param array<int|string> $websiteIds
      */

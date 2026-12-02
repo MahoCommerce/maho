@@ -271,7 +271,7 @@ it('matches scheduled rules for the indexed dates with the bounds of each websit
             Mage::getModel('catalogrule/rule')->applyAllRulesToProduct($productId);
         }
         if ($today->format('Y-m-d') !== gmdate('Y-m-d')) {
-            // These two rules can enter or leave the window while a refresh straddles UTC midnight.
+            // The refresh can run across the change of UTC date. Then these two rules can enter or leave the window.
             unset($ruleIds[-1], $ruleIds[2], $expected[-1]);
         }
         $rows = chainWrite()->fetchAll(chainWrite()->select()

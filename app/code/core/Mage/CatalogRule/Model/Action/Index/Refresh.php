@@ -444,8 +444,8 @@ class Mage_CatalogRule_Model_Action_Index_Refresh
     }
 
     /**
-     * Match native association timestamps to their civil date on the UTC index calendar.
-     * Only dates within one day of a sample can cross its UTC date boundary.
+     * Map the start and end of each day in the website time zone and the admin time zone
+     * to the start and end of the same day in UTC. Cover each indexed date and one day on each side.
      *
      * @param array<string, int> $dates
      * @return array{array<string, array<int, int>>, array<string, array<int, int>>}
@@ -454,7 +454,7 @@ class Mage_CatalogRule_Model_Action_Index_Refresh
     {
         $timezonePath = Mage_Core_Model_Locale::XML_PATH_DEFAULT_TIMEZONE;
         $utc = Mage_Core_Model_Locale::DEFAULT_TIMEZONE;
-        // Also recognize rows written before the site timezone was used.
+        // Also match rows that were saved with the admin time zone.
         $timezones = array_unique([
             $website->getConfig($timezonePath) ?: $utc,
             $this->_app->getStore(Mage_Core_Model_App::ADMIN_STORE_ID)->getConfig($timezonePath) ?: $utc,

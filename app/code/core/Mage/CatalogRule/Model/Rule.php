@@ -242,17 +242,6 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
         $this->_now = $now;
     }
 
-    /** @return array<int|string> */
-    #[\Override]
-    public function getWebsiteIds()
-    {
-        $websiteIds = parent::getWebsiteIds();
-        if (is_array($websiteIds)) {
-            return $websiteIds;
-        }
-        return $websiteIds === null || $websiteIds === '' ? [] : explode(',', (string) $websiteIds);
-    }
-
     /**
      * Get array of product ids which are matched by rule
      *
@@ -266,7 +255,13 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
 
             if ($websiteIds = $this->getWebsiteIds()) {
                 $productCollection = Mage::getResourceModel('catalog/product_collection');
-                $productCollection->addWebsiteFilter($websiteIds);
+                $select = $productCollection->getSelect()
+                    ->join(
+                        ['product_website' => $productCollection->getTable('catalog/product_website')],
+                        'product_website.product_id = e.entity_id',
+                        [],
+                    )
+                    ->where('product_website.website_id IN (?)', $websiteIds);
                 if ($this->_productsFilter) {
                     $productCollection->addIdFilter($this->_productsFilter);
                 }
@@ -274,8 +269,7 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
                 if ($conditions instanceof Mage_Catalog_Model_Rule_Condition_Combine) {
                     $conditions->collectValidatedAttributes($productCollection);
                 }
-                $select = $productCollection->getSelect();
-                if (!$select->getPart(Maho\Db\Select::GROUP) && isset($select->getPart(Maho\Db\Select::FROM)['product_website'])) {
+                if (!$select->getPart(Maho\Db\Select::GROUP)) {
                     $select->columns(['matched_website_id' => 'product_website.website_id']);
                 }
 
