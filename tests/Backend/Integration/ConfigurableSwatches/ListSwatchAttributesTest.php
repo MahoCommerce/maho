@@ -294,11 +294,17 @@ describe('the listing attribute of a product that uses two of them', function ()
             ->and($parent->getListSwatchAttrValues())->toBe([]);
     });
 
-    it('lists the child products of a label shared by two attributes as a JSON array', function (): void {
+    /**
+     * Give a new size option the label of the first color, then attach the mapping of child 900000
+     * (first color, new size) and child 900001 (second color, new size).
+     *
+     * @return array{Mage_Catalog_Model_Product, int, int, int} the parent, the first color, the second color and the size
+     */
+    $sharedLabel = function (): array {
         $resource = Mage::getSingleton('core/resource');
         $optionTable = $resource->getTableName('eav/attribute_option');
         $valueTable = $resource->getTableName('eav/attribute_option_value');
-        $sharedColorId = listSwatchOptionIds('color', 1)[0];
+        [$sharedColorId, $otherColorId] = listSwatchOptionIds('color', 2);
         $this->adapter->insert($optionTable, ['attribute_id' => listSwatchAttributeId('size'), 'sort_order' => 99]);
         $sizeId = (int) $this->adapter->lastInsertId($optionTable);
         try {
@@ -313,7 +319,6 @@ describe('the listing attribute of a product that uses two of them', function ()
                     'attribute_id = ?' => listSwatchAttributeId($code),
                 ]);
             }
-            $otherColorId = listSwatchOptionIds('color', 2)[1];
             $parent = Mage::getModel('catalog/product')->setId($this->parentId)->setChildrenProducts([
                 listSwatchChild(900000, ['color' => $sharedColorId, 'size' => $sizeId]),
                 listSwatchChild(900001, ['color' => $otherColorId, 'size' => $sizeId]),
@@ -323,13 +328,27 @@ describe('the listing attribute of a product that uses two of them', function ()
                 (int) Mage::app()->getStore()->getId(),
                 true,
             );
-            $mapping = $parent->getChildAttributeLabelMapping();
         } finally {
             $this->adapter->delete($valueTable, ['option_id = ?' => $sizeId]);
             $this->adapter->delete($optionTable, ['option_id = ?' => $sizeId]);
         }
+        return [$parent, $sharedColorId, $otherColorId, $sizeId];
+    };
+
+    it('lists the child products of a label shared by two attributes as a JSON array', function () use ($sharedLabel): void {
+        $mapping = $sharedLabel->call($this)[0]->getChildAttributeLabelMapping();
 
         expect($mapping)->toHaveCount(2)
             ->and(array_map(fn(array $entry): bool => array_is_list($entry['product_ids']), $mapping))->not->toContain(false);
+    });
+
+    it('lists the child products of each option apart when two attributes share a label', function () use ($sharedLabel): void {
+        [$parent, $sharedColorId, $otherColorId, $sizeId] = $sharedLabel->call($this);
+
+        expect($parent->getChildOptionProductMapping())->toBe([
+            $sharedColorId => [900000],
+            $otherColorId => [900001],
+            $sizeId => [900000, 900001],
+        ]);
     });
 });

@@ -254,3 +254,67 @@ it('keeps the swatch image when a thumbnail loads late', function () {
 
     expect($result)->toBe('true,false');
 });
+
+/**
+ * A fallback where the top color and the frame color both have the option "Antracite". Child 12
+ * is the only child with size 120x80, top Antracite and frame Antracite. The label list of
+ * "antracite" holds the children of both attributes.
+ */
+const SHARED_LABEL_FALLBACK = "ConfigurableMediaImages.setImageFallback(999999, {
+    option_labels: {
+        antracite: {configurable_product: {small_image: null, base_image: null}, products: [11, 12, 14, 13]},
+        bianco: {configurable_product: {small_image: null, base_image: null}, products: [13, 11]},
+    },
+    option_products: {101: [11, 12, 14], 102: [13], 201: [12, 13, 14], 202: [11]},
+    small_image: {11: '/c11.jpg', 12: '/c12.jpg', 13: '/c13.jpg', 14: '/c14.jpg'},
+    base_image: {11: '/c11.jpg', 12: '/c12.jpg', 13: '/c13.jpg', 14: '/c14.jpg'},
+});";
+
+it('shows the image of the child that matches every selected option when two attributes share a label', function () {
+    $page = swatchScriptPage();
+
+    $result = $page->script('(() => {
+        ' . SHARED_LABEL_FALLBACK . "
+        ConfigurableMediaImages.imageType = 'base_image';
+        window.optionsPrice = {productId: 999999};
+        const options = document.createElement('div');
+        options.className = 'product-options';
+        const selects = [
+            {label: '120x80', id: 301, products: [11, 12, 13]},
+            {label: 'antracite', id: 101, products: [11, 12, 14]},
+            {label: 'antracite', id: 201, products: [12, 13, 14]},
+        ].map((selected) => {
+            const select = document.createElement('select');
+            select.className = 'super-attribute-select';
+            select.add(new Option('', ''));
+            const option = new Option(selected.label, selected.id, true, true);
+            option.setAttribute('data-label', selected.label);
+            option.config = {id: selected.id, products: selected.products};
+            select.add(option);
+            options.append(select);
+            return select;
+        });
+        document.body.append(options);
+        let shown = null;
+        ConfigurableMediaImages.swapImage = (image) => { shown = image.getAttribute('src'); };
+        ConfigurableMediaImages.updateImage(selects[2]);
+        return shown;
+    })()");
+
+    expect($result)->toBe('/c12.jpg');
+});
+
+it('shows the image of a child with the clicked option in a product list when two attributes share a label', function () {
+    $page = swatchScriptPage();
+
+    $result = $page->script('(() => {
+        ' . SHARED_LABEL_FALLBACK . "
+        ConfigurableMediaImages.imageType = 'small_image';
+        let shown = null;
+        ConfigurableMediaImages.swapListImage = (productId, image) => { shown = image.getAttribute('src'); };
+        ConfigurableMediaImages.swapListImageByOption(999999, 'antracite', '201');
+        return shown;
+    })()");
+
+    expect($result)->toBe('/c12.jpg');
+});
