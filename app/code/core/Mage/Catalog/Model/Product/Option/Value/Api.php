@@ -152,6 +152,7 @@ class Mage_Catalog_Model_Product_Option_Value_Api extends Mage_Catalog_Model_Api
             $this->_fault('option_value_title_required');
         }
         $data['option_type_id'] = $valueId;
+        $data['option_id'] = $option->getId();
         $data['store_id'] = $this->_getStoreId($store);
         $productOptionValue->addValue($data);
         $productOptionValue->setData($data);

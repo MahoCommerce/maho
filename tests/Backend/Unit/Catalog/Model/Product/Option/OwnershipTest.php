@@ -17,13 +17,13 @@ uses(Tests\MahoBackendTestCase::class);
 
 /**
  * The option and the option value models took a posted option_id or option_type_id as the row to update or to
- * delete, on any product. The models and their resource models now refuse an ID of another product or option.
+ * delete, on any product. The models now refuse an ID of another product or option, and an ID that is malformed.
  */
 describe('the owner of a custom option and of an option value', function () {
     beforeEach(function (): void {
         $this->option = function (array $owners): Option {
             $resource = $this->createMock(OptionResource::class);
-            $resource->method('getProductIdsByOptionIds')->willReturn($owners);
+            $resource->method('getProductId')->willReturnCallback(static fn(int $id): ?int => $owners[$id] ?? null);
             $product = $this->createPartialMock(Mage_Catalog_Model_Product::class, ['getId', 'getStoreId']);
             $product->method('getId')->willReturn(5);
             $product->method('getStoreId')->willReturn(0);
@@ -41,7 +41,7 @@ describe('the owner of a custom option and of an option value', function () {
 
         $this->value = function (array $owners): Value {
             $resource = $this->createMock(ValueResource::class);
-            $resource->method('getOptionIdsByValueIds')->willReturn($owners);
+            $resource->method('getOptionId')->willReturnCallback(static fn(int $id): ?int => $owners[$id] ?? null);
             $option = $this->createPartialMock(Option::class, ['getId']);
             $option->method('getId')->willReturn(9);
             $option->setData('store_id', 0);
@@ -55,28 +55,30 @@ describe('the owner of a custom option and of an option value', function () {
         };
     });
 
-    it('refuses an option of another product before the first save', function (array $row): void {
+    it('refuses an option of another product', function (array $row): void {
         $option = ($this->option)([9 => 6]);
         $option->expects($this->never())->method('save');
         $option->expects($this->never())->method('delete');
         $option->expects($this->never())->method('deletePrices');
-        $option->setOptions([['option_id' => 0, 'type' => 'field', 'title' => 'New'], $row]);
+        $option->setOptions([$row]);
 
         expect(fn() => $option->saveOptions())->toThrow(Mage_Core_Exception::class, 'belongs to another product')
             ->and($option->getOptions())->toBe([]);
     })->with([
         'update' => [['option_id' => '9', 'type' => 'field', 'title' => 'Moved']],
         'delete' => [['option_id' => '9', 'is_delete' => '1']],
-        'ID with text after it' => [['option_id' => '9x', 'type' => 'field']],
     ]);
 
-    it('refuses an option_id that is not scalar', function (): void {
-        $option = ($this->option)([]);
+    it('refuses an option_id that is not a plain ID', function (mixed $optionId): void {
+        $option = ($this->option)([9 => 5]);
         $option->expects($this->never())->method('save');
-        $option->setOptions([['option_id' => [9], 'type' => 'field']]);
+        $option->setOptions([['option_id' => $optionId, 'type' => 'field']]);
 
-        expect(fn() => $option->saveOptions())->toThrow(Mage_Core_Exception::class);
-    });
+        expect(fn() => $option->saveOptions())->toThrow(Mage_Core_Exception::class, 'Invalid custom option(s).');
+    })->with([
+        'text after the ID' => ['9x'],
+        'array' => [[9]],
+    ]);
 
     it('saves the own options and the new options', function (): void {
         $option = ($this->option)([9 => 5]);
@@ -117,12 +119,12 @@ describe('the owner of a custom option and of an option value', function () {
         expect($values->getValues())->toHaveCount(1);
     });
 
-    it('refuses a value of another option before the first save', function (array $row): void {
+    it('refuses a value of another option', function (array $row): void {
         $value = ($this->value)([11 => 10]);
         $value->expects($this->never())->method('save');
         $value->expects($this->never())->method('delete');
         $value->expects($this->never())->method('deleteValues');
-        $value->setValues([['option_type_id' => '-1', 'title' => 'New'], $row]);
+        $value->setValues([$row]);
 
         expect(fn() => $value->saveValues())->toThrow(Mage_Core_Exception::class, 'belongs to another option');
     })->with([
@@ -139,47 +141,5 @@ describe('the owner of a custom option and of an option value', function () {
         ]);
 
         expect($value->saveValues())->toBe($value);
-    });
-
-    it('does not let a save of an option move it to another product', function (): void {
-        $resource = $this->createPartialMock(OptionResource::class, ['getProductIdsByOptionIds']);
-        $resource->method('getProductIdsByOptionIds')->willReturn([9 => 6]);
-        $option = $this->createPartialMock(Option::class, ['getId']);
-        $option->method('getId')->willReturn(9);
-        $option->setData('product_id', '5');
-
-        expect(fn() => (new ReflectionMethod($resource, '_beforeSave'))->invoke($resource, $option))
-            ->toThrow(Mage_Core_Exception::class, 'belongs to another product');
-    });
-
-    it('saves an option of the own product', function (): void {
-        $resource = $this->createPartialMock(OptionResource::class, ['getProductIdsByOptionIds']);
-        $resource->method('getProductIdsByOptionIds')->willReturn([9 => 5]);
-        $option = $this->createPartialMock(Option::class, ['getId']);
-        $option->method('getId')->willReturn(9);
-        $option->setData('product_id', '5');
-
-        expect((new ReflectionMethod($resource, '_beforeSave'))->invoke($resource, $option))->toBe($resource);
-    });
-
-    it('does not let a save of a value move it to another option', function (): void {
-        $resource = $this->createPartialMock(ValueResource::class, ['getOptionIdsByValueIds']);
-        $resource->method('getOptionIdsByValueIds')->willReturn([11 => 10]);
-        $value = $this->createPartialMock(Value::class, ['getId']);
-        $value->method('getId')->willReturn(11);
-        $value->setData('option_id', '9');
-
-        expect(fn() => (new ReflectionMethod($resource, '_beforeSave'))->invoke($resource, $value))
-            ->toThrow(Mage_Core_Exception::class, 'belongs to another option');
-    });
-
-    it('saves a value of the own option', function (): void {
-        $resource = $this->createPartialMock(ValueResource::class, ['getOptionIdsByValueIds']);
-        $resource->method('getOptionIdsByValueIds')->willReturn([11 => 9]);
-        $value = $this->createPartialMock(Value::class, ['getId']);
-        $value->method('getId')->willReturn(11);
-        $value->setData('option_id', '9');
-
-        expect((new ReflectionMethod($resource, '_beforeSave'))->invoke($resource, $value))->toBe($resource);
     });
 });

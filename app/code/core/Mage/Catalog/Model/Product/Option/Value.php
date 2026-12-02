@@ -117,7 +117,6 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
      */
     public function saveValues()
     {
-        $this->checkValueIds($this->getValues());
         foreach ($this->getValues() as $value) {
             $this->setData($value)
                 ->setData('option_id', $this->getOption()->getId())
@@ -127,6 +126,7 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
                 $this->unsetData('option_type_id');
             } else {
                 $this->setId($this->getData('option_type_id'));
+                $this->assertOwnedByOption();
             }
 
             if ($this->getData('is_delete') == '1') {
@@ -142,37 +142,27 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Refuse the rows of $values whose option_type_id is a value of another option. saveValues() updates or deletes
-     * the value that option_type_id names, so the check runs on all the rows before the first save. An
-     * option_type_id that names no value goes to the save, as before.
+     * Throw an exception when the value that the request names belongs to another option.
+     * The save and the delete use that ID, so they would change the value of the other option.
      *
-     * @param array<mixed> $values the rows of setValues()
      * @throws Mage_Core_Exception
      */
-    protected function checkValueIds(array $values): void
+    protected function assertOwnedByOption(): void
     {
-        $valueIds = [];
-        foreach ($values as $value) {
-            $valueId = is_array($value) ? ($value['option_type_id'] ?? null) : null;
-            if (in_array($valueId, [null, false, '', 0, '0', -1, '-1'], true)) {
-                continue;
-            }
-            if (!is_scalar($valueId)) {
-                throw new Mage_Core_Exception(Mage::helper('catalog')->__('Invalid custom option(s).'));
-            }
-            $valueIds[] = $valueId;
-        }
-        if ($valueIds === []) {
+        if (!$this->getId()) {
             return;
         }
 
-        $optionId = (int) $this->getOption()->getId();
-        foreach ($this->getResource()->getOptionIdsByValueIds($valueIds) as $valueId => $ownerId) {
-            if ($ownerId !== $optionId) {
-                throw new Mage_Core_Exception(
-                    Mage::helper('catalog')->__('The custom option value with ID "%s" belongs to another option.', $valueId),
-                );
-            }
+        $valueId = Mage::helper('core')->parsePositiveInt($this->getId());
+        if ($valueId === null) {
+            throw new Mage_Core_Exception(Mage::helper('catalog')->__('Invalid custom option(s).'));
+        }
+
+        $ownerId = $this->getResource()->getOptionId($valueId);
+        if ($ownerId !== null && $ownerId !== (int) $this->getOption()->getId()) {
+            throw new Mage_Core_Exception(
+                Mage::helper('catalog')->__('The custom option value with ID "%s" belongs to another option.', $valueId),
+            );
         }
     }
 

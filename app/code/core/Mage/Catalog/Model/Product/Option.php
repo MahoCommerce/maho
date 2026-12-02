@@ -266,7 +266,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
         // This model is a singleton, so a list that stays would go into the next product save of the process
         $options = $this->getOptions();
         $this->unsetOptions();
-        $this->checkOptionIds($options);
         foreach ($options as $option) {
             $this->setData($option)
                 ->setData('product_id', $this->getProduct()->getId())
@@ -276,6 +275,7 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
                 $this->unsetData('option_id');
             } else {
                 $this->setId($this->getData('option_id'));
+                $this->assertOwnedByProduct();
             }
             $isEdit = (bool) $this->getId() ? true : false;
 
@@ -336,37 +336,27 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Refuse the rows of $options whose option_id is an option of another product. saveOptions() updates or deletes
-     * the option that option_id names, so the check runs on all the rows before the first save. An option_id that
-     * names no option goes to the save, as before.
+     * Throw an exception when the option that the request names belongs to another product.
+     * The save and the delete use that ID, so they would change the option of the other product.
      *
-     * @param array<mixed> $options the rows of setOptions()
      * @throws Mage_Core_Exception
      */
-    protected function checkOptionIds(array $options): void
+    protected function assertOwnedByProduct(): void
     {
-        $optionIds = [];
-        foreach ($options as $option) {
-            $optionId = is_array($option) ? ($option['option_id'] ?? null) : null;
-            if (in_array($optionId, [null, false, '', 0, '0'], true)) {
-                continue;
-            }
-            if (!is_scalar($optionId)) {
-                throw new Mage_Core_Exception(Mage::helper('catalog')->__('Invalid custom option(s).'));
-            }
-            $optionIds[] = $optionId;
-        }
-        if ($optionIds === []) {
+        if (!$this->getId()) {
             return;
         }
 
-        $productId = (int) $this->getProduct()->getId();
-        foreach ($this->getResource()->getProductIdsByOptionIds($optionIds) as $optionId => $ownerId) {
-            if ($ownerId !== $productId) {
-                throw new Mage_Core_Exception(
-                    Mage::helper('catalog')->__('The custom option with ID "%s" belongs to another product.', $optionId),
-                );
-            }
+        $optionId = Mage::helper('core')->parsePositiveInt($this->getId());
+        if ($optionId === null) {
+            throw new Mage_Core_Exception(Mage::helper('catalog')->__('Invalid custom option(s).'));
+        }
+
+        $ownerId = $this->getResource()->getProductId($optionId);
+        if ($ownerId !== null && $ownerId !== (int) $this->getProduct()->getId()) {
+            throw new Mage_Core_Exception(
+                Mage::helper('catalog')->__('The custom option with ID "%s" belongs to another product.', $optionId),
+            );
         }
     }
 
