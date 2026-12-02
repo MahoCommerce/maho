@@ -13,15 +13,14 @@
  *
  * @package    Mage_Bundle
  *
- * @method Mage_Bundle_Model_Option[] getItems()
- * @method Mage_Bundle_Model_Option getItemById($idValue)
+ * @extends Mage_Core_Model_Resource_Db_Collection_Abstract<Mage_Bundle_Model_Option>
  */
 class Mage_Bundle_Model_Resource_Option_Collection extends Mage_Core_Model_Resource_Db_Collection_Abstract
 {
     /**
      * All item ids cache
      *
-     * @var array|null
+     * @var list<int|string>|null
      */
     protected $_itemIds;
 
@@ -178,7 +177,7 @@ class Mage_Bundle_Model_Resource_Option_Collection extends Mage_Core_Model_Resou
     /**
      * Retrieve all ids for collection
      *
-     * @return array
+     * @return list<int|string>
      */
     #[\Override]
     public function getAllIds()

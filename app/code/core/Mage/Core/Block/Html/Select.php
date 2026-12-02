@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Core
@@ -48,7 +48,6 @@ class Mage_Core_Block_Html_Select extends Mage_Core_Block_Abstract
     /**
      * Set element's HTML ID
      *
-     * @param string $id ID
      * @return $this
      */
     #[\Override]
@@ -113,8 +112,9 @@ class Mage_Core_Block_Html_Select extends Mage_Core_Block_Abstract
             return '';
         }
 
-        $html = '<select name="' . $this->getName() . '" id="' . $this->getId() . '" class="'
-            . $this->getClass() . '" title="' . $this->getTitle() . '" ' . $this->getExtraParams() . '>';
+        $html = '<select name="' . $this->escapeHtml((string) $this->getName()) . '" id="' . $this->escapeHtml((string) $this->getId())
+            . '" class="' . $this->escapeHtml((string) $this->getClass()) . '" title="' . $this->escapeHtml((string) $this->getTitle()) . '" '
+            . $this->getExtraParams() . '>';
         $values = $this->getValue();
 
         if (!is_array($values)) {

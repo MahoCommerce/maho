@@ -8,12 +8,16 @@
  * @package Mage_Eav
  */
 
+/**
+ * @phpstan-import-type InputValue from Mage_Eav_Model_Attribute_Data_Abstract
+ * @phpstan-import-type OutputValue from Mage_Eav_Model_Attribute_Data_Abstract
+ */
 class Mage_Eav_Model_Attribute_Data_Multiline extends Mage_Eav_Model_Attribute_Data_Text
 {
     /**
      * Extract data from request and return value
      *
-     * @return array|string
+     * @return InputValue
      */
     #[\Override]
     public function extractValue(Mage_Core_Controller_Request_Http $request)
@@ -31,8 +35,8 @@ class Mage_Eav_Model_Attribute_Data_Multiline extends Mage_Eav_Model_Attribute_D
      * Validate data
      * Return true or array of errors
      *
-     * @param array|string $value
-     * @return bool|array
+     * @param InputValue $value
+     * @return true|list<string>
      */
     #[\Override]
     public function validateValue($value)
@@ -44,7 +48,7 @@ class Mage_Eav_Model_Attribute_Data_Multiline extends Mage_Eav_Model_Attribute_D
             // try to load original value and validate it
             $value = $this->getEntity()->getDataUsingMethod($attribute->getAttributeCode());
             if (!is_array($value)) {
-                $value = explode("\n", $value);
+                $value = explode("\n", (string) $value);
             }
         }
 
@@ -88,22 +92,10 @@ class Mage_Eav_Model_Attribute_Data_Multiline extends Mage_Eav_Model_Attribute_D
     }
 
     /**
-     * Restore attribute value from SESSION to entity model
-     *
-     * @param array|string $value
-     * @return Mage_Eav_Model_Attribute_Data_Text
-     */
-    #[\Override]
-    public function restoreValue($value)
-    {
-        return $this->compactValue($value);
-    }
-
-    /**
      * Return formatted attribute value from entity model
      *
      * @param string $format
-     * @return string|array
+     * @return OutputValue
      * @throws Mage_Core_Exception
      */
     #[\Override]

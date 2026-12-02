@@ -1,7 +1,7 @@
 <?php
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2021-2025 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2021-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: AFL-3.0
  * @package base_default
@@ -180,7 +180,7 @@ $_deleteUrl = $this->getDeleteUrlCustom(false);
 <?php endif ?>
 <td class="product-cart-actions" data-rwd-label="<?= $this->__('Qty') ?>">
     <input type="text" pattern="\d*(\.\d+)?" name="cart[<?= $_item->getId() ?>][qty]" value="<?= $this->getQty() ?>"
-           data-cart-item-id="<?= $this->jsQuoteEscape($_item->getSku()) ?>"
+           data-cart-item-id="<?= $this->escapeHtml($_item->getSku()) ?>"
            size="4" title="<?= $this->quoteEscape($this->__('Qty')) ?>" class="input-text qty" maxlength="12">
 
     <button type="submit" data-cart-item-update name="update_cart_action" value="update_qty" title="<?= $this->quoteEscape($this->__('Update')) ?>" class="button btn-update"><?= $this->__('Update') ?>

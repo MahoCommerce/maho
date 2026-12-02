@@ -151,6 +151,9 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return Mage::app()->getStore()->getId();
     }
 
+    /**
+     * @return Mage_Catalog_Model_Resource_Product_Collection<static>
+     */
     #[\Override]
     public function getResourceCollection(): Mage_Catalog_Model_Resource_Product_Collection
     {
@@ -470,7 +473,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         } elseif (!is_array($ids)) {
             Mage::throwException(Mage::helper('catalog')->__('Invalid category IDs.'));
         }
-        $ids = array_filter(array_map(\intval(...), $ids));
+        $ids = array_filter(array_map(\intval(...), $ids), boolval(...));
         $this->setData('category_ids', $ids);
         return $this;
     }
@@ -771,10 +774,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Get product price model
-     *
-     * @return Mage_Bundle_Model_Product_Price
      */
-    public function getPriceModel()
+    public function getPriceModel(): Mage_Catalog_Model_Product_Type_Price
     {
         return Mage::getSingleton('catalog/product_type')->priceFactory($this->getTypeId());
     }
@@ -1799,13 +1800,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Add custom option information to product
-     *
-     * @param   string $code    Option code
-     * @param   mixed  $value   Value of the option
-     * @param   int    $product Product ID
-     * @return  $this
      */
-    public function addCustomOption($code, $value, $product = null)
+    public function addCustomOption(string $code, ?string $value, ?Mage_Catalog_Model_Product $product = null): static
     {
         $product = $product ?: $this;
         $option = Mage::getModel('catalog/product_configuration_item_option')
@@ -1999,7 +1995,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Remove model object related cache
      *
-     * @return Mage_Core_Model_Abstract
+     * @return $this
      */
     #[\Override]
     public function cleanModelCache()
@@ -2362,6 +2358,22 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     public function getChildAttributeLabelMapping(): ?array
     {
         return $this->getData('child_attribute_label_mapping');
+    }
+
+    /**
+     * @return array<int, list<int>>|null the IDs of the child products of each option of a swatch attribute
+     */
+    public function getChildOptionProductMapping(): ?array
+    {
+        return $this->getData('child_option_product_mapping');
+    }
+
+    /**
+     * @param array<int, list<int>>|null $value
+     */
+    public function setChildOptionProductMapping(?array $value): static
+    {
+        return $this->setData('child_option_product_mapping', $value);
     }
 
     public function getChildrenProducts(): ?array

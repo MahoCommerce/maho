@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2018-2025 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2018-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Usa
@@ -301,7 +301,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
             ->setValueWithDiscount($request->getPackageValueWithDiscount())
             ->setCustomsValue($request->getPackageCustomsValue())
             ->setDestStreet(
-                Mage::helper('core/string')->substr(str_replace("\n", '', $request->getDestStreet()), 0, 35),
+                Mage::helper('core/string')->substr(str_replace("\n", '', (string) $request->getDestStreet()), 0, 35),
             )
             ->setDestStreetLine2($request->getDestStreetLine2())
             ->setDestCity($request->getDestCity())
@@ -1108,7 +1108,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     /**
      * Processing additional validation to check is carrier applicable.
      *
-     * @return Mage_Shipping_Model_Carrier_Abstract|Mage_Shipping_Model_Rate_Result_Error|bool
+     * @return $this|Mage_Shipping_Model_Rate_Result_Error|false
      */
     #[\Override]
     public function proccessAdditionalValidation(Mage_Shipping_Model_Rate_Request $request)
@@ -1135,7 +1135,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     /**
      * Show default error
      *
-     * @return bool|Mage_Shipping_Model_Rate_Result_Error
+     * @return Mage_Shipping_Model_Rate_Result_Error|false
      */
     protected function _showError()
     {
@@ -1418,7 +1418,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
         $nodePieces = $nodeShipmentDetails->addChild('Pieces', '', '');
 
-        $package = [];
+        $packages = $rawRequest->getPackages();
         $packageType = '';
 
         /*
@@ -1429,7 +1429,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
          * JP (Jumbo Junior Parcel), PA (Parcel), DF (DHL Flyer)
          */
         $i = 0;
-        foreach ($rawRequest->getPackages() as $package) {
+        foreach ($packages as $package) {
             $nodePiece = $nodePieces->addChild('Piece', '', '');
             $packageType = 'EE';
             if ($package['params']['container'] == self::DHL_CONTENT_TYPE_NON_DOC) {
@@ -1456,6 +1456,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
             }
             $nodePiece->addChild('PieceContents', mb_substr(implode(',', $content), 0, 34));
         }
+        $lastPackage = $packages === [] ? [] : end($packages);
 
         if (!$originRegion) {
             $nodeShipmentDetails->addChild('Weight', (string) round($rawRequest->getPackageWeight(), 1));
@@ -1474,7 +1475,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
              */
             $nodeShipmentDetails->addChild('DoorTo', 'DD');
             $nodeShipmentDetails->addChild('DimensionUnit', substr($this->_getDimensionUnit(), 0, 1));
-            if ($package['params']['container'] == self::DHL_CONTENT_TYPE_NON_DOC) {
+            if ($lastPackage['params']['container'] == self::DHL_CONTENT_TYPE_NON_DOC) {
                 $packageType = 'CP';
             }
             $nodeShipmentDetails->addChild('PackageType', $packageType);
@@ -1486,7 +1487,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
                 Mage::app()->getWebsite($this->_request->getWebsiteId())->getBaseCurrencyCode(),
             );
         } else {
-            if ($package['params']['container'] == self::DHL_CONTENT_TYPE_NON_DOC) {
+            if ($lastPackage['params']['container'] == self::DHL_CONTENT_TYPE_NON_DOC) {
                 $packageType = 'CP';
             }
             $nodeShipmentDetails->addChild('PackageType', $packageType);

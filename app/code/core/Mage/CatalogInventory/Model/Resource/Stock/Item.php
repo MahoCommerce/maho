@@ -8,6 +8,9 @@
  * @package Mage_CatalogInventory
  */
 
+/**
+ * @extends Mage_Core_Model_Resource_Db_Abstract<Mage_CatalogInventory_Model_Stock_Item>
+ */
 class Mage_CatalogInventory_Model_Resource_Stock_Item extends Mage_Core_Model_Resource_Db_Abstract
 {
     #[\Override]
@@ -18,17 +21,16 @@ class Mage_CatalogInventory_Model_Resource_Stock_Item extends Mage_Core_Model_Re
 
     /**
      * Loading stock item data by product
-     *
-     * @param int $productId
-     * @return $this
      */
-    public function loadByProductId(Mage_CatalogInventory_Model_Stock_Item $item, $productId)
+    public function loadByProductId(Mage_CatalogInventory_Model_Stock_Item $item, ?int $productId): static
     {
-        $select = $this->_getLoadSelect('product_id', $productId, $item)
-            ->where('stock_id = :stock_id');
-        $data = $this->_getReadAdapter()->fetchRow($select, [':stock_id' => $item->getStockId()]);
-        if ($data) {
-            $item->setData($data);
+        if ($productId !== null) {
+            $select = $this->_getLoadSelect('product_id', $productId, $item)
+                ->where('stock_id = :stock_id');
+            $data = $this->_getReadAdapter()->fetchRow($select, [':stock_id' => $item->getStockId()]);
+            if ($data) {
+                $item->setData($data);
+            }
         }
         $this->_afterLoad($item);
         return $this;
@@ -37,13 +39,10 @@ class Mage_CatalogInventory_Model_Resource_Stock_Item extends Mage_Core_Model_Re
     /**
      * Retrieve select object and join it to product entity table to get type ids
      *
-     * @param string $field
-     * @param mixed $value
      * @param Mage_CatalogInventory_Model_Stock_Item $object
-     * @return Maho\Db\Select
      */
     #[\Override]
-    protected function _getLoadSelect($field, $value, $object)
+    protected function _getLoadSelect(string $field, int|string $value, Mage_Core_Model_Abstract $object): \Maho\Db\Select
     {
         return parent::_getLoadSelect($field, $value, $object)
             ->join(
@@ -83,13 +82,12 @@ class Mage_CatalogInventory_Model_Resource_Stock_Item extends Mage_Core_Model_Re
      * Use qty correction for qty column update
      *
      * @param Mage_CatalogInventory_Model_Stock_Item $object
-     * @param string $table
      * @return array
      */
     #[\Override]
-    protected function _prepareDataForTable(\Maho\DataObject $object, $table)
+    protected function _prepareDataForSave(Mage_Core_Model_Abstract $object)
     {
-        $data = parent::_prepareDataForTable($object, $table);
+        $data = parent::_prepareDataForSave($object);
         if (!$object->isObjectNew() && $object->getQtyCorrection()) {
             $qty = abs($object->getQtyCorrection());
             if ($object->getQtyCorrection() < 0) {

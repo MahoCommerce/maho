@@ -2,16 +2,20 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2018-2023 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2018-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Customer
  */
 
+/**
+ * @extends Mage_Eav_Model_Entity_Abstract<Mage_Customer_Model_Customer>
+ */
 class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstract
 {
     public function __construct()
     {
+        parent::__construct();
         $this->setType('customer');
         $this->setConnection('customer_read', 'customer_write');
     }
@@ -19,7 +23,7 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
     /**
      * Retrieve customer entity default attributes
      *
-     * @return array
+     * @return list<string>
      */
     #[\Override]
     protected function _getDefaultAttributes()
@@ -100,14 +104,19 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
     }
 
     /**
-     * Save customer addresses and set default addresses in attributes backend
+     * Save customer addresses and set default addresses in attributes backend. A new email ends the email change that
+     * waits for its confirmation link.
      *
-     * @return Mage_Eav_Model_Entity_Abstract
+     * @param Mage_Customer_Model_Customer $customer
      */
     #[\Override]
-    protected function _afterSave(\Maho\DataObject $customer)
+    protected function _afterSave(\Maho\DataObject $customer): static
     {
         $this->_saveAddresses($customer);
+        $oldEmail = (string) $customer->getOrigData('email');
+        if ($oldEmail !== '' && strcasecmp($oldEmail, (string) $customer->getEmail()) !== 0) {
+            Mage::getResourceSingleton('customer/email_change')->deleteForCustomer((int) $customer->getId());
+        }
         return parent::_afterSave($customer);
     }
 
@@ -312,7 +321,8 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
     /**
      * Change reset password link token
      *
-     * Stores new reset password link token and its creation time
+     * Stores the hash of a new reset password link token and its creation time. The rp_token of the customer is
+     * the hash too. The store never keeps the token itself.
      *
      * @param string $newResetPasswordLinkToken
      * @return $this
@@ -320,7 +330,7 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
     public function changeResetPasswordLinkToken(Mage_Customer_Model_Customer $customer, $newResetPasswordLinkToken)
     {
         if (is_string($newResetPasswordLinkToken) && !empty($newResetPasswordLinkToken)) {
-            $customer->setRpToken($newResetPasswordLinkToken);
+            $customer->setRpToken(hash('sha256', $newResetPasswordLinkToken));
             $currentDate = Mage::app()->getLocale()->formatDateForDb('now');
             $customer->setRpTokenCreatedAt($currentDate);
             $this->saveAttribute($customer, 'rp_token');

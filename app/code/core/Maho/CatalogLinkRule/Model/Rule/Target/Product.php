@@ -8,6 +8,9 @@
 
 declare(strict_types=1);
 
+/**
+ * @phpstan-import-type ConditionArray from Mage_Rule_Model_Condition_Abstract
+ */
 class Maho_CatalogLinkRule_Model_Rule_Target_Product extends Maho_CatalogLinkRule_Model_Rule_Source_Product
 {
     /**
@@ -25,6 +28,8 @@ class Maho_CatalogLinkRule_Model_Rule_Target_Product extends Maho_CatalogLinkRul
 
     /**
      * Add source matching operators to default operator options
+     *
+     * @return array<string, string>
      */
     #[\Override]
     public function getDefaultOperatorOptions(): array
@@ -45,6 +50,8 @@ class Maho_CatalogLinkRule_Model_Rule_Target_Product extends Maho_CatalogLinkRul
 
     /**
      * Add source matching operators to all input types
+     *
+     * @return array<string, list<string>>
      */
     #[\Override]
     public function getDefaultOperatorInputByType(): array
@@ -168,6 +175,9 @@ class Maho_CatalogLinkRule_Model_Rule_Target_Product extends Maho_CatalogLinkRul
 
     /**
      * Don't include value in array output for source matching operators
+     *
+     * @param list<string> $arrAttributes
+     * @return ConditionArray
      */
     #[\Override]
     public function asArray(array $arrAttributes = []): array

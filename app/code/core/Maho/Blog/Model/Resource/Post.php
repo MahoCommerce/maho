@@ -12,6 +12,7 @@ class Maho_Blog_Model_Resource_Post extends Maho_Blog_Model_Resource_Abstract
 
     public function __construct()
     {
+        parent::__construct();
         $this->setType('blog_post');
         $this->_storeTable = $this->getTable('blog/post_store');
 
@@ -22,6 +23,9 @@ class Maho_Blog_Model_Resource_Post extends Maho_Blog_Model_Resource_Abstract
         );
     }
 
+    /**
+     * @return list<string>
+     */
     #[\Override]
     protected function _getDefaultAttributes()
     {
@@ -110,6 +114,9 @@ class Maho_Blog_Model_Resource_Post extends Maho_Blog_Model_Resource_Abstract
         }
     }
 
+    /**
+     * @return list<int|string>
+     */
     public function lookupStoreIds(int $postId): array
     {
         $adapter = $this->_getReadAdapter();
@@ -137,6 +144,9 @@ class Maho_Blog_Model_Resource_Post extends Maho_Blog_Model_Resource_Abstract
         return $result ? (int) $result : null;
     }
 
+    /**
+     * @param list<int> $store
+     */
     protected function getLoadByUrlKeySelect(string $urlKey, array $store, ?bool $isActive = null): Maho\Db\Select
     {
         $select = $this->_getReadAdapter()->select()
@@ -276,7 +286,7 @@ class Maho_Blog_Model_Resource_Post extends Maho_Blog_Model_Resource_Abstract
      * Override to handle hybrid EAV/static approach
      */
     #[\Override]
-    public function save(\Maho\DataObject $object)
+    public function save(Mage_Core_Model_Abstract $object): static
     {
         $now = Mage::app()->getLocale()->formatDateForDb('now');
 
@@ -323,6 +333,9 @@ class Maho_Blog_Model_Resource_Post extends Maho_Blog_Model_Resource_Abstract
         return parent::_afterLoad($object);
     }
 
+    /**
+     * @return list<int|string>
+     */
     public function lookupCategoryIds(int $postId): array
     {
         $adapter = $this->_getReadAdapter();

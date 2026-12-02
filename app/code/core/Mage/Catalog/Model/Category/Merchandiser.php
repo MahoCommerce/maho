@@ -48,7 +48,7 @@ class Mage_Catalog_Model_Category_Merchandiser
         $storeId = $category->getStoreId();
         $mode = str_starts_with((string) Mage::getStoreConfig('catalog/frontend/list_mode', $storeId), 'list') ? 'list' : 'grid';
         $default = max(1, Mage::getStoreConfigAsInt("catalog/frontend/{$mode}_per_page", $storeId));
-        $allowed = array_filter(array_map(intval(...), explode(',', (string) Mage::getStoreConfig("catalog/frontend/{$mode}_per_page_values", $storeId))));
+        $allowed = array_filter(array_map(intval(...), explode(',', (string) Mage::getStoreConfig("catalog/frontend/{$mode}_per_page_values", $storeId))), boolval(...));
 
         return $allowed === [] || in_array($default, $allowed, true) ? $default : (int) reset($allowed);
     }
@@ -226,7 +226,7 @@ class Mage_Catalog_Model_Category_Merchandiser
 
     /**
      * @param list<int> $ids
-     * @return array<int, array{qty_ordered: string, revenue: string}>
+     * @return array<int|string, array<string, string|int|float|bool|resource|null>>
      */
     protected function getSales(array $ids, int $storeId): array
     {

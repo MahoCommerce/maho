@@ -21,12 +21,6 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Clv extends Mah
     }
 
     #[\Override]
-    public function getNewChildSelectOptions(): array
-    {
-        return ['value' => $this->getType(), 'label' => Mage::helper('customersegmentation')->__('Customer Lifetime Value')];
-    }
-
-    #[\Override]
     public function loadAttributeOptions(): self
     {
         $attributes = [

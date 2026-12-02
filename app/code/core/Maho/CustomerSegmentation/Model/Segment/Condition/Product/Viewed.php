@@ -18,15 +18,6 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Product_Viewed extends M
     }
 
     #[\Override]
-    public function getNewChildSelectOptions(): array
-    {
-        return [
-            'value' => $this->getType(),
-            'label' => Mage::helper('customersegmentation')->__('Viewed Products'),
-        ];
-    }
-
-    #[\Override]
     public function loadAttributeOptions(): self
     {
         $attributes = [
@@ -75,6 +66,9 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Product_Viewed extends M
         };
     }
 
+    /**
+     * @return list<array{value: int|string|list<array{value: int|string, label: string}>, label: string}>
+     */
     #[\Override]
     public function getValueSelectOptions(): array
     {

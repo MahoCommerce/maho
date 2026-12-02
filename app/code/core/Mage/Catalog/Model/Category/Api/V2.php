@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2020-2025 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2020-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Catalog
@@ -71,7 +71,7 @@ class Mage_Catalog_Model_Category_Api_V2 extends Mage_Catalog_Model_Category_Api
 
         foreach ($category->getAttributes() as $attribute) {
             $_attrCode = $attribute->getAttributeCode();
-            if ($this->_isAllowedAttribute($attribute)
+            if ($this->_isAllowedAttributeForWrite($attribute)
                 && isset($categoryData->$_attrCode)
             ) {
                 $category->setData(
@@ -116,7 +116,7 @@ class Mage_Catalog_Model_Category_Api_V2 extends Mage_Catalog_Model_Category_Api
 
         foreach ($category->getAttributes() as $attribute) {
             $_attrCode = $attribute->getAttributeCode();
-            if ($this->_isAllowedAttribute($attribute)
+            if ($this->_isAllowedAttributeForWrite($attribute)
                 && isset($categoryData->$_attrCode)
             ) {
                 $category->setData(

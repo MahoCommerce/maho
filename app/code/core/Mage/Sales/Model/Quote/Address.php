@@ -460,16 +460,16 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
     /**
      * Retrieve all grouped shipping rates
      *
-     * @return array
+     * @return array<string, list<Mage_Sales_Model_Quote_Address_Rate>>
      */
-    public function getGroupedAllShippingRates()
+    public function getGroupedAllShippingRates(): array
     {
         $rates = [];
         foreach ($this->getShippingRatesCollection() as $rate) {
             if (!$rate->isDeleted() && $rate->getCarrierInstance()) {
                 $rates[$rate->getCarrier()] ??= [];
                 $rates[$rate->getCarrier()][] = $rate;
-                $rates[$rate->getCarrier()][0]->carrier_sort_order = $rate->getCarrierInstance()->getSortOrder();
+                $rates[$rate->getCarrier()][0]->setData('carrier_sort_order', $rate->getCarrierInstance()->getSortOrder());
             }
         }
         uasort($rates, $this->_sortRates(...));
@@ -677,7 +677,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
 
     /**
      * Request shipping rates for entire address or specified item
-     * Returns true if current selected shipping method code corresponds to one of the found rates
+     * Returns true if current selected shipping method code corresponds to one of the found rates that isSelectable() accepts
      *
      * @return bool
      */
@@ -745,7 +745,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
                     $this->addShippingRate($rate);
                 }
 
-                if ($this->getShippingMethod() == $rate->getCode()) {
+                if ($this->getShippingMethod() == $rate->getCode() && $rate->isSelectable()) {
                     if ($item) {
                         $item->setBaseShippingAmount($rate->getPrice());
                     } else {

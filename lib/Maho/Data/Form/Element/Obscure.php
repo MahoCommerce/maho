@@ -22,12 +22,9 @@ class Obscure extends Password
 
     /**
      * Hide value to make sure it will not show in HTML
-     *
-     * @param string $index
-     * @return string
      */
     #[\Override]
-    public function getEscapedValue($index = null)
+    public function getEscapedValue(?int $index = null): string
     {
         $value = parent::getEscapedValue($index);
         if (!empty($value)) {
@@ -39,7 +36,7 @@ class Obscure extends Password
     /**
      * Returns list of html attributes possible to output in HTML
      *
-     * @return array
+     * @return list<string>
      */
     #[\Override]
     public function getHtmlAttributes()

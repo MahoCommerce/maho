@@ -7,6 +7,8 @@
  * SPDX-License-Identifier: OSL-3.0
  */
 
+declare(strict_types=1);
+
 namespace Maho\Data;
 
 use ArrayIterator;
@@ -15,6 +17,10 @@ use IteratorAggregate;
 use Mage;
 use Maho\DataObject;
 
+/**
+ * @template TItem of DataObject = DataObject
+ * @implements IteratorAggregate<array-key, TItem>
+ */
 class Collection implements IteratorAggregate, Countable
 {
     public const string SORT_ORDER_ASC    = 'ASC';
@@ -23,7 +29,7 @@ class Collection implements IteratorAggregate, Countable
     /**
      * Collection items
      *
-     * @var array
+     * @var array<array-key, TItem>
      */
     protected $_items = [];
 
@@ -37,14 +43,14 @@ class Collection implements IteratorAggregate, Countable
     /**
      * Order configuration
      *
-     * @var array
+     * @var array<string, string>
      */
     protected $_orders = [];
 
     /**
      * Filters configuration
      *
-     * @var array
+     * @var array<int, DataObject|array{field: string, value: mixed, is_and: bool, callback: callable, is_inverted: bool}>
      */
     protected $_filters = [];
 
@@ -87,6 +93,9 @@ class Collection implements IteratorAggregate, Countable
 
     protected ?string $_cacheKey = null;
 
+    /**
+     * @var list<string>
+     */
     protected array $_cacheTags = [];
 
     protected int $_cacheLifetime = 86400;
@@ -94,7 +103,7 @@ class Collection implements IteratorAggregate, Countable
     /**
      * Additional collection flags
      *
-     * @var array
+     * @var array<string, mixed>
      */
     protected $_flags = [];
 
@@ -103,6 +112,7 @@ class Collection implements IteratorAggregate, Countable
     /**
      * Add collection filter
      *
+     * @param int|string|array<mixed> $value
      * @param string $type and|or|string|public
      */
     public function addFilter(string $field, int|string|array $value, string $type = 'and'): static
@@ -126,8 +136,8 @@ class Collection implements IteratorAggregate, Countable
      * - array('foo', 'bar') -- get all filters with field name 'foo' or 'bar'
      * - array() -- get all filters
      *
-     * @param string|array $field
-     * @return DataObject|array|null
+     * @param string|list<string> $field
+     * @return DataObject|array<int, DataObject|array{field: string, value: mixed, is_and: bool, callback: callable, is_inverted: bool}>|null
      */
     public function getFilter($field)
     {
@@ -236,9 +246,9 @@ class Collection implements IteratorAggregate, Countable
     /**
      * Retrieve collection first item
      *
-     * @return DataObject
+     * @return TItem
      */
-    public function getFirstItem()
+    public function getFirstItem(): DataObject
     {
         $this->load();
 
@@ -248,9 +258,9 @@ class Collection implements IteratorAggregate, Countable
     /**
      * Retrieve collection last item
      *
-     * @return DataObject
+     * @return TItem
      */
-    public function getLastItem()
+    public function getLastItem(): DataObject
     {
         $this->load();
 
@@ -260,9 +270,9 @@ class Collection implements IteratorAggregate, Countable
     /**
      * Retrieve collection items
      *
-     * @return array
+     * @return array<array-key, TItem>
      */
-    public function getItems()
+    public function getItems(): array
     {
         $this->load();
         return $this->_items;
@@ -272,7 +282,7 @@ class Collection implements IteratorAggregate, Countable
      * Retrieve field values from all items
      *
      * @param   string $colName
-     * @return  array
+     * @return  list<mixed>
      */
     public function getColumnValues($colName)
     {
@@ -288,11 +298,9 @@ class Collection implements IteratorAggregate, Countable
     /**
      * Search all items by field value
      *
-     * @param   string $column
-     * @param   mixed $value
-     * @return  array
+     * @return list<TItem>
      */
-    public function getItemsByColumnValue($column, $value)
+    public function getItemsByColumnValue(string $column, int|string|null $value): array
     {
         $this->load();
 
@@ -308,11 +316,9 @@ class Collection implements IteratorAggregate, Countable
     /**
      * Search first item by field value
      *
-     * @param   string $column
-     * @param   mixed $value
-     * @return  DataObject|null
+     * @return TItem|null
      */
-    public function getItemByColumnValue($column, $value)
+    public function getItemByColumnValue(string $column, int|string|null $value): ?DataObject
     {
         $this->load();
 
@@ -327,9 +333,9 @@ class Collection implements IteratorAggregate, Countable
     /**
      * Adding item to item array
      *
-     * @return  $this
+     * @param TItem $item
      */
-    public function addItem(DataObject $item)
+    public function addItem(DataObject $item): static
     {
         $itemId = $this->_getItemId($item);
 
@@ -347,10 +353,9 @@ class Collection implements IteratorAggregate, Countable
     /**
      * Add item that has no id to collection
      *
-     * @param DataObject $item
-     * @return $this
+     * @param TItem $item
      */
-    protected function _addItem($item)
+    protected function _addItem(DataObject $item): static
     {
         $this->_items[] = $item;
         return $this;
@@ -359,7 +364,7 @@ class Collection implements IteratorAggregate, Countable
     /**
      * Retrieve item id
      *
-     * @return mixed
+     * @return int|string|null
      */
     protected function _getItemId(DataObject $item)
     {
@@ -367,15 +372,18 @@ class Collection implements IteratorAggregate, Countable
     }
 
     /**
-     * Retrieve ids of all tems
+     * Retrieve the IDs of all items that have an ID
      *
-     * @return array
+     * @return list<int|string>
      */
     public function getAllIds()
     {
         $ids = [];
         foreach ($this->getItems() as $item) {
-            $ids[] = $this->_getItemId($item);
+            $id = $this->_getItemId($item);
+            if ($id !== null) {
+                $ids[] = $id;
+            }
         }
         return $ids;
     }
@@ -413,7 +421,8 @@ class Collection implements IteratorAggregate, Countable
      * Returns array with results of callback for each item
      *
      * @param string|callable $callback
-     * @return array
+     * @param list<mixed> $args
+     * @return array<array-key, mixed>
      */
     public function walk($callback, array $args = [])
     {
@@ -428,7 +437,7 @@ class Collection implements IteratorAggregate, Countable
     /**
      * Replace each item with the result of $callback for that item
      *
-     * @param callable(DataObject): DataObject $callback
+     * @param callable(TItem): TItem $callback
      */
     public function each(callable $callback): void
     {
@@ -517,9 +526,9 @@ class Collection implements IteratorAggregate, Countable
     /**
      * Retrieve collection empty item
      *
-     * @return DataObject
+     * @return TItem
      */
-    public function getNewEmptyItem()
+    public function getNewEmptyItem(): DataObject
     {
         return new $this->_itemObjectClass();
     }
@@ -612,8 +621,8 @@ class Collection implements IteratorAggregate, Countable
     /**
      * Convert collection to array
      *
-     * @param array $arrRequiredFields
-     * @return array
+     * @param list<string> $arrRequiredFields
+     * @return array{totalRecords: int, items: list<array<array-key, mixed>>}|array<array-key, array<array-key, mixed>>
      */
     public function toArray($arrRequiredFields = [])
     {
@@ -640,27 +649,26 @@ class Collection implements IteratorAggregate, Countable
      *
      * @param string $valueField
      * @param string $labelField
-     * @param array $additional
-     * @return array
+     * @param array<string, string> $additional
+     * @return ($additional is array{} ? list<array{value: mixed, label: mixed}> : list<array{value: mixed, label: mixed, ...<string, mixed>}>)
      */
     protected function _toOptionArray($valueField = 'id', $labelField = 'name', $additional = [])
     {
-        $data = [];
         $res = [];
-        $additional['value'] = $valueField;
-        $additional['label'] = $labelField;
-
         foreach ($this as $item) {
+            $data = [];
             foreach ($additional as $code => $field) {
                 $data[$code] = $item->getData($field);
             }
+            $data['value'] = $item->getData($valueField);
+            $data['label'] = $item->getData($labelField);
             $res[] = $data;
         }
         return $res;
     }
 
     /**
-     * @return array
+     * @return list<array{value: mixed, label: mixed, ...<string, mixed>}>
      */
     public function toOptionArray()
     {
@@ -668,7 +676,7 @@ class Collection implements IteratorAggregate, Countable
     }
 
     /**
-     * @return array
+     * @return array<array-key, mixed>
      */
     public function toOptionHash()
     {
@@ -683,7 +691,7 @@ class Collection implements IteratorAggregate, Countable
      *
      * @param   string $valueField
      * @param   string $labelField
-     * @return  array
+     * @return  array<array-key, mixed>
      */
     protected function _toOptionHash($valueField = 'id', $labelField = 'name')
     {
@@ -695,12 +703,9 @@ class Collection implements IteratorAggregate, Countable
     }
 
     /**
-     * Retrieve item by id
-     *
-     * @param   mixed $idValue
-     * @return  DataObject|null
+     * @return TItem|null
      */
-    public function getItemById($idValue)
+    public function getItemById(int|string|null $idValue): ?DataObject
     {
         $this->load();
         if ($idValue === null) {
@@ -710,11 +715,10 @@ class Collection implements IteratorAggregate, Countable
     }
 
     /**
-     * Implementation of IteratorAggregate::getIterator()
+     * @return ArrayIterator<array-key, TItem>
      */
-    #[\ReturnTypeWillChange]
     #[\Override]
-    public function getIterator()
+    public function getIterator(): ArrayIterator
     {
         $this->load();
         return new ArrayIterator($this->_items);
@@ -723,7 +727,7 @@ class Collection implements IteratorAggregate, Countable
     /**
      * Retrieve count of collection loaded items
      *
-     * @return int
+     * @return int<0, max>
      */
     #[\ReturnTypeWillChange]
     #[\Override]
@@ -752,7 +756,7 @@ class Collection implements IteratorAggregate, Countable
     }
 
     /**
-     * @param array $tags
+     * @param list<string> $tags
      * @return $this
      */
     public function setCacheTags($tags)
@@ -762,7 +766,7 @@ class Collection implements IteratorAggregate, Countable
     }
 
     /**
-     * @return array
+     * @return list<string>
      */
     public function getCacheTags()
     {

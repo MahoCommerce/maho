@@ -14,8 +14,7 @@
  * @package    Mage_Directory
  *
  * @property Mage_Directory_Model_Country[] $_items
- * @method  Mage_Directory_Model_Country getFirstItem()
- * @method  Mage_Directory_Model_Country getLastItem()
+ * @extends Mage_Core_Model_Resource_Db_Collection_Abstract<Mage_Directory_Model_Country>
  */
 class Mage_Directory_Model_Resource_Country_Collection extends Mage_Core_Model_Resource_Db_Collection_Abstract
 {
@@ -92,30 +91,13 @@ class Mage_Directory_Model_Resource_Country_Collection extends Mage_Core_Model_R
     }
 
     /**
-     * Loads Item By Id
-     *
-     * @param string $countryId
-     * @return Mage_Directory_Model_Resource_Country|Mage_Directory_Model_Country
-     */
-    #[\Override]
-    public function getItemById($countryId)
-    {
-        foreach ($this->_items as $country) {
-            if ($country->getCountryId() == $countryId) {
-                return $country;
-            }
-        }
-        return Mage::getResourceModel('directory/country');
-    }
-
-    /**
      * Add filter by country code to collection.
      * $countryCode can be either array of country codes or string representing one country code.
      * $iso can be either array containing 'iso2', 'iso3' values or string with containing one of that values directly.
      * The collection will contain countries where at least one of country $iso fields matches $countryCode.
      *
-     * @param string|array $countryCode
-     * @param string|array $iso
+     * @param string|array<string> $countryCode
+     * @param string|array<string> $iso
      * @return $this
      */
     public function addCountryCodeFilter($countryCode, $iso = ['iso3', 'iso2'])
@@ -149,7 +131,7 @@ class Mage_Directory_Model_Resource_Country_Collection extends Mage_Core_Model_R
     /**
      * Add filter by country code(s) to collection
      *
-     * @param string|array $countryId
+     * @param string|array<string> $countryId
      * @return $this
      */
     public function addCountryIdFilter($countryId)
@@ -164,6 +146,9 @@ class Mage_Directory_Model_Resource_Country_Collection extends Mage_Core_Model_R
         return $this;
     }
 
+    /**
+     * @return array<string, string>
+     */
     #[\Override]
     public function toOptionHash(): array
     {
@@ -177,6 +162,9 @@ class Mage_Directory_Model_Resource_Country_Collection extends Mage_Core_Model_R
         return $res;
     }
 
+    /**
+     * @return list<array{title: ?string, value: string, label: string}>
+     */
     #[\Override]
     public function toOptionArray(bool $addEmpty = true): array
     {
@@ -193,7 +181,7 @@ class Mage_Directory_Model_Resource_Country_Collection extends Mage_Core_Model_R
 
         if (count($options) > 0 && $addEmpty) {
             array_unshift($options, [
-                'title ' => null,
+                'title' => null,
                 'value' => '',
                 'label' => '',
             ]);

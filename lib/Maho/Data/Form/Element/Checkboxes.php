@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2020-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  */
@@ -13,12 +13,15 @@ namespace Maho\Data\Form\Element;
 
 use Maho\Data\Form\Element\AbstractElement;
 
+/**
+ * @phpstan-import-type ElementConfig from AbstractElement
+ */
 class Checkboxes extends AbstractElement
 {
     /**
      * Init Element
      *
-     * @param array $attributes
+     * @param ElementConfig $attributes
      */
     public function __construct($attributes = [])
     {
@@ -30,7 +33,7 @@ class Checkboxes extends AbstractElement
     /**
      * Retrieve allow attributes
      *
-     * @return array
+     * @return list<string>
      */
     #[\Override]
     public function getHtmlAttributes()
@@ -41,7 +44,7 @@ class Checkboxes extends AbstractElement
     /**
      * Prepare value list
      *
-     * @return array
+     * @return list<array{label: mixed, value: mixed}>
      */
     protected function _prepareValues()
     {
@@ -173,7 +176,7 @@ class Checkboxes extends AbstractElement
     //    }
 
     /**
-     * @param array $option
+     * @param array{label: mixed, value: mixed} $option
      * @return string
      */
     protected function _optionToHtml($option)
@@ -183,15 +186,18 @@ class Checkboxes extends AbstractElement
         $html = '<li><input id="' . $id . '"';
         foreach ($this->getHtmlAttributes() as $attribute) {
             if ($value = $this->getDataUsingMethod($attribute, $option['value'])) {
-                $html .= ' ' . $attribute . '="' . $value . '"';
+                $html .= ' ' . $attribute . '="' . $this->_escapeAttribute($value) . '"';
             }
         }
-        $html .= ' value="' . $option['value'] . '">'
-            . ' <label for="' . $id . '">' . $option['label'] . '</label></li>'
+        $html .= ' value="' . $this->_escapeAttribute($option['value']) . '">'
+            . ' <label for="' . $id . '">' . $this->_escape($option['label']) . '</label></li>'
             . "\n";
         return $html;
     }
 
+    /**
+     * @return array<array-key, int|float|string|array<string, mixed>|\Maho\DataObject>|string|null
+     */
     public function getOptions(): array|string|null
     {
         return $this->getData('options');

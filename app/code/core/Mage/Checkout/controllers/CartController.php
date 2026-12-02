@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Checkout
@@ -311,7 +311,7 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
         $quoteItem = null;
         $cart = $this->_getCart();
         if ($id) {
-            $quoteItem = $cart->getQuote()->getItemById($id);
+            $quoteItem = $cart->getQuote()->getVisibleItemById($id);
         }
 
         if (!$quoteItem) {
@@ -353,7 +353,7 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
                 $params['qty'] = Mage::app()->getLocale()->normalizeNumber($params['qty']);
             }
 
-            $quoteItem = $cart->getQuote()->getItemById($id);
+            $quoteItem = $cart->getQuote()->getVisibleItemById($id);
             if (!$quoteItem) {
                 Mage::throwException($this->__('Quote item is not found.'));
             }
@@ -752,6 +752,9 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
         $result = [];
         if ($id) {
             try {
+                if (!$this->_getCart()->getQuote()->getVisibleItemById($id)) {
+                    Mage::throwException($this->__('Quote item is not found.'));
+                }
                 $this->_getCart()->removeItem($id)->save();
 
                 $result['qty'] = $this->_getCart()->getSummaryQty();
@@ -762,7 +765,11 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
                 $result['success'] = 1;
                 $result['message'] = $this->__('Item was removed successfully.');
                 Mage::dispatchEvent('ajax_cart_remove_item_success', ['id' => $id]);
-            } catch (Exception) {
+            } catch (Mage_Core_Exception $e) {
+                $result['success'] = 0;
+                $result['error'] = $e->getMessage();
+            } catch (Exception $e) {
+                Mage::logException($e);
                 $result['success'] = 0;
                 $result['error'] = $this->__('Can not remove the item.');
             }
@@ -787,7 +794,7 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
                     $qty = Mage::app()->getLocale()->normalizeNumber($qty);
                 }
 
-                $quoteItem = $cart->getQuote()->getItemById($id);
+                $quoteItem = $cart->getQuote()->getVisibleItemById($id);
                 if (!$quoteItem) {
                     Mage::throwException($this->__('Quote item is not found.'));
                 }
@@ -809,7 +816,11 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
                     $result['notice'] = $quoteItem->getMessage();
                 }
                 $result['success'] = 1;
-            } catch (Exception) {
+            } catch (Mage_Core_Exception $e) {
+                $result['success'] = 0;
+                $result['error'] = $e->getMessage();
+            } catch (Exception $e) {
+                Mage::logException($e);
                 $result['success'] = 0;
                 $result['error'] = $this->__('Can not save item.');
             }

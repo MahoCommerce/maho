@@ -13,11 +13,14 @@ namespace Maho\Data\Form\Element;
 
 use Maho\Data\Form\Element\AbstractElement;
 
+/**
+ * @phpstan-import-type ElementConfig from AbstractElement
+ */
 class Hidden extends AbstractElement
 {
     /**
      * Hidden constructor.
-     * @param array $attributes
+     * @param ElementConfig $attributes
      */
     public function __construct($attributes = [])
     {
@@ -27,7 +30,7 @@ class Hidden extends AbstractElement
     }
 
     /**
-     * @return mixed|string
+     * @return string
      */
     #[\Override]
     public function getDefaultHtml()
