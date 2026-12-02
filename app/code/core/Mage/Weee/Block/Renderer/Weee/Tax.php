@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Weee
@@ -99,6 +99,29 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
             $values = $data;
         }
         return $values;
+    }
+
+    /**
+     * Return the arguments of the weeeTaxControl.addItem() call that adds the stored row $item to the editor. Each
+     * value is a JavaScript string in single quotes. A row that the backend did not check can hold any string.
+     *
+     * @param array<string, mixed> $item a row of getValues()
+     */
+    public function getAddItemArguments(array $item): string
+    {
+        $arguments = [
+            $this->getElement()->getHtmlId(),
+            (int) ($item['website_id'] ?? 0),
+            $item['country'] ?? '',
+            $item['state'] ?? '',
+            sprintf('%.2f', is_numeric($item['value'] ?? null) ? $item['value'] : 0),
+        ];
+
+        $helper = Mage::helper('core');
+        return implode(', ', array_map(
+            static fn(mixed $argument): string => "'" . $helper->jsQuoteEscape(is_scalar($argument) ? (string) $argument : '') . "'",
+            $arguments,
+        ));
     }
 
     /**
