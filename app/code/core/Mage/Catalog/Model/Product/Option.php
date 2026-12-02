@@ -266,16 +266,17 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
         // This model is a singleton, so a list that stays would go into the next product save of the process
         $options = $this->getOptions();
         $this->unsetOptions();
+        $ownOptionIds = $this->getOwnOptionIds();
         foreach ($options as $option) {
             $this->setData($option)
                 ->setData('product_id', $this->getProduct()->getId())
                 ->setData('store_id', $this->getProduct()->getStoreId());
 
-            if ($this->getData('option_id') == '0') {
-                $this->unsetData('option_id');
+            $optionId = Mage::helper('core')->parsePositiveInt($this->getData('option_id'));
+            if (in_array($optionId, $ownOptionIds, true)) {
+                $this->setId($optionId);
             } else {
-                $this->setId($this->getData('option_id'));
-                $this->assertOwnedByProduct();
+                $this->unsetData('option_id');
             }
             $isEdit = (bool) $this->getId() ? true : false;
 
@@ -336,28 +337,21 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Throw an exception when the option that the request names belongs to another product.
-     * The save and the delete use that ID, so they would change the option of the other product.
+     * Return the IDs of the options that the product has in the database. saveOptions() takes an option_id only from
+     * this list, and makes a new option for any other ID, so a save never changes the option of another product.
      *
-     * @throws Mage_Core_Exception
+     * @return int[]
      */
-    protected function assertOwnedByProduct(): void
+    protected function getOwnOptionIds(): array
     {
-        if (!$this->getId()) {
-            return;
+        $productId = $this->getProduct()->getId();
+        if (!$productId) {
+            return [];
         }
 
-        $optionId = Mage::helper('core')->parsePositiveInt($this->getId());
-        if ($optionId === null) {
-            throw new Mage_Core_Exception(Mage::helper('catalog')->__('Invalid custom option(s).'));
-        }
-
-        $ownerId = $this->getResource()->getProductId($optionId);
-        if ($ownerId !== null && $ownerId !== (int) $this->getProduct()->getId()) {
-            throw new Mage_Core_Exception(
-                Mage::helper('catalog')->__('The custom option with ID "%s" belongs to another product.', $optionId),
-            );
-        }
+        return array_map(intval(...), Mage::getResourceModel('catalog/product_option_collection')
+            ->addProductToFilter($productId)
+            ->getAllIds());
     }
 
     /**

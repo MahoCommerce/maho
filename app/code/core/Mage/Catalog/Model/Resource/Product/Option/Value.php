@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Catalog
@@ -14,23 +14,6 @@ class Mage_Catalog_Model_Resource_Product_Option_Value extends Mage_Core_Model_R
     protected function _construct(): void
     {
         $this->_init('catalog/product_option_type_value', 'option_type_id');
-    }
-
-    /**
-     * Return the ID of the option of value $valueId, or null when the value does not exist.
-     */
-    public function getOptionId(int $valueId): ?int
-    {
-        if (!$this->_canFieldHoldValue('option_type_id', $valueId)) {
-            return null;
-        }
-
-        $adapter = $this->_getWriteAdapter();
-        $optionId = $adapter->fetchOne(
-            $adapter->select()->from($this->getMainTable(), 'option_id')->where('option_type_id = ?', $valueId),
-        );
-
-        return $optionId === false ? null : (int) $optionId;
     }
 
     /**
