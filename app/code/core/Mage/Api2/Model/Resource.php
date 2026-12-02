@@ -700,17 +700,15 @@ abstract class Mage_Api2_Model_Resource
         $pageNumber = $this->getRequest()->getPageNumber();
         if ($pageNumber === null) {
             $pageNumber = 1;
-        } elseif ($pageNumber != abs($pageNumber)) {
+        } elseif (!is_numeric($pageNumber) || $pageNumber < 0) {
             $this->_critical(self::RESOURCE_COLLECTION_PAGING_ERROR);
         }
 
         $pageSize = $this->getRequest()->getPageSize();
-        if ($pageSize == null) {
+        if ($pageSize === null || $pageSize === '') {
             $pageSize = self::PAGE_SIZE_DEFAULT;
-        } else {
-            if ($pageSize != abs($pageSize) || $pageSize > self::PAGE_SIZE_MAX) {
-                $this->_critical(self::RESOURCE_COLLECTION_PAGING_LIMIT_ERROR);
-            }
+        } elseif (!is_numeric($pageSize) || $pageSize < 0 || $pageSize > self::PAGE_SIZE_MAX) {
+            $this->_critical(self::RESOURCE_COLLECTION_PAGING_LIMIT_ERROR);
         }
 
         $orderField = $this->getRequest()->getOrderField();
