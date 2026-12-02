@@ -415,11 +415,9 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
      */
     public function getVisibleItemById(int|string|null $itemId): ?Mage_Sales_Model_Quote_Item
     {
-        if (is_string($itemId) && ctype_digit($itemId)) {
-            $itemId = (int) $itemId;
-        }
+        $itemId = Mage::helper('core')->parsePositiveInt($itemId);
 
-        return is_int($itemId) ? $this->getQuote()->getVisibleItemById($itemId) : null;
+        return $itemId === null ? null : $this->getQuote()->getVisibleItemById($itemId);
     }
 
     /**

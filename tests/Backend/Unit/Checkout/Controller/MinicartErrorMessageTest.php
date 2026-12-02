@@ -48,8 +48,18 @@ it('shows why the minicart could not update an item', function (?Exception $quot
     'unexpected failure' => [new RuntimeException('connection lost'), 'Can not save item.'],
 ]);
 
+it('does not report the removal of an item that is not a line of the cart', function (): void {
+    $cart = $this->createPartialMock(Mage_Checkout_Model_Cart::class, ['getVisibleItemById', 'removeItem']);
+    $cart->method('getVisibleItemById')->willReturn(null);
+    $cart->expects($this->never())->method('removeItem');
+
+    expect(($this->dispatch)('ajaxDelete', $cart, ['id' => '5']))
+        ->toBe(['success' => 0, 'error' => Mage::helper('checkout')->__('Quote item is not found.')]);
+});
+
 it('shows why the minicart could not remove an item', function (Exception $removeException, string $expected): void {
-    $cart = $this->createPartialMock(Mage_Checkout_Model_Cart::class, ['removeItem']);
+    $cart = $this->createPartialMock(Mage_Checkout_Model_Cart::class, ['getVisibleItemById', 'removeItem']);
+    $cart->method('getVisibleItemById')->willReturn(Mage::getModel('sales/quote_item'));
     $cart->method('removeItem')->willThrowException($removeException);
 
     expect(($this->dispatch)('ajaxDelete', $cart, ['id' => '5']))

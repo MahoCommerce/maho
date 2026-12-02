@@ -752,6 +752,9 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
         $result = [];
         if ($id) {
             try {
+                if (!$this->_getCart()->getVisibleItemById($id)) {
+                    Mage::throwException($this->__('Quote item is not found.'));
+                }
                 $this->_getCart()->removeItem($id)->save();
 
                 $result['qty'] = $this->_getCart()->getSummaryQty();
