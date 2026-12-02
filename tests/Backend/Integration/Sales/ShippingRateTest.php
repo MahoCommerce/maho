@@ -62,26 +62,34 @@ function shippingRateCustomer(): Mage_Customer_Model_Customer
 }
 
 /**
- * Log $customer in on store 1 with $guestQuote as the cart of the session, as the storefront login does.
+ * Log $customer in on store 1, with $guestQuote as the cart of the session. This is what the storefront login does.
+ * The two sessions skip init(), which starts a PHP session and writes a cookie that a test in the CLI cannot send.
  */
 function loginWithSessionCart(Mage_Customer_Model_Customer $customer, Mage_Sales_Model_Quote $guestQuote): void
 {
+    $customerSession = new class ($customer) extends Mage_Customer_Model_Session {
+        public function __construct(Mage_Customer_Model_Customer $customer)
+        {
+            \Maho\DataObject::__construct(['customer_id' => (int) $customer->getId()]);
+            $this->_customer = $customer;
+        }
+    };
+    $checkoutSession = new class extends Mage_Checkout_Model_Session {
+        public function __construct()
+        {
+            \Maho\DataObject::__construct();
+        }
+    };
+
     $previousStore = Mage::app()->getStore()->getId();
     Mage::app()->setCurrentStore(1);
     Mage::unregister('_singleton/customer/session');
+    Mage::register('_singleton/customer/session', $customerSession);
     try {
-        Mage::getSingleton('customer/session')->setCustomer($customer)->setCustomerId((int) $customer->getId());
-        $checkoutSession = Mage::getModel('checkout/session');
         $checkoutSession->setQuoteId($guestQuote->getId());
         $checkoutSession->loadCustomerQuote();
     } finally {
         Mage::unregister('_singleton/customer/session');
-        // The session models keep their data in $_SESSION, which the next test would see as a logged-in customer
-        foreach (array_keys($_SESSION ?? []) as $namespace) {
-            if (is_string($namespace) && (str_starts_with($namespace, 'customer') || $namespace === 'checkout')) {
-                unset($_SESSION[$namespace]);
-            }
-        }
         Mage::app()->setCurrentStore($previousStore);
     }
 }
