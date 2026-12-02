@@ -14,20 +14,6 @@
 class Mage_Catalog_Model_Product_Option_Api extends Mage_Catalog_Model_Api_Resource
 {
     /**
-     * The keys that an option of a type outside the select group takes from additional_fields. Another key could set
-     * any data of the option, such as a list of values with the IDs of values of another product.
-     */
-    protected const array OPTION_ADDITIONAL_FIELDS = [
-        'price',
-        'price_type',
-        'sku',
-        'max_characters',
-        'file_extension',
-        'image_size_x',
-        'image_size_y',
-    ];
-
-    /**
      * Add custom option to product
      *
      * @param string $productId
@@ -49,7 +35,6 @@ class Mage_Catalog_Model_Product_Option_Api extends Mage_Catalog_Model_Api_Resou
             $data,
             $product->getOptionInstance()->getGroupByType($data['type']),
         );
-        $data = $this->_removeExistingIds($data);
         $this->_saveProductCustomOption($product, $data);
         return true;
     }
@@ -141,7 +126,7 @@ class Mage_Catalog_Model_Product_Option_Api extends Mage_Catalog_Model_Api_Resou
                 if (!(is_array($field) && count($field))) {
                     $this->_fault('invalid_data');
                 } else {
-                    foreach (array_intersect_key($field, array_flip(static::OPTION_ADDITIONAL_FIELDS)) as $key => $value) {
+                    foreach ($field as $key => $value) {
                         $data[$key] = $value;
                     }
                 }

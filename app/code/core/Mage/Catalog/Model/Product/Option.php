@@ -266,13 +266,14 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
         // This model is a singleton, so a list that stays would go into the next product save of the process
         $options = $this->getOptions();
         $this->unsetOptions();
-        $ownOptionIds = $this->getOwnOptionIds();
+        // An ID that is not an option of this product makes a new option, so a save never changes another product
+        $ownOptionIds = array_map(intval(...), $this->getCollection()->addProductToFilter($this->getProduct())->getAllIds());
         foreach ($options as $option) {
             $this->setData($option)
                 ->setData('product_id', $this->getProduct()->getId())
                 ->setData('store_id', $this->getProduct()->getStoreId());
 
-            $optionId = Mage::helper('core')->parsePositiveInt($this->getData('option_id'));
+            $optionId = (int) $this->getData('option_id');
             if (in_array($optionId, $ownOptionIds, true)) {
                 $this->setId($optionId);
             } else {
@@ -334,24 +335,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
             }
         }//eof foreach()
         return $this;
-    }
-
-    /**
-     * Return the IDs of the options that the product has in the database. saveOptions() takes an option_id only from
-     * this list, and makes a new option for any other ID, so a save never changes the option of another product.
-     *
-     * @return int[]
-     */
-    protected function getOwnOptionIds(): array
-    {
-        $productId = $this->getProduct()->getId();
-        if (!$productId) {
-            return [];
-        }
-
-        return array_map(intval(...), Mage::getResourceModel('catalog/product_option_collection')
-            ->addProductToFilter($productId)
-            ->getAllIds());
     }
 
     /**
@@ -423,7 +406,7 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Save the value rows. A text, file or date option has no values, so it ignores a list of values.
+     * After save
      *
      * @return $this
      */
@@ -431,12 +414,7 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
     protected function _afterSave()
     {
         $this->getValueInstance()->unsetValues();
-        $hasNoValues = in_array(
-            $this->getGroupByType($this->getType()),
-            [self::OPTION_GROUP_TEXT, self::OPTION_GROUP_FILE, self::OPTION_GROUP_DATE],
-            true,
-        );
-        if (is_array($this->getData('values')) && !$hasNoValues) {
+        if (is_array($this->getData('values'))) {
             foreach ($this->getData('values') as $value) {
                 $this->getValueInstance()->addValue($value);
             }

@@ -117,13 +117,14 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
      */
     public function saveValues()
     {
-        $ownValueIds = $this->getOwnValueIds();
+        // An ID that is not a value of this option makes a new value, so a save never changes another option
+        $ownValueIds = array_map(intval(...), $this->getCollection()->addOptionToFilter($this->getOption())->getAllIds());
         foreach ($this->getValues() as $value) {
             $this->setData($value)
                 ->setData('option_id', $this->getOption()->getId())
                 ->setData('store_id', $this->getOption()->getStoreId());
 
-            $valueId = Mage::helper('core')->parsePositiveInt($this->getData('option_type_id'));
+            $valueId = (int) $this->getData('option_type_id');
             if (in_array($valueId, $ownValueIds, true)) {
                 $this->setId($valueId);
             } else {
@@ -140,24 +141,6 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
             }
         }//eof foreach()
         return $this;
-    }
-
-    /**
-     * Return the IDs of the values that the option has in the database. saveValues() takes an option_type_id only from
-     * this list, and makes a new value for any other ID, so a save never changes the value of another option.
-     *
-     * @return int[]
-     */
-    protected function getOwnValueIds(): array
-    {
-        $optionId = $this->getOption()->getId();
-        if (!$optionId) {
-            return [];
-        }
-
-        return array_map(intval(...), Mage::getResourceModel('catalog/product_option_value_collection')
-            ->addOptionToFilter($optionId)
-            ->getAllIds());
     }
 
     /**
