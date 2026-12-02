@@ -1,0 +1,15 @@
+<?php
+/**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-License-Identifier: AFL-3.0
+ * @package Maho_PrivacyCenter
+ */
+
+/** @var Maho_PrivacyCenter_Block_Adminhtml_Notifications $this */
+?>
+<?php foreach ($this->getNotices() as $notice): ?>
+<div class="notification-global">
+    <span class="notification-body"><strong><?= $this->escapeHtml($notice['text']) ?></strong></span>
+    <span class="notification-action"><a href="<?= $this->escapeUrl($notice['url']) ?>"><?= $this->__('View the requests') ?></a></span>
+</div>
+<?php endforeach ?>

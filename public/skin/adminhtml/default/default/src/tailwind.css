@@ -27,6 +27,9 @@
 /* Mage_Adminhtml_Block_Page_Menu writes the main menu, and Tailwind does not scan app/code */
 @source inline("d-menu d-menu-horizontal");
 
+/* Maho_PrivacyCenter_Block_Adminhtml_Request_Grid writes the Reply By badges */
+@source inline("d-badge d-badge-error d-badge-warning whitespace-nowrap");
+
 /* Admin classes that share a name with a Tailwind utility but mean something else:
    a data grid (.grid), grid table borders (table.border), the grid filter row
    (tr.filter), the scheme selector icons (.scheme-dark) and others. */
