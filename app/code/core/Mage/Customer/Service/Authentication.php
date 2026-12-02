@@ -372,7 +372,7 @@ class Mage_Customer_Service_Authentication
     ): Customer {
         return $this->checkToken(function () use ($customerId, $token): Customer {
             $customer = $this->getCustomerService()->findById($customerId);
-            if ($customer === null || !$this->isResetTokenValid($customer, $token)) {
+            if ($customer === null || !$customer->validateResetPasswordLinkToken($token)) {
                 throw new Mage_Core_Exception(Mage::helper('customer')->__('Your password reset link has expired.'));
             }
             return $customer;
@@ -419,7 +419,7 @@ class Mage_Customer_Service_Authentication
     ): bool {
         $customer = $this->checkToken(function () use ($email, $token): Customer {
             $customer = $this->getCustomerService()->getByEmail($email);
-            if ($customer === null || !$this->isResetTokenValid($customer, $token)) {
+            if ($customer === null || !$customer->validateResetPasswordLinkToken($token)) {
                 throw new Mage_Core_Exception(Mage::helper('customer')->__('Invalid or expired reset token.'));
             }
             return $customer;
@@ -564,7 +564,7 @@ class Mage_Customer_Service_Authentication
             /** @var Customer $customer */
             $customer = Mage::getModel('customer/customer')->getCollection()
                 ->addAttributeToSelect('*')
-                ->addFieldToFilter('rp_token', $token)
+                ->addFieldToFilter('rp_token', $helper->hashResetPasswordLinkToken($token))
                 ->getFirstItem();
             if (!$customer->getId()) {
                 throw new Mage_Core_Exception($helper->__('Invalid or expired login link.'));
@@ -721,15 +721,6 @@ class Mage_Customer_Service_Authentication
         Mage_Core_Exception_Input::assertValid($customer->validateResetPassword(), 'password');
 
         $customer->completePasswordReset()->save();
-    }
-
-    private function isResetTokenValid(
-        Customer $customer,
-        #[\SensitiveParameter]
-        string $token,
-    ): bool {
-        $stored = $customer->getRpToken();
-        return $token !== '' && $stored !== null && hash_equals($stored, $token) && !$customer->isResetPasswordLinkTokenExpired();
     }
 
     /**

@@ -38,6 +38,26 @@ class Mage_Admin_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
+     * Return the value that the store keeps in place of a reset password link token.
+     *
+     * The store keeps only the hash, so a token that somebody reads from the database cannot reset a password.
+     */
+    public function hashResetPasswordLinkToken(#[\SensitiveParameter] string $token): string
+    {
+        return hash('sha256', $token);
+    }
+
+    /**
+     * Return whether $value is the hash of a reset password link token.
+     *
+     * A token that the store kept before it kept the hash is not a hash, and it is no longer valid.
+     */
+    public function isResetPasswordLinkTokenHash(mixed $value): bool
+    {
+        return is_string($value) && strlen($value) === 64 && ctype_xdigit($value);
+    }
+
+    /**
      * Retrieve customer reset password link expiration period in days
      *
      * @return int
