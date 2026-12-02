@@ -57,7 +57,7 @@ class Mage_Wishlist_Model_Observer extends Mage_Core_Model_Abstract
                     $wishlist->addNewItem($productId, $buyRequest);
 
                     $productIds[] = $productId;
-                    $cart->getQuote()->removeItem($itemId);
+                    $cart->getQuote()->removeItem((int) $itemId);
                 }
             }
         }
