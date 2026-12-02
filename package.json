@@ -46,5 +46,9 @@
         "playwright": "^1.65.1",
         "sortablejs": "^1.15.7",
         "tailwindcss": "^4.3.3"
+    },
+    "overrides": {
+        "glob": "^15.0.0",
+        "minimatch": "^11.0.8"
     }
 }
