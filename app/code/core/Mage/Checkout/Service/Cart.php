@@ -1392,7 +1392,7 @@ class Mage_Checkout_Service_Cart
     public function assertShippingMethodAvailable(\Mage_Sales_Model_Quote $quote, string $shippingMethod): void
     {
         $rate = $quote->getShippingAddress()->getShippingRateByCode($shippingMethod);
-        if (!$rate || $rate->getErrorMessage()) {
+        if (!$rate || !$rate->isSelectable()) {
             throw new \Mage_Core_Exception(\Mage::helper('checkout')->__('Shipping method is not available for this address'));
         }
     }
@@ -1521,7 +1521,7 @@ class Mage_Checkout_Service_Cart
     }
 
     /**
-     * Assignment changes the quote's customer group, so totals must be recollected.
+     * Assignment changes the quote's customer group, so totals and shipping rates must be recollected.
      *
      * @throws \Mage_Core_Exception_Input when $customer does not exist
      */
@@ -1532,6 +1532,7 @@ class Mage_Checkout_Service_Cart
         }
         $quote->assignCustomer($customer);
         $quote->setCustomerIsGuest(false);
+        $quote->getShippingAddress()->setCollectShippingRates(true);
         $this->collectAndSave($quote);
 
         return $quote;
@@ -1599,6 +1600,8 @@ class Mage_Checkout_Service_Cart
                 }
             }
             $customerCart->setCustomerIsGuest(false);
+            // The merged items change the cart, so the shipping rates must be requested again
+            $customerCart->getShippingAddress()->setCollectShippingRates(true);
             $this->collectAndSave($customerCart);
 
             return $customerCart;

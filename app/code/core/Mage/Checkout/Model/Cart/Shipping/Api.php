@@ -35,8 +35,10 @@ class Mage_Checkout_Model_Cart_Shipping_Api extends Mage_Checkout_Model_Api_Reso
             $this->_fault('shipping_address_is_not_set');
         }
 
-        $rate = $quote->getShippingAddress()->collectShippingRates()->getShippingRateByCode($shippingMethod);
-        if (!$rate) {
+        $quote->getShippingAddress()->collectShippingRates();
+        try {
+            Mage::getService('checkout/cart')->assertShippingMethodAvailable($quote, (string) $shippingMethod);
+        } catch (Mage_Core_Exception) {
             $this->_fault('shipping_method_is_not_available');
         }
 

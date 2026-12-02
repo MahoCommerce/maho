@@ -651,6 +651,15 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
                     'name' => 'payment-method',
                     'html' => $this->_getPaymentMethodsHtml(),
                 ];
+            } catch (Mage_Sales_Exception_ShippingRateChanged $e) {
+                $result['success'] = false;
+                $result['error'] = true;
+                $result['error_messages'] = $e->getMessage();
+                $result['goto_section'] = 'shipping_method';
+                $result['update_section'] = [
+                    'name' => 'shipping-method',
+                    'html' => $this->_getShippingMethodsHtml(),
+                ];
             } catch (Mage_Core_Exception $e) {
                 $result['success'] = false;
                 $result['error'] = true;

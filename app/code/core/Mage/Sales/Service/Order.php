@@ -286,10 +286,10 @@ class Mage_Sales_Service_Order
      * Place the order of $quote in the store scope of the caller. A caller whose scope is not the store of $quote
      * and is not the admin scope calls this method through Mage_Checkout_Service_Cart::inQuoteStoreScope(). The
      * admin scope places a backend order, so that a payment method applies MOTO handling (issue #1337). The checks
-     * of validateQuote() run first. Then, under a lock on the cart, the gift cards and the totals are checked again,
-     * the addresses go to the address book as addToAddressBook() tells, the order is saved, and the cart is closed.
-     * A guest order gets an access token. Then $afterSave runs with the order, the new order email follows
-     * $sendConfirmation, and checkout_submit_all_after fires once.
+     * of validateQuote() run first. Then, under a lock on the cart, the shipping rate, the gift cards and the totals
+     * are checked again, the addresses go to the address book as addToAddressBook() tells, the order is saved, and
+     * the cart is closed. A guest order gets an access token. Then $afterSave runs with the order, the new order
+     * email follows $sendConfirmation, and checkout_submit_all_after fires once.
      *
      * @param list<int|string>|null $agreementIds the agreements that a Customer accepted, or null when the flow of
      *                                            the caller has no agreements step
@@ -300,6 +300,8 @@ class Mage_Sales_Service_Order
      * @param (callable(Order): void)|null $afterSave the step of the caller between the save and the email, such as
      *                                                 an event of its own, whose observer can stop the email
      * @throws Mage_Core_Exception_Conflict another placement of $quote is in progress, or $quote has an order
+     * @throws Mage_Sales_Exception_ShippingRateChanged the carrier no longer offers the shipping method of $quote at
+     *                                                  its price
      * @throws Mage_Core_Exception_Input see validateQuote()
      * @throws Mage_Core_Exception
      */
@@ -355,6 +357,7 @@ class Mage_Sales_Service_Order
      * Save the order of $quote and close the cart, for a caller that holds the placement lock of $quote.
      *
      * @param array<string, mixed> $orderData
+     * @throws Mage_Sales_Exception_ShippingRateChanged see assertShippingRateUnchanged()
      */
     private function saveOrderOf(
         \Mage_Sales_Model_Quote $quote,
@@ -362,6 +365,7 @@ class Mage_Sales_Service_Order
         array $orderData,
         ?Mage_Sales_Model_Convert_Quote $convertor,
     ): Order {
+        $this->assertShippingRateUnchanged($quote);
         if (!$quote->getCustomerId() && !$quote->getCustomerIsNew()) {
             $orderData['guest_access_token'] = $this->generateAccessToken();
         } else {
@@ -371,6 +375,46 @@ class Mage_Sales_Service_Order
         $quote->save();
 
         return $order;
+    }
+
+    /**
+     * Request the shipping rates of $quote again, and refuse the order when its shipping method is no longer offered
+     * or its shipping price changed. Only a change that asks for new rates requests them, so the stored rate can be
+     * the rate of another address or of another cart. The cart is saved with the new rates, so that the customer can
+     * review them. The admin order page puts its cart in super mode: there, staff chose the method and its price.
+     *
+     * @throws Mage_Sales_Exception_ShippingRateChanged
+     */
+    private function assertShippingRateUnchanged(\Mage_Sales_Model_Quote $quote): void
+    {
+        if ($quote->isVirtual() || $quote->getIsSuperMode()) {
+            return;
+        }
+        $address = $quote->getShippingAddress();
+        $method = (string) $address->getShippingMethod();
+        if ($method === '') {
+            return;
+        }
+
+        $baseShippingAmount = (float) $address->getBaseShippingAmount();
+        $address->setCollectShippingRates(true);
+        $quote->setTotalsCollectedFlag(false)->collectTotals();
+
+        $rate = $address->getShippingRateByCode($method);
+        $methodRemoved = (string) $address->getShippingMethod() !== $method || !$rate || !$rate->isSelectable();
+        // The amounts have four decimals, so a smaller difference is a rounding difference
+        $amountChanged = abs($baseShippingAmount - (float) $address->getBaseShippingAmount()) > 0.0001;
+        if (!$methodRemoved && !$amountChanged) {
+            return;
+        }
+
+        if ($quote->getId()) {
+            $quote->save();
+        }
+        $helper = Mage::helper('sales');
+        throw new Mage_Sales_Exception_ShippingRateChanged($methodRemoved
+            ? $helper->__('The selected shipping method is no longer available. Please select a shipping method again.')
+            : $helper->__('The shipping cost of your order has changed. Please review the shipping method and place the order again.'));
     }
 
     /**

@@ -254,6 +254,7 @@ var_dump($result->result);
 
 Allows you to create an order from a shopping cart (quote).  
 Before placing the order, you need to add the customer, customer address, shipping and payment methods.
+The call requests the shipping rates again. When the carrier no longer offers the shipping method of the cart, or its price changed, the call gives the fault 1008 and the cart keeps the new rates. Get the list of shipping methods, set one again and place the order again.
 
 ### Arguments
 
