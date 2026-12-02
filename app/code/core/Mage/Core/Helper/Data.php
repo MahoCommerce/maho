@@ -1161,20 +1161,6 @@ XML;
     }
 
     /**
-     * Return $value as an int when it is a positive int or a string of digits. Otherwise return null.
-     *
-     * Use it for an ID from a request: MySQL reads '4x' or '4,4' as 4 when it compares them with an integer column.
-     */
-    public function parsePositiveInt(mixed $value): ?int
-    {
-        if (is_string($value) && $value !== '' && ctype_digit($value)) {
-            $value = (int) $value;
-        }
-
-        return is_int($value) && $value > 0 ? $value : null;
-    }
-
-    /**
      * Extract integer from value, removing all non-digit characters except +/-
      */
     public function filterInt(mixed $value): int

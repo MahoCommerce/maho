@@ -13,24 +13,19 @@
  */
 class Mage_Catalog_Model_Category_Api extends Mage_Catalog_Model_Api_Resource
 {
-    /**
-     * The attributes that place a category in the tree. create() and update() never take them from the caller:
-     * create() puts the category below $parentId, and move() changes the place with its own ACL resource.
-     */
-    protected const array TREE_ATTRIBUTE_CODES = ['path', 'parent_id', 'level', 'children_count'];
-
     public function __construct()
     {
         $this->_storeIdSessionField = 'category_store_id';
     }
 
     /**
-     * Return true when create() and update() can set the value of $attribute from the input.
+     * Return true when create() and update() can set $attribute from the input. The place of a category in the tree
+     * changes only with move(), which has its own permission.
      */
     protected function _isAllowedAttributeForWrite(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): bool
     {
         return $this->_isAllowedAttribute($attribute)
-            && !in_array($attribute->getAttributeCode(), static::TREE_ATTRIBUTE_CODES, true);
+            && !in_array($attribute->getAttributeCode(), ['path', 'parent_id', 'level', 'children_count'], true);
     }
 
     /**

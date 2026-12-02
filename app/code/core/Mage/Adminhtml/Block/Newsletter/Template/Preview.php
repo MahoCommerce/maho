@@ -32,8 +32,9 @@ class Mage_Adminhtml_Block_Newsletter_Template_Preview extends Mage_Adminhtml_Bl
         $vars = [];
 
         $vars['subscriber'] = Mage::getModel('newsletter/subscriber');
-        $subscriberId = $this->_getSubscriberId();
-        if ($subscriberId > 0) {
+        // The request can hold the text of the template, so only a role that can see subscribers gets their data
+        $subscriberId = (int) $this->getRequest()->getParam('subscriber');
+        if ($subscriberId > 0 && Mage::getSingleton('admin/session')->isAllowed('newsletter/subscriber')) {
             $vars['subscriber']->load($subscriberId);
         }
 
@@ -53,18 +54,5 @@ class Mage_Adminhtml_Block_Newsletter_Template_Preview extends Mage_Adminhtml_Bl
         \Maho\Profiler::stop('newsletter_template_proccessing');
 
         return $templateProcessed;
-    }
-
-    /**
-     * Return the ID of the subscriber for the preview, or 0 for an empty subscriber. The request can hold the text of
-     * the template, so only a user with the Newsletter Subscribers permission can see the data of a subscriber.
-     */
-    protected function _getSubscriberId(): int
-    {
-        $subscriberId = (int) $this->getRequest()->getParam('subscriber');
-        if ($subscriberId <= 0 || !Mage::getSingleton('admin/session')->isAllowed('newsletter/subscriber')) {
-            return 0;
-        }
-        return $subscriberId;
     }
 }
