@@ -626,9 +626,10 @@ it('indexes native and older rule windows on the civil date for each website', f
             'resource' => $resource, 'app' => $app, 'value' => $product->getId(),
         ]);
         $reindex = new ReflectionMethod($indexer, '_reindex');
-        foreach ([$currentWebsite, $eastWebsite] as $website) {
+        foreach ([[$currentWebsite, 'America/Los_Angeles'], [$eastWebsite, 'Pacific/Kiritimati']] as [$website, $zone]) {
+            expect($website->getConfig($timezonePath))->toBe($zone);
             $websiteId = (int) $website->getId();
-            $timezone = new DateTimeZone($website->getConfig($timezonePath));
+            $timezone = new DateTimeZone($zone);
             foreach ([$timezone, new DateTimeZone('America/New_York')] as $writerZone) {
                 $ruleId = seedRuleChain((int) $product->getId(), $websiteId, [[
                     'sort_order' => 0, 'action_operator' => 'by_percent', 'action_amount' => 10, 'action_stop' => 0,
