@@ -52,7 +52,7 @@ var ConfigurableSwatchesList = {
         var productId = swatch.dataset.productId;
         var label;
         if (label = swatch.dataset.optionLabel) {
-            ConfigurableMediaImages.swapListImageByOption(productId, label);
+            ConfigurableMediaImages.swapListImageByOption(productId, label, swatch.dataset.optionId);
         }
 
         Array.from(this.swatchesByProduct[productId]).forEach(function(productSwatch) {

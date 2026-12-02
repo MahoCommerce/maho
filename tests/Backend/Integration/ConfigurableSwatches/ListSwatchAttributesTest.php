@@ -99,7 +99,8 @@ describe('the listing swatches with more than one attribute', function (): void 
             ->toHtml();
 
         expect($html)->toContain('configurable-swatch-volume')
-            ->and($html)->not->toContain('configurable-swatch-color');
+            ->and($html)->not->toContain('configurable-swatch-color')
+            ->and($html)->toContain('data-option-id="' . array_key_first($products[$volumeId]->getListSwatchAttrValues()) . '"');
     });
 
     it('shows the color picker for an attribute that is only in the listing setting', function (): void {
@@ -166,6 +167,38 @@ describe('the listing swatches with more than one attribute', function (): void 
 
         expect($pair[1]->getSwatchPrices())->not->toBeEmpty()
             ->and(array_diff(array_keys($pair[1]->getSwatchPrices()), $pair[1]->getListSwatchAttrValues()))->toBe([]);
+    });
+
+    it('lists each child product of an option once when two products of the page use the same attribute', function (): void {
+        Mage::app()->getStore()->setConfig(
+            Mage_ConfigurableSwatches_Helper_Data::CONFIG_PATH_LIST_SWATCH_ATTRIBUTE,
+            (string) listSwatchAttributeId('color'),
+        );
+        [$firstId, $secondId] = listSwatchParentIds('color');
+        $colorId = listSwatchOptionIds('color', 1)[0];
+        $first = Mage::getModel('catalog/product')->setId($firstId)
+            ->setChildrenProducts([listSwatchChild(900000, ['color' => $colorId])]);
+        $second = Mage::getModel('catalog/product')->setId($secondId)
+            ->setChildrenProducts([listSwatchChild(900001, ['color' => $colorId])]);
+
+        Mage::helper('configurableswatches/mediafallback')->attachProductChildrenAttributeMapping(
+            [$firstId => $first, $secondId => $second],
+            (int) Mage::app()->getStore()->getId(),
+            true,
+        );
+
+        expect($first->getChildOptionProductMapping())->toBe([$colorId => [900000]])
+            ->and($second->getChildOptionProductMapping())->toBe([$colorId => [900001]]);
+    });
+
+    it('sends the child products of each option to the page with the swatch images', function (): void {
+        $product = Mage::getModel('catalog/product')->setId(listSwatchParentIds('color')[0])
+            ->setMediaGallery(['images' => []])
+            ->setChildOptionProductMapping([5 => [7, 8]]);
+
+        $array = Mage::helper('configurableswatches/mediafallback')->getConfigurableImagesFallbackArray($product, ['image']);
+
+        expect($array['option_products'] ?? null)->toBe([5 => [7, 8]]);
     });
 });
 
@@ -294,11 +327,17 @@ describe('the listing attribute of a product that uses two of them', function ()
             ->and($parent->getListSwatchAttrValues())->toBe([]);
     });
 
-    it('lists the child products of a label shared by two attributes as a JSON array', function (): void {
+    /**
+     * Give a new size option the label of the first color, then attach the mapping of child 900000
+     * (first color, new size) and child 900001 (second color, new size).
+     *
+     * @return array{Mage_Catalog_Model_Product, int, int, int} the parent, the first color, the second color and the size
+     */
+    $sharedLabel = function (): array {
         $resource = Mage::getSingleton('core/resource');
         $optionTable = $resource->getTableName('eav/attribute_option');
         $valueTable = $resource->getTableName('eav/attribute_option_value');
-        $sharedColorId = listSwatchOptionIds('color', 1)[0];
+        [$sharedColorId, $otherColorId] = listSwatchOptionIds('color', 2);
         $this->adapter->insert($optionTable, ['attribute_id' => listSwatchAttributeId('size'), 'sort_order' => 99]);
         $sizeId = (int) $this->adapter->lastInsertId($optionTable);
         try {
@@ -313,7 +352,6 @@ describe('the listing attribute of a product that uses two of them', function ()
                     'attribute_id = ?' => listSwatchAttributeId($code),
                 ]);
             }
-            $otherColorId = listSwatchOptionIds('color', 2)[1];
             $parent = Mage::getModel('catalog/product')->setId($this->parentId)->setChildrenProducts([
                 listSwatchChild(900000, ['color' => $sharedColorId, 'size' => $sizeId]),
                 listSwatchChild(900001, ['color' => $otherColorId, 'size' => $sizeId]),
@@ -323,13 +361,27 @@ describe('the listing attribute of a product that uses two of them', function ()
                 (int) Mage::app()->getStore()->getId(),
                 true,
             );
-            $mapping = $parent->getChildAttributeLabelMapping();
         } finally {
             $this->adapter->delete($valueTable, ['option_id = ?' => $sizeId]);
             $this->adapter->delete($optionTable, ['option_id = ?' => $sizeId]);
         }
+        return [$parent, $sharedColorId, $otherColorId, $sizeId];
+    };
+
+    it('lists the child products of a label shared by two attributes as a JSON array', function () use ($sharedLabel): void {
+        $mapping = $sharedLabel->call($this)[0]->getChildAttributeLabelMapping();
 
         expect($mapping)->toHaveCount(2)
             ->and(array_map(fn(array $entry): bool => array_is_list($entry['product_ids']), $mapping))->not->toContain(false);
+    });
+
+    it('lists the child products of each option apart when two attributes share a label', function () use ($sharedLabel): void {
+        [$parent, $sharedColorId, $otherColorId, $sizeId] = $sharedLabel->call($this);
+
+        expect($parent->getChildOptionProductMapping())->toBe([
+            $sharedColorId => [900000],
+            $otherColorId => [900001],
+            $sizeId => [900000, 900001],
+        ]);
     });
 });

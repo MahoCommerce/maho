@@ -2360,6 +2360,22 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $this->getData('child_attribute_label_mapping');
     }
 
+    /**
+     * @return array<int, list<int>>|null the IDs of the child products of each option of a swatch attribute
+     */
+    public function getChildOptionProductMapping(): ?array
+    {
+        return $this->getData('child_option_product_mapping');
+    }
+
+    /**
+     * @param array<int, list<int>>|null $value
+     */
+    public function setChildOptionProductMapping(?array $value): static
+    {
+        return $this->setData('child_option_product_mapping', $value);
+    }
+
     public function getChildrenProducts(): ?array
     {
         return $this->getData('children_products');
