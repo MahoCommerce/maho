@@ -263,8 +263,19 @@ class Mage_CatalogRule_Model_Observer
         if ($product instanceof Mage_Catalog_Model_Product
             && $product->getConfigurablePrice() !== null
         ) {
-            $configurablePrice = $product->getConfigurablePrice();
-            $productPriceRule = Mage::getModel('catalogrule/rule')->calcProductPriceRule($product, $configurablePrice);
+            // calcProductPriceRule() applies the option discount only to a product with a parent ID
+            $hasParentId = $product->hasData('parent_id');
+            $parentId = $product->getParentId();
+            $product->setParentId($parentId ?: true);
+            try {
+                $productPriceRule = Mage::getModel('catalogrule/rule')->calcProductPriceRule($product, $product->getConfigurablePrice());
+            } finally {
+                if ($hasParentId) {
+                    $product->setParentId($parentId);
+                } else {
+                    $product->unsetData('parent_id');
+                }
+            }
             if ($productPriceRule !== null) {
                 $product->setConfigurablePrice($productPriceRule);
             }
