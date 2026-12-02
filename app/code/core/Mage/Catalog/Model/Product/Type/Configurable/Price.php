@@ -54,10 +54,7 @@ class Mage_Catalog_Model_Product_Type_Configurable_Price extends Mage_Catalog_Mo
         $productType->setStoreFilter($product->getStore(), $product);
         $attributes = $productType->getConfigurableAttributes($product);
 
-        $selectedAttributes = [];
-        if ($product->getCustomOption('attributes')) {
-            $selectedAttributes = Mage::helper('core/string')->unserialize($product->getCustomOption('attributes')->getValue());
-        }
+        $selectedAttributes = $productType->getSelectedAttributeValues($product);
 
         /** @var Mage_Catalog_Model_Product_Type_Configurable_Attribute $attribute */
         foreach ($attributes as $attribute) {
@@ -129,14 +126,23 @@ class Mage_Catalog_Model_Product_Type_Configurable_Price extends Mage_Catalog_Mo
     }
 
     /**
+     * Return the price row of the selected option ID. Only a plain option ID matches.
+     *
      * @param array $values
-     * @param string $index
+     * @param int|string|null $index
      * @return array|false
      */
     protected function _getValueByIndex($values, $index)
     {
+        if (is_string($index) && $index !== '' && ctype_digit($index)) {
+            $index = (int) $index;
+        }
+        if (!is_int($index)) {
+            return false;
+        }
+
         foreach ($values as $value) {
-            if ($value['value_index'] == $index) {
+            if ((int) $value['value_index'] === $index) {
                 return $value;
             }
         }

@@ -649,16 +649,19 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
                 }
             }
             $selectionIds = [];
+            $postedOptionIds = [];
 
-            foreach ($options as $selectionId) {
+            foreach ($options as $postedOptionId => $selectionId) {
                 if (!is_array($selectionId)) {
                     if ($selectionId != '') {
                         $selectionIds[] = (int) $selectionId;
+                        $postedOptionIds[(int) $selectionId][] = (int) $postedOptionId;
                     }
                 } else {
                     foreach ($selectionId as $id) {
                         if ($id != '') {
                             $selectionIds[] = (int) $id;
+                            $postedOptionIds[(int) $id][] = (int) $postedOptionId;
                         }
                     }
                 }
@@ -669,8 +672,16 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
 
                 // Check if added selections are still on sale
                 foreach ($selections->getItems() as $selection) {
+                    // The selections load without a product filter, and a required option needs its own selection
+                    $selectionOptionId = (int) $selection->getOptionId();
+                    $selectedOption = $optionsCollection->getItemById($selectionOptionId);
+                    if ($selectedOption === null
+                        || array_diff($postedOptionIds[(int) $selection->getSelectionId()] ?? [], [$selectionOptionId]) !== []
+                    ) {
+                        return $this->getSpecifyOptionMessage();
+                    }
+
                     if (!$selection->isSalable() && !$skipSaleableCheck) {
-                        $selectedOption = $optionsCollection->getItemById($selection->getOptionId());
                         if (is_array($options[$selectedOption->getId()]) && count($options[$selectedOption->getId()]) > 1) {
                             $moreSelections = true;
                         } else {
