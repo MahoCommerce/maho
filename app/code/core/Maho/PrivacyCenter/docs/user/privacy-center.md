@@ -112,6 +112,10 @@ This grid lists every request. The counters above the grid show the requests tha
 
 ![Customers > Privacy Requests, with the counters above the grid](images/privacy-requests-grid.webp)
 
+The **Recent Acceptances of Terms and Conditions** box below the grid lists the last 10 acceptances, with the customer, the terms, the version, the place of the acceptance, the order and the date. The **Privacy** tab of the customer page lists all the acceptances of one customer.
+
+![The Recent Acceptances of Terms and Conditions box below the grid of the privacy requests](images/privacy-recent-acceptances.webp)
+
 Open a request to act on it:
 
 - **Approve**: the erasure runs at the end of its cooling-off period.
