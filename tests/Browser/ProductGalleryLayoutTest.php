@@ -255,8 +255,8 @@ it('keeps the swatch image when a thumbnail loads late', function () {
     expect($result)->toBe('true,false');
 });
 
-// The top color and the frame color both have the option "Antracite", so the label list of
-// "antracite" holds the children of both attributes. Only child 12 matches the three selected options.
+// The top color and the frame color both have the option "Antracite". The size is not a swatch, so the option map
+// has no entry for it. Only child 12 matches the three selected options.
 it('shows the image of the child that matches every selected option when two attributes share a label', function () {
     $page = swatchScriptPage();
 
@@ -266,6 +266,7 @@ it('shows the image of the child that matches every selected option when two att
                 antracite: {configurable_product: {base_image: null}, products: [11, 12, 14, 13]},
                 bianco: {configurable_product: {base_image: null}, products: [13, 11]},
             },
+            option_products: {101: [11, 12, 14], 201: [12, 13, 14]},
             base_image: {11: '/c11.jpg', 12: '/c12.jpg', 13: '/c13.jpg', 14: '/c14.jpg'},
         });
         ConfigurableMediaImages.imageType = 'base_image';
