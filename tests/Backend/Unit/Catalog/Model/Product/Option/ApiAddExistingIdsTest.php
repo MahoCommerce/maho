@@ -76,7 +76,14 @@ describe('Mage_Catalog_Model_Product_Option_Api::add()', function () {
             'additional_fields' => [
                 ['price' => 1, 'price_type' => 'fixed', 'values' => [['option_type_id' => 14, 'value_id' => 14, 'title' => 'X']]],
             ],
-        ], 1],
+        ], 0],
+        'date option with option_id and values in additional_fields' => [[
+            'title' => 'Delivery date',
+            'type' => 'date',
+            'additional_fields' => [
+                ['option_id' => 7, 'price' => 0, 'values' => [['value_id' => 11, 'option_type_id' => 12, 'option_id' => 7]]],
+            ],
+        ], 0],
         'select option with values rows' => [[
             'title' => 'Color',
             'type' => 'drop_down',
@@ -91,6 +98,32 @@ describe('Mage_Catalog_Model_Product_Option_Api::add()', function () {
             ->and($this->saved['values'] ?? [])->toHaveCount($expectedRows)
             ->and($this->saved['title'])->toBe($data['title']);
     })->with($options);
+
+    it('takes only the known keys of additional_fields for a text option', function (): void {
+        ($this->subject)(Mage_Catalog_Model_Product_Option_Api::class)->add('1', [
+            'title' => 'Engraving',
+            'type' => 'field',
+            'additional_fields' => [[
+                'price' => '1.5',
+                'price_type' => 'fixed',
+                'sku' => 'ENG',
+                'max_characters' => '10',
+                'title' => 'Renamed',
+                'is_delete' => '1',
+                'previous_type' => 'drop_down',
+                'product_id' => '99',
+            ]],
+        ]);
+
+        expect(array_diff_key($this->saved, ['additional_fields' => true]))->toBe([
+            'title' => 'Engraving',
+            'type' => 'field',
+            'price' => '1.5',
+            'price_type' => 'fixed',
+            'sku' => 'ENG',
+            'max_characters' => '10',
+        ]);
+    });
 
     it('drops the IDs of existing options and values in SOAP v2', function (array $data, int $expectedRows): void {
         expect(($this->subject)(Mage_Catalog_Model_Product_Option_Api_V2::class)->add('1', productOptionApiToObjects($data)))->toBeTrue()

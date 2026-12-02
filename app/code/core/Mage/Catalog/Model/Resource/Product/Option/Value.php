@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Catalog
@@ -14,6 +14,50 @@ class Mage_Catalog_Model_Resource_Product_Option_Value extends Mage_Core_Model_R
     protected function _construct(): void
     {
         $this->_init('catalog/product_option_type_value', 'option_type_id');
+    }
+
+    /**
+     * Refuse to save an existing value under another option: the save updates the row of the ID, so another
+     * option_id would move the value of another option.
+     *
+     * @return $this
+     * @throws Mage_Core_Exception
+     */
+    #[\Override]
+    protected function _beforeSave(Mage_Core_Model_Abstract $object)
+    {
+        if ($object->getId() !== null && $object->hasData('option_id')) {
+            $ownerId = $this->getOptionIdsByValueIds([$object->getId()])[(int) $object->getId()] ?? null;
+            if ($ownerId !== null && $ownerId !== (int) $object->getData('option_id')) {
+                throw new Mage_Core_Exception(
+                    Mage::helper('catalog')->__('The custom option value with ID "%s" belongs to another option.', $object->getId()),
+                );
+            }
+        }
+        return parent::_beforeSave($object);
+    }
+
+    /**
+     * Return the option_id of each value of $valueIds that exists, by option_type_id. The read uses the write
+     * connection, so it sees the rows of the open transaction.
+     *
+     * @param array<mixed> $valueIds a value that is not scalar or that the column cannot hold is skipped
+     * @return array<int, int>
+     */
+    public function getOptionIdsByValueIds(array $valueIds): array
+    {
+        $ids = array_values(array_unique(array_map(intval(...), array_filter($valueIds, is_scalar(...)))));
+        $ids = array_values(array_filter($ids, fn(int $id): bool => $this->_canFieldHoldValue('option_type_id', $id)));
+        if ($ids === []) {
+            return [];
+        }
+
+        $adapter = $this->_getWriteAdapter();
+        $select = $adapter->select()
+            ->from($this->getMainTable(), ['option_type_id', 'option_id'])
+            ->where('option_type_id IN (?)', $ids);
+
+        return array_map(intval(...), $adapter->fetchPairs($select));
     }
 
     /**

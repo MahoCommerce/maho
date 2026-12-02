@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2023 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Catalog
@@ -117,6 +117,7 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
      */
     public function saveValues()
     {
+        $this->checkValueIds($this->getValues());
         foreach ($this->getValues() as $value) {
             $this->setData($value)
                 ->setData('option_id', $this->getOption()->getId())
@@ -138,6 +139,41 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
             }
         }//eof foreach()
         return $this;
+    }
+
+    /**
+     * Refuse the rows of $values whose option_type_id is a value of another option. saveValues() updates or deletes
+     * the value that option_type_id names, so the check runs on all the rows before the first save. An
+     * option_type_id that names no value goes to the save, as before.
+     *
+     * @param array<mixed> $values the rows of setValues()
+     * @throws Mage_Core_Exception
+     */
+    protected function checkValueIds(array $values): void
+    {
+        $valueIds = [];
+        foreach ($values as $value) {
+            $valueId = is_array($value) ? ($value['option_type_id'] ?? null) : null;
+            if (in_array($valueId, [null, false, '', 0, '0', -1, '-1'], true)) {
+                continue;
+            }
+            if (!is_scalar($valueId)) {
+                throw new Mage_Core_Exception(Mage::helper('catalog')->__('Invalid custom option(s).'));
+            }
+            $valueIds[] = $valueId;
+        }
+        if ($valueIds === []) {
+            return;
+        }
+
+        $optionId = (int) $this->getOption()->getId();
+        foreach ($this->getResource()->getOptionIdsByValueIds($valueIds) as $valueId => $ownerId) {
+            if ($ownerId !== $optionId) {
+                throw new Mage_Core_Exception(
+                    Mage::helper('catalog')->__('The custom option value with ID "%s" belongs to another option.', $valueId),
+                );
+            }
+        }
     }
 
     /**
