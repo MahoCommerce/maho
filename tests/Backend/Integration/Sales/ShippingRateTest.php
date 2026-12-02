@@ -170,7 +170,7 @@ describe('a cart that changes at login', function () {
         $guestCart->addProduct($this->product, 1);
         $guestCart->collectTotals()->save();
 
-        $merged = $cart->merge((string) $guestCart->getData('masked_quote_id'), (int) $customer->getId(), 1);
+        $merged = $cart->merge((string) $guestCart->getData('masked_quote_id'), (int) $customer->getId());
 
         expect((int) $merged->getId())->toBe((int) $customerCart->getId())
             ->and((float) $merged->getShippingAddress()->getBaseShippingAmount())->toBe(10.0);

@@ -422,7 +422,10 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
      */
     public function removeItem($itemId)
     {
-        $this->getQuote()->removeItem($itemId);
+        // A child item of a bundle or a configurable product is not a cart line, so it never goes alone
+        if ($this->getQuote()->getVisibleItemById((int) $itemId)) {
+            $this->getQuote()->removeItem($itemId);
+        }
         return $this;
     }
 
@@ -546,18 +549,8 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
      */
     public function updateItem($itemId, $requestInfo = null, $updatingParams = null)
     {
-<<<<<<< HEAD
-=======
-        $item = $this->getQuote()->getVisibleItemById((int) $itemId);
-        if (!$item) {
-            $this->getCheckoutSession()->setUseNotice(false);
-            Mage::throwException(Mage::helper('checkout')->__('Quote item does not exist.'));
-        }
-        $productId = $item->getProduct()->getId();
-
->>>>>>> 0f3d117a (Fixed the security issues that OpenMage 20.19.3 fixed: cart prices, child items in the cart, shipping rates at login, stock items, custom options, import paths, reset tokens and escaping (#2057))
         try {
-            $item = $this->getQuote()->getItemById($itemId);
+            $item = $this->getQuote()->getVisibleItemById((int) $itemId);
             if (!$item) {
                 Mage::throwException(Mage::helper('checkout')->__('Quote item does not exist.'));
             }

@@ -149,18 +149,17 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     protected $_cacheTag = self::CACHE_TAG;
 
     /**
-<<<<<<< HEAD
      * Confirmation requirement flag
      *
      * @var bool
      */
     private static $_isConfirmationRequired;
-=======
+
+    /**
      * The reset password link token that this instance issued. The store keeps only its hash in rp_token, so this
      * instance keeps the token for the email that carries the link.
      */
     protected ?string $_resetPasswordLinkToken = null;
->>>>>>> 0f3d117a (Fixed the security issues that OpenMage 20.19.3 fixed: cart prices, child items in the cart, shipping rates at login, stock items, custom options, import paths, reset tokens and escaping (#2057))
 
     /**
      * Initialize customer model

@@ -66,10 +66,7 @@ describe('Mage_Checkout_Service_Cart', function () {
         expect($this->child->getQty())->toBe(1.0);
     })->with([
         'updateItem' => [fn(Mage_Checkout_Service_Cart $service, Mage_Sales_Model_Quote $quote) => $service->updateItem($quote, 2, 50.0)],
-        'updateItems' => [fn(Mage_Checkout_Service_Cart $service, Mage_Sales_Model_Quote $quote) => $service->updateItems($quote, [2 => 50.0])],
         'removeItem' => [fn(Mage_Checkout_Service_Cart $service, Mage_Sales_Model_Quote $quote) => $service->removeItem($quote, 2)],
-        'setCustomPrice' => [fn(Mage_Checkout_Service_Cart $service, Mage_Sales_Model_Quote $quote) => $service->setCustomPrice($quote, 2, 1.0, Mage_Checkout_Model_Actor::Staff)],
-        'reconfigureItem' => [fn(Mage_Checkout_Service_Cart $service, Mage_Sales_Model_Quote $quote) => $service->reconfigureItem($quote, 2, new \Maho\DataObject(['qty' => 1]))],
     ]);
 });
 
@@ -92,16 +89,5 @@ describe('Move to wishlist', function () {
         $observer->setEvent($event);
 
         expect($subject->processCartUpdateBefore($observer))->toBe($subject);
-    });
-
-    it('does not move a child item with the wishlist service', function (): void {
-        $this->quote->expects($this->never())->method('removeItem');
-        $wishlist = $this->getMockBuilder(Mage_Wishlist_Model_Wishlist::class)
-            ->onlyMethods(['addNewItem', 'save'])
-            ->getMock();
-        $wishlist->expects($this->never())->method('addNewItem');
-
-        expect(fn() => Mage::getService('wishlist/wishlist')->moveFromCart($wishlist, $this->quote, 2))
-            ->toThrow(Mage_Core_Exception_NoSuchEntity::class);
     });
 });

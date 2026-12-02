@@ -302,19 +302,13 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
      */
     public function saveOptions()
     {
-<<<<<<< HEAD
-        foreach ($this->getOptions() as $option) {
-=======
-        // This model is a singleton, so a list that stays would go into the next product save of the process
         $options = $this->getOptions();
-        $this->unsetOptions();
         if ($options === []) {
             return $this;
         }
         // An ID that is not an option of this product makes a new option, so a save never changes another product
         $ownOptionIds = array_map(intval(...), $this->getCollection()->addProductToFilter($this->getProduct())->getAllIds());
         foreach ($options as $option) {
->>>>>>> 0f3d117a (Fixed the security issues that OpenMage 20.19.3 fixed: cart prices, child items in the cart, shipping rates at login, stock items, custom options, import paths, reset tokens and escaping (#2057))
             $this->setData($option)
                 ->setData('product_id', $this->getProduct()->getId())
                 ->setData('store_id', $this->getProduct()->getStoreId());

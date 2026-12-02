@@ -231,15 +231,8 @@ class Mage_Customer_Service_Customer
             throw new \Mage_Core_Exception('Invalid or expired reset token.');
         }
 
-        // Validate reset token (use hash_equals to prevent timing attacks)
-        $storedToken = $customer->getRpToken();
-        if (!$storedToken || !hash_equals($storedToken, $token)) {
-            throw new \Mage_Core_Exception('Invalid or expired reset token.');
-        }
-
-        if ($customer->isResetPasswordLinkTokenExpired()) {
-            // Use the same message as an invalid token so the response does not
-            // confirm to a caller that a supplied token was correct-but-expired.
+        // One message for a wrong token and an expired token, so the response does not tell which one it is
+        if (!$customer->validateResetPasswordLinkToken($token)) {
             throw new \Mage_Core_Exception('Invalid or expired reset token.');
         }
 

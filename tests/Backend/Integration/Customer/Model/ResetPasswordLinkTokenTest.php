@@ -108,14 +108,21 @@ it('puts the token, not the stored hash, in each email link', function (string $
     'magic link' => ['sendMagicLinkEmail', 'customer_login_magic_link_email_template'],
 ]);
 
-it('logs in with the token of a magic link email and refuses the stored hash', function () {
-    Mage::app()->getStore()->setConfig('customer/login/magic_link_enabled', '1');
-    $spy = customerResetTokenSpy((int) $this->customer->getId());
-    $spy->sendMagicLinkEmail();
-    $token = $spy->sent[0][1]['token'];
-    $auth = Mage::getService('customer/authentication');
+it('resets the password over the API with the token and refuses the stored hash', function () {
+    $this->customer->changeResetPasswordLinkToken(CUSTOMER_RESET_TOKEN);
+    $service = Mage::getService('customer/customer');
+    $email = (string) $this->customer->getEmail();
 
-    expect(fn() => $auth->getByMagicLinkToken((string) $spy->getRpToken()))
-        ->toThrow(Mage_Core_Exception::class, 'Invalid or expired login link.')
-        ->and((int) $auth->getByMagicLinkToken($token)->getId())->toBe((int) $this->customer->getId());
+    // The service finds the customer in the website of the current store
+    $previousStore = Mage::app()->getStore()->getId();
+    Mage::app()->setCurrentStore(1);
+
+    try {
+        expect(fn() => $service->resetPassword($email, hash('sha256', CUSTOMER_RESET_TOKEN), 'NewPassword1'))
+            ->toThrow(Mage_Core_Exception::class, 'Invalid or expired reset token.')
+            ->and($service->resetPassword($email, CUSTOMER_RESET_TOKEN, 'NewPassword1'))->toBeTrue()
+            ->and(Mage::getModel('customer/customer')->load($this->customer->getId())->validatePassword('NewPassword1'))->toBeTrue();
+    } finally {
+        Mage::app()->setCurrentStore($previousStore);
+    }
 });
