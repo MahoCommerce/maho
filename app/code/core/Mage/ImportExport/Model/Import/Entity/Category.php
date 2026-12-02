@@ -611,7 +611,7 @@ class Mage_ImportExport_Model_Import_Entity_Category extends Mage_ImportExport_M
             return $this->_getLandingPageIds()[$value];
         }
         if ($attrCode === 'image') {
-            return $this->_importImage($value);
+            return $this->_importImage(trim($value));
         }
         return $this->_convertLabelToValue($attrCode, $value);
     }

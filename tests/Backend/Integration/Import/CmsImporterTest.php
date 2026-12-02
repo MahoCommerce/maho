@@ -106,6 +106,30 @@ it('rejects a missing body, an unknown store and a missing content file', functi
     expect(Mage::getModel('cms/page')->getCollection()->addFieldToFilter('identifier', ['like' => 'imp-%'])->count())->toBe(0);
 });
 
+it('refuses a content_file that leaves the content folder', function (): void {
+    $base = sys_get_temp_dir() . '/imp-cms-' . uniqid();
+    mkdir("$base/content", 0777, true);
+    mkdir("$base/other");
+    file_put_contents("$base/content/ok.html", '<p>ok</p>');
+    file_put_contents("$base/other/x.html", '<p>secret</p>');
+    $options = [AbstractCmsImporter::OPTION_CONTENT_DIR => "$base/content"];
+    $header = ['identifier', 'stores', 'title', 'content_file'];
+    $importer = new CmsPages();
+
+    try {
+        $path = cmsCsv([$header, ['imp-in', '', 'T', 'ok.html']]);
+        $importer->validate($path, $options);
+        unlink($path);
+
+        $path = cmsCsv([$header, ['imp-out', '', 'T', '../other/x.html']]);
+        expect(fn() => $importer->validate($path, $options))
+            ->toThrow(RowException::class, "content_file '../other/x.html' not found");
+        unlink($path);
+    } finally {
+        \Maho\Io\File::rmdirRecursive($base, true);
+    }
+});
+
 it('imports the page attributes, with option labels for a dropdown, and refuses an unknown label', function (): void {
     $typeId = (int) Mage::getSingleton('eav/config')->getEntityType(Mage_Cms_Model_Page::ENTITY)->getId();
     $code = 'pest_imp_season_' . substr(uniqid(), -6);

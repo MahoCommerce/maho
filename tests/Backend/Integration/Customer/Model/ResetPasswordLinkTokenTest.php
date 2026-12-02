@@ -96,6 +96,7 @@ it('puts the token, not the stored hash, in each email link', function (string $
 
     expect($spy->sent)->toHaveCount(1)
         ->and($params['customer'])->not->toBe($spy)
+        ->and((int) $params['customer']->getId())->toBe((int) $this->customer->getId())
         ->and($token)->toMatch('/^[0-9a-f]{32}$/')
         ->and($stored)->toBe(hash('sha256', $token))
         ->and($spy->getRpToken())->toBe($stored)

@@ -84,6 +84,12 @@ describe('category images of an import outside its media folder', function () {
                 $this->_parameters = [self::PARAM_MEDIA_DIR => $mediaDir];
                 return $this->_getImageSource($image);
             }
+
+            public function convertImage(string $image): mixed
+            {
+                $this->_parameters = [];
+                return $this->_convertValue('image', $image);
+            }
         };
     });
 
@@ -102,4 +108,8 @@ describe('category images of an import outside its media folder', function () {
         'backslash parent segments' => ['..\\private\\secret.png'],
         'NUL byte' => ["a.png\0"],
     ]);
+
+    it('imports the image name that the validation checked, without spaces around it', function (): void {
+        expect($this->entity->convertImage(' a.png '))->toBe('a.png');
+    });
 });

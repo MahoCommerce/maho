@@ -66,5 +66,7 @@ describe('Mage_Catalog_Model_Product_Option_Type_Select::validateUserValue()', f
         'multiple select, repeated ID in one element' => ['multiple', ['6,6'], '6'],
         'drop-down, text after the ID' => ['drop_down', '5x', '5'],
         'drop-down, nothing selected' => ['drop_down', '', ''],
+        'drop-down, one ID in a list' => ['drop_down', ['5'], '5'],
+        'drop-down, two IDs in a list' => ['drop_down', ['5', '6'], ''],
     ]);
 });

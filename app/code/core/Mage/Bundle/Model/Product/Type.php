@@ -684,14 +684,17 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
                 $selections = [];
             }
 
-            // A required option needs a selection of its own: the request can post a selection under any option
+            // The request can post a selection under any option, so the options come from the loaded selections
+            $selectedOptionIds = array_values(array_unique(array_map(fn(Mage_Catalog_Model_Product $selection) => (int) $selection->getOptionId(), $selections)));
             if (!$this->getProduct($product)->getSkipCheckRequiredOption() && $isStrictProcessMode) {
-                $selectedOptionIds = array_map(fn(Mage_Catalog_Model_Product $selection) => (int) $selection->getOptionId(), $selections);
                 foreach ($optionsCollection->getItems() as $option) {
                     if ($option->getRequired() && !in_array((int) $option->getId(), $selectedOptionIds, true)) {
                         return Mage::helper('bundle')->__('Required options are not selected.');
                     }
                 }
+            }
+            if ($selectedOptionIds !== []) {
+                $optionIds = $selectedOptionIds;
             }
         } else {
             $product->setOptionsValidationFail();

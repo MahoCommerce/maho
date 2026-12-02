@@ -32,7 +32,8 @@ describe('Mage_Bundle_Model_Product_Type::prepareForCartAdvanced()', function ()
             $options->method('appendSelections')->willReturn($bundleOptions);
 
             $selection = Mage::getModel('catalog/product')->setIdFieldName('entity_id')
-                ->setId(20)->setSelectionId(50)->setOptionId($selectionOptionId)->setIsSalable(true);
+                ->setId(20)->setSelectionId(50)->setOptionId($selectionOptionId)->setIsSalable(true)
+                ->setOption($bundleOptions[$selectionOptionId] ?? null);
             $selections = $this->createMock(Mage_Bundle_Model_Resource_Selection_Collection::class);
             $selections->method('getItems')->willReturn([$selection]);
 
@@ -62,6 +63,13 @@ describe('Mage_Bundle_Model_Product_Type::prepareForCartAdvanced()', function ()
     it('refuses a required option whose posted selection does not exist', function (): void {
         expect(($this->prepare)([1 => true, 2 => false], 2, [1 => '999', 2 => '50']))
             ->toBe(Mage::helper('bundle')->__('Required options are not selected.'));
+    });
+
+    it('stores the option of the posted selection, not the option that the request names', function (): void {
+        $result = ($this->prepare)([1 => true, 2 => false], 1, [2 => '50']);
+
+        expect($result)->toBeArray()
+            ->and($result[0]->getCustomOption('bundle_option_ids')->getValue())->toBe('[1]');
     });
 
     it('loads only the selections of the bundle', function (): void {

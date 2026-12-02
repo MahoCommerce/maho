@@ -918,7 +918,8 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      */
     protected function _getResetPasswordLinkEmailCustomer(): self
     {
-        return (clone $this)->setRpToken($this->_resetPasswordLinkToken);
+        // Not a clone: __clone() clears the ID, which a template can show
+        return Mage::getModel('customer/customer')->setData($this->getData())->setRpToken($this->_resetPasswordLinkToken);
     }
 
     /**
