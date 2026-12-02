@@ -46,5 +46,5 @@ it('leaves the reset token and the confirmation key out of the Dataflow customer
 
     expect($export->rows)->toHaveCount(1)
         ->and($export->rows[0])->toHaveKey('email')
-        ->and(array_intersect(array_keys($export->rows[0]), Mage::helper('customer')->getAccountTokenAttributeCodes()))->toBe([]);
+        ->and(array_intersect(array_keys($export->rows[0]), ['rp_token', 'rp_token_created_at', 'confirmation']))->toBe([]);
 });

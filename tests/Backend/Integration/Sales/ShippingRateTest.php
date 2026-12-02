@@ -76,6 +76,12 @@ function loginWithSessionCart(Mage_Customer_Model_Customer $customer, Mage_Sales
         $checkoutSession->loadCustomerQuote();
     } finally {
         Mage::unregister('_singleton/customer/session');
+        // The session models keep their data in $_SESSION, which the next test would see as a logged-in customer
+        foreach (array_keys($_SESSION ?? []) as $namespace) {
+            if (is_string($namespace) && (str_starts_with($namespace, 'customer') || $namespace === 'checkout')) {
+                unset($_SESSION[$namespace]);
+            }
+        }
         Mage::app()->setCurrentStore($previousStore);
     }
 }

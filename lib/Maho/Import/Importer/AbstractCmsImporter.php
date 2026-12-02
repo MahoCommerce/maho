@@ -36,7 +36,7 @@ abstract class AbstractCmsImporter extends AbstractImporter
         }
         if ($fileName !== '') {
             $dir = $options[self::OPTION_CONTENT_DIR] ?? dirname($file->getPath()) . '/content';
-            $path = \Maho\Io::getPathWithinDir($dir, ltrim(str_replace('\\', '/', $fileName), '/'));
+            $path = \Maho\Io::getPathWithinDir($dir, ltrim($fileName, '/'));
             if ($path === null || !is_file($path)) {
                 $this->fail($file, $line, "content_file '$fileName' not found in $dir");
             }
