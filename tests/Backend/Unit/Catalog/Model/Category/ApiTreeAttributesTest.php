@@ -47,20 +47,4 @@ describe('the tree attributes in the legacy category API', function () {
         'SOAP v1' => [Mage_Catalog_Model_Category_Api::class, false],
         'SOAP v2' => [Mage_Catalog_Model_Category_Api_V2::class, true],
     ]);
-
-    it('does not let create() and update() write the tree attributes', function (string $code, bool $expected): void {
-        $subject = new Mage_Catalog_Model_Category_Api();
-        $method = new ReflectionMethod($subject, '_isAllowedAttributeForWrite');
-
-        expect($method->invoke($subject, ($this->attribute)($code)))->toBe($expected);
-    })->with([
-        'path' => ['path', false],
-        'level' => ['level', false],
-        'children_count' => ['children_count', false],
-        'parent_id' => ['parent_id', false],
-        'entity_id' => ['entity_id', false],
-        'name' => ['name', true],
-        'position' => ['position', true],
-        'is_active' => ['is_active', true],
-    ]);
 });

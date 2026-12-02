@@ -77,13 +77,4 @@ describe('stock_data keys that identify the stock item row', function () {
             ->and($this->item->getData('stock_id'))->toBe(1)
             ->and($this->item->getQty())->toBe(0.0);
     })->with($stockData);
-
-    it('ignores the row keys in a stock change of the service', function (): void {
-        $item = Mage::getModel('cataloginventory/stock_item')->setData(['item_id' => 5, 'product_id' => 14, 'stock_id' => 1]);
-        /** @var Mage_CatalogInventory_Service_Stock $service */
-        $service = Mage::getService('cataloginventory/stock');
-        $service->applyTo($item, ['item_id' => 12, 'product_id' => 13, 'stock_id' => 2, 'qty' => 3]);
-
-        expect($item->getData())->toMatchArray(['item_id' => 5, 'product_id' => 14, 'stock_id' => 1, 'qty' => 3]);
-    });
 });

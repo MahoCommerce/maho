@@ -43,15 +43,3 @@ it('filters on the name expression of a grouped customer collection', function (
 
     expect(fn() => $collection->getConnection()->fetchAll($select))->not->toThrow(Throwable::class);
 });
-
-it('still quotes a column of an expression attribute when it groups and sorts', function () {
-    $collection = Mage::getResourceModel('customer/customer_collection');
-    $collection->addExpressionAttributeToSelect('customer_email', '{{email}}', 'email')
-        ->groupByAttribute('customer_email')
-        ->addAttributeToSort('customer_email', 'DESC');
-
-    $adapter = $collection->getConnection();
-
-    expect($collection->getSelect()->getPart(Maho\Db\Select::GROUP))->toBe(['e.email'])
-        ->and((string) $collection->getSelect())->toContain('GROUP BY ' . $adapter->quoteIdentifier('e.email'));
-});

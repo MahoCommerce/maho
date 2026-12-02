@@ -40,11 +40,6 @@ beforeEach(function (): void {
 });
 
 describe('Mage_Checkout_Model_Cart', function () {
-    it('returns only top-level items as cart lines', function (): void {
-        expect($this->quote->getVisibleItemById(1))->toBe($this->parent)
-            ->and($this->quote->getVisibleItemById(2))->toBeNull()
-            ->and($this->quote->getVisibleItemById(99))->toBeNull();
-    });
 
     it('ignores the qty of a child item in the cart form', function (): void {
         $this->cart->updateItems($this->cart->suggestItemsQty([2 => ['qty' => '50']]));

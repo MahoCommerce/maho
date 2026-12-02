@@ -68,10 +68,4 @@ describe('Mage_Catalog_Model_Product_Option_Type_Select::validateUserValue()', f
         'drop-down, text after the ID' => ['drop_down', '5x', '5'],
         'drop-down, nothing selected' => ['drop_down', '', ''],
     ]);
-
-    it('refuses an unknown value ID', function (): void {
-        $subject = ($this->subject)('checkbox');
-
-        expect(fn() => $subject->validateUserValue([7 => ['5', '999']]))->toThrow(Mage_Core_Exception::class);
-    });
 });

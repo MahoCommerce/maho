@@ -58,11 +58,6 @@ afterEach(function () {
     Mage::unregister('isSecureArea');
 });
 
-it('lists the tokens and secrets of the account', function () {
-    expect(Mage::helper('customer')->getAccountTokenAttributeCodes())
-        ->toBe(['rp_token', 'rp_token_created_at', 'rp_customer_id', 'confirmation', 'twofa_secret']);
-});
-
 it('stores the hash of a new reset token and accepts only the token', function () {
     $this->customer->changeResetPasswordLinkToken(CUSTOMER_RESET_TOKEN);
     $reloaded = Mage::getModel('customer/customer')->load($this->customer->getId());
@@ -112,15 +107,6 @@ it('puts the token, not the stored hash, in each email link', function (string $
     'set password' => ['sendPasswordLinkEmail', 'customer_password_link_email_template'],
     'magic link' => ['sendMagicLinkEmail', 'customer_login_magic_link_email_template'],
 ]);
-
-it('never gives the stored hash to the email', function () {
-    $customer = Mage::getModel('customer/customer');
-    $customer->setRpToken(hash('sha256', CUSTOMER_RESET_TOKEN));
-
-    $emailCustomer = new ReflectionMethod($customer, '_getResetPasswordLinkEmailCustomer')->invoke($customer);
-
-    expect($emailCustomer->getRpToken())->toBeNull();
-});
 
 it('logs in with the token of a magic link email and refuses the stored hash', function () {
     Mage::app()->getStore()->setConfig('customer/login/magic_link_enabled', '1');

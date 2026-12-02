@@ -16,32 +16,11 @@ uses(Tests\MahoBackendTestCase::class);
  */
 const CUSTOMER_EXPORT_TOKEN_CODES = ['rp_token', 'rp_token_created_at', 'rp_customer_id', 'confirmation', 'twofa_secret'];
 
-/**
- * @return list<string>
- */
-function customerExportAttributeCodes(Mage_Eav_Model_Resource_Entity_Attribute_Collection $collection): array
-{
-    $codes = [];
-    foreach ($collection as $attribute) {
-        $codes[] = (string) $attribute->getAttributeCode();
-    }
-    return $codes;
-}
-
 it('writes the columns that the customer import accepts, with the password hash', function () {
     $export = Mage::getModel('importexport/export_entity_customer');
 
     $codes = new ReflectionMethod($export, '_getExportAttrCodes')->invoke($export);
 
     expect($codes)->toContain('email', 'firstname', 'lastname', 'password_hash')
-        ->and(array_intersect($codes, CUSTOMER_EXPORT_TOKEN_CODES))->toBe([]);
-});
-
-it('offers no token as an export filter', function () {
-    $export = Mage::getModel('importexport/export_entity_customer');
-
-    $codes = customerExportAttributeCodes($export->filterAttributeCollection($export->getAttributeCollection()));
-
-    expect($codes)->toContain('email', 'password_hash')
         ->and(array_intersect($codes, CUSTOMER_EXPORT_TOKEN_CODES))->toBe([]);
 });

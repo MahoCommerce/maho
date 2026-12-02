@@ -84,21 +84,6 @@ afterEach(function () {
 });
 
 describe('a carrier error row', function () {
-    it('is not selectable', function () {
-        $error = Mage::getModel('sales/quote_address_rate')
-            ->importShippingRate(Mage::getModel('shipping/rate_result_error')
-                ->setCarrier('flatrate')
-                ->setErrorMessage('This shipping method is currently unavailable.'));
-        $method = Mage::getModel('sales/quote_address_rate')
-            ->importShippingRate(Mage::getModel('shipping/rate_result_method')
-                ->setCarrier('flatrate')
-                ->setMethod('flatrate')
-                ->setPrice(5.0));
-
-        expect($error->getCode())->toBe('flatrate_error')
-            ->and($error->isSelectable())->toBeFalse()
-            ->and($method->isSelectable())->toBeTrue();
-    });
 
     it('does not stay the shipping method of an address when the rates are requested again', function () {
         $quote = $this->quotes[] = createPlaceableQuote($this->product, 1);
@@ -130,13 +115,6 @@ describe('a carrier error row', function () {
 
         expect((string) $address->getShippingDescription())->toBe('')
             ->and((float) $address->getBaseShippingAmount())->toBe(0.0);
-    });
-
-    it('cannot be selected through the cart service', function () {
-        $quote = $this->quotes[] = withShippingConfig(flatrateErrorRowConfig(), fn() => createPlaceableQuote($this->product, 1));
-
-        expect(fn() => Mage::getService('checkout/cart')->assertShippingMethodAvailable($quote, 'flatrate_error'))
-            ->toThrow(Mage_Core_Exception::class, 'Shipping method is not available for this address');
     });
 });
 

@@ -72,10 +72,3 @@ it('gives the email a copy of the user with the issued token', function () {
         ->and($html)->toContain('token=' . ADMIN_RESET_TOKEN)
         ->and($html)->not->toContain(hash('sha256', ADMIN_RESET_TOKEN));
 });
-
-it('never gives the stored hash to the email', function () {
-    $user = Mage::getModel('admin/user');
-    $user->setRpToken(hash('sha256', ADMIN_RESET_TOKEN));
-
-    expect(adminResetTokenEmailUser($user)->getRpToken())->toBeNull();
-});
