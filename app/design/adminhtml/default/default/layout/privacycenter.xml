@@ -7,7 +7,6 @@ SPDX-License-Identifier: AFL-3.0
     <adminhtml_customer_privacy_index>
         <reference name="content">
             <block type="privacycenter/adminhtml_request" name="privacycenter_request"/>
-            <block type="privacycenter/adminhtml_request_acceptances" name="privacycenter_request_acceptances"/>
         </reference>
     </adminhtml_customer_privacy_index>
 
