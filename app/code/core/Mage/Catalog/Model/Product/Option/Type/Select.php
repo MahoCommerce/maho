@@ -51,38 +51,23 @@ class Mage_Catalog_Model_Product_Option_Type_Select extends Mage_Catalog_Model_P
     }
 
     /**
-     * Return the submitted value IDs of this option, or null when the value is malformed.
+     * Return the submitted value IDs of this option, or null when one is not a plain positive integer or repeats.
      *
-     * Each ID must be a plain positive integer, and a multiple selection must not repeat one.
      * MySQL reads '5x' or '5,5' as 5 in an integer column, so the lookup alone does not refuse them.
-     * A multiple selection takes an array of IDs, or the comma-separated form that the cart stores.
      *
      * @return int[]|null
      */
     protected function _normalizeValueIds(mixed $value): ?array
     {
-        if (in_array($value, [null, '', '0', 0, []], true)) {
-            return [];
-        }
-
         if ($this->_isSingleSelection()) {
-            if (!is_scalar($value)) {
-                return null;
-            }
-            $values = [$value];
-        } elseif (is_array($value)) {
-            $values = $value;
+            $value = [$value];
         } elseif (is_string($value)) {
-            $values = explode(',', $value);
-        } elseif (is_int($value)) {
-            $values = [$value];
-        } else {
-            return null;
+            $value = explode(',', $value);
         }
 
         $ids = [];
-        foreach ($values as $element) {
-            if (in_array($element, ['', null, '0', 0], true)) {
+        foreach ((array) $value as $element) {
+            if (in_array($element, [null, '', '0', 0, []], true)) {
                 continue;
             }
             $id = Mage::helper('core')->parsePositiveInt($element);
