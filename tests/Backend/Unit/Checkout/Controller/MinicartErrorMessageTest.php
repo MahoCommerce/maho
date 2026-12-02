@@ -32,8 +32,8 @@ beforeEach(function (): void {
 });
 
 it('shows why the minicart could not update an item', function (?Exception $quoteException, string $expected): void {
-    $quote = $this->createPartialMock(Mage_Sales_Model_Quote::class, ['getItemById']);
-    $quote->method('getItemById')->willReturn(null);
+    $quote = $this->createPartialMock(Mage_Sales_Model_Quote::class, ['getVisibleItemById']);
+    $quote->method('getVisibleItemById')->willReturn(null);
     $cart = $this->createPartialMock(Mage_Checkout_Model_Cart::class, ['getQuote']);
     if ($quoteException !== null) {
         $cart->method('getQuote')->willThrowException($quoteException);
@@ -49,8 +49,10 @@ it('shows why the minicart could not update an item', function (?Exception $quot
 ]);
 
 it('does not report the removal of an item that is not a line of the cart', function (): void {
-    $cart = $this->createPartialMock(Mage_Checkout_Model_Cart::class, ['getVisibleItemById', 'removeItem']);
-    $cart->method('getVisibleItemById')->willReturn(null);
+    $quote = $this->createPartialMock(Mage_Sales_Model_Quote::class, ['getVisibleItemById']);
+    $quote->method('getVisibleItemById')->willReturn(null);
+    $cart = $this->createPartialMock(Mage_Checkout_Model_Cart::class, ['getQuote', 'removeItem']);
+    $cart->method('getQuote')->willReturn($quote);
     $cart->expects($this->never())->method('removeItem');
 
     expect(($this->dispatch)('ajaxDelete', $cart, ['id' => '5']))
@@ -58,8 +60,10 @@ it('does not report the removal of an item that is not a line of the cart', func
 });
 
 it('shows why the minicart could not remove an item', function (Exception $removeException, string $expected): void {
-    $cart = $this->createPartialMock(Mage_Checkout_Model_Cart::class, ['getVisibleItemById', 'removeItem']);
-    $cart->method('getVisibleItemById')->willReturn(Mage::getModel('sales/quote_item'));
+    $quote = $this->createPartialMock(Mage_Sales_Model_Quote::class, ['getVisibleItemById']);
+    $quote->method('getVisibleItemById')->willReturn(Mage::getModel('sales/quote_item'));
+    $cart = $this->createPartialMock(Mage_Checkout_Model_Cart::class, ['getQuote', 'removeItem']);
+    $cart->method('getQuote')->willReturn($quote);
     $cart->method('removeItem')->willThrowException($removeException);
 
     expect(($this->dispatch)('ajaxDelete', $cart, ['id' => '5']))

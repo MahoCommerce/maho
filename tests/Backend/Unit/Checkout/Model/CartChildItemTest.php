@@ -16,7 +16,7 @@ uses(Tests\MahoBackendTestCase::class);
  */
 beforeEach(function (): void {
     $this->quote = $this->getMockBuilder(Mage_Sales_Model_Quote::class)
-        ->onlyMethods(['getItemById', 'removeItem'])
+        ->onlyMethods(['getItemById', 'getItemsCollection', 'removeItem'])
         ->getMock();
     // Super mode skips the stock check observer, which loads the products
     $this->quote->setIsSuperMode(true)->setCustomerId(5);
@@ -34,18 +34,16 @@ beforeEach(function (): void {
 
     $items = [1 => $this->parent, 2 => $this->child];
     $this->quote->method('getItemById')->willReturnCallback(fn(?int $id) => $items[(int) $id] ?? null);
+    $this->quote->method('getItemsCollection')->willReturn(array_values($items));
 
     $this->cart = Mage::getModel('checkout/cart')->setQuote($this->quote);
 });
 
 describe('Mage_Checkout_Model_Cart', function () {
     it('returns only top-level items as cart lines', function (): void {
-        expect($this->cart->getVisibleItemById(1))->toBe($this->parent)
-            ->and($this->cart->getVisibleItemById('1'))->toBe($this->parent)
-            ->and($this->cart->getVisibleItemById(2))->toBeNull()
-            ->and($this->cart->getVisibleItemById('2x'))->toBeNull()
-            ->and($this->cart->getVisibleItemById(99))->toBeNull()
-            ->and($this->quote->getVisibleItemById(2))->toBeNull();
+        expect($this->quote->getVisibleItemById(1))->toBe($this->parent)
+            ->and($this->quote->getVisibleItemById(2))->toBeNull()
+            ->and($this->quote->getVisibleItemById(99))->toBeNull();
     });
 
     it('ignores the qty of a child item in the cart form', function (): void {

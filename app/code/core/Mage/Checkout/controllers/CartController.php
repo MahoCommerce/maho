@@ -311,7 +311,7 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
         $quoteItem = null;
         $cart = $this->_getCart();
         if ($id) {
-            $quoteItem = $cart->getVisibleItemById($id);
+            $quoteItem = $cart->getQuote()->getVisibleItemById($id);
         }
 
         if (!$quoteItem) {
@@ -353,7 +353,7 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
                 $params['qty'] = Mage::app()->getLocale()->normalizeNumber($params['qty']);
             }
 
-            $quoteItem = $cart->getVisibleItemById($id);
+            $quoteItem = $cart->getQuote()->getVisibleItemById($id);
             if (!$quoteItem) {
                 Mage::throwException($this->__('Quote item is not found.'));
             }
@@ -752,7 +752,7 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
         $result = [];
         if ($id) {
             try {
-                if (!$this->_getCart()->getVisibleItemById($id)) {
+                if (!$this->_getCart()->getQuote()->getVisibleItemById($id)) {
                     Mage::throwException($this->__('Quote item is not found.'));
                 }
                 $this->_getCart()->removeItem($id)->save();
@@ -794,7 +794,7 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
                     $qty = Mage::app()->getLocale()->normalizeNumber($qty);
                 }
 
-                $quoteItem = $cart->getVisibleItemById($id);
+                $quoteItem = $cart->getQuote()->getVisibleItemById($id);
                 if (!$quoteItem) {
                     Mage::throwException($this->__('Quote item is not found.'));
                 }
