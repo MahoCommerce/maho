@@ -29,6 +29,7 @@ class Mage_Catalog_Model_Product_Option_Type_Select extends Mage_Catalog_Model_P
         } else {
             $value = array_values(array_unique(array_filter(
                 array_map(intval(...), is_array($value) ? $value : explode(',', (string) $value)),
+                fn(int $id): bool => $id > 0,
             )));
         }
         $this->setUserValue($value);

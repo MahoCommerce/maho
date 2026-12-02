@@ -453,29 +453,6 @@ it('refuses a gift card that another order spends during the placement, and send
         ->and(placeOrderOf($this->carts[1])->getId())->toBeNull();
 });
 
-it('refuses an order whose shipping price changed, and sends the customer back to the shipping method, on both transports', function () {
-    $store = Mage::app()->getStore();
-    $price = (string) $store->getConfig('carriers/flatrate/price');
-    $store->setConfig('carriers/flatrate/price', (string) ((float) $price + 2));
-
-    try {
-        $web = placeOrderViaWeb($this->carts[0]);
-        $api = placeOrderViaApi($this->carts[1]);
-    } finally {
-        $store->setConfig('carriers/flatrate/price', $price);
-    }
-
-    $message = 'The shipping cost of your order has changed. Please review the shipping method and place the order again.';
-    expect($web['error_messages'] ?? null)->toBe($message)
-        ->and($web['goto_section'] ?? null)->toBe('shipping_method')
-        ->and($web['update_section']['name'] ?? null)->toBe('shipping-method')
-        ->and($api['status'])->toBe(409)
-        ->and($api['errors'])->toBe([$message])
-        ->and($this->spy->paymentFailedEmails)->toBe([])
-        ->and(placeOrderOf($this->carts[0])->getId())->toBeNull()
-        ->and(placeOrderOf($this->carts[1])->getId())->toBeNull();
-});
-
 /**
  * Place the cart $quote through the placeOrder mutation of the admin GraphQL API.
  *

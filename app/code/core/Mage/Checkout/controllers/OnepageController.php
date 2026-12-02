@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2018-2026 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2018-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Checkout
@@ -650,15 +650,6 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
                 $result['update_section'] = [
                     'name' => 'payment-method',
                     'html' => $this->_getPaymentMethodsHtml(),
-                ];
-            } catch (Mage_Sales_Exception_ShippingRateChanged $e) {
-                $result['success'] = false;
-                $result['error'] = true;
-                $result['error_messages'] = $e->getMessage();
-                $result['goto_section'] = 'shipping_method';
-                $result['update_section'] = [
-                    'name' => 'shipping-method',
-                    'html' => $this->_getShippingMethodsHtml(),
                 ];
             } catch (Mage_Core_Exception $e) {
                 $result['success'] = false;

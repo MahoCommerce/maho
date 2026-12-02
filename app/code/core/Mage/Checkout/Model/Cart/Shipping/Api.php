@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2020-2026 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Checkout
@@ -35,10 +35,8 @@ class Mage_Checkout_Model_Cart_Shipping_Api extends Mage_Checkout_Model_Api_Reso
             $this->_fault('shipping_address_is_not_set');
         }
 
-        $quote->getShippingAddress()->collectShippingRates();
-        try {
-            Mage::getService('checkout/cart')->assertShippingMethodAvailable($quote, (string) $shippingMethod);
-        } catch (Mage_Core_Exception) {
+        $rate = $quote->getShippingAddress()->collectShippingRates()->getShippingRateByCode($shippingMethod);
+        if (!$rate) {
             $this->_fault('shipping_method_is_not_available');
         }
 

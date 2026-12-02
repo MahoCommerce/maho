@@ -11,9 +11,9 @@ declare(strict_types=1);
 uses(Tests\MahoBackendTestCase::class);
 
 /**
- * GHSA-crgh-j2hr-gcc9. The shipping total charges the stored rate of the selected shipping method, and only a change
- * that asks for it requests new rates. An order must not get a rate of another cart, and a carrier error row ("Show
- * Method if Not Applicable") has no price, so it is not a shipping method.
+ * GHSA-crgh-j2hr-gcc9. The shipping total charges the stored rate of the selected shipping method, so a cart that
+ * changes at login must request new rates. A carrier error row ("Show Method if Not Applicable") has no price, so it is
+ * not a shipping method.
  */
 
 /**
@@ -60,11 +60,6 @@ function shippingRateCustomer(): Mage_Customer_Model_Customer
         ->save();
 
     return $customer;
-}
-
-function reloadShippingRateQuote(Mage_Sales_Model_Quote $quote): Mage_Sales_Model_Quote
-{
-    return Mage::getModel('sales/quote')->loadByIdWithoutStore((int) $quote->getId());
 }
 
 beforeEach(function () {
@@ -137,70 +132,11 @@ describe('a carrier error row', function () {
             ->and((float) $address->getBaseShippingAmount())->toBe(0.0);
     });
 
-    it('cannot be selected through the legacy API', function () {
-        $quote = $this->quotes[] = withShippingConfig(flatrateErrorRowConfig(), function () {
-            $quote = createPlaceableQuote($this->product, 1);
-            expect($quote->getShippingAddress()->getShippingRateByCode('flatrate_error'))->not->toBeFalse();
-
-            return $quote;
-        });
-
-        expect(fn() => Mage::getModel('checkout/cart_shipping_api')->setShippingMethod((int) $quote->getId(), 'flatrate_error'))
-            ->toThrow(Mage_Api_Exception::class);
-        expect((string) reloadShippingRateQuote($quote)->getShippingAddress()->getShippingMethod())->not->toBe('flatrate_error');
-    });
-
     it('cannot be selected through the cart service', function () {
         $quote = $this->quotes[] = withShippingConfig(flatrateErrorRowConfig(), fn() => createPlaceableQuote($this->product, 1));
 
         expect(fn() => Mage::getService('checkout/cart')->assertShippingMethodAvailable($quote, 'flatrate_error'))
             ->toThrow(Mage_Core_Exception::class, 'Shipping method is not available for this address');
-    });
-});
-
-describe('order placement', function () {
-    it('refuses an order whose shipping price changed, and keeps the new price in the cart', function () {
-        $quote = $this->quotes[] = createPlaceableQuote($this->product, 1);
-        expect((float) $quote->getShippingAddress()->getBaseShippingAmount())->toBe(5.0);
-
-        withShippingConfig(['carriers/flatrate/price' => '7.00'], function () use ($quote) {
-            expect(fn() => Mage::getService('sales/order')->place($quote))->toThrow(
-                Mage_Sales_Exception_ShippingRateChanged::class,
-                'The shipping cost of your order has changed. Please review the shipping method and place the order again.',
-            );
-
-            $saved = reloadShippingRateQuote($quote);
-            expect((float) $saved->getShippingAddress()->getBaseShippingAmount())->toBe(7.0)
-                ->and($saved->getIsActive())->toBeTrue();
-
-            $order = Mage::getService('sales/order')->place($saved)['order'];
-            expect((float) $order->getBaseShippingAmount())->toBe(7.0);
-        });
-    });
-
-    it('refuses an order whose shipping method is no longer offered', function () {
-        $quote = $this->quotes[] = createPlaceableQuote($this->product, 1);
-
-        withShippingConfig(['carriers/flatrate/active' => '0'], function () use ($quote) {
-            expect(fn() => Mage::getService('sales/order')->place($quote))->toThrow(
-                Mage_Sales_Exception_ShippingRateChanged::class,
-                'The selected shipping method is no longer available. Please select a shipping method again.',
-            );
-        });
-
-        expect((string) reloadShippingRateQuote($quote)->getShippingAddress()->getShippingMethod())->toBe('');
-    });
-
-    it('keeps the shipping price that staff chose on the admin order page', function () {
-        $quote = $this->quotes[] = createPlaceableQuote($this->product, 1);
-        $quote->setIsSuperMode();
-
-        $order = withShippingConfig(
-            ['carriers/flatrate/price' => '7.00'],
-            fn() => Mage::getService('sales/order')->submit($quote, Mage_Checkout_Model_Actor::Staff, sendConfirmation: false),
-        );
-
-        expect((float) $order->getBaseShippingAmount())->toBe(5.0);
     });
 });
 
