@@ -549,7 +549,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
     {
         if (is_array($attributesInfo) && !empty($attributesInfo)) {
             foreach ($attributesInfo as $attributeId => $attributeValue) {
-                $attributeValue = $this->_normalizeOptionId($attributeValue);
+                $attributeValue = Mage::helper('core')->parsePositiveInt($attributeValue);
                 if ($attributeValue === null) {
                     return null;
                 }
@@ -570,7 +570,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
                 $checkRes = true;
                 foreach ($attributesInfo as $attributeId => $attributeValue) {
                     $code = $this->getAttributeById($attributeId, $product)->getAttributeCode();
-                    if ($this->_normalizeOptionId($productObject->getData($code)) !== $attributeValue) {
+                    if (Mage::helper('core')->parsePositiveInt($productObject->getData($code)) !== $attributeValue) {
                         $checkRes = false;
                     }
                 }
@@ -624,10 +624,9 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      * The cart stored any posted value before the buy request was validated. A value that is not
      * a plain option ID is replaced by the value of the child product in the cart.
      *
-     * @param Mage_Catalog_Model_Product|null $product
      * @return array<int|string, int|null> attribute ID => option ID
      */
-    public function getSelectedAttributeValues($product = null): array
+    public function getSelectedAttributeValues(?Mage_Catalog_Model_Product $product = null): array
     {
         $product = $this->getProduct($product);
         $attributesOption = $product->getCustomOption('attributes');
@@ -642,7 +641,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
 
         $values = [];
         foreach ($data as $attributeId => $attributeValue) {
-            $values[$attributeId] = $this->_normalizeOptionId($attributeValue)
+            $values[$attributeId] = Mage::helper('core')->parsePositiveInt($attributeValue)
                 ?? $this->_getChildAttributeValue($attributeId, $product);
         }
 
@@ -669,7 +668,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
                 ? $child->getData($code)
                 : $child->getResource()->getAttributeRawValue((int) $child->getId(), $code, $product->getStoreId());
 
-            return $this->_normalizeOptionId($value);
+            return Mage::helper('core')->parsePositiveInt($value);
         }
 
         return null;
@@ -698,7 +697,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
                 continue;
             }
 
-            $value = $this->_normalizeOptionId($attributes[$attrId]);
+            $value = Mage::helper('core')->parsePositiveInt($attributes[$attrId]);
             if ($value === null) {
                 if ($isStrict) {
                     return null;
@@ -710,18 +709,6 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
         }
 
         return $normalized;
-    }
-
-    /**
-     * Return an option ID as an integer, or null when it is not a plain positive integer.
-     */
-    protected function _normalizeOptionId(mixed $value): ?int
-    {
-        if (is_string($value) && $value !== '' && ctype_digit($value)) {
-            $value = (int) $value;
-        }
-
-        return is_int($value) && $value > 0 ? $value : null;
     }
 
     /**
@@ -762,7 +749,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
                 if ($subProduct) {
                     foreach ($this->getConfigurableAttributes($product) as $attributeItem) {
                         $attrId = $attributeItem->getData('attribute_id');
-                        $childValue = $this->_normalizeOptionId(
+                        $childValue = Mage::helper('core')->parsePositiveInt(
                             $subProduct->getData($attributeItem->getProductAttribute()->getAttributeCode()),
                         );
                         if (isset($attributes[$attrId]) && $childValue !== null) {

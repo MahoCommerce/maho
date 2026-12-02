@@ -13,11 +13,13 @@ uses(Tests\MahoBackendTestCase::class);
 describe('Mage_Bundle_Model_Product_Type::prepareForCartAdvanced()', function () {
     beforeEach(function (): void {
         /**
-         * Add selection 50 of option $selectionOptionId, posted under option 1, to a bundle with the options in $required.
+         * Add selection 50 of option $selectionOptionId to a bundle with the options in $required. The request posts
+         * $posted, and only selection 50 exists.
          *
          * @param array<int, bool> $required option ID => required
+         * @param array<int, string> $posted option ID => selection ID
          */
-        $this->prepare = function (array $required, int $selectionOptionId): array|string {
+        $this->prepare = function (array $required, int $selectionOptionId, array $posted = [1 => '50']): array|string {
             $bundleOptions = [];
             foreach ($required as $optionId => $isRequired) {
                 $option = new Mage_Bundle_Model_Option();
@@ -46,7 +48,7 @@ describe('Mage_Bundle_Model_Product_Type::prepareForCartAdvanced()', function ()
             $product->setTypeInstance($subject, true);
 
             return $subject->prepareForCartAdvanced(
-                new \Maho\DataObject(['qty' => 1, 'bundle_option' => [1 => '50']]),
+                new \Maho\DataObject(['qty' => 1, 'bundle_option' => $posted]),
                 $product,
                 Mage_Catalog_Model_Product_Type_Abstract::PROCESS_MODE_FULL,
             );
@@ -59,5 +61,10 @@ describe('Mage_Bundle_Model_Product_Type::prepareForCartAdvanced()', function ()
 
     it('refuses a selection that is posted under another option of the bundle', function (): void {
         expect(($this->prepare)([1 => true, 2 => false], 2))->toBe(Mage::helper('bundle')->__('Please specify product option(s).'));
+    });
+
+    it('refuses a required option whose posted selection does not exist', function (): void {
+        expect(($this->prepare)([1 => true, 2 => false], 2, [1 => '999', 2 => '50']))
+            ->toBe(Mage::helper('bundle')->__('Required options are not selected.'));
     });
 });

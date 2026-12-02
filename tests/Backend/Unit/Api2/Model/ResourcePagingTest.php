@@ -12,8 +12,8 @@ uses(Tests\MahoBackendTestCase::class);
 use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
 
 /**
- * The page and limit of a REST collection come from the query string. A value that is not a number answers the
- * paging error with 400, not a TypeError with 500.
+ * The page and limit of a REST collection come from the query string. A value that is not a whole number, or a
+ * limit of 0, answers the paging error with 400, not a TypeError with 500 or a collection with no limit.
  */
 it('checks the page and the limit of a collection request', function (mixed $page, mixed $limit, ?string $expected) {
     $get = $_GET;
@@ -39,7 +39,7 @@ it('checks the page and the limit of a collection request', function (mixed $pag
     'no page and no limit' => [null, null, null],
     'page and limit' => ['2', '5', null],
     'empty limit' => ['1', '', null],
-    'zero limit' => ['1', '0', null],
+    'page 0' => ['0', null, null],
     'negative page' => ['-1', null, Mage_Api2_Model_Resource::RESOURCE_COLLECTION_PAGING_ERROR],
     'page that is not a number' => ['abc', null, Mage_Api2_Model_Resource::RESOURCE_COLLECTION_PAGING_ERROR],
     'empty page' => ['', null, Mage_Api2_Model_Resource::RESOURCE_COLLECTION_PAGING_ERROR],
@@ -47,5 +47,9 @@ it('checks the page and the limit of a collection request', function (mixed $pag
     'negative limit' => [null, '-5', Mage_Api2_Model_Resource::RESOURCE_COLLECTION_PAGING_LIMIT_ERROR],
     'limit over the maximum' => [null, '101', Mage_Api2_Model_Resource::RESOURCE_COLLECTION_PAGING_LIMIT_ERROR],
     'limit that is not a number' => [null, 'abc', Mage_Api2_Model_Resource::RESOURCE_COLLECTION_PAGING_LIMIT_ERROR],
+    'page with a fraction' => ['1.5', null, Mage_Api2_Model_Resource::RESOURCE_COLLECTION_PAGING_ERROR],
+    'page with an exponent' => ['1e1', null, Mage_Api2_Model_Resource::RESOURCE_COLLECTION_PAGING_ERROR],
+    'zero limit' => ['1', '0', Mage_Api2_Model_Resource::RESOURCE_COLLECTION_PAGING_LIMIT_ERROR],
+    'limit with a fraction' => [null, '10.5', Mage_Api2_Model_Resource::RESOURCE_COLLECTION_PAGING_LIMIT_ERROR],
     'limit that is an array' => [null, ['5'], Mage_Api2_Model_Resource::RESOURCE_COLLECTION_PAGING_LIMIT_ERROR],
 ]);

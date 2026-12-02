@@ -695,6 +695,18 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
                     }
                 }
 
+                if (!$this->getProduct($product)->getSkipCheckRequiredOption() && $isStrictProcessMode) {
+                    $loadedOptionIds = [];
+                    foreach ($selections->getItems() as $selection) {
+                        $loadedOptionIds[(int) $selection->getOptionId()] = true;
+                    }
+                    foreach ($optionsCollection->getItems() as $option) {
+                        if ($option->getRequired() && !isset($loadedOptionIds[(int) $option->getId()])) {
+                            return Mage::helper('bundle')->__('Required options are not selected.');
+                        }
+                    }
+                }
+
                 $optionsCollection->appendSelections($selections, false, $_appendAllSelections);
 
                 $selections = $selections->getItems();

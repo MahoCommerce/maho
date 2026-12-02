@@ -85,13 +85,11 @@ class Mage_Catalog_Model_Product_Option_Type_Select extends Mage_Catalog_Model_P
             if (in_array($element, ['', null, '0', 0], true)) {
                 continue;
             }
-            if (is_string($element) && ctype_digit($element)) {
-                $element = (int) $element;
-            }
-            if (!is_int($element) || $element <= 0 || in_array($element, $ids, true)) {
+            $id = Mage::helper('core')->parsePositiveInt($element);
+            if ($id === null || in_array($id, $ids, true)) {
                 return null;
             }
-            $ids[] = $element;
+            $ids[] = $id;
         }
 
         return $ids;
