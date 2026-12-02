@@ -24,8 +24,8 @@ class Maho_PrivacyCenter_AccountController extends Mage_Core_Controller_Front_Ac
         // The terms and conditions of Mage_Checkout ask for an acceptance also when the store takes no privacy requests
         $isAgreementPage = in_array($this->getRequest()->getActionName(), ['agreements', 'accept'], true);
         if (!$isAgreementPage && !Mage::helper('privacycenter')->isEnabled()) {
+            $this->norouteAction();
             $this->setFlag('', self::FLAG_NO_DISPATCH, true);
-            $this->_forward('noRoute');
             return $this;
         }
         if (!Mage::getSingleton('customer/session')->authenticate($this)) {
