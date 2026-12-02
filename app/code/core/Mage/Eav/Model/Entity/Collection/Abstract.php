@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2025 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Eav
@@ -521,7 +521,13 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
             }
         } else {
             if (isset($this->_joinFields[$attribute])) {
-                $this->getSelect()->group($this->_getAttributeFieldName($attribute));
+                $field = $this->_getAttributeFieldName($attribute);
+                if (!$this->_joinFields[$attribute]['table']) {
+                    // The expression of addExpressionAttributeToSelect() is SQL, not a column name to quote
+                    $expression = $this->_prepareOrderExpression($attribute);
+                    $field = $expression instanceof Maho\Db\Expr ? $expression : $field;
+                }
+                $this->getSelect()->group($field);
                 return $this;
             }
 

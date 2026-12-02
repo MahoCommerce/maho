@@ -771,8 +771,13 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
     }
 
     /**
+<<<<<<< HEAD
      * Request shipping rates for entire address or specified address item
      * Returns true if current selected shipping method code corresponds to one of the found rates
+=======
+     * Request shipping rates for entire address or specified item
+     * Returns true if current selected shipping method code corresponds to one of the found rates that isSelectable() accepts
+>>>>>>> 0f3d117a (Fixed the security issues that OpenMage 20.19.3 fixed: cart prices, child items in the cart, shipping rates at login, stock items, custom options, import paths, reset tokens and escaping (#2057))
      *
      * @return bool
      */
@@ -840,7 +845,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
                     $this->addShippingRate($rate);
                 }
 
-                if ($this->getShippingMethod() == $rate->getCode()) {
+                if ($this->getShippingMethod() == $rate->getCode() && $rate->isSelectable()) {
                     if ($item) {
                         $item->setBaseShippingAmount($rate->getPrice());
                     } else {

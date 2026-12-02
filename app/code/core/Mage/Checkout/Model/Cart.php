@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2017-2023 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2017-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Checkout
@@ -340,7 +340,7 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
                 continue;
             }
 
-            $quoteItem = $this->getQuote()->getItemById($itemId);
+            $quoteItem = $this->getQuote()->getVisibleItemById((int) $itemId);
             if (!$quoteItem) {
                 continue;
             }
@@ -376,7 +376,7 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
         $session = $this->getCheckoutSession();
         $qtyRecalculatedFlag = false;
         foreach ($data as $itemId => $itemInfo) {
-            $item = $this->getQuote()->getItemById($itemId);
+            $item = $this->getQuote()->getVisibleItemById((int) $itemId);
             if (!$item) {
                 continue;
             }
@@ -546,6 +546,16 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
      */
     public function updateItem($itemId, $requestInfo = null, $updatingParams = null)
     {
+<<<<<<< HEAD
+=======
+        $item = $this->getQuote()->getVisibleItemById((int) $itemId);
+        if (!$item) {
+            $this->getCheckoutSession()->setUseNotice(false);
+            Mage::throwException(Mage::helper('checkout')->__('Quote item does not exist.'));
+        }
+        $productId = $item->getProduct()->getId();
+
+>>>>>>> 0f3d117a (Fixed the security issues that OpenMage 20.19.3 fixed: cart prices, child items in the cart, shipping rates at login, stock items, custom options, import paths, reset tokens and escaping (#2057))
         try {
             $item = $this->getQuote()->getItemById($itemId);
             if (!$item) {

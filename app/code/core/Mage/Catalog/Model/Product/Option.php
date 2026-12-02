@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Catalog
@@ -302,15 +302,28 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
      */
     public function saveOptions()
     {
+<<<<<<< HEAD
         foreach ($this->getOptions() as $option) {
+=======
+        // This model is a singleton, so a list that stays would go into the next product save of the process
+        $options = $this->getOptions();
+        $this->unsetOptions();
+        if ($options === []) {
+            return $this;
+        }
+        // An ID that is not an option of this product makes a new option, so a save never changes another product
+        $ownOptionIds = array_map(intval(...), $this->getCollection()->addProductToFilter($this->getProduct())->getAllIds());
+        foreach ($options as $option) {
+>>>>>>> 0f3d117a (Fixed the security issues that OpenMage 20.19.3 fixed: cart prices, child items in the cart, shipping rates at login, stock items, custom options, import paths, reset tokens and escaping (#2057))
             $this->setData($option)
                 ->setData('product_id', $this->getProduct()->getId())
                 ->setData('store_id', $this->getProduct()->getStoreId());
 
-            if ($this->getData('option_id') == '0') {
-                $this->unsetData('option_id');
+            $optionId = (int) $this->getData('option_id');
+            if (in_array($optionId, $ownOptionIds, true)) {
+                $this->setId($optionId);
             } else {
-                $this->setId($this->getData('option_id'));
+                $this->unsetData('option_id');
             }
             $isEdit = (bool) $this->getId() ? true : false;
 

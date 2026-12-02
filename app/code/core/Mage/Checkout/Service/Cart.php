@@ -490,7 +490,291 @@ class Mage_Checkout_Service_Cart
      */
     public function applyCoupon(\Mage_Sales_Model_Quote $quote, string $couponCode): \Mage_Sales_Model_Quote
     {
+<<<<<<< HEAD
         // Validate coupon exists in the database before applying
+=======
+        $countryId = (string) $estimate->getCountryId();
+        try {
+            $country = \Mage::getModel('directory/country')->loadByCode($countryId);
+        } catch (\Mage_Core_Exception) {
+            $country = null;
+        }
+        if (!$country?->getId()) {
+            throw new \Mage_Core_Exception_Input()->addError('country_id', \Mage::helper('directory')->__('Invalid country code: %s', $countryId));
+        }
+
+        $quote->getShippingAddress()
+            ->setCountryId($countryId)
+            ->setCity($estimate->getCity())
+            ->setPostcode($estimate->getPostcode())
+            ->setRegionId($estimate->getRegionId())
+            ->setRegion($estimate->getRegion());
+        $this->refreshShippingRates($quote);
+
+        return $quote;
+    }
+
+    /**
+     * Add item to cart
+     *
+     * @param array $options Custom options (option_id => value), or the keys of a buy request
+     * @param float|null $customPrice the unit price in the currency of the cart, which only staff can set
+     */
+    #[\Deprecated(message: 'use getProductBySku() and addProduct()', since: '27.1')]
+    public function addItem(
+        \Mage_Sales_Model_Quote $quote,
+        string $sku,
+        float $qty,
+        array $options = [],
+        ?float $customPrice = null,
+        \Mage_Checkout_Model_Actor $actor = \Mage_Checkout_Model_Actor::Customer,
+    ): \Mage_Sales_Model_Quote {
+        $buyRequest = new \Maho\DataObject(['qty' => $qty]);
+        $structuredKeys = [
+            'options', 'options_files', 'links', 'super_group', 'bundle_option', 'bundle_option_qty',
+            'giftcard_amount', 'giftcard_sender_name', 'giftcard_sender_email', 'giftcard_recipient_name',
+            'giftcard_recipient_email', 'giftcard_message', 'giftcard_delivery_date',
+        ];
+        if (array_intersect_key($options, array_flip(['options', 'links', 'super_group', 'bundle_option', 'giftcard_amount', 'options_files']))) {
+            $buyRequest->addData(array_filter(array_intersect_key($options, array_flip($structuredKeys)), boolval(...)));
+        } elseif ($options !== []) {
+            $buyRequest->setData('options', $options);
+        }
+
+        $product = $this->getProductBySku($sku, (int) $quote->getStoreId());
+        $this->addProduct($quote, $product, $buyRequest, $actor, $customPrice);
+
+        return $quote;
+    }
+
+    /**
+     * Return the cart line $itemId. A child item of a bundle or a configurable product is not a cart line.
+     *
+     * @throws \Mage_Core_Exception_Input when $itemId is empty
+     * @throws \Mage_Core_Exception_NoSuchEntity when the cart has no line $itemId
+     */
+    private function requireItem(\Mage_Sales_Model_Quote $quote, int $itemId): \Mage_Sales_Model_Quote_Item
+    {
+        $helper = \Mage::helper('checkout');
+        if ($itemId <= 0) {
+            throw new \Mage_Core_Exception_Input()->addError('item_id', $helper->__('Item ID is required'));
+        }
+        $item = $quote->getVisibleItemById($itemId);
+        if (!$item) {
+            throw new \Mage_Core_Exception_NoSuchEntity($helper->__("Cart item with ID '%s' not found", $itemId));
+        }
+        return $item;
+    }
+
+    /**
+     * The stock check of a cart line marks a qty above the maximum sale qty as an error of the line, and does not
+     * run for a cart in super mode (the admin order create). Refuse such a qty before it goes to the cart.
+     *
+     * @throws \Mage_Core_Exception when $qty is not above 0 or is above the maximum sale qty of $product
+     */
+    private function assertQty(float $qty, \Mage_Sales_Model_Quote $quote, \Mage_Catalog_Model_Product $product): void
+    {
+        if ($qty <= 0) {
+            throw new \Mage_Core_Exception(\Mage::helper('checkout')->__('Quantity must be greater than zero'));
+        }
+        $stockItem = $quote->getIsSuperMode() ? null : $product->getStockItem();
+        $maximumQty = $stockItem instanceof \Mage_CatalogInventory_Model_Stock_Item ? $stockItem->getMaxSaleQty() : 0.0;
+        if ($maximumQty > 0 && $qty > $maximumQty) {
+            throw new \Mage_Core_Exception(
+                \Mage::helper('cataloginventory')->__('The maximum quantity allowed for purchase is %s.', $maximumQty * 1),
+            );
+        }
+    }
+
+    /**
+     * @throws \Mage_Core_Exception_Forbidden when a customer sets a price
+     * @throws \Mage_Core_Exception when $price is negative
+     */
+    private function assertCustomPrice(?float $price, \Mage_Checkout_Model_Actor $actor): void
+    {
+        if ($price === null) {
+            return;
+        }
+        if ($actor !== \Mage_Checkout_Model_Actor::Staff) {
+            throw new \Mage_Core_Exception_Forbidden(\Mage::helper('checkout')->__('customPrice requires admin or carts/write authorization'));
+        }
+        if ($price < 0) {
+            throw new \Mage_Core_Exception(\Mage::helper('checkout')->__('Custom price cannot be negative'));
+        }
+    }
+
+    /**
+     * @throws \Mage_Core_Exception when $product is disabled or is not in the website of $storeId
+     */
+    private function assertSellable(\Mage_Catalog_Model_Product $product, int $storeId, string $sku): void
+    {
+        $websiteId = (int) \Mage::app()->getStore($storeId)->getWebsiteId();
+        if ((int) $product->getStatus() !== \Mage_Catalog_Model_Product_Status::STATUS_ENABLED
+            || !in_array($websiteId, array_map(intval(...), (array) $product->getWebsiteIds()), true)
+        ) {
+            throw new \Mage_Core_Exception(\Mage::helper('checkout')->__("Product '%s' is not available", $sku));
+        }
+    }
+
+    /**
+     * Staff can add any product of the website that is enabled. A customer can add only a product that the
+     * storefront shows.
+     *
+     * @throws \Mage_Core_Exception
+     */
+    private function assertAvailable(\Mage_Catalog_Model_Product $product, int $storeId, \Mage_Checkout_Model_Actor $actor, string $sku): void
+    {
+        $this->assertSellable($product, $storeId, $sku);
+        if ($actor === \Mage_Checkout_Model_Actor::Customer && !\Mage::helper('catalog/product')->isVisibleInStore($product, $storeId)) {
+            throw new \Mage_Core_Exception(\Mage::helper('checkout')->__("Product '%s' is not available", $sku));
+        }
+    }
+
+    /**
+     * Return the product that goes to the cart for $product: the configurable parent when $product is a simple product
+     * that the storefront does not show, else $product. For a parent, point $buyRequest at it with the values of
+     * $product. A caller that adds a product without addProduct() uses it, so that a variant goes to the cart as its
+     * parent on every path.
+     *
+     * @throws \Mage_Core_Exception when the parent is disabled or is not in the website of $storeId
+     */
+    public function getCartProduct(
+        \Mage_Catalog_Model_Product $product,
+        \Maho\DataObject $buyRequest,
+        int $storeId,
+    ): \Mage_Catalog_Model_Product {
+        if ($product->getTypeId() !== \Mage_Catalog_Model_Product_Type::TYPE_SIMPLE
+            || (int) $product->getVisibility() !== \Mage_Catalog_Model_Product_Visibility::VISIBILITY_NOT_VISIBLE
+        ) {
+            return $product;
+        }
+
+        $parentId = \Mage::getModel('catalog/product_type_configurable')->getParentIdsByChild((int) $product->getId())[0] ?? null;
+        if (!$parentId) {
+            return $product;
+        }
+        $parent = \Mage::getModel('catalog/product')->setStoreId($storeId)->load($parentId);
+        if (!$parent->getId()) {
+            return $product;
+        }
+        $superAttributes = $this->getSuperAttributesForSimple($parent, $product);
+        if ($superAttributes === []) {
+            return $product;
+        }
+        $this->assertSellable($parent, $storeId, (string) $product->getSku());
+
+        $buyRequest->setData('product', (int) $parent->getId());
+        $buyRequest->setData('super_attribute', $superAttributes);
+        $this->logDebug("Simple product {$product->getId()} goes to the cart as its configurable parent {$parent->getId()}");
+
+        return $parent;
+    }
+
+    /**
+     * Check the uploaded files of the buy request, and give a date, date and time, or time option that the buy request
+     * holds as one string the array shape of the product form.
+     *
+     * @throws \Mage_Core_Exception when a file is not for a file option of $product, or has no name or no data
+     */
+    private function prepareOptions(\Mage_Catalog_Model_Product $product, \Maho\DataObject $buyRequest): void
+    {
+        $files = $buyRequest->getData('options_files');
+        if (!empty($files)) {
+            $optionsFiles = [];
+            foreach ((array) $files as $optionId => $fileData) {
+                $optionId = (int) $optionId;
+                $productOption = $product->getOptionById((string) $optionId);
+                if (!$productOption || $productOption->getType() !== \Mage_Catalog_Model_Product_Option::OPTION_TYPE_FILE) {
+                    throw new \Mage_Core_Exception(\Mage::helper('checkout')->__('Option ID %s is not a valid file-type option for this product', $optionId));
+                }
+                if (!is_array($fileData) || empty($fileData['base64_encoded_data']) || empty($fileData['name'])) {
+                    throw new \Mage_Core_Exception(\Mage::helper('checkout')->__("File option %s requires 'name' and 'base64_encoded_data'", $optionId));
+                }
+                $optionsFiles[$optionId] = $fileData;
+            }
+            $buyRequest->setData('options_files', $optionsFiles);
+        }
+
+        $options = $buyRequest->getData('options');
+        if (!is_array($options) || $options === []) {
+            return;
+        }
+        $shapes = [
+            \Mage_Catalog_Model_Product_Option::OPTION_TYPE_DATE => 'date',
+            \Mage_Catalog_Model_Product_Option::OPTION_TYPE_DATE_TIME => 'datetime',
+            \Mage_Catalog_Model_Product_Option::OPTION_TYPE_TIME => 'time',
+        ];
+        foreach ($product->getOptions() as $option) {
+            $optionId = (string) $option->getId();
+            if (is_string($options[$optionId] ?? null) && isset($shapes[$option->getType()])) {
+                $options[$optionId] = [$shapes[$option->getType()] => $options[$optionId]];
+            }
+        }
+        $buyRequest->setData('options', $options);
+    }
+
+    /**
+     * A new line below the minimum sale qty of its product gets the minimum. The stock check does not run for a cart
+     * in super mode (the admin order create), so its qty stays.
+     */
+    private function raiseToMinimumSaleQty(\Mage_Sales_Model_Quote $quote, \Mage_Catalog_Model_Product $product, \Maho\DataObject $buyRequest): void
+    {
+        $stockItem = $product->getStockItem();
+        if ($quote->getIsSuperMode() || $product->isConfigurable() || !$stockItem) {
+            return;
+        }
+        $minimumQty = (float) $stockItem->getMinSaleQty();
+        if ($minimumQty > 0 && (float) $buyRequest->getQty() < $minimumQty && !$quote->hasProductId($product->getId())) {
+            $buyRequest->setQty($minimumQty);
+        }
+    }
+
+    /**
+     * Collect the shipping rates of $quote again and save the cart. A change of the items can change the rates, and
+     * a later choice of a shipping method is checked against the saved rates.
+     */
+    public function refreshShippingRates(\Mage_Sales_Model_Quote $quote): \Mage_Sales_Model_Quote
+    {
+        $quote->getShippingAddress()->setCollectShippingRates(true);
+        $this->collectAndSave($quote);
+
+        return $quote;
+    }
+
+    /**
+     * Apply the coupon $couponCode to $quote. A coupon that applies tells that its code exists, so a shopper
+     * has a limit of codes per minute. Staff has no limit.
+     * When the coupon does not apply, the cart keeps its previous coupon and nothing is saved.
+     *
+     * @throws \Mage_Core_Exception_Input when the code is empty
+     * @throws \Mage_Core_Exception_Conflict when the cart has no items
+     * @throws \Mage_Core_Exception_TooManyRequests when the shopper is over the limit
+     * @throws \Mage_Core_Exception when the code does not exist or its rule does not apply to the cart
+     */
+    public function applyCoupon(
+        \Mage_Sales_Model_Quote $quote,
+        string $couponCode,
+        \Mage_Checkout_Model_Actor $actor = \Mage_Checkout_Model_Actor::Customer,
+    ): \Mage_Sales_Model_Quote {
+        $helper = \Mage::helper('checkout');
+        $couponCode = trim($couponCode);
+        if ($couponCode === '') {
+            throw new \Mage_Core_Exception_Input()->addError('coupon_code', \Mage::helper('salesrule')->__('Coupon code is required'));
+        }
+        if (!$quote->getItemsCount()) {
+            throw new \Mage_Core_Exception_Conflict($helper->__('Your shopping cart is empty.'));
+        }
+        if ($actor === \Mage_Checkout_Model_Actor::Customer) {
+            \Mage::helper('core')->rateLimiter(
+                'cart_coupon',
+                (int) \Mage::getStoreConfig(\Mage_SalesRule_Service_Rule::XML_PATH_CHECK_RATE_LIMIT),
+                self::CODE_RATE_LIMIT_WINDOW,
+                RateLimitScope::Ip,
+            )->attemptOrThrow();
+        }
+
+        // A code that is longer than a coupon code can be does not exist
+>>>>>>> 0f3d117a (Fixed the security issues that OpenMage 20.19.3 fixed: cart prices, child items in the cart, shipping rates at login, stock items, custom options, import paths, reset tokens and escaping (#2057))
         /** @var \Mage_SalesRule_Model_Coupon $coupon */
         $coupon = \Mage::getModel('salesrule/coupon')->load($couponCode, 'code');
         if (!$coupon->getId()) {
@@ -941,8 +1225,35 @@ class Mage_Checkout_Service_Cart
      */
     public function setPaymentMethod(\Mage_Sales_Model_Quote $quote, string $methodCode, ?array $additionalData = null): \Mage_Sales_Model_Quote
     {
+<<<<<<< HEAD
         // Resolve the checks in the caller's scope, before entering the quote's store scope
         $checks = \Mage_Payment_Model_Method_Abstract::checksForCurrentScope();
+=======
+        $rate = $quote->getShippingAddress()->getShippingRateByCode($shippingMethod);
+        if (!$rate || !$rate->isSelectable()) {
+            throw new \Mage_Core_Exception(\Mage::helper('checkout')->__('Shipping method is not available for this address'));
+        }
+    }
+
+    /**
+     * Give $quote the payment method $methodCode with the flat scalar keys of $additionalData, and save the cart. It
+     * is for a client that cannot send card data: it refuses a card method and removes the keys that
+     * buildPaymentImportData() lists. $actor gives the checks of the method, see getPaymentChecks().
+     *
+     * @throws \Mage_Core_Exception_Input when $methodCode is empty
+     * @throws \Mage_Core_Exception when the method is not available for the cart, or refuses the data
+     */
+    public function setPaymentMethod(
+        \Mage_Sales_Model_Quote $quote,
+        string $methodCode,
+        ?array $additionalData = null,
+        \Mage_Checkout_Model_Actor $actor = \Mage_Checkout_Model_Actor::Customer,
+    ): \Mage_Sales_Model_Quote {
+        if ($methodCode === '') {
+            throw new \Mage_Core_Exception_Input()->addError('method_code', \Mage::helper('checkout')->__('Payment method code is required'));
+        }
+        $checks = $this->getPaymentChecks($actor);
+>>>>>>> 0f3d117a (Fixed the security issues that OpenMage 20.19.3 fixed: cart prices, child items in the cart, shipping rates at login, stock items, custom options, import paths, reset tokens and escaping (#2057))
 
         return $this->inQuoteStoreScope($quote, function () use ($quote, $methodCode, $additionalData, $checks): \Mage_Sales_Model_Quote {
             $this->assertPaymentMethodAvailable($quote, $methodCode);
@@ -1039,7 +1350,11 @@ class Mage_Checkout_Service_Cart
     }
 
     /**
+<<<<<<< HEAD
      * Sanitize address data to prevent stored XSS
+=======
+     * Assignment changes the quote's customer group, so collect the totals and the shipping rates again.
+>>>>>>> 0f3d117a (Fixed the security issues that OpenMage 20.19.3 fixed: cart prices, child items in the cart, shipping rates at login, stock items, custom options, import paths, reset tokens and escaping (#2057))
      *
      * Strips HTML tags and limits field lengths for all string address fields.
      * Called before passing user-supplied address data to quote address models.
@@ -1098,9 +1413,8 @@ class Mage_Checkout_Service_Cart
     {
         $quote->assignCustomer($customer);
         $quote->setCustomerIsGuest(false);
-        $this->collectAndSave($quote);
 
-        return $quote;
+        return $this->refreshShippingRates($quote);
     }
 
     /**

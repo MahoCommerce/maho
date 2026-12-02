@@ -14,6 +14,7 @@ namespace Maho\Import\Importer;
 
 use Mage;
 use Maho\Import\CsvFile;
+use Maho\Io;
 
 class Products extends AbstractImportExportImporter
 {
@@ -82,8 +83,8 @@ class Products extends AbstractImportExportImporter
             if ($image === '') {
                 continue;
             }
-            $path = rtrim($options[self::OPTION_MEDIA_DIR], '/') . '/' . ltrim($image, '/');
-            if (!is_file($path)) {
+            $path = Io::getPathWithinDir($options[self::OPTION_MEDIA_DIR], ltrim(str_replace('\\', '/', $image), '/'));
+            if ($path === null || !is_file($path)) {
                 $this->fail($file, $line, "$column '$image' not found in " . $options[self::OPTION_MEDIA_DIR]);
             }
             if (!in_array(strtolower(pathinfo($path, PATHINFO_EXTENSION)), ['webp', 'avif', 'jpg', 'jpeg', 'gif', 'png'], true)) {

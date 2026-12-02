@@ -149,6 +149,19 @@ it('rejects a missing picture, a category without a root and an entity error, wi
     expect(fn() => $importer->validate($path, $options))->toThrow(RowException::class, "line 2: _media_image 'nope.png' not found");
     unlink($path);
 
+    $outside = sys_get_temp_dir() . '/imp-outside-' . uniqid();
+    mkdir($outside . '/media', 0777, true);
+    mkdir($outside . '/other');
+    productsTaggedPng($outside . '/other/imp-pic.png');
+    $path = productsCsv([$header, $row(productsRootName(), '', '1', '../other/imp-pic.png')]);
+    expect(fn() => $importer->validate($path, [Products::OPTION_MEDIA_DIR => $outside . '/media']))
+        ->toThrow(RowException::class, "line 2: _media_image '../other/imp-pic.png' not found");
+    unlink($path);
+    unlink($outside . '/other/imp-pic.png');
+    rmdir($outside . '/other');
+    rmdir($outside . '/media');
+    rmdir($outside);
+
     $path = productsCsv([$header, $row('', 'Some Cat', '1', '')]);
     expect(fn() => $importer->validate($path, $options))->toThrow(RowException::class, '_root_category is required');
     unlink($path);

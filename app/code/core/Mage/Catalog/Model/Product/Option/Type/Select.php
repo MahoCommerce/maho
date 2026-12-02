@@ -22,8 +22,22 @@ class Mage_Catalog_Model_Product_Option_Type_Select extends Mage_Catalog_Model_P
     {
         parent::validateUserValue($values);
 
-        $option = $this->getOption();
+        // MySQL reads '5x' and '5,5' as 5, so the lookup, the cart and the price must all use these int IDs
         $value = $this->getUserValue();
+        if ($this->_isSingleSelection()) {
+            if (is_array($value)) {
+                $value = count($value) === 1 ? reset($value) : null;
+            }
+            $value = (int) $value ?: null;
+        } else {
+            $value = array_values(array_unique(array_filter(
+                array_map(intval(...), is_array($value) ? $value : explode(',', (string) $value)),
+                fn(int $id): bool => $id > 0,
+            )));
+        }
+        $this->setUserValue($value);
+
+        $option = $this->getOption();
 
         if (empty($value) && $option->getIsRequire() && !$this->getSkipCheckRequiredOption()) {
             $this->setIsValid(false);

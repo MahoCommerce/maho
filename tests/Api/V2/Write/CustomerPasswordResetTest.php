@@ -69,7 +69,7 @@ describe('Customer forgot password', function (): void {
 
         expect($response['status'])->toBe(201);
         $reloaded = reloadPasswordResetCustomer($customer);
-        expect($reloaded->getRpToken())->toMatch('/^[0-9a-f]{32}$/')
+        expect($reloaded->getRpToken())->toMatch('/^[0-9a-f]{64}$/')
             ->and($reloaded->getRpCustomerId())->toMatch('/^[0-9a-f]{32}$/');
     });
 
@@ -84,7 +84,7 @@ describe('Customer forgot password', function (): void {
         expect($response['status'])->toBe(200)
             ->and($response['json'])->not->toHaveKey('errors');
         $reloaded = reloadPasswordResetCustomer($customer);
-        expect($reloaded->getRpToken())->toMatch('/^[0-9a-f]{32}$/')
+        expect($reloaded->getRpToken())->toMatch('/^[0-9a-f]{64}$/')
             ->and($reloaded->getRpCustomerId())->toMatch('/^[0-9a-f]{32}$/');
     });
 });
