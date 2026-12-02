@@ -325,7 +325,7 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
     public function changeResetPasswordLinkToken(Mage_Customer_Model_Customer $customer, $newResetPasswordLinkToken)
     {
         if (is_string($newResetPasswordLinkToken) && !empty($newResetPasswordLinkToken)) {
-            $customer->setRpToken(Mage::helper('customer')->hashResetPasswordLinkToken($newResetPasswordLinkToken));
+            $customer->setRpToken(hash('sha256', $newResetPasswordLinkToken));
             $currentDate = Mage::app()->getLocale()->formatDateForDb('now');
             $customer->setRpTokenCreatedAt($currentDate);
             $this->saveAttribute($customer, 'rp_token');

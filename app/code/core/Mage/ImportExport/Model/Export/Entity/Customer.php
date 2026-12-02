@@ -276,9 +276,6 @@ class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_M
     /**
      * Clean up already loaded attribute collection.
      *
-     * Also remove the tokens and secrets of the account by code, so that the export never writes them and never
-     * filters on them, even when somebody changed the flags of their attributes.
-     *
      * @return Mage_Eav_Model_Resource_Entity_Attribute_Collection
      */
     #[\Override]
@@ -305,15 +302,12 @@ class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_M
     /**
      * Entity attributes collection getter.
      *
-     * The export writes the customer attributes that the customer import accepts. It leaves out the system
-     * attributes that the forms hide, but it keeps the password hash, which moves an account to another store.
-     *
      * @return Mage_Customer_Model_Resource_Attribute_Collection
      */
     #[\Override]
     public function getAttributeCollection()
     {
-        return Mage::getResourceModel('customer/attribute_collection')->addSystemHiddenFilterWithPasswordHash();
+        return Mage::getResourceModel('customer/attribute_collection');
     }
 
     /**

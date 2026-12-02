@@ -492,7 +492,7 @@ it('logs in with a magic link one time, and keeps the link when the 2FA code is 
     $secret = $this->auth->getSecondFactorSecret($customer);
     $this->auth->setSecondFactor($customer, ACCOUNT_RULES_PASSWORD, true, accountRulesTwofaCode($secret));
     $token = Mage::helper('core')->getRandomString(32);
-    $customer->setRpToken(Mage::helper('customer')->hashResetPasswordLinkToken($token))->setRpTokenCreatedAt(Mage_Core_Model_Locale::nowUtc())->save();
+    $customer->setRpToken(hash('sha256', $token))->setRpTokenCreatedAt(Mage_Core_Model_Locale::nowUtc())->save();
 
     try {
         $this->auth->authenticateByMagicLink($token);
@@ -553,7 +553,7 @@ it('refuses each login without a password for a customer who uses 2FA and gives 
     $linked = accountRulesCustomer();
     $secret = accountRulesEnableTwofa($linked);
     $token = Mage::helper('core')->getRandomString(32);
-    $linked->setRpToken(Mage::helper('customer')->hashResetPasswordLinkToken($token))->setRpTokenCreatedAt(Mage_Core_Model_Locale::nowUtc())->save();
+    $linked->setRpToken(hash('sha256', $token))->setRpTokenCreatedAt(Mage_Core_Model_Locale::nowUtc())->save();
     $pending = accountRulesCustomer(['confirmation' => 'key-123']);
     accountRulesEnableTwofa($pending);
     $verified = accountRulesCustomer();

@@ -58,24 +58,6 @@ afterEach(function () {
     Mage::unregister('isSecureArea');
 });
 
-it('hashes a reset token with SHA-256', function () {
-    $hash = Mage::helper('customer')->hashResetPasswordLinkToken(CUSTOMER_RESET_TOKEN);
-
-    expect($hash)->toBe(hash('sha256', CUSTOMER_RESET_TOKEN))
-        ->and(Mage::helper('customer')->isResetPasswordLinkTokenHash($hash))->toBeTrue();
-});
-
-it('tells a reset token hash from other values', function (mixed $value, bool $expected) {
-    expect(Mage::helper('customer')->isResetPasswordLinkTokenHash($value))->toBe($expected);
-})->with([
-    'SHA-256 hash' => [str_repeat('a1', 32), true],
-    'token kept before the hash' => [CUSTOMER_RESET_TOKEN, false],
-    'empty' => ['', false],
-    'null' => [null, false],
-    'not hexadecimal' => [str_repeat('g', 64), false],
-    'too long' => [str_repeat('a', 65), false],
-]);
-
 it('lists the tokens and secrets of the account', function () {
     expect(Mage::helper('customer')->getAccountTokenAttributeCodes())
         ->toBe(['rp_token', 'rp_token_created_at', 'rp_customer_id', 'confirmation', 'twofa_secret']);
@@ -108,16 +90,6 @@ it('validates a reset token', function (?string $stored, ?int $ageHours, mixed $
     'empty token' => [hash('sha256', ''), 0, '', false],
     'array' => [hash('sha256', CUSTOMER_RESET_TOKEN), 0, [CUSTOMER_RESET_TOKEN], false],
 ]);
-
-it('counts a reset or magic link token kept before the hash as expired', function () {
-    $customer = Mage::getModel('customer/customer');
-    $customer->setRpToken(CUSTOMER_RESET_TOKEN);
-    $customer->setRpTokenCreatedAt(Mage_Core_Model_Locale::nowUtc());
-
-    expect($customer->isResetPasswordLinkTokenExpired())->toBeTrue()
-        ->and($customer->isMagicLinkTokenExpired())->toBeTrue()
-        ->and($customer->validateMagicLinkToken(CUSTOMER_RESET_TOKEN))->toBeFalse();
-});
 
 it('puts the token, not the stored hash, in each email link', function (string $send, string $templateId) {
     $spy = customerResetTokenSpy((int) $this->customer->getId());

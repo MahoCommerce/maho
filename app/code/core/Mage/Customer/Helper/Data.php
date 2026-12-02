@@ -598,32 +598,8 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Return the value that the store keeps in place of a reset password link token.
-     *
-     * The store keeps only the hash, so a token that somebody reads from the database cannot reset a password.
-     * The magic login link uses the same token and the same hash.
-     */
-    public function hashResetPasswordLinkToken(#[\SensitiveParameter] string $token): string
-    {
-        return hash('sha256', $token);
-    }
-
-    /**
-     * Return whether $value is the hash of a reset password link token.
-     *
-     * A token that the store kept before it kept the hash is not a hash, and it is no longer valid.
-     */
-    public function isResetPasswordLinkTokenHash(mixed $value): bool
-    {
-        return is_string($value) && strlen($value) === 64 && ctype_xdigit($value);
-    }
-
-    /**
-     * Return the codes of the customer attributes that hold a token or a secret of the account. An export never
-     * writes them and never filters on them.
-     *
-     * The reset password token and the confirmation key let the reader of the file take over the account. The 2FA
-     * secret is encrypted with the key of this store. The customer import accepts none of them.
+     * Return the codes of the customer attributes that an export never writes: their values let the reader of the
+     * file take over the account.
      *
      * @return string[]
      */

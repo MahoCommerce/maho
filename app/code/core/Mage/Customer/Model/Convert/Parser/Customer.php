@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2020-2026 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2020-2025 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Customer
@@ -148,29 +148,17 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
     }
 
     /**
-     * Return the customer fields that the export never writes: the system fields of the customer_dataflow fieldset,
-     * and the tokens and secrets of the account, which let the reader of the file take over the account.
-     *
-     * @return string[]
-     */
-    protected function _getUnparseSkippedFields(): array
-    {
-        $fields = [];
-        foreach ($this->getFields() as $code => $node) {
-            if ($node->is('system')) {
-                $fields[] = (string) $code;
-            }
-        }
-        return array_values(array_unique([...$fields, ...Mage::helper('customer')->getAccountTokenAttributeCodes()]));
-    }
-
-    /**
      * @throws Mage_Core_Exception
      */
     #[\Override]
     public function unparse(): static
     {
-        $skippedFields = $this->_getUnparseSkippedFields();
+        $systemFields = Mage::helper('customer')->getAccountTokenAttributeCodes();
+        foreach ($this->getFields() as $code => $node) {
+            if ($node->is('system')) {
+                $systemFields[] = $code;
+            }
+        }
 
         $entityIds = $this->getData();
 
@@ -195,7 +183,7 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
                     continue;
                 }
 
-                if (in_array($field, $skippedFields, true) || is_object($value)) {
+                if (in_array($field, $systemFields) || is_object($value)) {
                     continue;
                 }
 

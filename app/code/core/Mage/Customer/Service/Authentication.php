@@ -564,7 +564,7 @@ class Mage_Customer_Service_Authentication
             /** @var Customer $customer */
             $customer = Mage::getModel('customer/customer')->getCollection()
                 ->addAttributeToSelect('*')
-                ->addFieldToFilter('rp_token', $helper->hashResetPasswordLinkToken($token))
+                ->addFieldToFilter('rp_token', hash('sha256', $token))
                 ->getFirstItem();
             if (!$customer->getId()) {
                 throw new Mage_Core_Exception($helper->__('Invalid or expired login link.'));

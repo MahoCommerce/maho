@@ -26,24 +26,6 @@ function adminResetTokenEmailUser(Mage_Admin_Model_User $user): Mage_Admin_Model
     return new ReflectionMethod($user, '_getResetPasswordLinkEmailUser')->invoke($user);
 }
 
-it('hashes a reset token with SHA-256', function () {
-    $hash = Mage::helper('admin')->hashResetPasswordLinkToken(ADMIN_RESET_TOKEN);
-
-    expect($hash)->toBe(hash('sha256', ADMIN_RESET_TOKEN))
-        ->and(Mage::helper('admin')->isResetPasswordLinkTokenHash($hash))->toBeTrue();
-});
-
-it('tells a reset token hash from other values', function (mixed $value, bool $expected) {
-    expect(Mage::helper('admin')->isResetPasswordLinkTokenHash($value))->toBe($expected);
-})->with([
-    'SHA-256 hash' => [str_repeat('a1', 32), true],
-    'token kept before the hash' => [ADMIN_RESET_TOKEN, false],
-    'empty' => ['', false],
-    'null' => [null, false],
-    'not hexadecimal' => [str_repeat('g', 64), false],
-    'too long' => [str_repeat('a', 65), false],
-]);
-
 it('keeps the hash of a new reset token and accepts only the token', function () {
     $user = Mage::getModel('admin/user');
     $user->changeResetPasswordLinkToken(ADMIN_RESET_TOKEN);
@@ -72,14 +54,6 @@ it('validates a reset token', function (?string $stored, ?int $ageHours, mixed $
     'empty token' => [hash('sha256', ''), 0, '', false],
     'array' => [hash('sha256', ADMIN_RESET_TOKEN), 0, [ADMIN_RESET_TOKEN], false],
 ]);
-
-it('counts a token kept before the hash as expired', function () {
-    $user = Mage::getModel('admin/user');
-    $user->setRpToken(ADMIN_RESET_TOKEN);
-    $user->setRpTokenCreatedAt(Mage_Core_Model_Locale::nowUtc());
-
-    expect($user->isResetPasswordLinkTokenExpired())->toBeTrue();
-});
 
 it('gives the email a copy of the user with the issued token', function () {
     $user = Mage::getModel('admin/user');
