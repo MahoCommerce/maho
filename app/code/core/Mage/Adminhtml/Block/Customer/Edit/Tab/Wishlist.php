@@ -193,6 +193,8 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Wishlist extends Mage_Adminhtml_Blo
         if ($collection) {
             match ($column->getId()) {
                 'product_name' => $collection->setOrderByProductName($column->getDir()),
+                // The days in the wishlist come from added_at in PHP, so more days is an earlier date
+                'days' => $collection->setOrder('added_at', $column->getDir() === 'asc' ? 'DESC' : 'ASC'),
                 default => parent::_setCollectionOrder($column),
             };
         }
