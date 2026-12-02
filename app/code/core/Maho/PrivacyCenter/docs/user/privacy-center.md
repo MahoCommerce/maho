@@ -108,9 +108,13 @@ A customer who has another request, such as an objection to other processing, wr
 
 ## Customers > Privacy Requests
 
-This grid lists every request. The counters above the grid show the requests that wait for a confirmation, the erasures that wait for an approval, the requests that are open for more than 23 days, and the requests completed in the last 30 days. The GDPR gives the store one month to answer a request.
+This grid lists every request. The GDPR gives the store one month to answer a request. The **Reply By** column shows this date for each confirmed request that is still open. The date is orange in the last 7 days and red when it is late. Filter the column by **Due in 7 Days or Less** or by **Late**. Filter the **Status** column by **Awaiting Approval** to find the erasures that wait for your approval.
 
-![Customers > Privacy Requests, with the counters above the grid](images/privacy-requests-grid.webp)
+![Customers > Privacy Requests, with the Reply By column](images/privacy-requests-grid.webp)
+
+The top of each admin page shows a notice when an erasure waits for your approval, or when a request needs an answer in 7 days or less. **View the requests** opens the grid with that filter. Only a user with access to **Customers > Privacy Requests** sees the notices.
+
+![The notices about the privacy requests at the top of the dashboard](images/privacy-requests-notices.webp)
 
 Open a request to act on it:
 

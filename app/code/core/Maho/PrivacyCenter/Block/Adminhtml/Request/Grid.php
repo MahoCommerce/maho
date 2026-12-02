@@ -8,8 +8,23 @@
 
 declare(strict_types=1);
 
+use Maho_PrivacyCenter_Model_Request as Request;
+use Maho_PrivacyCenter_Model_Resource_Request_Collection as Collection;
+
 class Maho_PrivacyCenter_Block_Adminhtml_Request_Grid extends Mage_Adminhtml_Block_Widget_Grid
 {
+    /** The value of the Status filter that keeps the erasures that wait for an approval. */
+    public const string FILTER_AWAITING_APPROVAL = 'awaiting_approval';
+
+    /** The value of the Reply By filter that keeps the requests whose answer is late. */
+    public const string FILTER_LATE = 'late';
+
+    /** The value of the Reply By filter that keeps the requests whose answer is late or due in the next 7 days. */
+    public const string FILTER_DUE_SOON = 'due_soon';
+
+    /** The number of days before the deadline when a request is due soon. */
+    public const int DUE_SOON_DAYS = 7;
+
     public function __construct()
     {
         parent::__construct();
@@ -72,8 +87,22 @@ class Maho_PrivacyCenter_Block_Adminhtml_Request_Grid extends Mage_Adminhtml_Blo
             'header' => $helper->__('Status'),
             'index' => 'status',
             'type' => 'options',
-            'options' => Mage::getModel('privacycenter/source_status')->toOptionHash(),
+            'options' => Mage::getModel('privacycenter/source_status')->toOptionHash()
+                + [self::FILTER_AWAITING_APPROVAL => $helper->__('Awaiting Approval')],
             'width' => '140px',
+            'filter_condition_callback' => $this->filterStatus(...),
+        ]);
+        $this->addColumn('reply_by', [
+            'header' => $helper->__('Reply By'),
+            'index' => 'confirmed_at',
+            'type' => 'options',
+            'options' => [
+                self::FILTER_DUE_SOON => $helper->__('Due in %d Days or Less', self::DUE_SOON_DAYS),
+                self::FILTER_LATE => $helper->__('Late'),
+            ],
+            'width' => '140px',
+            'frame_callback' => $this->decorateReplyBy(...),
+            'filter_condition_callback' => $this->filterReplyBy(...),
         ]);
         $this->addColumn('scheduled_at', [
             'header' => $helper->__('Erasure Date'),
@@ -113,6 +142,66 @@ class Maho_PrivacyCenter_Block_Adminhtml_Request_Grid extends Mage_Adminhtml_Blo
         }
         $url = $this->getUrl('*/customer/edit', ['id' => $row->getCustomerId()]);
         return '<a href="' . $this->escapeUrl($url) . '">#' . (int) $row->getCustomerId() . '</a>';
+    }
+
+    /**
+     * The date when the answer to $request is due: one month after its confirmation. An open request has one.
+     */
+    public function getReplyBy(Request $request): ?DateTimeImmutable
+    {
+        $confirmedAt = $request->getConfirmedAt();
+        if ($confirmedAt === null || !in_array($request->getStatus(), [Request::STATUS_CONFIRMED, Request::STATUS_PROCESSING], true)) {
+            return null;
+        }
+        return new DateTimeImmutable($confirmedAt, new DateTimeZone('UTC'))
+            ->modify(sprintf('+%d days', Maho_PrivacyCenter_Helper_Data::RESPONSE_DAYS));
+    }
+
+    /**
+     * @param string|null $value
+     * @param Request $row
+     * @param Mage_Adminhtml_Block_Widget_Grid_Column $column
+     * @param bool $isExport
+     */
+    public function decorateReplyBy($value, $row, $column, $isExport): string
+    {
+        $replyBy = $this->getReplyBy($row);
+        if ($replyBy === null) {
+            return '';
+        }
+        $utc = $replyBy->format(Mage_Core_Model_Locale::DATETIME_FORMAT);
+        if ($isExport) {
+            return $utc;
+        }
+        $date = $this->escapeHtml(Mage::helper('core')->formatDate($utc, Mage_Core_Model_Locale::FORMAT_TYPE_MEDIUM));
+        $now = new DateTimeImmutable('now', new DateTimeZone('UTC'));
+        if ($replyBy < $now) {
+            return '<span class="d-badge d-badge-error whitespace-nowrap">' . $date . '</span>';
+        }
+        if ($replyBy < $now->modify(sprintf('+%d days', self::DUE_SOON_DAYS))) {
+            return '<span class="d-badge d-badge-warning whitespace-nowrap">' . $date . '</span>';
+        }
+        return $date;
+    }
+
+    protected function filterStatus(Collection $collection, Mage_Adminhtml_Block_Widget_Grid_Column $column): void
+    {
+        $value = $column->getFilter()->getValue();
+        if ($value === self::FILTER_AWAITING_APPROVAL) {
+            $collection->addAwaitingApprovalFilter();
+        } elseif (is_string($value) && $value !== '') {
+            $collection->addFieldToFilter('main_table.status', $value);
+        }
+    }
+
+    protected function filterReplyBy(Collection $collection, Mage_Adminhtml_Block_Widget_Grid_Column $column): void
+    {
+        $now = new DateTimeImmutable('now', new DateTimeZone('UTC'));
+        match ($column->getFilter()->getValue()) {
+            self::FILTER_LATE => $collection->addDueBeforeFilter($now),
+            self::FILTER_DUE_SOON => $collection->addDueBeforeFilter($now->modify(sprintf('+%d days', self::DUE_SOON_DAYS))),
+            default => null,
+        };
     }
 
     #[\Override]

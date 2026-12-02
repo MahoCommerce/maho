@@ -4,6 +4,12 @@ SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
 SPDX-License-Identifier: AFL-3.0
 -->
 <layout>
+    <default>
+        <reference name="notifications">
+            <block type="privacycenter/adminhtml_notifications" name="privacycenter_notifications"/>
+        </reference>
+    </default>
+
     <adminhtml_customer_privacy_index>
         <reference name="content">
             <block type="privacycenter/adminhtml_request" name="privacycenter_request"/>
