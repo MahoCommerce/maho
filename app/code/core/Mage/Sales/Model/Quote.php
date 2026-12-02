@@ -1705,6 +1705,9 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
             $this->setCouponCode($quote->getCouponCode());
         }
 
+        // The merged items can change the shipping rates, so the next collectTotals() requests them again
+        $this->getShippingAddress()->setCollectShippingRates(true);
+
         Mage::dispatchEvent(
             $this->_eventPrefix . '_merge_after',
             [

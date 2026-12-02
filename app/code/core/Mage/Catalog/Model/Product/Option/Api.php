@@ -42,7 +42,8 @@ class Mage_Catalog_Model_Product_Option_Api extends Mage_Catalog_Model_Api_Resou
     /**
      * Remove the IDs that make add() save over an existing option or option value.
      *
-     * The option model updates or deletes the option or the value that an ID names, on any product.
+     * The option model updates or deletes an option or a value of the product when an ID names it. Only update() and
+     * remove() may do that.
      * add() drops the IDs and does not refuse them, because info() returns a value_id for each row.
      *
      * @param array<string, mixed> $data

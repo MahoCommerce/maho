@@ -106,7 +106,8 @@ class Mage_Catalog_Model_Product_Option_Value_Api extends Mage_Catalog_Model_Api
     /**
      * Remove the IDs that make add() save over an existing option value.
      *
-     * The value model updates or deletes the value that an option_type_id names, and moves it to this option.
+     * The value model updates or deletes a value of the option when an option_type_id names it. Only update() and
+     * remove() may do that.
      * add() drops the IDs and does not refuse them, because info() and items() return a value_id.
      */
     protected function _removeExistingIds(mixed $data): mixed

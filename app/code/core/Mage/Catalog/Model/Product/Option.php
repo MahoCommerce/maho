@@ -266,6 +266,9 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
         // This model is a singleton, so a list that stays would go into the next product save of the process
         $options = $this->getOptions();
         $this->unsetOptions();
+        if ($options === []) {
+            return $this;
+        }
         // An ID that is not an option of this product makes a new option, so a save never changes another product
         $ownOptionIds = array_map(intval(...), $this->getCollection()->addProductToFilter($this->getProduct())->getAllIds());
         foreach ($options as $option) {

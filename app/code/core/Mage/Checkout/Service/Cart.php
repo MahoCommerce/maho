@@ -1521,7 +1521,7 @@ class Mage_Checkout_Service_Cart
     }
 
     /**
-     * Assignment changes the quote's customer group, so totals and shipping rates must be recollected.
+     * Assignment changes the quote's customer group, so collect the totals and the shipping rates again.
      *
      * @throws \Mage_Core_Exception_Input when $customer does not exist
      */
@@ -1532,10 +1532,8 @@ class Mage_Checkout_Service_Cart
         }
         $quote->assignCustomer($customer);
         $quote->setCustomerIsGuest(false);
-        $quote->getShippingAddress()->setCollectShippingRates(true);
-        $this->collectAndSave($quote);
 
-        return $quote;
+        return $this->refreshShippingRates($quote);
     }
 
     /**
@@ -1600,8 +1598,6 @@ class Mage_Checkout_Service_Cart
                 }
             }
             $customerCart->setCustomerIsGuest(false);
-            // The merged items change the cart, so the shipping rates must be requested again
-            $customerCart->getShippingAddress()->setCollectShippingRates(true);
             $this->collectAndSave($customerCart);
 
             return $customerCart;

@@ -244,7 +244,7 @@ class Template
             return $construction[0];
         }
 
-        if ($this->isEmptyConditionValue($this->_getVariable($construction[1], ''))) {
+        if (!$this->_getVariable($construction[1], '')) {
             return '';
         }
         return $construction[2];
@@ -259,22 +259,13 @@ class Template
             return $construction[0];
         }
 
-        if ($this->isEmptyConditionValue($this->_getVariable($construction[1], ''))) {
+        if (!$this->_getVariable($construction[1], '')) {
             if (isset($construction[3]) && isset($construction[4])) {
                 return $construction[4];
             }
             return '';
         }
         return $construction[2];
-    }
-
-    /**
-     * Return whether {{depend}} and {{if}} treat $value as false. The int 0 and the string "0" from the database
-     * are false, as in PHP. A decimal such as "0.0000" is true.
-     */
-    protected function isEmptyConditionValue(mixed $value): bool
-    {
-        return in_array($value, [null, false, '', '0', 0, 0.0, []], true);
     }
 
     /**

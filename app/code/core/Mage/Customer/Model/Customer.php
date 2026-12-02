@@ -1765,19 +1765,11 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      */
     public function validateResetPasswordLinkToken(#[\SensitiveParameter] mixed $token): bool
     {
-        if (!is_string($token) || $token === '' || $this->isResetPasswordLinkTokenExpired()) {
-            return false;
-        }
-
-        return hash_equals(
-            (string) $this->getRpToken(),
-            hash('sha256', $token),
-        );
+        return is_string($token) && !$this->isResetPasswordLinkTokenExpired() && $this->validateMagicLinkToken($token);
     }
 
     /**
      * Check if current reset password link token is expired
-
      *
      * @return bool
      */

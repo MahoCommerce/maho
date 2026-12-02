@@ -2,7 +2,6 @@
 
 /**
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-License-Identifier: OSL-3.0
  */
 
@@ -60,6 +59,25 @@ function shippingRateCustomer(): Mage_Customer_Model_Customer
         ->save();
 
     return $customer;
+}
+
+/**
+ * Log $customer in on store 1 with $guestQuote as the cart of the session, as the storefront login does.
+ */
+function loginWithSessionCart(Mage_Customer_Model_Customer $customer, Mage_Sales_Model_Quote $guestQuote): void
+{
+    $previousStore = Mage::app()->getStore()->getId();
+    Mage::app()->setCurrentStore(1);
+    Mage::unregister('_singleton/customer/session');
+    try {
+        Mage::getSingleton('customer/session')->setCustomer($customer)->setCustomerId((int) $customer->getId());
+        $checkoutSession = Mage::getModel('checkout/session');
+        $checkoutSession->setQuoteId($guestQuote->getId());
+        $checkoutSession->loadCustomerQuote();
+    } finally {
+        Mage::unregister('_singleton/customer/session');
+        Mage::app()->setCurrentStore($previousStore);
+    }
 }
 
 beforeEach(function () {
@@ -153,5 +171,35 @@ describe('a cart that changes at login', function () {
         });
 
         expect((float) $quote->getShippingAddress()->getBaseShippingAmount())->toBe(7.0);
+    });
+
+    it('requests the rates again when the storefront login merges the session cart into the customer cart', function () {
+        $customer = shippingRateCustomer();
+        $customerCart = $this->quotes[] = Mage::getService('checkout/cart')->create((int) $customer->getId(), 1);
+        $customerCart->addProduct($this->product, 1);
+        $customerCart->getShippingAddress()
+            ->setCountryId('US')
+            ->setRegionId(12)
+            ->setPostcode('90210')
+            ->setCollectShippingRates(true)
+            ->setShippingMethod('flatrate_flatrate');
+        $customerCart->collectTotals()->save();
+        expect((float) $customerCart->getShippingAddress()->getBaseShippingAmount())->toBe(5.0);
+
+        loginWithSessionCart($customer, $this->quotes[] = createPlaceableQuote($this->product, 1));
+
+        $merged = Mage::getModel('sales/quote')->setStoreId(1)->load($customerCart->getId());
+        expect((float) $merged->getShippingAddress()->getBaseShippingAmount())->toBe(10.0);
+    });
+
+    it('requests the rates again when the storefront login keeps the session cart', function () {
+        $customer = shippingRateCustomer();
+        $quote = $this->quotes[] = createPlaceableQuote($this->product, 1);
+        expect((float) $quote->getShippingAddress()->getBaseShippingAmount())->toBe(5.0);
+
+        withShippingConfig(['carriers/flatrate/price' => '7.00'], fn() => loginWithSessionCart($customer, $quote));
+
+        $reloaded = Mage::getModel('sales/quote')->setStoreId(1)->load($quote->getId());
+        expect((float) $reloaded->getShippingAddress()->getBaseShippingAmount())->toBe(7.0);
     });
 });

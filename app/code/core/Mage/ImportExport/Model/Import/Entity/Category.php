@@ -748,9 +748,7 @@ class Mage_ImportExport_Model_Import_Entity_Category extends Mage_ImportExport_M
             return $image;
         }
         $source = $this->_getImageSource($image);
-        if ($source === null) {
-            Mage::throwException(Mage::helper('importexport')->__('Image "%s" is not in the media folder of the import.', $image));
-        }
+        assert($source !== null);
         $path = Mage_Catalog_Model_Category_Attribute_Backend_Image::STORAGE_PATH . '/' . basename($source);
         $mount = Mage::getStorage('media');
         $root = $mount->localRoot();

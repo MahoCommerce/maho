@@ -57,6 +57,7 @@ class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_M
 
     public function __construct()
     {
+        $this->_disabledAttrs = [...$this->_disabledAttrs, ...Mage::helper('customer')->getAccountTokenAttributeCodes()];
         parent::__construct();
 
         $this->_initAttrValues()
@@ -281,12 +282,7 @@ class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_M
     #[\Override]
     public function filterAttributeCollection(Mage_Eav_Model_Resource_Entity_Attribute_Collection $collection)
     {
-        $tokenAttributeCodes = Mage::helper('customer')->getAccountTokenAttributeCodes();
         foreach (parent::filterAttributeCollection($collection) as $attribute) {
-            if (in_array($attribute->getAttributeCode(), $tokenAttributeCodes, true)) {
-                $collection->removeItemByKey($attribute->getId());
-                continue;
-            }
             if (!empty($this->_attributeOverrides[$attribute->getAttributeCode()])) {
                 $data = $this->_attributeOverrides[$attribute->getAttributeCode()];
 

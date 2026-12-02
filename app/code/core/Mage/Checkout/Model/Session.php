@@ -226,8 +226,6 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
 
         if ($customerQuote->getId() && $this->getQuoteId() != $customerQuote->getId()) {
             if ($this->getQuoteId()) {
-                // The merged items change the cart, so the shipping rates must be requested again
-                $customerQuote->getShippingAddress()->setCollectShippingRates(true);
                 $customerQuote->merge($this->getQuote())
                     ->collectTotals()
                     ->save();

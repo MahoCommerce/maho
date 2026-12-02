@@ -605,7 +605,7 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
      */
     public function getAccountTokenAttributeCodes(): array
     {
-        return ['rp_token', 'rp_token_created_at', 'rp_customer_id', 'confirmation', 'twofa_secret'];
+        return [...array_diff($this->getApiSecretAttributeCodes(), ['password_hash']), 'confirmation'];
     }
 
     /**
