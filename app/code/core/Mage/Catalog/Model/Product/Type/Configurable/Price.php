@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Catalog
@@ -54,7 +54,10 @@ class Mage_Catalog_Model_Product_Type_Configurable_Price extends Mage_Catalog_Mo
         $productType->setStoreFilter($product->getStore(), $product);
         $attributes = $productType->getConfigurableAttributes($product);
 
-        $selectedAttributes = $productType->getSelectedAttributeValues($product);
+        $selectedAttributes = [];
+        if ($product->getCustomOption('attributes')) {
+            $selectedAttributes = Mage::helper('core/string')->unserialize($product->getCustomOption('attributes')->getValue());
+        }
 
         /** @var Mage_Catalog_Model_Product_Type_Configurable_Attribute $attribute */
         foreach ($attributes as $attribute) {
@@ -126,20 +129,14 @@ class Mage_Catalog_Model_Product_Type_Configurable_Price extends Mage_Catalog_Mo
     }
 
     /**
-     * Return the price row of the selected option ID. Only a plain option ID matches.
-     *
-     * @param array<array<string, mixed>> $values
-     * @return array<string, mixed>|false
+     * @param array $values
+     * @param string $index
+     * @return array|false
      */
-    protected function _getValueByIndex(array $values, int|string|null $index): array|false
+    protected function _getValueByIndex($values, $index)
     {
-        $index = Mage::helper('core')->parsePositiveInt($index);
-        if ($index === null) {
-            return false;
-        }
-
         foreach ($values as $value) {
-            if ((int) $value['value_index'] === $index) {
+            if ($value['value_index'] == $index) {
                 return $value;
             }
         }
