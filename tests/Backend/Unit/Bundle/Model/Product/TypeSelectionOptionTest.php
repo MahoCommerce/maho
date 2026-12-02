@@ -55,16 +55,21 @@ describe('Mage_Bundle_Model_Product_Type::prepareForCartAdvanced()', function ()
         };
     });
 
-    it('refuses a selection of another bundle', function (): void {
-        expect(($this->prepare)([1 => false], 99))->toBe(Mage::helper('bundle')->__('Please specify product option(s).'));
-    });
-
-    it('refuses a selection that is posted under another option of the bundle', function (): void {
-        expect(($this->prepare)([1 => true, 2 => false], 2))->toBe(Mage::helper('bundle')->__('Please specify product option(s).'));
+    it('refuses a required option whose posted selection belongs to another option', function (): void {
+        expect(($this->prepare)([1 => true, 2 => false], 2))
+            ->toBe(Mage::helper('bundle')->__('Required options are not selected.'));
     });
 
     it('refuses a required option whose posted selection does not exist', function (): void {
         expect(($this->prepare)([1 => true, 2 => false], 2, [1 => '999', 2 => '50']))
             ->toBe(Mage::helper('bundle')->__('Required options are not selected.'));
+    });
+
+    it('loads only the selections of the bundle', function (): void {
+        $product = Mage::getModel('catalog/product')->setIdFieldName('entity_id')
+            ->setId(10)->setTypeId(Mage_Catalog_Model_Product_Type::TYPE_BUNDLE)->setStoreId(0);
+        $selections = Mage::getModel('bundle/product_type')->getSelectionsByIds([50], $product);
+
+        expect((string) $selections->getSelect())->toContain("selection.parent_product_id = '10'");
     });
 });
