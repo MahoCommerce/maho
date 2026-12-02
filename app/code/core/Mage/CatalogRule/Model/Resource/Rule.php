@@ -153,11 +153,11 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
 
         $fromDate = (string) $rule->getFromDate();
         $toDate = (string) $rule->getToDate();
-        $timestamp = time();
+        $locale = Mage::app()->getLocale();
         // Skip a rule that ends before yesterday or starts after tomorrow in UTC.
         // The price index builds only these three days.
-        if ($fromDate > gmdate('Y-m-d', $timestamp + 86400)
-            || ($toDate !== '' && $toDate < gmdate('Y-m-d', $timestamp - 86400))
+        if ($fromDate > $locale->formatDateForDb('+1 day', withTime: false)
+            || ($toDate !== '' && $toDate < $locale->formatDateForDb('-1 day', withTime: false))
         ) {
             return;
         }

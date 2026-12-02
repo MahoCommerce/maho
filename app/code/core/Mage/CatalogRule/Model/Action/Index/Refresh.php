@@ -357,7 +357,7 @@ class Mage_CatalogRule_Model_Action_Index_Refresh
         $table = $this->_resource->getTable('catalogrule/rule_product_price');
         $websiteId = (int) $website->getId();
         $dates = $this->_getRuleDates($time);
-        [$civilStarts, $civilEnds] = $this->getCivilRuleBounds($dates, $website);
+        [$dayStarts, $dayEnds] = $this->getDayBoundaryTimes($dates, $website);
 
         $statement = $this->_connection->query(
             $this->_connection->select()
@@ -383,13 +383,13 @@ class Mage_CatalogRule_Model_Action_Index_Refresh
                 }
 
                 $activeRow = $row;
-                $start = $civilStarts[(string) $row['from_date']][(int) $row['from_time']] ?? null;
+                $start = $dayStarts[(string) $row['from_date']][(int) $row['from_time']] ?? null;
                 if ($start !== null) {
-                    $activeRow['civil_from_time'] = $start;
+                    $activeRow['day_from_time'] = $start;
                 }
-                $end = $civilEnds[(string) $row['to_date']][(int) $row['to_time']] ?? null;
+                $end = $dayEnds[(string) $row['to_date']][(int) $row['to_time']] ?? null;
                 if ($end !== null) {
-                    $activeRow['civil_to_time'] = $end;
+                    $activeRow['day_to_time'] = $end;
                 }
 
                 foreach ($dates as $date => $timestamp) {
@@ -450,7 +450,7 @@ class Mage_CatalogRule_Model_Action_Index_Refresh
      * @param array<string, int> $dates
      * @return array{array<string, array<int, int>>, array<string, array<int, int>>}
      */
-    private function getCivilRuleBounds(array $dates, Mage_Core_Model_Website $website): array
+    private function getDayBoundaryTimes(array $dates, Mage_Core_Model_Website $website): array
     {
         $timezonePath = Mage_Core_Model_Locale::XML_PATH_DEFAULT_TIMEZONE;
         $utc = Mage_Core_Model_Locale::DEFAULT_TIMEZONE;
@@ -459,19 +459,21 @@ class Mage_CatalogRule_Model_Action_Index_Refresh
             $website->getConfig($timezonePath) ?: $utc,
             $this->_app->getStore(Mage_Core_Model_App::ADMIN_STORE_ID)->getConfig($timezonePath) ?: $utc,
         ]);
+        $utcZone = new DateTimeZone($utc);
+        $locale = $this->_app->getLocale();
         $days = [];
-        foreach ($dates as $timestamp) {
-            foreach ([-86400, 0, 86400] as $offset) {
-                $days[gmdate('Y-m-d', $timestamp + $offset)] = true;
+        foreach (array_keys($dates) as $date) {
+            $day = new DateTimeImmutable($date, $utcZone);
+            foreach ([$day->modify('-1 day'), $day, $day->modify('+1 day')] as $around) {
+                $days[$locale->formatDateForDb($around, withTime: false)] = true;
             }
         }
 
-        $utcZone = new DateTimeZone($utc);
         $zones = array_map(static fn(string $timezone): DateTimeZone => new DateTimeZone($timezone), $timezones);
         $starts = $ends = [];
         foreach (array_keys($days) as $date) {
             $midnight = new DateTimeImmutable($date, $utcZone)->getTimestamp();
-            $endOfDay = $midnight + 86399;
+            $endOfDay = new DateTimeImmutable($date . ' 23:59:59', $utcZone)->getTimestamp();
             foreach ($zones as $zone) {
                 $start = new DateTimeImmutable($date, $zone)->getTimestamp();
                 $end = new DateTimeImmutable($date . ' 23:59:59', $zone)->getTimestamp();
@@ -492,8 +494,8 @@ class Mage_CatalogRule_Model_Action_Index_Refresh
      */
     protected function _isRuleActiveAt(array $row, int $timestamp): bool
     {
-        $toTime = (int) ($row['civil_to_time'] ?? $row['to_time']);
-        return $timestamp >= (int) ($row['civil_from_time'] ?? $row['from_time']) && ($toTime === 0 || $timestamp <= $toTime);
+        $toTime = (int) ($row['day_to_time'] ?? $row['to_time']);
+        return $timestamp >= (int) ($row['day_from_time'] ?? $row['from_time']) && ($toTime === 0 || $timestamp <= $toTime);
     }
 
     /**

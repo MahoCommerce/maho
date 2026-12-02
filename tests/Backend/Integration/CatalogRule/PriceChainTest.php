@@ -600,7 +600,7 @@ it('prices a configurable option at the exact active rule boundaries', function 
     }
 });
 
-it('indexes native and older rule windows on the civil date for each website', function (): void {
+it('indexes native and older rule windows on the website date', function (): void {
     $app = Mage::app();
     $previousStore = $app->getStore()->getCode();
     $eastWebsite = createPriceWebsite('catalog_rule_boundary_east');
@@ -614,7 +614,7 @@ it('indexes native and older rule windows on the civil date for each website', f
     $eastPath = 'websites/' . $eastWebsite->getCode() . '/' . $timezonePath;
     $previousWestZone = (string) Mage::getConfig()->getNode($westPath);
     $previousEastZone = (string) Mage::getConfig()->getNode($eastPath);
-    $product = createPriceWebsiteProduct('catalog-site-civil-date', 100.0, $eastWebsite);
+    $product = createPriceWebsiteProduct('catalog-site-website-date', 100.0, $eastWebsite);
     try {
         $admin->setConfig($timezonePath, 'America/New_York');
         $app->setCurrentStore($admin);
