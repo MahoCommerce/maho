@@ -148,7 +148,6 @@ class Mage_Catalog_Block_Product_View_Type_Configurable extends Mage_Catalog_Blo
                     $currentProduct->setConfigurablePrice(
                         (float) $helper->preparePrice($currentProduct, $value['pricing_value'], $value['is_percent']),
                     );
-                    $currentProduct->setParentId(true);
                     Mage::dispatchEvent(
                         'catalog_product_type_configurable_price',
                         ['product' => $currentProduct],

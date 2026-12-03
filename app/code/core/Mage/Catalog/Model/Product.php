@@ -2610,11 +2610,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $this->getData('list_swatch_attr_values');
     }
 
-    public function getMatchedRules(): ?array
-    {
-        return $this->getData('matched_rules');
-    }
-
     public function setMediaAttributes(?array $value): static
     {
         return $this->setData('media_attributes', $value);
