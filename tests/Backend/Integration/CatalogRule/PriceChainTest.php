@@ -296,13 +296,13 @@ it('replaces the rule rows of a product on every website', function (bool $produ
 
         $failingResource = new class extends Mage_CatalogRule_Model_Resource_Rule {
             #[\Override]
-            public function validateProduct(Mage_CatalogRule_Model_Rule $rule, Maho\DataObject $product, $websiteIds = [])
+            public function insertRuleData(Mage_CatalogRule_Model_Rule $rule, array $websiteIds, array $productIds = []): void
             {
-                throw new RuntimeException('Rule validation failed');
+                throw new RuntimeException('Rule insert failed');
             }
         };
         expect(fn() => $failingResource->applyToProduct($rule, $product, [$websiteId]))
-            ->toThrow(RuntimeException::class, 'Rule validation failed')
+            ->toThrow(RuntimeException::class, 'Rule insert failed')
             ->and($resource->getRuleProductIds($rule->getId()))->toHaveCount(2);
 
         $rule->setDiscountAmount(20);
@@ -323,6 +323,50 @@ it('replaces the rule rows of a product on every website', function (bool $produ
 })->with([
     'the rule leaves a website' => [false],
     'the product leaves a website' => [true],
+]);
+
+it('matches a product on each website with the values of its default store at a product save', function (
+    bool $storeValueMatches,
+): void {
+    $otherWebsite = createPriceWebsite('rule_store_value');
+    $product = createPriceWebsiteProduct('rule-store-value', 100.0, $otherWebsite);
+    $productId = (int) $product->getId();
+    $websiteId = (int) Mage::app()->getWebsite(true)->getId();
+    $otherWebsiteId = (int) $otherWebsite->getId();
+    try {
+        $product->setName($storeValueMatches ? 'Rule store value other' : 'Rule store value red')->save();
+        $product->setStoreId((int) $otherWebsite->getDefaultStore()->getId())
+            ->setName($storeValueMatches ? 'Rule store value red' : 'Rule store value other');
+        $product->getResource()->saveAttribute($product, 'name');
+
+        $rule = Mage::getModel('catalogrule/rule')->setName(CHAIN_RULE_NAME)
+            ->setIsActive(true)->setWebsiteIds([$websiteId, $otherWebsiteId])->setCustomerGroupIds([0])
+            ->setSimpleAction('by_percent')->setDiscountAmount(20);
+        $rule->loadPost(['conditions' => [
+            '1' => ['type' => 'catalogrule/rule_condition_combine', 'aggregator' => 'all', 'value' => '1', 'new_child' => ''],
+            '1--1' => ['type' => 'catalogrule/rule_condition_product', 'attribute' => 'name', 'operator' => '==', 'value' => 'Rule store value red'],
+        ]]);
+        $rule->save();
+        $rule->setProductsFilter([$productId]);
+        $resource = Mage::getResourceSingleton('catalogrule/rule');
+        $resource->updateRuleProductData($rule);
+        $matchedWebsites = fn(): array => array_map(intval(...), chainWrite()->fetchCol(
+            chainWrite()->select()->distinct()->from(chainTable('catalogrule/rule_product'), 'website_id')
+                ->where('rule_id = ?', $rule->getId())->where('product_id = ?', $productId),
+        ));
+        $expected = $storeValueMatches ? [$otherWebsiteId] : [$websiteId];
+        expect($matchedWebsites())->toBe($expected);
+
+        Mage::getModel('catalogrule/rule')->applyAllRulesToProduct($productId);
+
+        expect($matchedWebsites())->toBe($expected);
+    } finally {
+        $product->delete();
+        deletePriceWebsite('rule_store_value');
+    }
+})->with([
+    'only the store value matches' => [true],
+    'only the admin value matches' => [false],
 ]);
 
 it('rebuilds a filtered rule from comma-separated website IDs and drops a removed product website', function (

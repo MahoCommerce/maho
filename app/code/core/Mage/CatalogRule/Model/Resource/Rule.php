@@ -131,17 +131,6 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
     }
 
     /**
-     * Return whether the product fits the rule
-     *
-     * @param array $websiteIds
-     * @return bool
-     */
-    public function validateProduct(Mage_CatalogRule_Model_Rule $rule, \Maho\DataObject $product, $websiteIds = [])
-    {
-        return $rule->getConditions()->validate($product);
-    }
-
-    /**
      * Inserts rule data into catalogrule/rule_product table
      */
     public function insertRuleData(Mage_CatalogRule_Model_Rule $rule, array $websiteIds, array $productIds = []): void
@@ -680,8 +669,8 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
     }
 
     /**
-     * Delete the rows of the rule for the product on every website. Then add the rows for
-     * $websiteIds when the product matches the rule.
+     * Delete the rows of the rule for the product on every website. Then add the rows for each
+     * website of $websiteIds where the product matches the rule with the values of the default store.
      *
      * @param Mage_CatalogRule_Model_Rule $rule
      * @param Mage_Catalog_Model_Product $product
@@ -696,25 +685,24 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
             return $this;
         }
 
-        $ruleId    = $rule->getId();
-        $productId = $product->getId();
-
+        $productsFilter = $rule->getProductsFilter();
         $write = $this->_getWriteAdapter();
         $write->beginTransaction();
         try {
-            $write->delete($this->getTable('catalogrule/rule_product'), [
-                'rule_id = ?' => $ruleId,
-                'product_id = ?' => $productId,
-            ]);
-            if ($websiteIds && $this->validateProduct($rule, $product, $websiteIds)) {
-                $this->insertRuleData($rule, $websiteIds, [
-                    $productId => array_combine(array_values($websiteIds), array_values($websiteIds))]);
+            $this->cleanProductData($rule->getId(), [$product->getId()]);
+            if ($websiteIds) {
+                $rule->setProductsFilter([$product->getId()]);
+                $rule->resetMatchingProductIds();
+                $this->insertRuleData($rule, $websiteIds);
             }
 
             $write->commit();
         } catch (Throwable $e) {
             $write->rollBack();
             throw $e;
+        } finally {
+            $rule->setProductsFilter($productsFilter);
+            $rule->resetMatchingProductIds();
         }
         return $this;
     }
