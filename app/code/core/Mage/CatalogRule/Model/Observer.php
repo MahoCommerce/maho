@@ -112,9 +112,9 @@ class Mage_CatalogRule_Model_Observer
     /** @param array<int, int|string|null> $productIds */
     private function preloadRulePrices(
         array $productIds,
-        string|int|DateTimeInterface|null $date,
-        int|string|null $websiteId,
-        int|string|null $groupId,
+        string|int|DateTimeInterface $date,
+        int $websiteId,
+        int $groupId,
     ): void {
         $missing = [];
         foreach ($productIds as $productId) {
@@ -421,7 +421,7 @@ class Mage_CatalogRule_Model_Observer
         $store      = Mage::app()->getStore($observer->getEvent()->getStoreId());
         $websiteId  = $store->getWebsiteId();
         if ($observer->getEvent()->hasCustomerGroupId()) {
-            $groupId = $observer->getEvent()->getCustomerGroupId();
+            $groupId = (int) $observer->getEvent()->getCustomerGroupId();
         } else {
             $groupId = Mage::helper('customer')->getCurrentGroupId();
         }
