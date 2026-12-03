@@ -445,7 +445,12 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
             $websiteIds = $this->_getResource()->getWebsiteIds($this->getId());
             $this->setData('website_ids', (array) $websiteIds);
         }
-        return $this->_getData('website_ids');
+        $value = $this->getData('website_ids');
+        if (is_array($value)) {
+            return $value;
+        }
+        $value = (string) $value;
+        return $value === '' ? [] : explode(',', $value);
     }
 
     /**
