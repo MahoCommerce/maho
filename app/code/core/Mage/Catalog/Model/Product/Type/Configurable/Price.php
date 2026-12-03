@@ -70,7 +70,6 @@ class Mage_Catalog_Model_Product_Type_Configurable_Price extends Mage_Catalog_Mo
                 $attribute->getPrices() ?: [],
                 $selectedAttributes[$attributeId] ?? null,
             );
-            $product->setParentId(true);
             if ($value) {
                 if ($value['pricing_value'] != 0) {
                     $product->setConfigurablePrice($this->calcSelectionPrice($value, (float) $finalPrice));
@@ -118,7 +117,7 @@ class Mage_Catalog_Model_Product_Type_Configurable_Price extends Mage_Catalog_Mo
                 }
                 $price = $this->calcSelectionPrice($value, $basePrice);
                 if ($product !== null) {
-                    $product->setParentId(true)->setConfigurablePrice($price);
+                    $product->setConfigurablePrice($price);
                     Mage::dispatchEvent('catalog_product_type_configurable_price', ['product' => $product]);
                     $price = (float) $product->getConfigurablePrice();
                 }

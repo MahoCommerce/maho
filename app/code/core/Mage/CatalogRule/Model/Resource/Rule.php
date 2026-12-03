@@ -131,17 +131,6 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
     }
 
     /**
-     * Return whether the product fits the rule
-     *
-     * @param array $websiteIds
-     * @return bool
-     */
-    public function validateProduct(Mage_CatalogRule_Model_Rule $rule, \Maho\DataObject $product, $websiteIds = [])
-    {
-        return $rule->getConditions()->validate($product);
-    }
-
-    /**
      * Inserts rule data into catalogrule/rule_product table
      */
     public function insertRuleData(Mage_CatalogRule_Model_Rule $rule, array $websiteIds, array $productIds = [])
@@ -151,16 +140,14 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
 
         $customerGroupIds = $rule->getCustomerGroupIds();
 
+        $fromDate = (string) $rule->getFromDate();
+        $toDate = (string) $rule->getToDate();
         $locale = Mage::app()->getLocale();
-        $fromTime = (int) $locale->storeToUtc(null, (string) $rule->getFromDate())->getTimestamp();
-        $toTime = 0;
-        if ($rule->getToDate()) {
-            // End-of-day in store TZ, converted to UTC — handles DST transitions correctly
-            $toTime = (int) $locale->storeToUtc(null, (string) $rule->getToDate() . ' 23:59:59')->getTimestamp();
-        }
-
-        $timestamp = time();
-        if ($fromTime > $timestamp || ($toTime && $toTime < $timestamp)) {
+        // Skip a rule that ends before yesterday or starts after tomorrow in UTC.
+        // The price index builds only these three days.
+        if ($fromDate > $locale->formatDateForDb('+1 day', withTime: false)
+            || ($toDate !== '' && $toDate < $locale->formatDateForDb('-1 day', withTime: false))
+        ) {
             return;
         }
         $sortOrder = (int) $rule->getSortOrder();
@@ -177,12 +164,16 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
         }
 
         $rows = [];
-        foreach ($productIds as $productId => $validationByWebsite) {
-            foreach ($websiteIds as $websiteId) {
+        foreach ($websiteIds as $websiteId) {
+            $website = Mage::app()->getWebsite($websiteId);
+            $timezone = new DateTimeZone($website->getConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_TIMEZONE) ?: Mage_Core_Model_Locale::DEFAULT_TIMEZONE);
+            $fromTime = $fromDate === '' ? 0 : new DateTimeImmutable($fromDate, $timezone)->getTimestamp();
+            $toTime = $toDate === '' ? 0 : new DateTimeImmutable($toDate . ' 23:59:59', $timezone)->getTimestamp();
+            foreach ($productIds as $productId => $validationByWebsite) {
+                if (empty($validationByWebsite[$websiteId])) {
+                    continue;
+                }
                 foreach ($customerGroupIds as $customerGroupId) {
-                    if (empty($validationByWebsite[$websiteId])) {
-                        continue;
-                    }
                     $rows[] = [
                         'rule_id'             => $rule->getId(),
                         'from_time'           => $fromTime,
@@ -224,7 +215,7 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
         $write->beginTransaction();
         try {
             if ($rule->getProductsFilter()) {
-                $this->cleanProductData($ruleId, $rule->getProductsFilter());
+                $this->cleanProductData($ruleId, (array) $rule->getProductsFilter());
             } else {
                 $this->cleanProductData($ruleId);
             }
@@ -243,9 +234,10 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
                 return $this;
             }
 
+            $rule->resetMatchingProductIds();
             $this->insertRuleData($rule, $websiteIds);
             $write->commit();
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             $write->rollBack();
             throw $e;
         }
@@ -586,16 +578,44 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
      */
     public function getActiveRuleProductPrices($date, $websiteId, $customerGroupId, ?array $productIds = null)
     {
-        $adapter = $this->_getReadAdapter();
-        $select  = $adapter->select()
+        $select = $this->activeRulePriceSelect($date, $websiteId, $customerGroupId);
+        if ($productIds !== null) {
+            $select->where('product_id IN (?)', $productIds);
+        }
+        return $this->_getReadAdapter()->fetchPairs($select);
+    }
+
+    /** @return array<int, float> */
+    public function getActiveRuleProductPricesForRule(
+        int $ruleId,
+        int $websiteId,
+        int $customerGroupId,
+        DateTimeInterface $now,
+    ): array {
+        $read = $this->_getReadAdapter();
+        $timestamp = $now->getTimestamp();
+        $membership = $read->select()->from($this->getTable('catalogrule/rule_product'), 'product_id')
+            ->where('rule_id = ?', $ruleId)
+            ->where('website_id = ?', $websiteId)
+            ->where('customer_group_id = ?', $customerGroupId)
+            ->where('from_time <= ?', $timestamp)
+            ->where('to_time = 0 OR to_time >= ?', $timestamp);
+        $select = $this->activeRulePriceSelect($now, $websiteId, $customerGroupId)
+            ->where('product_id IN (?)', new Maho\Db\Expr($membership->assemble()));
+
+        return $read->fetchPairs($select);
+    }
+
+    private function activeRulePriceSelect(
+        int|string|DateTimeInterface $date,
+        int $websiteId,
+        int $customerGroupId,
+    ): Maho\Db\Select {
+        return $this->_getReadAdapter()->select()
             ->from($this->getTable('catalogrule/rule_product_price'), ['product_id', 'rule_price'])
             ->where('rule_date = ?', Mage::app()->getLocale()->formatDateForDb($date, withTime: false))
             ->where('website_id = ?', $websiteId)
             ->where('customer_group_id = ?', $customerGroupId);
-        if ($productIds !== null) {
-            $select->where('product_id IN (?)', $productIds);
-        }
-        return $adapter->fetchPairs($select);
     }
 
     /**
@@ -620,8 +640,8 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
             ->where('website_id = ?', $websiteId)
             ->where('customer_group_id = ?', $customerGroupId)
             ->where('product_id = ?', $productId)
-            ->where('from_time = 0 or from_time < ?', $date)
-            ->where('to_time = 0 or to_time > ?', $date)
+            ->where('from_time = 0 or from_time <= ?', $date)
+            ->where('to_time = 0 or to_time >= ?', $date)
             ->order('sort_order');
 
         return $adapter->fetchAll($select);
@@ -649,7 +669,8 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
     }
 
     /**
-     * Apply catalog rule to product
+     * Delete the rows of the rule for the product on every website. Then add the rows for each
+     * website of $websiteIds where the product matches the rule with the values of the default store.
      *
      * @param Mage_CatalogRule_Model_Rule $rule
      * @param Mage_Catalog_Model_Product $product
@@ -664,28 +685,24 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
             return $this;
         }
 
-        $ruleId    = $rule->getId();
-        $productId = $product->getId();
-
+        $productsFilter = $rule->getProductsFilter();
         $write = $this->_getWriteAdapter();
         $write->beginTransaction();
         try {
-            if ($this->_isProductMatchedRule($ruleId, $product)) {
-                $this->cleanProductData($ruleId, [$productId]);
-            }
-            if ($this->validateProduct($rule, $product, $websiteIds)) {
-                $this->insertRuleData($rule, $websiteIds, [
-                    $productId => array_combine(array_values($websiteIds), array_values($websiteIds))]);
-            } else {
-                $write->delete($this->getTable('catalogrule/rule_product_price'), [
-                    $write->quoteInto('product_id = ?', $productId),
-                ]);
+            $this->cleanProductData($rule->getId(), [$product->getId()]);
+            if ($websiteIds) {
+                $rule->setProductsFilter([$product->getId()]);
+                $rule->resetMatchingProductIds();
+                $this->insertRuleData($rule, $websiteIds);
             }
 
             $write->commit();
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             $write->rollBack();
             throw $e;
+        } finally {
+            $rule->setProductsFilter($productsFilter);
+            $rule->resetMatchingProductIds();
         }
         return $this;
     }
@@ -703,18 +720,5 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
         // A product that is not saved yet has the id ''
         $select->where('product_id = ?', (int) $productId);
         return array_flip($read->fetchCol($select));
-    }
-
-    /**
-     * Is product has been matched the rule
-     *
-     * @param int $ruleId
-     * @param Mage_Catalog_Model_Product $product
-     * @return bool
-     */
-    protected function _isProductMatchedRule($ruleId, $product)
-    {
-        $rules = $product->getMatchedRules();
-        return isset($rules[$ruleId]);
     }
 }
