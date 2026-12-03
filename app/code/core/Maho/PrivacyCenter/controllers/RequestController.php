@@ -17,8 +17,8 @@ class Maho_PrivacyCenter_RequestController extends Mage_Core_Controller_Front_Ac
     {
         parent::preDispatch();
         if ($this->getRequest()->isDispatched() && !Mage::helper('privacycenter')->isEnabled()) {
+            $this->norouteAction();
             $this->setFlag('', self::FLAG_NO_DISPATCH, true);
-            $this->_forward('noRoute');
         }
         return $this;
     }
