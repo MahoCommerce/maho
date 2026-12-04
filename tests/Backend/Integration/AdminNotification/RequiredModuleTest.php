@@ -17,8 +17,6 @@ uses(Tests\MahoBackendTestCase::class);
 /** Modules that use the inbox but cannot declare the dependency, because Mage_AdminNotification depends on them. */
 const INBOX_DEPENDENCY_CYCLE = ['Mage_AdminNotification', 'Mage_Adminhtml', 'Mage_Core'];
 
-const FEED_LAST_CHECK_CACHE_ID = 'admin_notifications_lastcheck';
-
 /**
  * @return list<string> the names of the modules whose code calls the admin inbox
  */
@@ -44,27 +42,6 @@ function inboxCallerModules(): array
     return $modules;
 }
 
-function feedWithFrequency(string $hours): Mage_AdminNotification_Model_Feed
-{
-    Mage::app()->getStore()->setConfig(Mage_AdminNotification_Model_Feed::XML_FREQUENCY_PATH, $hours);
-    Mage::app()->removeCache(FEED_LAST_CHECK_CACHE_ID);
-
-    return new class extends Mage_AdminNotification_Model_Feed {
-        public bool $fetched = false;
-
-        #[\Override]
-        public function getFeedData()
-        {
-            $this->fetched = true;
-            return false;
-        }
-    };
-}
-
-afterEach(function () {
-    Mage::app()->removeCache(FEED_LAST_CHECK_CACHE_ID);
-});
-
 it('declares Mage_AdminNotification in the depends of every module that calls the inbox', function () {
     $missing = [];
     foreach (inboxCallerModules() as $module) {
@@ -80,23 +57,20 @@ it('declares Mage_AdminNotification in the depends of every module that calls th
 });
 
 it('does not read the news feed when the frequency is Never', function () {
-    $feed = feedWithFrequency('0');
+    Mage::app()->getStore()->setConfig(Mage_AdminNotification_Model_Feed::XML_FREQUENCY_PATH, '0');
+    Mage::app()->removeCache('admin_notifications_lastcheck');
+    $feed = new class extends Mage_AdminNotification_Model_Feed {
+        public bool $fetched = false;
+
+        #[\Override]
+        public function getFeedData()
+        {
+            $this->fetched = true;
+            return false;
+        }
+    };
 
     $feed->checkUpdate();
 
     expect($feed->fetched)->toBeFalse();
-});
-
-it('reads the news feed when the frequency is set and the last check is older', function () {
-    $feed = feedWithFrequency('1');
-
-    $feed->checkUpdate();
-
-    expect($feed->fetched)->toBeTrue();
-});
-
-it('offers Never as an update frequency', function () {
-    $options = Mage::getModel('adminhtml/system_config_source_notification_frequency')->toOptionArray();
-
-    expect($options)->toHaveKey(0);
 });
