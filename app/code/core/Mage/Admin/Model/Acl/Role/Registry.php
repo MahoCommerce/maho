@@ -13,11 +13,11 @@ declare(strict_types=1);
 class Mage_Admin_Model_Acl_Role_Registry extends \Laminas\Permissions\Acl\Role\Registry
 {
     /**
-     * Add parent to the $role node
+     * Add $parent to the parents of the $role node
      */
     public function addParent(
         \Laminas\Permissions\Acl\Role\RoleInterface|string $role,
-        array|\Laminas\Permissions\Acl\Role\RoleInterface|string $parents,
+        \Laminas\Permissions\Acl\Role\RoleInterface|string $parent,
     ): self {
         try {
             if ($role instanceof \Laminas\Permissions\Acl\Role\RoleInterface) {
@@ -30,23 +30,18 @@ class Mage_Admin_Model_Acl_Role_Registry extends \Laminas\Permissions\Acl\Role\R
             throw new \Laminas\Permissions\Acl\Exception\InvalidArgumentException("Child Role id '$roleId' does not exist");
         }
 
-        if (!is_array($parents)) {
-            $parents = [$parents];
-        }
-        foreach ($parents as $parent) {
-            try {
-                if ($parent instanceof \Laminas\Permissions\Acl\Role\RoleInterface) {
-                    $roleParentId = $parent->getRoleId();
-                } else {
-                    $roleParentId = $parent;
-                }
-                $roleParent = $this->get($roleParentId);
-            } catch (\Laminas\Permissions\Acl\Exception\InvalidArgumentException) {
-                throw new \Laminas\Permissions\Acl\Exception\InvalidArgumentException("Parent Role id '$roleParentId' does not exist");
+        try {
+            if ($parent instanceof \Laminas\Permissions\Acl\Role\RoleInterface) {
+                $roleParentId = $parent->getRoleId();
+            } else {
+                $roleParentId = $parent;
             }
-            $this->roles[$roleId]['parents'][$roleParentId] = $roleParent;
-            $this->roles[$roleParentId]['children'][$roleId] = $role;
+            $roleParent = $this->get($roleParentId);
+        } catch (\Laminas\Permissions\Acl\Exception\InvalidArgumentException) {
+            throw new \Laminas\Permissions\Acl\Exception\InvalidArgumentException("Parent Role id '$roleParentId' does not exist");
         }
+        $this->roles[$roleId]['parents'][$roleParentId] = $roleParent;
+        $this->roles[$roleParentId]['children'][$roleId] = $role;
         return $this;
     }
 }

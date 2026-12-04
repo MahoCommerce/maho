@@ -47,7 +47,6 @@ parameters:
         -
             identifier: missingType.iterableValue
             paths:
-                - app/code/core/Mage/Admin/*
                 - app/code/core/Mage/Adminhtml/*
                 - app/code/core/Mage/Bundle/*
                 - app/code/core/Mage/Catalog/*

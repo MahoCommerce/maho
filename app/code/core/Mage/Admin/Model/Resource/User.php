@@ -10,6 +10,7 @@
 
 /**
  * @extends Mage_Core_Model_Resource_Db_Abstract<Mage_Admin_Model_User>
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  */
 class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstract
 {
@@ -65,9 +66,9 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
      * Check if user is assigned to any role
      *
      * @param int|Mage_Core_Model_Abstract|Mage_Admin_Model_User $user
-     * @return null|array
+     * @return list<array<string, DbValue>>|null
      */
-    public function hasAssigned2Role($user)
+    public function hasAssigned2Role($user): ?array
     {
         if (is_numeric($user)) {
             $userId = $user;
@@ -220,9 +221,9 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
     /**
      * Get user roles
      *
-     * @return array
+     * @return list<int>
      */
-    public function getRoles(Mage_Core_Model_Abstract $user)
+    public function getRoles(Mage_Core_Model_Abstract $user): array
     {
         if (!$user->getId()) {
             return [];
@@ -246,7 +247,7 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
         $roles = $adapter->fetchCol($select, $binds);
 
         if ($roles) {
-            return $roles;
+            return array_map(intval(...), $roles);
         }
 
         return [];
@@ -325,9 +326,9 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
     /**
      * Check if role user exists
      *
-     * @return array
+     * @return list<DbValue> The IDs of the role rows of the user in the role
      */
-    public function roleUserExists(Mage_Core_Model_Abstract $user)
+    public function roleUserExists(Mage_Core_Model_Abstract $user): array
     {
         if ($user->getUserId() > 0) {
             $roleTable = $this->getTable('admin/role');
@@ -351,9 +352,9 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
     /**
      * Check if user exists
      *
-     * @return array|false
+     * @return array<string, DbValue>|false
      */
-    public function userExists(Mage_Core_Model_Abstract $user)
+    public function userExists(Mage_Core_Model_Abstract $user): array|false
     {
         $adapter = $this->_getReadAdapter();
         $select  = $adapter->select();
@@ -495,9 +496,11 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
     /**
      * Do not write acl_version, or a reload_acl_flag that did not change, when a loaded user is saved.
      * The value that the request loaded can be old, and writing it back undoes a concurrent change.
+     *
+     * @return array<string, mixed>
      */
     #[\Override]
-    protected function _prepareDataForSave(Mage_Core_Model_Abstract $object)
+    protected function _prepareDataForSave(Mage_Core_Model_Abstract $object): array
     {
         $data = parent::_prepareDataForSave($object);
         if ((int) $object->getId() > 0) {

@@ -20,6 +20,8 @@ declare(strict_types=1);
  * @method bool hasPassword()
  * @method bool hasPasswordConfirmation()
  * @method $this unsPasswordConfirmation()
+ *
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  */
 class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
 {
@@ -154,15 +156,11 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
     /**
      * Save admin user extra data (like configuration sections state)
      *
-     * @param   array|string $data
-     * @return  $this
+     * @param array<string, mixed> $data
      */
-    public function saveExtra($data)
+    public function saveExtra(array $data): static
     {
-        if (is_array($data)) {
-            $data = Mage::helper('core')->jsonEncode($data);
-        }
-        $this->_getResource()->saveExtra($this, $data);
+        $this->_getResource()->saveExtra($this, Mage::helper('core')->jsonEncode($data));
         return $this;
     }
 
@@ -181,9 +179,9 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
     /**
      * Retrieve user roles
      *
-     * @return array
+     * @return list<int>
      */
-    public function getRoles()
+    public function getRoles(): array
     {
         return $this->_getResource()->getRoles($this);
     }
@@ -218,13 +216,10 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Check if such combination role/user exists
-     *
-     * @return bool
      */
-    public function roleUserExists()
+    public function roleUserExists(): bool
     {
-        $result = $this->_getResource()->roleUserExists($this);
-        return is_array($result) && count($result) > 0;
+        return $this->_getResource()->roleUserExists($this) !== [];
     }
 
     /**
@@ -240,13 +235,10 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Check if user exists based on its id, username and email
-     *
-     * @return bool
      */
-    public function userExists()
+    public function userExists(): bool
     {
-        $result = $this->_getResource()->userExists($this);
-        return is_array($result) && count($result) > 0;
+        return $this->_getResource()->userExists($this) !== false;
     }
 
     #[\Override]
@@ -599,9 +591,9 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
      * Check if user is assigned to any role
      *
      * @param int|Mage_Admin_Model_User $user
-     * @return array|null
+     * @return list<array<string, DbValue>>|null
      */
-    public function hasAssigned2Role($user)
+    public function hasAssigned2Role($user): ?array
     {
         return $this->getResource()->hasAssigned2Role($user);
     }
@@ -675,11 +667,11 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Validate user attribute values.
-     * Returns TRUE or array of errors.
+     * Returns TRUE or array of errors. An observer of admin_user_validate can add an error with the name of a field as key.
      *
-     * @return array|true
+     * @return array<int|string, string>|true
      */
-    public function validate()
+    public function validate(): array|true
     {
         $errors = new ArrayObject();
 
@@ -741,10 +733,9 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
      * Validate password against current user password
      * Returns true or array of errors.
      *
-     * @param string $password
-     * @return array|true
+     * @return list<string>|true
      */
-    public function validateCurrentPassword(#[\SensitiveParameter] $password)
+    public function validateCurrentPassword(#[\SensitiveParameter] ?string $password): array|true
     {
         $result = [];
 
@@ -885,9 +876,9 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
     /**
      * Get additional emails for notification from config.
      *
-     * @return array
+     * @return list<string>
      */
-    public function getUserCreateAdditionalEmail()
+    public function getUserCreateAdditionalEmail(): array
     {
         $emails = str_replace(' ', '', Mage::getStoreConfig(self::XML_PATH_ADDITIONAL_EMAILS));
         return explode(',', $emails);
@@ -963,11 +954,17 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
         return $this->setData('email', $value);
     }
 
+    /**
+     * @return array<string, mixed>|string|null
+     */
     public function getExtra(): array|string|null
     {
         return $this->getData('extra');
     }
 
+    /**
+     * @param array<string, mixed>|string|null $value
+     */
     public function setExtra(array|string|null $value): static
     {
         return $this->setData('extra', $value);
@@ -1127,11 +1124,17 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
         return $this->setData('role_id', $value);
     }
 
+    /**
+     * @return list<int>|null
+     */
     public function getRoleIds(): ?array
     {
         return $this->getData('role_ids');
     }
 
+    /**
+     * @param list<int>|null $value
+     */
     public function setRoleIds(?array $value): static
     {
         return $this->setData('role_ids', $value);
