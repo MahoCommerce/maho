@@ -262,7 +262,7 @@ class Mage_ProductAlert_Model_Observer
                     ['warnings' => implode("\n", $this->_errors)],
                 );
 
-            $this->_errors[] = [];
+            $this->_errors = [];
         }
         return $this;
     }
