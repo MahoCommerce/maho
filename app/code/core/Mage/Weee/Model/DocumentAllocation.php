@@ -223,10 +223,10 @@ class Mage_Weee_Model_DocumentAllocation
         $titleAmounts = array_intersect_key($share['fees'], $originalAmounts) ?: $originalAmounts;
         foreach (['gross' => ['row_amount', 'discount'], 'base_gross' => ['base_row_amount', 'base_discount']] as $key => [$amountKey, $discountKey]) {
             $weights = $titleAmounts;
-            foreach ($weights as $title => &$weight) {
-                $weight[$discountKey] = $discountsByTitle[$title][$discountKey] ?? 0.0;
+            foreach ($weights as $title => &$titleWeight) {
+                $titleWeight[$discountKey] = $discountsByTitle[$title][$discountKey] ?? 0.0;
             }
-            unset($weight);
+            unset($titleWeight);
             $this->allocateTitleGross($weights, $key, $share[$key], $store);
             $this->writeTitleGross($applied, $weights, $key, $amountKey, $store);
         }
