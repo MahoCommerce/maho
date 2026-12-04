@@ -462,67 +462,6 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
     }
 
     /**
-     * Calculate product price based on price rule data and previous information
-     *
-     * @param array $ruleData
-     * @param null|array $productData
-     *
-     * @return float
-     */
-    protected function _calcRuleProductPrice($ruleData, $productData = null)
-    {
-        if ($productData !== null && isset($productData['rule_price'])) {
-            $productPrice = $productData['rule_price'];
-        } else {
-            $websiteId = $ruleData['website_id'];
-            $productPrice = $ruleData['website_' . $websiteId . '_price'] ?? $ruleData['default_price'];
-        }
-
-        $productPrice = Mage::helper('catalogrule')->calcPriceRule(
-            $ruleData['action_operator'],
-            $ruleData['action_amount'],
-            $productPrice,
-        );
-
-        return Mage::app()->getStore()->roundPrice($productPrice);
-    }
-
-    /**
-     * Save rule prices for products to DB
-     *
-     * @param array $arrData
-     *
-     * @return $this
-     */
-    protected function _saveRuleProductPrices($arrData)
-    {
-        if (empty($arrData)) {
-            return $this;
-        }
-
-        $adapter    = $this->_getWriteAdapter();
-        $productIds = [];
-
-        $adapter->beginTransaction();
-        try {
-            foreach ($arrData as $key => $data) {
-                $productIds['product_id'] = $data['product_id'];
-                $arrData[$key]['rule_date'] = Mage::app()->getLocale()->formatDateForDb($data['rule_date'], withTime: false);
-                $arrData[$key]['latest_start_date'] = Mage::app()->getLocale()->formatDateForDb($data['latest_start_date'], withTime: false);
-                $arrData[$key]['earliest_end_date'] = Mage::app()->getLocale()->formatDateForDb($data['earliest_end_date'], withTime: false);
-            }
-            $adapter->insertOnDuplicate($this->getTable('catalogrule/affected_product'), array_unique($productIds));
-            $adapter->insertOnDuplicate($this->getTable('catalogrule/rule_product_price'), $arrData);
-            $adapter->commit();
-        } catch (Exception $e) {
-            $adapter->rollBack();
-            throw $e;
-        }
-
-        return $this;
-    }
-
-    /**
      * Get catalog rules product price for specific date, website and
      * customer group
      *
