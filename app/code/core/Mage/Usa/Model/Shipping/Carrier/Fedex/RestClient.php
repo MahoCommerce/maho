@@ -46,11 +46,18 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex_RestClient
         return $this->rateEndpoint;
     }
 
+    /**
+     * @param array<string, mixed> $requestData The JSON body of the request
+     * @return array<string, mixed> The decoded JSON response
+     */
     public function getRates(array $requestData): array
     {
         return $this->makeRequest('POST', $this->rateEndpoint, $requestData);
     }
 
+    /**
+     * @return array<string, mixed> The decoded JSON response
+     */
     public function track(string $trackingNumber): array
     {
         return $this->makeRequest('POST', self::ENDPOINT_TRACK, [
@@ -61,11 +68,19 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex_RestClient
         ]);
     }
 
+    /**
+     * @param array<string, mixed> $requestData The JSON body of the request
+     * @return array<string, mixed> The decoded JSON response
+     */
     public function createShipment(array $requestData): array
     {
         return $this->makeRequest('POST', self::ENDPOINT_SHIP, $requestData);
     }
 
+    /**
+     * @param array<string, mixed> $requestData The JSON body of the request
+     * @return array<string, mixed> The decoded JSON response
+     */
     public function cancelShipment(array $requestData): array
     {
         return $this->makeRequest('PUT', self::ENDPOINT_SHIP_CANCEL, $requestData);
@@ -76,6 +91,8 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex_RestClient
      *
      * FedEx answers both HTTP-error and HTTP-200 failures with a top-level
      * errors[] of {code, message}, so one extractor covers every path.
+     *
+     * @param array<string, mixed> $data The decoded JSON response
      */
     public static function extractErrorMessage(array $data): ?string
     {
@@ -100,6 +117,9 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex_RestClient
      *
      * Error payloads are returned rather than thrown so callers can surface them
      * through the carrier's own rate/tracking error results.
+     *
+     * @param array<string, mixed> $data The JSON body of the request
+     * @return array<string, mixed> The decoded JSON response
      */
     private function makeRequest(string $method, string $endpoint, array $data): array
     {
@@ -145,6 +165,9 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex_RestClient
         return $responseData;
     }
 
+    /**
+     * @param array<string, mixed> $data The JSON body of the request
+     */
     private function send(
         string $method,
         string $url,

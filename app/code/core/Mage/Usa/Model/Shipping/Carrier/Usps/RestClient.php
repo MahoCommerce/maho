@@ -31,6 +31,9 @@ class Mage_Usa_Model_Shipping_Carrier_Usps_RestClient
 
     /**
      * Get shipping options (all available rates including flat-rate containers)
+     *
+     * @param array<string, mixed> $requestData The JSON body of the request
+     * @return array<string, mixed> The decoded JSON response
      */
     public function getShippingOptions(array $requestData): array
     {
@@ -43,6 +46,8 @@ class Mage_Usa_Model_Shipping_Carrier_Usps_RestClient
 
     /**
      * Get tracking information with detailed events
+     *
+     * @return array<string, mixed> The decoded JSON response
      */
     public function getTracking(string $trackingNumber): array
     {
@@ -55,6 +60,8 @@ class Mage_Usa_Model_Shipping_Carrier_Usps_RestClient
 
     /**
      * Create payment authorization token
+     *
+     * @param array<string, mixed> $paymentData The JSON body of the request
      */
     public function createPaymentAuthorization(array $paymentData): string
     {
@@ -83,6 +90,9 @@ class Mage_Usa_Model_Shipping_Carrier_Usps_RestClient
 
     /**
      * Create domestic label
+     *
+     * @param array<string, mixed> $labelData The JSON body of the request
+     * @return array<string, mixed> The decoded JSON response
      */
     public function createDomesticLabel(array $labelData): array
     {
@@ -100,6 +110,9 @@ class Mage_Usa_Model_Shipping_Carrier_Usps_RestClient
 
     /**
      * Create international label
+     *
+     * @param array<string, mixed> $labelData The JSON body of the request
+     * @return array<string, mixed> The decoded JSON response
      */
     public function createInternationalLabel(array $labelData): array
     {
@@ -117,6 +130,8 @@ class Mage_Usa_Model_Shipping_Carrier_Usps_RestClient
 
     /**
      * Extract error message from USPS API error response
+     *
+     * @param array<string, mixed> $errorData The decoded JSON response
      */
     private function extractErrorMessage(array $errorData): string
     {
@@ -146,6 +161,10 @@ class Mage_Usa_Model_Shipping_Carrier_Usps_RestClient
 
     /**
      * Make HTTP request to USPS REST API
+     *
+     * @param array<string, mixed>|null $data The JSON body of the request
+     * @param array<string, string> $additionalHeaders
+     * @return array<string, mixed> The decoded JSON response
      */
     private function makeRequest(string $method, string $endpoint, ?array $data, array $additionalHeaders = []): array
     {

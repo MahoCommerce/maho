@@ -8,6 +8,10 @@
  * @package Mage_Usa
  */
 
+/**
+ * @phpstan-import-type TrackingData from Mage_Usa_Model_Shipping_Carrier_Abstract
+ * @phpstan-import-type ContainerFilter from Mage_Usa_Model_Shipping_Carrier_Abstract
+ */
 class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrier_Abstract implements Mage_Shipping_Model_Carrier_Interface
 {
     /**
@@ -59,16 +63,16 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
      */
     protected $_trackingResult = null;
 
-    /** @var array */
-    protected $_defaultUrls = [
+    /** @var array<string, string> */
+    protected array $_defaultUrls = [
         'AuthUrl'         => 'https://wwwcie.ups.com/security/v1/oauth/token',
         'RateRest'        => 'https://wwwcie.ups.com/api/rating',
         'TrackRest'       => 'https://wwwcie.ups.com/api/track',
         'ShipRestConfirm' => 'https://wwwcie.ups.com/api/shipments/v2403/ship',
     ];
 
-    /** @var array */
-    protected $_liveUrls = [
+    /** @var array<string, string> */
+    protected array $_liveUrls = [
         'AuthUrl'         => 'https://onlinetools.ups.com/security/v1/oauth/token',
         'RateRest'        => 'https://onlinetools.ups.com/api/rating',
         'TrackRest'       => 'https://onlinetools.ups.com/api/track',
@@ -77,7 +81,7 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
 
     /**
      * Container types that could be customized for UPS carrier
-     * @var array
+     * @var list<string>
      */
     #[\Override]
     protected $_customizableContainerTypes = ['CP', 'CSP'];
@@ -762,10 +766,9 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
     /**
      * Set Tracking Response Data
      *
-     * @param string $trackingValue
-     * @param string $errorTitle
+     * @param TrackingData $resultArr
      */
-    private function setTrackingResultData(array $resultArr, $trackingValue, $errorTitle): void
+    private function setTrackingResultData(array $resultArr, string $trackingValue, string $errorTitle): void
     {
         if (!$this->_trackingResult) {
             $this->_trackingResult = Mage::getModel('shipping/tracking_result');
@@ -822,10 +825,10 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
     /**
      * Get allowed shipping methods.
      *
-     * @return array
+     * @return array<int|string, string>
      */
     #[\Override]
-    public function getAllowedMethods()
+    public function getAllowedMethods(): array
     {
         $allowedMethods = explode(',', (string) $this->getConfigData('allowed_methods'));
         $availableByTypeMethods = $this->getCodes('originShipment')[$this->getConfigData('origin_shipment')] ?? [];
@@ -1166,6 +1169,9 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
         return json_encode($shipParams);
     }
 
+    /**
+     * @param array<array<string, mixed>> $items The data of the order items in the package
+     */
     private function generateShipmentDescription(array $items): string
     {
         $itemsDesc = [];
@@ -1182,10 +1188,10 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
     /**
      * Return container types of carrier
      *
-     * @return array
+     * @return array<int|string, string>
      */
     #[\Override]
-    public function getContainerTypes(?\Maho\DataObject $params = null)
+    public function getContainerTypes(?\Maho\DataObject $params = null): array
     {
         if ($params == null) {
             return $this->_getAllowedContainers($params);
@@ -1238,6 +1244,8 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
 
     /**
      * Return all container types of carrier
+     *
+     * @return array<int|string, string>
      */
     #[\Override]
     public function getContainerTypesAll(): array
@@ -1253,6 +1261,8 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
 
     /**
      * Return structured data of containers witch related with shipping methods
+     *
+     * @return array<int|string, ContainerFilter>
      */
     #[\Override]
     public function getContainerTypesFilter(): array
@@ -1263,10 +1273,10 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
     /**
      * Return delivery confirmation types of carrier
      *
-     * @return array
+     * @return array<int, string>
      */
     #[\Override]
-    public function getDeliveryConfirmationTypes(?\Maho\DataObject $params = null)
+    public function getDeliveryConfirmationTypes(?\Maho\DataObject $params = null): array
     {
         $countryRecipient           = $params != null ? $params->getCountryRecipient() : null;
         $deliveryConfirmationTypes  = [];
@@ -1292,10 +1302,10 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
     /**
      * Get Container Types, that could be customized for UPS carrier
      *
-     * @return array
+     * @return array<string, string>
      */
     #[\Override]
-    public function getCustomizableContainerTypes()
+    public function getCustomizableContainerTypes(): array
     {
         $result = [];
         $containerTypes = $this->getCodes('container');
@@ -1520,6 +1530,10 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
         return $this->setRatePriceData($priceArr, $costArr, $errorTitle, $unconvertedReason);
     }
 
+    /**
+     * @param array<int|string, float|string> $priceArr
+     * @param array<int|string, float> $costArr
+     */
     private function setRatePriceData(
         array $priceArr,
         array $costArr,
@@ -1565,6 +1579,12 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
 
     /**
      * Processing rate for ship element
+     *
+     * @param array<string, mixed> $shipElement One RatedShipment entry of the decoded JSON response
+     * @param list<string> $allowedMethods
+     * @param array<int, string> $allowedCurrencies
+     * @param array<int|string, float> $costArr
+     * @param array<int|string, float|string> $priceArr
      */
     private function processShippingRestRateForItem(
         array $shipElement,
@@ -1630,7 +1650,7 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
             }
 
             if ($successConversion) {
-                $costArr[$code] = $cost;
+                $costArr[$code] = (float) $cost;
                 $priceArr[$code] = $this->getMethodPrice((float) $cost, $code);
             }
         }
@@ -1656,6 +1676,8 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
 
     /**
      * Setting common request params for Rate Request
+     *
+     * @return array<string, mixed> The values of the rate request, by the name of the request parameter
      */
     private function setQuoteRequestData(\Maho\DataObject $rowRequest): array
     {
