@@ -81,3 +81,48 @@ it('invoices and refunds each signed merchandise tax with its own line', functio
     'net positive, positive line first' => [[15.0, -5.0]],
     'net positive, negative line first' => [[-5.0, 15.0]],
 ]);
+
+it('keeps the fee tax on a partial invoice of an item with negative tax', function (): void {
+    $connection = Mage::getSingleton('core/resource')->getConnection('core_write');
+    $connection->beginTransaction();
+    $store = Mage::app()->getStore(1);
+    $previousIncludeInSubtotal = $store->getConfig('tax/weee/include_in_subtotal');
+    $store->setConfig('tax/weee/include_in_subtotal', '0');
+    try {
+        $currency = $store->getBaseCurrencyCode();
+        $order = Mage::getModel('sales/order')->setStoreId((int) $store->getId())
+            ->setIncrementId('signed-fee-' . uniqid())->setState(Mage_Sales_Model_Order::STATE_PROCESSING)
+            ->setBaseCurrencyCode($currency)->setOrderCurrencyCode($currency)->setBaseToOrderRate(1.0)
+            ->setSubtotal(30.0)->setBaseSubtotal(30.0)->setTaxAmount(-0.4)->setBaseTaxAmount(-0.4)
+            ->setGrandTotal(29.6)->setBaseGrandTotal(29.6);
+        $order->setPayment(Mage::getModel('sales/order_payment')->setMethod('checkmo'));
+        $item = Mage::getModel('sales/order_item')->setSku('signed-fee')->setProductType('simple')
+            ->setQtyOrdered(3.0)->setPrice(10.0)->setBasePrice(10.0)->setRowTotal(30.0)->setBaseRowTotal(30.0)
+            ->setTaxAmount(-1.0)->setBaseTaxAmount(-1.0)
+            ->setWeeeTaxAppliedAmount(0.2)->setBaseWeeeTaxAppliedAmount(0.2)
+            ->setWeeeTaxAppliedRowAmount(0.6)->setBaseWeeeTaxAppliedRowAmount(0.6);
+        Mage::helper('weee')->setApplied($item, [[
+            'title' => 'Recycling', 'amount' => 0.2, 'base_amount' => 0.2, 'row_amount' => 0.6, 'base_row_amount' => 0.6,
+            'amount_incl_tax' => 0.2, 'base_amount_incl_tax' => 0.2, 'row_amount_incl_tax' => 0.6, 'base_row_amount_incl_tax' => 0.6,
+        ]]);
+        $order->addItem($item)->save();
+
+        $saved = Mage::getService('sales/order_document')->invoice(
+            Mage::getModel('sales/order')->load($order->getId()),
+            [$item->getId() => 1.0],
+            captureCase: Mage_Sales_Model_Order_Invoice::CAPTURE_OFFLINE,
+            sendEmail: false,
+        );
+        $invoice = Mage::getModel('sales/order_invoice')->load($saved->getId());
+        $row = $invoice->getAllItems()[0];
+
+        expect($invoice->getBaseTaxAmount())->toEqualWithDelta(-0.13, 0.000001)
+            ->and($invoice->getTaxAmount())->toEqualWithDelta(-0.13, 0.000001)
+            ->and($invoice->getBaseGrandTotal())->toEqualWithDelta(9.87, 0.000001)
+            ->and((float) $row->getBaseWeeeTaxAppliedRowAmount())->toEqualWithDelta(0.2, 0.000001)
+            ->and((float) $row->getWeeeTaxAppliedRowAmount())->toEqualWithDelta(0.2, 0.000001);
+    } finally {
+        $connection->rollBack();
+        $store->setConfig('tax/weee/include_in_subtotal', $previousIncludeInSubtotal);
+    }
+});
