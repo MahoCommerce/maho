@@ -949,3 +949,107 @@ function partialFptUseHistoricDocumentFormat(
     $helper->setApplied($item, $fees);
     $item->save();
 }
+
+it('invoices and refunds fixed product tax and a shipping discount over two invoices', function (): void {
+    $connection = Mage::getSingleton('core/resource')->getConnection('core_write');
+    $connection->beginTransaction();
+    try {
+        $store = setStoreDisplayCurrency('USD', 'USD');
+        Mage::app()->setCurrentStore($store);
+        foreach ([
+            Mage_Weee_Helper_Data::XML_PATH_FPT_ENABLED => '1',
+            'tax/weee/discount' => '1',
+            'tax/weee/apply_vat' => '0',
+            'tax/weee/include_in_subtotal' => '0',
+            Mage_Tax_Model_Config::CONFIG_XML_PATH_DEFAULT_COUNTRY => 'US',
+            Mage_Tax_Model_Config::CONFIG_XML_PATH_PRICE_INCLUDES_TAX => '0',
+            Mage_Tax_Model_Config::CONFIG_XML_PATH_APPLY_AFTER_DISCOUNT => '1',
+            'carriers/flatrate/active' => '1',
+            'carriers/flatrate/price' => '5',
+            'carriers/flatrate/type' => 'O',
+            'carriers/flatrate/sallowspecific' => '0',
+            'payment/checkmo/active' => '1',
+            'payment/checkmo/allowspecific' => '0',
+            'sales_email/order/enabled' => '0',
+            'sales_email/invoice/enabled' => '0',
+            'sales_email/creditmemo/enabled' => '0',
+        ] as $path => $value) {
+            $store->setConfig($path, $value);
+        }
+        $connection->update(Mage::getSingleton('core/resource')->getTableName('salesrule/rule'), ['is_active' => 0]);
+        $groupId = Mage_Customer_Model_Group::NOT_LOGGED_IN_ID;
+        Mage::getModel('salesrule/rule')->setName('Items and shipping')->setIsActive(true)
+            ->setWebsiteIds([(int) $store->getWebsiteId()])->setCustomerGroupIds([$groupId])
+            ->setCouponType(Mage_SalesRule_Model_Rule::COUPON_TYPE_NO_COUPON)
+            ->setSimpleAction(Mage_SalesRule_Model_Rule::BY_PERCENT_ACTION)->setDiscountAmount(10.0)
+            ->setApplyToShipping()->save();
+
+        $attribute = 'shipping_fee_' . uniqid();
+        WeeeDiscountFixture::createFeeAttribute($attribute);
+        $cart = Mage::getService('checkout/cart');
+        $quote = $cart->create(null, (int) $store->getId())->setCustomerIsGuest(true)->setCustomerGroupId($groupId)
+            ->setCustomerEmail('customer@example.test')->setCustomerFirstname('Sample')->setCustomerLastname('Customer');
+        $address = [
+            'firstname' => 'Sample', 'lastname' => 'Customer', 'email' => 'customer@example.test',
+            'street' => '1 Sample Street', 'city' => 'Los Angeles', 'region_id' => 12,
+            'postcode' => '90210', 'country_id' => 'US', 'telephone' => '5550100000',
+        ];
+        $quote->getBillingAddress()->addData($address);
+        $quote->getShippingAddress()->addData($address)->setCollectShippingRates(true);
+        $skus = [];
+        for ($line = 0; $line < 3; $line++) {
+            $fixture = WeeeDiscountFixture::createProduct('shipping-fee-' . uniqid(), $attribute, [(int) $store->getWebsiteId()], 1.0, feeAmount: 0.12);
+            $product = Mage::getModel('catalog/product')->setStoreId((int) $store->getId())->load($fixture['product']->getId());
+            $cart->addProduct($quote, $product, new Maho\DataObject(['qty' => 1]), save: false);
+            $skus[] = $product->getSku();
+        }
+        $quote->collectTotals();
+        $quote->getShippingAddress()->setShippingMethod('flatrate_flatrate')->setCollectShippingRates(true);
+        $quote->getPayment()->importData(['method' => 'checkmo']);
+        $cart->collectAndSave($quote);
+        $orderId = (int) Mage::getModel('sales/service_quote', $quote)->submitOrder()->getId();
+
+        $order = Mage::getModel('sales/order')->load($orderId);
+        $ids = [];
+        foreach ($order->getAllItems() as $item) {
+            $ids[array_search($item->getSku(), $skus, true)] = (int) $item->getId();
+        }
+        expect((float) $order->getGrandTotal())->toEqualWithDelta(7.52, 0.000001)
+            ->and((float) $order->getTaxAmount())->toEqualWithDelta(0.32, 0.000001)
+            ->and((float) $order->getShippingDiscountAmount())->toEqualWithDelta(0.50, 0.000001);
+
+        $documents = Mage::getService('sales/order_document');
+        $invoices = [];
+        foreach ([[1, 0, 0], [0, 1, 1]] as $qtys) {
+            $order = Mage::getModel('sales/order')->load($orderId);
+            $invoices[] = $documents->invoice(
+                $order,
+                array_combine($ids, $qtys),
+                captureCase: Mage_Sales_Model_Order_Invoice::CAPTURE_OFFLINE,
+                sendEmail: false,
+            );
+        }
+        $refunds = [];
+        foreach ([1 => ['qtys' => array_combine($ids, [0, 1, 1]), 'shipping_amount' => 0], 0 => ['qtys' => array_combine($ids, [1, 0, 0])]] as $index => $data) {
+            $order = Mage::getModel('sales/order')->load($orderId);
+            $refunds[$index] = $documents->refund($order, $data, offlineRefund: true, backToStockItemIds: [], invoice: $invoices[$index]);
+        }
+
+        foreach ([[5.51, 5.0, -0.60, 0.11], [2.01, 0.0, -0.20, 0.21]] as $index => [$grand, $shipping, $discount, $tax]) {
+            foreach ([$invoices[$index], $refunds[$index]] as $document) {
+                expect((float) $document->getGrandTotal())->toEqualWithDelta($grand, 0.000001)
+                    ->and((float) $document->getShippingAmount())->toEqualWithDelta($shipping, 0.000001)
+                    ->and((float) $document->getDiscountAmount())->toEqualWithDelta($discount, 0.000001)
+                    ->and((float) $document->getTaxAmount())->toEqualWithDelta($tax, 0.000001);
+            }
+        }
+        $order = Mage::getModel('sales/order')->load($orderId);
+        expect((float) $order->getTotalPaid())->toEqualWithDelta(7.52, 0.000001)
+            ->and((float) $order->getTotalRefunded())->toEqualWithDelta(7.52, 0.000001)
+            ->and((float) $order->getTaxRefunded())->toEqualWithDelta(0.32, 0.000001)
+            ->and((float) $order->getDiscountRefunded())->toEqualWithDelta(-0.80, 0.000001);
+    } finally {
+        $connection->rollBack();
+        resetCurrencyState();
+    }
+});
