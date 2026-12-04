@@ -90,7 +90,7 @@ class Mage_Reports_Model_Resource_Report_Collection extends \Maho\Data\Collectio
             while ($dateStart <= $dateEnd) {
                 switch ($this->_period) {
                     case Mage_Reports_Helper_Data::REPORT_PERIOD_TYPE_DAY:
-                        $time['title'] = $dateStart->format(Mage::app()->getLocale()->getDateFormat());
+                        $time['title'] = Mage::helper('core')->formatDate($dateStart);
                         $time['start'] = $dateStart->format(Mage_Core_Model_Locale::DATETIME_FORMAT);
                         $time['end'] = $dateStart->format(Mage_Core_Model_Locale::DATE_FORMAT . ' 23:59:59');
                         $dateStart->modify('+1 day');

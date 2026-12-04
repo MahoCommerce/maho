@@ -164,12 +164,20 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
     public function getFormattedOptionValue($optionValue)
     {
         if ($this->_formattedOptionValue === null) {
+            // The value is the store-local date that the customer entered, so it is formatted without a time zone conversion
             if ($this->getOption()->getType() == Mage_Catalog_Model_Product_Option::OPTION_TYPE_DATE) {
-                $format = Mage::app()->getLocale()->getDateFormat(Mage_Core_Model_Locale::FORMAT_TYPE_MEDIUM);
-                $result = new DateTime($optionValue)->format($format);
+                $result = Mage::helper('core')->formatTimezoneDate(
+                    new DateTimeImmutable($optionValue, new DateTimeZone('UTC')),
+                    Mage_Core_Model_Locale::FORMAT_TYPE_MEDIUM,
+                    useTimezone: false,
+                );
             } elseif ($this->getOption()->getType() == Mage_Catalog_Model_Product_Option::OPTION_TYPE_DATE_TIME) {
-                $format = Mage::app()->getLocale()->getDateTimeFormat(Mage_Core_Model_Locale::FORMAT_TYPE_SHORT);
-                $result = new DateTime($optionValue)->format($format);
+                $result = Mage::helper('core')->formatTimezoneDate(
+                    new DateTimeImmutable($optionValue, new DateTimeZone('UTC')),
+                    Mage_Core_Model_Locale::FORMAT_TYPE_SHORT,
+                    withTime: true,
+                    useTimezone: false,
+                );
             } elseif ($this->getOption()->getType() == Mage_Catalog_Model_Product_Option::OPTION_TYPE_TIME) {
                 $date = new DateTime($optionValue);
                 $result = $date->format('H:i');
