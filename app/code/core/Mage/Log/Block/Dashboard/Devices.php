@@ -19,6 +19,8 @@ class Mage_Log_Block_Dashboard_Devices extends Mage_Adminhtml_Block_Dashboard_Ab
 
     /**
      * Get device and browser breakdown
+     *
+     * @return array{devices: array{desktop: int, tablet: int, mobile: int}, browsers: array<string, int>}
      */
     public function getBreakdown(): array
     {

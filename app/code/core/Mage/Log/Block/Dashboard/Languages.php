@@ -22,6 +22,8 @@ class Mage_Log_Block_Dashboard_Languages extends Mage_Adminhtml_Block_Dashboard_
 
     /**
      * Get language breakdown
+     *
+     * @return array{languages: array<string, int>, total: int}
      */
     public function getLanguages(): array
     {

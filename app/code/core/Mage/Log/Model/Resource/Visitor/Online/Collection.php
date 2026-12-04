@@ -8,14 +8,17 @@
  * @package Mage_Log
  */
 
+/**
+ * @phpstan-import-type SqlCondition from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Log_Model_Resource_Visitor_Online_Collection extends Mage_Core_Model_Resource_Db_Collection_Abstract
 {
     /**
      * joined fields array
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected $_fields   = [];
+    protected array $_fields = [];
 
     /**
      * Initialize collection model
@@ -80,10 +83,9 @@ class Mage_Log_Model_Resource_Visitor_Online_Collection extends Mage_Core_Model_
     /**
      * Filter collection by specified website(s)
      *
-     * @param int|array $websiteIds
-     * @return $this
+     * @param int|list<int> $websiteIds
      */
-    public function addWebsiteFilter($websiteIds)
+    public function addWebsiteFilter(int|array $websiteIds): static
     {
         if ($this->getFlag('has_customer_data')) {
             $this->getSelect()
@@ -100,13 +102,12 @@ class Mage_Log_Model_Resource_Visitor_Online_Collection extends Mage_Core_Model_
      *     ['attribute'=>'lastname', 'like'=>'test%'],
      * ]
      *
-     * @param string|array $field
-     * @param int|string|array|null $condition
-     * @return $this
+     * @param string|list<string> $field
+     * @param int|string|SqlCondition|null $condition
      * @see self::_getConditionSql for $condition
      */
     #[\Override]
-    public function addFieldToFilter($field, $condition = null)
+    public function addFieldToFilter($field, $condition = null): static
     {
         if (is_string($field) && isset($this->_fields[$field])) {
             $field = $this->_fields[$field];

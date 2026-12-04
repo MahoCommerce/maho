@@ -35,6 +35,9 @@ class Mage_Log_Block_Dashboard_Trends extends Mage_Adminhtml_Block_Dashboard_Gra
         // Don't call parent as we're handling data differently
     }
 
+    /**
+     * @return list<string>|list<int> the dates for the x axis, the visitor counts for the y axis
+     */
     #[\Override]
     public function getAxisLabels(string $axis = 'x'): array
     {
@@ -44,6 +47,9 @@ class Mage_Log_Block_Dashboard_Trends extends Mage_Adminhtml_Block_Dashboard_Gra
         return $this->_axisLabels[$axis] ?? [];
     }
 
+    /**
+     * @return array<string, list<int>>
+     */
     #[\Override]
     public function getAllSeries(): array
     {

@@ -76,9 +76,9 @@ class Mage_Log_Model_Resource_Visitor_Collection extends Mage_Core_Model_Resourc
     /**
      * Field map
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected $_fieldMap = [
+    protected array $_fieldMap = [
         'customer_firstname'  => 'customer_firstname_table.value',
         'customer_middlename' => 'customer_middlename_table.value',
         'customer_lastname'   => 'customer_lastname_table.value',
@@ -186,9 +186,9 @@ class Mage_Log_Model_Resource_Visitor_Collection extends Mage_Core_Model_Resourc
     /**
      * Filter visitors by specified store ids
      *
-     * @param array|int $storeIds
+     * @param list<int>|int $storeIds
      */
-    public function addVisitorStoreFilter($storeIds): void
+    public function addVisitorStoreFilter(array|int $storeIds): void
     {
         $this->getSelect()->where('visitor_table.store_id IN (?)', $storeIds);
     }

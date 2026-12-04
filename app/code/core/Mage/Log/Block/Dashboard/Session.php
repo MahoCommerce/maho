@@ -22,6 +22,8 @@ class Mage_Log_Block_Dashboard_Session extends Mage_Adminhtml_Block_Dashboard_Ab
 
     /**
      * Get session metrics
+     *
+     * @return array{avg_duration: int, avg_pages: float, bounce_rate: float, total_sessions: int}
      */
     public function getMetrics(): array
     {

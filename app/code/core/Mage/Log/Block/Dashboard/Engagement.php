@@ -22,6 +22,8 @@ class Mage_Log_Block_Dashboard_Engagement extends Mage_Adminhtml_Block_Dashboard
 
     /**
      * Get customer conversion metrics
+     *
+     * @return array{visitors: int, customers: int, conversion_rate: float}
      */
     public function getConversion(): array
     {
@@ -30,6 +32,8 @@ class Mage_Log_Block_Dashboard_Engagement extends Mage_Adminhtml_Block_Dashboard
 
     /**
      * Get new vs returning visitors
+     *
+     * @return array{new: int, returning: int, total: int}
      */
     public function getNewVsReturning(): array
     {

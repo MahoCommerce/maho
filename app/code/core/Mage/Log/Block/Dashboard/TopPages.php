@@ -17,6 +17,9 @@ class Mage_Log_Block_Dashboard_TopPages extends Mage_Adminhtml_Block_Dashboard_A
         $this->setTemplate('log/dashboard/top_pages.phtml');
     }
 
+    /**
+     * @return list<array{url: string, views: int}>
+     */
     public function getTopPages(): array
     {
         return Mage::helper('log/dashboard')->getTopPages(7, 20);

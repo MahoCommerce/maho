@@ -160,7 +160,7 @@ class Mage_Log_Helper_Dashboard extends Mage_Core_Helper_Abstract
      * Get visitor trend data for chart (uses pre-aggregated log_summary)
      *
      * @param int $days Number of days to retrieve
-     * @return array ['labels' => [...], 'data' => [...]]
+     * @return array{labels: list<string>, data: list<int>}
      */
     public function getVisitorTrends(int $days = 30): array
     {
@@ -216,6 +216,8 @@ class Mage_Log_Helper_Dashboard extends Mage_Core_Helper_Abstract
 
     /**
      * Get top visited pages
+     *
+     * @return list<array{url: string, views: int}>
      */
     public function getTopPages(int $days = 7, int $limit = 10): array
     {
@@ -247,7 +249,10 @@ class Mage_Log_Helper_Dashboard extends Mage_Core_Helper_Abstract
                 ->order('views DESC')
                 ->limit($limit);
 
-            $rows = $adapter->fetchAll($select);
+            $rows = array_map(
+                fn(array $row): array => ['url' => (string) $row['url'], 'views' => (int) $row['views']],
+                $adapter->fetchAll($select),
+            );
             $result = Mage::helper('core')->jsonEncode($rows);
 
             Mage::app()->getCache()->save(
@@ -263,6 +268,8 @@ class Mage_Log_Helper_Dashboard extends Mage_Core_Helper_Abstract
 
     /**
      * Get traffic sources breakdown by referrer domain
+     *
+     * @return array<string, int> the number of visitors, by referrer domain or 'direct'
      */
     public function getTrafficSources(int $days = 7, int $limit = 10): array
     {
@@ -321,7 +328,7 @@ class Mage_Log_Helper_Dashboard extends Mage_Core_Helper_Abstract
     /**
      * Get device and browser breakdown
      *
-     * @return array ['devices' => [...], 'browsers' => [...]]
+     * @return array{devices: array{desktop: int, tablet: int, mobile: int}, browsers: array<string, int>}
      */
     public function getDeviceBreakdown(int $days = 7): array
     {
@@ -387,7 +394,7 @@ class Mage_Log_Helper_Dashboard extends Mage_Core_Helper_Abstract
     /**
      * Get session metrics (avg duration, pages/session, bounce rate)
      *
-     * @return array ['avg_duration' => int, 'avg_pages' => float, 'bounce_rate' => float, 'total_sessions' => int]
+     * @return array{avg_duration: int, avg_pages: float, bounce_rate: float, total_sessions: int}
      */
     public function getSessionMetrics(int $days = 7): array
     {
@@ -447,8 +454,8 @@ class Mage_Log_Helper_Dashboard extends Mage_Core_Helper_Abstract
 
             // Only the sessions with more than one visit time have a duration
             $avgDuration = $sessions !== [] ? (int) ($totalDuration / count($sessions)) : 0;
-            $avgPages = $totalSessions > 0 ? round($totalPages / $totalSessions, 1) : 0;
-            $bounceRate = $totalSessions > 0 ? round(($bounces / $totalSessions) * 100, 1) : 0;
+            $avgPages = $totalSessions > 0 ? round($totalPages / $totalSessions, 1) : 0.0;
+            $bounceRate = $totalSessions > 0 ? round(($bounces / $totalSessions) * 100, 1) : 0.0;
 
             $result = Mage::helper('core')->jsonEncode([
                 'avg_duration' => $avgDuration,
@@ -489,7 +496,7 @@ class Mage_Log_Helper_Dashboard extends Mage_Core_Helper_Abstract
     /**
      * Get language breakdown from Accept-Language headers
      *
-     * @return array ['languages' => [...], 'total' => int]
+     * @return array{languages: array<string, int>, total: int}
      */
     public function getLanguageBreakdown(int $days = 7, int $limit = 10): array
     {
@@ -606,7 +613,7 @@ class Mage_Log_Helper_Dashboard extends Mage_Core_Helper_Abstract
     /**
      * Get entry (landing) pages
      *
-     * @return array [['url' => string, 'visits' => int], ...]
+     * @return list<array{url: string, visits: int}>
      */
     public function getEntryPages(int $days = 7, int $limit = 10): array
     {
@@ -646,7 +653,10 @@ class Mage_Log_Helper_Dashboard extends Mage_Core_Helper_Abstract
                 ->order('visits DESC')
                 ->limit($limit);
 
-            $rows = $adapter->fetchAll($select);
+            $rows = array_map(
+                fn(array $row): array => ['url' => (string) $row['url'], 'visits' => (int) $row['visits']],
+                $adapter->fetchAll($select),
+            );
             $result = Mage::helper('core')->jsonEncode($rows);
 
             Mage::app()->getCache()->save(
@@ -663,7 +673,7 @@ class Mage_Log_Helper_Dashboard extends Mage_Core_Helper_Abstract
     /**
      * Get exit pages
      *
-     * @return array [['url' => string, 'exits' => int], ...]
+     * @return list<array{url: string, exits: int}>
      */
     public function getExitPages(int $days = 7, int $limit = 10): array
     {
@@ -692,7 +702,10 @@ class Mage_Log_Helper_Dashboard extends Mage_Core_Helper_Abstract
                 ->order('exits DESC')
                 ->limit($limit);
 
-            $rows = $adapter->fetchAll($select);
+            $rows = array_map(
+                fn(array $row): array => ['url' => (string) $row['url'], 'exits' => (int) $row['exits']],
+                $adapter->fetchAll($select),
+            );
             $result = Mage::helper('core')->jsonEncode($rows);
 
             Mage::app()->getCache()->save(
@@ -709,7 +722,7 @@ class Mage_Log_Helper_Dashboard extends Mage_Core_Helper_Abstract
     /**
      * Get customer conversion metrics
      *
-     * @return array ['visitors' => int, 'customers' => int, 'conversion_rate' => float]
+     * @return array{visitors: int, customers: int, conversion_rate: float}
      */
     public function getCustomerConversion(int $days = 7): array
     {
@@ -742,7 +755,7 @@ class Mage_Log_Helper_Dashboard extends Mage_Core_Helper_Abstract
             $this->_addStoreFilter($customerSelect, 'lc');
             $customers = (int) $adapter->fetchOne($customerSelect);
 
-            $conversionRate = $totalVisitors > 0 ? round(($customers / $totalVisitors) * 100, 2) : 0;
+            $conversionRate = $totalVisitors > 0 ? round(($customers / $totalVisitors) * 100, 2) : 0.0;
 
             $result = Mage::helper('core')->jsonEncode([
                 'visitors' => $totalVisitors,
@@ -764,7 +777,7 @@ class Mage_Log_Helper_Dashboard extends Mage_Core_Helper_Abstract
     /**
      * Get new vs returning visitors
      *
-     * @return array ['new' => int, 'returning' => int, 'total' => int]
+     * @return array{new: int, returning: int, total: int}
      */
     public function getNewVsReturning(int $days = 7): array
     {

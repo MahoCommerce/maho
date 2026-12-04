@@ -36,12 +36,9 @@ class Mage_Log_Model_Resource_Aggregation extends Mage_Core_Model_Resource_Db_Ab
     /**
      * Retrieve count of visitors, customers
      *
-     * @param string $from
-     * @param string $to
-     * @param int $store
-     * @return array
+     * @return array{customers: int, visitors: int}
      */
-    public function getCounts($from, $to, $store)
+    public function getCounts(string $from, string $to, int $store): array
     {
         $adapter    = $this->_getReadAdapter();
         $select     = $adapter->select()
@@ -67,7 +64,7 @@ class Mage_Log_Model_Resource_Aggregation extends Mage_Core_Model_Resource_Db_Ab
             $select->where('visitor_id NOT IN(?)', $customers);
         }
 
-        $result['visitors'] = $adapter->fetchOne($select);
+        $result['visitors'] = (int) $adapter->fetchOne($select);
 
         return $result;
     }
@@ -75,10 +72,9 @@ class Mage_Log_Model_Resource_Aggregation extends Mage_Core_Model_Resource_Db_Ab
     /**
      * Save log
      *
-     * @param array $data
-     * @param string $id
+     * @param array{store_id: int, visitor_count: int, customer_count: int, add_date: string} $data
      */
-    public function saveLog($data, $id = null): void
+    public function saveLog(array $data, int|string|null $id = null): void
     {
         $adapter = $this->_getWriteAdapter();
         if (is_null($id)) {
