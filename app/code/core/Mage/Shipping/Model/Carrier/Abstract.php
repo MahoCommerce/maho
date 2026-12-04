@@ -27,9 +27,10 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
     protected $_code;
 
     /**
-     * Rates result
+     * The rates that a carrier reads from the response of its service. Each rate has the code of the method and its
+     * title and price.
      *
-     * @var array|null
+     * @var list<array{service: string, data: array{term: string|false, price_total: float|string}}>|null
      */
     protected $_rates;
 
@@ -57,7 +58,7 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
     /**
      * Container types that could be customized
      *
-     * @var array
+     * @var list<string>
      */
     protected $_customizableContainerTypes = [];
 
