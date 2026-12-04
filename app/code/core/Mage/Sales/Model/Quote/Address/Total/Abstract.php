@@ -8,6 +8,9 @@
  * @package Mage_Sales
  */
 
+/**
+ * @phpstan-type TotalConfig array{before: list<string>, after: list<string>, _code: string, ...<string, mixed>}
+ */
 abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
 {
     /**
@@ -229,9 +232,9 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
      * Process model configuration array.
      * This method can be used for changing models apply sort order
      *
-     * @param   array $config
+     * @param   TotalConfig $config
      * @param   Mage_Core_Model_Store $store
-     * @return  array
+     * @return  TotalConfig
      */
     public function processConfigArray($config, $store)
     {
