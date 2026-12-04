@@ -55,7 +55,7 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Cache of deleted rating data
      *
-     * @var array{}|array{ratingIds: list<int|string>, entityPkValue: ?int}
+     * @var array{}|array{ratingIds: list<int>, entityPkValue: ?int}
      */
     private array $_deleteCache = [];
 
@@ -355,7 +355,7 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Get rating IDs from review votes
      *
-     * @return list<int|string>
+     * @return list<int>
      */
     protected function _loadVotedRatingIds(int|string|null $reviewId): array
     {
@@ -367,14 +367,14 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
             ->from(['v' => $this->getTable('rating/rating_option_vote')], 'r.rating_id')
             ->joinInner(['r' => $this->getTable('rating/rating')], 'v.rating_id=r.rating_id')
             ->where('v.review_id = :revire_id');
-        return $adapter->fetchCol($select, [':revire_id' => $reviewId]);
+        return array_map(intval(...), $adapter->fetchCol($select, [':revire_id' => $reviewId]));
     }
 
     /**
      * Aggregate this review's ratings.
      * Useful, when changing the review.
      *
-     * @param list<int|string> $ratingIds
+     * @param list<int> $ratingIds
      */
     protected function _aggregateRatings(array $ratingIds, ?int $entityPkValue): static
     {

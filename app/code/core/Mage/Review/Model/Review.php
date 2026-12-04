@@ -314,11 +314,12 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @return list<int|string>|null
+     * @return list<int>|null
      */
     public function getStores(): ?array
     {
-        return $this->getData('stores');
+        $value = $this->getData('stores');
+        return $value === null ? null : array_values(array_map(intval(...), $value));
     }
 
     /**

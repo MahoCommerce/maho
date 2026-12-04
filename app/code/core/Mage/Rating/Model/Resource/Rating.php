@@ -96,14 +96,14 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Retrieve store IDs related to given rating
      *
-     * @return list<int|string>
+     * @return list<int>
      */
     public function getStores(int $ratingId): array
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getTable('rating/rating_store'), 'store_id')
             ->where('rating_id = ?', $ratingId);
-        return $this->_getReadAdapter()->fetchCol($select);
+        return array_map(intval(...), $this->_getReadAdapter()->fetchCol($select));
     }
 
     /**

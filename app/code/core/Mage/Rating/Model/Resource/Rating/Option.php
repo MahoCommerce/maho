@@ -58,9 +58,9 @@ class Mage_Rating_Model_Resource_Rating_Option extends Mage_Core_Model_Resource_
     /**
      * Option data
      *
-     * @var array<string, DbValue>|false|null
+     * @var array<string, DbValue>|null
      */
-    protected array|false|null $_optionData = null;
+    protected ?array $_optionData = null;
 
     /**
      * Option id
@@ -242,7 +242,7 @@ class Mage_Rating_Model_Resource_Rating_Option extends Mage_Core_Model_Resource_
 
             $data = $adapter->fetchRow($select, [':option_id' => $optionId]);
 
-            $this->_optionData = $data;
+            $this->_optionData = $data === false ? null : $data;
             $this->_optionId = $optionId;
             return $data;
         }
