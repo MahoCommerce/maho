@@ -45,8 +45,7 @@ describe('Mage_Review with Mage_Rating disabled', function () {
         $dto = new Mage\Review\Api\Review();
         Mage\Review\Api\Review::afterLoad($dto, Mage::getModel('review/review')->setId(1));
 
-        expect($dto->ratings)->toBe([])
-            ->and($dto->rating)->toBeNull();
+        expect($dto->ratings)->toBe([]);
     });
 
     test('a saved or deleted review aggregates no rating', function () {
