@@ -233,3 +233,24 @@ it('refuses a value with an ID that is not a value of the option', function (): 
         apiDelete("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", $token);
     }
 });
+
+it('writes an option with a token limited to a store view only with that store view', function (): void {
+    $productId = fixtures('product_id');
+    $token = serviceToken(['products/write', 'products/delete']);
+    $create = apiPost("/api/rest/v2/products/{$productId}/custom-options", ['title' => 'Engraving', 'type' => 'field'], $token);
+    $optionId = $create['json']['id'];
+    $storeId = (int) Mage::getModel('core/store')->load(OPTION_STORE_CODE, 'code')->getId();
+    $limited = serviceToken(['products/write'], [$storeId]);
+
+    try {
+        $default = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", ['title' => 'Monogram'], $limited);
+        $store = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}?store=" . OPTION_STORE_CODE, ['title' => 'Gravur'], $limited);
+
+        expect($default['status'])->toBe(403)
+            ->and($store['status'])->toBe(200)
+            ->and(optionStoreRead($productId, $optionId)['title'])->toBe('Engraving')
+            ->and(optionStoreRead($productId, $optionId, ['X-Store-Code' => OPTION_STORE_CODE])['title'])->toBe('Gravur');
+    } finally {
+        apiDelete("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", $token);
+    }
+});
