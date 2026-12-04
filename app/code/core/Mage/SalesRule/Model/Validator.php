@@ -342,15 +342,15 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      */
     public function processItems(iterable $items): Generator
     {
-        $processRewritten = static::class !== self::class
-            && new ReflectionMethod($this, 'process')->getDeclaringClass()->getName() !== self::class;
+        // A rewrite that does not call the native process() leaves usedNativeProcess false.
+        $classRewritten = static::class !== self::class;
         foreach ($this->getDiscountItems($items, resetAmounts: true) as $item) {
-            if ($processRewritten) {
+            if ($classRewritten) {
                 $this->usedNativeProcess = false;
                 $item->setAppliedRuleIds('');
             }
             $this->process($item);
-            if ($processRewritten && !$this->usedNativeProcess && ($ruleIds = $item->getAppliedRuleIds())) {
+            if ($classRewritten && !$this->usedNativeProcess && ($ruleIds = $item->getAppliedRuleIds())) {
                 $this->recordPercentageRulesById($item, $ruleIds);
             }
             yield $item;
