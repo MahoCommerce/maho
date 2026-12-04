@@ -38,13 +38,6 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
      */
     protected $_productLimit                = 250;
 
-    /**
-     * Cache of root category children ids
-     *
-     * @var array
-     */
-    protected $_rootChildrenIds             = [];
-
     #[\Override]
     protected function _construct(): void
     {
@@ -800,40 +793,6 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     }
 
     /**
-     * Retrieves all children ids of root category tree
-     * Actually this routine can be used to get children ids of any category, not only root.
-     * But as far as result is cached in memory, it's not recommended to do so.
-     *
-     * @param int $categoryId
-     * @param string $categoryPath
-     * @param bool $includeStart
-     * @return array<int, int|string>
-     */
-    public function getRootChildrenIds($categoryId, $categoryPath, $includeStart = true)
-    {
-        if (!isset($this->_rootChildrenIds[$categoryId])) {
-            // Select all descedant category ids
-            $adapter = $this->_getReadAdapter();
-            $select = $adapter->select()
-                ->from([$this->getTable('catalog/category')], ['entity_id'])
-                ->where('path LIKE ?', $categoryPath . '/%');
-
-            $categoryIds = [];
-            $rowSet = $adapter->fetchAll($select);
-            foreach ($rowSet as $row) {
-                $categoryIds[$row['entity_id']] = $row['entity_id'];
-            }
-            $this->_rootChildrenIds[$categoryId] = $categoryIds;
-        }
-
-        $categoryIds = $this->_rootChildrenIds[$categoryId];
-        if ($includeStart) {
-            $categoryIds[$categoryId] = $categoryId;
-        }
-        return $categoryIds;
-    }
-
-    /**
      * Retrieve category parent path
      *
      * @return string
@@ -1134,8 +1093,8 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
      * Finds and deletes all old category and category/product rewrites for store
      * left from the times when categories/products belonged to store
      *
-     * A plain SELECT finds the rewrites, so that a DELETE runs only when there is a rewrite to delete. A DELETE
-     * with "category_id NOT IN (...)" locked every catalog rewrite of the store on each category save.
+     * A plain SELECT finds the rewrites first, and the DELETE uses their IDs, so that it locks only the rows that it
+     * deletes.
      *
      * @param int $storeId
      * @return $this

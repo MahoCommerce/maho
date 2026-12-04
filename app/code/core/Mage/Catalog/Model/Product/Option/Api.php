@@ -177,7 +177,7 @@ class Mage_Catalog_Model_Product_Option_Api extends Mage_Catalog_Model_Api_Resou
 
                 $product->setHasOptions(true);
 
-                // The observers read the fields of the admin product form, so the request is empty, not the API call
+                // The observers read the admin product form. An API call has no form, so the observers get an empty request
                 Mage::dispatchEvent(
                     'catalog_product_prepare_save',
                     ['product' => $product, 'request' => new Mage_Core_Controller_Request_Http(new \Symfony\Component\HttpFoundation\Request())],

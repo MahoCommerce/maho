@@ -449,8 +449,8 @@ class Mage_Core_Model_Url extends \Maho\DataObject
     }
 
     /**
-     * Percent-encode the characters in $value that can end an HTML attribute or a JavaScript string,
-     * or start a character reference or a query string. The router decodes them.
+     * Percent-encode each character of $value that can end an HTML attribute or a JavaScript string.
+     * Also percent-encode "&" and "?", which start an HTML entity and a query string. The router decodes them.
      * "%" and "+" do not change, so a value that the caller encoded does not get a second encoding.
      */
     protected function encodeRouteParam(string $value): string

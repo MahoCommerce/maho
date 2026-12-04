@@ -318,11 +318,8 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
             Mage::throwException(Mage::helper('catalog')->__('Invalid image file type.'));
         }
 
-        $fileName       = Mage_Core_Model_File_Uploader::getCorrectFileName($pathinfo['basename']);
-        $dispretionPath = str_replace(DS, '/', Mage_Core_Model_File_Uploader::getDispretionPath($fileName));
-        $fileName       = $dispretionPath . '/' . $fileName;
-
-        $fileName = $this->_getNotDuplicatedFilename($fileName, $dispretionPath);
+        $fileName = $this->getStoredFileName($pathinfo['basename']);
+        $fileName = $this->_getNotDuplicatedFilename($fileName, dirname($fileName));
 
         try {
             $this->_getMount()->copyFromLocalFile($file, $this->_getConfig()->getTmpMediaStoragePath($fileName));
@@ -583,16 +580,21 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
         if ($tmpPath === null) {
             throw new Exception('Detected malicious path or filename input.');
         }
-        // The stored name comes from the file name only, as addImage() makes it, never from the folders in the request
-        $fileName = Mage_Core_Model_File_Uploader::getCorrectFileName(basename($tmpPath));
-        $destFile = $this->_getUniqueFileName(
-            str_replace(DS, '/', Mage_Core_Model_File_Uploader::getDispretionPath($fileName)) . '/' . $fileName,
-            '/',
-        );
+        // The stored name comes from the file name only, never from the folders in the request
+        $destFile = $this->_getUniqueFileName($this->getStoredFileName(basename($tmpPath)), '/');
 
         $this->_getMount()->move($tmpPath, $this->_getConfig()->getMediaStoragePath($destFile));
 
         return $destFile;
+    }
+
+    /**
+     * Return the stored name of the image file $baseName: the dispersion folders, then the corrected file name.
+     */
+    protected function getStoredFileName(string $baseName): string
+    {
+        $fileName = Mage_Core_Model_File_Uploader::getCorrectFileName($baseName);
+        return str_replace(DS, '/', Mage_Core_Model_File_Uploader::getDispretionPath($fileName)) . '/' . $fileName;
     }
 
     /**
