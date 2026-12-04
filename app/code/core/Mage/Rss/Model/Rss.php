@@ -10,28 +10,48 @@
 
 declare(strict_types=1);
 
+/**
+ * @phpstan-type FeedHeader array{title?: string, description?: string, link?: string, charset?: string, language?: ?string}
+ * @phpstan-type FeedEntry array{title: ?string, link: string, description: string, author?: string, guid?: string, pubDate?: string}
+ * @phpstan-type FeedArray array{title?: string, description?: string, link?: string, charset?: string, language?: ?string, entries?: list<FeedEntry>}
+ */
 class Mage_Rss_Model_Rss
 {
+    /**
+     * @var FeedArray
+     */
     protected array $_feedArray = [];
 
+    /**
+     * @param FeedHeader $data
+     */
     public function _addHeader(array $data = []): self
     {
         $this->_feedArray = $data;
         return $this;
     }
 
+    /**
+     * @param list<FeedEntry> $entries
+     */
     public function _addEntries(array $entries): self
     {
         $this->_feedArray['entries'] = $entries;
         return $this;
     }
 
+    /**
+     * @param FeedEntry $entry
+     */
     public function _addEntry(array $entry): self
     {
         $this->_feedArray['entries'][] = $entry;
         return $this;
     }
 
+    /**
+     * @return FeedArray
+     */
     public function getFeedArray(): array
     {
         return $this->_feedArray;
@@ -96,6 +116,8 @@ class Mage_Rss_Model_Rss
 
     /**
      * Add an RSS item to the channel
+     *
+     * @param FeedEntry $entry
      */
     private function addItem(DOMDocument $dom, DOMElement $channel, array $entry): void
     {

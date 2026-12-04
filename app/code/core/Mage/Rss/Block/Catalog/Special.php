@@ -8,6 +8,9 @@
  * @package Mage_Rss
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Rss_Block_Catalog_Special extends Mage_Rss_Block_Catalog_Abstract
 {
     /**
@@ -79,23 +82,13 @@ class Mage_Rss_Block_Catalog_Special extends Mage_Rss_Block_Catalog_Abstract
         ];
         $rssObj->_addHeader($data);
 
-        /** @var array[] $results */
         $results = [];
-
-        /*
-        using resource iterator to load the data one by one
-        instead of loading all at the same time. loading all data at the same time can cause the big memory allocation.
-        */
-        Mage::getSingleton('core/resource_iterator')->walk(
-            $specials->getSelect(),
-            [function (array $args) use (&$results): void {
-                $row = $this->addSpecialXmlCallback($args);
-                if ($row !== null) {
-                    $results[] = $row;
-                }
-            }],
-            ['rssObj' => $rssObj],
-        );
+        foreach ($specials->getConnection()->fetchAll($specials->getSelect()) as $idx => $specialRow) {
+            $row = $this->addSpecialXmlCallback(['rssObj' => $rssObj, 'row' => $specialRow, 'idx' => $idx]);
+            if ($row !== null) {
+                $results[] = $row;
+            }
+        }
 
         if (count($results)) {
             /** @var Mage_Catalog_Helper_Image $imageHelper */
@@ -152,6 +145,9 @@ class Mage_Rss_Block_Catalog_Special extends Mage_Rss_Block_Catalog_Abstract
 
     /**
      * Return the row of a special price product for the feed, or null if an observer excludes the product.
+     *
+     * @param array{rssObj: Mage_Rss_Model_Rss, row: array<string, DbValue>, idx: int} $args
+     * @return array<string, DbValue>|null
      */
     public function addSpecialXmlCallback(array $args): ?array
     {
@@ -168,7 +164,7 @@ class Mage_Rss_Block_Catalog_Special extends Mage_Rss_Block_Catalog_Abstract
         // add row to result and determine whether special price is active (less or equal to the final price)
         $row = $args['row'];
         $row['use_special'] = false;
-        $row['allowed_price_in_rss'] = $product->getAllowedPriceInRss();
+        $row['allowed_price_in_rss'] = (bool) $product->getAllowedPriceInRss();
         if (isset($row['special_to_date']) && $row['final_price'] <= $row['special_price']
             && $row['allowed_price_in_rss']
         ) {

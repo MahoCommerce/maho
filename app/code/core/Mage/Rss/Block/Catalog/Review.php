@@ -8,6 +8,9 @@
  * @package Mage_Rss
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Rss_Block_Catalog_Review extends Mage_Rss_Block_Abstract
 {
     /**
@@ -69,9 +72,9 @@ class Mage_Rss_Block_Catalog_Review extends Mage_Rss_Block_Abstract
     /**
      * Format single RSS element
      *
-     * @param array $args
+     * @param array{rssObj: Mage_Rss_Model_Rss, reviewModel: Mage_Review_Model_Review, row: array<string, DbValue>, idx: int} $args
      */
-    public function addReviewItemXmlCallback($args): void
+    public function addReviewItemXmlCallback(array $args): void
     {
         $rssObj = $args['rssObj'];
         $row = $args['row'];
