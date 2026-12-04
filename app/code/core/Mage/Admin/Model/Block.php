@@ -39,7 +39,7 @@ class Mage_Admin_Model_Block extends Mage_Core_Model_Abstract
 
         $disallowedBlockNames = Mage::helper('admin/block')->getDisallowedBlockNames();
         if (in_array($this->getBlockName(), $disallowedBlockNames)
-            || Mage::helper('admin/block')->isTypeDisallowed((string) $this->getBlockName())
+            || Mage::getSingleton('core/layout_validator')->isBlockTypeDisallowed((string) $this->getBlockName())
         ) {
             $errors[] = Mage::helper('adminhtml')->__('Block Name is disallowed.');
         }

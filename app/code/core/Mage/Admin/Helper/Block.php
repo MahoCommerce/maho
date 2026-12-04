@@ -30,19 +30,8 @@ class Mage_Admin_Helper_Block extends Mage_Core_Helper_Abstract
      */
     public function isTypeAllowed($type)
     {
-        return is_string($type) && isset($this->_allowedTypes[$type]) && !$this->isTypeDisallowed($type);
-    }
-
-    /**
-     * Return true when a custom layout update cannot create a block of $type: an admin block, or a class on
-     * the validators/custom_layout/disallowed_block list or a subclass of one. The check uses the class that
-     * $type gives, so another spelling of the same block gets the same result.
-     */
-    public function isTypeDisallowed(string $type): bool
-    {
-        $update = new \Maho\Simplexml\Element('<config/>');
-        $update->addChild('block')->addAttribute('type', $type);
-        return !Mage::getModel('core/layout_validator')->isValid($update);
+        return is_string($type) && isset($this->_allowedTypes[$type])
+            && !Mage::getSingleton('core/layout_validator')->isBlockTypeDisallowed($type);
     }
 
     /**
