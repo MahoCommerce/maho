@@ -12,6 +12,7 @@ use PaypalServerSdkLib\PaypalServerSdkClientBuilder;
 use PaypalServerSdkLib\PaypalServerSdkClient;
 use PaypalServerSdkLib\Authentication\ClientCredentialsAuthCredentialsBuilder;
 use PaypalServerSdkLib\Environment;
+use PaypalServerSdkLib\Http\ApiResponse;
 use PaypalServerSdkLib\Logging\LoggingConfigurationBuilder;
 use PaypalServerSdkLib\Logging\RequestLoggingConfigurationBuilder;
 use PaypalServerSdkLib\Logging\ResponseLoggingConfigurationBuilder;
@@ -103,7 +104,7 @@ class Maho_Paypal_Model_Api_Client
         $orderRequest['paypalRequestId'] ??= uniqid('maho-', true);
         $orderRequest['prefer'] = 'return=representation';
         $response = $this->getSdkClient()->getOrdersController()->createOrder($orderRequest);
-        return $this->_decodeResponse($response);
+        return $this->_decodeResponse($response, __FUNCTION__);
     }
 
     public function getOrder(string $orderId, ?string $fields = null): array
@@ -113,7 +114,7 @@ class Maho_Paypal_Model_Api_Client
             $options['fields'] = $fields;
         }
         $response = $this->getSdkClient()->getOrdersController()->getOrder($options);
-        return $this->_decodeResponse($response);
+        return $this->_decodeResponse($response, __FUNCTION__);
     }
 
     public function patchOrder(string $orderId, array $patchOperations): void
@@ -137,7 +138,7 @@ class Maho_Paypal_Model_Api_Client
             'id' => $orderId,
             'body' => new \stdClass(),
         ]);
-        return $this->_decodeResponse($response);
+        return $this->_decodeResponse($response, __FUNCTION__);
     }
 
     public function captureOrder(string $orderId): array
@@ -146,7 +147,7 @@ class Maho_Paypal_Model_Api_Client
             'id' => $orderId,
             'body' => new \stdClass(),
         ]);
-        return $this->_decodeResponse($response);
+        return $this->_decodeResponse($response, __FUNCTION__);
     }
 
     public function captureAuthorization(string $authorizationId, array $body = []): array
@@ -155,7 +156,7 @@ class Maho_Paypal_Model_Api_Client
             'authorizationId' => $authorizationId,
             'body' => $body ?: new \stdClass(),
         ]);
-        return $this->_decodeResponse($response);
+        return $this->_decodeResponse($response, __FUNCTION__);
     }
 
     public function refundCapture(string $captureId, array $body = []): array
@@ -164,7 +165,7 @@ class Maho_Paypal_Model_Api_Client
             'captureId' => $captureId,
             'body' => $body ?: new \stdClass(),
         ]);
-        return $this->_decodeResponse($response);
+        return $this->_decodeResponse($response, __FUNCTION__);
     }
 
     public function voidAuthorization(string $authorizationId): array
@@ -172,7 +173,7 @@ class Maho_Paypal_Model_Api_Client
         $response = $this->getSdkClient()->getPaymentsController()->voidPayment([
             'authorizationId' => $authorizationId,
         ]);
-        return $this->_decodeResponse($response);
+        return $this->_decodeResponse($response, __FUNCTION__);
     }
 
     public function getAuthorization(string $authorizationId): array
@@ -180,7 +181,7 @@ class Maho_Paypal_Model_Api_Client
         $response = $this->getSdkClient()->getPaymentsController()->getAuthorizedPayment([
             'authorizationId' => $authorizationId,
         ]);
-        return $this->_decodeResponse($response);
+        return $this->_decodeResponse($response, __FUNCTION__);
     }
 
     public function getCapture(string $captureId): array
@@ -188,19 +189,19 @@ class Maho_Paypal_Model_Api_Client
         $response = $this->getSdkClient()->getPaymentsController()->getCapturedPayment([
             'captureId' => $captureId,
         ]);
-        return $this->_decodeResponse($response);
+        return $this->_decodeResponse($response, __FUNCTION__);
     }
 
     public function createSetupToken(array $body): array
     {
         $response = $this->getSdkClient()->getVaultController()->createSetupToken(['body' => $body]);
-        return $this->_decodeResponse($response);
+        return $this->_decodeResponse($response, __FUNCTION__);
     }
 
     public function createPaymentToken(array $body): array
     {
         $response = $this->getSdkClient()->getVaultController()->createPaymentToken(['body' => $body]);
-        return $this->_decodeResponse($response);
+        return $this->_decodeResponse($response, __FUNCTION__);
     }
 
     public function listPaymentTokens(string $customerId): array
@@ -208,12 +209,13 @@ class Maho_Paypal_Model_Api_Client
         $response = $this->getSdkClient()->getVaultController()->listCustomerPaymentTokens([
             'customerId' => $customerId,
         ]);
-        return $this->_decodeResponse($response);
+        return $this->_decodeResponse($response, __FUNCTION__);
     }
 
     public function deletePaymentToken(string $tokenId): void
     {
-        $this->getSdkClient()->getVaultController()->deletePaymentToken($tokenId);
+        $response = $this->getSdkClient()->getVaultController()->deletePaymentToken($tokenId);
+        $this->_decodeResponse($response, __FUNCTION__);
     }
 
     public function generateClientToken(): string
@@ -339,8 +341,27 @@ class Maho_Paypal_Model_Api_Client
         return true;
     }
 
-    protected function _decodeResponse(mixed $response): array
+    /**
+     * @return array<mixed>
+     * @throws Maho_Paypal_Model_Api_Exception When PayPal answers with an error status
+     */
+    protected function _decodeResponse(mixed $response, string $operation): array
     {
+        if ($response instanceof ApiResponse && $response->isError()) {
+            $body = $response->getBody();
+            $error = is_string($body) && json_validate($body) ? json_decode($body, true) : null;
+            $exception = new Maho_Paypal_Model_Api_Exception($operation, (int) $response->getStatusCode(), is_array($error) ? $error : []);
+            Mage::log(sprintf(
+                'PayPal %s failed: HTTP %d, issue %s, debug_id %s: %s',
+                $operation,
+                $exception->getHttpStatus(),
+                $exception->getIssue() ?? 'none',
+                $exception->getDebugId() ?? 'none',
+                is_string($body) ? $body : '',
+            ), Mage::LOG_ERROR, 'paypal.log');
+            throw $exception;
+        }
+
         if (is_object($response) && method_exists($response, 'getResult')) {
             $result = $response->getResult();
             if (is_object($result)) {
