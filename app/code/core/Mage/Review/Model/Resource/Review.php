@@ -293,7 +293,8 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
             $object->load($object->getReviewId());
         }
 
-        if (Mage::helper('review')->isModuleEnabled('Mage_Rating')) {
+        $isRatingEnabled = Mage::helper('review')->isModuleEnabled('Mage_Rating');
+        if ($isRatingEnabled) {
             $ratingSummaries = Mage::getModel('rating/rating')->getEntitySummary($object->getEntityPkValue(), false);
         } else {
             // Without ratings, each store still gets its count of reviews
@@ -332,8 +333,11 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
             $data->setReviewsCount($reviewsCount)
                 ->setEntityPkValue($object->getEntityPkValue())
                 ->setEntityType($object->getEntityId())
-                ->setRatingSummary(($ratingSummary > 0) ? $ratingSummary : 0)
                 ->setStoreId($ratingSummaryObject->getStoreId());
+            // Without ratings, a stored summary keeps the stars of its votes for when Rating is enabled again
+            if ($isRatingEnabled || empty($oldData['primary_id'])) {
+                $data->setRatingSummary(($ratingSummary > 0) ? $ratingSummary : 0);
+            }
 
             $writeAdapter->beginTransaction();
             try {
