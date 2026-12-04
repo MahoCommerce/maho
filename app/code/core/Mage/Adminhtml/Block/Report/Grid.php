@@ -137,17 +137,9 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
             $filter = base64_decode($filter);
             parse_str(urldecode($filter), $data);
 
-            if (!isset($data['report_from'])) {
-                // getting all reports from 2001 year
-                $date = new DateTime('2001-01-01');
-                $data['report_from'] = $date->format($this->getLocale()->getDateFormat('short'));
-            }
-
-            if (!isset($data['report_to'])) {
-                // getting all reports from 2001 year
-                $date = new DateTime();
-                $data['report_to'] = $date->format($this->getLocale()->getDateFormat('short'));
-            }
+            // getting all reports from 2001 year
+            $data['report_from'] ??= '2001-01-01';
+            $data['report_to'] ??= new DateTime()->format('Y-m-d');
 
             $this->_setFilterValues($data);
         } elseif ($filter && is_array($filter)) {
@@ -166,7 +158,7 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
              * Validate from and to date
              */
             try {
-                // Use the same format that was used to write the data (locale-specific short date format)
+                // The date inputs send Y-m-d, which new DateTime() reads; an older link can hold the short date of the locale
                 $shortDateFormat = $this->getLocale()->getDateFormat('short');
                 $fromValue = $this->getFilter('report_from');
                 $from = DateTime::createFromFormat($shortDateFormat, $fromValue) ?: new DateTime($fromValue);

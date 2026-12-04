@@ -68,3 +68,33 @@ it('titles each day of a report in the format of the locale', function (): void 
 
     expect(array_column($collection->getIntervals(), 'title'))->toBe(['12/24/26', '12/25/26']);
 });
+
+/**
+ * Run the collection setup of a report grid with the filter $filter, as the URL of the grid sends it.
+ */
+function localeDateReportGrid(string $filter): Mage_Adminhtml_Block_Report_Grid
+{
+    $block = Mage::app()->getLayout()->createBlock('adminhtml/report_grid');
+    $request = Mage::app()->getRequest();
+    $request->setParam('filter', base64_encode($filter));
+    try {
+        (fn() => $this->_prepareCollection())->call($block);
+    } finally {
+        $request->setParam('filter', null);
+    }
+    return $block;
+}
+
+it('fills a missing date of the report filter in the format of the date input', function (): void {
+    $block = localeDateReportGrid('report_period=year');
+
+    expect($block->getFilter('report_from'))->toBe('2001-01-01')
+        ->and($block->getFilter('report_to'))->toBe(new DateTime()->format('Y-m-d'))
+        ->and(array_column($block->getCollection()->getIntervals(), 'title')[0] ?? null)->toBe('2001');
+});
+
+it('reads the dates of the report filter that a date input sends', function (): void {
+    $block = localeDateReportGrid('report_period=day&report_from=2026-12-24&report_to=2026-12-25');
+
+    expect(array_column($block->getCollection()->getIntervals(), 'title'))->toBe(['12/24/26', '12/25/26']);
+});
