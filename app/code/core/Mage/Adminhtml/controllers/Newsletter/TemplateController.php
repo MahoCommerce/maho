@@ -120,6 +120,7 @@ class Mage_Adminhtml_Newsletter_TemplateController extends Mage_Adminhtml_Contro
     #[Maho\Config\Route('/admin/newsletter_template/drop')]
     public function dropAction(): void
     {
+        $this->getResponse()->setHeader('Content-Security-Policy', 'sandbox allow-popups allow-popups-to-escape-sandbox', true);
         $request = $this->getRequest();
         if ($request->getParam('text') && !$request->getPost('text')) {
             $this->getResponse()->setRedirect($this->getUrl('*/newsletter_template'));

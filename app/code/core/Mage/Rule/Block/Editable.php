@@ -24,15 +24,16 @@ class Mage_Rule_Block_Editable extends Mage_Core_Block_Abstract implements \Maho
             $valueName = '...';
         }
 
+        $helper = Mage::helper('core');
         if ($element->getShowAsText()) {
             $html = ' <input type="hidden" class="hidden" id="'
-                . $element->getHtmlId()
-                . '" name="' . $element->getName()
-                . '" value="' . $element->getValue() . '"/> '
+                . $helper->escapeHtml($element->getHtmlId())
+                . '" name="' . $helper->escapeHtml($element->getName())
+                . '" value="' . $helper->escapeHtml((string) $element->getValue()) . '"/> '
                 . htmlspecialchars($valueName) . '&nbsp;';
         } else {
             $html = ' <span class="rule-param"'
-                . ($element->getParamId() ? ' id="' . $element->getParamId() . '"' : '') . '>'
+                . ($element->getParamId() ? ' id="' . $helper->escapeHtml($element->getParamId()) . '"' : '') . '>'
                 . '<a href="javascript:void(0)" class="label">';
 
             $html .= Mage::helper('core')->escapeHtml(Mage::helper('core/string')->truncate($valueName, 100, '...'));

@@ -21,7 +21,7 @@
         <?= $this->getChildHtml('message') ?>
     </div>
     <div id="order-customer-selector" style="display:<?= $this->getCustomerSelectorDisplay() ?>">
-        <?php if (!$this->getCustomerId()): ?>
+        <?php if ($this->canSelectCustomer()): ?>
             <?= $this->getChildHtml('customer') ?>
         <?php endif ?>
     </div>

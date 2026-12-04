@@ -172,6 +172,7 @@ Product.Gallery = class {
         this.getElement('list').insertAdjacentHTML('beforeend', html);
 
         document.getElementById(vars.id).querySelectorAll('input[type="radio"]').forEach(function (radio) {
+            radio.value = image.file;
             radio.addEventListener('change', this.onChangeRadio);
         }.bind(this));
     }

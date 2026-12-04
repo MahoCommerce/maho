@@ -27,7 +27,7 @@ $_items = $_helper->getItemCount() > 0 ? $_helper->getItemCollection() : null;
         <?php foreach ($_items as $_index => $_item): ?>
             <li class="item">
                 <input type="hidden" class="compare-item-id" value="<?= $_item->getId() ?>">
-                <form action="<?= $this->escapeUrl($_helper->getRemoveUrl($_item)) ?>" method="post" class="inline" onsubmit="return confirm('<?= $this->jsQuoteEscape($this->__('Are you sure you would like to remove this item from the compare products?')) ?>')">
+                <form action="<?= $this->escapeUrl($_helper->getRemoveUrl($_item)) ?>" method="post" class="inline" onsubmit="return confirm(<?= $this->escapeHtml($this->jsEscape($this->__('Are you sure you would like to remove this item from the compare products?'))) ?>)">
                     <?= $this->getBlockHtml('formkey') ?>
                     <button type="submit" title="<?= $this->quoteEscape($this->__('Remove This Item')) ?>" class="btn-remove"><?= $this->__('Remove This Item') ?></button>
                 </form>
@@ -37,7 +37,7 @@ $_items = $_helper->getItemCount() > 0 ? $_helper->getItemCollection() : null;
         </ol>
         <div class="actions">
             <button type="button" title="<?= $this->quoteEscape($this->__('Compare')) ?>" class="button" onclick="popWin('<?= $_helper->getListUrl() ?>','compare','top:0,left:0,width=820,height=600,resizable=yes,scrollbars=yes')"><?= $this->__('Compare') ?></button>
-            <form action="<?= $this->escapeUrl($_helper->getClearListUrl()) ?>" method="post" class="inline" onsubmit="return confirm('<?= $this->jsQuoteEscape($this->__('Are you sure you would like to remove all products from your comparison?')) ?>')">
+            <form action="<?= $this->escapeUrl($_helper->getClearListUrl()) ?>" method="post" class="inline" onsubmit="return confirm(<?= $this->escapeHtml($this->jsEscape($this->__('Are you sure you would like to remove all products from your comparison?'))) ?>)">
                 <?= $this->getBlockHtml('formkey') ?>
                 <button type="submit" class="btn-link"><?= $this->__('Clear All') ?></button>
             </form>

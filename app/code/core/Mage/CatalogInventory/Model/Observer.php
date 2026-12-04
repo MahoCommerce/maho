@@ -722,7 +722,8 @@ class Mage_CatalogInventory_Model_Observer
     }
 
     /**
-     * Return creditmemo items qty to stock
+     * Return the items of a new credit memo to stock. A later save of the credit memo, such as a cancel, does not
+     * return them again.
      *
      * @param \Maho\Event\Observer $observer
      */
@@ -731,6 +732,9 @@ class Mage_CatalogInventory_Model_Observer
     {
         /** @var Mage_Sales_Model_Order_Creditmemo $creditmemo */
         $creditmemo = $observer->getEvent()->getCreditmemo();
+        if (!$creditmemo->isObjectNew()) {
+            return;
+        }
         $items = [];
         foreach ($creditmemo->getAllItems() as $item) {
             /** @var Mage_Sales_Model_Order_Creditmemo_Item $item */

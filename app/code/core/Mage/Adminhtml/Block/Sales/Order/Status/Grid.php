@@ -78,7 +78,7 @@ class Mage_Adminhtml_Block_Sales_Order_Status_Grid extends Mage_Adminhtml_Block_
 
     public function decorateLabel(string $value, \Maho\DataObject $row, Mage_Adminhtml_Block_Widget_Grid_Column $column, bool $isExport): string
     {
-        return "<span class='order-status-color-marker' style='background:{$row['color']}'></span> {$value}";
+        return "<span class='order-status-color-marker' style='background:" . $this->escapeHtml((string) $row['color']) . "'></span> {$value}";
     }
 
     public function decorateState(string $value, \Maho\DataObject $row, Mage_Adminhtml_Block_Widget_Grid_Column $column, bool $isExport): string

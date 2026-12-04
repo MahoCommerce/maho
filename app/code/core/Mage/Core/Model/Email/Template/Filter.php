@@ -146,6 +146,9 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
         }
         if (!isset($method) || !is_string($method) || !method_exists($block, $method)) {
             $method = 'toHtml';
+        } elseif (strcasecmp($method, 'toHtml') !== 0 && !$this->isMethodCallAllowed($block, $method, [])) {
+            $this->logDisallowedMethodCall($block, $method);
+            $method = 'toHtml';
         }
         return $block->$method();
     }

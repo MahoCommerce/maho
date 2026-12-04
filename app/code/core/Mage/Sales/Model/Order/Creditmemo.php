@@ -811,7 +811,10 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
             }
         }
 
-        return parent::_afterSave();
+        parent::_afterSave();
+        // The save_after observers see a new credit memo once, so a later save of this instance does not register it again
+        $this->isObjectNew(false);
+        return $this;
     }
 
     /**

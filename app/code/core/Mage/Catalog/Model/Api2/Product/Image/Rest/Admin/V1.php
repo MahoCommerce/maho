@@ -46,7 +46,7 @@ class Mage_Catalog_Model_Api2_Product_Image_Rest_Admin_V1 extends Mage_Catalog_M
             $ioAdapter = new \Maho\Io\File();
             $ioAdapter->checkAndCreateFolder($apiTempDir);
             $ioAdapter->open(['path' => $apiTempDir]);
-            $ioAdapter->write($imageFileName, $imageFileContent, 0666);
+            $ioAdapter->filePutContent($imageFileName, $imageFileContent);
             unset($imageFileContent);
 
             // try to create Image object to check if image data is valid

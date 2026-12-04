@@ -40,7 +40,8 @@ class Mage_Core_Service_Email_Template
      * Save $template. The transport puts its input into the template through the setters first.
      * The name, the subject and the text must be set, and only the text may hold HTML tags. The text keeps its
      * template directives as they are, because only an admin user writes a template. A plain text template has
-     * no styles. The model refuses a name that another template has.
+     * no styles. The original template is a default template of the config, or none. The model refuses a name that
+     * another template has.
      *
      * @throws Mage_Core_Exception_Conflict when another template has the name
      * @throws Mage_Core_Exception_Input with one error for each invalid field
@@ -82,6 +83,9 @@ class Mage_Core_Service_Email_Template
         if ($type === Mage_Core_Model_Template::TYPE_TEXT) {
             $template->setData('template_styles', '');
         }
+        if (!isset(Mage_Core_Model_Email_Template::getDefaultTemplates()[(string) $template->getOrigTemplateCode()])) {
+            $template->setOrigTemplateCode(null);
+        }
         $template->save();
         return $template;
     }
@@ -100,7 +104,6 @@ class Mage_Core_Service_Email_Template
             'template_styles' => $helper->__('Template Styles'),
             'template_sender_name' => $helper->__('Sender Name'),
             'template_sender_email' => $helper->__('Sender Email'),
-            'orig_template_code' => $helper->__('Original Template'),
             'orig_template_variables' => $helper->__('Template Variables'),
         ];
     }

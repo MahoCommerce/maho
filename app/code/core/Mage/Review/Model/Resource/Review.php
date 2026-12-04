@@ -288,13 +288,20 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
     {
         $readAdapter  = $this->_getReadAdapter();
         $writeAdapter = $this->_getWriteAdapter();
-        $ratingModel  = Mage::getModel('rating/rating');
 
         if (!$object->getEntityPkValue() && $object->getId()) {
             $object->load($object->getReviewId());
         }
 
-        $ratingSummaries = $ratingModel->getEntitySummary($object->getEntityPkValue(), false);
+        if (Mage::helper('review')->isModuleEnabled('Mage_Rating')) {
+            $ratingSummaries = Mage::getModel('rating/rating')->getEntitySummary($object->getEntityPkValue(), false);
+        } else {
+            // Without ratings, each store still gets its count of reviews
+            $ratingSummaries = [];
+            foreach (Mage::app()->getStores(true) as $store) {
+                $ratingSummaries[] = new \Maho\DataObject(['store_id' => $store->getId(), 'count' => 0, 'sum' => 0]);
+            }
+        }
 
         foreach ($ratingSummaries as $ratingSummaryObject) {
             if ($ratingSummaryObject->getCount()) {
@@ -352,7 +359,7 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
     protected function _loadVotedRatingIds($reviewId)
     {
         $adapter = $this->_getReadAdapter();
-        if (empty($reviewId)) {
+        if (empty($reviewId) || !Mage::helper('review')->isModuleEnabled('Mage_Rating')) {
             return [];
         }
         $select = $adapter->select()

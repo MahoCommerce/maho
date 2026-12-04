@@ -217,6 +217,9 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
      */
     public function addReviewSummary()
     {
+        if (!Mage::helper('review')->isModuleEnabled('Mage_Rating')) {
+            return $this;
+        }
         foreach ($this->getItems() as $item) {
             $model = Mage::getModel('rating/rating');
             $model->getReviewSummary($item->getReviewId());
@@ -232,6 +235,9 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
      */
     public function addRateVotes()
     {
+        if (!Mage::helper('review')->isModuleEnabled('Mage_Rating')) {
+            return $this;
+        }
         foreach ($this->getItems() as $item) {
             $votesCollection = Mage::getModel('rating/rating_option_vote')
                 ->getResourceCollection()

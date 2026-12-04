@@ -55,11 +55,14 @@ class Mage_Review_Block_Customer_View extends Mage_Catalog_Block_Product_Abstrac
     }
 
     /**
-     * @return Mage_Rating_Model_Resource_Rating_Option_Vote_Collection
+     * @return Mage_Rating_Model_Resource_Rating_Option_Vote_Collection|false false when the review has no vote, or when Mage_Rating is disabled
      * @throws Mage_Core_Model_Store_Exception
      */
     public function getRating()
     {
+        if (!Mage::helper('review')->isModuleEnabled('Mage_Rating')) {
+            return false;
+        }
         if (!$this->getRatingCollection()) {
             $ratingCollection = Mage::getModel('rating/rating_option_vote')
                 ->getResourceCollection()

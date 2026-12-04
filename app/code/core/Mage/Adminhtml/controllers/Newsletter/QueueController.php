@@ -56,6 +56,7 @@ class Mage_Adminhtml_Newsletter_QueueController extends Mage_Adminhtml_Controlle
     #[Maho\Config\Route('/admin/newsletter_queue/drop')]
     public function dropAction(): void
     {
+        $this->getResponse()->setHeader('Content-Security-Policy', 'sandbox allow-popups allow-popups-to-escape-sandbox', true);
         $request = $this->getRequest();
         if ($request->getParam('text') && !$request->getPost('text')) {
             $this->getResponse()->setRedirect($this->getUrl('*/newsletter_queue'));

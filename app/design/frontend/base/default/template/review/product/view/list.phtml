@@ -22,7 +22,7 @@
         </div>
         <div class="rv-list">
         <?php foreach ($_items as $_review): ?>
-            <?php $_votes = $_review->getRatingVotes() ?>
+            <?php $_votes = $_review->getRatingVotes() ?? [] ?>
             <article class="rv-card">
                 <header class="rc-header">
                     <div class="rc-author">

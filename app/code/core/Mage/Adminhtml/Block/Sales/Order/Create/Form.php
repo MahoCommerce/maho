@@ -47,6 +47,14 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Form extends Mage_Adminhtml_Block_
         return $this->_hasCustomer() ? 'none' : 'block';
     }
 
+    /**
+     * Return true when the order has no customer and the admin may create orders. The grid of all customers needs both.
+     */
+    public function canSelectCustomer(): bool
+    {
+        return !$this->getCustomerId() && Mage::getSingleton('admin/session')->isAllowed('sales/order/actions/create');
+    }
+
     public function getStoreSelectorDisplay(): string
     {
         return $this->_hasCustomer() && !$this->getStoreId() ? 'block' : 'none';

@@ -56,7 +56,9 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
      */
     protected function _getNewConditionModelInstance($modelClass)
     {
-        if (empty($modelClass)) {
+        if (!is_string($modelClass) || $modelClass === ''
+            || !is_a(Mage::getConfig()->getModelClassName($modelClass), Mage_Rule_Model_Condition_Abstract::class, true)
+        ) {
             return false;
         }
 

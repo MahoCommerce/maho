@@ -437,7 +437,7 @@ class Mage_Core_Model_Url extends \Maho\DataObject
                     if (is_null($value) || $value === false || $value === '' || !is_scalar($value)) {
                         continue;
                     }
-                    $routePath .= $key . '/' . $value . '/';
+                    $routePath .= $this->encodeRouteParam((string) $key) . '/' . $this->encodeRouteParam((string) $value) . '/';
                 }
             }
             if ($routePath != '' && !str_ends_with($routePath, '/')) {
@@ -446,6 +446,20 @@ class Mage_Core_Model_Url extends \Maho\DataObject
             $this->setData('route_path', $routePath);
         }
         return $this->_getData('route_path');
+    }
+
+    /**
+     * Percent-encode the characters in $value that can end an HTML attribute or a JavaScript string,
+     * or start a character reference or a query string. The router decodes them.
+     * "%" and "+" do not change, so a value that the caller encoded does not get a second encoding.
+     */
+    protected function encodeRouteParam(string $value): string
+    {
+        return (string) preg_replace_callback(
+            '/[\x00-\x20"&\'<>?\\\\`\x7F]/',
+            static fn(array $match): string => rawurlencode($match[0]),
+            $value,
+        );
     }
 
     /**
@@ -762,7 +776,7 @@ class Mage_Core_Model_Url extends \Maho\DataObject
                 continue;
             }
             if ($area === 'adminhtml') {
-                $path .= '/' . $key . '/' . $value;
+                $path .= '/' . $this->encodeRouteParam((string) $key) . '/' . $this->encodeRouteParam((string) $value);
             } else {
                 $this->setQueryParam($key, $value);
             }

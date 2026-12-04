@@ -1134,31 +1134,38 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
      * Finds and deletes all old category and category/product rewrites for store
      * left from the times when categories/products belonged to store
      *
+     * A plain SELECT finds the rewrites, so that a DELETE runs only when there is a rewrite to delete. A DELETE
+     * with "category_id NOT IN (...)" locked every catalog rewrite of the store on each category save.
+     *
      * @param int $storeId
      * @return $this
      */
     public function clearStoreCategoriesInvalidRewrites($storeId)
     {
-        // Form a list of all current store categories ids
-        $store          = $this->getStores($storeId);
+        $store = $this->getStores($storeId);
         if (!$store instanceof Mage_Core_Model_Store) {
             return $this;
         }
 
-        $rootCategoryId = $store->getRootCategoryId();
-        if (!$rootCategoryId) {
+        $rootCategoryId = (int) $store->getRootCategoryId();
+        $rootCategoryPath = (string) $store->getRootCategoryPath();
+        // Without the root path, NOT LIKE matches every category
+        if (!$rootCategoryId || $rootCategoryPath === '') {
             return $this;
         }
-        $categoryIds = $this->getRootChildrenIds($rootCategoryId, $store->getRootCategoryPath());
 
-        // Remove all store catalog rewrites that are for some category or category/product not within store categories
-        $where   = [
-            'store_id = ?' => $storeId,
-            'category_id IS NOT NULL', // For sure check that it's a catalog rewrite
-            'category_id NOT IN (?)' => $categoryIds,
-        ];
+        // The foreign key on category_id deletes the rewrites of a deleted category, so each rewrite has a category
+        $adapter = $this->_getWriteAdapter();
+        $select = $adapter->select()
+            ->from(['rewrite' => $this->getMainTable()], ['rewrite.' . $this->getIdFieldName()])
+            ->join(['category' => $this->getTable('catalog/category')], 'category.entity_id = rewrite.category_id', [])
+            ->where('rewrite.store_id = ?', (int) $storeId)
+            ->where('category.entity_id <> ?', $rootCategoryId)
+            ->where('category.path NOT LIKE ?', $rootCategoryPath . '/%');
 
-        $this->_getWriteAdapter()->delete($this->getMainTable(), $where);
+        foreach (array_chunk($adapter->fetchCol($select), 1000) as $rewriteIds) {
+            $adapter->delete($this->getMainTable(), [$this->getIdFieldName() . ' IN (?)' => $rewriteIds]);
+        }
 
         return $this;
     }

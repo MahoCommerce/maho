@@ -96,6 +96,20 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Media extends Mage_C
     }
 
     /**
+     * @return list<int> the value IDs of the images of the product $productId in the gallery attribute $attributeId
+     */
+    public function getValueIds(int $productId, int $attributeId): array
+    {
+        $adapter = $this->_getReadAdapter();
+        $select = $adapter->select()
+            ->from($this->getMainTable(), 'value_id')
+            ->where('entity_id = ?', $productId)
+            ->where('attribute_id = ?', $attributeId);
+
+        return array_map(intval(...), $adapter->fetchCol($select));
+    }
+
+    /**
      * Delete gallery value in db
      *
      * @param array|int $valueId

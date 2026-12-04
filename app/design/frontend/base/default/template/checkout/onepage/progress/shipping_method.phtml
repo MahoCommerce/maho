@@ -13,7 +13,7 @@
 <dt class="complete"><?= $this->__('Shipping Method') ?></dt>
 <dd class="complete">
     <?php if ($this->getShippingMethod()): ?>
-    <?= $this->getShippingDescription() ?>
+    <?= $this->escapeHtml($this->getShippingDescription()) ?>
 
     <?php $_excl = $this->getShippingPriceExclTax(); ?>
     <?php $_incl = $this->getShippingPriceInclTax(); ?>

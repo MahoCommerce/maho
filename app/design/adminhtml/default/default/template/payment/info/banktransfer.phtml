@@ -14,7 +14,7 @@
 <table>
     <tbody>
         <tr>
-            <td><?= nl2br($this->getInstructions()) ?></td>
+            <td><?= nl2br($this->escapeHtml($this->getInstructions())) ?></td>
         </tr>
     </tbody>
 </table>

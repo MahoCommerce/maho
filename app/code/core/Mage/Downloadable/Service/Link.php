@@ -89,8 +89,10 @@ class Mage_Downloadable_Service_Link
     private function toArray(Link $link): array
     {
         $item = array_intersect_key($link->getData(), array_flip(self::FIELDS));
-        if (isset($item['link_url'])) {
-            $item['link_url'] = $this->getUrlForSave($link, 'link_url');
+        foreach (['link_url', 'sample_url'] as $field) {
+            if (isset($item[$field])) {
+                $item[$field] = $this->getUrlForSave($link, $field);
+            }
         }
         $item['link_id'] = $link->getId() ? (string) $link->getId() : '';
         $item['type'] = (string) $link->getLinkType();

@@ -2909,21 +2909,6 @@ class Mysql extends AbstractPdoAdapter
     }
 
     /**
-     * Prepare Sql condition
-     *
-     * @param  string $text Condition value
-     * @param  mixed $value
-     * @param  string $fieldName
-     * @return string
-     */
-    protected function _prepareQuotedSqlCondition($text, $value, $fieldName)
-    {
-        $value = is_string($value) ? str_replace("\0", '', $value) : $value;
-        $sql = $this->quoteInto($text, $value);
-        return str_replace('{{fieldName}}', (string) $fieldName, $sql);
-    }
-
-    /**
      * Transforms sql condition key 'seq' / 'sneq' that is used for comparing string values to its analog:
      * - 'null' / 'notnull' for empty strings
      * - 'eq' / 'neq' for non-empty strings

@@ -134,15 +134,15 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Li
         $priceWebsiteScope = Mage::helper('downloadable')->getIsPriceWebsiteScope();
         foreach ($links as $item) {
             $tmpLinkItem = [
-                'link_id' => $item->getId(),
+                'link_id' => (int) $item->getId(),
                 'title' => $this->escapeHtml($item->getTitle()),
                 'price' => $this->getCanReadPrice() ? $this->getPriceValue($item->getPrice()) : '',
                 'number_of_downloads' => $item->getNumberOfDownloads(),
                 'is_shareable' => $item->getIsShareable(),
-                'link_url' => $item->getLinkUrl(),
+                'link_url' => $this->escapeHtml($item->getLinkUrl()),
                 'link_type' => $item->getLinkType(),
                 'sample_file' => $item->getSampleFile(),
-                'sample_url' => $item->getSampleUrl(),
+                'sample_url' => $this->escapeHtml($item->getSampleUrl()),
                 'sample_type' => $item->getSampleType(),
                 'sort_order' => $item->getSortOrder(),
             ];

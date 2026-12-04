@@ -260,6 +260,12 @@ class Mage_Api_Helper_Data extends Mage_Core_Helper_Abstract
         if (!is_array($filters)) {
             $filters = [];
         }
+        // Each key becomes a field name in SQL, so keep only a column name with an optional table alias
+        $filters = array_filter(
+            $filters,
+            fn(int|string $field): bool => preg_match('/^[A-Za-z0-9_]+(\.[A-Za-z0-9_]+)?$/D', (string) $field) === 1,
+            ARRAY_FILTER_USE_KEY,
+        );
         // apply fields mapping
         if (isset($fieldsMap) && is_array($fieldsMap)) {
             foreach ($filters as $field => $value) {

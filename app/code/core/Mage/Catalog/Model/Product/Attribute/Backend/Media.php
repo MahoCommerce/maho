@@ -234,8 +234,13 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
             $picturesInOtherStores[$image['filepath']] = true;
         }
 
+        // A value_id that is not an image of this product is ignored, so a save never changes another product
+        $ownValueIds = $this->_getResource()->getValueIds((int) $object->getId(), (int) $this->getAttribute()->getId());
         $toDelete = [];
         foreach ($value['images'] as &$image) {
+            if (isset($image['value_id']) && !in_array((int) $image['value_id'], $ownValueIds, true)) {
+                continue;
+            }
             if (!empty($image['removed'])) {
                 if (isset($image['value_id']) && !isset($picturesInOtherStores[$image['file']])) {
                     $toDelete[] = $image['value_id'];
@@ -578,7 +583,12 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
         if ($tmpPath === null) {
             throw new Exception('Detected malicious path or filename input.');
         }
-        $destFile = $this->_getUniqueFileName($file, '/');
+        // The stored name comes from the file name only, as addImage() makes it, never from the folders in the request
+        $fileName = Mage_Core_Model_File_Uploader::getCorrectFileName(basename($tmpPath));
+        $destFile = $this->_getUniqueFileName(
+            str_replace(DS, '/', Mage_Core_Model_File_Uploader::getDispretionPath($fileName)) . '/' . $fileName,
+            '/',
+        );
 
         $this->_getMount()->move($tmpPath, $this->_getConfig()->getMediaStoragePath($destFile));
 

@@ -205,7 +205,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Options_Option extends Mage_
                 $value['item_count'] = $this->getItemCount();
                 $value['option_id'] = $option->getOptionId();
                 $value['title'] = $this->escapeHtml($option->getTitle());
-                $value['type'] = $option->getType();
+                $value['type'] = $this->escapeHtml($option->getType());
                 $value['is_require'] = $option->getIsRequire();
                 $value['sort_order'] = $option->getSortOrder();
                 $value['can_edit_price'] = $this->getCanEditPrice();
@@ -231,7 +231,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Options_Option extends Mage_
                             'title' => $this->escapeHtml($optionValue->getTitle()),
                             'price' => ($showPrice)
                                 ? $this->getPriceValue($optionValue->getPrice(), $optionValue->getPriceType()) : '',
-                            'price_type' => ($showPrice) ? $optionValue->getPriceType() : 0,
+                            'price_type' => ($showPrice) ? $this->escapeHtml($optionValue->getPriceType()) : 0,
                             'sku' => $this->escapeHtml($optionValue->getSku()),
                             'sort_order' => $optionValue->getSortOrder(),
                         ];
@@ -261,7 +261,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Options_Option extends Mage_
                 } else {
                     $value['price'] = ($showPrice)
                         ? $this->getPriceValue($option->getPrice(), $option->getPriceType()) : '';
-                    $value['price_type'] = $option->getPriceType();
+                    $value['price_type'] = $this->escapeHtml($option->getPriceType());
                     $value['sku'] = $this->escapeHtml($option->getSku());
                     $value['max_characters'] = $option->getMaxCharacters();
                     $value['file_extension'] = $this->escapeHtml($option->getFileExtension());

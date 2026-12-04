@@ -292,6 +292,8 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
      */
     public function loadPost(array $data)
     {
+        // The trees come from the posted conditions and actions only, never from a posted stored value
+        $data = array_filter($data, static fn(int|string $key): bool => !str_ends_with((string) $key, '_serialized'), ARRAY_FILTER_USE_KEY);
         $arr = $this->_convertFlatToRecursive($data);
         if (isset($arr['conditions'])) {
             $this->getConditions()->setConditions([])->loadArray($arr['conditions'][1]);

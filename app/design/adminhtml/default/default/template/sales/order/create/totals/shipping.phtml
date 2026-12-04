@@ -31,7 +31,7 @@
 <?php elseif ($this->displayIncludeTax()): ?>
 <tr>
     <td style="<?= $this->getStyle() ?>" class="a-right" colspan="<?= $this->getColspan() ?>">
-        <?= $this->getTotal()->getTitle() ?>
+        <?= $this->escapeHtml($this->getTotal()->getTitle()) ?>
     </td>
     <td style="<?= $this->getStyle() ?>" class="a-right">
         <?= $this->formatPrice($this->getShippingIncludeTax()) ?>

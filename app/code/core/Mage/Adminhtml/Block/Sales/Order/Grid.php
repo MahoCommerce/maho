@@ -273,7 +273,7 @@ class Mage_Adminhtml_Block_Sales_Order_Grid extends Mage_Adminhtml_Block_Widget_
 
         if ($this->orderStatusColors) {
             $color = $this->orderStatusColors[$row['status']] ?? '';
-            return "<span class='order-status-color-marker' style='background:{$color}'></span> {$value}";
+            return "<span class='order-status-color-marker' style='background:" . $this->escapeHtml($color) . "'></span> {$value}";
         }
 
         return $value;

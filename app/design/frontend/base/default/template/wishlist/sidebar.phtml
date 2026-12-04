@@ -27,7 +27,7 @@
                 <a href="#"
                    class="btn-remove"
                    title="<?= $this->quoteEscape($this->__('Remove This Item')) ?>"
-                   onclick="if (confirm('<?= $this->jsQuoteEscape($this->__('Are you sure you would like to remove this item from the wishlist?')) ?>')) {
+                   onclick="if (confirm(<?= $this->escapeHtml($this->jsEscape($this->__('Are you sure you would like to remove this item from the wishlist?'))) ?>)) {
                        customFormSubmit('<?= $this->getItemRemoveUrlCustom($_item, false) ?>', '<?= $_params ?>', 'post')
                    }">
                     <?= $this->__('Remove This Item') ?>

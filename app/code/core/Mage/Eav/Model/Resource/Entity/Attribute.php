@@ -307,8 +307,12 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
                     $object->setDefault([]);
                 }
 
+                // An option ID of another attribute makes a new option, and its delete does nothing
+                $ownOptionIds = array_map(intval(...), $adapter->fetchCol(
+                    $adapter->select()->from($optionTable, ['option_id'])->where('attribute_id = ?', (int) $object->getId()),
+                ));
                 foreach ($option['value'] as $optionId => $values) {
-                    $intOptionId = (int) $optionId;
+                    $intOptionId = in_array((int) $optionId, $ownOptionIds, true) ? (int) $optionId : 0;
                     if (!empty($option['delete'][$optionId])) {
                         if ($intOptionId) {
                             $adapter->delete($optionTable, ['option_id = ?' => $intOptionId]);

@@ -175,6 +175,8 @@ class Mage_Adminhtml_System_Email_TemplateController extends Mage_Adminhtml_Cont
     #[Maho\Config\Route('/admin/system_email_template/preview')]
     public function previewAction(): void
     {
+        // A script that the filter misses does not run with the admin session
+        $this->getResponse()->setHeader('Content-Security-Policy', 'sandbox allow-popups allow-popups-to-escape-sandbox', true);
         $this->loadLayout('systemPreview');
         $this->renderLayout();
     }

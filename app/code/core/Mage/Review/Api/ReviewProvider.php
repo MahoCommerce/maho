@@ -252,10 +252,13 @@ final class ReviewProvider extends CrudProvider
     /**
      * All votes of a review, as the admin review form loads them. addRateVotes()
      * keeps only the votes of the current store, but a moderator sees the reviews
-     * of every store.
+     * of every store. Null when Mage_Rating is disabled.
      */
-    private function loadAllVotes(int $reviewId): \Mage_Rating_Model_Resource_Rating_Option_Vote_Collection
+    private function loadAllVotes(int $reviewId): ?\Mage_Rating_Model_Resource_Rating_Option_Vote_Collection
     {
+        if (!\Mage::helper('review')->isModuleEnabled('Mage_Rating')) {
+            return null;
+        }
         /** @var \Mage_Rating_Model_Resource_Rating_Option_Vote_Collection $votes */
         $votes = \Mage::getModel('rating/rating_option_vote')->getResourceCollection();
         $votes->setReviewFilter($reviewId);

@@ -116,8 +116,8 @@
         const duplicateUrl = '<?= $this->getDuplicateUrl() ?>';
         const separator = duplicateUrl.includes('?') ? '&' : '?';
 
-        Dialog.info('<?= $this->jsQuoteEscape($this->__('Do you want to duplicate the product images as well?')) ?>', {
-            title: '<?= $this->jsQuoteEscape($this->__('Duplicate Product')) ?>',
+        Dialog.info('<?= $this->jsQuoteEscape($this->escapeHtml($this->__('Do you want to duplicate the product images as well?'))) ?>', {
+            title: '<?= $this->jsQuoteEscape($this->escapeHtml($this->__('Duplicate Product'))) ?>',
             width: 400,
             height: 200,
             ok: false,

@@ -69,13 +69,13 @@ $_readonly = $_element->getReadonly();
             <span class="gallery-toggles">
                 <label class="cell-disable d-btn d-btn-sm d-btn-square" title="<?= $this->quoteEscape(Mage::helper('catalog')->__('Exclude')) ?>">
                     <input type="checkbox" class="sr-only"<?php if ($_readonly): ?> disabled="disabled"<?php endif ?>
-                           onclick="<?= $this->getJsObjectName() ?>.updateImage('__file__')">
+                           onclick="<?= $this->getJsObjectName() ?>.updateImage(this.closest('.preview').dataset.file)">
                     <?= $this->getIconSvg('eye-off') ?>
                     <span class="sr-only"><?= Mage::helper('catalog')->__('Exclude') ?></span>
                 </label>
                 <label class="cell-remove d-btn d-btn-sm d-btn-square" title="<?= $this->quoteEscape(Mage::helper('catalog')->__('Remove')) ?>">
                     <input type="checkbox" class="sr-only"<?php if ($_readonly): ?> disabled="disabled"<?php endif ?>
-                           onclick="<?= $this->getJsObjectName() ?>.updateImage('__file__')">
+                           onclick="<?= $this->getJsObjectName() ?>.updateImage(this.closest('.preview').dataset.file)">
                     <?= $this->getIconSvg('trash') ?>
                     <span class="sr-only"><?= Mage::helper('catalog')->__('Remove') ?></span>
                 </label>
@@ -86,17 +86,17 @@ $_readonly = $_element->getReadonly();
                 <input type="text" class="input-text" placeholder="<?= $this->quoteEscape(Mage::helper('catalog')->__('Label')) ?>"
                        aria-label="<?= $this->quoteEscape(Mage::helper('catalog')->__('Label')) ?>"
                     <?php if ($_readonly): ?> disabled="disabled"<?php endif ?>
-                       onkeyup="<?= $this->getJsObjectName() ?>.updateImage('__file__')"
-                       onchange="<?= $this->getJsObjectName() ?>.updateImage('__file__')">
+                       onkeyup="<?= $this->getJsObjectName() ?>.updateImage(this.closest('.preview').dataset.file)"
+                       onchange="<?= $this->getJsObjectName() ?>.updateImage(this.closest('.preview').dataset.file)">
             </div>
             <div class="cell-position"><input type="hidden"></div>
             <p class="gallery-removed-note"><?= Mage::helper('catalog')->__('Removed when you save') ?></p>
             <div class="gallery-card-options">
                 <?php foreach ($this->getImageTypes() as $typeId => $type): ?>
                     <label class="cell-<?= $typeId ?> gallery-role d-btn d-btn-sm" title="<?= $this->quoteEscape(trim($type['name'] . ' ' . $type['scope'])) ?>">
-                        <input type="radio" class="sr-only" name="<?= $type['field'] ?>" value="__file__"
+                        <input type="radio" class="sr-only" name="<?= $type['field'] ?>"
                             <?php if ($_element->getAttributeReadonly($typeId)): ?> disabled="disabled"<?php endif ?>
-                               onclick="<?= $this->getJsObjectName() ?>.toggleProductImage('__file__', '<?= $typeId ?>')">
+                               onclick="<?= $this->getJsObjectName() ?>.toggleProductImage(this.closest('.preview').dataset.file, '<?= $typeId ?>')">
                         <?= $this->getIconSvg('star') ?>
                         <?= $this->escapeHtml($type['name']) ?>
                     </label>

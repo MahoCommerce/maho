@@ -112,7 +112,7 @@ class addressesModel {
 
         this.defaultCountries = <?= $this->getDefaultCountriesJson() ?>;
         this.dependence = <?= $this->getAttributeDependenceJson() ?>;
-        this.itemContentTemplate = '<?= $this->helper('customer/address')->getFormat('js_template') ?>';
+        this.itemContentTemplate = <?= $this->jsEscape((string) $this->helper('customer/address')->getFormat('js_template')) ?>;
 
         this.regionsUrl = '<?= $this->getRegionsUrl() ?>';
         this.requiredStateForCountries = <?= $this->helper('directory')->getCountriesWithStatesRequired(true) ?>;
