@@ -155,9 +155,9 @@ final class CartPriceRuleProcessor extends \Maho\ApiPlatform\Processor
         }
 
         // An empty label deletes the stored label of that store
-        foreach (array_keys($rule->getId() ? (array) $rule->getStoreLabels() : []) as $storeId) {
-            if (!array_key_exists((int) $storeId, $labels) && $user->canAccessStore((int) $storeId)) {
-                $labels[(int) $storeId] = '';
+        foreach (array_keys($rule->getId() ? $rule->getStoreLabels() : []) as $storeId) {
+            if (!array_key_exists($storeId, $labels) && $user->canAccessStore($storeId)) {
+                $labels[$storeId] = '';
             }
         }
         $rule->setStoreLabels($labels);

@@ -147,10 +147,9 @@ class Mage_SalesRule_Model_Coupon_Massgenerator extends Mage_Core_Model_Abstract
     /**
      * Validate input
      *
-     * @param array $data
-     * @return bool
+     * @param array<string, mixed> $data
      */
-    public function validateData($data)
+    public function validateData(array $data): bool
     {
         return !empty($data) && !empty($data['qty']) && !empty($data['rule_id'])
             && !empty($data['length']) && !empty($data['format'])

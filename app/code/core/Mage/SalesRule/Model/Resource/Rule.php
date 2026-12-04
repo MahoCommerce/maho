@@ -113,7 +113,7 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
     protected function _afterSave(Mage_Core_Model_Abstract $object)
     {
         if ($object->hasStoreLabels()) {
-            $this->saveStoreLabels($object->getId(), $object->getStoreLabels());
+            $this->saveStoreLabels((int) $object->getId(), $object->getStoreLabels());
         }
 
         if ($object->hasWebsiteIds()) {
@@ -168,12 +168,9 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
     /**
      * Save rule labels for different store views
      *
-     * @param int $ruleId
-     * @param array $labels
-     *
-     * @return $this
+     * @param array<int, string> $labels
      */
-    public function saveStoreLabels($ruleId, $labels)
+    public function saveStoreLabels(int $ruleId, array $labels): static
     {
         $deleteByStoreIds = [];
         $table   = $this->getTable('salesrule/label');
@@ -216,15 +213,14 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
     /**
      * Get all existing rule labels
      *
-     * @param int $ruleId
-     * @return array
+     * @return array<int, string>
      */
-    public function getStoreLabels($ruleId)
+    public function getStoreLabels(int $ruleId): array
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getTable('salesrule/label'), ['store_id', 'label'])
             ->where('rule_id = :rule_id');
-        return $this->_getReadAdapter()->fetchPairs($select, [':rule_id' => $ruleId]);
+        return array_map(strval(...), $this->_getReadAdapter()->fetchPairs($select, [':rule_id' => $ruleId]));
     }
 
     /**
@@ -307,6 +303,9 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
 
     /**
      * Collect all product attributes used in rule's action or condition array
+     *
+     * @param array<string, mixed> $data The array of asArray(), whose children have the same structure
+     * @return list<string>
      */
     public function getProductAttributes(array $data): array
     {
@@ -317,10 +316,13 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
 
     /**
      * Recursively search condition/action array for product attributes
+     *
+     * @param array<string, mixed> $data
+     * @param list<string> $result
      */
     protected function _collectProductAttributes(array $data, array &$result): void
     {
-        if (isset($data['type']) && $data['type'] === 'salesrule/rule_condition_product' && isset($data['attribute'])) {
+        if (isset($data['type']) && $data['type'] === 'salesrule/rule_condition_product' && is_string($data['attribute'] ?? null)) {
             $result[] = $data['attribute'];
         }
         foreach (['conditions', 'actions'] as $key) {
