@@ -82,8 +82,9 @@ class Mage_Weee_Model_Total_Invoice_Weee extends Mage_Sales_Model_Order_Invoice_
                 - (float) $invoice->getData('remaining_negative_tax');
             $allowedBaseTax = $order->getBaseTaxAmount() - $order->getBaseTaxInvoiced() - $invoice->getBaseTaxAmount()
                 - (float) $invoice->getData('base_remaining_negative_tax');
-            $totalTax = min($allowedTax, $totalTax);
-            $baseTotalTax = min($allowedBaseTax, $baseTotalTax);
+            // The order tax holds a negative fee, so the tax total cap already took it once.
+            $totalTax = min($allowedTax, $totalTax + (float) $invoice->getData('tax_cap_reduction'));
+            $baseTotalTax = min($allowedBaseTax, $baseTotalTax + (float) $invoice->getData('base_tax_cap_reduction'));
 
             $invoice->setTaxAmount($invoice->getTaxAmount() + $totalTax);
             $invoice->setBaseTaxAmount($invoice->getBaseTaxAmount() + $baseTotalTax);

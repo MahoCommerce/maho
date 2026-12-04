@@ -135,6 +135,10 @@ it('keeps a discount on taxable fixed product tax on the line that earned it', f
         $expectedTotal = $discountedTotal + $fullPriceTotal;
         if ($changeFeeLocation) {
             $line = $refunds[0]->getAllItems()[0];
+            expect($invoices[0]->getGrandTotal())->toEqualWithDelta($discountedTotal, 0.000001)
+                ->and($invoices[0]->getBaseGrandTotal())->toEqualWithDelta($discountedTotal, 0.000001)
+                ->and($invoices[1]->getGrandTotal())->toEqualWithDelta($fullPriceTotal, 0.000001)
+                ->and($invoices[1]->getBaseGrandTotal())->toEqualWithDelta($fullPriceTotal, 0.000001);
             expect($refunds[0]->getSubtotal())->toBe($line->getRowTotal())
                 ->and($refunds[0]->getTaxAmount())->toEqualWithDelta($line->getTaxAmount() + 10.0 - $feeDiscount, 0.000001)
                 ->and($refunds[0]->getBaseSubtotal())->toBe($line->getBaseRowTotal())

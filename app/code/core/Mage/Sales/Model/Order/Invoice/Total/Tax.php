@@ -86,6 +86,8 @@ class Mage_Sales_Model_Order_Invoice_Total_Tax extends Mage_Sales_Model_Order_In
         $allowedBaseHiddenTax = $order->getBaseHiddenTaxAmount() + $order->getBaseShippingHiddenTaxAmount()
             - $order->getBaseHiddenTaxInvoiced() - $order->getBaseShippingHiddenTaxInvoiced();
 
+        $invoice->setData('tax_cap_reduction', 0.0);
+        $invoice->setData('base_tax_cap_reduction', 0.0);
         if ($invoice->isLast()) {
             $totalTax           = $allowedTax;
             $baseTotalTax       = $allowedBaseTax;
@@ -93,8 +95,12 @@ class Mage_Sales_Model_Order_Invoice_Total_Tax extends Mage_Sales_Model_Order_In
             $baseTotalHiddenTax = $allowedBaseHiddenTax;
         } else {
             // Leave negative tax on quantities that a later invoice will bill.
-            $totalTax           = min($allowedTax - $remainingNegativeTax, $totalTax);
-            $baseTotalTax       = min($allowedBaseTax - $baseRemainingNegativeTax, $baseTotalTax);
+            $cappedTax          = min($allowedTax - $remainingNegativeTax, $totalTax);
+            $baseCappedTax      = min($allowedBaseTax - $baseRemainingNegativeTax, $baseTotalTax);
+            $invoice->setData('tax_cap_reduction', $totalTax - $cappedTax);
+            $invoice->setData('base_tax_cap_reduction', $baseTotalTax - $baseCappedTax);
+            $totalTax           = $cappedTax;
+            $baseTotalTax       = $baseCappedTax;
             $totalHiddenTax     = min($allowedHiddenTax, $totalHiddenTax);
             $baseTotalHiddenTax = min($allowedBaseHiddenTax, $baseTotalHiddenTax);
         }
