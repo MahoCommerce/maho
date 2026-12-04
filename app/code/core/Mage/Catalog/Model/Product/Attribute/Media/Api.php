@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2020-2025 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2020-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Catalog
@@ -140,7 +140,7 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
             $ioAdapter->checkAndCreateFolder($tmpDirectory);
             $ioAdapter->open(['path' => $tmpDirectory]);
             // Write image file
-            $ioAdapter->write($fileName, $fileContent, 0666);
+            $ioAdapter->filePutContent($fileName, $fileContent);
             unset($fileContent);
 
             // try to create Image object - it fails with Exception if image is not supported
@@ -223,7 +223,9 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
                     Mage::getSingleton('catalog/product_media_config')->getBaseMediaStoragePath(),
                     (string) $file,
                 );
-                if ($key === null) {
+                if ($key === null
+                    || !in_array(strtolower(pathinfo($key, PATHINFO_EXTENSION)), \Maho\Io\File::ALLOWED_IMAGES_EXTENSIONS, true)
+                ) {
                     throw new Mage_Core_Exception('Invalid image path.');
                 }
                 file_put_contents($tmpFile, $fileContent);

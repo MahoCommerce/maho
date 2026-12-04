@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2017-2025 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2017-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Catalog
@@ -38,6 +38,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
      */
     protected $_productLimit                = 250;
 
+<<<<<<< HEAD
     /**
      * Cache of root category children ids
      *
@@ -48,6 +49,8 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Load core Url rewrite model
      */
+=======
+>>>>>>> 2baabbc3 (Fixed the security issues that OpenMage 20.19.4 fixed: admin permissions, escaping, URLs, email templates, SQL filters, bundle, downloadable and gallery saves, and the URL rewrite lock on category saves (#2068))
     #[\Override]
     protected function _construct()
     {
@@ -803,6 +806,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     }
 
     /**
+<<<<<<< HEAD
      * Retrieves all children ids of root category tree
      * Actually this routine can be used to get children ids of any category, not only root.
      * But as far as result is cached in memory, it's not recommended to do so.
@@ -837,6 +841,8 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     }
 
     /**
+=======
+>>>>>>> 2baabbc3 (Fixed the security issues that OpenMage 20.19.4 fixed: admin permissions, escaping, URLs, email templates, SQL filters, bundle, downloadable and gallery saves, and the URL rewrite lock on category saves (#2068))
      * Retrieve category parent path
      *
      * @return string
@@ -1137,31 +1143,38 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
      * Finds and deletes all old category and category/product rewrites for store
      * left from the times when categories/products belonged to store
      *
+     * A plain SELECT finds the rewrites first, and the DELETE uses their IDs, so that it locks only the rows that it
+     * deletes.
+     *
      * @param int $storeId
      * @return $this
      */
     public function clearStoreCategoriesInvalidRewrites($storeId)
     {
-        // Form a list of all current store categories ids
-        $store          = $this->getStores($storeId);
+        $store = $this->getStores($storeId);
         if (!$store instanceof Mage_Core_Model_Store) {
             return $this;
         }
 
-        $rootCategoryId = $store->getRootCategoryId();
-        if (!$rootCategoryId) {
+        $rootCategoryId = (int) $store->getRootCategoryId();
+        $rootCategoryPath = (string) $store->getRootCategoryPath();
+        // Without the root path, NOT LIKE matches every category
+        if (!$rootCategoryId || $rootCategoryPath === '') {
             return $this;
         }
-        $categoryIds = $this->getRootChildrenIds($rootCategoryId, $store->getRootCategoryPath());
 
-        // Remove all store catalog rewrites that are for some category or category/product not within store categories
-        $where   = [
-            'store_id = ?' => $storeId,
-            'category_id IS NOT NULL', // For sure check that it's a catalog rewrite
-            'category_id NOT IN (?)' => $categoryIds,
-        ];
+        // The foreign key on category_id deletes the rewrites of a deleted category, so each rewrite has a category
+        $adapter = $this->_getWriteAdapter();
+        $select = $adapter->select()
+            ->from(['rewrite' => $this->getMainTable()], ['rewrite.' . $this->getIdFieldName()])
+            ->join(['category' => $this->getTable('catalog/category')], 'category.entity_id = rewrite.category_id', [])
+            ->where('rewrite.store_id = ?', (int) $storeId)
+            ->where('category.entity_id <> ?', $rootCategoryId)
+            ->where('category.path NOT LIKE ?', $rootCategoryPath . '/%');
 
-        $this->_getWriteAdapter()->delete($this->getMainTable(), $where);
+        foreach (array_chunk($adapter->fetchCol($select), 1000) as $rewriteIds) {
+            $adapter->delete($this->getMainTable(), [$this->getIdFieldName() . ' IN (?)' => $rewriteIds]);
+        }
 
         return $this;
     }

@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2020-2023 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2020-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Catalog
@@ -46,7 +46,7 @@ class Mage_Catalog_Model_Api2_Product_Image_Rest_Admin_V1 extends Mage_Catalog_M
             $ioAdapter = new \Maho\Io\File();
             $ioAdapter->checkAndCreateFolder($apiTempDir);
             $ioAdapter->open(['path' => $apiTempDir]);
-            $ioAdapter->write($imageFileName, $imageFileContent, 0666);
+            $ioAdapter->filePutContent($imageFileName, $imageFileContent);
             unset($imageFileContent);
 
             // try to create Image object to check if image data is valid

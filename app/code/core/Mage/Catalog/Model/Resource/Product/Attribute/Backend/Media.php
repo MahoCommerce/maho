@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2023 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Catalog
@@ -93,6 +93,20 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Media extends Mage_C
         $adapter->insert($this->getMainTable(), $data);
 
         return $adapter->lastInsertId($this->getMainTable());
+    }
+
+    /**
+     * @return list<int> the value IDs of the images of the product $productId in the gallery attribute $attributeId
+     */
+    public function getValueIds(int $productId, int $attributeId): array
+    {
+        $adapter = $this->_getReadAdapter();
+        $select = $adapter->select()
+            ->from($this->getMainTable(), 'value_id')
+            ->where('entity_id = ?', $productId)
+            ->where('attribute_id = ?', $attributeId);
+
+        return array_map(intval(...), $adapter->fetchCol($select));
     }
 
     /**

@@ -199,10 +199,6 @@ class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Re
     {
         $model = $this->_getAttribute($attribute);
 
-        if ($model->getEntityTypeId() != $this->_entityTypeId) {
-            $this->_fault('can_not_edit');
-        }
-
         if (!is_array($data)) {
             $this->_fault('invalid_parameters');
         }
@@ -223,10 +219,6 @@ class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Re
     public function remove($attribute)
     {
         $model = $this->_getAttribute($attribute);
-
-        if ($model->getEntityTypeId() != $this->_entityTypeId) {
-            $this->_fault('can_not_delete');
-        }
 
         if (!$model->getIsUserDefined()) {
             $this->_fault('can_not_delete');
@@ -527,23 +519,22 @@ class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Re
     }
 
     /**
-     * Load model by attribute ID or code
+     * Load a product attribute by ID or code. The attribute of another entity type does not exist for this API.
      *
      * @param int|string $attribute
      * @return Mage_Catalog_Model_Resource_Eav_Attribute
      */
     protected function _getAttribute($attribute)
     {
-        $model = Mage::getResourceModel('catalog/eav_attribute')
-            ->setEntityTypeId($this->_entityTypeId);
+        $model = Mage::getResourceModel('catalog/eav_attribute');
 
         if (is_numeric($attribute)) {
             $model->load((int) $attribute);
         } else {
-            $model->load($attribute, 'attribute_code');
+            $model->loadByCode($this->_entityTypeId, (string) $attribute);
         }
 
-        if (!$model->getId()) {
+        if (!$model->getId() || (int) $model->getEntityTypeId() !== (int) $this->_entityTypeId) {
             $this->_fault('not_exists');
         }
 

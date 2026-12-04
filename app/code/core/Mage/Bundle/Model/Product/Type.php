@@ -265,8 +265,19 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
         if ($options) {
             $product->setIsRelationsChanged();
 
+            // An ID that is not an option or a selection of this bundle makes a new row, so a save never changes another product
+            $ownOptionIds = array_map(intval(...), Mage::getResourceModel('bundle/option_collection')
+                ->setProductIdFilter($product->getId())
+                ->getAllIds());
+            /** @var Mage_Bundle_Model_Resource_Selection $selectionResource */
+            $selectionResource = Mage::getResourceSingleton('bundle/selection');
+            $ownSelectionIds = $selectionResource->getSelectionIds((int) $product->getId());
+
             foreach ($options as $key => $option) {
-                if (isset($option['option_id']) && $option['option_id'] == '') {
+                $optionId = (int) ($option['option_id'] ?? 0);
+                if (in_array($optionId, $ownOptionIds, true)) {
+                    $option['option_id'] = $optionId;
+                } else {
                     unset($option['option_id']);
                 }
 
@@ -288,7 +299,10 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
             if ($selections) {
                 foreach ($selections as $index => $group) {
                     foreach ($group as $selection) {
-                        if (isset($selection['selection_id']) && $selection['selection_id'] == '') {
+                        $selectionId = (int) ($selection['selection_id'] ?? 0);
+                        if (in_array($selectionId, $ownSelectionIds, true)) {
+                            $selection['selection_id'] = $selectionId;
+                        } else {
                             unset($selection['selection_id']);
                         }
 
@@ -324,6 +338,67 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     }
 
     /**
+<<<<<<< HEAD
+=======
+     * Check the options and the selections that the save writes: each option needs a title and a known type,
+     * each selection a price of 0 or more and a quantity above 0 (or 0 in a drop-down or a radio option), and
+     * each new selection a product of an allowed type.
+     *
+     * @throws Mage_Core_Exception_Input
+     */
+    protected function _validateBundleData(Mage_Catalog_Model_Product $product): void
+    {
+        $options = $product->getBundleOptionsData();
+        if (!is_array($options)) {
+            return;
+        }
+        $helper = Mage::helper('bundle');
+        $types = array_column(Mage::getSingleton('bundle/source_option_type')->toOptionArray(), 'value');
+        $errors = new Mage_Core_Exception_Input();
+        foreach ($options as $option) {
+            if (!empty($option['delete'])) {
+                continue;
+            }
+            if (trim((string) ($option['title'] ?? '')) === '') {
+                $errors->addError('title', $helper->__('title is required'));
+            }
+            if (!in_array($option['type'] ?? null, $types, true)) {
+                $errors->addError('type', $helper->__('Invalid type: %s. Valid: %s', (string) ($option['type'] ?? ''), implode(', ', $types)));
+            }
+        }
+
+        $newProductIds = [];
+        $ownSelectionIds = null;
+        foreach ((array) $product->getBundleSelectionsData() as $index => $group) {
+            if (!empty($options[$index]['delete'])) {
+                continue;
+            }
+            $multiple = in_array($options[$index]['type'] ?? null, ['checkbox', 'multi'], true);
+            foreach ((array) $group as $selection) {
+                if (!empty($selection['delete'])) {
+                    continue;
+                }
+                $qty = (float) ($selection['selection_qty'] ?? 0);
+                if ($qty < 0 || ($multiple && $qty <= 0)) {
+                    $errors->addError('selections', $helper->__('Quantity must be greater than 0'));
+                }
+                if ((float) ($selection['selection_price_value'] ?? 0) < 0) {
+                    $errors->addError('selections', $helper->__('Price must not be negative'));
+                }
+                // save() inserts a selection whose ID is not one of this bundle, so its product needs the same checks
+                $selectionId = (int) ($selection['selection_id'] ?? 0);
+                $ownSelectionIds ??= $selectionId ? Mage::getResourceSingleton('bundle/selection')->getSelectionIds((int) $product->getId()) : null;
+                if (!$selectionId || !in_array($selectionId, $ownSelectionIds, true)) {
+                    $newProductIds[] = (int) ($selection['product_id'] ?? 0);
+                }
+            }
+        }
+        $errors->throwIfErrors();
+        $this->_validateChildProducts(array_values(array_unique($newProductIds)), Mage::helper('bundle')->getAllowedSelectionTypes(), 'selections');
+    }
+
+    /**
+>>>>>>> 2baabbc3 (Fixed the security issues that OpenMage 20.19.4 fixed: admin permissions, escaping, URLs, email templates, SQL filters, bundle, downloadable and gallery saves, and the URL rewrite lock on category saves (#2068))
      * Retrieve bundle options items
      *
      * @param Mage_Catalog_Model_Product $product
@@ -560,6 +635,13 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
             if (!empty($selectionIds)) {
                 $selections = $this->getSelectionsByIds($selectionIds, $product);
 
+                if ($this->hasManySelectionsInSingleChoiceOption(
+                    array_map(fn(Mage_Catalog_Model_Product $selection) => $selection->getOptionId(), array_values($selections->getItems())),
+                    $optionsCollection,
+                )) {
+                    return $this->getSpecifyOptionMessage();
+                }
+
                 // Check if added selections are still on sale
                 foreach ($selections->getItems() as $selection) {
                     if (!$selection->isSalable() && !$skipSaleableCheck) {
@@ -699,6 +781,17 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     public function getSpecifyOptionMessage()
     {
         return Mage::helper('bundle')->__('Please specify product option(s).');
+    }
+
+    /**
+     * Return true when a radio or drop-down option of $optionsCollection has more than one selection.
+     * $selectionOptionIds holds the option ID of each selection.
+     *
+     * @param list<int|string> $selectionOptionIds
+     */
+    protected function hasManySelectionsInSingleChoiceOption(array $selectionOptionIds, Mage_Bundle_Model_Resource_Option_Collection $optionsCollection): bool
+    {
+        return array_any(array_count_values($selectionOptionIds), fn($count, $optionId) => $count > 1 && !$optionsCollection->getItemById($optionId)?->isMultiSelection());
     }
 
     /**
@@ -938,6 +1031,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
         }
 
         $skipSaleableCheck = Mage::helper('catalog/product')->getSkipSaleableCheck();
+        $selectionOptionIds = [];
         foreach ($selectionIds as $selectionId) {
             $selection = $productSelections->getItemById($selectionId);
             if (!$selection || (!$selection->isSalable() && !$skipSaleableCheck)) {
@@ -945,12 +1039,17 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
                     Mage::helper('bundle')->__('Selected required options are not available.'),
                 );
             }
+            $selectionOptionIds[] = (int) $selection->getOptionId();
         }
 
+        // The item can come from a cart that is older than the checks of _prepareProduct(), so check its selections again
         $product->getTypeInstance(true)->setStoreFilter($product->getStoreId(), $product);
         $optionsCollection = $this->getOptionsCollection($product);
+        if ($this->hasManySelectionsInSingleChoiceOption($selectionOptionIds, $optionsCollection)) {
+            Mage::throwException($this->getSpecifyOptionMessage());
+        }
         foreach ($optionsCollection->getItems() as $option) {
-            if ($option->getRequired() && empty($selectionIds) && empty($bundleOption[$option->getId()])) {
+            if ($option->getRequired() && !in_array((int) $option->getId(), $selectionOptionIds, true)) {
                 Mage::throwException(
                     Mage::helper('bundle')->__('Required options are not selected.'),
                 );
