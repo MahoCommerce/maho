@@ -85,7 +85,7 @@ class Mage_Rating_Model_Rating extends Mage_Core_Model_Abstract
     /**
      * retrieve rating options
      *
-     * @return array
+     * @return array<int, Mage_Rating_Model_Rating_Option>
      */
     public function getOptions()
     {
@@ -107,7 +107,7 @@ class Mage_Rating_Model_Rating extends Mage_Core_Model_Abstract
      *
      * @param string $entityPkValue
      * @param bool $onlyForCurrentStore
-     * @return array|Mage_Rating_Model_Rating
+     * @return ($onlyForCurrentStore is false ? list<Mage_Rating_Model_Rating> : Mage_Rating_Model_Rating)
      */
 
     public function getEntitySummary($entityPkValue, $onlyForCurrentStore = true)
@@ -119,7 +119,7 @@ class Mage_Rating_Model_Rating extends Mage_Core_Model_Abstract
     /**
      * @param int $reviewId
      * @param bool $onlyForCurrentStore
-     * @return array
+     * @return ($onlyForCurrentStore is false ? list<Mage_Rating_Model_Rating> : Mage_Rating_Model_Rating)
      */
     public function getReviewSummary($reviewId, $onlyForCurrentStore = true)
     {
@@ -179,11 +179,17 @@ class Mage_Rating_Model_Rating extends Mage_Core_Model_Abstract
         return $this->setData('rating_code', $value);
     }
 
+    /**
+     * @return array<int, string>|null
+     */
     public function getRatingCodes(): ?array
     {
         return $this->getData('rating_codes');
     }
 
+    /**
+     * @param array<int, string>|null $value
+     */
     public function setRatingCodes(?array $value): static
     {
         return $this->setData('rating_codes', $value);
@@ -216,11 +222,17 @@ class Mage_Rating_Model_Rating extends Mage_Core_Model_Abstract
         return $this->setData('store_id', $value);
     }
 
+    /**
+     * @return list<int|string>|null
+     */
     public function getStores(): ?array
     {
         return $this->getData('stores');
     }
 
+    /**
+     * @param list<int|string>|null $value
+     */
     public function setStores(?array $value): static
     {
         return $this->setData('stores', $value);

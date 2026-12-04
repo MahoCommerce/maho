@@ -9,6 +9,7 @@
  */
 
 /**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  * @extends Mage_Core_Model_Resource_Db_Abstract<Mage_Rating_Model_Rating>
  */
 class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abstract
@@ -96,7 +97,7 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
      * Retrieve store IDs related to given rating
      *
      * @param  int $ratingId
-     * @return array
+     * @return list<int|string>
      */
     public function getStores($ratingId)
     {
@@ -229,7 +230,7 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
      *
      * @param Mage_Rating_Model_Rating $object
      * @param bool $onlyForCurrentStore
-     * @return array|Mage_Rating_Model_Rating
+     * @return ($onlyForCurrentStore is false ? list<Mage_Rating_Model_Rating> : Mage_Rating_Model_Rating)
      */
     public function getEntitySummary($object, $onlyForCurrentStore = true)
     {
@@ -285,7 +286,7 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
      * Return data of rating summary
      *
      * @param Mage_Rating_Model_Rating $object
-     * @return array
+     * @return list<array<string, DbValue>>
      */
     protected function _getEntitySummaryData($object)
     {
@@ -341,7 +342,7 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
      *
      * @param Mage_Rating_Model_Rating $object
      * @param bool $onlyForCurrentStore
-     * @return array|Mage_Rating_Model_Rating
+     * @return ($onlyForCurrentStore is false ? list<Mage_Rating_Model_Rating> : Mage_Rating_Model_Rating)
      */
     public function getReviewSummary($object, $onlyForCurrentStore = true)
     {
