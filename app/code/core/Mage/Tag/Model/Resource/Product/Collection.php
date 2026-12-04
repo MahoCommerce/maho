@@ -25,13 +25,6 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
     protected $_tagIdFilter;
 
     /**
-     * Join Flags
-     *
-     * @var array
-     */
-    protected $_joinFlags            = [];
-
-    /**
      * Initialize collection select
      *
      * @return $this
@@ -113,11 +106,10 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
     /**
      * Add Store ID filter
      *
-     * @param Mage_Core_Model_Store|int|string|bool|array|null $store
-     * @return $this
+     * @param Mage_Core_Model_Store|int|string|bool|null $store
      */
     #[\Override]
-    public function addStoreFilter($store = null)
+    public function addStoreFilter($store = null): static
     {
         if ($store instanceof Mage_Core_Model_Store) {
             $store = $store->getId();
@@ -129,22 +121,20 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
     }
 
     /**
-     * Set Customer filter
-     * If incoming parameter is array and has element with key 'null'
-     * then condition with IS NULL or IS NOT NULL will be added.
-     * Otherwise condition with IN() will be added
+     * Filter the relations by the customer with the ID $customerId.
+     * When $customerId is ['null' => true], keep the relations that have no customer.
+     * When $customerId is ['null' => false], keep the relations that have a customer.
      *
-     * @param int|array $customerId
-     * @return $this
+     * @param int|array{null: bool} $customerId
      */
-    public function addCustomerFilter($customerId)
+    public function addCustomerFilter(int|array $customerId): static
     {
-        if (is_array($customerId) && isset($customerId['null'])) {
-            $condition = ($customerId['null']) ? 'IS NULL' : 'IS NOT NULL';
+        if (is_array($customerId)) {
+            $condition = $customerId['null'] ? 'IS NULL' : 'IS NOT NULL';
             $this->getSelect()->where('relation.customer_id ' . $condition);
             return $this;
         }
-        $this->getSelect()->where('relation.customer_id IN(?)', $customerId);
+        $this->getSelect()->where('relation.customer_id = ?', $customerId);
         $this->_customerFilterId = $customerId;
         return $this;
     }
