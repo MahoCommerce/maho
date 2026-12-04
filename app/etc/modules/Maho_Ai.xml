@@ -5,6 +5,7 @@
             <active>true</active>
             <codePool>core</codePool>
             <depends>
+                <Mage_AdminNotification/>
                 <Maho_Queue/>
             </depends>
         </Maho_Ai>

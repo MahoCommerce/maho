@@ -409,6 +409,11 @@ The link in the message has no secret key, because a worker cannot make a key th
 session of the reader. So the action of the link must be in the `$_publicActions` of its controller,
 and it must only read, such as the grid of the module. The ACL check still applies.
 
+A module that uses these steps declares `Mage_AdminNotification` in the `<depends>` of its file in
+`app/etc/modules/`. Maho then refuses to start when a store disables the inbox. To stop the news
+feed of mahocommerce.com, set **Update Frequency** to **Never** in **System > Configuration >
+Advanced > System > Notifications**.
+
 ## Configuration
 
 **System > Configuration > Advanced > System > Message Queue**:
