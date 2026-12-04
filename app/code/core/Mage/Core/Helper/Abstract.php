@@ -354,7 +354,7 @@ abstract class Mage_Core_Helper_Abstract
      * Retrieve url
      *
      * @param   string $route
-     * @param   array $params
+     * @param   array<string, mixed> $params
      * @return  string
      */
     protected function _getUrl($route, $params = [])
