@@ -51,8 +51,8 @@ Country listings live under [Directory](#directory) (`/countries`).
 |--------|----------|------|-------------|
 | GET / POST / PUT / DELETE | `/products/{productId}/media` | GET=None, writes=Admin/API | Product images |
 | GET / POST / DELETE | `/products/{productId}/tier-prices` | Admin/API | Tier pricing (POST replaces, DELETE clears all) |
-| GET / POST | `/products/{productId}/custom-options` | GET=None, POST=Admin/API | Custom options |
-| PUT / DELETE | `/products/{productId}/custom-options/{id}` | Admin/API | Update/remove a custom option |
+| GET / POST | `/products/{productId}/custom-options` | GET=None, POST=Admin/API | Custom options, with the titles of the store view of the request. A POST with `?store=` or `X-Store-Code` <span class="version-badge">v27.1+</span> saves the title as the default title and as the title of that store view |
+| PUT / DELETE | `/products/{productId}/custom-options/{id}` | Admin/API | Update/remove a custom option. A PUT with `?store=` or `X-Store-Code` <span class="version-badge">v27.1+</span> changes only the titles of that store view: `title`, and the `title` of each entry of `values`, which names its value by `id`. A change of another field gives a 422 |
 | GET | `/custom-option-file/{optionId}/{key}` | None | Download the file that a shopper uploaded for a file option. A wrong key gives a 403, an option that is not a file option a 404 |
 | GET / POST / PUT / DELETE | `/products/{productId}/bundle-options` | GET=None, writes=Admin/API | Bundle product options |
 | PUT / DELETE | `/products/{productId}/bundle-options/{id}` | Admin/API | Update/remove a bundle option |
