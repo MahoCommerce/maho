@@ -60,10 +60,9 @@ abstract class Mage_Dataflow_Model_Batch_Abstract extends Mage_Core_Model_Abstra
     /**
      * Retrieve id collection
      *
-     * @param int $batchId
-     * @return array
+     * @return list<int>
      */
-    public function getIdCollection($batchId = null)
+    public function getIdCollection(?int $batchId = null): array
     {
         if (!is_null($batchId)) {
             $this->setBatchId($batchId);

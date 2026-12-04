@@ -34,16 +34,16 @@ class Mage_Dataflow_Model_Profile extends Mage_Core_Model_Abstract
     /**
      * Product table permanent attributes
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_productTablePermanentAttributes = ['sku'];
+    protected array $_productTablePermanentAttributes = ['sku'];
 
     /**
      * Customer table permanent attributes
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_customerTablePermanentAttributes = ['email', 'website'];
+    protected array $_customerTablePermanentAttributes = ['email', 'website'];
 
     #[\Override]
     protected function _construct()
@@ -560,11 +560,17 @@ class Mage_Dataflow_Model_Profile extends Mage_Core_Model_Abstract
         return $this->setData('entity_type', $value);
     }
 
+    /**
+     * @return array<string, mixed>|string|null
+     */
     public function getGuiData(): array|string|null
     {
         return $this->getData('gui_data');
     }
 
+    /**
+     * @param array<string, mixed>|string|null $value
+     */
     public function setGuiData(array|string|null $value): static
     {
         return $this->setData('gui_data', $value);

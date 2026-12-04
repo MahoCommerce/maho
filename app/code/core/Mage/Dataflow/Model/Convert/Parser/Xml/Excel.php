@@ -20,9 +20,9 @@ class Mage_Dataflow_Model_Convert_Parser_Xml_Excel extends Mage_Dataflow_Model_C
     /**
      * Field list
      *
-     * @var array|null
+     * @var array<int|string, string>|null
      */
-    protected $_parseFieldNames;
+    protected ?array $_parseFieldNames = null;
 
     #[\Override]
     public function parse(): static
@@ -239,10 +239,6 @@ class Mage_Dataflow_Model_Convert_Parser_Xml_Excel extends Mage_Dataflow_Model_C
         $fieldList = $this->getBatchModel()->getFieldList();
         $batchExportIds = $batchExport->getIdCollection();
 
-        if (!is_array($batchExportIds)) {
-            return $this;
-        }
-
         $io = $this->getBatchModel()->getIoAdapter();
         $io->open();
 
@@ -295,9 +291,9 @@ class Mage_Dataflow_Model_Convert_Parser_Xml_Excel extends Mage_Dataflow_Model_C
     /**
      * Prepare and return XML string for MS Excel XML from array
      *
-     * @return string
+     * @param array<int|string, scalar|null> $fields
      */
-    protected function _getXmlString(array $fields = [])
+    protected function _getXmlString(array $fields = []): string
     {
         $xmlHeader = '<?xml version="1.0"?>' . "\n";
         $xmlRegexp = '/^<cell><row>(.*)?<\/row><\/cell>\s?$/ms';

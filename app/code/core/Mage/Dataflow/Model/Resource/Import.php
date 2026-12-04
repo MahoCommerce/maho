@@ -8,6 +8,9 @@
  * @package Mage_Dataflow
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Dataflow_Model_Resource_Import extends Mage_Core_Model_Resource_Db_Abstract
 {
     #[\Override]
@@ -33,21 +36,15 @@ class Mage_Dataflow_Model_Resource_Import extends Mage_Core_Model_Resource_Db_Ab
     /**
      * Load all import data by session id
      *
-     * @param int $sessionId
-     * @param int $min
-     * @param int $max
-     * @return array
+     * @return list<array<string, DbValue>>
      */
-    public function loadBySessionId($sessionId, $min = 0, $max = 100)
+    public function loadBySessionId(int $sessionId, int $min = 0, int $max = 100): array
     {
-        if (!is_numeric($min) || !is_numeric($max)) {
-            return [];
-        }
         $bind = [
             'status'     => 0,
             'session_id' => $sessionId,
-            'min_id'     => (int) $min,
-            'max_id'     => (int) $max,
+            'min_id'     => $min,
+            'max_id'     => $max,
         ];
         $read = $this->_getReadAdapter();
         $select = $read->select()
@@ -62,10 +59,9 @@ class Mage_Dataflow_Model_Resource_Import extends Mage_Core_Model_Resource_Db_Ab
     /**
      * Load total import data by session id
      *
-     * @param int $sessionId
-     * @return array
+     * @return array<string, DbValue>|false
      */
-    public function loadTotalBySessionId($sessionId)
+    public function loadTotalBySessionId(int $sessionId): array|false
     {
         $bind = [
             'status'    => 0,
@@ -85,10 +81,9 @@ class Mage_Dataflow_Model_Resource_Import extends Mage_Core_Model_Resource_Db_Ab
     /**
      * Load import data by id
      *
-     * @param int $importId
-     * @return array
+     * @return array<string, DbValue>|false
      */
-    public function loadById($importId)
+    public function loadById(int $importId): array|false
     {
         $bind = [
             'status'    => 0,
