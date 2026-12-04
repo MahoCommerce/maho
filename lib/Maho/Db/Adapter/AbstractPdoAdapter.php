@@ -576,6 +576,21 @@ abstract class AbstractPdoAdapter implements AdapterInterface
         return implode($this->quote($value, $type), explode('?', $text, $count + 1));
     }
 
+    /**
+     * Put $fieldName and the quoted $value into the placeholders of the condition $text in one pass.
+     * strtr() does not read the inserted text again, so a value that contains "{{fieldName}}" stays in its string.
+     *
+     * @param string|array<string> $fieldName
+     */
+    protected function _prepareQuotedSqlCondition(string $text, mixed $value, string|array $fieldName): string
+    {
+        $value = is_string($value) ? str_replace("\0", '', $value) : $value;
+        return strtr($text, [
+            '{{fieldName}}' => (string) $fieldName,
+            '?' => $this->quoteInto('?', $value),
+        ]);
+    }
+
     // =========================================================================
     // Basic CRUD Operations (Platform-Agnostic SQL)
     // =========================================================================

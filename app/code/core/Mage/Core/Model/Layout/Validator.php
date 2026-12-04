@@ -323,30 +323,33 @@ class Mage_Core_Model_Layout_Validator
      */
     protected function _hasDisallowedBlock(\Maho\Simplexml\Element $xml): bool
     {
-        $disallowed = [];
-        foreach ($this->getDisallowedBlocks() as $blockName) {
-            $className = $this->_getBlockClassName((string) $blockName);
-            if ($className !== '') {
-                $disallowed[] = $className;
-            }
-        }
+        return array_any($this->getValueCandidates($xml), $this->isBlockTypeDisallowed(...));
+    }
 
-        foreach ($this->getValueCandidates($xml) as $value) {
-            $className = $this->_getBlockClassName($value);
-            if ($className === '') {
+    /**
+     * Return true when the block type or class name $blockType gives an admin block (see isAdminhtmlBlock()),
+     * a disallowed class or a subclass of one.
+     */
+    public function isBlockTypeDisallowed(string $blockType): bool
+    {
+        $className = $this->_getBlockClassName($blockType);
+        if ($className === '') {
+            return false;
+        }
+        if ($this->isAdminhtmlBlock($className)) {
+            return true;
+        }
+        $isClassName = $this->isClassName($className);
+        foreach ($this->getDisallowedBlocks() as $blockName) {
+            $disallowedClass = $this->_getBlockClassName((string) $blockName);
+            if ($disallowedClass === '') {
                 continue;
             }
-            if ($this->isAdminhtmlBlock($className)) {
+            if (strcasecmp($className, $disallowedClass) === 0) {
                 return true;
             }
-            $isClassName = $this->isClassName($className);
-            foreach ($disallowed as $disallowedClass) {
-                if (strcasecmp($className, $disallowedClass) === 0) {
-                    return true;
-                }
-                if ($isClassName && is_a($className, $disallowedClass, true)) {
-                    return true;
-                }
+            if ($isClassName && is_a($className, $disallowedClass, true)) {
+                return true;
             }
         }
 

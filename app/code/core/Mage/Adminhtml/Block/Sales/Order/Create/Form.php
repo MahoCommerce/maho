@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2025-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2022-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2022-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Adminhtml
@@ -57,6 +57,14 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Form extends Mage_Adminhtml_Block_
             return 'block';
         }
         return 'none';
+    }
+
+    /**
+     * Return true when the order has no customer and the admin may create orders. The grid of all customers needs both.
+     */
+    public function canSelectCustomer(): bool
+    {
+        return !$this->getCustomerId() && Mage::getSingleton('admin/session')->isAllowed('sales/order/actions/create');
     }
 
     /**

@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2023 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Review
@@ -113,6 +113,9 @@ class Mage_Review_ProductController extends Mage_Core_Controller_Front_Action
         } else {
             $data   = $this->getRequest()->getPost();
             $rating = $this->getRequest()->getParam('ratings', []);
+        }
+        if (!Mage::helper('review')->isModuleEnabled('Mage_Rating')) {
+            $rating = [];
         }
 
         if (($product = $this->_initProduct()) && !empty($data)) {

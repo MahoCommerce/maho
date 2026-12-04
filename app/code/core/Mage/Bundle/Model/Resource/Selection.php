@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2020-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Bundle
@@ -134,6 +134,19 @@ class Mage_Bundle_Model_Resource_Selection extends Mage_Core_Model_Resource_Db_A
             ->where('product_id IN(?)', $childId);
 
         return $adapter->fetchCol($select);
+    }
+
+    /**
+     * @return list<int> the IDs of the selections of the bundle $parentId
+     */
+    public function getSelectionIds(int $parentId): array
+    {
+        $adapter = $this->_getReadAdapter();
+        $select = $adapter->select()
+            ->from($this->getMainTable(), 'selection_id')
+            ->where('parent_product_id = ?', $parentId);
+
+        return array_map(intval(...), $adapter->fetchCol($select));
     }
 
     /**

@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Review
@@ -299,13 +299,21 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
     {
         $readAdapter  = $this->_getReadAdapter();
         $writeAdapter = $this->_getWriteAdapter();
-        $ratingModel  = Mage::getModel('rating/rating');
 
         if (!$object->getEntityPkValue() && $object->getId()) {
             $object->load($object->getReviewId());
         }
 
-        $ratingSummaries = $ratingModel->getEntitySummary($object->getEntityPkValue(), false);
+        $isRatingEnabled = Mage::helper('review')->isModuleEnabled('Mage_Rating');
+        if ($isRatingEnabled) {
+            $ratingSummaries = Mage::getModel('rating/rating')->getEntitySummary($object->getEntityPkValue(), false);
+        } else {
+            // Without ratings, each store still gets its count of reviews
+            $ratingSummaries = [];
+            foreach (Mage::app()->getStores(true) as $store) {
+                $ratingSummaries[] = new \Maho\DataObject(['store_id' => $store->getId(), 'count' => 0, 'sum' => 0]);
+            }
+        }
 
         foreach ($ratingSummaries as $ratingSummaryObject) {
             if ($ratingSummaryObject->getCount()) {
@@ -336,8 +344,11 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
             $data->setReviewsCount($reviewsCount)
                 ->setEntityPkValue($object->getEntityPkValue())
                 ->setEntityType($object->getEntityId())
-                ->setRatingSummary(($ratingSummary > 0) ? $ratingSummary : 0)
                 ->setStoreId($ratingSummaryObject->getStoreId());
+            // Without ratings, a stored summary keeps the stars of its votes for when Rating is enabled again
+            if ($isRatingEnabled || empty($oldData['primary_id'])) {
+                $data->setRatingSummary(($ratingSummary > 0) ? $ratingSummary : 0);
+            }
 
             $writeAdapter->beginTransaction();
             try {
@@ -363,7 +374,7 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
     protected function _loadVotedRatingIds($reviewId)
     {
         $adapter = $this->_getReadAdapter();
-        if (empty($reviewId)) {
+        if (empty($reviewId) || !Mage::helper('review')->isModuleEnabled('Mage_Rating')) {
             return [];
         }
         $select = $adapter->select()

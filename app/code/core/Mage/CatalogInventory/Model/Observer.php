@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2017-2023 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2017-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_CatalogInventory
@@ -758,7 +758,8 @@ class Mage_CatalogInventory_Model_Observer
     }
 
     /**
-     * Return creditmemo items qty to stock
+     * Return the items of a new credit memo to stock. A later save of the credit memo, such as a cancel, does not
+     * return them again.
      *
      * @param \Maho\Event\Observer $observer
      */
@@ -767,6 +768,9 @@ class Mage_CatalogInventory_Model_Observer
     {
         /** @var Mage_Sales_Model_Order_Creditmemo $creditmemo */
         $creditmemo = $observer->getEvent()->getCreditmemo();
+        if (!$creditmemo->isObjectNew()) {
+            return;
+        }
         $items = [];
         foreach ($creditmemo->getAllItems() as $item) {
             /** @var Mage_Sales_Model_Order_Creditmemo_Item $item */

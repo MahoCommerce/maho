@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2017-2025 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2017-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  */
@@ -2929,21 +2929,6 @@ class Mysql extends AbstractPdoAdapter
         }
 
         return $query;
-    }
-
-    /**
-     * Prepare Sql condition
-     *
-     * @param  string $text Condition value
-     * @param  mixed $value
-     * @param  string $fieldName
-     * @return string
-     */
-    protected function _prepareQuotedSqlCondition($text, $value, $fieldName)
-    {
-        $value = is_string($value) ? str_replace("\0", '', $value) : $value;
-        $sql = $this->quoteInto($text, $value);
-        return str_replace('{{fieldName}}', (string) $fieldName, $sql);
     }
 
     /**

@@ -13,6 +13,20 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
     public const TYPE_DOWNLOADABLE = 'downloadable';
 
     /**
+     * The fields of a posted link that save() writes. The ID, the type and the files have their own code. A sample
+     * row in the 'sample' key of the link sets the sample fields again.
+     */
+    protected const array LINK_FIELDS = [
+        'title', 'price', 'number_of_downloads', 'is_unlimited', 'is_shareable', 'link_url', 'sort_order',
+        'use_default_title', 'use_default_price', 'sample_type', 'sample_url',
+    ];
+
+    /**
+     * The fields of a posted sample that save() writes. The ID, the type and the files have their own code.
+     */
+    protected const array SAMPLE_FIELDS = ['title', 'sample_url', 'sort_order', 'use_default_title'];
+
+    /**
      * Get downloadable product links
      *
      * @param Mage_Catalog_Model_Product $product
@@ -135,29 +149,34 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
         $product = $this->getProduct($product);
         if ($data = $product->getDownloadableData()) {
             if (isset($data['sample'])) {
+                // An ID that is not a sample of this product makes a new sample, so a save never changes another product
+                $ownIds = array_map(intval(...), Mage::getResourceModel('downloadable/sample_collection')
+                    ->addProductToFilter($product->getId())
+                    ->getAllIds());
                 $_deleteItems = [];
                 foreach ($data['sample'] as $sampleItem) {
-                    if ($sampleItem['is_delete'] == '1') {
-                        if ($sampleItem['sample_id']) {
-                            $_deleteItems[] = $sampleItem['sample_id'];
+                    $sampleId = (int) ($sampleItem['sample_id'] ?? 0);
+                    $sampleId = in_array($sampleId, $ownIds, true) ? $sampleId : null;
+                    if (($sampleItem['is_delete'] ?? '') == '1') {
+                        if ($sampleId) {
+                            $_deleteItems[] = $sampleId;
                         }
                     } else {
-                        unset($sampleItem['is_delete']);
-                        if (!$sampleItem['sample_id']) {
-                            unset($sampleItem['sample_id']);
+                        $fields = array_intersect_key($sampleItem, array_flip(static::SAMPLE_FIELDS));
+                        if ($sampleId) {
+                            $fields['sample_id'] = $sampleId;
                         }
                         $sampleModel = Mage::getModel('downloadable/sample');
                         $files = [];
                         if (isset($sampleItem['file'])) {
                             $files = Mage::helper('core')->jsonDecode($sampleItem['file']);
-                            unset($sampleItem['file']);
                         }
 
-                        if (isset($sampleItem['sample_url'])) {
-                            $sampleItem['sample_url'] = Mage::helper('core')->escapeUrl($sampleItem['sample_url']);
+                        if (isset($fields['sample_url'])) {
+                            $fields['sample_url'] = Mage::helper('core')->escapeUrl($fields['sample_url']);
                         }
 
-                        $sampleModel->setData($sampleItem)
+                        $sampleModel->setData($fields)
                             ->setSampleType($sampleItem['type'])
                             ->setProductId($product->getId())
                             ->setStoreId($product->getStoreId());
@@ -178,32 +197,34 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
                 }
             }
             if (isset($data['link'])) {
+                $ownIds = array_map(intval(...), Mage::getResourceModel('downloadable/link_collection')
+                    ->addProductToFilter($product->getId())
+                    ->getAllIds());
                 $_deleteItems = [];
                 foreach ($data['link'] as $linkItem) {
-                    if ($linkItem['is_delete'] == '1') {
-                        if ($linkItem['link_id']) {
-                            $_deleteItems[] = $linkItem['link_id'];
+                    $linkId = (int) ($linkItem['link_id'] ?? 0);
+                    $linkId = in_array($linkId, $ownIds, true) ? $linkId : null;
+                    if (($linkItem['is_delete'] ?? '') == '1') {
+                        if ($linkId) {
+                            $_deleteItems[] = $linkId;
                         }
                     } else {
-                        unset($linkItem['is_delete']);
-                        if (!$linkItem['link_id']) {
-                            unset($linkItem['link_id']);
+                        $fields = array_intersect_key($linkItem, array_flip(static::LINK_FIELDS));
+                        if ($linkId) {
+                            $fields['link_id'] = $linkId;
                         }
                         $files = [];
                         if (isset($linkItem['file'])) {
                             $files = Mage::helper('core')->jsonDecode($linkItem['file']);
-                            unset($linkItem['file']);
                         }
-                        $sample = [];
-                        if (isset($linkItem['sample'])) {
-                            $sample = $linkItem['sample'];
-                            unset($linkItem['sample']);
-                        }
-                        if (isset($linkItem['link_url'])) {
-                            $linkItem['link_url'] = Mage::helper('core')->escapeUrl($linkItem['link_url']);
+                        $sample = $linkItem['sample'] ?? [];
+                        foreach (['link_url', 'sample_url'] as $urlField) {
+                            if (isset($fields[$urlField])) {
+                                $fields[$urlField] = Mage::helper('core')->escapeUrl($fields[$urlField]);
+                            }
                         }
                         $linkModel = Mage::getModel('downloadable/link')
-                            ->setData($linkItem)
+                            ->setData($fields)
                             ->setLinkType($linkItem['type'])
                             ->setProductId($product->getId())
                             ->setStoreId($product->getStoreId())

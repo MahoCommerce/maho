@@ -423,7 +423,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
         $sValue = (string) $node;
         if (!empty($node['backend_model']) && !empty($sValue)) {
             $backendModel = (string) $node['backend_model'];
-            if ($this->isEncryptedBackendModel($backendModel)) {
+            if (self::isEncryptedBackendModel($backendModel)) {
                 $this->encryptedConfigPaths[$path] = true;
                 if (!$isCacheable) {
                     return '';
@@ -474,7 +474,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
     /**
      * Return true when the backend model $backendModel, an alias or a class name, stores the value encrypted.
      */
-    protected function isEncryptedBackendModel(string $backendModel): bool
+    public static function isEncryptedBackendModel(string $backendModel): bool
     {
         return is_a(
             Mage::getConfig()->getModelClassName($backendModel),

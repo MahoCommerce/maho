@@ -21,8 +21,8 @@ describe('Mage_Catalog_Model_Product_Attribute_Backend_Media on the media mount'
         $this->mount = new Mount('media', new LocalFilesystemAdapter($this->root), $this->root, new StoreBaseUrlGenerator('media'));
         MountRegistry::register($this->mount);
 
-        $this->mount->write('tmp/catalog/product/a/b/x.png', 'new');
-        $this->mount->write('catalog/product/a/b/x.png', 'old');
+        $this->mount->write('tmp/catalog/product/x/_/x.png', 'new');
+        $this->mount->write('catalog/product/x/_/x.png', 'old');
 
         $this->backend = new class extends Mage_Catalog_Model_Product_Attribute_Backend_Media {
             public function moveFromTmp(string $file): string
@@ -51,21 +51,28 @@ describe('Mage_Catalog_Model_Product_Attribute_Backend_Media on the media mount'
     });
 
     it('moves a temporary image to a free name on the mount', function (): void {
-        $moved = $this->backend->moveFromTmp('/a/b/x.png.tmp');
+        $moved = $this->backend->moveFromTmp('/x/_/x.png.tmp');
 
-        expect($moved)->toBe('/a/b/x_1.png')
-            ->and($this->mount->read('catalog/product/a/b/x_1.png'))->toBe('new')
-            ->and($this->mount->read('catalog/product/a/b/x.png'))->toBe('old')
-            ->and($this->mount->fileExists('tmp/catalog/product/a/b/x.png'))->toBeFalse();
+        expect($moved)->toBe('/x/_/x_1.png')
+            ->and($this->mount->read('catalog/product/x/_/x_1.png'))->toBe('new')
+            ->and($this->mount->read('catalog/product/x/_/x.png'))->toBe('old')
+            ->and($this->mount->fileExists('tmp/catalog/product/x/_/x.png'))->toBeFalse();
+    });
+
+    it('stores the name of the moved file, not the folders that the request names', function (): void {
+        $moved = $this->backend->moveFromTmp('/x" onmouseover="alert(1)/../x/_/x.png.tmp');
+
+        expect($moved)->toBe('/x/_/x_1.png')
+            ->and($this->mount->read('catalog/product/x/_/x_1.png'))->toBe('new');
     });
 
     it('copies an image to the next free name on the mount', function (): void {
-        $this->backend->moveFromTmp('/a/b/x.png.tmp');
+        $this->backend->moveFromTmp('/x/_/x.png.tmp');
 
-        $copied = $this->backend->copy('/a/b/x.png');
+        $copied = $this->backend->copy('/x/_/x.png');
 
-        expect($copied)->toBe('/a/b/x_2.png')
-            ->and($this->mount->read('catalog/product/a/b/x_2.png'))->toBe('old');
+        expect($copied)->toBe('/x/_/x_2.png')
+            ->and($this->mount->read('catalog/product/x/_/x_2.png'))->toBe('old');
     });
 
     it('refuses a temporary path that leaves the temporary directory', function (): void {

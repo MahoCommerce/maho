@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2022-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2022-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Adminhtml
@@ -78,7 +78,7 @@ class Mage_Adminhtml_Block_Sales_Order_Status_Grid extends Mage_Adminhtml_Block_
 
     public function decorateLabel($value, $row, $column, $isExport): string
     {
-        return "<span class='order-status-color-marker' style='background:{$row['color']}'></span> {$value}";
+        return "<span class='order-status-color-marker' style='background:" . $this->escapeHtml((string) $row['color']) . "'></span> {$value}";
     }
 
     /**

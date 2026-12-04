@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2020-2023 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2020-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Review
@@ -37,10 +37,13 @@ class Mage_Review_Block_Product_View extends Mage_Catalog_Block_Product_View
     {
         /** @var Mage_Core_Block_Template $reviewContBlock */
         $reviewContBlock = $this->getLayout()->getBlock('product_review_list.count');
-        return
-            $this->getLayout()->createBlock('rating/entity_detailed')
+        $ratingHtml = '';
+        if (Mage::helper('review')->isModuleEnabled('Mage_Rating')) {
+            $ratingHtml = $this->getLayout()->createBlock('rating/entity_detailed')
                 ->setEntityId($this->getProduct()->getId())
-                ->toHtml()
+                ->toHtml();
+        }
+        return $ratingHtml
             . $reviewContBlock
                 ->assign('count', $this->getReviewsCollection()->getSize())
                 ->toHtml()

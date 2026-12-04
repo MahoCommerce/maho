@@ -52,7 +52,6 @@ class Maho_Paypal_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Capture or authorize the PayPal order that the buyer approved, as $intent says.
      *
-     * @return PaypalOrder
      * @throws Mage_Core_Exception When PayPal declines the funding source, with a message for the buyer
      * @throws Maho_Paypal_Model_Api_Exception When PayPal refuses the request for another reason
      */
