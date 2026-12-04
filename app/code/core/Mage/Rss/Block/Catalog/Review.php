@@ -97,7 +97,7 @@ class Mage_Rss_Block_Catalog_Review extends Mage_Rss_Block_Abstract
                      . '</p>';
         $data = [
             'title'         => $this->__('Product: "%s" review By: %s', $this->escapeHtml($row['name']), $this->escapeHtml($row['nickname'])),
-            'link'          => 'test',
+            'link'          => $reviewUrl,
             'description'   => $description,
         ];
         $rssObj->_addEntry($data);
