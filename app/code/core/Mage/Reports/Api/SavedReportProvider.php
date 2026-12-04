@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Read the saved reports of the report explorer.
+ * Read the saved reports of Analytics.
  *
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -20,7 +20,7 @@ use Maho\ApiPlatform\Security\AdminAcl;
 
 final class SavedReportProvider extends \Maho\ApiPlatform\Provider
 {
-    use ExplorerAccessTrait;
+    use AnalyticsAccessTrait;
 
     #[\Override]
     public function provide(Operation $operation, array $uriVariables = [], array $context = []): TraversablePaginator|\Mage_Reports_Model_SavedReport
@@ -30,7 +30,7 @@ final class SavedReportProvider extends \Maho\ApiPlatform\Provider
         $service = \Mage::getService('reports/savedReport');
 
         if ($operation instanceof CollectionOperationInterface) {
-            $reports = $service->listFor($user->getAdminId(), $this->explorerAccess($user));
+            $reports = $service->listFor($user->getAdminId(), $this->analyticsAccess($user));
             $pinned = $user->getAdminId() === null ? [] : $service->pinnedIds($user->getAdminId());
             foreach ($reports as $report) {
                 $report->setIsPinned(in_array((int) $report->getId(), $pinned, true));

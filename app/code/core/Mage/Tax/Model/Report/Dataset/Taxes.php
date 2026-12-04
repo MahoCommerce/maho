@@ -1,7 +1,7 @@
 <?php
 
 /**
- * The tax dataset of the report explorer: one row per tax rate applied to an order.
+ * The tax dataset of Analytics: one row per tax rate applied to an order.
  *
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0

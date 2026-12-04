@@ -67,7 +67,7 @@ abstract class ReportProviderBase extends \Maho\ApiPlatform\Provider
      */
     public static function timezone(): string
     {
-        return \Mage_Reports_Model_Explorer_Runner::timezone();
+        return \Mage_Reports_Model_Analytics_Runner::timezone();
     }
 
     /**

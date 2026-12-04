@@ -1,7 +1,7 @@
 <?php
 
 /**
- * The search terms dataset of the report explorer: one row per search term of a store view.
+ * The search terms dataset of Analytics: one row per search term of a store view.
  *
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * The monthly target of a metric of the report explorer.
+ * The monthly target of a metric of Analytics.
  *
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -27,11 +27,11 @@ use Symfony\Component\ObjectMapper\Condition\TargetClass;
 #[ApiResource(
     security: "is_granted('ROLE_ADMIN') or is_granted('reports/read')",
     shortName: 'ReportTarget',
-    description: 'Monthly targets of the metrics of the report explorer, such as the net sales of each month. A report by the period with no other grouping and no filter shows its targets',
+    description: 'Monthly targets of the metrics of Analytics, such as the net sales of each month. A report by the period with no other grouping and no filter shows its targets',
     provider: ReportTargetProvider::class,
     processor: ReportTargetProcessor::class,
     denormalizationContext: ['allow_extra_attributes' => false, 'collect_denormalization_errors' => true],
-    extraProperties: ['maho_mcp_section' => 'explorer'],
+    extraProperties: ['maho_mcp_section' => 'analytics'],
     operations: [
         new GetCollection(
             uriTemplate: '/reports/targets',
@@ -79,7 +79,7 @@ use Symfony\Component\ObjectMapper\Condition\TargetClass;
 #[Map(target: \Mage_Reports_Model_Target::class)]
 class ReportTarget extends \Maho\ApiPlatform\Resource
 {
-    public const string ADMIN_RESOURCE = 'report/explorer';
+    public const string ADMIN_RESOURCE = 'report/analytics';
 
     #[ApiProperty(identifier: true, writable: false, example: 2)]
     #[Map(if: new TargetClass(self::class))]

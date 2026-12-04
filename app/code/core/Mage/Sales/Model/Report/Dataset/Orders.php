@@ -1,7 +1,7 @@
 <?php
 
 /**
- * The orders dataset of the report explorer: one row per order, with the amounts of the classic Orders report.
+ * The orders dataset of Analytics: one row per order, with the amounts of the classic Orders report.
  *
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0

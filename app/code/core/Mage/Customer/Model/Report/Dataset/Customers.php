@@ -1,7 +1,7 @@
 <?php
 
 /**
- * The customers dataset of the report explorer: one row per customer account, dated by the registration.
+ * The customers dataset of Analytics: one row per customer account, dated by the registration.
  *
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0

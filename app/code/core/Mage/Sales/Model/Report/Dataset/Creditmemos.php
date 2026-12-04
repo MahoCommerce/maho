@@ -1,7 +1,7 @@
 <?php
 
 /**
- * The credit memos dataset of the report explorer: one row per credit memo, dated by the refund.
+ * The credit memos dataset of Analytics: one row per credit memo, dated by the refund.
  *
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0

@@ -17,7 +17,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 
 #[AsCommand(
     name: 'report:explain',
-    description: 'Print the SQL of each statement of a report explorer report, with the time it took and its row count',
+    description: 'Print the SQL of each statement of an Analytics report, with the time it took and its row count',
 )]
 class ReportExplain extends BaseMahoCommand
 {
@@ -43,7 +43,7 @@ class ReportExplain extends BaseMahoCommand
         $this->initMaho();
         try {
             $reportRequest = $this->reportRequest($preset, $saved, $request, ['range' => $range, 'from' => $from, 'to' => $to, 'compare' => $compare]);
-            $statements = Mage::getModel('reports/explorer_runner')->explain($reportRequest, \Mage_Reports_Model_Explorer_Access::full());
+            $statements = Mage::getModel('reports/analytics_runner')->explain($reportRequest, \Mage_Reports_Model_Analytics_Access::full());
         } catch (\Mage_Core_Exception $e) {
             $this->writeReportError($output, $e);
             return Command::FAILURE;

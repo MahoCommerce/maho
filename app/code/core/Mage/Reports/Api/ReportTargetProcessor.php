@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Save and delete the monthly targets of the report explorer.
+ * Save and delete the monthly targets of Analytics.
  *
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -18,7 +18,7 @@ use Maho\ApiPlatform\Security\AdminAcl;
 
 final class ReportTargetProcessor extends \Maho\ApiPlatform\Processor
 {
-    use ExplorerAccessTrait;
+    use AnalyticsAccessTrait;
 
     #[\Override]
     public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): ?\Mage_Reports_Model_Target
@@ -32,7 +32,7 @@ final class ReportTargetProcessor extends \Maho\ApiPlatform\Processor
             $service->delete($data);
             return null;
         }
-        $service->save($data, $this->explorerAccess($this->requireUser()));
+        $service->save($data, $this->analyticsAccess($this->requireUser()));
         return $data->setMonth(substr((string) $data->getMonth(), 0, 7));
     }
 }

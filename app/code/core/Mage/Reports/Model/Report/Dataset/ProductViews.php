@@ -1,7 +1,7 @@
 <?php
 
 /**
- * The product views dataset of the report explorer: the daily views of each product that the views cron aggregates.
+ * The product views dataset of Analytics: the daily views of each product that the views cron aggregates.
  *
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0

@@ -293,7 +293,7 @@ return function (SchemaEditor $schema): void {
                     ->setOnDeleteAction(ReferentialAction::CASCADE)
                     ->create(),
             )
-            ->setComment('Saved Reports of the Report Explorer')
+            ->setComment('Saved Reports of Analytics')
             ->create(),
     );
 
@@ -400,7 +400,7 @@ return function (SchemaEditor $schema): void {
             ->addColumn(Schema::column('m_cost', Types::DECIMAL, precision: 20, scale: 4, default: '0.0000'))
             ->addPrimaryKeyConstraint(PrimaryKeyConstraint::editor()->setUnquotedColumnNames('row_id')->create())
             ->addIndex(Index::editor()->setUnquotedColumnNames('day', 'store_id'))
-            ->setComment('Daily Totals of the Orders for the Report Explorer')
+            ->setComment('Daily Totals of the Orders for Analytics')
             ->create(),
     );
 
@@ -434,7 +434,7 @@ return function (SchemaEditor $schema): void {
                     ->setOnDeleteAction(ReferentialAction::SET_NULL)
                     ->create(),
             )
-            ->setComment('Notes on the Dates of the Report Explorer Charts')
+            ->setComment('Notes on the Dates of Analytics Charts')
             ->create(),
     );
 
@@ -460,7 +460,7 @@ return function (SchemaEditor $schema): void {
                     ->setOnDeleteAction(ReferentialAction::CASCADE)
                     ->create(),
             )
-            ->setComment('Monthly Targets of the Report Explorer Metrics')
+            ->setComment('Monthly Targets of Analytics Metrics')
             ->create(),
     );
 };

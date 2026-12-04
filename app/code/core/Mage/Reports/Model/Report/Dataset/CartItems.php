@@ -1,7 +1,7 @@
 <?php
 
 /**
- * The cart items dataset of the report explorer: one row per top-level cart item, dated by the last activity of its cart.
+ * The cart items dataset of Analytics: one row per top-level cart item, dated by the last activity of its cart.
  *
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0

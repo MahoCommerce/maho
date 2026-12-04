@@ -45,15 +45,15 @@ class Mage_Reports_Model_Observer
     public function markOrderDay(\Maho\Event\Observer $observer): void
     {
         $order = $observer->getEvent()->getData('order');
-        if ($order instanceof Mage_Sales_Model_Order && Mage_Reports_Model_Explorer_DailyTotals::minDays() > 0) {
-            Mage::getSingleton('reports/explorer_dailyTotals')->markChanged($order->getCreatedAt());
+        if ($order instanceof Mage_Sales_Model_Order && Mage_Reports_Model_Analytics_DailyTotals::minDays() > 0) {
+            Mage::getSingleton('reports/analytics_dailyTotals')->markChanged($order->getCreatedAt());
         }
     }
 
     #[Maho\Config\CronJob('reports_update_daily_totals', schedule: '*/5 * * * *')]
     public function updateDailyTotals(): void
     {
-        Mage::getSingleton('reports/explorer_dailyTotals')->update(new DateTimeImmutable('now', new DateTimeZone('UTC')));
+        Mage::getSingleton('reports/analytics_dailyTotals')->update(new DateTimeImmutable('now', new DateTimeZone('UTC')));
     }
 
     #[Maho\Config\CronJob('reports_send_subscriptions', schedule: '5 * * * *')]
@@ -71,10 +71,10 @@ class Mage_Reports_Model_Observer
         );
     }
 
-    /** A save of the reports settings clears the Explorer results, because a setting changes what a report counts. */
+    /** A save of the reports settings clears the Analytics results, because a setting changes what a report counts. */
     #[Maho\Config\Observer('admin_system_config_changed_section_reports')]
-    public function cleanExplorerCache(): void
+    public function cleanAnalyticsCache(): void
     {
-        Mage::app()->cleanCache([Mage_Reports_Model_Explorer_Runner::CACHE_TAG]);
+        Mage::app()->cleanCache([Mage_Reports_Model_Analytics_Runner::CACHE_TAG]);
     }
 }

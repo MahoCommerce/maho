@@ -31,7 +31,7 @@ use Symfony\Component\ObjectMapper\Condition\TargetClass;
     provider: ReportAnnotationProvider::class,
     processor: ReportAnnotationProcessor::class,
     denormalizationContext: ['allow_extra_attributes' => false, 'collect_denormalization_errors' => true],
-    extraProperties: ['maho_mcp_section' => 'explorer'],
+    extraProperties: ['maho_mcp_section' => 'analytics'],
     operations: [
         new GetCollection(
             uriTemplate: '/reports/annotations',
@@ -78,7 +78,7 @@ use Symfony\Component\ObjectMapper\Condition\TargetClass;
 #[Map(target: \Mage_Reports_Model_Annotation::class)]
 class ReportAnnotation extends \Maho\ApiPlatform\Resource
 {
-    public const string ADMIN_RESOURCE = 'report/explorer';
+    public const string ADMIN_RESOURCE = 'report/analytics';
 
     #[ApiProperty(identifier: true, writable: false, example: 4)]
     #[Map(if: new TargetClass(self::class))]

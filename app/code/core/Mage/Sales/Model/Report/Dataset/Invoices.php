@@ -1,7 +1,7 @@
 <?php
 
 /**
- * The invoices dataset of the report explorer: one row per invoice, dated by the invoice.
+ * The invoices dataset of Analytics: one row per invoice, dated by the invoice.
  *
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0

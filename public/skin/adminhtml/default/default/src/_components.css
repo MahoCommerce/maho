@@ -658,20 +658,20 @@
         margin-bottom: var(--maho-space-2);
     }
 
-    /* Reports > Explorer: the parts of the report one under the other, and the total tiles in rows */
-    .report-explorer-layout {
+    /* Reports > Analytics: the parts of the report one under the other, and the total tiles in rows */
+    .report-analytics-layout {
         display: flex;
         flex-direction: column;
         gap: var(--maho-space-4);
     }
 
-    .report-explorer-totals {
+    .report-analytics-totals {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
         gap: var(--maho-space-3);
     }
 
-    .report-explorer-driver {
+    .report-analytics-driver {
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto;
         align-items: center;
@@ -679,11 +679,11 @@
         row-gap: 2px;
     }
 
-    .report-explorer-driver > :last-child {
+    .report-analytics-driver > :last-child {
         grid-column: span 2;
     }
 
-    .report-explorer-explain {
+    .report-analytics-explain {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
         gap: var(--maho-space-4);
@@ -1147,7 +1147,7 @@
     }
 
     /* base.css draws every link in a box head as a large light title, which the config sections keep */
-    .entry-edit .entry-edit-head a.report-explorer-title {
+    .entry-edit .entry-edit-head a.report-analytics-title {
         font: inherit !important;
         color: inherit !important;
     }

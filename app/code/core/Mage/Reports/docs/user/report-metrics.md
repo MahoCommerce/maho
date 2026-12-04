@@ -1,11 +1,11 @@
 ---
-description: The data sets, metrics and groupings of the Report Explorer, how each metric treats canceled and refunded orders, and where its numbers differ from the classic reports.
-admin_pages: [report_explorer]
+description: The data sets, metrics and groupings of Analytics, how each metric treats canceled and refunded orders, and where its numbers differ from the classic reports.
+admin_pages: [report_analytics]
 ---
 
 # Report Metrics
 
-This page lists the data of the [Report Explorer](report-explorer.md): what each metric counts,
+This page lists the data of [Analytics](analytics.md): what each metric counts,
 and where a number can be different from a classic report.
 
 ## Rules for every report
@@ -22,7 +22,7 @@ and where a number can be different from a classic report.
 ## Orders
 
 Each row of the data is one order. The **Orders** control picks the orders that count (see
-[Orders that count](report-explorer.md#orders-that-count)).
+[Orders that count](analytics.md#orders-that-count)).
 
 | Metric | What it counts |
 |--------|----------------|
@@ -135,11 +135,11 @@ These are the known differences:
 
 | Classic report | Difference |
 |----------------|------------|
-| Invoiced, Refunded | The classic report counts the newest invoice or credit memo of each order, with the order totals. The Explorer counts each document with its own totals |
+| Invoiced, Refunded | The classic report counts the newest invoice or credit memo of each order, with the order totals. Analytics counts each document with its own totals |
 | Bestsellers | The classic report also counts the child items of configurable products |
 | Customers by orders total, by number of orders | The classic report sums the base amounts without the rate to the global currency, leaves out guests, and subtracts the canceled discount |
 | Products > Most Viewed | The classic report keeps the 5 most viewed products of each store and period before it adds them up |
 | Downloads | The classic report counts a link once for each store title of the link |
-| Shopping Cart > Abandoned carts | The classic report lists every active cart with items. The Explorer needs an email and the idle time |
+| Shopping Cart > Abandoned carts | The classic report lists every active cart with items. Analytics needs an email and the idle time |
 | Shopping Cart > Products in carts | The classic report counts the orders of all time, and parent and child cart rows |
 | Reviews by customer | The classic report leaves out the customers without a middle name |

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * The monthly targets of the metrics of the report explorer.
+ * The monthly targets of the metrics of Analytics.
  *
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -22,10 +22,10 @@ class Mage_Reports_Service_Target
      *
      * @throws Mage_Core_Exception_NoSuchEntity
      */
-    public function getById(int $id, Mage_Reports_Model_Explorer_Access $access): Mage_Reports_Model_Target
+    public function getById(int $id, Mage_Reports_Model_Analytics_Access $access): Mage_Reports_Model_Target
     {
         $target = Mage::getModel('reports/target')->load($id);
-        $dataset = Mage::getSingleton('reports/explorer_registry')->getDataset((string) $target->getDataset());
+        $dataset = Mage::getSingleton('reports/analytics_registry')->getDataset((string) $target->getDataset());
         if ($target->getId() === null || $dataset === null || !$access->allowsDataset($dataset) || !$this->allowsStore((int) $target->getStoreId(), $access)) {
             throw new Mage_Core_Exception_NoSuchEntity(Mage::helper('reports')->__('The target with ID %s does not exist.', $id));
         }
@@ -38,11 +38,11 @@ class Mage_Reports_Service_Target
      *
      * @throws Mage_Core_Exception_Input
      */
-    public function save(Mage_Reports_Model_Target $target, Mage_Reports_Model_Explorer_Access $access): Mage_Reports_Model_Target
+    public function save(Mage_Reports_Model_Target $target, Mage_Reports_Model_Analytics_Access $access): Mage_Reports_Model_Target
     {
         $helper = Mage::helper('reports');
         $errors = new Mage_Core_Exception_Input($helper->__('The target is not valid.'));
-        $dataset = Mage::getSingleton('reports/explorer_registry')->getDataset((string) $target->getDataset());
+        $dataset = Mage::getSingleton('reports/analytics_registry')->getDataset((string) $target->getDataset());
         $metric = (string) $target->getMetric();
         if ($dataset === null || !$access->allowsDataset($dataset)) {
             $errors->addError('dataset', $helper->__('The dataset "%s" does not exist.', (string) $target->getDataset()));
@@ -102,9 +102,9 @@ class Mage_Reports_Service_Target
      *
      * @return list<Mage_Reports_Model_Target>
      */
-    public function listFor(string $dataset, Mage_Reports_Model_Explorer_Access $access, ?string $metric = null): array
+    public function listFor(string $dataset, Mage_Reports_Model_Analytics_Access $access, ?string $metric = null): array
     {
-        $definition = Mage::getSingleton('reports/explorer_registry')->getDataset($dataset);
+        $definition = Mage::getSingleton('reports/analytics_registry')->getDataset($dataset);
         if ($definition === null || !$access->allowsDataset($definition)) {
             return [];
         }
@@ -121,7 +121,7 @@ class Mage_Reports_Service_Target
     }
 
     /** Store 0 holds the targets of every store view, and every caller reads it. */
-    private function allowsStore(int $storeId, Mage_Reports_Model_Explorer_Access $access): bool
+    private function allowsStore(int $storeId, Mage_Reports_Model_Analytics_Access $access): bool
     {
         return $storeId === 0 || $access->storeIds === null || in_array($storeId, $access->storeIds, true);
     }

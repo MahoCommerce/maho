@@ -145,7 +145,7 @@ SPDX-License-Identifier: AFL-3.0
                             <show_in_default>1</show_in_default>
                             <show_in_website>0</show_in_website>
                             <show_in_store>0</show_in_store>
-                            <comment>Count each storefront address that answers 404 in the 404 errors reports of Reports > Explorer.</comment>
+                            <comment>Count each storefront address that answers 404 in the 404 errors reports of Reports > Analytics.</comment>
                         </enabled>
                         <log_rate_limit translate="label comment">
                             <label>Pages Recorded per Hour per Visitor</label>
@@ -177,8 +177,8 @@ SPDX-License-Identifier: AFL-3.0
                         </max_rows>
                     </fields>
                 </not_found>
-                <explorer translate="label">
-                    <label>Explorer</label>
+                <analytics translate="label">
+                    <label>Analytics</label>
                     <sort_order>5</sort_order>
                     <show_in_default>1</show_in_default>
                     <show_in_website>0</show_in_website>
@@ -191,7 +191,7 @@ SPDX-License-Identifier: AFL-3.0
                             <show_in_default>1</show_in_default>
                             <show_in_website>0</show_in_website>
                             <show_in_store>0</show_in_store>
-                            <comment>The most rows that the Explorer page and the API show at once. A CSV export with more rows runs in the background.</comment>
+                            <comment>The most rows that the Analytics page and the API show at once. A CSV export with more rows runs in the background.</comment>
                         </max_rows>
                         <export_max_rows translate="label comment">
                             <label>Rows per Export</label>
@@ -295,7 +295,7 @@ SPDX-License-Identifier: AFL-3.0
                             <show_in_store>0</show_in_store>
                         </email_template>
                     </fields>
-                </explorer>
+                </analytics>
             </groups>
         </reports>
         <system>

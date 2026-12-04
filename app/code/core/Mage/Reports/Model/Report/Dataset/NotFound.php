@@ -1,7 +1,7 @@
 <?php
 
 /**
- * The 404 errors dataset of the report explorer: one row for each storefront path and store view that answered 404.
+ * The 404 errors dataset of Analytics: one row for each storefront path and store view that answered 404.
  *
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0

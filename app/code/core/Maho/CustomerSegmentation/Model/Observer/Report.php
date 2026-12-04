@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Add the customer segments to the orders and the customers of the report explorer, as a grouping and a filter.
+ * Add the customer segments to the orders and the customers of Analytics, as a grouping and a filter.
  *
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0

@@ -1,12 +1,12 @@
 ---
-description: The 404 errors reports of Reports > Explorer list the storefront addresses that answered "404 Not Found", with the number of hits, the dates and the last referer, and open a redirect for each one.
-admin_pages: [report_explorer]
+description: The 404 errors reports of Reports > Analytics list the storefront addresses that answered "404 Not Found", with the number of hits, the dates and the last referer, and open a redirect for each one.
+admin_pages: [report_analytics]
 ---
 
 # 404 Errors Report
 
 The store records each storefront address that answers "404 Not Found". The **404 errors** reports
-of **Reports > Explorer** show these addresses. Use them to find broken links and the pages that
+of **Reports > Analytics** show these addresses. Use them to find broken links and the pages that
 send visitors to them. Then redirect each address to a page that exists.
 
 The store does not need the visitor log for this. It counts every visitor, also search engine
@@ -14,7 +14,7 @@ crawlers and other bots.
 
 ## Run a report
 
-1. Go to **Reports > Explorer**.
+1. Go to **Reports > Analytics**.
 2. In the **Report** menu, under **404 errors**, select a report.
 
 | Report | What it shows |
@@ -24,7 +24,7 @@ crawlers and other bots.
 | 404 errors by store view | The hits and the addresses of each store view |
 
 In **Data**, select **404 errors** to build a report of your own. The other controls of the page
-work as in every report. See [Report Explorer](report-explorer.md).
+work as in every report. See [Analytics](analytics.md).
 
 The store keeps one row for each address and store view, with the total number of hits. It does
 not keep the hits of each day. So the 404 errors reports have no period and no comparison. To keep

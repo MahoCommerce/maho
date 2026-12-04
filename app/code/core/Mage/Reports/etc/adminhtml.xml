@@ -10,11 +10,11 @@ SPDX-License-Identifier: AFL-3.0
             <title>Reports</title>
             <sort_order>80</sort_order>
             <children>
-                <explorer translate="title" module="reports">
-                    <title>Explorer</title>
+                <analytics translate="title" module="reports">
+                    <title>Analytics</title>
                     <sort_order>1</sort_order>
-                    <action>adminhtml/report_explorer</action>
-                </explorer>
+                    <action>adminhtml/report_analytics</action>
+                </analytics>
                 <salesroot translate="title" module="reports">
                     <title>Sales</title>
                     <sort_order>10</sort_order>
@@ -124,10 +124,10 @@ SPDX-License-Identifier: AFL-3.0
                         <title>Reports</title>
                         <sort_order>80</sort_order>
                         <children>
-                            <explorer translate="title">
-                                <title>Explorer</title>
+                            <analytics translate="title">
+                                <title>Analytics</title>
                                 <sort_order>1</sort_order>
-                            </explorer>
+                            </analytics>
                             <salesroot translate="title">
                                 <title>Sales</title>
                                 <children>

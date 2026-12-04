@@ -206,16 +206,16 @@ return [
         'templateCode', 'templateSenderEmail', 'templateSenderName', 'templateStyles',
         'templateSubject', 'templateText', 'templateType',
     ],
-    'ExplorerDataset' => [
+    'AnalyticsDataset' => [
         'code', 'extensions',
     ],
-    'ExplorerExplanation' => [
+    'AnalyticsExplanation' => [
         'dataset', 'extensions',
     ],
-    'ExplorerRecords' => [
+    'AnalyticsRecords' => [
         'dataset', 'extensions',
     ],
-    'ExplorerReport' => [
+    'AnalyticsReport' => [
         'dataset', 'extensions',
     ],
     'GiftCard' => [

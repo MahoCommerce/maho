@@ -90,11 +90,11 @@ SPDX-License-Identifier: AFL-3.0
         </resources>
         <cache>
             <types>
-                <reports_explorer translate="label,description" module="reports">
-                    <label>Report Explorer Results</label>
-                    <description>The results of the report explorer, for a few minutes or, for a closed period, a day.</description>
-                    <tags>REPORTS_EXPLORER</tags>
-                </reports_explorer>
+                <reports_analytics translate="label,description" module="reports">
+                    <label>Analytics Results</label>
+                    <description>The results of Analytics, for a few minutes or, for a closed period, a day.</description>
+                    <tags>REPORTS_ANALYTICS</tags>
+                </reports_analytics>
             </types>
         </cache>
         <storage>
@@ -124,11 +124,11 @@ SPDX-License-Identifier: AFL-3.0
         </reports>
         <template>
             <email>
-                <reports_explorer_email_template translate="label" module="reports">
+                <reports_analytics_email_template translate="label" module="reports">
                     <label>Saved Report by Email</label>
-                    <file>reports_explorer_report.html</file>
+                    <file>reports_analytics_report.html</file>
                     <type>html</type>
-                </reports_explorer_email_template>
+                </reports_analytics_email_template>
             </email>
         </template>
         <docs>
@@ -199,7 +199,7 @@ SPDX-License-Identifier: AFL-3.0
                 <days_to_keep>30</days_to_keep>
                 <max_rows>10000</max_rows>
             </not_found>
-            <explorer>
+            <analytics>
                 <max_rows>10000</max_rows>
                 <export_max_rows>1000000</export_max_rows>
                 <cache_lifetime_open>300</cache_lifetime_open>
@@ -210,9 +210,9 @@ SPDX-License-Identifier: AFL-3.0
                 <report_attributes></report_attributes>
                 <daily_totals_min_days>0</daily_totals_min_days>
                 <email_hour>7</email_hour>
-                <email_template>reports_explorer_email_template</email_template>
+                <email_template>reports_analytics_email_template</email_template>
                 <email_identity>general</email_identity>
-            </explorer>
+            </analytics>
         </reports>
     </default>
 </config>

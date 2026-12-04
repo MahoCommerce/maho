@@ -1,7 +1,7 @@
 <?php
 
 /**
- * The downloads dataset of the report explorer: one row per purchased download link.
+ * The downloads dataset of Analytics: one row per purchased download link.
  *
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0

@@ -1,10 +1,10 @@
 ---
-description: How to add a data set, a metric, a grouping or a ready-made report to the Report Explorer, with a dataset class in config.xml or an observer of report_dataset_build.
+description: How to add a data set, a metric, a grouping or a ready-made report to Analytics, with a dataset class in config.xml or an observer of report_dataset_build.
 ---
 
-# Report Explorer Data Sets
+# Analytics Data Sets
 
-The Report Explorer builds each report from a data set. A data set names a table and declares
+Analytics builds each report from a data set. A data set names a table and declares
 its fields, metrics, groupings, order scopes and ready-made reports (presets). The engine in
 `lib/Maho/Report` turns a request into SQL for MySQL, PostgreSQL and SQLite. It reads live data,
 so a new data set needs no aggregation table and no cron job.
@@ -106,10 +106,10 @@ Declare it in the `config.xml` of the module:
 </global>
 ```
 
-Flush the cache. The data set shows on **Reports > Explorer**, in the API and in the tools of
+Flush the cache. The data set shows on **Reports > Analytics**, in the API and in the tools of
 the admin assistant, for each administrator whose role allows its ACL resource.
 
-The `labels` argument of a field names a label source of `Mage_Reports_Model_Explorer_Labels`,
+The `labels` argument of a field names a label source of `Mage_Reports_Model_Analytics_Labels`,
 such as `store`, `customer_group`, `country`, `product` or `payment_method`. The page and the API
 then show a name next to each ID.
 
@@ -147,5 +147,5 @@ rows hold every group and no grouping repeats a record or leaves one out.
 
 Use the adapter helpers in a field expression, such as `getIfNullSql()` and `getCheckSql()`, so
 that the SQL works on every database. The integration tests in
-`tests/Backend/Integration/Reports/Explorer` show how to test a data set against hand-computed
+`tests/Backend/Integration/Reports/Analytics` show how to test a data set against hand-computed
 values.

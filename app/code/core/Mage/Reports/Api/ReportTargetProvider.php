@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Read the monthly targets of the report explorer.
+ * Read the monthly targets of Analytics.
  *
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -22,13 +22,13 @@ use Maho\ApiPlatform\Security\AdminAcl;
 
 final class ReportTargetProvider extends \Maho\ApiPlatform\Provider
 {
-    use ExplorerAccessTrait;
+    use AnalyticsAccessTrait;
 
     #[\Override]
     public function provide(Operation $operation, array $uriVariables = [], array $context = []): TraversablePaginator|\Mage_Reports_Model_Target
     {
         AdminAcl::checkPath(ReportTarget::ADMIN_RESOURCE);
-        $access = $this->explorerAccess($this->requireUser());
+        $access = $this->analyticsAccess($this->requireUser());
         $service = \Mage::getService('reports/target');
         if ($operation instanceof CollectionOperationInterface) {
             $input = RequestInput::of(ReportProviderBase::requestFilters($context));

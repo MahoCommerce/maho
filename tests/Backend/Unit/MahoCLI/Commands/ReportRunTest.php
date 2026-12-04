@@ -19,7 +19,7 @@ it('runs a private saved report of any administrator', function () {
     $admin = AdminRoleFixture::login(['admin/report']);
     $service = Mage::getService('reports/savedReport');
     $report = $service->save($service->newReport()->setName('Private')->setIsShared(false)
-        ->setRequestData(['dataset' => 'sales_orders', 'metrics' => ['orders']]), (int) $admin->getId(), Mage_Reports_Model_Explorer_Access::full());
+        ->setRequestData(['dataset' => 'sales_orders', 'metrics' => ['orders']]), (int) $admin->getId(), Mage_Reports_Model_Analytics_Access::full());
     $command = new ReportRun('report:run');
     new Application()->addCommand($command);
     $tester = new CommandTester($command);

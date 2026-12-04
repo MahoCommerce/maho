@@ -1,7 +1,7 @@
 <?php
 
 /**
- * The order items dataset of the report explorer: one row per top-level order item, with cost and margin.
+ * The order items dataset of Analytics: one row per top-level order item, with cost and margin.
  *
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -201,7 +201,7 @@ class Mage_Sales_Model_Report_Dataset_Items implements DatasetProvider
      */
     private function addAttributeFields(Dataset $dataset): void
     {
-        $codes = array_filter(explode(',', (string) Mage::getStoreConfig('reports/explorer/report_attributes')));
+        $codes = array_filter(explode(',', (string) Mage::getStoreConfig('reports/analytics/report_attributes')));
         foreach ($codes as $code) {
             $attribute = Mage::getSingleton('eav/config')->getAttribute(Mage_Catalog_Model_Product::ENTITY, $code);
             if (!$attribute || !$attribute->getId() || !in_array($attribute->getBackendType(), ['int', 'varchar'], true)) {

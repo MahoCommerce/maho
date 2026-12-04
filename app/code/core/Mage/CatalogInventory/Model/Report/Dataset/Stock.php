@@ -1,7 +1,7 @@
 <?php
 
 /**
- * The stock dataset of the report explorer: one row per stock item of a product with a quantity, with its value and its sales.
+ * The stock dataset of Analytics: one row per stock item of a product with a quantity, with its value and its sales.
  *
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0

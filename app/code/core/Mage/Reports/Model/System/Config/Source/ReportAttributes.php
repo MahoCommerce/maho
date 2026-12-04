@@ -1,7 +1,7 @@
 <?php
 
 /**
- * The product attributes that the report explorer can group the order items by: the attributes with a list of options.
+ * The product attributes that Analytics can group the order items by: the attributes with a list of options.
  *
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0

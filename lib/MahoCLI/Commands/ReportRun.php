@@ -18,7 +18,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 
 #[AsCommand(
     name: 'report:run',
-    description: 'Run a report of the report explorer: a preset, a saved report or a JSON request',
+    description: 'Run a report of Analytics: a preset, a saved report or a JSON request',
 )]
 class ReportRun extends BaseMahoCommand
 {
@@ -51,7 +51,7 @@ class ReportRun extends BaseMahoCommand
             return Command::INVALID;
         }
 
-        $access = \Mage_Reports_Model_Explorer_Access::full();
+        $access = \Mage_Reports_Model_Analytics_Access::full();
         try {
             $reportRequest = $this->reportRequest($preset, $saved, $request, ['range' => $range, 'from' => $from, 'to' => $to, 'compare' => $compare, 'limit' => $limit]);
             if ($format === 'csv') {
@@ -59,11 +59,11 @@ class ReportRun extends BaseMahoCommand
                 if ($handle === false) {
                     throw new \RuntimeException('Cannot open the output stream.');
                 }
-                Mage::getModel('reports/explorer_csv')->write($handle, $reportRequest, $access, \Mage_Reports_Service_Explorer::exportMaxRows());
+                Mage::getModel('reports/analytics_csv')->write($handle, $reportRequest, $access, \Mage_Reports_Service_Analytics::exportMaxRows());
                 fclose($handle);
                 return Command::SUCCESS;
             }
-            $result = Mage::getService('reports/explorer')->run($reportRequest, $access);
+            $result = Mage::getService('reports/analytics')->run($reportRequest, $access);
         } catch (\Mage_Core_Exception $e) {
             $this->writeReportError($output, $e);
             return Command::FAILURE;

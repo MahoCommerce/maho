@@ -30,9 +30,9 @@ trait ReportCommandTrait
             throw new \Mage_Core_Exception('Give exactly one of --preset, --saved and --request.');
         }
 
-        $service = Mage::getService('reports/explorer');
+        $service = Mage::getService('reports/analytics');
         if ($preset !== null && $preset !== '') {
-            return $service->presetRequest($preset, \Mage_Reports_Model_Explorer_Access::full(), $overrides);
+            return $service->presetRequest($preset, \Mage_Reports_Model_Analytics_Access::full(), $overrides);
         }
 
         if ($savedId !== null) {

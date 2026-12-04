@@ -38,12 +38,12 @@ class Mage_Reports_Service_SavedReport
      *
      * @return list<Mage_Reports_Model_SavedReport>
      */
-    public function listFor(?int $adminUserId, Mage_Reports_Model_Explorer_Access $access): array
+    public function listFor(?int $adminUserId, Mage_Reports_Model_Analytics_Access $access): array
     {
         $collection = Mage::getResourceModel('reports/savedReport_collection')
             ->addVisibilityFilter($adminUserId)
             ->setOrder('updated_at', 'DESC');
-        $registry = Mage::getSingleton('reports/explorer_registry');
+        $registry = Mage::getSingleton('reports/analytics_registry');
         $reports = [];
         foreach ($collection as $report) {
             $dataset = $registry->getDataset((string) ($report->getRequestData()['dataset'] ?? ''));
@@ -60,7 +60,7 @@ class Mage_Reports_Service_SavedReport
      * @throws Mage_Core_Exception_Forbidden
      * @throws Mage_Core_Exception_Input
      */
-    public function save(Mage_Reports_Model_SavedReport $report, int $adminUserId, Mage_Reports_Model_Explorer_Access $access): Mage_Reports_Model_SavedReport
+    public function save(Mage_Reports_Model_SavedReport $report, int $adminUserId, Mage_Reports_Model_Analytics_Access $access): Mage_Reports_Model_SavedReport
     {
         $helper = Mage::helper('reports');
         if ($report->getId() !== null) {
@@ -74,12 +74,12 @@ class Mage_Reports_Service_SavedReport
             ->throwIfErrors();
 
         $request = Request::fromArray($report->getRequestData());
-        $registry = Mage::getSingleton('reports/explorer_registry');
-        Mage::getSingleton('reports/explorer_validator')->validate(
+        $registry = Mage::getSingleton('reports/analytics_registry');
+        Mage::getSingleton('reports/analytics_validator')->validate(
             $request,
             $registry->getDataset($request->dataset),
             $access,
-            Mage_Reports_Model_Explorer_Runner::maxRows(),
+            Mage_Reports_Model_Analytics_Runner::maxRows(),
         );
 
         $report->setName(trim((string) $report->getName()))
@@ -157,7 +157,7 @@ class Mage_Reports_Service_SavedReport
      *
      * @return list<Mage_Reports_Model_SavedReport>
      */
-    public function dashboardFor(int $adminUserId, Mage_Reports_Model_Explorer_Access $access): array
+    public function dashboardFor(int $adminUserId, Mage_Reports_Model_Analytics_Access $access): array
     {
         $visible = [];
         foreach ($this->listFor($adminUserId, $access) as $report) {

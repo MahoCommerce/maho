@@ -1,7 +1,7 @@
 <?php
 
 /**
- * The reviews dataset of the report explorer: one row per product review.
+ * The reviews dataset of Analytics: one row per product review.
  *
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0

@@ -117,10 +117,10 @@ class Mage_Reports_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Give each row of a records result of the report explorer the admin URL of its link, as url, and remove the route
+     * Give each row of a records result of Analytics the admin URL of its link, as url, and remove the route
      * data. A row has no link when the admin user may not open the route, or when a value of its link is missing.
      *
-     * @param array<string, mixed> $result the result of Mage_Reports_Model_Explorer_Runner::records()
+     * @param array<string, mixed> $result the result of Mage_Reports_Model_Analytics_Runner::records()
      * @return array<string, mixed>
      */
     public function addRecordUrls(array $result): array
@@ -145,7 +145,7 @@ class Mage_Reports_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * The shape of a saved report for the Explorer page.
+     * The shape of a saved report for the Analytics page.
      *
      * @return array{id: int, name: string, shared: bool, mine: bool, request: array<string, mixed>, updatedAt: ?string}
      */
@@ -162,7 +162,7 @@ class Mage_Reports_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * The report emails of an administrator for the Explorer page, by saved report ID.
+     * The report emails of an administrator for the Analytics page, by saved report ID.
      *
      * @return array<int, array{frequency: ?string, alertMetric: ?string, alertDirection: ?string, alertThreshold: ?float}>
      */
@@ -180,11 +180,11 @@ class Mage_Reports_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * The saved reports that an administrator sees on the Explorer page.
+     * The saved reports that an administrator sees on the Analytics page.
      *
      * @return list<array{id: int, name: string, shared: bool, mine: bool, request: array<string, mixed>, updatedAt: ?string}>
      */
-    public function savedReportsFor(?int $adminUserId, Mage_Reports_Model_Explorer_Access $access): array
+    public function savedReportsFor(?int $adminUserId, Mage_Reports_Model_Analytics_Access $access): array
     {
         return array_map(
             fn(Mage_Reports_Model_SavedReport $report): array => $this->savedReportToArray($report, $adminUserId),

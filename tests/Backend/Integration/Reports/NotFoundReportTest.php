@@ -35,7 +35,7 @@ function notFoundRow(string $path, int $storeId): ?array
 }
 
 /**
- * The records of the 404 errors dataset of the report explorer for one path.
+ * The records of the 404 errors dataset of Analytics for one path.
  *
  * @param list<array<string, mixed>> $filters
  * @return array<string, mixed>
@@ -47,7 +47,7 @@ function notFoundReportRows(string $path, array $filters = []): array
         'metrics' => ['hits'],
         'filters' => [['field' => 'request_path', 'operator' => 'eq', 'value' => $path], ...$filters],
     ]);
-    return Mage::getService('reports/explorer')->records($request, Mage_Reports_Model_Explorer_Access::full());
+    return Mage::getService('reports/analytics')->records($request, Mage_Reports_Model_Analytics_Access::full());
 }
 
 /** The number of rows of a path that a URL rewrite redirects ($hasRedirect true), or of the other rows. */

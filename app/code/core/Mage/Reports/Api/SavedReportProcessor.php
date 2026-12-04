@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Save and delete the saved reports of the report explorer for the administrator of the token.
+ * Save and delete the saved reports of Analytics for the administrator of the token.
  *
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -18,7 +18,7 @@ use Maho\ApiPlatform\Security\AdminAcl;
 
 final class SavedReportProcessor extends \Maho\ApiPlatform\Processor
 {
-    use ExplorerAccessTrait;
+    use AnalyticsAccessTrait;
 
     #[\Override]
     public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): ?\Mage_Reports_Model_SavedReport
@@ -46,6 +46,6 @@ final class SavedReportProcessor extends \Maho\ApiPlatform\Processor
             $service->delete($data, $adminUserId);
             return null;
         }
-        return $service->save($data, $adminUserId, $this->explorerAccess($user))->setIsPinned($service->isPinned($data, $adminUserId));
+        return $service->save($data, $adminUserId, $this->analyticsAccess($user))->setIsPinned($service->isPinned($data, $adminUserId));
     }
 }

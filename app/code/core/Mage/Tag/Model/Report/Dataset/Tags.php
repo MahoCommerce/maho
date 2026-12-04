@@ -1,7 +1,7 @@
 <?php
 
 /**
- * The tags dataset of the report explorer: one row per tag that a customer gave to a product.
+ * The tags dataset of Analytics: one row per tag that a customer gave to a product.
  *
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0

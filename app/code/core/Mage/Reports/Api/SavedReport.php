@@ -1,7 +1,7 @@
 <?php
 
 /**
- * A saved report of the report explorer.
+ * A saved report of Analytics.
  *
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -26,11 +26,11 @@ use Symfony\Component\ObjectMapper\Condition\TargetClass;
 #[ApiResource(
     security: "is_granted('ROLE_ADMIN') or is_granted('reports/read')",
     shortName: 'SavedReport',
-    description: 'Saved reports of the report explorer. An administrator sees the own reports and the shared reports of the others',
+    description: 'Saved reports of Analytics. An administrator sees the own reports and the shared reports of the others',
     provider: SavedReportProvider::class,
     processor: SavedReportProcessor::class,
     denormalizationContext: ['allow_extra_attributes' => false, 'collect_denormalization_errors' => true],
-    extraProperties: ['maho_mcp_section' => 'explorer'],
+    extraProperties: ['maho_mcp_section' => 'analytics'],
     operations: [
         new GetCollection(
             uriTemplate: '/reports/saved',
@@ -90,7 +90,7 @@ use Symfony\Component\ObjectMapper\Condition\TargetClass;
 #[Map(target: \Mage_Reports_Model_SavedReport::class)]
 class SavedReport extends \Maho\ApiPlatform\Resource
 {
-    public const string ADMIN_RESOURCE = 'report/explorer';
+    public const string ADMIN_RESOURCE = 'report/analytics';
 
     public const string OPERATION_PIN = 'saved_report_pin';
     public const string OPERATION_UNPIN = 'saved_report_unpin';

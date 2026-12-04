@@ -15,9 +15,9 @@ use Maho\Report\Request;
 
 class Mage_Reports_Service_Subscription
 {
-    public const string XML_PATH_SEND_HOUR = 'reports/explorer/email_hour';
-    public const string XML_PATH_EMAIL_TEMPLATE = 'reports/explorer/email_template';
-    public const string XML_PATH_EMAIL_IDENTITY = 'reports/explorer/email_identity';
+    public const string XML_PATH_SEND_HOUR = 'reports/analytics/email_hour';
+    public const string XML_PATH_EMAIL_TEMPLATE = 'reports/analytics/email_template';
+    public const string XML_PATH_EMAIL_IDENTITY = 'reports/analytics/email_identity';
 
     /** The rows of the report in the email. The link opens the whole report. */
     public const int EMAIL_ROWS = 10;
@@ -66,14 +66,14 @@ class Mage_Reports_Service_Subscription
      * @throws Mage_Core_Exception_Input
      * @throws Mage_Core_Exception_NoSuchEntity
      */
-    public function save(Mage_Reports_Model_Subscription $subscription, int $adminUserId, Mage_Reports_Model_Explorer_Access $access): Mage_Reports_Model_Subscription
+    public function save(Mage_Reports_Model_Subscription $subscription, int $adminUserId, Mage_Reports_Model_Analytics_Access $access): Mage_Reports_Model_Subscription
     {
         $helper = Mage::helper('reports');
         if ($subscription->getId() !== null && $subscription->getAdminUserId() !== $adminUserId) {
             throw new Mage_Core_Exception_Forbidden($helper->__('Only the administrator who gets the email can change it.'));
         }
         $report = Mage::getService('reports/savedReport')->getById((int) $subscription->getSavedReportId(), $adminUserId);
-        $dataset = Mage::getSingleton('reports/explorer_registry')->getDataset((string) ($report->getRequestData()['dataset'] ?? ''));
+        $dataset = Mage::getSingleton('reports/analytics_registry')->getDataset((string) ($report->getRequestData()['dataset'] ?? ''));
         if ($dataset === null || !$access->allowsDataset($dataset)) {
             throw new Mage_Core_Exception_NoSuchEntity($helper->__('The saved report with ID %s does not exist.', $report->getId()));
         }
@@ -114,11 +114,11 @@ class Mage_Reports_Service_Subscription
      */
     public function lastSendingTime(string $frequency, DateTimeImmutable $now): DateTimeImmutable
     {
-        $local = $now->setTimezone(new DateTimeZone(Mage_Reports_Model_Explorer_Runner::timezone()));
+        $local = $now->setTimezone(new DateTimeZone(Mage_Reports_Model_Analytics_Runner::timezone()));
         $hour = max(0, min(23, Mage::getStoreConfigAsInt(self::XML_PATH_SEND_HOUR, Mage_Core_Model_App::ADMIN_STORE_ID)));
         $time = match ($frequency) {
             Mage_Reports_Model_Subscription::FREQUENCY_WEEKLY => $local->setTime($hour, 0)
-                ->modify(sprintf('-%d days', ((int) $local->format('w') - Mage_Reports_Model_Explorer_Runner::firstDayOfWeek() + 7) % 7)),
+                ->modify(sprintf('-%d days', ((int) $local->format('w') - Mage_Reports_Model_Analytics_Runner::firstDayOfWeek() + 7) % 7)),
             Mage_Reports_Model_Subscription::FREQUENCY_MONTHLY => $local->modify('first day of this month')->setTime($hour, 0),
             default => $local->setTime($hour, 0),
         };
@@ -182,9 +182,9 @@ class Mage_Reports_Service_Subscription
             // The owner deleted the report or stopped sharing it
             return false;
         }
-        $access = Mage_Reports_Model_Explorer_Access::forAdminUser($user);
+        $access = Mage_Reports_Model_Analytics_Access::forAdminUser($user);
         $request = Request::fromArray($report->getRequestData());
-        $dataset = Mage::getSingleton('reports/explorer_registry')->getDataset($request->dataset);
+        $dataset = Mage::getSingleton('reports/analytics_registry')->getDataset($request->dataset);
         if ($dataset === null || !$access->allowsDataset($dataset)) {
             return false;
         }
@@ -193,8 +193,8 @@ class Mage_Reports_Service_Subscription
         if ($metric !== null && $request->compare === Comparison::None) {
             $request = $request->with(['compare' => Comparison::PreviousPeriod->value]);
         }
-        $explorer = Mage::getService('reports/explorer');
-        $result = $explorer->run($request->with(['limit' => self::EMAIL_ROWS, 'offset' => 0]), $access);
+        $analytics = Mage::getService('reports/analytics');
+        $result = $analytics->run($request->with(['limit' => self::EMAIL_ROWS, 'offset' => 0]), $access);
 
         $causes = null;
         if ($metric !== null) {
@@ -202,7 +202,7 @@ class Mage_Reports_Service_Subscription
                 return false;
             }
             try {
-                $causes = $explorer->explain($request, $access, $metric, null, self::EMAIL_CAUSES);
+                $causes = $analytics->explain($request, $access, $metric, null, self::EMAIL_CAUSES);
             } catch (Mage_Core_Exception $e) {
                 Mage::logException($e);
             }
@@ -241,8 +241,8 @@ class Mage_Reports_Service_Subscription
      * The subject and the HTML body of the email of a report: the period, the totals, the first rows, the causes of
      * an alert, and a link to the report. Every value is escaped, because the template prints the HTML as it is.
      *
-     * @param array<string, mixed> $result the result of Mage_Reports_Service_Explorer::run()
-     * @param array<string, mixed>|null $causes the result of Mage_Reports_Service_Explorer::explain()
+     * @param array<string, mixed> $result the result of Mage_Reports_Service_Analytics::run()
+     * @param array<string, mixed>|null $causes the result of Mage_Reports_Service_Analytics::explain()
      * @return array{subject: string, html: string}
      */
     public function compose(Mage_Reports_Model_SavedReport $report, Mage_Reports_Model_Subscription $subscription, array $result, ?array $causes = null): array
@@ -336,7 +336,7 @@ class Mage_Reports_Service_Subscription
             }
         }
 
-        $url = Mage::helper('adminhtml')->getUrl('adminhtml/report_explorer/index', ['saved' => (int) $report->getId(), '_nosecret' => true]);
+        $url = Mage::helper('adminhtml')->getUrl('adminhtml/report_analytics/index', ['saved' => (int) $report->getId(), '_nosecret' => true]);
         $html .= '<p><a href="' . $helper->escapeUrl($url) . '">' . $helper->escapeHtml($helper->__('Open the report')) . '</a></p>';
 
         return ['subject' => $subject, 'html' => $html];
