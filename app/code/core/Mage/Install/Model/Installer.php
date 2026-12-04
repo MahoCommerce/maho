@@ -89,7 +89,7 @@ class Mage_Install_Model_Installer extends Maho\DataObject
     /**
      * Installation config data
      *
-     * @param   array $data
+     * @param   array<string, mixed> $data
      * @return  Mage_Install_Model_Installer
      */
     public function installConfig($data)
@@ -165,7 +165,7 @@ class Mage_Install_Model_Installer extends Maho\DataObject
      * Prepare admin user data in model and validate it.
      * Returns TRUE or array of error messages.
      *
-     * @param array $data
+     * @param array<string, mixed> $data
      * @return mixed
      */
     public function validateAndPrepareAdministrator($data)

@@ -113,7 +113,7 @@ class Mage_Install_Model_Installer_Config extends Mage_Install_Model_Installer_A
     }
 
     /**
-     * @param array $data
+     * @param array{protocol: string, host: string, port: string|int, base_path: string, secure_protocol: string, secure_host: string, secure_port: string|int, secure_base_path: string} $data
      * @return $this
      * @throws Mage_Core_Exception
      */

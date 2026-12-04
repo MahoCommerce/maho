@@ -13,14 +13,14 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
     /**
      * Available options
      *
-     * @var array|null
+     * @var array<string, array{required?: bool, comment: string}>|null
      */
     protected $_options;
 
     /**
-     * Script arguments
+     * Script arguments. An argument without a value is true.
      *
-     * @var array
+     * @var array<string, string|true>
      */
     protected $_args = [];
 
@@ -41,7 +41,7 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
     /**
      * Get available options list
      *
-     * @return array
+     * @return array<string, array{required?: bool, comment: string}>
      */
     protected function _getOptions()
     {
@@ -75,7 +75,7 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
     /**
      * Set and validate arguments
      *
-     * @param array $args
+     * @param list<string>|null $args
      * @return bool
      */
     public function setArgs($args = null)
@@ -185,7 +185,7 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
     /**
      * Get all errors
      *
-     * @return array
+     * @return array<string>
      */
     public function getErrors()
     {

@@ -64,7 +64,6 @@ parameters:
                 - app/code/core/Mage/Downloadable/*
                 - app/code/core/Mage/ImportExport/*
                 - app/code/core/Mage/Index/*
-                - app/code/core/Mage/Install/*
                 - app/code/core/Mage/Log/*
                 - app/code/core/Mage/Newsletter/*
                 - app/code/core/Mage/Page/*
