@@ -434,7 +434,6 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
     public function getWidgetSupportedTemplatesByBlock($blockReference)
     {
         $templates = [];
-        $template = null;
         $widgetTemplates = $this->getWidgetTemplates();
         if ($this->getWidgetConfig()) {
             if (!($supportedBlocks = $this->getWidgetConfig()->supported_blocks)) {
@@ -444,13 +443,12 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
                 if ((string) $block->block_name == $blockReference) {
                     if ($block->template && $block->template->children()) {
                         foreach ($block->template->children() as $blockTemplate) {
-                            $template = $blockTemplate;
                             if (isset($widgetTemplates[(string) $blockTemplate])) {
                                 $templates[] = $widgetTemplates[(string) $blockTemplate];
                             }
                         }
                     } else {
-                        $templates[] = $widgetTemplates[(string) $template];
+                        return $widgetTemplates;
                     }
                 }
             }
