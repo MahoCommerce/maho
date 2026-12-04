@@ -11,18 +11,18 @@
 class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
 {
     /**
-     * All links
+     * All links, by position
      *
-     * @var array
+     * @var array<int, \Maho\DataObject>
      */
-    protected $_links = [];
+    protected array $_links = [];
 
     /**
      * Cache key info
      *
-     * @var null|array
+     * @var array<int|string, scalar|null>|null
      */
-    protected $_cacheKeyInfo = null;
+    protected ?array $_cacheKeyInfo = null;
 
     /**
      * Set default template
@@ -36,9 +36,9 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
     /**
      * Get all links
      *
-     * @return array
+     * @return array<int, \Maho\DataObject>
      */
-    public function getLinks()
+    public function getLinks(): array
     {
         return $this->_links;
     }
@@ -50,10 +50,10 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
      * @param string $url
      * @param string $title
      * @param bool $prepare
-     * @param array $urlParams
+     * @param array<string, mixed> $urlParams
      * @param int $position
-     * @param string|array $liParams
-     * @param string|array $aParams
+     * @param string|array<string, string>|Mage_Core_Model_Layout_Element|null $liParams
+     * @param string|array<string, string>|Mage_Core_Model_Layout_Element|null $aParams
      * @param string $beforeText
      * @param string $afterText
      * @return $this
@@ -159,10 +159,10 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
      * Get cache key informative items
      * Provide string array key to share specific info item with FPC placeholder
      *
-     * @return array
+     * @return array<int|string, scalar|null>
      */
     #[\Override]
-    public function getCacheKeyInfo()
+    public function getCacheKeyInfo(): array
     {
         if (is_null($this->_cacheKeyInfo)) {
             $links = [];
@@ -185,10 +185,9 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
     /**
      * Prepare tag attributes
      *
-     * @param string|array $params
-     * @return string
+     * @param string|array<string, string>|Mage_Core_Model_Layout_Element|null $params an empty element in layout XML arrives as an object
      */
-    protected function _prepareParams($params)
+    protected function _prepareParams(string|array|Mage_Core_Model_Layout_Element|null $params): string
     {
         if (is_string($params)) {
             return $params;
@@ -241,10 +240,10 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
     /**
      * Get tags array for saving cache
      *
-     * @return array
+     * @return array<int, string>
      */
     #[\Override]
-    public function getCacheTags()
+    public function getCacheTags(): array
     {
         if (Mage::getSingleton('customer/session')->isLoggedIn()) {
             $this->addModelTags(Mage::getSingleton('customer/session')->getCustomer());

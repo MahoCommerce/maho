@@ -8,31 +8,23 @@
  * @package Mage_Page
  */
 
+/**
+ * @phpstan-type CrumbInfo array{label?: ?string, title?: ?string, link?: ?string, first?: ?bool, last?: ?bool, readonly?: ?bool}
+ * @phpstan-type Crumb array{label: ?string, title: ?string, link: ?string, first: ?bool, last: ?bool, readonly: ?bool}
+ */
 class Mage_Page_Block_Html_Breadcrumbs extends Mage_Core_Block_Template
 {
-    /**
-     * Array of breadcrumbs
-     *
-     * [
-     *  [$index] => [
-     *                  ['label']
-     *                  ['title']
-     *                  ['link']
-     *                  ['first']
-     *                  ['last']
-     *              ]
-     * ]
-     *
-     * @var array
-     */
-    protected $_crumbs = null;
+    protected const array EMPTY_CRUMB = ['label' => null, 'title' => null, 'link' => null, 'first' => null, 'last' => null, 'readonly' => null];
 
     /**
-     * Cache key info
-     *
-     * @var null|array
+     * @var array<string, Crumb>|null
      */
-    protected $_cacheKeyInfo = null;
+    protected ?array $_crumbs = null;
+
+    /**
+     * @var array<int|string, scalar|null>|null
+     */
+    protected ?array $_cacheKeyInfo = null;
 
     public function __construct()
     {
@@ -41,14 +33,11 @@ class Mage_Page_Block_Html_Breadcrumbs extends Mage_Core_Block_Template
     }
 
     /**
-     * @param string $crumbName
-     * @param array $crumbInfo
-     * @param string|false $after
-     * @return $this
+     * @param CrumbInfo $crumbInfo
      */
-    public function addCrumb($crumbName, $crumbInfo, $after = false)
+    public function addCrumb(string $crumbName, array $crumbInfo, string|false $after = false): static
     {
-        $this->_prepareArray($crumbInfo, ['label', 'title', 'link', 'first', 'last', 'readonly']);
+        $crumbInfo += self::EMPTY_CRUMB;
         if ((!isset($this->_crumbs[$crumbName])) || (!$this->_crumbs[$crumbName]['readonly'])) {
             if ($after && isset($this->_crumbs[$after])) {
                 $offset = array_search($after, array_keys($this->_crumbs), true) + 1;
@@ -61,18 +50,16 @@ class Mage_Page_Block_Html_Breadcrumbs extends Mage_Core_Block_Template
     }
 
     /**
-     * @param string $crumbName
-     * @param array $crumbInfo
-     * @param string|false $before
+     * @param CrumbInfo $crumbInfo
      */
-    public function addCrumbBefore($crumbName, $crumbInfo, $before = false): void
+    public function addCrumbBefore(string $crumbName, array $crumbInfo, string|false $before = false): void
     {
         if ($before && isset($this->_crumbs[$before])) {
             $keys   = array_keys($this->_crumbs);
             $offset = array_search($before, $keys, true);
             # add before first
             if (!$offset) {
-                $this->_prepareArray($crumbInfo, ['label', 'title', 'link', 'first', 'last', 'readonly']);
+                $crumbInfo += self::EMPTY_CRUMB;
                 $this->_crumbs = [$crumbName => $crumbInfo] + $this->_crumbs;
             } else {
                 $this->addCrumb($crumbName, $crumbInfo, $keys[$offset - 1]);
@@ -95,7 +82,7 @@ class Mage_Page_Block_Html_Breadcrumbs extends Mage_Core_Block_Template
     /**
      * Get the collected breadcrumbs in display order.
      *
-     * @return array<string, array<string, mixed>>
+     * @return array<string, Crumb>
      */
     public function getCrumbs(): array
     {
@@ -108,7 +95,7 @@ class Mage_Page_Block_Html_Breadcrumbs extends Mage_Core_Block_Template
      * and a trail that would only say "Home" is empty. One rule for the template and for
      * the structured data, so the markup matches what the visitor sees.
      *
-     * @return array<string, array<string, mixed>>
+     * @return array<string, Crumb>
      */
     public function getVisibleCrumbs(): array
     {
@@ -131,10 +118,10 @@ class Mage_Page_Block_Html_Breadcrumbs extends Mage_Core_Block_Template
     /**
      * Get cache key informative items
      *
-     * @return array
+     * @return array<int|string, scalar|null>
      */
     #[\Override]
-    public function getCacheKeyInfo()
+    public function getCacheKeyInfo(): array
     {
         $this->_cacheKeyInfo ??= parent::getCacheKeyInfo() + [
             'crumbs' => base64_encode(serialize($this->_crumbs)),
