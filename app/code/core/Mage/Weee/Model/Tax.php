@@ -134,8 +134,8 @@ class Mage_Weee_Model_Tax extends Mage_Core_Model_Abstract
         Mage_Catalog_Model_Product $product,
         ?Mage_Sales_Model_Quote_Address $shipping = null,
         ?Mage_Sales_Model_Quote_Address $billing = null,
-        Mage_Core_Model_Website|int|string|true|null $website = null,
-        ?bool $calculateTax = null,
+        Mage_Core_Model_Website|int|null $website = null,
+        bool $calculateTax = false,
         bool $ignoreDiscount = false,
     ): array {
         $result = [];

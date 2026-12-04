@@ -9,7 +9,7 @@
  */
 
 /**
- * @phpstan-type SymbolRow array{currencyCode: string, localeCode: string, parentSymbol: string, displayName: string, localeName: string|false, displaySymbol: string, inherited: bool}
+ * @phpstan-type SymbolRow array{currencyCode: string, localeCode: string, parentSymbol: string, displayName: string, localeName: string, displaySymbol: string, inherited: bool}
  */
 class Mage_CurrencySymbol_Model_System_Currencysymbol
 {
@@ -176,7 +176,7 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
                     'localeCode' => $localeCode,
                     'parentSymbol' => $symbol,
                     'displayName' => $name,
-                    'localeName' => $locale->getTranslation($localeCode, 'language'),
+                    'localeName' => $locale->getTranslation($localeCode, 'language') ?: $localeCode,
                 ];
 
                 // Check if there's a custom symbol for this currency/locale pair

@@ -209,13 +209,16 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
     /**
      * Return array of currency codes supplied by Payment Gateway
      *
-     * @return list<string|null>
+     * @return list<string>
      */
     public function getAcceptedCurrencyCodes(): array
     {
         if (!$this->hasData('_accepted_currency')) {
             $acceptedCurrencyCodes = $this->_allowCurrencyCode;
-            $acceptedCurrencyCodes[] = $this->getConfigData('currency');
+            $configCurrency = (string) $this->getConfigData('currency');
+            if ($configCurrency !== '') {
+                $acceptedCurrencyCodes[] = $configCurrency;
+            }
             $this->setData('_accepted_currency', $acceptedCurrencyCodes);
         }
         return $this->_getData('_accepted_currency');

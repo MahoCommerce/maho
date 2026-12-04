@@ -43,7 +43,7 @@ class Mage_Cron_Model_Schedule extends Mage_Core_Model_Abstract
     public function setCronExpr($expr)
     {
         $e = preg_split('#\s+#', $expr, -1, PREG_SPLIT_NO_EMPTY);
-        if (count($e) < 5 || count($e) > 6) {
+        if ($e === false || count($e) < 5 || count($e) > 6) {
             throw Mage::exception('Mage_Cron', 'Invalid cron expression: ' . $expr);
         }
 
@@ -207,17 +207,17 @@ class Mage_Cron_Model_Schedule extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @return list<string>|false|null
+     * @return list<string>|null
      */
-    public function getCronExprArr(): array|false|null
+    public function getCronExprArr(): ?array
     {
         return $this->getData('cron_expr_arr');
     }
 
     /**
-     * @param list<string>|false|null $value
+     * @param list<string>|null $value
      */
-    public function setCronExprArr(array|false|null $value): static
+    public function setCronExprArr(?array $value): static
     {
         return $this->setData('cron_expr_arr', $value);
     }

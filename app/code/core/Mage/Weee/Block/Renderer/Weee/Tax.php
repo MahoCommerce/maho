@@ -30,7 +30,7 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
     /**
      * List of websites
      *
-     * @var array<int, array{name: ?string, currency: string|false}>|null
+     * @var array<int, array{name: ?string, currency: string}>|null
      */
     protected ?array $_websites = null;
 
@@ -159,7 +159,7 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
     /**
      * Get list of websites
      *
-     * @return array<int, array{name: ?string, currency: string|false}>
+     * @return array<int, array{name: ?string, currency: string}>
      */
     public function getWebsites(): array
     {
@@ -177,7 +177,7 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
                 $website = Mage::app()->getStore($storeId)->getWebsite();
                 $websites[$website->getId()] = [
                     'name' => $website->getName(),
-                    'currency' => $website->getConfig(Mage_Directory_Model_Currency::XML_PATH_CURRENCY_BASE),
+                    'currency' => (string) $website->getConfig(Mage_Directory_Model_Currency::XML_PATH_CURRENCY_BASE),
                 ];
             } else {
                 foreach (Mage::app()->getWebsites() as $website) {
@@ -186,7 +186,7 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
                     }
                     $websites[$website->getId()] = [
                         'name' => $website->getName(),
-                        'currency' => $website->getConfig(Mage_Directory_Model_Currency::XML_PATH_CURRENCY_BASE),
+                        'currency' => (string) $website->getConfig(Mage_Directory_Model_Currency::XML_PATH_CURRENCY_BASE),
                     ];
                 }
             }
