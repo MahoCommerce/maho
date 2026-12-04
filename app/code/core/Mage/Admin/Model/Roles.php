@@ -99,6 +99,8 @@ class Mage_Admin_Model_Roles extends Mage_Core_Model_Abstract
     ) {
         static $result;
         if (is_null($resource)) {
+            // The recursive calls share $result, so each call from outside starts with an empty list
+            $result = [];
             $resource = Mage::getSingleton('admin/config')->getAdminhtmlConfig()->getNode('acl/resources');
             $resourceName = null;
             $level = -1;
