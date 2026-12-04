@@ -420,6 +420,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
         }
 
         $newProductIds = [];
+        $ownSelectionIds = null;
         foreach ((array) $product->getBundleSelectionsData() as $index => $group) {
             if (!empty($options[$index]['delete'])) {
                 continue;
@@ -436,7 +437,10 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
                 if ((float) ($selection['selection_price_value'] ?? 0) < 0) {
                     $errors->addError('selections', $helper->__('Price must not be negative'));
                 }
-                if (empty($selection['selection_id'])) {
+                // save() inserts a selection whose ID is not one of this bundle, so its product needs the same checks
+                $selectionId = (int) ($selection['selection_id'] ?? 0);
+                $ownSelectionIds ??= $selectionId ? Mage::getResourceSingleton('bundle/selection')->getSelectionIds((int) $product->getId()) : null;
+                if (!$selectionId || !in_array($selectionId, $ownSelectionIds, true)) {
                     $newProductIds[] = (int) ($selection['product_id'] ?? 0);
                 }
             }
