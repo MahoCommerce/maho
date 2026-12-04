@@ -61,6 +61,7 @@ use ApiPlatform\Metadata\Put;
             description: 'Remove a downloadable link',
         ),
     ],
+    graphQlOperations: [],
 )]
 class DownloadableLink extends \Maho\ApiPlatform\Resource
 {

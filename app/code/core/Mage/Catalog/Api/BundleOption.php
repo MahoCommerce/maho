@@ -61,6 +61,7 @@ use ApiPlatform\Metadata\Put;
             description: 'Remove a bundle option',
         ),
     ],
+    graphQlOperations: [],
 )]
 class BundleOption extends \Maho\ApiPlatform\Resource
 {

@@ -53,6 +53,7 @@ use ApiPlatform\Metadata\Put;
             description: 'Remove all group prices from a product',
         ),
     ],
+    graphQlOperations: [],
 )]
 class ProductGroupPrice extends \Maho\ApiPlatform\Resource
 {

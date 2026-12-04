@@ -76,6 +76,7 @@ use ApiPlatform\Metadata\Put;
             description: 'Remove a custom option',
         ),
     ],
+    graphQlOperations: [],
 )]
 class ProductCustomOption extends \Maho\ApiPlatform\Resource
 {
