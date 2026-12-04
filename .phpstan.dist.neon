@@ -61,7 +61,6 @@ parameters:
                 - app/code/core/Mage/ConfigurableSwatches/*
                 - app/code/core/Mage/Core/*
                 - app/code/core/Mage/Cron/*
-                - app/code/core/Mage/CurrencySymbol/*
                 - app/code/core/Mage/Customer/*
                 - app/code/core/Mage/Dataflow/*
                 - app/code/core/Mage/Downloadable/*

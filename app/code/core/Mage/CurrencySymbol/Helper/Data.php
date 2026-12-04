@@ -17,7 +17,7 @@ class Mage_CurrencySymbol_Helper_Data extends Mage_Core_Helper_Data
      * Get currency display options
      *
      * @param string $baseCode
-     * @return array
+     * @return array{symbol?: string}
      */
     public function getCurrencyOptions($baseCode)
     {

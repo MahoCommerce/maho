@@ -8,12 +8,15 @@
  * @package Mage_CurrencySymbol
  */
 
+/**
+ * @phpstan-type SymbolRow array{currencyCode: string, localeCode: string, parentSymbol: string, displayName: string, localeName: string|false, displaySymbol: string, inherited: bool}
+ */
 class Mage_CurrencySymbol_Model_System_Currencysymbol
 {
     /**
      * Custom currency symbol properties
      *
-     * @var array
+     * @var array<string, SymbolRow>
      */
     protected $_symbolsData = [];
 
@@ -33,7 +36,7 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
     /**
      * Cache types which should be invalidated
      *
-     * @var array
+     * @var list<string>
      */
     protected $_cacheTypes = [
         'config',
@@ -86,7 +89,7 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
      * Returns currency symbol properties array based on config values
      * Now returns currency/locale pairs instead of just currencies
      *
-     * @return array
+     * @return array<string, SymbolRow>
      */
     public function getCurrencySymbolsData()
     {
@@ -193,7 +196,7 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
     /**
      * Saves currency symbol to config
      *
-     * @param array $symbols
+     * @param array<string, string> $symbols
      * @return $this
      */
     public function setCurrencySymbolsData($symbols = [])
@@ -265,7 +268,7 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
      *
      * @param string $configPath
      * @param int $storeId
-     * @return array
+     * @return array<string, string>
      */
     protected function _unserializeStoreConfig($configPath, $storeId = null)
     {
@@ -279,6 +282,9 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
             }
         }
 
-        return is_array($result) ? $result : [];
+        if (!is_array($result)) {
+            return [];
+        }
+        return array_filter($result, fn($value, $key) => is_string($key) && is_string($value), ARRAY_FILTER_USE_BOTH);
     }
 }
