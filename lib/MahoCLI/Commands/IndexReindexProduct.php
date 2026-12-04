@@ -24,6 +24,9 @@ use Symfony\Component\Console\Output\OutputInterface;
 )]
 class IndexReindexProduct extends BaseMahoCommand
 {
+    /**
+     * @param list<string> $specificIndexers
+     */
     public function __invoke(
         OutputInterface $output,
         #[Argument(description: 'Product ID(s) to reindex (comma-separated)', name: 'product_ids')]
@@ -53,7 +56,7 @@ class IndexReindexProduct extends BaseMahoCommand
             $output->writeln(sprintf('<comment>Including %d child product(s) in reindex</comment>', count($childProductIds)));
         }
 
-        $indexCollection = Mage::getModel('index/process')->getCollection();
+        $indexCollection = Mage::getResourceModel('index/process_collection');
         if ($specificIndexers) {
             $indexCollection->addFieldToFilter('indexer_code', ['in' => $specificIndexers]);
         }

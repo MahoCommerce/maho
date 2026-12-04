@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2020-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_ImportExport
@@ -30,6 +30,7 @@ class Mage_ImportExport_Model_Import_Uploader extends Mage_Core_Model_File_Uploa
      */
     public function __construct($filePath = null)
     {
+        parent::__construct();
         if (!is_null($filePath)) {
             $this->_setUploadFile($filePath);
         }
@@ -92,7 +93,8 @@ class Mage_ImportExport_Model_Import_Uploader extends Mage_Core_Model_File_Uploa
                     $filePath = $fetched;
                 }
             } else {
-                $filePath = realpath($this->getTmpDir() . DS . $fileName);
+                $source = \Maho\Io::getPathWithinDir($this->getTmpDir(), ltrim(str_replace('\\', '/', $fileName), '/'));
+                $filePath = $source !== null && is_file($source) ? realpath($source) : false;
             }
             if ($filePath === false) {
                 Mage::throwException("File '{$fileName}' was not found in " . ($this->getTmpDir() ?: 'import/ on the media mount'));

@@ -15,6 +15,7 @@ class Maho_Blog_Model_Resource_Category extends Maho_Blog_Model_Resource_Abstrac
 
     public function __construct()
     {
+        parent::__construct();
         $this->setType('blog_category');
         $this->_storeTable = $this->getTable('blog/category_store');
         $this->_postCategoryTable = $this->getTable('blog/post_category');
@@ -26,6 +27,9 @@ class Maho_Blog_Model_Resource_Category extends Maho_Blog_Model_Resource_Abstrac
         );
     }
 
+    /**
+     * @return list<string>
+     */
     #[\Override]
     protected function _getDefaultAttributes()
     {
@@ -231,7 +235,7 @@ class Maho_Blog_Model_Resource_Category extends Maho_Blog_Model_Resource_Abstrac
     }
 
     #[\Override]
-    public function save(\Maho\DataObject $object)
+    public function save(Mage_Core_Model_Abstract $object): static
     {
         $now = Mage::app()->getLocale()->formatDateForDb('now');
 
@@ -403,6 +407,9 @@ class Maho_Blog_Model_Resource_Category extends Maho_Blog_Model_Resource_Abstrac
         }
     }
 
+    /**
+     * @return list<int|string>
+     */
     public function lookupStoreIds(int $categoryId): array
     {
         $adapter = $this->_getReadAdapter();
@@ -413,6 +420,9 @@ class Maho_Blog_Model_Resource_Category extends Maho_Blog_Model_Resource_Abstrac
         return $adapter->fetchCol($select);
     }
 
+    /**
+     * @return list<int|string>
+     */
     public function lookupPostIds(int $categoryId): array
     {
         $adapter = $this->_getReadAdapter();
@@ -448,6 +458,8 @@ class Maho_Blog_Model_Resource_Category extends Maho_Blog_Model_Resource_Abstrac
     /**
      * Resolve a full category URL path (e.g. ['parent-key', 'child-key']) to a category ID,
      * validating each segment matches the expected parent chain.
+     *
+     * @param list<string> $segments
      */
     public function getCategoryIdByFullPath(array $segments, int $storeId): ?int
     {
@@ -485,6 +497,7 @@ class Maho_Blog_Model_Resource_Category extends Maho_Blog_Model_Resource_Abstrac
     /**
      * Batch load url_keys for multiple category IDs
      *
+     * @param array<int> $ids
      * @return array<int, string> Map of entity_id => url_key
      */
     public function getUrlKeysByIds(array $ids): array

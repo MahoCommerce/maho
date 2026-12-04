@@ -196,30 +196,46 @@ class Mage_Adminhtml_Block_Sales_Order_Grid extends Mage_Adminhtml_Block_Widget_
             ]);
         }
 
-        $this->getMassactionBlock()->addItem(MassAction::PDF_INVOICE_ORDER, [
-            'label' => Mage::helper('sales')->__('Print Invoices'),
-            'url'  => $this->getUrl('*/sales_order/pdfinvoices'),
-        ]);
+        if ($this->isAllowed('sales/order/actions/view')) {
+            $canPrintInvoices = $this->isAllowed('sales/order/actions/invoice') || $this->isAllowed('sales/invoice');
+            $canPrintShipments = $this->isAllowed('sales/order/actions/ship') || $this->isAllowed('sales/shipment');
+            $canPrintCreditmemos = $this->isAllowed('sales/order/actions/creditmemo') || $this->isAllowed('sales/creditmemo');
 
-        $this->getMassactionBlock()->addItem(MassAction::PDF_SHIPMENTS_ORDER, [
-            'label' => Mage::helper('sales')->__('Print Packingslips'),
-            'url'  => $this->getUrl('*/sales_order/pdfshipments'),
-        ]);
+            if ($canPrintInvoices) {
+                $this->getMassactionBlock()->addItem(MassAction::PDF_INVOICE_ORDER, [
+                    'label' => Mage::helper('sales')->__('Print Invoices'),
+                    'url'  => $this->getUrl('*/sales_order/pdfinvoices'),
+                ]);
+            }
 
-        $this->getMassactionBlock()->addItem(MassAction::PDF_CREDITMEMOS_ORDER, [
-            'label' => Mage::helper('sales')->__('Print Credit Memos'),
-            'url'  => $this->getUrl('*/sales_order/pdfcreditmemos'),
-        ]);
+            if ($canPrintShipments) {
+                $this->getMassactionBlock()->addItem(MassAction::PDF_SHIPMENTS_ORDER, [
+                    'label' => Mage::helper('sales')->__('Print Packingslips'),
+                    'url'  => $this->getUrl('*/sales_order/pdfshipments'),
+                ]);
+            }
 
-        $this->getMassactionBlock()->addItem(MassAction::PDF_DOCS_ORDER, [
-            'label' => Mage::helper('sales')->__('Print All'),
-            'url'  => $this->getUrl('*/sales_order/pdfdocs'),
-        ]);
+            if ($canPrintCreditmemos) {
+                $this->getMassactionBlock()->addItem(MassAction::PDF_CREDITMEMOS_ORDER, [
+                    'label' => Mage::helper('sales')->__('Print Credit Memos'),
+                    'url'  => $this->getUrl('*/sales_order/pdfcreditmemos'),
+                ]);
+            }
 
-        $this->getMassactionBlock()->addItem(MassAction::PRINT_SHIPMENT_LABEL, [
-            'label' => Mage::helper('sales')->__('Print Shipping Labels'),
-            'url'  => $this->getUrl('*/sales_order_shipment/massPrintShippingLabel'),
-        ]);
+            if ($canPrintInvoices || $canPrintShipments || $canPrintCreditmemos) {
+                $this->getMassactionBlock()->addItem(MassAction::PDF_DOCS_ORDER, [
+                    'label' => Mage::helper('sales')->__('Print All'),
+                    'url'  => $this->getUrl('*/sales_order/pdfdocs'),
+                ]);
+            }
+        }
+
+        if ($this->isAllowed('sales/shipment')) {
+            $this->getMassactionBlock()->addItem(MassAction::PRINT_SHIPMENT_LABEL, [
+                'label' => Mage::helper('sales')->__('Print Shipping Labels'),
+                'url'  => $this->getUrl('*/sales_order_shipment/massPrintShippingLabel'),
+            ]);
+        }
 
         return $this;
     }
@@ -257,7 +273,7 @@ class Mage_Adminhtml_Block_Sales_Order_Grid extends Mage_Adminhtml_Block_Widget_
 
         if ($this->orderStatusColors) {
             $color = $this->orderStatusColors[$row['status']] ?? '';
-            return "<span class='order-status-color-marker' style='background:{$color}'></span> {$value}";
+            return "<span class='order-status-color-marker' style='background:" . $this->escapeHtml($color) . "'></span> {$value}";
         }
 
         return $value;

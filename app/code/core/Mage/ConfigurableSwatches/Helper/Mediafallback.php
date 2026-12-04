@@ -16,7 +16,8 @@ class Mage_ConfigurableSwatches_Helper_Mediafallback extends Mage_Core_Helper_Ab
     protected $_moduleName = 'Mage_ConfigurableSwatches';
 
     /**
-     * Set child_attribute_label_mapping on products with attribute label -> product mapping
+     * Set child_attribute_label_mapping on products with attribute label -> product mapping,
+     * and child_option_product_mapping with option ID -> product mapping
      * Depends on following product data:
      * - product must have children products attached
      *
@@ -63,6 +64,7 @@ class Mage_ConfigurableSwatches_Helper_Mediafallback extends Mage_Core_Helper_Ab
 
         foreach ($parentProducts as $parentProduct) {
             $mapping = [];
+            $optionProducts = [];
             $listSwatchValues = [];
             $listSwatchStockValues = [];
 
@@ -97,6 +99,7 @@ class Mage_ConfigurableSwatches_Helper_Mediafallback extends Mage_Core_Helper_Ab
                     $mapping[$optionLabel]['label'] = $optionLabel;
                     $mapping[$optionLabel]['default_label'] = $optionLabels[$optionId][0];
                     $mapping[$optionLabel]['labels'] = $optionLabels[$optionId];
+                    $optionProducts[(int) $optionId][] = (int) $childProduct->getId();
 
                     $attributeId = (int) $attribute->getAttributeId();
                     if (isset($productListAttributes[(int) $parentProduct->getId()][$attributeId])
@@ -111,6 +114,7 @@ class Mage_ConfigurableSwatches_Helper_Mediafallback extends Mage_Core_Helper_Ab
             foreach (array_keys($mapping) as $key) {
                 $mapping[$key]['product_ids'] = array_values(array_unique($mapping[$key]['product_ids']));
             }
+            $optionProducts = array_map(fn(array $ids): array => array_values(array_unique($ids)), $optionProducts);
 
             $listAttributeId = $this->_getListSwatchAttributeId(
                 array_keys($productListAttributes[(int) $parentProduct->getId()] ?? []),
@@ -126,6 +130,7 @@ class Mage_ConfigurableSwatches_Helper_Mediafallback extends Mage_Core_Helper_Ab
                 $listStockValues = $listSwatchStockValues[$listAttributeId];
             }
             $parentProduct->setChildAttributeLabelMapping($mapping)
+                ->setChildOptionProductMapping($optionProducts)
                 ->setListSwatchAttrId($listAttributeId)
                 ->setListSwatchAttrValues($listValues)
                 ->setListSwatchAttrStockValues($listStockValues);
@@ -247,6 +252,7 @@ class Mage_ConfigurableSwatches_Helper_Mediafallback extends Mage_Core_Helper_Ab
 
             $array = [
                 'option_labels' => $imagesByLabel,
+                'option_products' => $product->getChildOptionProductMapping() ?? [],
                 Mage_ConfigurableSwatches_Helper_Productimg::MEDIA_IMAGE_TYPE_SMALL => $imagesByType[Mage_ConfigurableSwatches_Helper_Productimg::MEDIA_IMAGE_TYPE_SMALL],
                 Mage_ConfigurableSwatches_Helper_Productimg::MEDIA_IMAGE_TYPE_BASE => $imagesByType['image'],
             ];

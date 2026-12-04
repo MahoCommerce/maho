@@ -10,9 +10,8 @@
 
 /**
  * @method Mage_Eav_Model_Resource_Entity_Attribute getResource()
- * @method Mage_Eav_Model_Entity_Attribute getItemById(int $value)
- * @method Mage_Eav_Model_Entity_Attribute[] getItems()
- * @method Mage_Eav_Model_Entity_Attribute getFirstItem()
+ * @template TItem of Mage_Eav_Model_Entity_Attribute = Mage_Eav_Model_Entity_Attribute
+ * @extends Mage_Core_Model_Resource_Db_Collection_Abstract<TItem>
  */
 class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Model_Resource_Db_Collection_Abstract
 {
@@ -42,7 +41,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
     /**
      * Return array of fields to load attribute values
      *
-     * @return array
+     * @return list<string>
      */
     protected function _getLoadDataFields()
     {
@@ -131,6 +130,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      * Specify multiple attribute sets filter
      * Result will be ordered by sort_order
      *
+     * @param array<int|string> $setIds
      * @return $this
      */
     public function setAttributeSetsFilter(array $setIds)
@@ -150,6 +150,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
     /**
      * Filter for selecting of attributes that is in all sets
      *
+     * @param array<int|string> $setIds
      * @return $this
      */
     public function setInAllAttributeSetsFilter(array $setIds)
@@ -196,7 +197,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
     /**
      * Exclude attributes filter
      *
-     * @param array $attributes
+     * @param array<int|string> $attributes The attribute IDs
      * @return $this
      */
     public function setAttributesExcludeFilter($attributes)
@@ -352,7 +353,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
     /**
      * Ad information about attribute sets to collection result data
      *
-     * @return Mage_Core_Model_Resource_Db_Collection_Abstract
+     * @return $this
      */
     #[\Override]
     protected function _afterLoadData()
@@ -365,7 +366,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
     /**
      * Specify collection attribute codes filter
      *
-     * @param string | array $code
+     * @param string|array<string> $code
      * @return $this
      */
     public function setCodeFilter($code)

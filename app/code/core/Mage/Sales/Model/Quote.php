@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Sales
@@ -41,7 +41,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      *
      * When you use true - all cache will be clean
      *
-     * @var string|bool|array
+     * @var string|bool|list<string>
      */
     #[\Override]
     protected $_cacheTag = 'quote';
@@ -303,12 +303,11 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     /**
      * Loading only active quote
      *
-     * @param int $quoteId
-     * @return $this
+     * @param int|string|null $quoteId A quote ID, also as a session or a request holds it
      */
-    public function loadActive($quoteId)
+    public function loadActive(int|string|null $quoteId): static
     {
-        $this->_getResource()->loadActive($this, $quoteId);
+        $this->_getResource()->loadActive($this, $quoteId === null ? null : (int) $quoteId);
         $this->_afterLoad();
         $this->setOrigData();
         $this->setDataChanges(false);
@@ -318,12 +317,11 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     /**
      * Loading quote by identifier
      *
-     * @param int $quoteId
-     * @return $this
+     * @param int|string|null $quoteId A quote ID, also as a session or a request holds it
      */
-    public function loadByIdWithoutStore($quoteId)
+    public function loadByIdWithoutStore(int|string|null $quoteId): static
     {
-        $this->_getResource()->loadByIdWithoutStore($this, $quoteId);
+        $this->_getResource()->loadByIdWithoutStore($this, $quoteId === null ? null : (int) $quoteId);
         $this->_afterLoad();
         $this->setOrigData();
         $this->setDataChanges(false);
@@ -755,24 +753,31 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
         return false;
     }
 
-    /**
-     * Retrieve item model object by item identifier
-     *
-     * @param   int $itemId
-     * @return  Mage_Sales_Model_Quote_Item
-     */
-    public function getItemById($itemId)
+    public function getItemById(?int $itemId): ?Mage_Sales_Model_Quote_Item
     {
-        if ($quoteItem = $this->getItemsCollection()->getItemById($itemId)) {
+        $quoteItem = $this->getItemsCollection()->getItemById($itemId);
+        if ($quoteItem) {
             return $quoteItem;
         }
         foreach ($this->getItemsCollection() as $item) {
             if ($item->getId() == $itemId) {
-                $quoteItem = $item;
-                return $quoteItem;
+                return $item;
             }
         }
-        return $quoteItem;
+        return null;
+    }
+
+    /**
+     * Return the cart line $itemId, or null. The items inside a bundle or a configurable product are not cart lines.
+     */
+    public function getVisibleItemById(int $itemId): ?Mage_Sales_Model_Quote_Item
+    {
+        foreach ($this->getAllVisibleItems() as $item) {
+            if ((int) $item->getId() === $itemId) {
+                return $item;
+            }
+        }
+        return null;
     }
 
     /**
@@ -806,11 +811,8 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     /**
      * Remove quote item by item identifier
-     *
-     * @param   int $itemId
-     * @return  $this
      */
-    public function removeItem($itemId)
+    public function removeItem(?int $itemId): static
     {
         $item = $this->getItemById($itemId);
 
@@ -1018,14 +1020,11 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      *
      * For more options see Mage_Catalog_Helper_Product->addParamsToBuyRequest()
      *
-     * @param int $itemId
-     * @param \Maho\DataObject $buyRequest
-     * @param null|array|\Maho\DataObject $params
-     * @return Mage_Sales_Model_Quote_Item
+     * @param array<string, mixed>|\Maho\DataObject|null $params
      *
      * @see Mage_Catalog_Helper_Product::addParamsToBuyRequest()
      */
-    public function updateItem($itemId, $buyRequest, $params = null)
+    public function updateItem(int $itemId, \Maho\DataObject $buyRequest, array|\Maho\DataObject|null $params = null): Mage_Sales_Model_Quote_Item
     {
         $item = $this->getItemById($itemId);
         if (!$item) {
@@ -1706,6 +1705,10 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
             $this->setCouponCode($quote->getCouponCode());
         }
 
+        // The merged items change the totals and can change the shipping rates, so collect them again
+        $this->setTotalsCollectedFlag(false);
+        $this->getShippingAddress()->setCollectShippingRates(true);
+
         Mage::dispatchEvent(
             $this->_eventPrefix . '_merge_after',
             [
@@ -2292,6 +2295,21 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     public function setQuoteCurrencyCode(?string $value): static
     {
         return $this->setData('quote_currency_code', $value);
+    }
+
+    /**
+     * The user agent of the client that places the order. The quote does not save it: the order service copies it
+     * to the log of the accepted agreements.
+     */
+    public function getRemoteUserAgent(): ?string
+    {
+        $value = $this->getData('remote_user_agent');
+        return $value === null ? null : (string) $value;
+    }
+
+    public function setRemoteUserAgent(?string $value): static
+    {
+        return $this->setData('remote_user_agent', $value);
     }
 
     public function getRemoteIp(): ?string

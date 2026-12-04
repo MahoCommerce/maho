@@ -8,6 +8,9 @@
  * @package Mage_Cms
  */
 
+/**
+ * @extends Mage_Core_Model_Resource_Db_Collection_Abstract<Mage_Cms_Model_Page>
+ */
 class Mage_Cms_Model_Resource_Page_Collection extends Mage_Core_Model_Resource_Db_Collection_Abstract
 {
     /**
@@ -47,6 +50,7 @@ class Mage_Cms_Model_Resource_Page_Collection extends Mage_Core_Model_Resource_D
         foreach ($this as $item) {
             $identifier = $item->getData('identifier');
 
+            $data = [];
             $data['value'] = $identifier;
             $data['label'] = $item->getData('title');
 

@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2020-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  */
@@ -13,11 +13,14 @@ namespace Maho\Data\Form\Element;
 
 use Maho\Data\Form\Element\AbstractElement;
 
+/**
+ * @phpstan-import-type ElementConfig from AbstractElement
+ */
 class Select extends AbstractElement
 {
     /**
      * Select constructor.
-     * @param array $attributes
+     * @param ElementConfig $attributes
      */
     public function __construct($attributes = [])
     {
@@ -52,7 +55,7 @@ class Select extends AbstractElement
                         $value,
                     );
                 } elseif (is_array($option['value'])) {
-                    $html .= '<optgroup label="' . $option['label'] . '">' . "\n";
+                    $html .= '<optgroup label="' . $this->_escapeAttribute($option['label']) . '">' . "\n";
                     foreach ($option['value'] as $groupItem) {
                         $html .= $this->_optionToHtml($groupItem, $value);
                     }
@@ -69,14 +72,14 @@ class Select extends AbstractElement
     }
 
     /**
-     * @param array $option
-     * @param string|array $selected
+     * @param array<string, mixed> $option
+     * @param string|array<mixed> $selected
      * @return string
      */
     protected function _optionToHtml($option, $selected)
     {
         if (is_array($option['value'])) {
-            $html = '<optgroup label="' . $option['label'] . '">' . "\n";
+            $html = '<optgroup label="' . $this->_escapeAttribute($option['label']) . '">' . "\n";
             foreach ($option['value'] as $groupItem) {
                 $html .= $this->_optionToHtml($groupItem, $selected);
             }
@@ -84,7 +87,7 @@ class Select extends AbstractElement
         } else {
             $html = '<option value="' . $this->_escape($option['value']) . '"';
             $html .= isset($option['title']) ? 'title="' . $this->_escape($option['title']) . '"' : '';
-            $html .= isset($option['style']) ? 'style="' . $option['style'] . '"' : '';
+            $html .= isset($option['style']) ? 'style="' . $this->_escapeAttribute($option['style']) . '"' : '';
             if (in_array($option['value'], $selected)) {
                 $html .= ' selected="selected"';
             }
@@ -111,7 +114,7 @@ class Select extends AbstractElement
     }
 
     /**
-     * @return array
+     * @return list<string>
      */
     #[\Override]
     public function getHtmlAttributes()
@@ -119,6 +122,9 @@ class Select extends AbstractElement
         return ['title', 'class', 'style', 'onclick', 'onchange', 'disabled', 'readonly', 'tabindex'];
     }
 
+    /**
+     * @return array<array-key, int|float|string|array<string, mixed>|\Maho\DataObject>|string|null
+     */
     public function getOptions(): array|string|null
     {
         return $this->getData('options');

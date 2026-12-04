@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2020-2025 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2020-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Api2
@@ -700,15 +700,19 @@ abstract class Mage_Api2_Model_Resource
         $pageNumber = $this->getRequest()->getPageNumber();
         if ($pageNumber === null) {
             $pageNumber = 1;
-        } elseif ($pageNumber != abs($pageNumber)) {
-            $this->_critical(self::RESOURCE_COLLECTION_PAGING_ERROR);
+        } else {
+            $pageNumber = filter_var($pageNumber, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0]]);
+            if ($pageNumber === false) {
+                $this->_critical(self::RESOURCE_COLLECTION_PAGING_ERROR);
+            }
         }
 
         $pageSize = $this->getRequest()->getPageSize();
-        if ($pageSize == null) {
+        if ($pageSize === null || $pageSize === '') {
             $pageSize = self::PAGE_SIZE_DEFAULT;
         } else {
-            if ($pageSize != abs($pageSize) || $pageSize > self::PAGE_SIZE_MAX) {
+            $pageSize = filter_var($pageSize, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => self::PAGE_SIZE_MAX]]);
+            if ($pageSize === false) {
                 $this->_critical(self::RESOURCE_COLLECTION_PAGING_LIMIT_ERROR);
             }
         }

@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2018-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2018-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Customer
@@ -42,6 +42,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     public const string XML_PATH_GENERATE_HUMAN_FRIENDLY_ID   = 'customer/create_account/generate_human_friendly_id';
     public const string XML_PATH_CHANGED_PASSWORD_OR_EMAIL_TEMPLATE = 'customer/changed_account/password_or_email_template';
     public const string XML_PATH_CHANGED_PASSWORD_OR_EMAIL_IDENTITY = 'customer/changed_account/password_or_email_identity';
+    public const string XML_PATH_EMAIL_CHANGE_TEMPLATE = 'customer/changed_account/email_change_template';
     public const string XML_PATH_PASSWORD_LINK_ACCOUNT_NEW_EMAIL_TEMPLATE = 'customer/password_link/account_new_email_template';
     public const string XML_PATH_PASSWORD_LINK_EMAIL_TEMPLATE = 'customer/password_link/email_template';
     public const string XML_PATH_PASSWORD_LINK_EMAIL_IDENTITY = 'customer/password_link/email_identity';
@@ -140,10 +141,16 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * Model cache tag for clear cache in after save and after delete
      *
-     * @var string|bool|array
+     * @var string|bool|list<string>
      */
     #[\Override]
     protected $_cacheTag = self::CACHE_TAG;
+
+    /**
+     * The reset password link token that this instance issued. The store keeps only its hash in rp_token, so this
+     * instance keeps the token for the email that carries the link.
+     */
+    protected ?string $_resetPasswordLinkToken = null;
 
     /**
      * Initialize customer model
@@ -767,6 +774,36 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     }
 
     /**
+     * Send the link that confirms the new email $newEmail to $newEmail. $token is the plain token of the link, which
+     * works for $hours hours.
+     *
+     * @return $this
+     */
+    public function sendEmailChangeConfirmation(
+        string $newEmail,
+        #[\SensitiveParameter]
+        string $token,
+        int $hours,
+    ): static {
+        $storeId = $this->getStoreId() ?: $this->_getWebsiteStoreId();
+        $linkUrl = Mage::app()->getStore($storeId)->getUrl('customer/account/confirmEmail', [
+            '_secure' => true,
+            '_nosid' => true,
+            '_query' => ['token' => $token],
+        ]);
+
+        $this->_sendEmailTemplate(
+            self::XML_PATH_EMAIL_CHANGE_TEMPLATE,
+            self::XML_PATH_CHANGED_PASSWORD_OR_EMAIL_IDENTITY,
+            ['customer' => $this, 'new_email' => $newEmail, 'link_url' => $linkUrl, 'link_hours' => $hours],
+            $storeId,
+            $newEmail,
+        );
+
+        return $this;
+    }
+
+    /**
      * Send corresponding email template
      *
      * @param string $template configuration path of email template
@@ -797,6 +834,9 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * Send email with reset password confirmation link
      *
+     * The link carries the token that changeResetPasswordLinkToken() issued on this instance. The store keeps only
+     * its hash, so issue the token on the same instance before you send the email.
+     *
      * @return $this
      * @throws Mage_Core_Exception
      * @throws Mage_Core_Model_Store_Exception
@@ -811,7 +851,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
         $this->_sendEmailTemplate(
             self::XML_PATH_FORGOT_EMAIL_TEMPLATE,
             self::XML_PATH_FORGOT_EMAIL_IDENTITY,
-            ['customer' => $this],
+            ['customer' => $this->_getResetPasswordLinkEmailCustomer()],
             $storeId,
         );
 
@@ -861,7 +901,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
         $this->_sendEmailTemplate(
             $template,
             self::XML_PATH_PASSWORD_LINK_EMAIL_IDENTITY,
-            ['customer' => $this],
+            ['customer' => $this->_getResetPasswordLinkEmailCustomer()],
             $storeId,
         );
 
@@ -891,14 +931,13 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
             $storeId = $this->_getWebsiteStoreId();
         }
 
-        // Generate and store token (reuses rp_token field)
         $token = $this->generateMagicLinkToken();
         $this->changeResetPasswordLinkToken($token);
 
         $this->_sendEmailTemplate(
             self::XML_PATH_MAGIC_LINK_EMAIL_TEMPLATE,
             self::XML_PATH_MAGIC_LINK_EMAIL_IDENTITY,
-            ['customer' => $this, 'token' => $token],
+            ['customer' => $this->_getResetPasswordLinkEmailCustomer(), 'token' => $token],
             $storeId,
         );
 
@@ -906,17 +945,29 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Validate magic link token
+     * Return a copy of the customer for an email template, with the token in rp_token in place of its hash.
+     */
+    protected function _getResetPasswordLinkEmailCustomer(): self
+    {
+        // Not a clone: __clone() clears the ID, which a template can show
+        return Mage::getModel('customer/customer')->setData($this->getData())->setRpToken($this->_resetPasswordLinkToken);
+    }
+
+    /**
+     * Return whether $token is the current magic login link token of the customer. Compare the hash of $token with
+     * the stored hash. This method does not check the age of the token: see isMagicLinkTokenExpired().
      */
     public function validateMagicLinkToken(#[\SensitiveParameter]
         string $token): bool
     {
-        if (empty($token) || empty($this->getRpToken())) {
+        if ($token === '' || empty($this->getRpToken())) {
             return false;
         }
 
-        // Timing-safe comparison
-        return hash_equals((string) $this->getRpToken(), (string) $token);
+        return hash_equals(
+            (string) $this->getRpToken(),
+            hash('sha256', $token),
+        );
     }
 
     /**
@@ -1697,7 +1748,8 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * Change reset password link token
      *
-     * Stores new reset password link token
+     * Stores the hash of a new reset password link token. This instance keeps the token itself for the email that
+     * carries the link, see sendPasswordResetConfirmationEmail().
      *
      * @param string $newResetPasswordLinkToken
      * @return $this
@@ -1713,6 +1765,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
             );
         }
         $this->_getResource()->changeResetPasswordLinkToken($this, $newResetPasswordLinkToken);
+        $this->_resetPasswordLinkToken = $newResetPasswordLinkToken;
         return $this;
     }
 
@@ -1736,6 +1789,15 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
         }
         $this->_getResource()->changeResetPasswordLinkCustomerId($this, $newResetPasswordLinkCustomerId);
         return $this;
+    }
+
+    /**
+     * Return whether $token is the current reset password link token of the customer and is not expired. Compare
+     * the hash of $token with the stored hash.
+     */
+    public function validateResetPasswordLinkToken(#[\SensitiveParameter] mixed $token): bool
+    {
+        return is_string($token) && !$this->isResetPasswordLinkTokenExpired() && $this->validateMagicLinkToken($token);
     }
 
     /**

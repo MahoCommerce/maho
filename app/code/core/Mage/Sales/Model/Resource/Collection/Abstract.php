@@ -8,6 +8,10 @@
  * @package Mage_Sales
  */
 
+/**
+ * @template TItem of Mage_Core_Model_Abstract = Mage_Core_Model_Abstract
+ * @extends Mage_Core_Model_Resource_Db_Collection_Abstract<TItem>
+ */
 abstract class Mage_Sales_Model_Resource_Collection_Abstract extends Mage_Core_Model_Resource_Db_Collection_Abstract
 {
     /**
@@ -112,12 +116,12 @@ abstract class Mage_Sales_Model_Resource_Collection_Abstract extends Mage_Core_M
      *
      * @param int $limit
      * @param int $offset
-     * @return array
+     * @return list<int|string>
      */
     #[\Override]
     public function getAllIds($limit = null, $offset = null)
     {
-        return $this->getConnection()->fetchCol(
+        return $this->getConnection()->fetchIds(
             $this->_getAllIdsSelect($limit, $offset),
             $this->_bindParams,
         );

@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2020-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Adminhtml
@@ -68,6 +68,7 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
 
     public function __construct()
     {
+        parent::__construct();
         $this->_cacheChecksum = null;
         $this->setCache(Mage::app()->getCache());
         $this->setCacheTags([Mage_Core_Model_Config::CACHE_TAG]);
@@ -83,7 +84,7 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
 
     /**
      * @param array|null $tags
-     * @return $this|Mage_Adminhtml_Model_Config
+     * @return $this
      */
     #[\Override]
     public function saveCache($tags = null)
@@ -288,7 +289,7 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
             return $paths;
         }
         foreach ($configSections->xpath('//sections/*/groups/*/fields/*/backend_model') ?: [] as $node) {
-            if ((string) $node !== self::ENCRYPTED_BACKEND_MODEL) {
+            if (!Mage_Core_Model_Store::isEncryptedBackendModel((string) $node)) {
                 continue;
             }
             $field = $node->getParent();
@@ -309,8 +310,10 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
     protected function _collectEncryptedConfigTreePaths(): array
     {
         $paths = [];
-        $nodes = Mage::getConfig()->getXpath('//*[@backend_model="' . self::ENCRYPTED_BACKEND_MODEL . '"]');
-        foreach ($nodes ?: [] as $node) {
+        foreach (Mage::getConfig()->getXpath('//*[@backend_model]') ?: [] as $node) {
+            if (!Mage_Core_Model_Store::isEncryptedBackendModel((string) $node['backend_model'])) {
+                continue;
+            }
             $names = array_map(static fn($ancestor) => $ancestor->getName(), $node->xpath('ancestor-or-self::*'));
             array_shift($names);
             $scope = array_shift($names);

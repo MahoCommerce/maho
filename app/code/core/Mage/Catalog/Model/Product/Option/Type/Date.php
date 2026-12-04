@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Catalog
@@ -15,7 +15,7 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
      *
      * @throws Mage_Core_Exception
      * @param array $values All product option values, i.e. array (option_id => mixed, option_id => mixed...)
-     * @return Mage_Catalog_Model_Product_Option_Type_Default
+     * @return $this
      */
     #[\Override]
     public function validateUserValue($values)
@@ -271,31 +271,25 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
     }
 
     /**
-     * Year range start
-     *
-     * @return mixed
+     * Return the first year of the year range, or the current year when the range has no first year.
      */
-    public function getYearStart()
+    public function getYearStart(): int
     {
-        $_range = explode(',', $this->getConfigData('year_range'));
-        if (isset($_range[0]) && !empty($_range[0])) {
-            return $_range[0];
-        }
-        return date('Y');
+        return $this->getYearOfRange(0);
     }
 
     /**
-     * Year range end
-     *
-     * @return mixed
+     * Return the last year of the year range, or the current year when the range has no last year.
      */
-    public function getYearEnd()
+    public function getYearEnd(): int
     {
-        $_range = explode(',', $this->getConfigData('year_range'));
-        if (isset($_range[1]) && !empty($_range[1])) {
-            return $_range[1];
-        }
-        return date('Y');
+        return $this->getYearOfRange(1);
+    }
+
+    private function getYearOfRange(int $index): int
+    {
+        $year = (int) (explode(',', (string) $this->getConfigData('year_range'))[$index] ?? 0);
+        return $year > 0 ? $year : (int) date('Y');
     }
 
     /**

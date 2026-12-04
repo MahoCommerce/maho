@@ -28,6 +28,14 @@ SPDX-License-Identifier: OSL-3.0
                 </entities>
             </paypal_resource>
         </models>
+        <privacycenter>
+            <exporters>
+                <paypal_vault_tokens>paypal/privacy_exporter</paypal_vault_tokens>
+            </exporters>
+            <erasers>
+                <paypal_webhook_events>paypal/privacy_eraser</paypal_webhook_events>
+            </erasers>
+        </privacycenter>
 
         <resources>
             <paypal_setup>

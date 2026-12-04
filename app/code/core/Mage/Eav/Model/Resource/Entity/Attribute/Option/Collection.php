@@ -84,7 +84,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Option_Collection extends Mage_Co
     /**
      * Add option id(s) frilter to collection
      *
-     * @param int|array $optionId
+     * @param int|string|array<int|string> $optionId
      * @return $this
      */
     public function setIdFilter($optionId)
@@ -96,7 +96,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Option_Collection extends Mage_Co
      * Convert collection items to select options array
      *
      * @param string $valueKey
-     * @return array
+     * @return list<array{value: mixed, label: mixed}>
      */
     #[\Override]
     public function toOptionArray($valueKey = 'value')

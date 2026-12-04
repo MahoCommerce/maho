@@ -8,6 +8,9 @@
 
 declare(strict_types=1);
 
+/**
+ * @phpstan-import-type PaypalOrder from Maho_Paypal_Model_Api_Client
+ */
 abstract class Maho_Paypal_Model_Method_Abstract extends Mage_Payment_Model_Method_Abstract
 {
     #[\Override]
@@ -101,9 +104,7 @@ abstract class Maho_Paypal_Model_Method_Abstract extends Mage_Payment_Model_Meth
 
         $status = $result['status'] ?? '';
         if ($status === 'APPROVED') {
-            $result = ($paymentAction === Maho_Paypal_Model_Config::PAYMENT_ACTION_CAPTURE)
-                ? $client->captureOrder($paypalOrderId)
-                : $client->authorizeOrder($paypalOrderId);
+            $result = Mage::helper('paypal')->chargeApprovedOrder($client, $paypalOrderId, $paymentAction);
             $status = $result['status'] ?? '';
         }
 
@@ -299,6 +300,9 @@ abstract class Maho_Paypal_Model_Method_Abstract extends Mage_Payment_Model_Meth
         $order->addRelatedObject($invoice);
     }
 
+    /**
+     * @param PaypalOrder $result
+     */
     protected function _importPaymentInfo(array $result, Mage_Payment_Model_Info $payment): void
     {
         $payer = $result['payer'] ?? [];

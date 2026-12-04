@@ -9,6 +9,7 @@ nav:
 - Cron jobs: cron.md
 - Maintenance mode: maintenance-mode.md
 - Health check & DB maintenance: health-check.md
+- Analytics database and cache: analytics.md
 - Logging: logging.md
 - OpenTelemetry: opentelemetry.md
 - Email sending (SMTP): email-sending-configuration.md

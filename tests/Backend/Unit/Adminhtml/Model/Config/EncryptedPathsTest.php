@@ -48,6 +48,13 @@ describe('Encrypted config paths', function () {
             ->toContain('system/smtp/password');
     });
 
+    test('a system.xml field whose backend model extends the encrypted one is listed', function () {
+        $path = 'ai/general/openai_api_key';
+
+        expect(Mage::getSingleton('adminhtml/config')->getEncryptedNodeEntriesPaths())->toContain($path)
+            ->and(new Mage_Adminhtml_Model_Email_PathValidator()->isValid($path))->toBeTrue();
+    });
+
     test('the exploded form follows the real path', function () {
         $entries = Mage::getSingleton('adminhtml/config')->getEncryptedNodeEntriesPaths(true);
 

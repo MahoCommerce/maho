@@ -8,6 +8,12 @@
  * @package Mage_Rule
  */
 
+/**
+ * @template TItem of Mage_Rule_Model_Abstract = Mage_Rule_Model_Abstract
+ * @extends Mage_Core_Model_Resource_Db_Collection_Abstract<TItem>
+ * @phpstan-import-type AssociatedEntityInfo from Mage_Rule_Model_Resource_Abstract
+ * @phpstan-import-type SqlCondition from \Maho\Db\Adapter\AdapterInterface
+ */
 abstract class Mage_Rule_Model_Resource_Rule_Collection_Abstract extends Mage_Core_Model_Resource_Db_Collection_Abstract
 {
     /**
@@ -28,21 +34,20 @@ abstract class Mage_Rule_Model_Resource_Rule_Collection_Abstract extends Mage_Co
      *    ....
      * ]
      *
-     * @var array
+     * @var array<string, AssociatedEntityInfo>
      */
     protected $_associatedEntitiesMap = [];
 
     /**
      * Add website ids to rules data
      *
-     * @return Mage_Rule_Model_Resource_Rule_Collection_Abstract
+     * @return $this
      */
     #[\Override]
     protected function _afterLoad()
     {
         parent::_afterLoad();
         if ($this->getFlag('add_websites_to_result') && $this->_items) {
-            /** @var Mage_Rule_Model_Abstract $item */
             foreach ($this->_items as $item) {
                 $item->afterLoad();
             }
@@ -68,9 +73,9 @@ abstract class Mage_Rule_Model_Resource_Rule_Collection_Abstract extends Mage_Co
     /**
      * Limit rules collection by specific websites
      *
-     * @param int|array|Mage_Core_Model_Website $websiteId
+     * @param int|string|SqlCondition|Mage_Core_Model_Website|null $websiteId
      *
-     * @return Mage_Rule_Model_Resource_Rule_Collection_Abstract
+     * @return $this
      */
     public function addWebsiteFilter($websiteId)
     {
@@ -95,10 +100,10 @@ abstract class Mage_Rule_Model_Resource_Rule_Collection_Abstract extends Mage_Co
     /**
      * Provide support for website id filter
      *
-     * @param string $field
-     * @param mixed $condition
+     * @param string|list<string> $field
+     * @param int|string|SqlCondition|null $condition
      *
-     * @return Mage_Rule_Model_Resource_Rule_Collection_Abstract
+     * @return $this
      */
     #[\Override]
     public function addFieldToFilter($field, $condition = null)
@@ -133,7 +138,7 @@ abstract class Mage_Rule_Model_Resource_Rule_Collection_Abstract extends Mage_Co
      *
      * @param string $entityType
      *
-     * @return array
+     * @return AssociatedEntityInfo
      */
     protected function _getAssociatedEntityInfo($entityType)
     {

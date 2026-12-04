@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2020-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Catalog
@@ -13,6 +13,37 @@
  */
 class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Resource
 {
+    /**
+     * The fields that create() and update() take from the input and from additional_fields. The code, the input
+     * type, the labels and the scope have their own input. The entity type, the storage and the models come from
+     * the server.
+     */
+    public const array ALLOWED_FIELDS = [
+        'apply_to',
+        'default_value',
+        'frontend_class',
+        'is_comparable',
+        'is_configurable',
+        'is_filterable',
+        'is_filterable_in_search',
+        'is_filterable_multiple',
+        'is_global',
+        'is_html_allowed_on_front',
+        'is_required',
+        'is_searchable',
+        'is_unique',
+        'is_used_for_price_rules',
+        'is_used_for_promo_rules',
+        'is_visible',
+        'is_visible_in_advanced_search',
+        'is_visible_on_front',
+        'is_wysiwyg_enabled',
+        'note',
+        'position',
+        'used_for_sort_by',
+        'used_in_product_listing',
+    ];
+
     /**
      * Product entity type id
      *
@@ -123,48 +154,27 @@ class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Re
      */
     public function create($data)
     {
-        /** @var Mage_Catalog_Model_Resource_Eav_Attribute $model */
-        $model = Mage::getModel('catalog/resource_eav_attribute');
-        /** @var Mage_Catalog_Helper_Product $helper */
-        $helper = Mage::helper('catalog/product');
-
-        if (empty($data['attribute_code']) || (isset($data['frontend_label']) && !is_array($data['frontend_label']))) {
+        if (!is_array($data) || empty($data['attribute_code']) || (isset($data['frontend_label']) && !is_array($data['frontend_label']))) {
             $this->_fault('invalid_parameters');
         }
 
-        //validate attribute_code
-        if (!preg_match('/^[a-z][a-z_0-9]{0,254}$/', $data['attribute_code'])) {
+        $code = $data['attribute_code'];
+        if (!is_string($code) || !preg_match(Mage_Eav_Model_Entity_Attribute::ATTRIBUTE_CODE_PATTERN, $code)) {
             $this->_fault('invalid_code');
         }
 
-        //validate frontend_input
-        $allowedTypes = [];
-        foreach ($this->types() as $type) {
-            $allowedTypes[] = $type['value'];
-        }
-        if (!in_array($data['frontend_input'], $allowedTypes)) {
+        $frontendInput = $data['frontend_input'] ?? null;
+        if (!in_array($frontendInput, array_column($this->types(), 'value'), true)) {
             $this->_fault('invalid_frontend_input');
         }
 
-        $data['source_model'] = $helper->getAttributeSourceModelByInputType($data['frontend_input']);
-        $data['backend_model'] = $helper->getAttributeBackendModelByInputType($data['frontend_input']);
-        if (!$model->getBackendType() && (is_null($model->getIsUserDefined()) || $model->getIsUserDefined() != 0)) {
-            $data['backend_type'] = $model->getBackendTypeByInput($data['frontend_input']);
-        }
-
         $this->_prepareDataForSave($data);
-
-        $model->addData($data);
-        $model->setEntityTypeId($this->_entityTypeId);
-        $model->setIsUserDefined(1);
-
-        try {
-            $model->save();
-            // clear translation cache because attribute labels are stored in translation
-            Mage::app()->cleanCache([Mage_Core_Model_Translate::CACHE_TAG]);
-        } catch (Exception $e) {
-            $this->_fault('unable_to_save', $e->getMessage());
-        }
+        /** @var Mage_Catalog_Model_Resource_Eav_Attribute $model */
+        $model = $this->getAttributeService()->newAttribute(Mage_Catalog_Model_Product::ENTITY);
+        $model->addData($data)
+            ->setAttributeCode($code)
+            ->setData('frontend_input', $frontendInput);
+        $this->saveAttribute($model);
 
         return (int) $model->getId();
     }
@@ -180,24 +190,13 @@ class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Re
     {
         $model = $this->_getAttribute($attribute);
 
-        if ($model->getEntityTypeId() != $this->_entityTypeId) {
-            $this->_fault('can_not_edit');
+        if (!is_array($data)) {
+            $this->_fault('invalid_parameters');
         }
-
-        $data['attribute_code'] = $model->getAttributeCode();
-        $data['is_user_defined'] = $model->getIsUserDefined();
-        $data['frontend_input'] = $model->getFrontendInput();
 
         $this->_prepareDataForSave($data);
-
         $model->addData($data);
-        try {
-            $model->save();
-            // clear translation cache because attribute labels are stored in translation
-            Mage::app()->cleanCache([Mage_Core_Model_Translate::CACHE_TAG]);
-        } catch (Exception $e) {
-            $this->_fault('unable_to_save', $e->getMessage());
-        }
+        $this->saveAttribute($model);
         return true;
     }
 
@@ -210,10 +209,6 @@ class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Re
     public function remove($attribute)
     {
         $model = $this->_getAttribute($attribute);
-
-        if ($model->getEntityTypeId() != $this->_entityTypeId) {
-            $this->_fault('can_not_delete');
-        }
 
         if (!$model->getIsUserDefined()) {
             $this->_fault('can_not_delete');
@@ -417,7 +412,8 @@ class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Re
     }
 
     /**
-     * Prepare request input data for saving
+     * Prepare request input data for saving. $data keeps only the fields of ALLOWED_FIELDS, from the input and
+     * from additional_fields, with the scope and the labels in the form of the model.
      *
      * @param array $data input data
      */
@@ -425,57 +421,79 @@ class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Re
     {
         /** @var Mage_Catalog_Helper_Data $helperCatalog */
         $helperCatalog = Mage::helper('catalog');
+        $input = $data;
+        $allowed = array_flip(static::ALLOWED_FIELDS);
+        $data = array_intersect_key($input, $allowed);
 
-        if ($data['scope'] == 'global') {
-            $data['is_global'] = Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_GLOBAL;
-        } elseif ($data['scope'] == 'website') {
-            $data['is_global'] = Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_WEBSITE;
-        } else {
-            $data['is_global'] = Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_STORE;
-        }
+        $data['is_global'] = match ($input['scope'] ?? null) {
+            'global' => Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_GLOBAL,
+            'website' => Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_WEBSITE,
+            default => Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_STORE,
+        };
         $data['is_configurable'] ??= 0;
         $data['is_filterable'] ??= 0;
         $data['is_filterable_in_search'] ??= 0;
         $data['apply_to'] ??= [];
-        // set frontend labels array with store_id as keys
-        if (isset($data['frontend_label']) && is_array($data['frontend_label'])) {
+
+        $label = $input['frontend_label'] ?? null;
+        if (is_array($label)) {
             $labels = [];
-            foreach ($data['frontend_label'] as $label) {
-                $storeId = $label['store_id'];
-                $labelText = $helperCatalog->stripTags($label['label']);
-                $labels[$storeId] = $labelText;
+            foreach ($label as $storeLabel) {
+                if (is_array($storeLabel) && isset($storeLabel['store_id'], $storeLabel['label'])) {
+                    $labels[$storeLabel['store_id']] = $helperCatalog->stripTags((string) $storeLabel['label']);
+                }
             }
             $data['frontend_label'] = $labels;
+        } elseif (is_scalar($label)) {
+            $data['frontend_label'] = $helperCatalog->stripTags((string) $label);
         }
-        // set additional fields
-        if (isset($data['additional_fields']) && is_array($data['additional_fields'])) {
-            $data = array_merge($data, $data['additional_fields']);
-            unset($data['additional_fields']);
+
+        if (is_array($input['additional_fields'] ?? null)) {
+            $data = array_merge($data, array_intersect_key($input['additional_fields'], $allowed));
         }
-        //default value
-        if (!empty($data['default_value'])) {
+
+        if (!empty($data['default_value']) && is_string($data['default_value'])) {
             $data['default_value'] = $helperCatalog->stripTags($data['default_value']);
         }
     }
 
     /**
-     * Load model by attribute ID or code
+     * Save $model through the attribute service, which checks it as the admin form and the REST API do.
+     *
+     * @throws Mage_Api_Exception
+     */
+    protected function saveAttribute(Mage_Catalog_Model_Resource_Eav_Attribute $model): void
+    {
+        try {
+            $this->getAttributeService()->save($model);
+        } catch (Exception $e) {
+            $this->_fault('unable_to_save', $e->getMessage());
+        }
+    }
+
+    protected function getAttributeService(): Mage_Eav_Service_Attribute
+    {
+        /** @var Mage_Eav_Service_Attribute */
+        return Mage::getService('eav/attribute');
+    }
+
+    /**
+     * Load a product attribute by ID or code. The attribute of another entity type does not exist for this API.
      *
      * @param int|string $attribute
      * @return Mage_Catalog_Model_Resource_Eav_Attribute
      */
     protected function _getAttribute($attribute)
     {
-        $model = Mage::getResourceModel('catalog/eav_attribute')
-            ->setEntityTypeId($this->_entityTypeId);
+        $model = Mage::getResourceModel('catalog/eav_attribute');
 
         if (is_numeric($attribute)) {
             $model->load((int) $attribute);
         } else {
-            $model->load($attribute, 'attribute_code');
+            $model->loadByCode($this->_entityTypeId, (string) $attribute);
         }
 
-        if (!$model->getId()) {
+        if (!$model->getId() || (int) $model->getEntityTypeId() !== (int) $this->_entityTypeId) {
             $this->_fault('not_exists');
         }
 

@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2020-2023 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2020-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Sales
@@ -18,7 +18,7 @@ class Mage_Sales_Model_Quote_Address_Total_Shipping extends Mage_Sales_Model_Quo
     /**
      * Collect totals information about shipping
      *
-     * @return  Mage_Sales_Model_Quote_Address_Total_Shipping
+     * @return $this
      */
     #[\Override]
     public function collect(Mage_Sales_Model_Quote_Address $address)
@@ -40,7 +40,7 @@ class Mage_Sales_Model_Quote_Address_Total_Shipping extends Mage_Sales_Model_Quo
 
         if ($method) {
             foreach ($address->getAllShippingRates() as $rate) {
-                if ($rate->getCode() == $method) {
+                if ($rate->getCode() == $method && $rate->isSelectable()) {
                     $amountPrice = $address->getQuote()->getStore()->convertPrice($rate->getPrice(), false);
                     $this->_setAmount($amountPrice);
                     $this->_setBaseAmount($rate->getPrice());

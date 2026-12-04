@@ -1,7 +1,7 @@
 <?php
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2021-2025 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2021-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: AFL-3.0
  * @package default_default
@@ -35,7 +35,7 @@
                             <?= $this->escapeHtml($item->getName()) ?>
                         </td>
                         <td class="a-center weight ">
-                            <?= $item->getWeight() ?>
+                            <?= $this->escapeHtml($item->getWeight()) ?>
                         </td>
                         <td<?= $this->displayCustomsValue() ? '' : ' class="no-display"' ?>>
                             <input type="text" name="customs_value" class="input-text<?= $this->displayCustomsValue() ? ' validate-zero-or-greater' : '' ?>" value="<?= $this->formatPrice($item->getPrice()) ?>" size="10" onblur="packaging.recalcContainerWeightAndCustomsValue(this);">

@@ -316,9 +316,15 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Decrypt data using application key
+     *
+     * Return an empty string while a template filter evaluates an expression. A template has no
+     * use for a secret, and an admin role that can edit a template cannot always see the secrets.
      */
     public function decrypt(?string $data): string
     {
+        if (\Maho\Filter\Template::isProcessingVariable()) {
+            return '';
+        }
         if (!Mage::isInstalled()) {
             return $data;
         }
@@ -339,9 +345,13 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Attempt to decrypt data, returning null on failure instead of logging exceptions.
      * Useful when the value may or may not be encrypted.
+     * Return an empty string while a template filter evaluates an expression, as decrypt() does.
      */
     public function tryDecrypt(?string $data): ?string
     {
+        if (\Maho\Filter\Template::isProcessingVariable()) {
+            return '';
+        }
         if ($data === null || $data === '' || !Mage::isInstalled()) {
             return null;
         }
@@ -930,6 +940,33 @@ XML;
     ): \Maho\Security\RateLimiter {
         $identity = $this->resolveRateLimitIdentity($scope);
         return new \Maho\Security\RateLimiter("{$namespace}:{$identity}", $maxAttempts, $windowSeconds);
+    }
+
+    /**
+     * Collapse the aliases of one inbox, so that a limit for each recipient does not miss subaddresses
+     * (local+tag@) or the dot variants of Gmail. Use the result as the value of rateLimiterBy().
+     */
+    public function normalizeEmail(#[\SensitiveParameter]
+        string $email): string
+    {
+        $email = strtolower(trim($email));
+        $atPos = strrpos($email, '@');
+        if ($atPos === false) {
+            return $email;
+        }
+
+        $local = substr($email, 0, $atPos);
+        $domain = substr($email, $atPos + 1);
+
+        $plusPos = strpos($local, '+');
+        if ($plusPos !== false) {
+            $local = substr($local, 0, $plusPos);
+        }
+        if (in_array($domain, ['gmail.com', 'googlemail.com'], true)) {
+            $local = str_replace('.', '', $local);
+        }
+
+        return $local . '@' . $domain;
     }
 
     /**

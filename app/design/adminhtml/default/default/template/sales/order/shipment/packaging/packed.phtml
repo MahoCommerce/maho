@@ -1,7 +1,7 @@
 <?php
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2021-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2021-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: AFL-3.0
  * @package default_default
@@ -20,7 +20,7 @@
                 <?php $package = new \Maho\DataObject($package) ?>
                 <?php $params = new \Maho\DataObject($package->getParams()) ?>
                 <div class="entry-edit-head">
-                    <h4><?= Mage::helper('sales')->__('Package') . " $packageId" ?></h4>
+                    <h4><?= Mage::helper('sales')->__('Package') . ' ' . $this->escapeHtml((string) $packageId) ?></h4>
                 </div>
                 <div class="fieldset">
                     <div class="package-info">
@@ -40,7 +40,7 @@
                                     <th><?= Mage::helper('sales')->__('Length') ?></th>
                                     <td>
                                         <?php if ($params->getLength() != null): ?>
-                                            <?= $params->getLength() . ' ' . Mage::helper('usa')->getMeasureDimensionName($params->getDimensionUnits()) ?>
+                                            <?= $this->escapeHtml($params->getLength()) . ' ' . Mage::helper('usa')->getMeasureDimensionName($params->getDimensionUnits()) ?>
                                         <?php else: ?>
                                             --
                                         <?php endif ?>
@@ -59,12 +59,12 @@
                                         <td><?= $this->displayCustomsPrice($params->getCustomsValue()) ?></td>
                                     <?php else: ?>
                                         <th><?= Mage::helper('sales')->__('Total Weight') ?></th>
-                                        <td><?= $params->getWeight() . ' ' . Mage::helper('usa')->getMeasureWeightName($params->getWeightUnits()) ?></td>
+                                        <td><?= $this->escapeHtml($params->getWeight()) . ' ' . Mage::helper('usa')->getMeasureWeightName($params->getWeightUnits()) ?></td>
                                     <?php endif ?>
                                     <th><?= Mage::helper('sales')->__('Width') ?></th>
                                     <td>
                                         <?php if ($params->getWidth() != null): ?>
-                                            <?= $params->getWidth() . ' ' . Mage::helper('usa')->getMeasureDimensionName($params->getDimensionUnits()) ?>
+                                            <?= $this->escapeHtml($params->getWidth()) . ' ' . Mage::helper('usa')->getMeasureDimensionName($params->getDimensionUnits()) ?>
                                         <?php else: ?>
                                             --
                                         <?php endif ?>
@@ -84,7 +84,7 @@
                                 <tr>
                                     <?php if ($this->displayCustomsValue()): ?>
                                         <th><?= Mage::helper('sales')->__('Total Weight') ?></th>
-                                        <td><?= $params->getWeight() . ' ' . Mage::helper('usa')->getMeasureWeightName($params->getWeightUnits()) ?></td>
+                                        <td><?= $this->escapeHtml($params->getWeight()) . ' ' . Mage::helper('usa')->getMeasureWeightName($params->getWeightUnits()) ?></td>
                                     <?php else: ?>
                                         <th></th>
                                         <td></td>
@@ -92,7 +92,7 @@
                                     <th><?= Mage::helper('sales')->__('Height') ?></th>
                                     <td>
                                         <?php if ($params->getHeight() != null): ?>
-                                            <?= $params->getHeight() . ' ' . Mage::helper('usa')->getMeasureDimensionName($params->getDimensionUnits()) ?>
+                                            <?= $this->escapeHtml($params->getHeight()) . ' ' . Mage::helper('usa')->getMeasureDimensionName($params->getDimensionUnits()) ?>
                                         <?php else: ?>
                                             --
                                         <?php endif ?>
@@ -103,14 +103,14 @@
                                 <tr>
                                     <?php if ($params->getSize()): ?>
                                         <th><?= Mage::helper('sales')->__('Size') ?></th>
-                                        <td><?= ucfirst(strtolower($params->getSize())) ?></td>
+                                        <td><?= $this->escapeHtml(ucfirst(strtolower((string) $params->getSize()))) ?></td>
                                     <?php else: ?>
                                         <th></th>
                                         <td></td>
                                     <?php endif ?>
                                     <?php if ($params->getGirth()): ?>
                                         <th><?= Mage::helper('sales')->__('Girth') ?></th>
-                                        <td><?= $params->getGirth() . ' ' . Mage::helper('usa')->getMeasureDimensionName($params->getGirthDimensionUnits()) ?></td>
+                                        <td><?= $this->escapeHtml($params->getGirth()) . ' ' . Mage::helper('usa')->getMeasureDimensionName($params->getGirthDimensionUnits()) ?></td>
                                     <?php else: ?>
                                         <th></th>
                                         <td></td>
@@ -164,7 +164,7 @@
                                             <?= $this->escapeHtml($item->getName()) ?>
                                         </td>
                                         <td class="a-center weight">
-                                            <?= $item->getWeight() ?>
+                                            <?= $this->escapeHtml($item->getWeight()) ?>
                                         </td>
                                         <?php if ($this->displayCustomsValue()): ?>
                                         <td class="a-right">

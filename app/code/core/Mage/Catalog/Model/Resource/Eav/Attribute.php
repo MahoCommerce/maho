@@ -53,7 +53,7 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
      * Processing object before save data
      *
      * @throws Mage_Core_Exception_Conflict when the scope changes on an attribute of configurable products
-     * @return Mage_Core_Model_Abstract
+     * @return $this
      */
     #[\Override]
     protected function _beforeSave()
@@ -274,7 +274,7 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
             && $this->isValueChanged('apply_to')
         ) {
             $productTypes = array_keys(Mage_Catalog_Model_Product_Type::getTypes());
-            $applyTo = array_filter(array_map(strval(...), $this->getApplyTo()), static fn(string $type): bool => $type !== '');
+            $applyTo = array_filter(array_map(strval(...), $this->getApplyTo()), boolval(...));
             if (array_diff($applyTo, $productTypes) !== []) {
                 $errors->addError('apply_to', $helper->__('Apply To must contain only these product types: %s', implode(', ', $productTypes)));
             }
@@ -289,14 +289,14 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
     #[\Override]
     public function getAllowedOptionTags(): array
     {
-        return array_values(array_filter(explode(',', (string) Mage::getStoreConfig(self::XML_PATH_ALLOWED_HTML_TAGS))));
+        return array_values(array_filter(explode(',', (string) Mage::getStoreConfig(self::XML_PATH_ALLOWED_HTML_TAGS)), boolval(...)));
     }
 
     /**
      * Retrieve apply to products array
      * Return empty array if applied to all products
      *
-     * @return array
+     * @return list<string>
      */
     #[\Override]
     public function getApplyTo()

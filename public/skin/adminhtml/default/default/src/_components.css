@@ -314,6 +314,17 @@
         @apply d-select-sm;
     }
 
+    /* The buttons and selects of a grid header take the small size of the pager beside them */
+    .grid-widget :is(table.actions, .massaction) {
+        & button {
+            @apply d-btn-sm;
+        }
+
+        & select {
+            @apply d-select-sm;
+        }
+    }
+
     /* Filter columns are narrow, so the controls keep the md height with less padding */
     .grid tr.filter {
         & th {
@@ -563,8 +574,11 @@
         border: var(--border) solid var(--color-base-300);
         border-radius: var(--radius-box);
 
+        /* A section link reloads the page, so the sidebar starts with the active link in its middle */
         & a.active {
             background-color: var(--color-base-200);
+            scroll-initial-target: nearest;
+            scroll-snap-align: center;
         }
     }
 
@@ -645,6 +659,37 @@
 
     .uploader:has(> .uploader-dropzone) {
         margin-bottom: var(--maho-space-2);
+    }
+
+    /* Reports > Analytics: the parts of the report one under the other, and the total tiles in rows */
+    .report-analytics-layout {
+        display: flex;
+        flex-direction: column;
+        gap: var(--maho-space-4);
+    }
+
+    .report-analytics-totals {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+        gap: var(--maho-space-3);
+    }
+
+    .report-analytics-driver {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        column-gap: var(--maho-space-2);
+        row-gap: 2px;
+    }
+
+    .report-analytics-driver > :last-child {
+        grid-column: span 2;
+    }
+
+    .report-analytics-explain {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+        gap: var(--maho-space-4);
     }
 
     /* Product websites: one card for each website, with its stores and their store views */
@@ -1103,6 +1148,12 @@
     :root[data-scheme="light"] #scheme-toggle .scheme-light {
         display: block;
     }
+
+    /* base.css draws every link in a box head as a large light title, which the config sections keep */
+    .entry-edit .entry-edit-head a.report-analytics-title {
+        font: inherit !important;
+        color: inherit !important;
+    }
 }
 
 @layer components {
@@ -1331,6 +1382,11 @@
 
 /* The d-btn and d-input rules sit in the utilities layer, so the pressed button of the view switch, the pin, the position of the checkbox and the hover states are here */
 @layer utilities {
+    /* daisyUI shows 24rem of an open list, which cuts the twelfth option of an admin select, such as Custom in a period list */
+    ::picker(select) {
+        max-height: min(30rem, 80dvh);
+    }
+
     .merchandiser-select {
         position: absolute;
     }
@@ -1477,5 +1533,10 @@
 
     .config-use-default .config-scope {
         color: var(--maho-ink-faint);
+    }
+
+    /* The admin loads no Tailwind preflight, so an hr keeps the margin of the browser and cuts the line */
+    .d-timeline > li > hr {
+        margin: 0;
     }
 }

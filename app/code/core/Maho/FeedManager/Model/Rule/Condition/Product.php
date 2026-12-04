@@ -62,7 +62,7 @@ class Maho_FeedManager_Model_Rule_Condition_Product extends Mage_Rule_Model_Cond
         $stockItem = $object->getStockItem();
         if (!$stockItem) {
             $stockItem = Mage::getModel('cataloginventory/stock_item');
-            $stockItem->loadByProduct($object->getId());
+            $stockItem->loadByProduct((int) $object->getId());
         }
 
         if ($attrCode === 'is_in_stock') {
@@ -182,6 +182,8 @@ class Maho_FeedManager_Model_Rule_Condition_Product extends Mage_Rule_Model_Cond
 
     /**
      * Add is_empty / is_not_empty operators for matching null / missing / blank EAV values.
+     *
+     * @return array<string, string>
      */
     #[\Override]
     public function getDefaultOperatorOptions()
@@ -308,6 +310,8 @@ class Maho_FeedManager_Model_Rule_Condition_Product extends Mage_Rule_Model_Cond
 
     /**
      * Get value select options
+     *
+     * @return list<array{value: int|string, label: string}>
      */
     #[\Override]
     public function getValueSelectOptions(): array
@@ -321,7 +325,7 @@ class Maho_FeedManager_Model_Rule_Condition_Product extends Mage_Rule_Model_Cond
                     ['value' => 1, 'label' => Mage::helper('feedmanager')->__('In Stock')],
                     ['value' => 0, 'label' => Mage::helper('feedmanager')->__('Out of Stock')],
                 ],
-                default => parent::getValueSelectOptions() ?? [],
+                default => parent::getValueSelectOptions(),
             };
             $this->setData('value_select_options', $options);
         }
@@ -330,6 +334,8 @@ class Maho_FeedManager_Model_Rule_Condition_Product extends Mage_Rule_Model_Cond
 
     /**
      * Get category options
+     *
+     * @return list<array{value: int|string, label: string}>
      */
     protected function _getCategoryOptions(): array
     {
@@ -357,6 +363,8 @@ class Maho_FeedManager_Model_Rule_Condition_Product extends Mage_Rule_Model_Cond
 
     /**
      * Get product type options
+     *
+     * @return list<array{value: string, label: string}>
      */
     protected function _getProductTypeOptions(): array
     {
@@ -369,6 +377,8 @@ class Maho_FeedManager_Model_Rule_Condition_Product extends Mage_Rule_Model_Cond
 
     /**
      * Get attribute set options
+     *
+     * @return list<array{value: int|string, label: string}>
      */
     protected function _getAttributeSetOptions(): array
     {

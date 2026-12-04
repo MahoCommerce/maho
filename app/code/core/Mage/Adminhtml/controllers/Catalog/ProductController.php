@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2017-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2017-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Adminhtml
@@ -20,7 +20,7 @@ class Mage_Adminhtml_Catalog_ProductController extends Mage_Adminhtml_Controller
     /**
      * Array of actions which can be processed without secret key validation
      *
-     * @var array
+     * @var string[]
      */
     #[\Override]
     protected $_publicActions = ['edit'];
@@ -30,6 +30,24 @@ class Mage_Adminhtml_Catalog_ProductController extends Mage_Adminhtml_Controller
     {
         // Define module dependent translate
         $this->setUsedModuleName('Mage_Catalog');
+    }
+
+    /**
+     * Each tab action needs the permission that shows its tab in Mage_Adminhtml_Block_Catalog_Product_Edit_Tabs.
+     */
+    #[\Override]
+    protected function _isAllowed(): bool
+    {
+        if (!parent::_isAllowed()) {
+            return false;
+        }
+
+        $session = Mage::getSingleton('admin/session');
+        return match (strtolower($this->getRequest()->getActionName())) {
+            'reviews' => $session->isAllowed('catalog/reviews_ratings/reviews/all'),
+            'taggrid', 'tagcustomergrid' => $session->isAllowed('catalog/tag/all'),
+            default => true,
+        };
     }
 
     /**
@@ -285,22 +303,6 @@ class Mage_Adminhtml_Catalog_ProductController extends Mage_Adminhtml_Controller
     {
         $this->loadLayout();
         $this->renderLayout();
-    }
-
-    /**
-     * Get specified tab grid
-     * @throws Mage_Core_Exception
-     */
-    #[Maho\Config\Route('/admin/catalog_product/gridOnly')]
-    public function gridOnlyAction(): void
-    {
-        $this->_initProduct();
-        $this->loadLayout();
-        $this->getResponse()->setBody(
-            $this->getLayout()
-                ->createBlock('adminhtml/catalog_product_edit_tab_' . $this->getRequest()->getParam('gridOnlyBlock'))
-                ->toHtml(),
-        );
     }
 
     /**
