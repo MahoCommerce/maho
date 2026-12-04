@@ -13,7 +13,7 @@ class Mage_Adminhtml_Model_System_Config_Backend_Cache extends Mage_Core_Model_C
     /**
      * Cache tags to clean
      *
-     * @var array
+     * @var list<string>
      */
     protected $_cacheTags = [];
 
