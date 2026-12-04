@@ -32,9 +32,11 @@ class Mage_Weee_Model_Total_Creditmemo_Weee extends Mage_Sales_Model_Order_Credi
 
         foreach ($creditmemo->getAllItems() as $item) {
             $orderItem = $item->getOrderItem();
-            if (!$item->getQty() || $orderItem->isDummy()
-                || !$orderItem->getQtyOrdered() || !$allocation->hasFee($orderItem)
-            ) {
+            if ($orderItem->isDummy() || !$orderItem->getQtyOrdered() || !$allocation->hasFee($orderItem)) {
+                continue;
+            }
+            if (!$item->getQty()) {
+                $allocation->apply($item, Mage_Weee_Model_DocumentAllocation::NO_SHARE, $store);
                 continue;
             }
             $id = $orderItem->getId();
@@ -67,10 +69,6 @@ class Mage_Weee_Model_Total_Creditmemo_Weee extends Mage_Sales_Model_Order_Credi
             $weeeTaxAmount += $inclTax;
             $baseWeeeTaxAmount += $baseInclTax;
         }
-
-        /*
-         * please refer the description in weee - invoice section for reasoning
-         */
 
         $included = $orderMemos === null ? null : $allocation->feeWasIncludedInSubtotal($order);
         if ($included ?? $helper->includeInSubtotal($store)) {

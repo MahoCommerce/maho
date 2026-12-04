@@ -294,24 +294,64 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
             if (!array_sum($weights)) {
                 $weights = array_map(static fn(array $tax): float => max(0.0, (float) ($tax[$amountKey] ?? 0)), $applied);
             }
-            $weightTotal = array_sum($weights);
             $total = $store->roundPrice($total);
-            $lastKey = array_key_last($applied);
-            $weightSoFar = 0.0;
-            $allocated = 0.0;
-            foreach ($applied as $key => &$tax) {
-                $weightSoFar += $weights[$key];
-                $share = $key === $lastKey
-                    ? $total
-                    : ($weightTotal ? $store->roundPrice($total * $weightSoFar / $weightTotal) : 0.0);
-                $tax[$discountKey] = $store->roundPrice($share - $allocated);
-                $tax[$totalKey] = $total;
-                $tax['weee_discount_allocated'] = true;
-                $allocated = $share;
+            foreach ($this->allocateByWeight($weights, $total, $store) as $key => $share) {
+                $applied[$key][$discountKey] = $share;
+                $applied[$key][$totalKey] = $total;
+                $applied[$key]['weee_discount_allocated'] = true;
             }
-            unset($tax);
         }
         return $applied;
+    }
+
+    /**
+     * Split $amount over the keys of $weights. Round each running total with $store, and give the rest to the last key.
+     *
+     * @param array<array-key, float> $weights
+     * @return array<array-key, float>
+     */
+    public function allocateByWeight(array $weights, float $amount, ?Mage_Core_Model_Store $store): array
+    {
+        $weight = array_sum($weights);
+        $last = array_key_last($weights);
+        $seen = 0.0;
+        $previous = 0.0;
+        foreach ($weights as $index => &$share) {
+            $seen += $share;
+            $cumulative = $index === $last ? $amount : ($weight ? $amount * $seen / $weight : 0.0);
+            if ($store && $index !== $last) {
+                $cumulative = $store->roundPrice($cumulative);
+            }
+            $share = $store?->roundPrice($cumulative - $previous) ?? ($cumulative - $previous);
+            $previous = $cumulative;
+        }
+        unset($share);
+        return $weights;
+    }
+
+    /**
+     * Older documents repeat the row discount under each fee title. Split that discount over the titles.
+     * Return null when the fees do not repeat one discount.
+     *
+     * @param array<array-key, array<string, mixed>> $applied
+     * @return ?array<array-key, array<string, mixed>>
+     */
+    public function recoverRepeatedRowDiscount(array $applied, Mage_Core_Model_Store $store): ?array
+    {
+        $discounts = array_column($applied, 'weee_discount');
+        $baseDiscounts = array_column($applied, 'base_weee_discount');
+        if (count($applied) < 2
+            || count(array_unique($discounts, SORT_NUMERIC)) > 1
+            || count(array_unique($baseDiscounts, SORT_NUMERIC)) > 1
+        ) {
+            return null;
+        }
+
+        foreach ($applied as &$tax) {
+            unset($tax['weee_discount'], $tax['base_weee_discount']);
+        }
+        unset($tax);
+        return $this->allocateTaxDiscounts($applied, (float) reset($discounts), (float) reset($baseDiscounts), $store);
     }
 
     /**
@@ -365,21 +405,7 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
         }
 
         if ($item instanceof Mage_Sales_Model_Order_Invoice_Item || $item instanceof Mage_Sales_Model_Order_Creditmemo_Item) {
-            // Older documents repeat the row discount under each tax title.
-            $discounts = array_column($applied, 'weee_discount');
-            $baseDiscounts = array_column($applied, 'base_weee_discount');
-            if (count($applied) < 2
-                || count(array_unique($discounts, SORT_NUMERIC)) > 1
-                || count(array_unique($baseDiscounts, SORT_NUMERIC)) > 1
-            ) {
-                return $applied;
-            }
-
-            foreach ($applied as &$tax) {
-                unset($tax['weee_discount'], $tax['base_weee_discount']);
-            }
-            unset($tax);
-            return $this->allocateTaxDiscounts($applied, (float) reset($discounts), (float) reset($baseDiscounts), $store);
+            return $this->recoverRepeatedRowDiscount($applied, $store) ?? $applied;
         }
 
         if (isset($first['total_weee_discount'], $first['total_base_weee_discount'])) {

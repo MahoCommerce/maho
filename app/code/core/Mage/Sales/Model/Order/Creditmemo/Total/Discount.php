@@ -367,7 +367,7 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Discount extends Mage_Sales_Model_
             if ($includeTax) {
                 $tax = $item->getBaseTaxAmount();
                 if ($tax === null && $source && $document instanceof Mage_Sales_Model_Order_Creditmemo
-                    && !$this->hasFixedTax($item) && !$this->hasFixedTax($orderItem)
+                    && !self::hasFixedTax($item) && !self::hasFixedTax($orderItem)
                 ) {
                     [$priorQty, $priorTax] = $history[$id] ?? [0.0, 0.0];
                     $tax = $this->getHistoricItemTax($document, $source, $item, $priorQty, $priorTax, count($items) === 1, $paidTax);
@@ -416,7 +416,7 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Discount extends Mage_Sales_Model_
                 $qtyLeft = round($line->getQty() - $priorQty, 4);
                 $invoicedTax = $line->getBaseTaxAmount();
                 $priorTax = round($priorTax, 4);
-                if ($expected !== null || $qtyLeft < $item->getQty() || $this->hasFixedTax($line)
+                if ($expected !== null || $qtyLeft < $item->getQty() || self::hasFixedTax($line)
                     || (!$singleItem && $invoicedTax !== 0.0)
                     || $priorTax < min(0.0, $invoicedTax) || $priorTax > max(0.0, $invoicedTax)
                 ) {

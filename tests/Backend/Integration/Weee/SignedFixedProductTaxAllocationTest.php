@@ -240,7 +240,7 @@ it('uses the rewritten fee row getters for document tax-inclusive totals', funct
         }
     });
     try {
-        expect((new Mage_Weee_Model_DocumentAllocation())->getTaxInclusiveAmounts($item))->toBe([0.08, 0.13]);
+        expect(new Mage_Weee_Model_DocumentAllocation()->getTaxInclusiveAmounts($item))->toBe([0.08, 0.13]);
     } finally {
         Mage::unregister('_helper/weee');
         Mage::register('_helper/weee', $helper);

@@ -9,6 +9,8 @@
 declare(strict_types=1);
 
 /**
+ * Split the fixed product tax and its discount over the invoices and credit memos of an order.
+ *
  * @phpstan-type FeeAmounts array{gross: float, base_gross: float, discount: float, base_discount: float}
  * @phpstan-type Amounts array{qty: float, gross: float, base_gross: float, discount: float, base_discount: float, fees: array<array-key, FeeAmounts>, has_unlinked: bool}
  * @phpstan-type Share array{gross: float, base_gross: float, discount: float, base_discount: float, fees: array<array-key, FeeAmounts>}
@@ -17,6 +19,7 @@ class Mage_Weee_Model_DocumentAllocation
 {
     private const array AMOUNTS = ['gross', 'base_gross', 'discount', 'base_discount'];
     private const string UNTITLED_FEE = 'Fixed Product Tax';
+    final public const array NO_SHARE = ['gross' => 0.0, 'base_gross' => 0.0, 'discount' => 0.0, 'base_discount' => 0.0, 'fees' => []];
 
     /** @return array<int, Amounts> */
     public function invoiceAmounts(Mage_Sales_Model_Order $order, ?int $invoiceId = null, ?int $except = null): array
@@ -48,9 +51,7 @@ class Mage_Weee_Model_DocumentAllocation
 
     public function hasFee(Mage_Sales_Model_Order_Item $item): bool
     {
-        return (bool) ($item->getWeeeTaxAppliedRowAmount() || $item->getBaseWeeeTaxAppliedRowAmount()
-            || $item->getWeeeTaxAppliedAmount() || $item->getBaseWeeeTaxAppliedAmount()
-            || Mage::helper('weee')->getAppliedToItem($item));
+        return Mage_Sales_Model_Order_Creditmemo_Total_Abstract::hasFixedTax($item);
     }
 
     /** @return array<int, Amounts> */
@@ -79,7 +80,7 @@ class Mage_Weee_Model_DocumentAllocation
                 foreach ($fees as $fee) {
                     $grossInclTax += $fee[$rowKey] ?? ($fee[$unitKey] ?? 0.0) * $amount['qty'];
                 }
-                // A discount on the tax-inclusive fee can leave a signed net amount.
+                // A discount on the fee with tax can be larger than the fee without tax. Then the net fee is negative.
                 if ($discount > $store->roundPrice($amount[$key]) && $discount <= $store->roundPrice($grossInclTax)) {
                     $signedItems[$key][$id] = true;
                 }
@@ -280,7 +281,7 @@ class Mage_Weee_Model_DocumentAllocation
      */
     private function allocateTitleGross(array &$fees, string $key, float $amount, Mage_Core_Model_Store $store, bool $balanceAgainstDiscounts = true): void
     {
-        $gross = $this->allocateByWeight(array_map(static fn(array $fee): float => $fee[$key], $fees), $amount, $store);
+        $gross = Mage::helper('weee')->allocateByWeight(array_map(static fn(array $fee): float => $fee[$key], $fees), $amount, $store);
         if ($balanceAgainstDiscounts) {
             $discount = $key === 'gross' ? 'discount' : 'base_discount';
             $gross = $this->balanceGross($gross, array_map(static fn(array $fee): float => $fee[$discount], $fees), $store);
@@ -289,29 +290,6 @@ class Mage_Weee_Model_DocumentAllocation
             $fee[$key] = $gross[$index];
         }
         unset($fee);
-    }
-
-    /**
-     * @param array<array-key, float> $weights
-     * @return array<array-key, float>
-     */
-    private function allocateByWeight(array $weights, float $amount, ?Mage_Core_Model_Store $store): array
-    {
-        $weight = array_sum($weights);
-        $last = array_key_last($weights);
-        $seen = 0.0;
-        $previous = 0.0;
-        foreach ($weights as $index => &$share) {
-            $seen += $share;
-            $cumulative = $index === $last ? $amount : ($weight ? $amount * $seen / $weight : 0.0);
-            if ($store && $index !== $last) {
-                $cumulative = $store->roundPrice($cumulative);
-            }
-            $share = $store?->roundPrice($cumulative - $previous) ?? ($cumulative - $previous);
-            $previous = $cumulative;
-        }
-        unset($share);
-        return $weights;
     }
 
     /**
@@ -360,7 +338,7 @@ class Mage_Weee_Model_DocumentAllocation
             $entriesByTitle[$fee['title']][$index] = (float) $fee[$amountKey];
         }
         foreach ($entriesByTitle as $title => $entries) {
-            $gross = $this->allocateByWeight($entries, $amounts[$title][$key] ?? 0.0, $store);
+            $gross = Mage::helper('weee')->allocateByWeight($entries, $amounts[$title][$key] ?? 0.0, $store);
             foreach ($this->balanceGross($gross, array_intersect_key($discounts, $entries), $store) as $index => $amount) {
                 $applied[$index][$amountKey . '_incl_tax'] += $amount - $applied[$index][$amountKey];
                 $applied[$index][$amountKey] = $amount;
@@ -441,7 +419,7 @@ class Mage_Weee_Model_DocumentAllocation
             $item['legacy'] = $first !== false && empty($first['weee_document_gross_allocated']);
             $hasLegacy = $hasLegacy || $item['legacy'];
             if (empty($first['weee_discount_allocated']) && count($fees) > 1) {
-                $fees = $this->recoverHistoricDiscounts($fees, $helper, $store);
+                $fees = $helper->recoverRepeatedRowDiscount($fees, $store) ?? $fees;
             }
             $id = (int) $item['order_item_id'];
             $untitled = self::UNTITLED_FEE;
@@ -512,9 +490,9 @@ class Mage_Weee_Model_DocumentAllocation
         foreach (['gross' => 'gross', 'base_gross' => 'base_gross', 'discount' => 'gross', 'base_discount' => 'base_gross'] as $key => $weightKey) {
             $weights = array_map(static fn(array $fee): float => $fee[$weightKey], $targets);
             $unmatchedAmount = array_sum(array_column($unknown, $key));
-            // Discounts retain subcent precision until the document history has been summed.
+            // Do not round the discounts here. Round them after the sum of all documents.
             $roundingStore = $key === $weightKey ? $store : null;
-            foreach ($this->allocateByWeight($weights, $unmatchedAmount, $roundingStore) as $title => $amount) {
+            foreach (Mage::helper('weee')->allocateByWeight($weights, $unmatchedAmount, $roundingStore) as $title => $amount) {
                 $matched[$title][$key] = ($matched[$title][$key] ?? 0.0) + $amount;
             }
         }
@@ -522,28 +500,8 @@ class Mage_Weee_Model_DocumentAllocation
     }
 
     /**
-     * @param array<array-key, array<string, mixed>> $fees
-     * @return array<array-key, array<string, mixed>>
-     */
-    private function recoverHistoricDiscounts(array $fees, Mage_Weee_Helper_Data $helper, Mage_Core_Model_Store $store): array
-    {
-        $discounts = array_unique(array_filter(array_column($fees, 'weee_discount'), is_numeric(...)), SORT_NUMERIC);
-        $baseDiscounts = array_unique(array_filter(array_column($fees, 'base_weee_discount'), is_numeric(...)), SORT_NUMERIC);
-        if (count($discounts) > 1 || count($baseDiscounts) > 1) {
-            return $fees;
-        }
-
-        // Older documents repeated the line discount on every fee.
-        foreach ($fees as &$fee) {
-            unset($fee['weee_discount'], $fee['base_weee_discount']);
-        }
-        unset($fee);
-        return $helper->allocateTaxDiscounts($fees, (float) reset($discounts), (float) reset($baseDiscounts), $store);
-    }
-
-    /**
-     * The persisted order identifies which header included the fee when the sale was made.
-     * If both headers have residual amounts, the order cannot establish the fee's location.
+     * Return true if the order put the fee in the subtotal, and false if it put the fee in the tax.
+     * Return null if the order totals do not show where the fee is.
      */
     public function feeWasIncludedInSubtotal(Mage_Sales_Model_Order $order): ?bool
     {

@@ -73,7 +73,7 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Tax extends Mage_Sales_Model_Order
         $invoiceTaxes = $refundedOnHeaders = [];
         if ($signedTax || $signedBaseTax) {
             $itemInvoice = $invoice ?: $this->getWholeItemInvoice($creditmemo, $order);
-            [$taxLeft, $baseTaxLeft, $positiveTax, $basePositiveTax, $last, $invoiceTaxes, $refundedOnHeaders] = $this->getSignedItemTaxLeft($creditmemo, $itemInvoice);
+            ['tax' => $taxLeft, 'baseTax' => $baseTaxLeft, 'positiveTax' => $positiveTax, 'basePositiveTax' => $basePositiveTax, 'last' => $last, 'invoiceTaxes' => $invoiceTaxes, 'refundedOnHeaders' => $refundedOnHeaders] = $this->getSignedItemTaxLeft($creditmemo, $itemInvoice);
         }
 
         foreach ($creditmemo->getAllItems() as $item) {
@@ -145,7 +145,7 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Tax extends Mage_Sales_Model_Order
         $taxRefund = min($allowedTax, $totalTax);
         $baseTaxRefund = min($allowedBaseTax, $baseTotalTax);
         if ($signedTax || $signedBaseTax) {
-            // A signed item tax can reach zero before all invoice quantities have been returned.
+            // Item tax that can be negative can reach zero before every invoiced unit is returned.
             if ($signedTax) {
                 $allowedTax = $taxLeft + $shippingTaxAmount - $creditmemo->getTaxAmount();
                 $taxRefund = $this->getSignedRefundTax($totalTax, $allowedTax, $shippingTaxAmount, $positiveTax, $last, array_column($invoiceTaxes, 'regular'));
@@ -218,7 +218,7 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Tax extends Mage_Sales_Model_Order
         return $last ? $tax : $item->getCreditmemo()->roundPrice($tax / $availableQty * $qty, $type);
     }
 
-    /** @return array{float, float, ?float, ?float, bool, array<int, array{qty: float, regular: ?float, base: ?float}>, array<int, array<string, float>>} */
+    /** @return array{tax: float, baseTax: float, positiveTax: ?float, basePositiveTax: ?float, last: bool, invoiceTaxes: array<int, array{qty: float, regular: ?float, base: ?float}>, refundedOnHeaders: array<int, array<string, float>>} */
     private function getSignedItemTaxLeft(Mage_Sales_Model_Order_Creditmemo $creditmemo, ?Mage_Sales_Model_Order_Invoice $invoice): array
     {
         $quantities = [];
@@ -242,14 +242,9 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Tax extends Mage_Sales_Model_Order
             }
             $tax = $invoice->getTaxAmount() - $invoice->getShippingTaxAmount();
             $baseTax = $invoice->getBaseTaxAmount() - $invoice->getBaseShippingTaxAmount();
-            $previous = Mage::getResourceModel('sales/order_creditmemo_collection')->setOrderFilter($order)->setOrder('entity_id', 'ASC');
-            $priorMemos = [];
+            $priorMemos = $this->getPriorCreditmemos($creditmemo, $order);
             $invoicesWithRefundedItemTax = [];
-            foreach ($previous as $memo) {
-                if ($memo->getState() == Mage_Sales_Model_Order_Creditmemo::STATE_CANCELED || $memo->getId() == $creditmemo->getId()) {
-                    continue;
-                }
-                $priorMemos[] = $memo;
+            foreach ($priorMemos as $memo) {
                 $invoiceId = $memo->getInvoiceId();
                 if ($invoiceId && ((float) $memo->getTaxAmount() !== (float) $memo->getShippingTaxAmount()
                     || (float) $memo->getBaseTaxAmount() !== (float) $memo->getBaseShippingTaxAmount())
@@ -288,7 +283,7 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Tax extends Mage_Sales_Model_Order
                     if (isset($quantities[$id])) {
                         $share = $quantities[$id] > 0.0 ? $item->getQty() / $quantities[$id] : 0.0;
                         $useHeader = count($items) === 1 && ($item->getTaxAmount() === null || $item->getBaseTaxAmount() === null)
-                            && !$this->hasFixedTax($item) && !$this->hasFixedTax($order->getItemById($id));
+                            && !self::hasFixedTax($item) && !self::hasFixedTax($order->getItemById($id));
                         $lineTaxes[$id][1] = $this->getPriorLineTax($lineTaxes[$id], $item->getTaxAmount(), $share, $useHeader ? $itemTax : null, $order->getStore());
                         $baseLineTaxes[$id][1] = $this->getPriorLineTax($baseLineTaxes[$id], $item->getBaseTaxAmount(), $share, $useHeader ? $baseItemTax : null, $order->getStore());
                         $quantities[$id] -= $item->getQty();
@@ -297,7 +292,7 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Tax extends Mage_Sales_Model_Order
             }
             if ($shared && $priorMemos) {
                 // A previous credit on another invoice may have used part of this invoice's VAT.
-                $balances = $this->getSharedTaxBalances($invoice, $priorMemos, $shared);
+                $balances = $this->getSharedTaxBalances($invoice, array_values($priorMemos), $shared);
                 foreach ($balances as $id => $balance) {
                     $tax -= $this->removeUsedTax($lineTaxes[$id], $balance['remaining'][0], $balance['unpaid'][0]);
                     $baseTax -= $this->removeUsedTax($baseLineTaxes[$id], $balance['remaining'][1], $balance['unpaid'][1]);
@@ -350,7 +345,21 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Tax extends Mage_Sales_Model_Order
                 $hasItems = true;
             }
         }
-        return $hasItems ? [$tax, $baseTax, $positiveTax, $basePositiveTax, round(max($quantities), 4) <= 0.0, $invoiceTaxes, $refundedOnHeaders] : [0.0, 0.0, 0.0, 0.0, true, [], []];
+        return $hasItems
+            ? ['tax' => $tax, 'baseTax' => $baseTax, 'positiveTax' => $positiveTax, 'basePositiveTax' => $basePositiveTax, 'last' => round(max($quantities), 4) <= 0.0, 'invoiceTaxes' => $invoiceTaxes, 'refundedOnHeaders' => $refundedOnHeaders]
+            : ['tax' => 0.0, 'baseTax' => 0.0, 'positiveTax' => 0.0, 'basePositiveTax' => 0.0, 'last' => true, 'invoiceTaxes' => [], 'refundedOnHeaders' => []];
+    }
+
+    /** @return array<int, Mage_Sales_Model_Order_Creditmemo> */
+    private function getPriorCreditmemos(Mage_Sales_Model_Order_Creditmemo $creditmemo, Mage_Sales_Model_Order $order): array
+    {
+        $memos = array_filter(
+            $order->getCreditmemosCollection() ? $order->getCreditmemosCollection()->getItems() : [],
+            static fn(Mage_Sales_Model_Order_Creditmemo $memo): bool => $memo->getState() != Mage_Sales_Model_Order_Creditmemo::STATE_CANCELED,
+        );
+        unset($memos[$creditmemo->getId()]);
+        ksort($memos);
+        return $memos;
     }
 
     /** @return array<int, array<string, float>> */
@@ -359,9 +368,7 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Tax extends Mage_Sales_Model_Order
         if (!array_any($order->getAllItems(), static fn($item): bool => $item->getQtyRefunded() > 0)) {
             return [];
         }
-        $memos = Mage::getResourceModel('sales/order_creditmemo_collection')->setOrderFilter($order)->setOrder('entity_id', 'ASC')
-            ->addFieldToFilter('state', ['neq' => Mage_Sales_Model_Order_Creditmemo::STATE_CANCELED])->getItems();
-        unset($memos[$creditmemo->getId()]);
+        $memos = $this->getPriorCreditmemos($creditmemo, $order);
         if (!$memos) {
             return [];
         }
@@ -393,7 +400,7 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Tax extends Mage_Sales_Model_Order
                 }
                 $qtyLeft = round($orderItem->getQtyInvoiced() - ($quantities[$id] ?? 0.0), 4);
                 $quantities[$id] = ($quantities[$id] ?? 0.0) + $item->getQty();
-                $single = count($items) === 1 && !$this->hasFixedTax($item) && !$this->hasFixedTax($orderItem);
+                $single = count($items) === 1 && !self::hasFixedTax($item) && !self::hasFixedTax($orderItem);
                 $invoice = $invoices[$memo->getInvoiceId()] ?? null;
                 $linked = $linkedQuantities[$memo->getInvoiceId()] ?? [];
                 $source = $single && $invoice && !$invoice->isCanceled() && count($linked) === 1 && isset($linked[$id]) ? $invoice->getAllItems() : [];
@@ -622,7 +629,7 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Tax extends Mage_Sales_Model_Order
                     if ($document instanceof Mage_Sales_Model_Order_Creditmemo) {
                         $paid = [null, null];
                         if ($document->getInvoiceId() != $invoice->getId() && count($items) === 1
-                            && !$this->hasFixedTax($item) && !$this->hasFixedTax($order->getItemById($id))) {
+                            && !self::hasFixedTax($item) && !self::hasFixedTax($order->getItemById($id))) {
                             $paid = [
                                 $document->getTaxAmount() === null ? null : $document->getTaxAmount() - $document->getShippingTaxAmount(),
                                 $document->getBaseTaxAmount() === null ? null : $document->getBaseTaxAmount() - $document->getBaseShippingTaxAmount(),

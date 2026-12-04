@@ -189,6 +189,12 @@ it('charges and refunds fixed product tax once on the priced lines', function (
                 ->and($actualFeeDiscounts)->toBe($feeDiscounts)
                 ->and($taxTitles)->toBe(array_map(static fn(float $fee): array => $fee > 0.0 ? ['Test fixed tax'] : [], $baseFees))
                 ->and($taxRowAmounts)->toBe(array_map(static fn(float $fee): array => $fee > 0.0 ? [$fee] : [], $baseFees));
+
+            if ($bundlePriceType === Mage_Bundle_Model_Product_Price::PRICE_TYPE_DYNAMIC && !$includeInSubtotal) {
+                $taxBlock = new Mage_Tax_Block_Checkout_Tax()->setTotal($quote->getShippingAddress()->getTotals()['tax']);
+                expect(array_map(static fn(int|float $amount): float => (float) $amount, $taxBlock->getAllWeee()))
+                    ->toBe(['Test fixed tax' => $store->roundPrice(array_sum($baseFees) * 0.8 - array_sum($feeDiscounts))], $collection);
+            }
         }
 
         $expectedFees = [];

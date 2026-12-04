@@ -683,7 +683,7 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
     /** @param list<array{qty: float, rate: float}> $rules */
     private function getDiscountedQuantity(array $rules, float $qty): float
     {
-        // Percentages commute on the same units. Start with the smallest covered quantity.
+        // The order of the percentages does not change the result. Start with the rule that covers the fewest units.
         usort($rules, static fn(array $a, array $b): int => $a['qty'] <=> $b['qty']);
         $discountedQty = 0.0;
         foreach ($rules as $rule) {
@@ -762,7 +762,7 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
             $discounts[] = [$item, $applied, $totalDiscount, $totalBaseDiscount];
         }
 
-        // Separate percentage rounding carries must not discount more than the eligible fees.
+        // Rounding can make the discounts add up to more than the fee tax. Cap them at the fee tax.
         $remaining = max(0.0, $store->roundPrice($discountableTax));
         $baseRemaining = max(0.0, $store->roundPrice($baseDiscountableTax));
         foreach ($discounts as [$item, $applied, $totalDiscount, $totalBaseDiscount]) {
@@ -889,7 +889,7 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
             $amount = $prior->getDiscountAmount();
             $percentage = $prior->getSimpleAction() === Mage_SalesRule_Model_Rule::BY_PERCENT_ACTION;
             $carry = $percentage && (!$prior->getDiscountQty() || $prior->getDiscountQty() > $qty) && $amount > 0;
-            // A later rule on this line could change the percentage carry for the next line.
+            // A later rule can change the rounding left over from this rule, so stop here.
             if ($carry && $hasLaterRule) {
                 return [];
             }
@@ -1405,12 +1405,11 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      *
      * @param Mage_Sales_Model_Quote_Item_Abstract $item
      * @param Mage_SalesRule_Model_Rule $rule
-     * @return int
+     * @return float
      */
     protected function _getItemQty($item, $rule)
     {
-        $qty = $item->getTotalQty();
-        return $rule->getDiscountQty() ? min($qty, $rule->getDiscountQty()) : $qty;
+        return $this->getRuleQty((float) $item->getTotalQty(), $rule);
     }
 
     private function getRuleQty(float $qty, Mage_SalesRule_Model_Rule $rule): float

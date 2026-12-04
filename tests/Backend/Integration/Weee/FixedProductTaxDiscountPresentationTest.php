@@ -275,8 +275,8 @@ it('uses the store of an extension source when available', function (bool $hasSt
     Mage::helper('weee')->setApplied($item, [['title' => 'Fixed tax', 'row_amount' => 10.0]]);
     $source = $hasStore
         ? new Maho\DataObject(['all_items' => [$item], 'store' => $store])
-        : new class ($item) {
-            public function __construct(private readonly Mage_Sales_Model_Order_Item $item) {}
+        : new readonly class ($item) {
+            public function __construct(private Mage_Sales_Model_Order_Item $item) {}
 
             public function getAllItems(): array
             {

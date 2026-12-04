@@ -34,9 +34,11 @@ class Mage_Weee_Model_Total_Invoice_Weee extends Mage_Sales_Model_Order_Invoice_
             $orderItem = $item->getOrderItem();
             $orderItemQty = $orderItem->getQtyOrdered();
 
-            if (!$orderItemQty || !$item->getQty() || $orderItem->isDummy()
-                || !$allocation->hasFee($orderItem)
-            ) {
+            if (!$orderItemQty || $orderItem->isDummy() || !$allocation->hasFee($orderItem)) {
+                continue;
+            }
+            if (!$item->getQty()) {
+                $allocation->apply($item, Mage_Weee_Model_DocumentAllocation::NO_SHARE, $store);
                 continue;
             }
 
