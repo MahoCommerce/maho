@@ -1,11 +1,14 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2022-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_ProductAlert
  */
+
+declare(strict_types=1);
 
 class Mage_ProductAlert_Block_Email_Stock extends Mage_ProductAlert_Block_Email_Abstract
 {
@@ -17,11 +20,8 @@ class Mage_ProductAlert_Block_Email_Stock extends Mage_ProductAlert_Block_Email_
 
     /**
      * Retrieve unsubscribe url for product
-     *
-     * @param int $productId
-     * @return string
      */
-    public function getProductUnsubscribeUrl($productId)
+    public function getProductUnsubscribeUrl(int $productId): string
     {
         $params = $this->_getUrlParams();
         $params['product'] = $productId;
@@ -30,10 +30,8 @@ class Mage_ProductAlert_Block_Email_Stock extends Mage_ProductAlert_Block_Email_
 
     /**
      * Retrieve unsubscribe url for all products
-     *
-     * @return string
      */
-    public function getUnsubscribeUrl()
+    public function getUnsubscribeUrl(): string
     {
         return $this->getUrl('productalert/unsubscribe/stockAll', $this->_getUrlParams());
     }
