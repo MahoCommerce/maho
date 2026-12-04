@@ -251,7 +251,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
     /**
      * Retrieve Skin URL directive
      *
-     * @param array $construction
+     * @param array<int, string> $construction
      * @return string
      * @throws Exception
      */
@@ -313,7 +313,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
     /**
      * Retrieve media file URL directive
      *
-     * @param array $construction
+     * @param array<int, string> $construction
      * @return string
      */
     public function mediaDirective($construction)
