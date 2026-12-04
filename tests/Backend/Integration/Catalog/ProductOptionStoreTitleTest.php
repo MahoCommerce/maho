@@ -25,12 +25,22 @@ beforeEach(function (): void {
         ->getId();
     $this->service = Mage::getService('catalog/product_option');
     $this->before = optionStoreTitleOptionIds($this->productId);
+    $adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
+    $this->flags = $adapter->fetchRow($adapter->select()
+        ->from(Mage::getSingleton('core/resource')->getTableName('catalog/product'), ['has_options', 'required_options'])
+        ->where('entity_id = ?', $this->productId));
 });
 
 afterEach(function (): void {
     foreach (array_diff(optionStoreTitleOptionIds($this->productId), $this->before) as $optionId) {
         Mage::getModel('catalog/product_option')->load($optionId)->delete();
     }
+    // Deleting an option model leaves the option flags of the product as the saves set them
+    Mage::getSingleton('core/resource')->getConnection('core_write')->update(
+        Mage::getSingleton('core/resource')->getTableName('catalog/product'),
+        $this->flags,
+        ['entity_id = ?' => $this->productId],
+    );
 });
 
 /**
