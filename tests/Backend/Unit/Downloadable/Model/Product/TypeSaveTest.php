@@ -63,7 +63,7 @@ class DownloadableTypeSaveLinkResource extends Mage_Downloadable_Model_Resource_
     public static array $deleted = [];
 
     #[\Override]
-    public function deleteItems($items)
+    public function deleteItems(array $items): static
     {
         self::$deleted[] = $items;
         return $this;
@@ -76,7 +76,7 @@ class DownloadableTypeSaveSampleResource extends Mage_Downloadable_Model_Resourc
     public static array $deleted = [];
 
     #[\Override]
-    public function deleteItems($items)
+    public function deleteItems(array $items): static
     {
         self::$deleted[] = $items;
         return $this;
