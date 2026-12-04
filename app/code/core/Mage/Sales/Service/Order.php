@@ -675,6 +675,7 @@ class Mage_Sales_Service_Order
         $invoice = $this->withOrderLock((int) $order->getId(), function () use ($order, $qtys, $captureCase, $comment, $notifyCustomer) {
             // Re-read under the lock so canInvoice() reflects any invoice another
             // request created while we waited, otherwise both would register one.
+            $order->clearRefundDocumentCollections();
             $order->load((int) $order->getId());
             if (!$order->canInvoice()) {
                 throw new \Mage_Core_Exception_Conflict('Order cannot be invoiced (already fully invoiced or not in an invoiceable state)');
@@ -874,6 +875,7 @@ class Mage_Sales_Service_Order
         array $backToStockItemIds = [],
     ): \Mage_Sales_Model_Order_Creditmemo {
         return $this->withOrderLock((int) $order->getId(), function () use ($order, $data, $comment, $offlineRefund, $backToStockItemIds) {
+            $order->clearRefundDocumentCollections();
             // Re-read under the lock so canCreditmemo() sees the live
             // total_refunded, not a value another request changed while we waited.
             $order->load((int) $order->getId());

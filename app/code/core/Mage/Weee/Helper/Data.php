@@ -265,8 +265,8 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Sets applied weee taxes
      *
-     * @param Mage_Sales_Model_Quote_Item_Abstract $item
-     * @param array                                $value
+     * @param \Maho\DataObject $item
+     * @param array             $value
      * @return $this
      */
     public function setApplied($item, $value)

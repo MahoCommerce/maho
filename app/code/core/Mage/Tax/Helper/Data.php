@@ -1097,14 +1097,10 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
         } elseif (Mage::registry('current_creditmemo')) {
             $source = Mage::registry('current_creditmemo');
         } elseif ($source == null) {
-<<<<<<< HEAD
-            $source = $this->_app->getOrder();
-=======
             $source = Mage::registry('current_order');
         }
         if ($source === null) {
             return [];
->>>>>>> 0fe73182 (Fixed inconsistent cart discounts and fixed product tax totals on sales documents (#2008))
         }
 
         $store = is_callable([$source, 'getStore']) ? $source->getStore() : null;
