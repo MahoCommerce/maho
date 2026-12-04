@@ -358,9 +358,9 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
      * @param iterable<\Maho\DataObject> $items
      * @return array<array-key, float>
      */
-    public function getDiscountedAmountsByTitle(iterable $items, Mage_Core_Model_Store $store): array
+    public function getDiscountedAmountsByTitle(iterable $items, Mage_Core_Model_Store $store, ?bool $includedInSubtotal = null): array
     {
-        if ($this->includeInSubtotal($store)) {
+        if ($includedInSubtotal ?? $this->includeInSubtotal($store)) {
             return [];
         }
         $amountKey = $this->isTaxIncluded($store) ? 'row_amount_incl_tax' : 'row_amount';

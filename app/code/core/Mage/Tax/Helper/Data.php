@@ -1101,9 +1101,14 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
         }
 
         $store = is_callable([$source, 'getStore']) ? $source->getStore() : null;
+        $order = $source instanceof Mage_Sales_Model_Order ? $source : null;
+        if ($source instanceof Mage_Sales_Model_Order_Invoice || $source instanceof Mage_Sales_Model_Order_Creditmemo) {
+            $order = $source->getOrder();
+        }
         return Mage::helper('weee')->getDiscountedAmountsByTitle(
             $source->getAllItems(),
             $store instanceof Mage_Core_Model_Store ? $store : $this->_app->getStore(),
+            $order ? new Mage_Weee_Model_DocumentAllocation()->feeWasIncludedInSubtotal($order) : null,
         );
     }
 
