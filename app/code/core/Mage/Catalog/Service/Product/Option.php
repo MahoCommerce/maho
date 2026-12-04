@@ -18,9 +18,9 @@ use Mage_Catalog_Model_Product_Option as Option;
  * options follow the same code: the option model checks each option, and the product sets has_options and
  * required_options. The save of the product uses the admin scope.
  *
- * A custom option has a title in each store view, as in the admin product form. Its other fields have no store view
- * value. When the product of a write is loaded in a store view, the write of an option saves only the titles of the
- * option and of its values in that store view, and refuses a change of another field.
+ * A custom option has a title in each store view, as in the admin product form. Only the title can be changed in a
+ * store view: when the product of a write is loaded in a store view, the write of an option saves only the titles of
+ * the option and of its values in that store view, and refuses a change of another field.
  */
 class Mage_Catalog_Service_Product_Option
 {
@@ -65,7 +65,7 @@ class Mage_Catalog_Service_Product_Option
      * title and as the title of the store view, as in the admin product form.
      *
      * @throws Mage_Core_Exception_Input for an invalid title, type or value, a negative price of an option that has no
-     *     values, or a change of a field that has no store view value
+     *     values, or a change of a field other than the title in a store view
      * @throws Mage_Core_Exception_Conflict when the product cannot have custom options, as a bundle with a dynamic price
      * @throws Mage_Core_Exception for a forbidden file extension
      */
@@ -174,7 +174,7 @@ class Mage_Catalog_Service_Product_Option
         }
         foreach ($fields as $field) {
             if ($option->hasData($field) && $option->dataHasChangedFor($field)) {
-                $errors->addError($field, $helper->__('This field has no store view value. Change it without a store view.'));
+                $errors->addError($field, $helper->__('Only the title can be changed in a store view. Change this field without a store view.'));
             }
         }
 
@@ -189,7 +189,7 @@ class Mage_Catalog_Service_Product_Option
             }
             foreach (array_diff(self::VALUE_FIELDS, ['title']) as $field) {
                 if (array_key_exists($field, $row) && $row[$field] != $value->getData($field)) {
-                    $errors->addError('values', $helper->__('Value at index %s: only the title has a store view value. Change the other fields without a store view.', $index));
+                    $errors->addError('values', $helper->__('Value at index %s: only the title can be changed in a store view. Change the other fields without a store view.', $index));
                     break;
                 }
             }

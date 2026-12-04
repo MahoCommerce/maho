@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-// A custom option has a title in each store view, as in the admin product form. The other fields of the option
-// have no store view value.
+// A custom option has a title in each store view, as in the admin product form. A write in a store view changes
+// only the titles.
 
 beforeEach(function (): void {
     $this->storeId = (int) Mage::getModel('core/store')->load('default-de', 'code')->getId();
@@ -125,7 +125,7 @@ it('saves the titles of the values of a select option in a store view', function
         ->and(optionStoreTitleRows('catalog/product_option_title', 'option_id', $optionId))->toBe([0 => 'Size', $this->storeId => 'Größe']);
 });
 
-it('refuses a change of a field that has no store view value', function (): void {
+it('refuses a change of a field other than the title in a store view', function (): void {
     $option = optionStoreTitleNew('Size', Mage_Catalog_Model_Product_Option::OPTION_TYPE_DROP_DOWN)->setData('values', [
         ['title' => 'Small', 'price' => 0.0, 'price_type' => 'fixed', 'sku' => '', 'sort_order' => 0],
     ]);
@@ -141,15 +141,17 @@ it('refuses a change of a field that has no store view value', function (): void
             ['option_type_id' => 999999999, 'title' => 'Mittel'],
         ]));
     } catch (Mage_Core_Exception_Input $e) {
-        $errors = array_column($e->getErrors(), 'field');
+        $errors = $e->getErrors();
     }
 
-    expect($errors)->toBe(['is_require', 'sort_order', 'values', 'values'])
+    expect(array_column($errors, 'field'))->toBe(['is_require', 'sort_order', 'values', 'values'])
+        ->and($errors[0]['message'])->toBe('Only the title can be changed in a store view. Change this field without a store view.')
+        ->and($errors[2]['message'])->toBe('Value at index 0: only the title can be changed in a store view. Change the other fields without a store view.')
         ->and(optionStoreTitleRows('catalog/product_option_title', 'option_id', $optionId))->toBe([0 => 'Size'])
         ->and(optionStoreTitleRows('catalog/product_option_type_title', 'option_type_id', $small))->toBe([0 => 'Small']);
 });
 
-it('accepts a field with no store view value when it keeps its value', function (): void {
+it('accepts in a store view a field other than the title when it keeps its value', function (): void {
     $optionId = (int) $this->service->save(optionStoreTitleProduct($this->productId, 0), optionStoreTitleNew('Engraving'))->getId();
     $product = optionStoreTitleProduct($this->productId, $this->storeId);
 

@@ -90,7 +90,7 @@ it('writes the title of a store view with ?store= or X-Store-Code', function (ar
     'header' => [['X-Store-Code' => OPTION_STORE_CODE], ''],
 ]);
 
-it('refuses a change of a field that has no store view value', function (): void {
+it('refuses a change of a field other than the title in a store view', function (): void {
     $productId = fixtures('product_id');
     $token = serviceToken(['products/write', 'products/delete']);
     $create = apiPost("/api/rest/v2/products/{$productId}/custom-options", ['title' => 'Engraving', 'type' => 'field'], $token);
