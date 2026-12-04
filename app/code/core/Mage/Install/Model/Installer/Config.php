@@ -112,6 +112,46 @@ class Mage_Install_Model_Installer_Config extends Mage_Install_Model_Installer_A
             ->setEnableCharts('1');
     }
 
+    /**
+     * @param array{protocol: string, host: string, port: string|int, base_path: string, secure_protocol: string, secure_host: string, secure_port: string|int, secure_base_path: string} $data
+     * @throws Mage_Core_Exception
+     */
+    protected function _checkHostsInfo(array $data): static
+    {
+        $url  = $data['protocol'] . '://' . $data['host'] . ':' . $data['port'] . $data['base_path'];
+        $surl = $data['secure_protocol'] . '://' . $data['secure_host'] . ':' . $data['secure_port']
+            . $data['secure_base_path'];
+
+        $this->_checkUrl($url);
+        $this->_checkUrl($surl, true);
+
+        return $this;
+    }
+
+    /**
+     * @throws Mage_Core_Exception
+     */
+    protected function _checkUrl(string $url, bool $secure = false): static
+    {
+        $prefix = $secure ? 'install/wizard/checkSecureHost/' : 'install/wizard/checkHost/';
+        try {
+            $client = \Maho\Http\Client::create();
+            $response = $client->request('GET', $url . 'index.php/' . $prefix);
+            $body = $response->getContent();
+        } catch (Exception $e) {
+            $this->_getInstaller()->getDataModel()
+                ->addError(Mage::helper('install')->__('The URL "%s" is not accessible.', $url));
+            throw $e;
+        }
+
+        if ($body != Mage_Install_Model_Installer::INSTALLER_HOST_RESPONSE) {
+            $this->_getInstaller()->getDataModel()
+                ->addError(Mage::helper('install')->__('The URL "%s" is invalid.', $url));
+            Mage::throwException(Mage::helper('install')->__('Response from server isn\'t valid.'));
+        }
+        return $this;
+    }
+
     public function replaceTmpInstallDate(?string $date = null): self
     {
         $stamp    = strtotime((string) $date);
