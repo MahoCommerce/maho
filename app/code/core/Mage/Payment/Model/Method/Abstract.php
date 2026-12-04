@@ -133,7 +133,7 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
     /**
      * Fields that should be replaced in debug with '***'
      *
-     * @var array
+     * @var list<string>
      */
     protected $_debugReplacePrivateDataKeys = [];
 

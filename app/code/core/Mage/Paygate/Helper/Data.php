@@ -36,7 +36,7 @@ class Mage_Paygate_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Converts a lot of messages to message
      *
-     * @param  array $messages
+     * @param  list<string|null> $messages
      * @return string
      */
     public function convertMessagesToMessage($messages)

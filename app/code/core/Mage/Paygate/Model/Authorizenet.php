@@ -106,6 +106,9 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
     #[\Override]
     protected $_canFetchTransactionInfo = true;
 
+    /**
+     * @var list<string>
+     */
     protected array $_allowCurrencyCode = ['USD'];
 
     /**
@@ -116,7 +119,7 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
     /**
      * Fields that should be replaced in debug with '***'
      *
-     * @var array
+     * @var list<string>
      */
     #[\Override]
     protected $_debugReplacePrivateDataKeys = [
@@ -167,7 +170,7 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
     /**
      * Fields for creating place request checksum
      *
-     * @var array
+     * @var list<string>
      */
     protected $_partialAuthorizationChecksumDataKeys = [
         'x_version', 'x_test_request', 'x_login', 'x_test_request', 'x_allow_partial_auth', 'x_amount',
@@ -181,7 +184,7 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
     /**
      * Centinel cardinal fields map
      *
-     * @var array
+     * @var array<string, string>
      */
     protected $_centinelFieldMap = [
         'centinel_cavv' => 'x_cardholder_authentication_value',
@@ -206,7 +209,7 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
     /**
      * Return array of currency codes supplied by Payment Gateway
      *
-     * @return array
+     * @return list<string|null>
      */
     public function getAcceptedCurrencyCodes()
     {
@@ -1066,7 +1069,7 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
      * Update transaction info if there is one placing transaction only
      *
      * @param string $transactionId
-     * @return array
+     * @return array<string, mixed>
      */
     #[\Override]
     public function fetchTransactionInfo(Mage_Payment_Model_Info $payment, $transactionId)
@@ -1452,6 +1455,8 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
      *
      * @param string $transactionId
      * @param string $transactionType
+     * @param array{is_transaction_closed?: int, parent_transaction_id?: string, should_close_parent_transaction?: int} $transactionDetails
+     * @param array<string, string|bool> $transactionAdditionalInfo
      * @return null|Mage_Sales_Model_Order_Payment_Transaction
      */
     protected function _addTransaction(
@@ -1512,7 +1517,7 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
      * Process exceptions for gateway action with a lot of transactions
      *
      * @param  Mage_Payment_Model_Info $payment
-     * @param  array $messages
+     * @param  list<string|null> $messages
      * @param  bool $isSuccessfulTransactions
      */
     protected function _processFailureMultitransactionAction($payment, $messages, $isSuccessfulTransactions): void
@@ -1539,7 +1544,7 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
     /**
      * Generate checksum for object
      *
-     * @param array $checkSumDataKeys
+     * @param list<string> $checkSumDataKeys
      * @return string
      */
     protected function _generateChecksum(\Maho\DataObject $object, $checkSumDataKeys = [])

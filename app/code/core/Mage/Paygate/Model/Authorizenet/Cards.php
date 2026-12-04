@@ -19,7 +19,7 @@ class Mage_Paygate_Model_Authorizenet_Cards
     /**
      * Cards information
      *
-     * @var mixed
+     * @var array<string, array<string, string|int|float|null>>
      */
     protected $_cards = [];
 
@@ -48,6 +48,8 @@ class Mage_Paygate_Model_Authorizenet_Cards
 
     /**
      * Add based on $cardInfo card to payment and return Id of new item
+     *
+     * @param array<string, string|int|float|null> $cardInfo
      */
     public function registerCard(array $cardInfo = []): \Maho\DataObject
     {
@@ -92,14 +94,14 @@ class Mage_Paygate_Model_Authorizenet_Cards
     /**
      * Get all stored cards
      *
-     * @return array
+     * @return array<string, \Maho\DataObject>
      */
     public function getCards()
     {
         $this->_isPaymentValid();
         $_cards = [];
-        foreach (array_keys($this->_cards) as $key) {
-            $_cards[$key] = $this->getCard($key);
+        foreach ($this->_cards as $key => $card) {
+            $_cards[$key] = new \Maho\DataObject($card);
         }
         return $_cards;
     }

@@ -72,7 +72,6 @@ parameters:
                 - app/code/core/Mage/Log/*
                 - app/code/core/Mage/Newsletter/*
                 - app/code/core/Mage/Page/*
-                - app/code/core/Mage/Paygate/*
                 - app/code/core/Mage/Payment/*
                 - app/code/core/Mage/ProductAlert/*
                 - app/code/core/Mage/Rating/*
