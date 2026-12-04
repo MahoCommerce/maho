@@ -53,6 +53,27 @@ class Maho_Paypal_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
+     * Capture or authorize the PayPal order that the buyer approved, as $intent says.
+     *
+     * @return PaypalOrder
+     * @throws Mage_Core_Exception When PayPal declines the funding source, with a message for the buyer
+     * @throws Maho_Paypal_Model_Api_Exception When PayPal refuses the request for another reason
+     */
+    public function chargeApprovedOrder(Maho_Paypal_Model_Api_Client $client, string $paypalOrderId, string $intent): array
+    {
+        try {
+            return $intent === Maho_Paypal_Model_Config::PAYMENT_ACTION_CAPTURE
+                ? $client->captureOrder($paypalOrderId)
+                : $client->authorizeOrder($paypalOrderId);
+        } catch (Maho_Paypal_Model_Api_Exception $e) {
+            if ($e->isInstrumentDeclined()) {
+                throw new Mage_Core_Exception($this->__('PayPal declined this payment method. Please click the PayPal button again and choose a different card or bank account, or choose another way to pay.'), 0, $e);
+            }
+            throw $e;
+        }
+    }
+
+    /**
      * Refuse a PayPal order that was not created for the given quote or order, or whose
      * total was changed since: invoice_id must equal the reserved order id, and currency
      * and amount must match (1-cent tolerance for rounding drift).
