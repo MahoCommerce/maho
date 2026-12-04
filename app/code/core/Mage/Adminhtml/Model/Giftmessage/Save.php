@@ -65,7 +65,10 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
      */
     protected function _getGiftmessagesOfTypes(array $types): array
     {
-        $giftmessages = $this->getGiftmessages() ?? [];
+        $giftmessages = $this->getGiftmessages();
+        if (!is_array($giftmessages)) {
+            return [];
+        }
         return array_filter(
             $giftmessages,
             static fn(mixed $giftmessage): bool => is_array($giftmessage) && in_array($giftmessage['type'] ?? null, $types, true),
