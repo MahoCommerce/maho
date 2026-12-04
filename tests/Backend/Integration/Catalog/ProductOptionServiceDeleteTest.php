@@ -144,3 +144,31 @@ it('refuses a negative price of an option that has no values', function () {
         optionDeleteRestore($productId, $before);
     }
 });
+
+it('clears the required options flag when the last required option is deleted', function () {
+    $productId = optionDeleteSampleProductId(Mage_Catalog_Model_Product_Type::TYPE_SIMPLE);
+    $before = optionDeleteStoredIds($productId);
+    $service = Mage::getService('catalog/product_option');
+    $product = Mage::getModel('catalog/product')->load($productId);
+    $flags = fn(): array => array_map('intval', Mage::getSingleton('core/resource')->getConnection('core_read')->fetchRow(
+        Mage::getSingleton('core/resource')->getConnection('core_read')->select()
+            ->from(Mage::getSingleton('core/resource')->getTableName('catalog/product'), ['has_options', 'required_options'])
+            ->where('entity_id = ?', $productId),
+    ));
+
+    if ($before !== []) {
+        test()->markTestSkipped('The sample product already has custom options');
+    }
+
+    try {
+        $service->save($product, optionDeleteNewOption());
+        $requiredId = (int) $service->save($product, optionDeleteNewOption()->setIsRequire(true))->getId();
+        expect($flags())->toBe(['has_options' => 1, 'required_options' => 1]);
+
+        $service->delete($product, $service->getById($product, $requiredId));
+
+        expect($flags())->toBe(['has_options' => 1, 'required_options' => 0]);
+    } finally {
+        optionDeleteRestore($productId, $before);
+    }
+});
