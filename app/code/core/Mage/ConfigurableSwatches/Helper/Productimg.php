@@ -17,17 +17,17 @@ class Mage_ConfigurableSwatches_Helper_Productimg extends Mage_Core_Helper_Abstr
      * This array stores product images and separates them:
      * One group keyed by labels that match attribute values, another for all other images
      *
-     * @var array
+     * @var array<int, array<int|string, \Maho\DataObject|null>>
      */
-    protected $_productImagesByLabel = [];
+    protected array $_productImagesByLabel = [];
 
     /**
      * This array stores all possible labels and swatch labels used for associating gallery
      * images with swatches and main image swaps. It's use is for filtering the image gallery.
      *
-     * @var array
+     * @var array<int, array<int, string>>
      */
-    protected $_productImageFilters = [];
+    protected array $_productImageFilters = [];
 
     /** @var array<string, string>|null the color of each swatch, by the file name without its extension */
     protected ?array $swatchColors = null;
@@ -92,10 +92,9 @@ class Mage_ConfigurableSwatches_Helper_Productimg extends Mage_Core_Helper_Abstr
     /**
      * Create the separated index of product images
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param array|null $preValues
+     * @param array<int|string, string>|null $preValues
      */
-    public function indexProductImages($product, $preValues = null): void
+    public function indexProductImages(Mage_Catalog_Model_Product $product, ?array $preValues = null): void
     {
         if ($product->getTypeId() != Mage_Catalog_Model_Product_Type::TYPE_CONFIGURABLE) {
             return; // we only index images on configurable products
@@ -105,7 +104,7 @@ class Mage_ConfigurableSwatches_Helper_Productimg extends Mage_Core_Helper_Abstr
             $images = [];
             $searchValues = [];
 
-            if (!is_null($preValues) && is_array($preValues)) { // If a pre-defined list of valid values was passed
+            if ($preValues !== null) { // If a pre-defined list of valid values was passed
                 $preValues = array_map(Mage_ConfigurableSwatches_Helper_Data::normalizeKey(...), $preValues);
                 foreach ($preValues as $value) {
                     $searchValues[] = $value;

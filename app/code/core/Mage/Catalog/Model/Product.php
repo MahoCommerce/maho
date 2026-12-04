@@ -19,6 +19,8 @@ declare(strict_types=1);
  * @method Mage_Catalog_Model_Resource_Product getResource()
  * @method Mage_Catalog_Model_Resource_Product_Collection getCollection()
  *
+ * @phpstan-import-type ImagesFallback from Mage_ConfigurableSwatches_Helper_Mediafallback
+ *
  * @method bool hasCategoryIds()
  * @method bool hasChildrenProducts()
  * @method bool hasConfigurableImagesFallbackArray()
@@ -2397,11 +2399,17 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $this->getData('configurable_attributes_data');
     }
 
+    /**
+     * @return ImagesFallback|null
+     */
     public function getConfigurableImagesFallbackArray(): ?array
     {
         return $this->getData('configurable_images_fallback_array');
     }
 
+    /**
+     * @param ImagesFallback|null $value
+     */
     public function setConfigurableImagesFallbackArray(?array $value): static
     {
         return $this->setData('configurable_images_fallback_array', $value);

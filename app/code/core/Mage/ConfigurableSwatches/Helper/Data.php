@@ -19,6 +19,9 @@ class Mage_ConfigurableSwatches_Helper_Data extends Mage_Core_Helper_Abstract
     protected $_moduleName = 'Mage_ConfigurableSwatches';
 
     protected ?bool $_enabled = null;
+    /**
+     * @var list<int>|null
+     */
     protected ?array $_configAttributeIds = null;
 
     /**
@@ -68,16 +71,14 @@ class Mage_ConfigurableSwatches_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Get list of attributes that should use swatches
      *
-     * @return array
+     * @return list<int>
      */
-    public function getSwatchAttributeIds()
+    public function getSwatchAttributeIds(): array
     {
-        if (is_null($this->_configAttributeIds)) {
-            $this->_configAttributeIds = [];
-            if (Mage::getStoreConfig(self::CONFIG_PATH_SWATCH_ATTRIBUTES)) {
-                $this->_configAttributeIds = explode(',', Mage::getStoreConfig(self::CONFIG_PATH_SWATCH_ATTRIBUTES));
-            }
-        }
+        $this->_configAttributeIds ??= array_values(array_filter(array_map(
+            intval(...),
+            explode(',', (string) Mage::getStoreConfig(self::CONFIG_PATH_SWATCH_ATTRIBUTES)),
+        ), boolval(...)));
         return $this->_configAttributeIds;
     }
 

@@ -11,15 +11,23 @@
 class Mage_ConfigurableSwatches_Block_Catalog_Media_Js_List extends Mage_ConfigurableSwatches_Block_Catalog_Media_Js_Abstract
 {
     /**
-     * Get target product IDs from product collection
+     * Get target products from product collection
      * which was set on block
      *
-     * @return array
+     * @return iterable<Mage_Catalog_Model_Product>
      */
     #[\Override]
-    public function getProducts()
+    public function getProducts(): iterable
     {
-        return $this->getProductCollection();
+        return $this->getProductCollection() ?? [];
+    }
+
+    /**
+     * @return \Maho\Data\Collection<Mage_Catalog_Model_Product>|null
+     */
+    public function getProductCollection(): ?\Maho\Data\Collection
+    {
+        return $this->getData('product_collection');
     }
 
     /**
@@ -42,10 +50,10 @@ class Mage_ConfigurableSwatches_Block_Catalog_Media_Js_List extends Mage_Configu
     /**
      * Load the listing size of the images.
      *
-     * @return array
+     * @return list<string>
      */
     #[\Override]
-    protected function _getImageSizes()
+    protected function _getImageSizes(): array
     {
         return [Mage_ConfigurableSwatches_Helper_Productimg::MEDIA_IMAGE_TYPE_SMALL];
     }
