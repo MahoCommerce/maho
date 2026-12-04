@@ -38,13 +38,6 @@ class Mage_Newsletter_Model_Resource_Subscriber_Collection extends Mage_Core_Mod
      */
     protected $_showCustomersInfo  = false;
 
-    /**
-     * Filter for count
-     *
-     * @var array
-     */
-    protected $_countFilterPart    = [];
-
     #[\Override]
     protected function _construct()
     {
@@ -195,7 +188,7 @@ class Mage_Newsletter_Model_Resource_Subscriber_Collection extends Mage_Core_Mod
     /**
      * Filter collection by specified store ids
      *
-     * @param array|int $storeIds
+     * @param list<int>|int $storeIds
      * @return $this
      */
     public function addStoreFilter($storeIds)

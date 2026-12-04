@@ -166,7 +166,7 @@ class Mage_Newsletter_Model_Resource_Queue_Collection extends Mage_Core_Model_Re
      *
      * @param string $field
      * @param mixed $condition
-     * @return array
+     * @return list<int>
      */
     protected function _getIdsFromLink($field, $condition)
     {
@@ -178,7 +178,7 @@ class Mage_Newsletter_Model_Resource_Queue_Collection extends Mage_Core_Model_Re
             ->from(['q' => $this->getMainTable()], 'queue_id')
             ->where($this->_getConditionSql($expr, $condition));
 
-        $idList = $this->getConnection()->fetchCol($select);
+        $idList = array_map(intval(...), $this->getConnection()->fetchCol($select));
 
         if (count($idList)) {
             return $idList;
@@ -243,7 +243,7 @@ class Mage_Newsletter_Model_Resource_Queue_Collection extends Mage_Core_Model_Re
     /**
      * Filter collection by specified store ids
      *
-     * @param array|int $storeIds
+     * @param list<int>|int $storeIds
      * @return $this
      */
     public function addStoreFilter($storeIds)

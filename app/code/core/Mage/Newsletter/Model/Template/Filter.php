@@ -13,7 +13,7 @@ class Mage_Newsletter_Model_Template_Filter extends Mage_Widget_Model_Template_F
     /**
      * Generate widget HTML if template variables are assigned
      *
-     * @param array $construction
+     * @param array<int, string> $construction
      * @return string
      */
     #[\Override]

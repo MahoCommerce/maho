@@ -44,7 +44,7 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
     /**
      * Stores assigned to queue, null until set or loaded.
      *
-     * @var array|null
+     * @var list<int>|null
      */
     protected $_stores = null;
 
@@ -199,7 +199,7 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
      * @param   int     $count
      * @return $this
      */
-    public function sendPerSubscriber($count = 20, array $additionalVariables = [])
+    public function sendPerSubscriber($count = 20)
     {
         if (!$this->isReadyToSend()) {
             return $this;
@@ -304,7 +304,7 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
     /**
      * Getter data for saving
      *
-     * @return array
+     * @return array{template_id: ?int, queue_status: ?int, queue_start_at: ?string, queue_finish_at: ?string}
      */
     public function getDataForSave()
     {
@@ -319,6 +319,7 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
     /**
      * Add subscribers to queue.
      *
+     * @param list<int> $subscriberIds
      * @return $this
      */
     public function addSubscribersToQueue(array $subscriberIds)
@@ -352,6 +353,7 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
     /**
      * Setter for stores of queue.
      *
+     * @param array<int|string> $storesIds
      * @return $this
      */
     public function setStores(array $storesIds)
@@ -365,14 +367,14 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
         $this->setSaveStoresFlag(true);
         // Stores live outside _data, so save() would short-circuit without this
         $this->setDataChanges(true);
-        $this->_stores = $storesIds;
+        $this->_stores = array_values(array_map(intval(...), $storesIds));
         return $this;
     }
 
     /**
      * Getter for stores of queue.
      *
-     * @return array
+     * @return list<int>
      */
     public function getStores()
     {
