@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Sales
@@ -19,36 +19,10 @@ declare(strict_types=1);
  */
 class Mage_Sales_Model_Order_Status extends Mage_Core_Model_Abstract
 {
-    public const string CODE_PATTERN = '/^[a-z][a-z0-9_]{1,31}$/D';
-
     #[\Override]
     protected function _construct()
     {
         $this->_init('sales/order_status');
-    }
-
-    /**
-     * An existing status keeps a code that it has from before this rule. A color that is not a hex color is removed.
-     *
-     * @throws Mage_Core_Exception_Input when the code is new and is not a valid status code
-     */
-    #[\Override]
-    protected function _beforeSave()
-    {
-        $code = $this->getData('status');
-        $isOldCode = $this->getOrigData('status') !== null && (string) $this->getOrigData('status') === (string) $code;
-        if (!$isOldCode && (!is_string($code) || preg_match(self::CODE_PATTERN, $code) !== 1)) {
-            new Mage_Core_Exception_Input()->addError('status', Mage::helper('core')->__(
-                'Please use only letters (a-z), numbers (0-9) or underscore(_) in this field, first character should be a letter.',
-            ))->throwIfErrors();
-        }
-
-        $color = $this->getData('color');
-        if ($color !== null && (!is_string($color) || preg_match(\Maho\Data\Form\Element\Color::VALIDATION_REGEX_WITH_HASH, $color) !== 1)) {
-            $this->setData('color');
-        }
-
-        return parent::_beforeSave();
     }
 
     /**
