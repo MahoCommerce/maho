@@ -38,7 +38,8 @@ class Mage_AdminNotification_Model_Feed extends Mage_Core_Model_Abstract
      */
     public function checkUpdate()
     {
-        if (($this->getFrequency() + $this->getLastUpdate()) > time()) {
+        $frequency = (int) $this->getFrequency();
+        if ($frequency === 0 || ($frequency + (int) $this->getLastUpdate()) > time()) {
             return $this;
         }
 

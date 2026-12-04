@@ -10,6 +10,7 @@ SPDX-License-Identifier: AFL-3.0
             <active>true</active>
             <codePool>core</codePool>
             <depends>
+                <Mage_AdminNotification/>
                 <Mage_Catalog/>
                 <Mage_Customer/>
                 <Mage_Rule/>
