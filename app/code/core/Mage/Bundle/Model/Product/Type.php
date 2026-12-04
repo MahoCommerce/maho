@@ -674,7 +674,10 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
             if (!empty($selectionIds)) {
                 $selections = $this->getSelectionsByIds($selectionIds, $product);
 
-                if ($this->hasManySelectionsInSingleChoiceOption($selections->getColumnValues('option_id'), $optionsCollection)) {
+                if ($this->hasManySelectionsInSingleChoiceOption(
+                    array_map(fn(Mage_Catalog_Model_Product $selection) => $selection->getOptionId(), array_values($selections->getItems())),
+                    $optionsCollection,
+                )) {
                     return $this->getSpecifyOptionMessage();
                 }
 
