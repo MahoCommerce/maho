@@ -213,24 +213,27 @@ class Mage_Widget_Model_Widget extends \Maho\DataObject
      */
     public function getWidgetsArray($filters = [])
     {
-        if (!$this->_getData('widgets_array')) {
-            $result = [];
-            /** @var \Maho\Simplexml\Element $widget */
-            foreach ($this->getWidgetsXml($filters) as $widget) {
-                $helper = $widget->getAttribute('module') ?: 'widget';
-                $helper = Mage::helper($helper);
-                $widgetName = $widget->getName();
-                $result[$widgetName] = [
-                    'name'          => $helper->__((string) $widget->name),
-                    'code'          => $widgetName,
-                    'type'          => $widget->getAttribute('type'),
-                    'description'   => $helper->__((string) $widget->description),
-                ];
-            }
-            usort($result, $this->_sortWidgets(...));
+        if ($filters === [] && $this->_getData('widgets_array')) {
+            return $this->_getData('widgets_array');
+        }
+        $result = [];
+        /** @var \Maho\Simplexml\Element $widget */
+        foreach ($this->getWidgetsXml($filters) as $widget) {
+            $helper = $widget->getAttribute('module') ?: 'widget';
+            $helper = Mage::helper($helper);
+            $widgetName = $widget->getName();
+            $result[$widgetName] = [
+                'name'          => $helper->__((string) $widget->name),
+                'code'          => $widgetName,
+                'type'          => $widget->getAttribute('type'),
+                'description'   => $helper->__((string) $widget->description),
+            ];
+        }
+        usort($result, $this->_sortWidgets(...));
+        if ($filters === []) {
             $this->setData('widgets_array', $result);
         }
-        return $this->_getData('widgets_array');
+        return $result;
     }
 
     /**
