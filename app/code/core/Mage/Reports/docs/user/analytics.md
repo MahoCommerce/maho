@@ -46,6 +46,9 @@ Configuration > General > Locale Options > Timezone**). The week starts on the d
 **First Day of Week** sets. Amounts are in the global currency. Group the orders by **Order
 currency** to see how much the customers buy in each currency, still in the global currency.
 
+A period with hourly steps can have at most 31 days, and a period with daily steps at most 400
+days. A period by week, month or year can have at most about 100 years.
+
 A report with only a date grouping shows the newest date first. Click a column title to sort the
 rows by that column. A change shows in green when it is good and
 in red when it is bad. For a metric such as **Returns**, a lower number is good.
