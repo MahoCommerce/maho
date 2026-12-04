@@ -2801,19 +2801,6 @@ class Sqlite extends AbstractPdoAdapter
     }
 
     /**
-<<<<<<< HEAD
-     * Prepare Sql condition
-     */
-    protected function _prepareQuotedSqlCondition(string $text, mixed $value, string|array $fieldName): string
-    {
-        $value = is_string($value) ? str_replace("\0", '', $value) : $value;
-        $sql = $this->quoteInto($text, $value);
-        return str_replace('{{fieldName}}', (string) $fieldName, $sql);
-    }
-
-    /**
-=======
->>>>>>> 2baabbc3 (Fixed the security issues that OpenMage 20.19.4 fixed: admin permissions, escaping, URLs, email templates, SQL filters, bundle, downloadable and gallery saves, and the URL rewrite lock on category saves (#2068))
      * Transform string sql condition
      */
     protected function _transformStringSqlCondition(string $conditionKey, mixed $value): string

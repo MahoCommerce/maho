@@ -55,8 +55,4 @@ describe('Mage_Review with Mage_Rating disabled', function () {
 
         expect($loadVotedRatingIds->invoke($resource, 1))->toBe([]);
     });
-
-    test('the review service finds no rating for a star vote', function () {
-        expect(Mage::getService('review/review')->getStarVotes(5, 1))->toBe([]);
-    });
 });

@@ -338,67 +338,6 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     }
 
     /**
-<<<<<<< HEAD
-=======
-     * Check the options and the selections that the save writes: each option needs a title and a known type,
-     * each selection a price of 0 or more and a quantity above 0 (or 0 in a drop-down or a radio option), and
-     * each new selection a product of an allowed type.
-     *
-     * @throws Mage_Core_Exception_Input
-     */
-    protected function _validateBundleData(Mage_Catalog_Model_Product $product): void
-    {
-        $options = $product->getBundleOptionsData();
-        if (!is_array($options)) {
-            return;
-        }
-        $helper = Mage::helper('bundle');
-        $types = array_column(Mage::getSingleton('bundle/source_option_type')->toOptionArray(), 'value');
-        $errors = new Mage_Core_Exception_Input();
-        foreach ($options as $option) {
-            if (!empty($option['delete'])) {
-                continue;
-            }
-            if (trim((string) ($option['title'] ?? '')) === '') {
-                $errors->addError('title', $helper->__('title is required'));
-            }
-            if (!in_array($option['type'] ?? null, $types, true)) {
-                $errors->addError('type', $helper->__('Invalid type: %s. Valid: %s', (string) ($option['type'] ?? ''), implode(', ', $types)));
-            }
-        }
-
-        $newProductIds = [];
-        $ownSelectionIds = null;
-        foreach ((array) $product->getBundleSelectionsData() as $index => $group) {
-            if (!empty($options[$index]['delete'])) {
-                continue;
-            }
-            $multiple = in_array($options[$index]['type'] ?? null, ['checkbox', 'multi'], true);
-            foreach ((array) $group as $selection) {
-                if (!empty($selection['delete'])) {
-                    continue;
-                }
-                $qty = (float) ($selection['selection_qty'] ?? 0);
-                if ($qty < 0 || ($multiple && $qty <= 0)) {
-                    $errors->addError('selections', $helper->__('Quantity must be greater than 0'));
-                }
-                if ((float) ($selection['selection_price_value'] ?? 0) < 0) {
-                    $errors->addError('selections', $helper->__('Price must not be negative'));
-                }
-                // save() inserts a selection whose ID is not one of this bundle, so its product needs the same checks
-                $selectionId = (int) ($selection['selection_id'] ?? 0);
-                $ownSelectionIds ??= $selectionId ? Mage::getResourceSingleton('bundle/selection')->getSelectionIds((int) $product->getId()) : null;
-                if (!$selectionId || !in_array($selectionId, $ownSelectionIds, true)) {
-                    $newProductIds[] = (int) ($selection['product_id'] ?? 0);
-                }
-            }
-        }
-        $errors->throwIfErrors();
-        $this->_validateChildProducts(array_values(array_unique($newProductIds)), Mage::helper('bundle')->getAllowedSelectionTypes(), 'selections');
-    }
-
-    /**
->>>>>>> 2baabbc3 (Fixed the security issues that OpenMage 20.19.4 fixed: admin permissions, escaping, URLs, email templates, SQL filters, bundle, downloadable and gallery saves, and the URL rewrite lock on category saves (#2068))
      * Retrieve bundle options items
      *
      * @param Mage_Catalog_Model_Product $product

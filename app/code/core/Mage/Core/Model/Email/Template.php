@@ -608,6 +608,10 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
         if ($this->_getResource()->checkCodeUsage($this)) {
             Mage::throwException(Mage::helper('core')->__('Duplicate Of Template Name'));
         }
+        // The original template is a default template of the config, or none
+        if (!isset(self::getDefaultTemplates()[(string) $this->getOrigTemplateCode()])) {
+            $this->setOrigTemplateCode(null);
+        }
         return parent::_beforeSave();
     }
 

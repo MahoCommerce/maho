@@ -60,11 +60,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Form extends Mage_Adminhtml_Block_
     }
 
     /**
-<<<<<<< HEAD
-     * @return string
-     */
-    public function getDataSelectorDisplay()
-=======
      * Return true when the order has no customer and the admin may create orders. The grid of all customers needs both.
      */
     public function canSelectCustomer(): bool
@@ -72,8 +67,10 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Form extends Mage_Adminhtml_Block_
         return !$this->getCustomerId() && Mage::getSingleton('admin/session')->isAllowed('sales/order/actions/create');
     }
 
-    public function getStoreSelectorDisplay(): string
->>>>>>> 2baabbc3 (Fixed the security issues that OpenMage 20.19.4 fixed: admin permissions, escaping, URLs, email templates, SQL filters, bundle, downloadable and gallery saves, and the URL rewrite lock on category saves (#2068))
+    /**
+     * @return string
+     */
+    public function getDataSelectorDisplay()
     {
         $storeId    = $this->getStoreId();
         $customerId = $this->getCustomerId();

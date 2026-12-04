@@ -38,19 +38,6 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
      */
     protected $_productLimit                = 250;
 
-<<<<<<< HEAD
-    /**
-     * Cache of root category children ids
-     *
-     * @var array
-     */
-    protected $_rootChildrenIds             = [];
-
-    /**
-     * Load core Url rewrite model
-     */
-=======
->>>>>>> 2baabbc3 (Fixed the security issues that OpenMage 20.19.4 fixed: admin permissions, escaping, URLs, email templates, SQL filters, bundle, downloadable and gallery saves, and the URL rewrite lock on category saves (#2068))
     #[\Override]
     protected function _construct()
     {
@@ -806,43 +793,6 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     }
 
     /**
-<<<<<<< HEAD
-     * Retrieves all children ids of root category tree
-     * Actually this routine can be used to get children ids of any category, not only root.
-     * But as far as result is cached in memory, it's not recommended to do so.
-     *
-     * @param int $categoryId
-     * @param string $categoryPath
-     * @param bool $includeStart
-     * @return \Maho\DataObject
-     */
-    public function getRootChildrenIds($categoryId, $categoryPath, $includeStart = true)
-    {
-        if (!isset($this->_rootChildrenIds[$categoryId])) {
-            // Select all descedant category ids
-            $adapter = $this->_getReadAdapter();
-            $select = $adapter->select()
-                ->from([$this->getTable('catalog/category')], ['entity_id'])
-                ->where('path LIKE ?', $categoryPath . '/%');
-
-            $categoryIds = [];
-            $rowSet = $adapter->fetchAll($select);
-            foreach ($rowSet as $row) {
-                $categoryIds[$row['entity_id']] = $row['entity_id'];
-            }
-            $this->_rootChildrenIds[$categoryId] = $categoryIds;
-        }
-
-        $categoryIds = $this->_rootChildrenIds[$categoryId];
-        if ($includeStart) {
-            $categoryIds[$categoryId] = $categoryId;
-        }
-        return $categoryIds;
-    }
-
-    /**
-=======
->>>>>>> 2baabbc3 (Fixed the security issues that OpenMage 20.19.4 fixed: admin permissions, escaping, URLs, email templates, SQL filters, bundle, downloadable and gallery saves, and the URL rewrite lock on category saves (#2068))
      * Retrieve category parent path
      *
      * @return string

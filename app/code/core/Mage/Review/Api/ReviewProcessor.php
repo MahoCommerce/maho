@@ -226,6 +226,9 @@ final class ReviewProcessor extends \Maho\ApiPlatform\Processor
         int $productId,
         int $customerId,
     ): void {
+        if (!\Mage::helper('review')->isModuleEnabled('Mage_Rating')) {
+            return;
+        }
         /** @var \Mage_Rating_Model_Resource_Rating_Collection $ratingCollection */
         $ratingCollection = \Mage::getModel('rating/rating')->getCollection()
             ->addEntityFilter('product');

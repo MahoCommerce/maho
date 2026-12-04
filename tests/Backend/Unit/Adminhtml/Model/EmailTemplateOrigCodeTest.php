@@ -25,14 +25,13 @@ describe('the original code of an email template', function () {
     ]);
 
     it('stores only the code of a default template', function (string $code, ?string $expected): void {
-        $template = $this->createPartialMock(Mage_Adminhtml_Model_Email_Template::class, ['save', 'assertCodeNotInUse']);
-        $template->setTemplateCode('Pest template')
-            ->setTemplateSubject('Subject')
-            ->setTemplateText('Text')
-            ->setTemplateType(Mage_Core_Model_Template::TYPE_HTML)
-            ->setOrigTemplateCode($code);
+        $resource = $this->createMock(Mage_Core_Model_Resource_Email_Template::class);
+        $resource->method('checkCodeUsage')->willReturn(false);
+        $template = $this->createPartialMock(Mage_Adminhtml_Model_Email_Template::class, ['_getResource']);
+        $template->method('_getResource')->willReturn($resource);
+        $template->setTemplateCode('Pest template')->setOrigTemplateCode($code);
 
-        Mage::getService('core/email_template')->save($template);
+        new ReflectionMethod($template, '_beforeSave')->invoke($template);
 
         expect($template->getOrigTemplateCode())->toBe($expected);
     })->with([

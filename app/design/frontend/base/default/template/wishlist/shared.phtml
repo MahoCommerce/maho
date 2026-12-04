@@ -52,11 +52,7 @@
                         <?php endif ?>
                     <?php endif ?>
                         <p>
-<<<<<<< HEAD
-                            <?php $_wishlistUrl = $this->getAddToWishlistUrlCustom($item, false); ?>
-=======
-                            <?php $_wishlistUrl = $this->escapeUrl($this->getAddToWishlistUrlCustom($product, false)); ?>
->>>>>>> 2baabbc3 (Fixed the security issues that OpenMage 20.19.4 fixed: admin permissions, escaping, URLs, email templates, SQL filters, bundle, downloadable and gallery saves, and the URL rewrite lock on category saves (#2068))
+                            <?php $_wishlistUrl = $this->escapeUrl($this->getAddToWishlistUrlCustom($item, false)); ?>
                             <a href="#"
                                data-url="<?= $_wishlistUrl ?>"
                                data-params="<?= $_params ?>"
