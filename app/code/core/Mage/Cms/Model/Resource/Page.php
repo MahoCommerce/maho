@@ -478,7 +478,7 @@ class Mage_Cms_Model_Resource_Page extends Mage_Core_Model_Resource_Db_Abstract
     /**
      * @param list<string>|null $paths
      */
-    public function isUsedInStoreConfig(?Mage_Cms_Model_Page $page = null, ?array $paths = []): bool
+    public function isUsedInStoreConfig(Mage_Cms_Model_Page $page, ?array $paths = []): bool
     {
         return (bool) $this->getUsedInStoreConfigCollection($page, $paths)->count();
     }
