@@ -49,7 +49,6 @@ parameters:
             paths:
                 - app/code/core/Mage/Admin/*
                 - app/code/core/Mage/Adminhtml/*
-                - app/code/core/Mage/AdminNotification/*
                 - app/code/core/Mage/Bundle/*
                 - app/code/core/Mage/Catalog/*
                 - app/code/core/Mage/CatalogIndex/*

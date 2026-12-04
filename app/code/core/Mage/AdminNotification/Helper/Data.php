@@ -23,7 +23,7 @@ class Mage_AdminNotification_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * count of unread notes by type
      *
-     * @var array|null
+     * @var array<int, int>|null
      */
     protected $_unreadNoticeCounts;
 
@@ -75,6 +75,8 @@ class Mage_AdminNotification_Helper_Data extends Mage_Core_Helper_Abstract
      * When $adminUserId is set, only that administrator sees the message. When $aclResource is set,
      * only the administrators allowed that resource see it. With both null, every administrator does.
      * The link has no secret key, because the key of the sender is not valid in the session of the reader.
+     *
+     * @param array<string, mixed> $routeParams
      */
     public function notifyAdmin(
         int $severity,
@@ -105,6 +107,7 @@ class Mage_AdminNotification_Helper_Data extends Mage_Core_Helper_Abstract
      * $doneRoute and $doneParams set the link of the notice when $job ends. $job can fill $doneParams.
      *
      * @param callable(): string $job
+     * @param array<string, mixed> $doneParams
      * @throws Throwable the error of $job, unless it is a Mage_Core_Exception
      */
     public function runAndNotify(

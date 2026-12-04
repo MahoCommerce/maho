@@ -15,6 +15,8 @@ declare(strict_types=1);
  *
  * @package    Mage_AdminNotification
  *
+ * @phpstan-import-type Notice from Mage_AdminNotification_Model_Resource_Inbox
+ *
  * @method Mage_AdminNotification_Model_Resource_Inbox _getResource()
  * @method Mage_AdminNotification_Model_Resource_Inbox getResource()
  * @method Mage_AdminNotification_Model_Resource_Inbox_Collection getCollection()
@@ -36,7 +38,7 @@ class Mage_AdminNotification_Model_Inbox extends Mage_Core_Model_Abstract
      * Retrieve Severity collection array
      *
      * @param int|null $severity
-     * @return array|string|null
+     * @return ($severity is null ? array<int, string> : string|null)
      */
     public function getSeverities($severity = null)
     {
@@ -69,7 +71,7 @@ class Mage_AdminNotification_Model_Inbox extends Mage_Core_Model_Abstract
     /**
      * Retrieve notice statuses
      *
-     * @return array
+     * @return array<int, int>
      */
     public function getNoticeStatus()
     {
@@ -78,6 +80,8 @@ class Mage_AdminNotification_Model_Inbox extends Mage_Core_Model_Abstract
 
     /**
      * Parse and save new data
+     *
+     * @param list<Notice> $data
      */
     public function parse(array $data): static
     {
@@ -90,7 +94,7 @@ class Mage_AdminNotification_Model_Inbox extends Mage_Core_Model_Abstract
      *
      * @param int $severity
      * @param string $title
-     * @param string|array $description
+     * @param string|list<string> $description
      * @param string $url
      * @param bool $isInternal
      * @param ?int $adminUserId Only this administrator sees the message
@@ -145,7 +149,7 @@ class Mage_AdminNotification_Model_Inbox extends Mage_Core_Model_Abstract
      * Add critical severity message
      *
      * @param string $title
-     * @param string|array $description
+     * @param string|list<string> $description
      * @param string $url
      * @param bool $isInternal
      * @return $this
@@ -160,7 +164,7 @@ class Mage_AdminNotification_Model_Inbox extends Mage_Core_Model_Abstract
      * Add major severity message
      *
      * @param string $title
-     * @param string|array $description
+     * @param string|list<string> $description
      * @param string $url
      * @param bool $isInternal
      * @return $this
@@ -175,7 +179,7 @@ class Mage_AdminNotification_Model_Inbox extends Mage_Core_Model_Abstract
      * Add minor severity message
      *
      * @param string $title
-     * @param string|array $description
+     * @param string|list<string> $description
      * @param string $url
      * @param bool $isInternal
      * @return $this
@@ -190,7 +194,7 @@ class Mage_AdminNotification_Model_Inbox extends Mage_Core_Model_Abstract
      * Add notice
      *
      * @param string $title
-     * @param string|array $description
+     * @param string|list<string> $description
      * @param string $url
      * @param bool $isInternal
      * @return $this
