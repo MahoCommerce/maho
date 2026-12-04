@@ -68,6 +68,18 @@ describe('Mage_Catalog_Model_Product_Attribute_Media_Api::update() on the media 
             ->and($this->mount->read('catalog/product/t/e/test.png'))->toBe($original);
     });
 
+    it('refuses to write over a gallery file whose name is not an image name', function (): void {
+        $productId = ($this->galleryProduct)('/t/e/test.phtml');
+        $original = $this->mount->read('catalog/product/t/e/test.phtml');
+        $png = Maho::getImageManager()->createImage(10, 10)->fill('00ff00')
+            ->encodeUsingFormat(\Intervention\Image\Format::PNG)->toString();
+        $data = ['file' => ['mime' => 'image/png', 'content' => base64_encode($png)]];
+
+        expect(fn() => Mage::getModel('catalog/product_attribute_media_api')->update($productId, '/t/e/test.phtml', $data))
+            ->toThrow(Mage_Api_Exception::class)
+            ->and($this->mount->read('catalog/product/t/e/test.phtml'))->toBe($original);
+    });
+
     it('gives the image role for the deprecated thumbnail role', function (): void {
         $productId = ($this->galleryProduct)('/t/e/thumb.png');
 

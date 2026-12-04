@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Adminhtml
@@ -20,20 +20,14 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
     protected bool $_saved = false;
 
     /**
-     * Save all seted giftmessages
+     * Save the gift messages of the session quote and of its items. Skip the messages of other types.
      *
      * @return $this
      * @throws Throwable
      */
     public function saveAllInQuote()
     {
-        $giftmessages = $this->getGiftmessages();
-
-        if (!is_array($giftmessages)) {
-            return $this;
-        }
-
-        foreach ($giftmessages as $entityId => $giftmessage) {
+        foreach ($this->_getGiftmessagesOfTypes(['main', 'item']) as $entityId => $giftmessage) {
             $this->_saveOne($entityId, $giftmessage);
         }
 
@@ -49,22 +43,36 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
     }
 
     /**
+     * Save the gift messages of an order and of its items. Skip the messages of other types.
+     *
      * @return $this
      * @throws Throwable
      */
     public function saveAllInOrder()
     {
-        $giftmessages = $this->getGiftmessages();
-
-        if (!is_array($giftmessages)) {
-            return $this;
-        }
-
-        foreach ($giftmessages as $entityId => $giftmessage) {
+        foreach ($this->_getGiftmessagesOfTypes(['order', 'order_item']) as $entityId => $giftmessage) {
             $this->_saveOne($entityId, $giftmessage);
         }
 
         return $this;
+    }
+
+    /**
+     * Return the posted gift messages whose type is one of $types.
+     *
+     * @param list<string> $types
+     * @return array<array-key, array<string, mixed>>
+     */
+    protected function _getGiftmessagesOfTypes(array $types): array
+    {
+        $giftmessages = $this->getGiftmessages();
+        if (!is_array($giftmessages)) {
+            return [];
+        }
+        return array_filter(
+            $giftmessages,
+            static fn(mixed $giftmessage): bool => is_array($giftmessage) && in_array($giftmessage['type'] ?? null, $types, true),
+        );
     }
 
     /**

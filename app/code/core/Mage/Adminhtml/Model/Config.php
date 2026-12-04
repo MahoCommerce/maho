@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2020-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Adminhtml
@@ -289,7 +289,7 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
             return $paths;
         }
         foreach ($configSections->xpath('//sections/*/groups/*/fields/*/backend_model') ?: [] as $node) {
-            if ((string) $node !== self::ENCRYPTED_BACKEND_MODEL) {
+            if (!Mage_Core_Model_Store::isEncryptedBackendModel((string) $node)) {
                 continue;
             }
             $field = $node->getParent();
@@ -310,8 +310,10 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
     protected function _collectEncryptedConfigTreePaths(): array
     {
         $paths = [];
-        $nodes = Mage::getConfig()->getXpath('//*[@backend_model="' . self::ENCRYPTED_BACKEND_MODEL . '"]');
-        foreach ($nodes ?: [] as $node) {
+        foreach (Mage::getConfig()->getXpath('//*[@backend_model]') ?: [] as $node) {
+            if (!Mage_Core_Model_Store::isEncryptedBackendModel((string) $node['backend_model'])) {
+                continue;
+            }
             $names = array_map(static fn($ancestor) => $ancestor->getName(), $node->xpath('ancestor-or-self::*'));
             array_shift($names);
             $scope = array_shift($names);
