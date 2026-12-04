@@ -9,6 +9,7 @@
  */
 
 /**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  * @template TModel of Mage_Core_Model_Abstract = Mage_Core_Model_Abstract
  * @extends Mage_Core_Model_Resource_Db_Abstract<TModel>
  */
@@ -17,7 +18,7 @@ abstract class Mage_ProductAlert_Model_Resource_Abstract extends Mage_Core_Model
     /**
      * Retrieve alert row by object parameters
      *
-     * @return array|false
+     * @return array<string, DbValue>|false
      */
     protected function _getAlertRow(Mage_Core_Model_Abstract $object)
     {
