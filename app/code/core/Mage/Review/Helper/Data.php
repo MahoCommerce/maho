@@ -45,9 +45,9 @@ class Mage_Review_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Get review statuses with their codes
      *
-     * @return array
+     * @return array<int, string>
      */
-    public function getReviewStatuses()
+    public function getReviewStatuses(): array
     {
         return [
             Mage_Review_Model_Review::STATUS_APPROVED     => $this->__('Approved'),
@@ -59,9 +59,9 @@ class Mage_Review_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Get review statuses as option array
      *
-     * @return array
+     * @return list<array{value: int, label: string}>
      */
-    public function getReviewStatusesOptionArray()
+    public function getReviewStatusesOptionArray(): array
     {
         $result = [];
         foreach ($this->getReviewStatuses() as $k => $v) {

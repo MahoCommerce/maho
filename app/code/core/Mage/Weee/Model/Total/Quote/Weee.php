@@ -8,6 +8,9 @@
  * @package Mage_Weee
  */
 
+/**
+ * @phpstan-import-type TotalConfig from Mage_Sales_Model_Quote_Address_Total_Abstract
+ */
 class Mage_Weee_Model_Total_Quote_Weee extends Mage_Tax_Model_Sales_Total_Quote_Tax
 {
     /**
@@ -309,12 +312,11 @@ class Mage_Weee_Model_Total_Quote_Weee extends Mage_Tax_Model_Sales_Total_Quote_
      * Process model configuration array.
      * This method can be used for changing totals collect sort order
      *
-     * @param   array $config
-     * @param   Mage_Core_Model_Store $store
-     * @return  array
+     * @param TotalConfig $config
+     * @return TotalConfig
      */
     #[\Override]
-    public function processConfigArray($config, $store)
+    public function processConfigArray(array $config, Mage_Core_Model_Store $store): array
     {
         return $config;
     }

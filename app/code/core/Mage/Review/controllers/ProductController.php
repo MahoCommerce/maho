@@ -148,9 +148,11 @@ class Mage_Review_ProductController extends Mage_Core_Controller_Front_Action
 
     /**
      * Crops POST values
-     * @return array
+     *
+     * @param array<array-key, mixed> $reviewData
+     * @return array<string, mixed>
      */
-    protected function _cropReviewData(array $reviewData)
+    protected function _cropReviewData(array $reviewData): array
     {
         $croppedValues = [];
         $allowedKeys = array_fill_keys(['detail', 'title', 'nickname'], true);

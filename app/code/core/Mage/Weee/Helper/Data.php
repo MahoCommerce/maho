@@ -36,11 +36,6 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
     protected $_store;
 
     /**
-     * @var array
-     */
-    protected $_storeDisplayConfig   = [];
-
-    /**
      * Get weee amount display type on product view page
      *
      * @param   bool|int|Mage_Core_Model_Store|null|string $store
@@ -232,19 +227,15 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Returns applied weee taxes
      *
-     * @param Mage_Sales_Model_Quote_Item_Abstract|\Maho\DataObject $item
-     * @return array
+     * @return array<array-key, array<string, mixed>>
      */
-    public function getApplied($item)
+    public function getApplied(\Maho\DataObject $item): array
     {
         if ($item instanceof Mage_Sales_Model_Quote_Item_Abstract) {
             if ($item->getHasChildren() && $item->isChildrenCalculated()) {
                 $result = [];
                 foreach ($item->getChildren() as $child) {
-                    $childData = $this->getApplied($child);
-                    if (is_array($childData)) {
-                        $result = array_merge($result, $childData);
-                    }
+                    $result = array_merge($result, $this->getApplied($child));
                 }
                 return $result;
             }
@@ -268,6 +259,8 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Sets applied weee taxes
+     *
+     * @param array<array-key, array<string, mixed>> $value
      */
     public function setApplied(\Maho\DataObject $item, array $value): static
     {
@@ -422,10 +415,9 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Returns array of weee attributes allowed for display
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @return array
+     * @return list<\Maho\DataObject>
      */
-    public function getProductWeeeAttributesForDisplay($product)
+    public function getProductWeeeAttributesForDisplay(Mage_Catalog_Model_Product $product): array
     {
         if ($this->isEnabled()) {
             return $this->getProductWeeeAttributes($product, null, null, null, $this->typeOfDisplay($product, 1));
@@ -542,12 +534,9 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Adds HTML containers and formats tier prices accordingly to the currency used
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param array                      $tierPrices
-     * @param bool                    $includeIndex
-     * @return $this
+     * @param array<int, array<string, scalar|null>> $tierPrices
      */
-    public function processTierPrices($product, &$tierPrices, $includeIndex = true)
+    public function processTierPrices(Mage_Catalog_Model_Product $product, array &$tierPrices, bool $includeIndex = true): static
     {
         $weeeAmountInclTax = $this->getAmountForDisplayInclTaxes($product);
         $weeeAmount = $this->getAmountForDisplay($product);
@@ -593,20 +582,13 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Returns all summed weee taxes with all local taxes applied
      *
-     * @throws Mage_Core_Exception
-     * @param array $attributes Array of \Maho\DataObject, result from getProductWeeeAttributes()
-     * @return float
+     * @param array<\Maho\DataObject> $attributes Result from getProductWeeeAttributes()
      */
-    public function getAmountInclTaxes($attributes)
+    public function getAmountInclTaxes(array $attributes): float
     {
-        if (is_array($attributes)) {
-            $amount = 0;
-            foreach ($attributes as $attribute) {
-                /** @var \Maho\DataObject $attribute */
-                $amount += $attribute->getAmount() + $attribute->getTaxAmount();
-            }
-        } else {
-            throw new Mage_Core_Exception('$attributes must be an array');
+        $amount = 0;
+        foreach ($attributes as $attribute) {
+            $amount += $attribute->getAmount() + $attribute->getTaxAmount();
         }
 
         return (float) $amount;

@@ -16,11 +16,9 @@ class Mage_Authorizenet_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Return URL for admin area
      *
-     * @param string $route
-     * @param array $params
-     * @return string
+     * @param array<string, mixed> $params
      */
-    public function getAdminUrl($route, $params)
+    public function getAdminUrl(string $route, array $params): string
     {
         return Mage::getModel('adminhtml/url')->getUrl($route, $params);
     }
@@ -28,12 +26,10 @@ class Mage_Authorizenet_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Set secure url checkout is secure for current store.
      *
-     * @param   string $route
-     * @param   array $params
-     * @return  string
+     * @param array<string, mixed> $params
      */
     #[\Override]
-    protected function _getUrl($route, $params = [])
+    protected function _getUrl(string $route, array $params = []): string
     {
         $params['_type'] = Mage_Core_Model_Store::URL_TYPE_LINK;
         if (isset($params['is_secure'])) {
@@ -47,10 +43,9 @@ class Mage_Authorizenet_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Retrieve save order url params
      *
-     * @param string $controller
-     * @return array
+     * @return array{}|array{action: string, controller: string, module: string}
      */
-    public function getSaveOrderUrlParams($controller)
+    public function getSaveOrderUrlParams(string $controller): array
     {
         $route = [];
         if ($controller === 'onepage') {
@@ -65,10 +60,9 @@ class Mage_Authorizenet_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Retrieve place order url
      *
-     * @param array $params
-     * @return  string
+     * @param array<string, mixed> $params
      */
-    public function getSuccessOrderUrl($params)
+    public function getSuccessOrderUrl(array $params): string
     {
         return $this->_getUrl('checkout/onepage/success', []);
     }

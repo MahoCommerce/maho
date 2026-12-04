@@ -106,9 +106,9 @@ class Mage_Cms_Model_Page extends Mage_Core_Model_Abstract
      * Prepare page's statuses.
      * Available event cms_page_get_available_statuses to customize statuses.
      *
-     * @return array
+     * @return array<int, string>
      */
-    public function getAvailableStatuses()
+    public function getAvailableStatuses(): array
     {
         $statuses = new \Maho\DataObject([
             self::STATUS_ENABLED => Mage::helper('cms')->__('Enabled'),
@@ -120,12 +120,18 @@ class Mage_Cms_Model_Page extends Mage_Core_Model_Abstract
         return $statuses->getData();
     }
 
-    public function getUsedInStoreConfigCollection(?array $paths = []): Mage_Core_Model_Resource_Db_Collection_Abstract
+    /**
+     * @param list<string> $paths
+     */
+    public function getUsedInStoreConfigCollection(array $paths = []): Mage_Core_Model_Resource_Db_Collection_Abstract
     {
         return $this->_getResource()->getUsedInStoreConfigCollection($this, $paths);
     }
 
-    public function isUsedInStoreConfig(?array $paths = []): bool
+    /**
+     * @param list<string> $paths
+     */
+    public function isUsedInStoreConfig(array $paths = []): bool
     {
         return $this->_getResource()->isUsedInStoreConfig($this, $paths);
     }
@@ -317,19 +323,36 @@ class Mage_Cms_Model_Page extends Mage_Core_Model_Abstract
         return $value === null ? null : (string) $value;
     }
 
-    public function getStoreId(): array|int|string|null
+    /**
+     * Return the store view ids of the page after a load, or the store view id that a caller set before a load.
+     *
+     * @return list<int>|int|null
+     */
+    public function getStoreId(): array|int|null
     {
-        return $this->getData('store_id');
+        $value = $this->getData('store_id');
+        return match (true) {
+            $value === null => null,
+            is_array($value) => array_values(array_map(intval(...), $value)),
+            default => (int) $value,
+        };
     }
 
-    public function setStoreId(array|int|string|null $value): static
+    /**
+     * @param list<int>|int|null $value
+     */
+    public function setStoreId(array|int|null $value): static
     {
         return $this->setData('store_id', $value);
     }
 
+    /**
+     * @return list<int>|null
+     */
     public function getStores(): ?array
     {
-        return $this->getData('stores');
+        $value = $this->getData('stores');
+        return $value === null ? null : array_values(array_map(intval(...), $value));
     }
 
     public function getTitle(): ?string

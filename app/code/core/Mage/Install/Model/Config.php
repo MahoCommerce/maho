@@ -49,27 +49,35 @@ class Mage_Install_Model_Config extends Maho\Simplexml\Config
     /**
      * Retrieve writable full paths for checking
      *
-     * @return array
+     * @return array<string, array{path: string, existence?: string, recursive?: string}>
      */
-    public function getWritableFullPathsForCheck()
+    public function getWritableFullPathsForCheck(): array
     {
         $paths = [];
-        $items = (array) $this->getNode(self::XML_PATH_CHECK_WRITEABLE);
+        $items = $this->getNode(self::XML_PATH_CHECK_WRITEABLE);
+        if ($items === false) {
+            return $paths;
+        }
 
-        if (isset($items['app_etc'])) {
-            $app_etc = BP . $items['app_etc']->path;
+        if (isset($items->app_etc)) {
+            $app_etc = BP . $items->app_etc->path;
             if (!file_exists($app_etc)) {
-                @mkdir(BP . $items['app_etc']->path, 0744, true);
+                @mkdir(BP . $items->app_etc->path, 0744, true);
             }
         }
 
-        foreach ($items as $nodeKey => $item) {
-            $value = (array) $item;
+        foreach ($items->children() as $nodeKey => $item) {
             if (isset($this->_optionsMapping[self::XML_PATH_CHECK_WRITEABLE][$nodeKey])) {
                 $configKey = $this->_optionsMapping[self::XML_PATH_CHECK_WRITEABLE][$nodeKey];
-                $value['path'] = Mage::app()->getConfig()->getOptions()->getData($configKey);
+                $value = ['path' => Mage::app()->getConfig()->getOptions()->getData($configKey)];
             } else {
-                $value['path'] = dirname(Mage::getRoot()) . $value['path'];
+                $value = ['path' => dirname(Mage::getRoot()) . $item->path];
+            }
+            if (isset($item->existence)) {
+                $value['existence'] = (string) $item->existence;
+            }
+            if (isset($item->recursive)) {
+                $value['recursive'] = (string) $item->recursive;
             }
             $paths[$nodeKey] = $value;
         }
@@ -78,11 +86,11 @@ class Mage_Install_Model_Config extends Maho\Simplexml\Config
     }
 
     /**
-     * Retrieve required PHP extensions
+     * Retrieve required PHP extensions. A key with a list needs one of the extensions in the list.
      *
-     * @return array
+     * @return array<string, list<string>>
      */
-    public function getExtensionsForCheck()
+    public function getExtensionsForCheck(): array
     {
         $res = [];
         $items = (array) $this->getNode(self::XML_PATH_CHECK_EXTENSIONS);

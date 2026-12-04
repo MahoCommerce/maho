@@ -103,10 +103,9 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
     /**
      * Add store filter
      *
-     * @param int|array $storeId
-     * @return $this
+     * @param int|string|array<int, int|string> $storeId
      */
-    public function addStoreFilter($storeId)
+    public function addStoreFilter(int|string|array $storeId): static
     {
         $inCond = $this->getConnection()->prepareSqlCondition('store.store_id', ['in' => $storeId]);
         $this->getSelect()->join(

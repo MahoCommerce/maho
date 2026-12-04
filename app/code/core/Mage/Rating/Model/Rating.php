@@ -85,9 +85,9 @@ class Mage_Rating_Model_Rating extends Mage_Core_Model_Abstract
     /**
      * retrieve rating options
      *
-     * @return array
+     * @return array<int, Mage_Rating_Model_Rating_Option>
      */
-    public function getOptions()
+    public function getOptions(): array
     {
         if ($options = $this->getData('options')) {
             return $options;
@@ -107,7 +107,7 @@ class Mage_Rating_Model_Rating extends Mage_Core_Model_Abstract
      *
      * @param string $entityPkValue
      * @param bool $onlyForCurrentStore
-     * @return array|Mage_Rating_Model_Rating
+     * @return ($onlyForCurrentStore is false ? list<Mage_Rating_Model_Rating> : Mage_Rating_Model_Rating)
      */
 
     public function getEntitySummary($entityPkValue, $onlyForCurrentStore = true)
@@ -117,11 +117,9 @@ class Mage_Rating_Model_Rating extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param int $reviewId
-     * @param bool $onlyForCurrentStore
-     * @return array
+     * @return ($onlyForCurrentStore is false ? list<Mage_Rating_Model_Rating> : Mage_Rating_Model_Rating)
      */
-    public function getReviewSummary($reviewId, $onlyForCurrentStore = true)
+    public function getReviewSummary(int $reviewId, bool $onlyForCurrentStore = true): array|Mage_Rating_Model_Rating
     {
         $this->setReviewId($reviewId);
         return $this->_getResource()->getReviewSummary($this, $onlyForCurrentStore);
@@ -179,11 +177,17 @@ class Mage_Rating_Model_Rating extends Mage_Core_Model_Abstract
         return $this->setData('rating_code', $value);
     }
 
+    /**
+     * @return array<int, string>|null
+     */
     public function getRatingCodes(): ?array
     {
         return $this->getData('rating_codes');
     }
 
+    /**
+     * @param array<int, string>|null $value
+     */
     public function setRatingCodes(?array $value): static
     {
         return $this->setData('rating_codes', $value);
@@ -216,11 +220,18 @@ class Mage_Rating_Model_Rating extends Mage_Core_Model_Abstract
         return $this->setData('store_id', $value);
     }
 
+    /**
+     * @return list<int>|null
+     */
     public function getStores(): ?array
     {
-        return $this->getData('stores');
+        $value = $this->getData('stores');
+        return $value === null ? null : array_values(array_map(intval(...), $value));
     }
 
+    /**
+     * @param list<int|string>|null $value
+     */
     public function setStores(?array $value): static
     {
         return $this->setData('stores', $value);

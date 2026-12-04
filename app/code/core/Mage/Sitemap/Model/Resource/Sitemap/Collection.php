@@ -24,10 +24,9 @@ class Mage_Sitemap_Model_Resource_Sitemap_Collection extends Mage_Core_Model_Res
     /**
      * Filter collection by specified store ids
      *
-     * @param array|int $storeIds
-     * @return $this
+     * @param list<int>|int $storeIds
      */
-    public function addStoreFilter($storeIds)
+    public function addStoreFilter(array|int $storeIds): static
     {
         $this->getSelect()->where('main_table.store_id IN (?)', $storeIds);
         return $this;

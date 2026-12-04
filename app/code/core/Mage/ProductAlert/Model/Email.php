@@ -38,16 +38,16 @@ class Mage_ProductAlert_Model_Email extends Mage_Core_Model_Abstract
     /**
      * Products collection where changed price
      *
-     * @var array
+     * @var array<int, Mage_Catalog_Model_Product>
      */
-    protected $_priceProducts = [];
+    protected array $_priceProducts = [];
 
     /**
      * Product collection which of back in stock
      *
-     * @var array
+     * @var array<int, Mage_Catalog_Model_Product>
      */
-    protected $_stockProducts = [];
+    protected array $_stockProducts = [];
 
     /**
      * Price block

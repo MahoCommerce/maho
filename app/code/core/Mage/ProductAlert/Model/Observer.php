@@ -38,16 +38,16 @@ class Mage_ProductAlert_Model_Observer
     /**
      * Website collection array
      *
-     * @var array|null
+     * @var array<int, Mage_Core_Model_Website>|null
      */
-    protected $_websites;
+    protected ?array $_websites = null;
 
     /**
      * Warning (exception) errors array
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_errors = [];
+    protected array $_errors = [];
 
     /**
      * Retrieve website collection array
@@ -262,7 +262,7 @@ class Mage_ProductAlert_Model_Observer
                     ['warnings' => implode("\n", $this->_errors)],
                 );
 
-            $this->_errors[] = [];
+            $this->_errors = [];
         }
         return $this;
     }

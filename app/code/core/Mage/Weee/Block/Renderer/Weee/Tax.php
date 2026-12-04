@@ -8,6 +8,9 @@
  * @package Mage_Weee
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget implements \Maho\Data\Form\Element\Renderer\RendererInterface
 {
     /**
@@ -20,19 +23,21 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
     /**
      * List of countries
      *
-     * @var array|null
+     * @var list<array{value: string, label: string, title?: ?string}>|null
      */
-    protected $_countries = null;
+    protected ?array $_countries = null;
 
     /**
      * List of websites
      *
-     * @var array|null
+     * @var array<int, array{name: ?string, currency: string}>|null
      */
-    protected $_websites = null;
+    protected ?array $_websites = null;
 
     /**
      * Public constructor
+     *
+     * @param array<string, mixed> $args
      */
     public function __construct(array $args = [])
     {
@@ -87,9 +92,9 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
     /**
      * Retrieves list of values
      *
-     * @return array
+     * @return list<array<string, DbValue>>
      */
-    public function getValues()
+    public function getValues(): array
     {
         $values = [];
         $data = $this->getElement()->getValue();
@@ -103,6 +108,9 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
 
     /**
      * Sorts Weee Taxes
+     *
+     * @param array<string, DbValue> $a
+     * @param array<string, DbValue> $b
      */
     protected function _sortWeeeTaxes(array $a, array $b): int
     {
@@ -138,9 +146,9 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
     /**
      * Get list of countries
      *
-     * @return array
+     * @return list<array{value: string, label: string, title?: ?string}>
      */
-    public function getCountries()
+    public function getCountries(): array
     {
         $this->_countries ??= Mage::getModel('adminhtml/system_config_source_country')
             ->toOptionArray();
@@ -151,9 +159,9 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
     /**
      * Get list of websites
      *
-     * @return array
+     * @return array<int, array{name: ?string, currency: string}>
      */
-    public function getWebsites()
+    public function getWebsites(): array
     {
         if (!is_null($this->_websites)) {
             return $this->_websites;
@@ -169,7 +177,7 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
                 $website = Mage::app()->getStore($storeId)->getWebsite();
                 $websites[$website->getId()] = [
                     'name' => $website->getName(),
-                    'currency' => $website->getConfig(Mage_Directory_Model_Currency::XML_PATH_CURRENCY_BASE),
+                    'currency' => (string) $website->getConfig(Mage_Directory_Model_Currency::XML_PATH_CURRENCY_BASE),
                 ];
             } else {
                 foreach (Mage::app()->getWebsites() as $website) {
@@ -178,7 +186,7 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
                     }
                     $websites[$website->getId()] = [
                         'name' => $website->getName(),
-                        'currency' => $website->getConfig(Mage_Directory_Model_Currency::XML_PATH_CURRENCY_BASE),
+                        'currency' => (string) $website->getConfig(Mage_Directory_Model_Currency::XML_PATH_CURRENCY_BASE),
                     ];
                 }
             }
