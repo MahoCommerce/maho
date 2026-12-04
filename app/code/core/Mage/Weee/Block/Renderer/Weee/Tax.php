@@ -8,6 +8,9 @@
  * @package Mage_Weee
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget implements \Maho\Data\Form\Element\Renderer\RendererInterface
 {
     /**
@@ -20,19 +23,21 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
     /**
      * List of countries
      *
-     * @var array|null
+     * @var list<array{value: string, label: string, title?: ?string}>|null
      */
     protected $_countries = null;
 
     /**
      * List of websites
      *
-     * @var array|null
+     * @var array<int, array{name: ?string, currency: string|false}>|null
      */
     protected $_websites = null;
 
     /**
      * Public constructor
+     *
+     * @param array<string, mixed> $args
      */
     public function __construct(array $args = [])
     {
@@ -87,7 +92,7 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
     /**
      * Retrieves list of values
      *
-     * @return array
+     * @return list<array<string, DbValue>>
      */
     public function getValues()
     {
@@ -103,6 +108,9 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
 
     /**
      * Sorts Weee Taxes
+     *
+     * @param array<string, DbValue> $a
+     * @param array<string, DbValue> $b
      */
     protected function _sortWeeeTaxes(array $a, array $b): int
     {
@@ -138,7 +146,7 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
     /**
      * Get list of countries
      *
-     * @return array
+     * @return list<array{value: string, label: string, title?: ?string}>
      */
     public function getCountries()
     {
@@ -151,7 +159,7 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
     /**
      * Get list of websites
      *
-     * @return array
+     * @return array<int, array{name: ?string, currency: string|false}>
      */
     public function getWebsites()
     {

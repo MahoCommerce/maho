@@ -36,14 +36,14 @@ class Mage_Weee_Model_Tax extends Mage_Core_Model_Abstract
     /**
      * All weee attributes
      *
-     * @var array|null
+     * @var list<string>|null
      */
     protected $_allAttributes = null;
 
     /**
      * Cache product discounts
      *
-     * @var array
+     * @var array<string, int>
      */
     protected $_productDiscounts = [];
 
@@ -65,6 +65,8 @@ class Mage_Weee_Model_Tax extends Mage_Core_Model_Abstract
 
     /**
      * Initialize tax helper
+     *
+     * @param array{helper?: Mage_Tax_Helper_Data} $args
      */
     public function __construct(array $args = [])
     {
@@ -102,7 +104,7 @@ class Mage_Weee_Model_Tax extends Mage_Core_Model_Abstract
      * Get a list of Weee attribute codes
      *
      * @param bool $forceEnabled
-     * @return array
+     * @return list<string>
      */
     public function getWeeeAttributeCodes($forceEnabled = false)
     {
@@ -113,7 +115,7 @@ class Mage_Weee_Model_Tax extends Mage_Core_Model_Abstract
      * Retrieve Weee tax attribute codes
      *
      * @param bool $forceEnabled
-     * @return array
+     * @return list<string>
      */
     public function getWeeeTaxAttributeCodes($forceEnabled = false)
     {
@@ -134,7 +136,7 @@ class Mage_Weee_Model_Tax extends Mage_Core_Model_Abstract
      * @param int|Mage_Core_Model_Website|null|string|true $website
      * @param bool $calculateTax
      * @param bool $ignoreDiscount
-     * @return array
+     * @return list<\Maho\DataObject>
      */
     public function getProductWeeeAttributes(
         $product,

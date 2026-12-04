@@ -8,6 +8,9 @@
  * @package Mage_Weee
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Weee_Model_Resource_Tax extends Mage_Core_Model_Resource_Db_Abstract
 {
     #[\Override]
@@ -31,7 +34,7 @@ class Mage_Weee_Model_Resource_Tax extends Mage_Core_Model_Resource_Db_Abstract
      * Fetch column
      *
      * @param Maho\Db\Select|string $select
-     * @return array
+     * @return list<DbValue>
      */
     public function fetchCol($select)
     {

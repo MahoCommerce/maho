@@ -36,11 +36,6 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
     protected $_store;
 
     /**
-     * @var array
-     */
-    protected $_storeDisplayConfig   = [];
-
-    /**
      * Get weee amount display type on product view page
      *
      * @param   bool|int|Mage_Core_Model_Store|null|string $store
@@ -233,7 +228,7 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
      * Returns applied weee taxes
      *
      * @param Mage_Sales_Model_Quote_Item_Abstract|\Maho\DataObject $item
-     * @return array
+     * @return array<array-key, array<string, mixed>>
      */
     public function getApplied($item)
     {
@@ -268,6 +263,8 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Sets applied weee taxes
+     *
+     * @param array<array-key, array<string, mixed>> $value
      */
     public function setApplied(\Maho\DataObject $item, array $value): static
     {
@@ -423,7 +420,7 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
      * Returns array of weee attributes allowed for display
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return array
+     * @return list<\Maho\DataObject>
      */
     public function getProductWeeeAttributesForDisplay($product)
     {
@@ -543,7 +540,7 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
      * Adds HTML containers and formats tier prices accordingly to the currency used
      *
      * @param Mage_Catalog_Model_Product $product
-     * @param array                      $tierPrices
+     * @param array<int, array<string, scalar|null>> $tierPrices
      * @param bool                    $includeIndex
      * @return $this
      */
@@ -594,7 +591,7 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
      * Returns all summed weee taxes with all local taxes applied
      *
      * @throws Mage_Core_Exception
-     * @param array $attributes Array of \Maho\DataObject, result from getProductWeeeAttributes()
+     * @param array<\Maho\DataObject> $attributes Result from getProductWeeeAttributes()
      * @return float
      */
     public function getAmountInclTaxes($attributes)
