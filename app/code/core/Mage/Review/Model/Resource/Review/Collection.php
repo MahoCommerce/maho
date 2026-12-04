@@ -103,7 +103,7 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
     /**
      * Add store filter
      *
-     * @param int|array $storeId
+     * @param int|string|array<int, int|string> $storeId
      * @return $this
      */
     public function addStoreFilter($storeId)

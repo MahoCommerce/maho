@@ -16,7 +16,7 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
     /**
      * Entities alias
      *
-     * @var array
+     * @var array<string, string>
      */
     protected $_entitiesAlias        = [];
 
@@ -37,7 +37,7 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
     /**
      * Filter by stores for the collection
      *
-     * @var array
+     * @var array<int|string, int|string>
      */
     protected $_storesIds           = [];
 
@@ -92,7 +92,7 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
     /**
      * Adds specific store id into array
      *
-     * @param array $storeId
+     * @param int|string|array<int|string, int|string> $storeId
      * @return $this
      */
     public function setStoreFilter($storeId)

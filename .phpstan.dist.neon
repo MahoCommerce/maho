@@ -70,7 +70,6 @@ parameters:
                 - app/code/core/Mage/Page/*
                 - app/code/core/Mage/Payment/*
                 - app/code/core/Mage/Reports/*
-                - app/code/core/Mage/Review/*
                 - app/code/core/Mage/Rss/*
                 - app/code/core/Mage/Sales/*
                 - app/code/core/Mage/SalesRule/*

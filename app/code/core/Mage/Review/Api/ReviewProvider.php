@@ -27,6 +27,9 @@ use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
  *
  * Handles product reviews, customer reviews, and caching.
  * DTO construction uses CrudResource::fromModel() via afterLoad for computed fields.
+ * A cache entry from an older release can miss the keys that are optional in ReviewRow.
+ *
+ * @phpstan-type ReviewRow array{id: ?int, productId: ?int, productName?: ?string, title: string, detail: string, nickname: string, rating: ?int, ratings?: array<int, array{code: string, value: int, percent: float}>|null, status: ?string, createdAt: ?string, customerId?: ?int, stores?: array<int|string>|null}
  */
 final class ReviewProvider extends CrudProvider
 {
@@ -191,6 +194,7 @@ final class ReviewProvider extends CrudProvider
      * restricted to specific stores only see reviews assigned to those stores.
      * Not cached: results depend on the token and change on every moderation.
      *
+     * @param array<string, mixed> $context
      * @return TraversablePaginator<Review>
      */
     private function getModerationQueue(array $context, int $page, int $pageSize): TraversablePaginator
@@ -343,7 +347,7 @@ final class ReviewProvider extends CrudProvider
     }
 
     /**
-     * @return array<string, mixed>
+     * @return ReviewRow
      */
     private function reviewDtoToArray(Review $review): array
     {
@@ -363,6 +367,9 @@ final class ReviewProvider extends CrudProvider
         ];
     }
 
+    /**
+     * @param ReviewRow $data
+     */
     private function arrayToReviewDto(array $data): Review
     {
         $review = new Review();

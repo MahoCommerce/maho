@@ -78,7 +78,7 @@ class Mage_Review_Block_Customer_View extends Mage_Catalog_Block_Product_Abstrac
     }
 
     /**
-     * @return Mage_Rating_Model_Rating|array
+     * @return Mage_Rating_Model_Rating|list<Mage_Rating_Model_Rating>
      */
     public function getRatingSummary()
     {
@@ -154,11 +154,17 @@ class Mage_Review_Block_Customer_View extends Mage_Catalog_Block_Product_Abstrac
         return $this->setData('rating_collection', $value);
     }
 
+    /**
+     * @return Mage_Rating_Model_Rating|list<Mage_Rating_Model_Rating>|null
+     */
     public function getRatingSummaryCache(): Mage_Rating_Model_Rating|array|null
     {
         return $this->getData('rating_summary_cache');
     }
 
+    /**
+     * @param Mage_Rating_Model_Rating|list<Mage_Rating_Model_Rating>|null $value
+     */
     public function setRatingSummaryCache(Mage_Rating_Model_Rating|array|null $value): static
     {
         return $this->setData('rating_summary_cache', $value);

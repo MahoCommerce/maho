@@ -27,7 +27,7 @@ class Mage_Review_Model_Resource_Review_Summary extends Mage_Core_Model_Resource
     /**
      * Reaggregate all data by rating summary
      *
-     * @param array $summary
+     * @param array<int, array<int|string, Mage_Rating_Model_Rating>> $summary
      * @return $this
      */
     public function reAggregate($summary)

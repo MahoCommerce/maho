@@ -313,11 +313,17 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
         return $this->setData('store_id', $value);
     }
 
+    /**
+     * @return list<int|string>|null
+     */
     public function getStores(): ?array
     {
         return $this->getData('stores');
     }
 
+    /**
+     * @param list<int|string>|null $value
+     */
     public function setStores(?array $value): static
     {
         return $this->setData('stores', $value);

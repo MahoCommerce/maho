@@ -12,6 +12,9 @@ declare(strict_types=1);
 
 class Mage_Review_Block_Helper extends Mage_Core_Block_Template
 {
+    /**
+     * @var array<string, string>
+     */
     protected array $_availableTemplates = [
         'default' => 'review/helper/summary.phtml',
         'short'   => 'review/helper/summary_short.phtml',

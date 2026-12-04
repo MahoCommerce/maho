@@ -55,7 +55,7 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Cache of deleted rating data
      *
-     * @var array
+     * @var array{}|array{ratingIds: list<int|string>, entityPkValue: ?int}
      */
     private $_deleteCache   = [];
 
@@ -358,7 +358,7 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
      * Get rating IDs from review votes
      *
      * @param int $reviewId
-     * @return array
+     * @return list<int|string>
      */
     protected function _loadVotedRatingIds($reviewId)
     {
@@ -377,7 +377,7 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
      * Aggregate this review's ratings.
      * Useful, when changing the review.
      *
-     * @param array $ratingIds
+     * @param list<int|string> $ratingIds
      * @param int $entityPkValue
      * @return $this
      */
