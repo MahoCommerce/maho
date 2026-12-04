@@ -426,10 +426,10 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
      * Using based on product id and store_id data
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return array
+     * @return list<string>
      */
     #[\Override]
-    public function getSearchableData($product = null)
+    public function getSearchableData($product = null): array
     {
         $searchData = parent::getSearchableData($product);
         $product = $this->getProduct($product);
@@ -466,14 +466,13 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
      *
      * @param  Mage_Catalog_Model_Product $product
      * @param \Maho\DataObject $buyRequest
-     * @return array
+     * @return array{links: list<int>}
      */
     #[\Override]
-    public function processBuyRequest($product, $buyRequest)
+    public function processBuyRequest($product, $buyRequest): array
     {
         $links = $buyRequest->getLinks();
-        // Keep only values that are non-zero when cast to int
-        $links = (is_array($links)) ? array_filter($links, fn(mixed $o) => (int) $o !== 0) : [];
+        $links = is_array($links) ? array_values(array_filter(array_map(intval(...), $links), fn(int $id) => $id !== 0)) : [];
 
         return ['links' => $links];
     }
