@@ -119,6 +119,6 @@ class ProductCustomOption extends \Maho\ApiPlatform\Resource
     #[ApiProperty(description: 'SKU suffix (for non-select types)')]
     public ?string $sku = null;
 
-    #[ApiProperty(description: 'Values for select-type options (drop_down, radio, checkbox, multiple): [{id, title, price, priceType, sku, sortOrder}]. Without a store view, a write replaces all values. With ?store= or X-Store-Code, each value names an existing value by its id, and the write changes its title in that store view')]
+    #[ApiProperty(description: 'Values for select-type options (drop_down, radio, checkbox, multiple): [{id, title, price, priceType, sku, sortOrder}]. Without a store view, a write sets the list of values: an entry with the id of a value changes the fields that it sends, and the value keeps its id and its store view titles; an entry without an id adds a value; a value that the list leaves out is deleted. With ?store= or X-Store-Code, each value names an existing value by its id, and the write changes its title in that store view')]
     public array $values = [];
 }

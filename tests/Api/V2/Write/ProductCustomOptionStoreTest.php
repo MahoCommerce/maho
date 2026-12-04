@@ -175,3 +175,61 @@ it('accepts in a store view the body that GET returns for a select option, with 
         apiDelete("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", $token);
     }
 });
+
+it('updates the values in place without a store view and keeps their store view titles', function (): void {
+    $productId = fixtures('product_id');
+    $token = serviceToken(['products/write', 'products/delete']);
+    $create = apiPost("/api/rest/v2/products/{$productId}/custom-options", [
+        'title' => 'Size',
+        'type' => 'drop_down',
+        'values' => [['title' => 'Small'], ['title' => 'Large', 'price' => 2.0], ['title' => 'Huge', 'price' => 3.0]],
+    ], $token);
+    $optionId = $create['json']['id'];
+    [$small, $large, $huge] = array_column($create['json']['values'], 'id');
+
+    try {
+        $store = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}?store=" . OPTION_STORE_CODE, [
+            'values' => [['id' => $small, 'title' => 'Klein']],
+        ], $token);
+        expect($store['status'])->toBe(200);
+
+        $update = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", [
+            'values' => [['id' => $small, 'price' => 1.0], ['id' => $large], ['title' => 'Medium', 'sortOrder' => 5]],
+        ], $token);
+
+        expect($update['status'])->toBe(200)
+            ->and(array_column($update['json']['values'], 'title'))->toBe(['Small', 'Large', 'Medium'])
+            ->and(array_map(floatval(...), array_column($update['json']['values'], 'price')))->toBe([1.0, 2.0, 0.0])
+            ->and(array_slice(array_column($update['json']['values'], 'id'), 0, 2))->toBe([$small, $large])
+            ->and(array_column($update['json']['values'], 'id'))->not->toContain($huge);
+
+        $read = optionStoreRead($productId, $optionId, ['X-Store-Code' => OPTION_STORE_CODE]);
+        expect(array_column($read['values'], 'title'))->toBe(['Klein', 'Large', 'Medium']);
+    } finally {
+        apiDelete("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", $token);
+    }
+});
+
+it('refuses a value with an ID that is not a value of the option', function (): void {
+    $productId = fixtures('product_id');
+    $token = serviceToken(['products/write', 'products/delete']);
+    $create = apiPost("/api/rest/v2/products/{$productId}/custom-options", [
+        'title' => 'Size',
+        'type' => 'drop_down',
+        'values' => [['title' => 'Small']],
+    ], $token);
+    $optionId = $create['json']['id'];
+    $small = $create['json']['values'][0]['id'];
+
+    try {
+        $update = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", [
+            'values' => [['id' => $small + 100000, 'title' => 'Large']],
+        ], $token);
+
+        expect($update['status'])->toBe(422)
+            ->and(array_column($update['json']['details']['errors'] ?? [], 'field'))->toBe(['values'])
+            ->and(array_column(optionStoreRead($productId, $optionId)['values'], 'id'))->toBe([$small]);
+    } finally {
+        apiDelete("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", $token);
+    }
+});

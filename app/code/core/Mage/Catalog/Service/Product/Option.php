@@ -54,8 +54,10 @@ class Mage_Catalog_Service_Product_Option
     }
 
     /**
-     * Save $option, a new option of $product or one from getById(). For a select type, a list of value arrays in the
-     * data "values" replaces the values of the option. Without this list, the values stay.
+     * Save $option, a new option of $product or one from getById(). For a select type, the data "values" is the list of
+     * the values of the option after the save: an array with the "option_type_id" of a value changes the fields of
+     * that value that it holds, an array without it adds a value, and the values that the list leaves out are
+     * deleted. Without this list, the values stay.
      *
      * When $product is loaded in a store view, an option from getById() keeps its fields and gets the title of the
      * store view, and each array in "values" is the store view title of one value: its "option_type_id" names the
@@ -253,11 +255,14 @@ class Mage_Catalog_Service_Product_Option
     }
 
     /**
-     * Return $option in the format of the admin product save.
+     * Return $option in the format of the admin product save. Each array in $newValues with an "option_type_id"
+     * changes that value of $values, an array without it adds a value, and the values that $newValues leaves out are
+     * deleted, as in the admin product form. A changed value keeps its ID and its store view titles.
      *
      * @param list<Mage_Catalog_Model_Product_Option_Value> $values the values that the option has now
-     * @param list<array<string, mixed>>|null $newValues the values that replace $values, or null to keep them
+     * @param list<array<string, mixed>>|null $newValues the values of the option after the save, or null to keep $values
      * @return array<string, mixed>
+     * @throws Mage_Core_Exception_Input when an "option_type_id" in $newValues is not the ID of a value in $values
      */
     private function toArray(Option $option, array $values, ?array $newValues): array
     {
@@ -269,11 +274,29 @@ class Mage_Catalog_Service_Product_Option
         }
 
         $data['values'] = [];
-        foreach (array_values($newValues ?? []) as $index => $value) {
-            $data['values'][] = array_intersect_key($value, array_flip(self::VALUE_FIELDS))
-                + ['title' => '', 'price' => 0.0, 'price_type' => 'fixed', 'sku' => '', 'sort_order' => $index, 'option_type_id' => '-1', 'is_delete' => ''];
-        }
+        $current = [];
         foreach ($values as $value) {
+            $current[(int) $value->getId()] = $value;
+        }
+        $errors = new Mage_Core_Exception_Input();
+        foreach (array_values($newValues ?? []) as $index => $row) {
+            $fields = array_intersect_key($row, array_flip(self::VALUE_FIELDS));
+            if (!isset($row['option_type_id'])) {
+                $data['values'][] = $fields
+                    + ['title' => '', 'price' => 0.0, 'price_type' => 'fixed', 'sku' => '', 'sort_order' => $index, 'option_type_id' => '-1', 'is_delete' => ''];
+                continue;
+            }
+            $value = $current[(int) $row['option_type_id']] ?? null;
+            if ($value === null) {
+                $errors->addError('values', Mage::helper('catalog')->__('Value at index %s has an ID that is not a value of the option', $index));
+                continue;
+            }
+            unset($current[(int) $value->getId()]);
+            $data['values'][] = $fields + array_intersect_key($value->getData(), array_flip(self::VALUE_FIELDS))
+                + ['option_type_id' => $value->getId(), 'is_delete' => ''];
+        }
+        $errors->throwIfErrors();
+        foreach ($current as $value) {
             $data['values'][] = $newValues === null
                 ? array_intersect_key($value->getData(), array_flip(self::VALUE_FIELDS)) + ['option_type_id' => $value->getId(), 'is_delete' => '']
                 : ['option_type_id' => $value->getId(), 'is_delete' => '1'];
