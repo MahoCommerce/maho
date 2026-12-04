@@ -596,6 +596,9 @@ final class Assistant
         'promo' => 'promotions',
         'tax' => 'tax',
         'newsletter' => 'other',
+        // Before 'report': the first match wins, and Analytics has its own tools
+        'report_analytics' => 'analytics',
+        'dashboard' => 'analytics',
         'report' => 'reports',
         'system' => 'system',
         'permissions' => 'system',

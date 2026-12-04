@@ -37,6 +37,18 @@ return [
     'AgreementAcceptance' => [
         'agreementId', 'agreementName', 'agreementVersion', 'context', 'createdAt', 'extensions', 'id', 'orderId',
     ],
+    'AnalyticsDataset' => [
+        'code', 'extensions',
+    ],
+    'AnalyticsExplanation' => [
+        'dataset', 'extensions',
+    ],
+    'AnalyticsRecords' => [
+        'dataset', 'extensions',
+    ],
+    'AnalyticsReport' => [
+        'dataset', 'extensions',
+    ],
     'AttributeSet' => [
         'attributeCodes', 'attributeSetName', 'extensions', 'groups', 'id',
     ],
@@ -314,8 +326,14 @@ return [
     'ProductsViewedReport' => [
         'extensions', 'report',
     ],
+    'ReportAnnotation' => [
+        'adminUserId', 'date', 'extensions', 'id', 'title',
+    ],
     'ReportStatistic' => [
         'code', 'description', 'extensions', 'label', 'updatedAt',
+    ],
+    'ReportTarget' => [
+        'dataset', 'extensions', 'id', 'metric', 'month', 'storeId', 'value',
     ],
     'ReportsPermission' => [
         'extensions',
@@ -346,6 +364,9 @@ return [
     ],
     'SalesTaxReport' => [
         'extensions', 'report',
+    ],
+    'SavedReport' => [
+        'adminUserId', 'createdAt', 'extensions', 'id', 'isPinned', 'isShared', 'name', 'request', 'updatedAt',
     ],
     'ScheduledTask' => [
         'adminUserId', 'cronExpr', 'extensions', 'id', 'instruction', 'isActive', 'lastRunAt', 'nextRunAt', 'notify',
