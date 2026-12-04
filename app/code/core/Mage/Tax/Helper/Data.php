@@ -1092,38 +1092,27 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      */
     public function getAllWeee($source = null)
     {
-        $allWeee = [];
-        $store = $this->_app->getStore();
-
         if (Mage::registry('current_invoice')) {
             $source = Mage::registry('current_invoice');
         } elseif (Mage::registry('current_creditmemo')) {
             $source = Mage::registry('current_creditmemo');
         } elseif ($source == null) {
-            $source = $this->_app->getOrder();
+            $source = Mage::registry('current_order');
+        }
+        if ($source === null) {
+            return [];
         }
 
-        $helper = Mage::helper('weee');
-        if (!$helper->includeInSubtotal($store)) {
-            foreach ($source->getAllItems() as $item) {
-                foreach ($helper->getApplied($item) as $tax) {
-                    $weeeDiscount = $tax['weee_discount'] ?? 0;
-                    $title = $tax['title'];
-
-                    $rowAmount = $tax['row_amount'] ?? 0;
-                    $rowAmountInclTax = $tax['row_amount_incl_tax'] ?? 0;
-                    $amountDisplayed = ($helper->isTaxIncluded()) ? $rowAmountInclTax : $rowAmount;
-
-                    if (array_key_exists((string) $title, $allWeee)) {
-                        $allWeee[$title] = $allWeee[$title] + $amountDisplayed - $weeeDiscount;
-                    } else {
-                        $allWeee[$title] = $amountDisplayed - $weeeDiscount;
-                    }
-                }
-            }
+        $store = is_callable([$source, 'getStore']) ? $source->getStore() : null;
+        $order = $source instanceof Mage_Sales_Model_Order ? $source : null;
+        if ($source instanceof Mage_Sales_Model_Order_Invoice || $source instanceof Mage_Sales_Model_Order_Creditmemo) {
+            $order = $source->getOrder();
         }
-
-        return $allWeee;
+        return Mage::helper('weee')->getDiscountedAmountsByTitle(
+            $source->getAllItems(),
+            $store instanceof Mage_Core_Model_Store ? $store : $this->_app->getStore(),
+            $order ? new Mage_Weee_Model_DocumentAllocation()->feeWasIncludedInSubtotal($order) : null,
+        );
     }
 
     /**
