@@ -149,11 +149,7 @@ class Maho_Paypal_CheckoutController extends Mage_Core_Controller_Front_Action
             $paypalOrderId = $paypalOrder['id'] ?? null;
             if (!$paypalOrderId) {
                 Mage::log('PayPal createOrder response: ' . Mage::helper('core')->jsonEncode($paypalOrder), Mage::LOG_ERROR, 'paypal.log');
-                $apiMessage = $paypalOrder['message'] ?? $paypalOrder['details'][0]['description'] ?? '';
-                $errorMsg = $apiMessage
-                    ? Mage::helper('paypal')->__('Failed to create PayPal order: %s', $apiMessage)
-                    : Mage::helper('paypal')->__('Failed to create PayPal order.');
-                Mage::throwException($errorMsg);
+                Mage::throwException(Mage::helper('paypal')->__('Failed to create PayPal order.'));
             }
 
             // Store PayPal order ID on quote payment
@@ -313,11 +309,7 @@ class Maho_Paypal_CheckoutController extends Mage_Core_Controller_Front_Action
                     // If order is not yet completed (standard/advanced checkout flow),
                     // authorize or capture it now
                     if ($status !== 'COMPLETED') {
-                        if ($intent === Maho_Paypal_Model_Config::PAYMENT_ACTION_CAPTURE) {
-                            $paypalResult = $client->captureOrder($paypalOrderId);
-                        } else {
-                            $paypalResult = $client->authorizeOrder($paypalOrderId);
-                        }
+                        $paypalResult = $paypalHelper->chargeApprovedOrder($client, $paypalOrderId, $intent);
                         $status = $paypalResult['status'] ?? '';
                     }
 

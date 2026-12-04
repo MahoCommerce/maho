@@ -65,10 +65,11 @@ class Maho_Paypal_Model_Webhook_Handler_OrderApproved extends Maho_Paypal_Model_
             $paypalOrder = $client->getOrder($paypalOrderId);
             $helper->prepareQuoteForPaypalOrder($quote, $paypalOrder, $methodCode);
 
-            if ($intent === Maho_Paypal_Model_Config::PAYMENT_ACTION_CAPTURE) {
-                $paypalResult = $client->captureOrder($paypalOrderId);
-            } else {
-                $paypalResult = $client->authorizeOrder($paypalOrderId);
+            try {
+                $paypalResult = $helper->chargeApprovedOrder($client, $paypalOrderId, $intent);
+            } catch (Mage_Core_Exception $e) {
+                $this->_log("OrderApproved: PayPal refused the capture/authorize for {$paypalOrderId}: {$e->getMessage()}");
+                return;
             }
 
             $status = $paypalResult['status'] ?? '';
