@@ -206,11 +206,17 @@ class Mage_Cron_Model_Schedule extends Mage_Core_Model_Abstract
         return $result;
     }
 
+    /**
+     * @return list<string>|false|null
+     */
     public function getCronExprArr(): array|false|null
     {
         return $this->getData('cron_expr_arr');
     }
 
+    /**
+     * @param list<string>|false|null $value
+     */
     public function setCronExprArr(array|false|null $value): static
     {
         return $this->setData('cron_expr_arr', $value);
