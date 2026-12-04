@@ -341,15 +341,11 @@ class Maho_Paypal_Model_Api_Client
         return true;
     }
 
-<<<<<<< HEAD
-    protected function _decodeResponse(mixed $response): array
-=======
     /**
      * @return array<mixed>
      * @throws Maho_Paypal_Model_Api_Exception When PayPal answers with an error status
      */
     protected function _decodeResponse(mixed $response, string $operation): array
->>>>>>> 61e9eec2 (Fixed PayPal checkout showing "Status: " with no reason when the bank declines the payment method, and admin refunds that PayPal refused being saved as done (#2067))
     {
         if ($response instanceof ApiResponse && $response->isError()) {
             $body = $response->getBody();
