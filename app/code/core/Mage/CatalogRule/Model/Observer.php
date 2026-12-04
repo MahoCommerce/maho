@@ -11,13 +11,6 @@
 class Mage_CatalogRule_Model_Observer
 {
     /**
-     * Preload price rules for all items in quote
-     *
-     * @var array
-     */
-    protected $_preloadedPrices = [];
-
-    /**
      * Store calculated catalog rules prices for products
      * Prices collected per website, customer group, date and product
      *
@@ -42,25 +35,6 @@ class Mage_CatalogRule_Model_Observer
 
         Mage::getModel('catalogrule/rule')->applyAllRulesToProduct($product);
 
-        return $this;
-    }
-
-    /**
-     * Load matched catalog price rules for specific product.
-     * Is used for comparison in Mage_CatalogRule_Model_Resource_Rule::applyToProduct method
-     *
-     * @param \Maho\Event\Observer $observer
-     * @return  $this
-     */
-    #[Maho\Config\Observer('catalog_product_save_before', area: 'adminhtml', type: 'singleton')]
-    public function loadProductRules($observer)
-    {
-        /** @var Mage_Catalog_Model_Product $product */
-        $product = $observer->getEvent()->getProduct();
-        if (!$product instanceof Mage_Catalog_Model_Product) {
-            return $this;
-        }
-        Mage::getModel('catalogrule/rule')->loadProductRules($product);
         return $this;
     }
 
@@ -128,20 +102,35 @@ class Mage_CatalogRule_Model_Observer
 
         $productIds = [];
         foreach ($quote->getAllItems() as $item) {
-            $productIds[] = $item->getProductId();
+            $productIds[] = (int) $item->getProductId();
         }
 
-        $cacheKey = spl_object_id($quote);
-
-        $this->_preloadedPrices[$cacheKey] ??= Mage::getResourceSingleton('catalogrule/rule')
-             ->getRulePrices($date, $wId, $gId, $productIds);
-
-        foreach ($this->_preloadedPrices[$cacheKey] as $pId => $price) {
-            $key = $this->_getRulePricesKey([$date, $wId, $gId, $pId]);
-            $this->_rulePrices[$key] = $price;
-        }
-
+        $this->preloadRulePrices($productIds, $date, $wId, $gId);
         return $this;
+    }
+
+    /** @param array<int, int|string|null> $productIds */
+    private function preloadRulePrices(
+        array $productIds,
+        string|int|DateTimeInterface $date,
+        int $websiteId,
+        int $groupId,
+    ): void {
+        $missing = [];
+        foreach ($productIds as $productId) {
+            $key = $this->_getRulePricesKey([$date, $websiteId, $groupId, $productId]);
+            if ($productId && !isset($this->_rulePrices[$key])) {
+                $missing[$key] = $productId;
+            }
+        }
+
+        if ($missing) {
+            $prices = Mage::getResourceSingleton('catalogrule/rule')
+                ->getRulePrices($date, $websiteId, $groupId, array_values($missing));
+            foreach ($missing as $key => $productId) {
+                $this->_rulePrices[$key] = $prices[$productId] ?? false;
+            }
+        }
     }
 
     /**
@@ -255,8 +244,19 @@ class Mage_CatalogRule_Model_Observer
         if ($product instanceof Mage_Catalog_Model_Product
             && $product->getConfigurablePrice() !== null
         ) {
-            $configurablePrice = $product->getConfigurablePrice();
-            $productPriceRule = Mage::getModel('catalogrule/rule')->calcProductPriceRule($product, $configurablePrice);
+            // calcProductPriceRule() applies the option discount only to a product with a parent ID
+            $hasParentId = $product->hasData('parent_id');
+            $parentId = $product->getParentId();
+            $product->setParentId($parentId ?: true);
+            try {
+                $productPriceRule = Mage::getModel('catalogrule/rule')->calcProductPriceRule($product, $product->getConfigurablePrice());
+            } finally {
+                if ($hasParentId) {
+                    $product->setParentId($parentId);
+                } else {
+                    $product->unsetData('parent_id');
+                }
+            }
             if ($productPriceRule !== null) {
                 $product->setConfigurablePrice($productPriceRule);
             }
@@ -288,9 +288,11 @@ class Mage_CatalogRule_Model_Observer
     /**
      * Clean out calculated catalog rule prices for products
      */
+    #[Maho\Config\Observer('catalogrule_after_apply', type: 'singleton')]
     public function flushPriceCache(): void
     {
         $this->_rulePrices = [];
+        Mage_CatalogRule_Model_Rule::clearProductPriceRuleCache();
     }
 
     /**
@@ -419,7 +421,7 @@ class Mage_CatalogRule_Model_Observer
         $store      = Mage::app()->getStore($observer->getEvent()->getStoreId());
         $websiteId  = $store->getWebsiteId();
         if ($observer->getEvent()->hasCustomerGroupId()) {
-            $groupId = $observer->getEvent()->getCustomerGroupId();
+            $groupId = (int) $observer->getEvent()->getCustomerGroupId();
         } else {
             $groupId = Mage::helper('customer')->getCurrentGroupId();
         }
@@ -432,21 +434,10 @@ class Mage_CatalogRule_Model_Observer
         $productIds = [];
         /** @var Mage_Catalog_Model_Product $product */
         foreach ($collection as $product) {
-            $key = $this->_getRulePricesKey([$date, $websiteId, $groupId, $product->getId()]);
-            if (!isset($this->_rulePrices[$key])) {
-                $productIds[] = $product->getId();
-            }
+            $productIds[] = $product->getId();
         }
 
-        if ($productIds) {
-            $rulePrices = Mage::getResourceModel('catalogrule/rule')
-                ->getRulePrices($date, $websiteId, $groupId, $productIds);
-            foreach ($productIds as $productId) {
-                $key = $this->_getRulePricesKey([$date, $websiteId, $groupId, $productId]);
-                $this->_rulePrices[$key] = $rulePrices[$productId] ?? false;
-            }
-        }
-
+        $this->preloadRulePrices($productIds, $date, $websiteId, $groupId);
         return $this;
     }
 

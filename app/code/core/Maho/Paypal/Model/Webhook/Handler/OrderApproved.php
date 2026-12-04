@@ -66,9 +66,15 @@ class Maho_Paypal_Model_Webhook_Handler_OrderApproved extends Maho_Paypal_Model_
             $helper->prepareQuoteForPaypalOrder($quote, $paypalOrder, $methodCode);
 
             try {
-                $paypalResult = $helper->chargeApprovedOrder($client, $paypalOrderId, $intent);
-            } catch (Mage_Core_Exception $e) {
-                $this->_log("OrderApproved: PayPal refused the capture/authorize for {$paypalOrderId}: {$e->getMessage()}");
+                $paypalResult = $intent === Maho_Paypal_Model_Config::PAYMENT_ACTION_CAPTURE
+                    ? $client->captureOrder($paypalOrderId)
+                    : $client->authorizeOrder($paypalOrderId);
+            } catch (Maho_Paypal_Model_Api_Exception $e) {
+                if (!$e->isInstrumentDeclined()) {
+                    throw $e;
+                }
+                // A retry of the webhook declines again: only the buyer can choose another funding source
+                $this->_log("OrderApproved: PayPal declined the funding source of {$paypalOrderId}");
                 return;
             }
 
