@@ -103,6 +103,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
 
     public function __construct()
     {
+        parent::__construct();
         $this->_session = Mage::getSingleton('adminhtml/session_quote');
     }
 
@@ -140,7 +141,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
             return $item;
         }
         if (is_numeric($item)) {
-            return $this->getSession()->getQuote()->getItemById($item);
+            return $this->getSession()->getQuote()->getItemById((int) $item);
         }
         return false;
     }
@@ -776,7 +777,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
      * $config can be either buyRequest config, or just qty
      *
      * @param   int|Mage_Catalog_Model_Product $product
-     * @param float|array|\Maho\DataObject $config
+     * @param \Maho\DataObject|array|int|float|string|null $config
      * @return  Mage_Adminhtml_Model_Sales_Order_Create
      */
     #[\Override]

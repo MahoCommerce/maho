@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Eav
@@ -17,6 +17,8 @@ declare(strict_types=1);
  * @method Mage_Eav_Model_Resource_Entity_Attribute_Collection getResourceCollection()
  *
  * @method $this unsIsVisible()
+ *
+ * @phpstan-import-type FormCondition from \Maho\Data\Form\Condition
  */
 class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Abstract
 {
@@ -40,7 +42,13 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
     public const int ATTRIBUTE_CODE_MAX_LENGTH                 = 64;
 
     /** The code of a new attribute: a letter a-z, then letters a-z, digits and underscores. "event" is not a valid code. */
-    public const string ATTRIBUTE_CODE_PATTERN = '/^(?!event$)[a-z][a-z_0-9]{1,254}$/';
+    public const string ATTRIBUTE_CODE_PATTERN = '/^(?!event$)[a-z][a-z_0-9]{1,254}$/D';
+
+    /**
+     * The code that a save of the model accepts for a new or changed attribute: a letter, then letters, digits and
+     * underscores. SQL uses the code of a static attribute as a column name.
+     */
+    public const string ATTRIBUTE_CODE_IDENTIFIER_PATTERN = '/^[a-zA-Z][a-zA-Z0-9_]*$/D';
 
     public const int LABEL_MAX_LENGTH = 255;
 
@@ -140,14 +148,43 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
     }
 
     /**
-     * The column limits the length of the code. Mage_Eav_Service_Attribute checks the rules of the admin form
-     * and of the API with getValidationErrors(), so a setup script can save a code that the form refuses.
+     * Return the code that the database holds for this attribute. A model that Mage_Eav_Model_Config builds has no
+     * original data, so getOrigData() cannot give it.
+     */
+    protected function getStoredAttributeCode(): ?string
+    {
+        $storedCode = $this->getOrigData('attribute_code');
+        if ($storedCode !== null || !$this->getId()) {
+            return $storedCode === null ? null : (string) $storedCode;
+        }
+
+        $resource = $this->_getResource();
+        $storedCode = $resource->getReadConnection()->fetchOne(
+            $resource->getReadConnection()->select()
+                ->from($resource->getMainTable(), ['attribute_code'])
+                ->where('attribute_id = ?', (int) $this->getId()),
+        );
+
+        return $storedCode === false ? null : (string) $storedCode;
+    }
+
+    /**
+     * The column limits the length of the code. A new code, and a code that changed since the load, must match
+     * ATTRIBUTE_CODE_IDENTIFIER_PATTERN. Mage_Eav_Service_Attribute checks the rules of the admin form and of the
+     * API with getValidationErrors(), so a setup script can save a code that the form refuses.
      *
      * @throws Mage_Eav_Exception
      */
     #[\Override]
     protected function _beforeSave()
     {
+        $code = $this->_data['attribute_code'] ?? null;
+        if ($code !== null && (!is_string($code) || !preg_match(self::ATTRIBUTE_CODE_IDENTIFIER_PATTERN, $code))
+            && ($this->isObjectNew() || $code !== $this->getStoredAttributeCode())
+        ) {
+            throw Mage::exception('Mage_Eav', Mage::helper('eav')->__('The attribute code can contain only letters (a-z, A-Z), digits (0-9) and underscores (_). The first character must be a letter.'));
+        }
+
         if (isset($this->_data['attribute_code'])
             && !Mage::helper('core')->isValidLength($this->_data['attribute_code'], null, self::ATTRIBUTE_CODE_MAX_LENGTH)
         ) {
@@ -202,11 +239,12 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
             $this->assignFirstGroupOfDefaultSet();
         }
 
-        if ($this->hasData('depends_on')) {
-            $this->setDependsOn($this->getDependsOn());
-        }
-        if ($this->hasData('required_when')) {
-            $this->setRequiredWhen($this->getRequiredWhen());
+        // Mage_Eav_Service_Attribute checks the format of a condition: a save without the service keeps it as it is
+        foreach (['depends_on', 'required_when'] as $column) {
+            if ($this->hasData($column)) {
+                $condition = $this->decodeConditionData($column);
+                $this->setData($column, $condition ? Mage::helper('core')->jsonEncode($condition) : null);
+            }
         }
 
         return parent::_beforeSave();
@@ -266,7 +304,7 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
             $classes = array_values(array_filter(array_column(
                 $helper->getFrontendClasses($this->getEntityType()->getEntityTypeCode()),
                 'value',
-            )));
+            ), boolval(...)));
             if (!in_array($class, $classes, true)) {
                 $errors->addError('frontend_class', $helper->__('The input validation must be one of: %s', implode(', ', $classes)));
             }
@@ -305,7 +343,6 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
 
         $sources = [];
         foreach ($collection as $attribute) {
-            /** @var Mage_Eav_Model_Entity_Attribute_Abstract $attribute */
             $code = (string) $attribute->getAttributeCode();
             if ($code === $this->getAttributeCode() || (string) $attribute->getFrontendLabel() === '') {
                 continue;
@@ -371,6 +408,8 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
 
     /**
      * Return the condition that the column $column holds, for a caller outside the attribute.
+     *
+     * @return FormCondition|null
      */
     public function decodeConditionOf(string $column): ?array
     {
@@ -405,7 +444,7 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
             $errors->addError($column, $helper->__('The store always requires this field, so it cannot have a condition.'));
             return;
         }
-        $condition = $this->decodeCondition($column);
+        $condition = $this->decodeConditionData($column);
         if ($condition === null) {
             $errors->addError($column, $helper->__('The condition is not valid JSON.'));
             return;
@@ -418,6 +457,9 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
         $dependents = $isShowCondition && $this->getId() ? $this->getDependentAttributeCodes() : [];
         if ($dependents) {
             $errors->addError($column, $helper->__('This attribute cannot have a condition, because the condition of %s reads it.', implode(', ', $dependents)));
+        }
+        if (!\Maho\Data\Form\Condition::isValid($condition)) {
+            return;
         }
 
         $sources = $this->getDependencySources();
@@ -645,6 +687,9 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
     /**
      * Turn the posted values of the admin attribute form into the data of this attribute.
      * The attribute is loaded when it exists.
+     *
+     * @param array<string, mixed> $data The values that the admin form posts
+     * @return array<string, mixed>
      */
     public function prepareAdminData(array $data): array
     {
@@ -653,6 +698,8 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
 
     /**
      * Save the posted values of the admin attribute form that the attribute does not save itself.
+     *
+     * @param array<string, mixed> $data The values that the admin form posts
      */
     public function saveAdminData(array $data): void {}
 
@@ -756,7 +803,7 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
      * Retrieve attribute codes by frontend type
      *
      * @param string $type
-     * @return array
+     * @return list<string>
      */
     public function getAttributeCodesByFrontendType($type)
     {
@@ -766,7 +813,7 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
     /**
      * Return array of labels of stores
      *
-     * @return array
+     * @return array<int|string, ?string> The labels by store ID
      */
     public function getStoreLabels()
     {
@@ -823,6 +870,9 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
         return $this->setData('entity_attribute_id', $value);
     }
 
+    /**
+     * @return array<int|string, string>|null The labels of the export filter by value
+     */
     public function getFilterOptions(): ?array
     {
         return $this->getData('filter_options');

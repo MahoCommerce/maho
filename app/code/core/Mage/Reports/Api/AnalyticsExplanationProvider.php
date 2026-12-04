@@ -30,7 +30,7 @@ final class AnalyticsExplanationProvider extends \Maho\ApiPlatform\Provider
         $metric = $read->string('metric') ?? throw ValidationException::requiredField('metric');
         $request = $this->analyticsRequest($input + ['metrics' => [$metric]], $access, ['metric', 'explainDimensions', 'top']);
         $dimensions = is_string($input['explainDimensions'] ?? null)
-            ? array_values(array_filter(array_map(trim(...), explode(',', $input['explainDimensions']))))
+            ? array_values(array_filter(array_map(trim(...), explode(',', $input['explainDimensions'])), fn(string $code): bool => $code !== ''))
             : $read->list('explainDimensions');
         return $this->respondRaw(\Mage::getService('reports/analytics')->explain(
             $request,

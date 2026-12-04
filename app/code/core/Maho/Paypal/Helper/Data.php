@@ -8,6 +8,9 @@
 
 declare(strict_types=1);
 
+/**
+ * @phpstan-import-type PaypalOrder from Maho_Paypal_Model_Api_Client
+ */
 class Maho_Paypal_Helper_Data extends Mage_Core_Helper_Abstract
 {
     #[\Override]
@@ -50,9 +53,32 @@ class Maho_Paypal_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
+     * Capture or authorize the PayPal order that the buyer approved, as $intent says.
+     *
+     * @return PaypalOrder
+     * @throws Mage_Core_Exception When PayPal declines the funding source, with a message for the buyer
+     * @throws Maho_Paypal_Model_Api_Exception When PayPal refuses the request for another reason
+     */
+    public function chargeApprovedOrder(Maho_Paypal_Model_Api_Client $client, string $paypalOrderId, string $intent): array
+    {
+        try {
+            return $intent === Maho_Paypal_Model_Config::PAYMENT_ACTION_CAPTURE
+                ? $client->captureOrder($paypalOrderId)
+                : $client->authorizeOrder($paypalOrderId);
+        } catch (Maho_Paypal_Model_Api_Exception $e) {
+            if ($e->isInstrumentDeclined()) {
+                throw new Mage_Core_Exception($this->__('PayPal declined this payment method. Please click the PayPal button again and choose a different card or bank account, or choose another way to pay.'), 0, $e);
+            }
+            throw $e;
+        }
+    }
+
+    /**
      * Refuse a PayPal order that was not created for the given quote or order, or whose
      * total was changed since: invoice_id must equal the reserved order id, and currency
      * and amount must match (1-cent tolerance for rounding drift).
+     *
+     * @param PaypalOrder $paypalResult
      */
     public function assertPaypalOrderMatchesQuoteOrOrder(array $paypalResult, Mage_Sales_Model_Quote|Mage_Sales_Model_Order $target): void
     {
@@ -92,6 +118,9 @@ class Maho_Paypal_Helper_Data extends Mage_Core_Helper_Abstract
         Mage::throwException($message);
     }
 
+    /**
+     * @param PaypalOrder $paypalResult
+     */
     public function importPaypalAddress(array $paypalResult, Mage_Sales_Model_Quote $quote): void
     {
         $payer = $paypalResult['payer'] ?? [];
@@ -131,7 +160,7 @@ class Maho_Paypal_Helper_Data extends Mage_Core_Helper_Abstract
             $billingData['street'] = implode("\n", array_filter([
                 $paypalAddress['address_line_1'] ?? '',
                 $paypalAddress['address_line_2'] ?? '',
-            ]));
+            ], boolval(...)));
             $billingData['city'] = $paypalAddress['admin_area_2'] ?? '';
             $billingData['region'] = $paypalAddress['admin_area_1'] ?? '';
             $billingData['postcode'] = $paypalAddress['postal_code'] ?? '';
@@ -177,11 +206,17 @@ class Maho_Paypal_Helper_Data extends Mage_Core_Helper_Abstract
         return true;
     }
 
+    /**
+     * @param PaypalOrder $paypalResult
+     * @param list<int>|null $agreementIds the agreements that the buyer accepted in the review step of the checkout,
+     *                                     or null when the flow has no such step, such as a webhook
+     */
     public function placeOrderFromPaypalResult(
         Mage_Sales_Model_Quote $quote,
         array $paypalResult,
         string $methodCode,
         string $intent,
+        ?array $agreementIds = null,
     ): void {
         $payment = $quote->getPayment();
         $payment->setMethod($methodCode);
@@ -230,7 +265,7 @@ class Maho_Paypal_Helper_Data extends Mage_Core_Helper_Abstract
             /** @var Mage_Checkout_Model_Type_Onepage $onepage */
             $onepage = Mage::getSingleton('checkout/type_onepage');
             $onepage->setQuote($quote);
-            $onepage->saveOrder();
+            $onepage->saveOrder($agreementIds);
         } catch (\Throwable $e) {
             Mage::log(
                 sprintf(
@@ -292,11 +327,15 @@ class Maho_Paypal_Helper_Data extends Mage_Core_Helper_Abstract
      * run. Throws here, before the irreversible capture, when the quote is not
      * placeable (e.g. missing shipping method), so no money moves for an order
      * that cannot be created.
+     *
+     * @param PaypalOrder $paypalResult
+     * @param list<int>|null $agreementIds see placeOrderFromPaypalResult()
      */
     public function prepareQuoteForPaypalOrder(
         Mage_Sales_Model_Quote $quote,
         array $paypalResult,
         string $methodCode,
+        ?array $agreementIds = null,
     ): void {
         if (!$quote->getBillingAddress()->getFirstname()) {
             $this->importPaypalAddress($paypalResult, $quote);
@@ -315,9 +354,12 @@ class Maho_Paypal_Helper_Data extends Mage_Core_Helper_Abstract
             Mage::getService('checkout/cart')->selectPaymentMethod($quote, ['method' => $methodCode]);
         }
 
-        Mage::getService('sales/order')->validateQuote($quote, Mage_Checkout_Model_Actor::Customer);
+        Mage::getService('sales/order')->validateQuote($quote, Mage_Checkout_Model_Actor::Customer, $agreementIds);
     }
 
+    /**
+     * @param PaypalOrder $paypalResult
+     */
     public function saveVaultToken(array $paypalResult, Mage_Sales_Model_Quote $quote): void
     {
         $customerId = $quote->getCustomerId();

@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2022-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2022-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Adminhtml
@@ -19,7 +19,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tabs extends Mage_Adminhtml_Block_Widge
     }
 
     /**
-     * @return Mage_Adminhtml_Block_Widget_Tabs
+     * @return $this
      * @throws Exception
      */
     #[\Override]
@@ -75,7 +75,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tabs extends Mage_Adminhtml_Block_Widge
             }
 
             if ($this->isModuleOutputEnabled('Mage_Review')
-                && Mage::getSingleton('admin/session')->isAllowed('catalog/reviews_ratings')
+                && Mage::getSingleton('admin/session')->isAllowed('catalog/reviews_ratings/reviews/all')
             ) {
                 $this->addTab('reviews', [
                     'label'     => Mage::helper('customer')->__('Product Reviews'),
@@ -85,7 +85,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tabs extends Mage_Adminhtml_Block_Widge
             }
 
             if ($this->isModuleEnabled('Mage_Tag')
-                && Mage::getSingleton('admin/session')->isAllowed('catalog/tag')
+                && Mage::getSingleton('admin/session')->isAllowed('catalog/tag/all')
             ) {
                 $this->addTab('tags', [
                     'label'     => Mage::helper('customer')->__('Product Tags'),

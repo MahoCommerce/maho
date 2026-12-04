@@ -127,7 +127,7 @@ class Mage_Reports_Model_Analytics_Labels
      */
     private function entityNames(string $collection, array $values): array
     {
-        $ids = array_values(array_filter(array_map(intval(...), $values)));
+        $ids = array_values(array_filter(array_map(intval(...), $values), fn(int $id): bool => $id !== 0));
         if ($ids === []) {
             return [];
         }
@@ -149,7 +149,7 @@ class Mage_Reports_Model_Analytics_Labels
      */
     private function customerNames(array $values): array
     {
-        $ids = array_values(array_filter(array_map(intval(...), $values)));
+        $ids = array_values(array_filter(array_map(intval(...), $values), fn(int $id): bool => $id !== 0));
         if ($ids === []) {
             return [];
         }
@@ -169,7 +169,7 @@ class Mage_Reports_Model_Analytics_Labels
      */
     private function attributeOptions(array $values): array
     {
-        $ids = array_values(array_filter(array_map(intval(...), $values)));
+        $ids = array_values(array_filter(array_map(intval(...), $values), fn(int $id): bool => $id !== 0));
         if ($ids === []) {
             return [];
         }

@@ -8,13 +8,17 @@
  * @package Mage_Catalog
  */
 
+/**
+ * @phpstan-import-type AttributeDefinition from Mage_Eav_Model_Entity_Setup
+ * @phpstan-import-type AttributeRow from Mage_Eav_Model_Entity_Setup
+ */
 class Mage_Catalog_Model_Resource_Setup extends Mage_Eav_Model_Entity_Setup
 {
     /**
      * Prepare catalog attribute values to save
      *
-     * @param array $attr
-     * @return array
+     * @param AttributeDefinition $attr
+     * @return AttributeRow
      */
     #[\Override]
     protected function _prepareValues($attr)
@@ -596,7 +600,7 @@ class Mage_Catalog_Model_Resource_Setup extends Mage_Eav_Model_Entity_Setup
                         'type'                       => 'int',
                         'label'                      => 'Status',
                         'input'                      => 'select',
-                        'source'                     => 'catalog/product_status',
+                        'source'                     => 'catalog/product_attribute_source_status',
                         'sort_order'                 => 9,
                         'global'                     => Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_WEBSITE,
                         'searchable'                 => true,
@@ -634,7 +638,7 @@ class Mage_Catalog_Model_Resource_Setup extends Mage_Eav_Model_Entity_Setup
                         'type'                       => 'int',
                         'label'                      => 'Visibility',
                         'input'                      => 'select',
-                        'source'                     => 'catalog/product_visibility',
+                        'source'                     => 'catalog/product_attribute_source_visibility',
                         'default'                    => '4',
                         'sort_order'                 => 12,
                         'global'                     => Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_STORE,

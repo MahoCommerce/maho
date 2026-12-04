@@ -8,6 +8,9 @@
  * @package Mage_Catalog
  */
 
+/**
+ * @extends Mage_Eav_Model_Resource_Entity_Attribute_Collection<Mage_Catalog_Model_Resource_Eav_Attribute>
+ */
 class Mage_Catalog_Model_Resource_Product_Attribute_Collection extends Mage_Eav_Model_Resource_Entity_Attribute_Collection
 {
     /**
@@ -52,7 +55,7 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Collection extends Mage_Eav_
      * Specify attribute entity type filter.
      * Entity type is defined.
      *
-     * @param  int $typeId
+     * @param  Mage_Eav_Model_Entity_Type|int $typeId
      * @return $this
      */
     #[\Override]
@@ -64,7 +67,7 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Collection extends Mage_Eav_
     /**
      * Return array of fields to load attribute values
      *
-     * @return array
+     * @return list<string>
      */
     #[\Override]
     protected function _getLoadDataFields()

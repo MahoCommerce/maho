@@ -339,9 +339,9 @@ final class SqlBuilder
     /**
      * The aliases of the joins that the plan reads, each after the joins it requires.
      *
+     * @param list<string> $extraFields
      * @return list<string>
      */
-    /** @param list<string> $extraFields */
     private function joinOrder(Plan $plan, bool $withDimensions, array $extraFields = []): array
     {
         $dataset = $plan->dataset;

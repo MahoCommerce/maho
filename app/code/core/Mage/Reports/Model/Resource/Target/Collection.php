@@ -8,6 +8,9 @@
 
 declare(strict_types=1);
 
+/**
+ * @extends Mage_Core_Model_Resource_Db_Collection_Abstract<Mage_Reports_Model_Target>
+ */
 class Mage_Reports_Model_Resource_Target_Collection extends Mage_Core_Model_Resource_Db_Collection_Abstract
 {
     #[\Override]

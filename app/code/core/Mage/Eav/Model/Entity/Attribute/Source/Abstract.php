@@ -8,6 +8,10 @@
  * @package Mage_Eav
  */
 
+/**
+ * @phpstan-import-type SourceOption from Mage_Eav_Model_Entity_Attribute_Source_Interface
+ * @template TCollection of Mage_Eav_Model_Entity_Collection_Abstract = Mage_Eav_Model_Entity_Collection_Abstract
+ */
 abstract class Mage_Eav_Model_Entity_Attribute_Source_Abstract implements Mage_Eav_Model_Entity_Attribute_Source_Interface
 {
     /**
@@ -20,7 +24,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Source_Abstract implements Mage_E
     /**
      * Options array
      *
-     * @var array|null
+     * @var list<SourceOption>|null
      */
     protected $_options = null;
 
@@ -50,7 +54,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Source_Abstract implements Mage_E
      * Get a text for option value
      *
      * @param  string|int $value
-     * @return string|bool
+     * @return string|list<string>|false
      */
     #[\Override]
     public function getOptionText($value)
@@ -64,7 +68,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Source_Abstract implements Mage_E
                 }
             } // End
         }
-        return $options[$value] ?? false;
+        return false;
     }
 
     /**
@@ -94,11 +98,9 @@ abstract class Mage_Eav_Model_Entity_Attribute_Source_Abstract implements Mage_E
     /**
      * Add Value Sort To Collection Select
      *
-     * @param Mage_Eav_Model_Entity_Collection_Abstract $collection
-     * @param string $dir direction
-     * @return $this
+     * @param TCollection $collection
      */
-    public function addValueSortToCollection($collection, $dir = \Maho\Data\Collection::SORT_ORDER_DESC)
+    public function addValueSortToCollection(Mage_Eav_Model_Entity_Collection_Abstract $collection, string $dir = \Maho\Data\Collection::SORT_ORDER_DESC): static
     {
         return $this;
     }

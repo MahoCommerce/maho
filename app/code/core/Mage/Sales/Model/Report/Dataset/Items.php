@@ -201,7 +201,7 @@ class Mage_Sales_Model_Report_Dataset_Items implements DatasetProvider
      */
     private function addAttributeFields(Dataset $dataset): void
     {
-        $codes = array_filter(explode(',', (string) Mage::getStoreConfig('reports/analytics/report_attributes')));
+        $codes = array_filter(explode(',', (string) Mage::getStoreConfig('reports/analytics/report_attributes')), fn(string $code): bool => $code !== '');
         foreach ($codes as $code) {
             $attribute = Mage::getSingleton('eav/config')->getAttribute(Mage_Catalog_Model_Product::ENTITY, $code);
             if (!$attribute || !$attribute->getId() || !in_array($attribute->getBackendType(), ['int', 'varchar'], true)) {

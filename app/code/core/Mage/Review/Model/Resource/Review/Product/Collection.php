@@ -8,6 +8,9 @@
  * @package Mage_Review
  */
 
+/**
+ * @phpstan-import-type SqlCondition from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_Model_Resource_Product_Collection
 {
     /**
@@ -276,7 +279,7 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
         $idsSelect->reset(Maho\Db\Select::LIMIT_OFFSET);
         $idsSelect->reset(Maho\Db\Select::COLUMNS);
         $idsSelect->columns('rt.review_id');
-        return $this->getConnection()->fetchCol($idsSelect);
+        return $this->getConnection()->fetchIds($idsSelect);
     }
 
     /**
@@ -327,8 +330,8 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
     /**
      * Add attribute to filter
      *
-     * @param Mage_Eav_Model_Entity_Attribute_Abstract|string $attribute
-     * @param array $condition
+     * @param Mage_Eav_Model_Entity_Attribute_Interface|int|string|list<SqlCondition>|null $attribute
+     * @param int|string|SqlCondition|null $condition
      * @param string $joinType
      * @return $this
      */
@@ -378,7 +381,7 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
      * Retrieves column values
      *
      * @param string $colName
-     * @return array
+     * @return list<mixed>
      */
     #[\Override]
     public function getColumnValues($colName)

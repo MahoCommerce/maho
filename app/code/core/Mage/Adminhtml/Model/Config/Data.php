@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2025-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2025 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Adminhtml
@@ -38,10 +38,8 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
     /**
      * Save config section
      * Require set: section, website, store and groups
-     *
-     * @return $this
      */
-    public function save()
+    public function save(): static
     {
         $this->_validate();
         $this->_getScope();
@@ -80,6 +78,7 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
 
             if ($clonedFields = !empty($groupConfig->clone_fields)) {
                 if ($groupConfig->clone_model) {
+                    /** @var Mage_Adminhtml_Model_System_Config_Clone_Media_Image $cloneModel */
                     $cloneModel = Mage::getModel((string) $groupConfig->clone_model);
                 } else {
                     Mage::throwException('Config form fieldset clone model required to be able to clone fields');
@@ -163,6 +162,9 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
                 }
 
                 $inherit = !empty($fieldData['inherit']);
+                if (!$inherit && is_object($fieldConfig)) {
+                    $this->validateFieldValue($fieldConfig, $fieldData['value']);
+                }
 
                 $dataObject->setPath($path)
                     ->setValue($fieldData['value']);
@@ -459,11 +461,9 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
     /**
      * Secure set groups
      *
-     * @param array $groups
-     * @return Mage_Adminhtml_Model_Config_Data
      * @throws Mage_Core_Exception
      */
-    public function setGroupsSecure($groups)
+    public function setGroupsSecure(array $groups): static
     {
         $this->_validate();
         $this->_getScope();
@@ -478,6 +478,7 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
                 $fieldName = $field;
                 if ($groupConfig && $groupConfig->clone_fields) {
                     if ($groupConfig->clone_model) {
+                        /** @var Mage_Adminhtml_Model_System_Config_Clone_Media_Image $cloneModel */
                         $cloneModel = Mage::getModel((string) $groupConfig->clone_model);
                     } else {
                         Mage::throwException(
@@ -497,7 +498,7 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
                         $fieldConfig = $node[0];
                     }
                 }
-                if (($groupConfig ? !$groupConfig->dynamic_group : true) && !$this->_isValidField($fieldConfig)) {
+                if (($groupConfig ? !$groupConfig->dynamic_group : true) && (!$fieldConfig || !$this->_isValidField($fieldConfig))) {
                     $message = Mage::helper('adminhtml')->__('Wrong field specified.') . ' ' . Mage::helper('adminhtml')->__('(%s/%s/%s)', $section, $group, $field);
                     Mage::throwException($message);
                 }
@@ -512,20 +513,126 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
 
     /**
      * Check field visibility by scope
-     *
-     * @param Mage_Core_Model_Config_Element $field
-     * @return bool
      */
-    protected function _isValidField($field)
+    protected function _isValidField(\Maho\Simplexml\Element $field): bool
     {
-        if (!$field) {
-            return false;
-        }
         $scope = $this->getScope();
         if (!in_array($scope, [self::SCOPE_DEFAULT, self::SCOPE_WEBSITES, self::SCOPE_STORES], true)) {
             return true;
         }
         return Mage::getService('core/config')->isNodeShownAtScope($field, $scope);
+    }
+
+    /**
+     * Check $value against the numeric validation classes and the Yes/No source model of its field.
+     *
+     * The admin form does these checks only in the browser. Each check follows its rule in validation.js,
+     * but a class that compares a number also requires a number. An empty value passes the numeric checks.
+     *
+     * @throws Mage_Core_Exception when the value does not pass a check
+     */
+    protected function validateFieldValue(\SimpleXMLElement $fieldConfig, mixed $value): void
+    {
+        if ($value === null) {
+            return;
+        }
+
+        $label = (string) $fieldConfig->label;
+        $label = $label === '' ? $fieldConfig->getName() : Mage::helper('adminhtml')->__($label);
+
+        if ((string) $fieldConfig->frontend_type === 'select' && $this->isBooleanSourceModel((string) $fieldConfig->source_model)) {
+            if (is_bool($value)) {
+                $value = (int) $value;
+            }
+            if (!is_scalar($value) || !in_array((string) $value, ['0', '1'], true)) {
+                Mage::throwException($label . ': ' . Mage::helper('core')->__('Please select an option.'));
+            }
+            return;
+        }
+
+        $classes = preg_split('/\s+/', trim($fieldConfig->validate . ' ' . $fieldConfig->frontend_class), -1, PREG_SPLIT_NO_EMPTY) ?: [];
+        $numericClasses = array_intersect($classes, [
+            'validate-digits',
+            'validate-number',
+            'validate-greater-than-zero',
+            'validate-zero-or-greater',
+            'validate-not-negative-number',
+        ]);
+        if ($numericClasses === []) {
+            return;
+        }
+
+        if (!is_scalar($value)) {
+            Mage::throwException($label . ': ' . Mage::helper('core')->__('Please enter a valid number in this field.'));
+        }
+
+        $value = (string) $value;
+        if (trim($value) === '') {
+            return;
+        }
+
+        $number = $this->parseNumber($value);
+        foreach ($numericClasses as $class) {
+            [$isValid, $message] = match ($class) {
+                'validate-digits' => [
+                    preg_match('/^\d+$/D', $value) === 1,
+                    'Please use numbers only in this field. Please avoid spaces or other characters such as dots or commas.',
+                ],
+                'validate-number' => [
+                    preg_match('/^\s*-?(\d+(\.\d*)?|\.\d+)\s*$/D', $value) === 1,
+                    'Please enter a valid number in this field.',
+                ],
+                'validate-greater-than-zero' => [
+                    $number !== null && $number > 0,
+                    'Please enter a number greater than 0 in this field.',
+                ],
+                default => [
+                    $number !== null && $number >= 0,
+                    'Please enter a number 0 or greater in this field.',
+                ],
+            };
+            if (!$isValid) {
+                Mage::throwException($label . ': ' . Mage::helper('core')->__($message));
+            }
+        }
+    }
+
+    /**
+     * Return true when $sourceModel is the Yes/No or the Enable/Disable source model. Their only options are 0 and 1.
+     */
+    protected function isBooleanSourceModel(string $sourceModel): bool
+    {
+        if ($sourceModel === '' || str_contains($sourceModel, '::')) {
+            return false;
+        }
+        return in_array(Mage::getConfig()->getModelClassName($sourceModel), [
+            Mage_Adminhtml_Model_System_Config_Source_Yesno::class,
+            Mage_Adminhtml_Model_System_Config_Source_Enabledisable::class,
+        ], true);
+    }
+
+    /**
+     * Read $value as parseNumber() in validation.js does, but return null when the result is not a number.
+     *
+     * A comma is the decimal separator, or the thousands separator when a dot comes after it.
+     */
+    protected function parseNumber(string $value): ?float
+    {
+        $value = trim($value);
+        $dot = strpos($value, '.');
+        $comma = strpos($value, ',');
+        if ($dot !== false && $comma !== false) {
+            $value = $comma > $dot
+                ? (string) preg_replace('/,/', '.', (string) preg_replace('/\./', '', $value, 1), 1)
+                : (string) preg_replace('/,/', '', $value, 1);
+        } elseif ($comma !== false) {
+            $value = (string) preg_replace('/,/', '.', $value, 1);
+        }
+
+        if (preg_match('/^-?(\d+(\.\d*)?|\.\d+)$/D', $value) !== 1) {
+            return null;
+        }
+        return (float) $value;
     }
 
     /**

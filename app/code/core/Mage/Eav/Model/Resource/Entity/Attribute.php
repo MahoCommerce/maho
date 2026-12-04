@@ -8,12 +8,19 @@
  * @package Mage_Eav
  */
 
+/**
+ * @template TModel of Mage_Eav_Model_Entity_Attribute_Abstract = Mage_Eav_Model_Entity_Attribute_Abstract
+ * @extends Mage_Core_Model_Resource_Db_Abstract<TModel>
+ *
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * @phpstan-import-type ColumnDescription from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_Db_Abstract
 {
     /**
-     * Eav Entity attributes cache
+     * Eav Entity attributes cache: the attribute rows by entity type ID and attribute code
      *
-     * @var array
+     * @var array<int|string, array<string, array<string, DbValue>>>
      */
     protected static $_entityAttributes     = [];
 
@@ -63,12 +70,13 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
     /**
      * Load attribute data by attribute code
      *
-     * @param int $entityTypeId
-     * @param string $code
-     * @return bool
+     * @param TModel $object
      */
-    public function loadByCode(Mage_Core_Model_Abstract $object, $entityTypeId, $code)
+    public function loadByCode(Mage_Core_Model_Abstract $object, int $entityTypeId, ?string $code): bool
     {
+        if ($code === null) {
+            return false;
+        }
         $bind   = [':entity_type_id' => $entityTypeId];
         $select = $this->_getLoadSelect('attribute_code', $code, $object)
             ->where('entity_type_id = :entity_type_id');
@@ -127,6 +135,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
     /**
      * Refuse to delete a system attribute. The stored row decides, so a change of the flag in memory does not count.
      *
+     * @param TModel $object
      * @throws Mage_Core_Exception_Conflict
      */
     #[\Override]
@@ -145,7 +154,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
 
     /**
      * Validate attribute data before save
-     * @param Mage_Catalog_Model_Resource_Eav_Attribute $object
+     * @param TModel $object
      */
     #[\Override]
     protected function _beforeSave(Mage_Core_Model_Abstract $object)
@@ -171,7 +180,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
 
     /**
      * Save additional attribute data after save attribute
-     * @param Mage_Eav_Model_Entity_Attribute $object
+     * @param TModel $object
      */
     #[\Override]
     protected function _afterSave(Mage_Core_Model_Abstract $object)
@@ -421,7 +430,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
      * Retrieve attribute codes by front-end type
      *
      * @param string $frontendType
-     * @return array
+     * @return list<string>
      */
     public function getAttributeCodesByFrontendType($frontendType)
     {
@@ -438,7 +447,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
      * Returns the column descriptions for a table
      *
      * @param string $table
-     * @return array
+     * @return array<string, ColumnDescription>
      */
     public function describeTable($table)
     {
@@ -460,6 +469,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
      * Load additional attribute data.
      * Load label of current active store
      *
+     * @param TModel $object
      * @return $this
      */
     #[\Override]
@@ -493,7 +503,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
      * Retrieve store labels by given attribute id
      *
      * @param int $attributeId
-     * @return array
+     * @return array<int|string, ?string> The labels by store ID
      */
     public function getStoreLabelsByAttributeId($attributeId)
     {
@@ -509,8 +519,8 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
     /**
      * Load by given attributes ids and return only exist attribute ids
      *
-     * @param array $attributeIds
-     * @return array
+     * @param array<int|string> $attributeIds
+     * @return list<int|string>
      */
     public function getValidAttributeIds($attributeIds)
     {
@@ -519,6 +529,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
             ->from($this->getMainTable(), ['attribute_id'])
             ->where('attribute_id IN (?)', $attributeIds);
 
-        return $adapter->fetchCol($select);
+        return $adapter->fetchIds($select);
     }
 }

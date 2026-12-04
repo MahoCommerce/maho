@@ -574,8 +574,11 @@
         border: var(--border) solid var(--color-base-300);
         border-radius: var(--radius-box);
 
+        /* A section link reloads the page, so the sidebar starts with the active link in its middle */
         & a.active {
             background-color: var(--color-base-200);
+            scroll-initial-target: nearest;
+            scroll-snap-align: center;
         }
     }
 
@@ -1530,5 +1533,10 @@
 
     .config-use-default .config-scope {
         color: var(--maho-ink-faint);
+    }
+
+    /* The admin loads no Tailwind preflight, so an hr keeps the margin of the browser and cuts the line */
+    .d-timeline > li > hr {
+        margin: 0;
     }
 }

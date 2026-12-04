@@ -16,6 +16,7 @@ nav:
   - Email Automation: guide/email-automation.md
   - Gift Cards: guide/gift-cards.md
   - Analytics data sets: report-datasets.md
+  - Privacy Center: guide/privacy-center.md
   - Markdown renderers: markdown-renderers.md
 - Core & architecture:
   - Routing: routing.md

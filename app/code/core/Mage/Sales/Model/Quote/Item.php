@@ -130,7 +130,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
     /**
      * Prepare quantity
      *
-     * @param float|int $qty
+     * @param float|int|null $qty
      * @return int|float
      */
     protected function _prepareQty($qty)
@@ -175,7 +175,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
     /**
      * Declare quote item quantity
      *
-     * @param float $qty
+     * @param float|null $qty
      */
     #[\Override]
     public function setQty($qty): static
@@ -550,17 +550,14 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      * Can specify specific actions for ability to change given quote options values
      * Example: cataloginventory decimal qty validation may change qty to int,
      * so need to change quote item qty option value.
-     *
-     * @param int|float|null $value
-     * @return $this
      */
-    public function updateQtyOption(\Maho\DataObject $option, $value)
+    public function updateQtyOption(\Maho\DataObject $option, float $value): static
     {
         $optionProduct = $option->getProduct();
         $options = $this->getQtyOptions();
 
         if (isset($options[$optionProduct->getId()])) {
-            $options[$optionProduct->getId()]->setValue($value === null ? null : (string) $value);
+            $options[$optionProduct->getId()]->setValue((string) $value);
         }
 
         $this->getProduct()->getTypeInstance(true)

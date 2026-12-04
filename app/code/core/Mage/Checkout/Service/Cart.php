@@ -569,7 +569,7 @@ class Mage_Checkout_Service_Cart
             'giftcard_recipient_email', 'giftcard_message', 'giftcard_delivery_date',
         ];
         if (array_intersect_key($options, array_flip(['options', 'links', 'super_group', 'bundle_option', 'giftcard_amount', 'options_files']))) {
-            $buyRequest->addData(array_filter(array_intersect_key($options, array_flip($structuredKeys))));
+            $buyRequest->addData(array_filter(array_intersect_key($options, array_flip($structuredKeys)), boolval(...)));
         } elseif ($options !== []) {
             $buyRequest->setData('options', $options);
         }
@@ -581,6 +581,8 @@ class Mage_Checkout_Service_Cart
     }
 
     /**
+     * Return the cart line $itemId. A child item of a bundle or a configurable product is not a cart line.
+     *
      * @throws \Mage_Core_Exception_Input when $itemId is empty
      * @throws \Mage_Core_Exception_NoSuchEntity when the cart has no line $itemId
      */
@@ -590,7 +592,7 @@ class Mage_Checkout_Service_Cart
         if ($itemId <= 0) {
             throw new \Mage_Core_Exception_Input()->addError('item_id', $helper->__('Item ID is required'));
         }
-        $item = $quote->getItemById($itemId);
+        $item = $quote->getVisibleItemById($itemId);
         if (!$item) {
             throw new \Mage_Core_Exception_NoSuchEntity($helper->__("Cart item with ID '%s' not found", $itemId));
         }
@@ -851,7 +853,7 @@ class Mage_Checkout_Service_Cart
         foreach ($quote->getAllAddresses() as $address) {
             $ruleIds = $address->getAppliedRuleIds();
             $ruleIds = is_string($ruleIds) ? $ruleIds : '';
-            $applied = array_filter(explode(',', $ruleIds), static fn(string $id): bool => $id !== '');
+            $applied = array_filter(explode(',', $ruleIds), boolval(...));
             if (in_array((string) $ruleId, $applied, true)) {
                 return true;
             }
@@ -1351,7 +1353,8 @@ class Mage_Checkout_Service_Cart
             $addressData = ['save_in_address_book' => $addressData['save_in_address_book'] ?? false]
                 + array_filter(
                     array_combine(self::ADDRESS_FIELDS, array_map($shippingAddress->getData(...), self::ADDRESS_FIELDS)),
-                    static fn(mixed $value): bool => $value !== null,
+                    static fn(mixed $value, string $field): bool => $value !== null || $field !== 'email',
+                    ARRAY_FILTER_USE_BOTH,
                 );
             $shippingAddress->setSameAsBilling(true);
         }
@@ -1389,7 +1392,7 @@ class Mage_Checkout_Service_Cart
     public function assertShippingMethodAvailable(\Mage_Sales_Model_Quote $quote, string $shippingMethod): void
     {
         $rate = $quote->getShippingAddress()->getShippingRateByCode($shippingMethod);
-        if (!$rate || $rate->getErrorMessage()) {
+        if (!$rate || !$rate->isSelectable()) {
             throw new \Mage_Core_Exception(\Mage::helper('checkout')->__('Shipping method is not available for this address'));
         }
     }
@@ -1518,7 +1521,7 @@ class Mage_Checkout_Service_Cart
     }
 
     /**
-     * Assignment changes the quote's customer group, so totals must be recollected.
+     * Assignment changes the quote's customer group, so collect the totals and the shipping rates again.
      *
      * @throws \Mage_Core_Exception_Input when $customer does not exist
      */
@@ -1529,9 +1532,8 @@ class Mage_Checkout_Service_Cart
         }
         $quote->assignCustomer($customer);
         $quote->setCustomerIsGuest(false);
-        $this->collectAndSave($quote);
 
-        return $quote;
+        return $this->refreshShippingRates($quote);
     }
 
     /**

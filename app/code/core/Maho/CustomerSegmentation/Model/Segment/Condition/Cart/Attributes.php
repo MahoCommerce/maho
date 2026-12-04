@@ -18,15 +18,6 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Cart_Attributes extends 
     }
 
     #[\Override]
-    public function getNewChildSelectOptions(): array
-    {
-        return [
-            'value' => $this->getType(),
-            'label' => Mage::helper('customersegmentation')->__('Shopping Cart Information'),
-        ];
-    }
-
-    #[\Override]
     public function loadAttributeOptions(): self
     {
         $attributes = [
@@ -79,6 +70,9 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Cart_Attributes extends 
         };
     }
 
+    /**
+     * @return list<array{value: int|string|list<array{value: int|string, label: string}>, label: string}>
+     */
     #[\Override]
     public function getValueSelectOptions(): array
     {

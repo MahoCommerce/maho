@@ -112,6 +112,8 @@ class Mage_CatalogInventory_Service_Stock
      */
     public function applyTo(StockItem $item, array $data): void
     {
+        // The keys of the row stay those of $item, so the save never writes the stock item of another product
+        unset($data['item_id'], $data['product_id'], $data['stock_id']);
         $item->addData($data);
         foreach (self::USE_CONFIG_FLAGS as $column => $flag) {
             if (isset($data[$column]) && !isset($data[$flag])) {

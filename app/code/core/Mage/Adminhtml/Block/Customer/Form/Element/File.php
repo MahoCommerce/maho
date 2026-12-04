@@ -142,7 +142,7 @@ class Mage_Adminhtml_Block_Customer_Form_Element_File extends \Maho\Data\Form\El
     /**
      * Return Preview/Download URL
      *
-     * @return string
+     * @return string|false
      */
     protected function _getPreviewUrl()
     {
@@ -168,21 +168,12 @@ class Mage_Adminhtml_Block_Customer_Form_Element_File extends \Maho\Data\Form\El
         return sprintf('<%s %s%s>', $element, implode(' ', $parts), $closed ? ' /' : '');
     }
 
-    /**
-     * Return escaped value
-     *
-     * @param string|null $index
-     * @return false|string
-     */
     #[\Override]
-    public function getEscapedValue($index = null)
+    public function getEscapedValue(?int $index = null): string
     {
-        $value = $this->getValue();
-        if (is_array($value)) {
-            return false;
+        if (is_array($this->getValue())) {
+            return '';
         }
-
-        $index ??= 'value';
 
         return parent::getEscapedValue($index);
     }

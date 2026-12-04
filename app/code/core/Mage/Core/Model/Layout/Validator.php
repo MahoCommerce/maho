@@ -183,7 +183,7 @@ class Mage_Core_Model_Layout_Validator
         }
 
         // Disallowed blocks
-        if ($this->_hasDisallowedBlock($value)) {
+        if ($this->_hasDisallowedBlock($value) || $this->hasSetAreaAction($value)) {
             $this->_error(self::INVALID_BLOCK_NAME);
             return false;
         }
@@ -193,15 +193,12 @@ class Mage_Core_Model_Layout_Validator
 
     /**
      * Return true when an action calls setTemplate(), or calls setDataUsingMethod() with an argument
-     * that contains "template". PHP finds a method in any case and accepts "Class::method".
+     * that contains "template".
      */
     protected function _hasTemplateMethod(\Maho\Simplexml\Element $xml): bool
     {
         foreach ($xml->xpath('//*[@method]') ?: [] as $node) {
-            $method = strtolower((string) $node['method']);
-            if (str_contains($method, '::')) {
-                $method = substr($method, strrpos($method, '::') + 2);
-            }
+            $method = $this->getMethodName((string) $node['method']);
             if ($method === 'settemplate') {
                 return true;
             }
@@ -219,9 +216,110 @@ class Mage_Core_Model_Layout_Validator
     }
 
     /**
-     * Return true when a block is an admin block (see isAdminhtmlBlock()), or is of a disallowed class or
-     * of a subclass of one. The class comes from the "class" and the "type" attributes, as
-     * Mage_Core_Model_Layout::_generateBlock() reads them, or from an action argument.
+     * Return the method that an action calls, in lower case. PHP finds a method in any case and
+     * accepts "Class::method".
+     */
+    protected function getMethodName(string $method): string
+    {
+        $method = strtolower(trim($method));
+        if (str_contains($method, '::')) {
+            $method = substr($method, strrpos($method, '::') + 2);
+        }
+        return $method;
+    }
+
+    /**
+     * Return true when an action calls setArea(). Mage_Core_Block_Template::getTemplateArea() ignores the admin
+     * area outside the admin, also when setData() or addData() writes the "area" key.
+     */
+    protected function hasSetAreaAction(\Maho\Simplexml\Element $xml): bool
+    {
+        return array_any(
+            $xml->xpath('//@method') ?: [],
+            fn($method) => $this->getMethodName((string) $method) === 'setarea',
+        );
+    }
+
+    /**
+     * Return each text and each attribute value of the update. For each argument that the "translate"
+     * attribute of a node names, also return its translation: Mage_Core_Model_Layout::_translateLayoutNode()
+     * translates the argument after this check.
+     *
+     * @return list<string>
+     */
+    protected function getValueCandidates(\Maho\Simplexml\Element $xml): array
+    {
+        $values = [];
+        foreach ($xml->xpath('//* | //@*') ?: [] as $node) {
+            $values[(string) $node] = true;
+        }
+
+        foreach ($xml->xpath('//*[@translate]') ?: [] as $node) {
+            foreach ($this->getTranslatedValues($node) as $value) {
+                $values[$value] = true;
+            }
+        }
+
+        return array_map(strval(...), array_keys($values));
+    }
+
+    /**
+     * Return each value that Mage_Core_Model_Layout::_translateLayoutNode() writes into the arguments
+     * of $node, in the same order. The arguments are built as Mage_Core_Model_Layout::_generateAction()
+     * builds them, so a path with an unused suffix and a path that the attribute repeats give the same
+     * values as in the layout.
+     *
+     * @return list<string>
+     */
+    protected function getTranslatedValues(\Maho\Simplexml\Element $node): array
+    {
+        $moduleName = isset($node['module']) ? (string) $node['module'] : 'core';
+        $args = (array) $node->children();
+        unset($args['@attributes']);
+        foreach ($args as $key => $arg) {
+            if ($arg instanceof \Maho\Simplexml\Element) {
+                $arr = [];
+                foreach ($arg as $subkey => $value) {
+                    $arr[(string) $subkey] = $value->asArray();
+                }
+                if ($arr !== []) {
+                    $args[$key] = $arr;
+                }
+            }
+        }
+
+        $values = [];
+        foreach (explode(' ', (string) $node['translate']) as $argumentPath) {
+            $argumentHierarchy = explode('.', $argumentPath);
+            $argumentStack = &$args;
+            $canTranslate = true;
+            while (is_array($argumentStack) && count($argumentStack) > 0) {
+                $argumentName = array_shift($argumentHierarchy) ?? '';
+                if (!isset($argumentStack[$argumentName])) {
+                    $canTranslate = false;
+                    break;
+                }
+                $argumentStack = &$argumentStack[$argumentName];
+            }
+            if ($canTranslate && is_string($argumentStack)) {
+                try {
+                    $argumentStack = Mage::helper($moduleName)->__($argumentStack);
+                    $values[] = $argumentStack;
+                } catch (Throwable) {
+                    // The layout fails on the same helper before it calls the action
+                }
+            }
+            unset($argumentStack);
+        }
+
+        return $values;
+    }
+
+    /**
+     * Return true when a value of the update names an admin block (see isAdminhtmlBlock()), a disallowed
+     * class or a subclass of one. Mage_Core_Model_Layout::_generateBlock() creates a block from the
+     * "class" or the "type" attribute, and an action can create a block from an argument, as
+     * addOptionRenderer() and addItemRender() do. So each value is checked as a block type.
      */
     protected function _hasDisallowedBlock(\Maho\Simplexml\Element $xml): bool
     {
@@ -233,9 +331,8 @@ class Mage_Core_Model_Layout_Validator
             }
         }
 
-        // An action can create a block from an argument, as addOptionRenderer() and addItemRender() do
-        foreach ($xml->xpath('//block/@class | //block/@type | //action//*[not(*)]') ?: [] as $node) {
-            $className = $this->_getBlockClassName((string) $node);
+        foreach ($this->getValueCandidates($xml) as $value) {
+            $className = $this->_getBlockClassName($value);
             if ($className === '') {
                 continue;
             }
