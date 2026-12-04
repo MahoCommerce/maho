@@ -148,7 +148,7 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
     /**
      * Retrieve items
      *
-     * @return array
+     * @return list<Mage_Sales_Model_Quote_Item_Abstract>
      */
     public function getItems()
     {

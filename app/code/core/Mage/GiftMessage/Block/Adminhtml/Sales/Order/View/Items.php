@@ -13,7 +13,7 @@ class Mage_GiftMessage_Block_Adminhtml_Sales_Order_View_Items extends Mage_Admin
     /**
      * Gift message array
      *
-     * @var array
+     * @var array<int|string, Mage_GiftMessage_Model_Message>
      */
     protected $_giftMessage = [];
 

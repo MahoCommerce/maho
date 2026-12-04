@@ -24,7 +24,7 @@ class Mage_GiftMessage_Model_Message extends Mage_Core_Model_Abstract
     /**
      * Allowed types of entities for using of gift messages
      *
-     * @var array
+     * @var array<string, string>
      */
     protected static $_allowedEntityTypes = [
         'order'         => 'sales/order',
@@ -70,7 +70,7 @@ class Mage_GiftMessage_Model_Message extends Mage_Core_Model_Abstract
     /**
      * Return list of allowed entities for using in gift messages
      *
-     * @return array
+     * @return array<string, string>
      */
     public static function getAllowedEntityTypes()
     {
