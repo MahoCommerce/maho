@@ -35,9 +35,9 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
     /**
      * Config object as array
      *
-     * @var array<int|string, array<mixed>|string>|string|null
+     * @var array<int|string, array<mixed>|string>|null
      */
-    protected array|string|null $_configAsArray = null;
+    protected ?array $_configAsArray = null;
 
     public function getMount(): Mount
     {
@@ -486,14 +486,15 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
     }
 
     /**
-     * Config object as array getter
+     * Return the cms/browser configuration as an array. A node with no children gives an empty array.
      *
-     * @return array<int|string, array<mixed>|string>|string
+     * @return array<int|string, array<mixed>|string>
      */
-    public function getConfigAsArray(): array|string
+    public function getConfigAsArray(): array
     {
-        if (!$this->_configAsArray) {
-            $this->_configAsArray = $this->getConfig()->asCanonicalArray();
+        if ($this->_configAsArray === null) {
+            $config = $this->getConfig()->asCanonicalArray();
+            $this->_configAsArray = is_array($config) ? $config : [];
         }
 
         return $this->_configAsArray;

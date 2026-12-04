@@ -121,17 +121,17 @@ class Mage_Cms_Model_Page extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param list<string>|null $paths
+     * @param list<string> $paths
      */
-    public function getUsedInStoreConfigCollection(?array $paths = []): Mage_Core_Model_Resource_Db_Collection_Abstract
+    public function getUsedInStoreConfigCollection(array $paths = []): Mage_Core_Model_Resource_Db_Collection_Abstract
     {
         return $this->_getResource()->getUsedInStoreConfigCollection($this, $paths);
     }
 
     /**
-     * @param list<string>|null $paths
+     * @param list<string> $paths
      */
-    public function isUsedInStoreConfig(?array $paths = []): bool
+    public function isUsedInStoreConfig(array $paths = []): bool
     {
         return $this->_getResource()->isUsedInStoreConfig($this, $paths);
     }

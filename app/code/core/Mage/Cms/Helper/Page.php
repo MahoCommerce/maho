@@ -192,27 +192,17 @@ class Mage_Cms_Helper_Page extends Mage_Core_Helper_Abstract
 
     /**
      * Return the configuration paths that can hold a CMS page, and the $paths.
-     * When $paths is null, return no path.
      *
-     * @param list<string>|null $paths
+     * @param list<string> $paths
      * @return list<string>
      */
-    public static function getUsedInStoreConfigPaths(?array $paths = []): array
+    public static function getUsedInStoreConfigPaths(array $paths = []): array
     {
-        $searchPaths = [
+        return [
             self::XML_PATH_NO_ROUTE_PAGE,
             self::XML_PATH_HOME_PAGE,
             self::XML_PATH_NO_COOKIES_PAGE,
+            ...$paths,
         ];
-
-        if (is_array($paths) && $paths !== []) {
-            $searchPaths = array_merge($searchPaths, $paths);
-        }
-
-        if (is_null($paths)) {
-            $searchPaths = [];
-        }
-
-        return $searchPaths;
     }
 }
