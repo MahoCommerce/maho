@@ -96,10 +96,9 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Retrieve store IDs related to given rating
      *
-     * @param  int $ratingId
      * @return list<int|string>
      */
-    public function getStores($ratingId)
+    public function getStores(int $ratingId): array
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getTable('rating/rating_store'), 'store_id')
@@ -228,11 +227,9 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Return array of rating summary
      *
-     * @param Mage_Rating_Model_Rating $object
-     * @param bool $onlyForCurrentStore
      * @return ($onlyForCurrentStore is false ? list<Mage_Rating_Model_Rating> : Mage_Rating_Model_Rating)
      */
-    public function getEntitySummary($object, $onlyForCurrentStore = true)
+    public function getEntitySummary(Mage_Rating_Model_Rating $object, bool $onlyForCurrentStore = true): array|Mage_Rating_Model_Rating
     {
         $data = $this->_getEntitySummaryData($object);
 
@@ -285,10 +282,9 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Return data of rating summary
      *
-     * @param Mage_Rating_Model_Rating $object
      * @return list<array<string, DbValue>>
      */
-    protected function _getEntitySummaryData($object)
+    protected function _getEntitySummaryData(Mage_Rating_Model_Rating $object): array
     {
         $adapter     = $this->_getReadAdapter();
         $sumColumn   = new Maho\Db\Expr("SUM(rating_vote.{$adapter->quoteIdentifier('percent')})");
@@ -340,11 +336,9 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Review summary
      *
-     * @param Mage_Rating_Model_Rating $object
-     * @param bool $onlyForCurrentStore
      * @return ($onlyForCurrentStore is false ? list<Mage_Rating_Model_Rating> : Mage_Rating_Model_Rating)
      */
-    public function getReviewSummary($object, $onlyForCurrentStore = true)
+    public function getReviewSummary(Mage_Rating_Model_Rating $object, bool $onlyForCurrentStore = true): array|Mage_Rating_Model_Rating
     {
         $adapter = $this->_getReadAdapter();
 

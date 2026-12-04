@@ -46,7 +46,7 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
      *
      * @var list<int>|null
      */
-    protected $_stores = null;
+    protected ?array $_stores = null;
 
     public const int STATUS_NEVER = 0;
     public const int STATUS_SENDING = 1;
@@ -195,11 +195,8 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
 
     /**
      * Send messages to subscribers for this queue
-     *
-     * @param   int     $count
-     * @return $this
      */
-    public function sendPerSubscriber($count = 20)
+    public function sendPerSubscriber(int $count = 20): static
     {
         if (!$this->isReadyToSend()) {
             return $this;
@@ -306,7 +303,7 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
      *
      * @return array{template_id: ?int, queue_status: ?int, queue_start_at: ?string, queue_finish_at: ?string}
      */
-    public function getDataForSave()
+    public function getDataForSave(): array
     {
         $data = [];
         $data['template_id'] = $this->getTemplateId();
@@ -320,9 +317,8 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
      * Add subscribers to queue.
      *
      * @param list<int> $subscriberIds
-     * @return $this
      */
-    public function addSubscribersToQueue(array $subscriberIds)
+    public function addSubscribersToQueue(array $subscriberIds): static
     {
         $this->_getResource()->addSubscribersToQueue($this, $subscriberIds);
         return $this;
@@ -354,9 +350,8 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
      * Setter for stores of queue.
      *
      * @param array<int|string> $storesIds
-     * @return $this
      */
-    public function setStores(array $storesIds)
+    public function setStores(array $storesIds): static
     {
         // Frozen once the campaign has started, like the resource-side guard:
         // caching stores that will never persist would make getStores() lie.
@@ -376,7 +371,7 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
      *
      * @return list<int>
      */
-    public function getStores()
+    public function getStores(): array
     {
         $this->_stores ??= $this->_getResource()->getStores($this);
 

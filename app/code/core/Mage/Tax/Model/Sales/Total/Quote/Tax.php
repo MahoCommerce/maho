@@ -1586,12 +1586,11 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
      * Process model configuration array.
      * This method can be used for changing totals collect sort order
      *
-     * @param   TotalConfig $config
-     * @param   Mage_Core_Model_Store $store
-     * @return  TotalConfig
+     * @param TotalConfig $config
+     * @return TotalConfig
      */
     #[\Override]
-    public function processConfigArray($config, $store)
+    public function processConfigArray(array $config, Mage_Core_Model_Store $store): array
     {
         $calculationSequence = $this->_helper->getCalculationSequence($store);
         switch ($calculationSequence) {

@@ -20,7 +20,7 @@ abstract class Mage_ProductAlert_Model_Resource_Abstract extends Mage_Core_Model
      *
      * @return array<string, DbValue>|false
      */
-    protected function _getAlertRow(Mage_Core_Model_Abstract $object)
+    protected function _getAlertRow(Mage_Core_Model_Abstract $object): array|false
     {
         $adapter = $this->_getReadAdapter();
         if ($object->getCustomerId() && $object->getProductId() && $object->getWebsiteId()) {

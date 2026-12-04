@@ -25,14 +25,14 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
      *
      * @var list<array{value: string, label: string, title?: ?string}>|null
      */
-    protected $_countries = null;
+    protected ?array $_countries = null;
 
     /**
      * List of websites
      *
      * @var array<int, array{name: ?string, currency: string|false}>|null
      */
-    protected $_websites = null;
+    protected ?array $_websites = null;
 
     /**
      * Public constructor
@@ -94,7 +94,7 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
      *
      * @return list<array<string, DbValue>>
      */
-    public function getValues()
+    public function getValues(): array
     {
         $values = [];
         $data = $this->getElement()->getValue();
@@ -148,7 +148,7 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
      *
      * @return list<array{value: string, label: string, title?: ?string}>
      */
-    public function getCountries()
+    public function getCountries(): array
     {
         $this->_countries ??= Mage::getModel('adminhtml/system_config_source_country')
             ->toOptionArray();
@@ -161,7 +161,7 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
      *
      * @return array<int, array{name: ?string, currency: string|false}>
      */
-    public function getWebsites()
+    public function getWebsites(): array
     {
         if (!is_null($this->_websites)) {
             return $this->_websites;

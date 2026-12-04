@@ -150,7 +150,7 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
      *
      * @return list<Mage_Sales_Model_Quote_Item_Abstract>
      */
-    public function getItems()
+    public function getItems(): array
     {
         if (!$this->getData('items')) {
             $items = [];
@@ -208,12 +208,7 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
      */
     public function getItemsHasMesssages()
     {
-        foreach ($this->getItems() as $item) {
-            if ($item->getGiftMessageId()) {
-                return true;
-            }
-        }
-        return false;
+        return array_any($this->getItems(), fn($item) => $item->getGiftMessageId());
     }
 
     /**

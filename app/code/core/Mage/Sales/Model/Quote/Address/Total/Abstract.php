@@ -232,11 +232,10 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
      * Process model configuration array.
      * This method can be used for changing models apply sort order
      *
-     * @param   TotalConfig $config
-     * @param   Mage_Core_Model_Store $store
-     * @return  TotalConfig
+     * @param TotalConfig $config
+     * @return TotalConfig
      */
-    public function processConfigArray($config, $store)
+    public function processConfigArray(array $config, Mage_Core_Model_Store $store): array
     {
         return $config;
     }

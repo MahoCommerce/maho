@@ -16,7 +16,7 @@ class Mage_Paygate_Model_Authorizenet_Source_Cctype extends Mage_Payment_Model_S
      * @return list<string>
      */
     #[\Override]
-    public function getAllowedTypes()
+    public function getAllowedTypes(): array
     {
         return ['VI', 'MC', 'AE', 'DI', 'OT'];
     }

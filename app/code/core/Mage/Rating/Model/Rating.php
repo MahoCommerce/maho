@@ -87,7 +87,7 @@ class Mage_Rating_Model_Rating extends Mage_Core_Model_Abstract
      *
      * @return array<int, Mage_Rating_Model_Rating_Option>
      */
-    public function getOptions()
+    public function getOptions(): array
     {
         if ($options = $this->getData('options')) {
             return $options;
@@ -117,11 +117,9 @@ class Mage_Rating_Model_Rating extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param int $reviewId
-     * @param bool $onlyForCurrentStore
      * @return ($onlyForCurrentStore is false ? list<Mage_Rating_Model_Rating> : Mage_Rating_Model_Rating)
      */
-    public function getReviewSummary($reviewId, $onlyForCurrentStore = true)
+    public function getReviewSummary(int $reviewId, bool $onlyForCurrentStore = true): array|Mage_Rating_Model_Rating
     {
         $this->setReviewId($reviewId);
         return $this->_getResource()->getReviewSummary($this, $onlyForCurrentStore);

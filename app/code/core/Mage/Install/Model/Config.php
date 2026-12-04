@@ -51,7 +51,7 @@ class Mage_Install_Model_Config extends Maho\Simplexml\Config
      *
      * @return array<string, array{path: string, existence?: string, recursive?: string}>
      */
-    public function getWritableFullPathsForCheck()
+    public function getWritableFullPathsForCheck(): array
     {
         $paths = [];
         $items = $this->getNode(self::XML_PATH_CHECK_WRITEABLE);
@@ -90,7 +90,7 @@ class Mage_Install_Model_Config extends Maho\Simplexml\Config
      *
      * @return array<string, list<string>>
      */
-    public function getExtensionsForCheck()
+    public function getExtensionsForCheck(): array
     {
         $res = [];
         $items = (array) $this->getNode(self::XML_PATH_CHECK_EXTENSIONS);

@@ -108,7 +108,7 @@ class Mage_Cms_Model_Page extends Mage_Core_Model_Abstract
      *
      * @return array<int, string>
      */
-    public function getAvailableStatuses()
+    public function getAvailableStatuses(): array
     {
         $statuses = new \Maho\DataObject([
             self::STATUS_ENABLED => Mage::helper('cms')->__('Enabled'),

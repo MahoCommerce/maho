@@ -60,7 +60,7 @@ class Mage_Rating_Model_Resource_Rating_Option extends Mage_Core_Model_Resource_
      *
      * @var array<string, DbValue>|false|null
      */
-    protected $_optionData;
+    protected array|false|null $_optionData = null;
 
     /**
      * Option id
@@ -230,10 +230,9 @@ class Mage_Rating_Model_Resource_Rating_Option extends Mage_Core_Model_Resource_
      * Load object data by optionId
      * Method renamed from 'load'.
      *
-     * @param int $optionId
      * @return array<string, DbValue>|false
      */
-    public function loadDataById($optionId)
+    public function loadDataById(int|string $optionId): array|false
     {
         if (!$this->_optionData || $this->_optionId != $optionId) {
             $adapter = $this->_getReadAdapter();

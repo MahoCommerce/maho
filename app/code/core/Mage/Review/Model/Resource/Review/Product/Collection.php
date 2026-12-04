@@ -18,7 +18,7 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
      *
      * @var array<string, string>
      */
-    protected $_entitiesAlias        = [];
+    protected array $_entitiesAlias = [];
 
     /**
      * Review store table
@@ -39,7 +39,7 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
      *
      * @var array<int|string, int|string>
      */
-    protected $_storesIds           = [];
+    protected array $_storesIds = [];
 
     #[\Override]
     protected function _construct(): void
@@ -93,9 +93,8 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
      * Adds specific store id into array
      *
      * @param int|string|array<int|string, int|string> $storeId
-     * @return $this
      */
-    public function setStoreFilter($storeId)
+    public function setStoreFilter(int|string|array $storeId): static
     {
         if (is_array($storeId) && isset($storeId['eq'])) {
             $storeId = array_shift($storeId);
@@ -125,7 +124,7 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
         $storesIds = $this->_storesIds;
         $select ??= $this->getSelect();
 
-        if (is_array($storesIds) && (count($storesIds) == 1)) {
+        if (count($storesIds) == 1) {
             $storesIds = array_shift($storesIds);
         }
 

@@ -21,7 +21,7 @@ class Mage_Paygate_Model_Authorizenet_Cards
      *
      * @var array<string, array<string, string|int|float|null>>
      */
-    protected $_cards = [];
+    protected array $_cards = [];
 
     /**
      * Payment instance
@@ -96,7 +96,7 @@ class Mage_Paygate_Model_Authorizenet_Cards
      *
      * @return array<string, \Maho\DataObject>
      */
-    public function getCards()
+    public function getCards(): array
     {
         $this->_isPaymentValid();
         $_cards = [];

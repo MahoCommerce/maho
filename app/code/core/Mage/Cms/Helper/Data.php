@@ -68,7 +68,7 @@ class Mage_Cms_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @return array<string, string>
      */
-    public function getAllowedStreamWrappers()
+    public function getAllowedStreamWrappers(): array
     {
         $allowedStreamWrappers = Mage::getConfig()->getNode(self::XML_NODE_ALLOWED_STREAM_WRAPPERS);
         if ($allowedStreamWrappers instanceof Mage_Core_Model_Config_Element) {

@@ -43,7 +43,7 @@ class Mage_Cms_Model_Resource_Page_Collection extends Mage_Core_Model_Resource_D
      *
      * @return list<array{value: string, label: ?string}>
      */
-    public function toOptionIdArray()
+    public function toOptionIdArray(): array
     {
         $res = [];
         $existingIdentifiers = [];

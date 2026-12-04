@@ -37,10 +37,9 @@ class Mage_AdminNotification_Model_Inbox extends Mage_Core_Model_Abstract
     /**
      * Retrieve Severity collection array
      *
-     * @param int|null $severity
      * @return ($severity is null ? array<int, string> : string|null)
      */
-    public function getSeverities($severity = null)
+    public function getSeverities(?int $severity = null): array|string|null
     {
         $severities = [
             self::SEVERITY_CRITICAL => Mage::helper('adminnotification')->__('critical'),
@@ -73,7 +72,7 @@ class Mage_AdminNotification_Model_Inbox extends Mage_Core_Model_Abstract
      *
      * @return array<int, int>
      */
-    public function getNoticeStatus()
+    public function getNoticeStatus(): array
     {
         return $this->getResource()->getNoticeStatus($this);
     }
@@ -92,16 +91,11 @@ class Mage_AdminNotification_Model_Inbox extends Mage_Core_Model_Abstract
     /**
      * Add new message
      *
-     * @param int $severity
-     * @param string $title
      * @param string|list<string> $description
-     * @param string $url
-     * @param bool $isInternal
      * @param ?int $adminUserId Only this administrator sees the message
      * @param ?string $aclResource Only the administrators allowed this ACL resource see the message
-     * @return $this
      */
-    public function add($severity, $title, $description, $url = '', $isInternal = true, ?int $adminUserId = null, ?string $aclResource = null)
+    public function add(int $severity, string $title, string|array $description, string $url = '', bool $isInternal = true, ?int $adminUserId = null, ?string $aclResource = null): static
     {
         if (!$this->getSeverities($severity)) {
             Mage::throwException(Mage::helper('adminnotification')->__('Wrong message type'));
@@ -148,13 +142,9 @@ class Mage_AdminNotification_Model_Inbox extends Mage_Core_Model_Abstract
     /**
      * Add critical severity message
      *
-     * @param string $title
      * @param string|list<string> $description
-     * @param string $url
-     * @param bool $isInternal
-     * @return $this
      */
-    public function addCritical($title, $description, $url = '', $isInternal = true)
+    public function addCritical(string $title, string|array $description, string $url = '', bool $isInternal = true): static
     {
         $this->add(self::SEVERITY_CRITICAL, $title, $description, $url, $isInternal);
         return $this;
@@ -163,13 +153,9 @@ class Mage_AdminNotification_Model_Inbox extends Mage_Core_Model_Abstract
     /**
      * Add major severity message
      *
-     * @param string $title
      * @param string|list<string> $description
-     * @param string $url
-     * @param bool $isInternal
-     * @return $this
      */
-    public function addMajor($title, $description, $url = '', $isInternal = true)
+    public function addMajor(string $title, string|array $description, string $url = '', bool $isInternal = true): static
     {
         $this->add(self::SEVERITY_MAJOR, $title, $description, $url, $isInternal);
         return $this;
@@ -178,13 +164,9 @@ class Mage_AdminNotification_Model_Inbox extends Mage_Core_Model_Abstract
     /**
      * Add minor severity message
      *
-     * @param string $title
      * @param string|list<string> $description
-     * @param string $url
-     * @param bool $isInternal
-     * @return $this
      */
-    public function addMinor($title, $description, $url = '', $isInternal = true)
+    public function addMinor(string $title, string|array $description, string $url = '', bool $isInternal = true): static
     {
         $this->add(self::SEVERITY_MINOR, $title, $description, $url, $isInternal);
         return $this;
@@ -193,13 +175,9 @@ class Mage_AdminNotification_Model_Inbox extends Mage_Core_Model_Abstract
     /**
      * Add notice
      *
-     * @param string $title
      * @param string|list<string> $description
-     * @param string $url
-     * @param bool $isInternal
-     * @return $this
      */
-    public function addNotice($title, $description, $url = '', $isInternal = true)
+    public function addNotice(string $title, string|array $description, string $url = '', bool $isInternal = true): static
     {
         $this->add(self::SEVERITY_NOTICE, $title, $description, $url, $isInternal);
         return $this;

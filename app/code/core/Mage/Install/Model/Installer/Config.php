@@ -114,10 +114,9 @@ class Mage_Install_Model_Installer_Config extends Mage_Install_Model_Installer_A
 
     /**
      * @param array{protocol: string, host: string, port: string|int, base_path: string, secure_protocol: string, secure_host: string, secure_port: string|int, secure_base_path: string} $data
-     * @return $this
      * @throws Mage_Core_Exception
      */
-    protected function _checkHostsInfo($data)
+    protected function _checkHostsInfo(array $data): static
     {
         $url  = $data['protocol'] . '://' . $data['host'] . ':' . $data['port'] . $data['base_path'];
         $surl = $data['secure_protocol'] . '://' . $data['secure_host'] . ':' . $data['secure_port']

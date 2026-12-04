@@ -15,7 +15,7 @@ class Mage_GiftMessage_Block_Adminhtml_Sales_Order_View_Items extends Mage_Admin
      *
      * @var array<int|string, Mage_GiftMessage_Model_Message>
      */
-    protected $_giftMessage = [];
+    protected array $_giftMessage = [];
 
     /**
      * Get Order Item

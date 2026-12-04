@@ -223,11 +223,10 @@ class Mage_Cron_Model_Observer
     /**
      * Generate jobs for config information
      *
-     * @param   iterable<string, SimpleXMLElement> $jobs
-     * @param   array<string, int> $exists
-     * @return  $this
+     * @param iterable<string, SimpleXMLElement> $jobs
+     * @param array<string, int> $exists
      */
-    protected function _generateJobs($jobs, $exists)
+    protected function _generateJobs(iterable $jobs, array $exists): static
     {
         $scheduleAheadFor = Mage::getStoreConfig(self::XML_PATH_SCHEDULE_AHEAD_FOR) * 60;
         $schedule = Mage::getModel('cron/schedule');

@@ -42,9 +42,8 @@ class Mage_Cms_Model_Wysiwyg_Config extends \Maho\DataObject
      * files_browser_*:         Files Browser (media, images) settings
      *
      * @param array<string, mixed> $data constructor params to override default config values
-     * @return \Maho\DataObject
      */
-    public function getConfig($data = [])
+    public function getConfig(array $data = []): \Maho\DataObject
     {
         $config = new \Maho\DataObject();
 
@@ -80,9 +79,7 @@ class Mage_Cms_Model_Wysiwyg_Config extends \Maho\DataObject
             ]);
         }
 
-        if (is_array($data)) {
-            $config->addData($data);
-        }
+        $config->addData($data);
 
         Mage::dispatchEvent('cms_wysiwyg_config_prepare', ['config' => $config]);
 

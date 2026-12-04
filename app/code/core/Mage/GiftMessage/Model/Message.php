@@ -26,7 +26,7 @@ class Mage_GiftMessage_Model_Message extends Mage_Core_Model_Abstract
      *
      * @var array<string, string>
      */
-    protected static $_allowedEntityTypes = [
+    protected static array $_allowedEntityTypes = [
         'order'         => 'sales/order',
         'order_item'    => 'sales/order_item',
         'order_address' => 'sales/order_address',
@@ -72,7 +72,7 @@ class Mage_GiftMessage_Model_Message extends Mage_Core_Model_Abstract
      *
      * @return array<string, string>
      */
-    public static function getAllowedEntityTypes()
+    public static function getAllowedEntityTypes(): array
     {
         return self::$_allowedEntityTypes;
     }

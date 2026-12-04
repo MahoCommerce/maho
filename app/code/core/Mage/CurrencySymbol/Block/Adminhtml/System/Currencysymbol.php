@@ -18,7 +18,7 @@ class Mage_CurrencySymbol_Block_Adminhtml_System_Currencysymbol extends Mage_Adm
      *
      * @var array<string, SymbolRow>
      */
-    protected $_symbolsData = [];
+    protected array $_symbolsData = [];
 
     /**
      * Prepares layout
@@ -93,7 +93,7 @@ class Mage_CurrencySymbol_Block_Adminhtml_System_Currencysymbol extends Mage_Adm
      *
      * @return array<string, SymbolRow>
      */
-    public function getCurrencySymbolsData()
+    public function getCurrencySymbolsData(): array
     {
         if (!$this->_symbolsData) {
             $this->_symbolsData =  Mage::getModel('currencysymbol/system_currencysymbol')

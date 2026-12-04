@@ -40,14 +40,14 @@ class Mage_ProductAlert_Model_Observer
      *
      * @var array<int, Mage_Core_Model_Website>|null
      */
-    protected $_websites;
+    protected ?array $_websites = null;
 
     /**
      * Warning (exception) errors array
      *
      * @var list<string>
      */
-    protected $_errors = [];
+    protected array $_errors = [];
 
     /**
      * Retrieve website collection array

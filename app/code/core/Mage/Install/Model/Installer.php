@@ -89,10 +89,9 @@ class Mage_Install_Model_Installer extends Maho\DataObject
     /**
      * Installation config data
      *
-     * @param   array<string, mixed> $data
-     * @return  Mage_Install_Model_Installer
+     * @param array<string, mixed> $data
      */
-    public function installConfig($data)
+    public function installConfig(array $data): static
     {
         $data['db_active'] = true;
 
@@ -166,9 +165,9 @@ class Mage_Install_Model_Installer extends Maho\DataObject
      * Returns TRUE or array of error messages.
      *
      * @param array<string, mixed> $data
-     * @return mixed
+     * @return list<string>|Mage_Admin_Model_User
      */
-    public function validateAndPrepareAdministrator($data)
+    public function validateAndPrepareAdministrator(array $data): array|Mage_Admin_Model_User
     {
         $user = Mage::getModel('admin/user')
             ->load($data['username'], 'username');

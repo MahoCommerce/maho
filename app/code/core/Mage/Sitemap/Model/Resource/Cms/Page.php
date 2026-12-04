@@ -22,13 +22,12 @@ class Mage_Sitemap_Model_Resource_Cms_Page extends Mage_Core_Model_Resource_Db_A
     /**
      * Retrieve cms page collection array
      *
-     * @param int $storeId
      * @return array<int, \Maho\DataObject>
      */
-    public function getCollection($storeId)
+    public function getCollection(int $storeId): array
     {
         $pages = [];
-        $noRoute = Mage::helper('cms/page')->getConfigPageIdentifier(Mage_Cms_Helper_Page::XML_PATH_NO_ROUTE_PAGE, (int) $storeId);
+        $noRoute = Mage::helper('cms/page')->getConfigPageIdentifier(Mage_Cms_Helper_Page::XML_PATH_NO_ROUTE_PAGE, $storeId);
 
         $select = $this->_getWriteAdapter()->select()
             ->from(['main_table' => $this->getMainTable()], [$this->getIdFieldName(), 'identifier AS url'])
@@ -55,9 +54,8 @@ class Mage_Sitemap_Model_Resource_Cms_Page extends Mage_Core_Model_Resource_Db_A
      * Prepare page object
      *
      * @param array<string, DbValue> $data
-     * @return \Maho\DataObject
      */
-    protected function _prepareObject(array $data)
+    protected function _prepareObject(array $data): \Maho\DataObject
     {
         $object = new \Maho\DataObject();
         $object->setId($data[$this->getIdFieldName()]);

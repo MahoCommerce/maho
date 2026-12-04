@@ -164,11 +164,9 @@ class Mage_Newsletter_Model_Resource_Queue_Collection extends Mage_Core_Model_Re
      * grid displays: counting queue_link rows here would hide every campaign
      * that has not started yet, the ones showing a projected audience.
      *
-     * @param string $field
-     * @param mixed $condition
      * @return list<int>
      */
-    protected function _getIdsFromLink($field, $condition)
+    protected function _getIdsFromLink(string $field, mixed $condition): array
     {
         $expr = $field === 'subscribers_sent'
             ? $this->_getSubscribersSentExpr('q.queue_id')
@@ -244,9 +242,8 @@ class Mage_Newsletter_Model_Resource_Queue_Collection extends Mage_Core_Model_Re
      * Filter collection by specified store ids
      *
      * @param list<int>|int $storeIds
-     * @return $this
      */
-    public function addStoreFilter($storeIds)
+    public function addStoreFilter(array|int $storeIds): static
     {
         if (!$this->_isStoreFilter) {
             $this->getSelect()->joinInner(

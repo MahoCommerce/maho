@@ -32,10 +32,8 @@ class Mage_Review_Model_Resource_Review_Summary_Collection extends \Maho\Data\Co
      * Add entity filter
      *
      * @param int|string|array<int, int|string> $entityId
-     * @param int $entityType
-     * @return $this
      */
-    public function addEntityFilter($entityId, $entityType = 1)
+    public function addEntityFilter(int|string|array $entityId, int $entityType = 1): static
     {
         $this->_select->where('entity_pk_value IN(?)', $entityId)
             ->where('entity_type = ?', $entityType);

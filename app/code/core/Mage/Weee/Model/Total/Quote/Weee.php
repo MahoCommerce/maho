@@ -312,12 +312,11 @@ class Mage_Weee_Model_Total_Quote_Weee extends Mage_Tax_Model_Sales_Total_Quote_
      * Process model configuration array.
      * This method can be used for changing totals collect sort order
      *
-     * @param   TotalConfig $config
-     * @param   Mage_Core_Model_Store $store
-     * @return  TotalConfig
+     * @param TotalConfig $config
+     * @return TotalConfig
      */
     #[\Override]
-    public function processConfigArray($config, $store)
+    public function processConfigArray(array $config, Mage_Core_Model_Store $store): array
     {
         return $config;
     }

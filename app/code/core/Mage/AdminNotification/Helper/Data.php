@@ -25,7 +25,7 @@ class Mage_AdminNotification_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @var array<int, int>|null
      */
-    protected $_unreadNoticeCounts;
+    protected ?array $_unreadNoticeCounts = null;
 
     /**
      * Tell whether a notice URL leads outside this admin. A link to such a URL opens in a new tab.

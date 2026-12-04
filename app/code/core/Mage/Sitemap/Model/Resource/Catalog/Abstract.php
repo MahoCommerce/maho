@@ -26,7 +26,7 @@ abstract class Mage_Sitemap_Model_Resource_Catalog_Abstract extends Mage_Core_Mo
      *
      * @var array<string, AttributeInfo>
      */
-    protected $_attributesCache = [];
+    protected array $_attributesCache = [];
 
     /**
      * Entity type code of the entities whose attributes loadAttributesForIds() reads
@@ -54,10 +54,9 @@ abstract class Mage_Sitemap_Model_Resource_Catalog_Abstract extends Mage_Core_Mo
     /**
      * Retrieve catalog collection
      *
-     * @param int $storeId
      * @return array<int, \Maho\DataObject>|false
      */
-    abstract public function getCollection($storeId);
+    abstract public function getCollection(int $storeId): array|false;
 
     /**
      * Load attributes for specific entity IDs
@@ -180,9 +179,8 @@ abstract class Mage_Sitemap_Model_Resource_Catalog_Abstract extends Mage_Core_Mo
      * Prepare catalog object
      *
      * @param array<string, DbValue> $row
-     * @return \Maho\DataObject
      */
-    protected function _prepareObject(array $row)
+    protected function _prepareObject(array $row): \Maho\DataObject
     {
         $entity = new \Maho\DataObject();
         $entity->setId($row[$this->getIdFieldName()]);
@@ -203,7 +201,7 @@ abstract class Mage_Sitemap_Model_Resource_Catalog_Abstract extends Mage_Core_Mo
      *
      * @return array<int, \Maho\DataObject>
      */
-    protected function _loadEntities()
+    protected function _loadEntities(): array
     {
         $entities = [];
         $query = $this->_getWriteAdapter()->query($this->_select);
@@ -218,10 +216,8 @@ abstract class Mage_Sitemap_Model_Resource_Catalog_Abstract extends Mage_Core_Mo
      * Retrieve entity url
      *
      * @param array<string, DbValue> $row
-     * @param \Maho\DataObject $entity
-     * @return string
      */
-    abstract protected function _getEntityUrl($row, $entity);
+    abstract protected function _getEntityUrl(array $row, \Maho\DataObject $entity): string;
 
     /**
      * Loads attribute by given attribute_code

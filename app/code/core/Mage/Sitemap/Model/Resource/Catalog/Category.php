@@ -25,11 +25,10 @@ class Mage_Sitemap_Model_Resource_Catalog_Category extends Mage_Sitemap_Model_Re
     /**
      * Get category collection array
      *
-     * @param int $storeId
      * @return array<int, \Maho\DataObject>|false
      */
     #[\Override]
-    public function getCollection($storeId)
+    public function getCollection(int $storeId): array|false
     {
         $store = Mage::app()->getStore($storeId);
         if (!$store) {
@@ -63,11 +62,9 @@ class Mage_Sitemap_Model_Resource_Catalog_Category extends Mage_Sitemap_Model_Re
      * Retrieve entity url
      *
      * @param array<string, DbValue> $row
-     * @param \Maho\DataObject $entity
-     * @return string
      */
     #[\Override]
-    protected function _getEntityUrl($row, $entity)
+    protected function _getEntityUrl(array $row, \Maho\DataObject $entity): string
     {
         return empty($row['request_path']) ? 'catalog/category/view/id/' . $entity->getId() : $row['request_path'];
     }

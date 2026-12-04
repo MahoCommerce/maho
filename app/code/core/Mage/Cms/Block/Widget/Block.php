@@ -31,7 +31,7 @@ class Mage_Cms_Block_Widget_Block extends Mage_Core_Block_Template implements Ma
      *
      * @var array<string, true>
      */
-    protected static $_widgetUsageMap = [];
+    protected static array $_widgetUsageMap = [];
 
     /**
      * Prepare block text and determine whether block output enabled or not
@@ -76,7 +76,7 @@ class Mage_Cms_Block_Widget_Block extends Mage_Core_Block_Template implements Ma
      * @return array<int|string, int|string|null>
      */
     #[\Override]
-    public function getCacheKeyInfo()
+    public function getCacheKeyInfo(): array
     {
         $result = parent::getCacheKeyInfo();
         $blockId = $this->getBlockId();

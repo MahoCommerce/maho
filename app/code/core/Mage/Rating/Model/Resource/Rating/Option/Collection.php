@@ -33,10 +33,9 @@ class Mage_Rating_Model_Resource_Rating_Option_Collection extends Mage_Core_Mode
     /**
      * Add rating filter
      *
-     * @param   int|string|array<int, int|string> $rating
-     * @return  $this
+     * @param int|string|array<int, int|string> $rating
      */
-    public function addRatingFilter($rating)
+    public function addRatingFilter(int|string|array $rating): static
     {
         if (is_numeric($rating)) {
             $this->addFilter('rating_id', $rating);

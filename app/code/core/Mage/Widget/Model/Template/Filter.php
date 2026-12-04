@@ -14,9 +14,8 @@ class Mage_Widget_Model_Template_Filter extends Mage_Cms_Model_Template_Filter
      * Generate widget
      *
      * @param array<int, string> $construction
-     * @return string
      */
-    public function widgetDirective($construction)
+    public function widgetDirective(array $construction): string
     {
         $params = $this->_getIncludeParameters($construction[2]);
 

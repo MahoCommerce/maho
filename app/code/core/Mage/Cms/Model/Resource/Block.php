@@ -186,10 +186,9 @@ class Mage_Cms_Model_Resource_Block extends Mage_Core_Model_Resource_Db_Abstract
     /**
      * Get store ids to which specified item is assigned
      *
-     * @param int $id
      * @return list<int>
      */
-    public function lookupStoreIds($id)
+    public function lookupStoreIds(int|string $id): array
     {
         $adapter = $this->_getReadAdapter();
 

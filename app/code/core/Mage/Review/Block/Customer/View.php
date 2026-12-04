@@ -80,7 +80,7 @@ class Mage_Review_Block_Customer_View extends Mage_Catalog_Block_Product_Abstrac
     /**
      * @return Mage_Rating_Model_Rating|list<Mage_Rating_Model_Rating>
      */
-    public function getRatingSummary()
+    public function getRatingSummary(): Mage_Rating_Model_Rating|array
     {
         if (!$this->getRatingSummaryCache()) {
             $this->setRatingSummaryCache(Mage::getModel('rating/rating')->getEntitySummary($this->getProductData()->getId()));

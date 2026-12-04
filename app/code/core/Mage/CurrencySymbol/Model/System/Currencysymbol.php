@@ -18,7 +18,7 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
      *
      * @var array<string, SymbolRow>
      */
-    protected $_symbolsData = [];
+    protected array $_symbolsData = [];
 
     /**
      * Store id
@@ -38,7 +38,7 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
      *
      * @var list<string>
      */
-    protected $_cacheTypes = [
+    protected array $_cacheTypes = [
         'config',
         'block_html',
         'layout',
@@ -91,7 +91,7 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
      *
      * @return array<string, SymbolRow>
      */
-    public function getCurrencySymbolsData()
+    public function getCurrencySymbolsData(): array
     {
         if ($this->_symbolsData) {
             return $this->_symbolsData;
@@ -197,9 +197,8 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
      * Saves currency symbol to config
      *
      * @param array<string, string> $symbols
-     * @return $this
      */
-    public function setCurrencySymbolsData($symbols = [])
+    public function setCurrencySymbolsData(array $symbols = []): static
     {
         foreach ($this->getCurrencySymbolsData() as $key => $values) {
             if (isset($symbols[$key])) {
@@ -266,11 +265,9 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
     /**
      * Unserialize data from Store Config.
      *
-     * @param string $configPath
-     * @param int $storeId
      * @return array<string, string>
      */
-    protected function _unserializeStoreConfig($configPath, $storeId = null)
+    protected function _unserializeStoreConfig(string $configPath, ?int $storeId = null): array
     {
         $result = [];
         $configData = (string) Mage::getStoreConfig($configPath, $storeId);

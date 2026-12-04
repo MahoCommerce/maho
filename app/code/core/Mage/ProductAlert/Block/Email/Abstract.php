@@ -15,7 +15,7 @@ abstract class Mage_ProductAlert_Block_Email_Abstract extends Mage_Core_Block_Te
      *
      * @var array<int, Mage_Catalog_Model_Product>
      */
-    protected $_products = [];
+    protected array $_products = [];
 
     /**
      * Current Store scope object
@@ -89,7 +89,7 @@ abstract class Mage_ProductAlert_Block_Email_Abstract extends Mage_Core_Block_Te
      *
      * @return array<int, Mage_Catalog_Model_Product>
      */
-    public function getProducts()
+    public function getProducts(): array
     {
         return $this->_products;
     }
@@ -99,7 +99,7 @@ abstract class Mage_ProductAlert_Block_Email_Abstract extends Mage_Core_Block_Te
      *
      * @return array{_store: Mage_Core_Model_Store, _store_to_url: bool}
      */
-    protected function _getUrlParams()
+    protected function _getUrlParams(): array
     {
         return [
             '_store'        => $this->getStore(),

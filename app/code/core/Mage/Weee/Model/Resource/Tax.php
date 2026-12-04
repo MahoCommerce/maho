@@ -33,10 +33,9 @@ class Mage_Weee_Model_Resource_Tax extends Mage_Core_Model_Resource_Db_Abstract
     /**
      * Fetch column
      *
-     * @param Maho\Db\Select|string $select
      * @return list<DbValue>
      */
-    public function fetchCol($select)
+    public function fetchCol(Maho\Db\Select|string $select): array
     {
         return $this->_getReadAdapter()->fetchCol($select);
     }

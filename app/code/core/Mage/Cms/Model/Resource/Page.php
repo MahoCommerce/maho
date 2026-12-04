@@ -380,12 +380,9 @@ class Mage_Cms_Model_Resource_Page extends Mage_Core_Model_Resource_Db_Abstract
     /**
      * Retrieve load select with filter by identifier, store and activity
      *
-     * @param string $identifier
      * @param list<int|string>|int $store
-     * @param int $isActive
-     * @return Maho\Db\Select
      */
-    protected function _getLoadByIdentifierSelect($identifier, $store, $isActive = null)
+    protected function _getLoadByIdentifierSelect(string $identifier, array|int $store, ?int $isActive = null): Maho\Db\Select
     {
         $select = $this->_getReadAdapter()->select()
             ->from(['cp' => $this->getMainTable()])
@@ -570,10 +567,9 @@ class Mage_Cms_Model_Resource_Page extends Mage_Core_Model_Resource_Db_Abstract
     /**
      * Get store ids to which specified item is assigned
      *
-     * @param int|string $pageId
      * @return list<int>
      */
-    public function lookupStoreIds($pageId)
+    public function lookupStoreIds(int|string $pageId): array
     {
         $adapter = $this->_getReadAdapter();
 

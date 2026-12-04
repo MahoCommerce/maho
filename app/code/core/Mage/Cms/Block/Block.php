@@ -59,7 +59,7 @@ class Mage_Cms_Block_Block extends Mage_Core_Block_Abstract
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    public function getCacheKeyInfo()
+    public function getCacheKeyInfo(): array
     {
         $blockId = $this->getBlockId();
         if ($blockId) {

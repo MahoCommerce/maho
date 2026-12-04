@@ -38,14 +38,14 @@ class Mage_Weee_Model_Tax extends Mage_Core_Model_Abstract
      *
      * @var list<string>|null
      */
-    protected $_allAttributes = null;
+    protected ?array $_allAttributes = null;
 
     /**
      * Cache product discounts
      *
      * @var array<string, int>
      */
-    protected $_productDiscounts = [];
+    protected array $_productDiscounts = [];
 
     /**
      * Tax helper
@@ -103,10 +103,9 @@ class Mage_Weee_Model_Tax extends Mage_Core_Model_Abstract
     /**
      * Get a list of Weee attribute codes
      *
-     * @param bool $forceEnabled
      * @return list<string>
      */
-    public function getWeeeAttributeCodes($forceEnabled = false)
+    public function getWeeeAttributeCodes(bool $forceEnabled = false): array
     {
         return $this->getWeeeTaxAttributeCodes($forceEnabled);
     }
@@ -114,10 +113,9 @@ class Mage_Weee_Model_Tax extends Mage_Core_Model_Abstract
     /**
      * Retrieve Weee tax attribute codes
      *
-     * @param bool $forceEnabled
      * @return list<string>
      */
-    public function getWeeeTaxAttributeCodes($forceEnabled = false)
+    public function getWeeeTaxAttributeCodes(bool $forceEnabled = false): array
     {
         if (!$forceEnabled && !Mage::helper('weee')->isEnabled()) {
             return [];
@@ -130,22 +128,16 @@ class Mage_Weee_Model_Tax extends Mage_Core_Model_Abstract
     /**
      * Get Weee amounts associated with a product
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param Mage_Sales_Model_Quote_Address $shipping
-     * @param Mage_Sales_Model_Quote_Address $billing
-     * @param int|Mage_Core_Model_Website|null|string|true $website
-     * @param bool $calculateTax
-     * @param bool $ignoreDiscount
      * @return list<\Maho\DataObject>
      */
     public function getProductWeeeAttributes(
-        $product,
-        $shipping = null,
-        $billing = null,
-        $website = null,
-        $calculateTax = null,
-        $ignoreDiscount = false,
-    ) {
+        Mage_Catalog_Model_Product $product,
+        ?Mage_Sales_Model_Quote_Address $shipping = null,
+        ?Mage_Sales_Model_Quote_Address $billing = null,
+        Mage_Core_Model_Website|int|string|true|null $website = null,
+        ?bool $calculateTax = null,
+        bool $ignoreDiscount = false,
+    ): array {
         $result = [];
         $allWeee = $this->getWeeeTaxAttributeCodes();
         if (!$allWeee) {

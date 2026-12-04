@@ -57,7 +57,7 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
      *
      * @var array{}|array{ratingIds: list<int|string>, entityPkValue: ?int}
      */
-    private $_deleteCache   = [];
+    private array $_deleteCache = [];
 
     #[\Override]
     protected function _construct(): void
@@ -355,10 +355,9 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Get rating IDs from review votes
      *
-     * @param int $reviewId
      * @return list<int|string>
      */
-    protected function _loadVotedRatingIds($reviewId)
+    protected function _loadVotedRatingIds(int|string|null $reviewId): array
     {
         $adapter = $this->_getReadAdapter();
         if (empty($reviewId) || !Mage::helper('review')->isModuleEnabled('Mage_Rating')) {
@@ -376,14 +375,9 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
      * Useful, when changing the review.
      *
      * @param list<int|string> $ratingIds
-     * @param int $entityPkValue
-     * @return $this
      */
-    protected function _aggregateRatings($ratingIds, $entityPkValue)
+    protected function _aggregateRatings(array $ratingIds, ?int $entityPkValue): static
     {
-        if ($ratingIds && !is_array($ratingIds)) {
-            $ratingIds = [(int) $ratingIds];
-        }
         if ($ratingIds && $entityPkValue
             && ($resource = Mage::getResourceSingleton('rating/rating_option'))
         ) {

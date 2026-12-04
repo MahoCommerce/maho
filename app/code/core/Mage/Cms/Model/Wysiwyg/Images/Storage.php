@@ -37,7 +37,7 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
      *
      * @var array<int|string, array<mixed>|string>|string|null
      */
-    protected $_configAsArray;
+    protected array|string|null $_configAsArray = null;
 
     public function getMount(): Mount
     {
@@ -209,19 +209,19 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
     /**
      * Create new directory in storage
      *
-     * @param string $name New directory name
+     * @param ?string $name New directory name
      * @param string $path Parent directory path
      * @throws Mage_Core_Exception
      * @return array{name: string, short_name: string, path: string, id: string} New directory info
      */
-    public function createDirectory($name, $path)
+    public function createDirectory(?string $name, string $path): array
     {
         $name = (string) $name;
         if (!preg_match(self::DIRECTORY_NAME_REGEXP, $name)) {
             Mage::throwException(Mage::helper('cms')->__('Invalid folder name. Please, use alphanumeric characters, underscores and dashes.'));
         }
         $mount = $this->getMount();
-        $path = $this->pathInRoot((string) $path, true);
+        $path = $this->pathInRoot($path, true);
         if ($path === null || !$mount->directoryExists($path)) {
             $path = $this->getHelper()->getStorageRootPath();
         }
@@ -306,12 +306,12 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
      * Upload and resize new file
      *
      * @param string $targetPath Target directory
-     * @param string $type Type of storage, e.g. image, media etc.
+     * @param ?string $type Type of storage, e.g. image, media etc.
      * @param string $fileId The name of the upload field
      * @return array<string, string|int>
      * @throws Mage_Core_Exception
      */
-    public function uploadFile($targetPath, $type = null, string $fileId = 'image')
+    public function uploadFile(string $targetPath, ?string $type = null, string $fileId = 'image'): array
     {
         $uploader = Mage::getModel('core/file_uploader', $fileId);
         if ($allowed = $this->getAllowedExtensions($type)) {
@@ -490,7 +490,7 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
      *
      * @return array<int|string, array<mixed>|string>|string
      */
-    public function getConfigAsArray()
+    public function getConfigAsArray(): array|string
     {
         if (!$this->_configAsArray) {
             $this->_configAsArray = $this->getConfig()->asCanonicalArray();
@@ -517,14 +517,14 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
     /**
      * Prepare allowed_extensions config settings
      *
-     * @param string $type Type of storage, e.g. image, media etc.
+     * @param ?string $type Type of storage, e.g. image, media etc.
      * @return list<string> Array of allowed file extensions
      */
-    public function getAllowedExtensions($type = null)
+    public function getAllowedExtensions(?string $type = null): array
     {
         $extensions = $this->getConfigData('extensions');
 
-        if (is_string($type) && array_key_exists("{$type}_allowed", $extensions)) {
+        if ($type !== null && array_key_exists("{$type}_allowed", $extensions)) {
             $allowed = $extensions["{$type}_allowed"];
         } else {
             $allowed = $extensions['allowed'];
