@@ -251,11 +251,10 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
     /**
      * Retrieve Skin URL directive
      *
-     * @param array $construction
-     * @return string
+     * @param array<int, string> $construction
      * @throws Exception
      */
-    public function skinDirective($construction)
+    public function skinDirective(array $construction): string
     {
         $params = $this->_getIncludeParameters($construction[2]);
         $params['_absolute'] = $this->_useAbsoluteLinks;
@@ -313,10 +312,9 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
     /**
      * Retrieve media file URL directive
      *
-     * @param array $construction
-     * @return string
+     * @param array<int, string> $construction
      */
-    public function mediaDirective($construction)
+    public function mediaDirective(array $construction): string
     {
         $params = $this->_getIncludeParameters($construction[2]);
         return Mage::getBaseUrl('media') . $params['url'];

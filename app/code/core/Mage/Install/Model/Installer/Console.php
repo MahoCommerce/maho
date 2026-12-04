@@ -13,16 +13,16 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
     /**
      * Available options
      *
-     * @var array|null
+     * @var array<string, array{required?: bool, comment: string}>|null
      */
-    protected $_options;
+    protected ?array $_options = null;
 
     /**
-     * Script arguments
+     * Script arguments. An argument without a value is true.
      *
-     * @var array
+     * @var array<string, string|true>
      */
-    protected $_args = [];
+    protected array $_args = [];
 
     /**
      * Installer data model to store data between installations steps
@@ -41,9 +41,9 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
     /**
      * Get available options list
      *
-     * @return array
+     * @return array<string, array{required?: bool, comment: string}>
      */
-    protected function _getOptions()
+    protected function _getOptions(): array
     {
         $this->_options ??= [
             'license_agreement_accepted'    => ['required' => true, 'comment' => ''],
@@ -75,12 +75,11 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
     /**
      * Set and validate arguments
      *
-     * @param array $args
-     * @return bool
+     * @param list<string> $args
      */
-    public function setArgs($args = null)
+    public function setArgs(array $args = []): bool
     {
-        if (empty($args)) {
+        if ($args === []) {
             // take server args
             $args = $_SERVER['argv'];
         }
@@ -185,9 +184,9 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
     /**
      * Get all errors
      *
-     * @return array
+     * @return array<string>
      */
-    public function getErrors()
+    public function getErrors(): array
     {
         return $this->_getDataModel()->getErrors();
     }

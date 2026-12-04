@@ -41,9 +41,9 @@ class Mage_Cms_Model_Resource_Page_Collection extends Mage_Core_Model_Resource_D
      * Returns pairs identifier - title for unique identifiers
      * and pairs identifier|page_id - title for non-unique after first
      *
-     * @return array
+     * @return list<array{value: string, label: ?string}>
      */
-    public function toOptionIdArray()
+    public function toOptionIdArray(): array
     {
         $res = [];
         $existingIdentifiers = [];

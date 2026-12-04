@@ -28,6 +28,8 @@ class Mage_Newsletter_Model_Resource_Queue extends Mage_Core_Model_Resource_Db_A
 
     /**
      * Add subscribers to queue
+     *
+     * @param list<int> $subscriberIds
      */
     public function addSubscribersToQueue(Mage_Newsletter_Model_Queue $queue, array $subscriberIds): void
     {
@@ -115,6 +117,8 @@ class Mage_Newsletter_Model_Resource_Queue extends Mage_Core_Model_Resource_Db_A
 
     /**
      * Empty unless Maho_CustomerSegmentation, which owns the column, is enabled.
+     *
+     * @return list<int>
      */
     public function getSegmentIds(Mage_Newsletter_Model_Queue $queue): array
     {
@@ -183,12 +187,7 @@ class Mage_Newsletter_Model_Resource_Queue extends Mage_Core_Model_Resource_Db_A
             ['queue_id = ?' => $queue->getId()],
         );
 
-        $stores = $queue->getStores();
-        if (!is_array($stores)) {
-            $stores = [];
-        }
-
-        foreach ($stores as $storeId) {
+        foreach ($queue->getStores() as $storeId) {
             $data = [];
             $data['store_id'] = $storeId;
             $data['queue_id'] = $queue->getId();
@@ -203,19 +202,15 @@ class Mage_Newsletter_Model_Resource_Queue extends Mage_Core_Model_Resource_Db_A
     /**
      * Returns queue linked stores
      *
-     * @return array
+     * @return list<int>
      */
-    public function getStores(Mage_Newsletter_Model_Queue $queue)
+    public function getStores(Mage_Newsletter_Model_Queue $queue): array
     {
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()->from($this->getTable('newsletter/queue_store_link'), 'store_id')
             ->where('queue_id = :queue_id');
 
-        if (!($result = $adapter->fetchCol($select, ['queue_id' => $queue->getId()]))) {
-            $result = [];
-        }
-
-        return $result;
+        return array_map(intval(...), $adapter->fetchCol($select, ['queue_id' => $queue->getId()]));
     }
 
     /**

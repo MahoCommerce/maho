@@ -28,6 +28,8 @@ class Mage_Sitemap_Model_Sitemap extends Mage_Core_Model_Abstract
 
     /**
      * Array to store generated sitemap files for index
+     *
+     * @var list<array{filename: string, lastmod: string}>
      */
     protected array $_sitemapFiles = [];
 
@@ -398,6 +400,8 @@ class Mage_Sitemap_Model_Sitemap extends Mage_Core_Model_Abstract
 
     /**
      * Write a single sitemap file for a collection page
+     *
+     * @param array<int, \Maho\DataObject> $items
      */
     public function writeSingleSitemapFile(string $type, array $items, string $baseUrl, string $lastmod, string $changefreq, float $priority, int $pageNumber, int $totalItems, int $maxUrlsPerFile): void
     {

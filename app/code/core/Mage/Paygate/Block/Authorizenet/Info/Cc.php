@@ -86,9 +86,9 @@ class Mage_Paygate_Block_Authorizenet_Info_Cc extends Mage_Payment_Block_Info_Cc
     /**
      * Retrieve credit cards info
      *
-     * @return array
+     * @return list<array<string, mixed>>
      */
-    public function getCards()
+    public function getCards(): array
     {
         $cardsData = $this->getMethod()->getCardsStorage()->getCards();
         $cards = [];

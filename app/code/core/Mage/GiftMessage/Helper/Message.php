@@ -35,9 +35,9 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
     /**
      * Inner cache
      *
-     * @var array
+     * @var array<string, mixed>
      */
-    protected $_innerCache = [];
+    protected array $_innerCache = [];
 
     /**
      * Retrieve inline giftmessage edit form for specified entity

@@ -12,6 +12,9 @@ declare(strict_types=1);
 
 class Mage_Install_Block_Progress extends Mage_Core_Block_Template
 {
+    /**
+     * @param array<string, mixed> $args
+     */
     public function __construct(array $args = [])
     {
         parent::__construct($args);

@@ -10,6 +10,9 @@
 
 class Mage_Paygate_Model_Authorizenet_Source_PaymentAction
 {
+    /**
+     * @return list<array{value: string, label: string}>
+     */
     public function toOptionArray(): array
     {
         return [

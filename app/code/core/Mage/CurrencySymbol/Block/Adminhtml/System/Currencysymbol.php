@@ -8,14 +8,17 @@
  * @package Mage_CurrencySymbol
  */
 
+/**
+ * @phpstan-import-type SymbolRow from Mage_CurrencySymbol_Model_System_Currencysymbol
+ */
 class Mage_CurrencySymbol_Block_Adminhtml_System_Currencysymbol extends Mage_Adminhtml_Block_Widget_Form
 {
     /**
      * Custom currency symbol properties
      *
-     * @var array
+     * @var array<string, SymbolRow>
      */
-    protected $_symbolsData = [];
+    protected array $_symbolsData = [];
 
     /**
      * Prepares layout
@@ -88,9 +91,9 @@ class Mage_CurrencySymbol_Block_Adminhtml_System_Currencysymbol extends Mage_Adm
     /**
      * Returns Custom currency symbol properties
      *
-     * @return array
+     * @return array<string, SymbolRow>
      */
-    public function getCurrencySymbolsData()
+    public function getCurrencySymbolsData(): array
     {
         if (!$this->_symbolsData) {
             $this->_symbolsData =  Mage::getModel('currencysymbol/system_currencysymbol')

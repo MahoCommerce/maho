@@ -133,9 +133,9 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
     /**
      * Fields that should be replaced in debug with '***'
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_debugReplacePrivateDataKeys = [];
+    protected array $_debugReplacePrivateDataKeys = [];
 
     /**
      * Check order availability
@@ -271,10 +271,9 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
     /**
      * Fetch transaction info
      *
-     * @param string $transactionId
-     * @return array
+     * @return array<string, mixed>
      */
-    public function fetchTransactionInfo(Mage_Payment_Model_Info $payment, $transactionId)
+    public function fetchTransactionInfo(Mage_Payment_Model_Info $payment, ?string $transactionId): array
     {
         return [];
     }

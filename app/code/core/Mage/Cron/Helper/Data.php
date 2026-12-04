@@ -10,11 +10,19 @@
 
 declare(strict_types=1);
 
+/**
+ * @phpstan-type CompiledJob array{module: string, alias: string, method: string, schedule: ?string, config_path: ?string}
+ * @phpstan-type ConfiguredJob array{job_code: string, model_method: string, cron_expr: string, config_path: string, enabled: bool}
+ * @phpstan-type LastExecution array{executed_at: string, finished_at: ?string, status: string, duration: ?int}
+ */
 class Mage_Cron_Helper_Data extends Mage_Core_Helper_Abstract
 {
     #[\Override]
     protected $_moduleName = 'Mage_Cron';
 
+    /**
+     * @return array<string, ConfiguredJob>
+     */
     public function getConfiguredJobs(): array
     {
         $jobs = [];
@@ -67,6 +75,9 @@ class Mage_Cron_Helper_Data extends Mage_Core_Helper_Abstract
         return $result;
     }
 
+    /**
+     * @param CompiledJob $jobDef
+     */
     public function resolveCompiledCronExpr(array $jobDef): string
     {
         $cronExpr = '';
@@ -129,6 +140,9 @@ class Mage_Cron_Helper_Data extends Mage_Core_Helper_Abstract
         return $this->_buildFieldDescription($parts);
     }
 
+    /**
+     * @param list<string> $parts
+     */
     protected function _buildFieldDescription(array $parts): string
     {
         $labels = [];
@@ -177,12 +191,18 @@ class Mage_Cron_Helper_Data extends Mage_Core_Helper_Abstract
         return null;
     }
 
+    /**
+     * @return LastExecution|null
+     */
     public function getLastExecution(string $jobCode): ?array
     {
         $all = $this->getAllLastExecutions();
         return $all[$jobCode] ?? null;
     }
 
+    /**
+     * @return array<string, LastExecution>
+     */
     public function getAllLastExecutions(): array
     {
         static $cache = null;
@@ -261,6 +281,9 @@ class Mage_Cron_Helper_Data extends Mage_Core_Helper_Abstract
         $this->setJobsEnabled([$jobCode], $enabled);
     }
 
+    /**
+     * @param list<string> $jobCodes
+     */
     public function setJobsEnabled(array $jobCodes, bool $enabled): void
     {
         foreach ($jobCodes as $jobCode) {

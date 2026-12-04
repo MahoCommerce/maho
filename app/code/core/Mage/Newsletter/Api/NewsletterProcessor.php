@@ -34,6 +34,9 @@ final class NewsletterProcessor extends \Maho\ApiPlatform\Processor
         };
     }
 
+    /**
+     * @param array<string, mixed> $context
+     */
     private function subscribe(NewsletterSubscription $data, array $context): NewsletterSubscription
     {
         $input = $context['args']['input'] ?? [];

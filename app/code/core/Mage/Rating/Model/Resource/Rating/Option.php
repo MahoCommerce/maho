@@ -8,6 +8,9 @@
  * @package Mage_Rating
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Rating_Model_Resource_Rating_Option extends Mage_Core_Model_Resource_Db_Abstract
 {
     /**
@@ -55,9 +58,9 @@ class Mage_Rating_Model_Resource_Rating_Option extends Mage_Core_Model_Resource_
     /**
      * Option data
      *
-     * @var array
+     * @var array<string, DbValue>|null
      */
-    protected $_optionData;
+    protected ?array $_optionData = null;
 
     /**
      * Option id
@@ -227,10 +230,9 @@ class Mage_Rating_Model_Resource_Rating_Option extends Mage_Core_Model_Resource_
      * Load object data by optionId
      * Method renamed from 'load'.
      *
-     * @param int $optionId
-     * @return array
+     * @return array<string, DbValue>|false
      */
-    public function loadDataById($optionId)
+    public function loadDataById(int|string $optionId): array|false
     {
         if (!$this->_optionData || $this->_optionId != $optionId) {
             $adapter = $this->_getReadAdapter();
@@ -240,7 +242,7 @@ class Mage_Rating_Model_Resource_Rating_Option extends Mage_Core_Model_Resource_
 
             $data = $adapter->fetchRow($select, [':option_id' => $optionId]);
 
-            $this->_optionData = $data;
+            $this->_optionData = $data === false ? null : $data;
             $this->_optionId = $optionId;
             return $data;
         }
