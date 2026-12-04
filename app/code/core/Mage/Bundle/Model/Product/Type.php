@@ -674,17 +674,8 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
             if (!empty($selectionIds)) {
                 $selections = $this->getSelectionsByIds($selectionIds, $product);
 
-                // A radio or drop-down option takes one selection, so only the first selection of each stays
-                $singleChoiceOptionIds = [];
-                foreach ($selections->getItems() as $key => $selection) {
-                    $selectedOption = $optionsCollection->getItemById($selection->getOptionId());
-                    if (!$selectedOption || $selectedOption->isMultiSelection()) {
-                        continue;
-                    }
-                    if (isset($singleChoiceOptionIds[$selectedOption->getId()])) {
-                        $selections->removeItemByKey($key);
-                    }
-                    $singleChoiceOptionIds[$selectedOption->getId()] = true;
+                if ($this->hasManySelectionsInSingleChoiceOption($selections->getColumnValues('option_id'), $optionsCollection)) {
+                    return $this->getSpecifyOptionMessage();
                 }
 
                 // Check if added selections are still on sale
@@ -826,6 +817,17 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     public function getSpecifyOptionMessage()
     {
         return Mage::helper('bundle')->__('Please specify product option(s).');
+    }
+
+    /**
+     * Return true when a radio or drop-down option of $optionsCollection has more than one selection.
+     * $selectionOptionIds holds the option ID of each selection.
+     *
+     * @param list<int|string> $selectionOptionIds
+     */
+    protected function hasManySelectionsInSingleChoiceOption(array $selectionOptionIds, Mage_Bundle_Model_Resource_Option_Collection $optionsCollection): bool
+    {
+        return array_any(array_count_values($selectionOptionIds), fn($count, $optionId) => $count > 1 && !$optionsCollection->getItemById($optionId)?->isMultiSelection());
     }
 
     /**
@@ -1064,7 +1066,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
         }
 
         $skipSaleableCheck = Mage::helper('catalog/product')->getSkipSaleableCheck();
-        $selectionCounts = [];
+        $selectionOptionIds = [];
         foreach ($selectionIds as $selectionId) {
             $selection = $productSelections->getItemById($selectionId);
             if (!$selection || (!$selection->isSalable() && !$skipSaleableCheck)) {
@@ -1072,19 +1074,17 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
                     Mage::helper('bundle')->__('Selected required options are not available.'),
                 );
             }
-            $optionId = (int) $selection->getOptionId();
-            $selectionCounts[$optionId] = ($selectionCounts[$optionId] ?? 0) + 1;
+            $selectionOptionIds[] = (int) $selection->getOptionId();
         }
 
         // The item can come from a cart that is older than the checks of _prepareProduct(), so check its selections again
         $product->getTypeInstance(true)->setStoreFilter($product->getStoreId(), $product);
         $optionsCollection = $this->getOptionsCollection($product);
+        if ($this->hasManySelectionsInSingleChoiceOption($selectionOptionIds, $optionsCollection)) {
+            Mage::throwException($this->getSpecifyOptionMessage());
+        }
         foreach ($optionsCollection->getItems() as $option) {
-            $count = $selectionCounts[(int) $option->getId()] ?? 0;
-            if ($count > 1 && !$option->isMultiSelection()) {
-                Mage::throwException($this->getSpecifyOptionMessage());
-            }
-            if ($option->getRequired() && $count === 0) {
+            if ($option->getRequired() && !in_array((int) $option->getId(), $selectionOptionIds, true)) {
                 Mage::throwException(
                     Mage::helper('bundle')->__('Required options are not selected.'),
                 );

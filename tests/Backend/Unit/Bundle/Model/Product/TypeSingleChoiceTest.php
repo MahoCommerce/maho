@@ -37,7 +37,7 @@ beforeEach(function (): void {
 });
 
 describe('Mage_Bundle_Model_Product_Type::prepareForCartAdvanced()', function () {
-    it('keeps one selection of a radio option', function (): void {
+    it('refuses two selections of a radio option', function (): void {
         $selections = new \Maho\Data\Collection();
         foreach ([50, 51, 60, 61, 70] as $selectionId) {
             $selections->addItem($this->selections[$selectionId]);
@@ -55,8 +55,7 @@ describe('Mage_Bundle_Model_Product_Type::prepareForCartAdvanced()', function ()
             Mage_Catalog_Model_Product_Type_Abstract::PROCESS_MODE_FULL,
         );
 
-        expect($result)->toBeArray()
-            ->and($result[0]->getCustomOption('bundle_selection_ids')->getValue())->toBe('[50,60,61,70]');
+        expect($result)->toBe(Mage::helper('bundle')->__('Please specify product option(s).'));
     });
 });
 
