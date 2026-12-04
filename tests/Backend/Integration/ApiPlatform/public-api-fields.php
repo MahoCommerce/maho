@@ -37,6 +37,18 @@ return [
     'AgreementAcceptance' => [
         'agreementId', 'agreementName', 'agreementVersion', 'context', 'createdAt', 'extensions', 'id', 'orderId',
     ],
+    'AnalyticsDataset' => [
+        'code', 'extensions',
+    ],
+    'AnalyticsExplanation' => [
+        'dataset', 'extensions',
+    ],
+    'AnalyticsRecords' => [
+        'dataset', 'extensions',
+    ],
+    'AnalyticsReport' => [
+        'dataset', 'extensions',
+    ],
     'AttributeSet' => [
         'attributeCodes', 'attributeSetName', 'extensions', 'groups', 'id',
     ],
@@ -211,18 +223,6 @@ return [
         'addedAt', 'extensions', 'id', 'modifiedAt', 'origTemplateCode', 'origTemplateVariables',
         'templateCode', 'templateSenderEmail', 'templateSenderName', 'templateStyles',
         'templateSubject', 'templateText', 'templateType',
-    ],
-    'AnalyticsDataset' => [
-        'code', 'extensions',
-    ],
-    'AnalyticsExplanation' => [
-        'dataset', 'extensions',
-    ],
-    'AnalyticsRecords' => [
-        'dataset', 'extensions',
-    ],
-    'AnalyticsReport' => [
-        'dataset', 'extensions',
     ],
     'GiftCard' => [
         'balance', 'code', 'createdAt', 'currencyCode', 'emailScheduledAt', 'emailSentAt', 'expiresAt',
