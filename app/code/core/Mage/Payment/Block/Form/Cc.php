@@ -30,9 +30,9 @@ class Mage_Payment_Block_Form_Cc extends Mage_Payment_Block_Form
     /**
      * Retrieve availables credit card types
      *
-     * @return array
+     * @return array<string, string>
      */
-    public function getCcAvailableTypes()
+    public function getCcAvailableTypes(): array
     {
         $types = $this->_getConfig()->getCcTypes();
         if ($method = $this->getMethod()) {
@@ -52,14 +52,13 @@ class Mage_Payment_Block_Form_Cc extends Mage_Payment_Block_Form
     /**
      * Retrieve credit card expire months
      *
-     * @return array
+     * @return array<int, string>
      */
-    public function getCcMonths()
+    public function getCcMonths(): array
     {
         $months = $this->getData('cc_months');
         if (is_null($months)) {
-            $months[0] =  $this->__('Month');
-            $months = array_merge($months, $this->_getConfig()->getMonths());
+            $months = [0 => $this->__('Month')] + $this->_getConfig()->getMonths();
             $this->setData('cc_months', $months);
         }
         return $months;
@@ -68,9 +67,9 @@ class Mage_Payment_Block_Form_Cc extends Mage_Payment_Block_Form
     /**
      * Retrieve credit card expire years
      *
-     * @return array
+     * @return array<int, int|string>
      */
-    public function getCcYears()
+    public function getCcYears(): array
     {
         $years = $this->getData('cc_years');
         if (is_null($years)) {
@@ -114,17 +113,15 @@ class Mage_Payment_Block_Form_Cc extends Mage_Payment_Block_Form
         return false;
     }
 
-    /*
-    * solo/switch card start year
-    * @return array
-    */
     /**
-     * @return array
+     * Retrieve the solo/switch card start years
+     *
+     * @return array<int, int|string>
      */
-    public function getSsStartYears()
+    public function getSsStartYears(): array
     {
         $years = [];
-        $first = date('Y');
+        $first = (int) date('Y');
 
         for ($index = 5; $index >= 0; $index--) {
             $year = $first - $index;
