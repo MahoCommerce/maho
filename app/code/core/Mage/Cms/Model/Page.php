@@ -341,7 +341,7 @@ class Mage_Cms_Model_Page extends Mage_Core_Model_Abstract
     /**
      * @param list<int>|int|null $value
      */
-    public function setStoreId(array|int|string|null $value): static
+    public function setStoreId(array|int|null $value): static
     {
         return $this->setData('store_id', $value);
     }
