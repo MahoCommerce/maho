@@ -35,7 +35,7 @@ beforeEach(function (): void {
         ->save()
         ->getId();
 
-    $this->cart = Mage::getService('checkout/cart');
+    $this->cart = new Tests\Helpers\BackportCart();
     $this->quote = $this->cart->create(null, $this->storeId)->setCustomerGroupId($this->groupId);
     $address = ['country_id' => 'US', 'region_id' => 12, 'postcode' => '90210'];
     $this->quote->getBillingAddress()->addData($address);
@@ -100,7 +100,7 @@ function addCartFeeEligibilityProduct(
         price: $price,
     );
     $product = Mage::getModel('catalog/product')->setStoreId((int) $store->getId())->load($fixture['product']->getId());
-    Mage::getService('checkout/cart')->addProduct($quote, $product, new Maho\DataObject(['qty' => $qty]), save: false);
+    new Tests\Helpers\BackportCart()->addProduct($quote, $product, new Maho\DataObject(['qty' => $qty]), save: false);
     return $quote->getItemByProduct($product);
 }
 
@@ -194,7 +194,6 @@ it('applies stacked percentages to the remaining price of the eligible units', f
 ]);
 
 it('uses the discount rate of a registered to-percent rule for both merchandise and fixed product taxes', function (): void {
-    Mage::getConfig()->setNode(Mage_SalesRule_Model_Rule::XML_PATH_SIMPLE_ACTIONS . '/to_percent', '1');
     $item = addCartFeeEligibilityProduct($this->quote, $this->feeAttribute, 5.0);
     cartFeeEligibilityRule($this->websiteId, $this->groupId, 20.0, 0);
     cartFeeEligibilityRule($this->websiteId, $this->groupId, 75.0, 1, Mage_SalesRule_Model_Rule::TO_PERCENT_ACTION, maximumQty: 2.0);

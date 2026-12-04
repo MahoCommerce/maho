@@ -56,7 +56,7 @@ it('apportions cart discounts on fixed product taxes in each currency on every c
             ->setStopRulesProcessing(false)
             ->save();
 
-        $cart = Mage::getService('checkout/cart');
+        $cart = new Tests\Helpers\BackportCart();
         $quote = $cart->create(null, $storeId)->setCustomerGroupId($groupId);
         $address = ['country_id' => 'US', 'region_id' => 12, 'postcode' => '90210'];
         $quote->getBillingAddress()->addData($address);

@@ -25,7 +25,7 @@ it('refunds the shipping discount that was charged to another invoice', function
         [$order, $items, $invoices] = createSplitShippingRefundOrder($prices, $rate, $shipping, $shippingDiscount, $quantities);
         $baseTotal = (float) $order->getBaseTotalPaid();
         $saleTotal = (float) $order->getTotalPaid();
-        $documents = Mage::getService('sales/order_document');
+        $documents = new Tests\Helpers\BackportDocuments();
         $linkedTotals = [];
         foreach ($refunds as $refund) {
             [$sku, $expectedSale, $expectedBase, $expectedBaseDiscount] = $refund;
@@ -158,7 +158,7 @@ it('uses the registered shipping discount on a previously loaded order', functio
             decimalQuantities: true,
             preloadInvoices: $preloadInvoices,
         );
-        $documents = Mage::getService('sales/order_document');
+        $documents = new Tests\Helpers\BackportDocuments();
         $half = ['qtys' => [(int) $items['replacement']->getId() => 0.5]];
         $invoice = $invoices['discount'];
         $payment = $order->getPayment();
@@ -263,7 +263,7 @@ it('includes the refunded tax when applying the shipping discount from the captu
         Mage::register('split_shipping_refund_payment_calls', $calls);
 
         $data = ['qtys' => [$item->getId() => 1.0], 'adjustment_negative' => $fee];
-        $documents = Mage::getService('sales/order_document');
+        $documents = new Tests\Helpers\BackportDocuments();
         for ($i = 0; $i < $qty; ++$i) {
             $order = Mage::getModel('sales/order')->load($order->getId());
             $invoice = Mage::getModel('sales/order_invoice')->load($invoice->getId());
@@ -354,7 +354,7 @@ it('keeps a refundable cent on each whole item when its tax covers the shipping 
         $store->setConfig($paymentPath, SplitShippingRefundPaymentDouble::class);
         $calls = new Maho\DataObject(['requests' => []]);
         Mage::register('split_shipping_refund_payment_calls', $calls);
-        $documents = Mage::getService('sales/order_document');
+        $documents = new Tests\Helpers\BackportDocuments();
         foreach ($skus as $index => $return) {
             [$sku, $qty, $fee] = is_array($return) ? $return : [$return, 1, 0.0];
             $order = Mage::getModel('sales/order')->load($order->getId());
@@ -424,7 +424,7 @@ it('refunds the tax charged by the split invoice when the same items were also o
         $calls = new Maho\DataObject(['requests' => []]);
         Mage::register('split_shipping_refund_payment_calls', $calls);
 
-        $documents = Mage::getService('sales/order_document');
+        $documents = new Tests\Helpers\BackportDocuments();
         $order = Mage::getModel('sales/order')->load($order->getId());
         $source = Mage::getModel('sales/order_invoice')->load($source->getId());
         $fee = ['qtys' => [$items['a']->getId() => 1], 'adjustment_negative' => 0.02];
@@ -487,7 +487,7 @@ it('ignores historical header VAT above the share charged for the returned item'
         $order->setBaseDiscountAmount(-5.0 - $discount)->setBaseDiscountInvoiced(-5.0 - $discount)
             ->setBaseTaxAmount($tax)->setBaseTaxInvoiced($tax)
             ->setBaseGrandTotal(15.0 + $amount)->setBaseTotalPaid(15.0 + $amount)->setBaseTotalInvoiced(15.0 + $amount)->save();
-        $documents = Mage::getService('sales/order_document');
+        $documents = new Tests\Helpers\BackportDocuments();
         $first = $documents->refund(
             $order,
             ['qtys' => [$items['first']->getId() => 1]],
@@ -554,7 +554,7 @@ it('keeps the historical tax cent left after the first unit was refunded', funct
         $order->setBaseDiscountAmount(-5.0 - $shippingDiscount)->setBaseDiscountInvoiced(-5.0 - $shippingDiscount)
             ->setBaseTaxAmount($tax)->setBaseTaxInvoiced($tax)
             ->setBaseGrandTotal(15.0 + $capture)->setBaseTotalPaid(15.0 + $capture)->setBaseTotalInvoiced(15.0 + $capture)->save();
-        $documents = Mage::getService('sales/order_document');
+        $documents = new Tests\Helpers\BackportDocuments();
         if ($firstHistory === 'after shipping') {
             $documents->refund($order, ['qtys' => [$items['shipping']->getId() => 1]], invoice: $invoices['shipping']);
         }
@@ -644,7 +644,7 @@ it('keeps shipping VAT outside the historic merchandise amount used for the spli
         $order->setBaseDiscountAmount(-6.26)->setBaseDiscountInvoiced(-6.26)->setBaseShippingTaxAmount($billedShippingTax)
             ->setBaseTaxAmount(0.26 + $billedShippingTax)->setBaseTaxInvoiced(0.26 + $billedShippingTax)
             ->setBaseGrandTotal($total)->setBaseTotalPaid($total)->setBaseTotalInvoiced($total)->save();
-        $documents = Mage::getService('sales/order_document');
+        $documents = new Tests\Helpers\BackportDocuments();
         if ($staleLedger) {
             $documents->refund($order, ['qtys' => [], 'shipping_amount' => 5.0], beforeRegister: static function ($memo): void {
                 $memo->setBaseShippingAmount(5.0)->setBaseShippingTaxAmount(0.02)->setBaseTaxAmount(0.02)
@@ -726,7 +726,7 @@ it('limits online refunds to each invoice in a recognized split shipping pair', 
             split: $gatewayScenario !== 'ordinary port',
             decimalQuantities: $gatewayScenario === 'partial balance',
         );
-        $documents = Mage::getService('sales/order_document');
+        $documents = new Tests\Helpers\BackportDocuments();
         $store->setConfig($paymentPath, SplitShippingRefundPaymentDouble::class);
         $calls = new Maho\DataObject(['requests' => []]);
         Mage::register('split_shipping_refund_payment_calls', $calls);
@@ -841,7 +841,7 @@ it('completes the shipping discount when the last items are returned together', 
             0.02,
             ['shipping' => 2, 'small' => 3],
         );
-        $documents = Mage::getService('sales/order_document');
+        $documents = new Tests\Helpers\BackportDocuments();
         $large = ['qtys' => [(int) $items['large']->getId() => 1]];
         $shipping = ['qtys' => [(int) $items['shipping']->getId() => 1]];
         $small = ['qtys' => [(int) $items['small']->getId() => 3]];
@@ -876,7 +876,7 @@ it('does not refund a final item when the historical refund already covered the 
             1.0,
             0.01,
         );
-        $documents = Mage::getService('sales/order_document');
+        $documents = new Tests\Helpers\BackportDocuments();
         $source = $invoices['discount'];
         $documents->refund(
             $order,
@@ -912,7 +912,7 @@ it('uses the order shipping discount after the other invoice was already over-re
             10.0,
             1.0,
         );
-        $documents = Mage::getService('sales/order_document');
+        $documents = new Tests\Helpers\BackportDocuments();
         $pastCreditmemo = $documents->refund(
             $order,
             ['qtys' => [(int) $items['large']->getId() => 1]],

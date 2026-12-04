@@ -67,16 +67,16 @@ it('invoices shipping and its discount once in each currency', function (
             $name = 'Shipping tax ' . uniqid();
             $taxClass = Mage::getModel('tax/class')->setClassType(Mage_Tax_Model_Class::TAX_CLASS_TYPE_PRODUCT)
                 ->setClassName($name)->save();
-            $taxRate = Mage::getService('tax/rate')->save(Mage::getModel('tax/calculation_rate')
+            $taxRate = new Tests\Helpers\BackportModelService()->save(Mage::getModel('tax/calculation_rate')
                 ->setCode($name)->setTaxCountryId('US')->setTaxPostcode('*')->setRate(20.0));
-            Mage::getService('tax/rule')->save(Mage::getModel('tax/calculation_rule')
+            new Tests\Helpers\BackportModelService()->save(Mage::getModel('tax/calculation_rule')
                 ->setCode($name)->setPriority(0)->setPosition(0)->setTaxCustomerClass([$customerTaxClass])
                 ->setTaxProductClass([(int) $taxClass->getId()])->setTaxRate([(int) $taxRate->getId()]));
             $store->setConfig('tax/classes/shipping_tax_class', (string) $taxClass->getId());
             $store->setConfig('tax/calculation/apply_after_discount', '0');
         }
 
-        $cart = Mage::getService('checkout/cart');
+        $cart = new Tests\Helpers\BackportCart();
         $quote = $cart->create(null, (int) $store->getId())->setCustomerIsGuest(true)
             ->setCustomerEmail('customer@example.test')->setCustomerFirstname('Sample')->setCustomerLastname('Customer')
             ->setCustomerGroupId($groupId);
@@ -128,7 +128,7 @@ it('invoices shipping and its discount once in each currency', function (
             expect($order->getCouponCode())->toBe($coupon);
         }
 
-        $documents = Mage::getService('sales/order_document');
+        $documents = new Tests\Helpers\BackportDocuments();
         $shippingOnSecondInvoice = $legacyFirst && !$cancelFirst;
         $invoices = [];
         if ($cancelFirst || $legacyFirst) {

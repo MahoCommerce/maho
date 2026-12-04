@@ -83,7 +83,7 @@ it('uses the fixed cart budget within the remaining capacity of every eligible l
                 ->save();
         }
 
-        $cart = Mage::getService('checkout/cart');
+        $cart = new Tests\Helpers\BackportCart();
         $quote = $cart->create(null, $storeId)->setCustomerGroupId((int) $group->getId());
         if ($shippingPrice !== null) {
             foreach (['active' => '1', 'price' => (string) $shippingPrice, 'type' => 'O'] as $field => $value) {

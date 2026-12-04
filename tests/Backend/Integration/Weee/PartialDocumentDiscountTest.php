@@ -74,7 +74,7 @@ it('keeps fixed tax discounts and the paid amounts across partial documents', fu
                 $secondFee->setFrontendLabel('Second fixed tax')->save();
             }
         }
-        $cart = Mage::getService('checkout/cart');
+        $cart = new Tests\Helpers\BackportCart();
         $quote = $cart->create(null, (int) $store->getId())->setCustomerIsGuest(true)
             ->setCustomerEmail('customer@example.test')->setCustomerFirstname('Sample')->setCustomerLastname('Customer')
             ->setCustomerGroupId($groupId);
@@ -151,7 +151,7 @@ it('keeps fixed tax discounts and the paid amounts across partial documents', fu
             $orderItem->save();
         }
         $itemIds = array_map(static fn(Mage_Sales_Model_Order_Item $item): int => (int) $item->getId(), $orderItems);
-        $documents = Mage::getService('sales/order_document');
+        $documents = new Tests\Helpers\BackportDocuments();
         $invoices = [];
         $creditmemos = [];
         if ($variant === 'canceled invoice') {
@@ -538,15 +538,15 @@ it('preserves payment and refunds when fixed taxes round across invoice lines', 
             $name = 'Fixed product tax VAT ' . uniqid();
             $productTaxClassId = (int) Mage::getModel('tax/class')->setClassType('PRODUCT')->setClassName($name)->save()->getId();
             $customerTaxClassId = (int) Mage::getModel('customer/group')->getTaxClassId($groupId);
-            $rate = Mage::getService('tax/rate')->save(Mage::getModel('tax/calculation_rate')
+            $rate = new Tests\Helpers\BackportModelService()->save(Mage::getModel('tax/calculation_rate')
                 ->setCode($name)->setTaxCountryId('US')->setTaxPostcode('*')->setRate(25.0));
-            Mage::getService('tax/rule')->save(Mage::getModel('tax/calculation_rule')->setCode($name)
+            new Tests\Helpers\BackportModelService()->save(Mage::getModel('tax/calculation_rule')->setCode($name)
                 ->setPriority(0)->setPosition(0)->setTaxCustomerClass([$customerTaxClassId])
                 ->setTaxProductClass([$productTaxClassId])->setTaxRate([(int) $rate->getId()]));
         }
         $attribute = 'fpt_cap_' . uniqid();
         WeeeDiscountFixture::createFeeAttribute($attribute);
-        $cart = Mage::getService('checkout/cart');
+        $cart = new Tests\Helpers\BackportCart();
         $quote = $cart->create(null, (int) $store->getId())->setCustomerIsGuest(true)
             ->setCustomerEmail('customer@example.test')->setCustomerFirstname('Sample')->setCustomerLastname('Customer')
             ->setCustomerGroupId($groupId);
@@ -595,7 +595,7 @@ it('preserves payment and refunds when fixed taxes round across invoice lines', 
             $idsBySku[$item->getSku()] = (int) $item->getId();
         }
         $itemIds = array_map(static fn(string $sku): int => $idsBySku[$sku], $skus);
-        $documents = Mage::getService('sales/order_document');
+        $documents = new Tests\Helpers\BackportDocuments();
         $feeHelper = Mage::helper('weee');
         $checkFees = static function (array $items, array $expectedItemIds) use ($feeHelper, $taxOnGross): void {
             $actualItemIds = array_map(
@@ -730,7 +730,7 @@ it('refunds the signed item tax charged on each invoice of a historic order', fu
             $ids[$item->getSku()] = (int) $item->getId();
         }
         $groups = [[$ids['signed-fee-0'], $ids['signed-fee-1']], [$ids['signed-fee-2']]];
-        $service = Mage::getService('sales/order_document');
+        $service = new Tests\Helpers\BackportDocuments();
         $invoices = [];
         foreach ($groups as $index => $group) {
             $order = Mage::getModel('sales/order')->load($orderId);
@@ -796,7 +796,7 @@ it('refunds proportional signed item tax when a customer returns one of two unit
             ->setTaxAmount(-8.0)->setBaseTaxAmount(-10.0);
         $order->addItem($item)->setPayment(Mage::getModel('sales/order_payment')->setMethod('checkmo'));
         $order->save();
-        $documents = Mage::getService('sales/order_document');
+        $documents = new Tests\Helpers\BackportDocuments();
         $order = Mage::getModel('sales/order')->load($order->getId());
         $invoice = $documents->invoice($order, captureCase: Mage_Sales_Model_Order_Invoice::CAPTURE_OFFLINE, sendEmail: false);
         foreach ([$shippingFirst, !$shippingFirst] as $refundShipping) {
@@ -857,7 +857,7 @@ it('preserves the order balance for an adjusted refund without an invoice link',
         $loadOrder = static fn(): Mage_Sales_Model_Order => Mage::getModel('sales/order')->load($orderId);
         $ids = array_map(static fn(Mage_Sales_Model_Order_Item $item): int => (int) $item->getId(), $order->getAllVisibleItems());
         $groups = [[$ids[0], $ids[1]], [$ids[2]]];
-        $service = Mage::getService('sales/order_document');
+        $service = new Tests\Helpers\BackportDocuments();
         $invoices = [];
         // Keep the signed taxes and totals charged by the older invoice collector.
         foreach ([[0.72, 0.99, 3.78, 5.24], [0.01, -0.01, 0.15, 0.19]] as $index => [$tax, $baseTax, $total, $baseTotal]) {
@@ -986,7 +986,7 @@ it('invoices and refunds fixed product tax and a shipping discount over two invo
 
         $attribute = 'shipping_fee_' . uniqid();
         WeeeDiscountFixture::createFeeAttribute($attribute);
-        $cart = Mage::getService('checkout/cart');
+        $cart = new Tests\Helpers\BackportCart();
         $quote = $cart->create(null, (int) $store->getId())->setCustomerIsGuest(true)->setCustomerGroupId($groupId)
             ->setCustomerEmail('customer@example.test')->setCustomerFirstname('Sample')->setCustomerLastname('Customer');
         $address = [
@@ -1018,7 +1018,7 @@ it('invoices and refunds fixed product tax and a shipping discount over two invo
             ->and((float) $order->getTaxAmount())->toEqualWithDelta(0.32, 0.000001)
             ->and((float) $order->getShippingDiscountAmount())->toEqualWithDelta(0.50, 0.000001);
 
-        $documents = Mage::getService('sales/order_document');
+        $documents = new Tests\Helpers\BackportDocuments();
         $invoices = [];
         foreach ([[1, 0, 0], [0, 1, 1]] as $qtys) {
             $order = Mage::getModel('sales/order')->load($orderId);

@@ -43,14 +43,14 @@ it('keeps document amounts in the base currency after the order currency amount 
             $productClass = Mage::getModel('tax/class')->setClassType(Mage_Tax_Model_Class::TAX_CLASS_TYPE_PRODUCT)
                 ->setClassName($fixture)->save();
             $taxClassId = (int) $productClass->getId();
-            $rate = Mage::getService('tax/rate')->save(Mage::getModel('tax/calculation_rate')
+            $rate = new Tests\Helpers\BackportModelService()->save(Mage::getModel('tax/calculation_rate')
                 ->setCode($fixture)->setTaxCountryId('US')->setTaxPostcode('*')->setRate(20.0));
-            Mage::getService('tax/rule')->save(Mage::getModel('tax/calculation_rule')
+            new Tests\Helpers\BackportModelService()->save(Mage::getModel('tax/calculation_rule')
                 ->setCode($fixture)->setPriority(0)->setPosition(0)->setTaxCustomerClass([$customerClassId])
                 ->setTaxProductClass([$taxClassId])->setTaxRate([(int) $rate->getId()]));
         }
 
-        $cart = Mage::getService('checkout/cart');
+        $cart = new Tests\Helpers\BackportCart();
         $quote = $cart->create(null, (int) $store->getId())->setCustomerIsGuest(true)
             ->setCustomerEmail('customer@example.test')->setCustomerFirstname('Sample')->setCustomerLastname('Customer')
             ->setCustomerGroupId($groupId);
@@ -94,7 +94,7 @@ it('keeps document amounts in the base currency after the order currency amount 
         $orderItem = $order->getAllVisibleItems()[0];
         $itemId = (int) $orderItem->getId();
 
-        $documents = Mage::getService('sales/order_document');
+        $documents = new Tests\Helpers\BackportDocuments();
         $invoice = $documents->invoice($order, [$itemId => 2], captureCase: Mage_Sales_Model_Order_Invoice::CAPTURE_OFFLINE, sendEmail: false);
         $invoice = Mage::getModel('sales/order_invoice')->load((int) $invoice->getId());
         $order = Mage::getModel('sales/order')->load((int) $order->getId());

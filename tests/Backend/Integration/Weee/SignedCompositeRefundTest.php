@@ -51,7 +51,7 @@ it('refunds signed item tax on the priced lines of a composite product', functio
             $first[$id] = 1;
             $second[$id]--;
         }
-        $documents = Mage::getService('sales/order_document');
+        $documents = new Tests\Helpers\BackportDocuments();
         $invoices = [];
         foreach ([$first, $second] as $qtys) {
             $order = Mage::getModel('sales/order')->load($orderId);

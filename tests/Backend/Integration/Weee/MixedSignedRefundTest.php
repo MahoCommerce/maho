@@ -52,7 +52,7 @@ it('refunds opposite signed tax components in the order their units are returned
             $items[] = $item;
         }
         $order->save();
-        $documents = Mage::getService('sales/order_document');
+        $documents = new Tests\Helpers\BackportDocuments();
         $order = Mage::getModel('sales/order')->load($order->getId());
         $invoice = $documents->invoice($order, captureCase: Mage_Sales_Model_Order_Invoice::CAPTURE_OFFLINE, sendEmail: false);
         expect($invoice->getBaseTaxAmount())->toBe($baseTaxAmount)->and($invoice->getBaseGrandTotal())->toBe($baseSubtotal + $baseTaxAmount);
@@ -125,7 +125,7 @@ it('refunds the cent of item tax on the invoice that billed it', function (bool 
             $order->addItem($items[$sku]);
         }
         $order->save();
-        $documents = Mage::getService('sales/order_document');
+        $documents = new Tests\Helpers\BackportDocuments();
         $invoices = [];
         $shared = [(int) $items['shared']->getId() => 1];
         $others = [[(int) $items['first']->getId() => 1], [(int) $items['positive']->getId() => 1, (int) $items['negative']->getId() => 1]];

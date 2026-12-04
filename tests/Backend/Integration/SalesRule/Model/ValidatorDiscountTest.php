@@ -114,7 +114,7 @@ it('keeps the same cart discount and total after a storefront currency change', 
     Mage::getModel('directory/currency')->saveRates(['USD' => ['EUR' => 0.72]]);
     $store = setStoreDisplayCurrency('USD', 'USD,EUR');
     $storeId = (int) $store->getId();
-    $cart = Mage::getService('checkout/cart');
+    $cart = new Tests\Helpers\BackportCart();
     $quote = $cart->create(null, $storeId)->setCustomerGroupId($groupId);
     $cart->addProduct($quote, validatorDiscountProduct(0.22, $store), new Maho\DataObject(['qty' => 1]), save: false);
     $cart->collectAndSave($quote);
@@ -151,7 +151,7 @@ it('carries rounding between lines during each totals collection', function (
     $groupId = (int) $this->group->getId();
     validatorDiscountRule($groupId, amount: $percent);
     $store = Mage::app()->getStore(1);
-    $cart = Mage::getService('checkout/cart');
+    $cart = new Tests\Helpers\BackportCart();
     $quote = $cart->create(null, (int) $store->getId())->setCustomerGroupId($groupId);
     foreach ($expectedDiscounts as $discount) {
         $product = validatorDiscountProduct($price, $store);
@@ -187,7 +187,7 @@ it('carries a half-cent remainder past a free item without charging for it', fun
     Mage::getModel('directory/currency')->saveRates(['USD' => ['EUR' => 2.0]]);
     $store = setStoreDisplayCurrency($currency, 'USD,EUR');
     $storeId = (int) $store->getId();
-    $cart = Mage::getService('checkout/cart');
+    $cart = new Tests\Helpers\BackportCart();
     $quote = $cart->create(null, $storeId)->setCustomerGroupId($groupId);
     $freeProduct = validatorDiscountProduct(0.0, $store);
     $products = [validatorDiscountProduct(0.01, $store), $freeProduct];
@@ -258,14 +258,14 @@ it('restores the automatic discount after removing a coupon', function (): void 
     validatorDiscountRule($groupId);
     validatorDiscountRule($groupId, sortOrder: 1, couponCode: $couponCode);
     $store = Mage::app()->getStore(1);
-    $cart = Mage::getService('checkout/cart');
+    $cart = new Tests\Helpers\BackportCart();
     $quote = $cart->create(null, (int) $store->getId())->setCustomerGroupId($groupId);
     $cart->addProduct($quote, validatorDiscountProduct(0.12, $store), new Maho\DataObject(['qty' => 1]), save: false);
     $cart->collectAndSave($quote);
     $item = $quote->getAllVisibleItems()[0];
     expect($item->getDiscountAmount())->toBe(0.01);
 
-    $cart->applyCoupon($quote, $couponCode, Mage_Checkout_Model_Actor::Staff);
+    $cart->applyCoupon($quote, $couponCode);
     expect($item->getDiscountAmount())->toBe(0.02);
 
     $cart->removeCoupon($quote);
@@ -309,7 +309,7 @@ it('uses the same fixed cart allocation with either discount observer and counts
     float $expectedTotal,
 ): void {
     $groupId = (int) $this->group->getId();
-    $service = Mage::getService('salesrule/rule');
+    $service = new Tests\Helpers\BackportModelService();
     foreach ([Mage_SalesRule_Model_Rule::BY_PERCENT_ACTION, Mage_SalesRule_Model_Rule::CART_FIXED_ACTION] as $priority => $action) {
         $rule = Mage::getModel('salesrule/rule')->loadPost([
             'name' => 'Discount test ' . uniqid(),

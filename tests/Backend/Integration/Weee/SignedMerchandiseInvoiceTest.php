@@ -33,7 +33,7 @@ it('invoices and refunds each signed merchandise tax with its own line', functio
             $items[] = $item;
         }
         $order->save();
-        $documents = Mage::getService('sales/order_document');
+        $documents = new Tests\Helpers\BackportDocuments();
         $amounts = $expected = $invoices = [];
         foreach ($items as $index => $item) {
             $order = Mage::getModel('sales/order')->load($order->getId());
@@ -107,7 +107,7 @@ it('keeps the fee tax on a partial invoice of an item with negative tax', functi
         ]]);
         $order->addItem($item)->save();
 
-        $saved = Mage::getService('sales/order_document')->invoice(
+        $saved = new Tests\Helpers\BackportDocuments()->invoice(
             Mage::getModel('sales/order')->load($order->getId()),
             [$item->getId() => 1.0],
             captureCase: Mage_Sales_Model_Order_Invoice::CAPTURE_OFFLINE,

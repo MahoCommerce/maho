@@ -141,7 +141,7 @@ it('charges and refunds fixed product tax once on the priced lines', function (
             ->setSimpleAction(Mage_SalesRule_Model_Rule::BY_PERCENT_ACTION)->setDiscountAmount(10.0)
             ->setStopRulesProcessing(false)->save();
 
-        $cart = Mage::getService('checkout/cart');
+        $cart = new Tests\Helpers\BackportCart();
         $quote = $cart->create(null, $storeId)->setCustomerGroupId($groupId)->setCustomerIsGuest(true)
             ->setCustomerFirstname('Sample')->setCustomerLastname('Customer')->setCustomerEmail('sample@example.test');
         $address = [
@@ -221,7 +221,7 @@ it('charges and refunds fixed product tax once on the priced lines', function (
         expect((float) $order->getTotalPaid())->toBe(0.0)
             ->and((float) $order->getBaseTotalPaid())->toBe(0.0);
 
-        $documents = Mage::getService('sales/order_document');
+        $documents = new Tests\Helpers\BackportDocuments();
         $invoice = $documents->invoice($order, captureCase: Mage_Sales_Model_Order_Invoice::CAPTURE_OFFLINE, sendEmail: false);
         $order = Mage::getModel('sales/order')->load($orderId);
         expect($order->getGrandTotal())->toBe($total)

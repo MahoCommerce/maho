@@ -46,9 +46,9 @@ it('keeps a discount on taxable fixed product tax on the line that earned it', f
         $productTaxClass = Mage::getModel('tax/class')->setClassType('PRODUCT')->setClassName($name)->save();
         $customerTaxClassId = (int) Mage::getModel('customer/group')->getTaxClassId(Mage_Customer_Model_Group::NOT_LOGGED_IN_ID);
         $group = Mage::getModel('customer/group')->setCode('FPT ' . uniqid())->setTaxClassId($customerTaxClassId)->save();
-        $rate = Mage::getService('tax/rate')->save(Mage::getModel('tax/calculation_rate')
+        $rate = new Tests\Helpers\BackportModelService()->save(Mage::getModel('tax/calculation_rate')
             ->setCode($name)->setTaxCountryId('US')->setTaxPostcode('*')->setRate($taxPercent));
-        Mage::getService('tax/rule')->save(Mage::getModel('tax/calculation_rule')->setCode($name)
+        new Tests\Helpers\BackportModelService()->save(Mage::getModel('tax/calculation_rule')->setCode($name)
             ->setPriority(0)->setPosition(0)->setTaxCustomerClass([$customerTaxClassId])
             ->setTaxProductClass([(int) $productTaxClass->getId()])->setTaxRate([(int) $rate->getId()]));
 
@@ -56,7 +56,7 @@ it('keeps a discount on taxable fixed product tax on the line that earned it', f
         WeeeDiscountFixture::createFeeAttribute($feeAttribute);
         $storeId = (int) $store->getId();
         $websiteId = (int) $store->getWebsiteId();
-        $cart = Mage::getService('checkout/cart');
+        $cart = new Tests\Helpers\BackportCart();
         $quote = $cart->create(null, $storeId)->setCustomerIsGuest(true)->setCustomerGroupId((int) $group->getId())
             ->setCustomerEmail('customer@example.test')->setCustomerFirstname('Sample')->setCustomerLastname('Customer');
         $quote->getBillingAddress()->addData([
@@ -102,7 +102,7 @@ it('keeps a discount on taxable fixed product tax on the line that earned it', f
         }
         $itemIds = array_map(static fn(string $sku): int => $idsBySku[$sku], $skus);
         $lines = $discountedFirst ? [0, 1] : [1, 0];
-        $documents = Mage::getService('sales/order_document');
+        $documents = new Tests\Helpers\BackportDocuments();
         $invoices = [];
         foreach ($lines as $line) {
             $order = Mage::getModel('sales/order')->load($orderId);

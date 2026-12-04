@@ -56,9 +56,9 @@ it('recalculates tax and fixed product tax discounts when the cart loses its dis
         $customerClassId = (int) Mage::getModel('customer/group')->getTaxClassId(Mage_Customer_Model_Group::NOT_LOGGED_IN_ID);
         $group = Mage::getModel('customer/group')->setCode($name)->setTaxClassId($customerClassId)->save();
         $groupId = (int) $group->getId();
-        $rate = Mage::getService('tax/rate')->save(Mage::getModel('tax/calculation_rate')
+        $rate = new Tests\Helpers\BackportModelService()->save(Mage::getModel('tax/calculation_rate')
             ->setCode($name)->setTaxCountryId('US')->setTaxPostcode('*')->setRate(100 * $vatRate));
-        Mage::getService('tax/rule')->save(Mage::getModel('tax/calculation_rule')->setCode($name)
+        new Tests\Helpers\BackportModelService()->save(Mage::getModel('tax/calculation_rule')->setCode($name)
             ->setPriority(0)->setPosition(0)->setTaxCustomerClass([$customerClassId])
             ->setTaxProductClass([(int) $productClass->getId()])->setTaxRate([(int) $rate->getId()]));
 
@@ -84,7 +84,7 @@ it('recalculates tax and fixed product tax discounts when the cart loses its dis
             ->setDiscountAmount(100 * $couponRate)
             ->save();
 
-        $cart = Mage::getService('checkout/cart');
+        $cart = new Tests\Helpers\BackportCart();
         $quote = $cart->create(null, $storeId)->setCustomerGroupId($groupId);
         $taxAddress = ['country_id' => 'US', 'region_id' => 12, 'postcode' => '90210'];
         $quote->getBillingAddress()->addData($taxAddress);
@@ -116,7 +116,7 @@ it('recalculates tax and fixed product tax discounts when the cart loses its dis
         expect($original['total'])->toBe($originalTotal)
             ->and($original['tax'])->toBe($originalTax);
 
-        $cart->applyCoupon($quote, $couponCode, Mage_Checkout_Model_Actor::Staff);
+        $cart->applyCoupon($quote, $couponCode);
         $discounted = $amounts($quote);
 
         $productDiscount = round($couponRate * ($netProductPrice + ($discountIncludesTax ? $productVat : 0.0)), 2);

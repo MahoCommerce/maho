@@ -69,7 +69,7 @@ it('uses the order balance when an earlier linked credit consumed the tax of an 
         $orderId = (int) $order->getId();
         $order = Mage::getModel('sales/order')->load($orderId);
         $invoice = $linked ? Mage::getModel('sales/order_invoice')->load($invoices[1]->getId())->setOrder($order) : null;
-        $memo = Mage::getService('sales/order_document')->refund(
+        $memo = new Tests\Helpers\BackportDocuments()->refund(
             $order,
             ['qtys' => [$items[1]->getId() => 1], 'shipping_amount' => 0.0],
             invoice: $invoice,

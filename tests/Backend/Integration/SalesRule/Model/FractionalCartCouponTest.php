@@ -68,7 +68,7 @@ it('applies a fixed coupon up to the billable value of fractional lines', functi
             $products[] = [Mage::getModel('catalog/product')->setStoreId($storeId)->load($product->getId()), $qty];
         }
 
-        $cart = Mage::getService('checkout/cart');
+        $cart = new Tests\Helpers\BackportCart();
         $observed = [];
         foreach ([false, true] as $useCoupon) {
             $quote = $cart->create(null, $storeId)->setCustomerGroupId((int) $group->getId());
@@ -89,7 +89,7 @@ it('applies a fixed coupon up to the billable value of fractional lines', functi
             }
             $cart->collectAndSave($quote);
             if ($useCoupon) {
-                $cart->applyCoupon($quote, $coupon, Mage_Checkout_Model_Actor::Staff);
+                $cart->applyCoupon($quote, $coupon);
             }
             $quote = $cart->getById((int) $quote->getId());
             $quote->getPayment()->importData(['method' => (float) $quote->getGrandTotal() === 0.0 ? 'free' : 'checkmo']);

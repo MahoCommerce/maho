@@ -50,7 +50,7 @@ function historicRefundLineTaxOrder(array $lines): array
 
 it('keeps VAT already refunded in a historic credit memo header on the returned units', function (?string $fees, bool $linked = true): void {
     [$order, [$taxed, $untaxed]] = historicRefundLineTaxOrder([[2, -12.0, -9.6], [1, 0.0, 0.0]]);
-    $service = Mage::getService('sales/order_document');
+    $service = new Tests\Helpers\BackportDocuments();
     $invoice = $service->invoice($order, captureCase: Mage_Sales_Model_Order_Invoice::CAPTURE_OFFLINE);
     $qtys = ['qtys' => [$taxed->getId() => 1]];
     $previous = $service->refund($order, $qtys, invoice: $invoice, beforeRegister: static function ($memo) use ($fees): void {
@@ -78,7 +78,7 @@ it('keeps the remaining signed VAT on its units after a linked credit and subseq
     [$order, [$shared, $companion, $untaxed]] = historicRefundLineTaxOrder([
         [2, $base[0] + $base[1], $display[0] + $display[1]], [1, $base[2], $display[2]], [1, 0.0, 0.0],
     ]);
-    $service = Mage::getService('sales/order_document');
+    $service = new Tests\Helpers\BackportDocuments();
     $invoices = [];
     foreach ([$companion, $untaxed] as $index => $other) {
         $order = Mage::getModel('sales/order')->load($order->getId());
@@ -117,7 +117,7 @@ it('keeps the remaining signed VAT on its units after a linked credit and subseq
 
 it('uses a missing historic invoice row tax when the order item belongs to that invoice alone', function (): void {
     [$order, [$positive, $negative, $other]] = historicRefundLineTaxOrder([[1, 15.0, 12.0], [1, -5.0, -4.0], [1, 5.0, 4.0]]);
-    $service = Mage::getService('sales/order_document');
+    $service = new Tests\Helpers\BackportDocuments();
     $invoice = $service->invoice($order, [$positive->getId() => 1, $negative->getId() => 1], captureCase: Mage_Sales_Model_Order_Invoice::CAPTURE_OFFLINE);
     $order = Mage::getModel('sales/order')->load($order->getId());
     $service->invoice($order, [$other->getId() => 1], captureCase: Mage_Sales_Model_Order_Invoice::CAPTURE_OFFLINE);
@@ -134,7 +134,7 @@ it('uses a missing historic invoice row tax when the order item belongs to that 
 
 it('refunds only the remaining item VAT on an order after a historic single-line credit', function (bool $linked, bool $split, float $recorded, float $fee): void {
     [$order, [$taxed, $negative, $positive]] = historicRefundLineTaxOrder([[2, 20.0, 16.0], [1, -5.0, -4.0], [1, 5.0, 4.0]]);
-    $service = Mage::getService('sales/order_document');
+    $service = new Tests\Helpers\BackportDocuments();
     $quantities = $split ? [$taxed->getId() => 1, $negative->getId() => 1] : [];
     $invoice = $service->invoice($order, $quantities, captureCase: Mage_Sales_Model_Order_Invoice::CAPTURE_OFFLINE);
     if ($split) {
@@ -171,7 +171,7 @@ it('refunds only the remaining item VAT on an order after a historic single-line
 
 it('caps the saved line and total tax when a previous credit used a cent from the other invoice', function (bool $reload, bool $single, float $header = 0.0, float $priorTax = 0.01, bool $missing = false, bool $missingCredit = false): void {
     [$order, [$shared, $first]] = historicRefundLineTaxOrder([[2, 0.01, 0.01], [1, -0.03, -0.02], [1, 1.00, 0.80]]);
-    $service = Mage::getService('sales/order_document');
+    $service = new Tests\Helpers\BackportDocuments();
     $qty = [$shared->getId() => 1];
     $firstInvoice = $service->invoice($order, $single ? $qty : $qty + [$first->getId() => 1], captureCase: Mage_Sales_Model_Order_Invoice::CAPTURE_OFFLINE);
     $order = Mage::getModel('sales/order')->load($order->getId());
@@ -224,7 +224,7 @@ it('caps the saved line and total tax when a previous credit used a cent from th
 
 it('keeps a known tax payment when later credit memos have missing item VAT', function (float $vat): void {
     [$order, [$shared, $negative, $untaxed]] = historicRefundLineTaxOrder([[4, $vat, $vat], [1, -0.03, -0.02], [1, 0.0, 0.0]]);
-    $service = Mage::getService('sales/order_document');
+    $service = new Tests\Helpers\BackportDocuments();
     $invoices = [];
     foreach ([$untaxed, $negative, null, null] as $index => $other) {
         $order = Mage::getModel('sales/order')->load($order->getId());
@@ -279,7 +279,7 @@ it('keeps a known VAT amount when an earlier credit memo has an ambiguous fixed 
     $baseTax = $vat + $fee - 10.0;
     $order->setBaseTaxAmount($baseTax)->setTaxAmount($baseTax * 0.8)
         ->setBaseGrandTotal(60.0 + $baseTax)->setGrandTotal((60.0 + $baseTax) * 0.8)->save();
-    $service = Mage::getService('sales/order_document');
+    $service = new Tests\Helpers\BackportDocuments();
     $invoice = $service->invoice($order, captureCase: Mage_Sales_Model_Order_Invoice::CAPTURE_OFFLINE);
     $prior = $service->refund($order, ['qtys' => [$second->getId() => 1]], invoice: $invoice, beforeRegister: static function ($memo): void {
         $memo->getAllItems()[0]->setBaseTaxAmount(null)->setTaxAmount(null);
@@ -295,7 +295,7 @@ it('keeps a known VAT amount when an earlier credit memo has an ambiguous fixed 
 
 it('uses the amount attributable to a historic single-line credit', function (float $firstTax, float $paidTax, ?float $recorded = null, float $extra = 0.0, string $evidence = ''): void {
     [$order, [$item]] = historicRefundLineTaxOrder([[2, 20.0, 16.0], [1, -5.0, -4.0]]);
-    $service = Mage::getService('sales/order_document');
+    $service = new Tests\Helpers\BackportDocuments();
     $qty = [$item->getId() => 1];
     $invoice = $service->invoice($order, $qty, captureCase: Mage_Sales_Model_Order_Invoice::CAPTURE_OFFLINE);
     $conflict = $evidence === 'conflicting header';
@@ -352,7 +352,7 @@ it('uses the amount attributable to a historic single-line credit', function (fl
 it('checks the historical fee on the invoice that the credit actually returned', function (bool $linked): void {
     [$order, [$item]] = historicRefundLineTaxOrder([[3, 15.0, 12.0], [1, -2.0, -1.6]]);
     $order->setBaseTaxAmount(14.0)->setTaxAmount(11.2)->setBaseGrandTotal(94.0)->setGrandTotal(75.2)->save();
-    $service = Mage::getService('sales/order_document');
+    $service = new Tests\Helpers\BackportDocuments();
     $first = $service->invoice($order, [$item->getId() => 2], captureCase: Mage_Sales_Model_Order_Invoice::CAPTURE_OFFLINE);
     $second = $service->invoice(Mage::getModel('sales/order')->load($order->getId()), captureCase: Mage_Sales_Model_Order_Invoice::CAPTURE_OFFLINE);
     $row = array_find($second->getAllItems(), static fn($row): bool => $row->getOrderItemId() == $item->getId());
@@ -377,7 +377,7 @@ it('checks the historical fee on the invoice that the credit actually returned',
 
 it('preserves the VAT proved by a linked credit after a fully recorded return', function (string $middle): void {
     [$order, [$item]] = historicRefundLineTaxOrder([[5, 0.06, 0.06], [1, -0.01, -0.01]]);
-    $service = Mage::getService('sales/order_document');
+    $service = new Tests\Helpers\BackportDocuments();
     $invoice = $service->invoice($order, [$item->getId() => 2], captureCase: Mage_Sales_Model_Order_Invoice::CAPTURE_OFFLINE);
     $shipping = $middle === 'missing shipping tax' ? 1.0 : 0.0;
     if ($shipping) {
@@ -436,7 +436,7 @@ it('uses a shipping-only credit to separate the remaining item VAT from shipping
     [$order, [$item, $other]] = historicRefundLineTaxOrder([[3, 0.06, 0.06], [1, -0.01, -0.01]]);
     $order->setStoreToOrderRate(0.8)->setBaseShippingAmount(3.0)->setShippingAmount(3.0)->setBaseShippingTaxAmount(0.01)->setShippingTaxAmount(0.01)
         ->setBaseTaxAmount(0.06)->setTaxAmount(0.06)->setBaseGrandTotal(83.06)->setGrandTotal(67.06)->save();
-    $service = Mage::getService('sales/order_document');
+    $service = new Tests\Helpers\BackportDocuments();
     $service->invoice($order, captureCase: Mage_Sales_Model_Order_Invoice::CAPTURE_OFFLINE);
     $data = ['qtys' => $shippingOnly ? [] : [$other->getId() => 1], 'shipping_amount' => 2.0];
     $first = $service->refund($order, $data, beforeRegister: static function ($memo) use ($fee, $refund): void {
@@ -477,7 +477,7 @@ it('keeps the order item VAT when another historic credit has missing VAT on mor
     $feeItem->save();
     $order->getStore()->setConfig('tax/weee/include_in_subtotal', '0');
     $order->setBaseTaxAmount(14.0)->setTaxAmount(11.2)->setBaseGrandTotal(114.0)->setGrandTotal(91.2)->save();
-    $service = Mage::getService('sales/order_document');
+    $service = new Tests\Helpers\BackportDocuments();
     $qty = [$item->getId() => 1];
     $invoices = [];
     foreach ([[[], 10.0, 10.0], [[$feeItem->getId() => 1], -5.0, -5.0], [[$other->getId() => 1], 10.0, 9.0]] as [$alsoBilled, $itemTax, $tax]) {
@@ -508,7 +508,7 @@ it('keeps the order item VAT when another historic credit has missing VAT on mor
 
 it('rounds each remaining unit after a historic credit recorded its VAT only on the header', function (int $sign): void {
     [$order, [$item, $other]] = historicRefundLineTaxOrder([[3, $sign * 0.10, $sign * 0.08], [1, $sign * -0.05, $sign * -0.04]]);
-    $service = Mage::getService('sales/order_document');
+    $service = new Tests\Helpers\BackportDocuments();
     $service->invoice($order, captureCase: Mage_Sales_Model_Order_Invoice::CAPTURE_OFFLINE);
     $qty = ['qtys' => [$item->getId() => 1]];
     $previous = $service->refund($order, $qty, beforeRegister: static function ($memo): void {
@@ -533,7 +533,7 @@ it('keeps the item VAT balance when a historic credit has no tax header but reco
     [$order, [$item]] = historicRefundLineTaxOrder([[3, -0.10, -0.10], [1, 0.10, 0.10]]);
     $order->setBaseShippingAmount(1.0)->setShippingAmount(0.8)->setBaseShippingTaxAmount(0.03)->setShippingTaxAmount(0.03)
         ->setBaseTaxAmount(0.03)->setTaxAmount(0.03)->setBaseGrandTotal(81.03)->setGrandTotal(64.83)->save();
-    $service = Mage::getService('sales/order_document');
+    $service = new Tests\Helpers\BackportDocuments();
     $service->invoice($order, captureCase: Mage_Sales_Model_Order_Invoice::CAPTURE_OFFLINE);
     $qty = ['qtys' => [$item->getId() => 1]];
     $prior = $service->refund($order, $qty, beforeRegister: static function ($memo): void {
@@ -552,7 +552,7 @@ it('keeps the item VAT balance when a historic credit has no tax header but reco
 
 it('retains a historic header that recorded the exact fractional unit VAT', function (): void {
     [$order, [$item]] = historicRefundLineTaxOrder([[4, 0.10, 0.10], [1, -0.05, -0.05]]);
-    $service = Mage::getService('sales/order_document');
+    $service = new Tests\Helpers\BackportDocuments();
     $service->invoice($order, captureCase: Mage_Sales_Model_Order_Invoice::CAPTURE_OFFLINE);
     $prior = $service->refund($order, ['qtys' => [$item->getId() => 1]], beforeRegister: static function ($memo): void {
         $memo->getAllItems()[0]->setBaseTaxAmount(null)->setTaxAmount(null);
@@ -578,7 +578,7 @@ it('uses the documented fixed tax on a different invoice row to confirm the item
     $order->getStore()->setConfig('tax/weee/include_in_subtotal', '0');
     $tax = 8.0 + $units;
     $order->setBaseTaxAmount($tax)->setTaxAmount($tax * 0.8)->setBaseGrandTotal(60.0 + $tax)->setGrandTotal((60.0 + $tax) * 0.8)->save();
-    $service = Mage::getService('sales/order_document');
+    $service = new Tests\Helpers\BackportDocuments();
     $invoice = $service->invoice($order, captureCase: Mage_Sales_Model_Order_Invoice::CAPTURE_OFFLINE);
     expect($invoice->getBaseTaxAmount())->toBe($tax);
     if ($onItem) {
@@ -614,7 +614,7 @@ it('uses the documented fixed tax on a different invoice row to confirm the item
 
 it('refunds the signed VAT charged on each historic invoice for the same order item', function (bool $negativeFirst, float $negative, float $otherTax = -0.01): void {
     [$order, [$shared, $first, $second]] = historicRefundLineTaxOrder([[2, 0.02 + $negative, 0.02 + $negative], [1, $otherTax, $otherTax], [1, 0.0, 0.0]]);
-    $service = Mage::getService('sales/order_document');
+    $service = new Tests\Helpers\BackportDocuments();
     $invoices = [];
     foreach ([[$first, 0.02], [$second, $negative]] as [$other, $signedTax]) {
         $order = Mage::getModel('sales/order')->load($order->getId());

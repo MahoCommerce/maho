@@ -50,7 +50,7 @@ it('matches the displayed fixed tax to the cart total after currency conversion 
             ->setDiscountAmount(10.0)
             ->save();
 
-        $cart = Mage::getService('checkout/cart');
+        $cart = new Tests\Helpers\BackportCart();
         $quote = $cart->create(null, $storeId)->setCustomerGroupId($groupId);
         $address = ['country_id' => 'US', 'region_id' => 12, 'postcode' => '90210'];
         $quote->getBillingAddress()->addData($address);
