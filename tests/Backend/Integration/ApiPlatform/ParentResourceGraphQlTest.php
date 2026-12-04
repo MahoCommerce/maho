@@ -17,23 +17,6 @@ uses(Tests\MahoBackendTestCase::class);
 // The generated operations have no URI variable of the parent record, so for a resource under a parent URI
 // (/products/{productId}/custom-options) they cannot work: a query answers "Product not found", a mutation fails.
 
-beforeEach(function (): void {
-    // The API kernel autoloads the Api classes; a backend test does not boot it
-    static $registered = false;
-    if (!$registered) {
-        spl_autoload_register(function (string $class): void {
-            if (!str_starts_with($class, 'Mage\\') && !str_starts_with($class, 'Maho\\')) {
-                return;
-            }
-            $file = Mage::getBaseDir() . '/app/code/core/' . str_replace('\\', '/', $class) . '.php';
-            if (is_file($file)) {
-                require $file;
-            }
-        });
-        $registered = true;
-    }
-});
-
 /**
  * The API resources whose REST operations all take the ID of a parent record from the URI, by class name.
  *
