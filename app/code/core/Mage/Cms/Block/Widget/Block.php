@@ -29,7 +29,7 @@ class Mage_Cms_Block_Widget_Block extends Mage_Core_Block_Template implements Ma
     /**
      * Storage for used widgets
      *
-     * @var array
+     * @var array<string, true>
      */
     protected static $_widgetUsageMap = [];
 
@@ -73,7 +73,7 @@ class Mage_Cms_Block_Widget_Block extends Mage_Core_Block_Template implements Ma
     /**
      * Retrieve values of properties that unambiguously identify unique content
      *
-     * @return array
+     * @return array<int|string, int|string|null>
      */
     #[\Override]
     public function getCacheKeyInfo()

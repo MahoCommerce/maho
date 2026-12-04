@@ -66,7 +66,7 @@ class Mage_Cms_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Return list with allowed stream wrappers
      *
-     * @return array
+     * @return array<string, string>
      */
     public function getAllowedStreamWrappers()
     {

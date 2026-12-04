@@ -381,7 +381,7 @@ class Mage_Cms_Model_Resource_Page extends Mage_Core_Model_Resource_Db_Abstract
      * Retrieve load select with filter by identifier, store and activity
      *
      * @param string $identifier
-     * @param int|array $store
+     * @param list<int|string>|int $store
      * @param int $isActive
      * @return Maho\Db\Select
      */
@@ -456,6 +456,9 @@ class Mage_Cms_Model_Resource_Page extends Mage_Core_Model_Resource_Db_Abstract
         };
     }
 
+    /**
+     * @param list<string>|null $paths
+     */
     public function getUsedInStoreConfigCollection(Mage_Cms_Model_Page $page, ?array $paths = []): Mage_Core_Model_Resource_Db_Collection_Abstract
     {
         $storeIds   = (array) $page->getStoreId();
@@ -472,6 +475,9 @@ class Mage_Cms_Model_Resource_Page extends Mage_Core_Model_Resource_Db_Abstract
         return $config;
     }
 
+    /**
+     * @param list<string>|null $paths
+     */
     public function isUsedInStoreConfig(?Mage_Cms_Model_Page $page = null, ?array $paths = []): bool
     {
         return (bool) $this->getUsedInStoreConfigCollection($page, $paths)->count();
@@ -565,7 +571,7 @@ class Mage_Cms_Model_Resource_Page extends Mage_Core_Model_Resource_Db_Abstract
      * Get store ids to which specified item is assigned
      *
      * @param int|string $pageId
-     * @return array
+     * @return list<int>
      */
     public function lookupStoreIds($pageId)
     {
@@ -575,7 +581,7 @@ class Mage_Cms_Model_Resource_Page extends Mage_Core_Model_Resource_Db_Abstract
             ->from($this->getTable('cms/page_store'), 'store_id')
             ->where('page_id = ?', (int) $pageId);
 
-        return $adapter->fetchCol($select);
+        return array_map(intval(...), $adapter->fetchCol($select));
     }
 
     /**

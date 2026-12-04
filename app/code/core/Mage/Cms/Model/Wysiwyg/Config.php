@@ -41,7 +41,7 @@ class Mage_Cms_Model_Wysiwyg_Config extends \Maho\DataObject
      * translator:              Helper to translate phrases in lib
      * files_browser_*:         Files Browser (media, images) settings
      *
-     * @param array $data constructor params to override default config values
+     * @param array<string, mixed> $data constructor params to override default config values
      * @return \Maho\DataObject
      */
     public function getConfig($data = [])

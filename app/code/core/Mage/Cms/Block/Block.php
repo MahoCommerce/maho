@@ -55,7 +55,7 @@ class Mage_Cms_Block_Block extends Mage_Core_Block_Abstract
     /**
      * Retrieve values of properties that unambiguously identify unique content
      *
-     * @return array
+     * @return array<int|string, int|string|null>
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]

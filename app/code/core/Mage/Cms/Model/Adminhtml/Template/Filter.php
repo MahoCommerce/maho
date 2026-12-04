@@ -90,7 +90,7 @@ class Mage_Cms_Model_Adminhtml_Template_Filter extends Mage_Cms_Model_Template_F
     /**
      * Retrieve the path of the file on the media mount with MEDIA_PREFIX, instead of its URL
      *
-     * @param array $construction
+     * @param array<int, string> $construction
      * @return string
      * @throws Mage_Core_Exception
      */
@@ -116,7 +116,7 @@ class Mage_Cms_Model_Adminhtml_Template_Filter extends Mage_Cms_Model_Template_F
      * Only url, _area, _package and _theme are used. Each of the last three must be one directory name,
      * and the file must be inside a skin directory.
      *
-     * @param array $construction
+     * @param array<int, string> $construction
      * @return string
      * @throws Mage_Core_Exception
      */

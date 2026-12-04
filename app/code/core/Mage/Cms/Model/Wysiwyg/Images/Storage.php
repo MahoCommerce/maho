@@ -35,7 +35,7 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
     /**
      * Config object as array
      *
-     * @var array|string
+     * @var array<int|string, array<mixed>|string>|string|null
      */
     protected $_configAsArray;
 
@@ -212,7 +212,7 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
      * @param string $name New directory name
      * @param string $path Parent directory path
      * @throws Mage_Core_Exception
-     * @return array New directory info
+     * @return array{name: string, short_name: string, path: string, id: string} New directory info
      */
     public function createDirectory($name, $path)
     {
@@ -308,7 +308,7 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
      * @param string $targetPath Target directory
      * @param string $type Type of storage, e.g. image, media etc.
      * @param string $fileId The name of the upload field
-     * @return array
+     * @return array<string, string|int>
      * @throws Mage_Core_Exception
      */
     public function uploadFile($targetPath, $type = null, string $fileId = 'image')
@@ -488,7 +488,7 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
     /**
      * Config object as array getter
      *
-     * @return array|string
+     * @return array<int|string, array<mixed>|string>|string
      */
     public function getConfigAsArray()
     {
@@ -518,7 +518,7 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
      * Prepare allowed_extensions config settings
      *
      * @param string $type Type of storage, e.g. image, media etc.
-     * @return array Array of allowed file extensions
+     * @return list<string> Array of allowed file extensions
      */
     public function getAllowedExtensions($type = null)
     {
