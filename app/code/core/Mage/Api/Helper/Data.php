@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2025-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2020-2026 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Api
@@ -260,12 +260,6 @@ class Mage_Api_Helper_Data extends Mage_Core_Helper_Abstract
         if (!is_array($filters)) {
             $filters = [];
         }
-        // Each key becomes a field name in SQL, so keep only a column name with an optional table alias
-        $filters = array_filter(
-            $filters,
-            fn(int|string $field): bool => preg_match('/^[A-Za-z0-9_]+(\.[A-Za-z0-9_]+)?$/D', (string) $field) === 1,
-            ARRAY_FILTER_USE_KEY,
-        );
         // apply fields mapping
         if (isset($fieldsMap) && is_array($fieldsMap)) {
             foreach ($filters as $field => $value) {
