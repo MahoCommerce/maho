@@ -10,9 +10,6 @@
 
 class Mage_GoogleAnalytics_Model_System_Config_Source_Type
 {
-    /**
-     * @return list<array{value: string, label: string}>
-     */
     public function toOptionArray(): array
     {
         return [
