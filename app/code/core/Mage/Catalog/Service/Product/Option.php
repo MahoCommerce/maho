@@ -262,7 +262,8 @@ class Mage_Catalog_Service_Product_Option
      * @param list<Mage_Catalog_Model_Product_Option_Value> $values the values that the option has now
      * @param list<array<string, mixed>>|null $newValues the values of the option after the save, or null to keep $values
      * @return array<string, mixed>
-     * @throws Mage_Core_Exception_Input when an "option_type_id" in $newValues is not the ID of a value in $values
+     * @throws Mage_Core_Exception_Input when an "option_type_id" in $newValues is not the ID of a value in $values, or
+     *     comes twice
      */
     private function toArray(Option $option, array $values, ?array $newValues): array
     {
@@ -279,6 +280,7 @@ class Mage_Catalog_Service_Product_Option
             $current[(int) $value->getId()] = $value;
         }
         $errors = new Mage_Core_Exception_Input();
+        $used = [];
         foreach (array_values($newValues ?? []) as $index => $row) {
             $fields = array_intersect_key($row, array_flip(self::VALUE_FIELDS));
             if (!isset($row['option_type_id'])) {
@@ -286,6 +288,11 @@ class Mage_Catalog_Service_Product_Option
                     + ['title' => '', 'price' => 0.0, 'price_type' => 'fixed', 'sku' => '', 'sort_order' => $index, 'option_type_id' => '-1', 'is_delete' => ''];
                 continue;
             }
+            if (isset($used[(int) $row['option_type_id']])) {
+                $errors->addError('values', Mage::helper('catalog')->__('Value at index %s has the same ID as an earlier value', $index));
+                continue;
+            }
+            $used[(int) $row['option_type_id']] = true;
             $value = $current[(int) $row['option_type_id']] ?? null;
             if ($value === null) {
                 $errors->addError('values', Mage::helper('catalog')->__('Value at index %s has an ID that is not a value of the option', $index));
