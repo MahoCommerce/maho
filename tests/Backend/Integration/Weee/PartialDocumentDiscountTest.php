@@ -619,7 +619,25 @@ it('preserves payment and refunds when fixed taxes round across invoice lines', 
                     ->toBeLessThanOrEqual((float) $fee['base_row_amount']);
             }
         };
+        $checkZeroQtyFees = static function (array $items, int $expectedCount) use ($feeHelper): void {
+            $zeroItems = array_filter(
+                $items,
+                static fn(Mage_Sales_Model_Order_Invoice_Item|Mage_Sales_Model_Order_Creditmemo_Item $item): bool => (float) $item->getQty() === 0.0,
+            );
+            expect($zeroItems)->toHaveCount($expectedCount);
+            foreach ($zeroItems as $item) {
+                $fees = $feeHelper->getAppliedToItem($item);
+                expect((float) $item->getWeeeTaxAppliedRowAmount())->toBe(0.0)
+                    ->and((float) $item->getBaseWeeeTaxAppliedRowAmount())->toBe(0.0)
+                    ->and((float) array_sum(array_column($fees, 'row_amount')))->toBe(0.0)
+                    ->and((float) array_sum(array_column($fees, 'base_row_amount')))->toBe(0.0);
+            }
+        };
         $sumLines = static fn(array $amounts, array $lines): float => round(array_sum(array_intersect_key($amounts, array_fill_keys($lines, true))), 2);
+        $checkZeroQtyFees(
+            $documents->buildInvoice(Mage::getModel('sales/order')->load($orderId), [$itemIds[0] => 1])->getAllItems(),
+            2,
+        );
         $invoices = [];
         foreach ($batches as $lines) {
             $quantities = array_fill_keys(array_map(static fn(int $line): int => $itemIds[$line], $lines), 1);
@@ -639,6 +657,12 @@ it('preserves payment and refunds when fixed taxes round across invoice lines', 
             foreach ($lines as $line) {
                 $order = Mage::getModel('sales/order')->load($orderId);
                 $invoice = Mage::getModel('sales/order_invoice')->load($invoiceId);
+                if ($index === 0 && $line === $lines[0]) {
+                    $previewQtys = array_fill_keys(array_map(static fn(int $batchLine): int => $itemIds[$batchLine], $batches[0]), 0);
+                    $previewQtys[$itemIds[$line]] = 1;
+                    $preview = $documents->buildCreditmemo(Mage::getModel('sales/order')->load($orderId), ['qtys' => $previewQtys], $invoice);
+                    $checkZeroQtyFees($preview->getAllItems(), count($batches[0]) - 1);
+                }
                 $creditmemo = $documents->refund($order, ['qtys' => [$itemIds[$line] => 1]], offlineRefund: true, sendEmail: false, invoice: $invoice);
                 $creditmemo = Mage::getModel('sales/order_creditmemo')->load((int) $creditmemo->getId());
                 expect($creditmemo->getGrandTotal())->toBe($amounts[$line])

@@ -350,18 +350,6 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Tax extends Mage_Sales_Model_Order
             : ['tax' => 0.0, 'baseTax' => 0.0, 'positiveTax' => 0.0, 'basePositiveTax' => 0.0, 'last' => true, 'invoiceTaxes' => [], 'refundedOnHeaders' => []];
     }
 
-    /** @return array<int, Mage_Sales_Model_Order_Creditmemo> */
-    private function getPriorCreditmemos(Mage_Sales_Model_Order_Creditmemo $creditmemo, Mage_Sales_Model_Order $order): array
-    {
-        $memos = array_filter(
-            $order->getCreditmemosCollection() ? $order->getCreditmemosCollection()->getItems() : [],
-            static fn(Mage_Sales_Model_Order_Creditmemo $memo): bool => $memo->getState() != Mage_Sales_Model_Order_Creditmemo::STATE_CANCELED,
-        );
-        unset($memos[$creditmemo->getId()]);
-        ksort($memos);
-        return $memos;
-    }
-
     /** @return array<int, array<string, float>> */
     private function getTaxRefundedOnHeaders(Mage_Sales_Model_Order_Creditmemo $creditmemo, Mage_Sales_Model_Order $order): array
     {

@@ -122,17 +122,13 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Discount extends Mage_Sales_Model_
         ) {
             $memo->setData('is_split_shipping_discount_invoice_refund', true);
         }
-        $previous = [];
+        $previous = $this->getPriorCreditmemos($memo, $order);
         $used = 0.0;
-        foreach ($order->getCreditmemosCollection() ?: [] as $row) {
-            if ($row->getId() === $memo->getId() || $row->getState() === Mage_Sales_Model_Order_Creditmemo::STATE_CANCELED) {
-                continue;
-            }
+        foreach ($previous as $row) {
             $discount = $this->getBaseDiscountOutsideItems($row);
             if ($discount === null || $discount < 0.0) {
                 return $default;
             }
-            $previous[] = $row;
             $used += $discount;
         }
         $remaining = max(0.0, round($shippingDiscount - $used, 4));

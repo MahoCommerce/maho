@@ -33,6 +33,18 @@ abstract class Mage_Sales_Model_Order_Creditmemo_Total_Abstract extends Mage_Sal
         return is_array($applied) && $applied;
     }
 
+    /** @return array<int, Mage_Sales_Model_Order_Creditmemo> */
+    protected function getPriorCreditmemos(Mage_Sales_Model_Order_Creditmemo $creditmemo, Mage_Sales_Model_Order $order): array
+    {
+        $memos = array_filter(
+            $order->getCreditmemosCollection() ? $order->getCreditmemosCollection()->getItems() : [],
+            static fn(Mage_Sales_Model_Order_Creditmemo $memo): bool => $memo->getState() != Mage_Sales_Model_Order_Creditmemo::STATE_CANCELED,
+        );
+        unset($memos[$creditmemo->getId()]);
+        ksort($memos);
+        return $memos;
+    }
+
     /**
      * @param array<Mage_Sales_Model_Order_Creditmemo> $credits
      * @return array<int, ?float>

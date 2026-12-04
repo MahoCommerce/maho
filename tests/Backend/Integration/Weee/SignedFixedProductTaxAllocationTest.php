@@ -337,3 +337,15 @@ it('keeps unit-only WEEE rewrites in invoice and credit memo inclusive subtotals
     'allocated row equals nominal unit times quantity' => [0.03, 0.05],
     'allocated row differs from nominal unit times quantity' => [0.029, 0.049],
 ]);
+
+it('treats fee data that is not a list as no fee', function (string $applied, bool $expected): void {
+    $item = Mage::getModel('sales/order_item')->setWeeeTaxApplied($applied);
+
+    expect(Mage_Sales_Model_Order_Creditmemo_Total_Abstract::hasFixedTax($item))->toBe($expected)
+        ->and(new Mage_Weee_Model_DocumentAllocation()->hasFee($item))->toBe($expected);
+})->with([
+    'plain text' => ['legacy text', false],
+    'json text value' => ['"x"', false],
+    'empty list' => ['[]', false],
+    'list of fees' => ['[{"title":"A","row_amount":1}]', true],
+]);
