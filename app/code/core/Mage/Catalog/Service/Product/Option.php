@@ -181,12 +181,18 @@ class Mage_Catalog_Service_Product_Option
         $values = [];
         $current = $option->getGroupByType() === Option::OPTION_GROUP_SELECT ? $option->getValuesCollection() : null;
         $rows = $option->getData('values');
+        $used = [];
         foreach (is_array($rows) ? array_values($rows) : [] as $index => $row) {
             $value = $current?->getItemById((int) ($row['option_type_id'] ?? 0));
             if ($value === null) {
                 $errors->addError('values', $helper->__('Value at index %s must have the ID of a value of the option', $index));
                 continue;
             }
+            if (isset($used[(int) $value->getId()])) {
+                $errors->addError('values', $helper->__('Value at index %s has the same ID as an earlier value', $index));
+                continue;
+            }
+            $used[(int) $value->getId()] = true;
             foreach (array_diff(self::VALUE_FIELDS, ['title']) as $field) {
                 if (array_key_exists($field, $row) && $row[$field] != $value->getData($field)) {
                     $errors->addError('values', $helper->__('Value at index %s: only the title can be changed in a store view. Change the other fields without a store view.', $index));

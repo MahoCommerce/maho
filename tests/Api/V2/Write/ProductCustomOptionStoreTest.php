@@ -259,6 +259,31 @@ it('refuses a value ID that the list repeats', function (): void {
     }
 });
 
+it('refuses in a store view a value ID that the list repeats', function (): void {
+    $productId = fixtures('product_id');
+    $token = serviceToken(['products/write', 'products/delete']);
+    $create = apiPost("/api/rest/v2/products/{$productId}/custom-options", [
+        'title' => 'Size',
+        'type' => 'drop_down',
+        'values' => [['title' => 'Small'], ['title' => 'Large']],
+    ], $token);
+    $optionId = $create['json']['id'];
+    $ids = array_column($create['json']['values'], 'id');
+
+    try {
+        $update = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}?store=" . OPTION_STORE_CODE, [
+            'values' => [['id' => $ids[0], 'title' => 'Klein'], ['id' => $ids[0], 'title' => 'Petit']],
+        ], $token);
+
+        expect($update['status'])->toBe(422)
+            ->and(array_column($update['json']['details']['errors'] ?? [], 'field'))->toBe(['values'])
+            ->and(array_column($update['json']['details']['errors'] ?? [], 'message'))->toBe(['Value at index 1 has the same ID as an earlier value'])
+            ->and(array_column(optionStoreRead($productId, $optionId, ['X-Store-Code' => OPTION_STORE_CODE])['values'], 'title'))->toBe(['Small', 'Large']);
+    } finally {
+        apiDelete("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", $token);
+    }
+});
+
 it('writes an option with a token limited to a store view only with that store view', function (): void {
     $productId = fixtures('product_id');
     $token = serviceToken(['products/write', 'products/delete']);
