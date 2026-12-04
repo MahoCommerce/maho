@@ -1,7 +1,7 @@
 <?php
 /**
  * SPDX-FileCopyrightText: 2025-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2021-2026 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2021-2025 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: AFL-3.0
  * @package default_default
@@ -36,7 +36,7 @@ const bundleTemplateRow ='<td>' +
                 '    <input type="hidden" name="<?= $this->getFieldName() ?>[{{parentIndex}}][{{index}}][delete]" value="{{delete}}" class="delete">' +
                 '    {{name}}<br>' +
                 '   <div  class="nobr">' +
-                '        <strong><?= $this->jsQuoteEscape($this->escapeHtml($this->helper('sales')->__('SKU'))) ?>:</strong> <a href="<?= $this->getUrl('*/catalog_product/edit', ['store' => $this->getRequest()->getParam('store')]) ?>id/{{product_id}}/">{{sku}}</a>' +
+                '        <strong><?= $this->helper('sales')->__('SKU') ?>:</strong> <a href="<?= $this->getUrl('*/catalog_product/edit', ['store' => $this->getRequest()->getParam('store')]) ?>id/{{product_id}}/">{{sku}}</a>' +
                 '    </div>' +
                 '</td>' +
                 <?php if ($this->getCanReadPrice() !== false): ?>
