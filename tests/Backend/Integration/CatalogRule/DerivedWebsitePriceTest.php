@@ -77,7 +77,7 @@ function ruleDerivedSeedRule(int $productId, int $websiteId): void
         'name' => RULE_DERIVED_RULE_NAME,
         'is_active' => 1,
         'from_date' => '2026-01-01',
-        'to_date' => '2026-12-31',
+        'to_date' => '2037-12-31',
         'sort_order' => 0,
         'simple_action' => 'by_percent',
         'discount_amount' => 10,
@@ -90,7 +90,7 @@ function ruleDerivedSeedRule(int $productId, int $websiteId): void
     $write->insert(ruleDerivedTable('catalogrule/rule_product'), [
         'rule_id' => $ruleId,
         'from_time' => strtotime('2026-01-01 00:00:00 UTC'),
-        'to_time' => strtotime('2026-12-31 00:00:00 UTC'),
+        'to_time' => strtotime('2037-12-31 23:59:59 UTC'),
         'customer_group_id' => 0,
         'product_id' => $productId,
         'website_id' => $websiteId,

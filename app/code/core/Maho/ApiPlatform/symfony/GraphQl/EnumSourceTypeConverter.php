@@ -45,6 +45,7 @@ final class EnumSourceTypeConverter implements TypeConverterInterface
         private readonly ResourceMetadataCollectionFactoryInterface $resourceMetadataCollectionFactory,
     ) {}
 
+    // @phpstan-ignore missingType.generics (API Platform declares the raw Type, and PHPStan refuses Type<mixed> in this override)
     #[\Override]
     public function convertPhpType(Type $type, bool $input, Operation $rootOperation, string $resourceClass, string $rootResource, ?string $property, int $depth): GraphQLType|string|null
     {
