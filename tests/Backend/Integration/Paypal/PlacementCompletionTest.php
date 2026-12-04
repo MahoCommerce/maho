@@ -147,3 +147,31 @@ it('does not call PayPal when the payment already carries a capture id', functio
     expect($payment->getTransactionId())->toBe('CAP-DONE');
     expect($state->getState())->toBe(Mage_Sales_Model_Order::STATE_PROCESSING);
 });
+
+it('tells the shopper to choose another funding source when PayPal declines it at placement', function () {
+    [$method, $payment, , $state] = makePlacementFixture(makePaypalOrder('APPROVED'));
+    $method->setApiClient(new class (makePaypalOrder('APPROVED')) extends Maho_Paypal_Model_Api_Client {
+        public function __construct(private array $order)
+        {
+            parent::__construct();
+        }
+
+        #[\Override]
+        public function getOrder(string $orderId, ?string $fields = null): array
+        {
+            return $this->order;
+        }
+
+        #[\Override]
+        public function captureOrder(string $orderId): array
+        {
+            throw new Maho_Paypal_Model_Api_Exception('captureOrder', 422, [
+                'details' => [['issue' => Maho_Paypal_Model_Api_Exception::ISSUE_INSTRUMENT_DECLINED]],
+            ]);
+        }
+    });
+
+    expect(fn() => $method->initialize('capture', $state))
+        ->toThrow(Mage_Core_Exception::class, 'PayPal declined this payment method.');
+    expect($payment->getAdditionalInformation('paypal_capture_id'))->toBeNull();
+});

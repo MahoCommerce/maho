@@ -101,9 +101,7 @@ abstract class Maho_Paypal_Model_Method_Abstract extends Mage_Payment_Model_Meth
 
         $status = $result['status'] ?? '';
         if ($status === 'APPROVED') {
-            $result = ($paymentAction === Maho_Paypal_Model_Config::PAYMENT_ACTION_CAPTURE)
-                ? $client->captureOrder($paypalOrderId)
-                : $client->authorizeOrder($paypalOrderId);
+            $result = Mage::helper('paypal')->chargeApprovedOrder($client, $paypalOrderId, $paymentAction);
             $status = $result['status'] ?? '';
         }
 
