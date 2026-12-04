@@ -93,12 +93,10 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
         if (!$object->getId()) {
             $object->setCreatedAt(Mage::app()->getLocale()->formatDateForDb('now'));
         }
-        if ($object->hasData('stores') && is_array($object->getStores())) {
-            $stores = $object->getStores();
+        $stores = $object->getStores();
+        if ($stores !== null) {
             $stores[] = 0;
             $object->setStores($stores);
-        } elseif ($object->hasData('stores')) {
-            $object->setStores([$object->getStores(), 0]);
         }
         return $this;
     }
