@@ -8,6 +8,9 @@
  * @package Mage_Sitemap
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Sitemap_Model_Resource_Catalog_Category extends Mage_Sitemap_Model_Resource_Catalog_Abstract
 {
     #[\Override]
@@ -23,7 +26,7 @@ class Mage_Sitemap_Model_Resource_Catalog_Category extends Mage_Sitemap_Model_Re
      * Get category collection array
      *
      * @param int $storeId
-     * @return array|false
+     * @return array<int, \Maho\DataObject>|false
      */
     #[\Override]
     public function getCollection($storeId)
@@ -59,7 +62,7 @@ class Mage_Sitemap_Model_Resource_Catalog_Category extends Mage_Sitemap_Model_Re
     /**
      * Retrieve entity url
      *
-     * @param array $row
+     * @param array<string, DbValue> $row
      * @param \Maho\DataObject $entity
      * @return string
      */
@@ -81,8 +84,8 @@ class Mage_Sitemap_Model_Resource_Catalog_Category extends Mage_Sitemap_Model_Re
         $attribute = Mage::getSingleton('catalog/category')->getResource()->getAttribute($attributeCode);
 
         $this->_attributesCache[$attributeCode] = [
-            'entity_type_id' => $attribute->getEntityTypeId(),
-            'attribute_id'   => $attribute->getId(),
+            'entity_type_id' => (int) $attribute->getEntityTypeId(),
+            'attribute_id'   => (int) $attribute->getId(),
             'table'          => $attribute->getBackend()->getTable(),
             'is_global'      => $attribute->getIsGlobal() == Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_GLOBAL,
             'backend_type'   => $attribute->getBackendType(),

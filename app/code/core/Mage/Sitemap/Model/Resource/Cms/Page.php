@@ -8,6 +8,9 @@
  * @package Mage_Sitemap
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Sitemap_Model_Resource_Cms_Page extends Mage_Core_Model_Resource_Db_Abstract
 {
     #[\Override]
@@ -20,7 +23,7 @@ class Mage_Sitemap_Model_Resource_Cms_Page extends Mage_Core_Model_Resource_Db_A
      * Retrieve cms page collection array
      *
      * @param int $storeId
-     * @return array
+     * @return array<int, \Maho\DataObject>
      */
     public function getCollection($storeId)
     {
@@ -42,7 +45,7 @@ class Mage_Sitemap_Model_Resource_Cms_Page extends Mage_Core_Model_Resource_Db_A
                 continue;
             }
             $page = $this->_prepareObject($row);
-            $pages[$page->getId()] = $page;
+            $pages[(int) $page->getId()] = $page;
         }
 
         return $pages;
@@ -51,6 +54,7 @@ class Mage_Sitemap_Model_Resource_Cms_Page extends Mage_Core_Model_Resource_Db_A
     /**
      * Prepare page object
      *
+     * @param array<string, DbValue> $data
      * @return \Maho\DataObject
      */
     protected function _prepareObject(array $data)
