@@ -8,9 +8,6 @@
  * @package Mage_CurrencySymbol
  */
 
-/**
- * @method $this resetValues()
- */
 class Mage_CurrencySymbol_Model_System_Currencysymbol
 {
     /**

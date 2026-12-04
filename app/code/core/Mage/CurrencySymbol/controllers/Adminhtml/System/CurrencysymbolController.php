@@ -59,14 +59,4 @@ class Mage_CurrencySymbol_Adminhtml_System_CurrencysymbolController extends Mage
 
         $this->_redirectReferer();
     }
-
-    /**
-     * Resets custom Currency symbol for all store views, websites and default value
-     */
-    #[Maho\Config\Route('/admin/system_currencysymbol/reset')]
-    public function resetAction(): void
-    {
-        Mage::getModel('currencysymbol/system_currencysymbol')->resetValues();
-        $this->_redirectReferer();
-    }
 }
