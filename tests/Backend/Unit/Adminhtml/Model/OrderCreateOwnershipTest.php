@@ -84,6 +84,27 @@ it('drops the posted address fields that link the address to other rows', functi
         ->and($captured->getData('customer_id'))->toBeNull();
 });
 
+it('drops the posted billing address fields that link the address to other rows', function (): void {
+    $captured = null;
+    $quote = $this->createPartialMock(Mage_Sales_Model_Quote::class, ['getShippingAddress', 'setBillingAddress']);
+    $quote->method('getShippingAddress')->willReturn(Mage::getModel('sales/quote_address'));
+    $quote->method('setBillingAddress')->willReturnCallback(function (Mage_Sales_Model_Quote_Address $address) use (&$captured, $quote) {
+        $captured = $address;
+        return $quote;
+    });
+    $create = $this->createPartialMock(Mage_Adminhtml_Model_Sales_Order_Create::class, ['getQuote', '_setQuoteAddress']);
+    $create->method('getQuote')->willReturn($quote);
+
+    $create->setBillingAddress(['firstname' => 'Ann', 'gift_message_id' => '42', 'address_id' => '7', 'quote_id' => '9', 'customer_id' => '3']);
+
+    expect($captured)->toBeInstanceOf(Mage_Sales_Model_Quote_Address::class)
+        ->and($captured->getData('firstname'))->toBe('Ann')
+        ->and($captured->getData('gift_message_id'))->toBeNull()
+        ->and($captured->getData('address_id'))->toBeNull()
+        ->and($captured->getData('quote_id'))->toBeNull()
+        ->and($captured->getData('customer_id'))->toBeNull();
+});
+
 it('shows the grid of all customers only to a role that may create orders', function (array $allowed, bool $shown): void {
     $session = $this->createPartialMock(Mage_Admin_Model_Session::class, ['isAllowed']);
     $session->method('isAllowed')->willReturnCallback(static fn(string $resource): bool => in_array($resource, $allowed, true));
@@ -97,5 +118,33 @@ it('shows the grid of all customers only to a role that may create orders', func
 })->with([
     'edit only' => [['sales/order/actions/edit'], false],
     'reorder only' => [['sales/order/actions/reorder'], false],
+    'create' => [['sales/order/actions/create'], true],
+]);
+
+it('renders the grid of all customers only for a role that may create orders', function (array $allowed, bool $shown): void {
+    $session = $this->createPartialMock(Mage_Admin_Model_Session::class, ['isAllowed']);
+    $session->method('isAllowed')->willReturnCallback(static fn(string $resource): bool => in_array($resource, $allowed, true));
+    Mage::unregister('_singleton/admin/session');
+    Mage::register('_singleton/admin/session', $session);
+    Mage::getDesign()->setArea('adminhtml')->setPackageName('default')->setTheme('default');
+
+    $layout = Mage::app()->getLayout();
+    $form = $this->createPartialMock(Mage_Adminhtml_Block_Sales_Order_Create_Form::class, [
+        'getCustomerId', 'getOrderDataJson', 'getLoadBlockUrl', 'getSaveUrl',
+        'getCustomerSelectorDisplay', 'getStoreSelectorDisplay', 'getDataSelectorDisplay',
+    ]);
+    $form->method('getCustomerId')->willReturn(null);
+    $form->method('getOrderDataJson')->willReturn('{}');
+    $form->method('getLoadBlockUrl')->willReturn('/load');
+    $form->method('getSaveUrl')->willReturn('/save');
+    $form->method('getCustomerSelectorDisplay')->willReturn('block');
+    $form->method('getStoreSelectorDisplay')->willReturn('none');
+    $form->method('getDataSelectorDisplay')->willReturn('none');
+    $form->setLayout($layout)->setArea('adminhtml')->setTemplate('sales/order/create/form.phtml');
+    $form->setChild('customer', $layout->createBlock('core/text')->setText('PEST CUSTOMER GRID'));
+
+    expect(str_contains($form->toHtml(), 'PEST CUSTOMER GRID'))->toBe($shown);
+})->with([
+    'edit only' => [['sales/order/actions/edit'], false],
     'create' => [['sales/order/actions/create'], true],
 ]);

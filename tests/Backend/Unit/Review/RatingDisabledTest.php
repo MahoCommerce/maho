@@ -59,4 +59,18 @@ describe('Mage_Review with Mage_Rating disabled', function () {
     test('the review service finds no rating for a star vote', function () {
         expect(Mage::getService('review/review')->getStarVotes(5, 1))->toBe([]);
     });
+
+    test('the customer review page has no ratings', function () {
+        expect(Mage::app()->getLayout()->createBlock('review/customer_view')->getRating())->toBeFalse();
+    });
+
+    test('the product review collection adds no summary and no votes', function () {
+        $collection = Mage::getResourceModel('review/review_product_collection');
+        $collection->addItem(Mage::getModel('catalog/product')->setId(1));
+        (fn() => $this->_setIsLoaded())->call($collection);
+
+        expect($collection->addReviewSummary())->toBe($collection)
+            ->and($collection->addRateVotes())->toBe($collection)
+            ->and($collection->getFirstItem()->getRatingVotes())->toBeNull();
+    });
 });

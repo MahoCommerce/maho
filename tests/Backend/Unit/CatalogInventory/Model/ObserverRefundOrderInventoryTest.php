@@ -34,3 +34,20 @@ it('returns the items to stock only in the save that creates the credit memo', f
     'new credit memo' => [true, 1],
     'later save' => [false, 0],
 ]);
+
+it('returns the items to stock once when the same credit memo is saved twice', function (): void {
+    $stock = $this->createMock(Mage_CatalogInventory_Model_Stock::class);
+    $stock->expects($this->once())->method('revertProductsSale');
+    Mage::unregister('_singleton/cataloginventory/stock');
+    Mage::register('_singleton/cataloginventory/stock', $stock);
+    $creditmemo = $this->createPartialMock(Mage_Sales_Model_Order_Creditmemo::class, ['getAllItems']);
+    $creditmemo->method('getAllItems')->willReturn([]);
+    $creditmemo->setData('entity_id', 8);
+    $creditmemo->isObjectNew(true);
+    $afterSave = new ReflectionMethod($creditmemo, '_afterSave');
+
+    $afterSave->invoke($creditmemo);
+    $afterSave->invoke($creditmemo);
+
+    expect($creditmemo->isObjectNew())->toBeFalse();
+});
