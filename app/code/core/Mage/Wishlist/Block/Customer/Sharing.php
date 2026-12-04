@@ -13,9 +13,9 @@ class Mage_Wishlist_Block_Customer_Sharing extends Mage_Core_Block_Template
     /**
      * Entered Data cache
      *
-     * @var array|null
+     * @var array<string, mixed>|null
      */
-    protected $_enteredData = null;
+    protected ?array $_enteredData = null;
 
     /**
      * Prepare Global Layout
