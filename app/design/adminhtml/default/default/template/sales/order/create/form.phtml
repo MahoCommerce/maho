@@ -1,7 +1,7 @@
 <?php
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: AFL-3.0
  * @package default_default
@@ -21,7 +21,7 @@
         <?= $this->getChildHtml('message') ?>
     </div>
     <div id="order-customer-selector" style="display:<?= $this->getCustomerSelectorDisplay() ?>">
-        <?php if (!$this->getCustomerId()): ?>
+        <?php if ($this->canSelectCustomer()): ?>
             <?= $this->getChildHtml('customer') ?>
         <?php endif ?>
     </div>

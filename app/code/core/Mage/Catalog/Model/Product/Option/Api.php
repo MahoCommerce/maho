@@ -177,11 +177,10 @@ class Mage_Catalog_Model_Product_Option_Api extends Mage_Catalog_Model_Api_Resou
 
                 $product->setHasOptions(true);
 
-                // an empty request can be set as event parameter
-                // because it is not used for options changing in observers
+                // The observers read the admin product form. An API call has no form, so the observers get an empty request
                 Mage::dispatchEvent(
                     'catalog_product_prepare_save',
-                    ['product' => $product, 'request' => new Mage_Core_Controller_Request_Http()],
+                    ['product' => $product, 'request' => new Mage_Core_Controller_Request_Http(new \Symfony\Component\HttpFoundation\Request())],
                 );
 
                 $product->save();

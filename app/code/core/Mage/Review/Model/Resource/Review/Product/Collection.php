@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Review
@@ -217,6 +217,9 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
      */
     public function addReviewSummary()
     {
+        if (!Mage::helper('review')->isModuleEnabled('Mage_Rating')) {
+            return $this;
+        }
         foreach ($this->getItems() as $item) {
             $model = Mage::getModel('rating/rating');
             $model->getReviewSummary($item->getReviewId());
@@ -232,6 +235,9 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
      */
     public function addRateVotes()
     {
+        if (!Mage::helper('review')->isModuleEnabled('Mage_Rating')) {
+            return $this;
+        }
         foreach ($this->getItems() as $item) {
             $votesCollection = Mage::getModel('rating/rating_option_vote')
                 ->getResourceCollection()

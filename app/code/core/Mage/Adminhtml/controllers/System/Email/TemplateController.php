@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2022-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2022-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Adminhtml
@@ -175,6 +175,8 @@ class Mage_Adminhtml_System_Email_TemplateController extends Mage_Adminhtml_Cont
     #[Maho\Config\Route('/admin/system_email_template/preview')]
     public function previewAction(): void
     {
+        // A script that the filter misses does not run with the admin session
+        $this->getResponse()->setHeader('Content-Security-Policy', 'sandbox allow-popups allow-popups-to-escape-sandbox', true);
         $this->loadLayout('systemPreview');
         $this->renderLayout();
     }

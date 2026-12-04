@@ -3048,18 +3048,6 @@ class Pgsql extends AbstractPdoAdapter
     }
 
     /**
-     * Prepare Sql condition
-     *
-     * @param string|array<string> $fieldName
-     */
-    protected function _prepareQuotedSqlCondition(string $text, mixed $value, string|array $fieldName): string
-    {
-        $value = is_string($value) ? str_replace("\0", '', $value) : $value;
-        $sql = $this->quoteInto($text, $value);
-        return str_replace('{{fieldName}}', (string) $fieldName, $sql);
-    }
-
-    /**
      * Transform string sql condition
      */
     protected function _transformStringSqlCondition(string $conditionKey, mixed $value): string

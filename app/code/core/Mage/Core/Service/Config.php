@@ -138,11 +138,7 @@ class Mage_Core_Service_Config
         ) {
             return true;
         }
-        return $field['backendModel'] !== null && is_a(
-            Mage::getConfig()->getModelClassName($field['backendModel']),
-            Mage_Adminhtml_Model_System_Config_Backend_Encrypted::class,
-            true,
-        );
+        return $field['backendModel'] !== null && Mage_Core_Model_Store::isEncryptedBackendModel($field['backendModel']);
     }
 
     /**

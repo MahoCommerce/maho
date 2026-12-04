@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2020-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Admin
@@ -38,7 +38,9 @@ class Mage_Admin_Model_Block extends Mage_Core_Model_Abstract
         }
 
         $disallowedBlockNames = Mage::helper('admin/block')->getDisallowedBlockNames();
-        if (in_array($this->getBlockName(), $disallowedBlockNames)) {
+        if (in_array($this->getBlockName(), $disallowedBlockNames)
+            || Mage::getSingleton('core/layout_validator')->isBlockTypeDisallowed((string) $this->getBlockName())
+        ) {
             $errors[] = Mage::helper('adminhtml')->__('Block Name is disallowed.');
         }
 

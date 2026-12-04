@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2025 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Rule
@@ -56,7 +56,9 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
      */
     protected function _getNewConditionModelInstance($modelClass)
     {
-        if (empty($modelClass)) {
+        if (!is_string($modelClass) || $modelClass === ''
+            || !is_a(Mage::getConfig()->getModelClassName($modelClass), Mage_Rule_Model_Condition_Abstract::class, true)
+        ) {
             return false;
         }
 

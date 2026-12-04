@@ -194,7 +194,7 @@ class Review extends CrudResource
         // Collection reads set the votes via addRateVotes(); single-model loads
         // don't, so fetch them here to keep the breakdown available everywhere.
         $ratingVotes = $model->getRatingVotes();
-        if ($ratingVotes === null && $model->getId()) {
+        if ($ratingVotes === null && $model->getId() && \Mage::helper('review')->isModuleEnabled('Mage_Rating')) {
             $storeId = (int) \Mage::app()->getStore()->getId();
             $ratingVotes = \Mage::getModel('rating/rating_option_vote')
                 ->getResourceCollection()
