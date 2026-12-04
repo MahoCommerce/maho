@@ -171,6 +171,7 @@ class Mage_Sales_Service_Order_Document
         [$invoice, $shipment] = $this->withOrderLock((int) $order->getId(), function () use ($order, $qtys, $captureCase, $comment, $notifyCustomer, $visibleOnFront, $sendEmail, $ship, $tracks): array {
             // Re-read under the lock so canInvoice() reflects any invoice another
             // request created while we waited, otherwise both would register one.
+            $order->clearRefundDocumentCollections();
             $order->load((int) $order->getId());
             $invoice = $this->prepareInvoice($order, $qtys);
 
