@@ -16,7 +16,11 @@ use Mage_Catalog_Model_Product_Option as Option;
 /**
  * A write saves the product with all its options in the format of the admin product save, so the product and the
  * options follow the same code: the option model checks each option, and the product sets has_options and
- * required_options. The write uses the admin scope.
+ * required_options. The save of the product uses the admin scope.
+ *
+ * A custom option has a title in each store view, as in the admin product form. Its other fields have no store view
+ * value. When the product of a write is loaded in a store view, the write of an option saves only the titles of the
+ * option and of its values in that store view, and refuses a change of another field.
  */
 class Mage_Catalog_Service_Product_Option
 {
@@ -28,42 +32,59 @@ class Mage_Catalog_Service_Product_Option
     private const array VALUE_FIELDS = ['title', 'price', 'price_type', 'sku', 'sort_order'];
 
     /**
+     * Load the option $optionId of $product, with its title and price in the store view of $product.
+     *
      * @throws Mage_Core_Exception_NoSuchEntity when $product has no option $optionId
      */
     public function getById(Product $product, int $optionId): Option
     {
+        $storeId = (int) $product->getStoreId();
         /** @var Option $option */
         $option = Mage::getResourceModel('catalog/product_option_collection')
             ->addProductToFilter($product->getId())
             ->addIdsToFilter($optionId)
-            ->addTitleToResult(Mage_Core_Model_App::ADMIN_STORE_ID)
-            ->addPriceToResult(Mage_Core_Model_App::ADMIN_STORE_ID)
+            ->addTitleToResult($storeId)
+            ->addPriceToResult($storeId)
             ->getFirstItem();
         if (!$option->getId()) {
             throw new Mage_Core_Exception_NoSuchEntity(Mage::helper('catalog')->__('Option not found'));
         }
-        return $option;
+        // The values of the option are read in the store view of the option
+        return $option->setData('store_id', $storeId);
     }
 
     /**
      * Save $option, a new option of $product or one from getById(). For a select type, a list of value arrays in the
      * data "values" replaces the values of the option. Without this list, the values stay.
      *
-     * @throws Mage_Core_Exception_Input for an invalid title, type or value, or a negative price of an option that has no values
+     * When $product is loaded in a store view, an option from getById() keeps its fields and gets the title of the
+     * store view, and each array in "values" is the store view title of one value: its "option_type_id" names the
+     * value, and the values that the list leaves out keep their titles. A new option gets its title as the default
+     * title and as the title of the store view, as in the admin product form.
+     *
+     * @throws Mage_Core_Exception_Input for an invalid title, type or value, a negative price of an option that has no
+     *     values, or a change of a field that has no store view value
      * @throws Mage_Core_Exception_Conflict when the product cannot have custom options, as a bundle with a dynamic price
      * @throws Mage_Core_Exception for a forbidden file extension
      */
     public function save(Product $product, Option $option): Option
     {
+        $storeId = (int) $product->getStoreId();
+        if ($storeId !== Mage_Core_Model_App::ADMIN_STORE_ID && $option->getId()) {
+            return $this->saveStoreTitles($product, $option);
+        }
         if ($option->getGroupByType() !== Option::OPTION_GROUP_SELECT && (float) $option->getData('price') < 0) {
             throw new Mage_Core_Exception_Input()->addError('price', Mage::helper('catalog')->__('Price must not be negative'));
         }
-        $product = $this->write($product, $option, false);
-        if ($option->getId()) {
-            return $this->getById($product, (int) $option->getId());
+        $saved = $this->write($product, $option, false);
+        // The option of the save is the last one, so the option instance of the product holds the ID of a new option
+        $option = $this->getById($saved, (int) ($option->getId() ?: $saved->getOptionInstance()->getId()));
+        if ($storeId === Mage_Core_Model_App::ADMIN_STORE_ID) {
+            return $option;
         }
-        // The option of the save is the last one, so the option instance of the product holds its ID
-        return $this->getById($product, (int) $product->getOptionInstance()->getId());
+
+        $this->saveTitles($option, $option->getValuesCollection()->getItems(), $storeId);
+        return $this->getById($product, (int) $option->getId());
     }
 
     public function delete(Product $product, Option $option): void
@@ -132,6 +153,75 @@ class Mage_Catalog_Service_Product_Option
         ];
     }
 
+    /**
+     * Save the titles of $option and of its values in the store view of $product.
+     *
+     * @throws Mage_Core_Exception_Input
+     */
+    private function saveStoreTitles(Product $product, Option $option): Option
+    {
+        $helper = Mage::helper('catalog');
+        $errors = new Mage_Core_Exception_Input();
+        if (trim((string) $option->getTitle()) === '') {
+            $errors->addError('title', $helper->__('Title is required'));
+        }
+        foreach (array_diff(self::FIELDS, ['title']) as $field) {
+            if ($option->hasData($field) && $option->dataHasChangedFor($field)) {
+                $errors->addError($field, $helper->__('This field has no store view value. Change it without a store view.'));
+            }
+        }
+
+        $values = [];
+        $current = $option->getGroupByType() === Option::OPTION_GROUP_SELECT ? $option->getValuesCollection() : null;
+        $rows = $option->getData('values');
+        foreach (is_array($rows) ? array_values($rows) : [] as $index => $row) {
+            $value = $current?->getItemById((int) ($row['option_type_id'] ?? 0));
+            if ($value === null) {
+                $errors->addError('values', $helper->__('Value at index %s must have the ID of a value of the option', $index));
+                continue;
+            }
+            foreach (array_diff(self::VALUE_FIELDS, ['title']) as $field) {
+                if (array_key_exists($field, $row) && $row[$field] != $value->getData($field)) {
+                    $errors->addError('values', $helper->__('Value at index %s: only the title has a store view value. Change the other fields without a store view.', $index));
+                    break;
+                }
+            }
+            if (array_key_exists('title', $row)) {
+                if (trim((string) $row['title']) === '') {
+                    $errors->addError('values', $helper->__('Value at index %s must have a title', $index));
+                } elseif ($row['title'] !== $value->getTitle()) {
+                    $values[] = $value->setData('title', (string) $row['title']);
+                }
+            }
+        }
+        $errors->throwIfErrors();
+
+        $this->saveTitles($option->dataHasChangedFor('title') ? $option : null, $values, (int) $product->getStoreId());
+        $product->cleanModelCache();
+        return $this->getById($product, (int) $option->getId());
+    }
+
+    /**
+     * Save the title of $option and the titles of $values as the titles of the store view $storeId.
+     *
+     * @param array<Mage_Catalog_Model_Product_Option_Value> $values
+     */
+    private function saveTitles(?Option $option, array $values, int $storeId): void
+    {
+        $resource = Mage::getResourceSingleton('catalog/product_option');
+        $resource->beginTransaction();
+        try {
+            $option?->getResource()->saveTitle($option->setData('store_id', $storeId));
+            foreach ($values as $value) {
+                $value->getResource()->saveTitle($value->setData('store_id', $storeId));
+            }
+            $resource->commit();
+        } catch (Throwable $e) {
+            $resource->rollBack();
+            throw $e;
+        }
+    }
+
     private function write(Product $product, Option $target, bool $delete): Product
     {
         $product = Mage::getService('catalog/product')->getById((int) $product->getId());
@@ -174,8 +264,9 @@ class Mage_Catalog_Service_Product_Option
         }
 
         $data['values'] = [];
-        foreach ($newValues ?? [] as $value) {
-            $data['values'][] = array_intersect_key($value, array_flip(self::VALUE_FIELDS)) + ['option_type_id' => '-1', 'is_delete' => ''];
+        foreach (array_values($newValues ?? []) as $index => $value) {
+            $data['values'][] = array_intersect_key($value, array_flip(self::VALUE_FIELDS))
+                + ['title' => '', 'price' => 0.0, 'price_type' => 'fixed', 'sku' => '', 'sort_order' => $index, 'option_type_id' => '-1', 'is_delete' => ''];
         }
         foreach ($values as $value) {
             $data['values'][] = $newValues === null

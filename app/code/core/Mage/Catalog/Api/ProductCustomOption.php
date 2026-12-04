@@ -86,7 +86,7 @@ class ProductCustomOption extends \Maho\ApiPlatform\Resource
     #[ApiProperty(identifier: true, description: 'Option ID')]
     public ?int $id = null;
 
-    #[ApiProperty(description: 'Option title')]
+    #[ApiProperty(description: 'Option title. With ?store= or X-Store-Code, the title of that store view: a write saves only the titles of the option and of its values in that store view, and refuses a change of another field')]
     public string $title = '';
 
     #[ApiProperty(description: 'Option type (field, area, drop_down, radio, checkbox, multiple, file, date, date_time, time)', extraProperties: [EnumSource::KEY => ['field', 'area', 'drop_down', 'radio', 'checkbox', 'multiple', 'file', 'date', 'date_time', 'time']])]
@@ -119,6 +119,6 @@ class ProductCustomOption extends \Maho\ApiPlatform\Resource
     #[ApiProperty(description: 'SKU suffix (for non-select types)')]
     public ?string $sku = null;
 
-    #[ApiProperty(description: 'Values for select-type options (drop_down, radio, checkbox, multiple): [{title, price, priceType, sku, sortOrder}]')]
+    #[ApiProperty(description: 'Values for select-type options (drop_down, radio, checkbox, multiple): [{id, title, price, priceType, sku, sortOrder}]. Without a store view, a write replaces all values. With ?store= or X-Store-Code, each value names an existing value by its id, and the write changes its title in that store view')]
     public array $values = [];
 }

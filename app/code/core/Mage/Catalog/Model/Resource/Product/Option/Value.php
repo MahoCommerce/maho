@@ -122,6 +122,14 @@ class Mage_Catalog_Model_Resource_Product_Option_Value extends Mage_Core_Model_R
     }
 
     /**
+     * Save the title of $object in the store view of $object, without its other fields.
+     */
+    public function saveTitle(Mage_Catalog_Model_Product_Option_Value $object): void
+    {
+        $this->_saveValueTitles($object);
+    }
+
+    /**
      * Save option value title data
      */
     protected function _saveValueTitles(Mage_Core_Model_Abstract $object): void

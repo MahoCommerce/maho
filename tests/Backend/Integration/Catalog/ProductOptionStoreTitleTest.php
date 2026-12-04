@@ -1,0 +1,166 @@
+<?php
+
+/**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-License-Identifier: OSL-3.0
+ */
+
+declare(strict_types=1);
+
+uses(Tests\MahoBackendTestCase::class);
+
+// A custom option has a title in each store view, as in the admin product form. The other fields of the option
+// have no store view value.
+
+beforeEach(function (): void {
+    $this->storeId = (int) Mage::getModel('core/store')->load('default-de', 'code')->getId();
+    if ($this->storeId === 0) {
+        $this->markTestSkipped('The store has no store view default-de');
+    }
+    $this->productId = (int) Mage::getResourceModel('catalog/product_collection')
+        ->addAttributeToFilter('type_id', Mage_Catalog_Model_Product_Type::TYPE_SIMPLE)
+        ->setOrder('entity_id', 'ASC')
+        ->setPageSize(1)
+        ->getFirstItem()
+        ->getId();
+    $this->service = Mage::getService('catalog/product_option');
+    $this->before = optionStoreTitleOptionIds($this->productId);
+});
+
+afterEach(function (): void {
+    foreach (array_diff(optionStoreTitleOptionIds($this->productId), $this->before) as $optionId) {
+        Mage::getModel('catalog/product_option')->load($optionId)->delete();
+    }
+});
+
+/**
+ * @return list<int>
+ */
+function optionStoreTitleOptionIds(int $productId): array
+{
+    $adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
+    return array_map('intval', $adapter->fetchCol(
+        $adapter->select()
+            ->from(Mage::getSingleton('core/resource')->getTableName('catalog/product_option'), ['option_id'])
+            ->where('product_id = ?', $productId),
+    ));
+}
+
+/**
+ * @return array<int, string> the title of each store view, by store ID
+ */
+function optionStoreTitleRows(string $table, string $idField, int $id): array
+{
+    $adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
+    $rows = $adapter->fetchPairs(
+        $adapter->select()
+            ->from(Mage::getSingleton('core/resource')->getTableName($table), ['store_id', 'title'])
+            ->where("{$idField} = ?", $id)
+            ->order('store_id'),
+    );
+    return array_combine(array_map('intval', array_keys($rows)), array_values($rows));
+}
+
+function optionStoreTitleProduct(int $productId, int $storeId): Mage_Catalog_Model_Product
+{
+    return Mage::getService('catalog/product')->getById($productId, $storeId);
+}
+
+function optionStoreTitleNew(string $title, string $type = Mage_Catalog_Model_Product_Option::OPTION_TYPE_FIELD): Mage_Catalog_Model_Product_Option
+{
+    return Mage::getModel('catalog/product_option')
+        ->setTitle($title)
+        ->setType($type)
+        ->setIsRequire(false)
+        ->setSortOrder(0);
+}
+
+it('saves the title of an option in a store view and keeps the default title', function (): void {
+    $optionId = (int) $this->service->save(optionStoreTitleProduct($this->productId, 0), optionStoreTitleNew('Engraving'))->getId();
+    $other = (int) $this->service->save(optionStoreTitleProduct($this->productId, 0), optionStoreTitleNew('Gift note'))->getId();
+    $product = optionStoreTitleProduct($this->productId, $this->storeId);
+
+    $saved = $this->service->save($product, $this->service->getById($product, $optionId)->setTitle('Gravur'));
+
+    expect($saved->getTitle())->toBe('Gravur')
+        ->and(optionStoreTitleRows('catalog/product_option_title', 'option_id', $optionId))->toBe([0 => 'Engraving', $this->storeId => 'Gravur'])
+        ->and(optionStoreTitleRows('catalog/product_option_title', 'option_id', $other))->toBe([0 => 'Gift note'])
+        ->and($this->service->getById(optionStoreTitleProduct($this->productId, 0), $optionId)->getTitle())->toBe('Engraving');
+});
+
+it('writes no attribute of the product in the store view', function (): void {
+    $optionId = (int) $this->service->save(optionStoreTitleProduct($this->productId, 0), optionStoreTitleNew('Engraving'))->getId();
+    $product = optionStoreTitleProduct($this->productId, $this->storeId);
+    $adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
+    $count = fn(): int => (int) $adapter->fetchOne(
+        $adapter->select()
+            ->from(Mage::getSingleton('core/resource')->getTableName(['catalog/product', 'varchar']), ['COUNT(*)'])
+            ->where('entity_id = ?', $this->productId)
+            ->where('store_id = ?', $this->storeId),
+    );
+    $before = $count();
+
+    $this->service->save($product, $this->service->getById($product, $optionId)->setTitle('Gravur'));
+
+    expect($count())->toBe($before);
+});
+
+it('saves the titles of the values of a select option in a store view', function (): void {
+    $option = optionStoreTitleNew('Size', Mage_Catalog_Model_Product_Option::OPTION_TYPE_DROP_DOWN)->setData('values', [
+        ['title' => 'Small', 'price' => 0.0, 'price_type' => 'fixed', 'sku' => '', 'sort_order' => 0],
+        ['title' => 'Large', 'price' => 2.0, 'price_type' => 'fixed', 'sku' => '', 'sort_order' => 1],
+    ]);
+    $optionId = (int) $this->service->save(optionStoreTitleProduct($this->productId, 0), $option)->getId();
+    $product = optionStoreTitleProduct($this->productId, $this->storeId);
+    $option = $this->service->getById($product, $optionId);
+    [$small, $large] = array_map(fn($value) => (int) $value->getId(), array_values($option->getValuesCollection()->getItems()));
+
+    $saved = $this->service->save($product, $option->setTitle('Größe')->setData('values', [
+        ['option_type_id' => $small, 'title' => 'Klein'],
+    ]));
+
+    expect(array_map(fn($value) => $value->getTitle(), array_values($saved->getValuesCollection()->getItems())))->toBe(['Klein', 'Large'])
+        ->and(optionStoreTitleRows('catalog/product_option_type_title', 'option_type_id', $small))->toBe([0 => 'Small', $this->storeId => 'Klein'])
+        ->and(optionStoreTitleRows('catalog/product_option_type_title', 'option_type_id', $large))->toBe([0 => 'Large'])
+        ->and(optionStoreTitleRows('catalog/product_option_title', 'option_id', $optionId))->toBe([0 => 'Size', $this->storeId => 'Größe']);
+});
+
+it('refuses a change of a field that has no store view value', function (): void {
+    $option = optionStoreTitleNew('Size', Mage_Catalog_Model_Product_Option::OPTION_TYPE_DROP_DOWN)->setData('values', [
+        ['title' => 'Small', 'price' => 0.0, 'price_type' => 'fixed', 'sku' => '', 'sort_order' => 0],
+    ]);
+    $optionId = (int) $this->service->save(optionStoreTitleProduct($this->productId, 0), $option)->getId();
+    $product = optionStoreTitleProduct($this->productId, $this->storeId);
+    $option = $this->service->getById($product, $optionId);
+    $small = (int) $option->getValuesCollection()->getFirstItem()->getId();
+
+    $errors = [];
+    try {
+        $this->service->save($product, $option->setTitle('Größe')->setIsRequire(true)->setSortOrder(5)->setData('values', [
+            ['option_type_id' => $small, 'title' => 'Klein', 'price' => 1.0],
+            ['option_type_id' => 999999999, 'title' => 'Mittel'],
+        ]));
+    } catch (Mage_Core_Exception_Input $e) {
+        $errors = array_column($e->getErrors(), 'field');
+    }
+
+    expect($errors)->toBe(['is_require', 'sort_order', 'values', 'values'])
+        ->and(optionStoreTitleRows('catalog/product_option_title', 'option_id', $optionId))->toBe([0 => 'Size'])
+        ->and(optionStoreTitleRows('catalog/product_option_type_title', 'option_type_id', $small))->toBe([0 => 'Small']);
+});
+
+it('accepts a field with no store view value when it keeps its value', function (): void {
+    $optionId = (int) $this->service->save(optionStoreTitleProduct($this->productId, 0), optionStoreTitleNew('Engraving'))->getId();
+    $product = optionStoreTitleProduct($this->productId, $this->storeId);
+
+    $saved = $this->service->save($product, $this->service->getById($product, $optionId)
+        ->setTitle('Gravur')->setType(Mage_Catalog_Model_Product_Option::OPTION_TYPE_FIELD)->setIsRequire(false)->setSortOrder(0));
+
+    expect($saved->getTitle())->toBe('Gravur');
+});
+
+it('adds an option in a store view with its title as the default and the store view title', function (): void {
+    $saved = $this->service->save(optionStoreTitleProduct($this->productId, $this->storeId), optionStoreTitleNew('Gravur'));
+
+    expect(optionStoreTitleRows('catalog/product_option_title', 'option_id', (int) $saved->getId()))->toBe([0 => 'Gravur', $this->storeId => 'Gravur']);
+});

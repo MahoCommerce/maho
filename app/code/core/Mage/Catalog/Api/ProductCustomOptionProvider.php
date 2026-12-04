@@ -103,7 +103,7 @@ final class ProductCustomOptionProvider extends \Maho\ApiPlatform\Provider
         return $this->mapOption($service->getById($product, $optionId));
     }
 
-    private function mapOption(Mage_Catalog_Model_Product_Option $option, bool $valuesPreloaded = false): ProductCustomOption
+    public function mapOption(Mage_Catalog_Model_Product_Option $option, bool $valuesPreloaded = false): ProductCustomOption
     {
         $dto = new ProductCustomOption();
         $dto->id = (int) $option->getId();

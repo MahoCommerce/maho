@@ -1,0 +1,151 @@
+<?php
+
+/**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-License-Identifier: OSL-3.0
+ * @package Tests
+ */
+
+declare(strict_types=1);
+
+use Tests\Helpers\ApiV2Helper;
+
+/**
+ * A custom option write with ?store= or X-Store-Code saves the titles of that store view, as the admin product form
+ * does in a store view. Without a store view, it writes the default values.
+ *
+ * @group write
+ */
+
+const OPTION_STORE_CODE = 'apitest_option_store';
+
+beforeAll(function (): void {
+    ApiV2Helper::ensureMahoBootstrapped();
+    $store = Mage::getModel('core/store')->load(OPTION_STORE_CODE, 'code');
+    if (!$store->getId()) {
+        $website = Mage::app()->getWebsite(1);
+        $store->setCode(OPTION_STORE_CODE)
+            ->setWebsiteId((int) $website->getId())
+            ->setGroupId((int) $website->getDefaultGroupId())
+            ->setName('API Option Store Test Store')
+            ->setIsActive()
+            ->setSortOrder(97)
+            ->save();
+    }
+});
+
+afterAll(function (): void {
+    cleanupTestData();
+});
+
+/**
+ * @return array<string, mixed>|null the option $optionId of product $productId as GET returns it
+ */
+function optionStoreRead(int $productId, int $optionId, array $headers = [], string $query = ''): ?array
+{
+    $read = apiGet("/api/rest/v2/products/{$productId}/custom-options{$query}", serviceToken(), $headers);
+    expect($read['status'])->toBe(200);
+    foreach (getItems($read) as $option) {
+        if (($option['id'] ?? 0) === $optionId) {
+            return $option;
+        }
+    }
+    return null;
+}
+
+it('writes the title of a store view with ?store= or X-Store-Code', function (array $headers, string $query): void {
+    $productId = fixtures('product_id');
+    $token = serviceToken(['products/write', 'products/delete']);
+    $create = apiPost("/api/rest/v2/products/{$productId}/custom-options", [
+        'title' => 'Size',
+        'type' => 'drop_down',
+        'values' => [['title' => 'Small'], ['title' => 'Large', 'price' => 2.0]],
+    ], $token);
+    expect($create['status'])->toBeIn([200, 201]);
+    $optionId = $create['json']['id'];
+    [$small, $large] = array_column($create['json']['values'], 'id');
+
+    try {
+        $update = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}{$query}", [
+            'title' => 'Größe',
+            'values' => [['id' => $small, 'title' => 'Klein']],
+        ], $token, $headers);
+
+        expect($update['status'])->toBe(200)
+            ->and($update['json']['title'])->toBe('Größe')
+            ->and(array_column($update['json']['values'], 'title'))->toBe(['Klein', 'Large']);
+
+        $default = optionStoreRead($productId, $optionId);
+        $store = optionStoreRead($productId, $optionId, ['X-Store-Code' => OPTION_STORE_CODE]);
+        expect($default['title'])->toBe('Size')
+            ->and(array_column($default['values'], 'title'))->toBe(['Small', 'Large'])
+            ->and($store['title'])->toBe('Größe')
+            ->and(array_column($store['values'], 'title'))->toBe(['Klein', 'Large'])
+            ->and(array_column($store['values'], 'id'))->toBe([$small, $large]);
+    } finally {
+        apiDelete("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", $token);
+    }
+})->with([
+    'query' => [[], '?store=' . OPTION_STORE_CODE],
+    'header' => [['X-Store-Code' => OPTION_STORE_CODE], ''],
+]);
+
+it('refuses a change of a field that has no store view value', function (): void {
+    $productId = fixtures('product_id');
+    $token = serviceToken(['products/write', 'products/delete']);
+    $create = apiPost("/api/rest/v2/products/{$productId}/custom-options", ['title' => 'Engraving', 'type' => 'field'], $token);
+    $optionId = $create['json']['id'];
+
+    try {
+        $update = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}?store=" . OPTION_STORE_CODE, [
+            'title' => 'Gravur',
+            'type' => 'area',
+            'required' => true,
+            'sortOrder' => 4,
+            'price' => 5.0,
+        ], $token);
+
+        expect($update['status'])->toBe(422)
+            ->and(array_column($update['json']['details']['errors'] ?? [], 'field'))->toBe(['type', 'required', 'sortOrder', 'price'])
+            ->and(optionStoreRead($productId, $optionId, ['X-Store-Code' => OPTION_STORE_CODE])['title'])->toBe('Engraving');
+    } finally {
+        apiDelete("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", $token);
+    }
+});
+
+it('accepts in a store view the body that GET returns, with a new title', function (): void {
+    $productId = fixtures('product_id');
+    $token = serviceToken(['products/write', 'products/delete']);
+    $create = apiPost("/api/rest/v2/products/{$productId}/custom-options", ['title' => 'Engraving', 'type' => 'field', 'price' => 5.0], $token);
+    $optionId = $create['json']['id'];
+
+    try {
+        $body = optionStoreRead($productId, $optionId, ['X-Store-Code' => OPTION_STORE_CODE]);
+        unset($body['id'], $body['@id'], $body['@type']);
+        $update = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", ['title' => 'Gravur'] + $body, $token, ['X-Store-Code' => OPTION_STORE_CODE]);
+
+        expect($update['status'])->toBe(200)
+            ->and($update['json']['title'])->toBe('Gravur')
+            ->and(optionStoreRead($productId, $optionId)['title'])->toBe('Engraving');
+    } finally {
+        apiDelete("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", $token);
+    }
+});
+
+it('writes the default title without a store view', function (): void {
+    $productId = fixtures('product_id');
+    $token = serviceToken(['products/write', 'products/delete']);
+    $create = apiPost("/api/rest/v2/products/{$productId}/custom-options", ['title' => 'Engraving', 'type' => 'field'], $token);
+    $optionId = $create['json']['id'];
+
+    try {
+        $update = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", ['title' => 'Monogram', 'required' => true], $token);
+
+        expect($update['status'])->toBe(200)
+            ->and($update['json']['title'])->toBe('Monogram')
+            ->and($update['json']['required'])->toBeTrue()
+            ->and(optionStoreRead($productId, $optionId, ['X-Store-Code' => OPTION_STORE_CODE])['title'])->toBe('Monogram');
+    } finally {
+        apiDelete("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", $token);
+    }
+});
