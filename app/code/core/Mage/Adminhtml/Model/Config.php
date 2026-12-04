@@ -289,7 +289,7 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
             return $paths;
         }
         foreach ($configSections->xpath('//sections/*/groups/*/fields/*/backend_model') ?: [] as $node) {
-            if (!$this->isEncryptedBackendModel((string) $node)) {
+            if (!Mage_Core_Model_Store::isEncryptedBackendModel((string) $node)) {
                 continue;
             }
             $field = $node->getParent();
@@ -311,7 +311,7 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
     {
         $paths = [];
         foreach (Mage::getConfig()->getXpath('//*[@backend_model]') ?: [] as $node) {
-            if (!$this->isEncryptedBackendModel((string) $node['backend_model'])) {
+            if (!Mage_Core_Model_Store::isEncryptedBackendModel((string) $node['backend_model'])) {
                 continue;
             }
             $names = array_map(static fn($ancestor) => $ancestor->getName(), $node->xpath('ancestor-or-self::*'));
@@ -327,17 +327,5 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
             }
         }
         return $paths;
-    }
-
-    /**
-     * Return true when the backend model $backendModel, an alias or a class name, stores the value encrypted.
-     */
-    protected function isEncryptedBackendModel(string $backendModel): bool
-    {
-        return is_a(
-            Mage::getConfig()->getModelClassName(trim($backendModel)),
-            Mage_Adminhtml_Model_System_Config_Backend_Encrypted::class,
-            true,
-        );
     }
 }
