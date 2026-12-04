@@ -18,9 +18,9 @@ class Mage_CatalogRule_Model_Resource_Rule_Product_Price_Collection extends Mage
     }
 
     /**
-     * @return array
+     * @return list<int>
      */
-    public function getProductIds()
+    public function getProductIds(): array
     {
         $idsSelect = clone $this->getSelect();
         $idsSelect->reset(Maho\Db\Select::ORDER);
@@ -29,6 +29,6 @@ class Mage_CatalogRule_Model_Resource_Rule_Product_Price_Collection extends Mage
         $idsSelect->reset(Maho\Db\Select::COLUMNS);
         $idsSelect->columns('main_table.product_id');
         $idsSelect->distinct(true);
-        return $this->getConnection()->fetchCol($idsSelect);
+        return array_map(intval(...), $this->getConnection()->fetchCol($idsSelect));
     }
 }

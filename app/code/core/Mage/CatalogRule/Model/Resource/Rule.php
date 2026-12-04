@@ -10,6 +10,7 @@
 
 /**
  * @phpstan-import-type AssociatedEntityInfo from Mage_Rule_Model_Resource_Abstract
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  */
 class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstract
 {
@@ -52,9 +53,7 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
     protected $_app;
 
     /**
-     * Constructor with parameters
-     * Array of arguments with keys
-     *  - 'factory' Mage_Core_Model_Factory
+     * @param array{factory?: Mage_Core_Model_Factory, app?: Mage_Core_Model_App} $args
      */
     public function __construct(array $args = [])
     {
@@ -114,9 +113,9 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
     /**
      * Deletes records in catalogrule/product_data by rule ID and product IDs
      *
-     * @param int $ruleId
+     * @param list<int|string> $productIds
      */
-    public function cleanProductData($ruleId, array $productIds = []): void
+    public function cleanProductData(int $ruleId, array $productIds = []): void
     {
         /** @var Maho\Db\Adapter\AdapterInterface $write */
         $write = $this->_getWriteAdapter();
@@ -132,6 +131,10 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
 
     /**
      * Inserts rule data into catalogrule/rule_product table
+     */
+    /**
+     * @param array<int, int|string> $websiteIds
+     * @param array<int, array<int, int>> $productIds validation results by product ID and website ID
      */
     public function insertRuleData(Mage_CatalogRule_Model_Rule $rule, array $websiteIds, array $productIds = []): void
     {
@@ -210,7 +213,7 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
      */
     public function updateRuleProductData(Mage_CatalogRule_Model_Rule $rule)
     {
-        $ruleId = $rule->getId();
+        $ruleId = (int) $rule->getId();
         $write  = $this->_getWriteAdapter();
         $write->beginTransaction();
         try {
@@ -248,17 +251,15 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
     /**
      * Get all product ids matched for rule
      *
-     * @param int $ruleId
-     *
-     * @return array
+     * @return list<int>
      */
-    public function getRuleProductIds($ruleId)
+    public function getRuleProductIds(int $ruleId): array
     {
         $read = $this->_getReadAdapter();
         $select = $read->select()->from($this->getTable('catalogrule/rule_product'), 'product_id')
             ->where('rule_id=?', $ruleId);
 
-        return $read->fetchCol($select);
+        return array_map(intval(...), $read->fetchCol($select));
     }
 
     /**
@@ -443,7 +444,7 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
         $indexerCode = 'catalogrule/action_index_refresh';
         $value = null;
         if ($product) {
-            $value = $product instanceof Mage_Catalog_Model_Product ? $product->getId() : $product;
+            $value = (int) ($product instanceof Mage_Catalog_Model_Product ? $product->getId() : $product);
             $indexerCode = 'catalogrule/action_index_refresh_row';
         }
 
@@ -485,14 +486,10 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
      * Retrieve product prices by catalog rule for specific date, website and customer group
      * Collect data with  product Id => price pairs
      *
-     * @param int|string|DateTimeInterface $date
-     * @param int $websiteId
-     * @param int $customerGroupId
-     * @param array $productIds
-     *
-     * @return array
+     * @param list<int|string> $productIds
+     * @return array<int, float>
      */
-    public function getRulePrices($date, $websiteId, $customerGroupId, $productIds)
+    public function getRulePrices(int|string|DateTimeInterface $date, int $websiteId, int $customerGroupId, array $productIds): array
     {
         $adapter = $this->_getReadAdapter();
         $select  = $adapter->select()
@@ -501,27 +498,23 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
             ->where('website_id = ?', $websiteId)
             ->where('customer_group_id = ?', $customerGroupId)
             ->where('product_id IN(?)', $productIds);
-        return $adapter->fetchPairs($select);
+        return array_map(floatval(...), $adapter->fetchPairs($select));
     }
 
     /**
      * Retrieve all products with an active catalog rule price for a date, website and customer group.
      * Collect data with product Id => rule_price pairs.
      *
-     * @param int|string|DateTimeInterface $date
-     * @param int $websiteId
-     * @param int $customerGroupId
-     * @param array|null $productIds optional product id whitelist
-     *
+     * @param list<int>|null $productIds optional product id whitelist
      * @return array<int, float>
      */
-    public function getActiveRuleProductPrices($date, $websiteId, $customerGroupId, ?array $productIds = null)
+    public function getActiveRuleProductPrices(int|string|DateTimeInterface $date, int $websiteId, int $customerGroupId, ?array $productIds = null): array
     {
         $select = $this->activeRulePriceSelect($date, $websiteId, $customerGroupId);
         if ($productIds !== null) {
             $select->where('product_id IN (?)', $productIds);
         }
-        return $this->_getReadAdapter()->fetchPairs($select);
+        return array_map(floatval(...), $this->_getReadAdapter()->fetchPairs($select));
     }
 
     /** @return array<int, float> */
@@ -558,15 +551,11 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
     }
 
     /**
-     * Get active rule data based on few filters
+     * Get the rows of the rules that apply to the product, in the order of the rules
      *
-     * @param int|string|DateTimeInterface $date
-     * @param int $websiteId
-     * @param int $customerGroupId
-     * @param int $productId
-     * @return array
+     * @return list<array<string, DbValue>>
      */
-    public function getRulesFromProduct($date, $websiteId, $customerGroupId, $productId)
+    public function getRulesFromProduct(int|string|DateTimeInterface $date, int $websiteId, ?int $customerGroupId, int|string|null $productId): array
     {
         $adapter = $this->_getReadAdapter();
         if ($date instanceof DateTimeInterface) {
@@ -589,13 +578,9 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
     /**
      * Retrieve product price data for all customer groups
      *
-     * @param int|string|DateTimeInterface $date
-     * @param int $wId
-     * @param int $pId
-     *
-     * @return array
+     * @return list<array<string, DbValue>>
      */
-    public function getRulesForProduct($date, $wId, $pId)
+    public function getRulesForProduct(int|string|DateTimeInterface $date, int $wId, int $pId): array
     {
         $read = $this->_getReadAdapter();
         $select = $read->select()
@@ -611,14 +596,11 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
      * Delete the rows of the rule for the product on every website. Then add the rows for each
      * website of $websiteIds where the product matches the rule with the values of the default store.
      *
-     * @param Mage_CatalogRule_Model_Rule $rule
-     * @param Mage_Catalog_Model_Product $product
-     * @param array $websiteIds
+     * @param array<int, int|string> $websiteIds
      *
      * @throws Exception
-     * @return $this
      */
-    public function applyToProduct($rule, $product, $websiteIds)
+    public function applyToProduct(Mage_CatalogRule_Model_Rule $rule, Mage_Catalog_Model_Product $product, array $websiteIds): static
     {
         if (!$rule->getIsActive()) {
             return $this;
@@ -628,9 +610,9 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
         $write = $this->_getWriteAdapter();
         $write->beginTransaction();
         try {
-            $this->cleanProductData($rule->getId(), [$product->getId()]);
+            $this->cleanProductData((int) $rule->getId(), [(int) $product->getId()]);
             if ($websiteIds) {
-                $rule->setProductsFilter([$product->getId()]);
+                $rule->setProductsFilter([(int) $product->getId()]);
                 $rule->resetMatchingProductIds();
                 $this->insertRuleData($rule, $websiteIds);
             }
@@ -649,10 +631,10 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
     /**
      * Get ids of matched rules for specific product
      *
-     * @param int $productId
-     * @return array
+     * @param int|string $productId the ID of the product, or '' for a product that is not saved yet
+     * @return array<int, int>
      */
-    public function getProductRuleIds($productId)
+    public function getProductRuleIds(int|string $productId): array
     {
         $read = $this->_getReadAdapter();
         $select = $read->select()->from($this->getTable('catalogrule/rule_product'), 'rule_id');

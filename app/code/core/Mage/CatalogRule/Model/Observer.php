@@ -14,9 +14,9 @@ class Mage_CatalogRule_Model_Observer
      * Store calculated catalog rules prices for products
      * Prices collected per website, customer group, date and product
      *
-     * @var array
+     * @var array<string, float|false>
      */
-    protected $_rulePrices = [];
+    protected array $_rulePrices = [];
 
     /**
      * Apply all catalog price rules for specific product
@@ -479,10 +479,9 @@ class Mage_CatalogRule_Model_Observer
     /**
      * Generate key for rule prices
      *
-     * @param array $keyInfo
-     * @return string
+     * @param list<DateTimeInterface|int|string|null> $keyInfo
      */
-    protected function _getRulePricesKey($keyInfo)
+    protected function _getRulePricesKey(array $keyInfo): string
     {
         // Convert DateTime objects to date strings for key generation
         $processedInfo = [];

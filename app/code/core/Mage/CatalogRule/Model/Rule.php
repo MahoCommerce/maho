@@ -16,6 +16,8 @@ declare(strict_types=1);
  * @method Mage_CatalogRule_Model_Resource_Rule _getResource()
  * @method Mage_CatalogRule_Model_Resource_Rule getResource()
  * @method Mage_CatalogRule_Model_Resource_Rule_Collection getCollection()
+ *
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  */
 class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
 {
@@ -64,16 +66,16 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
     /**
      * Store matched product Ids
      *
-     * @var array|null
+     * @var array<int, array<int, int>>|null validation results by product ID and website ID
      */
-    protected $_productIds;
+    protected ?array $_productIds = null;
 
     /**
      * Limitation for products collection
      *
-     * @var int|array|null
+     * @var int|list<int|string>|null
      */
-    protected $_productsFilter = null;
+    protected int|array|null $_productsFilter = null;
 
     /**
      * Store current date at "Y-m-d H:i:s" format
@@ -85,9 +87,9 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
     /**
      * Cached data of prices calculated by price rules
      *
-     * @var array
+     * @var array<string, array{int, float|null}> the timestamp and the price, by cache key
      */
-    protected static $_priceRulesData = [];
+    protected static array $_priceRulesData = [];
 
     /**
      * Factory instance
@@ -111,11 +113,7 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
     protected $_app = null;
 
     /**
-     * Constructor with parameters
-     * Array of arguments with keys
-     *  - 'factory' Mage_Core_Model_Factory
-     *  - 'config' Mage_Core_Model_Config
-     *  - 'app' Mage_Core_Model_App
+     * @param array{factory?: Mage_Core_Model_Factory, config?: Mage_Core_Model_Config, app?: Mage_Core_Model_App} $args
      */
     public function __construct(array $args = [])
     {
@@ -243,11 +241,11 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
     }
 
     /**
-     * Get array of product ids which are matched by rule
+     * Get the validation results of the products that the rule can match, by product ID and website ID
      *
-     * @return array
+     * @return array<int, array<int, int>>
      */
-    public function getMatchingProductIds()
+    public function getMatchingProductIds(): array
     {
         if (is_null($this->_productIds)) {
             $this->_productIds = [];
@@ -295,9 +293,9 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
     /**
      * Callback function for product matching
      *
-     * @param array $args
+     * @param array{attributes: array<string, true>|null, product: Mage_Catalog_Model_Product, row: array<string, DbValue>, idx: int} $args
      */
-    public function callbackValidateProduct($args): void
+    public function callbackValidateProduct(array $args): void
     {
         $product = clone $args['product'];
         $product->setData($args['row']);
@@ -316,9 +314,9 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
     /**
      * Prepare website to default assigned store map
      *
-     * @return array
+     * @return array<int, int>
      */
-    protected function _getWebsitesMap()
+    protected function _getWebsitesMap(): array
     {
         $map = [];
         foreach ($this->_app->getWebsites(true) as $website) {
@@ -332,10 +330,9 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
     /**
      * Apply rule to product
      *
-     * @param int|Mage_Catalog_Model_Product $product
-     * @param array|null $websiteIds
+     * @param array<int, int|string>|null $websiteIds
      */
-    public function applyToProduct($product, $websiteIds = null): void
+    public function applyToProduct(int|Mage_Catalog_Model_Product $product, ?array $websiteIds = null): void
     {
         if (is_numeric($product)) {
             /** @var Mage_Catalog_Model_Product $product */
@@ -491,9 +488,9 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
     /**
      * Filtering products that must be checked for matching with rule
      *
-     * @param  int|array $productIds
+     * @param int|list<int|string>|null $productIds
      */
-    public function setProductsFilter($productIds): void
+    public function setProductsFilter(int|array|null $productIds): void
     {
         $this->_productsFilter = $productIds;
     }
@@ -501,9 +498,9 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
     /**
      * Returns products filter
      *
-     * @return array|int|null
+     * @return int|list<int|string>|null
      */
-    public function getProductsFilter()
+    public function getProductsFilter(): int|array|null
     {
         return $this->_productsFilter;
     }
@@ -535,11 +532,17 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
         return $this;
     }
 
+    /**
+     * @return array<string, true>|null
+     */
     public function getCollectedAttributes(): ?array
     {
         return $this->getData('collected_attributes');
     }
 
+    /**
+     * @param array<string, true>|null $value
+     */
     public function setCollectedAttributes(?array $value): static
     {
         return $this->setData('collected_attributes', $value);
