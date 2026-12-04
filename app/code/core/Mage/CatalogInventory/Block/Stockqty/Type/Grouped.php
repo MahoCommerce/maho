@@ -13,10 +13,10 @@ class Mage_CatalogInventory_Block_Stockqty_Type_Grouped extends Mage_CatalogInve
     /**
      * Retrieve child products
      *
-     * @return array
+     * @return list<Mage_Catalog_Model_Product>
      */
     #[\Override]
-    protected function _getChildProducts()
+    protected function _getChildProducts(): array
     {
         /** @var Mage_Catalog_Model_Product_Type_Grouped $productType */
         $productType = $this->_getProduct()->getTypeInstance(true);
