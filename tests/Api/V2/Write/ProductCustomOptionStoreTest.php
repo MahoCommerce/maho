@@ -149,3 +149,29 @@ it('writes the default title without a store view', function (): void {
         apiDelete("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", $token);
     }
 });
+
+it('accepts in a store view the body that GET returns for a select option, with new titles', function (): void {
+    $productId = fixtures('product_id');
+    $token = serviceToken(['products/write', 'products/delete']);
+    $create = apiPost("/api/rest/v2/products/{$productId}/custom-options", [
+        'title' => 'Size',
+        'type' => 'drop_down',
+        'values' => [['title' => 'Small'], ['title' => 'Large', 'price' => 2.0]],
+    ], $token);
+    $optionId = $create['json']['id'];
+
+    try {
+        $body = optionStoreRead($productId, $optionId, ['X-Store-Code' => OPTION_STORE_CODE]);
+        unset($body['id'], $body['@id'], $body['@type']);
+        $body['title'] = 'Größe';
+        $body['values'][0]['title'] = 'Klein';
+        $update = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", $body, $token, ['X-Store-Code' => OPTION_STORE_CODE]);
+
+        expect($update['status'])->toBe(200)
+            ->and($update['json']['title'])->toBe('Größe')
+            ->and(array_column($update['json']['values'], 'title'))->toBe(['Klein', 'Large'])
+            ->and(optionStoreRead($productId, $optionId)['title'])->toBe('Size');
+    } finally {
+        apiDelete("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", $token);
+    }
+});

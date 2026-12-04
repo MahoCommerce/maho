@@ -165,7 +165,12 @@ class Mage_Catalog_Service_Product_Option
         if (trim((string) $option->getTitle()) === '') {
             $errors->addError('title', $helper->__('Title is required'));
         }
-        foreach (array_diff(self::FIELDS, ['title']) as $field) {
+        $fields = array_diff(self::FIELDS, ['title']);
+        if ($option->getGroupByType() === Option::OPTION_GROUP_SELECT) {
+            // A select option stores no price of its own, and no save writes one: its values have the prices
+            $fields = array_diff($fields, ['price', 'price_type']);
+        }
+        foreach ($fields as $field) {
             if ($option->hasData($field) && $option->dataHasChangedFor($field)) {
                 $errors->addError($field, $helper->__('This field has no store view value. Change it without a store view.'));
             }
