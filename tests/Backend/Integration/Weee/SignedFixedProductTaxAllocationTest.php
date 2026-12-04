@@ -216,25 +216,25 @@ it('uses the rewritten fee row getters for document tax-inclusive totals', funct
     Mage::unregister('_helper/weee');
     Mage::register('_helper/weee', new class extends Mage_Weee_Helper_Data {
         #[\Override]
-        public function getRowWeeeTaxInclTax($item)
+        public function getRowWeeeTaxInclTax($item): float
         {
             return parent::getRowWeeeTaxInclTax($item) + 0.02;
         }
 
         #[\Override]
-        public function getBaseRowWeeeTaxInclTax($item)
+        public function getBaseRowWeeeTaxInclTax($item): float
         {
             return parent::getBaseRowWeeeTaxInclTax($item) + 0.03;
         }
 
         #[\Override]
-        public function getWeeeTaxInclTax($item)
+        public function getWeeeTaxInclTax($item): float
         {
             return 1.0;
         }
 
         #[\Override]
-        public function getBaseWeeeTaxInclTax($item)
+        public function getBaseWeeeTaxInclTax($item): float
         {
             return 2.0;
         }
@@ -287,8 +287,14 @@ it('accumulates subcent discounts before rounding a historic fee with a missing 
         Mage::getModel('weee/total_creditmemo_weee')->collect($memo);
 
         $fees = $helper->getApplied($memoItem);
+        $discounts = array_column($fees, 'weee_discount', 'title');
+        $baseDiscounts = array_column($fees, 'base_weee_discount', 'title');
         expect(array_sum(array_column($fees, 'weee_discount')))->toEqualWithDelta(0.06, 0.000001)
             ->and(array_sum(array_column($fees, 'base_weee_discount')))->toEqualWithDelta(0.03, 0.000001)
+            ->and($discounts['Recycling'])->toEqualWithDelta(0.02, 0.000001)
+            ->and($discounts['Disposal'])->toEqualWithDelta(0.04, 0.000001)
+            ->and($baseDiscounts['Recycling'])->toEqualWithDelta(0.01, 0.000001)
+            ->and($baseDiscounts['Disposal'])->toEqualWithDelta(0.02, 0.000001)
             ->and($memo->getGrandTotal())->toEqualWithDelta(5.94, 0.000001)
             ->and($memo->getBaseGrandTotal())->toEqualWithDelta(2.97, 0.000001);
     } finally {
@@ -310,13 +316,13 @@ it('keeps unit-only WEEE rewrites in invoice and credit memo inclusive subtotals
     Mage::unregister('_helper/weee');
     Mage::register('_helper/weee', new class extends Mage_Weee_Helper_Data {
         #[\Override]
-        public function getWeeeTaxInclTax($item)
+        public function getWeeeTaxInclTax($item): float
         {
             return parent::getWeeeTaxInclTax($item) + 0.01;
         }
 
         #[\Override]
-        public function getBaseWeeeTaxInclTax($item)
+        public function getBaseWeeeTaxInclTax($item): float
         {
             return parent::getBaseWeeeTaxInclTax($item) + 0.02;
         }
@@ -338,7 +344,7 @@ it('keeps unit-only WEEE rewrites in invoice and credit memo inclusive subtotals
     'allocated row differs from nominal unit times quantity' => [0.029, 0.049],
 ]);
 
-it('treats fee data that is not a list as no fee', function (string $applied, bool $expected): void {
+it('finds no fee in applied fee data that is plain text, a JSON string or an empty list', function (string $applied, bool $expected): void {
     $item = Mage::getModel('sales/order_item')->setWeeeTaxApplied($applied);
 
     expect(Mage_Sales_Model_Order_Creditmemo_Total_Abstract::hasFixedTax($item))->toBe($expected)

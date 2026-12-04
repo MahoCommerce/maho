@@ -99,6 +99,8 @@ class Mage_Sales_Model_Order_Invoice_Total_Tax extends Mage_Sales_Model_Order_In
             $baseTotalHiddenTax = min($allowedBaseHiddenTax, $baseTotalHiddenTax);
         }
 
+        $invoice->setData('remaining_negative_tax', $remainingNegativeTax);
+        $invoice->setData('base_remaining_negative_tax', $baseRemainingNegativeTax);
         $invoice->setTaxAmount($totalTax);
         $invoice->setBaseTaxAmount($baseTotalTax);
         $invoice->setHiddenTaxAmount($totalHiddenTax);

@@ -77,8 +77,11 @@ class Mage_Weee_Model_Total_Invoice_Weee extends Mage_Sales_Model_Order_Invoice_
             $invoice->setSubtotal($invoice->getSubtotal() + $totalTax);
             $invoice->setBaseSubtotal($invoice->getBaseSubtotal() + $baseTotalTax);
         } else {
-            $allowedTax = $order->getTaxAmount() - $order->getTaxInvoiced() - $invoice->getTaxAmount();
-            $allowedBaseTax = $order->getBaseTaxAmount() - $order->getBaseTaxInvoiced() - $invoice->getBaseTaxAmount();
+            // Keep the negative tax that the tax total leaves for later invoices.
+            $allowedTax = $order->getTaxAmount() - $order->getTaxInvoiced() - $invoice->getTaxAmount()
+                - (float) $invoice->getData('remaining_negative_tax');
+            $allowedBaseTax = $order->getBaseTaxAmount() - $order->getBaseTaxInvoiced() - $invoice->getBaseTaxAmount()
+                - (float) $invoice->getData('base_remaining_negative_tax');
             $totalTax = min($allowedTax, $totalTax);
             $baseTotalTax = min($allowedBaseTax, $baseTotalTax);
 

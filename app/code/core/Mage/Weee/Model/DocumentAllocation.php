@@ -267,9 +267,8 @@ class Mage_Weee_Model_DocumentAllocation
         string $rowGetter,
         string $unitGetter,
     ): float {
-        // An explicit row override determines the whole row. Otherwise keep only the unit
-        // customization so that nominal amounts do not replace the persisted allocation.
-        if (new ReflectionMethod($helper, $rowGetter)->getDeclaringClass()->getName() !== Mage_Weee_Helper_Data::class) {
+        // A rewrite that changes the row amount already holds the change of the unit amount.
+        if (round($helper->$rowGetter($item) - $native->$rowGetter($item), 4) !== 0.0) {
             return 0.0;
         }
         return ($helper->$unitGetter($item) - $native->$unitGetter($item)) * $item->getQty();
