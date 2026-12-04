@@ -75,11 +75,11 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
     /**
      * Set and validate arguments
      *
-     * @param list<string>|null $args
+     * @param list<string> $args
      */
-    public function setArgs(?array $args = null): bool
+    public function setArgs(array $args = []): bool
     {
-        if (empty($args)) {
+        if ($args === []) {
             // take server args
             $args = $_SERVER['argv'];
         }
