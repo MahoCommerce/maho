@@ -104,7 +104,7 @@ class Mage_SalesRule_Model_Coupon_Massgenerator extends Mage_Core_Model_Abstract
         /** @var Mage_SalesRule_Model_Coupon $coupon */
         $coupon = Mage::getModel('salesrule/coupon');
 
-        $chars = count(Mage::helper('salesrule/coupon')->getCharset($this->getFormat()));
+        $chars = count(Mage::helper('salesrule/coupon')->getCharset($this->getFormat() ?: Mage_SalesRule_Helper_Coupon::COUPON_FORMAT_ALPHANUMERIC));
         $length = (int) $this->getLength();
         $maxCodes = $chars ** $length;
         $probability = $size / $maxCodes;
