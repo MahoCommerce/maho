@@ -85,8 +85,7 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
     #[\Override]
     public function initToken(): ?string
     {
-        $this->getPaymentMethodInstance()
-            ->initBillingAgreementToken($this);
+        $this->_getAgreementMethod()->initBillingAgreementToken($this);
         return $this->getRedirectUrl();
     }
 
@@ -97,8 +96,7 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
     #[\Override]
     public function verifyToken(): static
     {
-        $this->getPaymentMethodInstance()
-            ->getBillingAgreementTokenInfo();
+        $this->_getAgreementMethod()->getBillingAgreementTokenInfo($this);
         return $this;
     }
 
@@ -122,14 +120,13 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
     {
         $this->verifyToken();
 
-        $paymentMethodInstance = $this->getPaymentMethodInstance()
-            ->placeBillingAgreement($this);
+        $this->_getAgreementMethod()->placeBillingAgreement($this);
 
         $this->setCustomerId($this->getCustomer()->getId())
             ->setMethodCode($this->getMethodCode())
             ->setReferenceId($this->getBillingAgreementId())
             ->setStatus(self::STATUS_ACTIVE)
-            ->setAgreementLabel($paymentMethodInstance->getTitle())
+            ->setAgreementLabel($this->getPaymentMethodInstance()->getTitle())
             ->save();
         return $this;
     }
@@ -141,8 +138,20 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
     public function cancel(): static
     {
         $this->setStatus(self::STATUS_CANCELED);
-        $this->getPaymentMethodInstance()->updateBillingAgreementStatus($this);
+        $this->_getAgreementMethod()->updateBillingAgreementStatus($this);
         return $this->save();
+    }
+
+    /**
+     * Return the payment method of the agreement. Throw a LogicException when the method does not manage billing agreements.
+     */
+    protected function _getAgreementMethod(): Mage_Payment_Model_Billing_Agreement_MethodInterface
+    {
+        $method = $this->getPaymentMethodInstance();
+        if (!$method instanceof Mage_Payment_Model_Billing_Agreement_MethodInterface) {
+            throw new LogicException(sprintf('The payment method "%s" does not manage billing agreements.', $this->getMethodCode()));
+        }
+        return $method;
     }
 
     /**
