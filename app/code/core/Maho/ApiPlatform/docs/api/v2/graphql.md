@@ -50,7 +50,7 @@ Item queries take a node IRI (`id: "/api/rest/v2/products/123"`); collection que
 
 | Resource | Queries | Mutations |
 |---|---|---|
-| Product | `product(id:)`, `products` - filters `sku:`, `barcode:`, `search:`. The parts of a product that REST serves under `/products/{productId}/...` are read through the fields of `product`: `customOptions`, `tierPrices`, `mediaGallery`, `bundleOptions`, `configurableOptions`, `downloadableLinks`, `groupedProducts`, `relatedProducts`, `crosssellProducts` and `upsellProducts` | - (writes are REST-only) |
+| Product | `product(id:)`, `products` - filters `sku:`, `barcode:`, `search:`. The parts of a product that REST serves under `/products/{productId}/...` are read through the fields of `product`: `customOptions`, `tierPrices`, `mediaGallery`, `bundleOptions`, `configurableOptions`, `downloadableLinks`, `groupedProducts`, `relatedProducts`, `crosssellProducts` and `upsellProducts`. Group prices have no GraphQL field: read them through REST, `/products/{productId}/group-prices` | - (writes are REST-only) |
 | Category | `category(id:)`, `categories` - filter `urlKey:`, `categoryProducts(id:)` | - |
 | Product attribute | `productAttribute(id:)`, `productAttributes` - filter `code:` | - |
 | Attribute set | `attributeSet(id:)`, `attributeSets` | - |
