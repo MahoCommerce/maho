@@ -50,7 +50,7 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
      * @param string $url
      * @param string $title
      * @param bool $prepare
-     * @param array<string, mixed> $urlParams
+     * @param array<string, mixed>|Mage_Core_Model_Layout_Element $urlParams the route parameters for getUrl(), an empty element in layout XML arrives as an object
      * @param int $position
      * @param string|array<string, string>|Mage_Core_Model_Layout_Element|null $liParams
      * @param string|array<string, string>|Mage_Core_Model_Layout_Element|null $aParams
