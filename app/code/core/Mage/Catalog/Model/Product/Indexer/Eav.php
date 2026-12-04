@@ -21,7 +21,7 @@ declare(strict_types=1);
 class Mage_Catalog_Model_Product_Indexer_Eav extends Mage_Index_Model_Indexer_Abstract
 {
     /**
-     * @var array
+     * @var array<string, list<string>>
      */
     #[\Override]
     protected $_matchedEntities = [

@@ -13,6 +13,10 @@ declare(strict_types=1);
 
 use Maho\Job\StepState;
 
+/**
+ * @phpstan-type ProgressStep array{code: string, name: string, state: string, duration: ?float, message: ?string, progress?: int}
+ * @phpstan-type ProgressRecord array{token: ?string, started_at: ?int, updated_at: int, finished: bool, steps: list<ProgressStep>}
+ */
 class Mage_Index_Model_Progress
 {
     public const string VAR_SUBDIR = 'index_progress';
@@ -28,6 +32,9 @@ class Mage_Index_Model_Progress
 
     protected ?string $token = null;
 
+    /**
+     * @var list<ProgressStep>
+     */
     protected array $steps = [];
 
     protected ?int $startedAt = null;
@@ -78,6 +85,8 @@ class Mage_Index_Model_Progress
 
     /**
      * Start a new record. Steps are ['code' => ..., 'name' => ...] in the order they will run.
+     *
+     * @param list<array{code: string, name: string}> $steps
      */
     public function init(array $steps): self
     {
@@ -89,8 +98,8 @@ class Mage_Index_Model_Progress
 
         foreach ($steps as $step) {
             $this->steps[] = [
-                'code'     => (string) $step['code'],
-                'name'     => (string) $step['name'],
+                'code'     => $step['code'],
+                'name'     => $step['name'],
                 'state'    => StepState::Queued->value,
                 'duration' => null,
                 'message'  => null,
@@ -131,6 +140,8 @@ class Mage_Index_Model_Progress
 
     /**
      * The record as this process knows it, without going back to disk.
+     *
+     * @return ProgressRecord
      */
     public function toArray(): array
     {
@@ -145,6 +156,8 @@ class Mage_Index_Model_Progress
 
     /**
      * Read the record back from disk. Returns an empty array when the run is unknown.
+     *
+     * @return array<string, mixed>
      */
     public function read(): array
     {
@@ -187,6 +200,9 @@ class Mage_Index_Model_Progress
         return $removed;
     }
 
+    /**
+     * @param array{duration?: float, message?: string, progress?: int} $extra
+     */
     protected function updateStep(string $code, StepState $state, array $extra = []): self
     {
         foreach ($this->steps as &$step) {

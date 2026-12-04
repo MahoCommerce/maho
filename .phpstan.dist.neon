@@ -63,7 +63,6 @@ parameters:
                 - app/code/core/Mage/Downloadable/*
                 - app/code/core/Mage/GoogleAnalytics/*
                 - app/code/core/Mage/ImportExport/*
-                - app/code/core/Mage/Index/*
                 - app/code/core/Mage/Log/*
                 - app/code/core/Mage/Page/*
                 - app/code/core/Mage/Payment/*

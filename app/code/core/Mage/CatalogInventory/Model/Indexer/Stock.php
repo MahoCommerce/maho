@@ -26,7 +26,7 @@ class Mage_CatalogInventory_Model_Indexer_Stock extends Mage_Index_Model_Indexer
     public const string EVENT_MATCH_RESULT_KEY = 'cataloginventory_stock_match_result';
 
     /**
-     * @var array
+     * @var array<string, list<string>>
      */
     #[\Override]
     protected $_matchedEntities = [
