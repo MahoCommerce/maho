@@ -128,6 +128,17 @@ describe('Minsaleqty helper makeArrayFieldValue/makeStorableArrayFieldValue roun
         expect($readBack)->toBeArray();
     });
 
+    it('reads the config.xml default that the admin form passes as a config node', function () {
+        // With no value saved, the admin config form passes the node of config.xml to the backend model
+        $node = new Mage_Core_Model_Config_Element('<min_sale_qty>2</min_sale_qty>');
+
+        $formValue = array_values($this->helper->makeArrayFieldValue($node));
+
+        expect($formValue)->toHaveCount(1)
+            ->and($formValue[0]['customer_group_id'])->toBe(Mage_Customer_Model_Group::CUST_GROUP_ALL)
+            ->and($formValue[0]['min_sale_qty'])->toBe(2.0);
+    });
+
     it('round-trips legacy serialized value through admin form', function () {
         $dbValue = serialize([0 => 1.0, 1 => 5.0]);
 

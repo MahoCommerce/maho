@@ -154,6 +154,9 @@ class Mage_CatalogInventory_Helper_Minsaleqty extends Mage_Core_Helper_Abstract
      */
     public function makeArrayFieldValue(mixed $value): array
     {
+        if ($value instanceof \Maho\Simplexml\Element) {
+            $value = (string) $value;
+        }
         $value = $this->_unserializeValue($value);
         if (!$this->_isEncodedArrayFieldValue($value)) {
             $value = $this->_encodeArrayFieldValue($value);
