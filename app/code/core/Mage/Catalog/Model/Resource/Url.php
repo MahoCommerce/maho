@@ -355,6 +355,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
                 'attribute_id'   => $attribute->getId(),
                 'table'          => $attribute->getBackend()->getTable(),
                 'is_global'      => $attribute->getIsGlobal(),
+                'is_static'      => $attribute->isStatic(),
             ];
             unset($attribute);
         }
