@@ -22,10 +22,11 @@ it('passes the item of an invoice or a credit memo to the renderer of the real p
     $layout = Mage::app()->getLayout();
     $items = $layout->createBlock('sales/order_email_items');
     $items->addItemRender('simple', 'core/text', '');
+    $items->getItemRenderer('simple')->setText('simple item');
     $grouped = $layout->createBlock('sales/order_email_items_order_grouped')
         ->setRenderedBlock($items)
         ->setItem($documentItem);
 
-    expect($grouped->toHtml())->toBe('')
+    expect($grouped->toHtml())->toBe('simple item')
         ->and($items->getItemRenderer('simple')->getItem())->toBe($documentItem);
 })->with(['sales/order_invoice_item', 'sales/order_creditmemo_item']);
