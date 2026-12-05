@@ -39,7 +39,7 @@ class Mage_Checkout_Block_Cart_Crosssell extends Mage_Catalog_Block_Product_Abst
                         ->load();
 
                     foreach ($collection as $item) {
-                        $ninProductIds[] = $item->getId();
+                        $ninProductIds[] = (int) $item->getId();
                         $items[] = $item;
                     }
                 }
@@ -77,7 +77,7 @@ class Mage_Checkout_Block_Cart_Crosssell extends Mage_Catalog_Block_Product_Abst
     /**
      * Get ids of products that are in cart
      *
-     * @return list<int|string|null>
+     * @return list<int>
      */
     protected function _getCartProductIds(): array
     {
@@ -86,7 +86,7 @@ class Mage_Checkout_Block_Cart_Crosssell extends Mage_Catalog_Block_Product_Abst
             $ids = [];
             foreach ($this->getQuote()->getAllItems() as $item) {
                 if ($product = $item->getProduct()) {
-                    $ids[] = $product->getId();
+                    $ids[] = (int) $product->getId();
                 }
             }
             $this->setData('_cart_product_ids', $ids);
