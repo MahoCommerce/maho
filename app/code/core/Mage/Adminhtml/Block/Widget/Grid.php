@@ -212,7 +212,7 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     protected $_emptyCellLabel = '';
 
     /**
-     * @var array{index: array<string, array<string, string|bool|null>>, type: array<string, array<string, string|bool|null>>}|null
+     * @var array{index: array<string, array<string, string|bool|array<mixed>|null>>, type: array<string, array<string, string|bool|array<mixed>|null>>}|null
      */
     protected ?array $defaultColumnSettings = null;
 
@@ -370,7 +370,7 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     }
 
     /**
-     * @return array{index: array<string, array<string, string|bool|null>>, type: array<string, array<string, string|bool|null>>}
+     * @return array{index: array<string, array<string, string|bool|array<mixed>|null>>, type: array<string, array<string, string|bool|array<mixed>|null>>}
      */
     public function getConfigDefaultColumnSettings(): array
     {
@@ -387,9 +387,11 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
                 foreach ($configNode->{$group}->children() as $name => $settings) {
                     $config[$group][$name] = [];
                     foreach ($settings->children() as $key => $value) {
-                        $config[$group][$name][$key] = in_array($key, $boolean, true)
-                            ? filter_var((string) $value, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE)
-                            : (string) $value;
+                        $config[$group][$name][$key] = match (true) {
+                            $value->hasChildren() => $value->asArray(),
+                            in_array($key, $boolean, true) => filter_var((string) $value, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE),
+                            default => (string) $value,
+                        };
                     }
                 }
             }
