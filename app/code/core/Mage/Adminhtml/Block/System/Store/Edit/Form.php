@@ -89,7 +89,7 @@ class Mage_Adminhtml_Block_System_Store_Edit_Form extends Mage_Adminhtml_Block_W
 
             if (Mage::registry('store_action') == 'edit') {
                 $groups = Mage::getModel('core/store_group')->getCollection()
-                    ->addWebsiteFilter($websiteModel->getId())
+                    ->addWebsiteFilter($websiteModel->getWebsiteId() ?? [])
                     ->setWithoutStoreViewFilter()
                     ->toOptionArray();
 
@@ -184,7 +184,7 @@ class Mage_Adminhtml_Block_System_Store_Edit_Form extends Mage_Adminhtml_Block_W
 
             if (Mage::registry('store_action') == 'edit') {
                 $stores = Mage::getModel('core/store')->getCollection()
-                     ->addGroupFilter($groupModel->getId())->toOptionArray();
+                     ->addGroupFilter($groupModel->getGroupId() ?? [])->toOptionArray();
                 //array_unshift($stores, array('label'=>'', 'value'=>0));
                 $fieldset->addField('group_default_store_id', 'select', [
                     'name'      => 'group[default_store_id]',
