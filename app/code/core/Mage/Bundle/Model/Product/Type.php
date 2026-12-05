@@ -740,8 +740,9 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
             $options = $optionCollection->appendSelections($selectionCollection, false, $_appendAllSelections);
 
             foreach ($options as $option) {
-                if ($option->getRequired() && count($option->getSelections()) == 1) {
-                    $selections = array_merge($selections, $option->getSelections());
+                $optionSelections = $option->getSelections() ?? [];
+                if ($option->getRequired() && count($optionSelections) == 1) {
+                    $selections = array_merge($selections, $optionSelections);
                 } else {
                     $selections = [];
                     break;
