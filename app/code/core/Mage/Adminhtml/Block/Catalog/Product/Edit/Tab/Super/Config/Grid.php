@@ -67,7 +67,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Grid extends Ma
                 if (!is_array($existsProducts)) {
                     $existsProducts = $createdProducts;
                 } else {
-                    $existsProducts = array_merge($createdProducts);
+                    $existsProducts = array_merge($existsProducts, $createdProducts);
                 }
             }
 
