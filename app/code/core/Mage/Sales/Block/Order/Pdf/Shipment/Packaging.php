@@ -6,6 +6,9 @@
  * @package Mage_Sales
  */
 
+/**
+ * @phpstan-type Package array{params?: array<string, scalar|null>, items?: array<int|string, array<string, scalar|null>>}
+ */
 class Mage_Sales_Block_Order_Pdf_Shipment_Packaging extends Mage_Sales_Block_Order_Pdf_Abstract
 {
     protected ?Mage_Sales_Model_Order_Shipment $_shipment = null;
@@ -80,12 +83,18 @@ class Mage_Sales_Block_Order_Pdf_Shipment_Packaging extends Mage_Sales_Block_Ord
         return $this->_order ? $this->_order->getShippingDescription() : '';
     }
 
+    /**
+     * @return array<int|string, Package> The packages that the admin stored on the shipment
+     */
     public function getPackages(): array
     {
         $packages = $this->_shipment?->getPackages();
         return is_array($packages) ? $packages : [];
     }
 
+    /**
+     * @param Package $package
+     */
     public function getPackageHtml(array $package): string
     {
         $packageObj = new \Maho\DataObject($package['params'] ?? []);
