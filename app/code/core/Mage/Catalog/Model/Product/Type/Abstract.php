@@ -965,7 +965,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
                 $errors[] = $result;
             }
         } catch (Mage_Core_Exception $e) {
-            $errors[] = $e->getMessages();
+            $errors[] = $e->getMessage();
         } catch (Exception $e) {
             Mage::logException($e);
             $errors[] = Mage::helper('catalog')->__('There was an error while request processing.');
