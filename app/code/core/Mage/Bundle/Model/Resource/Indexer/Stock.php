@@ -23,11 +23,10 @@ class Mage_Bundle_Model_Resource_Indexer_Stock extends Mage_CatalogInventory_Mod
     /**
      * Prepare stock status per Bundle options, website and stock
      *
-     * @param int|array $entityIds
+     * @param array<int>|null $entityIds
      * @param bool $usePrimaryTable use primary or temporary index table
-     * @return $this
      */
-    protected function _prepareBundleOptionStockData($entityIds = null, $usePrimaryTable = false)
+    protected function _prepareBundleOptionStockData(?array $entityIds = null, bool $usePrimaryTable = false): static
     {
         $this->_cleanBundleOptionStockData($entityIds);
         $idxTable = $usePrimaryTable ? $this->getMainTable() : $this->getIdxTable();
@@ -192,9 +191,9 @@ class Mage_Bundle_Model_Resource_Indexer_Stock extends Mage_CatalogInventory_Mod
     /**
      * Clean temporary bundle options stock data of $entityIds, or of all products when it is null
      *
-     * @return $this
+     * @param array<int>|null $entityIds
      */
-    protected function _cleanBundleOptionStockData(int|array|null $entityIds = null)
+    protected function _cleanBundleOptionStockData(?array $entityIds = null): static
     {
         $adapter = $this->_getWriteAdapter();
         $adapter->delete(
