@@ -12,28 +12,28 @@
  * Payment configuration model
  *
  * Used for retrieving configuration data by payment models
+ *
+ * @phpstan-import-type MethodConfig from Mage_Payment_Helper_Data
  */
 class Mage_Payment_Model_Config
 {
+    /** @var array<string, Mage_Payment_Model_Method_Abstract> */
     protected static array $_methods = [];
 
     /**
      * Retrieve active system payments
      *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
-     * @return array
+     * @return array<string, Mage_Payment_Model_Method_Abstract>
      */
-    public function getActiveMethods($store = null)
+    public function getActiveMethods(Mage_Core_Model_Store|int|null $store = null): array
     {
         $methods = [];
         $config = Mage::getStoreConfig('payment', $store);
         foreach ($config as $code => $methodConfig) {
             if (Mage::getStoreConfigFlag('payment/' . $code . '/active', $store)) {
-                if (array_key_exists('model', $methodConfig)) {
-                    $methodModel = Mage::getModel($methodConfig['model']);
-                    if ($methodModel instanceof Mage_Payment_Model_Method_Abstract && $methodModel->getConfigData('active', $store)) {
-                        $methods[$code] = $this->_getMethod($code, $methodConfig);
-                    }
+                $method = $this->_getMethod($code, $methodConfig);
+                if ($method !== false && $method->getConfigData('active', $store)) {
+                    $methods[$code] = $method;
                 }
             }
         }
@@ -43,10 +43,9 @@ class Mage_Payment_Model_Config
     /**
      * Retrieve all system payments
      *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
-     * @return array
+     * @return array<string, Mage_Payment_Model_Method_Abstract>
      */
-    public function getAllMethods($store = null)
+    public function getAllMethods(Mage_Core_Model_Store|int|null $store = null): array
     {
         $methods = [];
         $config = Mage::getStoreConfig('payment', $store);
@@ -60,12 +59,9 @@ class Mage_Payment_Model_Config
     }
 
     /**
-     * @param string $code
-     * @param array $config
-     * @param null|string|bool|int|Mage_Core_Model_Store $store $store
-     * @return false|Mage_Payment_Model_Method_Abstract
+     * @param MethodConfig $config
      */
-    protected function _getMethod($code, $config, $store = null)
+    protected function _getMethod(string $code, array $config, Mage_Core_Model_Store|int|null $store = null): Mage_Payment_Model_Method_Abstract|false
     {
         if (isset(self::$_methods[$code])) {
             return self::$_methods[$code];
@@ -86,9 +82,9 @@ class Mage_Payment_Model_Config
     /**
      * Retrieve array of credit card types
      *
-     * @return array
+     * @return array<string, string>
      */
-    public function getCcTypes()
+    public function getCcTypes(): array
     {
         $_types = Mage::getConfig()->getNode('global/payment/cc/types')->asArray();
 
@@ -106,9 +102,9 @@ class Mage_Payment_Model_Config
     /**
      * Retrieve list of months translation
      *
-     * @return array
+     * @return array<int, string>
      */
-    public function getMonths()
+    public function getMonths(): array
     {
         $data = Mage::app()->getLocale()->getTranslationList('month');
         $months = $data['format']['wide'] ?? $data;
@@ -123,12 +119,12 @@ class Mage_Payment_Model_Config
     /**
      * Retrieve array of available years
      *
-     * @return array
+     * @return array<int, int>
      */
-    public function getYears()
+    public function getYears(): array
     {
         $years = [];
-        $first = date('Y');
+        $first = (int) date('Y');
 
         for ($index = 0; $index <= 10; $index++) {
             $year = $first + $index;
@@ -140,11 +136,10 @@ class Mage_Payment_Model_Config
     /**
      * Statis Method for compare sort order of CC Types
      *
-     * @param array $a
-     * @param array $b
-     * @return int
+     * @param array<string, string> $a
+     * @param array<string, string> $b
      */
-    public static function compareCcTypes($a, $b)
+    public static function compareCcTypes(array $a, array $b): int
     {
         $a['order'] ??= 0;
 
