@@ -220,8 +220,6 @@ class Mage_Adminhtml_Block_Widget_Form_Element_Dependence extends Mage_Adminhtml
      * Add configuration option to the javascript dependencies controller
      *
      * @see self::addConfigOptions()
-     */
-    /**
      * @param list<string>|object|string|int|float|bool|null $value
      */
     public function addConfigOption(string $option, array|object|string|int|float|bool|null $value): static
