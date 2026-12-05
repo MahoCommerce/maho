@@ -226,9 +226,9 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute extends Ma
      * Retrieve Used in Configurable Products Attributes
      *
      * @param int $setId The specific attribute set
-     * @return array
+     * @return list<int>
      */
-    public function getUsedAttributes($setId)
+    public function getUsedAttributes(int $setId): array
     {
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()
@@ -247,6 +247,6 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute extends Ma
             'type_id'          => Mage_Catalog_Model_Product_Type::TYPE_CONFIGURABLE,
         ];
 
-        return $adapter->fetchCol($select, $bind);
+        return array_map(intval(...), $adapter->fetchCol($select, $bind));
     }
 }

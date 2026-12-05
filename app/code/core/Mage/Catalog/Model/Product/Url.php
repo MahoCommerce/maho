@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 class Mage_Catalog_Model_Product_Url extends \Maho\DataObject
 {
     public const string CACHE_TAG = 'url_rewrite';
@@ -39,7 +41,7 @@ class Mage_Catalog_Model_Product_Url extends \Maho\DataObject
     protected $_store;
 
     /**
-     * Initialize Url model
+     * @param array{factory?: Mage_Catalog_Model_Factory, store?: Mage_Core_Model_Store} $args
      */
     public function __construct(array $args = [])
     {
@@ -91,10 +93,9 @@ class Mage_Catalog_Model_Product_Url extends \Maho\DataObject
     /**
      * Retrieve URL in current store
      *
-     * @param array $params the URL route params
-     * @return string
+     * @param array<string, mixed> $params the URL route params
      */
-    public function getUrlInStore(Mage_Catalog_Model_Product $product, $params = [])
+    public function getUrlInStore(Mage_Catalog_Model_Product $product, array $params = []): string
     {
         $params['_store_to_url'] = true;
         return $this->getUrl($product, $params);
@@ -150,10 +151,9 @@ class Mage_Catalog_Model_Product_Url extends \Maho\DataObject
     /**
      * Retrieve Product URL using UrlDataObject
      *
-     * @param array $params
-     * @return string
+     * @param array<string, mixed> $params the URL route params
      */
-    public function getUrl(Mage_Catalog_Model_Product $product, $params = [])
+    public function getUrl(Mage_Catalog_Model_Product $product, array $params = []): string
     {
         $url = $product->getData('url');
         if (!empty($url)) {
@@ -182,7 +182,7 @@ class Mage_Catalog_Model_Product_Url extends \Maho\DataObject
         $this->getUrlInstance()->setStore($storeId);
         $productUrl = $this->_getProductUrl($product, $requestPath, $params);
         $product->setData('url', $productUrl);
-        return $product->getData('url');
+        return $productUrl;
     }
 
     /**
@@ -199,12 +199,9 @@ class Mage_Catalog_Model_Product_Url extends \Maho\DataObject
     /**
      * Check product category
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param array $params
-     *
-     * @return int|null
+     * @param array<string, mixed> $params the URL route params
      */
-    protected function _getCategoryIdForUrl($product, $params)
+    protected function _getCategoryIdForUrl(Mage_Catalog_Model_Product $product, array $params): ?int
     {
         if (isset($params['_ignore_category'])
             || !Mage::getStoreConfigFlag(Mage_Catalog_Helper_Product::XML_PATH_PRODUCT_URL_USE_CATEGORY, $product->getStoreId())
@@ -212,19 +209,15 @@ class Mage_Catalog_Model_Product_Url extends \Maho\DataObject
             return null;
         }
         return $product->getCategoryId() && !$product->getDoNotUseCategoryId()
-            ? $product->getCategoryId() : null;
+            ? (int) $product->getCategoryId() : null;
     }
 
     /**
      * Retrieve product URL based on requestPath param
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param string $requestPath
-     * @param array $routeParams
-     *
-     * @return string
+     * @param array<string, mixed> $routeParams
      */
-    protected function _getProductUrl($product, $requestPath, $routeParams)
+    protected function _getProductUrl(Mage_Catalog_Model_Product $product, ?string $requestPath, array $routeParams): string
     {
         if (!empty($requestPath)) {
             return $this->getUrlInstance()->getDirectUrl($requestPath, $routeParams);
@@ -240,12 +233,8 @@ class Mage_Catalog_Model_Product_Url extends \Maho\DataObject
 
     /**
      * Retrieve request path
-     *
-     * @param Mage_Catalog_Model_Product $product
-     * @param int $categoryId
-     * @return bool|string
      */
-    protected function _getRequestPath($product, $categoryId)
+    protected function _getRequestPath(Mage_Catalog_Model_Product $product, ?int $categoryId): ?string
     {
         $idPath = sprintf('product/%d', $product->getEntityId());
         if ($categoryId) {
@@ -258,6 +247,6 @@ class Mage_Catalog_Model_Product_Url extends \Maho\DataObject
             return $rewrite->getRequestPath();
         }
 
-        return false;
+        return null;
     }
 }

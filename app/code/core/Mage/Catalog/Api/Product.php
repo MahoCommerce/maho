@@ -26,6 +26,45 @@ use ApiPlatform\Metadata\Query as HttpQuery;
 use Maho\ApiPlatform\CrudResource;
 use Symfony\Component\Serializer\Attribute\Groups;
 
+/**
+ * One tier price of the product.
+ * - qty: the quantity from which the tier applies
+ * - price: the unit price of the tier
+ * - savePercent: the percent that the tier saves against the product price
+ * @phpstan-type TierPriceRow array{qty: float, price: float, savePercent: int}
+ * One configurable attribute of the product.
+ * - id: the attribute ID
+ * - code: the attribute code
+ * - values: the option ID and the label of each value
+ * @phpstan-type ConfigurableOptionRow array{id: int, code: string, label: string|null, values: list<array{id: int, label: string}>}
+ * One child product of a configurable product.
+ * - stockQty: the quantity in stock, null when the store hides it from this client
+ * - attributes: the option ID of the child for each configurable attribute, by attribute code
+ * @phpstan-type VariantRow array{id: int, sku: string, price: float, finalPrice: float, stockQty: float|null, inStock: bool, attributes: array<string, int>, barcode?: string, imageUrl?: string}
+ * One value of a custom option of the select group.
+ * - priceType: fixed or percent
+ * @phpstan-type CustomOptionValueRow array{id: int, title: string|null, price: float, priceType: string|null, sortOrder: int}
+ * One custom option of the product.
+ * - values: the values of a select option, empty for the other types
+ * @phpstan-type CustomOptionRow array{id: int, title: string|null, type: string|null, required: bool, sortOrder: int, values: list<CustomOptionValueRow>}
+ * One link of a downloadable product.
+ * - numberOfDownloads: the number of downloads that a customer gets, 0 for no limit
+ * - sampleUrl: the URL of the sample of the link, null when the link has no sample
+ * @phpstan-type DownloadableLinkRow array{id: int, title: string|null, price: float, sortOrder: int, numberOfDownloads: int, sampleUrl: string|null}
+ * One child product of a grouped product.
+ * - stockQty: the quantity in stock, null when the store hides it from this client
+ * - defaultQty: the quantity that the product page shows for the child
+ * @phpstan-type GroupedProductRow array{id: int, sku: string, name: string|null, price: float, finalPrice: float, imageUrl: string|null, inStock: bool, stockQty: float|null, defaultQty: float, position: int}
+ * One selection of a bundle option.
+ * - id: the selection ID
+ * - productId: the ID of the product of the selection
+ * - priceType: how price changes the bundle price, for a bundle with a fixed price
+ * - canChangeQty: true when the customer can change the quantity of the selection
+ * @phpstan-type BundleSelectionRow array{id: int, productId: int, sku: string, name: string|null, price: float, priceType: 'percent'|'fixed', inStock: bool, isDefault: bool, canChangeQty: bool, defaultQty: float, position: int, tierPrices?: list<TierPriceRow>}
+ * One option of a bundle product.
+ * - type: the input of the option: select, radio, checkbox or multi
+ * @phpstan-type BundleOptionRow array{id: int, title: string|null, type: string|null, required: bool, position: int, selections: list<BundleSelectionRow>}
+ */
 #[ApiResource(
     mahoOperations: ['read' => 'View', 'write' => 'Create & Update', 'delete' => 'Delete'],
     shortName: 'Product',
@@ -245,6 +284,7 @@ class Product extends CrudResource
     #[ApiProperty(description: 'Currency code for all price fields except the giftcard amount fields, which stay in the website base currency', writable: false, extraProperties: ['computed' => true])]
     public string $currency = '';
 
+    /** @var list<TierPriceRow> */
     #[Groups(['product:detail'])]
     #[ApiProperty(description: 'Tier pricing thresholds', writable: false, extraProperties: ['computed' => true])]
     public array $tierPrices = [];
@@ -349,6 +389,7 @@ class Product extends CrudResource
     #[ApiProperty(description: 'Main product image URL', writable: false, deprecationReason: 'A product has one image since 26.11. Use imageUrl.', extraProperties: ['computed' => true])]
     public ?string $thumbnailUrl = null;
 
+    /** @var list<int> */
     #[Groups(['product:read'])]
     #[ApiProperty(description: 'Category IDs this product belongs to')]
     public array $categoryIds = [];
@@ -361,10 +402,12 @@ class Product extends CrudResource
     #[ApiProperty(description: 'Last update date (UTC)', writable: false)]
     public ?string $updatedAt = null;
 
+    /** @var list<ConfigurableOptionRow> */
     #[Groups(['product:detail'])]
     #[ApiProperty(description: 'Configurable product options with available values', writable: false, extraProperties: ['computed' => true])]
     public array $configurableOptions = [];
 
+    /** @var list<VariantRow> */
     #[Groups(['product:detail'])]
     #[ApiProperty(description: 'Configurable product variants/children', writable: false, extraProperties: ['computed' => true])]
     public array $variants = [];
@@ -373,6 +416,7 @@ class Product extends CrudResource
     #[ApiProperty(description: 'Whether product has required custom options', extraProperties: ['modelField' => 'required_options'])]
     public bool $hasRequiredOptions = false;
 
+    /** @var list<CustomOptionRow> */
     #[Groups(['product:detail'])]
     #[ApiProperty(description: 'Custom options like string, tension, cover', writable: false, extraProperties: ['computed' => true])]
     public array $customOptions = [];
@@ -414,6 +458,7 @@ class Product extends CrudResource
     #[ApiProperty(description: 'Average rating on 1-5 scale, null if no reviews', writable: false, extraProperties: ['computed' => true])]
     public ?float $averageRating = null;
 
+    /** @var list<DownloadableLinkRow> */
     #[Groups(['product:detail'])]
     #[ApiProperty(description: 'Downloadable links (for downloadable products)', writable: false, extraProperties: ['computed' => true])]
     public array $downloadableLinks = [];
@@ -430,10 +475,12 @@ class Product extends CrudResource
     #[ApiProperty(description: 'Section title for downloadable samples')]
     public ?string $samplesTitle = null;
 
+    /** @var list<GroupedProductRow> */
     #[Groups(['product:detail'])]
     #[ApiProperty(description: 'Grouped product associated items', writable: false, extraProperties: ['computed' => true])]
     public array $groupedProducts = [];
 
+    /** @var list<BundleOptionRow> */
     #[Groups(['product:detail'])]
     #[ApiProperty(description: 'Bundle product options and selections', writable: false, extraProperties: ['computed' => true])]
     public array $bundleOptions = [];
@@ -476,7 +523,7 @@ class Product extends CrudResource
     #[ApiProperty(description: 'Whether product is enabled (write to enable/disable; read reflects saved state)')]
     public ?bool $isActive = null;
 
-    /** @var array|null Stock data keyed by stock item column (qty, is_in_stock, manage_stock, min_qty, backorders, the use_config_* family, ...); camelCase keys accepted */
+    /** @var array<string, mixed>|null Stock data keyed by stock item column (qty, is_in_stock, manage_stock, min_qty, backorders, the use_config_* family, ...); camelCase keys accepted */
     #[ApiProperty(description: 'Stock data for write operations', readable: false)]
     public ?array $stockData = null;
 
@@ -657,6 +704,8 @@ class Product extends CrudResource
     /**
      * Create a Product DTO from an associative array.
      * Only sets properties that exist on the class; unknown keys are ignored.
+     *
+     * @param array<string, mixed> $data
      */
     public static function fromArray(array $data): self
     {
