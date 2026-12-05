@@ -38,10 +38,8 @@ beforeEach(function (): void {
 
 describe('Mage_Bundle_Model_Product_Type::prepareForCartAdvanced()', function () {
     it('refuses two selections of a radio option', function (): void {
-        $selections = new \Maho\Data\Collection();
-        foreach ([50, 51, 60, 61, 70] as $selectionId) {
-            $selections->addItem($this->selections[$selectionId]);
-        }
+        $selections = $this->createMock(Mage_Bundle_Model_Resource_Selection_Collection::class);
+        $selections->method('getItems')->willReturn(array_map(fn(int $selectionId) => $this->selections[$selectionId], [50, 51, 60, 61, 70]));
         $subject = $this->getMockBuilder(Mage_Bundle_Model_Product_Type::class)
             ->onlyMethods(['getOptionsCollection', 'getSelectionsByIds'])
             ->getMock();

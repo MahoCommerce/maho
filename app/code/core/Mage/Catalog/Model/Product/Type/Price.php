@@ -69,13 +69,10 @@ class Mage_Catalog_Model_Product_Type_Price
     }
 
     /**
-     * @param Mage_Catalog_Model_Product $product
-     * @param float $productQty
-     * @param Mage_Catalog_Model_Product $childProduct
-     * @param float $childProductQty
-     * @return float
+     * Return the final price of $childProduct in a cart line of its parent $product. A product type that prices its
+     * children itself, such as the bundle, overrides this method.
      */
-    public function getChildFinalPrice($product, $productQty, $childProduct, $childProductQty)
+    public function getChildFinalPrice(Mage_Catalog_Model_Product $product, ?float $productQty, Mage_Catalog_Model_Product $childProduct, ?float $childProductQty): float
     {
         return $this->getFinalPrice($childProductQty, $childProduct);
     }
