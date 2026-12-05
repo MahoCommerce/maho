@@ -8,6 +8,9 @@
  * @package Mage_Catalog
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
 {
     public const string ID_FIELD    = 'id';
@@ -39,9 +42,9 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
     /**
      * Inactive categories ids
      *
-     * @var array
+     * @var list<int>|null
      */
-    protected $_inactiveCategoryIds              = null;
+    protected ?array $_inactiveCategoryIds = null;
 
     /**
      * store id
@@ -51,9 +54,9 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
     protected $_storeId                          = null;
 
     /**
-     * @var array
+     * @var list<int>
      */
-    protected $_inactiveItems;
+    protected array $_inactiveItems = [];
 
     /**
      * Initialize tree
@@ -100,28 +103,19 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
     }
 
     /**
-     * @param Mage_Catalog_Model_Resource_Category_Collection $collection
-     * @param bool $sorted
-     * @param array $exclude
-     * @param bool $toLoad
-     * @param bool $onlyActive
-     * @return $this
+     * @param list<int|string> $exclude IDs of the nodes that the collection does not load
      */
     public function addCollectionData(
-        $collection = null,
-        $sorted = false,
-        $exclude = [],
-        $toLoad = true,
-        $onlyActive = false,
-    ) {
+        ?Mage_Catalog_Model_Resource_Category_Collection $collection = null,
+        bool|string $sorted = false,
+        array $exclude = [],
+        bool $toLoad = true,
+        bool $onlyActive = false,
+    ): static {
         if (is_null($collection)) {
             $collection = $this->getCollection($sorted);
         } else {
             $this->setCollection($collection);
-        }
-
-        if (!is_array($exclude)) {
-            $exclude = [$exclude];
         }
 
         $nodeIds = [];
@@ -168,10 +162,9 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
     /**
      * Add inactive categories ids
      *
-     * @param array $ids
-     * @return $this
+     * @param list<int> $ids
      */
-    public function addInactiveCategoryIds($ids)
+    public function addInactiveCategoryIds(array $ids): static
     {
         if (!is_array($this->_inactiveCategoryIds)) {
             $this->_initInactiveCategoryIds();
@@ -195,9 +188,9 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
     /**
      * Retrieve inactive categories ids
      *
-     * @return array
+     * @return list<int>
      */
-    public function getInactiveCategoryIds()
+    public function getInactiveCategoryIds(): array
     {
         if (!is_array($this->_inactiveCategoryIds)) {
             $this->_initInactiveCategoryIds();
@@ -209,10 +202,9 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
     /**
      * Return disable category ids
      *
-     * @param Mage_Catalog_Model_Resource_Category_Collection $collection
-     * @return array
+     * @return list<int>
      */
-    protected function _getDisabledIds($collection)
+    protected function _getDisabledIds(Mage_Catalog_Model_Resource_Category_Collection $collection): array
     {
         $storeId = Mage::app()->getStore()->getId();
 
@@ -230,7 +222,7 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
             $parents = $this->getNodeById($id)->getPath();
             foreach ($parents as $parent) {
                 if (!$this->_getItemIsActive($parent->getId())) {
-                    $disabledIds[] = $id;
+                    $disabledIds[] = (int) $id;
                     continue;
                 }
             }
@@ -265,11 +257,9 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
     /**
      * Retrieve inactive category item ids
      *
-     * @param Mage_Catalog_Model_Resource_Category_Collection $collection
-     * @param int $storeId
-     * @return array
+     * @return list<int>
      */
-    protected function _getInactiveItemIds($collection, $storeId)
+    protected function _getInactiveItemIds(Mage_Catalog_Model_Resource_Category_Collection $collection, int $storeId): array
     {
         $filter = $collection->getAllIds();
         $attributeId = $this->_getIsActiveAttributeId();
@@ -295,7 +285,7 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
             )
             ->where($conditionSql . ' = :cond');
 
-        return $this->_conn->fetchCol($select, $bind);
+        return array_map(intval(...), $this->_conn->fetchCol($select, $bind));
     }
 
     /**
@@ -315,10 +305,9 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
     /**
      * Get categories collection
      *
-     * @param bool $sorted
-     * @return Mage_Catalog_Model_Resource_Category_Collection
+     * @param bool|string $sorted true to sort by name, or the code of the attribute to sort by
      */
-    public function getCollection($sorted = false)
+    public function getCollection(bool|string $sorted = false): Mage_Catalog_Model_Resource_Category_Collection
     {
         $this->_collection ??= $this->_getDefaultCollection($sorted);
         return $this->_collection;
@@ -338,10 +327,9 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
     }
 
     /**
-     * @param bool $sorted
-     * @return Mage_Catalog_Model_Resource_Category_Collection
+     * @param bool|string $sorted true to sort by name, or the code of the attribute to sort by
      */
-    protected function _getDefaultCollection($sorted = false)
+    protected function _getDefaultCollection(bool|string $sorted = false): Mage_Catalog_Model_Resource_Category_Collection
     {
         $this->_joinUrlRewriteIntoCollection = true;
         /** @var Mage_Catalog_Model_Resource_Category_Collection $collection */
@@ -430,21 +418,15 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
     /**
      * Load category tree including specified categories ids, their parents, children, and siblings.
      *
-     * @param array $ids
-     * @param bool $addCollectionData
-     * @param bool $updateAnchorProductCount
+     * @param array<int|string> $ids
      * @param int|null $recursionLevel Must be a non-negative integer or null
-     * @return $this|false
      */
-    public function loadByIds($ids, $addCollectionData = true, $updateAnchorProductCount = true, $recursionLevel = null)
+    public function loadByIds(array $ids, bool $addCollectionData = true, bool $updateAnchorProductCount = true, ?int $recursionLevel = null): static|false
     {
         $levelField = $this->_conn->quoteIdentifier('level');
         $pathField  = $this->_conn->quoteIdentifier('path');
         $recursionLevel ??= Mage_Adminhtml_Block_Catalog_Category_Abstract::DEFAULT_RECURSION_LEVEL;
 
-        if (!is_array($ids)) {
-            $ids = [$ids];
-        }
         foreach ($ids as $key => &$id) {
             $id = (int) $id;
             if ($id <= 0) {
@@ -512,12 +494,9 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
     /**
      * Load array of category parents
      *
-     * @param string $path
-     * @param bool $addCollectionData
-     * @param bool $withRootNode
-     * @return array
+     * @return list<array<string, DbValue>>
      */
-    public function loadBreadcrumbsArray($path, $addCollectionData = true, $withRootNode = false)
+    public function loadBreadcrumbsArray(?string $path, bool $addCollectionData = true, bool $withRootNode = false): array
     {
         $pathIds = explode('/', $path ?? '');
         if (!$withRootNode) {
@@ -542,9 +521,9 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
     /**
      * Replace products count with self products count, if category is non-anchor
      *
-     * @param array $data
+     * @param list<array<string, DbValue>> $data
      */
-    protected function _updateAnchorProductCount(&$data): void
+    protected function _updateAnchorProductCount(array &$data): void
     {
         foreach ($data as $key => $row) {
             if ((int) $row['is_anchor'] === 0) {
@@ -559,11 +538,9 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
      * + name, is_active and is_anchor
      * Also the correct product_count is selected, depending on is the category anchor or not.
      *
-     * @param bool $sorted
-     * @param array $optionalAttributes
-     * @return Maho\Db\Select
+     * @param list<string> $optionalAttributes
      */
-    protected function _createCollectionDataSelect($sorted = true, $optionalAttributes = [])
+    protected function _createCollectionDataSelect(bool $sorted = true, array $optionalAttributes = []): Maho\Db\Select
     {
         $select = $this->_getDefaultCollection($sorted ? $this->_orderField : false)
             ->getSelect();
@@ -636,20 +613,17 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
     /**
      * Get real existing category ids by specified ids
      *
-     * @param array $ids
-     * @return array
+     * @param array<int|string> $ids
+     * @return list<int>
      */
-    public function getExistingCategoryIdsBySpecifiedIds($ids)
+    public function getExistingCategoryIdsBySpecifiedIds(array $ids): array
     {
         if (empty($ids)) {
             return [];
         }
-        if (!is_array($ids)) {
-            $ids = [$ids];
-        }
         $select = $this->_conn->select()
             ->from($this->_table, ['entity_id'])
             ->where('entity_id IN (?)', $ids);
-        return $this->_conn->fetchCol($select);
+        return array_map(intval(...), $this->_conn->fetchCol($select));
     }
 }
