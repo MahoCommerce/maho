@@ -149,9 +149,8 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
 
     /**
      * Load the customer address attribute $attributeCode. The EAV config can return the generic
-     * attribute class for it, not the customer attribute class.
-     *
-     * @throws \RuntimeException when no customer address attribute has the code $attributeCode
+     * attribute class for it, not the customer attribute class. For a code that no attribute has,
+     * the EAV config returns an empty attribute model. It returns false only for a null code.
      */
     protected function _loadAttribute(string $attributeCode): Mage_Eav_Model_Entity_Attribute_Abstract
     {
