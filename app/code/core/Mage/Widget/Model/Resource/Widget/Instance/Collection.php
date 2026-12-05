@@ -30,15 +30,12 @@ class Mage_Widget_Model_Resource_Widget_Instance_Collection extends Mage_Core_Mo
     /**
      * Filter by store ids
      *
-     * @param list<int|string>|int|string $storeIds
+     * @param list<int> $storeIds the store IDs
      * @param bool $withDefaultStore if TRUE also filter by store id '0'
      */
-    public function addStoreFilter(array|int|string $storeIds = [], bool $withDefaultStore = true): static
+    public function addStoreFilter(array $storeIds = [], bool $withDefaultStore = true): static
     {
-        if (!is_array($storeIds)) {
-            $storeIds = [$storeIds];
-        }
-        if ($withDefaultStore && !in_array('0', $storeIds)) {
+        if ($withDefaultStore && !in_array(0, $storeIds, true)) {
             array_unshift($storeIds, 0);
         }
         $where = [];

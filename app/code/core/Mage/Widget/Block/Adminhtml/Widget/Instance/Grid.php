@@ -90,7 +90,7 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Grid extends Mage_Adminhtml_Bl
     /**
      * Retrieve design package/theme options array
      *
-     * @return array<int|string, string>
+     * @return array<int|string, string> the labels of the themes, by package and theme
      */
     public function getPackageThemeOptionsArray(): array
     {

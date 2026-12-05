@@ -107,7 +107,7 @@ class Mage_Widget_Model_Resource_Widget_Instance extends Mage_Core_Model_Resourc
      * Prepare and save layout updates data
      *
      * @param PageGroup $pageGroupData
-     * @return list<int|string> the IDs of the inserted layout updates
+     * @return list<int> the IDs of the inserted layout updates
      */
     protected function _saveLayoutUpdates(Mage_Widget_Model_Widget_Instance $widgetInstance, array $pageGroupData): array
     {
@@ -131,7 +131,7 @@ class Mage_Widget_Model_Resource_Widget_Instance extends Mage_Core_Model_Resourc
             }
 
             $writeAdapter->insert($layoutUpdateTable, $insert);
-            $layoutUpdateId = $writeAdapter->lastInsertId($layoutUpdateTable);
+            $layoutUpdateId = (int) $writeAdapter->lastInsertId($layoutUpdateTable);
             $pageLayoutUpdateIds[] = $layoutUpdateId;
 
             $data = [];

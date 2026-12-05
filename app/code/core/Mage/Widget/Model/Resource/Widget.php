@@ -21,7 +21,7 @@ class Mage_Widget_Model_Resource_Widget extends Mage_Core_Model_Resource_Db_Abst
      *
      * @return array{widget_id: int, widget_code: ?string, widget_type: ?string, parameters: array<string, mixed>}|false
      */
-    public function loadPreconfiguredWidget(int|string $widgetId): array|false
+    public function loadPreconfiguredWidget(int $widgetId): array|false
     {
         $readAdapter = $this->_getReadAdapter();
         $select = $readAdapter->select()

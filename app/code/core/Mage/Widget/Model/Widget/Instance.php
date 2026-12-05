@@ -16,9 +16,21 @@ declare(strict_types=1);
  * @method Mage_Widget_Model_Resource_Widget_Instance_Collection getCollection()
  *
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * The parameters of a widget instance, by parameter name: one value, or the values of a multiselect
  * @phpstan-type WidgetParameters array<string, string|list<string>>
+ * One "Display on" rule in the POST data of the widget instance form: the page group code under the key
+ * page_group, and the fields of the rule under the key of that code
  * @phpstan-type PageGroupPost array<string, string|array<string, string>>
- * @phpstan-type PageGroup array{page_id: string, group: string, layout_handle: string, for: string, block_reference: string, entities: string, layout_handle_updates: list<string>, template: string}
+ * One "Display on" rule of a widget instance, as _beforeSave() gives it to the resource model, with these keys.
+ * - page_id: the ID of the saved rule, or 0 for a new rule
+ * - group: the page group code, such as all_products
+ * - layout_handle: the layout handle of the pages
+ * - for: all for all the entities, or specific for the entities in entities
+ * - block_reference: the name of the block that holds the widget
+ * - entities: the IDs of the entities, separated by commas
+ * - layout_handle_updates: the layout handles that get the widget
+ * - template: the template of the widget block
+ * @phpstan-type PageGroup array{page_id: int, group: string, layout_handle: string, for: string, block_reference: string, entities: string, layout_handle_updates: list<string>, template: string}
  */
 class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
 {
@@ -118,8 +130,9 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
             foreach ($pageGroups as $pageGroup) {
                 $pageGroupData = $this->validatePageGroup($pageGroup);
                 if ($pageGroupData !== null) {
-                    if ($pageGroupData['page_id']) {
-                        $pageGroupIds[] = $pageGroupData['page_id'];
+                    $pageId = (int) $pageGroupData['page_id'];
+                    if ($pageId) {
+                        $pageGroupIds[] = $pageId;
                     }
                     if ($pageGroup['page_group'] == 'pages') {
                         $layoutHandle = $pageGroupData['layout_handle'];
@@ -128,7 +141,7 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
                     }
                     $pageGroupData['template'] ??= '';
                     $tmpPageGroup = [
-                        'page_id' => $pageGroupData['page_id'],
+                        'page_id' => $pageId,
                         'group' => $pageGroup['page_group'],
                         'layout_handle' => $layoutHandle,
                         'for' => $pageGroupData['for'],
@@ -880,9 +893,9 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param list<int|string>|string|null $value
+     * @param list<int>|null $value the store IDs
      */
-    public function setStoreIds(array|string|null $value): static
+    public function setStoreIds(?array $value): static
     {
         return $this->setData('store_ids', $value);
     }

@@ -274,7 +274,7 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Main_Layout extends M
     /**
      * Prepare and retrieve page groups data of widget instance
      *
-     * @return list<array<string, int|string|null>>
+     * @return list<array<string, int|string|null>> the "Display on" rules for the form, with the keys page_id, group, block, for_value, layout_handle, <group>_entities and template
      */
     public function getPageGroups(): array
     {

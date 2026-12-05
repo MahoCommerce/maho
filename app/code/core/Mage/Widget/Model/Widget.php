@@ -9,6 +9,11 @@
  */
 
 /**
+ * A widget type that the admin can insert, with these keys.
+ * - name: the label of the widget
+ * - code: the code of the widget in widget.xml
+ * - type: the block type of the widget
+ * - description: the description of the widget
  * @phpstan-type WidgetInfo array{name: string, code: string, type: string, description: string}
  */
 class Mage_Widget_Model_Widget extends \Maho\DataObject

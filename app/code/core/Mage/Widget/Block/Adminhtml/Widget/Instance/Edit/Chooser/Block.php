@@ -30,7 +30,7 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Block extends Mag
     /** @var list<string> */
     protected array $_layoutHandle = [];
 
-    /** @var array<int|string, string|array{value: string, label: string}> */
+    /** @var array<int|string, string|array{value: string, label: string}> the labels of the blocks by block name, after a first empty option */
     protected array $_blocks = [];
 
     /** @var list<string> */
@@ -155,7 +155,7 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Block extends Mag
     /**
      * Retrieve blocks array
      *
-     * @return array<int|string, string|array{value: string, label: string}>
+     * @return array<int|string, string|array{value: string, label: string}> the labels of the blocks by block name, after a first empty option
      */
     public function getBlocks(): array
     {

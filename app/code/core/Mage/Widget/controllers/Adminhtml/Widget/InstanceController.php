@@ -162,7 +162,7 @@ class Mage_Widget_Adminhtml_Widget_InstanceController extends Mage_Adminhtml_Con
             return;
         }
         $widgetInstance->setTitle($this->getRequest()->getPost('title'))
-            ->setStoreIds($this->getRequest()->getPost('store_ids', [0]))
+            ->setStoreIds(array_values(array_map(intval(...), (array) $this->getRequest()->getPost('store_ids', [0]))))
             ->setSortOrder($this->getRequest()->getPost('sort_order', 0))
             ->setPageGroups($this->getRequest()->getPost('widget_instance'))
             ->setWidgetParameters($this->_prepareParameters());
