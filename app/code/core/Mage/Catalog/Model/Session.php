@@ -53,11 +53,17 @@ class Mage_Catalog_Model_Session extends Mage_Core_Model_Session_Abstract
         return $this->setData('before_compare_url', $value);
     }
 
+    /**
+     * @return array<string, mixed>|null
+     */
     public function getFormData(bool $clear = false): ?array
     {
         return $this->getData('form_data', $clear ?: null);
     }
 
+    /**
+     * @param array<string, mixed>|null $value
+     */
     public function setFormData(?array $value): static
     {
         return $this->setData('form_data', $value);
