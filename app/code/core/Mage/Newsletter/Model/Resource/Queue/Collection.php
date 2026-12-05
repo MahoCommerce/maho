@@ -232,6 +232,9 @@ class Mage_Newsletter_Model_Resource_Queue_Collection extends Mage_Core_Model_Re
         return $this;
     }
 
+    /**
+     * @return list<array{value: int|string, label: string|null}>
+     */
     #[\Override]
     public function toOptionArray(): array
     {

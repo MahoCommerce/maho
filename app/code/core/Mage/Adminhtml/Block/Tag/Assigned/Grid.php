@@ -230,17 +230,17 @@ class Mage_Adminhtml_Block_Tag_Assigned_Grid extends Mage_Adminhtml_Block_Widget
     }
 
     /**
-     * Retrieve related products
+     * Return the IDs of the products of the tag: the IDs that the request sends, or else the saved IDs
      *
-     * @return array
+     * @return list<int>
      */
-    protected function _getSelectedProducts()
+    protected function _getSelectedProducts(): array
     {
         $products = $this->getRequest()->getPost('assigned_products');
         if (!is_array($products)) {
-            $products = $this->getRelatedProducts();
+            return $this->getRelatedProducts();
         }
-        return $products;
+        return array_values(array_map(intval(...), array_filter($products, is_string(...))));
     }
 
     /**
@@ -257,9 +257,9 @@ class Mage_Adminhtml_Block_Tag_Assigned_Grid extends Mage_Adminhtml_Block_Widget
     /**
      * Retrieve related products
      *
-     * @return array
+     * @return list<int>
      */
-    public function getRelatedProducts()
+    public function getRelatedProducts(): array
     {
         return $this->_currentTagModel
             ->setStatusFilter(Mage_Tag_Model_Tag::STATUS_APPROVED)
