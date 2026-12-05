@@ -82,29 +82,23 @@ class Mage_Sales_Block_Order_Pdf_Shipment_Packaging extends Mage_Sales_Block_Ord
 
     public function getPackages(): array
     {
-        $packages = [];
-        if ($this->_shipment) {
-            $packaging = Mage::getBlockSingleton('adminhtml/sales_order_shipment_packaging');
-            if ($packaging) {
-                $packages = $packaging->getPackages();
-            }
-        }
-        return $packages;
+        $packages = $this->_shipment?->getPackages();
+        return is_array($packages) ? $packages : [];
     }
 
     public function getPackageHtml(array $package): string
     {
-        $packageObj = new \Maho\DataObject($package);
+        $packageObj = new \Maho\DataObject($package['params'] ?? []);
         $html = '<div class="package-details">';
 
         // Package type
-        if ($packageObj->getPackageType()) {
-            $html .= '<div class="package-type">' . $this->escapeHtml($packageObj->getPackageType()) . '</div>';
+        if ($packageObj->getContainer()) {
+            $html .= '<div class="package-type">' . $this->escapeHtml($packageObj->getContainer()) . '</div>';
         }
 
         // Package weight
         if ($packageObj->getWeight()) {
-            $html .= '<div class="package-weight">' . $this->__('Weight: %s', $packageObj->getWeight()) . '</div>';
+            $html .= '<div class="package-weight">' . $this->__('Weight: %s', $this->escapeHtml((string) $packageObj->getWeight())) . '</div>';
         }
 
         // Package dimensions
@@ -121,13 +115,13 @@ class Mage_Sales_Block_Order_Pdf_Shipment_Packaging extends Mage_Sales_Block_Ord
             }
 
             if (!empty($dimensions)) {
-                $html .= '<div class="package-dimensions">' . $this->__('Dimensions: %s', implode(' x ', $dimensions)) . '</div>';
+                $html .= '<div class="package-dimensions">' . $this->__('Dimensions: %s', $this->escapeHtml(implode(' x ', $dimensions))) . '</div>';
             }
         }
 
         // Package value
-        if ($packageObj->getValue()) {
-            $html .= '<div class="package-value">' . $this->__('Value: %s', $this->formatPrice($packageObj->getValue())) . '</div>';
+        if ($packageObj->getCustomsValue()) {
+            $html .= '<div class="package-value">' . $this->__('Value: %s', $this->formatPrice((float) $packageObj->getCustomsValue())) . '</div>';
         }
 
         $html .= '</div>';
