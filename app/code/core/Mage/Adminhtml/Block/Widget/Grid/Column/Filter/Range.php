@@ -64,8 +64,11 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Range extends Mage_Adminhtm
         return null;
     }
 
+    /**
+     * @return RangeFilterValue|array{eq: string}|null the from and to bounds of the filter, an exact value when both are equal, or null for no filter
+     */
     #[\Override]
-    public function getCondition(): array|int|string|null
+    public function getCondition(): ?array
     {
         $value = $this->getValue();
 

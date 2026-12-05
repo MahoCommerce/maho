@@ -8,6 +8,9 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * @phpstan-import-type SqlCondition from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Radio extends Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Select
 {
     #[\Override]
@@ -29,11 +32,14 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Radio extends Mage_Adminhtm
         ];
     }
 
+    /**
+     * @return SqlCondition the column value to match, or a value that differs from it or is null
+     */
     #[\Override]
-    public function getCondition(): array|int|string|null
+    public function getCondition(): array
     {
         if ($this->getValue()) {
-            return $this->getColumn()->getValue();
+            return ['eq' => $this->getColumn()->getValue()];
         }
         return [
             ['neq' => $this->getColumn()->getValue()],

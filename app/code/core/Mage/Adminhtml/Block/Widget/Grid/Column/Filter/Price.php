@@ -127,8 +127,11 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Price extends Mage_Adminhtm
         return null;
     }
 
+    /**
+     * @return PriceFilterValue|null the from and to prices of the filter in the currency of the column, or null for no filter
+     */
     #[\Override]
-    public function getCondition(): array|int|string|null
+    public function getCondition(): ?array
     {
         $value = $this->getValue();
 

@@ -13,6 +13,7 @@
  * @phpstan-type FilterSubOption array{value: int|string|null, label: string, title?: string|null}
  * One option of a select filter, or a group of options when the value is an array of options
  * @phpstan-type FilterOption array{value: int|string|null|array<array-key, FilterSubOption>, label: string, title?: string|null}
+ * @phpstan-import-type SqlCondition from \Maho\Db\Adapter\AdapterInterface
  */
 class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Select extends Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Abstract
 {
@@ -72,8 +73,14 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Select extends Mage_Adminht
         return $html;
     }
 
+    /**
+     * Return ['eq' => the selected value], or null for no filter. A subclass can return another condition, as the
+     * base filter describes.
+     *
+     * @return SqlCondition|int|null
+     */
     #[\Override]
-    public function getCondition(): array|int|string|null
+    public function getCondition(): array|int|null
     {
         if (is_null($this->getValue())) {
             return null;

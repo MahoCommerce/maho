@@ -95,8 +95,11 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Date extends Mage_Adminhtml
         return $value;
     }
 
+    /**
+     * @return DateFilterValue|null the from and to dates of the filter, or null for no filter
+     */
     #[\Override]
-    public function getCondition(): array|int|string|null
+    public function getCondition(): ?array
     {
         return $this->getValue();
     }

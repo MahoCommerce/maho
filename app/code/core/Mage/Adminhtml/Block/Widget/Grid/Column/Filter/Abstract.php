@@ -73,11 +73,13 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Abstract extends Mage_Admin
     }
 
     /**
-     * Retrieve condition
+     * Return the condition that the grid passes to addFieldToFilter() of its collection for this column, or null
+     * for no filter. The condition is an SQL condition array, such as ['like' => ...] or ['eq' => ...]. A filter
+     * whose collection reads a code of its own, such as the review type filter, returns an int.
      *
-     * @return SqlCondition|int|string|null
+     * @return SqlCondition|int|null
      */
-    public function getCondition(): array|int|string|null
+    public function getCondition(): array|int|null
     {
         $helper = Mage::getResourceHelper('core');
         $likeExpression = $helper->addLikeEscape($this->getValue(), ['position' => 'any']);
