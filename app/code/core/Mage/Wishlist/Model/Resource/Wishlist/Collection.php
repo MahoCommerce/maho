@@ -51,9 +51,9 @@ class Mage_Wishlist_Model_Resource_Wishlist_Collection extends Mage_Core_Model_R
     /**
      * Filter collection by customer ids
      *
-     * @return $this
+     * @param list<int> $customerIds
      */
-    public function filterByCustomerIds(array $customerIds)
+    public function filterByCustomerIds(array $customerIds): static
     {
         $this->addFieldToFilter('customer_id', ['in' => $customerIds]);
         return $this;

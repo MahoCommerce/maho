@@ -22,15 +22,18 @@ abstract class Mage_Dataflow_Model_Convert_Action_Abstract implements Mage_Dataf
      *
      * Hold information about action container
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected $_params;
+    protected array $_params = [];
 
     /**
      * Reference to profile this action belongs to
      */
     protected ?Mage_Dataflow_Model_Convert_Profile_Interface $_profile = null;
 
+    /**
+     * @var list<Mage_Dataflow_Model_Convert_Action_Interface>
+     */
     protected array $_actions = [];
 
     /**
@@ -51,6 +54,8 @@ abstract class Mage_Dataflow_Model_Convert_Action_Abstract implements Mage_Dataf
 
     /**
      * Set action parameter, or all parameters when $key is an array
+     *
+     * @param array<string, string>|string $key
      */
     #[\Override]
     public function setParam(array|string $key, mixed $value = null): static
@@ -66,9 +71,9 @@ abstract class Mage_Dataflow_Model_Convert_Action_Abstract implements Mage_Dataf
     /**
      * Get all action parameters
      *
-     * @return array
+     * @return array<string, string>
      */
-    public function getParams()
+    public function getParams(): array
     {
         return $this->_params;
     }
@@ -76,10 +81,9 @@ abstract class Mage_Dataflow_Model_Convert_Action_Abstract implements Mage_Dataf
     /**
      * Set all action parameters
      *
-     * @param array $params
-     * @return Mage_Dataflow_Model_Convert_Action_Abstract
+     * @param array<string, string> $params
      */
-    public function setParams($params)
+    public function setParams(array $params): static
     {
         $this->_params = $params;
         return $this;
@@ -191,6 +195,7 @@ abstract class Mage_Dataflow_Model_Convert_Action_Abstract implements Mage_Dataf
     /**
      * Run current action
      *
+     * @param array<string, mixed> $args
      * @return Mage_Dataflow_Model_Convert_Action_Abstract
      */
     #[\Override]
@@ -221,6 +226,9 @@ abstract class Mage_Dataflow_Model_Convert_Action_Abstract implements Mage_Dataf
         return $this;
     }
 
+    /**
+     * @param array<string, mixed> $args
+     */
     public function runActions(array $args = []): static
     {
         if (empty($this->_actions)) {

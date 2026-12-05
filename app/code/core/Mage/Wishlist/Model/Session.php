@@ -24,6 +24,9 @@ class Mage_Wishlist_Model_Session extends Mage_Core_Model_Session_Abstract
         $this->init('wishlist');
     }
 
+    /**
+     * @param array<int|string, string>|null $value
+     */
     public function setSharingForm(?array $value): static
     {
         return $this->setData('sharing_form', $value);
