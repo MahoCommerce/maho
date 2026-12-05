@@ -88,7 +88,6 @@ parameters:
                 - app/code/core/Mage/Adminhtml/Model/Url.php
                 - app/code/core/Mage/Adminhtml/controllers/*
                 - app/code/core/Mage/Bundle/Model/CatalogIndex/Data/Bundle.php
-                - app/code/core/Mage/Bundle/Model/Resource/Indexer/Stock.php
                 - app/code/core/Mage/Catalog/*
                 - app/code/core/Mage/CatalogIndex/*
                 - app/code/core/Mage/CatalogInventory/Model/Indexer/Stock.php
