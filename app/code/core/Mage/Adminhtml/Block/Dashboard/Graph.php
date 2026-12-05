@@ -11,32 +11,28 @@
 class Mage_Adminhtml_Block_Dashboard_Graph extends Mage_Adminhtml_Block_Dashboard_Abstract
 {
     /**
-     * All series
-     *
-     * @var array
+     * @var array<string, list<float>>
      */
-    protected $_allSeries = [];
+    protected array $_allSeries = [];
 
     /**
-     * Axis labels
-     *
-     * @var array
+     * @var array<string, list<string>>
      */
-    protected $_axisLabels = [];
+    protected array $_axisLabels = [];
 
     /**
-     * Axis maps
+     * The collection column that gives the labels of each axis
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected $_axisMaps = [];
+    protected array $_axisMaps = [];
 
     /**
-     * Data rows
+     * The collection columns that give the values of the series
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_dataRows = [];
+    protected array $_dataRows = [];
 
     /**
      * Chart width
@@ -79,41 +75,40 @@ class Mage_Adminhtml_Block_Dashboard_Graph extends Mage_Adminhtml_Block_Dashboar
     }
 
     /**
-     * Set data rows
-     *
-     * @param mixed $rows
+     * Set the collection column that gives the values of the series
      */
-    public function setDataRows($rows): void
+    public function setDataRows(string $rows): void
     {
-        $this->_dataRows = (array) $rows;
+        $this->_dataRows = [$rows];
     }
 
     /**
-     * Add series
-     *
-     * @param string $seriesId
+     * @param list<float> $options
      */
-    public function addSeries($seriesId, array $options): void
+    public function addSeries(string $seriesId, array $options): void
     {
         $this->_allSeries[$seriesId] = $options;
     }
 
     /**
-     * Get series
-     *
-     * @param string $seriesId
-     * @return mixed
+     * @return list<float>|false
      */
-    public function getSeries($seriesId)
+    public function getSeries(string $seriesId): array|false
     {
         return $this->_allSeries[$seriesId] ?? false;
     }
 
+    /**
+     * @return array<string, list<float>>
+     */
     public function getAllSeries(): array
     {
         return $this->_allSeries;
     }
 
+    /**
+     * @return list<string>
+     */
     public function getAxisLabels(string $axis): array
     {
         return $this->_axisLabels[$axis];
@@ -172,7 +167,7 @@ class Mage_Adminhtml_Block_Dashboard_Graph extends Mage_Adminhtml_Block_Dashboar
                 if (in_array($d, $this->_axisLabels['x'])) {
                     $datas[$index][] = (float) array_shift($this->_allSeries[$index]);
                 } else {
-                    $datas[$index][] = 0;
+                    $datas[$index][] = 0.0;
                 }
             }
             $dates[] = $d;
@@ -229,12 +224,9 @@ class Mage_Adminhtml_Block_Dashboard_Graph extends Mage_Adminhtml_Block_Dashboar
     }
 
     /**
-     * Set axis labels
-     *
-     * @param string $axis
-     * @param array $labels
+     * @param list<string> $labels
      */
-    public function setAxisLabels($axis, $labels): void
+    public function setAxisLabels(string $axis, array $labels): void
     {
         $this->_axisLabels[$axis] = $labels;
     }

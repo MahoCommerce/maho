@@ -52,7 +52,6 @@ parameters:
                 - app/code/core/Mage/Adminhtml/Block/Catalog/*
                 - app/code/core/Mage/Adminhtml/Block/Cms/*
                 - app/code/core/Mage/Adminhtml/Block/Customer/*
-                - app/code/core/Mage/Adminhtml/Block/Dashboard/*
                 - app/code/core/Mage/Adminhtml/Block/Newsletter/*
                 - app/code/core/Mage/Adminhtml/Block/Notification/*
                 - app/code/core/Mage/Adminhtml/Block/Page/*

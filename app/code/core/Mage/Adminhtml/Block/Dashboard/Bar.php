@@ -10,6 +10,9 @@
 
 class Mage_Adminhtml_Block_Dashboard_Bar extends Mage_Adminhtml_Block_Dashboard_Abstract
 {
+    /**
+     * @var list<array{label: string, value: string, decimals: string}>
+     */
     protected array $_totals = [];
     protected ?Mage_Directory_Model_Currency $_currentCurrencyCode = null;
 
@@ -25,6 +28,9 @@ class Mage_Adminhtml_Block_Dashboard_Bar extends Mage_Adminhtml_Block_Dashboard_
         $this->setTemplate('dashboard/bar.phtml');
     }
 
+    /**
+     * @return list<array{label: string, value: string, decimals: string}>
+     */
     protected function getTotals(): array
     {
         return $this->_totals;
@@ -32,14 +38,10 @@ class Mage_Adminhtml_Block_Dashboard_Bar extends Mage_Adminhtml_Block_Dashboard_
 
     public function addTotal(string $label, ?float $value, bool $isQuantity = false): static
     {
-        if (!$isQuantity) {
-            $value = $this->format($value);
-        }
-        $decimals = '';
         $this->_totals[] = [
             'label' => $label,
-            'value' => $value,
-            'decimals' => $decimals,
+            'value' => $isQuantity ? (string) $value : $this->format($value),
+            'decimals' => '',
         ];
 
         return $this;
