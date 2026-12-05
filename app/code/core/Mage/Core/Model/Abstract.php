@@ -34,7 +34,7 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
     /**
      * Original data that was loaded
      *
-     * @var array|null
+     * @var array<string, mixed>|null
      */
     protected $_origData;
 
@@ -272,7 +272,7 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
     /**
      * Get array of objects transferred to default events processing
      *
-     * @return array
+     * @return array<string, static>
      */
     protected function _getEventData()
     {
@@ -420,7 +420,7 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      * Get list of cache tags applied to model object.
      * Return false if cache tags are not supported by model
      *
-     * @return array|false
+     * @return list<string>|false
      */
     public function getCacheTags()
     {
@@ -446,7 +446,7 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
     /**
      * Get cache tags associated with object id
      *
-     * @return array|false
+     * @return list<string>|false
      */
     public function getCacheIdTags()
     {
