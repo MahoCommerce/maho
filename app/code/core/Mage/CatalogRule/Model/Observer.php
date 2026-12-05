@@ -14,7 +14,7 @@ class Mage_CatalogRule_Model_Observer
      * Store calculated catalog rules prices for products
      * Prices collected per website, customer group, date and product
      *
-     * @var array<string, float|false>
+     * @var array<string, float|false> the rule price by cache key, false when no rule applies
      */
     protected array $_rulePrices = [];
 
@@ -109,7 +109,7 @@ class Mage_CatalogRule_Model_Observer
         return $this;
     }
 
-    /** @param array<int, int|string|null> $productIds */
+    /** @param list<int> $productIds */
     private function preloadRulePrices(
         array $productIds,
         string|int|DateTimeInterface $date,
@@ -434,7 +434,7 @@ class Mage_CatalogRule_Model_Observer
         $productIds = [];
         /** @var Mage_Catalog_Model_Product $product */
         foreach ($collection as $product) {
-            $productIds[] = $product->getId();
+            $productIds[] = (int) $product->getId();
         }
 
         $this->preloadRulePrices($productIds, $date, $websiteId, $groupId);

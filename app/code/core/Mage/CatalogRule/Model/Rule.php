@@ -73,9 +73,9 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
     /**
      * Limitation for products collection
      *
-     * @var int|list<int|string>|null
+     * @var list<int>|null the product IDs, or null for all products
      */
-    protected int|array|null $_productsFilter = null;
+    protected ?array $_productsFilter = null;
 
     /**
      * Store current date at "Y-m-d H:i:s" format
@@ -243,7 +243,7 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
     /**
      * Get the validation results of the products that the rule can match, by product ID and website ID
      *
-     * @return array<int, array<int, int>>
+     * @return array<int, array<int, int>> 1 when the product matches the rule on the website, else 0, by product ID and website ID
      */
     public function getMatchingProductIds(): array
     {
@@ -314,7 +314,7 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
     /**
      * Prepare website to default assigned store map
      *
-     * @return array<int, int>
+     * @return array<int, int> the ID of the default store, by website ID
      */
     protected function _getWebsitesMap(): array
     {
@@ -330,7 +330,7 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
     /**
      * Apply rule to product
      *
-     * @param array<int, int|string>|null $websiteIds
+     * @param array<int>|null $websiteIds null for the websites of the rule that the product is in
      */
     public function applyToProduct(int|Mage_Catalog_Model_Product $product, ?array $websiteIds = null): void
     {
@@ -338,7 +338,7 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
             /** @var Mage_Catalog_Model_Product $product */
             $product = $this->_factory->getModel('catalog/product')->load($product);
         }
-        $websiteIds ??= array_intersect($this->getWebsiteIds(), $product->getWebsiteIds());
+        $websiteIds ??= array_intersect(array_map(intval(...), $this->getWebsiteIds()), $product->getWebsiteIds());
         $this->getResource()->applyToProduct($this, $product, $websiteIds);
         $this->getResource()->applyAllRules($product);
         $this->_cleanProductCache($product);
@@ -451,7 +451,7 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
 
         if ((self::$_priceRulesData[$cacheKey][0] ?? null) !== $timestamp) {
             $priceRules = null;
-            $rulesData = $this->_getResource()->getRulesFromProduct($timestamp, $websiteId, $customerGroupId, $productId);
+            $rulesData = $this->_getResource()->getRulesFromProduct($timestamp, $websiteId, $customerGroupId, (int) $productId);
             if ($rulesData) {
                 $priceRules = $price;
                 foreach ($rulesData as $ruleData) {
@@ -488,9 +488,9 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
     /**
      * Filtering products that must be checked for matching with rule
      *
-     * @param int|list<int|string>|null $productIds
+     * @param list<int>|null $productIds the product IDs, or null for all products
      */
-    public function setProductsFilter(int|array|null $productIds): void
+    public function setProductsFilter(?array $productIds): void
     {
         $this->_productsFilter = $productIds;
     }
@@ -498,9 +498,9 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
     /**
      * Returns products filter
      *
-     * @return int|list<int|string>|null
+     * @return list<int>|null
      */
-    public function getProductsFilter(): int|array|null
+    public function getProductsFilter(): ?array
     {
         return $this->_productsFilter;
     }
@@ -533,7 +533,7 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
     }
 
     /**
-     * @return array<string, true>|null
+     * @return array<string, true>|null the codes of the attributes that the conditions of the rule use, as keys
      */
     public function getCollectedAttributes(): ?array
     {

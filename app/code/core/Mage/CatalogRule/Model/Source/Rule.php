@@ -14,7 +14,7 @@ declare(strict_types=1);
 class Mage_CatalogRule_Model_Source_Rule
 {
     /**
-     * @return list<array{value: int|string, label: ?string}>
+     * @return list<array{value: int|string, label: ?string}> the active rules by rule ID, after an option with the value '' for all active rules
      */
     public function toOptionArray(): array
     {
