@@ -1092,8 +1092,7 @@ class Mage_Sales_Service_Order
      * Get order status history. A customer or guest reader gets only the entries that are
      * visible on the storefront; a backend reader gets every entry.
      *
-     * @param \Mage_Sales_Model_Order $order Order
-     * @return array Order notes
+     * @return list<array{note: ?string, status: ?string, createdAt: ?string, isCustomerNotified: bool, isVisibleOnFront: bool}>
      */
     public function getNotes(\Mage_Sales_Model_Order $order, bool $visibleOnly = false): array
     {

@@ -33,10 +33,10 @@ class Mage_Reports_Model_Product_Index_Compared extends Mage_Reports_Model_Produ
     /**
      * Retrieve Exclude Product Ids List for Collection
      *
-     * @return array
+     * @return list<int>
      */
     #[\Override]
-    public function getExcludeProductIds()
+    public function getExcludeProductIds(): array
     {
         $productIds = [];
 
@@ -45,15 +45,15 @@ class Mage_Reports_Model_Product_Index_Compared extends Mage_Reports_Model_Produ
 
         if ($helper->hasItems()) {
             foreach ($helper->getItemCollection() as $item) {
-                $productIds[] = $item->getEntityId();
+                $productIds[] = (int) $item->getEntityId();
             }
         }
 
         if (Mage::registry('current_product')) {
-            $productIds[] = Mage::registry('current_product')->getId();
+            $productIds[] = (int) Mage::registry('current_product')->getId();
         }
 
-        return array_unique($productIds);
+        return array_values(array_unique($productIds));
     }
 
     public function getProductId(): ?int

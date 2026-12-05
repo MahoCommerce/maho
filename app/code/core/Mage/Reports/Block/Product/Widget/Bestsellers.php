@@ -28,8 +28,11 @@ class Mage_Reports_Block_Product_Widget_Bestsellers extends Mage_Catalog_Block_P
         return (string) $this->getData('period');
     }
 
+    /**
+     * @return array<int|string, int|string|null>
+     */
     #[\Override]
-    public function getCacheKeyInfo()
+    public function getCacheKeyInfo(): array
     {
         return array_merge(parent::getCacheKeyInfo(), [
             $this->getPeriod(),

@@ -21,7 +21,7 @@ final class OrderList
      *   emailLike, incrementId, search, createdFrom, createdTo, updatedSince (`since` is
      *   accepted as the legacy name for the last)
      * @param int[]|null $allowedStoreIds Token store allowlist; null means unrestricted
-     * @return array{orders: array, total: int}
+     * @return array{orders: list<\Mage_Sales_Model_Order>, total: int}
      */
     public function getList(
         int $page = 1,
@@ -80,7 +80,7 @@ final class OrderList
      * @param int $pageSize Page size
      * @param string|null $status Filter by status
      * @param string|null $since Filter by updated_at >= value (ISO datetime)
-     * @return array{orders: array, total: int}
+     * @return array{orders: list<\Mage_Sales_Model_Order>, total: int}
      */
     public function getListForCustomer(
         int $customerId,
@@ -98,7 +98,7 @@ final class OrderList
      * Get the orders that the customer $customerId may see, as getListForCustomer() does. See
      * Mage_Sales_Service_Order::isVisibleToCustomer().
      *
-     * @return array{orders: array, total: int}
+     * @return array{orders: list<\Mage_Sales_Model_Order>, total: int}
      */
     public function getListVisibleToCustomer(
         int $customerId,
@@ -118,7 +118,7 @@ final class OrderList
     /**
      * Recent orders for the admin dashboard, newest first, optionally store-scoped.
      *
-     * @return \Mage_Sales_Model_Order[]
+     * @return list<\Mage_Sales_Model_Order>
      */
     public function getRecent(int $limit, ?int $storeId = null): array
     {
@@ -134,7 +134,7 @@ final class OrderList
      * Multi-field order search (increment id, customer email, first/last name),
      * newest first, optionally store-scoped.
      *
-     * @return \Mage_Sales_Model_Order[]
+     * @return list<\Mage_Sales_Model_Order>
      */
     public function search(string $query, ?int $storeId, int $limit): array
     {
@@ -242,7 +242,7 @@ final class OrderList
      * $order->getPayment() lazy-loads a payment collection per order: one
      * extra query per row on every list response.
      *
-     * @return array{orders: array, total: int}
+     * @return array{orders: list<\Mage_Sales_Model_Order>, total: int}
      */
     private function paginateAndPreload(
         \Mage_Sales_Model_Resource_Order_Collection $collection,

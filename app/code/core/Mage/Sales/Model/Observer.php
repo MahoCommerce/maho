@@ -8,14 +8,17 @@
  * @package Mage_Sales
  */
 
+/**
+ * @phpstan-import-type SqlCondition from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Sales_Model_Observer
 {
     /**
      * Expire quotes additional fields to filter
      *
-     * @var array
+     * @var array<string, int|string|SqlCondition|null>
      */
-    protected $_expireQuotesFilterFields = [];
+    protected array $_expireQuotesFilterFields = [];
 
     /**
      * Clean expired quotes (cron process)
@@ -66,9 +69,9 @@ class Mage_Sales_Model_Observer
     /**
      * Retrieve expire quotes additional fields to filter
      *
-     * @return array
+     * @return array<string, int|string|SqlCondition|null> The condition of each field
      */
-    public function getExpireQuotesAdditionalFilterFields()
+    public function getExpireQuotesAdditionalFilterFields(): array
     {
         return $this->_expireQuotesFilterFields;
     }
@@ -76,9 +79,9 @@ class Mage_Sales_Model_Observer
     /**
      * Set expire quotes additional fields to filter
      *
-     * @return $this
+     * @param array<string, int|string|SqlCondition|null> $fields The condition of each field
      */
-    public function setExpireQuotesAdditionalFilterFields(array $fields)
+    public function setExpireQuotesAdditionalFilterFields(array $fields): static
     {
         $this->_expireQuotesFilterFields = $fields;
         return $this;
@@ -117,7 +120,7 @@ class Mage_Sales_Model_Observer
             $childrenProductList = $product->getTypeInstance(true)
                 ->getChildrenIds($product->getId(), false);
 
-            $productIdList = [$product->getId()];
+            $productIdList = [(int) $product->getId()];
             foreach ($childrenProductList as $groupData) {
                 $productIdList = array_merge($productIdList, $groupData);
             }
@@ -143,7 +146,7 @@ class Mage_Sales_Model_Observer
             return $this;
         }
 
-        Mage::getResourceSingleton('sales/quote')->markQuotesRecollect($product->getId());
+        Mage::getResourceSingleton('sales/quote')->markQuotesRecollect((int) $product->getId());
 
         return $this;
     }

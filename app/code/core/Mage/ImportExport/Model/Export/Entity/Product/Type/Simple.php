@@ -15,7 +15,7 @@ class Mage_ImportExport_Model_Export_Entity_Product_Type_Simple extends Mage_Imp
     /**
      * Overridden attributes parameters.
      *
-     * @var array
+     * @var array<string, array<string, string>>
      */
     #[\Override]
     protected $_attributeOverrides = [
@@ -28,7 +28,7 @@ class Mage_ImportExport_Model_Export_Entity_Product_Type_Simple extends Mage_Imp
     /**
      * Array of attributes codes which are disabled for export.
      *
-     * @var array
+     * @var list<string>
      */
     #[\Override]
     protected $_disabledAttrs = [

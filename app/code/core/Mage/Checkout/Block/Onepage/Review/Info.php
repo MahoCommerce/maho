@@ -1,6 +1,7 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -10,17 +11,17 @@
 class Mage_Checkout_Block_Onepage_Review_Info extends Mage_Sales_Block_Items_Abstract
 {
     /**
-     * @return array
+     * @return list<Mage_Sales_Model_Quote_Item>
      */
-    public function getItems()
+    public function getItems(): array
     {
         return Mage::getSingleton('checkout/session')->getQuote()->getAllVisibleItems();
     }
 
     /**
-     * @return array
+     * @return array<string, Mage_Sales_Model_Quote_Address_Total>
      */
-    public function getTotals()
+    public function getTotals(): array
     {
         return Mage::getSingleton('checkout/session')->getQuote()->getTotals();
     }

@@ -64,9 +64,9 @@ abstract class Mage_Reports_Block_Product_Abstract extends Mage_Catalog_Block_Pr
     /**
      * Retrieve product ids, that must not be included in collection
      *
-     * @return array
+     * @return list<int>
      */
-    protected function _getProductsToSkip()
+    protected function _getProductsToSkip(): array
     {
         return [];
     }
@@ -177,6 +177,9 @@ abstract class Mage_Reports_Block_Product_Abstract extends Mage_Catalog_Block_Pr
         return $value === null ? null : (int) $value;
     }
 
+    /**
+     * @return array<int|string>|null
+     */
     public function getProductIds(): ?array
     {
         return $this->getData('product_ids');

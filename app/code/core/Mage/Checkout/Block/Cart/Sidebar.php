@@ -40,10 +40,9 @@ class Mage_Checkout_Block_Cart_Sidebar extends Mage_Checkout_Block_Cart_Minicart
     /**
      * Get array of last added items
      *
-     * @param int|null $count
-     * @return array
+     * @return list<Mage_Sales_Model_Quote_Item>
      */
-    public function getRecentItems($count = null)
+    public function getRecentItems(?int $count = null): array
     {
         if (!$this->getSummaryCount()) {
             return [];
@@ -159,10 +158,10 @@ class Mage_Checkout_Block_Cart_Sidebar extends Mage_Checkout_Block_Cart_Minicart
     /**
      * Return customer quote items
      *
-     * @return array
+     * @return list<Mage_Sales_Model_Quote_Item>
      */
     #[\Override]
-    public function getItems()
+    public function getItems(): array
     {
         if ($this->getCustomQuote()) {
             return $this->getCustomQuote()->getAllVisibleItems();
@@ -174,10 +173,10 @@ class Mage_Checkout_Block_Cart_Sidebar extends Mage_Checkout_Block_Cart_Minicart
     /**
      * Return totals from custom quote if needed
      *
-     * @return array
+     * @return array<string, Mage_Sales_Model_Quote_Address_Total>
      */
     #[\Override]
-    public function getTotalsCache()
+    public function getTotalsCache(): array
     {
         if (empty($this->_totals)) {
             $quote = $this->getCustomQuote() ?: $this->getQuote();
@@ -189,10 +188,10 @@ class Mage_Checkout_Block_Cart_Sidebar extends Mage_Checkout_Block_Cart_Minicart
     /**
      * Get cache key informative items
      *
-     * @return array
+     * @return array<int|string, string|null>
      */
     #[\Override]
-    public function getCacheKeyInfo()
+    public function getCacheKeyInfo(): array
     {
         $cacheKeyInfo = parent::getCacheKeyInfo();
         $cacheKeyInfo['item_renders'] = $this->_serializeRenders();
@@ -242,10 +241,10 @@ class Mage_Checkout_Block_Cart_Sidebar extends Mage_Checkout_Block_Cart_Minicart
     /**
      * Retrieve block cache tags
      *
-     * @return array
+     * @return array<int|string, string>
      */
     #[\Override]
-    public function getCacheTags()
+    public function getCacheTags(): array
     {
         $quoteTags = $this->getQuote()->getCacheIdTags();
 
