@@ -42,7 +42,7 @@ class Mage_Core_Model_Email_Info extends \Maho\DataObject
     /**
      * Email list of "To" recipients
      *
-     * @var list<string|null>
+     * @var list<string>
      */
     protected array $_toEmails = [];
 
@@ -69,12 +69,16 @@ class Mage_Core_Model_Email_Info extends \Maho\DataObject
 
     /**
      * Add new "To" recipient to current email. When $email is an array, add each address in it with $name.
+     * Skip an empty address, so that the other recipients still get the email.
      *
      * @param string|array<string>|null $email
      */
     public function addTo(#[\SensitiveParameter] string|array|null $email, ?string $name = null): static
     {
         foreach (is_array($email) ? $email : [$email] as $address) {
+            if ($address === null || $address === '') {
+                continue;
+            }
             $this->_toNames[] = $name;
             $this->_toEmails[] = $address;
         }
@@ -147,7 +151,7 @@ class Mage_Core_Model_Email_Info extends \Maho\DataObject
     /**
      * Get the email list of "To" recipients
      *
-     * @return list<string|null>
+     * @return list<string>
      */
     public function getToEmails(): array
     {

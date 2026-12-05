@@ -31,4 +31,14 @@ describe('Mage_Core_Model_Email_Info::addTo', function () {
         expect($info->getToEmails())->toBe(['customer@example.com'])
             ->and($info->getToNames())->toBe(['Customer']);
     });
+
+    it('skips an empty address, so that the other recipients still get the email', function () {
+        $info = Mage::getModel('core/email_info');
+
+        $info->addTo(null, 'Guest');
+        $info->addTo(['', 'first@example.com'], 'Store Owner');
+
+        expect($info->getToEmails())->toBe(['first@example.com'])
+            ->and($info->getToNames())->toBe(['Store Owner']);
+    });
 });
