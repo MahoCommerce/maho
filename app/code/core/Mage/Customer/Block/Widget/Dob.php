@@ -18,9 +18,9 @@ class Mage_Customer_Block_Widget_Dob extends Mage_Customer_Block_Widget_Abstract
     /**
      * Date inputs
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected $_dateInputs = [];
+    protected array $_dateInputs = [];
 
     #[\Override]
     protected function _construct()

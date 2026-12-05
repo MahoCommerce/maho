@@ -14,9 +14,9 @@ class Mage_Core_Model_Config_Options extends \Maho\DataObject
     /**
      * Flag cache for existing or already created directories
      *
-     * @var array
+     * @var array<string, true>
      */
-    protected $_dirExists = [];
+    protected array $_dirExists = [];
 
     /**
      * Initialize default values of the options

@@ -51,6 +51,7 @@ class Mage_Core_Helper_Cookie extends Mage_Core_Helper_Abstract
     /**
      * Initializes store, cookie and website objects.
      *
+     * @param array{current_store?: Mage_Core_Model_Store, cookie_model?: Mage_Core_Model_Cookie, website?: Mage_Core_Model_Website} $data
      * @throws InvalidArgumentException
      */
     public function __construct(array $data = [])
@@ -99,15 +100,25 @@ class Mage_Core_Helper_Cookie extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Get accepted save cookies websites
+     * Return the websites where the visitor accepted cookies, as website ID => 1.
+     * Keep only the integer IDs from the cookie, because the cookie notice writes the list into a script.
      *
-     * @return array
+     * @return array<int, 1>
      */
-    protected function _getAcceptedSaveCookiesWebsites()
+    protected function _getAcceptedSaveCookiesWebsites(): array
     {
         $serializedList = $this->_cookieModel->get(self::IS_USER_ALLOWED_SAVE_COOKIE);
         $unSerializedList = $serializedList ? json_decode($serializedList, true) : null;
-        return is_array($unSerializedList) ? $unSerializedList : [];
+        if (!is_array($unSerializedList)) {
+            return [];
+        }
+        $accepted = [];
+        foreach ($unSerializedList as $websiteId => $isAccepted) {
+            if (is_int($websiteId) && $isAccepted) {
+                $accepted[$websiteId] = 1;
+            }
+        }
+        return $accepted;
     }
 
     /**

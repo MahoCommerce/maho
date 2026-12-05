@@ -101,9 +101,9 @@ class Mage_Customer_Model_Address extends Mage_Customer_Model_Address_Abstract
     /**
      * Retrieve address entity attributes
      *
-     * @return array
+     * @return array<string, Mage_Eav_Model_Entity_Attribute_Abstract>
      */
-    public function getAttributes()
+    public function getAttributes(): array
     {
         $attributes = $this->getData('attributes');
         if (is_null($attributes)) {

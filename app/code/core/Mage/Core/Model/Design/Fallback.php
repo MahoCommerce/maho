@@ -8,6 +8,9 @@
  * @package Mage_Core
  */
 
+/**
+ * @phpstan-type FallbackScheme list<array{_package?: string, _theme?: string}>
+ */
 class Mage_Core_Model_Design_Fallback
 {
     /**
@@ -23,17 +26,20 @@ class Mage_Core_Model_Design_Fallback
     /**
      * Use for caching fallback schemes
      *
-     * @var array
+     * @var array<string, FallbackScheme>
      */
-    protected $_cachedSchemes = [];
+    protected array $_cachedSchemes = [];
 
     /**
      * Used to find circular dependencies
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_visited;
+    protected array $_visited = [];
 
+    /**
+     * @param array{config?: Mage_Core_Model_Design_Config} $params
+     */
     public function __construct(array $params = [])
     {
         $this->_config = $params['config'] ?? Mage::getModel('core/design_config');
@@ -66,12 +72,9 @@ class Mage_Core_Model_Design_Fallback
     /**
      * Get fallback scheme
      *
-     * @param string $area
-     * @param string $package
-     * @param string $theme
-     * @return array
+     * @return FallbackScheme
      */
-    public function getFallbackScheme($area, $package, $theme)
+    public function getFallbackScheme(string $area, string $package, string $theme): array
     {
         $cacheKey = $area . '/' . $package . '/' . $theme;
 
@@ -105,13 +108,10 @@ class Mage_Core_Model_Design_Fallback
     /**
      * Get fallback scheme according to theme config
      *
-     * @param string $area
-     * @param string $package
-     * @param string $theme
-     * @return array
+     * @return FallbackScheme
      * @throws Mage_Core_Exception
      */
-    protected function _getFallbackScheme($area, $package, $theme)
+    protected function _getFallbackScheme(string $area, string $package, string $theme): array
     {
         $scheme = [[]];
         $this->_visited = [];
@@ -151,9 +151,9 @@ class Mage_Core_Model_Design_Fallback
     /**
      * Get fallback scheme when inheritance is not defined (backward compatibility)
      *
-     * @return array
+     * @return FallbackScheme
      */
-    protected function _getLegacyFallbackScheme()
+    protected function _getLegacyFallbackScheme(): array
     {
         return [
             [],

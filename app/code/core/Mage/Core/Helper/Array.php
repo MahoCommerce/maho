@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 class Mage_Core_Helper_Array extends Mage_Core_Helper_Abstract
 {
     #[\Override]
@@ -18,13 +20,16 @@ class Mage_Core_Helper_Array extends Mage_Core_Helper_Abstract
      * PHP function array_merge_recursive merge array
      * with overwrite num keys
      *
-     * @return array
+     * @template TValue
+     * @param array<int|string, TValue> $baseArray
+     * @param array<int|string, TValue> $mergeArray
+     * @return array<int|string, TValue>
      */
-    public function mergeRecursiveWithoutOverwriteNumKeys(array $baseArray, array $mergeArray)
+    public function mergeRecursiveWithoutOverwriteNumKeys(array $baseArray, array $mergeArray): array
     {
         foreach ($mergeArray as $key => $value) {
             if (is_array($value)) {
-                if (array_key_exists($key, $baseArray)) {
+                if (is_array($baseArray[$key] ?? null)) {
                     $baseArray[$key] = $this->mergeRecursiveWithoutOverwriteNumKeys($baseArray[$key], $value);
                 } else {
                     $baseArray[$key] = $value;

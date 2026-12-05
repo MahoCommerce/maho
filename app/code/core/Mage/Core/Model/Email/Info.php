@@ -21,30 +21,30 @@ class Mage_Core_Model_Email_Info extends \Maho\DataObject
     /**
      * Name list of "Bcc" recipients
      *
-     * @var array
+     * @var list<string|null>
      */
-    protected $_bccNames = [];
+    protected array $_bccNames = [];
 
     /**
      * Email list of "Bcc" recipients
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_bccEmails = [];
+    protected array $_bccEmails = [];
 
     /**
      * Name list of "To" recipients
      *
-     * @var array
+     * @var list<string|null>
      */
-    protected $_toNames = [];
+    protected array $_toNames = [];
 
     /**
      * Email list of "To" recipients
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_toEmails = [];
+    protected array $_toEmails = [];
 
     /**
      * List of attachments to add to the email
@@ -68,16 +68,20 @@ class Mage_Core_Model_Email_Info extends \Maho\DataObject
     }
 
     /**
-     * Add new "To" recipient to current email
+     * Add new "To" recipient to current email. When $email is an array, add each address in it with $name.
+     * Skip an empty address, so that the other recipients still get the email.
      *
-     * @param array|string $email
-     * @param array|string|null $name
-     * @return $this
+     * @param string|array<string>|null $email
      */
-    public function addTo(#[\SensitiveParameter] $email, $name = null)
+    public function addTo(#[\SensitiveParameter] string|array|null $email, ?string $name = null): static
     {
-        $this->_toNames[] = $name;
-        $this->_toEmails[] = $email;
+        foreach (is_array($email) ? $email : [$email] as $address) {
+            if ($address === null || $address === '') {
+                continue;
+            }
+            $this->_toNames[] = $name;
+            $this->_toEmails[] = $address;
+        }
         return $this;
     }
 
@@ -117,9 +121,9 @@ class Mage_Core_Model_Email_Info extends \Maho\DataObject
     /**
      * Get the name list of "Bcc" recipients
      *
-     * @return array
+     * @return list<string|null>
      */
-    public function getBccNames()
+    public function getBccNames(): array
     {
         return $this->_bccNames;
     }
@@ -127,9 +131,9 @@ class Mage_Core_Model_Email_Info extends \Maho\DataObject
     /**
      * Get the email list of "Bcc" recipients
      *
-     * @return array
+     * @return list<string>
      */
-    public function getBccEmails()
+    public function getBccEmails(): array
     {
         return $this->_bccEmails;
     }
@@ -137,9 +141,9 @@ class Mage_Core_Model_Email_Info extends \Maho\DataObject
     /**
      * Get the name list of "To" recipients
      *
-     * @return array
+     * @return list<string|null>
      */
-    public function getToNames()
+    public function getToNames(): array
     {
         return $this->_toNames;
     }
@@ -147,9 +151,9 @@ class Mage_Core_Model_Email_Info extends \Maho\DataObject
     /**
      * Get the email list of "To" recipients
      *
-     * @return array
+     * @return list<string>
      */
-    public function getToEmails()
+    public function getToEmails(): array
     {
         return $this->_toEmails;
     }

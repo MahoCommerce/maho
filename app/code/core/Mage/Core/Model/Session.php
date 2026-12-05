@@ -17,9 +17,9 @@ declare(strict_types=1);
 class Mage_Core_Model_Session extends Mage_Core_Model_Session_Abstract
 {
     /**
-     * @param array $data
+     * @param array{name?: string} $data
      */
-    public function __construct($data = [])
+    public function __construct(array $data = [])
     {
         parent::__construct();
         $name = $data['name'] ?? null;
@@ -70,11 +70,6 @@ class Mage_Core_Model_Session extends Mage_Core_Model_Session_Abstract
     public function validateFormKey($formKey)
     {
         return is_string($formKey) && hash_equals($this->getFormKey(), $formKey);
-    }
-
-    public function getOrderIds(bool $clear = false): array
-    {
-        return $this->getData('order_ids', $clear) ?? [];
     }
 
     /**
@@ -196,6 +191,9 @@ class Mage_Core_Model_Session extends Mage_Core_Model_Session_Abstract
         return $this->setData('currency_code', $value);
     }
 
+    /**
+     * @param array<string, mixed>|null $value
+     */
     public function setFormData(?array $value): static
     {
         return $this->setData('form_data', $value);
@@ -204,11 +202,6 @@ class Mage_Core_Model_Session extends Mage_Core_Model_Session_Abstract
     public function setLastUrl(?string $value): static
     {
         return $this->setData('last_url', $value);
-    }
-
-    public function setOrderIds(?array $value): static
-    {
-        return $this->setData('order_ids', $value);
     }
 
 }
