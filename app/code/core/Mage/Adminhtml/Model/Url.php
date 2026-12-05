@@ -37,10 +37,10 @@ class Mage_Adminhtml_Model_Url extends Mage_Core_Model_Url
     /**
      * Force strip secret key param if _nosecret param specified
      *
-     * @param array<mixed> $data
+     * @param array<string, mixed> $data
      */
     #[\Override]
-    public function setRouteParams(array $data, $unsetOldParams = true): static
+    public function setRouteParams(array $data, bool $unsetOldParams = true): static
     {
         if (isset($data['_nosecret'])) {
             $this->setNoSecret();
@@ -55,11 +55,10 @@ class Mage_Adminhtml_Model_Url extends Mage_Core_Model_Url
     /**
      * Custom logic to retrieve Urls
      *
-     * @param string|null $routePath
-     * @param array<mixed>|null $routeParams
+     * @param array<string, mixed>|null $routeParams
      */
     #[\Override]
-    public function getUrl($routePath = null, $routeParams = null): string
+    public function getUrl(?string $routePath = null, ?array $routeParams = null): string
     {
         $cacheSecretKey = false;
         if (is_array($routeParams) && isset($routeParams['_cache_secret_key'])) {

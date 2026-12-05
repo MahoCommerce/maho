@@ -92,16 +92,16 @@ class Mage_Core_Model_Url extends \Maho\DataObject
     /**
      * Configuration data cache
      *
-     * @var array
+     * @var array<string, ?string>
      */
-    protected static $_configDataCache;
+    protected static array $_configDataCache = [];
 
     /**
      * Reserved Route parameter keys
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_reservedRouteParams = [
+    protected array $_reservedRouteParams = [
         '_store', '_type', '_secure', '_forced_secure', '_use_rewrite',
         '_absolute', '_current', '_direct', '_fragment', '_escape', '_query',
         '_store_to_url',
@@ -196,12 +196,8 @@ class Mage_Core_Model_Url extends \Maho\DataObject
 
     /**
      * Retrieve configuration data
-     *
-     * @param string $key
-     * @param string|null $prefix
-     * @return string
      */
-    public function getConfigData($key, $prefix = null)
+    public function getConfigData(string $key, ?string $prefix = null): ?string
     {
         $prefix ??= 'web/' . ($this->getSecure() ? 'secure' : 'unsecure') . '/';
         $path = $prefix . $key;
@@ -311,10 +307,9 @@ class Mage_Core_Model_Url extends \Maho\DataObject
     /**
      * Retrieve Base URL
      *
-     * @param array $params
-     * @return string
+     * @param array<string, mixed> $params
      */
-    public function getBaseUrl($params = [])
+    public function getBaseUrl(array $params = []): string
     {
         if (isset($params['_store'])) {
             $this->setStore($params['_store']);
@@ -341,11 +336,8 @@ class Mage_Core_Model_Url extends \Maho\DataObject
 
     /**
      * Set Route Parameters
-     *
-     * @param array|string $data
-     * @return $this
      */
-    public function setRoutePath($data)
+    public function setRoutePath(string $data): static
     {
         if ($this->_getData('route_path') == $data) {
             return $this;
@@ -420,10 +412,9 @@ class Mage_Core_Model_Url extends \Maho\DataObject
     /**
      * Retrieve route path
      *
-     * @param array $routeParams
-     * @return string
+     * @param array<string, mixed> $routeParams
      */
-    public function getRoutePath($routeParams = [])
+    public function getRoutePath(array $routeParams = []): string
     {
         if (!$this->hasData('route_path')) {
             $routePath = $this->getRequest()->getAlias(Mage_Core_Model_Url_Rewrite::REWRITE_REQUEST_PATH_ALIAS);
@@ -549,10 +540,9 @@ class Mage_Core_Model_Url extends \Maho\DataObject
     /**
      * Set route params
      *
-     * @param bool $unsetOldParams
-     * @return $this
+     * @param array<string, mixed> $data
      */
-    public function setRouteParams(array $data, $unsetOldParams = true)
+    public function setRouteParams(array $data, bool $unsetOldParams = true): static
     {
         if (isset($data['_type'])) {
             $this->setType($data['_type']);
@@ -628,9 +618,9 @@ class Mage_Core_Model_Url extends \Maho\DataObject
     /**
      * Retrieve route params
      *
-     * @return array
+     * @return array<string, mixed>|null
      */
-    public function getRouteParams()
+    public function getRouteParams(): ?array
     {
         return $this->_getData('route_params');
     }
@@ -667,19 +657,14 @@ class Mage_Core_Model_Url extends \Maho\DataObject
     /**
      * Retrieve route URL
      *
-     * @param string $routePath
-     * @param array $routeParams
-     *
-     * @return string
+     * @param array<string, mixed>|null $routeParams
      */
-    public function getRouteUrl($routePath = null, $routeParams = null)
+    public function getRouteUrl(?string $routePath = null, ?array $routeParams = null): string
     {
         $this->unsetData('route_params');
 
         if (isset($routeParams['_direct'])) {
-            if (is_array($routeParams)) {
-                $this->setRouteParams($routeParams, false);
-            }
+            $this->setRouteParams($routeParams, false);
             return $this->getBaseUrl() . $routeParams['_direct'];
         }
 
@@ -698,7 +683,7 @@ class Mage_Core_Model_Url extends \Maho\DataObject
             }
         }
 
-        return $this->getBaseUrl() . $this->getRoutePath($routeParams);
+        return $this->getBaseUrl() . $this->getRoutePath($routeParams ?? []);
     }
 
     /**
@@ -799,13 +784,9 @@ class Mage_Core_Model_Url extends \Maho\DataObject
     public function getQuery($escape = false)
     {
         if (!$this->hasData('query')) {
-            $query = '';
             $params = $this->getQueryParams();
-            if (is_array($params)) {
-                ksort($params);
-                $query = http_build_query($params, '', $escape ? '&amp;' : '&');
-            }
-            $this->setData('query', $query);
+            ksort($params);
+            $this->setData('query', http_build_query($params, '', $escape ? '&amp;' : '&'));
         }
         return $this->_getData('query');
     }
@@ -813,9 +794,9 @@ class Mage_Core_Model_Url extends \Maho\DataObject
     /**
      * Set query Params as array
      *
-     * @return $this
+     * @param array<string, mixed> $data
      */
-    public function setQueryParams(array $data)
+    public function setQueryParams(array $data): static
     {
         $this->unsetData('query');
 
@@ -850,9 +831,9 @@ class Mage_Core_Model_Url extends \Maho\DataObject
     /**
      * Return Query Params
      *
-     * @return array
+     * @return array<string, mixed>
      */
-    public function getQueryParams()
+    public function getQueryParams(): array
     {
         if (!$this->hasData('query_params')) {
             $params = [];
@@ -923,11 +904,9 @@ class Mage_Core_Model_Url extends \Maho\DataObject
     /**
      * Build url by requested path and parameters
      *
-     * @param string|null $routePath
-     * @param array|null $routeParams
-     * @return string
+     * @param array<string, mixed>|null $routeParams
      */
-    public function getUrl($routePath = null, $routeParams = null)
+    public function getUrl(?string $routePath = null, ?array $routeParams = null): string
     {
         $escapeQuery = false;
 
@@ -1033,11 +1012,9 @@ class Mage_Core_Model_Url extends \Maho\DataObject
     /**
      * Build url by direct url and parameters
      *
-     * @param string $url
-     * @param array $params
-     * @return string
+     * @param array<string, mixed> $params
      */
-    public function getDirectUrl($url, $params = [])
+    public function getDirectUrl(string $url, array $params = []): string
     {
         $params['_direct'] = $url;
         return $this->getUrl('', $params);
