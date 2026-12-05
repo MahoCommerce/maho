@@ -12,15 +12,15 @@ class Mage_Rss_Block_Catalog_Abstract extends Mage_Rss_Block_Abstract
 {
     /**
      * Stored price block instances
-     * @var array
+     * @var array<string, Mage_Core_Block_Abstract|false>
      */
-    protected $_priceBlock = [];
+    protected array $_priceBlock = [];
 
     /**
      * Stored price blocks info
-     * @var array
+     * @var array<string, array{block: string, template: string}>
      */
-    protected $_priceBlockTypes = [];
+    protected array $_priceBlockTypes = [];
 
     /**
      * Default values for price block and template

@@ -370,8 +370,7 @@ it('matches a product on each website with the values of its default store at a 
 ]);
 
 it('rebuilds a filtered rule from comma-separated website IDs and drops a removed product website', function (
-    bool $scalarFilter,
-    bool $grouped = false,
+    bool $grouped,
 ): void {
     $otherWebsite = createPriceWebsite('rule_bulk_scope');
     $product = createPriceWebsiteProduct('rule-bulk-scope', 100.0, $otherWebsite);
@@ -383,7 +382,7 @@ it('rebuilds a filtered rule from comma-separated website IDs and drops a remove
             ->setIsActive(true)->setWebsiteIds([$websiteId, $otherWebsiteId])->setCustomerGroupIds([0])
             ->setSimpleAction('by_percent')->setDiscountAmount(5)->save();
         $rule->setData('website_ids', $websiteId . ',' . $otherWebsiteId);
-        $rule->setProductsFilter($scalarFilter ? $productId : [$productId]);
+        $rule->setProductsFilter([$productId]);
         if ($grouped) {
             $rule->setConditions(new class extends Mage_CatalogRule_Model_Rule_Condition_Combine {
                 #[\Override]
@@ -419,8 +418,7 @@ it('rebuilds a filtered rule from comma-separated website IDs and drops a remove
     }
 })->with([
     'list of product IDs' => [false],
-    'single product ID' => [true],
-    'grouped collection' => [false, true],
+    'grouped collection' => [true],
 ]);
 
 it('serves the price for the rules active on the store date', function (

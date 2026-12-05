@@ -10,6 +10,17 @@
 
 declare(strict_types=1);
 
+/**
+ * An item of the HTML head, as addItem() stores it, with these keys.
+ * - type: js, skin_js, js_css, skin_css, rss or link_rel
+ * - name: the path of the file, or the URL
+ * - params: the extra attributes of the HTML element
+ * - cond: the name of a data key of the block. The item shows only when that data is true.
+ * - should_minify: true for a CSS or JS file of the storefront, which the head minifies
+ * @phpstan-type HeadItem array{type: string, name: string, params: ?string, cond: ?string, should_minify: bool}
+ * The items of the head that show, by type and by name. other holds the HTML of the items of the other types.
+ * @phpstan-type GroupedItems array{js?: array<string, HeadItem>, skin_js?: array<string, HeadItem>, js_css?: array<string, HeadItem>, skin_css?: array<string, HeadItem>, other?: list<string>}
+ */
 class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
 {
     /**
@@ -262,11 +273,13 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
     /**
      * The items of this head whose condition is true, grouped by type, in the order of the items.
      * Types other than the CSS and JS files go to the 'other' group as HTML.
+     *
+     * @return GroupedItems
      */
     protected function _groupItems(): array
     {
         $items = [];
-        foreach ($this->_data['items'] as $item) {
+        foreach ($this->_getItems() as $item) {
             if (!is_null($item['cond']) && !$this->getData($item['cond']) || !isset($item['name'])) {
                 continue;
             }
@@ -287,18 +300,27 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
     }
 
     /**
+     * Get the items that addItem() added, by type and name.
+     *
+     * @return array<string, HeadItem>
+     */
+    protected function _getItems(): array
+    {
+        return $this->_data['items'] ?? [];
+    }
+
+    /**
      * Render one HTML element for each static item, then one for each skin item, in the order of the items.
      *
      * @param string $format - HTML element format for sprintf('<element src="%s"%s>', $src, $params)
-     * @param array $staticItems - items of files in the js/ folder, keyed by name
-     * @param array $skinItems - items of files in the skin of the design, keyed by name
-     * @return string
+     * @param array<string, HeadItem> $staticItems - items of files in the js/ folder, keyed by name
+     * @param array<string, HeadItem> $skinItems - items of files in the skin of the design, keyed by name
      */
     protected function &_prepareStaticAndSkinElements(
-        $format,
+        string $format,
         array $staticItems,
         array $skinItems,
-    ) {
+    ): string {
         $designPackage = Mage::getDesign();
         $baseJsUrl = Mage::getBaseUrl('js');
         $items = [];
@@ -373,13 +395,10 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
      * Classify HTML head item and queue it into "lines" array
      *
      * @see self::getCssJsHtml()
-     * @param array $lines
-     * @param string $itemType
-     * @param string $itemParams
-     * @param string $itemName
-     * @param array $itemThe
+     * @param GroupedItems $lines
+     * @param HeadItem $itemThe
      */
-    protected function _separateOtherHtmlHeadElements(&$lines, $itemType, $itemParams, $itemName, $itemThe): void
+    protected function _separateOtherHtmlHeadElements(array &$lines, string $itemType, string $itemParams, string $itemName, array $itemThe): void
     {
         $params = $itemParams ? ' ' . $itemParams : '';
         $href   = $itemName;
@@ -401,10 +420,9 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
      * Render arbitrary HTML head items
      *
      * @see self::getCssJsHtml()
-     * @param array $items
-     * @return string
+     * @param list<string> $items
      */
-    protected function _prepareOtherHtmlHeadElements($items)
+    protected function _prepareOtherHtmlHeadElements(array $items): string
     {
         return implode(PHP_EOL, $items);
     }
@@ -412,12 +430,10 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
     /**
      * Retrieve Chunked Items
      *
-     * @param array $items
-     * @param string $prefix
-     * @param int $maxLen
-     * @return array
+     * @param list<string> $items
+     * @return list<string>
      */
-    public function getChunkedItems($items, $prefix = '', $maxLen = 450)
+    public function getChunkedItems(array $items, string $prefix = '', int $maxLen = 450): array
     {
         $chunks = [];
         $chunk  = $prefix;

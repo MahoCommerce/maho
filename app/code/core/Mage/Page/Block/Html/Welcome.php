@@ -44,10 +44,10 @@ class Mage_Page_Block_Html_Welcome extends Mage_Core_Block_Template
     /**
      * Get tags array for saving cache
      *
-     * @return array
+     * @return array<int, string>
      */
     #[\Override]
-    public function getCacheTags()
+    public function getCacheTags(): array
     {
         if ($this->_getSession()->isLoggedIn()) {
             $this->addModelTags($this->_getSession()->getCustomer());

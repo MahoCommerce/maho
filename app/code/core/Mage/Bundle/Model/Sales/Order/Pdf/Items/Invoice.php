@@ -6,6 +6,9 @@
  * @package Mage_Bundle
  */
 
+/**
+ * @phpstan-import-type BundleOptionInfo from Mage_Bundle_Model_Sales_Order_Pdf_Items_Abstract
+ */
 class Mage_Bundle_Model_Sales_Order_Pdf_Items_Invoice extends Mage_Bundle_Model_Sales_Order_Pdf_Items_Abstract
 {
     public function __construct()
@@ -14,6 +17,9 @@ class Mage_Bundle_Model_Sales_Order_Pdf_Items_Invoice extends Mage_Bundle_Model_
         $this->setTemplate('sales/order/pdf/invoice/items/bundle.phtml');
     }
 
+    /**
+     * @return list<Mage_Sales_Model_Order_Invoice_Item|Mage_Sales_Model_Order_Shipment_Item|Mage_Sales_Model_Order_Creditmemo_Item>
+     */
     public function getBundleChildren(): array
     {
         $children = $this->getChilds($this->getItem());
@@ -32,19 +38,13 @@ class Mage_Bundle_Model_Sales_Order_Pdf_Items_Invoice extends Mage_Bundle_Model_
     }
 
     #[\Override]
-    public function getBundleOptions($item = null): array
-    {
-        return parent::getBundleOptions($item ?? $this->getItem());
-    }
-
-    #[\Override]
     public function canShowPriceInfo(mixed $item): bool
     {
         return parent::canShowPriceInfo($item);
     }
 
     #[\Override]
-    public function getValueHtml(mixed $item): string
+    public function getValueHtml(Mage_Sales_Model_Order_DocumentItemInterface $item): string
     {
         return parent::getValueHtml($item);
     }

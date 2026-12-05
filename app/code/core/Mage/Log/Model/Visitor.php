@@ -42,7 +42,7 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
     protected $_session;
 
     /**
-     * Mage_Log_Model_Visitor constructor.
+     * @param array{http_helper?: Mage_Core_Helper_Http, config?: Mage_Core_Model_Config, log_condition?: Mage_Log_Helper_Data, session?: Mage_Core_Model_Session, ...<string, mixed>} $data
      */
     public function __construct(array $data = [])
     {

@@ -17,6 +17,11 @@ use Mage_Catalog_Model_Product_Option as Option;
  * A write saves the product with all its options in the format of the admin product save, so the product and the
  * options follow the same code: the option model checks each option, and the product sets has_options and
  * required_options. The write uses the admin scope.
+ *
+ * @phpstan-import-type ProductOptionData from Mage_Catalog_Model_Product
+ * @phpstan-import-type ProductOptionValueData from Mage_Catalog_Model_Product
+ * A value that a client gives to a custom option of the select type. price_type is fixed or percent.
+ * @phpstan-type NewValue array{title: string, price: float, price_type: string, sku: string, sort_order: int}
  */
 class Mage_Catalog_Service_Product_Option
 {
@@ -158,15 +163,20 @@ class Mage_Catalog_Service_Product_Option
     }
 
     /**
-     * Return $option in the format of the admin product save.
+     * Return the fields of $option that it holds, in the format of the admin product save.
      *
      * @param list<Mage_Catalog_Model_Product_Option_Value> $values the values that the option has now
-     * @param list<array<string, mixed>>|null $newValues the values that replace $values, or null to keep them
-     * @return array<string, mixed>
+     * @param list<NewValue>|null $newValues the values that replace $values, or null to keep them
+     * @return ProductOptionData
      */
     private function toArray(Option $option, array $values, ?array $newValues): array
     {
-        $data = array_intersect_key($option->getData(), array_flip(self::FIELDS));
+        $data = [];
+        foreach (self::FIELDS as $field) {
+            if ($option->hasData($field)) {
+                $data[$field] = $option->getData($field);
+            }
+        }
         $data['option_id'] = (string) ($option->getId() ?: '0');
         $data['is_delete'] = '';
         if ($option->getGroupByType() !== Option::OPTION_GROUP_SELECT) {
@@ -178,9 +188,17 @@ class Mage_Catalog_Service_Product_Option
             $data['values'][] = array_intersect_key($value, array_flip(self::VALUE_FIELDS)) + ['option_type_id' => '-1', 'is_delete' => ''];
         }
         foreach ($values as $value) {
-            $data['values'][] = $newValues === null
-                ? array_intersect_key($value->getData(), array_flip(self::VALUE_FIELDS)) + ['option_type_id' => $value->getId(), 'is_delete' => '']
-                : ['option_type_id' => $value->getId(), 'is_delete' => '1'];
+            if ($newValues !== null) {
+                $data['values'][] = ['option_type_id' => (int) $value->getId(), 'is_delete' => '1'];
+                continue;
+            }
+            $valueData = [];
+            foreach (self::VALUE_FIELDS as $field) {
+                if ($value->hasData($field)) {
+                    $valueData[$field] = $value->getData($field);
+                }
+            }
+            $data['values'][] = $valueData + ['option_type_id' => (int) $value->getId(), 'is_delete' => ''];
         }
         return $data;
     }

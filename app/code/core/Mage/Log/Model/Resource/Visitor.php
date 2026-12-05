@@ -18,7 +18,7 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
     protected $_urlLoggingCondition;
 
     /**
-     * Mage_Log_Model_Resource_Visitor constructor.
+     * @param array{log_condition?: Mage_Log_Helper_Data} $data
      */
     public function __construct(array $data = [])
     {
@@ -35,10 +35,10 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Prepare data for save
      *
-     * @return array
+     * @return array{session_id: ?string, first_visit_at: string, last_visit_at: string, last_url_id: int, store_id: ?int}
      */
     #[\Override]
-    protected function _prepareDataForSave(Mage_Core_Model_Abstract $visitor)
+    protected function _prepareDataForSave(Mage_Core_Model_Abstract $visitor): array
     {
         return [
             'session_id'        => $visitor->getSessionId(),
