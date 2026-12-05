@@ -41,7 +41,7 @@ declare(strict_types=1);
  *     filter?: string|bool|null,
  *     renderer?: string,
  *     options?: array<int|string, string>,
- *     option_groups?: list<FilterOption>,
+ *     option_groups?: array<array-key, FilterOption>,
  *     icons?: array<int|string, IconDefinition>,
  *     show_missing_option_values?: bool,
  *     currency?: string,
