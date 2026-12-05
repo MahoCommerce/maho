@@ -20,6 +20,11 @@ use Mage_Catalog_Model_Product as Product;
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  * @phpstan-import-type BundleOptionData from Mage_Catalog_Model_Product
  * @phpstan-import-type BundleSelectionData from Mage_Catalog_Model_Product
+ * A selection that a client adds to a bundle option, with these keys.
+ * - product_id: the ID of the product of the selection
+ * - selection_price_value, selection_price_type: the price of the selection, fixed (0) or percent (1)
+ * - selection_can_change_qty, is_default: 1 when the customer can change the quantity, and when the selection is
+ *   selected first
  * @phpstan-type NewSelection array{product_id: int, selection_qty: float, selection_price_value: float, selection_price_type: int, selection_can_change_qty: int, is_default: int, position: int}
  */
 class Mage_Bundle_Service_Option

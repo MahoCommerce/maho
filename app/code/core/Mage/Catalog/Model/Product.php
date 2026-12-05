@@ -22,20 +22,94 @@ declare(strict_types=1);
  * @phpstan-import-type ImagesFallback from Mage_ConfigurableSwatches_Helper_Mediafallback
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  * @phpstan-import-type CalculationStep from Mage_Tax_Model_Resource_Calculation
+ * The data types below hold what the admin product form, an API service or an importer sets on the product before the
+ * save. The admin form posts each value as a string, and the services and the importers set ints, so an ID field takes
+ * both types. A delete or is_delete field that is not empty deletes the row.
+ *
+ * An image of the media gallery, with these keys.
+ * - value_id: the ID of the gallery row, null for a new image
+ * - file: the path of the file below the product media folder
+ * - removed: not empty when the admin user removes the image
+ * - label_use_default, position_use_default: not empty when the store view uses the value of the default scope
+ * - new_file: the path that a duplicate of the product gives the file
  * @phpstan-type MediaGalleryImage array{value_id?: int|string|null, file?: string, label?: string|null, position?: int|string|null, disabled?: bool|int|string|null, removed?: bool|int|string, label_use_default?: bool|int|string|null, position_use_default?: bool|int|string|null, new_file?: string, product_id?: int|string, ...<string, scalar|null>}
- * @phpstan-type MediaGallery array{images?: list<MediaGalleryImage>|string, values?: array<string, string|null>|string, configurable_images?: list<MediaGalleryImage>, duplicate?: array<int|string, string>}
+ * The media gallery of a product, with these keys.
+ * - images: the images, or their JSON as the admin form posts it
+ * - values: the file of each image attribute (image, small_image, thumbnail) by attribute code, or its JSON
+ * - configurable_images: the images that a configurable product takes from its children
+ * - duplicate: the new file of each image of a duplicated product, by the ID of the gallery row of the original
+ * @phpstan-type MediaGallery array{images?: list<MediaGalleryImage>|string, values?: array<string, string|null>|string, configurable_images?: list<MediaGalleryImage>, duplicate?: array<int, string>}
+ * The links of one type (related, up-sell, cross-sell, grouped) by the ID of the linked product. Each link holds its
+ * attributes, such as position and qty, by attribute code.
  * @phpstan-type LinkData array<int, array<string, float|int|string|null>>
+ * An option of a bundle product, with these keys.
+ * - option_id: the ID of the option, empty for a new option
+ * - title: the title in the store of the save, default_title: the title of the default scope
+ * - type: the input type (select, radio, checkbox, multi)
  * @phpstan-type BundleOptionData array{option_id?: int|string, title?: string|null, default_title?: string|null, type?: string|null, required?: bool|int|string|null, position?: int|string|null, delete?: int|string}
+ * A selection of a bundle option, with these keys.
+ * - selection_id: the ID of the selection, empty for a new selection
+ * - option_id: the ID of the option of the selection
+ * - product_id: the ID of the product of the selection
+ * - selection_price_value, selection_price_type: the price of the selection, fixed (0) or percent (1)
+ * - default_price_scope: not empty when the website uses the price of the default scope
+ * - selection_qty, selection_can_change_qty: the default quantity, and whether the customer can change it
  * @phpstan-type BundleSelectionData array{selection_id?: int|string, option_id?: int|string, product_id?: int|string, delete?: int|string, selection_price_value?: float|int|string|null, selection_price_type?: int|string|null, default_price_scope?: int|string, selection_qty?: float|int|string|null, selection_can_change_qty?: int|string|null, position?: int|string|null, is_default?: int|string|null}
+ * An option value of a super attribute in the admin form, with these keys.
+ * - value_index: the ID of the attribute option
+ * - is_percent, pricing_value: the price change of the value
+ * - use_default_value: not empty when the website uses the price of the default scope
  * @phpstan-type ConfigurableAttributeValue array{value_index?: int|string, label?: string|null, is_percent?: bool|int|string|null, pricing_value?: float|int|string|null, use_default_value?: bool|int|string|null, ...<string, scalar|null>}
+ * A super attribute of a configurable product in the admin form, with these keys.
+ * - id: the ID of the super attribute, empty for a new one
+ * - attribute_id: the ID of the product attribute
+ * - label: the label in the store of the save, use_default: not empty when the store uses the default label
+ * - values: the option values of the attribute
  * @phpstan-type ConfigurableAttributeData array{id?: int|string|null, attribute_id?: int|string|null, attribute_code?: string|null, label?: string|null, frontend_label?: string|null, store_label?: string|null, use_default?: bool|int|string|null, position?: int|string|null, values?: list<ConfigurableAttributeValue>}
+ * A link of a downloadable product, with these keys.
+ * - link_id: the ID of the link, empty for a new link
+ * - type: file or url, the source of the link. file is the uploaded file, link_url the URL.
+ * - sample: the sample of the link, with its own type, URL and file
+ * - number_of_downloads, is_unlimited: the download limit for each purchase
+ * - is_shareable: shareable, not shareable, or the value of the configuration
+ * - use_default_title, use_default_price: not empty when the store uses the value of the default scope
  * @phpstan-type DownloadableLinkData array{link_id?: int|string, is_delete?: int|string, type?: string, file?: string|null, sample?: array{type?: string, url?: string|null, file?: string|null}, title?: string|null, price?: float|int|string|null, number_of_downloads?: int|string|null, is_unlimited?: bool|int|string|null, is_shareable?: int|string|null, link_url?: string|null, sort_order?: int|string|null, use_default_title?: int|string|null, use_default_price?: int|string|null, sample_type?: string|null, sample_url?: string|null}
+ * A sample of a downloadable product, with these keys.
+ * - sample_id: the ID of the sample, empty for a new sample
+ * - type: file or url, the source of the sample
+ * - use_default_title: not empty when the store uses the title of the default scope
  * @phpstan-type DownloadableSampleData array{sample_id?: int|string, is_delete?: int|string, type?: string, file?: string|null, title?: string|null, sample_url?: string|null, sort_order?: int|string|null, use_default_title?: int|string|null}
+ * A value of a custom option of the select type, with these keys.
+ * - option_type_id: the ID of the value. An ID that is not a value of the option makes a new value.
+ * - price_type: fixed or percent
+ * - scope: the fields that use the value of the default scope, by field name
  * @phpstan-type ProductOptionValueData array{option_type_id?: int|string, is_delete?: int|string, title?: string|null, price?: float|int|string|null, price_type?: string|null, sku?: string|null, sort_order?: int|string|null, scope?: array<string, string>}
- * @phpstan-type ProductOptionData array{id?: int|string, option_id?: int|string, is_delete?: int|string, previous_type?: string, previous_group?: string, title?: string|null, type?: string|null, is_require?: bool|int|string|null, sort_order?: int|string|null, price?: float|int|string|null, price_type?: string|null, sku?: string|null, max_characters?: int|string|null, file_extension?: string|null, image_size_x?: int|string|null, image_size_y?: int|string|null, scope?: array<string, string>, values?: array<int|string, ProductOptionValueData>}
+ * A custom option of a product, with these keys.
+ * - id, option_id: the ID of the option, empty for a new option
+ * - previous_type, previous_group: the type and the group of the option before the change, so the save can remove the
+ *   fields of the old type
+ * - is_require: not empty when the customer must fill the option
+ * - scope: the fields that use the value of the default scope, by field name
+ * - values: the values of an option of the select type, by index
+ * @phpstan-type ProductOptionData array{id?: int|string, option_id?: int|string, is_delete?: int|string, previous_type?: string, previous_group?: string, title?: string|null, type?: string|null, is_require?: bool|int|string|null, sort_order?: int|string|null, price?: float|int|string|null, price_type?: string|null, sku?: string|null, max_characters?: int|string|null, file_extension?: string|null, image_size_x?: int|string|null, image_size_y?: int|string|null, scope?: array<string, string>, values?: array<int, ProductOptionValueData>}
+ * A tier price of a product, as the backend of the tier_price attribute loads it, with these keys.
+ * - price_id: the ID of the tier price row
+ * - website_id: the website of the tier, 0 for all websites
+ * - all_groups: 1 when the tier applies to all customer groups
+ * - cust_group: the customer group of the tier
+ * - price_qty: the quantity from which the tier applies
+ * - website_price: the price converted to the base currency of the website
+ * - is_percent: true when price is a discount in percent
  * @phpstan-type TierPrice array{price_id?: DbValue, website_id?: DbValue, all_groups?: DbValue, cust_group: DbValue, price: DbValue, price_qty: DbValue, website_price: DbValue, is_percent?: bool|int}
+ * A tier price with formated_price, the price formatted in the currency of the store.
  * @phpstan-type TierPriceFormatted array{price_id?: DbValue, website_id?: DbValue, all_groups?: DbValue, cust_group: DbValue, price: DbValue, price_qty: DbValue, website_price: DbValue, is_percent?: bool|int, formated_price: string}
+ * The children of a configurable product by option label, with these keys. The product IDs keep the type of getId(),
+ * because product-media.js compares them with the IDs of the configurable JSON config.
+ * - product_ids: the IDs of the children that have an option with this label
+ * - label: the label, default_label: the label of the admin store
+ * - labels: the labels of the option in each store, by store ID
  * @phpstan-type LabelMapping array<string, array{product_ids: list<int|string>, label: string, default_label: string, labels: array<int, string>}>
+ * A custom option that a product carries in the cart, such as info_buyRequest or a selected option.
  * @phpstan-type CustomOption \Maho\DataObject&Mage_Catalog_Model_Product_Configuration_Item_Option_Interface
  *
  * @method bool hasCategoryIds()
@@ -120,7 +194,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     protected ?Mage_Catalog_Model_Product_Option $_optionInstance = null;
 
     /**
-     * @var array<int|string, Mage_Catalog_Model_Product_Option>
+     * @var array<int, Mage_Catalog_Model_Product_Option> the options by option ID
      */
     protected array $_options = [];
 
@@ -560,7 +634,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      *
      * @param ?int $groupId   Retrieve attributes of the specified group
      * @param bool $skipSuper Not used
-     * @return array<int|string, Mage_Catalog_Model_Resource_Eav_Attribute>
+     * @return array<int|string, Mage_Catalog_Model_Resource_Eav_Attribute> the attributes by attribute code, or a list when $groupId is set
      */
     public function getAttributes(?int $groupId = null, bool $skipSuper = false): array
     {
@@ -802,7 +876,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Get product tier price by qty
      *
-     * @return float|array<int|string, TierPrice>|null
+     * @return float|array<int, TierPrice>|null the tier price for $qty, or the tiers of the customer group when $qty is empty
      */
     public function getTierPrice(?float $qty = null): float|array|null
     {
@@ -823,7 +897,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Get formatted by currency tier price
      *
-     * @return array<int|string, TierPriceFormatted>|string
+     * @return array<int, TierPriceFormatted>|string the formatted tier price for $qty, or the tiers of the customer group when $qty is empty
      */
     public function getFormatedTierPrice(?float $qty = null): array|string
     {
@@ -1784,7 +1858,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Get all options of product
      *
-     * @return array<int|string, Mage_Catalog_Model_Product_Option>
+     * @return array<int, Mage_Catalog_Model_Product_Option> the options by option ID
      */
     public function getOptions(): array
     {
@@ -2009,7 +2083,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Check for empty SKU on each product
      *
-     * @param array<int|string> $productIds
+     * @param array<int> $productIds
      */
     public function isProductsHasSku(array $productIds): ?bool
     {
@@ -2246,7 +2320,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * @param list<int|string>|null $value
+     * @param list<int|string>|null $value the IDs of the categories that the save adds or removes
      */
     public function setAffectedCategoryIds(?array $value): static
     {
@@ -2293,7 +2367,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * @return array<int|string, BundleOptionData>|null
+     * @return array<int, BundleOptionData>|null the options by index
      */
     public function getBundleOptionsData(): ?array
     {
@@ -2301,7 +2375,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * @param array<int|string, BundleOptionData>|null $value
+     * @param array<int, BundleOptionData>|null $value the options by index
      */
     public function setBundleOptionsData(?array $value): static
     {
@@ -2309,7 +2383,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * @return array<int|string, array<int|string, BundleSelectionData>>|null
+     * @return array<int, array<int, BundleSelectionData>>|null the selections by the index of their option, then by index
      */
     public function getBundleSelectionsData(): ?array
     {
@@ -2317,7 +2391,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * @param array<int|string, array<int|string, BundleSelectionData>>|null $value
+     * @param array<int, array<int, BundleSelectionData>>|null $value the selections by the index of their option, then by index
      */
     public function setBundleSelectionsData(?array $value): static
     {
@@ -2456,7 +2530,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * @return array<int, list<array<string, scalar|null>>>|null
+     * @return array<int, list<array<string, scalar|null>>>|null the super attribute values of each child product, by product ID
      */
     public function getConfigurableProductsData(): ?array
     {
@@ -2558,7 +2632,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * @return array{link?: array<int|string, DownloadableLinkData>, sample?: array<int|string, DownloadableSampleData>}|null
+     * @return array{link?: array<int, DownloadableLinkData>, sample?: array<int, DownloadableSampleData>}|null the links and the samples by index
      */
     public function getDownloadableData(): ?array
     {
@@ -2566,7 +2640,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * @param array{link?: array<int|string, DownloadableLinkData>, sample?: array<int|string, DownloadableSampleData>}|null $value
+     * @param array{link?: array<int, DownloadableLinkData>, sample?: array<int, DownloadableSampleData>}|null $value the links and the samples by index
      */
     public function setDownloadableData(?array $value): static
     {
@@ -2785,7 +2859,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * @return array<int|string, string>|null
+     * @return array<int, string>|null the labels of the options of the list swatch attribute, by option ID
      */
     public function getListSwatchAttrValues(): ?array
     {
@@ -2968,7 +3042,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * @return array<int|string, ProductOptionData>|null
+     * @return array<int, ProductOptionData>|null the custom options by index
      */
     public function getProductOptions(): ?array
     {
@@ -2976,7 +3050,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * @param array<int|string, ProductOptionData>|null $value
+     * @param array<int, ProductOptionData>|null $value the custom options by index
      */
     public function setProductOptions(?array $value): static
     {
@@ -3193,7 +3267,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * @return array<string, scalar|null>|null
+     * @return array<string, scalar|null>|null the fields of the stock item that the save writes, by field name
      */
     public function getStockData(): ?array
     {
@@ -3227,7 +3301,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * @return array<string, array{price: float|null, oldPrice: string}>|null
+     * @return array<string, array{price: float|null, oldPrice: string}>|null the price change of each swatch of the list, by the normalized option label
      */
     public function getSwatchPrices(): ?array
     {
@@ -3372,7 +3446,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * @param array<int|string>|null $value
+     * @param array<int|string>|null $value the website IDs. getWebsiteIds() casts them to int.
      */
     public function setWebsiteIds(?array $value): static
     {

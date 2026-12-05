@@ -20,6 +20,7 @@ use Mage_Catalog_Model_Product_Option as Option;
  *
  * @phpstan-import-type ProductOptionData from Mage_Catalog_Model_Product
  * @phpstan-import-type ProductOptionValueData from Mage_Catalog_Model_Product
+ * A value that a client gives to a custom option of the select type. price_type is fixed or percent.
  * @phpstan-type NewValue array{title: string, price: float, price_type: string, sku: string, sort_order: int}
  */
 class Mage_Catalog_Service_Product_Option

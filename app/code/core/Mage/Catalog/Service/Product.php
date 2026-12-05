@@ -449,7 +449,7 @@ class Mage_Catalog_Service_Product
      */
     public function assertHaveSku(array $productIds): void
     {
-        if ($productIds !== [] && Mage::getModel('catalog/product')->isProductsHasSku($productIds) === false) {
+        if ($productIds !== [] && Mage::getModel('catalog/product')->isProductsHasSku(array_map(intval(...), $productIds)) === false) {
             throw new Mage_Core_Exception(Mage::helper('catalog')->__('Some of the processed products have no SKU value defined. Please fill it prior to performing operations on these products.'));
         }
     }
