@@ -10,6 +10,9 @@
 
 class Mage_Adminhtml_Model_System_Config_Backend_Image extends Mage_Adminhtml_Model_System_Config_Backend_File
 {
+    /**
+     * @return list<string>
+     */
     #[\Override]
     protected function _getAllowedExtensions(): array
     {

@@ -10,8 +10,14 @@
 
 class Mage_Adminhtml_Model_System_Config_Source_Email_Identity
 {
+    /**
+     * @var array<int, array{value: ?string, label: string}>|null
+     */
     protected ?array $_options = null;
 
+    /**
+     * @return array<int, array{value: ?string, label: string}>
+     */
     public function toOptionArray(): array
     {
         if (is_null($this->_options)) {

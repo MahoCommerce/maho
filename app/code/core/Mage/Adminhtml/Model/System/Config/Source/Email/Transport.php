@@ -29,6 +29,9 @@ class Mage_Adminhtml_Model_System_Config_Source_Email_Transport
         'sweego' => 'symfony/sweego-mailer',
     ];
 
+    /**
+     * @return list<array{value: string, label: string}>
+     */
     public function toOptionArray(): array
     {
         $options = [

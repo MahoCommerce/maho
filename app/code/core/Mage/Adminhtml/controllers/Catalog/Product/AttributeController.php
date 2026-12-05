@@ -59,6 +59,9 @@ class Mage_Adminhtml_Catalog_Product_AttributeController extends Mage_Adminhtml_
 
     /**
      * A select that the form hides posts nothing, so it saves No. A locked field is disabled and keeps its value.
+     *
+     * @param array<string, mixed> $data
+     * @return array<string, mixed>
      */
     #[\Override]
     protected function prepareSaveData(array $data, Mage_Eav_Model_Entity_Attribute $model): array

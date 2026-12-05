@@ -8,6 +8,9 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * @phpstan-import-type RouteParams from Mage_Core_Model_Url
+ */
 class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Action
 {
     public const string FLAG_IS_URLS_CHECKED = 'check_url_settings';
@@ -203,6 +206,10 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
         $this->renderLayout();
     }
 
+    /**
+     * @param array<string>|string|bool|null $ids
+     * @return $this
+     */
     #[\Override]
     public function loadLayout($ids = null, $generateBlocks = true, $generateXml = true)
     {
@@ -274,7 +281,7 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
      * Set redirect into response
      *
      * @param string $path
-     * @param array $arguments
+     * @param RouteParams $arguments
      * @return $this
      */
     #[\Override]
@@ -285,6 +292,9 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
         return $this;
     }
 
+    /**
+     * @param array<int|string, mixed>|null $params
+     */
     #[\Override]
     protected function _forward($action, $controller = null, $module = null, ?array $params = null): void
     {
@@ -295,11 +305,9 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
     /**
      * Generate url by route and parameters
      *
-     * @param   string $route
-     * @param   array $params
-     * @return  string
+     * @param RouteParams $params
      */
-    public function getUrl($route = '', $params = [])
+    public function getUrl(string $route = '', array $params = []): string
     {
         return Mage::helper('adminhtml')->getUrl($route, $params);
     }
@@ -337,37 +345,27 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
     }
 
     /**
-     * Validate request parameter
+     * Tell whether the request value $param matches $pattern. A value that is not a string or null does not match.
      *
-     * @param string $param - request parameter
      * @param string $pattern - pattern that should be contained in parameter
-     *
-     * @return bool
      */
-    protected function _validateRequestParam($param, $pattern = '')
+    protected function _validateRequestParam(mixed $param, string $pattern = ''): bool
     {
-        $pattern = empty($pattern) ? '/^[a-z0-9\-\_\/]*$/si' : $pattern;
-        if (preg_match($pattern, $param)) {
-            return true;
+        if (!is_string($param) && $param !== null) {
+            return false;
         }
-        return false;
+        $pattern = empty($pattern) ? '/^[a-z0-9\-\_\/]*$/si' : $pattern;
+        return preg_match($pattern, (string) $param) === 1;
     }
 
     /**
      * Validate request parameters
      *
-     * @param array $params - array of request parameters
+     * @param list<mixed> $params - array of request parameters
      * @param string $pattern - pattern that should be contained in parameter
-     *
-     * @return bool
      */
-    protected function _validateRequestParams($params, $pattern = '')
+    protected function _validateRequestParams(array $params, string $pattern = ''): bool
     {
-        foreach ($params as $param) {
-            if (!$this->_validateRequestParam($param, $pattern)) {
-                return false;
-            }
-        }
-        return true;
+        return array_all($params, fn($param) => $this->_validateRequestParam($param, $pattern));
     }
 }

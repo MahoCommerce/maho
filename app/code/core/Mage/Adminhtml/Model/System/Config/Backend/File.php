@@ -174,9 +174,9 @@ class Mage_Adminhtml_Model_System_Config_Backend_File extends Mage_Core_Model_Co
     /**
      * Getter for allowed extensions of uploaded files
      *
-     * @return array
+     * @return list<string>
      */
-    protected function _getAllowedExtensions()
+    protected function _getAllowedExtensions(): array
     {
         /** @var \Maho\Simplexml\Element $fieldConfig */
         $fieldConfig = $this->getFieldConfig();
