@@ -162,9 +162,9 @@ abstract class Mage_Reports_Model_Product_Index_Abstract extends Mage_Core_Model
     /**
      * Retrieve Exclude Product Ids List for Collection
      *
-     * @return array
+     * @return list<int>
      */
-    public function getExcludeProductIds()
+    public function getExcludeProductIds(): array
     {
         return [];
     }
@@ -200,10 +200,10 @@ abstract class Mage_Reports_Model_Product_Index_Abstract extends Mage_Core_Model
 
     /**
      * Add product ids to current visitor/customer log
-     * @param array $productIds
-     * @return Mage_Reports_Model_Product_Index_Abstract
+     *
+     * @param array<int|string> $productIds
      */
-    public function registerIds($productIds)
+    public function registerIds(array $productIds): static
     {
         try {
             $this->_getResource()->registerIds($this, $productIds);

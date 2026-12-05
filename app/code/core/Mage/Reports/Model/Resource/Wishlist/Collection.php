@@ -49,11 +49,11 @@ class Mage_Reports_Model_Resource_Wishlist_Collection extends Mage_Core_Model_Re
     }
 
     /**
-     * Retrieve wishlist customer count
+     * Return the percent of the customers that have a wishlist, and their count
      *
-     * @return array
+     * @return array{float, int}
      */
-    public function getWishlistCustomerCount()
+    public function getWishlistCustomerCount(): array
     {
         /** @var Mage_Customer_Model_Resource_Customer_Collection $collection */
         $collection = Mage::getResourceModel('customer/customer_collection');
@@ -69,7 +69,7 @@ class Mage_Reports_Model_Resource_Wishlist_Collection extends Mage_Core_Model_Re
         $customers = (int) $this->getConnection()->fetchOne($customersSelect);
         $count = (int) $this->getConnection()->fetchOne($countSelect);
 
-        return [$customers ? ($count * 100) / $customers : 0, $count];
+        return [$customers ? ($count * 100.0) / $customers : 0.0, $count];
     }
 
     /**
