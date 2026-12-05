@@ -86,7 +86,6 @@ parameters:
                 - app/code/core/Mage/Core/Helper/Abstract.php
                 - app/code/core/Mage/Core/Helper/Data.php
                 - app/code/core/Mage/Core/Helper/Http.php
-                - app/code/core/Mage/Core/Helper/Js.php
                 - app/code/core/Mage/Core/Helper/Url.php
                 - app/code/core/Mage/Core/Model/Abstract.php
                 - app/code/core/Mage/Core/Model/App.php
@@ -112,7 +111,6 @@ parameters:
                 - app/code/core/Mage/Core/Model/Store.php
                 - app/code/core/Mage/Core/Model/Template.php
                 - app/code/core/Mage/Core/Model/Translate.php
-                - app/code/core/Mage/Core/Model/Url.php
                 - app/code/core/Mage/Dataflow/*
                 - app/code/core/Mage/Downloadable/*
                 - app/code/core/Mage/GoogleAnalytics/*
