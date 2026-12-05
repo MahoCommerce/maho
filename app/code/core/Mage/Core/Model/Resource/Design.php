@@ -10,6 +10,7 @@
 
 /**
  * @extends Mage_Core_Model_Resource_Db_Abstract<Mage_Core_Model_Design>
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  */
 class Mage_Core_Model_Resource_Design extends Mage_Core_Model_Resource_Db_Abstract
 {
@@ -150,11 +151,9 @@ class Mage_Core_Model_Resource_Design extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Load changes for specific store and date
      *
-     * @param int $storeId
-     * @param string $date
-     * @return array
+     * @return array<string, DbValue>|false
      */
-    public function loadChange($storeId, $date = null)
+    public function loadChange(int $storeId, ?string $date = null): array|false
     {
         $date ??= Mage::app()->getLocale()->utcToStore()->format(Mage_Core_Model_Locale::DATETIME_FORMAT);
 
@@ -165,7 +164,7 @@ class Mage_Core_Model_Resource_Design extends Mage_Core_Model_Resource_Db_Abstra
             ->where('date_to >= :required_date or date_to IS NULL');
 
         $bind = [
-            'store_id'      => (int) $storeId,
+            'store_id'      => $storeId,
             'required_date' => $date,
         ];
 

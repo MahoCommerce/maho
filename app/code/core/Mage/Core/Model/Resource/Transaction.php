@@ -13,23 +13,23 @@ class Mage_Core_Model_Resource_Transaction
     /**
      * Objects which will be involved to transaction
      *
-     * @var array
+     * @var list<Mage_Core_Model_Abstract>
      */
-    protected $_objects = [];
+    protected array $_objects = [];
 
     /**
      * Transaction objects array with alias key
      *
-     * @var array
+     * @var array<string, Mage_Core_Model_Abstract>
      */
-    protected $_objectsByAlias = [];
+    protected array $_objectsByAlias = [];
 
     /**
      * Callbacks array.
      *
-     * @var array
+     * @var list<callable>
      */
-    protected $_beforeCommitCallbacks = [];
+    protected array $_beforeCommitCallbacks = [];
     /**
      * Begin transaction for all involved object resources
      *

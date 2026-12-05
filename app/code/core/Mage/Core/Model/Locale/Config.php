@@ -13,9 +13,9 @@ class Mage_Core_Model_Locale_Config
     /**
      * List of allowed locales
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_allowedLocales      = [
+    protected array $_allowedLocales = [
         'af_ZA' /*Afrikaans (South Africa)*/,   'ar_DZ' /*Arabic (Algeria)*/,       'ar_EG' /*Arabic (Egypt)*/,
         'ar_KW' /*Arabic (Kuwait)*/,            'ar_MA' /*Arabic (Morocco)*/,       'ar_SA' /*Arabic (Saudi Arabia)*/,
         'az_AZ' /*Azerbaijani (Azerbaijan)*/,   'be_BY' /*Belarusian (Belarus)*/,   'bg_BG' /*Bulgarian (Bulgaria)*/,
@@ -50,9 +50,9 @@ class Mage_Core_Model_Locale_Config
     /**
      * List of allowed currencies
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_allowedCurrencies   = [
+    protected array $_allowedCurrencies = [
         'AFN' /*Afghani*/,          'ALL' /*Albanian Lek*/,     'AZN' /*Azerbaijanian Manat*/,      'DZD' /*Algerian Dinar*/,
         'AOA' /*Angolan Kwanza*/,   'ARS' /*Argentine Peso*/,   'AMD' /*Armenian Dram*/,            'AWG' /*Aruban Florin*/,
         'AUD' /*Australian Dollar*/,'BSD' /*Bahamian Dollar*/,  'BHD' /*Bahraini Dinar*/,           'BDT' /*Bangladesh Taka*/,
@@ -101,9 +101,9 @@ class Mage_Core_Model_Locale_Config
     /**
      * Get list preconfigured allowed locales
      *
-     * @return array
+     * @return list<string>
      */
-    public function getAllowedLocales()
+    public function getAllowedLocales(): array
     {
         $configData = Mage::getConfig()->getNode(Mage_Core_Model_Locale::XML_PATH_ALLOW_CODES);
         if ($configData) {
@@ -120,9 +120,9 @@ class Mage_Core_Model_Locale_Config
     /**
      * Get list preconfigured allowed currencies
      *
-     * @return array
+     * @return list<string>
      */
-    public function getAllowedCurrencies()
+    public function getAllowedCurrencies(): array
     {
         $configData = Mage::getConfig()->getNode(Mage_Core_Model_Locale::XML_PATH_ALLOW_CURRENCIES);
         if ($configData) {

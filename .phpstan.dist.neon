@@ -90,7 +90,7 @@ parameters:
                 - app/code/core/Mage/Bundle/*
                 - app/code/core/Mage/Catalog/*
                 - app/code/core/Mage/CatalogIndex/*
-                - app/code/core/Mage/CatalogInventory/*
+                - app/code/core/Mage/CatalogInventory/Model/Indexer/Stock.php
                 - app/code/core/Mage/CatalogRule/*
                 - app/code/core/Mage/CatalogSearch/*
                 - app/code/core/Mage/ConfigurableSwatches/*
@@ -127,8 +127,10 @@ parameters:
                 - app/code/core/Mage/Core/Helper/String.php
                 - app/code/core/Mage/Core/Helper/Url.php
                 - app/code/core/Mage/Core/Model/Abstract.php
+                - app/code/core/Mage/Core/Model/App.php
                 - app/code/core/Mage/Core/Model/App/Area.php
                 - app/code/core/Mage/Core/Model/App/Emulation.php
+                - app/code/core/Mage/Core/Model/Cache.php
                 - app/code/core/Mage/Core/Model/Cache/Marshaller.php
                 - app/code/core/Mage/Core/Model/Config.php
                 - app/code/core/Mage/Core/Model/Config/Data.php
@@ -136,6 +138,7 @@ parameters:
                 - app/code/core/Mage/Core/Model/Controller/Front/Observer.php
                 - app/code/core/Mage/Core/Model/Design/Config.php
                 - app/code/core/Mage/Core/Model/Design/Fallback.php
+                - app/code/core/Mage/Core/Model/Design/Package.php
                 - app/code/core/Mage/Core/Model/Design/Tokens.php
                 - app/code/core/Mage/Core/Model/Domainpolicy.php
                 - app/code/core/Mage/Core/Model/Email/Attachment.php
@@ -155,6 +158,7 @@ parameters:
                 - app/code/core/Mage/Core/Model/Layout/Element.php
                 - app/code/core/Mage/Core/Model/Layout/Update.php
                 - app/code/core/Mage/Core/Model/Layout/Validator.php
+                - app/code/core/Mage/Core/Model/Locale.php
                 - app/code/core/Mage/Core/Model/Locale/Config.php
                 - app/code/core/Mage/Core/Model/Log/Adapter.php
                 - app/code/core/Mage/Core/Model/Logger.php
@@ -200,6 +204,7 @@ parameters:
                 - app/code/core/Mage/Core/Model/Store/Group.php
                 - app/code/core/Mage/Core/Model/System/Config/Source/Security/Referrer/Policy.php
                 - app/code/core/Mage/Core/Model/Template.php
+                - app/code/core/Mage/Core/Model/Translate.php
                 - app/code/core/Mage/Core/Model/Translate/String.php
                 - app/code/core/Mage/Core/Model/Url.php
                 - app/code/core/Mage/Core/Model/Url/Rewrite.php
@@ -208,7 +213,6 @@ parameters:
                 - app/code/core/Mage/Core/Model/Variable/Config.php
                 - app/code/core/Mage/Core/Model/Website.php
                 - app/code/core/Mage/Core/functions.php
-                - app/code/core/Mage/Customer/*
                 - app/code/core/Mage/Dataflow/*
                 - app/code/core/Mage/Downloadable/*
                 - app/code/core/Mage/GoogleAnalytics/*
@@ -239,7 +243,6 @@ parameters:
                 - app/code/core/Mage/Shipping/Model/Carrier/Abstract.php
                 - app/code/core/Mage/Shipping/Model/Carrier/Interface.php
                 - app/code/core/Mage/Tag/*
-                - app/code/core/Mage/Tax/*
                 - app/code/core/Mage/Usa/*
                 - app/code/core/Mage/Widget/*
                 - app/code/core/Mage/Wishlist/*

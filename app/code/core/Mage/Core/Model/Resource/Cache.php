@@ -19,9 +19,9 @@ class Mage_Core_Model_Resource_Cache extends Mage_Core_Model_Resource_Db_Abstrac
     /**
      * Get all cache options
      *
-     * @return array | false
+     * @return array<string, int>|false
      */
-    public function getAllOptions()
+    public function getAllOptions(): array|false
     {
         $adapter = $this->_getReadAdapter();
         if ($adapter) {
@@ -31,7 +31,7 @@ class Mage_Core_Model_Resource_Cache extends Mage_Core_Model_Resource_Db_Abstrac
             if ($adapter->isTableExists($this->getMainTable())) {
                 $select = $adapter->select()
                     ->from($this->getMainTable(), ['code', 'value']);
-                return $adapter->fetchPairs($select);
+                return array_map(intval(...), $adapter->fetchPairs($select));
             }
         }
         return false;
@@ -40,11 +40,10 @@ class Mage_Core_Model_Resource_Cache extends Mage_Core_Model_Resource_Db_Abstrac
     /**
      * Save all options to option table
      *
-     * @param array $options
-     * @return $this
+     * @param array<string, int> $options
      * @throws Exception
      */
-    public function saveAllOptions($options)
+    public function saveAllOptions(array $options): static
     {
         $adapter = $this->_getWriteAdapter();
         if (!$adapter) {

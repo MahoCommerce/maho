@@ -18,6 +18,8 @@ class Mage_Core_Model_Logger
 {
     /**
      * Logger instances
+     *
+     * @var array<string, Logger>
      */
     private static array $_loggers = [];
 
@@ -259,6 +261,8 @@ class Mage_Core_Model_Logger
 
     /**
      * Build constructor arguments for handler using reflection and configuration
+     *
+     * @return list<mixed>
      */
     protected static function buildHandlerConstructorArgs(ReflectionMethod $constructor, object $config, string $logFile, Level $defaultLevel): array
     {
@@ -329,14 +333,11 @@ class Mage_Core_Model_Logger
 
     /**
      * Convert XML configuration value to array
+     *
+     * @return list<string>
      */
     protected static function convertToArray(mixed $value): array
     {
-        // Already an array
-        if (is_array($value)) {
-            return $value;
-        }
-
         // SimpleXMLElement with children
         if ($value instanceof SimpleXMLElement) {
             $result = [];

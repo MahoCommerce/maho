@@ -8,6 +8,9 @@
  * @package Mage_Tax
  */
 
+/**
+ * @phpstan-import-type PdfTotal from Mage_Sales_Model_Order_Pdf_Total_Default
+ */
 class Mage_Tax_Model_Sales_Pdf_Tax extends Mage_Sales_Model_Order_Pdf_Total_Default
 {
     /**
@@ -19,10 +22,11 @@ class Mage_Tax_Model_Sales_Pdf_Tax extends Mage_Sales_Model_Order_Pdf_Total_Defa
      *      'font_size'=> $fontSize
      *  ]
      * ]
-     * @return array
+     *
+     * @return list<PdfTotal>
      */
     #[\Override]
-    public function getTotalsForDisplay()
+    public function getTotalsForDisplay(): array
     {
         $store = $this->getOrder()->getStore();
         $config = Mage::getSingleton('tax/config');

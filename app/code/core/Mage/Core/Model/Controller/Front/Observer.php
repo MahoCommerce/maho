@@ -204,6 +204,9 @@ class Mage_Core_Model_Controller_Front_Observer
         \Maho\Profiler::stop('mage::dispatch::db_url_rewrite');
     }
 
+    /**
+     * @param list<string> $requestCases
+     */
     private function handleCrossStoreRedirect(
         Mage_Core_Model_Url_Rewrite $rewrite,
         Mage_Core_Controller_Response_Http $response,

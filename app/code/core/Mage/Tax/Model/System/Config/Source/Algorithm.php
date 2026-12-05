@@ -10,6 +10,9 @@
 
 class Mage_Tax_Model_System_Config_Source_Algorithm
 {
+    /**
+     * @var list<array{value: string, label: string}>
+     */
     protected array $_options = [];
 
     public function __construct()
@@ -30,6 +33,9 @@ class Mage_Tax_Model_System_Config_Source_Algorithm
         ];
     }
 
+    /**
+     * @return list<array{value: string, label: string}>
+     */
     public function toOptionArray(): array
     {
         return $this->_options;

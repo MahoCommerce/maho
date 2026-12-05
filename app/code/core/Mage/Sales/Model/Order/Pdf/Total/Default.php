@@ -10,20 +10,20 @@
 
 declare(strict_types=1);
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * @phpstan-import-type CalculationStep from Mage_Tax_Model_Resource_Calculation
+ * @phpstan-import-type CalculatedTax from Mage_Tax_Helper_Data
+ * @phpstan-type PdfTotal array{amount: string, label: string, font_size: int, tax_amount?: float|string, base_tax_amount?: float|string, hidden_tax_amount?: float, title?: DbValue, percent?: DbValue}
+ */
 class Mage_Sales_Model_Order_Pdf_Total_Default extends \Maho\DataObject
 {
     /**
      * Get array of arrays with totals information for display in PDF
-     * [
-     *  $index => [
-     *      'amount'   => $amount,
-     *      'label'    => $label,
-     *      'font_size'=> $fontSize
-     *  ]
-     * ]
-     * @return array
+     *
+     * @return list<PdfTotal>
      */
-    public function getTotalsForDisplay()
+    public function getTotalsForDisplay(): array
     {
         $amount = $this->getOrder()->formatPriceTxt((float) $this->getAmount());
         if ($this->getAmountPrefix()) {
@@ -55,16 +55,10 @@ class Mage_Sales_Model_Order_Pdf_Total_Default extends \Maho\DataObject
 
     /**
      * Get array of arrays with tax information for display in PDF
-     * [
-     *  $index => [
-     *      'amount'   => $amount,
-     *      'label'    => $label,
-     *      'font_size'=> $fontSize
-     *  ]
-     * ]
-     * @return array
+     *
+     * @return list<PdfTotal>
      */
-    public function getFullTaxInfo()
+    public function getFullTaxInfo(): array
     {
         $fontSize       = $this->getFontSize() ?: 7;
         $taxClassAmount = $this->_getCalculatedTaxes();
@@ -110,9 +104,9 @@ class Mage_Sales_Model_Order_Pdf_Total_Default extends \Maho\DataObject
     /**
      * Get full rate info
      *
-     * @return array
+     * @return list<CalculationStep>
      */
-    protected function _getFullRateInfo()
+    protected function _getFullRateInfo(): array
     {
         $rates = Mage::getModel('tax/sales_order_tax')->getCollection()->loadByOrder($this->getOrder())->toArray();
         return Mage::getSingleton('tax/calculation')->reproduceProcess($rates['items']);
@@ -129,9 +123,9 @@ class Mage_Sales_Model_Order_Pdf_Total_Default extends \Maho\DataObject
     /**
      * Get shipping tax
      *
-     * @return array
+     * @return list<array{tax_amount: float, base_tax_amount: float, hidden_tax_amount?: float, title: string, percent: null}>
      */
-    protected function _getShippingTax()
+    protected function _getShippingTax(): array
     {
         return $this->_getTaxHelper()->getShippingTax($this->getOrder());
     }
@@ -139,9 +133,9 @@ class Mage_Sales_Model_Order_Pdf_Total_Default extends \Maho\DataObject
     /**
      * Get calculated taxes
      *
-     * @return array
+     * @return list<CalculatedTax>
      */
-    protected function _getCalculatedTaxes()
+    protected function _getCalculatedTaxes(): array
     {
         return $this->_getTaxHelper()->getCalculatedTaxes($this->getOrder());
     }
