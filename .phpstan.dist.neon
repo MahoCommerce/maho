@@ -105,5 +105,4 @@ parameters:
                 - app/code/core/Mage/Page/*
                 - app/code/core/Mage/Rss/*
                 - app/code/core/Mage/Sales/*
-                - app/code/core/Mage/Sales/Model/Order/Pdf/Items/Abstract.php
                 - app/code/core/Mage/Shipping/*
