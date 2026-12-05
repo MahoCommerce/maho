@@ -18,9 +18,9 @@ class Mage_Sales_Block_Billing_Agreements extends Mage_Core_Block_Template
     /**
      * Payment methods array
      *
-     * @var array
+     * @var array<string, string> The title of each payment method code
      */
-    protected $_paymentMethods = [];
+    protected array $_paymentMethods = [];
 
     /**
      * Billing agreements collection
@@ -92,9 +92,9 @@ class Mage_Sales_Block_Billing_Agreements extends Mage_Core_Block_Template
     /**
      * Load available billing agreement methods
      *
-     * @return array
+     * @return array<string, string> The title of each payment method code
      */
-    protected function _loadPaymentMethods()
+    protected function _loadPaymentMethods(): array
     {
         if (!$this->_paymentMethods) {
             $helper = $this->helper('payment');
@@ -108,9 +108,9 @@ class Mage_Sales_Block_Billing_Agreements extends Mage_Core_Block_Template
     /**
      * Retrieve wizard payment options array
      *
-     * @return array
+     * @return array<string, string> The title of each payment method code
      */
-    public function getWizardPaymentMethodOptions()
+    public function getWizardPaymentMethodOptions(): array
     {
         $helper = $this->helper('payment');
         $paymentMethodOptions = [];

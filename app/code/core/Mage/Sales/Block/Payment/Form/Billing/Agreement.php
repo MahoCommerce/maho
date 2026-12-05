@@ -1,6 +1,7 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2022-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -22,9 +23,9 @@ class Mage_Sales_Block_Payment_Form_Billing_Agreement extends Mage_Payment_Block
     /**
      * Retrieve available customer billing agreements
      *
-     * @return array
+     * @return array<int, ?string> The reference ID of each billing agreement ID
      */
-    public function getBillingAgreements()
+    public function getBillingAgreements(): array
     {
         $data = [];
         $quote = $this->getParentBlock()->getQuote();
@@ -36,7 +37,7 @@ class Mage_Sales_Block_Payment_Form_Billing_Agreement extends Mage_Payment_Block
         );
 
         foreach ($collection as $item) {
-            $data[$item->getId()] = $item->getReferenceId();
+            $data[(int) $item->getId()] = $item->getReferenceId();
         }
         return $data;
     }
