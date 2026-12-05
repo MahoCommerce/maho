@@ -11,7 +11,7 @@
 class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
 {
     /**
-     * @var array<int|string>|null
+     * @var array<int>|null
      */
     protected ?array $_storeIds = null;
 
@@ -158,7 +158,7 @@ class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
     }
 
     /**
-     * @param array<int|string>|null $storeIds
+     * @param array<int>|null $storeIds
      */
     public function setStoreIds(?array $storeIds): static
     {
@@ -167,7 +167,7 @@ class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
     }
 
     /**
-     * @return array<int|string>|null
+     * @return array<int>|null
      */
     public function getStoreIds(): ?array
     {
