@@ -1503,12 +1503,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
             return $this;
         }
 
-        $errorLists = [];
-        if ($type) {
-            $errorLists[] = $this->_errorInfoGroups[$type];
-        } else {
-            $errorLists = $this->_errorInfoGroups;
-        }
+        $errorLists = $type ? [$type => $this->_errorInfoGroups[$type]] : $this->_errorInfoGroups;
 
         foreach ($errorLists as $type => $errorList) {
             $removedItems = $errorList->removeItemsByParams($params);
