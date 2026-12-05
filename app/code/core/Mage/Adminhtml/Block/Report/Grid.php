@@ -14,6 +14,7 @@
  * @package    Mage_Adminhtml
  *
  * @method Mage_Reports_Model_Resource_Report_Collection getCollection()
+ * @phpstan-import-type StringTree from \Maho\Simplexml\Element
  */
 class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
 {
@@ -38,14 +39,16 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
     protected $_subtotalVisibility = false;
 
     /**
-     * @var array
+     * The raw request value of each report filter
+     *
+     * @var array<string, StringTree|string>
      */
-    protected $_filters = [];
+    protected array $_filters = [];
 
     /**
-     * @var array
+     * @var array<string, string>
      */
-    protected $_defaultFilters = [
+    protected array $_defaultFilters = [
         'report_from' => '',
         'report_to' => '',
         'report_period' => 'day',
@@ -58,6 +61,9 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
 
     protected ?\Maho\DataObject $_grandTotals = null;
 
+    /**
+     * @var list<string>
+     */
     protected array $_errors = [];
 
     /**
@@ -70,6 +76,9 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
      */
     protected $_locale;
 
+    /**
+     * @var array<string, StringTree|string>|null
+     */
     protected ?array $_filterValues = null;
 
     /**
@@ -218,15 +227,11 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
         return $this;
     }
 
-    /**
-     * @param array $data
-     * @return $this
-     */
     #[\Override]
-    protected function _setFilterValues($data)
+    protected function _setFilterValues(array $data): static
     {
         foreach (array_keys($data) as $name) {
-            $this->setFilter($name, $data[$name]);
+            $this->setFilter((string) $name, $data[$name]);
         }
         return $this;
     }
@@ -321,6 +326,9 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
         return $this->_subtotalVisibility;
     }
 
+    /**
+     * @return array<string, string>
+     */
     public function getPeriods(): array
     {
         return $this->getCollection()->getPeriods();
@@ -336,6 +344,9 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
         return $this->getChildHtml('refresh_button');
     }
 
+    /**
+     * @param StringTree|string $value
+     */
     public function setFilter(string $name, array|string $value): void
     {
         if ($name) {
@@ -343,6 +354,9 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
         }
     }
 
+    /**
+     * @return StringTree|string
+     */
     public function getFilter(string $name): array|string
     {
         return $this->_filters[$name] ?? (($this->getRequest()->getParam($name))
@@ -633,9 +647,9 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
     /**
      * Retrieve errors
      *
-     * @return array
+     * @return list<string>
      */
-    public function getErrors()
+    public function getErrors(): array
     {
         return $this->_errors;
     }

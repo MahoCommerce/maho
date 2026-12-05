@@ -11,6 +11,10 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * @phpstan-import-type FilterSubOption from Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Select
+ * @phpstan-import-type IconDefinition from Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Iconoptions
+ */
 class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Iconoptions extends Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Select
 {
     #[\Override]
@@ -35,6 +39,10 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Iconoptions extends Mage_Ad
         return $html;
     }
 
+    /**
+     * @param FilterSubOption $option
+     * @param array<int|string, IconDefinition> $icons
+     */
     protected function _renderIconOption(array $option, ?string $value, array $icons): string
     {
         $optionValue = $option['value'];

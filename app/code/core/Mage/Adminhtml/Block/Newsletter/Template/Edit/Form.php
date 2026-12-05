@@ -140,6 +140,8 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit_Form extends Mage_Adminhtml_
 
     /**
      * Get available newsletter template variables
+     *
+     * @return list<array{label: string, value: list<array{value: string, label: string}>}|list<array{value: string, label: string}>>
      */
     public function getNewsletterVariables(): array
     {

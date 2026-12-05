@@ -90,11 +90,9 @@ class Mage_Sales_Block_Adminhtml_Billing_Agreement_View_Tab_Orders extends Mage_
 
     /**
      * Remove import/export field from grid
-     *
-     * @return false
      */
     #[\Override]
-    public function getExportTypes()
+    public function getExportTypes(): false
     {
         return false;
     }

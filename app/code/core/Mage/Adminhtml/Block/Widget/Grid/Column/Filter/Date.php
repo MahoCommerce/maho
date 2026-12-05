@@ -10,6 +10,15 @@
 
 declare(strict_types=1);
 
+/**
+ * @phpstan-import-type StringTree from \Maho\Simplexml\Element
+ * The value of a date filter of a grid, with these keys.
+ * - from, to: the dates of the range, in UTC after the filter converts them
+ * - orig_from, orig_to: the dates as the admin typed them
+ * - locale: the locale of the typed dates
+ * - date, datetime: true when the filter is for a date or for a date and a time
+ * @phpstan-type DateFilterValue array{from?: string|null, to?: string|null, locale?: string, orig_from?: string, orig_to?: string, date?: true, datetime?: true}
+ */
 class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Date extends Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Abstract
 {
     protected ?Mage_Core_Model_Locale $_locale = null;
@@ -68,6 +77,9 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Date extends Mage_Adminhtml
         return $this->getValue($index);
     }
 
+    /**
+     * @return ($index is null ? DateFilterValue|null : string|null)
+     */
     public function getValue(?string $index = null): array|string|null
     {
         if ($index) {
@@ -83,14 +95,21 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Date extends Mage_Adminhtml
         return $value;
     }
 
+    /**
+     * @return DateFilterValue|null the from and to dates of the filter, or null for no filter
+     */
     #[\Override]
-    public function getCondition()
+    public function getCondition(): ?array
     {
         return $this->getValue();
     }
 
+    /**
+     * @param StringTree|string|null $value
+     */
     public function setValue(array|string|null $value): static
     {
+        $value = is_array($value) ? array_filter(array_intersect_key($value, array_flip(['from', 'to', 'locale'])), is_string(...)) : null;
         if (isset($value['locale'])) {
             if (!empty($value['from'])) {
                 $value['orig_from'] = $value['from'];
