@@ -366,7 +366,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     /**
      * Get allowed shipping methods
      *
-     * @return array<string, string|false> the names of the shipping methods by method code, or false for a code that has no name
+     * @return array<string, string> the names of the shipping methods by method code, empty for a code that has no name
      */
     #[\Override]
     public function getAllowedMethods(): array
@@ -391,7 +391,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
         }
         $methods = [];
         foreach ($allowedMethods as $method) {
-            $methods[$method] = $this->getDhlProductTitle($method);
+            $methods[$method] = (string) $this->getDhlProductTitle($method);
         }
         return $methods;
     }

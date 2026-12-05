@@ -907,7 +907,7 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
     /**
      * Get allowed shipping methods
      *
-     * @return array<string, ?string>
+     * @return array<string, string>
      */
     #[\Override]
     public function getAllowedMethods(): array
@@ -915,7 +915,7 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
         $allowed = explode(',', $this->getConfigData('allowed_methods'));
         $arr = [];
         foreach ($allowed as $k) {
-            $arr[$k] = $this->getCodeValue('method', $k);
+            $arr[$k] = (string) $this->getCodeValue('method', $k);
         }
         return $arr;
     }

@@ -22,7 +22,10 @@ interface Mage_Shipping_Model_Carrier_Interface
     /**
      * Get allowed shipping methods
      *
-     * @return array<int|string, string|false|null> the name of each shipping method, by method code; false or null when the carrier has no name for the code
+     * Return the name of each shipping method, by method code. The name is empty when the configuration has no name
+     * for the code.
+     *
+     * @return array<int|string, string>
      */
     public function getAllowedMethods();
 }

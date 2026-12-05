@@ -87,11 +87,11 @@ class Mage_Shipping_Model_Carrier_Freeshipping extends Mage_Shipping_Model_Carri
     /**
      * Get allowed shipping methods
      *
-     * @return array<string, string|false>
+     * @return array<string, string>
      */
     #[\Override]
     public function getAllowedMethods(): array
     {
-        return ['freeshipping' => $this->getConfigData('name')];
+        return ['freeshipping' => (string) $this->getConfigData('name')];
     }
 }

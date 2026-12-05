@@ -15,7 +15,7 @@ declare(strict_types=1);
  *
  * @package    Mage_Shipping
  *
- * @method array<int|string, string|false|null> getAllowedMethods()
+ * @method array<int|string, string> getAllowedMethods()
  */
 abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
 {

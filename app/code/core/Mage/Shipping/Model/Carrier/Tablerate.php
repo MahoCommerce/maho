@@ -222,11 +222,11 @@ class Mage_Shipping_Model_Carrier_Tablerate extends Mage_Shipping_Model_Carrier_
     /**
      * Get allowed shipping methods
      *
-     * @return array<string, string|false>
+     * @return array<string, string>
      */
     #[\Override]
     public function getAllowedMethods(): array
     {
-        return ['bestway' => $this->getConfigData('name')];
+        return ['bestway' => (string) $this->getConfigData('name')];
     }
 }
