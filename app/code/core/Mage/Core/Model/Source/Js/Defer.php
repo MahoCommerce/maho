@@ -12,6 +12,9 @@ class Mage_Core_Model_Source_Js_Defer
     public const int MODE_DEFER_ONLY = 1;
     public const int MODE_LOAD_ON_INTENT = 2;
 
+    /**
+     * @return list<array{value: int, label: string}>
+     */
     public function toOptionArray(): array
     {
         return [

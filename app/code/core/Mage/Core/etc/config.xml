@@ -200,9 +200,6 @@ SPDX-License-Identifier: AFL-3.0
                     <url_rewrite>
                         <table>core_url_rewrite</table>
                     </url_rewrite>
-                    <url_rewrite_tag>
-                        <table>core_url_rewrite_tag</table>
-                    </url_rewrite_tag>
                     <url_gone>
                         <table>core_url_gone</table>
                     </url_gone>

@@ -10,6 +10,8 @@ class Mage_Core_Model_System_Config_Source_Security_Referrer_Policy
 {
     /**
      * Return options array for Referrer Policy
+     *
+     * @return list<array{value: string, label: string}>
      */
     public function toOptionArray(): array
     {
