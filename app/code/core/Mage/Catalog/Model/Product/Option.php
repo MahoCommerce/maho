@@ -60,11 +60,11 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
     protected $_product;
 
     /**
-     * Options
+     * The option rows of the product save, as the admin form or the API sends them
      *
-     * @var array
+     * @var list<array<string, mixed>>
      */
-    protected $_options = [];
+    protected array $_options = [];
 
     /**
      * Value instance
@@ -74,11 +74,9 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
     protected $_valueInstance;
 
     /**
-     * Values
-     *
-     * @var array
+     * @var array<int|string, Mage_Catalog_Model_Product_Option_Value>
      */
-    protected $_values = [];
+    protected array $_values = [];
 
     #[\Override]
     protected function _construct()
@@ -151,10 +149,9 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
     /**
      * Add option for save it
      *
-     * @param array $option
-     * @return $this
+     * @param array<string, mixed> $option
      */
-    public function addOption($option)
+    public function addOption(array $option): static
     {
         $this->_options[] = $option;
         return $this;
@@ -163,9 +160,9 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
     /**
      * Get all options
      *
-     * @return array
+     * @return list<array<string, mixed>>
      */
-    public function getOptions()
+    public function getOptions(): array
     {
         return $this->_options;
     }
@@ -173,10 +170,9 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
     /**
      * Set options for array
      *
-     * @param array $options
-     * @return $this
+     * @param list<array<string, mixed>> $options
      */
-    public function setOptions($options)
+    public function setOptions(array $options): static
     {
         $this->_options = $options;
         return $this;
@@ -509,11 +505,10 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
     /**
      * Get collection of values by given option ids
      *
-     * @param array $optionIds
-     * @param int $storeId
+     * @param list<int> $optionIds
      * @return Mage_Catalog_Model_Resource_Product_Option_Value_Collection
      */
-    public function getOptionValuesByOptionId($optionIds, $storeId)
+    public function getOptionValuesByOptionId(array $optionIds, ?int $storeId)
     {
         return Mage::getModel('catalog/product_option_value')
             ->getValuesByOption($optionIds, $this->getId(), $storeId);
@@ -522,9 +517,9 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
     /**
      * Prepare array of options for duplicate
      *
-     * @return array
+     * @return array<string, mixed>
      */
-    public function prepareOptionForDuplicate()
+    public function prepareOptionForDuplicate(): array
     {
         $this->setProductId(null);
         $this->setOptionId(null);
@@ -558,11 +553,9 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
     /**
      * Retrieve option searchable data
      *
-     * @param int $productId
-     * @param int $storeId
-     * @return array
+     * @return list<string>
      */
-    public function getSearchableData($productId, $storeId)
+    public function getSearchableData(int|string $productId, ?int $storeId): array
     {
         return $this->_getResource()->getSearchableData($productId, $storeId);
     }

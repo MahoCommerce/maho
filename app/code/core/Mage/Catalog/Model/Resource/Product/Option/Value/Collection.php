@@ -183,35 +183,26 @@ class Mage_Catalog_Model_Resource_Product_Option_Value_Collection extends Mage_C
     /**
      * Add option filter
      *
-     * @param array $optionIds
-     * @param int $storeId
-     * @return $this
+     * @param list<int|string> $optionIds
      */
-    public function getValuesByOption($optionIds, $storeId = null)
+    public function getValuesByOption(array $optionIds, ?int $storeId = null): static
     {
-        if (!is_array($optionIds)) {
-            $optionIds = [$optionIds];
-        }
-
         return $this->addFieldToFilter('main_table.option_type_id', ['in' => $optionIds]);
     }
 
     /**
      * Add option to filter
      *
-     * @param array|Mage_Catalog_Model_Product_Option|int $option
-     * @return $this
+     * @param list<int|string>|Mage_Catalog_Model_Product_Option $option
      */
-    public function addOptionToFilter($option)
+    public function addOptionToFilter(array|Mage_Catalog_Model_Product_Option $option): static
     {
-        if (empty($option)) {
+        if ($option === []) {
             $this->addFieldToFilter('option_id', '');
         } elseif (is_array($option)) {
             $this->addFieldToFilter('option_id', ['in' => $option]);
-        } elseif ($option instanceof Mage_Catalog_Model_Product_Option) {
-            $this->addFieldToFilter('option_id', $option->getId());
         } else {
-            $this->addFieldToFilter('option_id', $option);
+            $this->addFieldToFilter('option_id', $option->getId());
         }
 
         return $this;

@@ -10,6 +10,9 @@
 
 declare(strict_types=1);
 
+/**
+ * @phpstan-import-type ItemOption from Mage_Catalog_Helper_Product_Configuration
+ */
 class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Product_Option_Type_Default
 {
     /**
@@ -52,23 +55,20 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
     /**
      * Return option html
      *
-     * @param array $optionInfo
-     * @return string
+     * @param array{value: string|list<string>, option_value?: string, ...<int|string, mixed>} $optionInfo
+     * @return string|list<string>
      */
     #[\Override]
-    public function getCustomizedView($optionInfo)
+    public function getCustomizedView(array $optionInfo): string|array
     {
-        try {
-            if (isset($optionInfo['option_value'])) {
+        if (isset($optionInfo['option_value'])) {
+            try {
                 return $this->_getOptionHtml($optionInfo['option_value']);
-            }
-            if (isset($optionInfo['value'])) {
+            } catch (Exception) {
                 return $optionInfo['value'];
             }
-        } catch (Exception) {
-            return $optionInfo['value'];
         }
-        return '';
+        return $optionInfo['value'];
     }
 
     /**
@@ -94,10 +94,10 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
      * Returns file info array if we need to get file from already existing file.
      * Or returns null, if we need to get file from uploaded array.
      *
-     * @return null|array
+     * @return array<string, mixed>|null
      * @throws Mage_Core_Exception
      */
-    protected function _getCurrentConfigFileInfo()
+    protected function _getCurrentConfigFileInfo(): ?array
     {
         $option = $this->getOption();
         $optionId = $option->getId();
@@ -112,20 +112,16 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
             if ($currentConfig) {
                 $fileInfo = $currentConfig->getData('options/' . $optionId);
             }
-            return $fileInfo;
+            return is_array($fileInfo) ? $fileInfo : [];
         }
         return null;
     }
 
     /**
-     * Validate user input for option
-     *
-     * @param array $values All product option values, i.e. array (option_id => mixed, option_id => mixed...)
-     * @return $this
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function validateUserValue($values)
+    public function validateUserValue(mixed $values): static
     {
         Mage::getSingleton('checkout/session')->setUseNotice(false);
 
@@ -140,12 +136,7 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
         $fileInfo = $this->_getCurrentConfigFileInfo();
 
         if ($fileInfo !== null) {
-            if (is_array($fileInfo) && $this->_validateFile($fileInfo)) {
-                $value = $fileInfo;
-            } else {
-                $value = null;
-            }
-            $this->setUserValue($value);
+            $this->setUserValue($this->_validateFile($fileInfo) ? $fileInfo : null);
             return $this;
         }
 
@@ -330,11 +321,10 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
     /**
      * Validate file
      *
-     * @param array $optionValue
-     * @return bool
+     * @param array<string, mixed> $optionValue
      * @throws Mage_Core_Exception
      */
-    protected function _validateFile($optionValue)
+    protected function _validateFile(array $optionValue): bool
     {
         $option = $this->getOption();
         /**
@@ -494,15 +484,14 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
     /**
      * Format File option html
      *
-     * @param string|array $optionValue Serialized string of option data or its data array
-     * @return string
+     * @param string|array<string, mixed> $optionValue Serialized string of option data or its data array
      * @throws Mage_Core_Exception
      */
-    protected function _getOptionHtml($optionValue)
+    protected function _getOptionHtml(string|array $optionValue): string
     {
         $value = $this->_unserializeValue($optionValue);
         try {
-            if (isset($value) && isset($value['width']) && isset($value['height'])
+            if (isset($value['width']) && isset($value['height'])
                 && $value['width'] > 0 && $value['height'] > 0
             ) {
                 $sizes = $value['width'] . ' x ' . $value['height'] . ' ' . Mage::helper('catalog')->__('px.');
@@ -528,16 +517,17 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
     /**
      * Create a value from a storable representation
      *
-     * @param mixed $value
-     * @return array
+     * @param string|array<string, mixed> $value
+     * @return array<string, mixed>
      */
-    protected function _unserializeValue($value)
+    protected function _unserializeValue(string|array $value): array
     {
         if (is_array($value)) {
             return $value;
         }
-        if (is_string($value) && !empty($value)) {
-            return Mage::helper('core/unserializeArray')->unserialize($value);
+        if ($value !== '') {
+            $value = Mage::helper('core/unserializeArray')->unserialize($value);
+            return is_array($value) ? $value : [];
         }
         return [];
     }
@@ -579,12 +569,10 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
     /**
      * Parse user input value and return cart prepared value
      *
-     * @param string $optionValue
-     * @param array $productOptionValues Values for product option
-     * @return string|null
+     * @param array<int|string, int> $productOptionValues
      */
     #[\Override]
-    public function parseOptionValue($optionValue, $productOptionValues)
+    public function parseOptionValue(string $optionValue, array $productOptionValues): ?string
     {
         // search quote item option Id in option value
         if (preg_match('/\[([0-9]+)\]/', $optionValue, $matches)) {
@@ -817,12 +805,10 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
     /**
      * Return URL for option file download
      *
-     * @param string $route
-     * @param array $params
-     * @return string
+     * @param array<string, mixed> $params
      * @throws Mage_Core_Model_Store_Exception
      */
-    protected function _getOptionDownloadUrl($route, $params)
+    protected function _getOptionDownloadUrl(string $route, array $params): string
     {
         if (empty($params['_store']) && Mage::app()->getStore()->isAdmin()) {
             $order = Mage::registry('current_order');
@@ -908,11 +894,10 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
      * 9. Image dimension validation
      * 10. Move to final destination
      *
-     * @param array $fileData ['name' => string, 'base64_encoded_data' => string]
-     * @return $this
+     * @param array<string, mixed> $fileData The file of the request, with the keys name and base64_encoded_data
      * @throws Mage_Core_Exception
      */
-    protected function _validateApiFileData(array $fileData)
+    protected function _validateApiFileData(array $fileData): static
     {
         $option = $this->getOption();
         $fileName = $fileData['name'] ?? '';
@@ -1090,6 +1075,9 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
         return (int) ($bytes / (1024 * 1024));
     }
 
+    /**
+     * @return array<string, mixed>|null
+     */
     public function getCustomOptionUrlParams(): ?array
     {
         return $this->getData('custom_option_url_params');

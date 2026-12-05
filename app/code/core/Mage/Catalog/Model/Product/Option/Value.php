@@ -17,6 +17,11 @@ declare(strict_types=1);
  */
 class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
 {
+    /**
+     * The value rows of the option save, as the admin form or the API sends them
+     *
+     * @var list<array<string, mixed>>
+     */
     protected array $_values = [];
 
     protected ?Mage_Catalog_Model_Product $_product = null;
@@ -30,28 +35,26 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param array $value
-     * @return $this
+     * @param array<string, mixed> $value
      */
-    public function addValue($value)
+    public function addValue(array $value): static
     {
         $this->_values[] = $value;
         return $this;
     }
 
     /**
-     * @return array
+     * @return list<array<string, mixed>>
      */
-    public function getValues()
+    public function getValues(): array
     {
         return $this->_values;
     }
 
     /**
-     * @param array $values
-     * @return $this
+     * @param list<array<string, mixed>> $values
      */
-    public function setValues($values)
+    public function setValues(array $values): static
     {
         $this->_values = $values;
         return $this;
@@ -171,12 +174,9 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param array $optionIds
-     * @param int $optionId
-     * @param int $storeId
-     * @return Mage_Catalog_Model_Resource_Product_Option_Value_Collection
+     * @param list<int|string> $optionIds
      */
-    public function getValuesByOption($optionIds, $optionId, $storeId)
+    public function getValuesByOption(array $optionIds, int|string|null $optionId, ?int $storeId): Mage_Catalog_Model_Resource_Product_Option_Value_Collection
     {
         return Mage::getResourceModel('catalog/product_option_value_collection')
             ->addFieldToFilter('option_id', $optionId)
@@ -206,9 +206,9 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
     /**
      * Prepare array of option values for duplicate
      *
-     * @return array
+     * @return array<string, mixed>
      */
-    public function prepareValueForDuplicate()
+    public function prepareValueForDuplicate(): array
     {
         $this->setOptionId(null);
         $this->setOptionTypeId(null);
