@@ -16,9 +16,9 @@ class Mage_Page_Model_Config
     /**
      * Available page layouts
      *
-     * @var array
+     * @var array<string, \Maho\DataObject>|null
      */
-    protected $_pageLayouts = null;
+    protected ?array $_pageLayouts = null;
 
     /**
      * Initialize page layouts list
@@ -46,9 +46,7 @@ class Mage_Page_Model_Config
         if (!Mage::getConfig()->getNode($xmlPath)) {
             return $this;
         }
-        if (!is_array($this->_pageLayouts)) {
-            $this->_pageLayouts = [];
-        }
+        $this->_pageLayouts ??= [];
         foreach (Mage::getConfig()->getNode($xmlPath)->children() as $layoutCode => $layoutConfig) {
             $this->_pageLayouts[$layoutCode] = new \Maho\DataObject([
                 'label'         => Mage::helper('page')->__((string) $layoutConfig->label),
@@ -64,12 +62,12 @@ class Mage_Page_Model_Config
     /**
      * Retrieve available page layouts
      *
-     * @return array
+     * @return array<string, \Maho\DataObject>
      */
-    public function getPageLayouts()
+    public function getPageLayouts(): array
     {
         $this->_initPageLayouts();
-        return $this->_pageLayouts;
+        return $this->_pageLayouts ?? [];
     }
 
     /**
@@ -88,9 +86,9 @@ class Mage_Page_Model_Config
     /**
      * Retrieve page layout handles
      *
-     * @return array
+     * @return array<string, string>
      */
-    public function getPageLayoutHandles()
+    public function getPageLayoutHandles(): array
     {
         $handles = [];
 

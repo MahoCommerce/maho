@@ -41,12 +41,7 @@ class Mage_CatalogRule_Model_Action_Index_Refresh
     protected $_app;
 
     /**
-     * Constructor with parameters
-     * Array of arguments with keys
-     *  - 'connection' Maho\Db\Adapter\AdapterInterface
-     *  - 'factory' Mage_Core_Model_Factory
-     *  - 'resource' Mage_Core_Model_Resource_Db_Abstract
-     *  - 'app' Mage_Core_Model_App
+     * @param array{connection: Maho\Db\Adapter\AdapterInterface, factory: Mage_Core_Model_Factory, resource: Mage_Core_Model_Resource_Db_Abstract, app?: Mage_Core_Model_App, value?: int|null} $args
      */
     public function __construct(array $args)
     {

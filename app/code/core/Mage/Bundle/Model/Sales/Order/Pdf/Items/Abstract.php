@@ -8,15 +8,25 @@
  * @package Mage_Bundle
  */
 
+/**
+ * A bundle option of an order item, as Mage_Bundle_Model_Product_Type::getOrderOptions() stores it in the product
+ * options, with these keys. The order keeps the values in the type that they had when the customer placed it.
+ * - option_id: the ID of the bundle option
+ * - label: the title of the option
+ * - value: the selections of the option, each with its name, its quantity and its price
+ * @phpstan-type BundleOptionInfo array{option_id: int|string, label: ?string, value: list<array{title: ?string, qty: float|string, price: float}>}
+
+ * @phpstan-import-type SelectionAttributes from Mage_Bundle_Model_Product_Type
+ */
 abstract class Mage_Bundle_Model_Sales_Order_Pdf_Items_Abstract extends Mage_Sales_Model_Order_Pdf_Items_Abstract
 {
     /**
-     * Getting all available children for Invoice, Shipmen or Creditmemo item
+     * Return the items of the invoice, the shipment or the credit memo of $item that belong to the same bundle as
+     * $item, by order item ID.
      *
-     * @param \Maho\DataObject $item
-     * @return array
+     * @return array<int, Mage_Sales_Model_Order_Invoice_Item|Mage_Sales_Model_Order_Shipment_Item|Mage_Sales_Model_Order_Creditmemo_Item>|null
      */
-    public function getChilds($item): ?array
+    public function getChilds(\Maho\DataObject $item): ?array
     {
         $orderItems = [];
         $itemsArray = [];
@@ -46,7 +56,7 @@ abstract class Mage_Bundle_Model_Sales_Order_Pdf_Items_Abstract extends Mage_Sal
     /**
      * Retrieve is Shipment Separately flag for Item
      *
-     * @param \Maho\DataObject $item
+     * @param Mage_Sales_Model_Order_Item|Mage_Sales_Model_Order_DocumentItemInterface|null $item
      */
     public function isShipmentSeparately($item = null): bool
     {
@@ -93,7 +103,7 @@ abstract class Mage_Bundle_Model_Sales_Order_Pdf_Items_Abstract extends Mage_Sal
     /**
      * Retrieve is Child Calculated
      *
-     * @param \Maho\DataObject $item
+     * @param Mage_Sales_Model_Order_Item|Mage_Sales_Model_Order_DocumentItemInterface|null $item
      */
     public function isChildCalculated($item = null): bool
     {
@@ -138,42 +148,35 @@ abstract class Mage_Bundle_Model_Sales_Order_Pdf_Items_Abstract extends Mage_Sal
     }
 
     /**
-     * Retrieve Bundle Options
+     * Return the bundle options of the order item of this PDF item
      *
-     * @param \Maho\DataObject $item
+     * @return array<int, BundleOptionInfo> the bundle options by option ID
      */
-    public function getBundleOptions($item = null): array
+    public function getBundleOptions(): array
     {
-        $options = $this->getOrderItem()->getProductOptions();
-        if (!$options) {
-            return $options['bundle_options'] ?? [];
-        }
-
-        return $options['bundle_options'] ?? [];
+        return $this->getOrderItem()->getProductOptions()['bundle_options'] ?? [];
     }
 
     /**
-     * Retrieve Selection attributes
+     * Return the attributes of the bundle selection of $item, or null when its order item has none
      *
-     * @param \Maho\DataObject $item
+     * @return SelectionAttributes|null
      */
-    public function getSelectionAttributes($item): mixed
+    public function getSelectionAttributes(Mage_Sales_Model_Order_DocumentItemInterface $item): ?array
     {
-        if ($item instanceof Mage_Sales_Model_Order_Item) {
-            $options = $item->getProductOptions();
-        } else {
-            $options = $item->getOrderItem()->getProductOptions();
+        $options = $item->getOrderItem()->getProductOptions();
+        if (!isset($options['bundle_selection_attributes'])) {
+            return null;
         }
-        if (isset($options['bundle_selection_attributes'])) {
-            return Mage::helper('core/string')->unserialize($options['bundle_selection_attributes']);
-        }
-        return null;
+        $attributes = Mage::helper('core/string')->unserialize($options['bundle_selection_attributes']);
+        return is_array($attributes) ? $attributes : null;
     }
 
     /**
      * Retrieve Order options
      *
      * @param \Maho\DataObject $item
+     * @return list<array<string, mixed>> the custom options, the additional options and the configurable attributes of the order item, each with its label and its value
      */
     public function getOrderOptions($item = null): array
     {
@@ -205,11 +208,10 @@ abstract class Mage_Bundle_Model_Sales_Order_Pdf_Items_Abstract extends Mage_Sal
     }
 
     /**
-     * Retrieve Value HTML
-     *
-     * @param Mage_Sales_Model_Order_Invoice_Item $item
+     * Return the name of the bundle child $item, with its quantity when the bundle ships its children together, and
+     * with its price when the bundle calculates its price
      */
-    public function getValueHtml($item): string
+    public function getValueHtml(Mage_Sales_Model_Order_DocumentItemInterface $item): string
     {
         $result = strip_tags($item->getName());
         if (!$this->isShipmentSeparately($item)) {

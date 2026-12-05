@@ -88,7 +88,7 @@ it('loads an EAV entity and the cart and wishlist of a customer that has no id y
 });
 
 it('finds the catalog rules of a product that has no id yet', function () {
-    expect(Mage::getResourceSingleton('catalogrule/rule')->getProductRuleIds(''))->toBe([]);
+    expect(Mage::getResourceSingleton('catalogrule/rule')->getProductRuleIds((int) Mage::getModel('catalog/product')->getId()))->toBe([]);
 });
 
 it('finds the catalog rules whose conditions use an attribute', function () {

@@ -8,6 +8,9 @@
  * @package Mage_ConfigurableSwatches
  */
 
+/**
+ * @phpstan-import-type ImagesFallback from Mage_ConfigurableSwatches_Helper_Mediafallback
+ */
 abstract class Mage_ConfigurableSwatches_Block_Catalog_Media_Js_Abstract extends Mage_Core_Block_Template
 {
     #[\Override]
@@ -16,23 +19,23 @@ abstract class Mage_ConfigurableSwatches_Block_Catalog_Media_Js_Abstract extends
     /**
      * A list of blocks that contain products. Used to get the current display mode (grid/list).
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_productListBlocks = ['product_list', 'search_result_list'];
+    protected array $_productListBlocks = ['product_list', 'search_result_list'];
 
     /**
-     * Get target product IDs
+     * Get target products
      *
-     * @return array
+     * @return iterable<Mage_Catalog_Model_Product>
      */
-    abstract public function getProducts();
+    abstract public function getProducts(): iterable;
 
     /**
      * json encode image fallback array
      *
-     * @return string
+     * @param ImagesFallback $imageFallback
      */
-    protected function _getJsImageFallbackString(array $imageFallback)
+    protected function _getJsImageFallbackString(array $imageFallback): string
     {
         /** @var Mage_Core_Helper_Data $coreHelper */
         $coreHelper = Mage::helper('core');
@@ -43,18 +46,17 @@ abstract class Mage_ConfigurableSwatches_Block_Catalog_Media_Js_Abstract extends
     /**
      * Image size(s) to attach to children products as array
      *
-     * @return array
+     * @return list<string>
      */
-    abstract protected function _getImageSizes();
+    abstract protected function _getImageSizes(): array;
 
     /**
      * Get image fallbacks by product as
      * [product ID => [ product => product, image_fallback => image fallback ] ]
      *
-     * @param bool|null $keepFrame
-     * @return array
+     * @return array<int, array{product: Mage_Catalog_Model_Product, image_fallback: string}>
      */
-    public function getProductImageFallbacks($keepFrame = null)
+    public function getProductImageFallbacks(?bool $keepFrame = null): array
     {
         /** @var Mage_ConfigurableSwatches_Helper_Mediafallback $helper */
         $helper = Mage::helper('configurableswatches/mediafallback');
@@ -68,7 +70,7 @@ abstract class Mage_ConfigurableSwatches_Block_Catalog_Media_Js_Abstract extends
         foreach ($products as $product) {
             $imageFallback = $helper->getConfigurableImagesFallbackArray($product, $this->_getImageSizes(), $keepFrame);
 
-            $fallbacks[$product->getId()] = [
+            $fallbacks[(int) $product->getId()] = [
                 'product' => $product,
                 'image_fallback' => $this->_getJsImageFallbackString($imageFallback),
             ];

@@ -17,6 +17,8 @@ use Mage_Downloadable_Model_Link as Link;
  * A write saves the product with all its links in the format of the admin product save, so the downloadable product
  * type escapes the URLs, saves the price of each website and sets links_exist, and the link model checks each link.
  * The write uses the admin scope.
+ *
+ * @phpstan-import-type DownloadableLinkData from Mage_Catalog_Model_Product
  */
 class Mage_Downloadable_Service_Link
 {
@@ -84,11 +86,18 @@ class Mage_Downloadable_Service_Link
     }
 
     /**
-     * @return array<string, mixed> $link in the format of the admin product save
+     * Return the fields of $link that it holds, in the format of the admin product save.
+     *
+     * @return DownloadableLinkData
      */
     private function toArray(Link $link): array
     {
-        $item = array_intersect_key($link->getData(), array_flip(self::FIELDS));
+        $item = [];
+        foreach (self::FIELDS as $field) {
+            if ($link->hasData($field)) {
+                $item[$field] = $link->getData($field);
+            }
+        }
         foreach (['link_url', 'sample_url'] as $field) {
             if (isset($item[$field])) {
                 $item[$field] = $this->getUrlForSave($link, $field);
