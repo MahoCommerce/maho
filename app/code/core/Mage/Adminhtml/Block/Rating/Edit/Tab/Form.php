@@ -78,6 +78,9 @@ class Mage_Adminhtml_Block_Rating_Edit_Tab_Form extends Mage_Adminhtml_Block_Wid
         return parent::_prepareForm();
     }
 
+    /**
+     * @param array<int, string> $ratingCodes the rating title by store ID
+     */
     protected function _setRatingCodes(array $ratingCodes): void
     {
         foreach ($ratingCodes as $store => $value) {

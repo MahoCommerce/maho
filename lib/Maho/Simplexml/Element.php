@@ -11,6 +11,11 @@ namespace Maho\Simplexml;
 
 use SimpleXMLElement;
 
+/**
+ * The array that asArray() returns for a node with children: the text of each child, or its own tree, by child
+ * name. PHPStan does not accept a recursive type, so the type stops after five levels.
+ * @phpstan-type StringTree array<array-key, string|array<array-key, string|array<array-key, string|array<array-key, string|array<array-key, mixed>>>>>
+ */
 class Element extends SimpleXMLElement
 {
     /**

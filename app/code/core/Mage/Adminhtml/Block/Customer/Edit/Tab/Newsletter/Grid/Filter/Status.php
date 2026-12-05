@@ -10,14 +10,11 @@
 
 class Mage_Adminhtml_Block_Customer_Edit_Tab_Newsletter_Grid_Filter_Status extends Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Select
 {
-    /**
-     * @return array[]
-     */
     #[\Override]
     protected function _getOptions(): array
     {
         return [
-            ['value' => null, 'label' => null],
+            ['value' => null, 'label' => ''],
             ['value' => Mage_Newsletter_Model_Queue::STATUS_SENT, 'label' => Mage::helper('customer')->__('Sent')],
             ['value' => Mage_Newsletter_Model_Queue::STATUS_CANCEL, 'label' => Mage::helper('customer')->__('Cancel')],
             ['value' => Mage_Newsletter_Model_Queue::STATUS_NEVER, 'label' => Mage::helper('customer')->__('Not Sent')],

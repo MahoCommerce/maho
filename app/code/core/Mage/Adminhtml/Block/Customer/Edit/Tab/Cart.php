@@ -18,10 +18,9 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Cart extends Mage_Adminhtml_Block_W
     protected $_parentTemplate;
 
     /**
-     * Mage_Adminhtml_Block_Customer_Edit_Tab_Cart constructor.
-     * @param array $attributes
+     * @param array{website_id?: int|null, ...<string, mixed>} $attributes
      */
-    public function __construct($attributes = [])
+    public function __construct(array $attributes = [])
     {
         parent::__construct($attributes);
         $this->setUseAjax();

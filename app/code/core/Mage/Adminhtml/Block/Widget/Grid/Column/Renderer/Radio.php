@@ -12,14 +12,17 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Radio extends Mage_Adminh
 {
     #[\Override]
     protected ?int $_defaultWidth = 55;
+    /**
+     * @var array<array-key, int|string>|null
+     */
     protected ?array $_values = null;
 
     /**
      * Returns all values for the column
      *
-     * @return array
+     * @return array<array-key, int|string>
      */
-    public function getValues()
+    public function getValues(): array
     {
         $this->_values ??= $this->getColumn()->getData('values') ?: [];
         return $this->_values;
