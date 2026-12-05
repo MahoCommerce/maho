@@ -81,9 +81,9 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
     /**
      * Retrieve Remote Addresses Additional check Headers
      *
-     * @return array
+     * @return list<string>
      */
-    public function getRemoteAddrHeaders()
+    public function getRemoteAddrHeaders(): array
     {
         $headers = [];
         $element = Mage::getConfig()->getNode(self::XML_NODE_REMOTE_ADDR_HEADERS);
