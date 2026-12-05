@@ -8,6 +8,9 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * @phpstan-import-type Package from Mage_Sales_Model_Order_Shipment
+ */
 class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml_Block_Template
 {
     /**
@@ -176,11 +179,11 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
     /**
      * Get packed products in packages
      *
-     * @return array<array-key, array{params: array<string, string>, items: array<array-key, array<string, string>>}>|string the packages of the shipment, each with its parameters and its items, or the stored value when it does not decode
+     * @return array<int, Package>
      */
-    public function getPackages(): array|string
+    public function getPackages(): array
     {
-        return $this->getShipment()->getPackages() ?: [];
+        return $this->getShipment()->getPackages() ?? [];
     }
 
     /**

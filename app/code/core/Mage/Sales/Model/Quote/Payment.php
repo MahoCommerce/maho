@@ -61,10 +61,10 @@ class Mage_Sales_Model_Quote_Payment extends Mage_Payment_Model_Info
      * Method calls quote totals collect because payment method availability
      * can be related to quote totals
      *
+     * @param array<string, mixed> $data The payment form data, as the request gives it
      * @throws  Mage_Core_Exception
-     * @return  $this
      */
-    public function importData(array $data)
+    public function importData(array $data): static
     {
         $data = new \Maho\DataObject($data);
         Mage::dispatchEvent(
