@@ -9,6 +9,9 @@
  */
 
 /**
+ * One file of the file uploader field, with these keys.
+ * - file: the name of the file in the temporary or the final directory
+ * - status: new for a file that the admin uploaded now, old for a saved file
  * @phpstan-type UploaderFile array{file: ?string, status: ?string}
  */
 class Mage_Downloadable_Helper_File extends Mage_Core_Helper_Abstract

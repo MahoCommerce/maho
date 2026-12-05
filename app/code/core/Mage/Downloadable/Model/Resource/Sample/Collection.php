@@ -25,9 +25,9 @@ class Mage_Downloadable_Model_Resource_Sample_Collection extends Mage_Core_Model
     }
 
     /**
-     * Filter the samples by the ID of their product. An empty ID, as a new product has, matches nothing.
+     * Filter the samples by the ID of their product. The ID 0, as a new product has, matches nothing.
      */
-    public function addProductToFilter(int|string|null $product): static
+    public function addProductToFilter(int $product): static
     {
         if (empty($product)) {
             $this->addFieldToFilter('product_id', '');

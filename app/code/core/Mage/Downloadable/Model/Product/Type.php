@@ -116,7 +116,7 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
         $product = $this->getProduct($product);
         if (is_null($product->getDownloadableSamples())) {
             $_sampleCollection = Mage::getModel('downloadable/sample')->getCollection()
-                ->addProductToFilter($product->getId())
+                ->addProductToFilter((int) $product->getId())
                 ->addTitleToResult($product->getStoreId());
             $product->setDownloadableSamples($_sampleCollection);
         }
@@ -151,7 +151,7 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
             if (isset($data['sample'])) {
                 // An ID that is not a sample of this product makes a new sample, so a save never changes another product
                 $ownIds = array_map(intval(...), Mage::getResourceModel('downloadable/sample_collection')
-                    ->addProductToFilter($product->getId())
+                    ->addProductToFilter((int) $product->getId())
                     ->getAllIds());
                 $_deleteItems = [];
                 foreach ($data['sample'] as $sampleItem) {
@@ -227,7 +227,7 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
                             ->setProductId($product->getId())
                             ->setStoreId($product->getStoreId())
                             ->setWebsiteId($product->getStore()->getWebsiteId())
-                            ->setProductWebsiteIds($product->getWebsiteIds());
+                            ->setProductWebsiteIds(array_map(intval(...), $product->getWebsiteIds()));
                         if ($linkModel->getPrice() === null) {
                             $linkModel->setPrice(0);
                         }

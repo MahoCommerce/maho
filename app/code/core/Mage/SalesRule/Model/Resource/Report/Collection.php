@@ -34,7 +34,7 @@ class Mage_SalesRule_Model_Resource_Report_Collection extends Mage_Sales_Model_R
     /**
      * The positions in getUniqRulesNamesList() of the rules to show
      *
-     * @var array<int|string>|null
+     * @var array<int>|null
      */
     protected ?array $_rulesIdsFilter = null;
 
@@ -124,7 +124,7 @@ class Mage_SalesRule_Model_Resource_Report_Collection extends Mage_Sales_Model_R
     /**
      * Add filtering by rules ids
      *
-     * @param array<int|string> $rulesList The positions in getUniqRulesNamesList() of the rules to show
+     * @param array<int> $rulesList The positions in getUniqRulesNamesList() of the rules to show
      */
     public function addRuleFilter(array $rulesList): static
     {

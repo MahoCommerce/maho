@@ -277,7 +277,7 @@ class Mage_Downloadable_Model_Link extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param array<int|string>|null $value
+     * @param array<int>|null $value the website IDs of the product
      */
     public function setProductWebsiteIds(?array $value): static
     {
