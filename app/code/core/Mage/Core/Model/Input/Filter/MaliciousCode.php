@@ -122,6 +122,8 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
 
     /**
      * Regular expressions for cutting malicious code
+     *
+     * @var list<string>
      */
     protected array $_expressions = [
         //comments, must be first
@@ -147,10 +149,10 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
     ];
 
     /**
-     * @param string|array|null $value
-     * @return string|array
+     * @param string|array<string>|null $value
+     * @return ($value is array ? array<string> : string)
      */
-    public function filter($value)
+    public function filter(string|array|null $value): string|array
     {
         if ($value === null) {
             return '';
@@ -160,7 +162,7 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
             $value = preg_replace($this->_expressions, '', $value ?? '', -1, $count);
         } while ($count !== 0);
 
-        return Mage::helper('core/purifier')->purify($value);
+        return Mage::helper('core/purifier')->purify($value ?? '');
     }
 
     /**
@@ -386,9 +388,9 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
     /**
      * Set expressions
      *
-     * @return $this
+     * @param list<string> $expressions
      */
-    public function setExpressions(array $expressions)
+    public function setExpressions(array $expressions): static
     {
         $this->_expressions = $expressions;
         return $this;

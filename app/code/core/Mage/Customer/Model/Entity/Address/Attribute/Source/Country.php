@@ -12,11 +12,12 @@ class Mage_Customer_Model_Entity_Address_Attribute_Source_Country extends Mage_C
 {
     /**
      * Factory instance
-     *
-     * @var Mage_Core_Model_Abstract
      */
-    protected $_factory;
+    protected Mage_Core_Model_Factory $_factory;
 
+    /**
+     * @param array{factory?: Mage_Core_Model_Factory} $args
+     */
     public function __construct(array $args = [])
     {
         $this->_factory = empty($args['factory']) ? Mage::getSingleton('core/factory') : $args['factory'];

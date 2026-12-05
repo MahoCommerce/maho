@@ -14,6 +14,8 @@ class Mage_Core_Model_Design_Config extends \Maho\Simplexml\Config
 
     /**
      * Assemble themes inheritance config
+     *
+     * @param array{designRoot?: string} $params
      * @throws Mage_Core_Exception
      */
     public function __construct(array $params = [])
@@ -150,10 +152,9 @@ class Mage_Core_Model_Design_Config extends \Maho\Simplexml\Config
     /**
      * Get area, package and theme from path .../app/design/{area}/{package}/{theme}/etc/theme.xml
      *
-     * @param string $filePath
-     * @return array
+     * @return array{string, string, string}
      */
-    protected function _getThemePathSegments($filePath)
+    protected function _getThemePathSegments(string $filePath): array
     {
         $segments = array_reverse(explode(DS, $filePath));
         return [$segments[4], $segments[3], $segments[2]];

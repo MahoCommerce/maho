@@ -17,6 +17,7 @@ declare(strict_types=1);
  *
  * @method Mage_CatalogInventory_Model_Resource_Stock _getResource()
  * @method Mage_CatalogInventory_Model_Resource_Stock getResource()
+ * @phpstan-type ProductQty array{qty: float|int, item: Mage_CatalogInventory_Model_Stock_Item|null}
  */
 class Mage_CatalogInventory_Model_Stock extends Mage_Core_Model_Abstract
 {
@@ -86,7 +87,7 @@ class Mage_CatalogInventory_Model_Stock extends Mage_Core_Model_Abstract
     /**
      * Prepare [$productId=>$qty] based on [$productId => ['qty'=>$qty, 'item'=>$stockItem]]
      *
-     * @param array<int, array{qty: float|int, item?: Mage_CatalogInventory_Model_Stock_Item|null}> $items
+     * @param array<int, ProductQty> $items
      * @return array<int, float|int>
      */
     protected function _prepareProductQtys(array $items): array
@@ -110,10 +111,10 @@ class Mage_CatalogInventory_Model_Stock extends Mage_Core_Model_Abstract
      * Subtract product qtys from stock.
      * Return array of items that require full save
      *
-     * @param array $items
-     * @return array
+     * @param array<int, ProductQty> $items
+     * @return list<Mage_CatalogInventory_Model_Stock_Item>
      */
-    public function registerProductsSale($items)
+    public function registerProductsSale(array $items): array
     {
         $qtys = $this->_prepareProductQtys($items);
         $item = Mage::getModel('cataloginventory/stock_item');
@@ -141,10 +142,9 @@ class Mage_CatalogInventory_Model_Stock extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param array $items
-     * @return Mage_CatalogInventory_Model_Stock
+     * @param array<int, ProductQty> $items
      */
-    public function revertProductsSale($items)
+    public function revertProductsSale(array $items): static
     {
         $qtys = $this->_prepareProductQtys($items);
         $this->_getResource()->correctItemsQty($this, $qtys, '+');
@@ -194,10 +194,9 @@ class Mage_CatalogInventory_Model_Stock extends Mage_Core_Model_Abstract
     /**
      * Lock stock items for product ids array
      *
-     * @param   array $productIds
-     * @return  Mage_CatalogInventory_Model_Stock
+     * @param array<int> $productIds
      */
-    public function lockProductItems($productIds)
+    public function lockProductItems(array $productIds): static
     {
         $this->_getResource()->lockProductItems($this, $productIds);
         return $this;

@@ -10,6 +10,9 @@
 
 class Mage_CatalogInventory_Model_Source_Stock
 {
+    /**
+     * @return list<array{value: int, label: string}>
+     */
     public function toOptionArray(): array
     {
         return [
