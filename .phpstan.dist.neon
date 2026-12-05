@@ -142,7 +142,6 @@ parameters:
                 - app/code/core/Mage/Sales/Model/Billing/*
                 - app/code/core/Mage/Sales/Model/Order/Item.php
                 - app/code/core/Mage/Sales/Model/Order/Pdf/Items/Abstract.php
-                - app/code/core/Mage/Sales/Model/Order/Pdf/Total/*
                 - app/code/core/Mage/Sales/Model/Quote/Address/Total/Abstract.php
                 - app/code/core/Mage/SalesRule/*
                 - app/code/core/Mage/Shipping/Model/Carrier/Abstract.php
