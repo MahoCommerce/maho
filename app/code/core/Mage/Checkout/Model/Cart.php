@@ -8,6 +8,9 @@
  * @package Mage_Checkout
  */
 
+/**
+ * @phpstan-type CartUpdateRow array{qty?: string|int|float|false, before_suggest_qty?: float, remove?: string, wishlist?: string, ...<string, string|array<int|string, string>>}
+ */
 class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout_Model_Cart_Interface
 {
     /**
@@ -307,8 +310,8 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
      *
      * $data is an array of ($quoteItemId => (item info array with 'qty' key), ...)
      *
-     * @param array<int|string, array<string, mixed>> $data
-     * @return array<int|string, array<string, mixed>>
+     * @param array<int|string, CartUpdateRow> $data
+     * @return array<int|string, CartUpdateRow>
      */
     public function suggestItemsQty(array $data): array
     {
@@ -346,7 +349,7 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
     /**
      * Update cart items information
      *
-     * @param array<int|string, array<string, mixed>> $data
+     * @param array<int|string, CartUpdateRow> $data
      * @return $this
      */
     public function updateItems(array $data): static

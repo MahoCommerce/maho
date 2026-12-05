@@ -15,6 +15,11 @@ namespace Mage\Checkout\Api;
 use Maho\ApiPlatform\Http\RequestInput;
 use Maho\ApiPlatform\Service\StoreContext;
 
+/**
+ * @phpstan-type CartInput array<string, mixed>
+ * @phpstan-type CartContext array{request?: \Symfony\Component\HttpFoundation\Request, args?: array{input?: CartInput, ...<string, mixed>}, ...<string, mixed>}
+ * @phpstan-type CartUriVariables array{id?: int|string, itemId?: int|string, code?: int|string, ...<string, mixed>}
+ */
 final class CartRequest
 {
     /** The field of the quote address => the field of an address in the body, as mapAddress() reads it. */
@@ -55,9 +60,9 @@ final class CartRequest
      * of the region, and a country with a list of regions needs the region ID. The code is the more exact name, so
      * the lookup tries it first, then the name. When a region matches, the text becomes its name.
      *
-     * @param array<string, mixed> $input
+     * @param CartInput $input
      * @param string $path where $input sits in the request, for its errors
-     * @return array<string, mixed>
+     * @return array{prefix: ?string, firstname: string, middlename: ?string, lastname: string, suffix: ?string, company: ?string, street: list<string>, city: string, region: ?string, region_id: ?int, postcode: string, country_id: string, telephone: string, vat_id: ?string, save_in_address_book: bool}
      */
     public static function mapAddress(array $input, string $path = ''): array
     {
@@ -133,8 +138,8 @@ final class CartRequest
      * Resolve a cart from API request context.
      * Handles both /carts/{id} (numeric) and /guest-carts/{maskedId} (hex) patterns.
      *
-     * @param array<string, mixed> $uriVariables
-     * @param array<string, mixed> $context
+     * @param CartUriVariables $uriVariables
+     * @param CartContext $context
      * @return array{quote: \Mage_Sales_Model_Quote|null, accessedByMaskedId: bool, maskedId: string|null}
      */
     public static function resolve(

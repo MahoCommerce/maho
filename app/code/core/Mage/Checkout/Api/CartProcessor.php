@@ -21,6 +21,10 @@ use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 /**
  * Cart State Processor - Handles cart mutations for API Platform.
+ *
+ * @phpstan-import-type CartContext from CartRequest
+ * @phpstan-import-type CartInput from CartRequest
+ * @phpstan-import-type CartUriVariables from CartRequest
  */
 final class CartProcessor extends \Maho\ApiPlatform\Processor
 {
@@ -104,8 +108,8 @@ final class CartProcessor extends \Maho\ApiPlatform\Processor
     /**
      * Resolve cart and verify access, shared by all operation methods
      *
-     * @param array<string, mixed> $context
-     * @param array<string, mixed> $uriVariables
+     * @param CartContext $context
+     * @param CartUriVariables $uriVariables
      */
     private function resolveAndVerify(array $context, array $uriVariables): \Mage_Sales_Model_Quote
     {
@@ -146,7 +150,7 @@ final class CartProcessor extends \Maho\ApiPlatform\Processor
     /**
      * Create an empty guest cart with a masked ID (GraphQL mutation / guest-cart REST endpoint).
      *
-     * @param array<string, mixed> $context
+     * @param CartContext $context
      */
     private function createEmptyCart(array $context): Cart
     {
@@ -166,7 +170,7 @@ final class CartProcessor extends \Maho\ApiPlatform\Processor
      * id from the auth context rather than from the request body so a
      * customer can't try to provision a cart against someone else's account.
      *
-     * @param array<string, mixed> $context
+     * @param CartContext $context
      */
     private function createAuthenticatedCart(array $context): Cart
     {
@@ -184,7 +188,7 @@ final class CartProcessor extends \Maho\ApiPlatform\Processor
      * storeId in the payload would otherwise bypass the allowlist check. Guests
      * carry no ApiUser and pass through.
      *
-     * @param array<string, mixed> $context
+     * @param CartContext $context
      */
     private function resolveRequestedStoreId(array $context): ?int
     {
@@ -203,8 +207,8 @@ final class CartProcessor extends \Maho\ApiPlatform\Processor
     /**
      * Add item to cart
      *
-     * @param array<string, mixed> $context
-     * @param array<string, mixed> $uriVariables
+     * @param CartContext $context
+     * @param CartUriVariables $uriVariables
      */
     private function addItemToCart(array $context, array $uriVariables): Cart
     {
@@ -226,7 +230,7 @@ final class CartProcessor extends \Maho\ApiPlatform\Processor
      * Turn the camelCase fields of an add to cart into a buy request. Without a qty, the cart service gives the
      * default qty of the product.
      *
-     * @param array<string, mixed> $args
+     * @param CartInput $args
      */
     private function buildBuyRequest(array $args): \Maho\DataObject
     {
@@ -264,8 +268,8 @@ final class CartProcessor extends \Maho\ApiPlatform\Processor
      * quote was pruned can keep shopping instead of hitting a 404. An id that is
      * not a well-formed masked id still 404s, and so does every /carts/{id} add.
      *
-     * @param array<string, mixed> $context
-     * @param array<string, mixed> $uriVariables
+     * @param CartContext $context
+     * @param CartUriVariables $uriVariables
      */
     private function resolveCartForItemAdd(array $context, array $uriVariables, bool &$recreated): \Mage_Sales_Model_Quote
     {
@@ -291,7 +295,7 @@ final class CartProcessor extends \Maho\ApiPlatform\Processor
     /**
      * True when the request targets the public /guest-carts/… path.
      *
-     * @param array<string, mixed> $context
+     * @param CartContext $context
      */
     private function isGuestCartRequest(array $context): bool
     {
@@ -303,8 +307,8 @@ final class CartProcessor extends \Maho\ApiPlatform\Processor
     /**
      * Update cart item quantity
      *
-     * @param array<string, mixed> $context
-     * @param array<string, mixed> $uriVariables
+     * @param CartContext $context
+     * @param CartUriVariables $uriVariables
      */
     private function updateCartItem(array $context, array $uriVariables): Cart
     {
@@ -327,8 +331,8 @@ final class CartProcessor extends \Maho\ApiPlatform\Processor
     /**
      * Remove item from cart
      *
-     * @param array<string, mixed> $context
-     * @param array<string, mixed> $uriVariables
+     * @param CartContext $context
+     * @param CartUriVariables $uriVariables
      */
     private function removeItemFromCart(array $context, array $uriVariables): Cart
     {
@@ -343,8 +347,8 @@ final class CartProcessor extends \Maho\ApiPlatform\Processor
     /**
      * Apply coupon code to cart
      *
-     * @param array<string, mixed> $context
-     * @param array<string, mixed> $uriVariables
+     * @param CartContext $context
+     * @param CartUriVariables $uriVariables
      */
     private function applyCouponToCart(array $context, array $uriVariables): Cart
     {
@@ -362,8 +366,8 @@ final class CartProcessor extends \Maho\ApiPlatform\Processor
     /**
      * Remove coupon code from cart
      *
-     * @param array<string, mixed> $context
-     * @param array<string, mixed> $uriVariables
+     * @param CartContext $context
+     * @param CartUriVariables $uriVariables
      */
     private function removeCouponFromCart(array $context, array $uriVariables): Cart
     {
@@ -376,8 +380,8 @@ final class CartProcessor extends \Maho\ApiPlatform\Processor
     /**
      * Set shipping address on cart
      *
-     * @param array<string, mixed> $context
-     * @param array<string, mixed> $uriVariables
+     * @param CartContext $context
+     * @param CartUriVariables $uriVariables
      */
     private function setShippingAddressOnCart(array $context, array $uriVariables): Cart
     {
@@ -397,8 +401,8 @@ final class CartProcessor extends \Maho\ApiPlatform\Processor
     /**
      * Set billing address on cart
      *
-     * @param array<string, mixed> $context
-     * @param array<string, mixed> $uriVariables
+     * @param CartContext $context
+     * @param CartUriVariables $uriVariables
      */
     private function setBillingAddressOnCart(array $context, array $uriVariables): Cart
     {
@@ -428,8 +432,8 @@ final class CartProcessor extends \Maho\ApiPlatform\Processor
      * shipping for the country, the region, the postcode and the city of the address first, as the cart page does.
      * Returns the cart (the mapper populates availableShippingMethods).
      *
-     * @param array<string, mixed> $context
-     * @param array<string, mixed> $uriVariables
+     * @param CartContext $context
+     * @param CartUriVariables $uriVariables
      */
     private function getShippingMethodsForCart(array $context, array $uriVariables, bool $focused): Cart|Response
     {
@@ -459,8 +463,8 @@ final class CartProcessor extends \Maho\ApiPlatform\Processor
     /**
      * Set shipping method on cart
      *
-     * @param array<string, mixed> $context
-     * @param array<string, mixed> $uriVariables
+     * @param CartContext $context
+     * @param CartUriVariables $uriVariables
      */
     private function setShippingMethodOnCart(array $context, array $uriVariables): Cart
     {
@@ -477,8 +481,8 @@ final class CartProcessor extends \Maho\ApiPlatform\Processor
     /**
      * Set payment method on cart
      *
-     * @param array<string, mixed> $context
-     * @param array<string, mixed> $uriVariables
+     * @param CartContext $context
+     * @param CartUriVariables $uriVariables
      */
     private function setPaymentMethodOnCart(array $context, array $uriVariables): Cart
     {
@@ -499,7 +503,7 @@ final class CartProcessor extends \Maho\ApiPlatform\Processor
     /**
      * Assign customer to cart (merge guest cart)
      *
-     * @param array<string, mixed> $context
+     * @param CartContext $context
      */
     private function assignCustomerToCart(array $context): Cart
     {
@@ -552,8 +556,8 @@ final class CartProcessor extends \Maho\ApiPlatform\Processor
     /**
      * Apply gift card to cart
      *
-     * @param array<string, mixed> $context
-     * @param array<string, mixed> $uriVariables
+     * @param CartContext $context
+     * @param CartUriVariables $uriVariables
      */
     private function applyGiftcardToCart(array $context, array $uriVariables): Cart
     {
@@ -569,8 +573,8 @@ final class CartProcessor extends \Maho\ApiPlatform\Processor
     /**
      * Remove gift card from cart
      *
-     * @param array<string, mixed> $context
-     * @param array<string, mixed> $uriVariables
+     * @param CartContext $context
+     * @param CartUriVariables $uriVariables
      */
     private function removeGiftcardFromCart(array $context, array $uriVariables): Cart
     {
@@ -587,8 +591,8 @@ final class CartProcessor extends \Maho\ApiPlatform\Processor
      * Set the gift message on the cart, or on a single item when an itemId is
      * present (URI sub-resource or `itemId` arg).
      *
-     * @param array<string, mixed> $context
-     * @param array<string, mixed> $uriVariables
+     * @param CartContext $context
+     * @param CartUriVariables $uriVariables
      */
     private function setGiftMessage(array $context, array $uriVariables): Cart
     {
@@ -608,8 +612,8 @@ final class CartProcessor extends \Maho\ApiPlatform\Processor
     /**
      * Remove the gift message from the cart, or from a single item.
      *
-     * @param array<string, mixed> $context
-     * @param array<string, mixed> $uriVariables
+     * @param CartContext $context
+     * @param CartUriVariables $uriVariables
      */
     private function removeGiftMessage(array $context, array $uriVariables): Cart
     {
@@ -627,8 +631,8 @@ final class CartProcessor extends \Maho\ApiPlatform\Processor
      * for item-level endpoints (URI {itemId} or GraphQL itemId arg), null for
      * cart-level. process() already bridges the {itemId} route param into args.
      *
-     * @param array<string, mixed> $args
-     * @param array<string, mixed> $uriVariables
+     * @param CartInput $args
+     * @param CartUriVariables $uriVariables
      */
     private function resolveGiftMessageItemId(array $args, array $uriVariables): ?int
     {
