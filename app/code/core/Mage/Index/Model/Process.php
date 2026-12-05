@@ -395,6 +395,8 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
 
     /**
      * Return the entity ids of $event for a batch, or null when $event must run alone
+     *
+     * @return array<int|string>|null
      */
     protected function _getBatchEntityIds(Mage_Index_Model_Event $event): ?array
     {
@@ -545,9 +547,9 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
     /**
      * Get list of process mode options
      *
-     * @return array
+     * @return array<self::MODE_*, string>
      */
-    public function getModesOptions()
+    public function getModesOptions(): array
     {
         return [
             self::MODE_REAL_TIME => Mage::helper('index')->__('Update on Save'),
@@ -558,9 +560,9 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
     /**
      * Get list of process status options
      *
-     * @return array
+     * @return array<self::STATUS_*, string>
      */
-    public function getStatusesOptions()
+    public function getStatusesOptions(): array
     {
         return [
             self::STATUS_PENDING            => Mage::helper('index')->__('Ready'),
@@ -572,9 +574,9 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
     /**
      * Get list of "Update Required" options
      *
-     * @return array
+     * @return array<int, string>
      */
-    public function getUpdateRequiredOptions()
+    public function getUpdateRequiredOptions(): array
     {
         return [
             0 => Mage::helper('index')->__('No'),
@@ -585,9 +587,9 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
     /**
      * Retrieve depend indexer codes
      *
-     * @return array
+     * @return list<string>
      */
-    public function getDepends()
+    public function getDepends(): array
     {
         $depends = $this->getData('depends');
         if (is_null($depends)) {
@@ -661,6 +663,9 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
         return $this;
     }
 
+    /**
+     * @param int|array<int> $entityIds
+     */
     public function reindexEntity(int|array $entityIds): self
     {
         if ($this->isLocked()) {

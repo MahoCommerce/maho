@@ -8,6 +8,9 @@
  * @package Mage_Tag
  */
 
+/**
+ * @phpstan-import-type SqlCondition from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db_Collection_Abstract
 {
     /**
@@ -16,13 +19,6 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
      * @var bool
      */
     protected $_isStoreFilter  = false;
-
-    /**
-     * Joined tables
-     *
-     * @var array
-     */
-    protected $_joinFlags      = [];
 
     /**
      * Mapping for fields
@@ -203,12 +199,11 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
     /**
      * Adds field to filter
      *
-     * @param string|array $field
-     * @param int|string|array|null $condition
-     * @return $this
+     * @param string|list<string> $field
+     * @param int|string|SqlCondition|null $condition
      */
     #[\Override]
-    public function addFieldToFilter($field, $condition = null)
+    public function addFieldToFilter($field, $condition = null): static
     {
         if ($this->getFlag('relation') && $field == 'popularity') {
             // TOFIX
@@ -286,12 +281,8 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
 
     /**
      * Add filter by store
-     *
-     * @param array | int $storeId
-     * @param bool $allFilter
-     * @return $this
      */
-    public function addStoreFilter($storeId, $allFilter = true)
+    public function addStoreFilter(int $storeId, bool $allFilter = true): static
     {
         if (!$this->getFlag('store_filter')) {
             // Join without selecting columns to avoid GROUP BY issues

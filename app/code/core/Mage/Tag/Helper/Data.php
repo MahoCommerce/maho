@@ -16,9 +16,9 @@ class Mage_Tag_Helper_Data extends Mage_Core_Helper_Abstract
     protected $_moduleName = 'Mage_Tag';
 
     /**
-     * @return array
+     * @return array<int, string>
      */
-    public function getStatusesArray()
+    public function getStatusesArray(): array
     {
         return [
             Mage_Tag_Model_Tag::STATUS_DISABLED => Mage::helper('tag')->__('Disabled'),
@@ -28,9 +28,9 @@ class Mage_Tag_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * @return array
+     * @return list<array{label: string, value: int}>
      */
-    public function getStatusesOptionsArray()
+    public function getStatusesOptionsArray(): array
     {
         return [
             [
@@ -51,10 +51,9 @@ class Mage_Tag_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Check tags on the correctness of symbols and split string to array of tags
      *
-     * @param string $tagNamesInString
-     * @return array
+     * @return list<string>
      */
-    public function extractTags($tagNamesInString)
+    public function extractTags(string $tagNamesInString): array
     {
         return explode("\n", preg_replace("/(\'(.*?)\')|(\s+)/i", "$1\n", $tagNamesInString));
     }
@@ -62,9 +61,10 @@ class Mage_Tag_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Clear tag from the separating characters
      *
-     * @return array
+     * @param array<int, string> $tagNamesArr
+     * @return array<int, string>
      */
-    public function cleanTags(array $tagNamesArr)
+    public function cleanTags(array $tagNamesArr): array
     {
         foreach (array_keys($tagNamesArr) as $key) {
             $tagNamesArr[$key] = trim($tagNamesArr[$key], '\'');

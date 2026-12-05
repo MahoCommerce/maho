@@ -13,6 +13,10 @@ declare(strict_types=1);
 
 use Maho\Job\StepState;
 
+/**
+ * @phpstan-type ProgressStep array{code: string, name: string, state: string, duration: ?float, message: ?string, progress?: int}
+ * @phpstan-type ProgressRecord array{token: ?string, started_at: ?int, updated_at: int, finished: bool, steps: list<ProgressStep>}
+ */
 class Mage_Index_Model_Progress
 {
     public const string VAR_SUBDIR = 'index_progress';
@@ -28,6 +32,9 @@ class Mage_Index_Model_Progress
 
     protected ?string $token = null;
 
+    /**
+     * @var list<ProgressStep>
+     */
     protected array $steps = [];
 
     protected ?int $startedAt = null;
@@ -78,6 +85,8 @@ class Mage_Index_Model_Progress
 
     /**
      * Start a new record. Steps are ['code' => ..., 'name' => ...] in the order they will run.
+     *
+     * @param list<array{code: string, name: string}> $steps
      */
     public function init(array $steps): self
     {
@@ -89,8 +98,8 @@ class Mage_Index_Model_Progress
 
         foreach ($steps as $step) {
             $this->steps[] = [
-                'code'     => (string) $step['code'],
-                'name'     => (string) $step['name'],
+                'code'     => $step['code'],
+                'name'     => $step['name'],
                 'state'    => StepState::Queued->value,
                 'duration' => null,
                 'message'  => null,
@@ -131,6 +140,8 @@ class Mage_Index_Model_Progress
 
     /**
      * The record as this process knows it, without going back to disk.
+     *
+     * @return ProgressRecord
      */
     public function toArray(): array
     {
@@ -144,7 +155,9 @@ class Mage_Index_Model_Progress
     }
 
     /**
-     * Read the record back from disk. Returns an empty array when the run is unknown.
+     * Read the record back from disk, with the types that write() stores. Returns an empty array when the run is unknown.
+     *
+     * @return ProgressRecord|array{}
      */
     public function read(): array
     {
@@ -160,7 +173,34 @@ class Mage_Index_Model_Progress
             return [];
         }
 
-        return is_array($data) ? $data : [];
+        if (!is_array($data) || !is_array($data['steps'] ?? null)) {
+            return [];
+        }
+
+        $record = [
+            'token'      => is_string($data['token'] ?? null) ? $data['token'] : null,
+            'started_at' => is_int($data['started_at'] ?? null) ? $data['started_at'] : null,
+            'updated_at' => (int) ($data['updated_at'] ?? 0),
+            'finished'   => (bool) ($data['finished'] ?? false),
+            'steps'      => [],
+        ];
+        foreach ($data['steps'] as $step) {
+            if (!is_array($step)) {
+                continue;
+            }
+            $normalized = [
+                'code'     => (string) ($step['code'] ?? ''),
+                'name'     => (string) ($step['name'] ?? ''),
+                'state'    => (string) ($step['state'] ?? ''),
+                'duration' => isset($step['duration']) ? (float) $step['duration'] : null,
+                'message'  => isset($step['message']) ? (string) $step['message'] : null,
+            ];
+            if (isset($step['progress'])) {
+                $normalized['progress'] = (int) $step['progress'];
+            }
+            $record['steps'][] = $normalized;
+        }
+        return $record;
     }
 
     /**
@@ -187,6 +227,9 @@ class Mage_Index_Model_Progress
         return $removed;
     }
 
+    /**
+     * @param array{duration?: float, message?: string, progress?: int} $extra
+     */
     protected function updateStep(string $code, StepState $state, array $extra = []): self
     {
         foreach ($this->steps as &$step) {

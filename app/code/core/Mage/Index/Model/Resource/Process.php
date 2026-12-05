@@ -96,11 +96,10 @@ class Mage_Index_Model_Resource_Process extends Mage_Core_Model_Resource_Db_Abst
 
     /**
      * Updates process data
-     * @param int $processId
-     * @param array $data
-     * @return $this
+     *
+     * @param array{status?: string, started_at?: string, ended_at?: string} $data
      */
-    protected function _updateProcessData($processId, $data)
+    protected function _updateProcessData(int|string $processId, array $data): static
     {
         $bind = ['process_id=?' => $processId];
         $this->_getWriteAdapter()->update($this->getMainTable(), $data, $bind);
