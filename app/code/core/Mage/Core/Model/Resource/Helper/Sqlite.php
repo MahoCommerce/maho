@@ -6,6 +6,9 @@
  * @package Mage_Core
  */
 
+/**
+ * @phpstan-import-type LikeOptions from Mage_Core_Model_Resource_Helper_Abstract
+ */
 class Mage_Core_Model_Resource_Helper_Sqlite extends Mage_Core_Model_Resource_Helper_Abstract
 {
     /**
@@ -276,14 +279,12 @@ class Mage_Core_Model_Resource_Helper_Sqlite extends Mage_Core_Model_Resource_He
     /**
      * Escapes and quotes LIKE value.
      *
-     * @param string $value
-     * @param array $options
-     * @return Maho\Db\Expr
+     * @param LikeOptions $options
      *
      * @see escapeLikeValue()
      */
     #[\Override]
-    public function addLikeEscape($value, $options = [])
+    public function addLikeEscape(string $value, array $options = []): Maho\Db\Expr
     {
         $value = $this->escapeLikeValue($value, $options);
         // SQLite has no default escape character, so name the backslash of escapeLikeValue()

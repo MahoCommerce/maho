@@ -16,6 +16,8 @@ use Symfony\Component\Mime\Email;
  * The bytes are produced lazily via getContent() so an attachment can survive the email
  * queue as a compact descriptor (see toArray()/fromArray()) and be materialized only at
  * send time, avoiding storing binary blobs in the queue's TEXT column.
+ *
+ * @phpstan-type AttachmentDescriptor array{source_model: string, entity_model: string, entity_id: int, filename: string, mime_type?: string}
  */
 class Mage_Core_Model_Email_Attachment
 {
@@ -80,14 +82,17 @@ class Mage_Core_Model_Email_Attachment
         ];
     }
 
+    /**
+     * @param AttachmentDescriptor $data
+     */
     public static function fromArray(array $data): self
     {
         return new self(
-            (string) $data['source_model'],
-            (string) $data['entity_model'],
-            (int) $data['entity_id'],
-            (string) $data['filename'],
-            (string) ($data['mime_type'] ?? 'application/pdf'),
+            $data['source_model'],
+            $data['entity_model'],
+            $data['entity_id'],
+            $data['filename'],
+            $data['mime_type'] ?? 'application/pdf',
         );
     }
 
@@ -97,7 +102,7 @@ class Mage_Core_Model_Email_Attachment
      * A document that fails to regenerate is logged and skipped rather than aborting the
      * whole message, so one broken attachment never blocks a transactional email.
      *
-     * @param array<int, array> $descriptors
+     * @param list<AttachmentDescriptor> $descriptors
      */
     public static function applyDescriptors(Email $message, array $descriptors): void
     {

@@ -8,6 +8,9 @@
  * @package Mage_Core
  */
 
+/**
+ * @phpstan-import-type LikeOptions from Mage_Core_Model_Resource_Helper_Abstract
+ */
 class Mage_Core_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_Helper_Abstract
 {
     /**
@@ -291,14 +294,12 @@ class Mage_Core_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_Hel
      * Stating escape symbol in expression is not required, because we use standard MySQL escape symbol.
      * For options and escaping see escapeLikeValue().
      *
-     * @param string $value
-     * @param array $options
-     * @return Maho\Db\Expr
+     * @param LikeOptions $options
      *
      * @see escapeLikeValue()
      */
     #[\Override]
-    public function addLikeEscape($value, $options = [])
+    public function addLikeEscape(string $value, array $options = []): Maho\Db\Expr
     {
         $value = $this->escapeLikeValue($value, $options);
         return new Maho\Db\Expr($this->_getReadAdapter()->quote($value));

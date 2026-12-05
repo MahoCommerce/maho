@@ -83,9 +83,9 @@ abstract class Mage_Core_Model_Template extends Mage_Core_Model_Abstract
     /**
      * Initialize design information for template processing
      *
-     * @return  $this
+     * @param array{area?: string, store?: int|string|null} $config
      */
-    public function setDesignConfig(array $config)
+    public function setDesignConfig(array $config): static
     {
         $this->getDesignConfig()->setData($config);
         return $this;

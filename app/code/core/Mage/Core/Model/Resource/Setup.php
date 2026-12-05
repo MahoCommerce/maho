@@ -8,6 +8,12 @@
  * @package Mage_Core
  */
 
+/**
+ * @phpstan-type SqlFile array{toVersion: string, fileName: string}
+ * @phpstan-import-type Bind from \Maho\Db\Adapter\AdapterInterface
+ * @phpstan-import-type BindValue from \Maho\Db\Adapter\AdapterInterface
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Core_Model_Resource_Setup
 {
     public const string DEFAULT_SETUP_CONNECTION  = 'core_setup';
@@ -65,15 +71,15 @@ class Mage_Core_Model_Resource_Setup
     /**
      * Tables cache array
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected $_tables = [];
+    protected array $_tables = [];
     /**
      * Tables data cache array
      *
-     * @var array
+     * @var array<string, array<int|string, array<int|string, array<string, DbValue|BindValue>|false>>>
      */
-    protected $_setupCache = [];
+    protected array $_setupCache = [];
 
     /**
      * Flag which shows, that setup has hooked queries from DB adapter
@@ -160,10 +166,9 @@ class Mage_Core_Model_Resource_Setup
     /**
      * Get table name (validated by db adapter) by table placeholder
      *
-     * @param string|array $tableName
-     * @return string
+     * @param string|array{string, string} $tableName
      */
-    public function getTable($tableName)
+    public function getTable(string|array $tableName): string
     {
         $cacheKey = $this->_getTableCacheName($tableName);
         $this->_tables[$cacheKey] ??= Mage::getSingleton('core/resource')->getTableName($tableName);
@@ -173,10 +178,9 @@ class Mage_Core_Model_Resource_Setup
     /**
      * Retrieve table name for cache
      *
-     * @param string|array $tableName
-     * @return string
+     * @param string|array{string, string} $tableName
      */
-    protected function _getTableCacheName($tableName)
+    protected function _getTableCacheName(string|array $tableName): string
     {
         if (is_array($tableName)) {
             return implode('_', $tableName);
@@ -461,11 +465,9 @@ class Mage_Core_Model_Resource_Setup
      * Callback function, called on every query adapter processes.
      * Modifies SQL or tables, so that foreign keys will be set successfully
      *
-     * @param string $sql
-     * @param array $bind
-     * @return $this
+     * @param Bind $bind
      */
-    public function callbackQueryHook(&$sql, &$bind)
+    public function callbackQueryHook(string &$sql, array|int|string|float $bind): static
     {
         Mage::getSingleton('core/resource_setup_query_modifier', [$this->getConnection()])
             ->processQuery($sql, $bind);
@@ -581,12 +583,9 @@ class Mage_Core_Model_Resource_Setup
     /**
      * Retrieve available Database install/upgrade files for current module
      *
-     * @param string $actionType
-     * @param string $fromVersion
-     * @param string $toVersion
-     * @return array
+     * @return list<SqlFile>
      */
-    protected function _getAvailableDbFiles($actionType, $fromVersion, $toVersion)
+    protected function _getAvailableDbFiles(string $actionType, string $fromVersion, string $toVersion): array
     {
         $resModel   = $this->_getConnectionEngine();
         $modName    = (string) $this->_moduleConfig[0]->getName();
@@ -623,12 +622,9 @@ class Mage_Core_Model_Resource_Setup
     /**
      * Retrieve available Data install/upgrade files for current module
      *
-     * @param string $actionType
-     * @param string $fromVersion
-     * @param string $toVersion
-     * @return array
+     * @return list<SqlFile>
      */
-    protected function _getAvailableDataFiles($actionType, $fromVersion, $toVersion)
+    protected function _getAvailableDataFiles(string $actionType, string $fromVersion, string $toVersion): array
     {
         $modName    = (string) $this->_moduleConfig[0]->getName();
         $resModel   = $this->_getConnectionEngine();
@@ -740,13 +736,10 @@ class Mage_Core_Model_Resource_Setup
     /**
      * Get data files for modifications
      *
-     * @param string $actionType
-     * @param string $fromVersion
-     * @param string $toVersion
-     * @param array $arrFiles
-     * @return array
+     * @param array<string, string> $arrFiles
+     * @return list<SqlFile>
      */
-    protected function _getModifySqlFiles($actionType, $fromVersion, $toVersion, $arrFiles)
+    protected function _getModifySqlFiles(string $actionType, string $fromVersion, string $toVersion, array $arrFiles): array
     {
         $arrRes = [];
         switch ($actionType) {
@@ -863,16 +856,12 @@ class Mage_Core_Model_Resource_Setup
     /**
      * Update one or more fields of table row
      *
-     * @param string $table
-     * @param string $idField
      * @param string|int $id
-     * @param string|array $field
-     * @param mixed|null $value
-     * @param string $parentField
+     * @param string|array<string, BindValue> $field
+     * @param BindValue $value
      * @param string|int $parentId
-     * @return $this
      */
-    public function updateTableRow($table, $idField, $id, $field, $value = null, $parentField = null, $parentId = 0)
+    public function updateTableRow(string $table, string $idField, $id, string|array $field, $value = null, ?string $parentField = null, $parentId = 0): static
     {
         if (str_contains($table, '/')) {
             $table = $this->getTable($table);
@@ -985,12 +974,10 @@ class Mage_Core_Model_Resource_Setup
     /**
      * Retrieve 32bit UNIQUE HASH for a Table index
      *
-     * @param array|string $tableName
-     * @param array|string $fields
-     * @param string $indexType
-     * @return string
+     * @param string|array{string, string} $tableName
+     * @param string|array<string> $fields
      */
-    public function getIdxName($tableName, $fields, $indexType = '')
+    public function getIdxName(string|array $tableName, string|array $fields, string $indexType = ''): string
     {
         return Mage::getSingleton('core/resource')->getIdxName($tableName, $fields, $indexType);
     }
@@ -998,13 +985,12 @@ class Mage_Core_Model_Resource_Setup
     /**
      * Retrieve 32bit UNIQUE HASH for a Table foreign key
      *
-     * @param array|string $priTableName  the target table name
+     * @param string $priTableName  the target table name
      * @param string $priColumnName the target table column name
      * @param string $refTableName  the reference table name
      * @param string $refColumnName the reference table column name
-     * @return string
      */
-    public function getFkName($priTableName, $priColumnName, $refTableName, $refColumnName)
+    public function getFkName(string $priTableName, string $priColumnName, string $refTableName, string $refColumnName): string
     {
         return Mage::getSingleton('core/resource')
             ->getFkName($priTableName, $priColumnName, $refTableName, $refColumnName);
