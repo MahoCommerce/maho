@@ -200,7 +200,7 @@ class Mage_Catalog_Block_Layer_View extends Mage_Core_Block_Template
             return false;
         }
 
-        return array_any($this->getFilters(), fn($filter) => $filter->getItemsCount());
+        return array_any($this->getFilters(), fn($filter): bool => $filter->getItemsCount() > 0);
     }
 
     /**
