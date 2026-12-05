@@ -21,14 +21,14 @@ class Mage_Catalog_Block_Product_List_Upsell extends Mage_Catalog_Block_Product_
     protected int $_columnCount = 4;
 
     /**
-     * @var array<int|string, Mage_Catalog_Model_Product>|null
+     * @var array<Mage_Catalog_Model_Product>|null
      */
     protected ?array $_items = null;
 
     protected ?Mage_Catalog_Model_Resource_Product_Link_Product_Collection $_itemCollection = null;
 
     /**
-     * @var array<string, int>
+     * @var array<string, int> the item limits by item type, such as upsell or bundle
      */
     protected array $_itemLimits = [];
 

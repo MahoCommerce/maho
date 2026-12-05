@@ -149,16 +149,17 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
     /**
      * Retrieve data for save
      *
-     * @return array{customer_id: int|string|null, visitor_id: int|string|null, product_id: ?int}
+     * @return array{customer_id: ?int, visitor_id: ?int, product_id: ?int}
      */
     public function getDataForSave(): array
     {
-        $data = [];
-        $data['customer_id'] = $this->getCustomerId();
-        $data['visitor_id']  = $this->getVisitorId();
-        $data['product_id']  = $this->getProductId();
-
-        return $data;
+        $customerId = $this->getCustomerId();
+        $visitorId = $this->getVisitorId();
+        return [
+            'customer_id' => $customerId === null ? null : (int) $customerId,
+            'visitor_id'  => $visitorId === null ? null : (int) $visitorId,
+            'product_id'  => $this->getProductId(),
+        ];
     }
 
     /**

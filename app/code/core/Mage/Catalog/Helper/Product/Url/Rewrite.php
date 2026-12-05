@@ -39,7 +39,7 @@ class Mage_Catalog_Helper_Product_Url_Rewrite extends Mage_Core_Helper_Abstract 
     /**
      * Prepare and return select
      *
-     * @param list<int|string> $productIds
+     * @param list<int> $productIds
      * @param int $categoryId
      * @param int $storeId
      * @return Maho\Db\Select

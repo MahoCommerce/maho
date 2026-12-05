@@ -901,7 +901,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
         if (!$urlRewrites) {
             $productIds = [];
             foreach ($this->getItems() as $item) {
-                $productIds[] = $item->getEntityId();
+                $productIds[] = (int) $item->getEntityId();
             }
             if (!count($productIds)) {
                 return;

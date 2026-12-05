@@ -6,9 +6,15 @@
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Catalog
- * @phpstan-type UrlParams array{product: int|string|null, uenc: string, form_key?: string}
  */
 
+/**
+ * The parameters of a URL that adds a product to the compare list, with these keys.
+ * - product: the product ID
+ * - uenc: the encoded URL to go back to
+ * - form_key: the form key, when the URL needs one
+ * @phpstan-type UrlParams array{product: int, uenc: string, form_key?: string}
+ */
 class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
 {
     #[\Override]
@@ -357,7 +363,7 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
     protected function _getUrlCustomParams(Mage_Catalog_Model_Product $product, bool $addFormKey = true, ?string $url = null): array
     {
         $params = [
-            'product' => $product->getId(),
+            'product' => (int) $product->getId(),
             Mage_Core_Controller_Front_Action::PARAM_NAME_URL_ENCODED => $this->getEncodedUrl($url),
         ];
         if ($addFormKey) {

@@ -34,7 +34,7 @@ class Mage_Catalog_Model_Product_Compare_List extends \Maho\DataObject
     /**
      * Add products to compare list
      *
-     * @param list<int|string> $productIds
+     * @param list<int> $productIds
      * @return $this
      */
     public function addProducts(array $productIds): static
