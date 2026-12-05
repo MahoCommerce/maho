@@ -11,8 +11,11 @@
 declare(strict_types=1);
 
 /**
+ * The channel of an RSS feed: its title, description, link, charset and language.
  * @phpstan-type FeedHeader array{title?: string, description?: string, link?: string, charset?: string, language?: ?string}
+ * An item of an RSS feed.
  * @phpstan-type FeedEntry array{title: ?string, link: string, description: string, author?: string, guid?: string, pubDate?: string}
+ * An RSS feed: the fields of its channel and its items.
  * @phpstan-type FeedArray array{title?: string, description?: string, link?: string, charset?: string, language?: ?string, entries?: list<FeedEntry>}
  */
 class Mage_Rss_Model_Rss

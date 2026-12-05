@@ -11,7 +11,14 @@
 declare(strict_types=1);
 
 /**
+ * An item of the HTML head, as addItem() stores it, with these keys.
+ * - type: js, skin_js, js_css, skin_css, rss or link_rel
+ * - name: the path of the file, or the URL
+ * - params: the extra attributes of the HTML element
+ * - cond: the name of a data key of the block. The item shows only when that data is true.
+ * - should_minify: true for a CSS or JS file of the storefront, which the head minifies
  * @phpstan-type HeadItem array{type: string, name: string, params: ?string, cond: ?string, should_minify: bool}
+ * The items of the head that show, by type and by name. other holds the HTML of the items of the other types.
  * @phpstan-type GroupedItems array{js?: array<string, HeadItem>, skin_js?: array<string, HeadItem>, js_css?: array<string, HeadItem>, skin_css?: array<string, HeadItem>, other?: list<string>}
  */
 class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template

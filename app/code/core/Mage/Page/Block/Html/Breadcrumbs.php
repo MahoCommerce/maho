@@ -9,7 +9,13 @@
  */
 
 /**
+ * A crumb as a layout or a block adds it, with these keys. A missing key is null.
+ * - label: the text of the crumb, title: the title attribute of its link
+ * - link: the URL of the crumb, null for a crumb with no link
+ * - first, last: true for the first and the last crumb. getCrumbs() sets them.
+ * - readonly: true when a later addCrumb() with the same name must not replace the crumb
  * @phpstan-type CrumbInfo array{label?: ?string, title?: ?string, link?: ?string, first?: ?bool, last?: ?bool, readonly?: ?bool}
+ * A crumb with all the keys of CrumbInfo.
  * @phpstan-type Crumb array{label: ?string, title: ?string, link: ?string, first: ?bool, last: ?bool, readonly: ?bool}
  */
 class Mage_Page_Block_Html_Breadcrumbs extends Mage_Core_Block_Template
