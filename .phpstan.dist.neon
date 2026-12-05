@@ -44,6 +44,3 @@ parameters:
                 - app/design/adminhtml/default/default/template/api2/role/users_grid_js.phtml
                 - lib/MahoCLI/Commands/HealthCheck.php
                 - public/api.php
-        -
-            identifier: missingType.iterableValue
-            paths:
