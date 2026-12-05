@@ -232,9 +232,9 @@ class Mage_Adminhtml_Block_Tag_Assigned_Grid extends Mage_Adminhtml_Block_Widget
     /**
      * Retrieve related products
      *
-     * @return array
+     * @return array<array-key, mixed>
      */
-    protected function _getSelectedProducts()
+    protected function _getSelectedProducts(): array
     {
         $products = $this->getRequest()->getPost('assigned_products');
         if (!is_array($products)) {
@@ -257,9 +257,9 @@ class Mage_Adminhtml_Block_Tag_Assigned_Grid extends Mage_Adminhtml_Block_Widget
     /**
      * Retrieve related products
      *
-     * @return array
+     * @return list<int>
      */
-    public function getRelatedProducts()
+    public function getRelatedProducts(): array
     {
         return $this->_currentTagModel
             ->setStatusFilter(Mage_Tag_Model_Tag::STATUS_APPROVED)

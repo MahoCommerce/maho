@@ -15,6 +15,9 @@ class Mage_Adminhtml_Block_Newsletter_Subscriber extends Mage_Adminhtml_Block_Te
      */
     protected $_queueCollection = null;
 
+    /**
+     * @param array<string, mixed> $args
+     */
     public function __construct(array $args = [])
     {
         parent::__construct($args);
@@ -56,9 +59,9 @@ class Mage_Adminhtml_Block_Newsletter_Subscriber extends Mage_Adminhtml_Block_Te
     /**
      * Return list of neversent queues for select
      *
-     * @return array
+     * @return list<array{value: mixed, label: mixed, ...<string, mixed>}>
      */
-    public function getQueueAsOptions()
+    public function getQueueAsOptions(): array
     {
         return $this->getQueueCollection()->toOptionArray();
     }

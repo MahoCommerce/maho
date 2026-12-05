@@ -65,6 +65,9 @@ class Mage_Adminhtml_Block_Permissions_User_Edit_Tab_Roles extends Mage_Adminhtm
         return $this->getUrl('*/*/rolesGrid', ['user_id' => Mage::registry('permissions_user')->getUserId()]);
     }
 
+    /**
+     * @return array<array-key, mixed>
+     */
     public function _getSelectedRoles(): array
     {
         if ($this->getRequest()->getParam('user_roles') != '') {

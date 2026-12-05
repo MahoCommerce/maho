@@ -112,11 +112,10 @@ class Mage_Adminhtml_Block_Permissions_Tab_Rolesedit extends Mage_Adminhtml_Bloc
     /**
      * Compare two nodes of the Resource Tree
      *
-     * @param array $a
-     * @param array $b
-     * @return int
+     * @param array{sort_order: int|string, ...<string, mixed>} $a
+     * @param array{sort_order: int|string, ...<string, mixed>} $b
      */
-    protected function _sortTree($a, $b)
+    protected function _sortTree(array $a, array $b): int
     {
         return $a['sort_order'] <=> $b['sort_order'];
     }
@@ -124,11 +123,9 @@ class Mage_Adminhtml_Block_Permissions_Tab_Rolesedit extends Mage_Adminhtml_Bloc
     /**
      * Get Node Json
      *
-     * @param mixed $node
-     * @param int $level
-     * @return array
+     * @return array<string, mixed>
      */
-    protected function _getNodeJson($node, $level = 0)
+    protected function _getNodeJson(\Maho\Simplexml\Element $node, int $level = 0): array
     {
         $item = [];
         $selres = $this->getSelectedResources();

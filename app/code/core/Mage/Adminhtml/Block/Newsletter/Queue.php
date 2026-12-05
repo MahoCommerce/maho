@@ -10,6 +10,9 @@
 
 class Mage_Adminhtml_Block_Newsletter_Queue extends Mage_Adminhtml_Block_Template
 {
+    /**
+     * @param array<string, mixed> $args
+     */
     public function __construct(array $args = [])
     {
         parent::__construct($args);
