@@ -83,7 +83,7 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
                             $price += $this->getSelectionFinalTotalPrice(
                                 $product,
                                 $selection,
-                                $qty,
+                                $qty === null ? null : (float) $qty,
                                 (float) $selectionQty->getValue(),
                             );
                         }
@@ -134,7 +134,13 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
     #[\Override]
     public function getChildFinalPrice($product, $productQty, $childProduct, $childProductQty)
     {
-        return $this->getSelectionFinalTotalPrice($product, $childProduct, $productQty, $childProductQty, false);
+        return $this->getSelectionFinalTotalPrice(
+            $product,
+            $childProduct,
+            $productQty === null ? null : (float) $productQty,
+            $childProductQty === null ? null : (float) $childProductQty,
+            false,
+        );
     }
 
     /**
@@ -419,7 +425,7 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
      */
     public function getSelectionPreFinalPrice($bundleProduct, $selectionProduct, $qty = null)
     {
-        return $this->getSelectionFinalTotalPrice($bundleProduct, $selectionProduct, 0, $qty);
+        return $this->getSelectionFinalTotalPrice($bundleProduct, $selectionProduct, 0, $qty === null ? null : (float) $qty);
     }
 
     /**
@@ -708,7 +714,7 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
         }
 
         $options = [0];
-        $results = $resource->getSelectionsData($productId);
+        $results = $resource->getSelectionsData($productId === null ? null : (int) $productId);
 
         if (!$attributes || !$attributes[0]['value']) { //dynamic
             foreach ($results as $result) {
