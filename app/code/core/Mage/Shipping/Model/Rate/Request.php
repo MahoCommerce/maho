@@ -193,12 +193,18 @@ class Mage_Shipping_Model_Rate_Request extends \Maho\DataObject
         return $this->setData('free_method_weight', $value);
     }
 
-    public function getLimitCarrier(): array|bool|string|null
+    /**
+     * @return list<string>|string|null
+     */
+    public function getLimitCarrier(): array|string|null
     {
         return $this->getData('limit_carrier');
     }
 
-    public function setLimitCarrier(array|bool|string|null $value): static
+    /**
+     * @param list<string>|string|null $value
+     */
+    public function setLimitCarrier(array|string|null $value): static
     {
         return $this->setData('limit_carrier', $value);
     }

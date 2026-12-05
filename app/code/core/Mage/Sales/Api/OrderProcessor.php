@@ -84,6 +84,9 @@ final class OrderProcessor extends \Maho\ApiPlatform\Processor
      * or orderId / incrementId in the GraphQL/body args. A customer finds only
      * the orders that the storefront shows them; admin and orders/write service
      * tokens are trusted (gated upstream by the operation security expression).
+     *
+     * @param array<string, mixed> $context
+     * @param array<string, mixed> $uriVariables
      */
     private function resolveManagedOrder(array $context, array $uriVariables): \Mage_Sales_Model_Order
     {
@@ -133,6 +136,9 @@ final class OrderProcessor extends \Maho\ApiPlatform\Processor
      * (e.g. /guest-carts/{id}/place-order) or the request body (cartId / maskedId) names.
      * The body can hold the addresses, the shipping method and the payment data of the order:
      * \Mage_Checkout_Service_Cart::applyCheckoutState() applies them before the order is placed.
+     *
+     * @param array<string, mixed> $uriVariables
+     * @param array<string, mixed> $context
      */
     private function placeOrder(array $uriVariables, array $context): Order
     {
@@ -222,6 +228,9 @@ final class OrderProcessor extends \Maho\ApiPlatform\Processor
 
     /**
      * Cancel order
+     *
+     * @param array<string, mixed> $context
+     * @param array<string, mixed> $uriVariables
      */
     private function cancelOrder(array $context, array $uriVariables = []): Order
     {
@@ -235,6 +244,9 @@ final class OrderProcessor extends \Maho\ApiPlatform\Processor
 
     /**
      * Put an order on hold (admin / orders-write only).
+     *
+     * @param array<string, mixed> $context
+     * @param array<string, mixed> $uriVariables
      */
     private function holdOrder(array $context, array $uriVariables = []): Order
     {
@@ -248,6 +260,9 @@ final class OrderProcessor extends \Maho\ApiPlatform\Processor
 
     /**
      * Release an order from hold (admin / orders-write only).
+     *
+     * @param array<string, mixed> $context
+     * @param array<string, mixed> $uriVariables
      */
     private function unholdOrder(array $context, array $uriVariables = []): Order
     {
@@ -261,6 +276,9 @@ final class OrderProcessor extends \Maho\ApiPlatform\Processor
 
     /**
      * Add a status-history comment to an order (admin / orders-write only).
+     *
+     * @param array<string, mixed> $context
+     * @param array<string, mixed> $uriVariables
      */
     private function addOrderComment(array $context, array $uriVariables = []): Order
     {

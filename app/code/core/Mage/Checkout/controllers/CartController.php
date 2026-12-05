@@ -359,9 +359,6 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
             }
 
             $item = $cart->updateItem($id, new \Maho\DataObject($params));
-            if (is_string($item)) {
-                Mage::throwException($item);
-            }
             if ($item->getHasError()) {
                 Mage::throwException($item->getMessage());
             }

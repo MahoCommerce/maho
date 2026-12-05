@@ -91,10 +91,9 @@ class Mage_Sales_Model_Resource_Order_Item_Collection extends Mage_Sales_Model_R
     /**
      * Filter collection by specified product types
      *
-     * @param array $typeIds
-     * @return $this
+     * @param array<string> $typeIds
      */
-    public function filterByTypes($typeIds)
+    public function filterByTypes(array $typeIds): static
     {
         $this->addFieldToFilter('product_type', ['in' => $typeIds]);
         return $this;
@@ -129,20 +128,14 @@ class Mage_Sales_Model_Resource_Order_Item_Collection extends Mage_Sales_Model_R
         return $this;
     }
 
-    /**
-     * Filter by customerId
-     *
-     * @param int|array $customerId
-     * @return $this
-     */
-    public function addFilterByCustomerId($customerId)
+    public function addFilterByCustomerId(int $customerId): static
     {
         $this->getSelect()->joinInner(
             ['order' => $this->getTable('sales/order')],
             'main_table.order_id = order.entity_id',
             [],
         )
-            ->where('order.customer_id IN(?)', $customerId);
+            ->where('order.customer_id = ?', $customerId);
 
         return $this;
     }

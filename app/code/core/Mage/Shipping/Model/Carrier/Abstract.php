@@ -15,7 +15,7 @@ declare(strict_types=1);
  *
  * @package    Mage_Shipping
  *
- * @method array getAllowedMethods()
+ * @method array<int|string, string|false|null> getAllowedMethods()
  */
 abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
 {
@@ -74,9 +74,9 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
     /**
      * Fields that should be replaced in debug with '***'
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_debugReplacePrivateDataKeys = [];
+    protected array $_debugReplacePrivateDataKeys = [];
 
     /**
      * Raw rate request data
@@ -164,11 +164,11 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
     }
 
     /**
-     * Get allowed containers of carrier
+     * Return the label of each container type that the carrier allows for the method and the countries in $params
      *
-     * @return array
+     * @return array<int|string, string>
      */
-    protected function _getAllowedContainers(?\Maho\DataObject $params = null)
+    protected function _getAllowedContainers(?\Maho\DataObject $params = null): array
     {
         $containersAll = $this->getContainerTypesAll();
         if (empty($containersAll)) {
@@ -631,11 +631,17 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
         return $this->setData('active_flag', $value);
     }
 
+    /**
+     * @return array<int|string, string>|null
+     */
     public function getContainerTypesAll(): ?array
     {
         return $this->getData('container_types_all');
     }
 
+    /**
+     * @return array<int|string, array{containers: list<string>, filters: array<string, array{method: list<string>}>}>|null
+     */
     public function getContainerTypesFilter(): ?array
     {
         return $this->getData('container_types_filter');

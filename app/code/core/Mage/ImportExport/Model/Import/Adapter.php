@@ -8,19 +8,21 @@
  * @package Mage_ImportExport
  */
 
+/**
+ * @phpstan-import-type ArraySource from Mage_ImportExport_Model_Import_Adapter_Abstract
+ */
 class Mage_ImportExport_Model_Import_Adapter
 {
     /**
      * Adapter factory. Checks for availability, loads and create instance of import adapter object.
      *
      * @param string $type Adapter type ('csv', 'xml', 'array' etc.)
-     * @param mixed $options OPTIONAL Adapter constructor options
+     * @param string|ArraySource $options Source file path or array data
      * @throws Exception
-     * @return Mage_ImportExport_Model_Import_Adapter_Abstract
      */
-    public static function factory($type, $options = null)
+    public static function factory(string $type, string|array $options): Mage_ImportExport_Model_Import_Adapter_Abstract
     {
-        if (!is_string($type) || !$type) {
+        if ($type === '') {
             Mage::throwException(Mage::helper('importexport')->__('Adapter type must be a non empty string'));
         }
         $adapterClass = self::class . '_' . ucfirst(strtolower($type));
@@ -52,15 +54,10 @@ class Mage_ImportExport_Model_Import_Adapter
     /**
      * Create adapter instance for array data.
      *
-     * @param array $data Source data array
-     * @return Mage_ImportExport_Model_Import_Adapter_Abstract
+     * @param ArraySource $data Source data array
      */
-    public static function createArrayAdapter($data)
+    public static function createArrayAdapter(array $data): Mage_ImportExport_Model_Import_Adapter_Abstract
     {
-        if (!is_array($data)) {
-            Mage::throwException(Mage::helper('importexport')->__('Source data must be an array'));
-        }
-
         return self::factory('array', $data);
     }
 }

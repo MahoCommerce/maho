@@ -11,8 +11,8 @@
 /**
  * @method int getPageSize()
  * @method $this setPageSize(int $value)
- * @method array getStoreIds()
- * @method $this setStoreIds($value)
+ * @method list<int>|null getStoreIds()
+ * @method $this setStoreIds(list<int>|null $value)
  */
 class Mage_Reports_Model_Report extends Mage_Core_Model_Abstract
 {
