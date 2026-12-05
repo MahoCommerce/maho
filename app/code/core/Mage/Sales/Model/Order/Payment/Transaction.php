@@ -643,7 +643,8 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
 
         // set basic children array and attempt to map them per txn_id, if all of them have txn_id
         $this->_children = [];
-        $this->_identifiedChildren = [];
+        $identifiedChildren = [];
+        $allIdentified = true;
         foreach ($children as $child) {
             if ($payment) {
                 $child->setOrderPaymentObject($payment);
@@ -651,14 +652,12 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
             $this->_children[$child->getId()] = $child;
             $childTxnId = $child->getTxnId();
             if (!$childTxnId || $childTxnId == '0') {
-                $this->_identifiedChildren = false;
+                $allIdentified = false;
             } else {
-                $this->_identifiedChildren[$child->getTxnId()] = $child;
+                $identifiedChildren[$childTxnId] = $child;
             }
         }
-        if ($this->_identifiedChildren === false) {
-            $this->_identifiedChildren = [];
-        }
+        $this->_identifiedChildren = $allIdentified ? $identifiedChildren : [];
     }
 
     /**
