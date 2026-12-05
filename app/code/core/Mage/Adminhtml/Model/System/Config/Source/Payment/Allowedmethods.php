@@ -10,6 +10,9 @@
 
 class Mage_Adminhtml_Model_System_Config_Source_Payment_Allowedmethods extends Mage_Adminhtml_Model_System_Config_Source_Payment_Allmethods
 {
+    /**
+     * @return array<string, Mage_Payment_Model_Method_Abstract>
+     */
     protected function _getPaymentMethods(): array
     {
         return Mage::getSingleton('payment/config')->getActiveMethods();

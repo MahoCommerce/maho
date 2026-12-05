@@ -48,7 +48,46 @@ parameters:
             identifier: missingType.iterableValue
             paths:
                 - app/code/core/Mage/Admin/*
-                - app/code/core/Mage/Adminhtml/*
+                - app/code/core/Mage/Adminhtml/Block/Cache/*
+                - app/code/core/Mage/Adminhtml/Block/Catalog/*
+                - app/code/core/Mage/Adminhtml/Block/Cms/*
+                - app/code/core/Mage/Adminhtml/Block/Customer/*
+                - app/code/core/Mage/Adminhtml/Block/Dashboard/*
+                - app/code/core/Mage/Adminhtml/Block/Newsletter/*
+                - app/code/core/Mage/Adminhtml/Block/Notification/*
+                - app/code/core/Mage/Adminhtml/Block/Page/*
+                - app/code/core/Mage/Adminhtml/Block/Permissions/*
+                - app/code/core/Mage/Adminhtml/Block/Promo/*
+                - app/code/core/Mage/Adminhtml/Block/Rating/*
+                - app/code/core/Mage/Adminhtml/Block/Report/*
+                - app/code/core/Mage/Adminhtml/Block/Review/*
+                - app/code/core/Mage/Adminhtml/Block/Sales/*
+                - app/code/core/Mage/Adminhtml/Block/Store/*
+                - app/code/core/Mage/Adminhtml/Block/System/*
+                - app/code/core/Mage/Adminhtml/Block/Tag/*
+                - app/code/core/Mage/Adminhtml/Block/Tax/*
+                - app/code/core/Mage/Adminhtml/Block/Urlrewrite/*
+                - app/code/core/Mage/Adminhtml/Block/Widget.php
+                - app/code/core/Mage/Adminhtml/Block/Widget/*
+                - app/code/core/Mage/Adminhtml/Controller/*
+                - app/code/core/Mage/Adminhtml/Helper/*
+                - app/code/core/Mage/Adminhtml/Model/Config.php
+                - app/code/core/Mage/Adminhtml/Model/Config/*
+                - app/code/core/Mage/Adminhtml/Model/Customer/*
+                - app/code/core/Mage/Adminhtml/Model/Email/*
+                - app/code/core/Mage/Adminhtml/Model/Giftmessage/*
+                - app/code/core/Mage/Adminhtml/Model/LayoutUpdate/*
+                - app/code/core/Mage/Adminhtml/Model/Report/*
+                - app/code/core/Mage/Adminhtml/Model/Sales/*
+                - app/code/core/Mage/Adminhtml/Model/Search/*
+                - app/code/core/Mage/Adminhtml/Model/Session.php
+                - app/code/core/Mage/Adminhtml/Model/Session/*
+                - app/code/core/Mage/Adminhtml/Model/System/Config/Backend/*
+                - 'app/code/core/Mage/Adminhtml/Model/System/Config/Source/[A-N]*'
+                - app/code/core/Mage/Adminhtml/Model/System/Store.php
+                - app/code/core/Mage/Adminhtml/Model/Uploader/*
+                - app/code/core/Mage/Adminhtml/Model/Url.php
+                - app/code/core/Mage/Adminhtml/controllers/*
                 - app/code/core/Mage/Bundle/*
                 - app/code/core/Mage/Catalog/*
                 - app/code/core/Mage/CatalogIndex/*
