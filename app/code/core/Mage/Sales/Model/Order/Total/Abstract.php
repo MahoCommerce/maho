@@ -12,18 +12,19 @@ declare(strict_types=1);
 
 /**
  * Base class for configure totals order
+ *
+ * @phpstan-import-type TotalConfig from Mage_Sales_Model_Quote_Address_Total_Abstract
  */
-
 abstract class Mage_Sales_Model_Order_Total_Abstract extends \Maho\DataObject
 {
     /**
      * Process model configuration array.
      * This method can be used for changing models apply sort order
      *
-     * @param   array $config
-     * @return  array
+     * @param TotalConfig $config
+     * @return TotalConfig
      */
-    public function processConfigArray($config)
+    public function processConfigArray(array $config): array
     {
         return $config;
     }
@@ -33,7 +34,7 @@ abstract class Mage_Sales_Model_Order_Total_Abstract extends \Maho\DataObject
         return $this->setData('code', $value);
     }
 
-    public function setTotalConfigNode(Mage_Core_Model_Config_Element|array|null $value): static
+    public function setTotalConfigNode(?Mage_Core_Model_Config_Element $value): static
     {
         return $this->setData('total_config_node', $value);
     }

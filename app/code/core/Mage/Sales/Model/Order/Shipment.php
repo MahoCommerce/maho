@@ -11,6 +11,13 @@
 declare(strict_types=1);
 
 /**
+ * One package of the admin packaging form. The form sends each value as a string.
+ * - params: the fields of the package, such as container, weight, length, width, height, weight_units,
+ *   dimension_units, customs_value and content_type. A carrier can add its own fields.
+ * - items: the packed items by order item ID, each with qty, customs_value, price, name, weight, product_id
+ *   and order_item_id.
+ * @phpstan-type Package array{params: array<string, string>, items: array<int, array<string, string>>}
+ *
  * @method Mage_Sales_Model_Resource_Order_Shipment _getResource()
  * @method Mage_Sales_Model_Resource_Order_Shipment getResource()
  * @method Mage_Sales_Model_Resource_Order_Shipment_Collection getCollection()
@@ -20,6 +27,9 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
     public const int STATUS_NEW      = 1;
     public const int STATUS_CANCELED = 2;
 
+    /**
+     * @var array<int, string>|null the label of each shipment status, by status ID
+     */
     protected static ?array $_statuses = null;
 
     public const string XML_PATH_EMAIL_TEMPLATE               = 'sales_email/shipment/template';
@@ -187,6 +197,8 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve the shipment status id => label map
+     *
+     * @return array<int, string> the label of each shipment status, by status ID
      */
     public static function getStatuses(): array
     {
@@ -565,16 +577,15 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
     }
 
     /**
-     * @param string $configPath
-     * @return array|false
+     * @return list<string>
      */
-    protected function _getEmails($configPath)
+    protected function _getEmails(string $configPath): array
     {
         $data = Mage::getStoreConfig($configPath, $this->getStoreId());
         if (!empty($data)) {
             return explode(',', $data);
         }
-        return false;
+        return [];
     }
 
     #[\Override]
@@ -589,10 +600,6 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
         if (!$this->getOrderId() && $this->getOrder()) {
             $this->setOrderId($this->getOrder()->getId());
             $this->setShippingAddressId($this->getOrder()->getShippingAddress()->getId());
-        }
-
-        if ($this->getPackages() && !is_scalar($this->getPackages())) {
-            $this->setPackages(Mage::helper('core')->jsonEncode($this->getPackages()));
         }
 
         return parent::_beforeSave();
@@ -740,12 +747,20 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
         return $this->setData('order_id', $value);
     }
 
-    public function getPackages(): array|string|null
+    /**
+     * Return the packages of the admin packaging form, by package number. The resource model stores them as JSON.
+     *
+     * @return array<int, Package>|null
+     */
+    public function getPackages(): ?array
     {
         return $this->getData('packages');
     }
 
-    public function setPackages(array|string|null $value): static
+    /**
+     * @param array<int, Package>|null $value
+     */
+    public function setPackages(?array $value): static
     {
         return $this->setData('packages', $value);
     }

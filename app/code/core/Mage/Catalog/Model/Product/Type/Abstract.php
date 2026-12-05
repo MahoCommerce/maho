@@ -18,6 +18,7 @@
  * - uploader: the uploader of the file, for receive_uploaded_file
  * - option: the file option that sends the file, which becomes invalid when the save fails
  * @phpstan-type FileQueueItem array{operation: string, src_name: string, dst_name: string, uploader?: Mage_Core_Model_File_Uploader, option?: Mage_Catalog_Model_Product_Option_Type_File}
+ * @phpstan-import-type ProductOptions from Mage_Sales_Model_Order_Item
  */
 abstract class Mage_Catalog_Model_Product_Type_Abstract
 {
@@ -536,7 +537,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * Prepare additional options/information for order item which will be
      * created from this product
      *
-     * @return array<string, mixed>
+     * @return ProductOptions
      */
     public function getOrderOptions(?Mage_Catalog_Model_Product $product = null): array
     {
