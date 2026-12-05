@@ -190,7 +190,7 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
             $this->_storeIdToWebsiteId[$store->getId()] = $store->getWebsiteId();
         }
         ksort($this->_storeIdToCode); // to ensure that 'admin' store (ID is zero) goes first
-        sort($this->_storeIdToWebsiteId);
+        ksort($this->_storeIdToWebsiteId);
 
         return $this;
     }
