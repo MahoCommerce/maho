@@ -9,10 +9,20 @@
  */
 
 /**
+ * An option of a store view select: the empty option (''), the "All Store Views" option (0), a website with an
+ * empty list, or a store group with the list of its store views. The value of a store view is its ID.
  * @phpstan-type StoreOption array{label: string, value: ''|0|list<array{label: string, value: ?int}>}
+ *
+ * A store view in the tree of getStoresStructure(). The value is the store view ID.
  * @phpstan-type StoreNode array{value: ?int, label: ?string}
- * @phpstan-type GroupNode array{value: int|string|null, label: ?string, children: array<int|string, StoreNode>}
- * @phpstan-type WebsiteNode array{value: int|string|null, label: ?string, children?: array<int|string, GroupNode>}
+ *
+ * A store group in the tree of getStoresStructure(). The value is the store group ID, and the children are the
+ * store views, by store view ID.
+ * @phpstan-type GroupNode array{value: int, label: ?string, children: array<int, StoreNode>}
+ *
+ * A website in the tree of getStoresStructure(). The value is the website ID, and the children are the store
+ * groups, by store group ID. The "All Store Views" entry has the value 0 and no children.
+ * @phpstan-type WebsiteNode array{value: int, label: ?string, children?: array<int, GroupNode>}
  */
 class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
 {
@@ -160,10 +170,10 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
     /**
      * Retrieve stores structure
      *
-     * @param array<int|string|null> $storeIds
-     * @param array<int|string|null> $groupIds
-     * @param array<int|string|null> $websiteIds
-     * @return array<int|string, WebsiteNode>
+     * @param array<int|string|null> $storeIds the store views to keep, all when empty
+     * @param array<int|string|null> $groupIds the store groups to keep, all when empty
+     * @param array<int|string|null> $websiteIds the websites to keep, all when empty
+     * @return array<int, WebsiteNode> the websites, by website ID
      */
     public function getStoresStructure(bool $isAll = false, array $storeIds = [], array $groupIds = [], array $websiteIds = []): array
     {
@@ -178,13 +188,13 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
         }
 
         foreach ($websites as $website) {
-            $websiteId = $website->getId();
+            $websiteId = (int) $website->getId();
             if ($websiteIds && !in_array($websiteId, $websiteIds)) {
                 continue;
             }
             $groups = [];
             foreach ($website->getGroups() as $group) {
-                $groupId = $group->getId();
+                $groupId = (int) $group->getId();
                 if ($groupIds && !in_array($groupId, $groupIds)) {
                     continue;
                 }
@@ -221,7 +231,7 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
     /**
      * Website label/value array getter, compatible with form dropdown options
      *
-     * @return list<array{label: ?string, value: int|string|null}>
+     * @return list<array{label: ?string, value: int|''}> the websites, with the website IDs as values
      */
     public function getWebsiteValuesForForm(bool $empty = false, bool $all = false): array
     {
@@ -242,7 +252,7 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
         foreach ($this->_websiteCollection as $website) {
             $options[] = [
                 'label' => $website->getName(),
-                'value' => $website->getId(),
+                'value' => (int) $website->getId(),
             ];
         }
         return $options;

@@ -13,19 +13,20 @@ class Mage_Adminhtml_Model_System_Config_Source_Customer_Group_Multiselect
     /**
      * Customer groups options array
      *
-     * @var list<array{value: int|string, label: string}>|null
+     * @var list<array{value: int, label: string}>|null
      */
     protected ?array $_options = null;
 
     /**
-     * @return list<array{value: int|string, label: string}>
+     * @return list<array{value: int, label: string}> the customer groups, with the group IDs as values
      */
     public function toOptionArray(): array
     {
         if (!$this->_options) {
-            $this->_options = Mage::getResourceModel('customer/group_collection')
-                ->setRealGroupsFilter()
-                ->loadData()->toOptionArray();
+            $this->_options = array_map(
+                static fn(array $option): array => ['value' => (int) $option['value'], 'label' => (string) $option['label']],
+                Mage::getResourceModel('customer/group_collection')->setRealGroupsFilter()->loadData()->toOptionArray(),
+            );
         }
         return $this->_options;
     }
