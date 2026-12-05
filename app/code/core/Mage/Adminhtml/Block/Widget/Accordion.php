@@ -8,20 +8,37 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * The settings of one item of an accordion, with these keys and the other settings of the item block.
+ * - content: the HTML of the item, or a block that gives it
+ * - content_url: the URL that gives the HTML, when ajax is true
+ * - open: true when the item is open on load
+ * @phpstan-type AccordionItem array{title: string, content?: string|Mage_Core_Block_Abstract, content_url?: string, ajax?: bool, open?: bool, class?: string}
+ */
 class Mage_Adminhtml_Block_Widget_Accordion extends Mage_Adminhtml_Block_Widget
 {
+    /**
+     * @var array<string, Mage_Adminhtml_Block_Widget_Accordion_Item>
+     */
     protected array $_items = [];
+
     public function __construct()
     {
         parent::__construct();
         $this->setTemplate('widget/accordion.phtml');
     }
 
+    /**
+     * @return array<string, Mage_Adminhtml_Block_Widget_Accordion_Item>
+     */
     public function getItems(): array
     {
         return $this->_items;
     }
 
+    /**
+     * @param AccordionItem $config
+     */
     public function addItem(string $itemId, array $config): static
     {
         $this->_items[$itemId] = $this->getLayout()->createBlock('adminhtml/widget_accordion_item')

@@ -10,6 +10,9 @@
 
 class Mage_Adminhtml_Block_Customer_Edit_Tab_Newsletter_Grid_Renderer_Status extends Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract
 {
+    /**
+     * @var array<int, string>
+     */
     protected static array $_statuses = [];
 
     public function __construct()

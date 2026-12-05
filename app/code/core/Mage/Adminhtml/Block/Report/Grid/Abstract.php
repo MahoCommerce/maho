@@ -10,6 +10,7 @@
 
 /**
  * @template TCollection of Mage_Sales_Model_Resource_Report_Collection_Abstract = Mage_Sales_Model_Resource_Report_Collection_Abstract
+ * @phpstan-import-type GridColumnData from Mage_Adminhtml_Block_Widget_Grid_Column
  */
 class Mage_Adminhtml_Block_Report_Grid_Abstract extends Mage_Adminhtml_Block_Widget_Grid
 {
@@ -24,14 +25,16 @@ class Mage_Adminhtml_Block_Report_Grid_Abstract extends Mage_Adminhtml_Block_Wid
     protected $_currentCurrencyCode     = null;
 
     /**
-     * @var array
+     * @var list<string>
      */
-    protected $_storeIds                = [];
+    protected array $_storeIds = [];
 
     /**
-     * @var array|null
+     * The aggregate SQL expression of each column ID that has a total
+     *
+     * @var array<string, string>|null
      */
-    protected $_aggregatedColumns       = null;
+    protected ?array $_aggregatedColumns = null;
 
     /**
      * Column for grid to be grouped by
@@ -70,15 +73,13 @@ class Mage_Adminhtml_Block_Report_Grid_Abstract extends Mage_Adminhtml_Block_Wid
     }
 
     /**
-     * @return array
+     * @return array<string, string>
      */
-    protected function _getAggregatedColumns()
+    protected function _getAggregatedColumns(): array
     {
         if (is_null($this->_aggregatedColumns)) {
+            $this->_aggregatedColumns = [];
             foreach ($this->getColumns() as $column) {
-                if (!is_array($this->_aggregatedColumns)) {
-                    $this->_aggregatedColumns = [];
-                }
                 if ($column->hasTotal()) {
                     $this->_aggregatedColumns[$column->getId()] = "{$column->getTotal()}({$column->getIndex()})";
                 }
@@ -93,14 +94,12 @@ class Mage_Adminhtml_Block_Report_Grid_Abstract extends Mage_Adminhtml_Block_Wid
      * It stands for conditional visibility of the column depending on filter field values
      * Value of visibility_filter supports (filter_field_name => filter_field_value) pairs
      *
-     * @param   string $columnId
-     * @param   array $column
-     * @return $this
+     * @param GridColumnData $column
      */
     #[\Override]
-    public function addColumn($columnId, $column)
+    public function addColumn(string $columnId, array $column): static
     {
-        if (is_array($column) && array_key_exists('visibility_filter', $column)) {
+        if (array_key_exists('visibility_filter', $column)) {
             $filterData = $this->getFilterData();
             $visibilityFilter = $column['visibility_filter'];
             if (!is_array($visibilityFilter)) {
@@ -127,9 +126,9 @@ class Mage_Adminhtml_Block_Report_Grid_Abstract extends Mage_Adminhtml_Block_Wid
     /**
      * Get allowed store ids array intersected with selected scope in store switcher
      *
-     * @return array
+     * @return list<int>
      */
-    protected function _getStoreIds()
+    protected function _getStoreIds(): array
     {
         $filterData = $this->getFilterData();
         if ($filterData) {
@@ -251,7 +250,7 @@ class Mage_Adminhtml_Block_Report_Grid_Abstract extends Mage_Adminhtml_Block_Wid
     }
 
     #[\Override]
-    public function getSubTotals()
+    public function getSubTotals(): array
     {
         $filterData = $this->getFilterData();
         /** @var Mage_Sales_Model_Resource_Report_Collection_Abstract $subTotalsCollection */
@@ -270,6 +269,9 @@ class Mage_Adminhtml_Block_Report_Grid_Abstract extends Mage_Adminhtml_Block_Wid
         return parent::getSubTotals();
     }
 
+    /**
+     * @param list<string> $storeIds
+     */
     public function setStoreIds(array $storeIds): static
     {
         $this->_storeIds = $storeIds;

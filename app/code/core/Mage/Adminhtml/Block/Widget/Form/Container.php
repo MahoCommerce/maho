@@ -10,16 +10,33 @@
 
 declare(strict_types=1);
 
+/**
+ * The links to the previous and the next record of the grid on an edit page, with these keys.
+ * - prev_id, next_id: the IDs of the previous and the next record, or null at an end of the list
+ * - position: the position of the record in the grid, from 1
+ * - total: the number of the records in the grid
+ * @phpstan-type GridNavigation array{prev_id: ?int, next_id: ?int, prev_url: ?string, next_url: ?string, position: int, total: int}
+ */
 class Mage_Adminhtml_Block_Widget_Form_Container extends Mage_Adminhtml_Block_Widget_Container
 {
     protected string $_objectId = 'id';
+    /**
+     * @var list<string>
+     */
     protected array $_formScripts = [];
+
+    /**
+     * @var list<string>
+     */
     protected array $_formInitScripts = [];
     protected ?string $_mode = 'edit';
     protected ?string $_blockGroup = 'adminhtml';
 
     protected ?string $_gridNavigationId = null;
     protected string $_gridNavigationRoute = '*/*/view';
+    /**
+     * @var GridNavigation|array{}|null
+     */
     protected ?array $_gridNavigation = null;
 
     public function __construct()
@@ -57,6 +74,9 @@ class Mage_Adminhtml_Block_Widget_Form_Container extends Mage_Adminhtml_Block_Wi
         ], 1);
     }
 
+    /**
+     * @return GridNavigation|null
+     */
     public function getGridNavigation(): ?array
     {
         if ($this->_gridNavigation !== null) {
@@ -227,7 +247,7 @@ class Mage_Adminhtml_Block_Widget_Form_Container extends Mage_Adminhtml_Block_Wi
      */
     public function getFormInitScripts()
     {
-        if (!empty($this->_formInitScripts) && is_array($this->_formInitScripts)) {
+        if ($this->_formInitScripts !== []) {
             return '<script>' . implode("\n", $this->_formInitScripts) . '</script>';
         }
         return '';
@@ -238,7 +258,7 @@ class Mage_Adminhtml_Block_Widget_Form_Container extends Mage_Adminhtml_Block_Wi
      */
     public function getFormScripts()
     {
-        if (!empty($this->_formScripts) && is_array($this->_formScripts)) {
+        if ($this->_formScripts !== []) {
             return '<script>' . implode("\n", $this->_formScripts) . '</script>';
         }
         return '';
