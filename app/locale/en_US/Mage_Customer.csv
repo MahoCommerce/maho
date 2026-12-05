@@ -251,7 +251,6 @@ Hidden: no form shows the field. Optional: the customer can leave it empty. Requ
 "Invalid attribute option specified for attribute %s (%s), skipping the record.","Invalid attribute option specified for attribute %s (%s), skipping the record."
 "Invalid attribute set specified, skipping the record.","Invalid attribute set specified, skipping the record."
 "Invalid billing address for (%s)","Invalid billing address for (%s)"
-"Invalid customer data","Invalid customer data"
 "Invalid email address ""%s"".","Invalid email address ""%s""."
 "Invalid email address.","Invalid email address."
 "Invalid login link.","Invalid login link."
