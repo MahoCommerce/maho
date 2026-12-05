@@ -8,6 +8,12 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * One entry of the order history tab: a status comment, an invoice, a credit memo, a shipment or a tracking number.
+ * - title: the label of the entry
+ * - notified: the customer notification flag of the entry, null when the entry has none
+ * @phpstan-type HistoryItem array{title: string, notified: bool|int|null, comment: ?string, created_at: DateTimeInterface}
+ */
 class Mage_Adminhtml_Block_Sales_Order_View_Tab_History extends Mage_Adminhtml_Block_Template implements Mage_Adminhtml_Block_Widget_Tab_Interface
 {
     #[\Override]
@@ -31,9 +37,9 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_History extends Mage_Adminhtml_B
      * Compose and get order full history.
      * Consists of the status history comments as well as of invoices, shipments and creditmemos creations
      *
-     * @return array
+     * @return list<HistoryItem>
      */
-    public function getFullHistory()
+    public function getFullHistory(): array
     {
         $order = $this->getOrder();
 
@@ -113,11 +119,9 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_History extends Mage_Adminhtml_B
     /**
      * Status history date/datetime getter
      *
-     * @param string $dateType
-     * @param string $format
-     * @return string
+     * @param HistoryItem $item
      */
-    public function getItemCreatedAt(array $item, $dateType = 'date', $format = 'medium')
+    public function getItemCreatedAt(array $item, string $dateType = 'date', string $format = 'medium'): string
     {
         if (!isset($item['created_at'])) {
             return '';
@@ -131,9 +135,9 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_History extends Mage_Adminhtml_B
     /**
      * Status history item title getter
      *
-     * @return string
+     * @param HistoryItem $item
      */
-    public function getItemTitle(array $item)
+    public function getItemTitle(array $item): string
     {
         return (isset($item['title']) ? $this->escapeHtml($item['title']) : '');
     }
@@ -141,10 +145,9 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_History extends Mage_Adminhtml_B
     /**
      * Check whether status history comment is with customer notification
      *
-     * @param bool $isSimpleCheck
-     * @return bool
+     * @param HistoryItem $item
      */
-    public function isItemNotified(array $item, $isSimpleCheck = true)
+    public function isItemNotified(array $item, bool $isSimpleCheck = true): bool
     {
         if ($isSimpleCheck) {
             return !empty($item['notified']);
@@ -155,9 +158,9 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_History extends Mage_Adminhtml_B
     /**
      * Status history item comment getter
      *
-     * @return string
+     * @param HistoryItem $item
      */
-    public function getItemComment(array $item)
+    public function getItemComment(array $item): string
     {
         $strItemComment = '';
         if (isset($item['comment'])) {
@@ -172,13 +175,9 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_History extends Mage_Adminhtml_B
     /**
      * Map history items as array
      *
-     * @param string $label
-     * @param bool|int|null $notified
-     * @param DateTimeInterface $created
-     * @param string $comment
-     * @return array
+     * @return HistoryItem
      */
-    protected function _prepareHistoryItem($label, $notified, $created, $comment = '')
+    protected function _prepareHistoryItem(string $label, bool|int|null $notified, DateTimeInterface $created, ?string $comment = ''): array
     {
         return [
             'title'      => $label,
@@ -265,10 +264,9 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_History extends Mage_Adminhtml_B
     /**
      * Customer Notification Applicable check method
      *
-     * @param array $historyItem
-     * @return bool
+     * @param HistoryItem $historyItem
      */
-    public function isCustomerNotificationNotApplicable($historyItem)
+    public function isCustomerNotificationNotApplicable(array $historyItem): bool
     {
         return $historyItem['notified'] === Mage_Sales_Model_Order_Status_History::CUSTOMER_NOTIFICATION_NOT_APPLICABLE;
     }
@@ -276,11 +274,10 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_History extends Mage_Adminhtml_B
     /**
      * Comparison For Sorting History By Timestamp
      *
-     * @param mixed $a
-     * @param mixed $b
-     * @return int
+     * @param HistoryItem $a
+     * @param HistoryItem $b
      */
-    private static function _sortHistoryByTimestamp($a, $b)
+    private static function _sortHistoryByTimestamp(array $a, array $b): int
     {
         $createdAtA = $a['created_at'];
         $createdAtB = $b['created_at'];

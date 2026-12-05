@@ -8,14 +8,20 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * One column of the field rows.
+ * - size: the size attribute of the input, false for none
+ * - renderer: the block that renders the cell, false for a text input
+ * @phpstan-type ArrayColumn array{label: string, size: int|string|false, style: ?string, class: ?string, renderer: Mage_Core_Block_Abstract|false}
+ */
 abstract class Mage_Adminhtml_Block_System_Config_Form_Field_Array_Abstract extends Mage_Adminhtml_Block_System_Config_Form_Field
 {
     /**
      * Grid columns
      *
-     * @var array
+     * @var array<string, ArrayColumn> the columns of the rows, by column name
      */
-    protected $_columns = [];
+    protected array $_columns = [];
 
     /**
      * Enable the "Add after" button or not
@@ -34,9 +40,9 @@ abstract class Mage_Adminhtml_Block_System_Config_Form_Field_Array_Abstract exte
     /**
      * Rows cache
      *
-     * @var array|null
+     * @var array<string, \Maho\DataObject>|null the rows of the field, by row ID
      */
-    private $_arrayRowsCache;
+    private ?array $_arrayRowsCache = null;
 
     /**
      * Indication whether block is prepared to render or no
@@ -62,10 +68,9 @@ abstract class Mage_Adminhtml_Block_System_Config_Form_Field_Array_Abstract exte
     /**
      * Add a column to array-grid
      *
-     * @param string $name
-     * @param array $params
+     * @param array{label?: string, size?: int|string, style?: string, class?: string, renderer?: Mage_Core_Block_Abstract} $params
      */
-    public function addColumn($name, $params): void
+    public function addColumn(string $name, array $params): void
     {
         $this->_columns[$name] = [
             'label'     => empty($params['label']) ? 'Column' : $params['label'],
@@ -74,7 +79,7 @@ abstract class Mage_Adminhtml_Block_System_Config_Form_Field_Array_Abstract exte
             'class'     => empty($params['class']) ? null : $params['class'],
             'renderer'  => false,
         ];
-        if ((!empty($params['renderer'])) && ($params['renderer'] instanceof Mage_Core_Block_Abstract)) {
+        if (!empty($params['renderer'])) {
             $this->_columns[$name]['renderer'] = $params['renderer'];
         }
     }
@@ -106,9 +111,9 @@ abstract class Mage_Adminhtml_Block_System_Config_Form_Field_Array_Abstract exte
      *
      * Each row will be instance of \Maho\DataObject
      *
-     * @return array
+     * @return array<string, \Maho\DataObject> the rows of the field, by row ID
      */
-    public function getArrayRows()
+    public function getArrayRows(): array
     {
         if ($this->_arrayRowsCache !== null) {
             return $this->_arrayRowsCache;
@@ -159,6 +164,9 @@ abstract class Mage_Adminhtml_Block_System_Config_Form_Field_Array_Abstract exte
             . (isset($column['style']) ? ' style="' . $column['style'] . '"' : '') . '>';
     }
 
+    /**
+     * @return array<string, ArrayColumn> the columns of the rows, by column name
+     */
     public function getColumns(): array
     {
         return $this->_columns;

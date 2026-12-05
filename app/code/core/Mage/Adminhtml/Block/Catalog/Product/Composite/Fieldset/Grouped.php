@@ -51,11 +51,11 @@ class Mage_Adminhtml_Block_Catalog_Product_Composite_Fieldset_Grouped extends Ma
     /**
      * Retrieve array of associated products
      *
-     * @return array
+     * @return list<Mage_Catalog_Model_Product>
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    public function getAssociatedProducts()
+    public function getAssociatedProducts(): array
     {
         $product = $this->getProduct();
         /** @var Mage_Catalog_Model_Product_Type_Grouped $productType */

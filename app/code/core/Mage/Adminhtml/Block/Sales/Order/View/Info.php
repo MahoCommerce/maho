@@ -75,10 +75,9 @@ class Mage_Adminhtml_Block_Sales_Order_View_Info extends Mage_Adminhtml_Block_Sa
      * Find sort order for account data
      * Sort Order used as array key
      *
-     * @param int $sortOrder
-     * @return int
+     * @param array<int, array{label: ?string, value: ?string}> $data the account fields that have a place, by sort order
      */
-    protected function _prepareAccountDataSortOrder(array $data, $sortOrder)
+    protected function _prepareAccountDataSortOrder(array $data, int $sortOrder): int
     {
         if (isset($data[$sortOrder])) {
             return $this->_prepareAccountDataSortOrder($data, $sortOrder + 1);
@@ -90,9 +89,9 @@ class Mage_Adminhtml_Block_Sales_Order_View_Info extends Mage_Adminhtml_Block_Sa
      * Return array of additional account data
      * Value is option style array
      *
-     * @return array
+     * @return array<int, array{label: ?string, value: ?string}> the label and the value of each account field, by sort order
      */
-    public function getCustomerAccountData()
+    public function getCustomerAccountData(): array
     {
         $accountData = [];
 
@@ -105,7 +104,7 @@ class Mage_Adminhtml_Block_Sales_Order_View_Info extends Mage_Adminhtml_Block_Sa
             $attribute = $config->getAttribute($entityType, $row['code']);
             $sortOrder = $this->_prepareAccountDataSortOrder($accountData, (int) $attribute->getSortOrder() + 200);
             $accountData[$sortOrder] = [
-                'label' => $row['label'],
+                'label' => $this->escapeHtml($row['label']),
                 'value' => $this->escapeHtml($row['value']),
             ];
         }
@@ -125,7 +124,7 @@ class Mage_Adminhtml_Block_Sales_Order_View_Info extends Mage_Adminhtml_Block_Sa
                 $sortOrder  = (int) $attribute->getSortOrder();
                 $sortOrder  = $this->_prepareAccountDataSortOrder($accountData, $sortOrder);
                 $accountData[$sortOrder] = [
-                    'label' => $attribute->getFrontendLabel(),
+                    'label' => $this->escapeHtml($attribute->getFrontendLabel()),
                     'value' => $this->escapeHtml($value, ['br']),
                 ];
             }

@@ -35,7 +35,7 @@
                             <?= $this->escapeHtml($item->getName()) ?>
                         </td>
                         <td class="a-center weight ">
-                            <?= $this->escapeHtml($item->getWeight()) ?>
+                            <?= $item->getWeight() ?>
                         </td>
                         <td<?= $this->displayCustomsValue() ? '' : ' class="no-display"' ?>>
                             <input type="text" name="customs_value" class="input-text<?= $this->displayCustomsValue() ? ' validate-zero-or-greater' : '' ?>" value="<?= $this->formatPrice($item->getPrice()) ?>" size="10" onblur="packaging.recalcContainerWeightAndCustomsValue(this);">
