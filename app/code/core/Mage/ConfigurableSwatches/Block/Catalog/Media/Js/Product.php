@@ -15,10 +15,10 @@ class Mage_ConfigurableSwatches_Block_Catalog_Media_Js_Product extends Mage_Conf
     /**
      * Return array of single product -- current product
      *
-     * @return array
+     * @return list<Mage_Catalog_Model_Product>
      */
     #[\Override]
-    public function getProducts()
+    public function getProducts(): array
     {
         $product = Mage::registry('product');
 
@@ -49,10 +49,10 @@ class Mage_ConfigurableSwatches_Block_Catalog_Media_Js_Product extends Mage_Conf
     /**
      * instruct image image type to be loaded
      *
-     * @return array
+     * @return list<string>
      */
     #[\Override]
-    protected function _getImageSizes()
+    protected function _getImageSizes(): array
     {
         return ['image'];
     }

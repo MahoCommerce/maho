@@ -9,14 +9,16 @@
  */
 
 /**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  * @phpstan-type FormattedTierPrice array{
- *     price_id?: int,
- *     website_id?: int,
- *     all_groups?: int,
- *     cust_group: int,
- *     price: float|string,
+ *     price_id?: DbValue,
+ *     website_id?: DbValue,
+ *     all_groups?: DbValue,
+ *     cust_group: DbValue,
+ *     price: DbValue,
  *     price_qty: float|int,
- *     website_price: float|string,
+ *     website_price: DbValue,
+ *     is_percent?: bool|int,
  *     savePercent: float,
  *     formated_price: string,
  *     formated_price_incl_tax: string,

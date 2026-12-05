@@ -8,6 +8,9 @@
  * @package Mage_Rss
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Rss_Block_Catalog_NotifyStock extends Mage_Rss_Block_Abstract
 {
     /**
@@ -83,9 +86,9 @@ class Mage_Rss_Block_Catalog_NotifyStock extends Mage_Rss_Block_Abstract
     /**
      * Adds single product to feed
      *
-     * @param array $args
+     * @param array{rssObj: Mage_Rss_Model_Rss, product: Mage_Catalog_Model_Product, globalQty: float, row: array<string, DbValue>, idx: int} $args
      */
-    public function addNotifyItemXmlCallback($args): void
+    public function addNotifyItemXmlCallback(array $args): void
     {
         $product = $args['product'];
         $product->setData($args['row']);
