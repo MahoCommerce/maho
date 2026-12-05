@@ -12,7 +12,16 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View_Sales extends Mage_Adminhtml_B
 {
     protected ?Mage_Sales_Model_Resource_Sale_Collection $_collection = null;
 
+    /**
+     * The sales by website ID, store group ID and store ID
+     *
+     * @var array<int, array<int, array<int, \Maho\DataObject>>>|null
+     */
     protected ?array $_groupedCollection = null;
+
+    /**
+     * @var array<int, int>
+     */
     protected array $_websiteCounts = [];
 
     /**
@@ -72,6 +81,9 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View_Sales extends Mage_Adminhtml_B
         return $this->_websiteCounts[$websiteId] ?? 0;
     }
 
+    /**
+     * @return array<int, array<int, array<int, \Maho\DataObject>>>|null
+     */
     public function getRows(): ?array
     {
         return $this->_groupedCollection;
