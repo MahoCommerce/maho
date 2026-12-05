@@ -13,14 +13,14 @@ declare(strict_types=1);
 class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Adminhtml_Block_Widget_Container
 {
     protected ?Mage_Adminhtml_Model_System_Store $_storeModel = null;
-    /** @var array<string, array<int|string, string>> */
+    /** @var array<string, array<int|string, string>> the result of getAttributes(), by entity type */
     protected array $_attributes = [];
     protected ?string $_addMapButtonHtml = null;
     protected ?string $_removeMapButtonHtml = null;
     protected ?string $_shortDateFormat = null;
 
     /**
-     * @var array<string, string>|null
+     * @var array<string, string>|null the name of each store view, by store code
      */
     protected ?array $_filterStores = null;
 
@@ -46,7 +46,7 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
     }
 
     /**
-     * @return array<int|string, string>
+     * @return array<int|string, string> the label of each attribute, by attribute code, with '' for no choice
      */
     public function getAttributes(string $entityType): array
     {
@@ -104,7 +104,7 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
     }
 
     /**
-     * @return array<int, string>
+     * @return array<int, string> the database field of each mapping row of the profile, by row
      */
     public function getMappings(string $entityType): array
     {
@@ -139,7 +139,7 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
     }
 
     /**
-     * @return array<int|string, string>
+     * @return array<int|string, string> the label of each product type, by type code, with '' for any type
      */
     public function getProductTypeFilterOptions(): array
     {
@@ -149,7 +149,7 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
     }
 
     /**
-     * @return array<int|string, string>
+     * @return array<int|string, string> the name of each attribute set, by attribute set ID, with '' for any set
      */
     public function getProductAttributeSetFilterOptions(): array
     {
@@ -168,7 +168,7 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
     }
 
     /**
-     * @return array<int|string, string>
+     * @return array<int|string, string> the label of each visibility, by visibility value, with '' for any visibility
      */
     public function getProductVisibilityFilterOptions(): array
     {
@@ -178,7 +178,7 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
     }
 
     /**
-     * @return array<int|string, string>
+     * @return array<int|string, string> the label of each status, by status value, with '' for any status
      */
     public function getProductStatusFilterOptions(): array
     {
@@ -188,7 +188,7 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
     }
 
     /**
-     * @return array<string, string>
+     * @return array<string, string> the name of each store view, by store code
      */
     public function getStoreFilterOptions(): array
     {
@@ -202,7 +202,7 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
     }
 
     /**
-     * @return array<int|string, string>
+     * @return array<int|string, string> the code of each customer group, by group ID, with '' for any group
      */
     public function getCustomerGroupFilterOptions(): array
     {

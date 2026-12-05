@@ -25,7 +25,7 @@ class Mage_Adminhtml_Block_Sales_Order_View_History extends Mage_Adminhtml_Block
     }
 
     /**
-     * @return array<string, string>
+     * @return array<string, string> the label of each status, by status code
      */
     public function getStatuses(): array
     {

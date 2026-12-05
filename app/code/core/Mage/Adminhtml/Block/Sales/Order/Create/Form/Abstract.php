@@ -71,7 +71,7 @@ abstract class Mage_Adminhtml_Block_Sales_Order_Create_Form_Abstract extends Mag
     /**
      * Return array of additional form element types by type
      *
-     * @return array<string, string>
+     * @return array<string, string> the element class of each extra input type, by input type
      */
     protected function _getAdditionalFormElementTypes(): array
     {
@@ -85,7 +85,7 @@ abstract class Mage_Adminhtml_Block_Sales_Order_Create_Form_Abstract extends Mag
     /**
      * Return array of additional form element renderers by element id
      *
-     * @return array<string, \Maho\Data\Form\Element\Renderer\RendererInterface|false>
+     * @return array<string, \Maho\Data\Form\Element\Renderer\RendererInterface|false> the renderer of each extra input type, by input type
      */
     protected function _getAdditionalFormElementRenderers(): array
     {
@@ -107,7 +107,7 @@ abstract class Mage_Adminhtml_Block_Sales_Order_Create_Form_Abstract extends Mag
     /**
      * Add rendering EAV attributes to Form element
      *
-     * @param array<string, Mage_Customer_Model_Attribute> $attributes
+     * @param array<string, Mage_Customer_Model_Attribute> $attributes the attributes, by attribute code
      */
     protected function _addAttributesToForm(array $attributes, \Maho\Data\Form\AbstractForm $form): static
     {

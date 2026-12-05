@@ -69,7 +69,7 @@ class Mage_Adminhtml_Block_Sales_Transactions_Detail_Grid extends Mage_Adminhtml
     /**
      * Retrieve Transaction additional info
      *
-     * @return array<string, mixed>
+     * @return array<string, mixed> the raw details of the transaction that the payment gateway sent, by name
      */
     public function getTransactionAdditionalInfo(): array
     {

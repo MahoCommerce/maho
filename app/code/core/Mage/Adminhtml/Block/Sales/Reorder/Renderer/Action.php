@@ -10,6 +10,9 @@
 
 /**
  * @extends Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract<Mage_Sales_Model_Order>
+ * One link of the action column.
+ * - @: the HTML attributes of the link, by name
+ * - #: the text of the link
  * @phpstan-type LinkAction array{'@': array<string, string>, '#': string}
  */
 class Mage_Adminhtml_Block_Sales_Reorder_Renderer_Action extends Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract

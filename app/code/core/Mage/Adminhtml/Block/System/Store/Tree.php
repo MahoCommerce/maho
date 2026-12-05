@@ -44,7 +44,7 @@ class Mage_Adminhtml_Block_System_Store_Tree extends Mage_Adminhtml_Block_Widget
     /**
      * Get table data
      *
-     * @return array<int, array{object: Mage_Core_Model_Website, storeGroups: array<int, array{object: Mage_Core_Model_Store_Group, stores: array<int, array{object: Mage_Core_Model_Store}>, count: int}>, count: int}>
+     * @return array<int, array{object: Mage_Core_Model_Website, storeGroups: array<int, array{object: Mage_Core_Model_Store_Group, stores: array<int, array{object: Mage_Core_Model_Store}>, count: int}>, count: int}> the websites with their stores and their store views, each by ID; count is the number of rows that the entry spans
      */
     public function getTableData(): array
     {

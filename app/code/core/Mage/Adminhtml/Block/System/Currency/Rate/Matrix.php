@@ -58,8 +58,8 @@ class Mage_Adminhtml_Block_System_Currency_Rate_Matrix extends Mage_Adminhtml_Bl
     }
 
     /**
-     * @param array<string, array<string, float|null>>|null $array
-     * @return array<string, array<string, ?string>>|null
+     * @param array<string, array<string, float|null>>|null $array the rate of each currency, by currency code and by base currency code
+     * @return array<string, array<string, ?string>>|null the formatted rate of each currency, by currency code and by base currency code
      */
     protected function _prepareRates(?array $array): ?array
     {

@@ -18,7 +18,7 @@
 class Mage_Adminhtml_Block_Catalog_Product_Widget_Chooser extends Mage_Adminhtml_Block_Widget_Grid
 {
     /**
-     * @var array<array-key, string>
+     * @var array<array-key, string> the IDs of the selected products, as the widget parameter gives them
      */
     protected array $_selectedProducts = [];
 
@@ -249,7 +249,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Widget_Chooser extends Mage_Adminhtml
     }
 
     /**
-     * @param array<array-key, string> $selectedProducts
+     * @param array<array-key, string> $selectedProducts the IDs of the selected products, as the widget parameter gives them
      */
     public function setSelectedProducts(array $selectedProducts): static
     {
@@ -258,7 +258,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Widget_Chooser extends Mage_Adminhtml
     }
 
     /**
-     * @return array<array-key, string>
+     * @return array<array-key, string> the IDs of the selected products, as the widget parameter gives them
      */
     public function getSelectedProducts(): array
     {

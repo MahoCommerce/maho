@@ -11,7 +11,7 @@
 class Mage_Adminhtml_Block_Catalog_Category_Widget_Chooser extends Mage_Adminhtml_Block_Catalog_Category_Abstract
 {
     /**
-     * @var array<int, string>
+     * @var array<int, string> the IDs of the selected categories, as the widget parameter gives them
      */
     protected array $_selectedCategories = [];
 
@@ -27,7 +27,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Widget_Chooser extends Mage_Adminhtm
     }
 
     /**
-     * @param list<string> $selectedCategories
+     * @param list<string> $selectedCategories the IDs of the selected categories, as the widget parameter gives them
      */
     public function setSelectedCategories(array $selectedCategories): static
     {
@@ -36,7 +36,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Widget_Chooser extends Mage_Adminhtm
     }
 
     /**
-     * @return array<int, string>
+     * @return array<int, string> the IDs of the selected categories, as the widget parameter gives them
      */
     public function getSelectedCategories(): array
     {

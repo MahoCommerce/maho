@@ -206,7 +206,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Group extends Mage_Adm
     /**
      * Retrieve grouped products
      *
-     * @return array<int, array{qty: ?float, position: ?int}>
+     * @return array<int, array{qty: ?float, position: ?int}> the default quantity and the position of each selected product, by product ID
      */
     public function getSelectedGroupedProducts(): array
     {

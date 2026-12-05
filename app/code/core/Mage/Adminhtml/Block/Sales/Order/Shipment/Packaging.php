@@ -90,7 +90,7 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
     /**
      * Return container types of carrier
      *
-     * @return array<int|string, string>
+     * @return array<int|string, string> the label of each container type, by its code at the carrier
      */
     public function getContainers(): array
     {
@@ -113,7 +113,7 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
     /**
      * Get codes of customizable container types of carrier
      *
-     * @return list<string>
+     * @return list<string> the codes of the containers whose size the admin can enter
      */
     protected function _getCustomizableContainers(): array
     {
@@ -176,7 +176,7 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
     /**
      * Get packed products in packages
      *
-     * @return array<array-key, array{params: array<string, string>, items: array<array-key, array<string, string>>}>|string
+     * @return array<array-key, array{params: array<string, string>, items: array<array-key, array<string, string>>}>|string the packages of the shipment, each with its parameters and its items, or the stored value when it does not decode
      */
     public function getPackages(): array|string
     {
@@ -228,7 +228,7 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
     /**
      * Return delivery confirmation types of current carrier
      *
-     * @return array<int|string, string>
+     * @return array<int|string, string> the label of each confirmation type, by its code at the carrier
      */
     public function getDeliveryConfirmationTypes(): array
     {
@@ -276,7 +276,7 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
     /**
      * Return content types of package
      *
-     * @return array<int|string, string>
+     * @return array<int|string, string> the label of each content type, by its code at the carrier
      */
     public function getContentTypes(): array
     {

@@ -134,7 +134,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery_Content extends M
     }
 
     /**
-     * @return array<string, array{label: string, name: string, scope: string, field: string}>
+     * @return array<string, array{label: string, name: string, scope: string, field: string}> the image roles of the product, such as image and thumbnail, by attribute code
      */
     public function getImageTypes(): array
     {

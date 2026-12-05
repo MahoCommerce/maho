@@ -220,7 +220,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Upsell extends Mage_Adminhtm
     /**
      * Retrieve upsell products
      *
-     * @return array<int, array{position: ?int}>
+     * @return array<int, array{position: ?int}> the link data of each selected product, by product ID
      */
     public function getSelectedUpsellProducts(): array
     {

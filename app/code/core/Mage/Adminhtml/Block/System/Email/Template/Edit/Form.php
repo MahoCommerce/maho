@@ -142,7 +142,7 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit_Form extends Mage_Adminhtm
     /**
      * Retrieve variables to insert into email
      *
-     * @return list<array<string, mixed>>
+     * @return list<array<string, mixed>> the groups of variables that the insert variable dialog shows, each with its label and its variables
      */
     public function getVariables(): array
     {

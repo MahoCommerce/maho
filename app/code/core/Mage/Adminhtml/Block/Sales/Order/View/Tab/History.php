@@ -9,6 +9,9 @@
  */
 
 /**
+ * One entry of the order history tab: a status comment, an invoice, a credit memo, a shipment or a tracking number.
+ * - title: the label of the entry
+ * - notified: the customer notification flag of the entry, null when the entry has none
  * @phpstan-type HistoryItem array{title: string, notified: bool|int|null, comment: ?string, created_at: DateTimeInterface}
  */
 class Mage_Adminhtml_Block_Sales_Order_View_Tab_History extends Mage_Adminhtml_Block_Template implements Mage_Adminhtml_Block_Widget_Tab_Interface

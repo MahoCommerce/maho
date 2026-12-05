@@ -16,7 +16,7 @@ class Mage_Adminhtml_Block_Sales_Order_Totals_Tax extends Mage_Tax_Block_Sales_O
     /**
      * Get full information about taxes applied to order
      *
-     * @return list<array{tax_amount: float|string, base_tax_amount: float|string, hidden_tax_amount?: float, title: DbValue, percent: DbValue}>
+     * @return list<array{tax_amount: float|string, base_tax_amount: float|string, hidden_tax_amount?: float, title: DbValue, percent: DbValue}> the amount of each tax rate of the order
      */
     public function getFullTaxInfo(): array
     {

@@ -11,7 +11,7 @@
 class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
 {
     /**
-     * @var array<int>|null
+     * @var array<int>|null the IDs of the store views that the switcher shows, null for all
      */
     protected ?array $_storeIds = null;
 
@@ -158,7 +158,7 @@ class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
     }
 
     /**
-     * @param array<int>|null $storeIds
+     * @param array<int>|null $storeIds the IDs of the store views that the switcher shows, null for all
      */
     public function setStoreIds(?array $storeIds): static
     {
@@ -167,7 +167,7 @@ class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
     }
 
     /**
-     * @return array<int>|null
+     * @return array<int>|null the IDs of the store views that the switcher shows, null for all
      */
     public function getStoreIds(): ?array
     {

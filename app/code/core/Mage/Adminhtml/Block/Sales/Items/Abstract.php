@@ -13,14 +13,14 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
     /**
      * The block type, the template and the block instance of each item renderer, by product type
      *
-     * @var array<string, array{block: string, template: string, renderer: Mage_Core_Block_Abstract|null}>
+     * @var array<string, array{block: string, template: string, renderer: Mage_Core_Block_Abstract|null}> the renderer of each product type, by product type code
      */
     protected array $_itemRenders = [];
 
     /**
      * The block type, the template and the block instance of each column renderer, by column name
      *
-     * @var array<string, array{block: string, template: string, renderer: Mage_Core_Block_Abstract|null}>
+     * @var array<string, array{block: string, template: string, renderer: Mage_Core_Block_Abstract|null}> the renderer of each column, by column name
      */
     protected array $_columnRenders = [];
 

@@ -9,6 +9,9 @@
  */
 
 /**
+ * One part of the breadcrumb of a config path that uses the email template.
+ * - url: the URL of the config section, only on the parts that link to it
+ * - scope: the website or store view of the config value, only on the last part
  * @phpstan-type PathPart array{title: string, url?: string, scope?: string}
  */
 class Mage_Adminhtml_Block_System_Email_Template_Edit extends Mage_Adminhtml_Block_Widget
@@ -342,7 +345,7 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit extends Mage_Adminhtml_Blo
     /**
      * Convert xml config paths to decorated names
      *
-     * @param list<array{path: string, scope?: string, scope_id?: int|string}> $paths
+     * @param list<array{path: string, scope?: string, scope_id?: int|string}> $paths the config paths that use the template, with the scope and the scope ID of the config rows as the database gives them
      * @return list<list<PathPart>>
      */
     protected function _getSystemConfigPathsParts(array $paths): array

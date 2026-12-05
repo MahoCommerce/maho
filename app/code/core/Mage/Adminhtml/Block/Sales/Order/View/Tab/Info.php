@@ -34,7 +34,7 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_Info extends Mage_Adminhtml_Bloc
     /**
      * Retrieve order totals block settings
      *
-     * @return array<string, bool>
+     * @return array<string, bool> the settings of the totals block, by name
      */
     #[\Override]
     public function getOrderTotalData(): array
@@ -47,7 +47,7 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_Info extends Mage_Adminhtml_Bloc
     }
 
     /**
-     * @return array<string, bool>
+     * @return array<string, bool> the settings of the order info block, by name
      */
     #[\Override]
     public function getOrderInfoData(): array

@@ -9,6 +9,9 @@
  */
 
 /**
+ * One column of the field rows.
+ * - size: the size attribute of the input, false for none
+ * - renderer: the block that renders the cell, false for a text input
  * @phpstan-type ArrayColumn array{label: string, size: int|string|false, style: ?string, class: ?string, renderer: Mage_Core_Block_Abstract|false}
  */
 abstract class Mage_Adminhtml_Block_System_Config_Form_Field_Array_Abstract extends Mage_Adminhtml_Block_System_Config_Form_Field
@@ -16,7 +19,7 @@ abstract class Mage_Adminhtml_Block_System_Config_Form_Field_Array_Abstract exte
     /**
      * Grid columns
      *
-     * @var array<string, ArrayColumn>
+     * @var array<string, ArrayColumn> the columns of the rows, by column name
      */
     protected array $_columns = [];
 
@@ -37,7 +40,7 @@ abstract class Mage_Adminhtml_Block_System_Config_Form_Field_Array_Abstract exte
     /**
      * Rows cache
      *
-     * @var array<string, \Maho\DataObject>|null
+     * @var array<string, \Maho\DataObject>|null the rows of the field, by row ID
      */
     private ?array $_arrayRowsCache = null;
 
@@ -108,7 +111,7 @@ abstract class Mage_Adminhtml_Block_System_Config_Form_Field_Array_Abstract exte
      *
      * Each row will be instance of \Maho\DataObject
      *
-     * @return array<string, \Maho\DataObject>
+     * @return array<string, \Maho\DataObject> the rows of the field, by row ID
      */
     public function getArrayRows(): array
     {
@@ -162,7 +165,7 @@ abstract class Mage_Adminhtml_Block_System_Config_Form_Field_Array_Abstract exte
     }
 
     /**
-     * @return array<string, ArrayColumn>
+     * @return array<string, ArrayColumn> the columns of the rows, by column name
      */
     public function getColumns(): array
     {

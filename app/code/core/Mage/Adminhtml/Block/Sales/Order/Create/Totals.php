@@ -10,7 +10,7 @@
 
 class Mage_Adminhtml_Block_Sales_Order_Create_Totals extends Mage_Adminhtml_Block_Sales_Order_Create_Abstract
 {
-    /** @var array<string, Mage_Core_Block_Abstract>|null */
+    /** @var array<string, Mage_Core_Block_Abstract>|null the renderer of each total, by total code */
     protected ?array $_totalRenderers = null;
     protected string $_defaultRenderer = 'adminhtml/sales_order_create_totals_default';
 
@@ -21,7 +21,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Totals extends Mage_Adminhtml_Bloc
     }
 
     /**
-     * @return array<string, Mage_Sales_Model_Quote_Address_Total>
+     * @return array<string, Mage_Sales_Model_Quote_Address_Total> the totals of the quote, by total code
      */
     public function getTotals(): array
     {

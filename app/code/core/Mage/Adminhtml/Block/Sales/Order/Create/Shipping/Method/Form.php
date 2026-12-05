@@ -10,7 +10,7 @@
 
 class Mage_Adminhtml_Block_Sales_Order_Create_Shipping_Method_Form extends Mage_Adminhtml_Block_Sales_Order_Create_Abstract
 {
-    /** @var array<string, list<Mage_Sales_Model_Quote_Address_Rate>>|null */
+    /** @var array<string, list<Mage_Sales_Model_Quote_Address_Rate>>|null the shipping rates by carrier code */
     protected ?array $_rates = null;
 
     public function __construct()
@@ -32,7 +32,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Shipping_Method_Form extends Mage_
     /**
      * Retrieve array of shipping rates groups
      *
-     * @return array<string, list<Mage_Sales_Model_Quote_Address_Rate>>
+     * @return array<string, list<Mage_Sales_Model_Quote_Address_Rate>> the shipping rates by carrier code
      */
     public function getShippingRates(): array
     {

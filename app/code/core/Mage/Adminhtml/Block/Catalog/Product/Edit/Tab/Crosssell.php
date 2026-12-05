@@ -213,7 +213,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Crosssell extends Mage_Admin
     /**
      * Retrieve crosssell products
      *
-     * @return array<int, array{position: ?int}>
+     * @return array<int, array{position: ?int}> the link data of each selected product, by product ID
      */
     public function getSelectedCrossSellProducts(): array
     {
