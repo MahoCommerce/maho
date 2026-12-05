@@ -8,28 +8,34 @@
  * @package Mage_Catalog
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * @phpstan-type ProductAttributeInfo array{entity_type_id: int, attribute_id: int, table: string|null, is_global: int}
+ * @phpstan-type CategoryAttributeInfo array{entity_type_id: int, attribute_id: int, table: string|null, is_global: int, is_static: bool}
+ * @phpstan-type RewriteData array{store_id: int, category_id: int|null, product_id: int|null, id_path: string, request_path: string, target_path: string, is_system: int, options?: string}
+ */
 class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstract
 {
     /**
      * Stores configuration array
      *
-     * @var array
+     * @var array<int, Mage_Core_Model_Store>|null
      */
-    protected $_stores;
+    protected ?array $_stores = null;
 
     /**
      * Category attribute properties cache
      *
-     * @var array
+     * @var array<string, CategoryAttributeInfo>
      */
-    protected $_categoryAttributes          = [];
+    protected array $_categoryAttributes = [];
 
     /**
      * Product attribute properties cache
      *
-     * @var array
+     * @var array<string, ProductAttributeInfo>
      */
-    protected $_productAttributes           = [];
+    protected array $_productAttributes = [];
 
     /**
      * Limit products for select
@@ -52,9 +58,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
      */
     public function getStores($storeId = null)
     {
-        if ($this->_stores === null) {
-            $this->_stores = $this->_prepareStoreRootCategories(Mage::app()->getStores());
-        }
+        $this->_stores ??= $this->_prepareStoreRootCategories(Mage::app()->getStores());
         if ($storeId && isset($this->_stores[$storeId])) {
             return $this->_stores[$storeId];
         }
@@ -177,11 +181,9 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Validate array of request paths. Return first not used path in case if validations passed
      *
-     * @param array $paths
-     * @param int $storeId
-     * @return false | string
+     * @param list<string> $paths
      */
-    public function checkRequestPaths($paths, $storeId)
+    public function checkRequestPaths(array $paths, int $storeId): string|false
     {
         $adapter = $this->_getWriteAdapter();
         $select = $adapter->select()
@@ -201,12 +203,11 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Prepare rewrites for condition
      *
-     * @param int $storeId
-     * @param int|string|array|false $categoryIds
-     * @param int|array $productIds
-     * @return array
+     * @param list<int>|false|null $categoryIds null selects the rewrites without category, false does not filter
+     * @param list<int>|null $productIds null selects the rewrites without product
+     * @return array<string, \Maho\DataObject> the rewrites by ID path
      */
-    public function prepareRewrites($storeId, $categoryIds = null, $productIds = null)
+    public function prepareRewrites(int $storeId, array|false|null $categoryIds = null, ?array $productIds = null): array
     {
         $rewrites   = [];
         $adapter    = $this->_getWriteAdapter();
@@ -218,7 +219,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
         if ($categoryIds === null) {
             $select->where('category_id IS NULL');
         } elseif ($categoryIds) {
-            $catIds = is_array($categoryIds) ? $categoryIds : [$categoryIds];
+            $catIds = $categoryIds;
 
             // Check maybe we request products and root category id is within categoryIds,
             // it's a separate case because root category products are stored with NULL categoryId
@@ -256,11 +257,9 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Save rewrite URL
      *
-     * @param array $rewriteData
-     * @param \Maho\DataObject|Mage_Core_Model_Url_Rewrite $rewrite
-     * @return $this
+     * @param RewriteData $rewriteData
      */
-    public function saveRewrite($rewriteData, $rewrite)
+    public function saveRewrite(array $rewriteData, ?\Maho\DataObject $rewrite): static
     {
         if ($rewrite && $rewrite->getId() && $this->isRewriteUnchanged($rewriteData, $rewrite)) {
             return $this;
@@ -321,10 +320,9 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Saves rewrite history
      *
-     * @param array $rewriteData
-     * @return $this
+     * @param RewriteData $rewriteData
      */
-    public function saveRewriteHistory($rewriteData)
+    public function saveRewriteHistory(array $rewriteData): static
     {
         $rewriteData = new \Maho\DataObject($rewriteData);
         // check if rewrite exists with save request_path
@@ -351,10 +349,10 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
             $attribute = $this->getCategoryModel()->getResource()->getAttribute($attributeCode);
 
             $this->_categoryAttributes[$attributeCode] = [
-                'entity_type_id' => $attribute->getEntityTypeId(),
-                'attribute_id'   => $attribute->getId(),
+                'entity_type_id' => (int) $attribute->getEntityTypeId(),
+                'attribute_id'   => (int) $attribute->getId(),
                 'table'          => $attribute->getBackend()->getTable(),
-                'is_global'      => $attribute->getIsGlobal(),
+                'is_global'      => (int) $attribute->getIsGlobal(),
                 'is_static'      => $attribute->isStatic(),
             ];
             unset($attribute);
@@ -388,29 +386,23 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Retrieve category attributes
      *
-     * @param string $attributeCode
-     * @param int|array $categoryIds
-     * @param int $storeId
-     * @return array
+     * @param list<int> $categoryIds
+     * @return array<int, DbValue> the values by category ID
      */
-    protected function _getCategoryAttribute($attributeCode, $categoryIds, $storeId)
+    protected function _getCategoryAttribute(string $attributeCode, array $categoryIds, int $storeId): array
     {
         $adapter = $this->_getWriteAdapter();
         if (!isset($this->_categoryAttributes[$attributeCode])) {
             $attribute = $this->getCategoryModel()->getResource()->getAttribute($attributeCode);
 
             $this->_categoryAttributes[$attributeCode] = [
-                'entity_type_id' => $attribute->getEntityTypeId(),
-                'attribute_id'   => $attribute->getId(),
+                'entity_type_id' => (int) $attribute->getEntityTypeId(),
+                'attribute_id'   => (int) $attribute->getId(),
                 'table'          => $attribute->getBackend()->getTable(),
-                'is_global'      => $attribute->getIsGlobal(),
+                'is_global'      => (int) $attribute->getIsGlobal(),
                 'is_static'      => $attribute->isStatic(),
             ];
             unset($attribute);
-        }
-
-        if (!is_array($categoryIds)) {
-            $categoryIds = [$categoryIds];
         }
 
         $attributeTable = $this->_categoryAttributes[$attributeCode]['table'];
@@ -454,7 +446,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
 
         $attributes = [];
         foreach ($rowSet as $row) {
-            $attributes[$row['entity_id']] = $row['value'];
+            $attributes[(int) $row['entity_id']] = $row['value'];
         }
         unset($rowSet);
         foreach ($categoryIds as $categoryId) {
@@ -478,10 +470,10 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
             $attribute = $this->getProductModel()->getResource()->getAttribute($attributeCode);
 
             $this->_productAttributes[$attributeCode] = [
-                'entity_type_id' => $attribute->getEntityTypeId(),
-                'attribute_id'   => $attribute->getId(),
+                'entity_type_id' => (int) $attribute->getEntityTypeId(),
+                'attribute_id'   => (int) $attribute->getId(),
                 'table'          => $attribute->getBackend()->getTable(),
-                'is_global'      => $attribute->getIsGlobal(),
+                'is_global'      => (int) $attribute->getIsGlobal(),
             ];
             unset($attribute);
         }
@@ -514,29 +506,24 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Retrieve product attribute
      *
-     * @param string $attributeCode
-     * @param int|array $productIds
-     * @param int|string $storeId
-     * @return array
+     * @param list<int> $productIds
+     * @return array<int, DbValue> the values by product ID
      */
-    public function _getProductAttribute($attributeCode, $productIds, $storeId)
+    public function _getProductAttribute(string $attributeCode, array $productIds, int $storeId): array
     {
         $adapter = $this->_getReadAdapter();
         if (!isset($this->_productAttributes[$attributeCode])) {
             $attribute = $this->getProductModel()->getResource()->getAttribute($attributeCode);
 
             $this->_productAttributes[$attributeCode] = [
-                'entity_type_id' => $attribute->getEntityTypeId(),
-                'attribute_id'   => $attribute->getId(),
+                'entity_type_id' => (int) $attribute->getEntityTypeId(),
+                'attribute_id'   => (int) $attribute->getId(),
                 'table'          => $attribute->getBackend()->getTable(),
-                'is_global'      => $attribute->getIsGlobal(),
+                'is_global'      => (int) $attribute->getIsGlobal(),
             ];
             unset($attribute);
         }
 
-        if (!is_array($productIds)) {
-            $productIds = [$productIds];
-        }
         $bind = ['attribute_id' => $this->_productAttributes[$attributeCode]['attribute_id']];
         $select = $adapter->select();
         $attributeTable = $this->_productAttributes[$attributeCode]['table'];
@@ -568,7 +555,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
 
         $attributes = [];
         foreach ($rowSet as $row) {
-            $attributes[$row['entity_id']] = $row['value'];
+            $attributes[(int) $row['entity_id']] = $row['value'];
         }
         unset($rowSet);
         foreach ($productIds as $productId) {
@@ -597,10 +584,10 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Prepare stores root categories
      *
-     * @param Mage_Core_Model_Store[] $stores
-     * @return Mage_Core_Model_Store[]
+     * @param array<int, Mage_Core_Model_Store> $stores
+     * @return array<int, Mage_Core_Model_Store>
      */
-    protected function _prepareStoreRootCategories($stores)
+    protected function _prepareStoreRootCategories(array $stores): array
     {
         $rootCategoryIds = [];
         foreach ($stores as $store) {
@@ -626,21 +613,15 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
      * Retrieve categories objects
      * Either $categoryIds or $path (with ending slash) must be specified
      *
-     * @param int|array|null $categoryIds
-     * @param int $storeId
-     * @param string $path
-     * @return array
+     * @param array<int|string>|null $categoryIds
+     * @return array<int, \Maho\DataObject> the categories by ID
      */
-    protected function _getCategories($categoryIds, $storeId = null, $path = null)
+    protected function _getCategories(?array $categoryIds, ?int $storeId = null, ?string $path = null): array
     {
         $isActiveAttribute = Mage::getSingleton('eav/config')
             ->getAttribute(Mage_Catalog_Model_Category::ENTITY, 'is_active');
         $categories        = [];
         $adapter           = $this->_getReadAdapter();
-
-        if (!is_array($categoryIds)) {
-            $categoryIds = [$categoryIds];
-        }
         $isActiveExpr = $adapter->getCheckSql('c.value_id > 0', 'c.value', 'd.value');
         $select = $adapter->select()
             ->from(['main_table' => $this->getTable('catalog/category')], [
@@ -705,7 +686,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
             $category->setStoreId($storeId);
             $this->_prepareCategoryParentId($category);
 
-            $categories[$category->getId()] = $category;
+            $categories[(int) $category->getId()] = $category;
         }
         unset($rowSet);
 
@@ -738,21 +719,20 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
             return false;
         }
 
-        $categories = $this->_getCategories($categoryId, $storeId);
+        $categories = $this->_getCategories([$categoryId], $storeId);
         return $categories[$categoryId] ?? false;
     }
 
     /**
      * Retrieve categories data objects by their ids. Return only categories that belong to specified store.
      *
-     * @param int|array $categoryIds
-     * @param int $storeId
-     * @return Mage_Catalog_Model_Category[]|false
+     * @param array<int|string> $categoryIds
+     * @return array<int, \Maho\DataObject> the categories by ID
      */
-    public function getCategories($categoryIds, $storeId)
+    public function getCategories(array $categoryIds, int $storeId): array
     {
         if (!$categoryIds || !$storeId) {
-            return false;
+            return [];
         }
 
         return $this->_getCategories($categoryIds, $storeId);
@@ -819,16 +799,11 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Retrieve product ids by category
      *
-     * @param \Maho\DataObject|int $category
-     * @return array
+     * @return list<int>
      */
-    public function getProductIdsByCategory($category)
+    public function getProductIdsByCategory(\Maho\DataObject $category): array
     {
-        if ($category instanceof \Maho\DataObject) {
-            $categoryId = $category->getId();
-        } else {
-            $categoryId = $category;
-        }
+        $categoryId = $category->getId();
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()
             ->from($this->getTable('catalog/category_product'), ['product_id'])
@@ -836,28 +811,20 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
             ->order('product_id');
         $bind = ['category_id' => $categoryId];
 
-        return $adapter->fetchCol($select, $bind);
+        return array_map(intval(...), $adapter->fetchCol($select, $bind));
     }
 
     /**
      * Retrieve Product data objects
      *
-     * @param int|array|null $productIds
-     * @param int $storeId
-     * @param int $entityId
-     * @param int $lastEntityId
-     * @return array
+     * @param list<int>|null $productIds null loads every product of the website of the store
+     * @return array<int, \Maho\DataObject> the products by ID
      */
-    protected function _getProducts($productIds, $storeId, $entityId, &$lastEntityId)
+    protected function _getProducts(?array $productIds, int $storeId, int $entityId, int &$lastEntityId): array
     {
         $products   = [];
         $websiteId  = Mage::app()->getStore($storeId)->getWebsiteId();
         $adapter    = $this->_getReadAdapter();
-        if ($productIds !== null) {
-            if (!is_array($productIds)) {
-                $productIds = [$productIds];
-            }
-        }
         $bind = [
             'website_id' => (int) $websiteId,
             'entity_id'  => (int) $entityId,
@@ -883,8 +850,8 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
             $product->setIdFieldName('entity_id');
             $product->setCategoryIds([]);
             $product->setStoreId($storeId);
-            $products[$product->getId()] = $product;
             $lastEntityId = (int) $product->getId();
+            $products[$lastEntityId] = $product;
         }
 
         unset($rowSet);
@@ -925,18 +892,16 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     public function getProduct($productId, $storeId)
     {
         $entityId = 0;
-        $products = $this->_getProducts($productId, $storeId, 0, $entityId);
+        $products = $this->_getProducts([$productId], $storeId, 0, $entityId);
         return $products[$productId] ?? false;
     }
 
     /**
      * Retrieve Product data obects for store
      *
-     * @param int $storeId
-     * @param int $lastEntityId
-     * @return Mage_Catalog_Model_Product[]
+     * @return array<int, \Maho\DataObject> the products by ID
      */
-    public function getProductsByStore($storeId, &$lastEntityId)
+    public function getProductsByStore(int $storeId, int &$lastEntityId): array
     {
         return $this->_getProducts(null, $storeId, $lastEntityId, $lastEntityId);
     }
@@ -944,10 +909,9 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Retrieve Product data objects in category
      *
-     * @param int $lastEntityId
-     * @return array
+     * @return array<int, \Maho\DataObject> the products by ID
      */
-    public function getProductsByCategory(\Maho\DataObject $category, &$lastEntityId)
+    public function getProductsByCategory(\Maho\DataObject $category, int &$lastEntityId): array
     {
         $productIds = $this->getProductIdsByCategory($category);
         if (!$productIds) {
@@ -1012,10 +976,9 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
      *
      * @param int $productId Product entity Id
      * @param int $storeId Store Id for rewrites
-     * @param array $excludeCategoryIds Array of category Ids that should be skipped
-     * @return $this
+     * @param list<int> $excludeCategoryIds Array of category Ids that should be skipped
      */
-    public function clearProductRewrites($productId, $storeId, $excludeCategoryIds = [])
+    public function clearProductRewrites(int $productId, int $storeId, array $excludeCategoryIds = []): static
     {
         $where = [
             'product_id = ?' => $productId,
@@ -1138,11 +1101,9 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
      * it handles direct rewrites to product without defined category (category_id IS NULL) whilst that routines
      * handle only product rewrites within categories
      *
-     * @param int $storeId
-     * @param int|array|null $productId
-     * @return $this
+     * @param list<int>|null $productId null checks every product
      */
-    public function clearStoreProductsInvalidRewrites($storeId, $productId = null)
+    public function clearStoreProductsInvalidRewrites(int $storeId, ?array $productId = null): static
     {
         $store   = $this->getStores($storeId);
         if (!$store instanceof Mage_Core_Model_Store) {
@@ -1196,11 +1157,9 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Delete rewrites for associated to category products
      *
-     * @param int $categoryId
-     * @param array $productIds
-     * @return $this
+     * @param list<int> $productIds
      */
-    public function deleteCategoryProductRewrites($categoryId, $productIds)
+    public function deleteCategoryProductRewrites(int $categoryId, array $productIds): static
     {
         $this->deleteCategoryProductStoreRewrites($categoryId, $productIds);
         return $this;
@@ -1209,12 +1168,9 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Delete URL rewrites for category products of specific store
      *
-     * @param int $categoryId
-     * @param array|int|null $productIds
-     * @param null|int $storeId
-     * @return $this
+     * @param list<int>|null $productIds null or an empty list deletes the rewrites of every product
      */
-    public function deleteCategoryProductStoreRewrites($categoryId, $productIds = null, $storeId = null)
+    public function deleteCategoryProductStoreRewrites(int $categoryId, ?array $productIds = null, ?int $storeId = null): static
     {
         // Notice that we don't include category_id = NULL in case of root category,
         // because product removed from all categories but assigned to store's website is still
@@ -1243,9 +1199,10 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
      * visibility   int; visibility for store
      * url_rewrite  string; rewrite URL for store
      *
-     * @return array
+     * @param array<int, int> $products the store IDs by product ID
+     * @return array<int, array{store_id: int, visibility: int, url_rewrite: string|null}>
      */
-    public function getRewriteByProductStore(array $products)
+    public function getRewriteByProductStore(array $products): array
     {
         $result = [];
 
@@ -1284,10 +1241,10 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
 
         $rowSet = $adapter->fetchAll($select, $bind);
         foreach ($rowSet as $row) {
-            $result[$row['product_id']] = [
-                'store_id'      => $row['store_id'],
-                'visibility'    => $row['visibility'],
-                'url_rewrite'   => $row['request_path'],
+            $result[(int) $row['product_id']] = [
+                'store_id'      => (int) $row['store_id'],
+                'visibility'    => (int) $row['visibility'],
+                'url_rewrite'   => $row['request_path'] === null ? null : (string) $row['request_path'],
             ];
         }
 
@@ -1298,12 +1255,9 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
      * Find and return final id path by request path
      * Needed for permanent redirect old URLs.
      *
-     * @param string $requestPath
-     * @param int $storeId
-     * @param array $checkedPaths internal variable to prevent infinite loops.
-     * @return string | bool
+     * @param list<string> $checkedPaths internal variable to prevent infinite loops.
      */
-    public function findFinalTargetPath($requestPath, $storeId, &$checkedPaths = [])
+    public function findFinalTargetPath(string $requestPath, int $storeId, array &$checkedPaths = []): string|false
     {
         if (in_array($requestPath, $checkedPaths)) {
             return false;
@@ -1317,9 +1271,9 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
             ->where('request_path = ?', $requestPath);
 
         if ($row = $this->_getWriteAdapter()->fetchRow($select)) {
-            $idPath = $this->findFinalTargetPath($row['target_path'], $storeId, $checkedPaths);
+            $idPath = $this->findFinalTargetPath((string) $row['target_path'], $storeId, $checkedPaths);
             if (!$idPath) {
-                return $row['id_path'];
+                return (string) $row['id_path'];
             }
             return $idPath;
         }
