@@ -372,7 +372,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
             $allowedTags = preg_split('/\s*\,\s*/', $params['allowed_tags'], 0, PREG_SPLIT_NO_EMPTY);
         }
 
-        return Mage::helper('core')->escapeHtml($params['var'], $allowedTags);
+        return (string) Mage::helper('core')->escapeHtml($params['var'], $allowedTags);
     }
 
     /**
