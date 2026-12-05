@@ -93,10 +93,10 @@ class Mage_Wishlist_Block_Customer_Sidebar extends Mage_Wishlist_Block_Abstract
     /**
      * Retrieve cache tags
      *
-     * @return array
+     * @return array<int, string>
      */
     #[\Override]
-    public function getCacheTags()
+    public function getCacheTags(): array
     {
         if ($this->getItemCount()) {
             $this->addModelTags($this->_getHelper()->getWishlist());

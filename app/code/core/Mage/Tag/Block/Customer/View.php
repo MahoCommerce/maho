@@ -51,9 +51,9 @@ class Mage_Tag_Block_Customer_View extends Mage_Catalog_Block_Product_Abstract
     /**
      * Retrieve Tagged Product Collection items
      *
-     * @return array
+     * @return array<int|string, Mage_Catalog_Model_Product>
      */
-    public function getMyProducts()
+    public function getMyProducts(): array
     {
         return $this->_getCollection()->getItems();
     }

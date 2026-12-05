@@ -10,6 +10,7 @@
 
 /**
  * @extends Mage_Core_Model_Resource_Db_Abstract<Mage_Index_Model_Event>
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  */
 class Mage_Index_Model_Resource_Event extends Mage_Core_Model_Resource_Db_Abstract
 {
@@ -82,20 +83,10 @@ class Mage_Index_Model_Resource_Event extends Mage_Core_Model_Resource_Db_Abstra
 
     /**
      * Update status for events of process
-     *
-     * @param int|array|Mage_Index_Model_Process $process
-     * @param string $status
-     * @return $this
      */
-    public function updateProcessEvents($process, $status = Mage_Index_Model_Process::EVENT_STATUS_DONE)
+    public function updateProcessEvents(Mage_Index_Model_Process $process, string $status = Mage_Index_Model_Process::EVENT_STATUS_DONE): static
     {
-        if ($process instanceof Mage_Index_Model_Process) {
-            $whereCondition = ['process_id = ?' => $process->getId()];
-        } elseif (is_array($process) && !empty($process)) {
-            $whereCondition = ['process_id IN (?)' => $process];
-        } else {
-            $whereCondition = ['process_id = ?' => $process];
-        }
+        $whereCondition = ['process_id = ?' => $process->getId()];
         // A done event has no row, as in _afterSave(), so the table does not grow
         if ($status === Mage_Index_Model_Process::EVENT_STATUS_DONE) {
             $this->_getWriteAdapter()->delete($this->getTable('index/process_event'), $whereCondition);
@@ -125,10 +116,9 @@ class Mage_Index_Model_Resource_Event extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Retrieve unprocessed events list by specified process
      *
-     * @param Mage_Index_Model_Process $process
-     * @return array
+     * @return list<array<string, DbValue>>
      */
-    public function getUnprocessedEvents($process)
+    public function getUnprocessedEvents(Mage_Index_Model_Process $process): array
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getTable('index/process_event'))
