@@ -17,7 +17,7 @@ class Mage_Bundle_Model_Resource_Bundle extends Mage_CatalogIndex_Model_Resource
      * Preparing select for getting selection's raw data by product id
      * also can be specified extra parameter for limit which columns should be selected
      *
-     * @param list<string> $columns
+     * @param list<string> $columns the columns of the selection table to read
      */
     protected function _getSelect(?int $productId, array $columns = []): Maho\Db\Select
     {
@@ -36,7 +36,7 @@ class Mage_Bundle_Model_Resource_Bundle extends Mage_CatalogIndex_Model_Resource
     /**
      * Retrieve selection data for specified product id
      *
-     * @return list<array<string, DbValue>>
+     * @return list<array<string, DbValue>> the selection rows of the required options of the product, each with the type and the ID of its option
      */
     public function getSelectionsData(?int $productId): array
     {
@@ -71,7 +71,7 @@ class Mage_Bundle_Model_Resource_Bundle extends Mage_CatalogIndex_Model_Resource
     /**
      * Removes specified selections by ids for specified product id
      *
-     * @param list<int> $ids
+     * @param list<int> $ids the IDs of the selections to keep. An empty list deletes all the selections of the product.
      */
     public function dropAllUnneededSelections(int $productId, array $ids): void
     {
@@ -88,7 +88,7 @@ class Mage_Bundle_Model_Resource_Bundle extends Mage_CatalogIndex_Model_Resource
     /**
      * Save product relations
      *
-     * @param array<int> $childIds
+     * @param array<int> $childIds the product IDs of the selections
      */
     public function saveProductRelations(int $parentId, array $childIds): static
     {

@@ -104,7 +104,7 @@ class Mage_Bundle_Block_Adminhtml_Sales_Order_View_Items_Renderer extends Mage_A
     }
 
     /**
-     * @return list<array<string, mixed>>
+     * @return list<array<string, mixed>> the custom options, the additional options and the configurable attributes of the order item, each with its label and its value
      */
     public function getOrderOptions(): array
     {

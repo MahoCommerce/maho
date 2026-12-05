@@ -12,6 +12,16 @@ declare(strict_types=1);
 
 /**
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * A tier price of a bundle product, as the backend of the tier_price attribute loads it, with these keys. The tier of
+ * a bundle is a discount in percent.
+ * - price_id: the ID of the tier price row
+ * - website_id: the website of the tier, 0 for all websites
+ * - all_groups: 1 when the tier applies to all customer groups
+ * - cust_group: the customer group of the tier
+ * - price: the discount in percent
+ * - price_qty: the quantity from which the tier applies
+ * - website_price: the discount for the website
+ * @phpstan-type BundleTierPrice array{price_id?: DbValue, website_id?: DbValue, all_groups?: DbValue, cust_group: DbValue, price: DbValue, price_qty: DbValue, website_price: DbValue, is_percent?: bool|int}
  */
 class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Price
 {
@@ -580,7 +590,7 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
      *
      * @param float|null $qty
      * @param Mage_Catalog_Model_Product $product
-     * @return float|array<int|string, array{price_id?: DbValue, website_id?: DbValue, all_groups?: DbValue, cust_group: DbValue, price: DbValue, price_qty: DbValue, website_price: DbValue, is_percent?: bool|int}>
+     * @return float|array<int, BundleTierPrice> the discount for $qty, or the tiers of the customer group by index when $qty is empty
      * @throws Mage_Core_Exception
      */
     #[\Override]

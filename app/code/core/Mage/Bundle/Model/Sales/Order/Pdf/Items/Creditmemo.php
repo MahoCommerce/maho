@@ -39,7 +39,7 @@ class Mage_Bundle_Model_Sales_Order_Pdf_Items_Creditmemo extends Mage_Bundle_Mod
 
     /**
      * @param \Maho\DataObject $item
-     * @return array<int, BundleOptionInfo>
+     * @return array<int, BundleOptionInfo> the bundle options of the order item by option ID
      */
     #[\Override]
     public function getBundleOptions($item = null): array

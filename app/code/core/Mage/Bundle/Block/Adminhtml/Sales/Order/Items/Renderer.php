@@ -144,7 +144,7 @@ class Mage_Bundle_Block_Adminhtml_Sales_Order_Items_Renderer extends Mage_Adminh
     /**
      * Return the options of the order item of this renderer. The method does not use $item.
      *
-     * @return list<array<string, mixed>>
+     * @return list<array<string, mixed>> the custom options, the additional options and the configurable attributes of the order item, each with its label and its value
      */
     public function getOrderOptions(?Mage_Sales_Model_Order_Item $item = null): array
     {

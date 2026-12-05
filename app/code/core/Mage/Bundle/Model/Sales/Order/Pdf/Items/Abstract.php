@@ -9,6 +9,11 @@
  */
 
 /**
+ * A bundle option of an order item, as Mage_Bundle_Model_Product_Type::getOrderOptions() stores it in the product
+ * options, with these keys. The order keeps the values in the type that they had when the customer placed it.
+ * - option_id: the ID of the bundle option
+ * - label: the title of the option
+ * - value: the selections of the option, each with its name, its quantity and its price
  * @phpstan-type BundleOptionInfo array{option_id: int|string, label: ?string, value: list<array{title: ?string, qty: float|string, price: float}>}
  */
 abstract class Mage_Bundle_Model_Sales_Order_Pdf_Items_Abstract extends Mage_Sales_Model_Order_Pdf_Items_Abstract
@@ -144,7 +149,7 @@ abstract class Mage_Bundle_Model_Sales_Order_Pdf_Items_Abstract extends Mage_Sal
      * Retrieve Bundle Options
      *
      * @param \Maho\DataObject $item
-     * @return array<int, BundleOptionInfo>
+     * @return array<int, BundleOptionInfo> the bundle options of the order item by option ID
      */
     public function getBundleOptions($item = null): array
     {
@@ -173,7 +178,7 @@ abstract class Mage_Bundle_Model_Sales_Order_Pdf_Items_Abstract extends Mage_Sal
      * Retrieve Order options
      *
      * @param \Maho\DataObject $item
-     * @return list<array<string, mixed>>
+     * @return list<array<string, mixed>> the custom options, the additional options and the configurable attributes of the order item, each with its label and its value
      */
     public function getOrderOptions($item = null): array
     {

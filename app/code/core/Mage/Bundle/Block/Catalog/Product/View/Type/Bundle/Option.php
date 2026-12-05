@@ -18,7 +18,7 @@ declare(strict_types=1);
 class Mage_Bundle_Block_Catalog_Product_View_Type_Bundle_Option extends Mage_Bundle_Block_Catalog_Product_Price
 {
     /**
-     * Store preconfigured options
+     * The preconfigured selection of the option, see _getSelectedOptions()
      *
      * @var int|string|array<int|string>|null
      */
@@ -87,7 +87,9 @@ class Mage_Bundle_Block_Catalog_Product_View_Type_Bundle_Option extends Mage_Bun
     }
 
     /**
-     * Collect selected options
+     * Return the selection ID or the selection IDs of the option in the preconfigured buy request, as the request
+     * holds them. Return 'None' when the option is not required and has no selection, and an empty array when the
+     * product has no preconfigured values.
      *
      * @return int|string|array<int|string>
      */
