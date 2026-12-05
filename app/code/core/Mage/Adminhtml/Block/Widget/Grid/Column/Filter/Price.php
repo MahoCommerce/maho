@@ -10,6 +10,10 @@
 
 declare(strict_types=1);
 
+/**
+ * @phpstan-import-type StringTree from \Maho\Simplexml\Element
+ * @phpstan-type PriceFilterValue array{from?: string, to?: string, currency?: string}
+ */
 class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Price extends Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Abstract
 {
     /**
@@ -98,7 +102,15 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Price extends Mage_Adminhtm
     }
 
     /**
-     * @return array<string, mixed>|string|null
+     * @param StringTree|string|null $value
+     */
+    public function setValue(array|string|null $value): static
+    {
+        return $this->setData('value', is_array($value) ? array_filter(array_intersect_key($value, array_flip(['from', 'to', 'currency'])), is_string(...)) : null);
+    }
+
+    /**
+     * @return ($index is null ? PriceFilterValue|null : string|null)
      */
     public function getValue(?string $index = null): array|string|null
     {
@@ -106,8 +118,8 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Price extends Mage_Adminhtm
             return $this->getData('value', $index);
         }
         $value = $this->getData('value');
-        if ((isset($value['from']) && (string) $value['from'] !== '')
-            || (isset($value['to']) && (string) $value['to'] !== '')
+        if ((isset($value['from']) && $value['from'] !== '')
+            || (isset($value['to']) && $value['to'] !== '')
         ) {
             return $value;
         }
@@ -119,7 +131,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Price extends Mage_Adminhtm
     {
         $value = $this->getValue();
 
-        if (is_string($value['currency'] ?? null) && $this->getCurrencyAffect()) {
+        if (isset($value['currency']) && $this->getCurrencyAffect()) {
             $displayCurrency = $value['currency'];
         } else {
             $displayCurrency = $this->getColumn()->getCurrencyCode();

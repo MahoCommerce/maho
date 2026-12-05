@@ -11,6 +11,8 @@
 /**
  * @template TRow of \Maho\DataObject = \Maho\DataObject
  * @extends Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Text<TRow>
+ * @phpstan-import-type GridAction from Mage_Adminhtml_Block_Widget_Grid_Column
+ * @phpstan-import-type GridActionData from Mage_Adminhtml_Block_Widget_Grid_Column
  */
 class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Action extends Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Text
 {
@@ -43,7 +45,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Action extends Mage_Admin
     /**
      * Render single action as dropdown option html
      *
-     * @param array<string, mixed> $action
+     * @param GridAction $action
      */
     protected function _toOptionHtml(array $action, \Maho\DataObject $row): string
     {
@@ -60,7 +62,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Action extends Mage_Admin
     /**
      * Render single action as link html
      *
-     * @param array<string, mixed> $action
+     * @param GridAction $action
      */
     protected function _toLinkHtml(array $action, \Maho\DataObject $row): string
     {
@@ -81,21 +83,24 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Action extends Mage_Admin
     /**
      * Prepares action data for html render
      *
-     * @param array<string, mixed> $action
+     * @param GridAction $action
+     * @param-out GridActionData $action
      */
     protected function _transformActionData(array &$action, string &$actionCaption, \Maho\DataObject $row): static
     {
         foreach (array_keys($action) as $attribute) {
+            $rendered = '';
             if (isset($action[$attribute]) && !is_array($action[$attribute])) {
                 $this->getColumn()->setFormat($action[$attribute]);
-                $action[$attribute] = parent::render($row);
+                $rendered = parent::render($row);
+                $action[$attribute] = $rendered;
             } else {
                 $this->getColumn()->setFormat(null);
             }
 
             switch ($attribute) {
                 case 'caption':
-                    $actionCaption = $action['caption'];
+                    $actionCaption = $rendered;
                     unset($action['caption']);
                     break;
 

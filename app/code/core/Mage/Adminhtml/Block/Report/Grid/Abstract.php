@@ -10,6 +10,7 @@
 
 /**
  * @template TCollection of Mage_Sales_Model_Resource_Report_Collection_Abstract = Mage_Sales_Model_Resource_Report_Collection_Abstract
+ * @phpstan-import-type GridColumnData from Mage_Adminhtml_Block_Widget_Grid_Column
  */
 class Mage_Adminhtml_Block_Report_Grid_Abstract extends Mage_Adminhtml_Block_Widget_Grid
 {
@@ -93,7 +94,7 @@ class Mage_Adminhtml_Block_Report_Grid_Abstract extends Mage_Adminhtml_Block_Wid
      * It stands for conditional visibility of the column depending on filter field values
      * Value of visibility_filter supports (filter_field_name => filter_field_value) pairs
      *
-     * @param array<string, mixed> $column
+     * @param GridColumnData $column
      */
     #[\Override]
     public function addColumn(string $columnId, array $column): static

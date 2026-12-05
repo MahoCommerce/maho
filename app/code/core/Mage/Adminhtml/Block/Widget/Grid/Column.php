@@ -11,7 +11,76 @@
 declare(strict_types=1);
 
 /**
- * @phpstan-type GridAction array{caption?: string, url?: string|array{base: string, params?: array<string, mixed>}, field?: string, popup?: bool, confirm?: string, ...<string, string|bool>}
+ * @phpstan-import-type StringTree from \Maho\Simplexml\Element
+ * @phpstan-import-type FilterOption from Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Select
+ * @phpstan-import-type IconDefinition from Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Iconoptions
+ * @phpstan-type GridAction array{caption?: string, url?: string|array{base: string, params?: array<string, scalar|null>}, field?: string, popup?: bool, confirm?: string, ...<string, string|bool>}
+ * @phpstan-type GridActionData array<string, string|bool|array<string, string|array<string, scalar|null>>>
+ * @phpstan-type GridColumnSetting string|bool|StringTree|null
+ * @phpstan-type GridColumnData array{
+ *     header?: string,
+ *     header_export?: string,
+ *     header_css_class?: string,
+ *     column_css_class?: string,
+ *     inline_css?: string,
+ *     style?: string,
+ *     index?: string|list<string>,
+ *     filter_index?: string,
+ *     type?: string,
+ *     width?: int|string,
+ *     align?: string,
+ *     sortable?: bool|null,
+ *     filter?: string|bool|null,
+ *     renderer?: string,
+ *     options?: array<int|string, string>,
+ *     option_groups?: list<FilterOption>,
+ *     icons?: array<int|string, IconDefinition>,
+ *     show_missing_option_values?: bool,
+ *     currency?: string,
+ *     currency_code?: string|null,
+ *     rate?: float|int|string|null,
+ *     total?: string,
+ *     totals_label?: string,
+ *     subtotals_label?: string,
+ *     actions?: list<GridActionData>,
+ *     frame_callback?: callable,
+ *     filter_condition_callback?: callable,
+ *     default?: string,
+ *     getter?: string,
+ *     format?: string,
+ *     name?: string,
+ *     field_name?: string,
+ *     html_name?: string,
+ *     values?: list<int|string>,
+ *     attributes?: array<array-key, Mage_Catalog_Model_Product_Type_Configurable_Attribute>,
+ *     selected?: list<string>,
+ *     editable?: bool,
+ *     validate_class?: string,
+ *     is_system?: bool,
+ *     escape?: bool,
+ *     nl2br?: bool,
+ *     truncate?: int,
+ *     lineLength?: int|string,
+ *     separator?: string,
+ *     html_decorators?: list<string>,
+ *     gmtoffset?: bool,
+ *     filter_time?: bool,
+ *     period_type?: string|null,
+ *     visibility_filter?: string|array<array-key, string>,
+ *     store_view?: bool|null,
+ *     store_all?: bool,
+ *     display_deleted?: bool|null,
+ *     skipAllStoresLabel?: bool,
+ *     source?: string,
+ *     label?: string,
+ *     use_index?: bool,
+ *     with_empty?: bool,
+ *     no_link?: bool,
+ *     copyable?: bool,
+ *     sort?: bool,
+ *     dir?: string,
+ *     ...<string, GridColumnSetting>
+ * }
  */
 class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widget
 {

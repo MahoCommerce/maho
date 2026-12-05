@@ -10,6 +10,11 @@
 
 declare(strict_types=1);
 
+/**
+ * @phpstan-import-type StringTree from \Maho\Simplexml\Element
+ * @phpstan-import-type GridColumnData from Mage_Adminhtml_Block_Widget_Grid_Column
+ * @phpstan-import-type GridColumnSetting from Mage_Adminhtml_Block_Widget_Grid_Column
+ */
 class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 {
     /**
@@ -212,7 +217,7 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     protected $_emptyCellLabel = '';
 
     /**
-     * @var array{index: array<string, array<string, string|bool|array<mixed>|null>>, type: array<string, array<string, string|bool|array<mixed>|null>>}|null
+     * @var array{index: array<string, array<string, GridColumnSetting>>, type: array<string, array<string, GridColumnSetting>>}|null
      */
     protected ?array $defaultColumnSettings = null;
 
@@ -314,7 +319,7 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     /**
      * Add column to grid
      *
-     * @param array<string, mixed> $column
+     * @param GridColumnData $column
      */
     public function addColumn(string $columnId, array $column): static
     {
@@ -329,8 +334,8 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     }
 
     /**
-     * @param array<string, mixed> $column
-     * @return array<string, mixed>
+     * @param GridColumnData $column
+     * @return GridColumnData
      */
     public function addColumnDefaultData(array $column): array
     {
@@ -370,7 +375,7 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     }
 
     /**
-     * @return array{index: array<string, array<string, string|bool|array<mixed>|null>>, type: array<string, array<string, string|bool|array<mixed>|null>>}
+     * @return array{index: array<string, array<string, GridColumnSetting>>, type: array<string, array<string, GridColumnSetting>>}
      */
     public function getConfigDefaultColumnSettings(): array
     {
@@ -421,7 +426,7 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     /**
      * Add column to grid after specified column.
      *
-     * @param array<string, mixed> $column
+     * @param GridColumnData $column
      */
     public function addColumnAfter(string $columnId, array $column, string $after): static
     {
@@ -517,7 +522,7 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     }
 
     /**
-     * @param array<array-key, mixed> $data
+     * @param array<array-key, int|string|StringTree> $data
      */
     protected function _setFilterValues(array $data): static
     {

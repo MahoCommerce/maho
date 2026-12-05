@@ -14,6 +14,7 @@
  * @package    Mage_Adminhtml
  *
  * @method Mage_Reports_Model_Resource_Report_Collection getCollection()
+ * @phpstan-import-type StringTree from \Maho\Simplexml\Element
  */
 class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
 {
@@ -40,7 +41,7 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
     /**
      * The raw request value of each report filter
      *
-     * @var array<string, array<array-key, mixed>|string>
+     * @var array<string, StringTree|string>
      */
     protected array $_filters = [];
 
@@ -76,7 +77,7 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
     protected $_locale;
 
     /**
-     * @var array<string, array<array-key, mixed>|string>|null
+     * @var array<string, StringTree|string>|null
      */
     protected ?array $_filterValues = null;
 
@@ -344,7 +345,7 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
     }
 
     /**
-     * @param array<array-key, mixed>|string $value
+     * @param StringTree|string $value
      */
     public function setFilter(string $name, array|string $value): void
     {
@@ -354,7 +355,7 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
     }
 
     /**
-     * @return array<array-key, mixed>|string
+     * @return StringTree|string
      */
     public function getFilter(string $name): array|string
     {
