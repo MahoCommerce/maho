@@ -8,10 +8,14 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * @phpstan-type FilterSubOption array{value: int|string|null, label: string, title?: string|null}
+ * @phpstan-type FilterOption array{value: int|string|null|list<FilterSubOption>, label: string, title?: string|null}
+ */
 class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Select extends Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Abstract
 {
     /**
-     * @return array[]
+     * @return list<FilterOption>
      */
     protected function _getOptions(): array
     {
@@ -37,11 +41,10 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Select extends Mage_Adminht
     /**
      * Render an option with selected value
      *
-     * @param array $option
+     * @param FilterSubOption $option
      * @param string|null $value
-     * @return string
      */
-    protected function _renderOption($option, $value)
+    protected function _renderOption(array $option, $value): string
     {
         $selected = (($option['value'] == $value && (!is_null($value))) ? ' selected="selected"' : '');
         return '<option value="' . $this->escapeHtml($option['value']) . '"' . $selected . '>' . $this->escapeHtml($option['label']) . '</option>';
@@ -67,11 +70,8 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Select extends Mage_Adminht
         return $html;
     }
 
-    /**
-     * @return array|int|null
-     */
     #[\Override]
-    public function getCondition()
+    public function getCondition(): array|int|string|null
     {
         if (is_null($this->getValue())) {
             return null;

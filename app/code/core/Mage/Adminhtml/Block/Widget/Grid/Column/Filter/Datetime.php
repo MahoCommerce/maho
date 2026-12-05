@@ -12,6 +12,9 @@ declare(strict_types=1);
 
 class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Datetime extends Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Date
 {
+    /**
+     * @return array<string, mixed>|string|null
+     */
     #[\Override]
     public function getValue(?string $index = null): array|string|null
     {

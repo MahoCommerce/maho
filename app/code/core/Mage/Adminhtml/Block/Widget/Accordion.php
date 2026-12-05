@@ -10,18 +10,28 @@
 
 class Mage_Adminhtml_Block_Widget_Accordion extends Mage_Adminhtml_Block_Widget
 {
+    /**
+     * @var array<string, Mage_Adminhtml_Block_Widget_Accordion_Item>
+     */
     protected array $_items = [];
+
     public function __construct()
     {
         parent::__construct();
         $this->setTemplate('widget/accordion.phtml');
     }
 
+    /**
+     * @return array<string, Mage_Adminhtml_Block_Widget_Accordion_Item>
+     */
     public function getItems(): array
     {
         return $this->_items;
     }
 
+    /**
+     * @param array<string, mixed> $config
+     */
     public function addItem(string $itemId, array $config): static
     {
         $this->_items[$itemId] = $this->getLayout()->createBlock('adminhtml/widget_accordion_item')

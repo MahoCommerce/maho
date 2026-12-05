@@ -12,6 +12,9 @@ declare(strict_types=1);
 
 class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Price extends Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Abstract
 {
+    /**
+     * @var array<int, string>|null
+     */
     protected ?array $_currencyList = null;
     protected ?Mage_Directory_Model_Currency $_currencyModel = null;
 
@@ -85,12 +88,18 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Price extends Mage_Adminhtm
         return $html;
     }
 
+    /**
+     * @return array<int, string>
+     */
     protected function _getCurrencyList(): array
     {
         $this->_currencyList ??= $this->_getCurrencyModel()->getConfigAllowCurrencies();
         return $this->_currencyList;
     }
 
+    /**
+     * @return array<string, mixed>|string|null
+     */
     public function getValue(?string $index = null): array|string|null
     {
         if ($index) {
@@ -106,7 +115,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Price extends Mage_Adminhtm
     }
 
     #[\Override]
-    public function getCondition()
+    public function getCondition(): array|int|string|null
     {
         $value = $this->getValue();
 

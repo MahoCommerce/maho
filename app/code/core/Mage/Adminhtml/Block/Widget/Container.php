@@ -18,11 +18,11 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
     protected $_controller = 'empty';
 
     /**
-     * Array of buttons
+     * The data of each button, by level and by button ID
      *
-     * @var array
+     * @var array<int, array<string, array<string, mixed>>>
      */
-    protected $_buttons = [
+    protected array $_buttons = [
         -1  => [],
         0   => [],
         1   => [],
@@ -38,14 +38,10 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
     /**
      * Add a button
      *
-     * @param string $id
-     * @param array $data
-     * @param int $level
-     * @param int $sortOrder
+     * @param array<string, mixed> $data
      * @param string|null $area area, that button should be displayed in ('header', 'footer', null)
-     * @return $this
      */
-    protected function _addButton($id, $data, $level = 0, $sortOrder = 0, $area = 'header')
+    protected function _addButton(string $id, array $data, int $level = 0, int $sortOrder = 0, ?string $area = 'header'): static
     {
         $this->_buttons[$level] ??= [];
         $this->_buttons[$level][$id] = $data;
@@ -61,14 +57,10 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
     /**
      * Public wrapper for protected _addButton method
      *
-     * @param string $id
-     * @param array $data
-     * @param int $level
-     * @param int $sortOrder
+     * @param array<string, mixed> $data
      * @param string|null $area area, that button should be displayed in ('header', 'footer', null)
-     * @return $this
      */
-    public function addButton($id, $data, $level = 0, $sortOrder = 0, $area = 'header')
+    public function addButton(string $id, array $data, int $level = 0, int $sortOrder = 0, ?string $area = 'header'): static
     {
         return $this->_addButton($id, $data, $level, $sortOrder, $area);
     }

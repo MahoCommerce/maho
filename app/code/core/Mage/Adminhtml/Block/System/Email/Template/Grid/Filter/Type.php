@@ -16,9 +16,6 @@ class Mage_Adminhtml_Block_System_Email_Template_Grid_Filter_Type extends Mage_A
         Mage_Core_Model_Template::TYPE_TEXT => 'Text',
     ];
 
-    /**
-     * @return array[]
-     */
     #[\Override]
     protected function _getOptions(): array
     {

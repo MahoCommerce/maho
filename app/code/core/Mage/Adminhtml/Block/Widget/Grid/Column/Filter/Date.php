@@ -68,6 +68,9 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Date extends Mage_Adminhtml
         return $this->getValue($index);
     }
 
+    /**
+     * @return array<string, mixed>|string|null
+     */
     public function getValue(?string $index = null): array|string|null
     {
         if ($index) {
@@ -84,11 +87,14 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Date extends Mage_Adminhtml
     }
 
     #[\Override]
-    public function getCondition()
+    public function getCondition(): array|int|string|null
     {
         return $this->getValue();
     }
 
+    /**
+     * @param array<string, mixed>|string|null $value
+     */
     public function setValue(array|string|null $value): static
     {
         if (isset($value['locale'])) {

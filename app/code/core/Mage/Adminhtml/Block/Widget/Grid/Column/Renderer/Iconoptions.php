@@ -8,6 +8,9 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * @phpstan-type IconDefinition string|list<string>|array{icon?: string|list<string>, variant?: string, class?: string}
+ */
 class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Iconoptions extends Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Options
 {
     #[\Override]
@@ -62,14 +65,17 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Iconoptions extends Mage_
      *
      * Accepts a single icon name, a list of icon names, or an associative
      * descriptor with 'icon' (string|string[]), 'variant' and 'class' keys.
+     *
+     * @param IconDefinition $definition
+     * @return array{icons: list<string>, variant: string, class: string}
      */
-    public static function normalizeIcon(mixed $definition): array
+    public static function normalizeIcon(string|array $definition): array
     {
         if (is_string($definition)) {
             return ['icons' => [$definition], 'variant' => 'outline', 'class' => ''];
         }
 
-        if (is_array($definition) && array_is_list($definition)) {
+        if (array_is_list($definition)) {
             return ['icons' => $definition, 'variant' => 'outline', 'class' => ''];
         }
 

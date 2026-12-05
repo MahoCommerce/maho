@@ -34,6 +34,9 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Range extends Mage_Adminhtm
         return $html;
     }
 
+    /**
+     * @return array<string, mixed>|string|null
+     */
     public function getValue(?string $index = null): array|string|null
     {
         if ($index) {
@@ -49,7 +52,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Range extends Mage_Adminhtm
     }
 
     #[\Override]
-    public function getCondition()
+    public function getCondition(): array|int|string|null
     {
         $value = $this->getValue();
 

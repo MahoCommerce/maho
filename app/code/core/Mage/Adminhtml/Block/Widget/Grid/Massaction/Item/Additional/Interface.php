@@ -12,5 +12,8 @@ declare(strict_types=1);
 
 interface Mage_Adminhtml_Block_Widget_Grid_Massaction_Item_Additional_Interface
 {
+    /**
+     * @param array<string, array<string, mixed>> $configuration the element data by element ID
+     */
     public function createFromConfiguration(array $configuration): static;
 }

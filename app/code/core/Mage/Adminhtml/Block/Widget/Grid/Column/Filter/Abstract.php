@@ -8,6 +8,9 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * @phpstan-import-type SqlCondition from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Abstract extends Mage_Adminhtml_Block_Abstract implements Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Interface
 {
     /**
@@ -72,9 +75,9 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Abstract extends Mage_Admin
     /**
      * Retrieve condition
      *
-     * @return array|int|null
+     * @return SqlCondition|int|string|null
      */
-    public function getCondition()
+    public function getCondition(): array|int|string|null
     {
         $helper = Mage::getResourceHelper('core');
         $likeExpression = $helper->addLikeEscape($this->getValue(), ['position' => 'any']);

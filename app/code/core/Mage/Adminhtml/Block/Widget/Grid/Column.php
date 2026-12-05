@@ -10,6 +10,9 @@
 
 declare(strict_types=1);
 
+/**
+ * @phpstan-type GridAction array{caption?: string, url?: string|array{base: string, params?: array<string, mixed>}, field?: string, popup?: bool, confirm?: string, ...<string, string|bool>}
+ */
 class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widget
 {
     protected ?Mage_Adminhtml_Block_Widget_Grid $_grid = null;
@@ -198,18 +201,11 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
     /**
      * Decorate rendered cell value
      *
-     * @param string $value
-     * @param array|string $decorators
-     * @return string
+     * @param list<string> $decorators
      */
-    protected function &_applyDecorators($value, $decorators)
+    protected function &_applyDecorators(string $value, array $decorators): string
     {
-        if (!is_array($decorators)) {
-            if (is_string($decorators)) {
-                $decorators = explode(' ', $decorators);
-            }
-        }
-        if ((!is_array($decorators)) || empty($decorators)) {
+        if (empty($decorators)) {
             return $value;
         }
         switch (array_shift($decorators)) {
@@ -378,11 +374,17 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
         return (string) $this->_getData('type');
     }
 
+    /**
+     * @return list<GridAction>|null
+     */
     public function getActions(): ?array
     {
         return $this->getData('actions');
     }
 
+    /**
+     * @param list<GridAction>|null $value
+     */
     public function setActions(?array $value): static
     {
         return $this->setData('actions', $value);
@@ -423,6 +425,8 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
 
     /**
      * A concat renderer column indexes several fields at once, so this is a list there.
+     *
+     * @return list<string>|string|null
      */
     public function getIndex(): array|string|null
     {
@@ -435,11 +439,17 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
         return $value === null ? null : (bool) $value;
     }
 
+    /**
+     * @return list<string>|null
+     */
     public function getSelected(): ?array
     {
         return $this->getData('selected');
     }
 
+    /**
+     * @param list<string>|null $value
+     */
     public function setSelected(?array $value): static
     {
         return $this->setData('selected', $value);

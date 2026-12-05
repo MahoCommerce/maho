@@ -30,7 +30,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Radio extends Mage_Adminhtm
     }
 
     #[\Override]
-    public function getCondition()
+    public function getCondition(): array|int|string|null
     {
         if ($this->getValue()) {
             return $this->getColumn()->getValue();

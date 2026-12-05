@@ -21,24 +21,20 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Action extends Mage_Admin
     public function render(\Maho\DataObject $row): string
     {
         $actions = $this->getColumn()->getActions();
-        if (empty($actions) || !is_array($actions)) {
+        if (empty($actions)) {
             return '&nbsp;';
         }
 
         if (count($actions) === 1 && !$this->getColumn()->getNoLink()) {
             foreach ($actions as $action) {
-                if (is_array($action)) {
-                    return $this->_toLinkHtml($action, $row);
-                }
+                return $this->_toLinkHtml($action, $row);
             }
         }
 
         $out = '<select class="action-select" onchange="varienGridAction.execute(this);">'
              . '<option value=""></option>';
         foreach ($actions as $action) {
-            if (is_array($action)) {
-                $out .= $this->_toOptionHtml($action, $row);
-            }
+            $out .= $this->_toOptionHtml($action, $row);
         }
         $out .= '</select>';
         return $out;
@@ -47,10 +43,9 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Action extends Mage_Admin
     /**
      * Render single action as dropdown option html
      *
-     * @param array $action
-     * @return string
+     * @param array<string, mixed> $action
      */
-    protected function _toOptionHtml($action, \Maho\DataObject $row)
+    protected function _toOptionHtml(array $action, \Maho\DataObject $row): string
     {
         $actionAttributes = new \Maho\DataObject();
 
@@ -65,10 +60,9 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Action extends Mage_Admin
     /**
      * Render single action as link html
      *
-     * @param array $action
-     * @return string
+     * @param array<string, mixed> $action
      */
-    protected function _toLinkHtml($action, \Maho\DataObject $row)
+    protected function _toLinkHtml(array $action, \Maho\DataObject $row): string
     {
         $actionAttributes = new \Maho\DataObject();
 
@@ -87,11 +81,9 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Action extends Mage_Admin
     /**
      * Prepares action data for html render
      *
-     * @param array $action
-     * @param string $actionCaption
-     * @return $this
+     * @param array<string, mixed> $action
      */
-    protected function _transformActionData(&$action, &$actionCaption, \Maho\DataObject $row)
+    protected function _transformActionData(array &$action, string &$actionCaption, \Maho\DataObject $row): static
     {
         foreach (array_keys($action) as $attribute) {
             if (isset($action[$attribute]) && !is_array($action[$attribute])) {

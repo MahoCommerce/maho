@@ -11,23 +11,23 @@
 class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
 {
     /**
-     * @var array
+     * @var array<string, Mage_Adminhtml_Block_Widget_Tab_Interface|\Maho\DataObject>
      */
-    protected $_tabs = [];
+    protected array $_tabs = [];
 
     /**
-     * For sorting tabs.
+     * The ID of the tab that each tab ID follows
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected $_afterTabIds = [];
+    protected array $_afterTabIds = [];
 
     /**
-     * For sorting tabs.
+     * The sort position of each tab ID
      *
-     * @var array
+     * @var array<string, int>
      */
-    protected $_tabPositions = [];
+    protected array $_tabPositions = [];
 
     /**
      * For sorting tabs.
@@ -81,11 +81,9 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
     /**
      * Add new tab after another
      *
-     * @param   string $tabId new tab Id
-     * @param string|array|\Maho\DataObject $tab
-     * @param   string $afterTabId
+     * @param string|array<string, mixed>|\Maho\DataObject $tab
      */
-    public function addTabAfter($tabId, $tab, $afterTabId): void
+    public function addTabAfter(string $tabId, string|array|\Maho\DataObject $tab, string $afterTabId): void
     {
         $this->addTab($tabId, $tab);
         $this->_afterTabIds[$tabId] = $afterTabId;
@@ -94,11 +92,9 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
     /**
      * Add new tab
      *
-     * @param   string $tabId
-     * @param string|array|\Maho\DataObject $tab
-     * @return  $this
+     * @param string|array<string, mixed>|\Maho\DataObject $tab
      */
-    public function addTab($tabId, $tab)
+    public function addTab(string $tabId, string|array|\Maho\DataObject $tab): static
     {
         if (is_array($tab)) {
             $this->_tabs[$tabId] = new \Maho\DataObject($tab);
@@ -107,20 +103,12 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
             if (!$this->_tabs[$tabId]->hasTabId()) {
                 $this->_tabs[$tabId]->setTabId($tabId);
             }
-        } elseif (is_string($tab)) {
-            if (strpos($tab, '/')) {
-                $this->_tabs[$tabId] = $this->getLayout()->createBlock($tab);
-            } elseif ($this->getChild($tab)) {
-                $this->_tabs[$tabId] = $this->getChild($tab);
-            } else {
-                $this->_tabs[$tabId] = null;
-            }
-
-            if (!($this->_tabs[$tabId] instanceof Mage_Adminhtml_Block_Widget_Tab_Interface)) {
+        } else {
+            $block = strpos($tab, '/') ? $this->getLayout()->createBlock($tab) : $this->getChild($tab);
+            if (!$block instanceof Mage_Adminhtml_Block_Widget_Tab_Interface) {
                 throw new Exception(Mage::helper('adminhtml')->__('Wrong tab configuration for %s %s.', $tabId, $tab));
             }
-        } else {
-            throw new Exception(Mage::helper('adminhtml')->__('Wrong tab configuration.'));
+            $this->_tabs[$tabId] = $block;
         }
 
         if (is_null($this->_tabs[$tabId]->getUrl())) {
@@ -230,9 +218,9 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
     }
 
     /**
-     * @return array
+     * @return array<string, Mage_Adminhtml_Block_Widget_Tab_Interface|\Maho\DataObject>
      */
-    protected function _reorderTabs()
+    protected function _reorderTabs(): array
     {
         // Set new position based on $afterTabId.
         foreach ($this->_afterTabIds as $tabId => $afterTabId) {
@@ -266,9 +254,9 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
     }
 
     /**
-     * @return array
+     * @return list<string>
      */
-    public function getTabsIds()
+    public function getTabsIds(): array
     {
         if (empty($this->_tabs)) {
             return [];
@@ -420,12 +408,19 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
     }
 
     /**
+     * Obtain shadow tabs information, as JSON
+     */
+    public function getAllShadowTabsJson(): string
+    {
+        return Mage::helper('core')->jsonEncode($this->getAllShadowTabs());
+    }
+
+    /**
      * Obtain shadow tabs information
      *
-     * @param bool $asJson
-     * @return array|string
+     * @return array<string, list<string>>
      */
-    public function getAllShadowTabs($asJson = true)
+    public function getAllShadowTabs(): array
     {
         $result = [];
         if (!empty($this->_tabs)) {
@@ -435,9 +430,6 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
                     $result[$blockId . '_' . $tabId] = $this->_tabs[$tabId]->getData('shadow_tabs');
                 }
             }
-        }
-        if ($asJson) {
-            return Mage::helper('core')->jsonEncode($result);
         }
         return $result;
     }

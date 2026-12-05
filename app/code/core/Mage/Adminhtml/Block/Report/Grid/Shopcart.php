@@ -17,9 +17,14 @@ class Mage_Adminhtml_Block_Report_Grid_Shopcart extends Mage_Adminhtml_Block_Wid
 
     /**
      * ids of current stores
+     *
+     * @var array<array-key, int|string>
      */
     protected array $_storeIds = [];
 
+    /**
+     * @param array<array-key, int|string> $storeIds
+     */
     public function setStoreIds(array $storeIds): static
     {
         $this->_storeIds = $storeIds;

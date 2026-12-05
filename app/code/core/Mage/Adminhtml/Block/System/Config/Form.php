@@ -704,11 +704,8 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
         return $scopeId;
     }
 
-    /**
-     * @return array
-     */
     #[\Override]
-    protected function _getAdditionalElementTypes()
+    protected function _getAdditionalElementTypes(): array
     {
         return [
             'export'        => Mage::getConfig()->getBlockClassName('adminhtml/system_config_form_field_export'),

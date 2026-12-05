@@ -56,9 +56,9 @@ class Mage_Adminhtml_Block_Widget_Grid_Massaction_Item extends Mage_Adminhtml_Bl
     }
 
     /**
-     * @return Mage_Adminhtml_Block_Widget_Grid_Massaction_Item_Additional_Default
+     * @param array<string, array<string, mixed>>|array{type: string, config: array<string, array<string, mixed>>} $config
      */
-    protected function _createFromConfig(array $config)
+    protected function _createFromConfig(array $config): Mage_Adminhtml_Block_Widget_Grid_Massaction_Item_Additional_Default
     {
         /** @var Mage_Adminhtml_Block_Widget_Grid_Massaction_Item_Additional_Default $block */
         $block = $this->getLayout()->createBlock('adminhtml/widget_grid_massaction_item_additional_default');

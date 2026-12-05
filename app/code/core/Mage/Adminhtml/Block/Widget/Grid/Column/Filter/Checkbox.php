@@ -16,9 +16,6 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Checkbox extends Mage_Admin
         return '<span class="head-massaction">' . parent::getHtml() . '</span>';
     }
 
-    /**
-     * @return array[]
-     */
     #[\Override]
     protected function _getOptions(): array
     {
@@ -38,11 +35,8 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Checkbox extends Mage_Admin
         ];
     }
 
-    /**
-     * @return array|null
-     */
     #[\Override]
-    public function getCondition()
+    public function getCondition(): array|int|string|null
     {
         if ($this->getValue()) {
             return $this->getColumn()->getValue();
