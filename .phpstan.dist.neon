@@ -86,7 +86,6 @@ parameters:
                 - app/code/core/Mage/Catalog/Block/Product/View/Options/Abstract.php
                 - app/code/core/Mage/Catalog/Block/Product/View/Type/Configurable.php
                 - app/code/core/Mage/Catalog/Block/Product/View/Type/Grouped.php
-                - app/code/core/Mage/Catalog/Block/Product/Widget/List.php
                 - app/code/core/Mage/Catalog/Block/Product/Widget/New.php
                 - app/code/core/Mage/Catalog/Block/Seo/Sitemap/Category.php
                 - app/code/core/Mage/Catalog/Block/Seo/Sitemap/Tree/Category.php
