@@ -19,16 +19,16 @@ class Mage_CatalogSearch_Model_Resource_Indexer_Fulltext extends Mage_Core_Model
     /**
      * Retrieve product relations by children
      *
-     * @param int|array $childIds
-     * @return array
+     * @param int|array<int|string> $childIds
+     * @return list<int>
      */
-    public function getRelationsByChild($childIds)
+    public function getRelationsByChild(int|array $childIds): array
     {
         $write = $this->_getWriteAdapter();
         $select = $write->select()
             ->from($this->getTable('catalog/product_relation'), 'parent_id')
             ->where('child_id IN(?)', $childIds);
 
-        return $write->fetchCol($select);
+        return array_map(intval(...), $write->fetchCol($select));
     }
 }

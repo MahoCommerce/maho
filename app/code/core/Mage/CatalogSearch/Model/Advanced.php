@@ -23,9 +23,9 @@ class Mage_CatalogSearch_Model_Advanced extends Mage_Core_Model_Abstract
     /**
      * User friendly search criteria list
      *
-     * @var array
+     * @var list<array{name: ?string, value: mixed}>
      */
-    protected $_searchCriterias = [];
+    protected array $_searchCriterias = [];
 
     /**
      * Current search engine
@@ -98,10 +98,9 @@ class Mage_CatalogSearch_Model_Advanced extends Mage_Core_Model_Abstract
     /**
      * Add advanced search filters to product collection
      *
-     * @param   array $values
-     * @return  $this
+     * @param array<string, mixed> $values
      */
-    public function addFilters($values)
+    public function addFilters(array $values): static
     {
         $attributes     = $this->getAttributes();
         $hasConditions  = false;
@@ -258,9 +257,9 @@ class Mage_CatalogSearch_Model_Advanced extends Mage_Core_Model_Abstract
     /**
      * Returns prepared search criteria in text
      *
-     * @return array
+     * @return list<array{name: ?string, value: mixed}>
      */
-    public function getSearchCriterias()
+    public function getSearchCriterias(): array
     {
         return $this->_searchCriterias;
     }

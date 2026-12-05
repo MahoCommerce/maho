@@ -45,13 +45,14 @@ class Mage_CatalogSearch_Model_Resource_Advanced extends Mage_Core_Model_Resourc
     /**
      * Prepare search condition for attribute
      *
-     * @param Mage_Catalog_Model_Resource_Eav_Attribute $attribute
-     * @param string|array $value
-     * @param Mage_CatalogSearch_Model_Resource_Advanced_Collection $collection
-     * @return array|false|string|string[]
+     * @param string|array<mixed> $value
+     * @return array<mixed>|string|false
      */
-    public function prepareCondition($attribute, $value, $collection)
-    {
+    public function prepareCondition(
+        Mage_Catalog_Model_Resource_Eav_Attribute $attribute,
+        string|array $value,
+        Mage_CatalogSearch_Model_Resource_Advanced_Collection $collection,
+    ): array|string|false {
         $condition = false;
 
         if (is_array($value)) {
@@ -78,14 +79,14 @@ class Mage_CatalogSearch_Model_Resource_Advanced extends Mage_Core_Model_Resourc
     /**
      * Add filter by attribute rated price
      *
-     * @param Mage_CatalogSearch_Model_Resource_Advanced_Collection $collection
-     * @param Mage_Catalog_Model_Resource_Eav_Attribute $attribute
-     * @param string|array $value
-     * @param int $rate
-     * @return bool
+     * @param array{from: string, to: string, ...<array-key, mixed>} $value
      */
-    public function addRatedPriceFilter($collection, $attribute, $value, $rate = 1)
-    {
+    public function addRatedPriceFilter(
+        Mage_CatalogSearch_Model_Resource_Advanced_Collection $collection,
+        Mage_Catalog_Model_Resource_Eav_Attribute $attribute,
+        array $value,
+        int|float $rate = 1,
+    ): bool {
         $adapter = $this->_getReadAdapter();
 
         $conditions = [];
@@ -121,13 +122,13 @@ class Mage_CatalogSearch_Model_Resource_Advanced extends Mage_Core_Model_Resourc
     /**
      * Add filter by indexable attribute
      *
-     * @param Mage_CatalogSearch_Model_Resource_Advanced_Collection $collection
-     * @param Mage_Catalog_Model_Resource_Eav_Attribute $attribute
-     * @param string|array $value
-     * @return bool
+     * @param string|array<mixed> $value
      */
-    public function addIndexableAttributeModifiedFilter($collection, $attribute, $value)
-    {
+    public function addIndexableAttributeModifiedFilter(
+        Mage_CatalogSearch_Model_Resource_Advanced_Collection $collection,
+        Mage_Catalog_Model_Resource_Eav_Attribute $attribute,
+        string|array $value,
+    ): bool {
         if ($attribute->getIndexType() == 'decimal') {
             $table = $this->getTable('catalog/product_index_eav_decimal');
         } else {

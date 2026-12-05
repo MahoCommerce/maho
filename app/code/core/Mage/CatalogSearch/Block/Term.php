@@ -11,9 +11,9 @@
 class Mage_CatalogSearch_Block_Term extends Mage_Core_Block_Template
 {
     /**
-     * @var array
+     * @var array<string, Mage_CatalogSearch_Model_Query>|null
      */
-    protected $_terms;
+    protected ?array $_terms = null;
     protected ?int $_minPopularity = null;
     protected ?int $_maxPopularity = null;
 
@@ -61,9 +61,9 @@ class Mage_CatalogSearch_Block_Term extends Mage_Core_Block_Template
     }
 
     /**
-     * @return array
+     * @return array<string, Mage_CatalogSearch_Model_Query>
      */
-    public function getTerms()
+    public function getTerms(): array
     {
         $this->_loadTerms();
         return $this->_terms;

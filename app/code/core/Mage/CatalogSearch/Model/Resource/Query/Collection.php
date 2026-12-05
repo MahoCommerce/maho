@@ -83,10 +83,11 @@ class Mage_CatalogSearch_Model_Resource_Query_Collection extends Mage_Core_Model
     /**
      * Set Popular Search Query Filter
      *
-     * @param int|array $storeIds
-     * @return $this
+     * When $storeIds is null, filter by the current store. When it is an empty string, do not filter by store.
+     *
+     * @param int|string|array<int|string>|null $storeIds
      */
-    public function setPopularQueryFilter($storeIds = null)
+    public function setPopularQueryFilter(int|string|array|null $storeIds = null): static
     {
         $ifSynonymFor = new Maho\Db\Expr($this->getConnection()
             ->getCheckSql("synonym_for IS NOT NULL AND synonym_for != ''", 'synonym_for', 'query_text'));
@@ -126,10 +127,9 @@ class Mage_CatalogSearch_Model_Resource_Query_Collection extends Mage_Core_Model
     /**
      * Filter collection by specified store ids
      *
-     * @param array|int $storeIds
-     * @return $this
+     * @param int|string|array<int|string> $storeIds
      */
-    public function addStoreFilter($storeIds)
+    public function addStoreFilter(int|string|array $storeIds): static
     {
         if (!is_array($storeIds)) {
             $storeIds = [$storeIds];

@@ -8,16 +8,19 @@
  * @package Mage_CatalogSearch
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog_Model_Resource_Product_Collection
 {
     public const string RELEVANCE_ORDER_NAME = 'relevance';
 
     /**
-     * Found data
+     * Relevance of each found product, by product ID
      *
-     * @var array|null
+     * @var array<int|string, DbValue|float>|null
      */
-    protected $_foundData = null;
+    protected ?array $_foundData = null;
 
     /**
      * Sort order by relevance
@@ -112,9 +115,9 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog
     /**
      * Get found products ids
      *
-     * @return array
+     * @return list<int|string>
      */
-    public function getFoundIds()
+    public function getFoundIds(): array
     {
         if (is_null($this->_foundData)) {
             /** @var Mage_CatalogSearch_Model_Fulltext $preparedResult */

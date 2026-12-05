@@ -40,11 +40,9 @@ class Mage_CatalogSearch_Model_Fulltext extends Mage_Core_Model_Abstract
      * (null, 2)    => Regenerate index for all store views of product Id=2
      *
      * @param int|null $storeId Store View Id
-     * @param int|array|null $productIds Product Entity Id
-     *
-     * @return $this
+     * @param int|array<int|string>|null $productIds Product Entity Id
      */
-    public function rebuildIndex($storeId = null, $productIds = null)
+    public function rebuildIndex(?int $storeId = null, int|array|null $productIds = null): static
     {
         Mage::dispatchEvent('catalogsearch_index_process_start', [
             'store_id'      => $storeId,

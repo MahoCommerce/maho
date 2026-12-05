@@ -73,10 +73,11 @@ class Mage_CatalogSearch_Model_Layer extends Mage_Catalog_Model_Layer
     /**
      * Get default tags for current layer state
      *
-     * @return  array
+     * @param array<mixed> $additionalTags
+     * @return array<mixed>
      */
     #[\Override]
-    public function getStateTags(array $additionalTags = [])
+    public function getStateTags(array $additionalTags = []): array
     {
         $additionalTags = parent::getStateTags($additionalTags);
         $additionalTags[] = Mage_CatalogSearch_Model_Query::CACHE_TAG;

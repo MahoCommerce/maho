@@ -115,9 +115,9 @@ class Mage_CatalogSearch_Block_Advanced_Result extends Mage_Core_Block_Template
     }
 
     /**
-     * @return array
+     * @return array{left: list<array{name: ?string, value: mixed}>, right: list<array{name: ?string, value: mixed}>}
      */
-    public function getSearchCriterias()
+    public function getSearchCriterias(): array
     {
         $searchCriterias = $this->getSearchModel()->getSearchCriterias();
         $middle = (int) ceil(count($searchCriterias) / 2);

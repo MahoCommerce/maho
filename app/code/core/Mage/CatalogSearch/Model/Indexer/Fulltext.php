@@ -16,11 +16,11 @@ class Mage_CatalogSearch_Model_Indexer_Fulltext extends Mage_Index_Model_Indexer
     public const string EVENT_MATCH_RESULT_KEY = 'catalogsearch_fulltext_match_result';
 
     /**
-     * List of searchable attributes
+     * Codes of the searchable attributes
      *
-     * @var null|array
+     * @var list<string>|null
      */
-    protected $_searchableAttributes = null;
+    protected ?array $_searchableAttributes = null;
 
     /**
      * Retrieve resource instance
@@ -70,7 +70,7 @@ class Mage_CatalogSearch_Model_Indexer_Fulltext extends Mage_Index_Model_Indexer
     /**
      * Related Configuration Settings for match
      *
-     * @var array
+     * @var list<string>
      */
     protected $_relatedConfigSettings = [
         Mage_CatalogSearch_Model_Fulltext::XML_PATH_CATALOG_SEARCH_TYPE,
@@ -294,6 +294,9 @@ class Mage_CatalogSearch_Model_Indexer_Fulltext extends Mage_Index_Model_Indexer
         return $this;
     }
 
+    /**
+     * @return list<string>
+     */
     protected function _getSearchableAttributes(): array
     {
         if (is_null($this->_searchableAttributes)) {
@@ -426,6 +429,8 @@ class Mage_CatalogSearch_Model_Indexer_Fulltext extends Mage_Index_Model_Indexer
 
     /**
      * A delete, a category change, a website change and a disable run alone: they clean the index.
+     *
+     * @return array<int|string>|null
      */
     #[\Override]
     public function getBatchEntityIds(Mage_Index_Model_Event $event): ?array
