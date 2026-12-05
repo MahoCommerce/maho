@@ -59,7 +59,7 @@ class Mage_Adminhtml_Block_Newsletter_Subscriber extends Mage_Adminhtml_Block_Te
     /**
      * Return list of neversent queues for select
      *
-     * @return list<array{value: mixed, label: mixed, ...<string, mixed>}>
+     * @return list<array{value: int|string, label: string|null}>
      */
     public function getQueueAsOptions(): array
     {

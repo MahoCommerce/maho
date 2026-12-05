@@ -15,7 +15,7 @@ class Mage_Adminhtml_Block_Notification_Curl extends Mage_Adminhtml_Block_Templa
     /**
      * Information about cURL version.
      *
-     * @var array{version: string, ...<string, mixed>}|false
+     * @var array{version: string, ...<string, int|string|list<string>|array<string, bool>>}|false
      */
     protected array|false $_curlVersion;
 

@@ -232,15 +232,15 @@ class Mage_Adminhtml_Block_Tag_Assigned_Grid extends Mage_Adminhtml_Block_Widget
     /**
      * Retrieve related products
      *
-     * @return array<array-key, mixed>
+     * @return list<int|string>
      */
     protected function _getSelectedProducts(): array
     {
         $products = $this->getRequest()->getPost('assigned_products');
         if (!is_array($products)) {
-            $products = $this->getRelatedProducts();
+            return $this->getRelatedProducts();
         }
-        return $products;
+        return array_values(array_filter($products, is_string(...)));
     }
 
     /**

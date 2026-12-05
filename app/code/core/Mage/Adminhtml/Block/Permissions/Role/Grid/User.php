@@ -112,12 +112,13 @@ class Mage_Adminhtml_Block_Permissions_Role_Grid_User extends Mage_Adminhtml_Blo
     }
 
     /**
-     * @return array<array-key, mixed>
+     * @return list<int|string>
      */
     public function _getUsers(): array
     {
-        if ($this->getRequest()->getParam('in_role_user') != '') {
-            return (array) $this->getRequest()->getParam('in_role_user');
+        $users = $this->getRequest()->getParam('in_role_user');
+        if ($users != '') {
+            return array_values(array_filter((array) $users, is_string(...)));
         }
         $roleId = ($this->getRequest()->getParam('rid') > 0) ? $this->getRequest()->getParam('rid') : Mage::registry('RID');
         return array_values(Mage::getModel('admin/roles')->setId($roleId)->getRoleUsers());

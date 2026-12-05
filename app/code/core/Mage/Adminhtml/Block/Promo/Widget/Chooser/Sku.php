@@ -162,11 +162,11 @@ class Mage_Adminhtml_Block_Promo_Widget_Chooser_Sku extends Mage_Adminhtml_Block
     }
 
     /**
-     * @return array<array-key, mixed>
+     * @return list<string>
      */
     protected function _getSelectedProducts(): array
     {
         $selected = $this->getRequest()->getPost('selected', []);
-        return is_array($selected) ? $selected : [];
+        return is_array($selected) ? array_values(array_filter($selected, is_string(...))) : [];
     }
 }

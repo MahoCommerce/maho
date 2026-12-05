@@ -8,6 +8,10 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * @phpstan-type AclChild array{text: string, sort_order: int|string, id: string, checked?: true, children?: list<array<string, mixed>>}
+ * @phpstan-type AclNode array{text: string, sort_order: int|string, id: string, checked?: true, children?: list<AclChild>}
+ */
 class Mage_Adminhtml_Block_Permissions_Tab_Rolesedit extends Mage_Adminhtml_Block_Widget_Form implements Mage_Adminhtml_Block_Widget_Tab_Interface
 {
     /**
@@ -112,8 +116,8 @@ class Mage_Adminhtml_Block_Permissions_Tab_Rolesedit extends Mage_Adminhtml_Bloc
     /**
      * Compare two nodes of the Resource Tree
      *
-     * @param array{sort_order: int|string, ...<string, mixed>} $a
-     * @param array{sort_order: int|string, ...<string, mixed>} $b
+     * @param AclChild $a
+     * @param AclChild $b
      */
     protected function _sortTree(array $a, array $b): int
     {
@@ -123,7 +127,8 @@ class Mage_Adminhtml_Block_Permissions_Tab_Rolesedit extends Mage_Adminhtml_Bloc
     /**
      * Get Node Json
      *
-     * @return array<string, mixed>
+     * @param int<0, max> $level
+     * @return ($level is 0 ? AclNode|array{} : AclNode)
      */
     protected function _getNodeJson(\Maho\Simplexml\Element $node, int $level = 0): array
     {
