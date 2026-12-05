@@ -117,6 +117,9 @@ class Mage_CatalogSearch_Model_Advanced extends Mage_Core_Model_Abstract
             }
 
             if ($attribute->getAttributeCode() === 'price') {
+                if (!is_array($value)) {
+                    $value = [];
+                }
                 $value['from'] = isset($value['from']) ? trim($value['from']) : '';
                 $value['to'] = isset($value['to']) ? trim($value['to']) : '';
                 if (is_numeric($value['from']) || is_numeric($value['to'])) {
