@@ -99,7 +99,6 @@ parameters:
                 - app/code/core/Mage/Core/Model/Controller/Front/Observer.php
                 - app/code/core/Mage/Core/Model/Design/Config.php
                 - app/code/core/Mage/Core/Model/Design/Fallback.php
-                - app/code/core/Mage/Core/Model/Design/Package.php
                 - app/code/core/Mage/Core/Model/Design/Tokens.php
                 - app/code/core/Mage/Core/Model/Domainpolicy.php
                 - app/code/core/Mage/Core/Model/Email/Attachment.php
