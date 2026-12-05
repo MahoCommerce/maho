@@ -800,18 +800,6 @@ class Mage_Adminhtml_CustomerController extends Mage_Adminhtml_Controller_Action
         exit();
     }
 
-    /**
-     * Filtering posted data. Converting localized data if needed
-     *
-     * @param array $data
-     * @return array
-     */
-    protected function _filterPostData($data)
-    {
-        $data['account'] = $this->_filterDates($data['account'], ['dob']);
-        return $data;
-    }
-
     protected function getService(): Mage_Customer_Service_Customer
     {
         return Mage::getService('customer/customer');
