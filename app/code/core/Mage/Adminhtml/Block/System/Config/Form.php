@@ -8,6 +8,9 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * @phpstan-import-type FormCondition from \Maho\Data\Form\Condition
+ */
 class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widget_Form
 {
     public const string SCOPE_DEFAULT = 'default';
@@ -17,9 +20,9 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
     /**
      * Config data array
      *
-     * @var array
+     * @var array<string, ?string>
      */
-    protected $_configData;
+    protected array $_configData = [];
 
     /**
      * Adminhtml config data instance
@@ -49,16 +52,16 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
     protected $_defaultFieldRenderer;
 
     /**
-     * @var array
+     * @var array<string, \Maho\Data\Form\Element\Fieldset>
      */
-    protected $_fieldsets = [];
+    protected array $_fieldsets = [];
 
     /**
      * Translated scope labels
      *
-     * @var array
+     * @var array{default: string, websites: string, stores: string}
      */
-    protected $_scopeLabels = [];
+    protected array $_scopeLabels;
 
     public function __construct()
     {
@@ -203,7 +206,7 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
     /**
      * Build the dependence array while resolving field names and checking element visibility
      *
-     * @return array{string, string|list<string>|array<string|int, string|list<string>|array{operator: string, condition: array}>}
+     * @return array{string, string|list<string>|FormCondition}
      */
     protected function _buildDependenceCondition(
         \Maho\Simplexml\Element $node,

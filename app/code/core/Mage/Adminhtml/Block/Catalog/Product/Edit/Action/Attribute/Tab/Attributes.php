@@ -45,9 +45,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Action_Attribute_Tab_Attributes 
     /**
      * Retrieve attributes for product massupdate
      *
-     * @return array
+     * @return array<array-key, Mage_Eav_Model_Entity_Attribute>
      */
-    public function getAttributes()
+    public function getAttributes(): array
     {
         /** @var Mage_Adminhtml_Helper_Catalog_Product_Edit_Action_Attribute $helper */
         $helper = $this->helper('adminhtml/catalog_product_edit_action_attribute');
