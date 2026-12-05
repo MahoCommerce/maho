@@ -348,7 +348,7 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
     /**
      * Translate layout node
      *
-     * @param array<mixed> $args
+     * @param array<string, mixed> $args
      **/
     protected function _translateLayoutNode(\Maho\Simplexml\Element $node, array &$args): void
     {

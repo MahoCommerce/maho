@@ -13,7 +13,7 @@ class Mage_Core_Model_Variable_Config
     /**
      * Prepare variable wysiwyg config
      *
-     * @return array{variable_window_url: string, plugins: list<array<string, mixed>>}
+     * @return array{variable_window_url: string, plugins: list<array{name: string, options?: array<string, string|array{search: list<string>, subject: string}>}>}
      */
     public function getWysiwygPluginSettings(\Maho\DataObject $config): array
     {

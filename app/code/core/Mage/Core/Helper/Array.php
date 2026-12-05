@@ -20,9 +20,10 @@ class Mage_Core_Helper_Array extends Mage_Core_Helper_Abstract
      * PHP function array_merge_recursive merge array
      * with overwrite num keys
      *
-     * @param array<mixed> $baseArray
-     * @param array<mixed> $mergeArray
-     * @return array<mixed>
+     * @template TValue
+     * @param array<int|string, TValue> $baseArray
+     * @param array<int|string, TValue> $mergeArray
+     * @return array<int|string, TValue>
      */
     public function mergeRecursiveWithoutOverwriteNumKeys(array $baseArray, array $mergeArray): array
     {

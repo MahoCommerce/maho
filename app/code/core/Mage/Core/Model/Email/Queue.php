@@ -28,7 +28,7 @@ use Maho\Queue\QueueManager;
  *     from_name?: string,
  *     reply_to?: string,
  *     return_to?: string,
- *     attachments?: list<array<string, mixed>>,
+ *     attachments?: list<array{source_model: string, entity_model: string, entity_id: int, filename: string, mime_type?: string}>,
  * }
  */
 class Mage_Core_Model_Email_Queue extends \Maho\DataObject

@@ -75,20 +75,26 @@
  *  ]);
  * </code>
  * @see Mage_Core_Model_Input_FilterTest See this class for manual
+ *
+ * PHPStan cannot declare a recursive alias, so the tree under children_filters is mixed.
+ *
+ * @phpstan-type InputFilterArray array{helper: string, method?: string, args?: list<mixed>}|array{filter: string}
+ * @phpstan-type InputFilter callable|string|InputFilterArray
+ * @phpstan-type InputFilterChain array<int|string, InputFilter|array<int|string, mixed>>
  */
 class Mage_Core_Model_Input_Filter
 {
     /**
      * Filters data collectors
      *
-     * @var array<string, array<mixed>>
+     * @var array<string, InputFilterChain>
      */
     protected array $_filters = [];
 
     /**
      * Add filter
      *
-     * @param callable|string|array<mixed> $filter
+     * @param InputFilter $filter
      */
     public function addFilter(string $name, callable|string|array $filter, string $placement = 'append'): static
     {
@@ -104,7 +110,7 @@ class Mage_Core_Model_Input_Filter
     /**
      * Add a filter to the end of the chain
      *
-     * @param callable|array<mixed> $filter
+     * @param callable|InputFilterArray $filter
      */
     public function appendFilter(string $name, callable|array $filter): static
     {
@@ -114,7 +120,7 @@ class Mage_Core_Model_Input_Filter
     /**
      * Add a filter to the start of the chain
      *
-     * @param callable|array<mixed> $filter
+     * @param callable|InputFilterArray $filter
      */
     public function prependFilter(string $name, callable|array $filter): static
     {
@@ -131,7 +137,7 @@ class Mage_Core_Model_Input_Filter
      *          'key2' => $filters
      *      ]
      *
-     * @param array<string, array<mixed>> $filters
+     * @param array<string, InputFilterChain> $filters
      */
     public function addFilters(array $filters): static
     {
@@ -142,7 +148,7 @@ class Mage_Core_Model_Input_Filter
     /**
      * Set filters
      *
-     * @param array<string, array<mixed>> $filters
+     * @param array<string, InputFilterChain> $filters
      */
     public function setFilters(array $filters): static
     {
@@ -154,7 +160,7 @@ class Mage_Core_Model_Input_Filter
      * Get filters
      *
      * @param string|null $name     Get filter for selected name
-     * @return ($name is null ? array<string, array<mixed>> : array<mixed>|null)
+     * @return ($name is null ? array<string, InputFilterChain> : InputFilterChain|null)
      */
     public function getFilters(?string $name = null): ?array
     {
@@ -180,8 +186,8 @@ class Mage_Core_Model_Input_Filter
      *
      * @template TKey of array-key
      * @param array<TKey, mixed> $data
-     * @param array<mixed>|null $filters
-     * @param-out array<mixed> $filters
+     * @param array<int|string, InputFilterChain|InputFilter>|null $filters
+     * @param-out array<int|string, InputFilterChain|InputFilter> $filters
      * @return array<TKey, mixed>
      * @throws Exception    Exception when filter is not found or not instance of defined instances
      */
@@ -226,7 +232,7 @@ class Mage_Core_Model_Input_Filter
     /**
      * Call specified helper method for $value filtration
      *
-     * @param array<mixed> $filterData
+     * @param array<int|string, mixed> $filterData
      */
     protected function _applyFiltrationWithHelper(mixed $value, Mage_Core_Helper_Abstract $helper, array $filterData): mixed
     {

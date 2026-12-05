@@ -9,7 +9,10 @@
  */
 
 /**
- * @phpstan-type QueryParam array{key: string, value: string|array<mixed>}
+ * PHPStan cannot declare a recursive alias, so the values of a nested array are mixed.
+ *
+ * @phpstan-type QueryTree array<int|string, string|array<int|string, mixed>>
+ * @phpstan-type QueryParam array{key: string, value: string|QueryTree}
  */
 class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
 {
@@ -359,7 +362,7 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
     /**
      * Parse query string to array
      *
-     * @return array<string|array<mixed>>
+     * @return QueryTree
      */
     public function parseQueryStr(?string $str): array
     {
@@ -412,9 +415,9 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
     /**
      * Append param to general result
      *
-     * @param array<string|array<mixed>> $result
+     * @param QueryTree $result
      * @param QueryParam $param
-     * @return array<string|array<mixed>>
+     * @return QueryTree
      */
     protected function _appendParam(array $result, array $param): array
     {

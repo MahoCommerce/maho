@@ -67,7 +67,7 @@ final class StoreConfigProvider extends \Maho\ApiPlatform\Provider
             } catch (\JsonException) {
                 $data = null;
             }
-            if (is_array($data)) {
+            if ($this->isStoreConfigData($data)) {
                 return $this->arrayToDto($data);
             }
         }
@@ -159,33 +159,61 @@ final class StoreConfigProvider extends \Maho\ApiPlatform\Provider
     }
 
     /**
+     * Return true when $data holds every key of dtoToArray() with a value of the same type.
+     *
+     * @phpstan-assert-if-true StoreConfigData $data
+     */
+    private function isStoreConfigData(mixed $data): bool
+    {
+        if (!is_array($data)) {
+            return false;
+        }
+        $expected = $this->dtoToArray(new StoreConfig());
+        if (array_keys($data) !== array_keys($expected)) {
+            return false;
+        }
+        foreach ($expected as $key => $default) {
+            $value = $data[$key];
+            $isValid = match ($key) {
+                'allowedCountries' => is_array($value) && array_filter($value, is_string(...)) === $value,
+                'logoUrl', 'logoAlt', 'defaultTitle', 'defaultDescription' => $value === null || is_string($value),
+                default => get_debug_type($value) === get_debug_type($default),
+            };
+            if (!$isValid) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
      * Reconstruct DTO from cached array
      *
-     * @param array<mixed> $data
+     * @param StoreConfigData $data
      */
     private function arrayToDto(array $data): StoreConfig
     {
         $dto = new StoreConfig();
-        $dto->id = $data['id'] ?? 'default';
-        $dto->storeCode = $data['storeCode'] ?? 'default';
-        $dto->storeName = $data['storeName'] ?? '';
-        $dto->baseCurrencyCode = $data['baseCurrencyCode'] ?? 'USD';
-        $dto->defaultDisplayCurrencyCode = $data['defaultDisplayCurrencyCode'] ?? 'USD';
-        $dto->locale = $data['locale'] ?? 'en_US';
-        $dto->timezone = $data['timezone'] ?? 'UTC';
-        $dto->weightUnit = $data['weightUnit'] ?? 'lbs';
-        $dto->baseUrl = $data['baseUrl'] ?? '';
-        $dto->baseMediaUrl = $data['baseMediaUrl'] ?? '';
-        $dto->allowedCountries = $data['allowedCountries'] ?? [];
-        $dto->isGuestCheckoutAllowed = $data['isGuestCheckoutAllowed'] ?? true;
-        $dto->newsletterEnabled = $data['newsletterEnabled'] ?? true;
-        $dto->wishlistEnabled = $data['wishlistEnabled'] ?? true;
-        $dto->reviewsEnabled = $data['reviewsEnabled'] ?? true;
-        $dto->logoUrl = $data['logoUrl'] ?? null;
-        $dto->logoAlt = $data['logoAlt'] ?? null;
-        $dto->defaultTitle = $data['defaultTitle'] ?? null;
-        $dto->defaultDescription = $data['defaultDescription'] ?? null;
-        $dto->cmsHomePage = $data['cmsHomePage'] ?? 'home';
+        $dto->id = $data['id'];
+        $dto->storeCode = $data['storeCode'];
+        $dto->storeName = $data['storeName'];
+        $dto->baseCurrencyCode = $data['baseCurrencyCode'];
+        $dto->defaultDisplayCurrencyCode = $data['defaultDisplayCurrencyCode'];
+        $dto->locale = $data['locale'];
+        $dto->timezone = $data['timezone'];
+        $dto->weightUnit = $data['weightUnit'];
+        $dto->baseUrl = $data['baseUrl'];
+        $dto->baseMediaUrl = $data['baseMediaUrl'];
+        $dto->allowedCountries = $data['allowedCountries'];
+        $dto->isGuestCheckoutAllowed = $data['isGuestCheckoutAllowed'];
+        $dto->newsletterEnabled = $data['newsletterEnabled'];
+        $dto->wishlistEnabled = $data['wishlistEnabled'];
+        $dto->reviewsEnabled = $data['reviewsEnabled'];
+        $dto->logoUrl = $data['logoUrl'];
+        $dto->logoAlt = $data['logoAlt'];
+        $dto->defaultTitle = $data['defaultTitle'];
+        $dto->defaultDescription = $data['defaultDescription'];
+        $dto->cmsHomePage = $data['cmsHomePage'];
         \Mage::dispatchEvent('api_store_config_dto_build', ['dto' => $dto]);
 
         return $dto;
