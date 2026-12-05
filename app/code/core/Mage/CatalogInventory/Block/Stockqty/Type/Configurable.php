@@ -20,6 +20,6 @@ class Mage_CatalogInventory_Block_Stockqty_Type_Configurable extends Mage_Catalo
     {
         /** @var Mage_Catalog_Model_Product_Type_Configurable $productType */
         $productType = $this->_getProduct()->getTypeInstance(true);
-        return $productType->getUsedProducts(null, $this->_getProduct());
+        return $productType->getUsedProducts(null, $this->_getProduct()) ?: [];
     }
 }
