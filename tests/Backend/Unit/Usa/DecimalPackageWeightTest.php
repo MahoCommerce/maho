@@ -272,6 +272,7 @@ it('writes the actual package weights into the DHL quote XML', function (
     'one hundred lines fill one package' => [0.7, 1.0, true, null, [70.0], 'K', 'IT', 'KG', array_fill(0, 99, 0.7)],
     'one thousand lines fill one package' => [0.07, 1.0, true, null, [70.0], 'K', 'IT', 'KG', array_fill(0, 999, 0.07)],
     'a weightless line with quantity increments ships with a weighted item' => [0.0, 1.5, true, 0.5, [6.0], 'K', 'IT', 'KG', [6.0]],
+    'a line with no weight ships with a weighted item' => [8.0, 1.5, true, null, [12.0], 'K', 'IT', 'KG', [null]],
     'bundle selection increments include the selected quantity and the bundle quantity' => [8.0, 1.5, true, 0.5, [24.0], 'K', 'IT', 'KG', [], 2.0],
     'bundle selection quantities can reach a whole increment across bundles' => [8.0, 0.75, true, 0.5, [12.0], 'K', 'IT', 'KG', [], 2.0],
     'bundle selection quantities outside the product increment keep their weight' => [8.0, 0.67, true, 0.5, [10.72], 'K', 'IT', 'KG', [], 2.0],
