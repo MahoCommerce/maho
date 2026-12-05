@@ -350,7 +350,6 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Ma
         $newSku          = $this->_entityModel->getNewSku();
         $oldSku          = $this->_entityModel->getOldSku();
         $productSuperData = [];
-        $productSuperAttrId = null;
         $productId       = null;
         $productData     = null;
         $helper          = Mage::getResourceHelper('importexport');
@@ -408,9 +407,10 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Ma
                 }
                 $attrParams = $this->_superAttributes[$rowData['_super_attribute_code']];
 
-                if ($this->_getSuperAttributeId($productId, $attrParams['id'])) {
-                    $productSuperAttrId = $this->_getSuperAttributeId($productId, $attrParams['id']);
-                } elseif (!isset($superAttributes['attributes'][$productId][$attrParams['id']])) {
+                $productSuperAttrId = $this->_getSuperAttributeId($productId, $attrParams['id'])
+                    ?? $superAttributes['attributes'][$productId][$attrParams['id']]['product_super_attribute_id']
+                    ?? null;
+                if ($productSuperAttrId === null) {
                     $productSuperAttrId = $nextAttrId++;
                     $superAttributes['attributes'][$productId][$attrParams['id']] = [
                         'product_super_attribute_id' => $productSuperAttrId, 'position' => 0,
