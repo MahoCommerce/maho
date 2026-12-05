@@ -8,10 +8,19 @@
  * @package Mage_Dataflow
  */
 
+/**
+ * @phpstan-import-type ContainerVars from Mage_Dataflow_Model_Convert_Container_Interface
+ */
 abstract class Mage_Dataflow_Model_Convert_Container_Abstract implements Mage_Dataflow_Model_Convert_Container_Interface
 {
+    /**
+     * @var ContainerVars
+     */
     protected array $_batchParams = [];
 
+    /**
+     * @var ContainerVars|null
+     */
     protected ?array $_vars = null;
 
     protected ?\Mage_Dataflow_Model_Convert_Profile_Interface $_profile = null;
@@ -38,11 +47,18 @@ abstract class Mage_Dataflow_Model_Convert_Container_Abstract implements Mage_Da
         return $this->_vars[$key];
     }
 
+    /**
+     * @return ContainerVars|null
+     */
     public function getVars(): ?array
     {
         return $this->_vars;
     }
 
+    /**
+     * @param ContainerVars|string $key
+     * @param string|array<string, string>|null $value
+     */
     #[\Override]
     public function setVar(array|string $key, mixed $value = null): static
     {
@@ -157,6 +173,10 @@ abstract class Mage_Dataflow_Model_Convert_Container_Abstract implements Mage_Da
         return true;
     }
 
+    /**
+     * @param array<array<array-key, scalar|null>> $grid
+     * @return list<array-key>
+     */
     public function getGridFields(array $grid): array
     {
         $fields = [];

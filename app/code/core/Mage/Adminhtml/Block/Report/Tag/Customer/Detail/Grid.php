@@ -22,7 +22,7 @@ class Mage_Adminhtml_Block_Report_Tag_Customer_Detail_Grid extends Mage_Adminhtm
         $collection = Mage::getModel('tag/tag')
             ->getEntityCollection()
             ->joinAttribute('original_name', 'catalog_product/name', 'entity_id')
-            ->addCustomerFilter($this->getRequest()->getParam('id'))
+            ->addCustomerFilter((int) $this->getRequest()->getParam('id'))
             ->addStatusFilter(Mage_Tag_Model_Tag::STATUS_APPROVED)
             ->addStoresVisibility()
             ->setActiveFilter()
