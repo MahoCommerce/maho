@@ -15,6 +15,7 @@
  *
  * @phpstan-type ObserverConfig array{type: string, model: string, method: string, args?: array<string, mixed>, module?: string}
  * @phpstan-import-type CacheOptions from Mage_Core_Model_Cache
+ * @phpstan-type AppOptions array{is_installed?: bool, cache?: CacheOptions, request?: Mage_Core_Controller_Request_Http, response?: Mage_Core_Controller_Response_Http, config_model?: string, ...<string, string>}
  */
 class Mage_Core_Model_App
 {
@@ -227,7 +228,7 @@ class Mage_Core_Model_App
     /**
      * Initialize application without request processing
      *
-     * @param string|array<string, mixed> $options
+     * @param string|AppOptions $options
      */
     public function init(string $code, ?string $type = null, string|array $options = []): static
     {
@@ -256,7 +257,7 @@ class Mage_Core_Model_App
     /**
      * Common logic for all run types
      *
-     * @param string|array<string, mixed> $options
+     * @param string|AppOptions $options
      */
     public function baseInit(string|array $options): static
     {
@@ -277,7 +278,7 @@ class Mage_Core_Model_App
      *
      * @see Mage_Core_Model_App::run()
      *
-     * @param array<string, mixed> $options
+     * @param AppOptions $options
      * @param string|list<string> $modules
      */
     public function initSpecified(string $scopeCode, ?string $scopeType = null, array $options = [], string|array $modules = []): static
@@ -300,7 +301,7 @@ class Mage_Core_Model_App
      *  scope_type - type of default scope (website/group/store)
      *  options    - configuration options
      *
-     * @param array{scope_code?: string, scope_type?: string, options?: string|array<string, mixed>} $params
+     * @param array{scope_code?: string, scope_type?: string, options?: string|AppOptions} $params
      */
     public function run(array $params): static
     {

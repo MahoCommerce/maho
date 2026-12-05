@@ -16,7 +16,7 @@
  *     backend?: string,
  *     backend_options?: array<string, string>|string,
  *     lifetime?: string,
- *     ...<string, mixed>
+ *     ...<string, string|array<int|string, mixed>>
  * }
  */
 class Mage_Core_Model_Cache
