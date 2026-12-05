@@ -14,36 +14,87 @@ class Mage_Customer_Model_Convert_Adapter_Customer extends Mage_Eav_Model_Conver
 
     protected ?Mage_Customer_Model_Customer $_customerModel = null;
 
+    /**
+     * @var array<string, Mage_Core_Model_Store>|null
+     */
     protected ?array $_stores = null;
+
+    /**
+     * @var array<string, Mage_Eav_Model_Entity_Attribute_Abstract|false>
+     */
     protected array $_attributes = [];
+
+    /**
+     * @var array<string, int>|null
+     */
     protected ?array $_customerGroups = null;
 
     protected ?Mage_Customer_Model_Address $_billingAddressModel = null;
     protected ?Mage_Customer_Model_Address $_shippingAddressModel = null;
 
+    /**
+     * @var list<string>
+     */
     protected array $_requiredFields = [];
 
+    /**
+     * @var list<string>
+     */
     protected array $_ignoreFields = [];
 
+    /**
+     * @var list<string>
+     */
     protected array $_billingFields = [];
 
+    /**
+     * @var array<string, string>
+     */
     protected array $_billingMappedFields = [];
 
+    /**
+     * @var list<string>
+     */
     protected array $_billingStreetFields = [];
 
+    /**
+     * @var list<string>
+     */
     protected array $_billingRequiredFields = [];
 
+    /**
+     * @var list<string>
+     */
     protected array $_shippingFields = [];
 
+    /**
+     * @var array<string, string>
+     */
     protected array $_shippingMappedFields = [];
 
+    /**
+     * @var list<string>
+     */
     protected array $_shippingStreetFields = [];
 
+    /**
+     * @var list<string>
+     */
     protected array $_shippingRequiredFields = [];
 
+    /**
+     * @var list<string>
+     */
     protected array $_addressFields = [];
 
+    /**
+     * @var array<string, array<string, int>>|null
+     */
     protected ?array $_regions = null;
+
+    /**
+     * @var array<string, Mage_Core_Model_Website>|null
+     */
     protected ?array $_websites = null;
 
     protected ?Mage_Customer_Model_Customer $_customer = null;
@@ -94,7 +145,7 @@ class Mage_Customer_Model_Convert_Adapter_Customer extends Mage_Eav_Model_Conver
      * Retrieve eav entity attribute model
      *
      * @param string $code
-     * @return Mage_Eav_Model_Entity_Attribute
+     * @return Mage_Eav_Model_Entity_Attribute_Abstract|false
      */
     public function getAttribute($code)
     {
@@ -120,7 +171,7 @@ class Mage_Customer_Model_Convert_Adapter_Customer extends Mage_Eav_Model_Conver
             foreach ($collection as $region) {
                 $this->_regions[$region->getCountryId()] ??= [];
 
-                $this->_regions[$region->getCountryId()][$region->getDefaultName()] = $region->getId();
+                $this->_regions[$region->getCountryId()][$region->getDefaultName()] = (int) $region->getId();
             }
         }
 
@@ -130,9 +181,9 @@ class Mage_Customer_Model_Convert_Adapter_Customer extends Mage_Eav_Model_Conver
     /**
      * Retrieve customer group collection array
      *
-     * @return array
+     * @return array<string, int>
      */
-    public function getCustomerGroups()
+    public function getCustomerGroups(): array
     {
         if (is_null($this->_customerGroups)) {
             $this->_customerGroups = [];
@@ -141,7 +192,7 @@ class Mage_Customer_Model_Convert_Adapter_Customer extends Mage_Eav_Model_Conver
                 ->addFieldToFilter('customer_group_id', ['gt' => 0]);
             /** @var Mage_Customer_Model_Group $group */
             foreach ($collection as $group) {
-                $this->_customerGroups[$group->getCustomerGroupCode()] = $group->getId();
+                $this->_customerGroups[$group->getCustomerGroupCode()] = (int) $group->getId();
             }
         }
         return $this->_customerGroups;
@@ -150,9 +201,9 @@ class Mage_Customer_Model_Convert_Adapter_Customer extends Mage_Eav_Model_Conver
     /**
      * Alias at getCustomerGroups()
      *
-     * @return array
+     * @return array<string, int>
      */
-    public function getCustomerGoups()
+    public function getCustomerGoups(): array
     {
         return $this->getCustomerGroups();
     }
@@ -363,10 +414,9 @@ class Mage_Customer_Model_Convert_Adapter_Customer extends Mage_Eav_Model_Conver
     /**
      * saveRow function for saving each customer data
      *
-     * @param array $importData
-     * @return $this
+     * @param array<string, string|null> $importData a row of the CSV or Excel XML parser of Dataflow
      */
-    public function saveRow($importData)
+    public function saveRow(array $importData): static
     {
         $customer = $this->getCustomerModel();
         $customer->setId(null);

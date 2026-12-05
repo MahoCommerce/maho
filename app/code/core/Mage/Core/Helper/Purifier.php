@@ -237,16 +237,14 @@ class Mage_Core_Helper_Purifier extends Mage_Core_Helper_Abstract
     /**
      * Purify HTML content.
      *
-     * @param array|string $content
-     * @return array|string
+     * @param string|array<string> $content
+     * @return ($content is array ? array<string> : string)
      */
-    public function purify($content)
+    public function purify(string|array $content): string|array
     {
         if (is_array($content)) {
             return array_map($this->purify(...), $content);
         }
-
-        $content = (string) $content;
 
         return $this->getSanitizer($content)->sanitize($content);
     }

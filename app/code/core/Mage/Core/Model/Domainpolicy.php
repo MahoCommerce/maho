@@ -48,10 +48,11 @@ class Mage_Core_Model_Domainpolicy
 
     /**
      * Mage_Core_Model_Domainpolicy constructor.
-     * @param array $options
+     *
+     * @param array{store?: Mage_Core_Model_Store} $options
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function __construct($options = [])
+    public function __construct(array $options = [])
     {
         $this->_store = $options['store'] ?? Mage::app()->getStore();
     }

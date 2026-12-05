@@ -8,26 +8,27 @@
 
 /**
  * PostgreSQL PDO DB adapter resource connection type
+ *
+ * @phpstan-import-type ConnectionConfig from \Maho\Db\Adapter\AdapterInterface
  */
 class Mage_Core_Model_Resource_Type_Db_Pdo_Pgsql extends Mage_Core_Model_Resource_Type_Db
 {
     /**
      * Get connection
      *
-     * @param array $config Connection config
-     * @return \Maho\Db\Adapter\Pdo\Pgsql
+     * @param ConnectionConfig $config Connection config
      */
     #[\Override]
-    public function getConnection($config)
+    public function getConnection(array $config): \Maho\Db\Adapter\Pdo\Pgsql
     {
-        $configArr = (array) $config;
+        $configArr = $config;
         $configArr['profiler'] = !empty($configArr['profiler']) && $configArr['profiler'] !== 'false';
 
         $conn = $this->_getDbAdapterInstance($configArr);
 
         // PostgreSQL doesn't use SET NAMES like MySQL - character encoding is set via connection params
         // But we can execute other init statements if provided (excluding SET NAMES)
-        if (!empty($configArr['initStatements']) && $conn) {
+        if (!empty($configArr['initStatements'])) {
             $initStatements = $configArr['initStatements'];
             // Skip MySQL-specific SET NAMES statements
             if (stripos($initStatements, 'SET NAMES') === false) {
@@ -41,10 +42,9 @@ class Mage_Core_Model_Resource_Type_Db_Pdo_Pgsql extends Mage_Core_Model_Resourc
     /**
      * Create and return DB adapter object instance
      *
-     * @param array $configArr Connection config
-     * @return \Maho\Db\Adapter\Pdo\Pgsql
+     * @param ConnectionConfig $configArr Connection config
      */
-    protected function _getDbAdapterInstance($configArr)
+    protected function _getDbAdapterInstance(array $configArr): \Maho\Db\Adapter\Pdo\Pgsql
     {
         $className = $this->_getDbAdapterClassName();
         return new $className($configArr);

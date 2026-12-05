@@ -1,6 +1,7 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2022-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -12,9 +13,9 @@ class Mage_Core_Model_Source_Email_Variables
     /**
      * Assoc array of configuration variables
      *
-     * @var array
+     * @var list<array{value: string, label: string}>
      */
-    protected $_configVariables = [];
+    protected array $_configVariables = [];
 
     public function __construct()
     {
@@ -77,10 +78,9 @@ class Mage_Core_Model_Source_Email_Variables
     /**
      * Retrieve option array of store contact variables
      *
-     * @param bool $withGroup
-     * @return array
+     * @return list<array{value: string, label: string}>|array{label: string, value: list<array{value: string, label: string}>}
      */
-    public function toOptionArray($withGroup = false)
+    public function toOptionArray(bool $withGroup = false): array
     {
         $optionArray = [];
         foreach ($this->_configVariables as $variable) {
