@@ -82,9 +82,10 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
     /**
      * Add Id filter
      *
-     * @param int|string|array<int|string> $categoryIds
+     * @param string|array<int|string> $categoryIds the category IDs, or a text of category IDs separated by commas.
+     *     The tree gives the IDs of its nodes as array keys.
      */
-    public function addIdFilter(int|string|array $categoryIds): static
+    public function addIdFilter(string|array $categoryIds): static
     {
         if (is_array($categoryIds)) {
             if (empty($categoryIds)) {
@@ -208,7 +209,7 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
     /**
      * Load product count for specified items
      *
-     * @param array<int|string, Mage_Catalog_Model_Category> $items
+     * @param array<int|string, Mage_Catalog_Model_Category> $items the categories, with the keys of the collection items
      * @param bool $countRegular get product count for regular (non-anchor) categories
      * @param bool $countAnchor get product count for anchor categories
      */

@@ -140,7 +140,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
             ->from($this->getEntityTable(), ['entity_id'])
             ->where($pathField . ' LIKE :c_path');
 
-        $childrenIds = $adapter->fetchCol($select, ['c_path' => $object->getPath() . '/%']);
+        $childrenIds = array_map(intval(...), $adapter->fetchCol($select, ['c_path' => $object->getPath() . '/%']));
 
         if (!empty($childrenIds)) {
             $adapter->delete(
@@ -485,7 +485,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Get positions of associated to category products
      *
-     * @return array<int, int|string>
+     * @return array<int, int|string> the position of each product, by product ID, as the database gives it
      */
     public function getProductsPosition(Mage_Catalog_Model_Category $category): array
     {
@@ -532,8 +532,8 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Check array of category identifiers
      *
-     * @param array<int|string> $ids
-     * @return list<int>
+     * @param array<int> $ids
+     * @return list<int> the IDs of $ids that exist
      */
     public function verifyIds(array $ids): array
     {
@@ -609,12 +609,12 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Return entities where attribute value is
      *
-     * @param array<int|string>|int $entityIdsFilter
+     * @param array<int> $entityIdsFilter the category IDs to check
      * @param Mage_Eav_Model_Entity_Attribute $attribute
      * @param BindValue $expectedValue
-     * @return list<int>
+     * @return list<int> the IDs of $entityIdsFilter whose attribute has the value $expectedValue
      */
-    public function findWhereAttributeIs(array|int $entityIdsFilter, $attribute, $expectedValue): array
+    public function findWhereAttributeIs(array $entityIdsFilter, $attribute, $expectedValue): array
     {
         $bind = [
             'attribute_id' => $attribute->getId(),

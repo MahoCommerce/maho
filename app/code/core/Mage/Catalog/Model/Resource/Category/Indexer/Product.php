@@ -9,6 +9,8 @@
  */
 
 /**
+ * A store view with its website and the root category of its store group. root_path is the path of the root
+ * category, such as 1/2.
  * @phpstan-type StoreInfo array{store_id: int, website_id: int, root_path: string, root_id: int}
  */
 class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Model_Resource_Abstract
@@ -103,14 +105,14 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
         if (!isset($data['product_ids'])) {
             return $this;
         }
-        $this->reindexProductIds((array) $data['product_ids']);
+        $this->reindexProductIds(array_map(intval(...), (array) $data['product_ids']));
         return $this;
     }
 
     /**
      * Rebuild the index rows of $productIds in every category and store
      *
-     * @param array<int|string> $productIds
+     * @param array<int> $productIds
      */
     public function reindexProductIds(array $productIds): static
     {
@@ -135,8 +137,8 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
             ->where('cp.product_id IN(?)', $productIds);
         $pairs   = $adapter->fetchPairs($select);
         foreach ($pairs as $categoryId => $categoryPath) {
-            $categoryIds[] = $categoryId;
-            $allCategoryIds = array_merge($allCategoryIds, explode('/', $categoryPath));
+            $categoryIds[] = (int) $categoryId;
+            $allCategoryIds = array_merge($allCategoryIds, array_map(intval(...), explode('/', $categoryPath)));
         }
 
         $allCategoryIds = array_unique($allCategoryIds);
@@ -159,7 +161,7 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
     /**
      * Return array of used root category id - path pairs
      *
-     * @return array<int, string>
+     * @return array<int, string> the path of each root category, by root category ID
      */
     protected function _getRootCategories(): array
     {
@@ -190,14 +192,14 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
          * Check if we have reindex category move results
          */
         if (isset($data['affected_category_ids'])) {
-            $categoryIds = $data['affected_category_ids'];
+            $categoryIds = array_map(intval(...), $data['affected_category_ids']);
             $checkRootCategories = true;
         } elseif (isset($data['products_was_changed'])) {
-            $categoryIds = [$event->getEntityPk()];
+            $categoryIds = [(int) $event->getEntityPk()];
 
-            if (isset($rootCategories[$event->getEntityPk()])) {
+            if (isset($rootCategories[$categoryIds[0]])) {
                 $processRootCategories = true;
-                $affectedRootCategoryIds[] = $event->getEntityPk();
+                $affectedRootCategoryIds[] = $categoryIds[0];
             }
         } else {
             return;
@@ -216,7 +218,7 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
                     }
                 }
             }
-            $allCategoryIds = array_merge($allCategoryIds, explode('/', $path));
+            $allCategoryIds = array_merge($allCategoryIds, array_map(intval(...), explode('/', $path)));
         }
         $allCategoryIds = array_unique($allCategoryIds);
 
@@ -243,7 +245,7 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
             )
              ->where('dca.value=:e_value')
              ->where('ce.entity_id IN (?)', $allCategoryIds);
-        $anchorIds = $this->_getWriteAdapter()->fetchCol($select, $bind);
+        $anchorIds = array_map(intval(...), $this->_getWriteAdapter()->fetchCol($select, $bind));
         /**
          * delete only anchor id and category ids
          */
@@ -277,7 +279,7 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
     /**
      * Reindex not anchor root categories
      *
-     * @param array<int|string>|null $categoryIds
+     * @param array<int>|null $categoryIds
      * @throws Doctrine\DBAL\Exception
      */
     protected function _refreshNotAnchorRootCategories(?array $categoryIds = null): static
@@ -393,10 +395,10 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
     /**
      * Rebuild index for direct associations categories and products
      *
-     * @param array<int|string>|null $categoryIds
-     * @param array<int|string>|int|null $productIds
+     * @param array<int>|null $categoryIds
+     * @param array<int>|null $productIds
      */
-    protected function _refreshDirectRelations(?array $categoryIds = null, array|int|null $productIds = null): static
+    protected function _refreshDirectRelations(?array $categoryIds = null, ?array $productIds = null): static
     {
         if (!$categoryIds && !$productIds) {
             return $this;
@@ -484,10 +486,10 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
     /**
      * Rebuild index for anchor categories and associated to child categories products
      *
-     * @param array<int|string>|null $categoryIds
-     * @param array<int|string>|int|null $productIds
+     * @param array<int>|null $categoryIds
+     * @param array<int>|null $productIds
      */
-    protected function _refreshAnchorRelations(?array $categoryIds = null, array|int|null $productIds = null): static
+    protected function _refreshAnchorRelations(?array $categoryIds = null, ?array $productIds = null): static
     {
         if (!$categoryIds && !$productIds) {
             return $this;
@@ -594,9 +596,9 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
     /**
      * Add product association with root store category for products which are not assigned to any another category
      *
-     * @param array<int|string>|int $productIds
+     * @param array<int> $productIds
      */
-    protected function _refreshRootRelations(array|int $productIds): static
+    protected function _refreshRootRelations(array $productIds): static
     {
         $visibilityInfo = $this->_getVisibilityAttributeInfo();
         $statusInfo     = $this->_getStatusAttributeInfo();
@@ -716,14 +718,14 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
     /**
      * Get is_anchor category attribute information
      *
-     * @return array{id: int|string|null, table: ?string}
+     * @return array{id: int, table: ?string} the attribute ID and its value table
      */
     protected function _getAnchorAttributeInfo(): array
     {
         $isAnchorAttribute = Mage::getSingleton('eav/config')
             ->getAttribute(Mage_Catalog_Model_Category::ENTITY, 'is_anchor');
         return [
-            'id'    => $isAnchorAttribute->getId() ,
+            'id'    => (int) $isAnchorAttribute->getId(),
             'table' => $isAnchorAttribute->getBackend()->getTable(),
         ];
     }
@@ -731,14 +733,14 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
     /**
      * Get visibility product attribute information
      *
-     * @return array{id: int|string|null, table: ?string}
+     * @return array{id: int, table: ?string} the attribute ID and its value table
      */
     protected function _getVisibilityAttributeInfo(): array
     {
         $visibilityAttribute = Mage::getSingleton('eav/config')
             ->getAttribute(Mage_Catalog_Model_Product::ENTITY, 'visibility');
         return [
-            'id'    => $visibilityAttribute->getId() ,
+            'id'    => (int) $visibilityAttribute->getId(),
             'table' => $visibilityAttribute->getBackend()->getTable(),
         ];
     }
@@ -746,13 +748,13 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
     /**
      * Get status product attribute information
      *
-     * @return array{id: int|string|null, table: ?string}
+     * @return array{id: int, table: ?string} the attribute ID and its value table
      */
     protected function _getStatusAttributeInfo(): array
     {
         $statusAttribute = Mage::getSingleton('eav/config')->getAttribute(Mage_Catalog_Model_Product::ENTITY, 'status');
         return [
-            'id'    => $statusAttribute->getId() ,
+            'id'    => (int) $statusAttribute->getId(),
             'table' => $statusAttribute->getBackend()->getTable(),
         ];
     }

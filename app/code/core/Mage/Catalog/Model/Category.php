@@ -204,7 +204,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
             Mage::throwException(
                 Mage::helper('catalog')->__('Parent category is equal to child category.'),
             );
-        } elseif (in_array((string) $this->getId(), $parent->getPathIds(), true)) {
+        } elseif (in_array((int) $this->getId(), $parent->getPathIds(), true)) {
             Mage::throwException(
                 Mage::helper('catalog')->__('A category cannot be moved under one of its own subcategories.'),
             );
@@ -241,7 +241,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
             Mage::dispatchEvent('catalog_category_tree_move_after', $eventParams);
 
             // Set data for indexer
-            $this->setAffectedCategoryIds([$this->getId(), $this->getParentId(), $parentId]);
+            $this->setAffectedCategoryIds([(int) $this->getId(), $this->getParentId(), (int) $parentId]);
 
             $this->_getResource()->commit();
         } catch (Exception $e) {
@@ -285,7 +285,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
     /**
      * Retrieve the attributes of the attribute set of the category
      *
-     * @return array<string, Mage_Eav_Model_Entity_Attribute_Abstract>
+     * @return array<string, Mage_Eav_Model_Entity_Attribute_Abstract> the attributes, by attribute code
      */
     public function getAttributes(bool $noDesignAttributes = false): array
     {
@@ -307,9 +307,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
     /**
      * Retrieve array of product id's for category
      *
-     * [$productId => $position]
-     *
-     * @return array<int, int|string>
+     * @return array<int, int|string> the position of each product, by product ID, as the database gives it
      */
     public function getProductsPosition(): array
     {
@@ -346,7 +344,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
         $storeIds = [];
         $storeCollection = Mage::getModel('core/store')->getCollection()
-            ->loadByCategoryIds(array_map(intval(...), $this->getPathIds()));
+            ->loadByCategoryIds($this->getPathIds());
         /** @var Mage_Core_Model_Store $store */
         foreach ($storeCollection as $store) {
             $storeId = $store->getId();
@@ -683,7 +681,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
     /**
      * Get all parent categories ids
      *
-     * @return array<int, string>
+     * @return array<int, int> the IDs of the parent categories, from the root category down
      */
     public function getParentIds(): array
     {
@@ -789,13 +787,13 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
      * Get array categories ids which are part of category path
      * Result array contain id of current category because it is part of the path
      *
-     * @return array<int, string>
+     * @return array<int, int> the category IDs of the path, from the root category down to this category
      */
     public function getPathIds(): array
     {
         $ids = $this->getData('path_ids');
         if (is_null($ids)) {
-            $ids = array_filter(explode('/', (string) $this->getPath()), fn($id) => $id !== '');
+            $ids = array_map(intval(...), array_filter(explode('/', (string) $this->getPath()), fn($id) => $id !== ''));
             $this->setData('path_ids', $ids);
         }
         return $ids;
@@ -812,8 +810,8 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
     /**
      * Verify category ids
      *
-     * @param array<int|string> $ids
-     * @return list<int>
+     * @param array<int> $ids
+     * @return list<int> the IDs of $ids that exist
      */
     public function verifyIds(array $ids): array
     {
@@ -971,7 +969,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
     /**
      * Retrieve Available int Product Listing sort by
      *
-     * @return array<int, string>
+     * @return array<int, string> the attribute codes
      */
     public function getAvailableSortBy(): array
     {
@@ -1040,7 +1038,8 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
      * Validate the values of the attributes of the attribute set of the category
      *
      * @throws Mage_Eav_Model_Entity_Attribute_Exception
-     * @return true|array<string, true|string>
+     * @return true|array<string, true|string> true when all values are valid, or the error of each attribute that
+     *     failed, by attribute code: an error message, or true when the backend gave no message
      */
     public function validate(): array|true
     {
@@ -1066,7 +1065,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * @return list<int|string>|null
+     * @return list<int>|null
      */
     public function getAffectedCategoryIds(): ?array
     {
@@ -1074,7 +1073,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * @param list<int|string>|null $value
+     * @param list<int>|null $value
      */
     public function setAffectedCategoryIds(?array $value): static
     {
@@ -1156,7 +1155,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * @param list<int|string>|null $value
+     * @param list<int>|null $value
      */
     public function setDeletedChildrenIds(?array $value): static
     {
@@ -1314,7 +1313,8 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * @return array<int, int|string|null>|null
+     * @return array<int, int|string|null>|null the posted position of each product, by product ID. The admin form
+     *     posts a position as a text. Null means that the post holds no product list.
      */
     public function getPostedProducts(): ?array
     {
@@ -1322,7 +1322,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * @param array<int, int|string|null>|null $value
+     * @param array<int, int|string|null>|null $value the posted position of each product, by product ID
      */
     public function setPostedProducts(?array $value): static
     {
