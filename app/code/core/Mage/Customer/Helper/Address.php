@@ -25,7 +25,7 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
     /**
      * Array of Customer Address Attributes
      *
-     * @var array<string, Mage_Customer_Model_Attribute>|null
+     * @var array<string, Mage_Eav_Model_Entity_Attribute_Abstract>|null
      */
     protected ?array $_attributes = null;
 
@@ -126,7 +126,7 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
     /**
      * Return array of Customer Address Attributes
      *
-     * @return array<string, Mage_Customer_Model_Attribute>
+     * @return array<string, Mage_Eav_Model_Entity_Attribute_Abstract>
      */
     public function getAttributes(): array
     {
@@ -142,21 +142,21 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
     /**
      * Return Customer Address Attribute
      */
-    public function getAttribute(string $attributeCode): Mage_Customer_Model_Attribute
+    public function getAttribute(string $attributeCode): Mage_Eav_Model_Entity_Attribute_Abstract
     {
         return $this->_attributes[$attributeCode] ?? $this->_loadAttribute($attributeCode);
     }
 
     /**
-     * Load the customer address attribute $attributeCode. The attribute model of the entity type in the
-     * configuration decides its class.
+     * Load the customer address attribute $attributeCode. The EAV config can return the generic
+     * attribute class for it, not the customer attribute class.
      *
      * @throws \RuntimeException when no customer address attribute has the code $attributeCode
      */
-    protected function _loadAttribute(string $attributeCode): Mage_Customer_Model_Attribute
+    protected function _loadAttribute(string $attributeCode): Mage_Eav_Model_Entity_Attribute_Abstract
     {
         $attribute = Mage::getSingleton('eav/config')->getAttribute('customer_address', $attributeCode);
-        if (!$attribute instanceof Mage_Customer_Model_Attribute) {
+        if ($attribute === false) {
             throw new \RuntimeException("Customer address attribute {$attributeCode} does not exist.");
         }
         return $attribute;
