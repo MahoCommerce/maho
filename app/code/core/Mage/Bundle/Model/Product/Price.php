@@ -137,23 +137,12 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
     /**
      * Returns final price of a child product
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param float $productQty
-     * @param Mage_Catalog_Model_Product $childProduct
-     * @param float $childProductQty
-     * @return float
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    public function getChildFinalPrice($product, $productQty, $childProduct, $childProductQty)
+    public function getChildFinalPrice(Mage_Catalog_Model_Product $product, ?float $productQty, Mage_Catalog_Model_Product $childProduct, ?float $childProductQty): float
     {
-        return $this->getSelectionFinalTotalPrice(
-            $product,
-            $childProduct,
-            $productQty === null ? null : (float) $productQty,
-            $childProductQty === null ? null : (float) $childProductQty,
-            false,
-        );
+        return $this->getSelectionFinalTotalPrice($product, $childProduct, $productQty, $childProductQty, false);
     }
 
     /**
