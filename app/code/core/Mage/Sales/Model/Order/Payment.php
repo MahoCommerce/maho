@@ -86,7 +86,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
     /**
      * Transaction addditional information container
      *
-     * @var array<string, mixed>
+     * @var array<string, string|bool|null>
      */
     protected array $_transactionAdditionalInfo = [];
 
@@ -1471,10 +1471,9 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
     /**
      * Additional transaction info setter
      *
-     * @param string $key
-     * @param string $value
+     * @param string|array<string, string|bool|null> $key
      */
-    public function setTransactionAdditionalInfo($key, $value): void
+    public function setTransactionAdditionalInfo(string|array $key, string|bool|null $value): void
     {
         if (is_array($key)) {
             $this->_transactionAdditionalInfo = $key;
