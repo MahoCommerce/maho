@@ -18,6 +18,9 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Category extends Mage_Catalog_Block_Se
     protected int|float $_from = 0;
     protected int $_to = 0;
     protected int $_currentPage = 0;
+    /**
+     * @var array<int, array<int|string, array{path: ?string, children_count: int}>>
+     */
     protected array $_categoriesToPages = [];
     /**
      * Initialize categories collection

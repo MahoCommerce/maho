@@ -10,6 +10,9 @@
 
 class Mage_Catalog_Block_Product extends Mage_Core_Block_Template
 {
+    /**
+     * @var array<int|string, float>
+     */
     protected array $_finalPrice = [];
 
     /**
