@@ -161,26 +161,33 @@ class Mage_Install_Model_Installer extends Maho\DataObject
     }
 
     /**
-     * Prepare admin user data in model and validate it.
-     * Returns TRUE or array of error messages.
+     * Load the admin user with the username in $data, or a new user when there is none, and add $data to it.
      *
      * @param array<string, mixed> $data
-     * @return list<string>|Mage_Admin_Model_User
      */
-    public function validateAndPrepareAdministrator(array $data): array|Mage_Admin_Model_User
+    public function prepareAdministrator(array $data): Mage_Admin_Model_User
     {
         $user = Mage::getModel('admin/user')
             ->load($data['username'], 'username');
         $user->addData($data);
-
-        $result = $user->validate();
-        if (is_array($result)) {
-            foreach ($result as $error) {
-                $this->getDataModel()->addError($error);
-            }
-            return $result;
-        }
         return $user;
+    }
+
+    /**
+     * Validate $user and add each error to the data model. Return the errors, or an empty array when $user is valid.
+     *
+     * @return array<int|string, string> the error messages, by field name or by position
+     */
+    public function validateAdministrator(Mage_Admin_Model_User $user): array
+    {
+        $result = $user->validate();
+        if ($result === true) {
+            return [];
+        }
+        foreach ($result as $error) {
+            $this->getDataModel()->addError($error);
+        }
+        return $result;
     }
 
     /**
@@ -201,8 +208,8 @@ class Mage_Install_Model_Installer extends Maho\DataObject
 
         //to support old logic checking if real data was passed
         if (is_array($data)) {
-            $data = $this->validateAndPrepareAdministrator($data);
-            if (is_array($data)) {
+            $data = $this->prepareAdministrator($data);
+            if ($this->validateAdministrator($data) !== []) {
                 throw new Exception(Mage::helper('install')->__('Please correct the user data and try again.'));
             }
         }

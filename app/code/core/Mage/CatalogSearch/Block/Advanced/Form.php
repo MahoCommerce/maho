@@ -81,9 +81,9 @@ class Mage_CatalogSearch_Block_Advanced_Form extends Mage_Core_Block_Template
     /**
      * Retrieve the list of available currencies
      *
-     * @return array
+     * @return array<string, string>
      */
-    public function getAvailableCurrencies()
+    public function getAvailableCurrencies(): array
     {
         $currencies = $this->getData('currencies');
         if (is_null($currencies)) {

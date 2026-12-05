@@ -123,6 +123,9 @@ class Mage_SalesRule_Model_Rule_Condition_Address extends Mage_Rule_Model_Condit
         return parent::validate($address);
     }
 
+    /**
+     * @param array<string, string>|null $value
+     */
     public function setAttributeOption(?array $value): static
     {
         return $this->setData('attribute_option', $value);

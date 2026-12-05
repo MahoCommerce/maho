@@ -144,6 +144,9 @@ class Mage_Payment_Block_Adminhtml_Payment_Restriction_Edit_Form extends Mage_Ad
         return parent::_prepareForm();
     }
 
+    /**
+     * @return list<array{value: string, label: string}>
+     */
     protected function _getPaymentMethods(): array
     {
         $methods = [];
@@ -172,24 +175,30 @@ class Mage_Payment_Block_Adminhtml_Payment_Restriction_Edit_Form extends Mage_Ad
         return $rule;
     }
 
+    /**
+     * @return list<array{value: int, label: ?string}>
+     */
     protected function _getCustomerGroups(): array
     {
         $groups = [];
         $collection = Mage::getModel('customer/group')->getCollection();
 
         foreach ($collection as $group) {
-            $groups[] = ['value' => $group->getId(), 'label' => $group->getCustomerGroupCode()];
+            $groups[] = ['value' => (int) $group->getId(), 'label' => $group->getCustomerGroupCode()];
         }
 
         return $groups;
     }
 
+    /**
+     * @return list<array{value: int, label: string}>
+     */
     protected function _getWebsites(): array
     {
         $websites = [];
         foreach (Mage::app()->getWebsites() as $website) {
             $websites[] = [
-                'value' => $website->getId(),
+                'value' => (int) $website->getId(),
                 'label' => $website->getName() . ' (' . $website->getCode() . ')',
             ];
         }

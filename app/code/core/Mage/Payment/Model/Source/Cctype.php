@@ -13,16 +13,16 @@ class Mage_Payment_Model_Source_Cctype
     /**
      * Allowed CC types
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_allowedTypes = [];
+    protected array $_allowedTypes = [];
 
     /**
      * Return allowed cc types for current method
      *
-     * @return array
+     * @return list<string>
      */
-    public function getAllowedTypes()
+    public function getAllowedTypes(): array
     {
         return $this->_allowedTypes;
     }
@@ -30,14 +30,17 @@ class Mage_Payment_Model_Source_Cctype
     /**
      * Setter for allowed types
      *
-     * @return $this
+     * @param list<string> $values
      */
-    public function setAllowedTypes(array $values)
+    public function setAllowedTypes(array $values): static
     {
         $this->_allowedTypes = $values;
         return $this;
     }
 
+    /**
+     * @return list<array{value: string, label: string}>
+     */
     public function toOptionArray(): array
     {
         /**

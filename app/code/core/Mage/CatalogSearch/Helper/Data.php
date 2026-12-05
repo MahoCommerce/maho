@@ -8,6 +8,11 @@
  * @package Mage_CatalogSearch
  */
 
+/**
+ * The data that the search index keeps for a product: the values of each attribute by attribute code. A value
+ * is one value, or the values of the product and of its children by product ID.
+ * @phpstan-type ProductIndex array<string, scalar|null|array<int, scalar|null>>
+ */
 class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
 {
     /**
@@ -40,9 +45,9 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Note messages
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_messages = [];
+    protected array $_messages = [];
 
     /**
      * Is a maximum length cut
@@ -281,9 +286,9 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Set Note messages
      *
-     * @return $this
+     * @param list<string> $messages
      */
-    public function setNoteMessages(array $messages)
+    public function setNoteMessages(array $messages): static
     {
         $this->_messages = $messages;
         return $this;
@@ -292,9 +297,9 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Retrieve Current Note messages
      *
-     * @return array
+     * @return list<string>
      */
-    public function getNoteMessages()
+    public function getNoteMessages(): array
     {
         return $this->_messages;
     }
@@ -336,11 +341,9 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
      * Join index array to string by separator
      * Support 2 level array gluing
      *
-     * @param array $index
-     * @param string $separator
-     * @return string
+     * @param ProductIndex $index
      */
-    public function prepareIndexdata($index, $separator = ' ')
+    public function prepareIndexdata(array $index, string $separator = ' '): string
     {
         $_index = [];
         foreach ($index as $value) {
