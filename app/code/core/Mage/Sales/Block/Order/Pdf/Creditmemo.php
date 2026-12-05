@@ -102,6 +102,9 @@ class Mage_Sales_Block_Order_Pdf_Creditmemo extends Mage_Sales_Block_Order_Pdf_A
         return $paymentBlock->toHtml();
     }
 
+    /**
+     * @return list<Mage_Sales_Model_Order_Creditmemo_Item>
+     */
     public function getItems(): array
     {
         $items = [];
@@ -133,6 +136,9 @@ class Mage_Sales_Block_Order_Pdf_Creditmemo extends Mage_Sales_Block_Order_Pdf_A
         return $renderer->toHtml();
     }
 
+    /**
+     * @return list<array{label: string, value: string, strong?: bool}>
+     */
     public function getTotals(): array
     {
         if (!$this->_creditmemo) {

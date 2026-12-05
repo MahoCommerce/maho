@@ -48,7 +48,45 @@ parameters:
             identifier: missingType.iterableValue
             paths:
                 - app/code/core/Mage/Admin/*
-                - app/code/core/Mage/Adminhtml/*
+                - app/code/core/Mage/Adminhtml/Block/Cache/*
+                - app/code/core/Mage/Adminhtml/Block/Catalog/*
+                - app/code/core/Mage/Adminhtml/Block/Cms/*
+                - app/code/core/Mage/Adminhtml/Block/Customer/*
+                - app/code/core/Mage/Adminhtml/Block/Newsletter/*
+                - app/code/core/Mage/Adminhtml/Block/Notification/*
+                - app/code/core/Mage/Adminhtml/Block/Page/*
+                - app/code/core/Mage/Adminhtml/Block/Permissions/*
+                - app/code/core/Mage/Adminhtml/Block/Promo/*
+                - app/code/core/Mage/Adminhtml/Block/Rating/*
+                - app/code/core/Mage/Adminhtml/Block/Report/*
+                - app/code/core/Mage/Adminhtml/Block/Review/*
+                - app/code/core/Mage/Adminhtml/Block/Sales/*
+                - app/code/core/Mage/Adminhtml/Block/Store/*
+                - app/code/core/Mage/Adminhtml/Block/System/*
+                - app/code/core/Mage/Adminhtml/Block/Tag/*
+                - app/code/core/Mage/Adminhtml/Block/Tax/*
+                - app/code/core/Mage/Adminhtml/Block/Urlrewrite/*
+                - app/code/core/Mage/Adminhtml/Block/Widget.php
+                - app/code/core/Mage/Adminhtml/Block/Widget/*
+                - app/code/core/Mage/Adminhtml/Controller/*
+                - app/code/core/Mage/Adminhtml/Helper/*
+                - app/code/core/Mage/Adminhtml/Model/Config.php
+                - app/code/core/Mage/Adminhtml/Model/Config/*
+                - app/code/core/Mage/Adminhtml/Model/Customer/*
+                - app/code/core/Mage/Adminhtml/Model/Email/*
+                - app/code/core/Mage/Adminhtml/Model/Giftmessage/*
+                - app/code/core/Mage/Adminhtml/Model/LayoutUpdate/*
+                - app/code/core/Mage/Adminhtml/Model/Report/*
+                - app/code/core/Mage/Adminhtml/Model/Sales/*
+                - app/code/core/Mage/Adminhtml/Model/Search/*
+                - app/code/core/Mage/Adminhtml/Model/Session.php
+                - app/code/core/Mage/Adminhtml/Model/Session/*
+                - app/code/core/Mage/Adminhtml/Model/System/Config/Backend/*
+                - 'app/code/core/Mage/Adminhtml/Model/System/Config/Source/[A-N]*'
+                - app/code/core/Mage/Adminhtml/Model/System/Store.php
+                - app/code/core/Mage/Adminhtml/Model/Uploader/*
+                - app/code/core/Mage/Adminhtml/Model/Url.php
+                - app/code/core/Mage/Adminhtml/controllers/*
                 - app/code/core/Mage/Bundle/*
                 - app/code/core/Mage/Catalog/*
                 - app/code/core/Mage/CatalogIndex/*
@@ -65,11 +103,29 @@ parameters:
                 - app/code/core/Mage/Log/*
                 - app/code/core/Mage/Page/*
                 - app/code/core/Mage/Payment/*
-                - app/code/core/Mage/Reports/*
                 - app/code/core/Mage/Rss/*
-                - app/code/core/Mage/Sales/*
+                - app/code/core/Mage/Sales/Block/Payment/Info/Billing/Agreement.php
+                - app/code/core/Mage/Sales/Model/Billing/*
+                - app/code/core/Mage/Sales/Model/Order.php
+                - app/code/core/Mage/Sales/Model/Order/Config.php
+                - app/code/core/Mage/Sales/Model/Order/Creditmemo.php
+                - app/code/core/Mage/Sales/Model/Order/Invoice.php
+                - app/code/core/Mage/Sales/Model/Order/Item.php
+                - app/code/core/Mage/Sales/Model/Order/Payment.php
+                - app/code/core/Mage/Sales/Model/Order/Payment/*
+                - app/code/core/Mage/Sales/Model/Order/Pdf/*
+                - app/code/core/Mage/Sales/Model/Order/Shipment.php
+                - app/code/core/Mage/Sales/Model/Order/Shipment/*
+                - app/code/core/Mage/Sales/Model/Order/Status.php
+                - app/code/core/Mage/Sales/Model/Order/Total/Abstract.php
+                - app/code/core/Mage/Sales/Model/Quote.php
+                - app/code/core/Mage/Sales/Model/Quote/Address.php
+                - app/code/core/Mage/Sales/Model/Quote/Address/Total/Abstract.php
+                - app/code/core/Mage/Sales/Model/Quote/Config.php
+                - app/code/core/Mage/Sales/Model/Quote/Payment.php
                 - app/code/core/Mage/SalesRule/*
-                - app/code/core/Mage/Shipping/*
+                - app/code/core/Mage/Shipping/Model/Carrier/Abstract.php
+                - app/code/core/Mage/Shipping/Model/Carrier/Interface.php
                 - app/code/core/Mage/Tag/*
                 - app/code/core/Mage/Tax/*
                 - app/code/core/Mage/Usa/*

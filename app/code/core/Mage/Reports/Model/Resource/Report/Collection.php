@@ -36,16 +36,16 @@ class Mage_Reports_Model_Resource_Report_Collection extends \Maho\Data\Collectio
     /**
      * Intervals
      *
-     * @var array
+     * @var array<int|string, array{title: string, start: string, end: string}>|null
      */
-    protected $_intervals;
+    protected ?array $_intervals = null;
 
     /**
      * Array of store ids
      *
-     * @var array
+     * @var list<int>|null
      */
-    protected $_storeIds;
+    protected ?array $_storeIds = null;
 
     protected function _construct(): void {}
 
@@ -71,11 +71,12 @@ class Mage_Reports_Model_Resource_Report_Collection extends \Maho\Data\Collectio
     }
 
     /**
-     * Get intervals
+     * Return the title, the start and the end of each period from the start to the end of the interval, keyed by the
+     * title
      *
-     * @return array
+     * @return array<int|string, array{title: string, start: string, end: string}>
      */
-    public function getIntervals()
+    public function getIntervals(): array
     {
         if (!$this->_intervals) {
             $this->_intervals = [];
@@ -142,9 +143,9 @@ class Mage_Reports_Model_Resource_Report_Collection extends \Maho\Data\Collectio
     /**
      * Return date periods
      *
-     * @return array
+     * @return array<string, string>
      */
-    public function getPeriods()
+    public function getPeriods(): array
     {
         return [
             'day'   => Mage::helper('reports')->__('Day'),
@@ -156,10 +157,9 @@ class Mage_Reports_Model_Resource_Report_Collection extends \Maho\Data\Collectio
     /**
      * Set store ids
      *
-     * @param array $storeIds
-     * @return $this
+     * @param list<int>|null $storeIds
      */
-    public function setStoreIds($storeIds)
+    public function setStoreIds(?array $storeIds): static
     {
         $this->_storeIds = $storeIds;
         return $this;
@@ -168,9 +168,9 @@ class Mage_Reports_Model_Resource_Report_Collection extends \Maho\Data\Collectio
     /**
      * Get store ids
      *
-     * @return array
+     * @return list<int>|null
      */
-    public function getStoreIds()
+    public function getStoreIds(): ?array
     {
         return $this->_storeIds;
     }

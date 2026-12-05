@@ -41,6 +41,9 @@ final class ShipmentProcessor extends \Maho\ApiPlatform\Processor
     /**
      * Resolve a shipment from the REST {id} URI variable or the GraphQL
      * shipmentId arg.
+     *
+     * @param array<string, mixed> $uriVariables
+     * @param array<string, mixed> $context
      */
     private function resolveShipment(array $uriVariables, array $context): \Mage_Sales_Model_Order_Shipment
     {
@@ -57,6 +60,9 @@ final class ShipmentProcessor extends \Maho\ApiPlatform\Processor
 
     /**
      * Add a tracking number to an existing shipment.
+     *
+     * @param array<string, mixed> $uriVariables
+     * @param array<string, mixed> $context
      */
     private function addTrack(array $uriVariables, array $context): Shipment
     {
@@ -68,6 +74,9 @@ final class ShipmentProcessor extends \Maho\ApiPlatform\Processor
 
     /**
      * Add a comment to an existing shipment, optionally emailing the customer.
+     *
+     * @param array<string, mixed> $uriVariables
+     * @param array<string, mixed> $context
      */
     private function addComment(array $uriVariables, array $context): Shipment
     {
@@ -85,6 +94,9 @@ final class ShipmentProcessor extends \Maho\ApiPlatform\Processor
     /**
      * Remove a tracking number from a shipment. The track must belong to the
      * referenced shipment, otherwise a 404 is returned (no cross-shipment delete).
+     *
+     * @param array<string, mixed> $uriVariables
+     * @param array<string, mixed> $context
      */
     private function removeTrack(array $uriVariables, array $context): Shipment
     {
@@ -102,6 +114,10 @@ final class ShipmentProcessor extends \Maho\ApiPlatform\Processor
         return Shipment::fromModel(\Mage::getModel('sales/order_shipment')->load($shipment->getId()));
     }
 
+    /**
+     * @param array<string, mixed> $uriVariables
+     * @param array<string, mixed> $context
+     */
     private function createShipmentFromRest(array $uriVariables, array $context): Shipment
     {
         $body = $this->parseRequestBody($context['request'] ?? null);
@@ -109,6 +125,9 @@ final class ShipmentProcessor extends \Maho\ApiPlatform\Processor
         return $this->doCreateShipment((int) ($uriVariables['orderId'] ?? 0), RequestInput::of($body));
     }
 
+    /**
+     * @param array<string, mixed> $context
+     */
     private function createShipment(array $context): Shipment
     {
         $input = RequestInput::of($context['args']['input'] ?? []);
