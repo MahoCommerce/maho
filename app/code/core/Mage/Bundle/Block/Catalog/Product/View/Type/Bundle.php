@@ -16,18 +16,18 @@
 class Mage_Bundle_Block_Catalog_Product_View_Type_Bundle extends Mage_Catalog_Block_Product_View_Abstract
 {
     /**
-     * Renderers for bundle product options
+     * Block type of the renderer of each option type
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected $_optionRenderers = [];
+    protected array $_optionRenderers = [];
 
     /**
      * Bundle product options
      *
-     * @var array
+     * @var array<array-key, Mage_Bundle_Model_Option>|null
      */
-    protected $_options         = null;
+    protected ?array $_options = null;
 
     /**
      * Default MAP renderer type
@@ -48,9 +48,9 @@ class Mage_Bundle_Block_Catalog_Product_View_Type_Bundle extends Mage_Catalog_Bl
     /**
      * Return an array of bundle product options
      *
-     * @return array
+     * @return array<array-key, Mage_Bundle_Model_Option>
      */
-    public function getOptions()
+    public function getOptions(): array
     {
         if (!$this->_options) {
             $product = $this->getProduct();
@@ -291,22 +291,16 @@ class Mage_Bundle_Block_Catalog_Product_View_Type_Bundle extends Mage_Catalog_Bl
 
     /**
      * Add renderer for an option type, e.g., select, radio button, etc.
-     *
-     * @param string $type
-     * @param string $block
      */
-    public function addRenderer($type, $block): void
+    public function addRenderer(string $type, string $block): void
     {
         $this->_optionRenderers[$type] = $block;
     }
 
     /**
      * Get option html
-     *
-     * @param Mage_Catalog_Model_Product_Option $option
-     * @return string
      */
-    public function getOptionHtml($option)
+    public function getOptionHtml(Mage_Bundle_Model_Option $option): string
     {
         if (!isset($this->_optionRenderers[$option->getType()])) {
             return $this->__('There is no defined renderer for "%s" option type.', $option->getType());

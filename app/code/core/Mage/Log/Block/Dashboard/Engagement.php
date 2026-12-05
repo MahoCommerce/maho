@@ -10,6 +10,9 @@ declare(strict_types=1);
 
 /**
  * Engagement metrics block for dashboard (conversion, new vs returning)
+ *
+ * @phpstan-import-type CustomerConversion from Mage_Log_Helper_Dashboard
+ * @phpstan-import-type NewVsReturning from Mage_Log_Helper_Dashboard
  */
 class Mage_Log_Block_Dashboard_Engagement extends Mage_Adminhtml_Block_Dashboard_Abstract
 {
@@ -22,6 +25,8 @@ class Mage_Log_Block_Dashboard_Engagement extends Mage_Adminhtml_Block_Dashboard
 
     /**
      * Get customer conversion metrics
+     *
+     * @return CustomerConversion
      */
     public function getConversion(): array
     {
@@ -30,6 +35,8 @@ class Mage_Log_Block_Dashboard_Engagement extends Mage_Adminhtml_Block_Dashboard
 
     /**
      * Get new vs returning visitors
+     *
+     * @return NewVsReturning
      */
     public function getNewVsReturning(): array
     {

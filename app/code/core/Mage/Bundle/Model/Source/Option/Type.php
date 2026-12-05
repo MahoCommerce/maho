@@ -12,6 +12,9 @@ class Mage_Bundle_Model_Source_Option_Type
 {
     public const string BUNDLE_OPTIONS_TYPES_PATH = 'global/catalog/product/options/bundle/types';
 
+    /**
+     * @return list<array{value: string, label: string}>
+     */
     public function toOptionArray(): array
     {
         $types = [];

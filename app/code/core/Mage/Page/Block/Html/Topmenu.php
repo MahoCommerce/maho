@@ -148,9 +148,9 @@ class Mage_Page_Block_Html_Topmenu extends Mage_Core_Block_Template
     /**
      * Returns array of menu item's attributes
      *
-     * @return array
+     * @return array<string, string>
      */
-    protected function _getMenuItemAttributes(\Maho\Data\Tree\Node $item)
+    protected function _getMenuItemAttributes(\Maho\Data\Tree\Node $item): array
     {
         $menuItemClasses = $this->_getMenuItemClasses($item);
         $attributes = [
@@ -168,9 +168,9 @@ class Mage_Page_Block_Html_Topmenu extends Mage_Core_Block_Template
     /**
      * Returns array of menu item's classes
      *
-     * @return array
+     * @return list<string|null>
      */
-    protected function _getMenuItemClasses(\Maho\Data\Tree\Node $item)
+    protected function _getMenuItemClasses(\Maho\Data\Tree\Node $item): array
     {
         $classes = [];
 
@@ -203,10 +203,10 @@ class Mage_Page_Block_Html_Topmenu extends Mage_Core_Block_Template
     /**
      * Retrieve cache key data
      *
-     * @return array
+     * @return array<int|string, scalar|null>
      */
     #[\Override]
-    public function getCacheKeyInfo()
+    public function getCacheKeyInfo(): array
     {
         $shortCacheId = [
             'TOPMENU',

@@ -8,6 +8,15 @@
  * @package Mage_Bundle
  */
 
+/**
+ * The attributes of one bundle selection in an order item, which _prepareProduct() stores as JSON (older orders
+ * hold a PHP serialized array) in the bundle_selection_attributes product option.
+ * - price: the price of the selection in the currency of the store
+ * - qty: the quantity of the selection in one bundle
+ * - option_label: the title of the bundle option
+ * - option_id: the ID of the bundle option
+ * @phpstan-type SelectionAttributes array<string, string|int|float|null>
+ */
 class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abstract
 {
     /**
@@ -91,23 +100,21 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
      *
      * @param int $parentId
      * @param bool $required
-     * @return array
+     * @return array<int, array<int, int>>
      */
     #[\Override]
-    public function getChildrenIds($parentId, $required = true)
+    public function getChildrenIds($parentId, $required = true): array
     {
         return Mage::getResourceSingleton('bundle/selection')
             ->getChildrenIds($parentId, $required);
     }
 
     /**
-     * Retrieve parent ids array by requered child
-     *
-     * @param int|array $childId
-     * @return array
+     * @param int|array<int|string> $childId the product ID, or a list of product IDs
+     * @return list<int>
      */
     #[\Override]
-    public function getParentIdsByChild($childId)
+    public function getParentIdsByChild(int|array $childId): array
     {
         return Mage::getResourceSingleton('bundle/selection')
             ->getParentIdsByChild($childId);
@@ -370,8 +377,6 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
                         $selectionModel->isDeleted((bool) $selection['delete']);
                         $selectionModel->save();
 
-                        $selection['selection_id'] = $selectionModel->getSelectionId();
-
                         if ($selectionModel->getSelectionId() && !$selectionModel->isDeleted()) {
                             $excludeSelectionIds[] = $selectionModel->getSelectionId();
                             $usedProductIds[] = $selectionModel->getProductId();
@@ -452,10 +457,9 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     /**
      * Retrieve bundle options items
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @return array
+     * @return array<array-key, Mage_Bundle_Model_Option>
      */
-    public function getOptions($product = null)
+    public function getOptions(?Mage_Catalog_Model_Product $product = null): array
     {
         return $this->getOptionsCollection($product)->getItems();
     }
@@ -463,12 +467,11 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     /**
      * Retrieve bundle options ids
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @return array
+     * @return list<int>
      */
-    public function getOptionsIds($product = null)
+    public function getOptionsIds(?Mage_Catalog_Model_Product $product = null): array
     {
-        return $this->getOptionsCollection($product)->getAllIds();
+        return array_map(intval(...), $this->getOptionsCollection($product)->getAllIds());
     }
 
     /**
@@ -498,14 +501,11 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     /**
      * Retrieve bundle selections collection based on used options
      *
-     * @param array $optionIds
-     * @param Mage_Catalog_Model_Product $product
-     * @return Mage_Bundle_Model_Resource_Selection_Collection
+     * @param array<int> $optionIds the bundle option IDs
      */
-    public function getSelectionsCollection($optionIds, $product = null)
+    public function getSelectionsCollection(array $optionIds, ?Mage_Catalog_Model_Product $product = null): Mage_Bundle_Model_Resource_Selection_Collection
     {
-        $keyOptionIds = (is_array($optionIds) ? implode('_', $optionIds) : '');
-        $key = $this->_keySelectionsCollection . $keyOptionIds;
+        $key = $this->_keySelectionsCollection . implode('_', $optionIds);
         if (!$this->getProduct($product)->hasData($key)) {
             $storeId = $this->getProduct($product)->getStoreId();
             $selectionsCollection = Mage::getResourceModel('bundle/selection_collection')
@@ -542,9 +542,8 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     {
         $optionProduct      = $option->getProduct();
         $optionUpdateFlag   = $option->getHasQtyOptionUpdate();
-        $optionCollection   = $this->getOptionsCollection($product);
 
-        $selections = $this->getSelectionsCollection($optionCollection->getAllIds(), $product);
+        $selections = $this->getSelectionsCollection($this->getOptionsIds($product), $product);
 
         foreach ($selections as $selection) {
             if ($selection->getProductId() == $optionProduct->getId()) {
@@ -603,7 +602,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
             }
         }
 
-        $selectionCollection = $this->getSelectionsCollection($optionCollection->getAllIds(), $product);
+        $selectionCollection = $this->getSelectionsCollection($this->getOptionsIds($product), $product);
 
         if (!count($selectionCollection->getItems())) {
             return false;
@@ -740,8 +739,9 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
             $options = $optionCollection->appendSelections($selectionCollection, false, $_appendAllSelections);
 
             foreach ($options as $option) {
-                if ($option->getRequired() && count($option->getSelections()) == 1) {
-                    $selections = array_merge($selections, $option->getSelections());
+                $optionSelections = $option->getSelections() ?? [];
+                if ($option->getRequired() && count($optionSelections) == 1) {
+                    $selections = array_merge($selections, $optionSelections);
                 } else {
                     $selections = [];
                     break;
@@ -840,11 +840,9 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     /**
      * Retrieve bundle selections collection based on ids
      *
-     * @param array $selectionIds
-     * @param Mage_Catalog_Model_Product $product
-     * @return Mage_Bundle_Model_Resource_Selection_Collection
+     * @param array<int> $selectionIds
      */
-    public function getSelectionsByIds($selectionIds, $product = null)
+    public function getSelectionsByIds(array $selectionIds, ?Mage_Catalog_Model_Product $product = null): Mage_Bundle_Model_Resource_Selection_Collection
     {
         sort($selectionIds);
 
@@ -877,11 +875,9 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     /**
      * Retrieve bundle options collection based on ids
      *
-     * @param array $optionIds
-     * @param Mage_Catalog_Model_Product $product
-     * @return Mage_Bundle_Model_Resource_Option_Collection
+     * @param array<int> $optionIds
      */
-    public function getOptionsByIds($optionIds, $product = null)
+    public function getOptionsByIds(array $optionIds, ?Mage_Catalog_Model_Product $product = null): Mage_Bundle_Model_Resource_Option_Collection
     {
         sort($optionIds);
 
@@ -1002,8 +998,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     {
         $product    = $this->getProduct($product);
         $this->setStoreFilter($product->getStoreId(), $product);
-        $optionIds  = $this->getOptionsCollection($product)->getAllIds();
-        $collection = $this->getSelectionsCollection($optionIds, $product);
+        $collection = $this->getSelectionsCollection($this->getOptionsIds($product), $product);
 
         if (count($collection) > 0 || $product->getOptions()) {
             return true;
@@ -1029,10 +1024,10 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
      * Using based on product id and store_id data
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return array
+     * @return list<string>
      */
     #[\Override]
-    public function getSearchableData($product = null)
+    public function getSearchableData($product = null): array
     {
         $searchData = parent::getSearchableData($product);
         $product = $this->getProduct($product);
@@ -1106,10 +1101,10 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
      * At least one product in each group has to be purchased
      *
      * @param  Mage_Catalog_Model_Product $product
-     * @return array
+     * @return list<list<Mage_Catalog_Model_Product>>
      */
     #[\Override]
-    public function getProductsToPurchaseByReqGroups($product = null)
+    public function getProductsToPurchaseByReqGroups($product = null): array
     {
         $product = $this->getProduct($product);
         $groups = [];
@@ -1117,7 +1112,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
         $hasRequiredOptions = false;
         foreach ($this->getOptions($product) as $option) {
             $groupProducts = [];
-            foreach ($this->getSelectionsCollection([$option->getId()], $product) as $childProduct) {
+            foreach ($this->getSelectionsCollection([(int) $option->getId()], $product) as $childProduct) {
                 $groupProducts[] = $childProduct;
                 $allProducts[] = $childProduct;
             }
@@ -1137,10 +1132,10 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
      *
      * @param  Mage_Catalog_Model_Product $product
      * @param \Maho\DataObject $buyRequest
-     * @return array
+     * @return array{bundle_option: array<int, mixed>, bundle_option_qty: array<int, mixed>} the selections and the quantities of the buy request by option ID
      */
     #[\Override]
-    public function processBuyRequest($product, $buyRequest)
+    public function processBuyRequest($product, $buyRequest): array
     {
         $option     = $buyRequest->getBundleOption();
         $optionQty  = $buyRequest->getBundleOptionQty();

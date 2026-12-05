@@ -6,6 +6,9 @@
  * @package Mage_Page
  */
 
+/**
+ * @phpstan-import-type SourceOption from Mage_Eav_Model_Entity_Attribute_Source_Interface
+ */
 class Mage_Page_Model_Source_Robots extends Mage_Eav_Model_Entity_Attribute_Source_Abstract
 {
     #[\Override]
@@ -23,6 +26,9 @@ class Mage_Page_Model_Source_Robots extends Mage_Eav_Model_Entity_Attribute_Sour
         return $this->_options;
     }
 
+    /**
+     * @return list<SourceOption>
+     */
     public function toOptionArray(): array
     {
         return $this->getAllOptions();
