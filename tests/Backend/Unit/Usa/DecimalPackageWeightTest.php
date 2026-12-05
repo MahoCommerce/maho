@@ -287,8 +287,14 @@ it('quotes USPS packages using the same unit for validation and packing', functi
     ?array $expectedWeights,
 ): void {
     $store = Mage::app()->getStore(1);
+    $admin = Mage::app()->getStore(Mage_Core_Model_Store::ADMIN_CODE);
     $previousWeightUnit = $store->getConfig(Mage_Core_Model_Locale::XML_PATH_WEIGHT_UNIT);
+    $previousAdminWeightUnit = $admin->getConfig(Mage_Core_Model_Locale::XML_PATH_WEIGHT_UNIT);
+    $previousStoreCode = Mage::app()->getStore()->getCode();
     $store->setConfig(Mage_Core_Model_Locale::XML_PATH_WEIGHT_UNIT, $unit);
+    // The carrier must read the unit of its own store, not the unit of the current store.
+    $admin->setConfig(Mage_Core_Model_Locale::XML_PATH_WEIGHT_UNIT, 'lbs');
+    Mage::app()->setCurrentStore(Mage_Core_Model_Store::ADMIN_CODE);
 
     try {
         $request = decimalPackageRequest($itemWeight, 1.0, false, null, $otherWeights)
@@ -358,7 +364,9 @@ it('quotes USPS packages using the same unit for validation and packing', functi
         expect($carrier->weights->getArrayCopy())->toBe($expectedWeights)
             ->and($shipping->getResult()->getCheapestRate()?->getPrice())->toBe(count($expectedWeights) === 1 ? 30.0 : 40.0);
     } finally {
+        Mage::app()->setCurrentStore($previousStoreCode);
         $store->setConfig(Mage_Core_Model_Locale::XML_PATH_WEIGHT_UNIT, $previousWeightUnit);
+        $admin->setConfig(Mage_Core_Model_Locale::XML_PATH_WEIGHT_UNIT, $previousAdminWeightUnit);
     }
 })->with([
     'unequal metric items' => ['kgs', 30.0, [10.0], [66.1375, 22.04375]],
