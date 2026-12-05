@@ -81,7 +81,7 @@ class Mage_Shipping_Model_Config extends \Maho\DataObject
     /**
      * Get carrier model object
      *
-     * @param array<string, mixed> $config The configuration of the carrier under carriers/$code
+     * @param array{model?: string, ...<string, string|array<string, string>>} $config The configuration of the carrier under carriers/$code
      */
     protected function _getCarrier(string $code, array $config, Mage_Core_Model_Store|int|string|null $store = null): Mage_Shipping_Model_Carrier_Abstract|false
     {
