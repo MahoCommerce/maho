@@ -10,6 +10,10 @@
 
 /**
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * One group price or tier price of the product, as the price attribute of the product holds it.
+ * - website_id: the website of the price, 0 for all websites
+ * - cust_group: the customer group ID
+ * - price_qty: the quantity from which a tier price applies, only in a tier price
  * @phpstan-type PriceRow array{website_id: DbValue, cust_group: DbValue, price: DbValue, price_qty?: DbValue, ...<string, DbValue|bool>}
  */
 abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstract extends Mage_Adminhtml_Block_Widget implements \Maho\Data\Form\Element\Renderer\RendererInterface
@@ -81,7 +85,7 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
     /**
      * Prepare group price values
      *
-     * @return array<array-key, array{website_id: DbValue, cust_group: DbValue, price: DbValue, price_qty?: DbValue, readonly: bool, ...<string, DbValue|bool>}>
+     * @return array<array-key, array{website_id: DbValue, cust_group: DbValue, price: DbValue, price_qty?: DbValue, readonly: bool, ...<string, DbValue|bool>}> the price rows of the product, each with readonly true when the admin cannot change it
      */
     public function getValues(): array
     {
@@ -115,7 +119,7 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
     /**
      * Retrieve allowed customer groups
      *
-     * @return array<int, ?string>
+     * @return array<int, ?string> the code of each customer group, by group ID
      */
     public function getCustomerGroups(): array
     {
@@ -138,7 +142,7 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
     /**
      * Return the code of the customer group $groupId, or null when the block does not show this group
      */
-    public function getCustomerGroupCode(int|string $groupId): ?string
+    public function getCustomerGroupCode(int $groupId): ?string
     {
         return $this->getCustomerGroups()[$groupId] ?? null;
     }
@@ -146,7 +150,7 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
     /**
      * Retrieve list of initial customer groups
      *
-     * @return array<int, string>
+     * @return array<int, string> the groups that the form offers before the customer groups, such as all groups, by group ID
      */
     protected function _getInitialCustomerGroups(): array
     {
@@ -176,7 +180,7 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
     /**
      * Retrieve allowed for edit websites
      *
-     * @return array<int, array{name: ?string, currency: string}>
+     * @return array<int, array{name: ?string, currency: string}> the name and the base currency of each website, by website ID
      */
     public function getWebsites(): array
     {

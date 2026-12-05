@@ -13,7 +13,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
     /**
      * Cache for selected tree nodes
      *
-     * @var list<\Maho\Data\Tree\Node|null>|null
+     * @var list<\Maho\Data\Tree\Node|null>|null the tree nodes of the categories of the product, null for a category that the tree does not hold
      */
     protected ?array $_selectedNodes = null;
 
@@ -46,11 +46,11 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
     /**
      * Return array with category IDs which the product is assigned to
      *
-     * @return array<int|string>
+     * @return list<int>
      */
     protected function getCategoryIds(): array
     {
-        return $this->getProduct()->getCategoryIds();
+        return array_values(array_map(intval(...), $this->getProduct()->getCategoryIds()));
     }
 
     /**
@@ -117,7 +117,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
     /**
      * Returns array with nodes those are selected (contain current product)
      *
-     * @return list<\Maho\Data\Tree\Node|null>
+     * @return list<\Maho\Data\Tree\Node|null> the tree nodes of the categories of the product, null for a category that the tree does not hold
      */
     protected function _getSelectedNodes(): array
     {

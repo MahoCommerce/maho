@@ -20,7 +20,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Grid extends Ma
     /**
      * Config attribute codes
      *
-     * @var list<?string>|null
+     * @var list<?string>|null the codes of the configurable attributes of the product
      */
     protected ?array $_configAttributeCodes = null;
 
@@ -83,7 +83,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Grid extends Ma
     }
 
     /**
-     * @return list<int>
+     * @return list<int> the IDs of the child products that the admin created in the popup
      * @throws Exception
      */
     protected function _getCreatedProducts(): array
@@ -267,7 +267,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Grid extends Ma
     }
 
     /**
-     * @return array{base: string, params: array{required: string, popup: int, product: int|string|null}}
+     * @return array{base: string, params: array{required: string, popup: int, product: ?int}}
      */
     public function getEditParamsForAssociated(): array
     {
@@ -276,7 +276,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Grid extends Ma
             'params'    =>  [
                 'required' => $this->_getRequiredAttributesIds(),
                 'popup'    => 1,
-                'product'  => $this->_getProduct()->getId(),
+                'product'  => $this->_getProduct()->getId() === null ? null : (int) $this->_getProduct()->getId(),
             ],
         ];
     }
@@ -299,7 +299,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Grid extends Ma
     }
 
     /**
-     * @return array<int|string, string>
+     * @return array<int|string, string> the label of each option, by option value
      */
     public function getOptions(\Maho\DataObject $attribute): array
     {
@@ -322,7 +322,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Grid extends Ma
     /**
      * Retrieving configurable attributes
      *
-     * @return list<?string>
+     * @return list<?string> the codes of the configurable attributes of the product
      */
     protected function _getConfigAttributeCodes(): array
     {
@@ -344,7 +344,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Grid extends Ma
     /**
      * Retrieve item row configurable attribute data
      *
-     * @return array<string, int|string>
+     * @return array<string, int> the option ID of each configurable attribute, by attribute code
      */
     protected function _retrieveRowData(\Maho\DataObject $item): array
     {
@@ -352,7 +352,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Grid extends Ma
         foreach ($this->_getConfigAttributeCodes() as $attributeCode) {
             $data = $item->getData($attributeCode);
             if ($data) {
-                $attributeValues[$attributeCode] = $data;
+                $attributeValues[$attributeCode] = (int) $data;
             }
         }
         return $attributeValues;

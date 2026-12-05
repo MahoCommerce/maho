@@ -27,11 +27,11 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_ParentProducts extends Mage_
     /**
      * Get all parent product IDs (configurable, grouped, bundle)
      *
-     * @return array<int, int|string>
+     * @return list<int>
      */
     protected function _getParentProductIds(): array
     {
-        $productId = $this->_getProduct()->getId();
+        $productId = (int) $this->_getProduct()->getId();
         if (!$productId) {
             return [];
         }
@@ -55,7 +55,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_ParentProducts extends Mage_
             $parentIds = array_merge($parentIds, $bundleParents);
         }
 
-        return array_unique($parentIds);
+        return array_values(array_unique(array_map(intval(...), $parentIds)));
     }
 
     #[\Override]

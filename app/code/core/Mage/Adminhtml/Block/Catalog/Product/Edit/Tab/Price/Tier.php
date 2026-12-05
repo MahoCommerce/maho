@@ -25,7 +25,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Tier extends Mage_Admi
     /**
      * Retrieve list of initial customer groups
      *
-     * @return array<int, string>
+     * @return array<int, string> the groups that the form offers before the customer groups, such as all groups, by group ID
      */
     #[\Override]
     protected function _getInitialCustomerGroups(): array
@@ -58,7 +58,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Tier extends Mage_Admi
             return $a['website_id'] < $b['website_id'] ? -1 : 1;
         }
         if ($a['cust_group'] != $b['cust_group']) {
-            return $this->getCustomerGroupCode($a['cust_group']) < $this->getCustomerGroupCode($b['cust_group']) ? -1 : 1;
+            return $this->getCustomerGroupCode((int) $a['cust_group']) < $this->getCustomerGroupCode((int) $b['cust_group']) ? -1 : 1;
         }
         if ($a['price_qty'] != $b['price_qty']) {
             return $a['price_qty'] < $b['price_qty'] ? -1 : 1;

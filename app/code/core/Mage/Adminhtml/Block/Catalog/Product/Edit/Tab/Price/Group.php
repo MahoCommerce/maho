@@ -49,7 +49,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group extends Mage_Adm
             return $a['website_id'] < $b['website_id'] ? -1 : 1;
         }
         if ($a['cust_group'] != $b['cust_group']) {
-            return $this->getCustomerGroupCode($a['cust_group']) < $this->getCustomerGroupCode($b['cust_group']) ? -1 : 1;
+            return $this->getCustomerGroupCode((int) $a['cust_group']) < $this->getCustomerGroupCode((int) $b['cust_group']) ? -1 : 1;
         }
         return 0;
     }
