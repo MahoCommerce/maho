@@ -18,7 +18,12 @@ class Mage_Admin_Model_Resource_Variable extends Mage_Core_Model_Resource_Db_Abs
         $this->_init('admin/permission_variable', 'variable_id');
     }
 
-    protected function _generateCache(): void
+    /**
+     * Regenerate cache and return the freshly built allowlist, indexed by variable name.
+     *
+     * @return array<string, int>
+     */
+    protected function _generateCache(): array
     {
         /** @var Mage_Admin_Model_Resource_Variable_Collection $collection */
         $collection = Mage::getResourceModel('admin/variable_collection');
@@ -30,21 +35,27 @@ class Mage_Admin_Model_Resource_Variable extends Mage_Core_Model_Resource_Db_Abs
             self::CACHE_ID,
             [Mage_Core_Model_Resource_Db_Collection_Abstract::CACHE_TAG],
         );
+        return $data;
     }
 
     /**
      * Get allowed types
      *
-     * @return array<string, int>|false
+     * @return array<string, int>
      */
-    public function getAllowedPaths(): array|false
+    public function getAllowedPaths(): array
     {
         $data = Mage::app()->getCache()->load(self::CACHE_ID);
         if ($data === false) {
-            $this->_generateCache();
+            $paths = $this->_generateCache();
             $data = Mage::app()->getCache()->load(self::CACHE_ID);
+            if ($data === false) {
+                // The cache backend is disabled or did not keep the entry, so use the list that was just built
+                return $paths;
+            }
         }
-        return Mage::helper('core')->jsonDecode($data);
+        $decoded = Mage::helper('core')->jsonDecode($data);
+        return is_array($decoded) ? $decoded : [];
     }
 
     #[\Override]
