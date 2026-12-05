@@ -202,8 +202,9 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
                 $doValidation   = true;
 
                 if ($stockItem->getIsQtyDecimal() && $stockItem->getIsDecimalDivided()) {
-                    if ($stockItem->getEnableQtyIncrements() && $stockItem->getQtyIncrements()) {
-                        $weight = $weight * $stockItem->getQtyIncrements();
+                    $qtyIncrement = $this->getShippingQtyIncrement($item);
+                    if ($qtyIncrement !== null) {
+                        $weight = $weight * $qtyIncrement;
                     } else {
                         $doValidation = false;
                     }

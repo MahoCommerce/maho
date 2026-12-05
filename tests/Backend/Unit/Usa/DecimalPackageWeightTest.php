@@ -366,3 +366,25 @@ it('quotes USPS packages using the same unit for validation and packing', functi
     'indivisible item under the limit' => ['kgs', 30.0, [], [66.1375]],
     'indivisible item over the limit' => ['kgs', 40.0, [], null],
 ]);
+
+it('validates a bundle selection outside its quantity increments by the weight ordered', function (): void {
+    $request = decimalPackageRequest(8.0, 1.5, true, 20.0, [], 1.0)
+        ->setDestCountryId('US')->setDestPostcode('90210');
+    foreach ($request->getAllItems() as $index => $item) {
+        $item->getProduct()->setId($index + 1)->setWeight($item->getWeight());
+    }
+    $carrier = new class extends Mage_Usa_Model_Shipping_Carrier_Fedex {
+        #[\Override]
+        public function getConfigData(mixed $field): string|float|bool|null
+        {
+            return match ($field) {
+                'max_package_weight' => 150.0,
+                'specificerrmsg' => 'Package exceeds the weight limit.',
+                'showmethod' => true,
+                default => null,
+            };
+        }
+    };
+
+    expect($carrier->proccessAdditionalValidation($request))->toBe($carrier);
+});

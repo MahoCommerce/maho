@@ -524,6 +524,25 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
     }
 
     /**
+     * Return the quantity increment that the item ships in, or null when the item does not ship in whole increments.
+     */
+    public function getShippingQtyIncrement(Mage_Sales_Model_Quote_Item_Abstract $item): ?float
+    {
+        $qtyIncrement = (float) $item->getProduct()->getStockItem()->getQtyIncrements();
+        if ($qtyIncrement <= 0.0) {
+            return null;
+        }
+        $incrementCount = $item->getTotalQty() / $qtyIncrement;
+        // Bundle selections can be ordered outside the product's quantity increments.
+        if ($item->getParentItem()
+            && abs($incrementCount - round($incrementCount)) > 2 * PHP_FLOAT_EPSILON * abs($incrementCount)
+        ) {
+            return null;
+        }
+        return $qtyIncrement;
+    }
+
+    /**
      * Is state province required
      *
      * @return bool
