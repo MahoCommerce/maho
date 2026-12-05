@@ -49,23 +49,23 @@ class Mage_Core_Model_Layout_Update
     /**
      * Cumulative array of update XML strings
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_updates = [];
+    protected array $_updates = [];
 
     /**
      * Handles used in this update
      *
-     * @var array
+     * @var array<string, 1>
      */
-    protected $_handles = [];
+    protected array $_handles = [];
 
     /**
      * Substitution values in structure ['from'=>[], 'to'=>[]]
      *
-     * @var array
+     * @var array{from?: list<string>, to?: list<string>}
      */
-    protected $_subst = [];
+    protected array $_subst = [];
 
     public function __construct()
     {
@@ -107,9 +107,9 @@ class Mage_Core_Model_Layout_Update
     }
 
     /**
-     * @return array
+     * @return list<string>
      */
-    public function asArray()
+    public function asArray(): array
     {
         return $this->_updates;
     }
@@ -132,10 +132,9 @@ class Mage_Core_Model_Layout_Update
     }
 
     /**
-     * @param array|string $handle
-     * @return $this
+     * @param string|array<string> $handle
      */
-    public function addHandle($handle)
+    public function addHandle(string|array $handle): static
     {
         if (is_array($handle)) {
             foreach ($handle as $item) {
@@ -158,9 +157,9 @@ class Mage_Core_Model_Layout_Update
     }
 
     /**
-     * @return array
+     * @return list<string>
      */
-    public function getHandles()
+    public function getHandles(): array
     {
         return array_keys($this->_handles);
     }
@@ -229,11 +228,11 @@ class Mage_Core_Model_Layout_Update
         // Cache key is sha1 hash of actual XML string
         $hash = sha1($str);
         $tags[] = self::LAYOUT_GENERAL_CACHE_TAG;
-        $returnValue = Mage::app()->saveCache($hash, $this->getCacheId(), $tags, null);
+        $returnValue = Mage::app()->saveCache($hash, $this->getCacheId(), $tags);
 
         // Only save actual XML to cache if it doesn't already exist
         if (!Mage::app()->testCache(self::XML_KEY_PREFIX . $hash)) {
-            $returnValue = Mage::app()->saveCache($str, self::XML_KEY_PREFIX . $hash, $tags, null);
+            $returnValue = Mage::app()->saveCache($str, self::XML_KEY_PREFIX . $hash, $tags);
         }
 
         return $returnValue;
@@ -242,15 +241,12 @@ class Mage_Core_Model_Layout_Update
     /**
      * Load layout updates by handles
      *
-     * @param array|string $handles
-     * @return $this
+     * @param string|array<string> $handles
      */
-    public function load($handles = [])
+    public function load(string|array $handles = []): static
     {
         if (is_string($handles)) {
             $handles = [$handles];
-        } elseif (!is_array($handles)) {
-            throw Mage::exception('Mage_Core', Mage::helper('core')->__('Invalid layout update handle'));
         }
 
         foreach ($handles as $handle) {
@@ -318,7 +314,7 @@ class Mage_Core_Model_Layout_Update
                 $storeId,
             );
             if (Mage::app()->useCache('layout')) {
-                Mage::app()->saveCache($this->_packageLayout->asXML(), $cacheKey, $cacheTags, null);
+                Mage::app()->saveCache($this->_packageLayout->asXML(), $cacheKey, $cacheTags);
             }
         }
 

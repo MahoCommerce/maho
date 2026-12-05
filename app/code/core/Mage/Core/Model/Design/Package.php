@@ -8,6 +8,28 @@
  * @package Mage_Core
  */
 
+/**
+ * The parameters of a design file or a skin URL, with these keys. The `{{skin}}` directive of the email and
+ * catalog template filters passes its parameters as strings, with the url and the other keys that the template
+ * writes.
+ * - _type: the file type: layout, template, skin or locale
+ * - _store: the store, its ID or its code
+ * - _secure: true for an HTTPS skin URL, false for an HTTP skin URL
+ *
+ * @phpstan-type DesignParams array{
+ *     _type?: string,
+ *     _area?: string,
+ *     _package?: string,
+ *     _theme?: string,
+ *     _store?: Mage_Core_Model_Store|int|string|null,
+ *     _default?: bool|string,
+ *     _relative?: bool|string,
+ *     _secure?: bool|string,
+ *     ...<string, mixed>
+ * }
+ * The store, the area and the package of the design. The store is a store, its ID or its code.
+ * @phpstan-type DesignScope array{store?: Mage_Core_Model_Store|int|string, area?: string, package?: string}
+ */
 class Mage_Core_Model_Design_Package
 {
     public const string DEFAULT_AREA    = Mage_Core_Model_App_Area::AREA_FRONTEND;
@@ -21,7 +43,9 @@ class Mage_Core_Model_Design_Package
     public const string PREVIEW_PACKAGE_PARAM = '___package';
     public const string PREVIEW_SKIN_PARAM = '___skin';
 
+    /** @var array<string, array<string, true>> */
     private static array $_regexMatchCache      = [];
+    /** @var array<string, string> */
     private static array $_customThemeTypeCache = [];
 
     /**
@@ -46,11 +70,11 @@ class Mage_Core_Model_Design_Package
     protected $_name;
 
     /**
-     * Package theme
+     * Package theme of each type: layout, template, skin, locale and default
      *
-     * @var array
+     * @var array<string, string|null>|null
      */
-    protected $_theme;
+    protected ?array $_theme = null;
 
     /**
      * Package root directory
@@ -171,13 +195,10 @@ class Mage_Core_Model_Design_Package
     /**
      * Set store/package/area at once, and get respective values, that were before
      *
-     * $storePackageArea must be assoc array. The keys may be:
-     * 'store', 'package', 'area'
-     *
-     * @param array $storePackageArea
-     * @return array
+     * @param DesignScope $storePackageArea
+     * @return DesignScope
      */
-    public function setAllGetOld($storePackageArea)
+    public function setAllGetOld(array $storePackageArea): array
     {
         $oldValues = [];
         if (array_key_exists('store', $storePackageArea)) {
@@ -353,9 +374,9 @@ class Mage_Core_Model_Design_Package
     }
 
     /**
-     * @return $this
+     * @param DesignParams $params
      */
-    public function updateParamDefaults(array &$params)
+    public function updateParamDefaults(array &$params): static
     {
         if ($this->getStore()) {
             $params['_store'] = $this->getStore();
@@ -376,9 +397,9 @@ class Mage_Core_Model_Design_Package
     }
 
     /**
-     * @return string
+     * @param DesignParams $params
      */
-    public function getBaseDir(array $params)
+    public function getBaseDir(array $params): string
     {
         $this->updateParamDefaults($params);
         return (empty($params['_relative']) ? Mage::getBaseDir('design') . DS : '')
@@ -386,9 +407,9 @@ class Mage_Core_Model_Design_Package
     }
 
     /**
-     * @return string
+     * @param DesignParams $params
      */
-    public function getSkinBaseDir(array $params = [])
+    public function getSkinBaseDir(array $params = []): string
     {
         $params['_type'] = 'skin';
         $this->updateParamDefaults($params);
@@ -397,9 +418,9 @@ class Mage_Core_Model_Design_Package
     }
 
     /**
-     * @return string
+     * @param DesignParams $params
      */
-    public function getLocaleBaseDir(array $params = [])
+    public function getLocaleBaseDir(array $params = []): string
     {
         $params['_type'] = 'locale';
         $this->updateParamDefaults($params);
@@ -409,9 +430,9 @@ class Mage_Core_Model_Design_Package
     }
 
     /**
-     * @return string
+     * @param DesignParams $params
      */
-    public function getSkinBaseUrl(array $params = [])
+    public function getSkinBaseUrl(array $params = []): string
     {
         $params['_type'] = 'skin';
         $this->updateParamDefaults($params);
@@ -431,10 +452,9 @@ class Mage_Core_Model_Design_Package
      * - _file: path relative to theme root
      *
      * @see Mage_Core_Model_Config::getBaseDir
-     * @param string $file
-     * @return string|false
+     * @param DesignParams $params
      */
-    public function validateFile($file, array $params)
+    public function validateFile(string $file, array $params): string|false
     {
         $fileName = $this->_renderFilename($file, $params);
         $fileName = (empty($params['_relative']) ? '' : Mage::getBaseDir('design') . DS) . $fileName;
@@ -445,10 +465,9 @@ class Mage_Core_Model_Design_Package
     /**
      * Get filename by specified theme parameters
      *
-     * @param string $file
-     * @return string
+     * @param DesignParams $params
      */
-    protected function _renderFilename($file, array $params)
+    protected function _renderFilename(string $file, array $params): string
     {
         $dir = match ($params['_type']) {
             'skin' => $this->getSkinBaseDir($params),
@@ -465,10 +484,10 @@ class Mage_Core_Model_Design_Package
      *   regardless of found or not.
      * If disabled, the lookup won't be performed to spare filesystem calls.
      *
-     * @param string $file
-     * @return string
+     * @param DesignParams $params
+     * @param list<array{_package?: string, _theme?: string}> $fallbackScheme
      */
-    protected function _fallback($file, array &$params, array $fallbackScheme = [[]])
+    protected function _fallback(string $file, array &$params, array $fallbackScheme = [[]]): string|false
     {
         if ($this->_shouldFallback) {
             foreach ($fallbackScheme as $try) {
@@ -489,11 +508,10 @@ class Mage_Core_Model_Design_Package
      *
      * $params['_type'] is required
      *
-     * @param string $file
-     * @return string
+     * @param DesignParams $params
      * @throws Exception
      */
-    public function getFilename($file, array $params)
+    public function getFilename(string $file, array $params): string|false
     {
         \Maho\Profiler::start(__METHOD__);
 
@@ -531,30 +549,30 @@ class Mage_Core_Model_Design_Package
     }
 
     /**
-     * @param string $file
-     * @return string
+     * @param DesignParams $params
      */
-    public function getLayoutFilename($file, array $params = [])
+    public function getLayoutFilename(string $file, array $params = []): string|false
     {
         $params['_type'] = 'layout';
         return $this->getFilename($file, $params);
     }
 
     /**
-     * @param string $file
-     * @return string
+     * Return the path of the template file $file. A block without a template gives a null $file,
+     * which this method reads as an empty file name.
+     *
+     * @param DesignParams $params
      */
-    public function getTemplateFilename($file, array $params = [])
+    public function getTemplateFilename(?string $file, array $params = []): string|false
     {
         $params['_type'] = 'template';
-        return $this->getFilename($file, $params);
+        return $this->getFilename($file ?? '', $params);
     }
 
     /**
-     * @param string $file
-     * @return string
+     * @param DesignParams $params
      */
-    public function getLocaleFileName($file, array $params = [])
+    public function getLocaleFileName(string $file, array $params = []): string|false
     {
         $params['_type'] = 'locale';
         return $this->getFilename($file, $params);
@@ -563,11 +581,10 @@ class Mage_Core_Model_Design_Package
     /**
      * Get skin file url
      *
-     * @param string|null $file
-     * @return string
+     * @param DesignParams $params
      * @throws Exception
      */
-    public function getSkinUrl($file = null, array $params = [])
+    public function getSkinUrl(?string $file = null, array $params = []): string
     {
         \Maho\Profiler::start(__METHOD__);
 
@@ -604,33 +621,37 @@ class Mage_Core_Model_Design_Package
 
     /**
      * Design packages list getter
-     * @return array
+     *
+     * @return array<int, string>
      */
-    public function getPackageList()
+    public function getPackageList(): array
     {
         $directory = Mage::getBaseDir('design') . DS . 'frontend';
         return Maho::listDirectories($directory);
     }
 
     /**
-     * Design package (optional) themes list getter
-     * @param string $package
-     * @return array
+     * Return the themes of each frontend design package, by package name.
+     *
+     * @return array<string, array<int, string>>
      */
-    public function getThemeList($package = null)
+    public function getThemeList(): array
     {
         $result = [];
-
-        if (is_null($package)) {
-            foreach ($this->getPackageList() as $package) {
-                $result[$package] = $this->getThemeList($package);
-            }
-        } else {
-            $directory = Mage::getBaseDir('design') . DS . 'frontend' . DS . $package;
-            $result = Maho::listDirectories($directory);
+        foreach ($this->getPackageList() as $package) {
+            $result[$package] = $this->getPackageThemeList($package);
         }
-
         return $result;
+    }
+
+    /**
+     * Return the themes of the frontend design package $package.
+     *
+     * @return array<int, string>
+     */
+    public function getPackageThemeList(string $package): array
+    {
+        return Maho::listDirectories(Mage::getBaseDir('design') . DS . 'frontend' . DS . $package);
     }
 
     /**
@@ -638,11 +659,8 @@ class Mage_Core_Model_Design_Package
      *
      * Rules must be stored in config as a serialized [['regexp']=>'...', ['value'] => '...']
      * Will return false or found string.
-     *
-     * @param string $regexpsConfigPath
-     * @return false|string
      */
-    protected function _checkUserAgentAgainstRegexps($regexpsConfigPath)
+    protected function _checkUserAgentAgainstRegexps(string $regexpsConfigPath): string|false
     {
         if (empty($_SERVER['HTTP_USER_AGENT'])) {
             return false;
@@ -674,11 +692,9 @@ class Mage_Core_Model_Design_Package
     /**
      * Return package name based on design exception rules
      *
-     * @param array $rules - design exception rules
-     * @param string $regexpsConfigPath
-     * @return bool|string
+     * @param array<string, array{regexp: string, value: string}> $rules design exception rules, by row id
      */
-    public static function getPackageByUserAgent(array $rules, $regexpsConfigPath = 'path_mock')
+    public static function getPackageByUserAgent(array $rules, string $regexpsConfigPath = 'path_mock'): string|false
     {
         foreach ($rules as $rule) {
             $userAgent = $_SERVER['HTTP_USER_AGENT'] ?? '';

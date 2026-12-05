@@ -39,7 +39,7 @@
                                 <?php foreach ($this->getStoreCollection($_group) as $_store): ?>
                                     <li>
                                         <span class="d-badge d-badge-sm"><?= $this->escapeHtml($_store->getName()) ?></span>
-                                        <?php if ($this->getWebsites() && !$this->hasWebsite($_website->getId())): ?>
+                                        <?php if ($this->getProductWebsiteIds() && !$this->hasWebsite($_website->getId())): ?>
                                             <span class="website-<?= $_website->getId() ?>-select" style="display:none">
                                                 <?= Mage::helper('catalog')->__('(Copy data from: %s)', $this->getChooseFromStoreHtml($_store)) ?>
                                             </span>

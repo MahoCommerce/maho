@@ -325,17 +325,7 @@ class Shipment extends CrudResource
             $dto->items[] = $itemDto;
         }
 
-        // The resource model unserializes `packages` on load, but a raw JSON
-        // string can still surface on unsaved/legacy rows; decode defensively.
-        $packages = $model->getPackages();
-        if (is_string($packages) && $packages !== '') {
-            try {
-                $packages = \Mage::helper('core')->jsonDecode($packages);
-            } catch (\JsonException) {
-                $packages = [];
-            }
-        }
-        $dto->packages = is_array($packages) ? $packages : [];
+        $dto->packages = $model->getPackages() ?? [];
 
         $dto->comments = [];
         foreach ($model->getData('_preloaded_comments') ?? $model->getCommentsCollection() as $comment) {

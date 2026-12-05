@@ -13,9 +13,9 @@ class Mage_CatalogInventory_Block_Adminhtml_Form_Field_Customergroup extends Mag
     /**
      * Customer groups cache
      *
-     * @var array|null
+     * @var array<int, ?string>|null
      */
-    private $_customerGroups;
+    private ?array $_customerGroups = null;
 
     /**
      * Flag whether to add group all option or no
@@ -27,10 +27,9 @@ class Mage_CatalogInventory_Block_Adminhtml_Form_Field_Customergroup extends Mag
     /**
      * Retrieve allowed customer groups
      *
-     * @param int $groupId  return name by customer group id
-     * @return array|string
+     * @return array<int, ?string>
      */
-    protected function _getCustomerGroups($groupId = null)
+    protected function _getCustomerGroups(): array
     {
         if (is_null($this->_customerGroups)) {
             $this->_customerGroups = [];
@@ -39,9 +38,6 @@ class Mage_CatalogInventory_Block_Adminhtml_Form_Field_Customergroup extends Mag
                 /** @var Mage_Customer_Model_Group $item */
                 $this->_customerGroups[$item->getId()] = $item->getCustomerGroupCode();
             }
-        }
-        if (!is_null($groupId)) {
-            return $this->_customerGroups[$groupId] ?? null;
         }
         return $this->_customerGroups;
     }

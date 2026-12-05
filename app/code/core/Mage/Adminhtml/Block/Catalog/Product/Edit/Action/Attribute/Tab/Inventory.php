@@ -13,9 +13,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Action_Attribute_Tab_Inventory e
     /**
      * Retrieve Backorders Options
      *
-     * @return array
+     * @return list<array{value: int, label: string}>
      */
-    public function getBackordersOption()
+    public function getBackordersOption(): array
     {
         return Mage::getSingleton('cataloginventory/source_backorders')->toOptionArray();
     }

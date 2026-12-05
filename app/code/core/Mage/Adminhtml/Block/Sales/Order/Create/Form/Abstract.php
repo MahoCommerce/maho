@@ -71,9 +71,9 @@ abstract class Mage_Adminhtml_Block_Sales_Order_Create_Form_Abstract extends Mag
     /**
      * Return array of additional form element types by type
      *
-     * @return array
+     * @return array<string, string> the element class of each extra input type, by input type
      */
-    protected function _getAdditionalFormElementTypes()
+    protected function _getAdditionalFormElementTypes(): array
     {
         return [
             'file'      => Mage::getConfig()->getBlockClassName('adminhtml/customer_form_element_file'),
@@ -85,9 +85,9 @@ abstract class Mage_Adminhtml_Block_Sales_Order_Create_Form_Abstract extends Mag
     /**
      * Return array of additional form element renderers by element id
      *
-     * @return array
+     * @return array<string, \Maho\Data\Form\Element\Renderer\RendererInterface|false> the renderer of each extra input type, by input type
      */
-    protected function _getAdditionalFormElementRenderers()
+    protected function _getAdditionalFormElementRenderers(): array
     {
         return [
             'region'    => $this->getLayout()->createBlock('adminhtml/customer_edit_renderer_region'),
@@ -107,10 +107,9 @@ abstract class Mage_Adminhtml_Block_Sales_Order_Create_Form_Abstract extends Mag
     /**
      * Add rendering EAV attributes to Form element
      *
-     * @param array|\Maho\Data\Collection $attributes
-     * @return Mage_Adminhtml_Block_Sales_Order_Create_Form_Abstract
+     * @param array<string, Mage_Customer_Model_Attribute> $attributes the attributes, by attribute code
      */
-    protected function _addAttributesToForm($attributes, \Maho\Data\Form\AbstractForm $form)
+    protected function _addAttributesToForm(array $attributes, \Maho\Data\Form\AbstractForm $form): static
     {
         // add additional form types
         $types = $this->_getAdditionalFormElementTypes();
@@ -166,9 +165,9 @@ abstract class Mage_Adminhtml_Block_Sales_Order_Create_Form_Abstract extends Mag
     /**
      * Return Form Elements values
      *
-     * @return array
+     * @return array<string, mixed>
      */
-    public function getFormValues()
+    public function getFormValues(): array
     {
         return [];
     }

@@ -8,6 +8,9 @@
  * @package Mage_CatalogSearch
  */
 
+/**
+ * @phpstan-import-type ProductIndex from Mage_CatalogSearch_Helper_Data
+ */
 class Mage_CatalogSearch_Model_Resource_Fulltext_Engine extends Mage_Core_Model_Resource_Db_Abstract
 {
     /** Shadow table a staged rebuild writes to. Null means write in place. */
@@ -68,15 +71,12 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Engine extends Mage_Core_Model_
     /**
      * Multi add entities data to fulltext search table
      *
-     * @param int $storeId
-     * @param array $entityIndexes
+     * @param array<int, string> $entityIndexes the index text, by entity ID
      * @param string $entity 'product'|'cms'
-     * @return $this
      */
-    public function saveEntityIndexes($storeId, $entityIndexes, $entity = 'product')
+    public function saveEntityIndexes(int $storeId, array $entityIndexes, string $entity = 'product'): static
     {
         $data    = [];
-        $storeId = (int) $storeId;
         foreach ($entityIndexes as $entityId => $index) {
             $data[] = [
                 'product_id'    => (int) $entityId,
@@ -96,9 +96,9 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Engine extends Mage_Core_Model_
     /**
      * Retrieve allowed visibility values for current engine
      *
-     * @return array
+     * @return list<int>
      */
-    public function getAllowedVisibility()
+    public function getAllowedVisibility(): array
     {
         return Mage_Catalog_Model_Product_Visibility::getVisibleInSearchIds();
     }
@@ -116,8 +116,8 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Engine extends Mage_Core_Model_
     /**
      * Remove entity data from fulltext search table
      *
-     * @param int $storeId
-     * @param int $entityId
+     * @param int|null $storeId
+     * @param list<int>|null $entityId the entity IDs, or null for all entities
      * @param string $entity 'product'|'cms'
      * @return $this
      */
@@ -140,11 +140,9 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Engine extends Mage_Core_Model_
     /**
      * Prepare index array as a string glued by separator
      *
-     * @param array $index
-     * @param string $separator
-     * @return string
+     * @param ProductIndex $index
      */
-    public function prepareEntityIndex($index, $separator = ' ')
+    public function prepareEntityIndex(array $index, string $separator = ' '): string
     {
         return Mage::helper('catalogsearch')->prepareIndexdata($index, $separator);
     }

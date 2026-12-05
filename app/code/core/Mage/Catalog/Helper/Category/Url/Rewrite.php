@@ -26,6 +26,8 @@ class Mage_Catalog_Helper_Category_Url_Rewrite extends Mage_Core_Helper_Abstract
 
     /**
      * Initialize resource and connection instances
+     *
+     * @param array{connection?: \Maho\Db\Adapter\AdapterInterface} $args
      */
     public function __construct(array $args = [])
     {

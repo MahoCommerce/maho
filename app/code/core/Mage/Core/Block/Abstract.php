@@ -18,6 +18,8 @@ declare(strict_types=1);
  *
  * @method $this setType(string $value)
  * @method bool hasWrapperMustBeVisible()
+ *
+ * @phpstan-import-type RouteParams from Mage_Core_Model_Url
  */
 abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
 {
@@ -72,23 +74,23 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
     protected $_children = [];
 
     /**
-     * Sorted children list
+     * The names in layout of the children, in their sort order
      *
-     * @var array
+     * @var list<string>
      */
     protected $_sortedChildren = [];
 
     /**
-     * Children blocks HTML cache array
+     * The HTML of each child block, by child alias
      *
-     * @var array
+     * @var array<string, string>
      */
     protected $_childrenHtmlCache = [];
 
     /**
-     * Arbitrary groups of child blocks
+     * The aliases of the child blocks in each group, by group name
      *
-     * @var array
+     * @var array<string, list<string>>
      */
     protected $_childGroups = [];
 
@@ -145,9 +147,11 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
     private static $_transportObject;
 
     /**
-     * Array of block sort priority instructions
+     * The sort instructions that insert() writes for a child that it puts next to a sibling, by child name.
+     * Each instruction holds the name of the sibling, true when the child goes after the sibling,
+     * and true when the child already has its place next to the sibling.
      *
-     * @var array
+     * @var array<string, array{string, bool, bool}>
      */
     protected $_sortInstructions = [];
 
@@ -174,6 +178,8 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
 
     /**
      * Initialize factory instance
+     *
+     * @param array<string, mixed> $args the initial data of the block, which can hold any value
      */
     public function __construct(array $args = [])
     {
@@ -372,9 +378,9 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
     }
 
     /**
-     * Retrieve sorted list of children.
+     * Retrieve the names in layout of the children, in their sort order.
      *
-     * @return array
+     * @return list<string>
      */
     public function getSortedChildren()
     {
@@ -387,7 +393,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      *
      * Wrapper for method "setData"
      *
-     * @param   array|string $name
+     * @param   string|array<string, mixed> $name
      * @param   mixed $value
      * @return  $this
      */
@@ -475,7 +481,8 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * @param string $alias
      * @param string $callback
      * @param mixed $result
-     * @param array $params
+     * @param list<string>|string $params the arguments for $callback, or only the first argument when the
+     *                                    layout puts each argument in its own element
      * @return $this
      */
     public function unsetCallChild($alias, $callback, $result, $params)
@@ -788,9 +795,9 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * The callback currently supports only $this methods and passes the alias as parameter
      *
      * @param string $groupName
-     * @param string $callback
+     * @param string|null $callback
      * @param bool $skipEmptyResults
-     * @return array
+     * @return ($callback is null ? array<string, Mage_Core_Block_Abstract> : array<string, mixed>)
      */
     public function getChildGroup($groupName, $callback = null, $skipEmptyResults = true)
     {
@@ -963,7 +970,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * Generate url by route and parameters
      *
      * @param   string $route
-     * @param   array $params
+     * @param   RouteParams $params
      * @return  string
      */
     public function getUrl($route = '', $params = [])
@@ -975,7 +982,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * Generate base64-encoded url by route and parameters
      *
      * @param   string $route
-     * @param   array $params
+     * @param   RouteParams $params
      * @return  string
      */
     public function getUrlBase64($route = '', $params = [])
@@ -987,7 +994,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * Generate url-encoded url by route and parameters
      *
      * @param   string $route
-     * @param   array $params
+     * @param   RouteParams $params
      * @return  string
      */
     public function getUrlEncoded($route = '', $params = [])
@@ -999,6 +1006,8 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * Retrieve url of skins file
      *
      * @param   string $file path to file in skin
+     * @param   array{_area?: string, _package?: string, _theme?: string, _secure?: bool} $params the area, the
+     *          design package and the theme to read the file from, and true for a secure URL
      * @return  string
      */
     public function getSkinUrl($file = null, array $params = [])
@@ -1089,7 +1098,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
     /**
      * Retrieve formatting time
      *
-     * @param   string|DateTime|null $time
+     * @param   string|DateTimeInterface|null $time
      * @param   string $format
      * @param   bool $showDate
      * @return  string
@@ -1109,6 +1118,9 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
         return $this->helper('core')->getIconSvg($name, $variant, $role);
     }
 
+    /**
+     * @param array<string, string> $attributes the values of the SVG attributes to replace, by attribute name
+     */
     public function getIconDataUrl(string $name, string $variant = 'outline', array $attributes = []): string
     {
         $svg = $this->getIconSvg($name, $variant);
@@ -1316,7 +1328,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * Get cache key informative items
      * Provide string array key to share specific info item with FPC placeholder
      *
-     * @return array
+     * @return array<int|string, mixed>
      */
     public function getCacheKeyInfo()
     {
@@ -1356,7 +1368,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
     /**
      * Get tags array for saving cache
      *
-     * @return array
+     * @return array<int|string, mixed>
      */
     public function getCacheTags()
     {
@@ -1376,7 +1388,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
     /**
      * Add tag to block
      *
-     * @param string|array $tag
+     * @param string|array<int, string> $tag
      * @return $this
      */
     public function addCacheTag($tag)
@@ -1470,13 +1482,15 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
         );
 
         $tags = $this->getCacheTags();
+        // A lifetime of false or 0 uses the default lifetime of the cache
+        $lifetime = (int) $this->getCacheLifetime() ?: null;
 
-        $this->_getApp()->saveCache($data, $cacheKey, $tags, $this->getCacheLifetime());
+        $this->_getApp()->saveCache($data, $cacheKey, $tags, $lifetime);
         $this->_getApp()->saveCache(
             json_encode($tags),
             $this->_getTagsCacheKey($cacheKey),
             $tags,
-            $this->getCacheLifetime(),
+            $lifetime,
         );
         return $this;
     }
@@ -1508,13 +1522,12 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * Collect and retrieve items tags.
      * Item should implement Mage_Core_Model_Abstract::getCacheIdTags method
      *
-     * @param array|\Maho\Data\Collection $items
-     * @return array
+     * @param iterable<Mage_Core_Model_Abstract> $items
+     * @return list<string>
      */
     public function getItemsTags($items)
     {
         $tags = [];
-        /** @var Mage_Core_Model_Abstract $item */
         foreach ($items as $item) {
             $itemTags = $item->getCacheIdTags();
             if ($itemTags === false) {
@@ -1566,6 +1579,10 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
         return $this->setData('additional_html', $value);
     }
 
+    /**
+     * @param array<string, mixed>|null $value the parameters of a block directive, by name. A parameter that
+     *                                         names a template variable can hold any value.
+     */
     public function setBlockParams(?array $value): static
     {
         return $this->setData('block_params', $value);
@@ -1581,7 +1598,10 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
         return $this->setData('cache_key', $value);
     }
 
-    public function setCacheTags(?array $value): static
+    /**
+     * @param list<string> $value
+     */
+    public function setCacheTags(array $value): static
     {
         return $this->setData('cache_tags', $value);
     }

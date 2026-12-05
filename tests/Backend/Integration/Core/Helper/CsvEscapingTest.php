@@ -23,6 +23,10 @@ describe('CSV escaping', function () {
         expect($this->helper->getEscapedCSVData(['text', 'a@b.com', '']))->toBe(['text', 'a@b.com', '']);
     });
 
+    it('gives each value as a string', function () {
+        expect($this->helper->getEscapedCSVData([1, 2.5, null]))->toBe(['1', '2.5', '']);
+    });
+
     it('reads back the escaped values', function () {
         $values = ['=1+1', '+1', '-1', '@SUM(A1)', 'text'];
 

@@ -11,6 +11,33 @@
 declare(strict_types=1);
 
 /**
+ * The product options of an order item, as the type of the product gives them in getOrderOptions():
+ * - info_buyRequest: the buy request of the customer
+ * - options and additional_options: the custom options and the display notes of the item
+ * - super_product_config: the grouped product that added the item
+ * - attributes_info, simple_name and simple_sku: the chosen variant of a configurable product
+ * - bundle_options: the chosen selections of a bundle product, by option ID
+ * - bundle_selection_attributes: the serialized data of one selection of a bundle product
+ * - product_calculations and shipment_type: whether the parent item or the child items carry the price and the shipment
+ * - links, is_downloadable and real_product_type: the bought links of a downloadable product
+ * @phpstan-type ProductOptions array{
+ *     info_buyRequest?: array<string, mixed>,
+ *     options?: list<ItemOption>,
+ *     additional_options?: list<ItemOption>,
+ *     super_product_config?: array{product_code: ?string, product_type: string, product_id: ?int},
+ *     attributes_info?: list<array{label: string, value: string|list<string>}>,
+ *     simple_name?: ?string,
+ *     simple_sku?: ?string,
+ *     bundle_options?: array<int|string, array{option_id: int|string, label: ?string, value: list<array{title: ?string, qty: float|string, price: float}>}>,
+ *     bundle_selection_attributes?: string,
+ *     product_calculations?: int,
+ *     shipment_type?: ?int,
+ *     links?: list<string>,
+ *     is_downloadable?: bool,
+ *     real_product_type?: string,
+ * }
+ * @phpstan-import-type ItemOption from Mage_Catalog_Helper_Product_Configuration
+ *
  * @method Mage_Sales_Model_Resource_Order_Item _getResource()
  * @method Mage_Sales_Model_Resource_Order_Item getResource()
  * @method Mage_Sales_Model_Resource_Order_Item_Collection getCollection()
@@ -34,6 +61,9 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
     #[\Override]
     protected $_eventObject = 'item';
 
+    /**
+     * @var array<int, string>|null the label of each item status, by status ID
+     */
     protected static ?array $_statuses = null;
 
     /**
@@ -44,6 +74,10 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
     protected $_order       = null;
 
     protected ?Mage_Sales_Model_Order_Item $_parentItem = null;
+
+    /**
+     * @var list<Mage_Sales_Model_Order_Item>
+     */
     protected array $_children = [];
 
     /**
@@ -390,9 +424,9 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
     /**
      * Retrieve order item statuses array
      *
-     * @return array
+     * @return array<int, string> the label of each item status, by status ID
      */
-    public static function getStatuses()
+    public static function getStatuses(): array
     {
         self::$_statuses ??= [
             self::STATUS_PENDING        => Mage::helper('sales')->__('Ordered'),
@@ -425,9 +459,9 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
     /**
      * Set product options
      *
-     * @return  $this
+     * @param ProductOptions $options
      */
-    public function setProductOptions(array $options)
+    public function setProductOptions(array $options): static
     {
         $this->setData('product_options', Mage::helper('core')->jsonEncode($options));
         return $this;
@@ -436,36 +470,28 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
     /**
      * Get product options array
      *
-     * @return array
+     * @return ProductOptions
      */
     public function getProductOptions()
     {
         if ($options = $this->_getData('product_options')) {
-            return Mage::helper('core/string')->unserialize($options);
+            return Mage::helper('core/string')->unserialize($options) ?: [];
         }
         return [];
     }
 
     /**
-     * Get product options array by code.
-     * If code is null return all options
-     *
-     * @param string $code
-     * @return array|string|null
+     * Return the product option $code of the item, or null when the item has no such option
      */
-    public function getProductOptionByCode($code = null)
+    public function getProductOptionByCode(string $code): mixed
     {
-        $options = $this->getProductOptions();
-        if (is_null($code)) {
-            return $options;
-        }
-        return $options[$code] ?? null;
+        return $this->getProductOptions()[$code] ?? null;
     }
 
     /**
      * Display-only notes attached to the item, always a list.
      *
-     * @return array<int, array<string, mixed>>
+     * @return list<ItemOption>
      */
     public function getProductAdditionalOptions(): array
     {
@@ -475,37 +501,26 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
 
     /**
      * Return real product type of item or NULL if item is not composite
-     *
-     * @return array|null
      */
-    public function getRealProductType()
+    public function getRealProductType(): ?string
     {
-        if ($productType = $this->getProductOptionByCode('real_product_type')) {
-            return $productType;
-        }
-        return null;
+        return $this->getProductOptionByCode('real_product_type') ?: null;
     }
 
     /**
      * Adds child item to this item
-     *
-     * @param Mage_Sales_Model_Order_Item $item
      */
-    public function addChildItem($item): void
+    public function addChildItem(Mage_Sales_Model_Order_Item $item): void
     {
-        if ($item instanceof Mage_Sales_Model_Order_Item) {
-            $this->_children[] = $item;
-        } elseif (is_array($item)) {
-            $this->_children = array_merge($this->_children, $item);
-        }
+        $this->_children[] = $item;
     }
 
     /**
-     * Return chilgren items of this item
+     * Return the child items that addChildItem() added to this item, such as the selections of a bundle
      *
-     * @return array
+     * @return list<Mage_Sales_Model_Order_Item>
      */
-    public function getChildrenItems()
+    public function getChildrenItems(): array
     {
         return $this->_children;
     }

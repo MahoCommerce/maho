@@ -24,7 +24,7 @@ abstract class Mage_Core_Model_Resource_Abstract
     /**
      * Array of callbacks subscribed to commit transaction commit
      *
-     * @var array
+     * @var array<int, list<callable>> the callbacks of each write connection, by the object ID of the connection
      */
     protected static $_commitCallbacks = [];
 
@@ -204,7 +204,7 @@ abstract class Mage_Core_Model_Resource_Abstract
      * Prepare data for passed table
      *
      * @param string $table
-     * @return array
+     * @return array<string, mixed> the value of each column, as prepareColumnValue() of the adapter returns it
      */
     protected function _prepareDataForTable(\Maho\DataObject $object, $table)
     {

@@ -8,6 +8,9 @@
  * @package Mage_Catalog
  */
 
+/**
+ * @phpstan-import-type FilterItemData from Mage_Catalog_Model_Layer_Filter_Abstract
+ */
 class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer_Filter_Abstract
 {
     public const int OPTIONS_ONLY_WITH_RESULTS = 1;
@@ -20,11 +23,12 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
     protected $_resource;
 
     /**
-     * Option values currently applied for a multi-select attribute filter
+     * Option values currently applied for a multi-select attribute filter. A numeric option value is an int,
+     * because the values come from the keys of an array.
      *
-     * @var array
+     * @var list<int|string>
      */
-    protected $_appliedValues = [];
+    protected array $_appliedValues = [];
 
     /**
      * Construct attribute filter
@@ -124,6 +128,8 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
      * IN() condition and gets its own removable state item. Unlike the
      * single-select path the facet is left renderable, so the remaining
      * option values stay available to be OR-ed into the current selection.
+     *
+     * @param array<int|string, mixed>|string|null $filter the request value, as _parseRequestValues() reads it
      */
     protected function _applyMultiple(array|string|null $filter): static
     {
@@ -158,6 +164,9 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
      * Accepts both the repeated-parameter form (?code[]=a&code[]=b, parsed by
      * PHP into an array) and the comma-separated form (?code=a,b). Values are
      * trimmed, empties dropped and duplicates removed.
+     *
+     * @param array<int|string, mixed>|string|null $filter the request value of the filter
+     * @return list<string> the requested values
      */
     protected function _parseRequestValues(array|string|null $filter): array
     {
@@ -210,6 +219,8 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
 
     /**
      * Option values currently applied for this multi-select filter.
+     *
+     * @return list<int|string> the option values. A numeric option value is an int.
      */
     #[\Override]
     public function getAppliedValues(): array
@@ -231,10 +242,10 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
     /**
      * Get data array for building attribute filter items
      *
-     * @return array
+     * @return list<FilterItemData>
      */
     #[\Override]
-    protected function _getItemsData()
+    protected function _getItemsData(): array
     {
         $attribute = $this->getAttributeModel();
         $this->_requestVar = $attribute->getAttributeCode();
@@ -262,15 +273,15 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
                         if (!empty($optionsCount[$option['value']])) {
                             $data[] = [
                                 'label' => $option['label'],
-                                'value' => $option['value'],
-                                'count' => $optionsCount[$option['value']],
+                                'value' => (string) $option['value'],
+                                'count' => (int) $optionsCount[$option['value']],
                             ];
                         }
                     } else {
                         $data[] = [
                             'label' => $option['label'],
-                            'value' => $option['value'],
-                            'count' => $optionsCount[$option['value']] ?? 0,
+                            'value' => (string) $option['value'],
+                            'count' => (int) ($optionsCount[$option['value']] ?? 0),
                         ];
                     }
                 }

@@ -17,11 +17,8 @@ class Maho_Paypal_Block_Payment_Info extends Mage_Payment_Block_Info
         $this->setTemplate('maho/paypal/payment/info.phtml');
     }
 
-    /**
-     * @param \Maho\DataObject|array<mixed>|null $transport
-     */
     #[\Override]
-    protected function _prepareSpecificInformation($transport = null): \Maho\DataObject
+    protected function _prepareSpecificInformation(?\Maho\DataObject $transport = null): \Maho\DataObject
     {
         $transport = parent::_prepareSpecificInformation($transport);
         $info = $this->getInfo();

@@ -210,8 +210,9 @@ describe('Mage_Core_Controller_Request_Http', function () {
         });
 
         it('handles routing info', function () {
-            $this->request->setRoutingInfo(['route' => 'info']);
-            expect($this->request->getRoutingInfo())->toBe(['route' => 'info']);
+            $this->request->setRoutingInfo(['requested_route' => 'info']);
+            expect($this->request->getRoutingInfo())->toBe(['requested_route' => 'info'])
+                ->and($this->request->getRequestedRouteName())->toBe('info');
         });
 
         it('handles route name', function () {
@@ -240,9 +241,9 @@ describe('Mage_Core_Controller_Request_Http', function () {
         });
 
         it('handles before forward info', function () {
-            $info = ['module' => 'old', 'controller' => 'old'];
+            $info = ['module_name' => 'old', 'controller_name' => 'old'];
             $this->request->setBeforeForwardInfo($info);
-            expect($this->request->getBeforeForwardInfo('module'))->toBe('old');
+            expect($this->request->getBeforeForwardInfo('module_name'))->toBe('old');
             expect($this->request->getBeforeForwardInfo())->toBe($info);
         });
     });

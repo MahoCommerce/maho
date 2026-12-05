@@ -26,14 +26,19 @@ class Mage_Adminhtml_Model_System_Config_Backend_Currency_Allow extends Mage_Adm
     #[\Override]
     protected function _afterSave()
     {
+        $allowedCurrencies = $this->_getAllowedCurrencies();
+        if (!$allowedCurrencies) {
+            Mage::throwException(Mage::helper('adminhtml')->__('At least one currency has to be allowed.'));
+        }
+
         $exceptions = [];
-        foreach ($this->_getAllowedCurrencies() as $currencyCode) {
+        foreach ($allowedCurrencies as $currencyCode) {
             if (!in_array($currencyCode, $this->_getInstalledCurrencies())) {
                 $exceptions[] = Mage::helper('adminhtml')->__('Selected allowed currency "%s" is not available in installed currencies.', $currencyCode);
             }
         }
 
-        if (!in_array($this->_getCurrencyDefault(), $this->_getAllowedCurrencies())) {
+        if (!in_array($this->_getCurrencyDefault(), $allowedCurrencies)) {
             $exceptions[] = Mage::helper('adminhtml')->__('Default display currency "%s" is not available in allowed currencies.', $this->_getCurrencyDefault());
         }
 

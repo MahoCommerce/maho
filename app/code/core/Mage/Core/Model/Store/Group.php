@@ -41,23 +41,23 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
     /**
      * Group Store collection array
      *
-     * @var array|null
+     * @var array<int, Mage_Core_Model_Store>|null
      */
-    protected $_stores;
+    protected ?array $_stores = null;
 
     /**
      * Group store ids array
      *
-     * @var array
+     * @var array<int, int>
      */
-    protected $_storeIds = [];
+    protected array $_storeIds = [];
 
     /**
      * Group store codes array
      *
-     * @var array
+     * @var array<int, string>
      */
-    protected $_storeCodes = [];
+    protected array $_storeCodes = [];
 
     /**
      * The number of stores in a group
@@ -117,9 +117,9 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
     /**
      * Set website stores
      *
-     * @param array $stores
+     * @param array<Mage_Core_Model_Store> $stores
      */
-    public function setStores($stores): void
+    public function setStores(array $stores): void
     {
         $this->_stores = [];
         $this->_storesCount = 0;
@@ -144,7 +144,7 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
     {
         return Mage::getModel('core/store')
             ->getCollection()
-            ->addGroupFilter($this->getId());
+            ->addGroupFilter($this->getGroupId() ?? []);
     }
 
     /**
@@ -163,9 +163,9 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
     /**
      * Retrieve website store ids
      *
-     * @return array
+     * @return array<int, int>
      */
-    public function getStoreIds()
+    public function getStoreIds(): array
     {
         if (is_null($this->_stores)) {
             $this->_loadStores();
@@ -176,9 +176,9 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
     /**
      * Retrieve website store codes
      *
-     * @return array
+     * @return array<int, string>
      */
-    public function getStoreCodes()
+    public function getStoreCodes(): array
     {
         if (is_null($this->_stores)) {
             $this->_loadStores();
@@ -236,10 +236,9 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
     /**
      * Retrieve list of stores with given locale
      *
-     * @param string $locale
-     * @return array
+     * @return list<Mage_Core_Model_Store>
      */
-    public function getStoresByLocale($locale)
+    public function getStoresByLocale(string $locale): array
     {
         $stores = [];
         foreach ($this->getStores() as $store) {
@@ -299,7 +298,7 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
      */
     public function getRootCategoryId()
     {
-        return $this->_getData('root_category_id');
+        return (int) $this->_getData('root_category_id');
     }
 
     /**

@@ -10,6 +10,16 @@
 
 /**
  * @phpstan-type ExportResult array{rows: int, value: string, type?: string}
+ * The filter of an export: the value by attribute code. A date or a number attribute takes a list of the lowest and
+ * the highest value, and either one can be empty.
+ * @phpstan-type ExportFilter array<string, string|list<string>>
+ * The parameters of an export, with these keys. The others are the fields of the export form.
+ * - entity: the code of the entity type to export
+ * - file_format: the code of the file format
+ * - export_filter: the filter of the rows
+ * - skip_attr: the IDs of the attributes to leave out of the file
+ * - destination: the path of the file to write
+ * @phpstan-type ExportParameters array{entity?: string, file_format?: string, export_filter?: ExportFilter, skip_attr?: list<int>, destination?: ?string, ...<string, string|array<int|string, string>|null>}
  */
 abstract class Mage_ImportExport_Model_Export_Entity_Abstract
 {
@@ -91,7 +101,7 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
     /**
      * Parameters.
      *
-     * @var array<string, mixed>
+     * @var ExportParameters
      */
     protected array $_parameters = [];
 
@@ -495,7 +505,7 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
     /**
      * Set parameters.
      *
-     * @param array<string, mixed> $parameters
+     * @param ExportParameters $parameters
      */
     public function setParameters(array $parameters): static
     {

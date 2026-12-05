@@ -183,11 +183,17 @@ class Mage_Catalog_Model_Layer_Filter_Item extends \Maho\DataObject
         return $this->setData('label', $value);
     }
 
+    /**
+     * @return list<string>|string|null
+     */
     public function getValue(): array|string|null
     {
         return $this->getData('value');
     }
 
+    /**
+     * @param list<string>|string|null $value
+     */
     public function setValue(array|string|null $value): static
     {
         return $this->setData('value', $value);

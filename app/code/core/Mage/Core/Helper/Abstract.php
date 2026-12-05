@@ -31,6 +31,7 @@ abstract class Mage_Core_Helper_Abstract
      */
     protected $_layout;
 
+    /** @var array<string, bool> */
     protected array $modulesDisabled = [];
 
     /**
@@ -62,11 +63,10 @@ abstract class Mage_Core_Helper_Abstract
      *
      * @param mixed $data
      * @param string $id
-     * @param array $tags
-     * @param null|false|int $lifeTime
+     * @param list<string> $tags
      * @return  Mage_Core_Helper_Abstract
      */
-    protected function _saveCache($data, $id, $tags = [], $lifeTime = false)
+    protected function _saveCache($data, $id, array $tags = [], ?int $lifeTime = null)
     {
         Mage::app()->saveCache($data, $id, $tags, $lifeTime);
         return $this;
@@ -87,10 +87,10 @@ abstract class Mage_Core_Helper_Abstract
     /**
      * Cleaning cache
      *
-     * @param   array $tags
+     * @param   list<string> $tags
      * @return  Mage_Core_Helper_Abstract
      */
-    protected function _cleanCache($tags = [])
+    protected function _cleanCache(array $tags = [])
     {
         Mage::app()->cleanCache($tags);
         return $this;
@@ -420,10 +420,10 @@ abstract class Mage_Core_Helper_Abstract
     }
 
     /**
-     *   Translate array
+     * Translate the value of each "label" key in $arr and in the arrays that $arr contains.
      *
-     *  @param    array $arr
-     *  @return   array
+     * @param array<array-key, mixed> $arr
+     * @return array<array-key, mixed>
      */
     public function translateArray($arr = [])
     {
@@ -441,8 +441,8 @@ abstract class Mage_Core_Helper_Abstract
     /**
      * Check for tags in multidimensional arrays
      *
-     * @param string|array $data
-     * @param array $arrayKeys keys of the array being checked that are excluded and included in the check
+     * @param string|array<array-key, mixed> $data
+     * @param list<string> $arrayKeys keys of the array being checked that are excluded and included in the check
      * @param bool $skipTags skip transferred array keys, if false then check only them
      * @return bool
      */

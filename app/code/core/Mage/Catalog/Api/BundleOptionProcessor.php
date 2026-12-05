@@ -30,6 +30,9 @@ final class BundleOptionProcessor extends \Maho\ApiPlatform\Processor
         parent::__construct($security);
     }
 
+    /**
+     * @return BundleOption|array<BundleOption>|null
+     */
     #[\Override]
     public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): BundleOption|array|null
     {

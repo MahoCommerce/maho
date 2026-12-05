@@ -8,6 +8,16 @@
  * @package Mage_Usa
  */
 
+/**
+ * @phpstan-import-type TrackingData from Mage_Usa_Model_Shipping_Carrier_Abstract
+ * @phpstan-import-type ShipmentLabel from Mage_Usa_Model_Shipping_Carrier_Abstract
+ * @phpstan-import-type ContainerFilter from Mage_Usa_Model_Shipping_Carrier_Abstract
+ * @phpstan-import-type FedexRequest from Mage_Usa_Model_Shipping_Carrier_Fedex_RestClient
+ * @phpstan-import-type FedexResponse from Mage_Usa_Model_Shipping_Carrier_Fedex_RestClient
+ * @phpstan-import-type FedexRateReply from Mage_Usa_Model_Shipping_Carrier_Fedex_RestClient
+ * @phpstan-import-type FedexTrackResult from Mage_Usa_Model_Shipping_Carrier_Fedex_RestClient
+ * @phpstan-import-type FedexAddress from Mage_Usa_Model_Shipping_Carrier_Fedex_RestClient
+ */
 class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carrier_Abstract implements Mage_Shipping_Model_Carrier_Interface
 {
     /**
@@ -81,7 +91,7 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
     /**
      * Container types that could be customized for FedEx carrier
      *
-     * @var array
+     * @var list<string>
      */
     #[\Override]
     protected $_customizableContainerTypes = ['YOUR_PACKAGING'];
@@ -242,10 +252,9 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
     /**
      * Forming request for rate estimation depending to the purpose
      *
-     * @param string $purpose
-     * @return array
+     * @return FedexRequest
      */
-    protected function _formRateRequest($purpose)
+    protected function _formRateRequest(string $purpose): array
     {
         $r = $this->_rawRequest;
         $currencyCode = $this->getCurrencyCode();
@@ -320,10 +329,9 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
     /**
      * Makes remote request to the carrier and returns a response
      *
-     * @param string $purpose
-     * @return array
+     * @return FedexResponse
      */
-    protected function _doRatesRequest($purpose)
+    protected function _doRatesRequest(string $purpose): array
     {
         $ratesRequest = $this->_formRateRequest($purpose);
         $requestString = serialize($ratesRequest);
@@ -400,15 +408,14 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
     /**
      * Prepare shipping rate result based on response
      *
-     * @param array $response
-     * @return Mage_Shipping_Model_Rate_Result
+     * @param FedexResponse $response
      */
-    protected function _prepareRateResponse($response)
+    protected function _prepareRateResponse(array $response): Mage_Shipping_Model_Rate_Result
     {
         $costArr = [];
         $priceArr = [];
 
-        if (is_array($response) && !isset($response['errors'])) {
+        if (!isset($response['errors'])) {
             $allowedMethods = explode(',', (string) $this->getConfigData('allowed_methods'));
 
             foreach ($response['output']['rateReplyDetails'] ?? [] as $rate) {
@@ -454,10 +461,9 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
     /**
      * Get origin based amount form response of rate estimation
      *
-     * @param array $rate
-     * @return null|float
+     * @param FedexRateReply $rate
      */
-    protected function _getRateAmountOriginBased($rate)
+    protected function _getRateAmountOriginBased(array $rate): ?float
     {
         $rateTypeAmounts = [];
 
@@ -739,6 +745,8 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
 
     /**
      * Parse tracking response
+     *
+     * @param FedexResponse $response
      */
     protected function _parseTrackingResponse(string $trackingValue, array $response): void
     {
@@ -777,6 +785,9 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
 
     /**
      * Flatten a REST trackResults entry into the shipping/tracking_result_status shape
+     *
+     * @param FedexTrackResult $trackInfo
+     * @return TrackingData
      */
     protected function _extractTrackingData(array $trackInfo): array
     {
@@ -851,6 +862,8 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
 
     /**
      * Render a REST address object as "City, State, Country"
+     *
+     * @param FedexAddress $address
      */
     protected function _formatTrackingAddress(array $address): string
     {
@@ -894,15 +907,15 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
     /**
      * Get allowed shipping methods
      *
-     * @return array
+     * @return array<string, string>
      */
     #[\Override]
-    public function getAllowedMethods()
+    public function getAllowedMethods(): array
     {
         $allowed = explode(',', $this->getConfigData('allowed_methods'));
         $arr = [];
         foreach ($allowed as $k) {
-            $arr[$k] = $this->getCodeValue('method', $k);
+            $arr[$k] = (string) $this->getCodeValue('method', $k);
         }
         return $arr;
     }
@@ -910,9 +923,9 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
     /**
      * Form array with appropriate structure for shipment request
      *
-     * @return array
+     * @return FedexRequest
      */
-    protected function _formShipmentRequest(\Maho\DataObject $request)
+    protected function _formShipmentRequest(\Maho\DataObject $request): array
     {
         if ($request->getReferenceData()) {
             $referenceData = $request->getReferenceData() . $request->getPackageId();
@@ -1144,11 +1157,10 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
      * For multi package shipments. Delete requested shipments if the current shipment
      * request is failed
      *
-     * @param array $data
-     * @return bool
+     * @param list<ShipmentLabel> $data
      */
     #[\Override]
-    public function rollBack($data)
+    public function rollBack(array $data): bool
     {
         $rolledBack = true;
 
@@ -1182,10 +1194,10 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
     /**
      * Return container types of carrier
      *
-     * @return array
+     * @return array<int|string, string> the labels of the container types, by container code
      */
     #[\Override]
-    public function getContainerTypes(?\Maho\DataObject $params = null)
+    public function getContainerTypes(?\Maho\DataObject $params = null): array
     {
         if ($params == null) {
             return $this->_getAllowedContainers($params);
@@ -1220,6 +1232,8 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
 
     /**
      * Return all container types of carrier
+     *
+     * @return array<int|string, string> the labels of the container types, by container code
      */
     #[\Override]
     public function getContainerTypesAll(): array
@@ -1229,6 +1243,8 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
 
     /**
      * Return structured data of containers witch related with shipping methods
+     *
+     * @return array<int|string, ContainerFilter> the containers of each group of shipping methods
      */
     #[\Override]
     public function getContainerTypesFilter(): array
@@ -1239,10 +1255,10 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
     /**
      * Return delivery confirmation types of carrier
      *
-     * @return array
+     * @return array<int|string, string> the labels of the delivery confirmation types, by type code
      */
     #[\Override]
-    public function getDeliveryConfirmationTypes(?\Maho\DataObject $params = null)
+    public function getDeliveryConfirmationTypes(?\Maho\DataObject $params = null): array
     {
         return $this->getCodes('delivery_confirmation_types');
     }

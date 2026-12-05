@@ -20,10 +20,12 @@ class Mage_CatalogIndex_Model_Resource_Indexer_Minimalprice extends Mage_Catalog
     }
 
     /**
-     * @param array $conditions
-     * @return string
+     * Return the lowest price of the price index that matches $conditions, or null when no price matches
+     *
+     * @param array{store_id: ?int, entity_id: list<int>, attribute_id: int, customer_group_id: int} $conditions
+     *     the store, the product IDs, the price attribute and the customer group of the price rows
      */
-    public function getMinimalValue($conditions)
+    public function getMinimalValue(array $conditions): ?float
     {
         $select = $this->_getReadAdapter()->select();
         $select->from($this->getTable('catalogindex/price'), 'MIN(value)');
@@ -36,7 +38,8 @@ class Mage_CatalogIndex_Model_Resource_Indexer_Minimalprice extends Mage_Catalog
             $select->where($condition, $value);
         }
 
-        return $this->_getReadAdapter()->fetchOne($select);
+        $value = $this->_getReadAdapter()->fetchOne($select);
+        return $value === false || $value === null ? null : (float) $value;
     }
 
     /**

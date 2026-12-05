@@ -10,6 +10,9 @@
 
 declare(strict_types=1);
 
+/**
+ * @extends Mage_Sales_Model_Order_Pdf_Abstract<Mage_Sales_Model_Order_Shipment>
+ */
 class Mage_Sales_Model_Order_Pdf_Shipment_Packaging extends Mage_Sales_Model_Order_Pdf_Abstract
 {
     protected int $y = 800;
@@ -48,7 +51,7 @@ class Mage_Sales_Model_Order_Pdf_Shipment_Packaging extends Mage_Sales_Model_Ord
     /**
      * Format pdf file
      *
-     * @param array|\Maho\Data\Collection $shipments Array or collection of shipments
+     * @param array<Mage_Sales_Model_Order_Shipment>|\Maho\Data\Collection<Mage_Sales_Model_Order_Shipment> $shipments Array or collection of shipments
      */
     #[\Override]
     public function getPdf(array|\Maho\Data\Collection $shipments = []): string

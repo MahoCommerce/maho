@@ -10,6 +10,7 @@
 
 class Mage_Core_Exception extends Exception
 {
+    /** @var array<string, list<Mage_Core_Model_Message_Abstract>> */
     protected array $_messages = [];
 
     /**
@@ -23,10 +24,9 @@ class Mage_Core_Exception extends Exception
     }
 
     /**
-     * @param string $type
-     * @return array|Mage_Core_Model_Message_Abstract[]
+     * @return list<Mage_Core_Model_Message_Abstract>
      */
-    public function getMessages($type = '')
+    public function getMessages(string $type = ''): array
     {
         if ($type == '') {
             $arrRes = [];

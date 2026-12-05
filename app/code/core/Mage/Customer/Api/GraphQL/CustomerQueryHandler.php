@@ -14,6 +14,7 @@ use Mage\Customer\Api\Address;
 use Mage\Customer\Api\Customer;
 use Mage\Customer\Api\CustomerProvider;
 use Maho\ApiPlatform\Exception\ValidationException;
+use Maho\ApiPlatform\Http\RequestInput;
 use Maho\ApiPlatform\Security\AdminAcl;
 use Maho\ApiPlatform\Service\StoreContext;
 
@@ -23,6 +24,8 @@ use Maho\ApiPlatform\Service\StoreContext;
  * Handles all customer-related GraphQL operations for admin API.
  * Uses CustomerProvider::mapToDto() for model-based mapping to ensure
  * events (api_customer_dto_build) and extensions fire consistently.
+ *
+ * @phpstan-import-type AdminContext from \Maho\ApiPlatform\Controller\AdminGraphQlController
  */
 class CustomerQueryHandler
 {
@@ -41,23 +44,22 @@ class CustomerQueryHandler
 
     /**
      * Handle searchCustomers query
+     *
+     * @param array<array-key, mixed> $variables
+     * @return array{customers: array{edges: list<array{node: array<string, mixed>}>, items: list<array<string, mixed>>, total: int}}
      */
     public function handleSearchCustomers(array $variables): array
     {
         AdminAcl::checkResource(Customer::class);
-        $telephone = $variables['telephone'] ?? null;
-        $email = $variables['email'] ?? null;
-        $search = $variables['search'] ?? $variables['query'] ?? '';
-        $page = $variables['page'] ?? 1;
-        $pageSize = $variables['pageSize'] ?? 20;
+        $input = RequestInput::of($variables);
 
         // Scoped to the caller's website allowlist like the REST collection
         $result = $this->customerService->search(
-            $search,
-            $email,
-            $telephone,
-            $page,
-            $pageSize,
+            $input->string('search', 'query') ?? '',
+            $input->string('email'),
+            $input->string('telephone'),
+            $input->int('page') ?? 1,
+            $input->int('pageSize') ?? 20,
             websiteIds: $this->customerProvider->allowedWebsiteIdsForCaller(),
         );
         $customers = $result['customers'] ?? [];
@@ -71,15 +73,18 @@ class CustomerQueryHandler
 
     /**
      * Handle getCustomer query
+     *
+     * @param array<array-key, mixed> $variables
+     * @return array{customer: array<string, mixed>|null}
      */
     public function handleGetCustomer(array $variables): array
     {
         AdminAcl::checkResource(Customer::class);
-        $id = $variables['id'] ?? $variables['customerId'] ?? null;
+        $id = RequestInput::of($variables)->int('id', 'customerId');
         if (!$id) {
             throw ValidationException::requiredField('customerId');
         }
-        $customer = $this->customerService->findById((int) $id);
+        $customer = $this->customerService->findById($id);
         if ($customer) {
             $this->customerProvider->assertCustomerWebsiteAllowed($customer);
         }
@@ -90,15 +95,20 @@ class CustomerQueryHandler
      * Handle createCustomer mutation on the store of the request. The customer gets a random password and the
      * email with the link to set one. Address fields in the input become the default address, which must be
      * complete.
+     *
+     * @param array<array-key, mixed> $variables
+     * @param AdminContext $context
+     * @return array{createCustomer: array{customer: array<string, mixed>, success: true}}
      */
     public function handleCreateCustomer(array $variables, array $context): array
     {
         AdminAcl::checkResource(Customer::class);
-        $input = $variables['input'] ?? $variables;
+        $fields = RequestInput::of($variables)->array('input') ?? $variables;
+        $input = RequestInput::of($fields);
 
-        $email = $input['email'] ?? null;
-        $firstName = $input['firstName'] ?? null;
-        $lastName = $input['lastName'] ?? null;
+        $email = $input->string('email');
+        $firstName = $input->string('firstName');
+        $lastName = $input->string('lastName');
         if (!$email || !$firstName || !$lastName) {
             throw ValidationException::requiredField('email, firstName, lastName');
         }
@@ -107,11 +117,12 @@ class CustomerQueryHandler
             ->setEmail($email)
             ->setFirstname($firstName)
             ->setLastname($lastName);
-        if (isset($input['groupId'])) {
-            $customer->setGroupId((int) $input['groupId']);
+        $groupId = $input->int('groupId');
+        if ($groupId !== null) {
+            $customer->setGroupId($groupId);
         }
         $storeId = (int) ($context['store_id'] ?? StoreContext::getDefaultStoreId());
-        if (array_intersect_key($input, array_flip(self::ADDRESS_FIELDS)) !== []) {
+        if (array_intersect_key($fields, array_flip(self::ADDRESS_FIELDS)) !== []) {
             $customer->addAddress($this->fillAddress(
                 \Mage::getModel('customer/address')
                     ->setFirstname($firstName)
@@ -119,7 +130,7 @@ class CustomerQueryHandler
                     ->setCountryId(\Maho\ApiPlatform\Service\StoreDefaults::getCountryId($storeId))
                     ->setIsDefaultBilling(true)
                     ->setIsDefaultShipping(true),
-                $input,
+                $fields,
             ));
         }
         $this->customerService->create($customer->setPassword(''), $storeId, $storeId);
@@ -133,20 +144,25 @@ class CustomerQueryHandler
     /**
      * Handle updateCustomerAddress mutation: change the email of the customer and its default billing address,
      * or create that address.
+     *
+     * @param array<array-key, mixed> $variables
+     * @return array{updateCustomerAddress: array{success: true, customer: array<string, mixed>}}
      */
     public function handleUpdateCustomerAddress(array $variables): array
     {
         AdminAcl::checkResource(Address::class);
-        $customerId = (int) ($variables['customerId'] ?? 0);
-        $input = $variables['input'] ?? $variables;
+        $variablesInput = RequestInput::of($variables);
+        $customerId = $variablesInput->int('customerId');
+        $fields = $variablesInput->array('input') ?? $variables;
         if (!$customerId) {
             throw ValidationException::requiredField('customerId');
         }
 
         $customer = $this->customerService->getById($customerId);
         $this->customerProvider->assertCustomerWebsiteAllowed($customer);
-        if (isset($input['email'])) {
-            $this->customerService->save($customer->setEmail($input['email']));
+        $email = RequestInput::of($fields)->string('email');
+        if ($email !== null) {
+            $this->customerService->save($customer->setEmail($email));
         }
 
         $billingId = (int) $customer->getDefaultBilling();
@@ -159,7 +175,7 @@ class CustomerQueryHandler
                 ->setCountryId(\Maho\ApiPlatform\Service\StoreDefaults::getCountryId())
                 ->setIsDefaultBilling(true)
                 ->setIsDefaultShipping(true);
-        \Mage::getService('customer/address')->save($this->fillAddress($address, $input));
+        \Mage::getService('customer/address')->save($this->fillAddress($address, $fields));
 
         return ['updateCustomerAddress' => [
             'success' => true,
@@ -169,6 +185,8 @@ class CustomerQueryHandler
 
     /**
      * Write the address fields of $input into $address.
+     *
+     * @param array<array-key, mixed> $input
      */
     private function fillAddress(\Mage_Customer_Model_Address $address, array $input): \Mage_Customer_Model_Address
     {
@@ -183,6 +201,8 @@ class CustomerQueryHandler
     /**
      * Map customer model to array using the Provider DTO.
      * Fires api_customer_dto_build and includes extensions.
+     *
+     * @return array<string, mixed>
      */
     private function mapCustomer(\Mage_Customer_Model_Customer $customer): array
     {

@@ -8,16 +8,16 @@
  * @package Mage_CatalogIndex
  */
 
+/**
+ * @phpstan-import-type IndexRow from Mage_CatalogIndex_Model_Indexer_Interface
+ */
 abstract class Mage_CatalogIndex_Model_Indexer_Abstract extends Mage_Core_Model_Abstract implements Mage_CatalogIndex_Model_Indexer_Interface
 {
     protected bool $_processChildren = true;
     protected bool $_processChildrenForConfigurable = true;
     protected bool $_runOnce = false;
 
-    /**
-     * @param int|string $forceId
-     */
-    public function processAfterSave(Mage_Catalog_Model_Product $object, $forceId = null): void
+    public function processAfterSave(Mage_Catalog_Model_Product $object, ?int $forceId = null): void
     {
         $associated = [];
         switch ($object->getTypeId()) {
@@ -46,24 +46,12 @@ abstract class Mage_CatalogIndex_Model_Indexer_Abstract extends Mage_Core_Model_
             $attributes = $object->getAttributes();
             foreach ($attributes as $attribute) {
                 if ($this->_isAttributeIndexable($attribute) && $object->getData($attribute->getAttributeCode()) != null) {
-                    $row = $this->createIndexData($object, $attribute);
-                    if ($row && is_array($row)) {
-                        if (isset($row[0]) && is_array($row[0])) {
-                            $data = array_merge($data, $row);
-                        } else {
-                            $data[] = $row;
-                        }
-                    }
+                    $data = array_merge($data, $this->createIndexData($object, $attribute));
                 }
             }
         }
-        $function = 'saveIndex';
-        if ($data && is_array($data)) {
-            if (isset($data[0]) && is_array($data[0])) {
-                $function = 'saveIndices';
-            }
-
-            $this->$function($data, $object->getStoreId(), ($forceId != null ? $forceId : $object->getId()));
+        if ($data) {
+            $this->saveIndices($data, $object->getStoreId(), $forceId ?: (int) $object->getId());
         }
 
         if (!$this->_processChildrenForConfigurable && $object->getTypeId() == Mage_Catalog_Model_Product_Type::TYPE_CONFIGURABLE) {
@@ -75,26 +63,23 @@ abstract class Mage_CatalogIndex_Model_Indexer_Abstract extends Mage_Core_Model_
                 $child
                     ->setStoreId($object->getStoreId())
                     ->setWebsiteId($object->getWebsiteId());
-                $this->processAfterSave($child, $object->getId());
+                $this->processAfterSave($child, (int) $object->getId());
             }
         }
     }
 
     /**
-     * @param array $data
-     * @param int $storeId
-     * @param int $productId
+     * @param IndexRow $data
      */
-    public function saveIndex($data, $storeId, $productId): void
+    public function saveIndex(array $data, ?int $storeId, int $productId): void
     {
         $this->_getResource()->saveIndex($data, $storeId, $productId);
     }
 
     /**
-     * @param int $storeId
-     * @param int $productId
+     * @param list<IndexRow> $data
      */
-    public function saveIndices(array $data, $storeId, $productId): void
+    public function saveIndices(array $data, ?int $storeId, int $productId): void
     {
         $this->_getResource()->saveIndices($data, $storeId, $productId);
     }
@@ -134,17 +119,21 @@ abstract class Mage_CatalogIndex_Model_Indexer_Abstract extends Mage_Core_Model_
     }
 
     /**
-     * @return array
+     * Return the IDs of the attributes that the indexer reads
+     *
+     * @return list<int>
      */
-    public function getIndexableAttributeCodes()
+    public function getIndexableAttributeCodes(): array
     {
         return $this->_getResource()->loadAttributeCodesByCondition($this->_getIndexableAttributeConditions());
     }
 
     /**
-     * @return array|string
+     * Return the conditions of loadAttributeCodesByCondition()
+     *
+     * @return array<string, string>|string the values that the attributes must have, by column, or an SQL condition
      */
-    protected function _getIndexableAttributeConditions()
+    protected function _getIndexableAttributeConditions(): array|string
     {
         return [];
     }

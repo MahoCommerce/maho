@@ -34,6 +34,8 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Wishlist extends Mage_Adminhtml_Blo
 
     /**
      * List of helpers to show options for product cells
+     *
+     * @var array<string, string>
      */
     protected array $_productHelpers = [];
 
@@ -264,9 +266,9 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Wishlist extends Mage_Adminhtml_Blo
     /**
      * Returns array of product configuration helpers
      *
-     * @return array
+     * @return array<string, string>
      */
-    public function getProductConfigurationHelpers()
+    public function getProductConfigurationHelpers(): array
     {
         return $this->_productHelpers;
     }

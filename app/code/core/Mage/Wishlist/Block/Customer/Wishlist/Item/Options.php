@@ -14,15 +14,16 @@ declare(strict_types=1);
  * Wishlist block customer items
  *
  * @package    Mage_Wishlist
+ * @phpstan-import-type ItemOption from Mage_Catalog_Helper_Product_Configuration
  */
 class Mage_Wishlist_Block_Customer_Wishlist_Item_Options extends Mage_Wishlist_Block_Abstract
 {
     /**
      * List of product options rendering configurations by product type
      *
-     * @var array
+     * @var array<string, array{helper: string, template: ?string}>
      */
-    protected $_optionsCfg = ['default' => [
+    protected array $_optionsCfg = ['default' => [
         'helper' => 'catalog/product_configuration',
         'template' => 'wishlist/options_list.phtml',
     ]];
@@ -38,13 +39,8 @@ class Mage_Wishlist_Block_Customer_Wishlist_Item_Options extends Mage_Wishlist_B
 
     /**
      * Adds config for rendering product type options
-     *
-     * @param string $productType
-     * @param string $helperName
-     * @param null|string $template
-     * @return $this
      */
-    public function addOptionsRenderCfg($productType, $helperName, $template = null)
+    public function addOptionsRenderCfg(string $productType, string $helperName, ?string $template = null): static
     {
         $this->_optionsCfg[$productType] = ['helper' => $helperName, 'template' => $template];
         return $this;
@@ -53,10 +49,9 @@ class Mage_Wishlist_Block_Customer_Wishlist_Item_Options extends Mage_Wishlist_B
     /**
      * Get item options renderer config
      *
-     * @param string $productType
-     * @return array|null
+     * @return array{helper: string, template: ?string}|null
      */
-    public function getOptionsRenderCfg($productType)
+    public function getOptionsRenderCfg(string $productType): ?array
     {
         return $this->_optionsCfg[$productType] ?? $this->_optionsCfg['default'] ?? null;
     }
@@ -64,9 +59,9 @@ class Mage_Wishlist_Block_Customer_Wishlist_Item_Options extends Mage_Wishlist_B
     /**
      * Retrieve product configured options
      *
-     * @return array
+     * @return list<ItemOption>
      */
-    public function getConfiguredOptions()
+    public function getConfiguredOptions(): array
     {
         $item = $this->getItem();
         $data = $this->getOptionsRenderCfg($item->getProduct()->getTypeId());
@@ -122,6 +117,9 @@ class Mage_Wishlist_Block_Customer_Wishlist_Item_Options extends Mage_Wishlist_B
         return $this->getData('item');
     }
 
+    /**
+     * @param list<ItemOption>|null $value
+     */
     public function setOptionList(?array $value): static
     {
         return $this->setData('option_list', $value);

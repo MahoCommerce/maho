@@ -94,9 +94,9 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
     /**
      * Category design attributes
      *
-     * @var array
+     * @var list<string>
      */
-    private $_designAttributes  = [
+    private array $_designAttributes  = [
         'custom_design',
         'custom_design_from',
         'custom_design_to',
@@ -204,7 +204,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
             Mage::throwException(
                 Mage::helper('catalog')->__('Parent category is equal to child category.'),
             );
-        } elseif (in_array((string) $this->getId(), $parent->getPathIds(), true)) {
+        } elseif (in_array((int) $this->getId(), $parent->getPathIds(), true)) {
             Mage::throwException(
                 Mage::helper('catalog')->__('A category cannot be moved under one of its own subcategories.'),
             );
@@ -241,7 +241,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
             Mage::dispatchEvent('catalog_category_tree_move_after', $eventParams);
 
             // Set data for indexer
-            $this->setAffectedCategoryIds([$this->getId(), $this->getParentId(), $parentId]);
+            $this->setAffectedCategoryIds([(int) $this->getId(), $this->getParentId(), (int) $parentId]);
 
             $this->_getResource()->commit();
         } catch (Exception $e) {
@@ -285,10 +285,9 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
     /**
      * Retrieve the attributes of the attribute set of the category
      *
-     * @param bool $noDesignAttributes
-     * @return array
+     * @return array<string, Mage_Eav_Model_Entity_Attribute_Abstract> the attributes, by attribute code
      */
-    public function getAttributes($noDesignAttributes = false)
+    public function getAttributes(bool $noDesignAttributes = false): array
     {
         $result = $this->getResource()
             ->loadAllAttributes($this)
@@ -308,11 +307,9 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
     /**
      * Retrieve array of product id's for category
      *
-     * [$productId => $position]
-     *
-     * @return array
+     * @return array<int, int|string> the position of each product, by product ID, as the database gives it
      */
-    public function getProductsPosition()
+    public function getProductsPosition(): array
     {
         if (!$this->getId()) {
             return [];
@@ -329,9 +326,9 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
     /**
      * Retrieve array of store ids for category
      *
-     * @return array
+     * @return array<int, int|null>
      */
-    public function getStoreIds()
+    public function getStoreIds(): array
     {
         if ($this->getInitialSetupFlag()) {
             return [];
@@ -345,13 +342,9 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
             return [];
         }
 
-        $nodes = [];
-        foreach ($this->getPathIds() as $id) {
-            $nodes[] = $id;
-        }
-
         $storeIds = [];
-        $storeCollection = Mage::getModel('core/store')->getCollection()->loadByCategoryIds($nodes);
+        $storeCollection = Mage::getModel('core/store')->getCollection()
+            ->loadByCategoryIds($this->getPathIds());
         /** @var Mage_Core_Model_Store $store */
         foreach ($storeCollection as $store) {
             $storeId = $store->getId();
@@ -688,9 +681,9 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
     /**
      * Get all parent categories ids
      *
-     * @return array
+     * @return array<int, int> the IDs of the parent categories, from the root category down
      */
-    public function getParentIds()
+    public function getParentIds(): array
     {
         return array_diff($this->getPathIds(), [$this->getId()]);
     }
@@ -698,9 +691,9 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
     /**
      * Retrieve dates for custom design (from & to)
      *
-     * @return array
+     * @return array{from: ?string, to: ?string}
      */
-    public function getCustomDesignDate()
+    public function getCustomDesignDate(): array
     {
         $result = [];
         $result['from'] = $this->getData('custom_design_from');
@@ -712,9 +705,9 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
     /**
      * Retrieve design attributes array
      *
-     * @return array
+     * @return list<Mage_Eav_Model_Entity_Attribute_Abstract>
      */
-    public function getDesignAttributes()
+    public function getDesignAttributes(): array
     {
         $result = [];
         foreach ($this->_designAttributes as $attrName) {
@@ -738,9 +731,9 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
      * Get all children categories IDs
      *
      * @param bool $asArray return result as array instead of comma-separated list of IDs
-     * @return array|string
+     * @return ($asArray is true ? list<int> : string)
      */
-    public function getAllChildren($asArray = false)
+    public function getAllChildren(bool $asArray = false): array|string
     {
         $children = $this->getResource()->getAllChildren($this);
         if ($asArray) {
@@ -794,13 +787,13 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
      * Get array categories ids which are part of category path
      * Result array contain id of current category because it is part of the path
      *
-     * @return array
+     * @return array<int, int> the category IDs of the path, from the root category down to this category
      */
-    public function getPathIds()
+    public function getPathIds(): array
     {
         $ids = $this->getData('path_ids');
         if (is_null($ids)) {
-            $ids = array_filter(explode('/', (string) $this->getPath()), fn($id) => $id !== '');
+            $ids = array_map(intval(...), array_filter(explode('/', (string) $this->getPath()), fn($id) => $id !== ''));
             $this->setData('path_ids', $ids);
         }
         return $ids;
@@ -817,9 +810,10 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
     /**
      * Verify category ids
      *
-     * @return array
+     * @param array<int> $ids
+     * @return list<int> the IDs of $ids that exist
      */
-    public function verifyIds(array $ids)
+    public function verifyIds(array $ids): array
     {
         return $this->getResource()->verifyIds($ids);
     }
@@ -870,9 +864,9 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
     /**
      * Retrieve anchors above
      *
-     * @return array
+     * @return list<int>
      */
-    public function getAnchorsAbove()
+    public function getAnchorsAbove(): array
     {
         $anchors = [];
         $path = $this->getPathIds();
@@ -914,7 +908,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
      * @param bool $sorted
      * @param bool $asCollection
      * @param bool $toLoad
-     * @return array|Mage_Catalog_Model_Resource_Category_Collection|\Maho\Data\Collection|\Maho\Data\Tree\Node\Collection
+     * @return ($asCollection is true ? Mage_Catalog_Model_Resource_Category_Collection : \Maho\Data\Tree\Node\Collection)
      */
     public function getCategories($parent, $recursionLevel = 0, $sorted = false, $asCollection = false, $toLoad = true)
     {
@@ -975,9 +969,9 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
     /**
      * Retrieve Available int Product Listing sort by
      *
-     * @return null|array
+     * @return array<int, string> the attribute codes
      */
-    public function getAvailableSortBy()
+    public function getAvailableSortBy(): array
     {
         $available = $this->getData('available_sort_by');
         if (empty($available)) {
@@ -993,9 +987,9 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
      * Retrieve Available Product Listing  Sort By
      * code as key, value - name
      *
-     * @return array
+     * @return array<string, string>
      */
-    public function getAvailableSortByOptions()
+    public function getAvailableSortByOptions(): array
     {
         $availableSortBy = [];
         $defaultSortBy   = Mage::getSingleton('catalog/config')
@@ -1044,9 +1038,10 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
      * Validate the values of the attributes of the attribute set of the category
      *
      * @throws Mage_Eav_Model_Entity_Attribute_Exception
-     * @return true|array
+     * @return true|array<string, true|string> true when all values are valid, or the error of each attribute that
+     *     failed, by attribute code: an error message, or true when the backend gave no message
      */
-    public function validate()
+    public function validate(): array|true
     {
         $result = $this->_getResource()->validate($this);
         return $result === true ? true : (array_intersect_key($result, $this->getAttributes()) ?: true);
@@ -1069,21 +1064,33 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
         return $this;
     }
 
+    /**
+     * @return list<int>|null
+     */
     public function getAffectedCategoryIds(): ?array
     {
         return $this->getData('affected_category_ids');
     }
 
+    /**
+     * @param list<int>|null $value
+     */
     public function setAffectedCategoryIds(?array $value): static
     {
         return $this->setData('affected_category_ids', $value);
     }
 
+    /**
+     * @return list<int>|null
+     */
     public function getAffectedProductIds(): ?array
     {
         return $this->getData('affected_product_ids');
     }
 
+    /**
+     * @param list<int>|null $value
+     */
     public function setAffectedProductIds(?array $value): static
     {
         return $this->setData('affected_product_ids', $value);
@@ -1147,6 +1154,9 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
         return $value === null ? null : (int) $value;
     }
 
+    /**
+     * @param list<int>|null $value
+     */
     public function setDeletedChildrenIds(?array $value): static
     {
         return $this->setData('deleted_children_ids', $value);
@@ -1302,11 +1312,18 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
         return $this->setData('position', $value);
     }
 
+    /**
+     * @return array<int, int|string|null>|null the posted position of each product, by product ID. The admin form
+     *     posts a position as a text. Null means that the post holds no product list.
+     */
     public function getPostedProducts(): ?array
     {
         return $this->getData('posted_products');
     }
 
+    /**
+     * @param array<int, int|string|null>|null $value the posted position of each product, by product ID
+     */
     public function setPostedProducts(?array $value): static
     {
         return $this->setData('posted_products', $value);

@@ -8,6 +8,9 @@
  * @package Mage_Catalog
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Catalog_Model_Resource_Product_Type_Configurable extends Mage_Core_Model_Resource_Db_Abstract
 {
     #[\Override]
@@ -20,10 +23,10 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable extends Mage_Core_Mo
      * Save configurable product relations
      *
      * @param Mage_Catalog_Model_Product $mainProduct the parent id
-     * @param array $productIds the children id array
-     * @return $this
+     * @param array<int|string> $productIds the child product IDs. The product type gives them as the keys of the
+     *     posted configurable products data.
      */
-    public function saveProducts($mainProduct, $productIds)
+    public function saveProducts($mainProduct, array $productIds): static
     {
         $isProductInstance = false;
         if ($mainProduct instanceof Mage_Catalog_Model_Product) {
@@ -78,14 +81,11 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable extends Mage_Core_Mo
     }
 
     /**
-     * Retrieve Required children ids
-     * Return grouped array, ex [
-     *   group => [ids]
-     * ]
+     * Return the IDs of the child products of $parentId that have no required options, in group 0 and by product ID
      *
      * @param int $parentId
      * @param bool $required
-     * @return array
+     * @return array{0: array<int, int>}
      */
     public function getChildrenIds($parentId, $required = true)
     {
@@ -100,7 +100,7 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable extends Mage_Core_Mo
 
         $childrenIds = [0 => []];
         foreach ($this->_getReadAdapter()->fetchAll($select) as $row) {
-            $childrenIds[0][$row['product_id']] = $row['product_id'];
+            $childrenIds[0][(int) $row['product_id']] = (int) $row['product_id'];
         }
 
         return $childrenIds;
@@ -109,10 +109,10 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable extends Mage_Core_Mo
     /**
      * Retrieve parent ids array by requered child
      *
-     * @param int|array $childId
-     * @return array
+     * @param int|string|array<int|string> $childId the child product ID or IDs, as the product type passes them
+     * @return list<int> the parent product IDs
      */
-    public function getParentIdsByChild($childId)
+    public function getParentIdsByChild(int|string|array $childId): array
     {
         $parentIds = [];
 
@@ -120,7 +120,7 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable extends Mage_Core_Mo
             ->from($this->getMainTable(), ['product_id', 'parent_id'])
             ->where('product_id IN(?)', $childId);
         foreach ($this->_getReadAdapter()->fetchAll($select) as $row) {
-            $parentIds[] = $row['parent_id'];
+            $parentIds[] = (int) $row['parent_id'];
         }
 
         return $parentIds;
@@ -129,11 +129,11 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable extends Mage_Core_Mo
     /**
      * Collect product options with values according to the product instance and attributes, that were received
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param array $attributes
-     * @return array
+     * @param array<Mage_Catalog_Model_Resource_Eav_Attribute> $attributes
+     * @return array<int, list<array<string, DbValue>>> the option rows of each attribute, by attribute ID. A row has
+     *     the keys sku, product_id, attribute_code, option_title, pricing_value and pricing_is_percent.
      */
-    public function getConfigurableOptions($product, $attributes)
+    public function getConfigurableOptions(Mage_Catalog_Model_Product $product, array $attributes): array
     {
         $attributesOptionsData = [];
         foreach ($attributes as $superAttribute) {

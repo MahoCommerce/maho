@@ -23,12 +23,12 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
 
     /**
      * Validate and retrieve user and password from HTTP
-     * @param array|null $headers
-     * @return array
+     * @param array<string, string>|null $headers
+     * @return array{string, string}
      */
-    public function authValidate($headers = null)
+    public function authValidate(?array $headers = null): array
     {
-        if (!is_null($headers)) {
+        if ($headers !== null) {
             $_SERVER = $headers;
         }
 
@@ -81,9 +81,9 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
     /**
      * Retrieve Remote Addresses Additional check Headers
      *
-     * @return array
+     * @return list<string>
      */
-    public function getRemoteAddrHeaders()
+    public function getRemoteAddrHeaders(): array
     {
         $headers = [];
         $element = Mage::getConfig()->getNode(self::XML_NODE_REMOTE_ADDR_HEADERS);

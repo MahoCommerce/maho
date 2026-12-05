@@ -19,6 +19,99 @@ declare(strict_types=1);
  * @method Mage_Catalog_Model_Resource_Product getResource()
  * @method Mage_Catalog_Model_Resource_Product_Collection getCollection()
  *
+ * @phpstan-import-type ImagesFallback from Mage_ConfigurableSwatches_Helper_Mediafallback
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * @phpstan-import-type CalculationStep from Mage_Tax_Model_Resource_Calculation
+ * The data types below hold what the admin product form, an API service or an importer sets on the product before the
+ * save. The admin form posts each value as a string, and the services and the importers set ints, so an ID field takes
+ * both types. A delete or is_delete field that is not empty deletes the row.
+ *
+ * An image of the media gallery, with these keys.
+ * - value_id: the ID of the gallery row, null for a new image
+ * - file: the path of the file below the product media folder
+ * - removed: not empty when the admin user removes the image
+ * - label_use_default, position_use_default: not empty when the store view uses the value of the default scope
+ * - new_file: the path that a duplicate of the product gives the file
+ * @phpstan-type MediaGalleryImage array{value_id?: int|string|null, file?: string, label?: string|null, position?: int|string|null, disabled?: bool|int|string|null, removed?: bool|int|string, label_use_default?: bool|int|string|null, position_use_default?: bool|int|string|null, new_file?: string, product_id?: int|string, ...<string, scalar|null>}
+ * The media gallery of a product, with these keys.
+ * - images: the images, or their JSON as the admin form posts it
+ * - values: the file of each image attribute (image, small_image, thumbnail) by attribute code, or its JSON
+ * - configurable_images: the images that a configurable product takes from its children
+ * - duplicate: the new file of each image of a duplicated product, by the ID of the gallery row of the original
+ * @phpstan-type MediaGallery array{images?: list<MediaGalleryImage>|string, values?: array<string, string|null>|string, configurable_images?: list<MediaGalleryImage>, duplicate?: array<int, string>}
+ * The links of one type (related, up-sell, cross-sell, grouped) by the ID of the linked product. Each link holds its
+ * attributes, such as position and qty, by attribute code.
+ * @phpstan-type LinkData array<int, array<string, float|int|string|null>>
+ * An option of a bundle product, with these keys.
+ * - option_id: the ID of the option, empty for a new option
+ * - title: the title in the store of the save, default_title: the title of the default scope
+ * - type: the input type (select, radio, checkbox, multi)
+ * @phpstan-type BundleOptionData array{option_id?: int|string, title?: string|null, default_title?: string|null, type?: string|null, required?: bool|int|string|null, position?: int|string|null, delete?: int|string}
+ * A selection of a bundle option, with these keys.
+ * - selection_id: the ID of the selection, empty for a new selection
+ * - option_id: the ID of the option of the selection
+ * - product_id: the ID of the product of the selection
+ * - selection_price_value, selection_price_type: the price of the selection, fixed (0) or percent (1)
+ * - default_price_scope: not empty when the website uses the price of the default scope
+ * - selection_qty, selection_can_change_qty: the default quantity, and whether the customer can change it
+ * @phpstan-type BundleSelectionData array{selection_id?: int|string, option_id?: int|string, product_id?: int|string, delete?: int|string, selection_price_value?: float|int|string|null, selection_price_type?: int|string|null, default_price_scope?: int|string, selection_qty?: float|int|string|null, selection_can_change_qty?: int|string|null, position?: int|string|null, is_default?: int|string|null}
+ * An option value of a super attribute in the admin form, with these keys.
+ * - value_index: the ID of the attribute option
+ * - is_percent, pricing_value: the price change of the value
+ * - use_default_value: not empty when the website uses the price of the default scope
+ * @phpstan-type ConfigurableAttributeValue array{value_index?: int|string, label?: string|null, is_percent?: bool|int|string|null, pricing_value?: float|int|string|null, use_default_value?: bool|int|string|null, ...<string, scalar|null>}
+ * A super attribute of a configurable product in the admin form, with these keys.
+ * - id: the ID of the super attribute, empty for a new one
+ * - attribute_id: the ID of the product attribute
+ * - label: the label in the store of the save, use_default: not empty when the store uses the default label
+ * - values: the option values of the attribute
+ * @phpstan-type ConfigurableAttributeData array{id?: int|string|null, attribute_id?: int|string|null, attribute_code?: string|null, label?: string|null, frontend_label?: string|null, store_label?: string|null, use_default?: bool|int|string|null, position?: int|string|null, values?: list<ConfigurableAttributeValue>}
+ * A link of a downloadable product, with these keys.
+ * - link_id: the ID of the link, empty for a new link
+ * - type: file or url, the source of the link. file is the uploaded file, link_url the URL.
+ * - sample: the sample of the link, with its own type, URL and file
+ * - number_of_downloads, is_unlimited: the download limit for each purchase
+ * - is_shareable: shareable, not shareable, or the value of the configuration
+ * - use_default_title, use_default_price: not empty when the store uses the value of the default scope
+ * @phpstan-type DownloadableLinkData array{link_id?: int|string, is_delete?: int|string, type?: string, file?: string|null, sample?: array{type?: string, url?: string|null, file?: string|null}, title?: string|null, price?: float|int|string|null, number_of_downloads?: int|string|null, is_unlimited?: bool|int|string|null, is_shareable?: int|string|null, link_url?: string|null, sort_order?: int|string|null, use_default_title?: int|string|null, use_default_price?: int|string|null, sample_type?: string|null, sample_url?: string|null}
+ * A sample of a downloadable product, with these keys.
+ * - sample_id: the ID of the sample, empty for a new sample
+ * - type: file or url, the source of the sample
+ * - use_default_title: not empty when the store uses the title of the default scope
+ * @phpstan-type DownloadableSampleData array{sample_id?: int|string, is_delete?: int|string, type?: string, file?: string|null, title?: string|null, sample_url?: string|null, sort_order?: int|string|null, use_default_title?: int|string|null}
+ * A value of a custom option of the select type, with these keys.
+ * - option_type_id: the ID of the value. An ID that is not a value of the option makes a new value.
+ * - price_type: fixed or percent
+ * - scope: the fields that use the value of the default scope, by field name
+ * @phpstan-type ProductOptionValueData array{option_type_id?: int|string, is_delete?: int|string, title?: string|null, price?: float|int|string|null, price_type?: string|null, sku?: string|null, sort_order?: int|string|null, scope?: array<string, string>}
+ * A custom option of a product, with these keys.
+ * - id, option_id: the ID of the option, empty for a new option
+ * - previous_type, previous_group: the type and the group of the option before the change, so the save can remove the
+ *   fields of the old type
+ * - is_require: not empty when the customer must fill the option
+ * - scope: the fields that use the value of the default scope, by field name
+ * - values: the values of an option of the select type, by index
+ * @phpstan-type ProductOptionData array{id?: int|string, option_id?: int|string, is_delete?: int|string, previous_type?: string, previous_group?: string, title?: string|null, type?: string|null, is_require?: bool|int|string|null, sort_order?: int|string|null, price?: float|int|string|null, price_type?: string|null, sku?: string|null, max_characters?: int|string|null, file_extension?: string|null, image_size_x?: int|string|null, image_size_y?: int|string|null, scope?: array<string, string>, values?: array<int, ProductOptionValueData>}
+ * A tier price of a product, as the backend of the tier_price attribute loads it, with these keys.
+ * - price_id: the ID of the tier price row
+ * - website_id: the website of the tier, 0 for all websites
+ * - all_groups: 1 when the tier applies to all customer groups
+ * - cust_group: the customer group of the tier
+ * - price_qty: the quantity from which the tier applies
+ * - website_price: the price converted to the base currency of the website
+ * - is_percent: true when price is a discount in percent
+ * @phpstan-type TierPrice array{price_id?: DbValue, website_id?: DbValue, all_groups?: DbValue, cust_group: DbValue, price: DbValue, price_qty: DbValue, website_price: DbValue, is_percent?: bool|int}
+ * A tier price with formated_price, the price formatted in the currency of the store.
+ * @phpstan-type TierPriceFormatted array{price_id?: DbValue, website_id?: DbValue, all_groups?: DbValue, cust_group: DbValue, price: DbValue, price_qty: DbValue, website_price: DbValue, is_percent?: bool|int, formated_price: string}
+ * The children of a configurable product by option label, with these keys. The product IDs keep the type of getId(),
+ * because product-media.js compares them with the IDs of the configurable JSON config.
+ * - product_ids: the IDs of the children that have an option with this label
+ * - label: the label, default_label: the label of the admin store
+ * - labels: the labels of the option in each store, by store ID
+ * @phpstan-type LabelMapping array<string, array{product_ids: list<int|string>, label: string, default_label: string, labels: array<int, string>}>
+ * A custom option that a product carries in the cart, such as info_buyRequest or a selected option.
+ * @phpstan-type CustomOption \Maho\DataObject&Mage_Catalog_Model_Product_Configuration_Item_Option_Interface
+ *
  * @method bool hasCategoryIds()
  * @method bool hasChildrenProducts()
  * @method bool hasConfigurableImagesFallbackArray()
@@ -84,9 +177,9 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Product object customization (not stored in DB)
      *
-     * @var array
+     * @var array<string, CustomOption>
      */
-    protected $_customOptions = [];
+    protected array $_customOptions = [];
 
     /**
      * Product Url Instance
@@ -98,10 +191,11 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     protected static ?Mage_Core_Model_Url $_url = null;
     protected static ?Mage_Core_Model_Url_Rewrite $_urlRewrite = null;
 
-    protected array $_errors = [];
-
     protected ?Mage_Catalog_Model_Product_Option $_optionInstance = null;
 
+    /**
+     * @var array<int, Mage_Catalog_Model_Product_Option> the options by option ID
+     */
     protected array $_options = [];
 
     /**
@@ -226,7 +320,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      */
     public function isInWebsites(array $websiteIds): bool
     {
-        return array_intersect(array_map(intval(...), (array) $this->getWebsiteIds()), array_map(intval(...), $websiteIds)) !== [];
+        return array_intersect($this->getWebsiteIds(), array_map(intval(...), $websiteIds)) !== [];
     }
 
     /**
@@ -461,29 +555,22 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Set assigned category IDs array to product
      *
-     * @param array|int|string $ids the ID(s) as int, comma-separated string or array of ints
-     * @return $this
+     * @param array<int|string>|string $ids the IDs as an array or a comma-separated string
      */
-    public function setCategoryIds($ids)
+    public function setCategoryIds(array|string $ids): static
     {
         if (is_string($ids)) {
             $ids = explode(',', $ids);
-        } elseif (is_int($ids)) {
-            $ids = (array) $ids;
-        } elseif (!is_array($ids)) {
-            Mage::throwException(Mage::helper('catalog')->__('Invalid category IDs.'));
         }
-        $ids = array_filter(array_map(\intval(...), $ids), boolval(...));
-        $this->setData('category_ids', $ids);
-        return $this;
+        return $this->setData('category_ids', array_values(array_filter(array_map(\intval(...), $ids), boolval(...))));
     }
 
     /**
      * Retrieve assigned category Ids
      *
-     * @return array
+     * @return list<int>
      */
-    public function getCategoryIds()
+    public function getCategoryIds(): array
     {
         if (!$this->hasData('category_ids')) {
             $wasLocked = false;
@@ -498,7 +585,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
             }
         }
 
-        return (array) $this->_getData('category_ids');
+        return array_values(array_map(\intval(...), (array) $this->_getData('category_ids')));
     }
 
     /**
@@ -514,46 +601,42 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Retrieve product websites identifiers
      *
-     * @return array
+     * @return list<int>
      */
-    public function getWebsiteIds()
+    public function getWebsiteIds(): array
     {
         if (!$this->hasWebsiteIds()) {
-            $ids = $this->_getResource()->getWebsiteIds($this);
-            $this->setWebsiteIds($ids);
+            $this->setWebsiteIds($this->_getResource()->getWebsiteIds($this));
         }
-        return $this->getData('website_ids');
+        return array_values(array_map(\intval(...), (array) $this->getData('website_ids')));
     }
 
     /**
      * Get all sore ids where product is presented
      *
-     * @return array
+     * @return list<int>
      */
-    public function getStoreIds()
+    public function getStoreIds(): array
     {
         if (!$this->hasStoreIds()) {
             $storeIds = [];
-            if ($websiteIds = $this->getWebsiteIds()) {
-                foreach ($websiteIds as $websiteId) {
-                    $websiteStores = Mage::app()->getWebsite($websiteId)->getStoreIds();
-                    $storeIds = array_merge($storeIds, $websiteStores);
-                }
+            foreach ($this->getWebsiteIds() as $websiteId) {
+                $storeIds = array_merge($storeIds, Mage::app()->getWebsite($websiteId)->getStoreIds());
             }
             $this->setStoreIds($storeIds);
         }
-        return $this->getData('store_ids');
+        return $this->getData('store_ids') ?? [];
     }
 
     /**
      * Retrieve product attributes
      * if $groupId is null - retrieve all product attributes
      *
-     * @param int  $groupId   Retrieve attributes of the specified group
+     * @param ?int $groupId   Retrieve attributes of the specified group
      * @param bool $skipSuper Not used
-     * @return array
+     * @return array<int|string, Mage_Catalog_Model_Resource_Eav_Attribute> the attributes by attribute code, or a list when $groupId is set
      */
-    public function getAttributes($groupId = null, $skipSuper = false)
+    public function getAttributes(?int $groupId = null, bool $skipSuper = false): array
     {
         /** @var Mage_Catalog_Model_Resource_Eav_Attribute[] $productAttributes */
         $productAttributes = $this->getTypeInstance(true)->getEditableAttributes($this);
@@ -793,12 +876,12 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Get product tier price by qty
      *
-     * @param   float $qty
-     * @return  float|array
+     * @return float|array<int, TierPrice>|null the tier price for $qty, or the tiers of the customer group when $qty is empty
      */
-    public function getTierPrice($qty = null)
+    public function getTierPrice(?float $qty = null): float|array|null
     {
-        return $this->getPriceModel()->getTierPrice($qty, $this);
+        $price = $this->getPriceModel()->getTierPrice($qty, $this);
+        return is_string($price) ? (float) $price : $price;
     }
 
     /**
@@ -814,20 +897,17 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Get formatted by currency tier price
      *
-     * @param   double $qty
-     * @return  array | double
+     * @return array<int, TierPriceFormatted>|string the formatted tier price for $qty, or the tiers of the customer group when $qty is empty
      */
-    public function getFormatedTierPrice($qty = null)
+    public function getFormatedTierPrice(?float $qty = null): array|string
     {
         return $this->getPriceModel()->getFormatedTierPrice($qty, $this);
     }
 
     /**
      * Get formatted by currency product price
-     *
-     * @return  array|double
      */
-    public function getFormatedPrice()
+    public function getFormatedPrice(): string
     {
         return $this->getPriceModel()->getFormatedPrice($this);
     }
@@ -925,9 +1005,9 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Retrieve array of related roducts
      *
-     * @return Mage_Catalog_Model_Product[]
+     * @return list<Mage_Catalog_Model_Product>
      */
-    public function getRelatedProducts()
+    public function getRelatedProducts(): array
     {
         if (!$this->hasRelatedProducts()) {
             $products = [];
@@ -937,24 +1017,24 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
             }
             $this->setRelatedProducts($products);
         }
-        return $this->getData('related_products');
+        return $this->getData('related_products') ?? [];
     }
 
     /**
      * Retrieve related products identifiers
      *
-     * @return array
+     * @return list<int>
      */
-    public function getRelatedProductIds()
+    public function getRelatedProductIds(): array
     {
         if (!$this->hasRelatedProductIds()) {
             $ids = [];
             foreach ($this->getRelatedProducts() as $product) {
-                $ids[] = $product->getId();
+                $ids[] = (int) $product->getId();
             }
             $this->setRelatedProductIds($ids);
         }
-        return $this->getData('related_product_ids');
+        return $this->getData('related_product_ids') ?? [];
     }
 
     /**
@@ -990,9 +1070,9 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Retrieve array of up sell products
      *
-     * @return Mage_Catalog_Model_Product[]
+     * @return list<Mage_Catalog_Model_Product>
      */
-    public function getUpSellProducts()
+    public function getUpSellProducts(): array
     {
         if (!$this->hasUpSellProducts()) {
             $products = [];
@@ -1001,24 +1081,24 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
             }
             $this->setUpSellProducts($products);
         }
-        return $this->getData('up_sell_products');
+        return $this->getData('up_sell_products') ?? [];
     }
 
     /**
      * Retrieve up sell products identifiers
      *
-     * @return array
+     * @return list<int>
      */
-    public function getUpSellProductIds()
+    public function getUpSellProductIds(): array
     {
         if (!$this->hasUpSellProductIds()) {
             $ids = [];
             foreach ($this->getUpSellProducts() as $product) {
-                $ids[] = $product->getId();
+                $ids[] = (int) $product->getId();
             }
             $this->setUpSellProductIds($ids);
         }
-        return $this->getData('up_sell_product_ids');
+        return $this->getData('up_sell_product_ids') ?? [];
     }
 
     /**
@@ -1054,9 +1134,9 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Retrieve array of cross sell products
      *
-     * @return array
+     * @return list<Mage_Catalog_Model_Product>
      */
-    public function getCrossSellProducts()
+    public function getCrossSellProducts(): array
     {
         if (!$this->hasCrossSellProducts()) {
             $products = [];
@@ -1065,24 +1145,24 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
             }
             $this->setCrossSellProducts($products);
         }
-        return $this->getData('cross_sell_products');
+        return $this->getData('cross_sell_products') ?? [];
     }
 
     /**
      * Retrieve cross sell products identifiers
      *
-     * @return array
+     * @return list<int>
      */
-    public function getCrossSellProductIds()
+    public function getCrossSellProductIds(): array
     {
         if (!$this->hasCrossSellProductIds()) {
             $ids = [];
             foreach ($this->getCrossSellProducts() as $product) {
-                $ids[] = $product->getId();
+                $ids[] = (int) $product->getId();
             }
             $this->setCrossSellProductIds($ids);
         }
-        return $this->getData('cross_sell_product_ids');
+        return $this->getData('cross_sell_product_ids') ?? [];
     }
 
     /**
@@ -1137,9 +1217,9 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Retrieve attributes for media gallery
      *
-     * @return Mage_Catalog_Model_Resource_Eav_Attribute[]
+     * @return array<string, Mage_Catalog_Model_Resource_Eav_Attribute>
      */
-    public function getMediaAttributes()
+    public function getMediaAttributes(): array
     {
         if (!$this->hasMediaAttributes()) {
             $mediaAttributes = [];
@@ -1150,7 +1230,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
             }
             $this->setMediaAttributes($mediaAttributes);
         }
-        return $this->getData('media_attributes');
+        return $this->getData('media_attributes') ?? [];
     }
 
     /**
@@ -1181,14 +1261,13 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Add image to media gallery
      *
-     * @param string        $file              file path of image in file system
-     * @param string|array  $mediaAttribute    code of attribute with type 'media_image',
-     *                                          leave blank if image should be only in gallery
-     * @param bool       $move              if true, it will move source file
-     * @param bool       $exclude           mark image as disabled in product page view
-     * @return $this
+     * @param string             $file           file path of image in file system
+     * @param array<string>|null $mediaAttribute codes of attributes with type 'media_image',
+     *                                           leave blank if image should be only in gallery
+     * @param bool               $move           if true, it will move source file
+     * @param bool               $exclude        mark image as disabled in product page view
      */
-    public function addImageToMediaGallery($file, $mediaAttribute = null, $move = false, $exclude = true)
+    public function addImageToMediaGallery(string $file, ?array $mediaAttribute = null, bool $move = false, bool $exclude = true): static
     {
         $attributes = $this->getTypeInstance(true)->getSetAttributes($this);
         if (!isset($attributes['media_gallery'])) {
@@ -1362,9 +1441,9 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Returns visible status IDs in catalog
      *
-     * @return array
+     * @return list<int>
      */
-    public function getVisibleInCatalogStatuses()
+    public function getVisibleInCatalogStatuses(): array
     {
         return Mage::getSingleton('catalog/product_status')->getVisibleStatusIds();
     }
@@ -1372,9 +1451,9 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Retrieve visible statuses
      *
-     * @return array
+     * @return list<int>
      */
-    public function getVisibleStatuses()
+    public function getVisibleStatuses(): array
     {
         return Mage::getSingleton('catalog/product_status')->getVisibleStatusIds();
     }
@@ -1392,9 +1471,9 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Retrieve visible in site visibilities
      *
-     * @return array
+     * @return list<int>
      */
-    public function getVisibleInSiteVisibilities()
+    public function getVisibleInSiteVisibilities(): array
     {
         return Mage_Catalog_Model_Product_Visibility::getVisibleInSiteIds();
     }
@@ -1536,9 +1615,9 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Returns array with dates for custom design
      *
-     * @return array
+     * @return array{from: ?string, to: ?string}
      */
-    public function getCustomDesignDate()
+    public function getCustomDesignDate(): array
     {
         $result = [];
         $result['from'] = $this->getData('custom_design_from');
@@ -1560,10 +1639,9 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Retrieve URL in current store
      *
-     * @param array $params the route params
-     * @return string
+     * @param array<string, mixed> $params the route params
      */
-    public function getUrlInStore($params = [])
+    public function getUrlInStore(array $params = []): string
     {
         return $this->getUrlModel()->getUrlInStore($this, $params);
     }
@@ -1614,8 +1692,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Renders the object to array
      *
-     * @param array $arrAttributes Attribute array
-     * @return array
+     * @param list<string> $arrAttributes Attribute array
+     * @return array<string, mixed>
      */
     #[\Override]
     public function toArray(array $arrAttributes = [])
@@ -1631,10 +1709,9 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Same as setData(), but also initiates the stock item (if it is there)
      *
-     * @param array $data Array to form the object from
-     * @return $this
+     * @param array<string, mixed> $data Array to form the object from
      */
-    public function fromArray($data)
+    public function fromArray(array $data): static
     {
         if (isset($data['stock_item'])) {
             if ($this->isModuleEnabled('Mage_CatalogInventory', 'catalog')) {
@@ -1781,9 +1858,9 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Get all options of product
      *
-     * @return Mage_Catalog_Model_Product_Option[]
+     * @return array<int, Mage_Catalog_Model_Product_Option> the options by option ID
      */
-    public function getOptions()
+    public function getOptions(): array
     {
         return $this->_options;
     }
@@ -1818,7 +1895,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Sets custom options for the product
      *
-     * @param array $options Array of options
+     * @param array<string, CustomOption> $options the options by code
      */
     public function setCustomOptions(array $options): void
     {
@@ -1828,9 +1905,9 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Get all custom options of the product
      *
-     * @return array
+     * @return array<string, CustomOption>
      */
-    public function getCustomOptions()
+    public function getCustomOptions(): array
     {
         return $this->_customOptions;
     }
@@ -1838,10 +1915,9 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Get product custom option info
      *
-     * @param   string $code
-     * @return  Mage_Sales_Model_Quote_Item_Option|null
+     * @return CustomOption|null
      */
-    public function getCustomOption($code)
+    public function getCustomOption(string $code): (\Maho\DataObject&Mage_Catalog_Model_Product_Configuration_Item_Option_Interface)|null
     {
         return $this->_customOptions[$code] ?? null;
     }
@@ -1895,11 +1971,11 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Retrieve category ids where product is available
      *
-     * @return array
+     * @return list<int>
      */
-    public function getAvailableInCategories()
+    public function getAvailableInCategories(): array
     {
-        return $this->_getResource()->getAvailableInCategories($this);
+        return array_map(\intval(...), $this->_getResource()->getAvailableInCategories($this));
     }
 
     /**
@@ -1925,9 +2001,9 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      *  Returns system reserved attribute codes
      *
-     *  @return array Reserved attribute names
+     *  @return list<string> Reserved attribute names
      */
-    public function getReservedAttributes()
+    public function getReservedAttributes(): array
     {
         // A typed accessor reads the same data key as the attribute, so it must not reserve a code.
         return [
@@ -1980,11 +2056,11 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Get cache tags associated with object id
      *
-     * @return array
+     * @return list<string>
      */
-    public function getCacheIdTagsWithCategories()
+    public function getCacheIdTagsWithCategories(): array
     {
-        $tags = $this->getCacheTags();
+        $tags = $this->getCacheTags() ?: [];
         $affectedCategoryIds = $this->_getResource()->getCategoryIdsWithAnchors($this);
         foreach ($affectedCategoryIds as $categoryId) {
             $tags[] = Mage_Catalog_Model_Category::CACHE_TAG . '_' . $categoryId;
@@ -2000,19 +2076,16 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     #[\Override]
     public function cleanModelCache()
     {
-        $tags = $this->getCacheIdTagsWithCategories();
-        if ($tags !== false) {
-            Mage::app()->cleanCache($tags);
-        }
+        Mage::app()->cleanCache($this->getCacheIdTagsWithCategories());
         return $this;
     }
 
     /**
      * Check for empty SKU on each product
      *
-     * @return bool|null
+     * @param array<int> $productIds
      */
-    public function isProductsHasSku(array $productIds)
+    public function isProductsHasSku(array $productIds): ?bool
     {
         $products = $this->_getResource()->getProductsSku($productIds);
         if (count($products)) {
@@ -2116,7 +2189,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         $this->_optionInstance        = null;
         $this->_options               = [];
         $this->_canAffectOptions      = false;
-        $this->_errors                = [];
         $this->_defaultValues         = [];
         $this->_storeValuesFlags      = [];
         $this->_lockedAttributes      = [];
@@ -2155,10 +2227,10 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Retrieve product entities info as array
      *
-     * @param string|array $columns One or several columns
-     * @return array
+     * @param list<string>|null $columns the columns to read, or null for the default attributes
+     * @return list<array<string, DbValue>>
      */
-    public function getProductEntitiesInfo($columns = null)
+    public function getProductEntitiesInfo(?array $columns = null): array
     {
         return $this->_getResource()->getProductEntitiesInfo($columns);
     }
@@ -2247,16 +2319,25 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $this->setData('allowed_price_in_rss', $value);
     }
 
+    /**
+     * @param list<int|string>|null $value the IDs of the categories that the save adds or removes
+     */
     public function setAffectedCategoryIds(?array $value): static
     {
         return $this->setData('affected_category_ids', $value);
     }
 
+    /**
+     * @return list<CalculationStep>|null
+     */
     public function getAppliedRates(): ?array
     {
         return $this->getData('applied_rates');
     }
 
+    /**
+     * @param list<CalculationStep>|null $value
+     */
     public function setAppliedRates(?array $value): static
     {
         return $this->setData('applied_rates', $value);
@@ -2285,21 +2366,33 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $value === null ? null : (float) $value;
     }
 
+    /**
+     * @return array<int, BundleOptionData>|null the options by index
+     */
     public function getBundleOptionsData(): ?array
     {
         return $this->getData('bundle_options_data');
     }
 
+    /**
+     * @param array<int, BundleOptionData>|null $value the options by index
+     */
     public function setBundleOptionsData(?array $value): static
     {
         return $this->setData('bundle_options_data', $value);
     }
 
+    /**
+     * @return array<int, array<int, BundleSelectionData>>|null the selections by the index of their option, then by index
+     */
     public function getBundleSelectionsData(): ?array
     {
         return $this->getData('bundle_selections_data');
     }
 
+    /**
+     * @param array<int, array<int, BundleSelectionData>>|null $value the selections by the index of their option, then by index
+     */
     public function setBundleSelectionsData(?array $value): static
     {
         return $this->setData('bundle_selections_data', $value);
@@ -2355,6 +2448,9 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $this->setData('category', $value);
     }
 
+    /**
+     * @return LabelMapping|null
+     */
     public function getChildAttributeLabelMapping(): ?array
     {
         return $this->getData('child_attribute_label_mapping');
@@ -2376,11 +2472,17 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $this->setData('child_option_product_mapping', $value);
     }
 
+    /**
+     * @return list<Mage_Catalog_Model_Product>|null
+     */
     public function getChildrenProducts(): ?array
     {
         return $this->getData('children_products');
     }
 
+    /**
+     * @param list<Mage_Catalog_Model_Product>|null $value
+     */
     public function setChildrenProducts(?array $value): static
     {
         return $this->setData('children_products', $value);
@@ -2392,16 +2494,25 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $value === null ? null : (bool) $value;
     }
 
+    /**
+     * @return list<ConfigurableAttributeData>|null
+     */
     public function getConfigurableAttributesData(): ?array
     {
         return $this->getData('configurable_attributes_data');
     }
 
+    /**
+     * @return ImagesFallback|null
+     */
     public function getConfigurableImagesFallbackArray(): ?array
     {
         return $this->getData('configurable_images_fallback_array');
     }
 
+    /**
+     * @param ImagesFallback|null $value
+     */
     public function setConfigurableImagesFallbackArray(?array $value): static
     {
         return $this->setData('configurable_images_fallback_array', $value);
@@ -2418,6 +2529,9 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $this->setData('configurable_price', $value);
     }
 
+    /**
+     * @return array<int, list<array<string, scalar|null>>>|null the super attribute values of each child product, by product ID
+     */
     public function getConfigurableProductsData(): ?array
     {
         return $this->getData('configurable_products_data');
@@ -2452,21 +2566,33 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $value === null ? null : (int) $value;
     }
 
+    /**
+     * @return LinkData|null
+     */
     public function getCrossSellLinkData(): ?array
     {
         return $this->getData('cross_sell_link_data');
     }
 
+    /**
+     * @param LinkData|null $value
+     */
     public function setCrossSellLinkData(?array $value): static
     {
         return $this->setData('cross_sell_link_data', $value);
     }
 
+    /**
+     * @param list<Mage_Catalog_Model_Product>|null $value
+     */
     public function setCrossSellProducts(?array $value): static
     {
         return $this->setData('cross_sell_products', $value);
     }
 
+    /**
+     * @param list<int>|null $value
+     */
     public function setCrossSellProductIds(?array $value): static
     {
         return $this->setData('cross_sell_product_ids', $value);
@@ -2505,21 +2631,33 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $this->setData('disable_add_to_cart', $value);
     }
 
+    /**
+     * @return array{link?: array<int, DownloadableLinkData>, sample?: array<int, DownloadableSampleData>}|null the links and the samples by index
+     */
     public function getDownloadableData(): ?array
     {
         return $this->getData('downloadable_data');
     }
 
+    /**
+     * @param array{link?: array<int, DownloadableLinkData>, sample?: array<int, DownloadableSampleData>}|null $value the links and the samples by index
+     */
     public function setDownloadableData(?array $value): static
     {
         return $this->setData('downloadable_data', $value);
     }
 
+    /**
+     * @return array<int, Mage_Downloadable_Model_Link>|null
+     */
     public function getDownloadableLinks(): ?array
     {
         return $this->getData('downloadable_links');
     }
 
+    /**
+     * @param array<int, Mage_Downloadable_Model_Link>|null $value
+     */
     public function setDownloadableLinks(?array $value): static
     {
         return $this->setData('downloadable_links', $value);
@@ -2547,11 +2685,17 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $value === null ? null : (bool) $value;
     }
 
+    /**
+     * @return LinkData|null
+     */
     public function getGroupedLinkData(): ?array
     {
         return $this->getData('grouped_link_data');
     }
 
+    /**
+     * @param LinkData|null $value
+     */
     public function setGroupedLinkData(?array $value): static
     {
         return $this->setData('grouped_link_data', $value);
@@ -2714,22 +2858,34 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $this->setData('list_swatch_attr_id', $value);
     }
 
+    /**
+     * @return array<int, string>|null the labels of the options of the list swatch attribute, by option ID
+     */
     public function getListSwatchAttrValues(): ?array
     {
         return $this->getData('list_swatch_attr_values');
     }
 
+    /**
+     * @param array<string, Mage_Catalog_Model_Resource_Eav_Attribute>|null $value
+     */
     public function setMediaAttributes(?array $value): static
     {
         return $this->setData('media_attributes', $value);
     }
 
+    /**
+     * @return MediaGallery|null
+     */
     public function getMediaGallery(): ?array
     {
         return $this->getData('media_gallery');
     }
 
-    public function setMediaGallery(array|false|null $value): static
+    /**
+     * @param MediaGallery|null $value
+     */
+    public function setMediaGallery(?array $value): static
     {
         return $this->setData('media_gallery', $value);
     }
@@ -2840,11 +2996,17 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $value === null ? null : (int) $value;
     }
 
+    /**
+     * @return list<int>|null
+     */
     public function getParentProductIds(): ?array
     {
         return $this->getData('parent_product_ids');
     }
 
+    /**
+     * @param list<int>|null $value
+     */
     public function setParentProductIds(?array $value): static
     {
         return $this->setData('parent_product_ids', $value);
@@ -2879,11 +3041,17 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $value === null ? null : (int) $value;
     }
 
+    /**
+     * @return array<int, ProductOptionData>|null the custom options by index
+     */
     public function getProductOptions(): ?array
     {
         return $this->getData('product_options');
     }
 
+    /**
+     * @param array<int, ProductOptionData>|null $value the custom options by index
+     */
     public function setProductOptions(?array $value): static
     {
         return $this->setData('product_options', $value);
@@ -2957,21 +3125,33 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $value === null ? null : (bool) $value;
     }
 
+    /**
+     * @param LinkData|null $value
+     */
     public function setRelatedLinkData(?array $value): static
     {
         return $this->setData('related_link_data', $value);
     }
 
+    /**
+     * @return LinkData|null
+     */
     public function getRelatedLinkData(): ?array
     {
         return $this->getData('related_link_data');
     }
 
+    /**
+     * @param list<Mage_Catalog_Model_Product>|null $value
+     */
     public function setRelatedProducts(?array $value): static
     {
         return $this->setData('related_products', $value);
     }
 
+    /**
+     * @param list<int>|null $value
+     */
     public function setRelatedProductIds(?array $value): static
     {
         return $this->setData('related_product_ids', $value);
@@ -3086,11 +3266,17 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $this->getData('stick_within_parent');
     }
 
+    /**
+     * @return array<string, scalar|null>|null the fields of the stock item that the save writes, by field name
+     */
     public function getStockData(): ?array
     {
         return $this->getData('stock_data');
     }
 
+    /**
+     * @param array<string, scalar|null>|null $value
+     */
     public function setStockData(?array $value): static
     {
         return $this->setData('stock_data', $value);
@@ -3106,11 +3292,17 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $this->setData('store_id', $value);
     }
 
+    /**
+     * @param list<int>|null $value
+     */
     public function setStoreIds(?array $value): static
     {
         return $this->setData('store_ids', $value);
     }
 
+    /**
+     * @return array<string, array{price: float|null, oldPrice: string}>|null the price change of each swatch of the list, by the normalized option label
+     */
     public function getSwatchPrices(): ?array
     {
         return $this->getData('swatch_prices');
@@ -3179,21 +3371,33 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $value === null ? null : (bool) $value;
     }
 
+    /**
+     * @return LinkData|null
+     */
     public function getUpSellLinkData(): ?array
     {
         return $this->getData('up_sell_link_data');
     }
 
+    /**
+     * @param LinkData|null $value
+     */
     public function setUpSellLinkData(?array $value): static
     {
         return $this->setData('up_sell_link_data', $value);
     }
 
+    /**
+     * @param list<Mage_Catalog_Model_Product>|null $value
+     */
     public function setUpSellProducts(?array $value): static
     {
         return $this->setData('up_sell_products', $value);
     }
 
+    /**
+     * @param list<int>|null $value
+     */
     public function setUpSellProductIds(?array $value): static
     {
         return $this->setData('up_sell_product_ids', $value);
@@ -3241,6 +3445,9 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $this->setData('website_id', $value);
     }
 
+    /**
+     * @param array<int|string>|null $value the website IDs. getWebsiteIds() casts them to int.
+     */
     public function setWebsiteIds(?array $value): static
     {
         return $this->setData('website_ids', $value);

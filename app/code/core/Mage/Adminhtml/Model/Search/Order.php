@@ -87,6 +87,9 @@ class Mage_Adminhtml_Model_Search_Order extends \Maho\DataObject
         return $value === null ? null : (string) $value;
     }
 
+    /**
+     * @param list<array{id: string, type: string, name: string, description: string, form_panel_title: string, url: string}>|null $value
+     */
     public function setResults(?array $value): static
     {
         return $this->setData('results', $value);

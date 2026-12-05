@@ -155,20 +155,15 @@ final class CategoryProvider extends \Maho\ApiPlatform\Provider
     }
 
     /**
-     * Whether a backend caller asked for the categories of every root tree (?scope=all), as the
-     * admin category tree shows them. Guests and customers are refused.
+     * Refuse ?scope=all, the categories of every root tree as the admin category tree shows them,
+     * to a guest and to a customer.
      */
-    private function isScopeAll(array $filters): bool
+    private function assertScopeAllAccess(): void
     {
-        if (($filters['scope'] ?? null) !== 'all') {
-            return false;
-        }
         if (!$this->backendCategoriesAccess()) {
             $this->requireUser();
             throw new \Mage_Core_Exception_Forbidden('scope=all requires a backend token');
         }
-
-        return true;
     }
 
     /**
@@ -194,6 +189,7 @@ final class CategoryProvider extends \Maho\ApiPlatform\Provider
     /**
      * Get category collection (tree)
      *
+     * @param array<string, mixed> $context
      * @return TraversablePaginator<Category>
      */
     private function getCollection(array $context): TraversablePaginator
@@ -202,7 +198,10 @@ final class CategoryProvider extends \Maho\ApiPlatform\Provider
         $parentId = $filters['parentId'] ?? null;
         $includeInMenu = $filters['includeInMenu'] ?? null;
         $search = $filters['search'] ?? $filters['q'] ?? null;
-        $allTrees = $this->isScopeAll($filters);
+        $allTrees = ($filters['scope'] ?? null) === 'all';
+        if ($allTrees) {
+            $this->assertScopeAllAccess();
+        }
 
         // If searching, don't filter by parent - search all categories
         // If no parent specified and not searching, get root category children

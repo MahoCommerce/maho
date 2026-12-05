@@ -10,6 +10,9 @@
 
 declare(strict_types=1);
 
+/**
+ * @phpstan-type ContainerVars array<string, string|array<string, string>>
+ */
 interface Mage_Dataflow_Model_Convert_Container_Interface
 {
     public function getData(): mixed;
@@ -20,6 +23,10 @@ interface Mage_Dataflow_Model_Convert_Container_Interface
 
     public function setAction(Mage_Dataflow_Model_Convert_Action_Interface $action): static;
 
+    /**
+     * @param ContainerVars|string $key
+     * @param string|array<string, string>|null $value
+     */
     public function setVar(array|string $key, mixed $value = null): static;
 
     public function addException(string $error, ?string $level = null): Mage_Dataflow_Model_Convert_Exception;

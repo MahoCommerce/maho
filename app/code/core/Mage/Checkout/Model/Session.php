@@ -628,14 +628,6 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
         return $this->setData('last_success_quote_id', $value);
     }
 
-    /**
-     * @return array<string, mixed>|null
-     */
-    public function getMethodData(bool $clear = false): ?array
-    {
-        return $this->getData('method_data', $clear ?: null);
-    }
-
     public function getNoCartRedirect(bool $clear = false): ?bool
     {
         $value = $this->getData('no_cart_redirect', $clear ?: null);
@@ -645,14 +637,6 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
     public function setNoCartRedirect(?bool $value = true): static
     {
         return $this->setData('no_cart_redirect', $value);
-    }
-
-    /**
-     * @return array<string, mixed>|null
-     */
-    public function getPaypalTransactionData(bool $clear = false): ?array
-    {
-        return $this->getData('paypal_transaction_data', $clear ?: null);
     }
 
     public function getRedirectUrl(bool $clear = false): ?string

@@ -32,6 +32,8 @@ class Mage_Adminhtml_Model_Uploader_Config_Browsebutton extends Mage_Adminhtml_M
 
     /**
      * Set an attribute of the file input. See https://html.spec.whatwg.org/#file-upload-state
+     *
+     * @param array<string, string>|null $value
      */
     public function setAttributes(?array $value): static
     {
@@ -40,6 +42,8 @@ class Mage_Adminhtml_Model_Uploader_Config_Browsebutton extends Mage_Adminhtml_M
 
     /**
      * Set the ids of the elements that open the file input.
+     *
+     * @param list<string>|null $value
      */
     public function setDomNodes(?array $value): static
     {

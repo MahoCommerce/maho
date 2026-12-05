@@ -13,7 +13,10 @@ use Symfony\Component\Cache\Marshaller\MarshallerInterface;
 class Mage_Core_Model_Cache_Marshaller implements MarshallerInterface
 {
     /**
-     * @param-out array<int, int|string> $failed
+     * @param array<int|string, mixed> $values
+     * @param array<mixed>|null $failed
+     * @param-out list<int|string> $failed
+     * @return array<int|string, string>
      */
     #[\Override]
     public function marshall(array $values, ?array &$failed): array

@@ -8,30 +8,33 @@
  * @package Mage_CatalogInventory
  */
 
+/**
+ * @phpstan-import-type ProductQty from Mage_CatalogInventory_Model_Stock
+ */
 class Mage_CatalogInventory_Model_Observer
 {
     /**
      * Product qty's checked
      * data is valid if you check quote item qty and use singleton instance
      *
-     * @var array
+     * @var array<int, array{qty: float|int, items: list<int|string|null>}>
      */
-    protected $_checkedQuoteItems = [];
+    protected array $_checkedQuoteItems = [];
 
     /**
      * Array of items that need to be reindexed
      *
-     * @var array
+     * @var list<Mage_CatalogInventory_Model_Stock_Item>
      */
-    protected $_itemsForReindex = [];
+    protected array $_itemsForReindex = [];
 
     /**
      * Array, indexed by product's id to contain stockItems of already loaded products
      * Some kind of singleton for product's stock item
      *
-     * @var array
+     * @var array<int, Mage_CatalogInventory_Model_Stock_Item>
      */
-    protected $_stockItemsArray = [];
+    protected array $_stockItemsArray = [];
 
     /**
      * Add stock information to product
@@ -606,10 +609,9 @@ class Mage_CatalogInventory_Model_Observer
      *  ]
      * ]
      *
-     * @param Mage_Sales_Model_Quote_Item $quoteItem
-     * @param array $items
+     * @param array<int, ProductQty> $items
      */
-    protected function _addItemToQtyArray($quoteItem, &$items): void
+    protected function _addItemToQtyArray(Mage_Sales_Model_Quote_Item $quoteItem, array &$items): void
     {
         $productId = $quoteItem->getProductId();
         if (!$productId) {
@@ -638,10 +640,10 @@ class Mage_CatalogInventory_Model_Observer
      *      'item'  => $stockItems|null
      *  ]
      * ]
-     * @param array $relatedItems
-     * @return array
+     * @param array<Mage_Sales_Model_Quote_Item> $relatedItems
+     * @return array<int, ProductQty>
      */
-    protected function _getProductsQty($relatedItems)
+    protected function _getProductsQty(array $relatedItems): array
     {
         $items = [];
         foreach ($relatedItems as $item) {
@@ -712,7 +714,7 @@ class Mage_CatalogInventory_Model_Observer
         $productIds = [];
         foreach ($this->_itemsForReindex as $item) {
             $item->save();
-            $productIds[] = $item->getProductId();
+            $productIds[] = (int) $item->getProductId();
         }
         Mage::getResourceSingleton('catalog/product_indexer_price')->reindexProductIds($productIds);
 

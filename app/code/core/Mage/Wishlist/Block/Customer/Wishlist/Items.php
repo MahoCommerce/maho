@@ -1,6 +1,7 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -12,9 +13,9 @@ class Mage_Wishlist_Block_Customer_Wishlist_Items extends Mage_Core_Block_Templa
     /**
      * Retrieve table column object list
      *
-     * @return array
+     * @return list<Mage_Core_Block_Abstract>
      */
-    public function getColumns()
+    public function getColumns(): array
     {
         $columns = [];
         foreach ($this->getSortedChildren() as $code) {

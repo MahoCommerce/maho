@@ -16,19 +16,16 @@ class Mage_Adminhtml_Helper_Config extends Mage_Core_Helper_Abstract
 
     /**
      * Return information array of input types
+     *
+     * @return array<string, array{backend_model: string}> the models, by input type
      */
-    public function getInputTypes(?string $inputType = null): array
+    public function getInputTypes(): array
     {
-        $inputTypes = [
+        return [
             'color' => [
                 'backend_model' => 'adminhtml/system_config_backend_color',
             ],
         ];
-
-        if (is_null($inputType)) {
-            return $inputTypes;
-        }
-        return $inputTypes[$inputType] ?? [];
     }
 
     /**

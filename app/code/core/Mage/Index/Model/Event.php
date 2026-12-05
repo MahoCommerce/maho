@@ -11,6 +11,19 @@
 declare(strict_types=1);
 
 /**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * A value that an indexer stores on the event in _registerEvent(), to read it back at reindex time. It is one of:
+ * - a flag, such as true for 'reindex_eav' or 1 for 'reindex_attribute'
+ * - an ID, such as the product ID or the entity_pk of the event
+ * - a code, such as a product type or an attribute index type
+ * - a list of IDs, such as the product IDs of a mass action. Request input gives them as strings.
+ * - null, when the source of the value has no data, such as the website IDs of a mass action
+ * The event saves the values as JSON in the new_data column.
+ * @phpstan-type NewDataValue bool|int|string|list<int|string>|null
+ * The data of the event: the values by key. When an indexer sets a data namespace (its class name), its values
+ * are under the namespace key, so that two indexers can use the same key.
+ * @phpstan-type NewData array<string, NewDataValue|array<string, NewDataValue>>
+ *
  * @method Mage_Index_Model_Resource_Event _getResource()
  * @method Mage_Index_Model_Resource_Event getResource()
  * @method Mage_Core_Model_Abstract getDataObject()
@@ -30,9 +43,9 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
 
     /**
      * Array of related processes ids
-     * @var array
+     * @var array<int, Mage_Index_Model_Process::EVENT_STATUS_*>|null
      */
-    protected $_processIds = null;
+    protected ?array $_processIds = null;
 
     /**
      * New and old data namespace. Used for separate processes data
@@ -121,9 +134,9 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
     /**
      * Get event process ids
      *
-     * @return array
+     * @return array<int, Mage_Index_Model_Process::EVENT_STATUS_*>|null
      */
-    public function getProcessIds()
+    public function getProcessIds(): ?array
     {
         return $this->_processIds;
     }
@@ -131,11 +144,11 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
     /**
      * Merge new data
      *
-     * @param array $previous
-     * @param mixed $current
-     * @return array
+     * @param array<int|string, NewDataValue|array<int|string, NewDataValue>> $previous
+     * @param NewDataValue|array<int|string, NewDataValue|array<int|string, NewDataValue>> $current
+     * @return array<int|string, NewDataValue|array<int|string, NewDataValue>>
      */
-    protected function _mergeNewDataRecursive($previous, $current)
+    protected function _mergeNewDataRecursive(array $previous, array|string|int|float|bool|null $current): array
     {
         if (!is_array($current)) {
             if (!is_null($current)) {
@@ -163,10 +176,9 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
      * Merge previous event data to object.
      * Used for events duplicated protection
      *
-     * @param array $data
-     * @return $this
+     * @param array<string, DbValue> $data
      */
-    public function mergePreviousData($data)
+    public function mergePreviousData(array $data): static
     {
         if (!empty($data['event_id'])) {
             $this->setId($data['event_id']);
@@ -214,10 +226,9 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
     /**
      * Get event new data array
      *
-     * @param bool $useNamespace
-     * @return array
+     * @return NewData
      */
-    public function getNewData($useNamespace = true)
+    public function getNewData(bool $useNamespace = true): array
     {
         $data = $this->_getData('new_data');
         if (is_string($data) && $data !== '') {
@@ -233,23 +244,19 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Add new values to new data array (overwrite if value with same key exist)
+     * Store $value under $key in the data of the event, in the data namespace when one is set. A value that
+     * the key already has is replaced.
      *
-     * @param array|string $key
-     * @param null|mixed $value
-     * @return $this
+     * @param NewDataValue $value
      */
-    public function addNewData($key, $value = null)
+    public function addNewData(string $key, bool|int|string|array|null $value = null): static
     {
         $newData = $this->getNewData(false);
-        if (!is_array($key)) {
-            $key = [$key => $value];
-        }
         if ($this->_dataNamespace) {
             $newData[$this->_dataNamespace] ??= [];
-            $newData[$this->_dataNamespace] = array_merge($newData[$this->_dataNamespace], $key);
+            $newData[$this->_dataNamespace][$key] = $value;
         } else {
-            $newData = array_merge($newData, $key);
+            $newData[$key] = $value;
         }
         $this->setNewData($newData);
         return $this;
@@ -307,12 +314,15 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
         return $this->setData('entity_pk', $value);
     }
 
+    /**
+     * @param NewData|string|null $value
+     */
     public function setNewData(array|string|null $value): static
     {
         return $this->setData('new_data', $value);
     }
 
-    public function setOldData(array|string|null $value): static
+    public function setOldData(?string $value): static
     {
         return $this->setData('old_data', $value);
     }

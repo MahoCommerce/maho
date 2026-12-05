@@ -28,6 +28,11 @@ declare(strict_types=1);
  * @method Mage_Core_Model_Resource_Email_Template _getResource()
  * @method Mage_Core_Model_Resource_Email_Template getResource()
  * @method int hasQueue()
+ *
+ * A default email template that a module declares under global/template/email: the label, the file in
+ * the email folder of the locale, the type (html or text), and the attributes of the node under the key "@",
+ * such as "module", the module that translates the label.
+ * @phpstan-type DefaultTemplate array{label: string, file: string, type: string, '@': array<string, string>}
  */
 class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abstract
 {
@@ -37,6 +42,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
 
     protected ?Mage_Core_Model_Email_Template_Filter $_templateFilter = null;
     protected bool $_preprocessFlag = false;
+    /** @var list<string> */
     protected array $_bccEmails = [];
     protected ?string $_replyToEmail = null;
     protected ?string $_returnPathEmail = null;
@@ -44,6 +50,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
     /** @var Mage_Core_Model_Email_Attachment[] */
     protected array $_attachments = [];
 
+    /** @var array<string, DefaultTemplate>|null */
     protected static ?array $_defaultTemplates = null;
 
     #[\Override]
@@ -142,11 +149,21 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
     /**
      * Retrieve default templates from config
      *
-     * @return array
+     * @return array<string, DefaultTemplate>
      */
     public static function getDefaultTemplates()
     {
-        self::$_defaultTemplates ??= Mage::getConfig()->getNode(self::XML_PATH_TEMPLATE_EMAIL)->asArray();
+        if (self::$_defaultTemplates === null) {
+            self::$_defaultTemplates = [];
+            foreach (Mage::getConfig()->getNode(self::XML_PATH_TEMPLATE_EMAIL)->children() as $code => $node) {
+                self::$_defaultTemplates[$code] = [
+                    'label' => (string) $node->label,
+                    'file' => (string) $node->file,
+                    'type' => (string) $node->type,
+                    '@' => array_map(strval(...), iterator_to_array($node->attributes())),
+                ];
+            }
+        }
 
         return self::$_defaultTemplates;
     }
@@ -154,7 +171,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
     /**
      * Retrieve default templates as options array
      *
-     * @return array
+     * @return list<array{value: string, label: string}>
      */
     public static function getDefaultTemplatesAsOptionsArray()
     {
@@ -164,12 +181,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
 
         $idLabel = [];
         foreach (self::getDefaultTemplates() as $templateId => $row) {
-            if (isset($row['@']) && isset($row['@']['module'])) {
-                $module = $row['@']['module'];
-            } else {
-                $module = 'adminhtml';
-            }
-            $idLabel[$templateId] = Mage::helper($module)->__($row['label']);
+            $idLabel[$templateId] = Mage::helper($row['@']['module'] ?? 'adminhtml')->__($row['label']);
         }
         asort($idLabel);
         foreach ($idLabel as $templateId => $label) {
@@ -226,6 +238,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
     /**
      * Process email template code
      *
+     * @param   array<string, mixed> $variables
      * @return  string
      */
     public function getProcessedTemplate(array $variables = [])
@@ -292,6 +305,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
      * Get template code for include directive
      *
      * @param   string $template
+     * @param   array<string, mixed> $variables
      * @return  string
      */
     public function getInclude($template, array $variables)
@@ -306,9 +320,9 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
     /**
      * Send mail to recipient
      *
-     * @param   array|string       $email        E-mail(s)
-     * @param   array|string|null  $name         receiver name(s)
-     * @param   array              $variables    template variables
+     * @param   string|array<string>              $email        E-mail(s)
+     * @param   string|array<string|null>|null    $name         receiver name(s)
+     * @param   array<string, mixed>              $variables    template variables
      * @return bool
      **/
     public function send(#[\SensitiveParameter] $email, $name = null, array $variables = [])
@@ -339,6 +353,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
      *
      * @param list<string> $emails
      * @param list<string> $names
+     * @param array<string, mixed> $variables
      */
     private function renderAndDispatch(array $emails, array $names, array $variables): bool
     {
@@ -430,10 +445,10 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
      * Send transactional email to recipient
      *
      * @param   string|int $templateId
-     * @param   array|string $sender sender information, can be declared as part of config path
-     * @param   string $email recipient email
-     * @param   array|string|null $name recipient name
-     * @param   array $vars variables which can be used in template
+     * @param   string|array{name: string, email: string} $sender sender information, can be declared as part of config path
+     * @param   string|array<string> $email recipient email
+     * @param   string|array<string|null>|null $name recipient name
+     * @param   array<string, mixed> $vars variables which can be used in template
      * @param   int|null $storeId
      *
      * @throws Mage_Core_Exception
@@ -476,6 +491,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
     /**
      * Process email subject
      *
+     * @param   array<string, mixed> $variables
      * @return  string
      */
     public function getProcessedTemplateSubject(array $variables)
@@ -492,7 +508,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
     }
 
     /**
-     * @param array|string $bcc
+     * @param string|list<string> $bcc
      * @return $this
      */
     public function addBcc($bcc)
@@ -555,7 +571,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
      * Parse variables string into array of variables
      *
      * @param string $variablesString
-     * @return array
+     * @return array<array-key, mixed> the decoded JSON object: the label of each variable, by variable directive
      */
     protected function _parseVariablesString($variablesString)
     {
@@ -571,7 +587,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
      * Retrieve option array of variables
      *
      * @param bool $withGroup if true wrap variable options in group
-     * @return array
+     * @return list<array{value: string, label: string}>|array{label: string, value: list<array{value: string, label: string}>}
      */
     public function getVariablesOptionArray($withGroup = false)
     {

@@ -8,6 +8,8 @@
  * @package Mage_Downloadable
  */
 
+declare(strict_types=1);
+
 class Mage_Downloadable_Model_Resource_Link_Collection extends Mage_Core_Model_Resource_Db_Collection_Abstract
 {
     /**
@@ -20,19 +22,14 @@ class Mage_Downloadable_Model_Resource_Link_Collection extends Mage_Core_Model_R
     }
 
     /**
-     * Method for product filter
-     *
-     * @param Mage_Catalog_Model_Product|array|integer|null $product
-     * @return $this
+     * Filter the links by the ID of their product. An empty ID, as a new product has, matches nothing.
      */
-    public function addProductToFilter($product)
+    public function addProductToFilter(int|string|null $product): static
     {
         if (empty($product)) {
             $this->addFieldToFilter('product_id', '');
-        } elseif ($product instanceof Mage_Catalog_Model_Product) {
-            $this->addFieldToFilter('product_id', $product->getId());
         } else {
-            $this->addFieldToFilter('product_id', ['in' => $product]);
+            $this->addFieldToFilter('product_id', $product);
         }
 
         return $this;

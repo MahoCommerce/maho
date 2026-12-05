@@ -237,7 +237,7 @@ class CategoryBatchRewrittenResource extends Mage_Catalog_Model_Resource_Categor
     }
 
     #[\Override]
-    public function getChildren($category, $recursive = true)
+    public function getChildren($category, $recursive = true): array
     {
         self::$childrenCalls++;
         return parent::getChildren($category, $recursive);

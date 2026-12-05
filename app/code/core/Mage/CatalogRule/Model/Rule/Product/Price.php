@@ -29,23 +29,18 @@ class Mage_CatalogRule_Model_Rule_Product_Price extends Mage_Core_Model_Abstract
     /**
      * Apply price rule price to price index table
      *
-     * @param array|string $indexTable
-     * @param string $entityId
-     * @param string $customerGroupId
-     * @param string $websiteId
-     * @param array $updateFields       the array fields for compare with rule price and update
-     * @param string $websiteDate
-     * @return $this
+     * @param array<string, string> $indexTable the index table, as [alias => table name]
+     * @param list<string> $updateFields the array fields for compare with rule price and update
      */
     public function applyPriceRuleToIndexTable(
         Maho\Db\Select $select,
-        $indexTable,
-        $entityId,
-        $customerGroupId,
-        $websiteId,
-        $updateFields,
-        $websiteDate,
-    ) {
+        array $indexTable,
+        string $entityId,
+        string $customerGroupId,
+        string $websiteId,
+        array $updateFields,
+        string $websiteDate,
+    ): static {
         $this->_getResource()->applyPriceRuleToIndexTable(
             $select,
             $indexTable,

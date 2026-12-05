@@ -163,12 +163,13 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Search_Grid extends Mage_Adminhtml
     }
 
     /**
-     * @return array
+     * @return list<int>
      * @throws Exception
      */
-    protected function _getSelectedProducts()
+    protected function _getSelectedProducts(): array
     {
-        return $this->getRequest()->getPost('products', []);
+        $products = $this->getRequest()->getPost('products', []);
+        return is_array($products) ? array_values(array_map(intval(...), $products)) : [];
     }
 
     /**

@@ -11,14 +11,10 @@
 class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Product_Option_Type_Default
 {
     /**
-     * Validate user input for option
-     *
      * @throws Mage_Core_Exception
-     * @param array $values All product option values, i.e. array (option_id => mixed, option_id => mixed...)
-     * @return $this
      */
     #[\Override]
-    public function validateUserValue($values)
+    public function validateUserValue(mixed $values): static
     {
         parent::validateUserValue($values);
 
@@ -208,12 +204,10 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
     /**
      * Parse user input value and return cart prepared value
      *
-     * @param string $optionValue
-     * @param array $productOptionValues Values for product option
-     * @return string|null
+     * @param array<int|string, int> $productOptionValues
      */
     #[\Override]
-    public function parseOptionValue($optionValue, $productOptionValues)
+    public function parseOptionValue(string $optionValue, array $productOptionValues): ?string
     {
         $timestamp = strtotime($optionValue);
         if ($timestamp === false || $timestamp == -1) {

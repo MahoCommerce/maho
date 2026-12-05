@@ -34,10 +34,10 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_View_Form extends Mage_Adminht
     /**
      * Retrieve order totals block settings
      *
-     * @return array
+     * @return array{grand_total_title: string}
      */
     #[\Override]
-    public function getOrderTotalData()
+    public function getOrderTotalData(): array
     {
         return [
             'grand_total_title' => Mage::helper('sales')->__('Total Refund'),

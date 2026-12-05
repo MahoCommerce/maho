@@ -10,6 +10,9 @@
 
 class Mage_Adminhtml_Model_System_Config_Source_Enabledisable
 {
+    /**
+     * @return list<array{value: int, label: string}>
+     */
     public function toOptionArray(): array
     {
         return [

@@ -262,11 +262,9 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Retrieve url for adding product to wishlist with params
      *
-     * @param Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item
-     *
-     * @return  string|bool
+     * @param array<string, int|string> $params
      */
-    public function getAddUrlWithParams($item, array $params = [])
+    public function getAddUrlWithParams(Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item, array $params = []): string|false
     {
         return $this->getAddUrlWithCustomParams($item, $params);
     }
@@ -463,17 +461,13 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Retrieve url for adding product to wishlist with params with or without Form Key
      *
-     * @param Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item
-     * @param bool $addFormKey
-     * @return string|bool
+     * @param array<string, int|string> $params
      */
-    public function getAddUrlWithCustomParams($item, array $params = [], $addFormKey = true)
+    public function getAddUrlWithCustomParams(Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item, array $params = [], bool $addFormKey = true): string|false
     {
-        $productId = null;
         if ($item instanceof Mage_Catalog_Model_Product) {
             $productId = $item->getEntityId();
-        }
-        if ($item instanceof Mage_Wishlist_Model_Item) {
+        } else {
             $productId = $item->getProductId();
         }
 

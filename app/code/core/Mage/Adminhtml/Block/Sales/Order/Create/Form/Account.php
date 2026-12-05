@@ -99,10 +99,10 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Form_Account extends Mage_Adminhtm
     /**
      * Return Form Elements values
      *
-     * @return array
+     * @return array<string, mixed>
      */
     #[\Override]
-    public function getFormValues()
+    public function getFormValues(): array
     {
         $data = $this->getCustomer()->getData();
         foreach ($this->getQuote()->getData() as $key => $value) {

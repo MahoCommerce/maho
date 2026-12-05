@@ -98,6 +98,8 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
 
     /**
      * Build a URL from the result of PHP's parse_url()
+     *
+     * @param array{scheme?: string, host?: string, port?: int, user?: string, pass?: string, path?: string, query?: string, fragment?: string} $parts
      */
     public function buildUrl(array $parts): string
     {
@@ -115,6 +117,8 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
 
     /**
      * Add, update, or remove multiple varien route params in URL
+     *
+     * @param array<string, scalar|null> $params the value of each param, by name; null or false removes the param
      */
     public function setRouteParams(string $url, array $params = []): string
     {
@@ -164,7 +168,7 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
      * Add query parameter into url
      *
      * @param string $url
-     * @param array $param ( 'key' => value )
+     * @param array<string, string> $param the value of each query parameter, by name
      * @return string
      */
     public function addRequestParam($url, $param)

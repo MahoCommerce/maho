@@ -36,7 +36,7 @@ class Mage_Adminhtml_Promo_WidgetController extends Mage_Adminhtml_Controller_Ac
                     'promo_widget_chooser_category_ids',
                     ['js_form_object' => $request->getParam('form')],
                 );
-                $block->setCategoryIds($request->getParam('selected', []));
+                $block->setCategoryIds((array) $request->getParam('selected', []));
                 break;
 
             default:

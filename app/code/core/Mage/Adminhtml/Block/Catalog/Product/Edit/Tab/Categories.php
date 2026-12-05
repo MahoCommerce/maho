@@ -13,7 +13,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
     /**
      * Cache for selected tree nodes
      *
-     * list<\Maho\Data\Tree\Node>
+     * @var list<\Maho\Data\Tree\Node>|null the tree nodes of the categories of the product
      */
     protected ?array $_selectedNodes = null;
 
@@ -46,11 +46,11 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
     /**
      * Return array with category IDs which the product is assigned to
      *
-     * @return array
+     * @return list<int>
      */
-    protected function getCategoryIds()
+    protected function getCategoryIds(): array
     {
-        return $this->getProduct()->getCategoryIds();
+        return array_values(array_map(intval(...), $this->getProduct()->getCategoryIds()));
     }
 
     /**
@@ -87,7 +87,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
     }
 
     #[\Override]
-    protected function _getNodeJson($node, $level = 1)
+    protected function _getNodeJson(\Maho\Data\Tree\Node $node, int $level = 1): array
     {
         $item = parent::_getNodeJson($node, $level);
         if (in_array($node->getId(), $this->getCategoryIds())) {
@@ -103,11 +103,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
     protected function _isParentSelectedCategory($node)
     {
         foreach ($this->_getSelectedNodes() as $selected) {
-            if ($selected) {
-                $pathIds = explode('/', $selected->getPathId());
-                if (in_array($node->getId(), $pathIds)) {
-                    return true;
-                }
+            if (in_array($node->getId(), explode('/', $selected->getPathId()))) {
+                return true;
             }
         }
 
@@ -117,16 +114,16 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
     /**
      * Returns array with nodes those are selected (contain current product)
      *
-     * @return array
+     * @return list<\Maho\Data\Tree\Node> the tree nodes of the categories of the product that the tree holds
      */
-    protected function _getSelectedNodes()
+    protected function _getSelectedNodes(): array
     {
         if ($this->_selectedNodes === null) {
             $this->_selectedNodes = [];
             $root = $this->getRoot();
             foreach ($this->getCategoryIds() as $categoryId) {
-                if ($root) {
-                    $this->_selectedNodes[] = $root->getTree()->getNodeById($categoryId);
+                if ($root && $node = $root->getTree()->getNodeById($categoryId)) {
+                    $this->_selectedNodes[] = $node;
                 }
             }
         }

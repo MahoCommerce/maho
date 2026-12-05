@@ -62,10 +62,10 @@ class Mage_Core_Model_Resource_Website_Collection extends Mage_Core_Model_Resour
     /**
      * Convert items array to hash for select options
      *
-     * @return array
+     * @return array<int, string>
      */
     #[\Override]
-    public function toOptionHash()
+    public function toOptionHash(): array
     {
         return $this->_toOptionHash('website_id', 'name');
     }
@@ -138,10 +138,9 @@ class Mage_Core_Model_Resource_Website_Collection extends Mage_Core_Model_Resour
      * Adding filter by group id or array of ids but only if
      * tables with appropriate information were joined before.
      *
-     * @param int|array $groupIds
-     * @return $this
+     * @param int|array<int> $groupIds
      */
-    public function addFilterByGroupIds($groupIds)
+    public function addFilterByGroupIds(int|array $groupIds): static
     {
         if ($this->getFlag('groups_and_stores_joined')) {
             $this->addFieldToFilter('group_table.group_id', $groupIds);

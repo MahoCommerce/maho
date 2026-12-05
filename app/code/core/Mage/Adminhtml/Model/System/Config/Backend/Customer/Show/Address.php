@@ -13,10 +13,10 @@ class Mage_Adminhtml_Model_System_Config_Backend_Customer_Show_Address extends M
     /**
      * Retrieve attribute objects
      *
-     * @return array
+     * @return list<Mage_Eav_Model_Entity_Attribute_Abstract|false>
      */
     #[\Override]
-    protected function _getAttributeObjects()
+    protected function _getAttributeObjects(): array
     {
         $result = parent::_getAttributeObjects();
         $result[] = Mage::getSingleton('eav/config')->getAttribute('customer_address', $this->_getAttributeCode());

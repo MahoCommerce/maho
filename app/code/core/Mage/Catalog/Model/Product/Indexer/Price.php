@@ -27,7 +27,7 @@ class Mage_Catalog_Model_Product_Indexer_Price extends Mage_Index_Model_Indexer_
     /**
      * Matched Entities instruction array
      *
-     * @var array
+     * @var array<string, list<string>>
      */
     #[\Override]
     protected $_matchedEntities = [
@@ -48,6 +48,7 @@ class Mage_Catalog_Model_Product_Indexer_Price extends Mage_Index_Model_Indexer_
         ],
     ];
 
+    /** @var list<string> */
     protected array $_relatedConfigSettings = [
         Mage_Catalog_Helper_Data::XML_PATH_PRICE_SCOPE,
         Mage_CatalogInventory_Model_Stock_Item::XML_PATH_MANAGE_STOCK,
@@ -88,9 +89,9 @@ class Mage_Catalog_Model_Product_Indexer_Price extends Mage_Index_Model_Indexer_
     /**
      * Retrieve attribute list has an effect on product price
      *
-     * @return array
+     * @return list<string>
      */
-    protected function _getDependentAttributes()
+    protected function _getDependentAttributes(): array
     {
         return [
             'price',
@@ -145,7 +146,7 @@ class Mage_Catalog_Model_Product_Indexer_Price extends Mage_Index_Model_Indexer_
         /** @var Mage_Catalog_Model_Product $product */
         $product = $event->getDataObject();
 
-        $parentIds = $this->_getResource()->getProductParentsByChild($product->getId());
+        $parentIds = $this->_getResource()->getProductParentsByChild((int) $product->getId());
         if ($parentIds) {
             $event->addNewData('reindex_price_parent_ids', $parentIds);
         }
@@ -244,7 +245,7 @@ class Mage_Catalog_Model_Product_Indexer_Price extends Mage_Index_Model_Indexer_
     {
         $data = $event->getNewData();
         if ($event->getType() == self::EVENT_TYPE_REINDEX_PRICE) {
-            $this->_getResource()->reindexProductIds($data['id']);
+            $this->_getResource()->reindexProductIds([(int) $data['id']]);
             return;
         }
         if (!empty($data['catalog_product_price_reindex_all'])) {

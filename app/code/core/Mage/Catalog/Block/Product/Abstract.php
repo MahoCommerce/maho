@@ -9,14 +9,17 @@
  */
 
 /**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * @phpstan-import-type RouteParams from Mage_Core_Model_Url
  * @phpstan-type FormattedTierPrice array{
- *     price_id?: int,
- *     website_id?: int,
- *     all_groups?: int,
- *     cust_group: int,
- *     price: float|string,
+ *     price_id?: DbValue,
+ *     website_id?: DbValue,
+ *     all_groups?: DbValue,
+ *     cust_group: DbValue,
+ *     price: DbValue,
  *     price_qty: float|int,
- *     website_price: float|string,
+ *     website_price: DbValue,
+ *     is_percent?: bool|int,
  *     savePercent: float,
  *     formated_price: string,
  *     formated_price_incl_tax: string,
@@ -26,9 +29,9 @@
 abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Template
 {
     /**
-     * Price block array
+     * The price blocks by product type
      *
-     * @var array
+     * @var array<string, Mage_Core_Block_Abstract|false>
      */
     protected $_priceBlock = [];
 
@@ -54,9 +57,9 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
     protected $_tierPriceDefaultTemplate = 'catalog/product/view/tierprices.phtml';
 
     /**
-     * Price types
+     * The block type and the template of the price block of each product type. An empty value uses the default.
      *
-     * @var array
+     * @var array<string, array{block: string, template: string}>
      */
     protected $_priceBlockTypes = [];
 
@@ -86,7 +89,7 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
     /**
      * Product amount per row depending on custom page layout of category
      *
-     * @var array
+     * @var array<string, int>
      */
     protected $_columnCountLayoutDepend = [];
 
@@ -112,10 +115,10 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * Will return product view page URL if product has required options
      *
      * @param Mage_Catalog_Model_Product $product
-     * @param array $additional
+     * @param RouteParams $additional
      * @return string
      */
-    public function getAddToCartUrl($product, $additional = [])
+    public function getAddToCartUrl($product, array $additional = [])
     {
         return $this->getAddToCartUrlCustom($product, $additional);
     }
@@ -124,7 +127,7 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * Return model instance
      *
      * @param string $className
-     * @param array $arguments
+     * @param array<mixed> $arguments the argument of the model constructor
      * @return Mage_Core_Model_Abstract|false
      */
     #[\Deprecated(message: 'use Mage::getSingleton()')]
@@ -139,10 +142,10 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * otherwise default url will be used
      *
      * @param Mage_Catalog_Model_Product $product
-     * @param array $additional
+     * @param RouteParams $additional
      * @return string
      */
-    public function getSubmitUrl($product, $additional = [])
+    public function getSubmitUrl($product, array $additional = [])
     {
         return $this->getSubmitUrlCustom($product, $additional);
     }
@@ -493,10 +496,10 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * Retrieve Product URL using UrlDataObject
      *
      * @param Mage_Catalog_Model_Product $product
-     * @param array $additional the route params
+     * @param RouteParams $additional the route params
      * @return string
      */
-    public function getProductUrl($product, $additional = [])
+    public function getProductUrl($product, array $additional = [])
     {
         if ($this->hasProductUrl($product)) {
             $additional['_escape'] ??= true;
@@ -545,12 +548,12 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * Add row size depends on page layout
      *
      * @param string $pageLayout
-     * @param int $columnCount
+     * @param int|string $columnCount a string when a layout XML action sets it
      * @return $this
      */
     public function addColumnCountLayoutDepend($pageLayout, $columnCount)
     {
-        $this->_columnCountLayoutDepend[$pageLayout] = $columnCount;
+        $this->_columnCountLayoutDepend[$pageLayout] = (int) $columnCount;
         return $this;
     }
 
@@ -573,11 +576,11 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * Retrieve row size depends on page layout
      *
      * @param string $pageLayout
-     * @return int|bool
+     * @return int|null
      */
     public function getColumnCountLayoutDepend($pageLayout)
     {
-        return $this->_columnCountLayoutDepend[$pageLayout] ?? false;
+        return $this->_columnCountLayoutDepend[$pageLayout] ?? null;
     }
 
     /**
@@ -677,11 +680,11 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * Will return product view page URL if product has required options
      *
      * @param Mage_Catalog_Model_Product $product
-     * @param array $additional
+     * @param RouteParams $additional
      * @param bool $addFormKey
      * @return string
      */
-    public function getAddToCartUrlCustom($product, $additional = [], $addFormKey = true)
+    public function getAddToCartUrlCustom($product, array $additional = [], $addFormKey = true)
     {
         /** @var Mage_Checkout_Helper_Cart $helper */
         $helper = $this->helper('checkout/cart');
@@ -711,11 +714,11 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * otherwise default url will be used with or without Form Key
      *
      * @param Mage_Catalog_Model_Product $product
-     * @param array $additional
+     * @param RouteParams $additional
      * @param bool $addFormKey
      * @return string
      */
-    public function getSubmitUrlCustom($product, $additional = [], $addFormKey = true)
+    public function getSubmitUrlCustom($product, array $additional = [], $addFormKey = true)
     {
         $submitRouteData = $this->getData('submit_route_data');
         if ($submitRouteData) {

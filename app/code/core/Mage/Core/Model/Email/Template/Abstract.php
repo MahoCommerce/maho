@@ -18,12 +18,14 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
     public const string XML_PATH_DESIGN_EMAIL_LOGO_HEIGHT     = 'design/email/logo_height';
     public const string XML_PATH_CSS_NON_INLINE_FILES         = 'design/email/css_non_inline';
 
+    /** @var array<string, string> the CSS of the files that each config path lists, by config path */
     protected array $_cssFileCache = [];
 
     /**
      * Get template code for template directive
      *
      * @param   string $configPath
+     * @param   array<string, mixed> $variables
      * @return  string
      */
     public function getTemplateByConfigPath($configPath, array $variables)
@@ -122,9 +124,9 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
     /**
      * Add variables that are used by transactional emails and newsletter emails
      *
-     * @param array $variables
+     * @param array<string, mixed> $variables
      * @param int $storeId
-     * @return array
+     * @return array<string, mixed>
      */
     protected function _addEmailVariables($variables, $storeId)
     {

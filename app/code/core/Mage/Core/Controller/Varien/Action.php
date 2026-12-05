@@ -10,6 +10,13 @@
 
 /**
  * Allows dispatching before and after events for each controller action
+ *
+ * @phpstan-import-type RouteParams from Mage_Core_Model_Url
+ *
+ * The content of a download that the response reads from a file or a stream. With "filename", "value" is
+ * the path of the file, and "rm" deletes the file after the response sends it. With "stream", "value" is an
+ * open stream that the response reads and closes.
+ * @phpstan-type DownloadContent array{type: 'filename', value: string, rm?: bool}|array{type: 'stream', value: resource}
  */
 abstract class Mage_Core_Controller_Varien_Action
 {
@@ -54,7 +61,7 @@ abstract class Mage_Core_Controller_Varien_Action
      *
      * for example used to disable rendering default layout
      *
-     * @var array
+     * @var array<string, array<string, bool>>
      */
     protected $_flags = [];
 
@@ -85,7 +92,7 @@ abstract class Mage_Core_Controller_Varien_Action
      * Title parts to be rendered in the page head title
      *
      * @see self::_title()
-     * @var array
+     * @var list<string>
      */
     protected $_titles = [];
 
@@ -146,15 +153,11 @@ abstract class Mage_Core_Controller_Varien_Action
      *
      * @param   string $action
      * @param   string $flag
-     * @return array|bool
      */
-    public function getFlag($action, $flag = '')
+    public function getFlag($action, $flag = ''): bool
     {
         if ($action === '') {
             $action = $this->getRequest()->getActionName() ?? '';
-        }
-        if ($flag === '') {
-            return $this->_flags;
         }
         return $this->_flags[$action][$flag] ?? false;
     }
@@ -164,10 +167,9 @@ abstract class Mage_Core_Controller_Varien_Action
      *
      * @param   string $action
      * @param   string $flag
-     * @param   string|int|bool $value
      * @return  $this
      */
-    public function setFlag($action, $flag, $value)
+    public function setFlag($action, $flag, bool $value)
     {
         if ($action === '') {
             $action = $this->getRequest()->getActionName() ?? '';
@@ -203,7 +205,7 @@ abstract class Mage_Core_Controller_Varien_Action
     /**
      * Load layout by handles(s)
      *
-     * @param   array|string|null|bool $handles
+     * @param   array<string>|string|null|bool $handles
      * @param   bool $generateBlocks
      * @param   bool $generateXml
      * @return  $this
@@ -553,6 +555,7 @@ abstract class Mage_Core_Controller_Varien_Action
      * @param string $action
      * @param string|null $controller
      * @param string|null $module
+     * @param array<string, string>|null $params
      */
     protected function _forward($action, $controller = null, $module = null, ?array $params = null): void
     {
@@ -629,7 +632,7 @@ abstract class Mage_Core_Controller_Varien_Action
      * Set redirect into response
      *
      * @param   string $path
-     * @param   array $arguments
+     * @param   RouteParams $arguments
      * @return  $this
      */
     protected function _redirect($path, $arguments = [])
@@ -639,6 +642,7 @@ abstract class Mage_Core_Controller_Varien_Action
 
     /**
      * @param   string $path
+     * @param   RouteParams $arguments
      * @return  $this
      */
     public function setRedirectWithCookieCheck($path, array $arguments = [])
@@ -894,9 +898,9 @@ abstract class Mage_Core_Controller_Varien_Action
     /**
      * Convert dates in array from localized to internal format
      *
-     * @param   array $array
-     * @param   array $dateFields
-     * @return  array
+     * @param   array<string, mixed> $array
+     * @param   list<string> $dateFields
+     * @return  array<string, mixed>
      */
     protected function _filterDates($array, $dateFields)
     {
@@ -910,9 +914,9 @@ abstract class Mage_Core_Controller_Varien_Action
     /**
      * Convert dates with time in array from localized to internal format
      *
-     * @param   array $array
-     * @param   array $dateFields
-     * @return  array
+     * @param   array<string, mixed> $array
+     * @param   list<string> $dateFields
+     * @return  array<string, mixed>
      */
     protected function _filterDateTime($array, $dateFields)
     {
@@ -934,8 +938,7 @@ abstract class Mage_Core_Controller_Varien_Action
      * Declare headers and content file in response for file download
      *
      * @param string $fileName
-     * @param string|array $content set to null to avoid starting output, $contentLength should be set explicitly in
-     *                              that case
+     * @param string|DownloadContent $content
      * @param string $contentType
      * @param int $contentLength    explicit content length, if strlen($content) isn't applicable
      * @return $this

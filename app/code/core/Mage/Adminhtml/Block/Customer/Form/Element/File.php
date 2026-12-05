@@ -8,14 +8,17 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * @phpstan-import-type ElementConfig from \Maho\Data\Form\Element\AbstractElement
+ */
 class Mage_Adminhtml_Block_Customer_Form_Element_File extends \Maho\Data\Form\Element\AbstractElement
 {
     /**
      * Initialize Form Element
      *
-     * @param array $attributes
+     * @param ElementConfig $attributes
      */
-    public function __construct($attributes = [])
+    public function __construct(array $attributes = [])
     {
         parent::__construct($attributes);
         $this->setType('file');
@@ -154,11 +157,9 @@ class Mage_Adminhtml_Block_Customer_Form_Element_File extends \Maho\Data\Form\El
     /**
      * Return Element HTML
      *
-     * @param string $element
-     * @param bool $closed
-     * @return string
+     * @param array<string, string|int|false> $attributes
      */
-    protected function _drawElementHtml($element, array $attributes, $closed = true)
+    protected function _drawElementHtml(string $element, array $attributes, bool $closed = true): string
     {
         $parts = [];
         foreach ($attributes as $k => $v) {

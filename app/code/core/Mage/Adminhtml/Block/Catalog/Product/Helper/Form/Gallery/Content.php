@@ -127,7 +127,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery_Content extends M
     {
         $values = [];
         foreach ($this->getMediaAttributes() as $attribute) {
-            /** @var Mage_Eav_Model_Entity_Attribute $attribute */
             $attributeCode = $attribute->getAttributeCode();
             $values[$attributeCode] = $this->getElement()->getDataObject()->getData($attributeCode);
         }
@@ -135,13 +134,12 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery_Content extends M
     }
 
     /**
-     * @return array
+     * @return array<string, array{label: string, name: string, scope: string, field: string}> the image roles of the product, such as image and thumbnail, by attribute code
      */
-    public function getImageTypes()
+    public function getImageTypes(): array
     {
         $imageTypes = [];
         foreach ($this->getMediaAttributes() as $attribute) {
-            /** @var Mage_Eav_Model_Entity_Attribute $attribute */
             $name = (string) $attribute->getFrontend()->getLabel();
             $scope = Mage::helper('catalog')->__($this->getElement()->getScopeLabel($attribute));
             $imageTypes[$attribute->getAttributeCode()] = [
@@ -159,19 +157,13 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery_Content extends M
      */
     public function hasUseDefault()
     {
-        foreach ($this->getMediaAttributes() as $attribute) {
-            if ($this->getElement()->canDisplayUseDefault($attribute)) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any($this->getMediaAttributes(), fn($attribute) => $this->getElement()->canDisplayUseDefault($attribute));
     }
 
     /**
-     * @return array
+     * @return array<string, Mage_Catalog_Model_Resource_Eav_Attribute>
      */
-    public function getMediaAttributes()
+    public function getMediaAttributes(): array
     {
         return $this->getElement()->getDataObject()->getMediaAttributes();
     }

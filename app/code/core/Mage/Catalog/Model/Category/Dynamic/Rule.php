@@ -8,7 +8,10 @@
 
 declare(strict_types=1);
 
-
+/**
+ * @phpstan-import-type ConditionArray from Mage_Rule_Model_Condition_Abstract
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Catalog_Model_Category_Dynamic_Rule extends Mage_Rule_Model_Abstract
 {
     /** Matched products go into the category as they are. */
@@ -20,12 +23,21 @@ class Mage_Catalog_Model_Category_Dynamic_Rule extends Mage_Rule_Model_Abstract
     /** Matched products are swapped for their parents; matched simples without a parent are dropped. */
     public const string PARENT_RESOLUTION_DISCARD_ORPHANS = 'discard_orphans';
 
+    /**
+     * @var list<int>|null the IDs of the products that match the rule
+     */
     protected ?array $_productIds = null;
-    protected int|array|null $_productsFilter = null;
+
+    /**
+     * @var list<int>|null the IDs of the products that the rule validates, all products when empty or null
+     */
+    protected ?array $_productsFilter = null;
     protected ?Mage_Catalog_Model_Category $_category = null;
 
     /**
      * Options for the "When products match" rule setting.
+     *
+     * @return array<string, string> the labels, by option value
      */
     public static function getParentResolutionOptions(): array
     {
@@ -123,6 +135,10 @@ class Mage_Catalog_Model_Category_Dynamic_Rule extends Mage_Rule_Model_Abstract
         return $this;
     }
 
+    /**
+     * @param list<string> $arrAttributes
+     * @return array{conditions: ConditionArray}
+     */
     public function asArray(array $arrAttributes = []): array
     {
         $out = [];
@@ -131,9 +147,12 @@ class Mage_Catalog_Model_Category_Dynamic_Rule extends Mage_Rule_Model_Abstract
         return $out;
     }
 
+    /**
+     * @param array{conditions?: ConditionArray} $rule
+     */
     public function loadArray(array $rule): self
     {
-        if (!empty($rule['conditions']) && is_array($rule['conditions'])) {
+        if (!empty($rule['conditions'])) {
             $this->getConditions()->loadArray($rule['conditions']);
         }
         return $this;
@@ -170,6 +189,9 @@ class Mage_Catalog_Model_Category_Dynamic_Rule extends Mage_Rule_Model_Abstract
         return $conditions->validate($object);
     }
 
+    /**
+     * @return list<int>
+     */
     public function getMatchingProductIds(): array
     {
         if ($this->_productIds === null) {
@@ -206,6 +228,8 @@ class Mage_Catalog_Model_Category_Dynamic_Rule extends Mage_Rule_Model_Abstract
 
     /**
      * Product IDs this rule wants in the category: the matched products, after parent resolution.
+     *
+     * @return list<int>
      */
     public function getResolvedProductIds(): array
     {
@@ -219,6 +243,9 @@ class Mage_Catalog_Model_Category_Dynamic_Rule extends Mage_Rule_Model_Abstract
      * than one configurable). A matched product with no parent is kept when the rule keeps orphans, and
      * also when it is composite itself: a configurable that matched the rule directly is parentless by
      * nature and is never what "discard orphans" is aimed at.
+     *
+     * @param list<int> $productIds
+     * @return list<int>
      */
     public function resolveParents(array $productIds): array
     {
@@ -250,17 +277,23 @@ class Mage_Catalog_Model_Category_Dynamic_Rule extends Mage_Rule_Model_Abstract
         return array_keys($resolved);
     }
 
+    /**
+     * @param array{attributes: array<string, bool>|null, product: Mage_Catalog_Model_Product, row: array<string, DbValue>, idx: int} $args the arguments of the resource iterator: the row is a product of the collection
+     */
     public function callbackValidateProduct(array $args): void
     {
         $product = clone $args['product'];
         $product->setData($args['row']);
 
         if ($this->validate($product)) {
-            $this->_productIds[] = $product->getId();
+            $this->_productIds[] = (int) $product->getId();
         }
     }
 
-    public function setProductsFilter(int|array $productIds): self
+    /**
+     * @param list<int> $productIds
+     */
+    public function setProductsFilter(array $productIds): self
     {
         $this->_productsFilter = $productIds;
         return $this;

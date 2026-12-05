@@ -8,8 +8,14 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * @phpstan-import-type PriceRow from Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstract
+ */
 class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Tier extends Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstract
 {
+    /**
+     * @param array<string, mixed> $args
+     */
     public function __construct(array $args = [])
     {
         parent::__construct($args);
@@ -19,10 +25,10 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Tier extends Mage_Admi
     /**
      * Retrieve list of initial customer groups
      *
-     * @return array
+     * @return array<int, string> the groups that the form offers before the customer groups, such as all groups, by group ID
      */
     #[\Override]
-    protected function _getInitialCustomerGroups()
+    protected function _getInitialCustomerGroups(): array
     {
         return [Mage_Customer_Model_Group::CUST_GROUP_ALL => Mage::helper('catalog')->__('ALL GROUPS')];
     }
@@ -30,11 +36,11 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Tier extends Mage_Admi
     /**
      * Sort values
      *
-     * @param array $data
-     * @return array
+     * @param array<array-key, PriceRow> $data
+     * @return list<PriceRow>
      */
     #[\Override]
-    protected function _sortValues($data)
+    protected function _sortValues(array $data): array
     {
         usort($data, $this->_sortTierPrices(...));
         return $data;
@@ -43,17 +49,16 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Tier extends Mage_Admi
     /**
      * Sort tier price values callback method
      *
-     * @param array $a
-     * @param array $b
-     * @return int
+     * @param PriceRow $a
+     * @param PriceRow $b
      */
-    protected function _sortTierPrices($a, $b)
+    protected function _sortTierPrices(array $a, array $b): int
     {
         if ($a['website_id'] != $b['website_id']) {
             return $a['website_id'] < $b['website_id'] ? -1 : 1;
         }
         if ($a['cust_group'] != $b['cust_group']) {
-            return $this->getCustomerGroups($a['cust_group']) < $this->getCustomerGroups($b['cust_group']) ? -1 : 1;
+            return $this->getCustomerGroupCode((int) $a['cust_group']) < $this->getCustomerGroupCode((int) $b['cust_group']) ? -1 : 1;
         }
         if ($a['price_qty'] != $b['price_qty']) {
             return $a['price_qty'] < $b['price_qty'] ? -1 : 1;
