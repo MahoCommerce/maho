@@ -9,6 +9,12 @@
  */
 
 /**
+ * The images that the swatches of a configurable product swap in, with these keys. An empty array when the product
+ * has no media gallery.
+ * - option_labels: by option label, the images of the configurable product for the label and the IDs of the children
+ *   that have the label. The IDs keep the type of getId(), see LabelMapping of Mage_Catalog_Model_Product.
+ * - option_products: the IDs of the children of each option, by option ID
+ * - small_image, base_image: the image of each child and of the configurable product, by product ID
  * @phpstan-type ImagesFallback array{}|array{option_labels: array<int|string, array{configurable_product: array{small_image: string|false|null, base_image: string|false|null}, products: list<int|string>}>, option_products: array<int, list<int>>, small_image: array<int, string>, base_image: array<int, string>}
  */
 class Mage_ConfigurableSwatches_Helper_Mediafallback extends Mage_Core_Helper_Abstract

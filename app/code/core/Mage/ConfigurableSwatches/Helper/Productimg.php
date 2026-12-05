@@ -92,7 +92,7 @@ class Mage_ConfigurableSwatches_Helper_Productimg extends Mage_Core_Helper_Abstr
     /**
      * Create the separated index of product images
      *
-     * @param array<int|string, string>|null $preValues
+     * @param array<int, string>|null $preValues the labels of the options to index, by option ID. Null indexes the labels of all the images.
      */
     public function indexProductImages(Mage_Catalog_Model_Product $product, ?array $preValues = null): void
     {
