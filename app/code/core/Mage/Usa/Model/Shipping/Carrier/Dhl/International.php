@@ -653,47 +653,11 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
         $nodePieces = $nodeBkgDetails->addChild('Pieces', '', '');
         $items = $this->_getAllItems();
         $divideOrderWeight = (bool) $this->getConfigData('divide_order_weight') && $items !== [];
-        $pieceWeights = [];
 
         if ($divideOrderWeight) {
-            $maxWeight = $this->getUnroundedWeight($this->_maxWeight, true);
-            $sumWeight = 0;
-            $roundingTolerance = 2 * PHP_FLOAT_EPSILON * $maxWeight;
-
-            $reverseOrderItems = $items;
-            arsort($reverseOrderItems);
-
-            foreach ($reverseOrderItems as $key => $weight) {
-                if (!isset($items[$key])) {
-                    continue;
-                }
-                unset($items[$key]);
-                $sumWeight = $weight;
-                $weightCorrection = 0.0;
-                foreach ($items as $keyItem => $weightItem) {
-                    $weightToAdd = $weightItem - $weightCorrection;
-                    $weightWithItem = $sumWeight + $weightToAdd;
-                    if ($weightWithItem < $maxWeight - $roundingTolerance) {
-                        unset($items[$keyItem]);
-                        // Compensate for rounding when adding the next item.
-                        $weightCorrection = ($weightWithItem - $sumWeight) - $weightToAdd;
-                        $sumWeight = $weightWithItem;
-                    } elseif ($weightWithItem > $maxWeight + $roundingTolerance) {
-                        $pieceWeights[] = $sumWeight;
-                        break;
-                    } else {
-                        unset($items[$keyItem]);
-                        $pieceWeights[] = $maxWeight;
-                        $sumWeight = 0;
-                        break;
-                    }
-                }
-            }
-            if ($sumWeight > 0) {
-                $pieceWeights[] = $sumWeight;
-            }
+            $pieceWeights = self::packItemWeights($items, $this->getUnroundedWeight($this->_maxWeight, true));
         } else {
-            $pieceWeights[] = $this->_getWeight($this->_rawRequest->getWeight());
+            $pieceWeights = [$this->_getWeight($this->_rawRequest->getWeight())];
         }
 
         $totalWeight = 0.0;

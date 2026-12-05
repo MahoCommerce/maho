@@ -332,47 +332,8 @@ class Mage_Shipping_Model_Shipping
      */
     protected function _makePieces(array $items, float $maxWeight): array
     {
-        $pieces = [];
-        if (!empty($items)) {
-            $sumWeight = 0;
-            $roundingTolerance = 2 * PHP_FLOAT_EPSILON * abs($maxWeight);
-
-            $reverseOrderItems = $items;
-            arsort($reverseOrderItems);
-
-            foreach ($reverseOrderItems as $key => $weight) {
-                if (!isset($items[$key])) {
-                    continue;
-                }
-                unset($items[$key]);
-                $sumWeight = $weight;
-                $weightCorrection = 0.0;
-                foreach ($items as $keyItem => $weightItem) {
-                    $weightToAdd = $weightItem - $weightCorrection;
-                    $weightWithItem = $sumWeight + $weightToAdd;
-                    if ($weightWithItem < $maxWeight - $roundingTolerance) {
-                        unset($items[$keyItem]);
-                        // Compensate for rounding when adding the next item.
-                        $weightCorrection = ($weightWithItem - $sumWeight) - $weightToAdd;
-                        $sumWeight = $weightWithItem;
-                    } elseif ($weightWithItem > $maxWeight + $roundingTolerance) {
-                        $pieces[] = (string) (float) $sumWeight;
-                        break;
-                    } else {
-                        unset($items[$keyItem]);
-                        $pieces[] = (string) (float) $maxWeight;
-                        $sumWeight = 0;
-                        break;
-                    }
-                }
-            }
-            if ($sumWeight > 0) {
-                $pieces[] = (string) (float) $sumWeight;
-            }
-            $pieces = array_count_values($pieces);
-        }
-
-        return $pieces;
+        $pieces = Mage_Shipping_Model_Carrier_Abstract::packItemWeights($items, $maxWeight);
+        return array_count_values(array_map(fn(float $weight): string => (string) $weight, $pieces));
     }
 
     /**

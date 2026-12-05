@@ -543,6 +543,54 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
     }
 
     /**
+     * Put the item weights into packages, so that each package is as heavy as possible.
+     *
+     * @param list<float|int|null> $items The weight of each item, in ascending order
+     * @return list<float> The weight of each package, in packing order
+     */
+    public static function packItemWeights(array $items, float $maxWeight): array
+    {
+        $pieces = [];
+        $sumWeight = 0;
+        $roundingTolerance = 2 * PHP_FLOAT_EPSILON * abs($maxWeight);
+
+        $reverseOrderItems = $items;
+        arsort($reverseOrderItems);
+
+        foreach ($reverseOrderItems as $key => $weight) {
+            if (!isset($items[$key])) {
+                continue;
+            }
+            unset($items[$key]);
+            $sumWeight = $weight;
+            $weightCorrection = 0.0;
+            foreach ($items as $keyItem => $weightItem) {
+                $weightToAdd = $weightItem - $weightCorrection;
+                $weightWithItem = $sumWeight + $weightToAdd;
+                if ($weightWithItem < $maxWeight - $roundingTolerance) {
+                    unset($items[$keyItem]);
+                    // Keep the float error of the last sum, and subtract it from the next item.
+                    $weightCorrection = ($weightWithItem - $sumWeight) - $weightToAdd;
+                    $sumWeight = $weightWithItem;
+                } elseif ($weightWithItem > $maxWeight + $roundingTolerance) {
+                    $pieces[] = (float) $sumWeight;
+                    break;
+                } else {
+                    unset($items[$keyItem]);
+                    $pieces[] = $maxWeight;
+                    $sumWeight = 0;
+                    break;
+                }
+            }
+        }
+        if ($sumWeight > 0) {
+            $pieces[] = (float) $sumWeight;
+        }
+
+        return $pieces;
+    }
+
+    /**
      * Is state province required
      *
      * @return bool
