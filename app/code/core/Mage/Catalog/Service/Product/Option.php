@@ -188,28 +188,18 @@ class Mage_Catalog_Service_Product_Option
             $data['values'][] = array_intersect_key($value, array_flip(self::VALUE_FIELDS)) + ['option_type_id' => '-1', 'is_delete' => ''];
         }
         foreach ($values as $value) {
-            $data['values'][] = $newValues === null
-                ? $this->toValueData($value)
-                : ['option_type_id' => (int) $value->getId(), 'is_delete' => '1'];
-        }
-        return $data;
-    }
-
-    /**
-     * Return the fields of $value that it holds, in the format of the admin product save.
-     *
-     * @return ProductOptionValueData
-     */
-    private function toValueData(Mage_Catalog_Model_Product_Option_Value $value): array
-    {
-        $data = [];
-        foreach (self::VALUE_FIELDS as $field) {
-            if ($value->hasData($field)) {
-                $data[$field] = $value->getData($field);
+            if ($newValues !== null) {
+                $data['values'][] = ['option_type_id' => (int) $value->getId(), 'is_delete' => '1'];
+                continue;
             }
+            $valueData = [];
+            foreach (self::VALUE_FIELDS as $field) {
+                if ($value->hasData($field)) {
+                    $valueData[$field] = $value->getData($field);
+                }
+            }
+            $data['values'][] = $valueData + ['option_type_id' => (int) $value->getId(), 'is_delete' => ''];
         }
-        $data['option_type_id'] = (int) $value->getId();
-        $data['is_delete'] = '';
         return $data;
     }
 }

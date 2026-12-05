@@ -17,7 +17,6 @@ use Mage_Catalog_Model_Product as Product;
  * A write saves the product with all its options and selections in the format of the admin product save, so the
  * bundle product type checks them and updates the product relations. The write uses the admin scope.
  *
- * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  * @phpstan-import-type BundleOptionData from Mage_Catalog_Model_Product
  * @phpstan-import-type BundleSelectionData from Mage_Catalog_Model_Product
  * A selection that a client adds to a bundle option, with these keys.
@@ -91,7 +90,18 @@ class Mage_Bundle_Service_Option
             ->from($resource->getTableName('bundle/selection'), [...self::SELECTION_FIELDS, 'option_id'])
             ->where('parent_product_id = ?', (int) $product->getId())) as $row
         ) {
-            $selectionsByOption[(int) $row['option_id']][] = $this->toSelectionData($row);
+            $selectionsByOption[(int) $row['option_id']][] = [
+                'delete' => '',
+                'selection_id' => (int) $row['selection_id'],
+                'option_id' => (int) $row['option_id'],
+                'product_id' => (int) $row['product_id'],
+                'position' => (int) $row['position'],
+                'is_default' => (int) $row['is_default'],
+                'selection_price_type' => (int) $row['selection_price_type'],
+                'selection_price_value' => (float) $row['selection_price_value'],
+                'selection_qty' => $row['selection_qty'] === null ? null : (float) $row['selection_qty'],
+                'selection_can_change_qty' => (int) $row['selection_can_change_qty'],
+            ];
         }
 
         $options = [];
@@ -140,28 +150,6 @@ class Mage_Bundle_Service_Option
         $data['option_id'] = $option->getId() ? (string) $option->getId() : '';
         $data['delete'] = '';
         return $data;
-    }
-
-    /**
-     * Return the selection row $row of the database in the format of the admin product save.
-     *
-     * @param array<string, DbValue> $row
-     * @return BundleSelectionData
-     */
-    private function toSelectionData(array $row): array
-    {
-        return [
-            'delete' => '',
-            'selection_id' => (int) $row['selection_id'],
-            'option_id' => (int) $row['option_id'],
-            'product_id' => (int) $row['product_id'],
-            'position' => (int) $row['position'],
-            'is_default' => (int) $row['is_default'],
-            'selection_price_type' => (int) $row['selection_price_type'],
-            'selection_price_value' => (float) $row['selection_price_value'],
-            'selection_qty' => $row['selection_qty'] === null ? null : (float) $row['selection_qty'],
-            'selection_can_change_qty' => (int) $row['selection_can_change_qty'],
-        ];
     }
 
     /**
