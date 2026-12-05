@@ -38,10 +38,9 @@ class Mage_Customer_Model_Resource_Group_Collection extends Mage_Core_Model_Reso
     /**
      * Set ignore ID filter
      *
-     * @param array $indexes
-     * @return $this
+     * @param array<int> $indexes
      */
-    public function setIgnoreIdFilter($indexes)
+    public function setIgnoreIdFilter(array $indexes): static
     {
         if (count($indexes)) {
             $this->addFieldToFilter('main_table.customer_group_id', ['nin' => $indexes]);
@@ -85,11 +84,15 @@ class Mage_Customer_Model_Resource_Group_Collection extends Mage_Core_Model_Reso
     /**
      * Retrieve option hash
      *
-     * @return array
+     * @return array<int, ?string>
      */
     #[\Override]
-    public function toOptionHash()
+    public function toOptionHash(): array
     {
-        return parent::_toOptionHash('customer_group_id', 'customer_group_code');
+        $hash = [];
+        foreach ($this as $group) {
+            $hash[(int) $group->getId()] = $group->getCustomerGroupCode();
+        }
+        return $hash;
     }
 }

@@ -14,6 +14,7 @@ class Mage_Core_Model_File_Validator_Image
 
     protected ?string $_originalFileName = null;
 
+    /** @var array<int, int> */
     protected array $_allowedImageTypes = [
         IMAGETYPE_WEBP,
         IMAGETYPE_AVIF,
@@ -40,9 +41,9 @@ class Mage_Core_Model_File_Validator_Image
     /**
      * Setter for allowed image types
      *
-     * @return $this
+     * @param list<string> $imageFileExtensions
      */
-    public function setAllowedImageTypes(array $imageFileExtensions = [])
+    public function setAllowedImageTypes(array $imageFileExtensions = []): static
     {
         $map = [
             'webp' => [IMAGETYPE_WEBP],

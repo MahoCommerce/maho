@@ -84,9 +84,9 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
     /**
      * Rounding deltas for prices
      *
-     * @var array
+     * @var array<string, array<int|string, float>>
      */
-    protected $_roundingDeltas = [];
+    protected array $_roundingDeltas = [];
 
     /**
      * Class constructor

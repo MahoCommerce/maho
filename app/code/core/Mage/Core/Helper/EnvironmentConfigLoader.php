@@ -20,6 +20,7 @@ class Mage_Core_Helper_EnvironmentConfigLoader extends Mage_Core_Helper_Abstract
     protected const array ALLOWED_CHARS = ['A-Z', '-', '_'];
     #[\Override]
     protected $_moduleName = 'Mage_Core';
+    /** @var array<string, string> */
     protected array $envStore = [];
 
     /**
@@ -75,12 +76,16 @@ class Mage_Core_Helper_EnvironmentConfigLoader extends Mage_Core_Helper_Abstract
 
     /**
      * @internal method mostly for mocking
+     * @param array<string, string> $envStorage
      */
     public function setEnvStore(array $envStorage): void
     {
         $this->envStore = $envStorage;
     }
 
+    /**
+     * @return array<string, string>
+     */
     public function getEnv(): array
     {
         if (empty($this->envStore)) {
@@ -89,6 +94,9 @@ class Mage_Core_Helper_EnvironmentConfigLoader extends Mage_Core_Helper_Abstract
         return $this->envStore;
     }
 
+    /**
+     * @return array{array<int, string>, string}
+     */
     protected function getConfigKey(string $configKey): array
     {
         $configKeyParts = array_filter(explode(static::ENV_KEY_SEPARATOR, $configKey), boolval(...));

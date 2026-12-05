@@ -536,7 +536,7 @@ class Mage_Wishlist_IndexController extends Mage_Wishlist_Controller_Abstract
             $this->_redirect('*/*', ['wishlist_id' => $wishlist->getId()]);
         } catch (Exception $e) {
             Mage::getSingleton('wishlist/session')->addError($e->getMessage());
-            Mage::getSingleton('wishlist/session')->setSharingForm($this->getRequest()->getPost());
+            Mage::getSingleton('wishlist/session')->setSharingForm(array_filter($this->getRequest()->getPost(), is_string(...)));
             $this->_redirect('*/*/share');
         }
     }

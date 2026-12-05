@@ -591,9 +591,9 @@ class Db extends Collection
      * Returns a collection item that corresponds to the fetched row
      * and moves the internal data pointer ahead
      *
-     * @return  \Maho\DataObject|bool
+     * @return TItem|false
      */
-    public function fetchItem()
+    public function fetchItem(): DataObject|false
     {
         $this->_fetchStmt ??= $this->getConnection()
             ->query($this->getSelect());

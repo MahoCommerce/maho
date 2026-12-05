@@ -1,6 +1,7 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -14,27 +15,25 @@ abstract class Mage_CatalogInventory_Block_Stockqty_Composite extends Mage_Catal
     /**
      * Child products cache
      *
-     * @var array
+     * @var list<Mage_Catalog_Model_Product>|null
      */
-    private $_childProducts;
+    private ?array $_childProducts = null;
 
     /**
      * Retrieve child products
      *
-     * @return array
+     * @return list<Mage_Catalog_Model_Product>
      */
-    abstract protected function _getChildProducts();
+    abstract protected function _getChildProducts(): array;
 
     /**
      * Retrieve child products (using cache)
      *
-     * @return array
+     * @return list<Mage_Catalog_Model_Product>
      */
-    public function getChildProducts()
+    public function getChildProducts(): array
     {
-        if ($this->_childProducts === null) {
-            $this->_childProducts = $this->_getChildProducts();
-        }
+        $this->_childProducts ??= $this->_getChildProducts();
         return $this->_childProducts;
     }
 

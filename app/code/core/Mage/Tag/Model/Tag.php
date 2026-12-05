@@ -280,9 +280,9 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
     /**
      * Retrieves array of related product IDs
      *
-     * @return array
+     * @return list<int>
      */
-    public function getRelatedProductIds()
+    public function getRelatedProductIds(): array
     {
         return Mage::getModel('tag/tag_relation')
             ->setTagId($this->getTagId())
@@ -294,14 +294,11 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
 
     /**
      * Checks is available current tag in specified store
-     *
-     * @param int $storeId
-     * @return bool
      */
-    public function isAvailableInStore($storeId = null)
+    public function isAvailableInStore(?int $storeId = null): bool
     {
         $storeId ??= Mage::app()->getStore()->getId();
-        return in_array($storeId, $this->getVisibleInStoreIds());
+        return in_array($storeId, $this->getVisibleInStoreIds(), true);
     }
 
     /**
@@ -491,9 +488,15 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
         return $this->setData('status', $value);
     }
 
-    public function getStatusFilter(): array|int|string|null
+    public function getStatusFilter(): ?int
     {
-        return $this->getData('status_filter');
+        $value = $this->getData('status_filter');
+        return $value === null ? null : (int) $value;
+    }
+
+    public function setStatusFilter(?int $value): static
+    {
+        return $this->setData('status_filter', $value);
     }
 
     public function getStore(): ?int
@@ -518,11 +521,17 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
         return $this->setData('store_id', $value);
     }
 
-    public function getVisibleInStoreIds(): ?array
+    /**
+     * @return list<int>
+     */
+    public function getVisibleInStoreIds(): array
     {
-        return $this->getData('visible_in_store_ids');
+        return $this->getData('visible_in_store_ids') ?? [];
     }
 
+    /**
+     * @param list<int>|null $value
+     */
     public function setVisibleInStoreIds(?array $value): static
     {
         return $this->setData('visible_in_store_ids', $value);

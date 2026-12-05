@@ -20,16 +20,16 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
     /**
      * Blocks registry
      *
-     * @var array
+     * @var array<string, Mage_Core_Block_Abstract>
      */
-    protected $_blocks = [];
+    protected array $_blocks = [];
 
     /**
      * Cache of block callbacks to output during rendering
      *
-     * @var array
+     * @var array<string, array{string, string}>
      */
-    protected $_output = [];
+    protected array $_output = [];
 
     /**
      * Layout area (f.e. admin, frontend)
@@ -41,9 +41,9 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
     /**
      * Helper blocks cache for this layout
      *
-     * @var array
+     * @var array<string, object>
      */
-    protected $_helpers = [];
+    protected array $_helpers = [];
 
     /**
      * Flag to have blocks' output go directly to browser as oppose to return result
@@ -52,6 +52,7 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
      */
     protected $_directOutput = false;
 
+    /** @var list<array{block: string, method: string}> */
     protected array $invalidActions
         = [
             // explicitly not using class constant here Mage_Page_Block_Html_Topmenu_Renderer::class
@@ -347,10 +348,9 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
     /**
      * Translate layout node
      *
-     * @param \Maho\Simplexml\Element $node
-     * @param array $args
+     * @param array<string, mixed> $args
      **/
-    protected function _translateLayoutNode($node, &$args): void
+    protected function _translateLayoutNode(\Maho\Simplexml\Element $node, array &$args): void
     {
         if (isset($node['translate'])) {
             // Translate value by core module if module attribute was not set
@@ -411,7 +411,6 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
      */
     public function unsetBlock($name)
     {
-        $this->_blocks[$name] = null;
         unset($this->_blocks[$name]);
         return $this;
     }
@@ -419,11 +418,9 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
     /**
      * Block Factory
      *
-     * @param string|Mage_Core_Block_Abstract $type
-     * @param string $name
-     * @return Mage_Core_Block_Abstract|false
+     * @param array<string, mixed> $attributes
      */
-    public function createBlock($type, $name = '', array $attributes = [])
+    public function createBlock(string|Mage_Core_Block_Abstract $type, ?string $name = '', array $attributes = []): Mage_Core_Block_Abstract|false
     {
         if ($type instanceof Mage_Core_Block_Abstract) {
             $block = $type;
@@ -469,11 +466,10 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
     /**
      * Create block object instance based on block type
      *
-     * @param string $type
-     * @return Mage_Core_Block_Abstract
+     * @param array<string, mixed> $attributes
      * @throws Mage_Core_Exception
      */
-    protected function _getBlockInstance($type, array $attributes = [])
+    protected function _getBlockInstance(string $type, array $attributes = []): Mage_Core_Block_Abstract
     {
         $className = Mage::getConfig()->getBlockClassName($type);
         if ($className === false || !class_exists($className)) {

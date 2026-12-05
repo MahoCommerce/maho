@@ -55,16 +55,16 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
             $isAdminUpdate => $this->updateCustomerAdmin((int) $uriVariables['id'], $data),
             $operationName === 'change_password' => $this->changePassword($data->currentPassword ?? '', $data->newPassword ?? ''),
             $operationName === 'forgot_password_rest', $operationName === 'forgotPassword' => $this->forgotPassword($args),
-            $operationName === 'reset_password_rest', $operationName === 'resetPassword' => $this->resetPassword($args),
-            $operationName === 'create_from_order' => $this->createAccountFromOrder($args),
-            $operationName === 'magic_link_rest', $operationName === 'requestMagicLink' => $this->requestMagicLink($args),
+            $operationName === 'reset_password_rest', $operationName === 'resetPassword' => $this->resetPassword($input),
+            $operationName === 'create_from_order' => $this->createAccountFromOrder($input),
+            $operationName === 'magic_link_rest', $operationName === 'requestMagicLink' => $this->requestMagicLink($input),
             $operationName === 'confirm_rest', $operationName === 'confirm' => $this->confirm($args),
             $operationName === 'confirmation_link_rest', $operationName === 'sendConfirmationLink' => $this->sendConfirmationLink($args),
             $operationName === 'confirm_email_change', $operationName === 'confirmEmailChange' => $this->confirmEmailChange($args),
             $operationName === 'two_factor_rest', $operationName === 'setTwoFactor' => $this->setTwoFactor($args),
             $operationName === 'two_factor_secret_rest', $operationName === 'createTwoFactorSecret' => $this->createTwoFactorSecret(),
             $operation instanceof Post => $this->createCustomer($data),
-            $operationName === 'login' => $this->customerLogin($args),
+            $operationName === 'login' => $this->customerLogin($input),
             $operationName === 'update' => $this->updateProfile($input->string('firstName'), $input->string('lastName'), $input->string('email'), customAttributes: $input->array('customAttributes'), currentPassword: $input->string('currentPassword')),
             $operationName === 'changePassword' => $this->changePassword($input->string('currentPassword') ?? '', $input->string('newPassword') ?? ''),
             // A stateless API has no session: the client logs out when it drops its tokens
@@ -136,9 +136,8 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
      * Check the email and the password of a customer (GraphQL login), in the website of the request first and then
      * in the others, as the token endpoint does. The service answers a wrong email, password or 2FA code with a 401.
      */
-    private function customerLogin(array $args): Customer
+    private function customerLogin(RequestInput $input): Customer
     {
-        $input = RequestInput::of($args);
         $email = $input->string('email') ?? '';
         $password = $input->string('password') ?? '';
         if ($email === '' || $password === '') {
@@ -262,6 +261,8 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
 
     /**
      * Email a password reset link. The answer is the same whether an account has the email or not.
+     *
+     * @param array<array-key, mixed> $args
      */
     private function forgotPassword(array $args): Customer
     {
@@ -281,10 +282,10 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
     /**
      * Email a login link. The answer is the same whether an active account has the email or not.
      */
-    private function requestMagicLink(array $args): Customer
+    private function requestMagicLink(RequestInput $input): Customer
     {
         StoreContext::ensureStore();
-        $email = RequestInput::of($args)->string('email') ?? '';
+        $email = $input->string('email') ?? '';
         $this->getAuthentication()->sendMagicLink($email, $this->getWebsiteId());
 
         $dto = new Customer();
@@ -294,6 +295,8 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
 
     /**
      * Confirm an account with the customer ID and the key of the confirmation email.
+     *
+     * @param array<array-key, mixed> $args
      */
     private function confirm(array $args): Customer
     {
@@ -314,6 +317,8 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
 
     /**
      * Email the confirmation link again. The answer is the same whether an account waits for a confirmation or not.
+     *
+     * @param array<array-key, mixed> $args
      */
     private function sendConfirmationLink(array $args): Customer
     {
@@ -332,6 +337,8 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
 
     /**
      * Turn 2FA on or off for the customer of the token.
+     *
+     * @param array<array-key, mixed> $args
      */
     private function setTwoFactor(array $args): Customer
     {
@@ -369,10 +376,9 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
         return (int) \Mage::app()->getStore(StoreContext::getStoreId())->getWebsiteId();
     }
 
-    private function resetPassword(array $args): Customer
+    private function resetPassword(RequestInput $input): Customer
     {
         StoreContext::ensureStore();
-        $input = RequestInput::of($args);
         $email = $input->string('email') ?? '';
         $resetToken = $input->string('resetToken') ?? '';
         $newPassword = $input->string('newPassword') ?? '';
@@ -390,9 +396,8 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
     /**
      * Create a customer account from a placed guest order, with the HMAC-signed accountToken of the order.
      */
-    private function createAccountFromOrder(array $args): Customer
+    private function createAccountFromOrder(RequestInput $input): Customer
     {
-        $input = RequestInput::of($args);
         $accountToken = $input->string('accountToken') ?? '';
         $password = $input->string('password') ?? '';
         if ($accountToken === '' || $password === '') {

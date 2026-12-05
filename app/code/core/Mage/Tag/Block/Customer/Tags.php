@@ -10,7 +10,10 @@
 
 class Mage_Tag_Block_Customer_Tags extends Mage_Customer_Block_Account_Dashboard
 {
-    protected ?array $_tags = null;
+    /**
+     * @var array<int|string, Mage_Tag_Model_Tag>
+     */
+    protected array $_tags = [];
     protected ?int $_minPopularity = null;
     protected ?int $_maxPopularity = null;
 
@@ -48,9 +51,9 @@ class Mage_Tag_Block_Customer_Tags extends Mage_Customer_Block_Account_Dashboard
     }
 
     /**
-     * @return Mage_Tag_Model_Tag[]
+     * @return array<int|string, Mage_Tag_Model_Tag>
      */
-    public function getTags()
+    public function getTags(): array
     {
         $this->_loadTags();
         return $this->_tags;
