@@ -9,6 +9,8 @@
  */
 
 /**
+ * The scope of the translator: the area, the locale, the store ID, and the package and the theme of the
+ * translate.csv of the theme. Each value is also a part of the cache ID.
  * @phpstan-type TranslateConfig array{area?: string, locale?: string, store?: int|null, package?: string, theme?: string}
  */
 class Mage_Core_Model_Translate
@@ -168,7 +170,7 @@ class Mage_Core_Model_Translate
     /**
      * Adding translation data
      *
-     * @param array<int|string, ?string> $data
+     * @param array<int|string, ?string> $data the translations, by source text. PHP makes a numeric source text an int key.
      */
     protected function _addData(array $data, string $scope): static
     {
@@ -251,7 +253,7 @@ class Mage_Core_Model_Translate
      * Retrieve data from file
      *
      * @param string|false $file the path of the CSV file, or false when the design or the module has no such file
-     * @return array<int|string, ?string>
+     * @return array<int|string, ?string> the translations, by source text
      */
     protected function _getFileData(string|false $file): array
     {

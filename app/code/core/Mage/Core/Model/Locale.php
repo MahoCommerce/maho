@@ -9,8 +9,13 @@
  */
 
 /**
+ * The names of the days of the week in the locale, in three widths. The key is the English day name in lowercase,
+ * such as monday. A value is false when the formatter fails.
  * @phpstan-type DayNames array{format: array{wide: array<string, string|false>, abbreviated: array<string, string|false>, narrow: array<string, string|false>}}
+ * The names of the months in the locale, in three widths. The key is the month number from 1 to 12. A value is
+ * false when the formatter fails.
  * @phpstan-type MonthNames array{format: array{wide: array<int, string|false>, abbreviated: array<int, string|false>, narrow: array<int, string|false>}}
+ * The ICU date or time pattern of the locale for each format length. A value is false when the formatter fails.
  * @phpstan-type FormatPatterns array{full: string|false, long: string|false, medium: string|false, short: string|false}
  */
 class Mage_Core_Model_Locale extends \Maho\DataObject
@@ -104,7 +109,7 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
      */
     private array $emulatedTranslatorStates = [];
 
-    /** @var array<string, array<string, NumberFormatter>> */
+    /** @var array<string, array<string, NumberFormatter>> the currency formatters, by locale code and currency code */
     protected static array $_currencyCache = [];
     /** @var NumberFormatter[] */
     protected static $_numberFormatterCache = [];

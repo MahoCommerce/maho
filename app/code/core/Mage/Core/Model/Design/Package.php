@@ -9,8 +9,12 @@
  */
 
 /**
- * The `{{skin}}` directive of the email and catalog template filters passes its parameters as strings,
- * with the url and the other keys that the template writes.
+ * The parameters of a design file or a skin URL, with these keys. The `{{skin}}` directive of the email and
+ * catalog template filters passes its parameters as strings, with the url and the other keys that the template
+ * writes.
+ * - _type: the file type: layout, template, skin or locale
+ * - _store: the store, its ID or its code
+ * - _secure: true for an HTTPS skin URL, false for an HTTP skin URL
  *
  * @phpstan-type DesignParams array{
  *     _type?: string,
@@ -23,6 +27,7 @@
  *     _secure?: bool|string,
  *     ...<string, mixed>
  * }
+ * The store, the area and the package of the design. The store is a store, its ID or its code.
  * @phpstan-type DesignScope array{store?: Mage_Core_Model_Store|int|string, area?: string, package?: string}
  */
 class Mage_Core_Model_Design_Package
