@@ -28,9 +28,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage extends Mage_Adminhtml
      *
      * If no items available return false.
      *
-     * @return array|bool
+     * @return non-empty-list<Mage_Sales_Model_Quote_Item>|false
      */
-    public function getItems()
+    public function getItems(): array|false
     {
         if (!$this->isModuleOutputEnabled('Mage_GiftMessage')) {
             return false;

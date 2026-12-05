@@ -192,23 +192,23 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Group extends Mage_Adm
     /**
      * Retrieve selected grouped products
      *
-     * @return array
+     * @return list<int>
      */
-    protected function _getSelectedProducts()
+    protected function _getSelectedProducts(): array
     {
         $products = $this->getProductsGrouped();
         if (!is_array($products)) {
-            $products = array_keys($this->getSelectedGroupedProducts());
+            return array_keys($this->getSelectedGroupedProducts());
         }
-        return $products;
+        return array_values(array_map(intval(...), $products));
     }
 
     /**
      * Retrieve grouped products
      *
-     * @return array
+     * @return array<int, array{qty: ?float, position: ?int}> the default quantity and the position of each selected product, by product ID
      */
-    public function getSelectedGroupedProducts()
+    public function getSelectedGroupedProducts(): array
     {
         $associatedProducts = Mage::registry('current_product')->getTypeInstance(true)
             ->getAssociatedProducts(Mage::registry('current_product'));

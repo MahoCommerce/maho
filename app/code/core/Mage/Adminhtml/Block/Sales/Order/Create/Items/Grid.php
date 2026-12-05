@@ -29,9 +29,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
     /**
      * Returns the items
      *
-     * @return array
+     * @return list<Mage_Sales_Model_Quote_Item>
      */
-    public function getItems()
+    public function getItems(): array
     {
         $items = $this->getParentBlock()->getItems();
         $oldSuperMode = $this->getQuote()->getIsSuperMode();

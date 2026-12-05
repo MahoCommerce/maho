@@ -42,10 +42,10 @@ class Mage_Adminhtml_Block_Catalog_Product_Composite_Fieldset_Configurable exten
     /**
      * Returns additional values for js config, con be overridden by descendants
      *
-     * @return array
+     * @return array<string, bool> the options of the configurable script, by name
      */
     #[\Override]
-    protected function _getAdditionalConfig()
+    protected function _getAdditionalConfig(): array
     {
         $result = parent::_getAdditionalConfig();
         $result['disablePriceReload'] = true; // There's no field for price at popup

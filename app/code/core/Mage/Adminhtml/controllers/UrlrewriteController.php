@@ -106,9 +106,10 @@ class Mage_Adminhtml_UrlrewriteController extends Mage_Adminhtml_Controller_Acti
     #[Maho\Config\Route('/admin/urlrewrite/categoriesJson')]
     public function categoriesJsonAction(): void
     {
+        $id = $this->getRequest()->getParam('id');
         $this->getResponse()->setBodyJson(
             Mage::getBlockSingleton('adminhtml/urlrewrite_category_tree')
-                ->getTreeArray($this->getRequest()->getParam('id'), true),
+                ->getTreeArray($id === null ? null : (int) $id, true),
         );
     }
 
