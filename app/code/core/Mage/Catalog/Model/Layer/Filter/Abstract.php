@@ -22,7 +22,7 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
     /**
      * Array of filter items
      *
-     * @var array|null
+     * @var list<Mage_Catalog_Model_Layer_Filter_Item>|null
      */
     protected $_items;
 
@@ -72,6 +72,8 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
      * Values currently applied for a multi-select filter, in the order selected.
      *
      * Empty for single-value filters.
+     *
+     * @return list<int|string>
      */
     public function getAppliedValues(): array
     {
@@ -118,7 +120,7 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
     /**
      * Get all filter items
      *
-     * @return array
+     * @return list<Mage_Catalog_Model_Layer_Filter_Item>
      */
     public function getItems()
     {
@@ -129,18 +131,14 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
     }
 
     /**
-     * Get data array for building filter items
+     * Get data array for building filter items. Each item is an array with these keys:
+     * - label: the text of the item
+     * - value: the value of the request parameter that applies the item
+     * - count: the number of products that the item matches
      *
-     * result array should have next structure:
-     * [
-     *      $index => [
-     *          'label' => $label,
-     *          'value' => $value,
-     *          'count' => $count
-     *      ]
-     * ]
+     * The overrides in the Attribute, Category, Decimal and Price filters still declare a plain array.
      *
-     * @return array
+     * @return array<mixed>
      */
     protected function _getItemsData()
     {
@@ -202,7 +200,7 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
     /**
      * Get all product ids from from collection with applied filters
      *
-     * @return array
+     * @return list<int|string>
      */
     protected function _getFilterEntityIds()
     {

@@ -145,28 +145,28 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Abstract extends Mage
     }
 
     /**
-     * Retrieve product relations by children
+     * Return the IDs of the parents of $childIds
      *
-     * @param int|array $childIds
-     * @return array
+     * @param int|string|array<int|string> $childIds the product ID of a child, or the IDs of the children
+     * @return list<int>
      */
-    public function getRelationsByChild($childIds)
+    public function getRelationsByChild($childIds): array
     {
         $write = $this->_getWriteAdapter();
         $select = $write->select()
             ->from($this->getTable('catalog/product_relation'), 'parent_id')
             ->where('child_id IN(?)', $childIds);
 
-        return $write->fetchCol($select);
+        return array_map(intval(...), $write->fetchCol($select));
     }
 
     /**
-     * Retrieve product relations by parents
+     * Return the IDs of the children of $parentIds
      *
-     * @param int|array $parentIds
-     * @return array
+     * @param int|array<int|string> $parentIds the product ID of a parent, or the IDs of the parents
+     * @return list<int>
      */
-    public function getRelationsByParent($parentIds)
+    public function getRelationsByParent($parentIds): array
     {
         if (!is_array($parentIds)) {
             $parentIds = [$parentIds];
@@ -178,7 +178,7 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Abstract extends Mage
             $select = $write->select()
                 ->from($this->getTable('catalog/product_relation'), 'child_id')
                 ->where('parent_id IN(?)', $parentIds);
-            $result = $write->fetchCol($select);
+            $result = array_map(intval(...), $write->fetchCol($select));
         }
 
         return $result;
