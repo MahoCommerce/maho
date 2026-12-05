@@ -10,6 +10,9 @@
 
 class Mage_Adminhtml_Model_System_Config_Source_Yesno
 {
+    /**
+     * @return list<array{value: int, label: string}>
+     */
     public function toOptionArray(): array
     {
         return [
@@ -21,9 +24,9 @@ class Mage_Adminhtml_Model_System_Config_Source_Yesno
     /**
      * Get options in "key-value" format
      *
-     * @return array
+     * @return array<int, string>
      */
-    public function toArray()
+    public function toArray(): array
     {
         return [
             0 => Mage::helper('adminhtml')->__('No'),

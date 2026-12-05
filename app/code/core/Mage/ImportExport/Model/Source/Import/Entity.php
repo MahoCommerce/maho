@@ -12,6 +12,9 @@ declare(strict_types=1);
 
 class Mage_ImportExport_Model_Source_Import_Entity
 {
+    /**
+     * @return list<array{value: string, label: string}>
+     */
     public function toOptionArray(): array
     {
         $options = [];

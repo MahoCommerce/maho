@@ -304,9 +304,9 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
      * text => the message text
      * type => type of a message
      *
-     * @return array
+     * @return list<array{text: string, type: string}>
      */
-    public function getMessages()
+    public function getMessages(): array
     {
         $messages = [];
         $quoteItem = $this->getItem();
@@ -450,10 +450,10 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
     /**
      * Retrieve block cache tags
      *
-     * @return array
+     * @return array<int|string, string>
      */
     #[\Override]
-    public function getCacheTags()
+    public function getCacheTags(): array
     {
         $tags = $this->getProduct()->getCacheIdTags();
         $tags = is_array($tags) ? $tags : [];

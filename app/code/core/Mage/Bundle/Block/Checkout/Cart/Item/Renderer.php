@@ -65,10 +65,10 @@ class Mage_Bundle_Block_Checkout_Cart_Item_Renderer extends Mage_Checkout_Block_
     /**
      * Return cart item error messages
      *
-     * @return array
+     * @return list<array{text: string, type: string}>
      */
     #[\Override]
-    public function getMessages()
+    public function getMessages(): array
     {
         $messages = [];
         $quoteItem = $this->getItem();

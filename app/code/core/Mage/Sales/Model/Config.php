@@ -33,10 +33,9 @@ class Mage_Sales_Model_Config
     /**
      * Retrieve order statuses for state
      *
-     * @param string $state
-     * @return array
+     * @return list<string>
      */
-    public function getOrderStatusesForState($state)
+    public function getOrderStatusesForState(string $state): array
     {
         $states = Mage::getConfig()->getNode(self::XML_PATH_ORDER_STATES);
         if (!isset($states->$state) || !isset($states->$state->statuses)) {

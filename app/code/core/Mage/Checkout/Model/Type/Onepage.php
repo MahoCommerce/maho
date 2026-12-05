@@ -8,6 +8,9 @@
  * @package Mage_Checkout
  */
 
+/**
+ * @phpstan-type StepResult array{}|array{error: int, message: string|list<string>}
+ */
 class Mage_Checkout_Model_Type_Onepage
 {
     /**
@@ -106,12 +109,10 @@ class Mage_Checkout_Model_Type_Onepage
     {
         $checkout = $this->getCheckout();
         $customerSession = $this->getCustomerSession();
-        if (is_array($checkout->getStepData())) {
-            foreach (array_keys($checkout->getStepData()) as $step) {
-                // Only billing is allowed initially, other steps unlock as checkout progresses
-                if ($step !== 'billing') {
-                    $checkout->setStepData($step, 'allow', false);
-                }
+        foreach (array_keys($checkout->getSteps() ?? []) as $step) {
+            // Only billing is allowed initially, other steps unlock as checkout progresses
+            if ($step !== 'billing') {
+                $checkout->setStepData($step, 'allow', false);
             }
         }
 
@@ -146,10 +147,10 @@ class Mage_Checkout_Model_Type_Onepage
     /**
      * Specify checkout method
      *
-     * @param   string $method
-     * @return  array
+     * @param string $method
+     * @return StepResult
      */
-    public function saveCheckoutMethod($method)
+    public function saveCheckoutMethod($method): array
     {
         if (empty($method)) {
             return ['error' => -1, 'message' => Mage::helper('checkout')->__('Invalid data.')];
@@ -180,12 +181,12 @@ class Mage_Checkout_Model_Type_Onepage
      * Save billing address information to quote
      * This method is called by One Page Checkout JS (AJAX) while saving the billing information.
      *
-     * @param array $data
-     * @param int $customerAddressId
-     * @return array|true
+     * @param array<string, mixed> $data
+     * @param int|string|false|null $customerAddressId
+     * @return StepResult
      * @throws Mage_Core_Exception
      */
-    public function saveBilling($data, $customerAddressId)
+    public function saveBilling($data, $customerAddressId): array
     {
         if (empty($data)) {
             return ['error' => -1, 'message' => Mage::helper('checkout')->__('Invalid data.')];
@@ -251,6 +252,8 @@ class Mage_Checkout_Model_Type_Onepage
     /**
      * Put the fields of the address form of $data into $address. A field of the form that $data does not hold is
      * emptied.
+     *
+     * @param array<string, mixed> $data
      */
     protected function _importAddressForm(Mage_Sales_Model_Quote_Address $address, array $data): void
     {
@@ -278,9 +281,10 @@ class Mage_Checkout_Model_Type_Onepage
      * Validate customer data and set some its data for further usage in quote
      * Will return either true or array with error messages
      *
-     * @return true|array
+     * @param array<string, mixed> $data
+     * @return true|array{error: int, message: string}
      */
-    protected function _validateCustomerData(array $data)
+    protected function _validateCustomerData(array $data): true|array
     {
         $quote = $this->getQuote();
         // The billing form shows no customer fields to a logged-in customer, who could not fix an error
@@ -348,11 +352,11 @@ class Mage_Checkout_Model_Type_Onepage
     /**
      * Save checkout shipping address
      *
-     * @param array $data
-     * @param int $customerAddressId
-     * @return array
+     * @param array<string, mixed> $data
+     * @param int|string|false|null $customerAddressId
+     * @return StepResult
      */
-    public function saveShipping($data, $customerAddressId)
+    public function saveShipping($data, $customerAddressId): array
     {
         if (empty($data)) {
             return ['error' => -1, 'message' => Mage::helper('checkout')->__('Invalid data.')];
@@ -390,10 +394,10 @@ class Mage_Checkout_Model_Type_Onepage
     /**
      * Specify quote shipping method
      *
-     * @param   string $shippingMethod
-     * @return  array
+     * @param string $shippingMethod
+     * @return StepResult
      */
-    public function saveShippingMethod($shippingMethod)
+    public function saveShippingMethod($shippingMethod): array
     {
         if (empty($shippingMethod)) {
             return ['error' => -1, 'message' => Mage::helper('checkout')->__('Invalid shipping method.')];
@@ -414,11 +418,11 @@ class Mage_Checkout_Model_Type_Onepage
     /**
      * Specify quote payment method
      *
-     * @param   array $data
-     * @return  array
-     * @throws  Mage_Core_Exception when the method is not available for the cart, or refuses the data
+     * @param array<string, mixed> $data
+     * @return StepResult
+     * @throws Mage_Core_Exception when the method is not available for the cart, or refuses the data
      */
-    public function savePayment($data)
+    public function savePayment($data): array
     {
         if (empty($data)) {
             return ['error' => -1, 'message' => Mage::helper('checkout')->__('Invalid data.')];
@@ -433,6 +437,7 @@ class Mage_Checkout_Model_Type_Onepage
      * Specify the quote payment method without the data of its form, as the one-step checkout does when the customer
      * selects a method. Placing the order validates the payment data.
      *
+     * @return array{}
      * @throws Mage_Core_Exception when the method is not available for the cart
      */
     public function savePaymentMethod(string $methodCode): array

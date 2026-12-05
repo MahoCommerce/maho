@@ -14,15 +14,16 @@ declare(strict_types=1);
  * Class Mage_Shipping_Block_Tracking_Popup
  *
  * @package    Mage_Shipping
+ * @phpstan-import-type TrackingDetail from Mage_Shipping_Model_Info
  */
 class Mage_Shipping_Block_Tracking_Popup extends Mage_Core_Block_Template
 {
     /**
      * Retrieve array of tracking info
      *
-     * @return array
+     * @return array<int|string, list<TrackingDetail>>
      */
-    public function getTrackingInfo()
+    public function getTrackingInfo(): array
     {
         /** @var Mage_Shipping_Model_Info $info */
         $info = Mage::registry('current_shipping_info');
