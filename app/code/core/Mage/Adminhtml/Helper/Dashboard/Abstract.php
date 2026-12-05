@@ -40,18 +40,6 @@ abstract class Mage_Adminhtml_Helper_Dashboard_Abstract extends Mage_Core_Helper
         return count($this->getItems());
     }
 
-    /**
-     * @return list<mixed>
-     */
-    public function getColumn(string $index): array
-    {
-        $result = [];
-        foreach ($this->getItems() as $item) {
-            $result[] = $item->getData($index);
-        }
-        return $result;
-    }
-
     public function setParam(string $name, ?string $value): void
     {
         $this->_params[$name] = $value;

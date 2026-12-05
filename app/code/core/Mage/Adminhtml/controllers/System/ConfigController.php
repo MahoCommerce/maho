@@ -184,7 +184,7 @@ class Mage_Adminhtml_System_ConfigController extends Mage_Adminhtml_Controller_A
         }
 
         $configState = $this->getRequest()->getPost('config_state');
-        $this->_saveState(is_array($configState) ? $configState : null);
+        $this->_saveState(is_array($configState) ? array_filter($configState, is_string(...)) : null);
 
         $this->_redirect('*/*/edit', ['_current' => ['section', 'website', 'store']]);
     }
@@ -275,7 +275,7 @@ class Mage_Adminhtml_System_ConfigController extends Mage_Adminhtml_Controller_A
     /**
      * Save state of configuration field sets
      *
-     * @param array<string, mixed>|null $configState
+     * @param array<string, string>|null $configState
      */
     protected function _saveState(?array $configState = []): bool
     {

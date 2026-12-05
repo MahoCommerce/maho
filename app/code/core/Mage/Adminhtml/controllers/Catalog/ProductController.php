@@ -671,7 +671,7 @@ class Mage_Adminhtml_Catalog_ProductController extends Mage_Adminhtml_Controller
     /**
      * Filter product stock data
      *
-     * @param array<string, mixed>|null $stockData
+     * @param array<string, int|string>|null $stockData
      */
     protected function _filterStockData(?array &$stockData): void
     {

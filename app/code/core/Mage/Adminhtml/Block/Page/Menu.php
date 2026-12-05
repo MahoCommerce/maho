@@ -274,7 +274,6 @@ class Mage_Adminhtml_Block_Page_Menu extends Mage_Adminhtml_Block_Template
                 . (!empty($level) && !empty($item['last']) ? ' last' : '')
                 . ' level' . $level . '"> <a href="' . $item['url'] . '" '
                 . (empty($item['id']) ? '' : 'id="nav-' . $item['id'] . '"') . ' '
-                . (empty($item['title']) ? '' : 'title="' . $item['title'] . '"') . ' '
                 . (empty($item['target']) ? '' : 'target="' . $item['target'] . '"') . ' '
                 . (empty($item['click']) ? '' : 'onclick="' . $item['click'] . '"') . ' class="'
                 . (empty($item['active']) ? '' : 'active') . '"><span>'

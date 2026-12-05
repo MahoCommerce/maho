@@ -14,6 +14,11 @@ declare(strict_types=1);
  * Order create model
  *
  * @package    Mage_Adminhtml
+ * @phpstan-type FormFields array<string, string|array<int|string, string>>
+ * @phpstan-type AddressInput array<string, bool|int|string|array<int|string, string>>
+ * @phpstan-type ItemInput array{qty?: int|float|string, action?: string, custom_price?: string, use_discount?: string, configured?: string, giftmessage?: string, ...<string, mixed>}
+ * @phpstan-type SidebarInput array{add_order_item?: array<int, string>, add_cart_item?: array<int, string>, add_wishlist_item?: array<int, string>, add?: array<int, string>, remove?: array<int, string>, empty_customer_cart?: string}
+ * @phpstan-type OrderInput array{account?: FormFields, comment?: array<string, string>, billing_address?: AddressInput, shipping_address?: AddressInput, shipping_method?: string, payment_method?: string, coupon?: array{code?: string}, ...<string, string|array<int|string, string>>}
  */
 class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implements Mage_Checkout_Model_Cart_Interface
 {
@@ -677,7 +682,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
     /**
      * Handle data sent from sidebar
      *
-     * @param array<string, mixed> $data
+     * @param SidebarInput $data
      */
     public function applySidebarData(array $data): static
     {
@@ -697,7 +702,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
                 $item = $this->getCustomerCart()->getItemById($itemId);
                 if ($item) {
                     try {
-                        $this->moveQuoteItem($item, 'order', $qty);
+                        $this->moveQuoteItem($item, 'order', (float) $qty);
                     } catch (Mage_Core_Exception $e) {
                         $this->getSession()->addError($e->getMessage());
                         continue;
@@ -840,7 +845,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
     /**
      * Add multiple products to current order quote
      *
-     * @param array<int, array<string, mixed>> $products
+     * @param array<int, ItemInput> $products
      */
     public function addProducts(array $products): static|Exception
     {
@@ -912,7 +917,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
     /**
      * Update quantity of order quote items
      *
-     * @param array<int, array<string, mixed>> $data
+     * @param array<int, ItemInput> $data
      */
     public function updateQuoteItems(array $data): static
     {
@@ -1163,7 +1168,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
     /**
      * Put the fields of the address form of $data into $address.
      *
-     * @param array<string, mixed> $data
+     * @param AddressInput $data
      */
     protected function _setQuoteAddress(Mage_Sales_Model_Quote_Address $address, array $data): static
     {
@@ -1194,7 +1199,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
     }
 
     /**
-     * @param array<string, mixed>|Mage_Sales_Model_Quote_Address $address
+     * @param AddressInput|Mage_Sales_Model_Quote_Address $address
      */
     public function setShippingAddress(array|Mage_Sales_Model_Quote_Address $address): static
     {
@@ -1244,7 +1249,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
     }
 
     /**
-     * @param array<string, mixed>|Mage_Sales_Model_Quote_Address $address
+     * @param AddressInput|Mage_Sales_Model_Quote_Address $address
      */
     public function setBillingAddress(array|Mage_Sales_Model_Quote_Address $address): static
     {
@@ -1310,7 +1315,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
     /**
      * Give the quote the payment method and the payment data of $data, and save the quote.
      *
-     * @param array<string, mixed> $data
+     * @param FormFields $data
      * @throws Mage_Core_Exception when the method is not available for the quote, or refuses the data
      */
     public function setPaymentData(array $data): static
@@ -1339,7 +1344,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
     }
 
     /**
-     * @param array<string, mixed> $accountData
+     * @param FormFields $accountData
      */
     public function setAccountData(array $accountData): static
     {
@@ -1375,7 +1380,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
     /**
      * Parse data retrieved from request
      *
-     * @param array<string, mixed> $data
+     * @param OrderInput $data
      */
     public function importPostData(array $data): static
     {

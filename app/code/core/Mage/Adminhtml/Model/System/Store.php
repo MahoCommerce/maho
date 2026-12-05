@@ -251,13 +251,13 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
     /**
      * Get websites as id => name associative array
      *
-     * @return array<int, mixed>
+     * @return array<int, ?string>
      */
-    public function getWebsiteOptionHash(bool $withDefault = false, string $attribute = 'name'): array
+    public function getWebsiteOptionHash(bool $withDefault = false): array
     {
         $options = [];
         foreach (Mage::app()->getWebsites($withDefault && $this->_isAdminScopeAllowed) as $website) {
-            $options[(int) $website->getId()] = $website->getDataUsingMethod($attribute);
+            $options[(int) $website->getId()] = $website->getName();
         }
         return $options;
     }
@@ -265,13 +265,13 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
     /**
      * Get store views as id => name associative array
      *
-     * @return array<int, mixed>
+     * @return array<int, ?string>
      */
-    public function getStoreOptionHash(bool $withDefault = false, string $attribute = 'name'): array
+    public function getStoreOptionHash(bool $withDefault = false): array
     {
         $options = [];
         foreach (Mage::app()->getStores($withDefault && $this->_isAdminScopeAllowed) as $store) {
-            $options[$store->getId()] = $store->getDataUsingMethod($attribute);
+            $options[(int) $store->getId()] = $store->getName();
         }
         return $options;
     }
@@ -279,13 +279,13 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
     /**
      * Get store groups as id => name associative array
      *
-     * @return array<int, mixed>
+     * @return array<int, ?string>
      */
-    public function getStoreGroupOptionHash(string $attribute = 'name'): array
+    public function getStoreGroupOptionHash(): array
     {
         $options = [];
         foreach ($this->_groupCollection as $group) {
-            $options[(int) $group->getId()] = $group->getDataUsingMethod($attribute);
+            $options[(int) $group->getId()] = $group->getName();
         }
         return $options;
     }

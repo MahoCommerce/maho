@@ -14,6 +14,8 @@ declare(strict_types=1);
  * Adminhtml giftmessage save model
  *
  * @package    Mage_Adminhtml
+ * @phpstan-import-type ItemInput from Mage_Adminhtml_Model_Sales_Order_Create
+ * @phpstan-type GiftMessageInput array{type: string, sender?: string, recipient?: string, message?: string}
  */
 class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
 {
@@ -58,27 +60,32 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
     }
 
     /**
-     * Return the posted gift messages whose type is one of $types.
+     * Return the posted gift messages whose type is one of $types. Keep only the string fields of the form.
      *
      * @param list<string> $types
-     * @return array<array-key, array<string, mixed>>
+     * @return array<int|string, GiftMessageInput>
      */
     protected function _getGiftmessagesOfTypes(array $types): array
     {
-        $giftmessages = $this->getGiftmessages();
-        if (!is_array($giftmessages)) {
-            return [];
+        $result = [];
+        foreach ($this->getGiftmessages() ?? [] as $entityId => $giftmessage) {
+            $type = is_array($giftmessage) ? $giftmessage['type'] ?? null : null;
+            if (!is_string($type) || !in_array($type, $types, true)) {
+                continue;
+            }
+            $result[$entityId] = ['type' => $type] + array_filter([
+                'sender' => $giftmessage['sender'] ?? null,
+                'recipient' => $giftmessage['recipient'] ?? null,
+                'message' => $giftmessage['message'] ?? null,
+            ], is_string(...));
         }
-        return array_filter(
-            $giftmessages,
-            static fn(mixed $giftmessage): bool => is_array($giftmessage) && in_array($giftmessage['type'] ?? null, $types, true),
-        );
+        return $result;
     }
 
     /**
      * Save a single gift message
      *
-     * @param array<string, mixed> $giftmessage
+     * @param GiftMessageInput $giftmessage
      * @throws Throwable
      */
     protected function _saveOne(int|string $entityId, array $giftmessage): static
@@ -119,10 +126,9 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
     /**
      * Save the gift message of the quote, or of its item $itemId, through the cart service.
      *
-     * @param array{sender?: string, recipient?: string, message?: string, ...} $giftmessage
-     * @return $this
+     * @param GiftMessageInput $giftmessage
      */
-    protected function _saveOneInQuote(?int $itemId, array $giftmessage)
+    protected function _saveOneInQuote(?int $itemId, array $giftmessage): static
     {
         try {
             /** @var Mage_Checkout_Service_Cart $service */
@@ -130,9 +136,9 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
             $service->setGiftMessage(
                 $this->_getQuote(),
                 $itemId,
-                (string) ($giftmessage['sender'] ?? ''),
-                (string) ($giftmessage['recipient'] ?? ''),
-                (string) ($giftmessage['message'] ?? ''),
+                $giftmessage['sender'] ?? '',
+                $giftmessage['recipient'] ?? '',
+                $giftmessage['message'] ?? '',
             );
         } catch (Mage_Core_Exception) {
             // The store does not allow this message, or the item is not in the quote
@@ -247,43 +253,7 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
     }
 
     /**
-     * Imports quote items for gift messages from products data
-     *
-     * @param array<int, array<string, mixed>> $products
-     */
-    public function importAllowQuoteItemsFromProducts(array $products): static
-    {
-        $allowedItems = $this->getAllowQuoteItems();
-        $deleteAllowedItems = [];
-        foreach ($products as $productId => $data) {
-            $product = Mage::getModel('catalog/product')
-                ->setStore($this->_getSession()->getStore())
-                ->load($productId);
-            $item = $this->_getQuote()->getItemByProduct($product);
-
-            if (!$item) {
-                continue;
-            }
-
-            if (in_array($item->getId(), $allowedItems)
-                && !isset($data['giftmessage'])
-            ) {
-                $deleteAllowedItems[] = $item->getId();
-            } elseif (!in_array($item->getId(), $allowedItems)
-                      && isset($data['giftmessage'])
-            ) {
-                $allowedItems[] = $item->getId();
-            }
-        }
-
-        $allowedItems = array_diff($allowedItems, $deleteAllowedItems);
-
-        $this->setAllowQuoteItems($allowedItems);
-        return $this;
-    }
-
-    /**
-     * @param array<int, array<string, mixed>> $items
+     * @param array<int, ItemInput> $items
      */
     public function importAllowQuoteItemsFromItems(array $items): static
     {

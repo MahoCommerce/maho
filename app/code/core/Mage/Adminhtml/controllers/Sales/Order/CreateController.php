@@ -8,6 +8,9 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * @phpstan-import-type ItemInput from Mage_Adminhtml_Model_Sales_Order_Create
+ */
 class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Controller_Action
 {
     /**
@@ -298,14 +301,6 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
         }
 
         /**
-         * Importing gift message allow items from specific product grid
-         */
-        if ($data = $this->getRequest()->getPost('add_products')) {
-            $this->_getGiftmessageSaveModel()
-                ->importAllowQuoteItemsFromProducts(Mage::helper('core')->jsonDecode($data));
-        }
-
-        /**
          * Importing gift message allow items on update quote items
          */
         if ($this->getRequest()->getPost('update_items')) {
@@ -334,8 +329,8 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
     /**
      * Process buyRequest file options of items
      *
-     * @param array<int, array<string, mixed>> $items
-     * @return array<int, array<string, mixed>>
+     * @param array<int, ItemInput> $items
+     * @return array<int, ItemInput>
      */
     protected function _processFiles(array $items): array
     {

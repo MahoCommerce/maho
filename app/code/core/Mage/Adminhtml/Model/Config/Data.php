@@ -14,7 +14,8 @@ declare(strict_types=1);
  * Adminhtml config data model
  *
  * @package    Mage_Adminhtml
- * @phpstan-type ConfigGroups array<string, array{fields?: array<string, array<string, mixed>>}>
+ * @phpstan-type ConfigField array{value?: string|array<int|string, string|array<string, string>>|null, inherit?: int|string}
+ * @phpstan-type ConfigGroups array<string, array{fields?: array<string, ConfigField>}>
  * @phpstan-type ConfigRow array{path: ?string, value: ?string, config_id: int}
  */
 class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject

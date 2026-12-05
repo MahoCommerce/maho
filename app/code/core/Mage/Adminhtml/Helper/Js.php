@@ -27,7 +27,9 @@ class Mage_Adminhtml_Helper_Js extends Mage_Core_Helper_Js
      *   2 => [...],
      * ]
      *
-     * @return list<int|string>|array<int|string, array<int|string, mixed>>
+     * The values of an entry are its strings, as the grid serializer posts them. Other values are ignored.
+     *
+     * @return list<int|string>|array<int|string, array<int|string, string>>
      */
     public function decodeGridSerializedInput(string $encoded): array
     {
@@ -39,8 +41,8 @@ class Mage_Adminhtml_Helper_Js extends Mage_Core_Helper_Js
                 if ($isSimplified) {
                     $result[] = $key;
                 } else {
-                    $result[$key] = null;
-                    parse_str(base64_decode($value), $result[$key]);
+                    parse_str(base64_decode($value), $fields);
+                    $result[$key] = array_filter($fields, is_string(...));
                 }
             }
         }

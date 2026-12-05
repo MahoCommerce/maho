@@ -13,7 +13,7 @@ class Mage_Adminhtml_IndexController extends Mage_Adminhtml_Controller_Action
     /**
      * Render specified template
      *
-     * @param array<string, mixed> $data parameters required by template
+     * @param array<string, int|string> $data parameters required by template
      */
     protected function _outTemplate(string $tplName, array $data = []): void
     {
