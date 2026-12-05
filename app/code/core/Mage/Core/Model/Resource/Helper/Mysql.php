@@ -51,7 +51,7 @@ class Mage_Core_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_Hel
      * Returns Insert From Select On Duplicate query with analytic functions
      *
      * @param string $table
-     * @param array $fields
+     * @param list<string> $fields the columns of $table that the select fills, in the order of the select
      * @return string
      */
     public function getInsertFromSelectUsingAnalytic(\Maho\Db\Select $select, $table, $fields)
@@ -75,7 +75,7 @@ class Mage_Core_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_Hel
      * Returns array of quoted orders with direction
      *
      * @param bool $autoReset
-     * @return array
+     * @return list<string> the quoted ORDER BY terms of $select, each with its direction
      */
     protected function _prepareOrder(\Maho\Db\Select $select, $autoReset = false)
     {
@@ -134,7 +134,7 @@ class Mage_Core_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_Hel
      * Returns quoted group by fields
      *
      * @param bool $autoReset
-     * @return array
+     * @return list<string> the quoted GROUP BY fields of $select
      */
     protected function _prepareGroup(\Maho\Db\Select $select, $autoReset = false)
     {
@@ -159,7 +159,7 @@ class Mage_Core_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_Hel
      * Prepare and returns having array
      *
      * @param bool $autoReset
-     * @return array
+     * @return list<string> the HAVING conditions of $select, with each column expression replaced by its alias
      * @throws Mage_Core_Exception
      */
     protected function _prepareHaving(\Maho\Db\Select $select, $autoReset = false)
@@ -202,7 +202,9 @@ class Mage_Core_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_Hel
      * Prepare select column list
      *
      * @param string $groupByCondition
-     * @return array
+     * @return array<int|string, array{0: string|null, 1: string|\Maho\Db\Expr, 2: string|null}> the columns of $select
+     *         as [table alias, column or expression, column alias]: by upper-case column alias, or by position
+     *         when the select has no FROM part
      * @throws Mage_Core_Exception
      */
     public function prepareColumnsList(\Maho\Db\Select $select, $groupByCondition = null)

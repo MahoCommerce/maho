@@ -185,9 +185,6 @@ parameters:
                 - app/code/core/Mage/Core/Model/Resource/Abstract.php
                 - app/code/core/Mage/Core/Model/Resource/Db/Abstract.php
                 - app/code/core/Mage/Core/Model/Resource/Db/Collection/Abstract.php
-                - app/code/core/Mage/Core/Model/Resource/Helper/Mysql.php
-                - app/code/core/Mage/Core/Model/Resource/Helper/Pgsql.php
-                - app/code/core/Mage/Core/Model/Resource/Helper/Sqlite.php
                 - app/code/core/Mage/Core/Model/Session/Abstract.php
                 - app/code/core/Mage/Core/Model/Translate.php
                 - app/code/core/Mage/Sales/*
