@@ -123,6 +123,6 @@ class ProductCustomOption extends \Maho\ApiPlatform\Resource
     public array $values = [];
 
     /** @var list<string>|null Fields whose store view value reverts to the default value; only valid with an explicit ?store= scope */
-    #[ApiProperty(description: 'Fields to revert to their default values in the store view: only "title", which removes the store view title of the option. It wins over a title in the same request. Requires ?store= or X-Store-Code on a PUT; without a store view, the write answers 422', readable: false)]
+    #[ApiProperty(description: 'Fields to revert to their default values in the store view: only "title", which removes the store view title of the option. It wins over the title of the same object: the option, or an entry of values. Requires ?store= or X-Store-Code on a PUT; without a store view, the write answers 422', readable: false, extraProperties: [EnumSource::KEY => ['title']])]
     public ?array $useDefault = null;
 }

@@ -110,7 +110,7 @@ final class ProductCustomOptionProcessor extends \Maho\ApiPlatform\Processor
         if (($imageSizeY = $input->int('imageSizeY', 'image_size_y')) !== null) {
             $option->setImageSizeY($imageSizeY);
         }
-        // As for a product, a POST takes no useDefault: a new option has no store view title to remove
+        // As for a product, only a PUT reads useDefault: a POST with ?store= saves the title as the default and the store view title
         if (!$isNew && ($useDefault = $input->stringList('useDefault', 'use_default')) !== null) {
             $option->setData('use_default', $useDefault);
         }

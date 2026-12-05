@@ -39,6 +39,17 @@ beforeAll(function (): void {
 
 afterAll(function (): void {
     cleanupTestData();
+    foreach ([OPTION_STORE_CODE, OPTION_OTHER_STORE_CODE] as $code) {
+        $store = Mage::getModel('core/store')->load($code, 'code');
+        if ($store->getId()) {
+            Mage::register('isSecureArea', true);
+            try {
+                $store->delete();
+            } finally {
+                Mage::unregister('isSecureArea');
+            }
+        }
+    }
 });
 
 /**
@@ -358,6 +369,24 @@ it('removes the store view titles of an option and of a value with useDefault', 
             ->and(array_column($default['values'], 'title'))->toBe(['Small', 'Large'])
             ->and($other['title'])->toBe('Taille')
             ->and(array_column($other['values'], 'title'))->toBe(['Petit', 'Grand']);
+    } finally {
+        apiDelete("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", $token);
+    }
+});
+
+it('applies useDefault to its own object only', function (): void {
+    $productId = fixtures('product_id');
+    $token = serviceToken(['products/write', 'products/delete']);
+    [$optionId, $small, $large] = optionStoreUseDefaultFixture($productId, $token);
+
+    try {
+        $update = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}?store=" . OPTION_STORE_CODE, [
+            'values' => [['id' => $small, 'useDefault' => ['title']], ['id' => $large, 'title' => 'Riesig']],
+        ], $token);
+
+        expect($update['status'])->toBe(200)
+            ->and($update['json']['title'])->toBe('Größe')
+            ->and(array_column($update['json']['values'], 'title'))->toBe(['Small', 'Riesig']);
     } finally {
         apiDelete("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", $token);
     }
