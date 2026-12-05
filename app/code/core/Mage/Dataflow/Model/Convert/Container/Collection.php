@@ -10,6 +10,9 @@
 
 class Mage_Dataflow_Model_Convert_Container_Collection
 {
+    /**
+     * @var array<int|string, Mage_Dataflow_Model_Convert_Container_Interface>
+     */
     protected array $_items = [];
 
     /** @var class-string<Mage_Dataflow_Model_Convert_Container_Interface> */

@@ -13,14 +13,9 @@ class Mage_Index_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_He
     /**
      * Insert data from select statement
      *
-     * @param Mage_Index_Model_Resource_Abstract $object
-     * @param Maho\Db\Select $select
-     * @param string $destTable
-     * @param array $columns
-     * @param bool $readToIndex
-     * @return Mage_Index_Model_Resource_Abstract
+     * @param list<string> $columns
      */
-    public function insertData($object, $select, $destTable, $columns, $readToIndex)
+    public function insertData(Mage_Index_Model_Resource_Abstract $object, Maho\Db\Select $select, string $destTable, array $columns, bool $readToIndex): Mage_Index_Model_Resource_Abstract
     {
         return $object->insertFromSelect($select, $destTable, $columns, $readToIndex);
     }

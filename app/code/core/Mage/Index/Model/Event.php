@@ -11,6 +11,10 @@
 declare(strict_types=1);
 
 /**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * @phpstan-type NewDataValue scalar|list<int|string>|null
+ * @phpstan-type NewData array<string, NewDataValue|array<string, NewDataValue>>
+ *
  * @method Mage_Index_Model_Resource_Event _getResource()
  * @method Mage_Index_Model_Resource_Event getResource()
  * @method Mage_Core_Model_Abstract getDataObject()
@@ -30,9 +34,9 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
 
     /**
      * Array of related processes ids
-     * @var array
+     * @var array<int, Mage_Index_Model_Process::EVENT_STATUS_*>|null
      */
-    protected $_processIds = null;
+    protected ?array $_processIds = null;
 
     /**
      * New and old data namespace. Used for separate processes data
@@ -121,9 +125,9 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
     /**
      * Get event process ids
      *
-     * @return array
+     * @return array<int, Mage_Index_Model_Process::EVENT_STATUS_*>|null
      */
-    public function getProcessIds()
+    public function getProcessIds(): ?array
     {
         return $this->_processIds;
     }
@@ -131,11 +135,11 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
     /**
      * Merge new data
      *
-     * @param array $previous
-     * @param mixed $current
-     * @return array
+     * @param array<int|string, NewDataValue|array<int|string, NewDataValue>> $previous
+     * @param NewDataValue|array<int|string, NewDataValue|array<int|string, NewDataValue>> $current
+     * @return array<int|string, NewDataValue|array<int|string, NewDataValue>>
      */
-    protected function _mergeNewDataRecursive($previous, $current)
+    protected function _mergeNewDataRecursive(array $previous, array|string|int|float|bool|null $current): array
     {
         if (!is_array($current)) {
             if (!is_null($current)) {
@@ -163,10 +167,9 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
      * Merge previous event data to object.
      * Used for events duplicated protection
      *
-     * @param array $data
-     * @return $this
+     * @param array<string, DbValue> $data
      */
-    public function mergePreviousData($data)
+    public function mergePreviousData(array $data): static
     {
         if (!empty($data['event_id'])) {
             $this->setId($data['event_id']);
@@ -214,10 +217,9 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
     /**
      * Get event new data array
      *
-     * @param bool $useNamespace
-     * @return array
+     * @return NewData
      */
-    public function getNewData($useNamespace = true)
+    public function getNewData(bool $useNamespace = true): array
     {
         $data = $this->_getData('new_data');
         if (is_string($data) && $data !== '') {
@@ -235,11 +237,10 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
     /**
      * Add new values to new data array (overwrite if value with same key exist)
      *
-     * @param array|string $key
-     * @param null|mixed $value
-     * @return $this
+     * @param NewData|string $key
+     * @param NewDataValue|array<string, NewDataValue> $value
      */
-    public function addNewData($key, $value = null)
+    public function addNewData(array|string $key, array|string|int|float|bool|null $value = null): static
     {
         $newData = $this->getNewData(false);
         if (!is_array($key)) {
@@ -307,12 +308,15 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
         return $this->setData('entity_pk', $value);
     }
 
+    /**
+     * @param NewData|string|null $value
+     */
     public function setNewData(array|string|null $value): static
     {
         return $this->setData('new_data', $value);
     }
 
-    public function setOldData(array|string|null $value): static
+    public function setOldData(?string $value): static
     {
         return $this->setData('old_data', $value);
     }

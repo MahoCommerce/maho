@@ -28,16 +28,16 @@ class Mage_Index_Model_Indexer
      * Current processing event(s)
      * In array case it should be [Entity type, Event type]
      *
-     * @var null|Mage_Index_Model_Event|array
+     * @var Mage_Index_Model_Event|array{0: ?string, 1: ?string}|null
      */
-    protected $_currentEvent = null;
+    protected Mage_Index_Model_Event|array|null $_currentEvent = null;
 
     /**
      * Array of errors
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_errors = [];
+    protected array $_errors = [];
 
     /**
      * Class constructor. Initialize index processes based on configuration
@@ -93,9 +93,10 @@ class Mage_Index_Model_Indexer
     /**
      * Function returns array of indexer's process with order by sort_order field
      *
-     * @return array
+     * @param list<string> $codes
+     * @return array<string, Mage_Index_Model_Process>
      */
-    public function getProcessesCollectionByCodes(array $codes)
+    public function getProcessesCollectionByCodes(array $codes): array
     {
         $processes = [];
         $this->_errors = [];
@@ -123,9 +124,9 @@ class Mage_Index_Model_Indexer
     /**
      * Return array of errors
      *
-     * @return array
+     * @return list<string>
      */
-    public function getErrors()
+    public function getErrors(): array
     {
         return $this->_errors;
     }
@@ -296,10 +297,9 @@ class Mage_Index_Model_Indexer
      * Run by depends priority
      * Not recursive call is not implement
      *
-     * @param string $method
-     * @param array $args
+     * @param list<Mage_Index_Model_Event|string|null> $args
      */
-    protected function _runAll($method, $args): void
+    protected function _runAll(string $method, array $args): void
     {
         $checkLocks = $method != 'register';
         $processed = [];

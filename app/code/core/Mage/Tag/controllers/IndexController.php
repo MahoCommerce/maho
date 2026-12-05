@@ -79,10 +79,9 @@ class Mage_Tag_IndexController extends Mage_Core_Controller_Front_Action
     /**
      * Checks inputted tags on the correctness of symbols and split string to array of tags
      *
-     * @param string $tagNamesInString
-     * @return array
+     * @return list<string>
      */
-    protected function _extractTags($tagNamesInString)
+    protected function _extractTags(string $tagNamesInString): array
     {
         return explode("\n", preg_replace("/(\'(.*?)\')|(\s+)/i", "$1\n", $tagNamesInString));
     }
@@ -90,9 +89,10 @@ class Mage_Tag_IndexController extends Mage_Core_Controller_Front_Action
     /**
      * Clears the tag from the separating characters.
      *
-     * @return array
+     * @param array<int, string> $tagNamesArr
+     * @return array<int, string>
      */
-    protected function _cleanTags(array $tagNamesArr)
+    protected function _cleanTags(array $tagNamesArr): array
     {
         foreach (array_keys($tagNamesArr) as $key) {
             $tagNamesArr[$key] = trim($tagNamesArr[$key], '\'');
@@ -107,9 +107,9 @@ class Mage_Tag_IndexController extends Mage_Core_Controller_Front_Action
     /**
      * Fill Message Box by success and notice messages about results of user actions.
      *
-     * @param array $counter
+     * @param array<string, list<string>> $counter
      */
-    protected function _fillMessageBox($counter): void
+    protected function _fillMessageBox(array $counter): void
     {
         $session = Mage::getSingleton('catalog/session');
 
