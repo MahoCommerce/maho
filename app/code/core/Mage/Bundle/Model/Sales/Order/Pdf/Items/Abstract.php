@@ -54,7 +54,7 @@ abstract class Mage_Bundle_Model_Sales_Order_Pdf_Items_Abstract extends Mage_Sal
     /**
      * Retrieve is Shipment Separately flag for Item
      *
-     * @param \Maho\DataObject $item
+     * @param Mage_Sales_Model_Order_Item|Mage_Sales_Model_Order_DocumentItemInterface|null $item
      */
     public function isShipmentSeparately($item = null): bool
     {
@@ -101,7 +101,7 @@ abstract class Mage_Bundle_Model_Sales_Order_Pdf_Items_Abstract extends Mage_Sal
     /**
      * Retrieve is Child Calculated
      *
-     * @param \Maho\DataObject $item
+     * @param Mage_Sales_Model_Order_Item|Mage_Sales_Model_Order_DocumentItemInterface|null $item
      */
     public function isChildCalculated($item = null): bool
     {

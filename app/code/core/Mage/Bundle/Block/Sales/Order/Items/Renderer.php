@@ -109,7 +109,7 @@ class Mage_Bundle_Block_Sales_Order_Items_Renderer extends Mage_Sales_Block_Orde
         return null;
     }
 
-    public function getValueHtml(Mage_Sales_Model_Order_Item|Mage_Sales_Model_Order_Invoice_Item|Mage_Sales_Model_Order_Shipment_Item|Mage_Sales_Model_Order_Creditmemo_Item $item): string
+    public function getValueHtml(Mage_Sales_Model_Order_Item|Mage_Sales_Model_Order_DocumentItemInterface $item): string
     {
         if ($attributes = $this->getSelectionAttributes($item)) {
             return sprintf('%d', $attributes['qty']) . ' x '
@@ -125,7 +125,7 @@ class Mage_Bundle_Block_Sales_Order_Items_Renderer extends Mage_Sales_Block_Orde
      *
      * @return array<int, Mage_Sales_Model_Order_Invoice_Item|Mage_Sales_Model_Order_Shipment_Item|Mage_Sales_Model_Order_Creditmemo_Item>|null
      */
-    public function getChilds(Mage_Sales_Model_Order_Invoice_Item|Mage_Sales_Model_Order_Shipment_Item|Mage_Sales_Model_Order_Creditmemo_Item $item): ?array
+    public function getChilds(Mage_Sales_Model_Order_DocumentItemInterface $item): ?array
     {
         $orderItems = [];
         $itemsArray = [];
