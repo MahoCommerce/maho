@@ -31,7 +31,9 @@ class Mage_CatalogIndex_Model_Resource_Indexer extends Mage_Core_Model_Resource_
     protected array $_tableFields    = [];
 
     /**
-     * @var array<int|string, Mage_Eav_Model_Entity_Attribute>
+     * The loaded attributes, by attribute ID
+     *
+     * @var array<int, Mage_Eav_Model_Entity_Attribute>
      */
     protected array $_attributeCache = [];
 
@@ -391,7 +393,7 @@ class Mage_CatalogIndex_Model_Resource_Indexer extends Mage_Core_Model_Resource_
             $id = ($forcedId ?? $index['entity_id']);
 
             if ($id && $index['attribute_id'] && isset($index['value'])) {
-                $attribute = $this->_loadAttribute($index['attribute_id']);
+                $attribute = $this->_loadAttribute((int) $index['attribute_id']);
                 if ($attribute->getFrontendInput() == 'multiselect') {
                     $index['value'] = explode(',', $index['value']);
                 }
