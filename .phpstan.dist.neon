@@ -55,7 +55,6 @@ parameters:
                 - app/code/core/Mage/CatalogInventory/*
                 - app/code/core/Mage/CatalogRule/*
                 - app/code/core/Mage/CatalogSearch/*
-                - app/code/core/Mage/Checkout/*
                 - app/code/core/Mage/ConfigurableSwatches/*
                 - app/code/core/Mage/Core/*
                 - app/code/core/Mage/Customer/*
