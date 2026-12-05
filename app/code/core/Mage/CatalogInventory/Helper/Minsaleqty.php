@@ -59,14 +59,14 @@ class Mage_CatalogInventory_Helper_Minsaleqty extends Mage_Core_Helper_Abstract
      *
      * @return array<int|string, scalar|null>
      */
-    protected function _unserializeValue(string|false|null $value): array
+    protected function _unserializeValue(string $value): array
     {
         if (is_numeric($value)) {
             return [
                 Mage_Customer_Model_Group::CUST_GROUP_ALL => $this->_fixQty($value),
             ];
         }
-        if (!is_string($value) || $value === '') {
+        if ($value === '') {
             return [];
         }
         try {
@@ -146,8 +146,7 @@ class Mage_CatalogInventory_Helper_Minsaleqty extends Mage_Core_Helper_Abstract
      */
     public function getConfigValue($customerGroupId, $store = null)
     {
-        $value = Mage::getStoreConfig(Mage_CatalogInventory_Model_Stock_Item::XML_PATH_MIN_SALE_QTY, $store);
-        $value = $this->_unserializeValue($value);
+        $value = $this->_unserializeValue((string) Mage::getStoreConfig(Mage_CatalogInventory_Model_Stock_Item::XML_PATH_MIN_SALE_QTY, $store));
         $groupId = array_key_exists($customerGroupId, $value) ? $customerGroupId : Mage_Customer_Model_Group::CUST_GROUP_ALL;
         return $this->_fixQty($value[$groupId] ?? null);
     }
@@ -157,11 +156,8 @@ class Mage_CatalogInventory_Helper_Minsaleqty extends Mage_Core_Helper_Abstract
      *
      * @return array<string, array{customer_group_id: int|string, min_sale_qty: ?float}>
      */
-    public function makeArrayFieldValue(\Maho\Simplexml\Element|string|false|null $value): array
+    public function makeArrayFieldValue(string $value): array
     {
-        if ($value instanceof \Maho\Simplexml\Element) {
-            $value = (string) $value;
-        }
         return $this->_encodeArrayFieldValue($this->_unserializeValue($value));
     }
 

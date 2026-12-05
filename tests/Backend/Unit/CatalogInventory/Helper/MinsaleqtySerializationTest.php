@@ -57,7 +57,6 @@ describe('Minsaleqty helper _unserializeValue reads both formats', function () {
 
     it('returns empty array for empty value', function () {
         expect($this->unserialize->invoke($this->helper, ''))->toBe([]);
-        expect($this->unserialize->invoke($this->helper, null))->toBe([]);
     });
 });
 
@@ -130,9 +129,11 @@ describe('Minsaleqty helper makeArrayFieldValue/makeStorableArrayFieldValue roun
 
     it('reads the config.xml default that the admin form passes as a config node', function () {
         // With no value saved, the admin config form passes the node of config.xml to the backend model
-        $node = new Mage_Core_Model_Config_Element('<min_sale_qty>2</min_sale_qty>');
+        $backend = Mage::getModel('cataloginventory/system_config_backend_minsaleqty');
+        $backend->setValue(new Mage_Core_Model_Config_Element('<min_sale_qty>2</min_sale_qty>'));
+        (new ReflectionMethod($backend, '_afterLoad'))->invoke($backend);
 
-        $formValue = array_values($this->helper->makeArrayFieldValue($node));
+        $formValue = array_values($backend->getValue());
 
         expect($formValue)->toHaveCount(1)
             ->and($formValue[0]['customer_group_id'])->toBe(Mage_Customer_Model_Group::CUST_GROUP_ALL)
