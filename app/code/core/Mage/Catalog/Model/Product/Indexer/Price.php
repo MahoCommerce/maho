@@ -48,6 +48,7 @@ class Mage_Catalog_Model_Product_Indexer_Price extends Mage_Index_Model_Indexer_
         ],
     ];
 
+    /** @var list<string> */
     protected array $_relatedConfigSettings = [
         Mage_Catalog_Helper_Data::XML_PATH_PRICE_SCOPE,
         Mage_CatalogInventory_Model_Stock_Item::XML_PATH_MANAGE_STOCK,
@@ -88,9 +89,9 @@ class Mage_Catalog_Model_Product_Indexer_Price extends Mage_Index_Model_Indexer_
     /**
      * Retrieve attribute list has an effect on product price
      *
-     * @return array
+     * @return list<string>
      */
-    protected function _getDependentAttributes()
+    protected function _getDependentAttributes(): array
     {
         return [
             'price',
