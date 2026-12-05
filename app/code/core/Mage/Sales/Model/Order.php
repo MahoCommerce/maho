@@ -160,7 +160,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     /**
      * Array of action flags for canUnhold, canEdit, etc.
      *
-     * @var array<string, bool>
+     * @var array<string, bool> the flag that allows or refuses each action, such as ship or invoice, by action name
      */
     protected array $_actionFlag = [];
 
@@ -2171,23 +2171,23 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     /**
      * Create new invoice with maximum qty for invoice for each item
      *
-     * @param array<int|string, mixed>|null $qtys Order item id => qty to invoice, as the request gives it. The legacy
-     *                                             API gives null when the client sends null for the qtys.
+     * @param array<int|string, mixed> $qtys the qty to invoice of each order item, by order item ID, as the request gives
+     *                                       them. An empty map invoices every item.
      */
-    public function prepareInvoice(?array $qtys = []): Mage_Sales_Model_Order_Invoice
+    public function prepareInvoice(array $qtys = []): Mage_Sales_Model_Order_Invoice
     {
-        return Mage::getService('sales/order_document')->buildInvoice($this, $qtys ?? []);
+        return Mage::getService('sales/order_document')->buildInvoice($this, $qtys);
     }
 
     /**
      * Create new shipment with maximum qty for shipping for each item
      *
-     * @param array<int|string, mixed>|null $qtys Order item id => qty to ship, as the request gives it. The legacy
-     *                                             API gives null when the client sends null for the qtys.
+     * @param array<int|string, mixed> $qtys the qty to ship of each order item, by order item ID, as the request gives
+     *                                       them. An empty map ships every item.
      */
-    public function prepareShipment(?array $qtys = []): Mage_Sales_Model_Order_Shipment
+    public function prepareShipment(array $qtys = []): Mage_Sales_Model_Order_Shipment
     {
-        return Mage::getService('sales/order_document')->buildShipment($this, $qtys ?? []);
+        return Mage::getService('sales/order_document')->buildShipment($this, $qtys);
     }
 
     /**
@@ -2244,7 +2244,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     }
 
     /**
-     * @return array<int|string, AppliedTax>|null
+     * @return array<int|string, AppliedTax>|null the taxes of the order, by tax ID
      */
     public function getAppliedTaxes(): ?array
     {
@@ -2252,7 +2252,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     }
 
     /**
-     * @param array<int|string, AppliedTax>|null $value
+     * @param array<int|string, AppliedTax>|null $value the taxes of the order, by tax ID
      */
     public function setAppliedTaxes(?array $value): static
     {

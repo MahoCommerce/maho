@@ -123,7 +123,7 @@ class Mage_Sales_Model_Order_Shipment_Api extends Mage_Sales_Model_Api_Resource
             $this->_fault('data_invalid', Mage::helper('sales')->__('Cannot do shipment for order.'));
         }
 
-        $shipment = $order->prepareShipment($itemsQty);
+        $shipment = $order->prepareShipment($itemsQty ?? []);
         if ($shipment) {
             $shipment->register();
             $shipment->addComment($comment, $notifyCustomer && $includeComment);
