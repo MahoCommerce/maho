@@ -178,7 +178,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config extends Mage_Ad
     /**
      * Retrieve configurable settings
      *
-     * @return list<array{attribute_id: int|string|null, label: string, value_index: int|string|null}> the attribute ID and the option ID of each configurable value of $product, as the database gives them, because product.js matches them with the attribute JSON
+     * @return list<array{attribute_id: int, label: string, value_index: int}> the attribute ID and the option ID of each configurable value of $product
      */
     public function getConfigurableSettings(Mage_Catalog_Model_Product $product): array
     {
@@ -188,9 +188,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config extends Mage_Ad
         $attributes = $productType->getUsedProductAttributes($this->_getProduct());
         foreach ($attributes as $attribute) {
             $data[] = [
-                'attribute_id' => $attribute->getId(),
+                'attribute_id' => (int) $attribute->getId(),
                 'label'        => $product->getAttributeText($attribute->getAttributeCode()),
-                'value_index'  => $product->getData($attribute->getAttributeCode()),
+                'value_index'  => (int) $product->getData($attribute->getAttributeCode()),
             ];
         }
 

@@ -8,6 +8,10 @@
  * @package Mage_Core
  */
 
+/**
+ * A module of the configuration. depends holds the names of the modules that it depends on, as keys.
+ * @phpstan-type ModuleDepends array{module: string, depends: array<string, true>, active: bool}
+ */
 class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 {
     public const array MAGE_MODULES = [
@@ -84,9 +88,9 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * [$sectionName => $recursionLevel]
      * Recursion level provide availability cache sub-nodes separately
      *
-     * @var array
+     * @var array<string, int>
      */
-    protected $_cacheSections = [
+    protected array $_cacheSections = [
         'adminhtml' => 0,
         'crontab'   => 0,
         'install'   => 0,
@@ -97,9 +101,9 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Loaded Configuration by cached sections
      *
-     * @var array
+     * @var array<string, SimpleXMLElement|false>
      */
-    protected $_cacheLoadedSections = [];
+    protected array $_cacheLoadedSections = [];
 
     /**
      * Configuration options
@@ -111,37 +115,37 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Storage for generated class names
      *
-     * @var array
+     * @var array<string, array<string, array<string, string>>> the class names, by group root node, group and class
      */
-    protected $_classNameCache = [];
+    protected array $_classNameCache = [];
 
     /**
      * Storage for generated block class names
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected $_blockClassNameCache = [];
+    protected array $_blockClassNameCache = [];
 
     /**
      * Storage of validated secure urls
      *
-     * @var array
+     * @var array<string, bool> true when the URL must be secure, by URL
      */
-    protected $_secureUrlCache = [];
+    protected array $_secureUrlCache = [];
 
     /**
      * System environment server variables
      *
-     * @var array
+     * @var array{root_dir: string, app_dir: string, var_dir: string, base_url: string}|null
      */
-    protected $_distroServerVars;
+    protected ?array $_distroServerVars = null;
 
     /**
      * Array which is using for replace placeholders of server variables
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected $_substServerVars;
+    protected array $_substServerVars = [];
 
     /**
      * Resource model
@@ -161,9 +165,9 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Flag cache for existing or already created directories
      *
-     * @var array
+     * @var array<string, bool>
      */
-    protected $_dirExists = [];
+    protected array $_dirExists = [];
 
     /**
      * Flach which allow using cache for config initialization
@@ -175,9 +179,9 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Property used during cache save process
      *
-     * @var array
+     * @var array<string, string> the XML of each configuration part, by cache ID
      */
-    protected $_cachePartsForSave = [];
+    protected array $_cachePartsForSave = [];
 
     /**
      * Empty configuration object for loading and megring configuration parts
@@ -200,9 +204,10 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Active modules array per namespace
-     * @var array
+     *
+     * @var array<string, array<string, string>>|null the module names, by namespace and by module name, both in lowercase
      */
-    private $_moduleNamespaces = null;
+    private ?array $_moduleNamespaces = null;
 
     private ?Mage_Core_Model_Config_Element $shippedDefaults = null;
 
@@ -210,9 +215,9 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * Modules allowed to load
      * If empty - all modules are allowed
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_allowedModules = [];
+    protected array $_allowedModules = [];
 
     /**
      * Class construct
@@ -252,10 +257,9 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Set configuration options
      *
-     * @param array $options
-     * @return $this
+     * @param array<string, mixed>|string $options
      */
-    public function setOptions($options)
+    public function setOptions(array|string $options): static
     {
         if (is_array($options)) {
             $this->getOptions()->addData($options);
@@ -266,10 +270,9 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Initialization of core configuration
      *
-     * @param array $options
-     * @return $this
+     * @param array<string, mixed> $options
      */
-    public function init($options = [])
+    public function init(array $options = []): static
     {
         $this->setCacheChecksum(null);
         $this->_cacheLoadedSections = [];
@@ -473,10 +476,9 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Reinitialize configuration
      *
-     * @param   Mage_Core_Model_Config_Options|array $options
-     * @return  $this
+     * @param array<string, mixed> $options
      */
-    public function reinit($options = [])
+    public function reinit(array $options = []): static
     {
         $this->_xml = null;
         $this->_isLocalConfigLoaded = false;
@@ -598,13 +600,9 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * Save cache of specified
      *
      * @param string $idPrefix cache id prefix
-     * @param string $sectionName
-     * @param Mage_Core_Model_Config_Element $source
-     * @param int $recursionLevel
-     * @param array $tags
-     * @return Mage_Core_Model_Config
+     * @param list<string> $tags
      */
-    protected function _saveSectionCache($idPrefix, $sectionName, $source, $recursionLevel = 0, $tags = [])
+    protected function _saveSectionCache(string $idPrefix, string $sectionName, Mage_Core_Model_Config_Element $source, int $recursionLevel = 0, array $tags = []): static
     {
         $cacheId = $idPrefix . '_' . $sectionName;
         if (!$source || !$source->$sectionName) {
@@ -647,7 +645,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
          */
         if (!$xmlString) {
             $this->_useCache = false;
-            $this->reinit($this->_options);
+            $this->reinit();
             return false;
         }
         return simplexml_load_string($xmlString, $this->_elementClass);
@@ -702,10 +700,8 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Configuration cache clean process
-     *
-     * @return $this
      */
-    public function cleanCache()
+    public function cleanCache(): static
     {
         return $this->reinit();
     }
@@ -713,10 +709,9 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Getter for section configuration object
      *
-     * @param array $path
-     * @return false|Mage_Core_Model_Config_Element
+     * @param list<string> $path
      */
-    protected function _getSectionConfig($path)
+    protected function _getSectionConfig(array $path): Mage_Core_Model_Config_Element|false
     {
         $section = $path[0];
         if (!isset($this->_cacheSections[$section])) {
@@ -736,10 +731,9 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Get node value from cached section data
      *
-     * @param array $path
-     * @return false|Mage_Core_Model_Config_Element
+     * @param list<string> $path
      */
-    public function getSectionNode($path)
+    public function getSectionNode(array $path): Mage_Core_Model_Config_Element|false
     {
         $section    = $path[0];
         $config     = $this->_getSectionConfig($path);
@@ -813,9 +807,9 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Retrieve Declared Module file list
      *
-     * @return array|false
+     * @return list<string>|false
      */
-    protected function _getDeclaredModuleFiles()
+    protected function _getDeclaredModuleFiles(): array|false
     {
         $moduleFiles = [];
         $etcDir = $this->getOptions()->getEtcDir();
@@ -852,10 +846,9 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Add module(s) to allowed list
      *
-     * @param  string|array $module
-     * @return $this
+     * @param string|list<string> $module
      */
-    public function addAllowedModules($module)
+    public function addAllowedModules(string|array $module): static
     {
         if (is_array($module)) {
             foreach ($module as $moduleName) {
@@ -953,10 +946,10 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Sort modules and check depends
      *
-     * @param array $modules
-     * @return array
+     * @param array<string, ModuleDepends> $modules
+     * @return list<ModuleDepends>
      */
-    protected function _sortModuleDepends($modules)
+    protected function _sortModuleDepends(array $modules): array
     {
         foreach ($modules as $moduleName => $moduleProps) {
             if ($moduleProps['active']) {
@@ -1049,6 +1042,8 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Iterate all active modules "etc" folders and combine data from
      * specidied xml file name to one object
+     *
+     * @param string|list<string> $fileName
      */
     public function loadModulesConfiguration(string|array $fileName, ?\Maho\Simplexml\Config $mergeToObject = null, ?\Maho\Simplexml\Config $mergeModel = null): \Maho\Simplexml\Config
     {
@@ -1097,9 +1092,9 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Get default server variables values
      *
-     * @return array
+     * @return array{root_dir: string, app_dir: string, var_dir: string, base_url: string}
      */
-    public function getDistroServerVars()
+    public function getDistroServerVars(): array
     {
         if (!$this->_distroServerVars) {
             if (isset($_SERVER['SCRIPT_NAME']) && isset($_SERVER['HTTP_HOST'])) {
@@ -1135,11 +1130,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
         return $this->_distroServerVars;
     }
 
-    /**
-     * @param string|array $data
-     * @return array|string
-     */
-    public function substDistroServerVars($data)
+    public function substDistroServerVars(string $data): string
     {
         $this->getDistroServerVars();
         return str_replace(
@@ -1285,10 +1276,9 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      *
      * To be used in blocks, templates, etc.
      *
-     * @param array|string $args Module name if string
-     * @return array
+     * @return array{baseUrl: string, baseSecureUrl: string}
      */
-    public function getPathVars($args = null)
+    public function getPathVars(): array
     {
         $path = [];
 
@@ -1562,12 +1552,12 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      *
      * return [$storeId=>$pathValue]
      *
-     * @param string $path
-     * @param array $allowValues
-     * @param string $useAsKey
-     * @return array
+     * @param list<string> $allowValues
+     * @param 'id'|'code'|'name' $useAsKey
+     * @return ($useAsKey is 'id' ? array<int, string> : array<int|string, string>) the value of $path, by store ID,
+     *     code or name. PHP makes a numeric code or name an int key.
      */
-    public function getStoresConfigByPath($path, $allowValues = [], $useAsKey = 'id')
+    public function getStoresConfigByPath(string $path, array $allowValues = [], string $useAsKey = 'id'): array
     {
         $storeValues = [];
         $stores = $this->getNode('stores');

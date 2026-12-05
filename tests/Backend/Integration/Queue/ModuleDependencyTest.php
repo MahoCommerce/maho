@@ -16,7 +16,7 @@ class QueueModuleDependencyProbe extends Mage_Core_Model_Config
     public array $files = [];
 
     #[\Override]
-    protected function _getDeclaredModuleFiles()
+    protected function _getDeclaredModuleFiles(): array|false
     {
         return $this->files;
     }

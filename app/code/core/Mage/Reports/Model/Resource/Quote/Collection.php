@@ -8,6 +8,13 @@
  * @package Mage_Reports
  */
 
+/**
+ * The filter of the abandoned carts grid, with these keys. Each value is the text that the admin user typed.
+ * - customer_name: a part of the name of the customer
+ * - email: a part of the email address of the customer
+ * - subtotal: the lowest and the highest subtotal of the cart
+ * @phpstan-type AbandonedCartFilter array{customer_name?: string, email?: string, subtotal?: array{from?: string, to?: string}}
+ */
 class Mage_Reports_Model_Resource_Quote_Collection extends Mage_Sales_Model_Resource_Quote_Collection
 {
     public const int SELECT_COUNT_SQL_TYPE_CART = 1;
@@ -55,7 +62,7 @@ class Mage_Reports_Model_Resource_Quote_Collection extends Mage_Sales_Model_Reso
      * Prepare for abandoned report
      *
      * @param array<int|string> $storeIds
-     * @param array<int|string, mixed>|null $filter The filter of the grid, as the browser sent it
+     * @param AbandonedCartFilter|null $filter
      */
     public function prepareForAbandonedReport(array $storeIds, ?array $filter = null): static
     {
@@ -151,7 +158,7 @@ class Mage_Reports_Model_Resource_Quote_Collection extends Mage_Sales_Model_Reso
     /**
      * Add customer data
      *
-     * @param array<int|string, mixed>|null $filter The filter of the grid, as the browser sent it
+     * @param AbandonedCartFilter|null $filter
      */
     public function addCustomerData(?array $filter = null): static
     {
@@ -228,7 +235,7 @@ class Mage_Reports_Model_Resource_Quote_Collection extends Mage_Sales_Model_Reso
      * Add subtotals
      *
      * @param array<int|string>|string $storeIds Convert the subtotal to the global currency when this is an array
-     * @param array<int|string, mixed>|null $filter The filter of the grid, as the browser sent it
+     * @param AbandonedCartFilter|null $filter
      */
     public function addSubtotal(array|string $storeIds = '', ?array $filter = null): static
     {

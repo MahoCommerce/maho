@@ -31,26 +31,21 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract extends 
     /**
      * Rebuild index data by entities
      *
-     * @param int|array $processIds
-     * @return Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract
+     * @param array<int> $processIds the product IDs
      * @throws Exception
      */
-    public function reindexEntities($processIds)
+    public function reindexEntities(array $processIds): static
     {
         self::runWithTmpTableLock(function () use ($processIds): void {
             $adapter = $this->_getWriteAdapter();
 
             $this->clearTemporaryIndexTable();
 
-            if (!is_array($processIds)) {
-                $processIds = [$processIds];
-            }
-
-            $parentIds = $this->getRelationsByChild($processIds);
+            $parentIds = array_map(intval(...), $this->getRelationsByChild($processIds));
             if ($parentIds) {
                 $processIds = array_unique(array_merge($processIds, $parentIds));
             }
-            $childIds  = $this->getRelationsByParent($processIds);
+            $childIds  = array_map(intval(...), $this->getRelationsByParent($processIds));
             if ($childIds) {
                 $processIds = array_unique(array_merge($processIds, $childIds));
             }
@@ -107,6 +102,8 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract extends 
 
     /**
      * Prepare data index for indexable attributes
+     *
+     * @param array<int>|null $entityIds the product IDs, or null for all products
      */
     abstract protected function _prepareIndex(?array $entityIds = null, ?int $attributeId = null): static;
 
@@ -141,10 +138,9 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract extends 
     /**
      * Prepare data index for product relations
      *
-     * @param array $parentIds  the parent entity ids limitation
-     * @return Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract
+     * @param array<int>|null $parentIds the parent product IDs, or null for all products
      */
-    protected function _prepareRelationIndex($parentIds = null)
+    protected function _prepareRelationIndex(?array $parentIds = null): static
     {
         $write      = $this->_getWriteAdapter();
         $idxTable   = $this->getIdxTable();

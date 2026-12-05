@@ -464,7 +464,7 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
             if (is_array($cartData)) {
                 foreach ($cartData as $index => $data) {
                     if (isset($data['qty'])) {
-                        $cartData[$index]['qty'] = Mage::app()->getLocale()->normalizeNumber(trim($data['qty']));
+                        $cartData[$index]['qty'] = (float) Mage::app()->getLocale()->normalizeNumber(trim($data['qty']));
                     }
                 }
                 $cart = $this->_getCart();

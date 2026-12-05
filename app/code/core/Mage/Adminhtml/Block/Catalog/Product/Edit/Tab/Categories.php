@@ -13,7 +13,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
     /**
      * Cache for selected tree nodes
      *
-     * @var list<\Maho\Data\Tree\Node|null>|null the tree nodes of the categories of the product, null for a category that the tree does not hold
+     * @var list<\Maho\Data\Tree\Node>|null the tree nodes of the categories of the product
      */
     protected ?array $_selectedNodes = null;
 
@@ -103,11 +103,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
     protected function _isParentSelectedCategory($node)
     {
         foreach ($this->_getSelectedNodes() as $selected) {
-            if ($selected) {
-                $pathIds = explode('/', $selected->getPathId());
-                if (in_array($node->getId(), $pathIds)) {
-                    return true;
-                }
+            if (in_array($node->getId(), explode('/', $selected->getPathId()))) {
+                return true;
             }
         }
 
@@ -117,7 +114,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
     /**
      * Returns array with nodes those are selected (contain current product)
      *
-     * @return list<\Maho\Data\Tree\Node|null> the tree nodes of the categories of the product, null for a category that the tree does not hold
+     * @return list<\Maho\Data\Tree\Node> the tree nodes of the categories of the product that the tree holds
      */
     protected function _getSelectedNodes(): array
     {
@@ -125,8 +122,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
             $this->_selectedNodes = [];
             $root = $this->getRoot();
             foreach ($this->getCategoryIds() as $categoryId) {
-                if ($root) {
-                    $this->_selectedNodes[] = $root->getTree()->getNodeById($categoryId);
+                if ($root && $node = $root->getTree()->getNodeById($categoryId)) {
+                    $this->_selectedNodes[] = $node;
                 }
             }
         }

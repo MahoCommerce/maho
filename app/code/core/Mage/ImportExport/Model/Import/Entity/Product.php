@@ -1566,7 +1566,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     {
         if (is_null($this->_fileUploader)) {
             $this->_fileUploader    = new Mage_ImportExport_Model_Import_Uploader();
-            $this->_fileUploader->setTrustedMedia((bool) ($this->_parameters['trusted_media'] ?? false));
+            $this->_fileUploader->setTrustedMedia($this->_parameters['trusted_media'] ?? false);
             $this->_fileUploader->init();
 
             // With no media_dir the images are below import/ on the media mount, which has no local folder on a bucket

@@ -270,7 +270,7 @@ describe('layered navigation block', function () {
             }
 
             #[\Override]
-            public function getFilters()
+            public function getFilters(): array
             {
                 return [new \Maho\DataObject(['items_count' => 1])];
             }

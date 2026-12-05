@@ -128,9 +128,9 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
     /**
      * Store configuration cache
      *
-     * @var array|null
+     * @var array<string, mixed>|null the configuration values, by configuration path
      */
-    protected $_configCache = null;
+    protected ?array $_configCache = null;
 
     /**
      * Config paths that this store read, whose value is or contains a value with an encrypted backend model.
@@ -143,30 +143,30 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
     /**
      * Base nodes of store configuration cache
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_configCacheBaseNodes = [];
+    protected array $_configCacheBaseNodes = [];
 
     /**
      * Directory cache
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected $_dirCache = [];
+    protected array $_dirCache = [];
 
     /**
      * URL cache
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected $_urlCache = [];
+    protected array $_urlCache = [];
 
     /**
      * Base URL cache
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected $_baseUrlCache = [];
+    protected array $_baseUrlCache = [];
 
     /**
      * Session entity
@@ -307,9 +307,10 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Get the basic configuration nodes for this store view
-     * @return array
+     *
+     * @return array<string, mixed> the configuration values, by configuration path
      */
-    public function getConfigCache()
+    public function getConfigCache(): array
     {
         $data = [];
 
@@ -322,10 +323,10 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Sets the internal configuration cache for this store view
-     * @param array $data
-     * @return $this
+     *
+     * @param array<string, mixed> $data
      */
-    public function setConfigCache($data)
+    public function setConfigCache(array $data): static
     {
         $this->_configCache = $data;
         return $this;
@@ -486,11 +487,9 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
     /**
      * Retrieve url using store configuration specific
      *
-     * @param   string $route
-     * @param   array $params
-     * @return  string
+     * @param array<string, mixed> $params
      */
-    public function getUrl($route = '', $params = [])
+    public function getUrl(?string $route = '', array $params = []): string
     {
         /** @var Mage_Core_Model_Url $url */
         $url = Mage::getModel('core/url')
@@ -846,10 +845,9 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      * If base currency is not allowed in current website config scope,
      * then it can be disabled with $skipBaseNotAllowed
      *
-     * @param bool $skipBaseNotAllowed
-     * @return array
+     * @return array<int, string>
      */
-    public function getAvailableCurrencyCodes($skipBaseNotAllowed = false)
+    public function getAvailableCurrencyCodes(bool $skipBaseNotAllowed = false): array
     {
         $codes = $this->getData('available_currency_codes');
         if (is_null($codes)) {

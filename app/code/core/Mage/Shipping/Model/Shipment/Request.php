@@ -318,7 +318,7 @@ class Mage_Shipping_Model_Shipment_Request extends \Maho\DataObject
     }
 
     /**
-     * @param array<int|string, array{params: array<string, mixed>, items: array<int|string, array<string, mixed>>}>|null $value
+     * @param array<int, array{params: array<string, string|int|float|null>, items: array<int, array<string, string|int|float|null>>}>|null $value the packages by package number, each with its parameters and its items by item ID
      */
     public function setPackages(?array $value): static
     {

@@ -11,8 +11,8 @@
 /**
  * One entry of the order history tab: a status comment, an invoice, a credit memo, a shipment or a tracking number.
  * - title: the label of the entry
- * - notified: the customer notification flag of the entry, null when the entry has none
- * @phpstan-type HistoryItem array{title: string, notified: bool|int|null, comment: ?string, created_at: DateTimeInterface}
+ * - notified: 1 when the store notified the customer, 0 when it did not, 2 when a notification does not apply
+ * @phpstan-type HistoryItem array{title: string, notified: int, comment: ?string, created_at: DateTimeInterface}
  */
 class Mage_Adminhtml_Block_Sales_Order_View_Tab_History extends Mage_Adminhtml_Block_Template implements Mage_Adminhtml_Block_Widget_Tab_Interface
 {
@@ -47,7 +47,7 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_History extends Mage_Adminhtml_B
         foreach ($order->getAllStatusHistory() as $orderComment) {
             $history[] = $this->_prepareHistoryItem(
                 $orderComment->getStatusLabel(),
-                $orderComment->getIsCustomerNotified(),
+                (int) $orderComment->getIsCustomerNotified(),
                 $orderComment->getCreatedAtDate(),
                 $orderComment->getComment(),
             );
@@ -56,14 +56,14 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_History extends Mage_Adminhtml_B
         foreach ($order->getCreditmemosCollection() as $memo) {
             $history[] = $this->_prepareHistoryItem(
                 $this->__('Credit memo #%s created', $memo->getIncrementId()),
-                $memo->getEmailSent(),
+                (int) $memo->getEmailSent(),
                 $memo->getCreatedAtDate(),
             );
 
             foreach ($memo->getCommentsCollection() as $comment) {
                 $history[] = $this->_prepareHistoryItem(
                     $this->__('Credit memo #%s comment added', $memo->getIncrementId()),
-                    $comment->getIsCustomerNotified(),
+                    (int) $comment->getIsCustomerNotified(),
                     $comment->getCreatedAtDate(),
                     $comment->getComment(),
                 );
@@ -73,14 +73,14 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_History extends Mage_Adminhtml_B
         foreach ($order->getShipmentsCollection() as $shipment) {
             $history[] = $this->_prepareHistoryItem(
                 $this->__('Shipment #%s created', $shipment->getIncrementId()),
-                $shipment->getEmailSent(),
+                (int) $shipment->getEmailSent(),
                 $shipment->getCreatedAtDate(),
             );
 
             foreach ($shipment->getCommentsCollection() as $comment) {
                 $history[] = $this->_prepareHistoryItem(
                     $this->__('Shipment #%s comment added', $shipment->getIncrementId()),
-                    $comment->getIsCustomerNotified(),
+                    (int) $comment->getIsCustomerNotified(),
                     $comment->getCreatedAtDate(),
                     $comment->getComment(),
                 );
@@ -90,14 +90,14 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_History extends Mage_Adminhtml_B
         foreach ($order->getInvoiceCollection() as $invoice) {
             $history[] = $this->_prepareHistoryItem(
                 $this->__('Invoice #%s created', $invoice->getIncrementId()),
-                $invoice->getEmailSent(),
+                (int) $invoice->getEmailSent(),
                 $invoice->getCreatedAtDate(),
             );
 
             foreach ($invoice->getCommentsCollection() as $comment) {
                 $history[] = $this->_prepareHistoryItem(
                     $this->__('Invoice #%s comment added', $invoice->getIncrementId()),
-                    $comment->getIsCustomerNotified(),
+                    (int) $comment->getIsCustomerNotified(),
                     $comment->getCreatedAtDate(),
                     $comment->getComment(),
                 );
@@ -107,7 +107,7 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_History extends Mage_Adminhtml_B
         foreach ($order->getTracksCollection() as $track) {
             $history[] = $this->_prepareHistoryItem(
                 $this->__('Tracking number %s for %s assigned', $track->getNumber(), $track->getTitle()),
-                false,
+                0,
                 $track->getCreatedAtDate(),
             );
         }
@@ -149,10 +149,7 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_History extends Mage_Adminhtml_B
      */
     public function isItemNotified(array $item, bool $isSimpleCheck = true): bool
     {
-        if ($isSimpleCheck) {
-            return !empty($item['notified']);
-        }
-        return isset($item['notified']) && $item['notified'] !== false;
+        return !$isSimpleCheck || $item['notified'] !== 0;
     }
 
     /**
@@ -177,7 +174,7 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_History extends Mage_Adminhtml_B
      *
      * @return HistoryItem
      */
-    protected function _prepareHistoryItem(string $label, bool|int|null $notified, DateTimeInterface $created, ?string $comment = ''): array
+    protected function _prepareHistoryItem(string $label, int $notified, DateTimeInterface $created, ?string $comment = ''): array
     {
         return [
             'title'      => $label,
