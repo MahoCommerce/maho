@@ -18,13 +18,6 @@ declare(strict_types=1);
 class Mage_Bundle_Block_Catalog_Product_View_Type_Bundle_Option extends Mage_Bundle_Block_Catalog_Product_Price
 {
     /**
-     * The preconfigured selection of the option, see _getSelectedOptions()
-     *
-     * @var int|string|array<int|string>|null
-     */
-    protected int|string|array|null $_selectedOptions = null;
-
-    /**
      * Show if option has a single selection
      *
      * @var bool|null
@@ -63,11 +56,11 @@ class Mage_Bundle_Block_Catalog_Product_View_Type_Bundle_Option extends Mage_Bun
             && $this->getProduct()->getPreconfiguredValues()
                     ->getData('bundle_option_qty/' . $option->getId());
 
-        if (empty($selectedOptions) && $default) {
+        if ($selectedOptions === null && $default) {
             $_defaultQty = $default->getSelectionQty() * 1;
             $_canChangeQty = $default->getSelectionCanChangeQty();
-        } elseif (!$inPreConfigured && $selectedOptions && is_numeric($selectedOptions)) {
-            $selectedSelection = $option->getSelectionById($selectedOptions);
+        } elseif (!$inPreConfigured && $selectedOptions !== null && count($selectedOptions) === 1) {
+            $selectedSelection = $option->getSelectionById($selectedOptions[0]);
             if ($selectedSelection) {
                 $_defaultQty = $selectedSelection->getSelectionQty() * 1;
                 $_canChangeQty = $selectedSelection->getSelectionCanChangeQty();
@@ -87,30 +80,27 @@ class Mage_Bundle_Block_Catalog_Product_View_Type_Bundle_Option extends Mage_Bun
     }
 
     /**
-     * Return the selection ID or the selection IDs of the option in the preconfigured buy request, as the request
-     * holds them. Return 'None' when the option is not required and has no selection, and an empty array when the
-     * product has no preconfigured values.
+     * Return the IDs of the selections that the preconfigured buy request chooses for the option. The list is empty
+     * when the option is not required and the request chooses no selection. Return null when the product has no
+     * preconfigured value for the option: then the default selections apply.
      *
-     * @return int|string|array<int|string>
+     * @return list<int>|null
      */
-    protected function _getSelectedOptions(): int|string|array
+    protected function _getSelectedOptions(): ?array
     {
-        if (is_null($this->_selectedOptions)) {
-            $this->_selectedOptions = [];
-            $option = $this->getOption();
-
-            if ($this->getProduct()->hasPreconfiguredValues()) {
-                $configValue = $this->getProduct()->getPreconfiguredValues()
-                    ->getData('bundle_option/' . $option->getId());
-                if ($configValue) {
-                    $this->_selectedOptions = $configValue;
-                } elseif (!$option->getRequired()) {
-                    $this->_selectedOptions = 'None';
-                }
-            }
+        $option = $this->getOption();
+        if (!$this->getProduct()->hasPreconfiguredValues()) {
+            return null;
         }
 
-        return $this->_selectedOptions;
+        $configValue = $this->getProduct()->getPreconfiguredValues()->getData('bundle_option/' . $option->getId());
+        if (!$configValue) {
+            return $option->getRequired() ? null : [];
+        }
+        if (is_array($configValue)) {
+            return array_values(array_map(intval(...), $configValue));
+        }
+        return is_numeric($configValue) ? [(int) $configValue] : null;
     }
 
     /**
@@ -122,16 +112,10 @@ class Mage_Bundle_Block_Catalog_Product_View_Type_Bundle_Option extends Mage_Bun
     protected function _isSelected($selection)
     {
         $selectedOptions = $this->_getSelectedOptions();
-        if (is_numeric($selectedOptions)) {
-            return ($selection->getSelectionId() == $this->_getSelectedOptions());
+        if ($selectedOptions === null) {
+            return $selection->getIsDefault() && $selection->isSaleable();
         }
-        if (is_array($selectedOptions) && !empty($selectedOptions)) {
-            return in_array($selection->getSelectionId(), $this->_getSelectedOptions());
-        }
-        if ($selectedOptions === 'None') {
-            return false;
-        }
-        return ($selection->getIsDefault() && $selection->isSaleable());
+        return in_array((int) $selection->getSelectionId(), $selectedOptions, true);
     }
 
     /**
