@@ -118,7 +118,7 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
     /**
      * Prepare temporary price index data for bundle products by price type
      *
-     * @param int|array<mixed>|null $entityIds the entity ids limitatation
+     * @param array<int|string>|int|null $entityIds the entity ids limitatation
      */
     protected function _prepareBundlePriceByType(int $priceType, int|array|null $entityIds = null): static
     {
@@ -513,7 +513,7 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
     /**
      * Prepare temporary index price for bundle products
      *
-     * @param int|array<mixed>|null $entityIds  the entity ids limitation
+     * @param array<int|string>|int|null $entityIds  the entity ids limitation
      */
     protected function _prepareBundlePrice(int|array|null $entityIds = null): static
     {
@@ -555,7 +555,7 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
      *
      * @see Mage_Catalog_Model_Resource_Product_Indexer_Price::_prepareTierPriceIndex
      *
-     * @param int|array<mixed>|null $entityIds
+     * @param array<int|string>|int|null $entityIds
      */
     protected function _prepareTierPriceIndex(int|array|null $entityIds = null): static
     {
@@ -616,7 +616,7 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
      *
      * @see Mage_Catalog_Model_Resource_Product_Indexer_Price::_prepareGroupPriceIndex
      *
-     * @param int|array<mixed>|null $entityIds
+     * @param array<int|string>|int|null $entityIds
      */
     protected function _prepareGroupPriceIndex(int|array|null $entityIds = null): static
     {

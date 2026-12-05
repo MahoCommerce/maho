@@ -8,6 +8,9 @@
  * @package Mage_Bundle
  */
 
+/**
+ * @phpstan-type BundleOptionInfo array{option_id: int|string, label: ?string, value: list<array{title: ?string, qty: float|string, price: float}>}
+ */
 abstract class Mage_Bundle_Model_Sales_Order_Pdf_Items_Abstract extends Mage_Sales_Model_Order_Pdf_Items_Abstract
 {
     /**
@@ -141,7 +144,7 @@ abstract class Mage_Bundle_Model_Sales_Order_Pdf_Items_Abstract extends Mage_Sal
      * Retrieve Bundle Options
      *
      * @param \Maho\DataObject $item
-     * @return array<int|string, array<string, mixed>>
+     * @return array<int, BundleOptionInfo>
      */
     public function getBundleOptions($item = null): array
     {

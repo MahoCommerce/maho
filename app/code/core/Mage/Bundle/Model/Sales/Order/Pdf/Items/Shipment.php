@@ -6,6 +6,9 @@
  * @package Mage_Bundle
  */
 
+/**
+ * @phpstan-import-type BundleOptionInfo from Mage_Bundle_Model_Sales_Order_Pdf_Items_Abstract
+ */
 class Mage_Bundle_Model_Sales_Order_Pdf_Items_Shipment extends Mage_Bundle_Model_Sales_Order_Pdf_Items_Abstract
 {
     public function __construct()
@@ -41,7 +44,7 @@ class Mage_Bundle_Model_Sales_Order_Pdf_Items_Shipment extends Mage_Bundle_Model
      * Get bundle options for display
      *
      * @param \Maho\DataObject $item
-     * @return array<int|string, array<string, mixed>>
+     * @return array<int, BundleOptionInfo>
      */
     #[\Override]
     public function getBundleOptions($item = null): array

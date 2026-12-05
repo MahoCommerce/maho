@@ -10,6 +10,9 @@
 
 declare(strict_types=1);
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Price
 {
     public const int PRICE_TYPE_FIXED = 1;
@@ -577,7 +580,7 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
      *
      * @param float|null $qty
      * @param Mage_Catalog_Model_Product $product
-     * @return float|array<int, array<string, mixed>>
+     * @return float|array<int|string, array{price_id?: DbValue, website_id?: DbValue, all_groups?: DbValue, cust_group: DbValue, price: DbValue, price_qty: DbValue, website_price: DbValue, is_percent?: bool|int}>
      * @throws Mage_Core_Exception
      */
     #[\Override]

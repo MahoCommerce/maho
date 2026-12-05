@@ -249,7 +249,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
     /**
      * Retrieve Configurable Attributes as array
      *
-     * @return list<array{id: int|string|null, label: ?string, use_default: ?int, position: ?int, values: list<array<string, mixed>>, attribute_id: int|string|null, attribute_code: ?string, frontend_label: ?string, store_label: ?string}>
+     * @return list<array{id: int|string|null, label: ?string, use_default: ?int, position: ?int, values: list<array{product_super_attribute_id: int|string|null, value_index: int|string, label: string, default_label: string, store_label: string, is_percent: DbValue, pricing_value: DbValue, use_default_value: bool, order: int, value_id?: DbValue}>, attribute_id: int|string|null, attribute_code: ?string, frontend_label: ?string, store_label: ?string}>
      */
     public function getConfigurableAttributesAsArray(?Mage_Catalog_Model_Product $product = null): array
     {
