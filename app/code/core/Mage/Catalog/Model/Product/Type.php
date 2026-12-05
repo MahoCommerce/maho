@@ -8,6 +8,9 @@
  * @package Mage_Catalog
  */
 
+/**
+ * @phpstan-type TypeConfig array{label: string, model?: string, price_model?: string, composite?: string, index_priority?: string, '@'?: array<string, string>, ...<string, mixed>}
+ */
 class Mage_Catalog_Model_Product_Type
 {
     /**
@@ -23,10 +26,20 @@ class Mage_Catalog_Model_Product_Type
     public const string DEFAULT_TYPE_MODEL    = 'catalog/product_type_simple';
     public const string DEFAULT_PRICE_MODEL   = 'catalog/product_type_price';
 
+    /**
+     * @var array<string, TypeConfig>|null
+     */
     protected static ?array $_types = null;
+
+    /**
+     * @var list<string>|null
+     */
     protected static ?array $_compositeTypes = null;
     /** @var array<string, Mage_Catalog_Model_Product_Type_Price>|null */
     protected static ?array $_priceModels = null;
+    /**
+     * @var array<string, TypeConfig>|null
+     */
     protected static ?array $_typesPriority = null;
 
     /**
@@ -80,9 +93,9 @@ class Mage_Catalog_Model_Product_Type
     }
 
     /**
-     * @return array
+     * @return array<string, string>
      */
-    public static function getOptionArray()
+    public static function getOptionArray(): array
     {
         $options = [];
         foreach (self::getTypes() as $typeId => $type) {
@@ -92,15 +105,18 @@ class Mage_Catalog_Model_Product_Type
         return $options;
     }
 
+    /**
+     * @return array<string, string>
+     */
     public static function toOptionArray(): array
     {
         return self::getOptionArray();
     }
 
     /**
-     * @return array
+     * @return array<int|string, array{value: '', label: ''}|string>
      */
-    public static function getAllOption()
+    public static function getAllOption(): array
     {
         $options = self::getOptionArray();
         array_unshift($options, ['value' => '', 'label' => '']);
@@ -108,9 +124,9 @@ class Mage_Catalog_Model_Product_Type
     }
 
     /**
-     * @return array
+     * @return list<array{value: string, label: string}>
      */
-    public static function getAllOptions()
+    public static function getAllOptions(): array
     {
         $res = [];
         $res[] = ['value' => '', 'label' => ''];
@@ -124,9 +140,9 @@ class Mage_Catalog_Model_Product_Type
     }
 
     /**
-     * @return array
+     * @return list<array{value: string, label: string}>
      */
-    public static function getOptions()
+    public static function getOptions(): array
     {
         $res = [];
         foreach (self::getOptionArray() as $index => $value) {
@@ -149,9 +165,9 @@ class Mage_Catalog_Model_Product_Type
     }
 
     /**
-     * @return array|string
+     * @return array<string, TypeConfig>
      */
-    public static function getTypes()
+    public static function getTypes(): array
     {
         if (is_null(self::$_types)) {
             $productTypes = Mage::getConfig()->getNode('global/catalog/product/type')->asArray();
@@ -169,9 +185,9 @@ class Mage_Catalog_Model_Product_Type
     /**
      * Return composite product type Ids
      *
-     * @return array
+     * @return list<string>
      */
-    public static function getCompositeTypes()
+    public static function getCompositeTypes(): array
     {
         if (is_null(self::$_compositeTypes)) {
             self::$_compositeTypes = [];
@@ -188,9 +204,9 @@ class Mage_Catalog_Model_Product_Type
     /**
      * Return product types by type indexing priority
      *
-     * @return array
+     * @return array<string, TypeConfig>
      */
-    public static function getTypesByPriority()
+    public static function getTypesByPriority(): array
     {
         if (is_null(self::$_typesPriority)) {
             self::$_typesPriority = [];

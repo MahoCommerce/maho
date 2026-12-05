@@ -28,11 +28,11 @@ class Mage_Catalog_Model_Product_Website extends Mage_Core_Model_Abstract
     /**
      * Removes products from websites
      *
-     * @param array $websiteIds
-     * @param array $productIds
+     * @param list<int|string> $websiteIds
+     * @param list<int|string> $productIds
      * @return $this
      */
-    public function removeProducts($websiteIds, $productIds)
+    public function removeProducts(array $websiteIds, array $productIds): static
     {
         try {
             $this->_getResource()->removeProducts($websiteIds, $productIds);
@@ -47,11 +47,11 @@ class Mage_Catalog_Model_Product_Website extends Mage_Core_Model_Abstract
     /**
      * Add products to websites
      *
-     * @param array $websiteIds
-     * @param array $productIds
+     * @param list<int|string> $websiteIds
+     * @param list<int|string> $productIds
      * @return $this
      */
-    public function addProducts($websiteIds, $productIds)
+    public function addProducts(array $websiteIds, array $productIds): static
     {
         try {
             $this->_getResource()->addProducts($websiteIds, $productIds);
@@ -67,10 +67,10 @@ class Mage_Catalog_Model_Product_Website extends Mage_Core_Model_Abstract
      * Retrieve product websites
      * Return array with key as product ID and value array of websites
      *
-     * @param int|array $productIds
-     * @return array
+     * @param int|string|array<int|string> $productIds
+     * @return array<int, list<int>>
      */
-    public function getWebsites($productIds)
+    public function getWebsites(int|string|array $productIds): array
     {
         return $this->_getResource()->getWebsites($productIds);
     }

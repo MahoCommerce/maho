@@ -13,9 +13,9 @@ class Mage_Catalog_Model_Resource_Product_Status extends Mage_Core_Model_Resourc
     /**
      * Product attribute cache
      *
-     * @var array
+     * @var array<string, Mage_Eav_Model_Entity_Attribute_Abstract>
      */
-    protected $_productAttributes  = [];
+    protected array $_productAttributes = [];
 
     #[\Override]
     protected function _construct(): void
@@ -123,11 +123,10 @@ class Mage_Catalog_Model_Resource_Product_Status extends Mage_Core_Model_Resourc
      * Retrieve Product(s) status for store
      * Return array where key is a product_id, value - status
      *
-     * @param array|int $productIds
-     * @param int $storeId
-     * @return array
+     * @param int|string|array<int|string> $productIds
+     * @return array<int, int>
      */
-    public function getProductStatus($productIds, $storeId = null)
+    public function getProductStatus(int|string|array $productIds, int|string|null $storeId = null): array
     {
         $statuses = [];
 
@@ -169,9 +168,9 @@ class Mage_Catalog_Model_Resource_Product_Status extends Mage_Core_Model_Resourc
 
         foreach ($productIds as $productId) {
             if (isset($rows[$productId])) {
-                $statuses[$productId] = $rows[$productId];
+                $statuses[(int) $productId] = (int) $rows[$productId];
             } else {
-                $statuses[$productId] = -1;
+                $statuses[(int) $productId] = -1;
             }
         }
 

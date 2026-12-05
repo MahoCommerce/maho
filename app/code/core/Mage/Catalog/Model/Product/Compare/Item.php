@@ -149,9 +149,9 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
     /**
      * Retrieve data for save
      *
-     * @return array
+     * @return array{customer_id: int|string|null, visitor_id: int|string|null, product_id: ?int}
      */
-    public function getDataForSave()
+    public function getDataForSave(): array
     {
         $data = [];
         $data['customer_id'] = $this->getCustomerId();
