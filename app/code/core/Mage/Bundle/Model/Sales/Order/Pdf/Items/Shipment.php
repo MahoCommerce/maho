@@ -41,18 +41,6 @@ class Mage_Bundle_Model_Sales_Order_Pdf_Items_Shipment extends Mage_Bundle_Model
     }
 
     /**
-     * Get bundle options for display
-     *
-     * @param \Maho\DataObject $item
-     * @return array<int, BundleOptionInfo> the bundle options of the order item by option ID
-     */
-    #[\Override]
-    public function getBundleOptions($item = null): array
-    {
-        return parent::getBundleOptions($item ?? $this->getItem());
-    }
-
-    /**
      * Get formatted value HTML for bundle child item
      */
     #[\Override]

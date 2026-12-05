@@ -148,12 +148,11 @@ abstract class Mage_Bundle_Model_Sales_Order_Pdf_Items_Abstract extends Mage_Sal
     }
 
     /**
-     * Retrieve Bundle Options
+     * Return the bundle options of the order item of this PDF item
      *
-     * @param \Maho\DataObject $item
-     * @return array<int, BundleOptionInfo> the bundle options of the order item by option ID
+     * @return array<int, BundleOptionInfo> the bundle options by option ID
      */
-    public function getBundleOptions($item = null): array
+    public function getBundleOptions(): array
     {
         return $this->getOrderItem()->getProductOptions()['bundle_options'] ?? [];
     }

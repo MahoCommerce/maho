@@ -419,15 +419,11 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
     /**
      * Calculate selection price for front view (with applied special of bundle)
      *
-     * @param Mage_Catalog_Model_Product $bundleProduct
-     * @param Mage_Catalog_Model_Product $selectionProduct
-     * @param float $qty
-     * @return float
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getSelectionPreFinalPrice($bundleProduct, $selectionProduct, $qty = null)
+    public function getSelectionPreFinalPrice(Mage_Catalog_Model_Product $bundleProduct, Mage_Catalog_Model_Product $selectionProduct, ?float $qty = null): float
     {
-        return $this->getSelectionFinalTotalPrice($bundleProduct, $selectionProduct, 0, $qty === null ? null : (float) $qty);
+        return $this->getSelectionFinalTotalPrice($bundleProduct, $selectionProduct, 0, $qty);
     }
 
     /**

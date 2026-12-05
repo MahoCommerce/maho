@@ -37,16 +37,6 @@ class Mage_Bundle_Model_Sales_Order_Pdf_Items_Creditmemo extends Mage_Bundle_Mod
         return $bundleChildren;
     }
 
-    /**
-     * @param \Maho\DataObject $item
-     * @return array<int, BundleOptionInfo> the bundle options of the order item by option ID
-     */
-    #[\Override]
-    public function getBundleOptions($item = null): array
-    {
-        return parent::getBundleOptions($item ?? $this->getItem());
-    }
-
     #[\Override]
     public function canShowPriceInfo(mixed $item): bool
     {
