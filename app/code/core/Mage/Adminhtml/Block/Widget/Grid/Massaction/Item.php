@@ -8,6 +8,10 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * @phpstan-import-type AdditionalField from Mage_Adminhtml_Block_Widget_Grid_Massaction_Item_Additional_Interface
+ * @phpstan-type MassactionItem array{label: string, url: string, confirm?: string, complete?: string, selected?: bool, group?: string, additional?: string|Mage_Core_Block_Abstract|array<string, AdditionalField>}
+ */
 class Mage_Adminhtml_Block_Widget_Grid_Massaction_Item extends Mage_Adminhtml_Block_Widget
 {
     protected ?Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract $_massaction = null;
@@ -56,13 +60,13 @@ class Mage_Adminhtml_Block_Widget_Grid_Massaction_Item extends Mage_Adminhtml_Bl
     }
 
     /**
-     * @param array<string, array<string, mixed>>|array{type: string, config: array<string, array<string, mixed>>} $config
+     * @param array<string, AdditionalField> $config
      */
     protected function _createFromConfig(array $config): Mage_Adminhtml_Block_Widget_Grid_Massaction_Item_Additional_Default
     {
         /** @var Mage_Adminhtml_Block_Widget_Grid_Massaction_Item_Additional_Default $block */
         $block = $this->getLayout()->createBlock('adminhtml/widget_grid_massaction_item_additional_default');
-        $block->createFromConfiguration(isset($config['type']) ? $config['config'] : $config);
+        $block->createFromConfiguration($config);
         return $block;
     }
 

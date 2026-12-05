@@ -16,6 +16,7 @@ use Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract as MassAction;
  * Grid widget massaction block
  *
  * @package    Mage_Adminhtml
+ * @phpstan-import-type MassactionItem from Mage_Adminhtml_Block_Widget_Grid_Massaction_Item
  */
 abstract class Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract extends Mage_Adminhtml_Block_Widget
 {
@@ -80,15 +81,7 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract extends Mage
     /**
      * Add new massaction item
      *
-     * $item = [
-     *      'label'    => string,
-     *      'complete' => string, // Only for ajax enabled grid (optional)
-     *      'url'      => string,
-     *      'confirm'  => string, // text of confirmation of this action (optional)
-     *      'additional' => string|array|Mage_Core_Block_Abstract // (optional)
-     * ];
-     *
-     * @param array<string, mixed> $item
+     * @param MassactionItem $item
      */
     public function addItem(string $itemId, array $item): static
     {

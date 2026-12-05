@@ -8,6 +8,9 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * @phpstan-type AccordionItem array{title: string, content?: string|Mage_Core_Block_Abstract, content_url?: string, ajax?: bool, open?: bool, class?: string}
+ */
 class Mage_Adminhtml_Block_Widget_Accordion extends Mage_Adminhtml_Block_Widget
 {
     /**
@@ -30,7 +33,7 @@ class Mage_Adminhtml_Block_Widget_Accordion extends Mage_Adminhtml_Block_Widget
     }
 
     /**
-     * @param array<string, mixed> $config
+     * @param AccordionItem $config
      */
     public function addItem(string $itemId, array $config): static
     {

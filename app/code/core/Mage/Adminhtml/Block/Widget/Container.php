@@ -8,6 +8,9 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * @phpstan-type ButtonData array{label?: string, title?: string, onclick?: string, on_click?: string, class?: string, id?: string, name?: string, element_name?: string, type?: string, style?: string, value?: string, disabled?: bool, aria_labelledby?: string, before_html?: string, after_html?: string, area?: string|null, sort_order?: int, level?: int}
+ */
 class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Template
 {
     /**
@@ -18,9 +21,9 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
     protected $_controller = 'empty';
 
     /**
-     * The data of each button, by level and by button ID
+     * The data of each button, by level and by button ID. updateButton() can write any key.
      *
-     * @var array<int, array<string, array<string, mixed>>>
+     * @var array<int, array<string, array<string, string|int|bool|null>>>
      */
     protected array $_buttons = [
         -1  => [],
@@ -38,7 +41,7 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
     /**
      * Add a button
      *
-     * @param array<string, mixed> $data
+     * @param ButtonData $data
      * @param string|null $area area, that button should be displayed in ('header', 'footer', null)
      */
     protected function _addButton(string $id, array $data, int $level = 0, int $sortOrder = 0, ?string $area = 'header'): static
@@ -57,7 +60,7 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
     /**
      * Public wrapper for protected _addButton method
      *
-     * @param array<string, mixed> $data
+     * @param ButtonData $data
      * @param string|null $area area, that button should be displayed in ('header', 'footer', null)
      */
     public function addButton(string $id, array $data, int $level = 0, int $sortOrder = 0, ?string $area = 'header'): static

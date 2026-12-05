@@ -8,6 +8,9 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * @phpstan-type TabData array{label?: string, title?: string, content?: string, url?: string, class?: string, active?: bool, code?: string|null, after?: string, is_hidden?: bool, skip_generate_content?: bool, tab_id?: string}
+ */
 class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
 {
     /**
@@ -81,7 +84,7 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
     /**
      * Add new tab after another
      *
-     * @param string|array<string, mixed>|\Maho\DataObject $tab
+     * @param string|TabData|\Maho\DataObject $tab
      */
     public function addTabAfter(string $tabId, string|array|\Maho\DataObject $tab, string $afterTabId): void
     {
@@ -92,7 +95,7 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
     /**
      * Add new tab
      *
-     * @param string|array<string, mixed>|\Maho\DataObject $tab
+     * @param string|TabData|\Maho\DataObject $tab
      */
     public function addTab(string $tabId, string|array|\Maho\DataObject $tab): static
     {
