@@ -67,9 +67,9 @@ class Mage_Sales_Model_Order_Status extends Mage_Core_Model_Abstract
     /**
      * Getter for status labels per store
      *
-     * @return array
+     * @return array<int, string> The label of the status for each store ID
      */
-    public function getStoreLabels()
+    public function getStoreLabels(): array
     {
         if ($this->hasData('store_labels')) {
             return $this->_getData('store_labels');

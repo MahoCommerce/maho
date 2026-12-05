@@ -30,6 +30,7 @@ declare(strict_types=1);
  * @method $this unsPriceInclTax()
  * @method $this unsRowTotalInclTax()
  * @phpstan-import-type CalculationStep from Mage_Tax_Model_Resource_Calculation
+ * @phpstan-import-type ProductOptions from Mage_Sales_Model_Order_Item
  */
 abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abstract implements Mage_Catalog_Model_Product_Configuration_Item_Interface
 {
@@ -1032,7 +1033,7 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
     }
 
     /**
-     * @return array<string, mixed>|null
+     * @return ProductOptions|null
      */
     public function getProductOrderOptions(): ?array
     {

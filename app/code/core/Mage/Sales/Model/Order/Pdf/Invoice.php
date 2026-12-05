@@ -10,6 +10,9 @@
 
 declare(strict_types=1);
 
+/**
+ * @extends Mage_Sales_Model_Order_Pdf_Abstract<Mage_Sales_Model_Order_Invoice>
+ */
 class Mage_Sales_Model_Order_Pdf_Invoice extends Mage_Sales_Model_Order_Pdf_Abstract
 {
     /**
@@ -46,7 +49,7 @@ class Mage_Sales_Model_Order_Pdf_Invoice extends Mage_Sales_Model_Order_Pdf_Abst
     /**
      * Return PDF document
      *
-     * @param array|\Maho\Data\Collection $invoices Array or collection of invoices
+     * @param array<Mage_Sales_Model_Order_Invoice>|\Maho\Data\Collection<Mage_Sales_Model_Order_Invoice> $invoices Array or collection of invoices
      */
     #[\Override]
     public function getPdf(array|\Maho\Data\Collection $invoices = []): string

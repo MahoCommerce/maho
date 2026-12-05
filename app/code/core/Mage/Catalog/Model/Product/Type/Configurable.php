@@ -28,6 +28,7 @@
  * - attribute_id: the ID of the product attribute
  * - values: the option values of the attribute
  * @phpstan-type SuperAttributeData array{id: ?int, label: ?string, use_default: ?int, position: ?int, values: list<SuperAttributeValue>, attribute_id: int, attribute_code: ?string, frontend_label: ?string, store_label: ?string}
+ * @phpstan-import-type ProductOptions from Mage_Sales_Model_Order_Item
  */
 class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Product_Type_Abstract
 {
@@ -585,7 +586,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
     /**
      * Retrieve Selected Attributes info
      *
-     * @return list<array{label: ?string, value: string|list<string>|false}>
+     * @return list<array{label: string, value: string|list<string>}>
      */
     public function getSelectedAttributesInfo(?Mage_Catalog_Model_Product $product = null): array
     {
@@ -601,10 +602,11 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
                 if (isset($usedAttributes[$attributeId])) {
                     /** @var Mage_Catalog_Model_Product_Type_Configurable_Attribute $attribute */
                     $attribute = $usedAttributes[$attributeId];
-                    $label = $attribute->getLabel();
+                    $label = (string) $attribute->getLabel();
                     $value = $attribute->getProductAttribute();
                     if ($value->getSourceModel()) {
                         $value = $value->getSource()->getOptionText($attributeValue);
+                        $value = $value === false ? '' : $value;
                     } else {
                         $value = '';
                     }
@@ -753,7 +755,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      * Prepare additional options/information for order item which will be
      * created from this product
      *
-     * @return array<string, mixed>
+     * @return ProductOptions
      */
     #[\Override]
     public function getOrderOptions(?Mage_Catalog_Model_Product $product = null): array

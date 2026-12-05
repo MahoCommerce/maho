@@ -16,6 +16,7 @@
  * - option_label: the title of the bundle option
  * - option_id: the ID of the bundle option
  * @phpstan-type SelectionAttributes array<string, string|int|float|null>
+ * @phpstan-import-type ProductOptions from Mage_Sales_Model_Order_Item
  */
 class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abstract
 {
@@ -900,7 +901,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
      * Prepare additional options/information for order item which will be
      * created from this product
      *
-     * @return array<string, mixed>
+     * @return ProductOptions
      */
     #[\Override]
     public function getOrderOptions(?Mage_Catalog_Model_Product $product = null): array
