@@ -120,7 +120,6 @@ parameters:
                 - app/code/core/Mage/Core/Model/Layout/Element.php
                 - app/code/core/Mage/Core/Model/Layout/Update.php
                 - app/code/core/Mage/Core/Model/Layout/Validator.php
-                - app/code/core/Mage/Core/Model/Locale.php
                 - app/code/core/Mage/Core/Model/Locale/Config.php
                 - app/code/core/Mage/Core/Model/Log/Adapter.php
                 - app/code/core/Mage/Core/Model/Logger.php

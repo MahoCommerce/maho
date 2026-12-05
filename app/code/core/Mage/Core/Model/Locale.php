@@ -8,6 +8,11 @@
  * @package Mage_Core
  */
 
+/**
+ * @phpstan-type DayNames array{format: array{wide: array<string, string|false>, abbreviated: array<string, string|false>, narrow: array<string, string|false>}}
+ * @phpstan-type MonthNames array{format: array{wide: array<int, string|false>, abbreviated: array<int, string|false>, narrow: array<int, string|false>}}
+ * @phpstan-type FormatPatterns array{full: string|false, long: string|false, medium: string|false, short: string|false}
+ */
 class Mage_Core_Model_Locale extends \Maho\DataObject
 {
     public const string DEFAULT_LOCALE    = 'en_US';
@@ -86,11 +91,11 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
     protected $_localeCode;
 
     /**
-     * Emulated locales stack
+     * Emulated locales stack, false for an emulate() that changed nothing
      *
-     * @var array
+     * @var list<string|false>
      */
-    protected $_emulatedLocales = [];
+    protected array $_emulatedLocales = [];
 
     /**
      * The translator state before each emulate(), null for an emulate() that changed nothing
@@ -99,6 +104,7 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
      */
     private array $emulatedTranslatorStates = [];
 
+    /** @var array<string, array<string, NumberFormatter>> */
     protected static array $_currencyCache = [];
     /** @var NumberFormatter[] */
     protected static $_numberFormatterCache = [];
@@ -189,6 +195,8 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
 
     /**
      * Get options array for locale dropdown in current locale
+     *
+     * @return list<array{value: string, label: string}>
      */
     public function getOptionLocales(): array
     {
@@ -197,6 +205,8 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
 
     /**
      * Get translated to original locale options array for locale dropdown
+     *
+     * @return list<array{value: string, label: string}>
      */
     public function getTranslatedOptionLocales(): array
     {
@@ -206,7 +216,8 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
     /**
      * Get options array for locale dropdown
      *
-     * @param   bool $translatedName translation flag
+     * @param bool $translatedName translation flag
+     * @return list<array{value: string, label: string}>
      */
     protected function _getOptionLocales(bool $translatedName = false): array
     {
@@ -270,6 +281,8 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
 
     /**
      * Retrieve timezone option list
+     *
+     * @return list<array{value: string, label: string}>
      */
     public function getOptionTimezones(): array
     {
@@ -287,7 +300,10 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
     }
 
     /**
-     * Retrieve days of week option list
+     * Retrieve days of week option list. The value is the day number from 0 (Sunday) to 6, or the English
+     * day name in lowercase when $preserveCodes is true.
+     *
+     * @return ($preserveCodes is true ? list<array{label: string|false, value: string}> : list<array{label: string|false, value: int}>)
      */
     public function getOptionWeekdays(bool $preserveCodes = false, bool $ucFirstCode = false): array
     {
@@ -331,6 +347,8 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
 
     /**
      * Retrieve country option list
+     *
+     * @return list<array{value: string, label: string}>
      */
     public function getOptionCountries(): array
     {
@@ -348,6 +366,8 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
 
     /**
      * Retrieve currency option list
+     *
+     * @return list<array{value: string, label: string}>
      */
     public function getOptionCurrencies(): array
     {
@@ -370,6 +390,8 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
 
     /**
      * Retrieve all currency option list
+     *
+     * @return list<array{value: string, label: string}>
      */
     public function getOptionAllCurrencies(): array
     {
@@ -386,6 +408,8 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
 
     /**
      * Get currency list
+     *
+     * @return array<string, string> the currency names by currency code
      */
     protected function _getCurrencyList(): array
     {
@@ -420,6 +444,10 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
         return $currencies;
     }
 
+    /**
+     * @param list<array{value: string, label: string}> $option
+     * @return list<array{value: string, label: string}>
+     */
     protected function _sortOptionArray(array $option): array
     {
         $data = [];
@@ -430,7 +458,7 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
         $option = [];
         foreach ($data as $key => $label) {
             $option[] = [
-                'value' => $key,
+                'value' => (string) $key,
                 'label' => $label,
             ];
         }
@@ -439,6 +467,8 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
 
     /**
      * Retrieve array of allowed locales
+     *
+     * @return list<string>
      */
     public function getAllowLocales(): array
     {
@@ -447,6 +477,8 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
 
     /**
      * Retrieve array of allowed currencies
+     *
+     * @return list<string>
      */
     public function getAllowCurrencies(): array
     {
@@ -1069,6 +1101,8 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
     /**
      * Functions returns array with price formatting info for js function
      * formatCurrency in js/varien/js.js
+     *
+     * @return array{pattern: string, precision: int, requiredPrecision: int, decimalSymbol: string|false, groupSymbol: string|false, groupLength: int, integerRequired: int}
      */
     public function getJsPriceFormat(): array
     {
@@ -1165,7 +1199,17 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
      *
      * @param  string             $path   (Optional) Type of information to return
      * @param  string             $value  (Optional) Value for detail list
-     * @return array Array with the wished information in the given language
+     * @return ($path is 'language'|'script'|'country'|'territory'|'currency'|'currencytoname'|'currencysymbol'|'dateinterval'
+     *     ? array<string, string>
+     *     : ($path is 'timezone'
+     *         ? list<string>
+     *         : ($path is 'monthdays'
+     *             ? array<string, int>
+     *             : ($path is 'days'
+     *                 ? DayNames
+     *                 : ($path is 'month'
+     *                     ? MonthNames
+     *                     : ($path is 'dateformat'|'date'|'timeformat'|'time' ? FormatPatterns : array{}))))))
      */
     public function getTranslationList(?string $path = null, mixed $value = null): array
     {
