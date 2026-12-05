@@ -93,6 +93,7 @@ class Mage_Core_Model_Input_Filter
     public function addFilter(string $name, callable|string|array $filter, string $placement = 'append'): static
     {
         if ($placement == 'prepend') {
+            $this->_filters[$name] ??= [];
             array_unshift($this->_filters[$name], $filter);
         } else {
             $this->_filters[$name][] = $filter;
