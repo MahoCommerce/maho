@@ -16,6 +16,9 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\GraphQl\QueryCollection;
 use ApiPlatform\Metadata\GraphQl\Query;
 
+/**
+ * @phpstan-type FilterOptionRow array{value: string, label: string, count: int, swatch: array{type: 'image'|'color', value: string}|null}
+ */
 #[ApiResource(
     security: 'true',
     shortName: 'LayeredFilter',
@@ -58,7 +61,7 @@ class LayeredFilter extends \Maho\ApiPlatform\Resource
     #[ApiProperty(description: 'Whether several options can be selected at once (OR within the facet)')]
     public bool $multiple = false;
 
-    /** @var array<int, array<string, mixed>> FilterOption entries; plain-DTO elements kept as Iterable scalar. */
+    /** @var list<FilterOptionRow> FilterOption entries; plain-DTO elements kept as Iterable scalar. */
     #[ApiProperty(description: 'Available filter options with counts')]
     public array $options = [];
 }
