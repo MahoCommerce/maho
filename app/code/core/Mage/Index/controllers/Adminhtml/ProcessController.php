@@ -246,8 +246,8 @@ class Mage_Index_Adminhtml_ProcessController extends Mage_Adminhtml_Controller_A
      * poll a "running" run forever, so report it as interrupted once nothing holds the runner's
      * lock for the step, which only a live worker can be holding.
      *
-     * @param array<string, mixed> $record from Mage_Index_Model_Progress::read()
-     * @return array<string, mixed>
+     * @param ProgressRecord $record from Mage_Index_Model_Progress::read()
+     * @return ProgressRecord
      */
     protected function _detectInterruptedRun(array $record): array
     {

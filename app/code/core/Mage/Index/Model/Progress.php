@@ -155,9 +155,9 @@ class Mage_Index_Model_Progress
     }
 
     /**
-     * Read the record back from disk. Returns an empty array when the run is unknown.
+     * Read the record back from disk, with the types that write() stores. Returns an empty array when the run is unknown.
      *
-     * @return array<string, mixed>
+     * @return ProgressRecord|array{}
      */
     public function read(): array
     {
@@ -173,7 +173,34 @@ class Mage_Index_Model_Progress
             return [];
         }
 
-        return is_array($data) ? $data : [];
+        if (!is_array($data) || !is_array($data['steps'] ?? null)) {
+            return [];
+        }
+
+        $record = [
+            'token'      => is_string($data['token'] ?? null) ? $data['token'] : null,
+            'started_at' => is_int($data['started_at'] ?? null) ? $data['started_at'] : null,
+            'updated_at' => (int) ($data['updated_at'] ?? 0),
+            'finished'   => (bool) ($data['finished'] ?? false),
+            'steps'      => [],
+        ];
+        foreach ($data['steps'] as $step) {
+            if (!is_array($step)) {
+                continue;
+            }
+            $normalized = [
+                'code'     => (string) ($step['code'] ?? ''),
+                'name'     => (string) ($step['name'] ?? ''),
+                'state'    => (string) ($step['state'] ?? ''),
+                'duration' => isset($step['duration']) ? (float) $step['duration'] : null,
+                'message'  => isset($step['message']) ? (string) $step['message'] : null,
+            ];
+            if (isset($step['progress'])) {
+                $normalized['progress'] = (int) $step['progress'];
+            }
+            $record['steps'][] = $normalized;
+        }
+        return $record;
     }
 
     /**

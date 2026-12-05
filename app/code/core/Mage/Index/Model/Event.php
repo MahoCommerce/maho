@@ -12,6 +12,8 @@ declare(strict_types=1);
 
 /**
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * @phpstan-type NewDataValue scalar|list<int|string>|null
+ * @phpstan-type NewData array<string, NewDataValue|array<string, NewDataValue>>
  *
  * @method Mage_Index_Model_Resource_Event _getResource()
  * @method Mage_Index_Model_Resource_Event getResource()
@@ -133,10 +135,11 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
     /**
      * Merge new data
      *
-     * @param array<int|string, mixed> $previous
-     * @return array<int|string, mixed>
+     * @param array<int|string, NewDataValue|array<int|string, NewDataValue>> $previous
+     * @param NewDataValue|array<int|string, NewDataValue|array<int|string, NewDataValue>> $current
+     * @return array<int|string, NewDataValue|array<int|string, NewDataValue>>
      */
-    protected function _mergeNewDataRecursive(array $previous, mixed $current): array
+    protected function _mergeNewDataRecursive(array $previous, array|string|int|float|bool|null $current): array
     {
         if (!is_array($current)) {
             if (!is_null($current)) {
@@ -214,7 +217,7 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
     /**
      * Get event new data array
      *
-     * @return array<string, mixed>
+     * @return NewData
      */
     public function getNewData(bool $useNamespace = true): array
     {
@@ -234,9 +237,10 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
     /**
      * Add new values to new data array (overwrite if value with same key exist)
      *
-     * @param array<string, mixed>|string $key
+     * @param NewData|string $key
+     * @param NewDataValue|array<string, NewDataValue> $value
      */
-    public function addNewData(array|string $key, mixed $value = null): static
+    public function addNewData(array|string $key, array|string|int|float|bool|null $value = null): static
     {
         $newData = $this->getNewData(false);
         if (!is_array($key)) {
@@ -305,7 +309,7 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param array<string, mixed>|string|null $value
+     * @param NewData|string|null $value
      */
     public function setNewData(array|string|null $value): static
     {
