@@ -23,12 +23,24 @@ class Mage_Adminhtml_Block_Report_Shopcart_Abandoned_Grid extends Mage_Adminhtml
         $collection = Mage::getResourceModel('reports/quote_collection');
 
         $filter = $this->getParam($this->getVarNameFilter(), []);
+        $data = [];
         if ($filter) {
-            $filter = base64_decode($filter);
-            parse_str(urldecode($filter), $data);
+            parse_str(urldecode(base64_decode($filter)), $parsed);
+            foreach (['customer_name', 'email'] as $key) {
+                if (isset($parsed[$key]) && is_string($parsed[$key])) {
+                    $data[$key] = $parsed[$key];
+                }
+            }
+            if (isset($parsed['subtotal']) && is_array($parsed['subtotal'])) {
+                foreach (['from', 'to'] as $key) {
+                    if (isset($parsed['subtotal'][$key]) && is_string($parsed['subtotal'][$key])) {
+                        $data['subtotal'][$key] = $parsed['subtotal'][$key];
+                    }
+                }
+            }
         }
 
-        if (!empty($data)) {
+        if ($data !== []) {
             $collection->prepareForAbandonedReport($this->_storeIds, $data);
         } else {
             $collection->prepareForAbandonedReport($this->_storeIds);

@@ -26,6 +26,10 @@ use Maho\Giftcard\Api\GiftCard;
  * events (api_cart_dto_build) and extensions fire consistently.
  *
  * @phpstan-import-type AdminContext from \Maho\ApiPlatform\Controller\AdminGraphQlController
+ * The variables of a GraphQL operation, by name, as the client sent them.
+ * @phpstan-type Variables array<string, mixed>
+ * A cart as \Mage\Checkout\Api\Cart::toArray() gives it: the properties of the Cart resource by name.
+ * @phpstan-type CartArray array<string, mixed>
  */
 class CartMutationHandler
 {
@@ -41,8 +45,8 @@ class CartMutationHandler
     /**
      * Handle getCart query
      *
-     * @param array<string, mixed> $variables
-     * @return array{cart: array<string, mixed>|null}
+     * @param Variables $variables
+     * @return array{cart: CartArray|null}
      */
     public function handleGetCart(array $variables): array
     {
@@ -56,9 +60,9 @@ class CartMutationHandler
     /**
      * Handle createCart mutation
      *
-     * @param array<string, mixed> $variables
+     * @param Variables $variables
      * @param AdminContext $context
-     * @return array{createCart: array<string, mixed>}
+     * @return array{createCart: CartArray}
      */
     public function handleCreateCart(array $variables, array $context): array
     {
@@ -74,8 +78,8 @@ class CartMutationHandler
     /**
      * Handle addToCart mutation
      *
-     * @param array<string, mixed> $variables
-     * @return array{addToCart: array<string, mixed>}
+     * @param Variables $variables
+     * @return array{addToCart: CartArray}
      */
     public function handleAddToCart(array $variables): array
     {
@@ -113,8 +117,8 @@ class CartMutationHandler
     /**
      * Handle updateQty mutation
      *
-     * @param array<string, mixed> $variables
-     * @return array{updateQty: array<string, mixed>}
+     * @param Variables $variables
+     * @return array{updateQty: CartArray}
      */
     public function handleUpdateQty(array $variables): array
     {
@@ -139,8 +143,8 @@ class CartMutationHandler
     /**
      * Handle removeItem mutation
      *
-     * @param array<string, mixed> $variables
-     * @return array{removeItem: array<string, mixed>}
+     * @param Variables $variables
+     * @return array{removeItem: CartArray}
      */
     public function handleRemoveItem(array $variables): array
     {
@@ -162,8 +166,8 @@ class CartMutationHandler
     /**
      * Handle applyCoupon mutation
      *
-     * @param array<string, mixed> $variables
-     * @return array{applyCoupon: array<string, mixed>}
+     * @param Variables $variables
+     * @return array{applyCoupon: CartArray}
      */
     public function handleApplyCoupon(array $variables): array
     {
@@ -184,8 +188,8 @@ class CartMutationHandler
     /**
      * Handle removeCoupon mutation
      *
-     * @param array<string, mixed> $variables
-     * @return array{removeCoupon: array<string, mixed>}
+     * @param Variables $variables
+     * @return array{removeCoupon: CartArray}
      */
     public function handleRemoveCoupon(array $variables): array
     {
@@ -202,8 +206,8 @@ class CartMutationHandler
     /**
      * Handle assignCustomerToCart mutation
      *
-     * @param array<string, mixed> $variables
-     * @return array{assignCustomerToCart: array<string, mixed>}
+     * @param Variables $variables
+     * @return array{assignCustomerToCart: CartArray}
      */
     public function handleAssignCustomer(array $variables): array
     {
@@ -225,7 +229,7 @@ class CartMutationHandler
     /**
      * Handle checkGiftCardBalance query
      *
-     * @param array<string, mixed> $variables
+     * @param Variables $variables
      * @return array{checkGiftCardBalance: array{code: ?string, currency: string, balance: float, status: ?string, isValid: bool, expiresAt: ?string}}
      */
     public function handleCheckGiftCardBalance(array $variables): array
@@ -252,8 +256,8 @@ class CartMutationHandler
     /**
      * Handle applyGiftCard mutation
      *
-     * @param array<string, mixed> $variables
-     * @return array{applyGiftcardToCart: array<string, mixed>}
+     * @param Variables $variables
+     * @return array{applyGiftcardToCart: CartArray}
      */
     public function handleApplyGiftCard(array $variables): array
     {
@@ -279,8 +283,8 @@ class CartMutationHandler
     /**
      * Handle removeGiftCard mutation
      *
-     * @param array<string, mixed> $variables
-     * @return array{removeGiftcardFromCart: array<string, mixed>}
+     * @param Variables $variables
+     * @return array{removeGiftcardFromCart: CartArray}
      */
     public function handleRemoveGiftCard(array $variables): array
     {
@@ -305,7 +309,7 @@ class CartMutationHandler
     /**
      * Handle availableShippingMethods query
      *
-     * @param array<string, mixed> $variables
+     * @param Variables $variables
      * @return array{availableShippingMethods: list<array{carrierCode: string, carrierTitle: string, methodCode: string, methodTitle: string, amount: float, currency: string, available: bool, errorMessage: string|null}>}
      */
     public function handleShippingMethods(array $variables): array
@@ -340,7 +344,7 @@ class CartMutationHandler
     /**
      * Map cart/quote to array format
      *
-     * @return array<string, mixed>
+     * @return CartArray
      */
     public function mapCart(\Mage_Sales_Model_Quote $quote): array
     {

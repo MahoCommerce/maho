@@ -80,7 +80,7 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_View_Tracking extends Mage_Admin
     /**
      * Return the title of each carrier that has tracking, by carrier code
      *
-     * @return array<string, string|false|null>
+     * @return array<string, string>
      */
     public function getCarriers(): array
     {
@@ -91,7 +91,7 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_View_Tracking extends Mage_Admin
         $carriers['custom'] = Mage::helper('sales')->__('Custom Value');
         foreach ($carrierInstances as $code => $carrier) {
             if ($carrier->isTrackingAvailable()) {
-                $carriers[$code] = $carrier->getConfigData('title');
+                $carriers[$code] = (string) $carrier->getConfigData('title');
             }
         }
         return $carriers;

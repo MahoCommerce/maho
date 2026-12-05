@@ -26,6 +26,8 @@ class Mage_Core_Model_Factory
 
     /**
      * Initialize factory
+     *
+     * @param array{config?: Mage_Core_Model_Config} $arguments
      */
     public function __construct(array $arguments = [])
     {
@@ -35,11 +37,10 @@ class Mage_Core_Model_Factory
     /**
      * Retrieve model object
      *
-     * @param string $modelClass
-     * @param array|object $arguments
+     * @param array<mixed>|object $arguments The one argument of the model constructor.
      * @return bool|Mage_Core_Model_Abstract
      */
-    public function getModel($modelClass = '', $arguments = [])
+    public function getModel(string $modelClass = '', array|object $arguments = [])
     {
         return Mage::getModel($modelClass, $arguments);
     }
@@ -47,10 +48,10 @@ class Mage_Core_Model_Factory
     /**
      * Retrieve model object singleton
      *
-     * @param string $modelClass
+     * @param array<mixed> $arguments The one argument of the model constructor.
      * @return Mage_Core_Model_Abstract
      */
-    public function getSingleton($modelClass = '', array $arguments = [])
+    public function getSingleton(string $modelClass = '', array $arguments = [])
     {
         return Mage::getSingleton($modelClass, $arguments);
     }
@@ -58,11 +59,10 @@ class Mage_Core_Model_Factory
     /**
      * Retrieve object of resource model
      *
-     * @param string $modelClass
-     * @param array $arguments
+     * @param array<mixed> $arguments The one argument of the resource model constructor.
      * @return Object
      */
-    public function getResourceModel($modelClass, $arguments = [])
+    public function getResourceModel(string $modelClass, array $arguments = [])
     {
         return Mage::getResourceModel($modelClass, $arguments);
     }

@@ -8,6 +8,13 @@
  * @package Mage_Core
  */
 
+/**
+ * The options of a LIKE value, with these keys.
+ * - allow_symbol_mask: true to keep _ as a wildcard
+ * - allow_string_mask: true to keep % as a wildcard
+ * - position: where the value can be in the text. Without it, the text must be equal to the value.
+ * @phpstan-type LikeOptions array{allow_symbol_mask?: bool, allow_string_mask?: bool, position?: 'any'|'start'|'end'}
+ */
 abstract class Mage_Core_Model_Resource_Helper_Abstract
 {
     /**
@@ -98,11 +105,9 @@ abstract class Mage_Core_Model_Resource_Helper_Abstract
      * - 'position' ('any', 'start', 'end') - expression will be formed so that $value will be found at position within string,
      *     by default when nothing set - string must be fully matched with $value
      *
-     * @param string $value
-     * @param array $options
-     * @return string
+     * @param LikeOptions $options
      */
-    public function escapeLikeValue($value, $options = [])
+    public function escapeLikeValue(string $value, array $options = []): string
     {
         $value = str_replace('\\', '\\\\', $value);
 
@@ -141,13 +146,11 @@ abstract class Mage_Core_Model_Resource_Helper_Abstract
      * Escapes, quotes and adds escape symbol to LIKE expression.
      * For options and escaping see escapeLikeValue().
      *
-     * @param string $value
-     * @param array $options
-     * @return Maho\Db\Expr
+     * @param LikeOptions $options
      *
      * @see escapeLikeValue()
      */
-    abstract public function addLikeEscape($value, $options = []);
+    abstract public function addLikeEscape(string $value, array $options = []): Maho\Db\Expr;
 
     /**
      * Cast a field or expression to text for comparison/concatenation
@@ -161,14 +164,11 @@ abstract class Mage_Core_Model_Resource_Helper_Abstract
      * Returns case insensitive LIKE construction.
      * For options and escaping see escapeLikeValue().
      *
-     * @param string $field
-     * @param string $value
-     * @param array $options
-     * @return Maho\Db\Expr
+     * @param LikeOptions $options
      *
      * @see escapeLikeValue()
      */
-    public function getCILike($field, $value, $options = [])
+    public function getCILike(string|Maho\Db\Expr $field, string $value, array $options = []): Maho\Db\Expr
     {
         $quotedField = $this->_getReadAdapter()->quoteIdentifier($field);
         return new Maho\Db\Expr($quotedField . ' LIKE ' . $this->addLikeEscape($value, $options));

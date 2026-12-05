@@ -91,12 +91,11 @@ class Mage_Catalog_Block_Product_View extends Mage_Catalog_Block_Product_Abstrac
      * Retrieve url for direct adding product to cart
      *
      * @param Mage_Catalog_Model_Product $product
-     * @param array $additional
-     * @return string
+     * @param array<mixed> $additional
      * @throws Exception
      */
     #[\Override]
-    public function getAddToCartUrl($product, $additional = [])
+    public function getAddToCartUrl($product, $additional = []): string
     {
         return $this->getAddToCartUrlCustom($product, $additional);
     }
@@ -194,11 +193,11 @@ class Mage_Catalog_Block_Product_View extends Mage_Catalog_Block_Product_Abstrac
     /**
      * Retrieve block cache tags
      *
-     * @return array
+     * @return list<string>
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function getCacheTags()
+    public function getCacheTags(): array
     {
         return array_merge(parent::getCacheTags(), $this->getProduct()->getCacheIdTags());
     }
@@ -207,13 +206,12 @@ class Mage_Catalog_Block_Product_View extends Mage_Catalog_Block_Product_Abstrac
      * Retrieve url for direct adding product to cart with or without Form Key
      *
      * @param Mage_Catalog_Model_Product $product
-     * @param array $additional
+     * @param array<mixed> $additional
      * @param bool $addFormKey
-     * @return string
      * @throws Exception
      */
     #[\Override]
-    public function getAddToCartUrlCustom($product, $additional = [], $addFormKey = true)
+    public function getAddToCartUrlCustom($product, $additional = [], $addFormKey = true): string
     {
         if (!$addFormKey && $this->hasCustomAddToCartPostUrl()) {
             return $this->getCustomAddToCartPostUrl();
@@ -223,7 +221,7 @@ class Mage_Catalog_Block_Product_View extends Mage_Catalog_Block_Product_Abstrac
         }
 
         if ($this->getRequest()->getParam('wishlist_next')) {
-            $additional['wishlist_next'] = 1;
+            $additional['wishlist_next'] = '1';
         }
 
         $addUrlValue = Mage::getUrl('*/*/*', ['_use_rewrite' => true, '_current' => true]);

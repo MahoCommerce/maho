@@ -39,9 +39,9 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
     /**
      * Array with labels
      *
-     * @var array|null
+     * @var array<string, string>|null
      */
-    protected static $_labels                   = null;
+    protected static ?array $_labels            = null;
 
     #[\Override]
     protected function _construct()
@@ -434,6 +434,9 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
         return $this;
     }
 
+    /**
+     * @param list<string>|string|null $value
+     */
     public function setApplyTo(array|string|null $value): static
     {
         return $this->setData('apply_to', $value);

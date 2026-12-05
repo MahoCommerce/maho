@@ -703,18 +703,6 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
     }
 
     /**
-     * Filtering posted data. Converting localized data if needed
-     *
-     * @param array<string, mixed> $data
-     * @return array<string, mixed>
-     */
-    protected function _filterPostData(array $data): array
-    {
-        $data = $this->_filterDates($data, ['dob']);
-        return $data;
-    }
-
-    /**
      * Check can page show for unregistered users
      *
      * @return bool

@@ -316,7 +316,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
      *
      * @return list<ChildNodeJson>
      */
-    public function getTree(Mage_Catalog_Model_Category|int|null $parentNodeCategory = null): array
+    public function getTree(?int $parentNodeCategory = null): array
     {
         $rootArray = $this->_getNodeJson($this->getRoot($parentNodeCategory));
         return $rootArray['children'] ?? [];
