@@ -64,7 +64,7 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
                     break;
             }
 
-            array_splice($attributes, 0, 0, ['' => $this->__('Choose an attribute')]);
+            $attributes = ['' => $this->__('Choose an attribute')] + $attributes;
             $this->_attributes[$entityType] = $attributes;
         }
         return $this->_attributes[$entityType];
@@ -144,7 +144,7 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
     public function getProductTypeFilterOptions(): array
     {
         $options = Mage::getSingleton('catalog/product_type')->getOptionArray();
-        array_splice($options, 0, 0, ['' => $this->__('Any Type')]);
+        $options = ['' => $this->__('Any Type')] + $options;
         return $options;
     }
 
@@ -173,7 +173,7 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
     public function getProductVisibilityFilterOptions(): array
     {
         $options = Mage::getSingleton('catalog/product_visibility')->getOptionArray();
-        array_splice($options, 0, 0, ['' => $this->__('Any Visibility')]);
+        $options = ['' => $this->__('Any Visibility')] + $options;
         return $options;
     }
 
@@ -183,7 +183,7 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
     public function getProductStatusFilterOptions(): array
     {
         $options = Mage::getSingleton('catalog/product_status')->getOptionArray();
-        array_splice($options, 0, 0, ['' => $this->__('Any Status')]);
+        $options = ['' => $this->__('Any Status')] + $options;
         return $options;
     }
 
@@ -211,7 +211,7 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
             ->load()
             ->toOptionHash();
 
-        array_splice($options, 0, 0, ['' => $this->__('Any Group')]);
+        $options = ['' => $this->__('Any Group')] + $options;
         return $options;
     }
 
