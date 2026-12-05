@@ -226,11 +226,10 @@ class Mage_Adminhtml_Block_Sales_Order_View extends Mage_Adminhtml_Block_Widget_
 
     /**
      * @param string $params
-     * @param array $params2
-     * @return string
+     * @param array<mixed> $params2
      */
     #[\Override]
-    public function getUrl($params = '', $params2 = [])
+    public function getUrl($params = '', $params2 = []): string
     {
         $params2['order_id'] = $this->getOrderId();
         return parent::getUrl($params, $params2);
