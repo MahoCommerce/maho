@@ -115,7 +115,6 @@ parameters:
                 - app/code/core/Mage/Sales/Model/Order/Payment/*
                 - app/code/core/Mage/Sales/Model/Order/Pdf/*
                 - app/code/core/Mage/Sales/Model/Order/Shipment.php
-                - app/code/core/Mage/Sales/Model/Order/Shipment/*
                 - app/code/core/Mage/Sales/Model/Order/Status.php
                 - app/code/core/Mage/Sales/Model/Order/Total/Abstract.php
                 - app/code/core/Mage/Sales/Model/Quote.php
