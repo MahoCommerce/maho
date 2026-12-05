@@ -8,6 +8,9 @@
  * @package Mage_Bundle
  */
 
+/**
+ * @phpstan-import-type SelectionAttributes from Mage_Bundle_Model_Product_Type
+ */
 class Mage_Bundle_Block_Adminhtml_Sales_Order_Items_Renderer extends Mage_Adminhtml_Block_Sales_Items_Renderer_Default
 {
     /**
@@ -125,20 +128,19 @@ class Mage_Bundle_Block_Adminhtml_Sales_Order_Items_Renderer extends Mage_Adminh
     }
 
     /**
-     * @param \Maho\DataObject|Mage_Sales_Model_Order_Item|Mage_Sales_Model_Order_DocumentItemInterface $item
-     * @return mixed|null
+     * Return the attributes of the bundle selection of $item, or null when its order item has none
+     *
+     * @return SelectionAttributes|null
      */
-    public function getSelectionAttributes($item)
+    public function getSelectionAttributes(Mage_Sales_Model_Order_Item|Mage_Sales_Model_Order_DocumentItemInterface $item): ?array
     {
-        if ($item instanceof Mage_Sales_Model_Order_Item) {
-            $options = $item->getProductOptions();
-        } else {
-            $options = $item->getOrderItem()->getProductOptions();
+        $orderItem = $item instanceof Mage_Sales_Model_Order_Item ? $item : $item->getOrderItem();
+        $options = $orderItem->getProductOptions();
+        if (!isset($options['bundle_selection_attributes'])) {
+            return null;
         }
-        if (isset($options['bundle_selection_attributes'])) {
-            return Mage::helper('core/string')->unserialize($options['bundle_selection_attributes']);
-        }
-        return null;
+        $attributes = Mage::helper('core/string')->unserialize($options['bundle_selection_attributes']);
+        return is_array($attributes) ? $attributes : null;
     }
 
     /**

@@ -120,10 +120,10 @@ class Mage_Bundle_Model_Resource_Selection extends Mage_Core_Model_Resource_Db_A
     /**
      * Return the IDs of the bundles that have a selection of the product $childId.
      *
-     * @param int|string|array<int|string> $childId the product ID, or a list of product IDs
+     * @param int|array<int> $childId the product ID, or a list of product IDs
      * @return list<int>
      */
-    public function getParentIdsByChild(int|string|array $childId): array
+    public function getParentIdsByChild(int|array $childId): array
     {
         $adapter = $this->_getReadAdapter();
         $select  = $adapter->select()

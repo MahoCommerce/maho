@@ -15,6 +15,8 @@
  * - label: the title of the option
  * - value: the selections of the option, each with its name, its quantity and its price
  * @phpstan-type BundleOptionInfo array{option_id: int|string, label: ?string, value: list<array{title: ?string, qty: float|string, price: float}>}
+
+ * @phpstan-import-type SelectionAttributes from Mage_Bundle_Model_Product_Type
  */
 abstract class Mage_Bundle_Model_Sales_Order_Pdf_Items_Abstract extends Mage_Sales_Model_Order_Pdf_Items_Abstract
 {
@@ -157,21 +159,19 @@ abstract class Mage_Bundle_Model_Sales_Order_Pdf_Items_Abstract extends Mage_Sal
     }
 
     /**
-     * Retrieve Selection attributes
+     * Return the attributes of the bundle selection of $item, or null when its order item has none
      *
-     * @param \Maho\DataObject $item
+     * @return SelectionAttributes|null
      */
-    public function getSelectionAttributes($item): mixed
+    public function getSelectionAttributes(Mage_Sales_Model_Order_Item|Mage_Sales_Model_Order_DocumentItemInterface $item): ?array
     {
-        if ($item instanceof Mage_Sales_Model_Order_Item) {
-            $options = $item->getProductOptions();
-        } else {
-            $options = $item->getOrderItem()->getProductOptions();
+        $orderItem = $item instanceof Mage_Sales_Model_Order_Item ? $item : $item->getOrderItem();
+        $options = $orderItem->getProductOptions();
+        if (!isset($options['bundle_selection_attributes'])) {
+            return null;
         }
-        if (isset($options['bundle_selection_attributes'])) {
-            return Mage::helper('core/string')->unserialize($options['bundle_selection_attributes']);
-        }
-        return null;
+        $attributes = Mage::helper('core/string')->unserialize($options['bundle_selection_attributes']);
+        return is_array($attributes) ? $attributes : null;
     }
 
     /**

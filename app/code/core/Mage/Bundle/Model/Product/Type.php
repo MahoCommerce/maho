@@ -8,6 +8,15 @@
  * @package Mage_Bundle
  */
 
+/**
+ * The attributes of one bundle selection in an order item, which _prepareProduct() stores as JSON (older orders
+ * hold a PHP serialized array) in the bundle_selection_attributes product option.
+ * - price: the price of the selection in the currency of the store
+ * - qty: the quantity of the selection in one bundle
+ * - option_label: the title of the bundle option
+ * - option_id: the ID of the bundle option
+ * @phpstan-type SelectionAttributes array<string, string|int|float|null>
+ */
 class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abstract
 {
     /**
