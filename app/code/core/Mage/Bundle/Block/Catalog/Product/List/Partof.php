@@ -11,6 +11,7 @@
 class Mage_Bundle_Block_Catalog_Product_List_Partof extends Mage_Catalog_Block_Product_Abstract
 {
     protected int $_columnCount = 4;
+    /** @var array<array-key, Mage_Catalog_Model_Product>|null */
     protected ?array $_items = null;
     protected ?Mage_Catalog_Model_Resource_Product_Collection $_itemCollection = null;
     protected ?Mage_Catalog_Model_Product $_product = null;
@@ -65,9 +66,9 @@ class Mage_Bundle_Block_Catalog_Product_List_Partof extends Mage_Catalog_Block_P
     }
 
     /**
-     * @return mixed
+     * @return array<array-key, Mage_Catalog_Model_Product>
      */
-    public function getItems()
+    public function getItems(): array
     {
         $this->_items ??= $this->getItemCollection()->getItems();
         return $this->_items;
@@ -81,11 +82,7 @@ class Mage_Bundle_Block_Catalog_Product_List_Partof extends Mage_Catalog_Block_P
         return ceil($this->getItemCollection()->getSize() / $this->getColumnCount());
     }
 
-    /**
-     * @param array $columns
-     * @return $this
-     */
-    public function setColumnCount($columns)
+    public function setColumnCount(int|string $columns): static
     {
         if ((int) $columns > 0) {
             $this->_columnCount = (int) $columns;
