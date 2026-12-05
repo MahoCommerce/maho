@@ -334,10 +334,10 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
     /**
      * Process buyRequest file options of items
      *
-     * @param array $items
-     * @return array
+     * @param array<int, array<string, mixed>> $items
+     * @return array<int, array<string, mixed>>
      */
-    protected function _processFiles($items)
+    protected function _processFiles(array $items): array
     {
         /** @var Mage_Catalog_Helper_Product $productHelper */
         $productHelper = Mage::helper('catalog/product');

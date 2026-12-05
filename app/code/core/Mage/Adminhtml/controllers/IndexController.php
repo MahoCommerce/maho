@@ -13,10 +13,9 @@ class Mage_Adminhtml_IndexController extends Mage_Adminhtml_Controller_Action
     /**
      * Render specified template
      *
-     * @param string $tplName
-     * @param array $data parameters required by template
+     * @param array<string, mixed> $data parameters required by template
      */
-    protected function _outTemplate($tplName, $data = []): void
+    protected function _outTemplate(string $tplName, array $data = []): void
     {
         $this->_initLayoutMessages('adminhtml/session');
         $block = $this->getLayout()->createBlock('adminhtml/template')->setTemplate("$tplName.phtml");

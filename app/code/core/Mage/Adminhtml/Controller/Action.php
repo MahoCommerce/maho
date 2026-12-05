@@ -203,6 +203,10 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
         $this->renderLayout();
     }
 
+    /**
+     * @param array<mixed>|string|bool|null $ids
+     * @return $this
+     */
     #[\Override]
     public function loadLayout($ids = null, $generateBlocks = true, $generateXml = true)
     {
@@ -274,7 +278,7 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
      * Set redirect into response
      *
      * @param string $path
-     * @param array $arguments
+     * @param array<mixed> $arguments
      * @return $this
      */
     #[\Override]
@@ -285,6 +289,9 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
         return $this;
     }
 
+    /**
+     * @param array<mixed>|null $params
+     */
     #[\Override]
     protected function _forward($action, $controller = null, $module = null, ?array $params = null): void
     {
@@ -295,11 +302,9 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
     /**
      * Generate url by route and parameters
      *
-     * @param   string $route
-     * @param   array $params
-     * @return  string
+     * @param array<string, mixed> $params
      */
-    public function getUrl($route = '', $params = [])
+    public function getUrl(string $route = '', array $params = []): string
     {
         return Mage::helper('adminhtml')->getUrl($route, $params);
     }
@@ -356,18 +361,11 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
     /**
      * Validate request parameters
      *
-     * @param array $params - array of request parameters
+     * @param list<mixed> $params - array of request parameters
      * @param string $pattern - pattern that should be contained in parameter
-     *
-     * @return bool
      */
-    protected function _validateRequestParams($params, $pattern = '')
+    protected function _validateRequestParams(array $params, string $pattern = ''): bool
     {
-        foreach ($params as $param) {
-            if (!$this->_validateRequestParam($param, $pattern)) {
-                return false;
-            }
-        }
-        return true;
+        return array_all($params, fn($param) => $this->_validateRequestParam($param, $pattern));
     }
 }

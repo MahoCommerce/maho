@@ -803,10 +803,10 @@ class Mage_Adminhtml_CustomerController extends Mage_Adminhtml_Controller_Action
     /**
      * Filtering posted data. Converting localized data if needed
      *
-     * @param array $data
-     * @return array
+     * @param array<string, mixed> $data
+     * @return array<string, mixed>
      */
-    protected function _filterPostData($data)
+    protected function _filterPostData(array $data): array
     {
         $data['account'] = $this->_filterDates($data['account'], ['dob']);
         return $data;

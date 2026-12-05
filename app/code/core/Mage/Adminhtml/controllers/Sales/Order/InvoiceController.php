@@ -12,6 +12,8 @@ class Mage_Adminhtml_Sales_Order_InvoiceController extends Mage_Adminhtml_Contro
 {
     /**
      * Get requested items qty's from request
+     *
+     * @return array<int, mixed>
      */
     protected function _getItemQtys(): array
     {

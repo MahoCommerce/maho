@@ -274,13 +274,12 @@ class Mage_Adminhtml_System_ConfigController extends Mage_Adminhtml_Controller_A
     /**
      * Save state of configuration field sets
      *
-     * @param array $configState
-     * @return bool
+     * @param array<string, mixed>|null $configState
      */
-    protected function _saveState($configState = [])
+    protected function _saveState(?array $configState = []): bool
     {
         $adminUser = Mage::getSingleton('admin/session')->getUser();
-        if (is_array($configState)) {
+        if ($configState !== null) {
             $extra = $adminUser->getExtra();
             if (!is_array($extra)) {
                 $extra = [];

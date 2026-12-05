@@ -73,9 +73,11 @@ trait Mage_Adminhtml_Controller_Eav_EntityTypeTrait
 
     /**
      * Keep the entity type in every url and redirect of the page.
+     *
+     * @param array<string, mixed> $params
      */
     #[\Override]
-    public function getUrl($route = '', $params = [])
+    public function getUrl(string $route = '', array $params = []): string
     {
         return parent::getUrl($route, ['entity_type' => $this->getEntityTypeCode()] + $params);
     }
