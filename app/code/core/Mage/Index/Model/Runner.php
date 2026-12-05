@@ -35,7 +35,8 @@ class Mage_Index_Model_Runner
      *
      * Passing null means "every visible index".
      *
-     * @return Mage_Index_Model_Process[] dependency-first, de-duplicated
+     * @param array<int|string>|null $processIds
+     * @return list<Mage_Index_Model_Process> dependency-first, de-duplicated
      */
     public function buildQueue(?array $processIds = null): array
     {
@@ -102,6 +103,9 @@ class Mage_Index_Model_Runner
      *
      * The process service skips an index that is working now and keeps going after a failing one.
      */
+    /**
+     * @param list<Mage_Index_Model_Process> $processes
+     */
     public function run(array $processes, Mage_Index_Model_Progress $progress): void
     {
         /** @var Mage_Core_Model_Lock $lock */
@@ -132,13 +136,16 @@ class Mage_Index_Model_Runner
 
     /**
      * Convert a queue entry into the shape Mage_Index_Model_Progress::init() expects.
+     *
+     * @param list<Mage_Index_Model_Process> $processes
+     * @return list<array{code: string, name: string}>
      */
     public function getSteps(array $processes): array
     {
         $steps = [];
         foreach ($processes as $process) {
             $steps[] = [
-                'code' => $process->getIndexerCode(),
+                'code' => (string) $process->getIndexerCode(),
                 'name' => $process->getIndexer()->getName(),
             ];
         }

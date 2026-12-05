@@ -29,7 +29,6 @@ class Mage_Core_Model_Observer
     #[Maho\Config\Observer('admin_system_config_changed_section_catalog', area: 'adminhtml')]
     public function cleanCacheByTags(\Maho\Event\Observer $observer)
     {
-        /** @var array $tags */
         $tags = $observer->getEvent()->getTags();
         if (empty($tags)) {
             Mage::app()->cleanCache();

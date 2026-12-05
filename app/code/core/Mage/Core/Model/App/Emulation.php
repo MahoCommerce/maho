@@ -15,6 +15,9 @@ class Mage_Core_Model_App_Emulation
      */
     protected $_app;
 
+    /**
+     * @param array{app?: Mage_Core_Model_App} $args
+     */
     public function __construct(array $args = [])
     {
         $this->_app = empty($args['app']) ? Mage::app() : $args['app'];

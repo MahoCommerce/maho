@@ -46,16 +46,16 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
     /**
      * Product Ids array
      *
-     * @var array
+     * @var list<int>
      */
-    protected $_productIds = [];
+    protected array $_productIds = [];
 
     /**
      * Store Ids array
      *
-     * @var array
+     * @var list<int>
      */
-    protected $_storeIds = [];
+    protected array $_storeIds = [];
 
     /**
      * Add days in wishlist filter of product collection
@@ -250,10 +250,9 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
     /**
      * Add filter by shared stores
      *
-     * @param array $storeIds
-     * @return $this
+     * @param int|list<int> $storeIds
      */
-    public function addStoreFilter($storeIds = [])
+    public function addStoreFilter(int|array $storeIds): static
     {
         if (!is_array($storeIds)) {
             $storeIds = [$storeIds];
@@ -362,23 +361,18 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
      *
      * $constraints may contain 'from' and 'to' indexes with number of days to look for items
      *
-     * @param array $constraints
-     * @return $this
+     * @param array{from?: string, to?: string} $constraints
      */
-    public function addDaysFilter($constraints)
+    public function addDaysFilter(array $constraints): static
     {
-        if (!is_array($constraints)) {
-            return $this;
-        }
-
         $filter = [];
 
         if (isset($constraints['from'])) {
-            $filter['to'] = new DateTime('-' . ($constraints['from'] - 1) . ' days');
+            $filter['to'] = new DateTime('-' . ((int) $constraints['from'] - 1) . ' days');
         }
 
         if (isset($constraints['to'])) {
-            $filter['from'] = new DateTime('-' . $constraints['to'] . ' days');
+            $filter['from'] = new DateTime('-' . (int) $constraints['to'] . ' days');
         }
 
         if ($filter) {

@@ -56,10 +56,9 @@ class Mage_Core_Model_Resource_Design_Collection extends Mage_Core_Model_Resourc
     /**
      * Add store filter to collection
      *
-     * @param int|array $storeId
-     * @return $this
+     * @param array<int> $storeId
      */
-    public function addStoreFilter($storeId)
+    public function addStoreFilter(array $storeId): static
     {
         return $this->addFieldToFilter('store_id', ['in' => $storeId]);
     }

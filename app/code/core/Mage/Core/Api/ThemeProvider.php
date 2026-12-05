@@ -36,6 +36,7 @@ final class ThemeProvider extends Provider
     }
 
     /**
+     * @param array<string, mixed> $context
      * @return TraversablePaginator<Theme>
      */
     private function listThemes(array $context): TraversablePaginator

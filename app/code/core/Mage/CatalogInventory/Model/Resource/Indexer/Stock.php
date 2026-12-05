@@ -8,15 +8,18 @@
  * @package Mage_CatalogInventory
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_CatalogInventory_Model_Resource_Indexer_Stock extends Mage_Catalog_Model_Resource_Product_Indexer_Abstract
 {
     /**
      * Stock Indexer models per product type
      * Sorted by priority
      *
-     * @var array|null
+     * @var array<string, Mage_CatalogInventory_Model_Resource_Indexer_Stock_Interface>|null
      */
-    protected $_indexers;
+    protected ?array $_indexers = null;
 
     /**
      * Default Stock Indexer resource model name
@@ -43,8 +46,7 @@ class Mage_CatalogInventory_Model_Resource_Indexer_Stock extends Mage_Catalog_Mo
             return $this;
         }
 
-        $productId = $data['product_id'];
-        $this->reindexProducts($productId);
+        $this->reindexProducts([(int) $data['product_id']]);
 
         return $this;
     }
@@ -52,15 +54,11 @@ class Mage_CatalogInventory_Model_Resource_Indexer_Stock extends Mage_Catalog_Mo
     /**
      * Refresh stock index for specific product ids
      *
-     * @param array $productIds
-     * @return $this
+     * @param array<int|string> $productIds
      */
-    public function reindexProducts($productIds)
+    public function reindexProducts(array $productIds): static
     {
         $adapter = $this->_getWriteAdapter();
-        if (!is_array($productIds)) {
-            $productIds = [$productIds];
-        }
         $parentIds = $this->getRelationsByChild($productIds);
         if ($parentIds) {
             $processIds = array_merge($parentIds, $productIds);
@@ -181,7 +179,7 @@ class Mage_CatalogInventory_Model_Resource_Indexer_Stock extends Mage_Catalog_Mo
         $byType = [];
         // Fetch as associative array (default fetch mode)
         while ($row = $result->fetch()) {
-            $byType[$row['type_id']][] = $row['entity_id'];
+            $byType[$row['type_id']][] = (int) $row['entity_id'];
         }
 
         $adapter->beginTransaction();
@@ -230,10 +228,10 @@ class Mage_CatalogInventory_Model_Resource_Indexer_Stock extends Mage_Catalog_Mo
     /**
      * Retrieve Stock Indexer Models per Product Type
      *
-     * @return array
+     * @return array<string, Mage_CatalogInventory_Model_Resource_Indexer_Stock_Interface>
      * @throws \RuntimeException
      */
-    protected function _getTypeIndexers()
+    protected function _getTypeIndexers(): array
     {
         if (is_null($this->_indexers)) {
             $this->_indexers = [];
@@ -273,10 +271,9 @@ class Mage_CatalogInventory_Model_Resource_Indexer_Stock extends Mage_Catalog_Mo
      * Retrieve parent ids and types by child id
      * Return array with key product_id and value as product type id
      *
-     * @param int $childId
-     * @return array
+     * @return array<int|string, DbValue>
      */
-    public function getProductParentsByChild($childId)
+    public function getProductParentsByChild(int|string|null $childId): array
     {
         $write = $this->_getWriteAdapter();
         $select = $write->select()

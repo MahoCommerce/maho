@@ -197,13 +197,9 @@ function mageDelTree(string $path): void
 }
 
 /**
- * @param string $string
- * @param string $delimiter
- * @param string $enclosure
- * @param string $escape
- * @return array
+ * @return list<string>
  */
-function mageParseCsv($string, $delimiter = ',', $enclosure = '"', $escape = '\\') // @phpstan-ignore function.unusedParameter (public global function that keeps the str_getcsv() signature)
+function mageParseCsv(string $string, string $delimiter = ',', string $enclosure = '"', string $escape = '\\'): array // @phpstan-ignore function.unusedParameter (public global function that keeps the str_getcsv() signature)
 {
     $elements = explode($delimiter, $string);
     for ($i = 0; $i < count($elements); $i++) {

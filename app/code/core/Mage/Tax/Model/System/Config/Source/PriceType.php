@@ -10,6 +10,9 @@
 
 class Mage_Tax_Model_System_Config_Source_PriceType
 {
+    /**
+     * @var list<array{value: int, label: string}>
+     */
     protected array $_options = [];
 
     public function __construct()
@@ -26,6 +29,9 @@ class Mage_Tax_Model_System_Config_Source_PriceType
         ];
     }
 
+    /**
+     * @return list<array{value: int, label: string}>
+     */
     public function toOptionArray(): array
     {
         return $this->_options;

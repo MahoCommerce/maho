@@ -431,8 +431,8 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
      *
      * @param   string|int $templateId
      * @param   array|string $sender sender information, can be declared as part of config path
-     * @param   string $email recipient email
-     * @param   array|string|null $name recipient name
+     * @param   string|array<string> $email recipient email
+     * @param   string|array<string|null>|null $name recipient name
      * @param   array $vars variables which can be used in template
      * @param   int|null $storeId
      *

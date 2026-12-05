@@ -218,6 +218,8 @@ class Mage_Customer_Service_Customer
 
     /**
      * Select the addresses of customer `c` whose telephone matches $condition.
+     *
+     * @param array{like: string} $condition
      */
     private function addressTelephoneSelect(array $condition): \Maho\Db\Select
     {

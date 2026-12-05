@@ -8,15 +8,17 @@
  * @package Mage_Tax
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Tax_Model_Resource_Setup extends Mage_Sales_Model_Resource_Setup
 {
     /**
      * Load Tax Table Data
      *
-     * @param string $table
-     * @return array
+     * @return list<array<string, DbValue>>
      */
-    protected function _loadTableData($table)
+    protected function _loadTableData(string $table): array
     {
         $table = $this->getTable($table);
         $select = $this->_conn->select();
