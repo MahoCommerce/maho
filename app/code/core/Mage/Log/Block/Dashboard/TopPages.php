@@ -8,6 +8,9 @@
 
 declare(strict_types=1);
 
+/**
+ * @phpstan-import-type PageViews from Mage_Log_Helper_Dashboard
+ */
 class Mage_Log_Block_Dashboard_TopPages extends Mage_Adminhtml_Block_Dashboard_Abstract
 {
     #[\Override]
@@ -17,6 +20,9 @@ class Mage_Log_Block_Dashboard_TopPages extends Mage_Adminhtml_Block_Dashboard_A
         $this->setTemplate('log/dashboard/top_pages.phtml');
     }
 
+    /**
+     * @return PageViews
+     */
     public function getTopPages(): array
     {
         return Mage::helper('log/dashboard')->getTopPages(7, 20);

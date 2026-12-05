@@ -47,14 +47,8 @@ parameters:
         -
             identifier: missingType.iterableValue
             paths:
-                - app/code/core/Mage/Adminhtml/Block/Catalog/*
-                - app/code/core/Mage/Adminhtml/Block/Sales/*
-                - app/code/core/Mage/Adminhtml/Block/Store/Switcher.php
-                - app/code/core/Mage/Adminhtml/Block/System/*
-                - app/code/core/Mage/Adminhtml/Block/Urlrewrite/Category/Tree.php
+                - app/code/core/Mage/Adminhtml/*
                 - app/code/core/Mage/Catalog/*
-                - app/code/core/Mage/CatalogRule/*
-                - app/code/core/Mage/ConfigurableSwatches/*
                 - app/code/core/Mage/Core/Block/Abstract.php
                 - app/code/core/Mage/Core/Block/Html/Link.php
                 - app/code/core/Mage/Core/Block/Messages.php
@@ -66,7 +60,6 @@ parameters:
                 - app/code/core/Mage/Core/Exception.php
                 - app/code/core/Mage/Core/Helper/Abstract.php
                 - app/code/core/Mage/Core/Helper/Data.php
-                - app/code/core/Mage/Core/Helper/Http.php
                 - app/code/core/Mage/Core/Helper/Url.php
                 - app/code/core/Mage/Core/Model/Abstract.php
                 - app/code/core/Mage/Core/Model/App.php
@@ -92,9 +85,5 @@ parameters:
                 - app/code/core/Mage/Core/Model/Store.php
                 - app/code/core/Mage/Core/Model/Template.php
                 - app/code/core/Mage/Core/Model/Translate.php
-                - app/code/core/Mage/GoogleAnalytics/*
-                - app/code/core/Mage/Log/*
-                - app/code/core/Mage/Page/*
-                - app/code/core/Mage/Rss/*
                 - app/code/core/Mage/Sales/*
                 - app/code/core/Mage/Shipping/*

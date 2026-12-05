@@ -377,8 +377,6 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
                         $selectionModel->isDeleted((bool) $selection['delete']);
                         $selectionModel->save();
 
-                        $selection['selection_id'] = $selectionModel->getSelectionId();
-
                         if ($selectionModel->getSelectionId() && !$selectionModel->isDeleted()) {
                             $excludeSelectionIds[] = $selectionModel->getSelectionId();
                             $usedProductIds[] = $selectionModel->getProductId();

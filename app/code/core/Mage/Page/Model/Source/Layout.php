@@ -1,6 +1,7 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -12,9 +13,9 @@ class Mage_Page_Model_Source_Layout
     /**
      * Page layout options
      *
-     * @var array
+     * @var array<string, string>|null
      */
-    protected $_options = null;
+    protected ?array $_options = null;
 
     /**
      * Default option
@@ -25,9 +26,9 @@ class Mage_Page_Model_Source_Layout
     /**
      * Retrieve page layout options
      *
-     * @return array
+     * @return array<string, string>
      */
-    public function getOptions()
+    public function getOptions(): array
     {
         if ($this->_options === null) {
             $this->_options = [];
@@ -45,10 +46,9 @@ class Mage_Page_Model_Source_Layout
     /**
      * Retrieve page layout options array
      *
-     * @param bool $withEmpty
-     * @return array
+     * @return list<array{label: string, value: string}>
      */
-    public function toOptionArray($withEmpty = false)
+    public function toOptionArray(bool $withEmpty = false): array
     {
         $options = [];
 

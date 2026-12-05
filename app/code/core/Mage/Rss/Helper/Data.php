@@ -26,6 +26,9 @@ class Mage_Rss_Helper_Data extends Mage_Core_Helper_Abstract
 
     protected Mage_Admin_Model_Session $_adminSession;
 
+    /**
+     * @param array{rss_session?: Mage_Rss_Model_Session, admin_session?: Mage_Admin_Model_Session} $params
+     */
     public function __construct(array $params = [])
     {
         $this->_rssSession = $params['rss_session'] ?? Mage::getSingleton('rss/session');
@@ -65,10 +68,10 @@ class Mage_Rss_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Validate Authenticate
      *
-     * @param array $headers
-     * @return array
+     * @param array<string, string>|null $headers
+     * @return array{string, string}
      */
-    public function authValidate($headers = null)
+    public function authValidate(?array $headers = null): array
     {
         return Mage::helper('core/http')->authValidate($headers);
     }
