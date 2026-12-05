@@ -29,15 +29,10 @@ class Mage_Adminhtml_Block_Catalog_Category_Checkboxes_Tree extends Mage_Adminht
     }
 
     /**
-     * @param array<array-key, string>|string|null $ids
+     * @param array<string> $ids the IDs of the selected categories, as the request gives them
      */
-    public function setCategoryIds(array|string|null $ids): static
+    public function setCategoryIds(array $ids): static
     {
-        if (empty($ids)) {
-            $ids = [];
-        } elseif (!is_array($ids)) {
-            $ids = [$ids];
-        }
         foreach ($ids as $key => &$id) {
             $id = (int) $id;
             if ($id <= 0) {
