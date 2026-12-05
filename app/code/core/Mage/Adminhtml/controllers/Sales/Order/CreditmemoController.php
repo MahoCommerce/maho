@@ -13,7 +13,7 @@ class Mage_Adminhtml_Sales_Order_CreditmemoController extends Mage_Adminhtml_Con
     /**
      * Get requested items qtys and return to stock flags
      *
-     * @return array<int, array{qty?: string, back_to_stock?: string}>
+     * @return array<int, array{qty?: string, back_to_stock?: string}> the posted fields, by order item ID
      */
     protected function _getItemData(): array
     {

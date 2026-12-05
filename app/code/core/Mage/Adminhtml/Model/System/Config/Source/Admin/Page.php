@@ -9,7 +9,16 @@
  */
 
 /**
+ * An entry of the admin menu, with these keys.
+ * - url: the route of the page, or an empty string for an entry that only opens its children
+ * - level: the depth of the entry, 0 for the top level
+ * - path: the menu path of the entry, such as catalog/products
+ * - children: the child entries, by menu node name
+ * - last: true on the last entry of its level
  * @phpstan-type MenuNode array{label: string, sort_order: int, url: string, level: int, path: string, children?: array<string, array<string, mixed>>, last?: true}
+ *
+ * An option of the start page select. The value is the menu path of the page, or the list of the options
+ * of the child entries for an entry that has no page.
  * @phpstan-type PageOption array{label: string, value: mixed}
  */
 class Mage_Adminhtml_Model_System_Config_Source_Admin_Page
@@ -31,7 +40,7 @@ class Mage_Adminhtml_Model_System_Config_Source_Admin_Page
 
     /**
      * @param list<PageOption> $optionArray
-     * @param array<string, array<string, mixed>> $menuNode
+     * @param array<string, array<string, mixed>> $menuNode the menu entries, by menu node name
      */
     protected function _createOptions(array &$optionArray, array $menuNode): void
     {
@@ -69,7 +78,7 @@ class Mage_Adminhtml_Model_System_Config_Source_Admin_Page
     }
 
     /**
-     * @return array<string, MenuNode>
+     * @return array<string, MenuNode> the menu entries, by menu node name
      */
     protected function _buildMenuArray(?\Maho\Simplexml\Element $parent = null, string $path = '', int $level = 0): array
     {

@@ -13,7 +13,7 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
     /**
      * Initialize shipment items QTY
      *
-     * @return array<int, string>
+     * @return array<int, string> the posted quantities, by order item ID
      */
     protected function _getItemQtys(): array
     {

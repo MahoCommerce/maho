@@ -17,7 +17,7 @@ class Mage_Adminhtml_Helper_Config extends Mage_Core_Helper_Abstract
     /**
      * Return information array of input types
      *
-     * @return array<string, array{backend_model: string}>
+     * @return array<string, array{backend_model: string}> the models, by input type
      */
     public function getInputTypes(): array
     {

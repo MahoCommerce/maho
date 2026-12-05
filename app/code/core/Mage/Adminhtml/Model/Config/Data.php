@@ -14,8 +14,18 @@ declare(strict_types=1);
  * Adminhtml config data model
  *
  * @package    Mage_Adminhtml
+ *
+ * A field of the config form as the admin posts it, with these keys.
+ * - value: the value of the field: a string, the selected values of a multiselect, or the rows of a field
+ *   array, by row ID and column name
+ * - inherit: 1 when the field uses the value of the parent scope
  * @phpstan-type ConfigField array{value?: string|array<int|string, string|array<string, string>>|null, inherit?: int|string}
+ *
+ * The groups of a config section as the admin posts them: the fields of each group, by group code and field code.
  * @phpstan-type ConfigGroups array<string, array{fields?: array<string, ConfigField>}>
+ *
+ * A row of the core_config_data table for the current scope.
+ * - value: the stored value, encrypted for an encrypted field
  * @phpstan-type ConfigRow array{path: ?string, value: ?string, config_id: int}
  */
 class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
@@ -27,7 +37,7 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
     /**
      * Config data for sections
      *
-     * @var array<string, ?string>|null
+     * @var array<string, ?string>|null the config values of the section, by path
      */
     protected ?array $_configData = null;
 
@@ -292,7 +302,7 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
     /**
      * Load config data for section
      *
-     * @return array<string, ?string>
+     * @return array<string, ?string> the config values of the section, by path
      */
     public function load(): array
     {
@@ -310,7 +320,7 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
      * @param string $path Config path prefix
      * @param bool $full Simple config structure or not
      * @param ($full is true ? array<string, ConfigRow> : array<string, ?string>) $oldConfig Config data to extend
-     * @return ($full is true ? array<string, ConfigRow> : array<string, ?string>)
+     * @return ($full is true ? array<string, ConfigRow> : array<string, ?string>) the config rows or values, by path
      */
     public function extendConfig(string $path, bool $full = true, array $oldConfig = []): array
     {
@@ -388,7 +398,7 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
      * Return formatted config data for current section
      *
      * @param bool $full Simple config structure or not
-     * @return ($full is true ? array<string, ConfigRow> : array<string, ?string>)
+     * @return ($full is true ? array<string, ConfigRow> : array<string, ?string>) the config rows or values, by path
      */
     protected function _getConfig(bool $full = true): array
     {
@@ -400,7 +410,7 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
      *
      * @param string $path Config path prefix
      * @param bool $full Simple config structure or not
-     * @return ($full is true ? array<string, ConfigRow> : array<string, ?string>)
+     * @return ($full is true ? array<string, ConfigRow> : array<string, ?string>) the config rows or values, by path
      */
     protected function _getPathConfig(string $path, bool $full = true): array
     {
@@ -427,7 +437,7 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
      * Get config data value
      *
      * @param null|bool $inherit
-     * @param array<string, ?string>|null $configData
+     * @param array<string, ?string>|null $configData the config values, by path
      * @param-out bool $inherit
      * @return \Maho\Simplexml\Element
      */

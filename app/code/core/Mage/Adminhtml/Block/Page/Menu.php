@@ -14,6 +14,16 @@ declare(strict_types=1);
  * Adminhtml menu block
  *
  * @package    Mage_Adminhtml
+ *
+ * An entry of the admin menu, with these keys.
+ * - id: the ACL resource of the entry, with dashes for slashes
+ * - url: the URL of the page, or '#' for an entry that only opens its children
+ * - click: the onclick script of an entry that has no page
+ * - active: true when the current page is the entry or one of its children
+ * - level: the depth of the entry, 0 for the top level
+ * - target: the target attribute of the link
+ * - children: the child entries, by menu node name
+ * - last: true on the last entry of its level
  * @phpstan-type MenuItem array{id: string, label: string, sort_order: int, url: string, click?: string, active: bool, level: int, target?: string, children?: array<string, array<string, mixed>>, last?: true}
  */
 class Mage_Adminhtml_Block_Page_Menu extends Mage_Adminhtml_Block_Template
@@ -75,7 +85,7 @@ class Mage_Adminhtml_Block_Page_Menu extends Mage_Adminhtml_Block_Template
     /**
      * Retrieve Adminhtml Menu array
      *
-     * @return array<string, MenuItem>
+     * @return array<string, MenuItem> the menu entries, by menu node name
      */
     public function getMenuArray(): array
     {
@@ -104,7 +114,7 @@ class Mage_Adminhtml_Block_Page_Menu extends Mage_Adminhtml_Block_Template
     /**
      * Recursive Build Menu array
      *
-     * @return array<string, MenuItem>
+     * @return array<string, MenuItem> the menu entries, by menu node name
      */
     protected function _buildMenuArray(\Maho\Simplexml\Element $parent, string $path = '', int $level = 0): array
     {
@@ -259,7 +269,7 @@ class Mage_Adminhtml_Block_Page_Menu extends Mage_Adminhtml_Block_Template
     /**
      * Get menu level HTML code
      *
-     * @param array<string, array<string, mixed>> $menu
+     * @param array<string, array<string, mixed>> $menu the menu entries, by menu node name
      */
     public function getMenuLevel(array $menu, int $level = 0): string
     {

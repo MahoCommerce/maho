@@ -61,7 +61,7 @@ class Mage_Adminhtml_Helper_Data extends Mage_Core_Helper_Abstract
      * Decode the base64 query string $filterString of a grid or a report filter. Keep a value only when it is
      * a string or an array of strings, as the filter forms post them.
      *
-     * @return array<int|string, string|array<int|string, string>>
+     * @return array<int|string, string|array<int|string, string>> the filter values, by field name
      */
     public function prepareFilterString(string $filterString): array
     {

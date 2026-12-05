@@ -26,7 +26,7 @@ class Mage_Core_Helper_Js extends Mage_Core_Helper_Abstract
     /**
      * Array of sentences of JS translations
      *
-     * @var array<string, string>
+     * @var array<string, string> the translations, by source text
      */
     protected array $_translateData = [];
 
@@ -134,7 +134,7 @@ class Mage_Core_Helper_Js extends Mage_Core_Helper_Abstract
     /**
      * Retrieve JS translation array
      *
-     * @return array<string, string>
+     * @return array<string, string> the translations, by source text
      */
     protected function _getTranslateData(): array
     {

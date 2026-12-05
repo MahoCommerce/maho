@@ -11,7 +11,7 @@
 class Mage_Adminhtml_Model_System_Config_Source_Notification_Frequency
 {
     /**
-     * @return array<int, string>
+     * @return array<int, string> the labels, by frequency in hours, 0 for never
      */
     public function toOptionArray(): array
     {

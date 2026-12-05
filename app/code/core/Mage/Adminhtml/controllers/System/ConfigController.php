@@ -275,7 +275,7 @@ class Mage_Adminhtml_System_ConfigController extends Mage_Adminhtml_Controller_A
     /**
      * Save state of configuration field sets
      *
-     * @param array<string, string>|null $configState
+     * @param array<string, string>|null $configState the open state of each fieldset, '1' when open, by fieldset ID
      */
     protected function _saveState(?array $configState = []): bool
     {

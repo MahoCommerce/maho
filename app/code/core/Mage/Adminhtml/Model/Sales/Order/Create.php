@@ -14,10 +14,33 @@ declare(strict_types=1);
  * Order create model
  *
  * @package    Mage_Adminhtml
+ *
+ * The fields of a form as the admin posts them, by field code. A multiselect or a multiline field posts a list.
  * @phpstan-type FormFields array<string, string|array<int|string, string>>
+ *
+ * The fields of an address form, by field code. The street is a list of lines. The model sets the flags,
+ * such as save_in_address_book, as a bool or an int.
  * @phpstan-type AddressInput array<string, bool|int|string|array<int|string, string>>
+ *
+ * The posted fields of an order item, with these keys and the options of the product.
+ * - action: the move of the item, such as remove, cart or wishlist
+ * - custom_price: the price that the admin enters for the item
+ * - use_discount: set when the item takes the discounts
+ * - configured: set when the item has a new configuration
+ * - giftmessage: set when the item allows a gift message
  * @phpstan-type ItemInput array{qty?: int|float|string, action?: string, custom_price?: string, use_discount?: string, configured?: string, giftmessage?: string, ...<string, mixed>}
+ *
+ * The actions that the sidebar of the order create page posts, with these keys.
+ * - add_order_item: the order items to add again, by order item ID
+ * - add_cart_item: the quantities of the cart items to move to the order, by cart item ID
+ * - add_wishlist_item: the wishlist items to move to the order, by wishlist item ID
+ * - add: the quantities of the products to add, by product ID
+ * - remove: the source of each item to remove (quote, cart, wishlist or compared), by item ID
+ * - empty_customer_cart: 1 to empty the cart of the customer
  * @phpstan-type SidebarInput array{add_order_item?: array<int, string>, add_cart_item?: array<int, string>, add_wishlist_item?: array<int, string>, add?: array<int, string>, remove?: array<int, string>, empty_customer_cart?: string}
+ *
+ * The order form as the admin posts it: the customer account, the comment, the addresses, the shipping
+ * and payment methods and the coupon code, and other fields of the order.
  * @phpstan-type OrderInput array{account?: FormFields, comment?: array<string, string>, billing_address?: AddressInput, shipping_address?: AddressInput, shipping_method?: string, payment_method?: string, coupon?: array{code?: string}, ...<string, string|array<int|string, string>>}
  */
 class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implements Mage_Checkout_Model_Cart_Interface
@@ -845,7 +868,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
     /**
      * Add multiple products to current order quote
      *
-     * @param array<int, ItemInput> $products
+     * @param array<int, ItemInput> $products the posted fields, by product ID
      */
     public function addProducts(array $products): static|Exception
     {
@@ -917,7 +940,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
     /**
      * Update quantity of order quote items
      *
-     * @param array<int, ItemInput> $data
+     * @param array<int, ItemInput> $data the posted fields, by quote item ID
      */
     public function updateQuoteItems(array $data): static
     {

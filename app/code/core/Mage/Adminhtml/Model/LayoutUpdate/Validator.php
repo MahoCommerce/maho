@@ -49,12 +49,12 @@ class Mage_Adminhtml_Model_LayoutUpdate_Validator
     /**
      * Protected expressions
      *
-     * @var array<string, string>
+     * @var array<string, string> the XPath expressions, by error code
      */
     protected array $_protectedExpressions = [];
 
     /**
-     * @var array<string, string>
+     * @var array<string, string> the error messages, by error code
      */
     protected array $_messageTemplates = [];
 

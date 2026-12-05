@@ -58,8 +58,14 @@ declare(strict_types=1);
  * - G: route_path
  * - H: route_url
  *
+ * The value of a parameter in the path of a URL.
  * @phpstan-type RouteParamValue int|string|float|bool|null
+ *
+ * The parameters of the query string of a URL, by name. An array value gives name[key]=value.
  * @phpstan-type QueryParams array<array-key, int|string|float|bool|array<array-key, mixed>|null>
+ *
+ * The parameters of getUrl(): the parameters of the path, by name, and the options whose names start with
+ * an underscore, such as _store (a store or its ID or code), _query (the query string), _current or _secure.
  * @phpstan-type RouteParams array<string, RouteParamValue|Mage_Core_Model_Store|QueryParams>
  */
 class Mage_Core_Model_Url extends \Maho\DataObject
@@ -96,7 +102,7 @@ class Mage_Core_Model_Url extends \Maho\DataObject
     /**
      * Configuration data cache
      *
-     * @var array<string, ?string>
+     * @var array<string, ?string> the config values, by store code and path
      */
     protected static array $_configDataCache = [];
 

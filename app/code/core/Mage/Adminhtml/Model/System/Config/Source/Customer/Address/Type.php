@@ -11,7 +11,7 @@
 class Mage_Adminhtml_Model_System_Config_Source_Customer_Address_Type
 {
     /**
-     * @return array<string, string>
+     * @return array<string, string> the labels, by address type
      */
     public function toOptionArray(): array
     {
