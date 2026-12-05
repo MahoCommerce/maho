@@ -51,7 +51,7 @@ class Mage_CatalogSearch_Model_Resource_Advanced extends Mage_Core_Model_Resourc
     public function prepareCondition(
         Mage_Catalog_Model_Resource_Eav_Attribute $attribute,
         string|array $value,
-        Mage_CatalogSearch_Model_Resource_Advanced_Collection $collection,
+        Mage_Catalog_Model_Resource_Product_Collection $collection,
     ): array|string|false {
         $condition = false;
 
@@ -82,7 +82,7 @@ class Mage_CatalogSearch_Model_Resource_Advanced extends Mage_Core_Model_Resourc
      * @param array{from: string, to: string, ...<array-key, mixed>} $value
      */
     public function addRatedPriceFilter(
-        Mage_CatalogSearch_Model_Resource_Advanced_Collection $collection,
+        Mage_Catalog_Model_Resource_Product_Collection $collection,
         Mage_Catalog_Model_Resource_Eav_Attribute $attribute,
         array $value,
         int|float $rate = 1,
@@ -115,7 +115,7 @@ class Mage_CatalogSearch_Model_Resource_Advanced extends Mage_Core_Model_Resourc
      * @param string|array<mixed> $value
      */
     public function addIndexableAttributeModifiedFilter(
-        Mage_CatalogSearch_Model_Resource_Advanced_Collection $collection,
+        Mage_Catalog_Model_Resource_Product_Collection $collection,
         Mage_Catalog_Model_Resource_Eav_Attribute $attribute,
         string|array $value,
     ): bool {
