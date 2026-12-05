@@ -8,6 +8,25 @@
 
 declare(strict_types=1);
 
+/**
+ * The most viewed pages, each with its URL and its number of views, most viewed first.
+ * @phpstan-type PageViews list<array{url: string, views: int}>
+ * The number of visitors by device type, and by browser name.
+ * @phpstan-type DeviceBreakdown array{devices: array{desktop: int, tablet: int, mobile: int}, browsers: array<string, int>}
+ * The metrics of the sessions: the average duration in seconds, the average number of pages, the percent of
+ * sessions with one page, and the number of sessions.
+ * @phpstan-type SessionMetrics array{avg_duration: int, avg_pages: float, bounce_rate: float, total_sessions: int}
+ * The number of visitors by language code from the Accept-Language header, and the number of all visitors.
+ * @phpstan-type LanguageBreakdown array{languages: array<string, int>, total: int}
+ * The pages where the visits start, each with its URL and its number of visits.
+ * @phpstan-type EntryPages list<array{url: string, visits: int}>
+ * The pages where the visits end, each with its URL and its number of exits.
+ * @phpstan-type ExitPages list<array{url: string, exits: int}>
+ * The number of visitors, the number of visitors that logged in as customers, and the percent of the second.
+ * @phpstan-type CustomerConversion array{visitors: int, customers: int, conversion_rate: float}
+ * The number of new visitors, of visitors that visited before the period, and of all visitors, by IP address.
+ * @phpstan-type NewVsReturning array{new: int, returning: int, total: int}
+ */
 class Mage_Log_Helper_Dashboard extends Mage_Core_Helper_Abstract
 {
     #[\Override]
@@ -217,7 +236,7 @@ class Mage_Log_Helper_Dashboard extends Mage_Core_Helper_Abstract
     /**
      * Get top visited pages
      *
-     * @return list<array{url: string, views: int}>
+     * @return PageViews
      */
     public function getTopPages(int $days = 7, int $limit = 10): array
     {
@@ -328,7 +347,7 @@ class Mage_Log_Helper_Dashboard extends Mage_Core_Helper_Abstract
     /**
      * Get device and browser breakdown
      *
-     * @return array{devices: array{desktop: int, tablet: int, mobile: int}, browsers: array<string, int>}
+     * @return DeviceBreakdown
      */
     public function getDeviceBreakdown(int $days = 7): array
     {
@@ -394,7 +413,7 @@ class Mage_Log_Helper_Dashboard extends Mage_Core_Helper_Abstract
     /**
      * Get session metrics (avg duration, pages/session, bounce rate)
      *
-     * @return array{avg_duration: int, avg_pages: float, bounce_rate: float, total_sessions: int}
+     * @return SessionMetrics
      */
     public function getSessionMetrics(int $days = 7): array
     {
@@ -496,7 +515,7 @@ class Mage_Log_Helper_Dashboard extends Mage_Core_Helper_Abstract
     /**
      * Get language breakdown from Accept-Language headers
      *
-     * @return array{languages: array<string, int>, total: int}
+     * @return LanguageBreakdown
      */
     public function getLanguageBreakdown(int $days = 7, int $limit = 10): array
     {
@@ -613,7 +632,7 @@ class Mage_Log_Helper_Dashboard extends Mage_Core_Helper_Abstract
     /**
      * Get entry (landing) pages
      *
-     * @return list<array{url: string, visits: int}>
+     * @return EntryPages
      */
     public function getEntryPages(int $days = 7, int $limit = 10): array
     {
@@ -673,7 +692,7 @@ class Mage_Log_Helper_Dashboard extends Mage_Core_Helper_Abstract
     /**
      * Get exit pages
      *
-     * @return list<array{url: string, exits: int}>
+     * @return ExitPages
      */
     public function getExitPages(int $days = 7, int $limit = 10): array
     {
@@ -722,7 +741,7 @@ class Mage_Log_Helper_Dashboard extends Mage_Core_Helper_Abstract
     /**
      * Get customer conversion metrics
      *
-     * @return array{visitors: int, customers: int, conversion_rate: float}
+     * @return CustomerConversion
      */
     public function getCustomerConversion(int $days = 7): array
     {
@@ -777,7 +796,7 @@ class Mage_Log_Helper_Dashboard extends Mage_Core_Helper_Abstract
     /**
      * Get new vs returning visitors
      *
-     * @return array{new: int, returning: int, total: int}
+     * @return NewVsReturning
      */
     public function getNewVsReturning(int $days = 7): array
     {

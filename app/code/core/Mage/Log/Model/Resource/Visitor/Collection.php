@@ -186,9 +186,9 @@ class Mage_Log_Model_Resource_Visitor_Collection extends Mage_Core_Model_Resourc
     /**
      * Filter visitors by specified store ids
      *
-     * @param list<int>|int $storeIds
+     * @param list<int> $storeIds
      */
-    public function addVisitorStoreFilter(array|int $storeIds): void
+    public function addVisitorStoreFilter(array $storeIds): void
     {
         $this->getSelect()->where('visitor_table.store_id IN (?)', $storeIds);
     }

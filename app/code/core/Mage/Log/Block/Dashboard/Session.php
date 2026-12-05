@@ -10,6 +10,8 @@ declare(strict_types=1);
 
 /**
  * Session metrics block for dashboard
+ *
+ * @phpstan-import-type SessionMetrics from Mage_Log_Helper_Dashboard
  */
 class Mage_Log_Block_Dashboard_Session extends Mage_Adminhtml_Block_Dashboard_Abstract
 {
@@ -23,7 +25,7 @@ class Mage_Log_Block_Dashboard_Session extends Mage_Adminhtml_Block_Dashboard_Ab
     /**
      * Get session metrics
      *
-     * @return array{avg_duration: int, avg_pages: float, bounce_rate: float, total_sessions: int}
+     * @return SessionMetrics
      */
     public function getMetrics(): array
     {

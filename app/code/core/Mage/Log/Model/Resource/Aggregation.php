@@ -8,6 +8,12 @@
  * @package Mage_Log
  */
 
+/**
+ * The number of customers and of visitors of a store in a period.
+ * @phpstan-type VisitorCounts array{customers: int, visitors: int}
+ * A row of the visitor summary table: the visitors and the customers of a store in the hour from add_date.
+ * @phpstan-type SummaryRow array{store_id: int, visitor_count: int, customer_count: int, add_date: string}
+ */
 class Mage_Log_Model_Resource_Aggregation extends Mage_Core_Model_Resource_Db_Abstract
 {
     #[\Override]
@@ -36,7 +42,7 @@ class Mage_Log_Model_Resource_Aggregation extends Mage_Core_Model_Resource_Db_Ab
     /**
      * Retrieve count of visitors, customers
      *
-     * @return array{customers: int, visitors: int}
+     * @return VisitorCounts
      */
     public function getCounts(string $from, string $to, int $store): array
     {
@@ -72,9 +78,10 @@ class Mage_Log_Model_Resource_Aggregation extends Mage_Core_Model_Resource_Db_Ab
     /**
      * Save log
      *
-     * @param array{store_id: int, visitor_count: int, customer_count: int, add_date: string} $data
+     * @param SummaryRow $data
+     * @param ?int $id the ID of the summary row to update, or null to insert a row
      */
-    public function saveLog(array $data, int|string|null $id = null): void
+    public function saveLog(array $data, ?int $id = null): void
     {
         $adapter = $this->_getWriteAdapter();
         if (is_null($id)) {

@@ -83,9 +83,9 @@ class Mage_Log_Model_Resource_Visitor_Online_Collection extends Mage_Core_Model_
     /**
      * Filter collection by specified website(s)
      *
-     * @param int|list<int> $websiteIds
+     * @param list<int> $websiteIds
      */
-    public function addWebsiteFilter(int|array $websiteIds): static
+    public function addWebsiteFilter(array $websiteIds): static
     {
         if ($this->getFlag('has_customer_data')) {
             $this->getSelect()

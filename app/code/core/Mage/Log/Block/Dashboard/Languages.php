@@ -10,6 +10,8 @@ declare(strict_types=1);
 
 /**
  * Language breakdown block for dashboard
+ *
+ * @phpstan-import-type LanguageBreakdown from Mage_Log_Helper_Dashboard
  */
 class Mage_Log_Block_Dashboard_Languages extends Mage_Adminhtml_Block_Dashboard_Abstract
 {
@@ -23,7 +25,7 @@ class Mage_Log_Block_Dashboard_Languages extends Mage_Adminhtml_Block_Dashboard_
     /**
      * Get language breakdown
      *
-     * @return array{languages: array<string, int>, total: int}
+     * @return LanguageBreakdown
      */
     public function getLanguages(): array
     {

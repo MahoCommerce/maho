@@ -9,6 +9,8 @@
  */
 
 /**
+ * @phpstan-import-type SummaryRow from Mage_Log_Model_Resource_Aggregation
+ * @phpstan-import-type VisitorCounts from Mage_Log_Model_Resource_Aggregation
  * @method Mage_Log_Model_Resource_Aggregation getResource()
  * @method Mage_Log_Model_Resource_Aggregation _getResource()
  */
@@ -77,27 +79,27 @@ class Mage_Log_Model_Aggregation extends Mage_Core_Model_Abstract
     /**
      * Save log data
      *
-     * @param array{store_id: int, visitor_count: int, customer_count: int, add_date: string} $data
+     * @param SummaryRow $data
      */
     private function _save(array $data, string $from, string $to): void
     {
         if ($logId = $this->_getResource()->getLogId($from, $to)) {
-            $this->_update($logId, $data);
+            $this->_update((int) $logId, $data);
         } else {
             $this->_insert($data);
         }
     }
 
     /**
-     * @param array{store_id: int, visitor_count: int, customer_count: int, add_date: string} $data
+     * @param SummaryRow $data
      */
-    private function _update(int|string $id, array $data): void
+    private function _update(int $id, array $data): void
     {
         $this->_getResource()->saveLog($data, $id);
     }
 
     /**
-     * @param array{store_id: int, visitor_count: int, customer_count: int, add_date: string} $data
+     * @param SummaryRow $data
      */
     private function _insert(array $data): void
     {
@@ -105,7 +107,7 @@ class Mage_Log_Model_Aggregation extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @return array{customers: int, visitors: int}
+     * @return VisitorCounts
      */
     private function _getCounts(string $from, string $to, int $store): array
     {

@@ -10,6 +10,9 @@ declare(strict_types=1);
 
 /**
  * Entry and exit pages block for dashboard
+ *
+ * @phpstan-import-type EntryPages from Mage_Log_Helper_Dashboard
+ * @phpstan-import-type ExitPages from Mage_Log_Helper_Dashboard
  */
 class Mage_Log_Block_Dashboard_EntryExit extends Mage_Adminhtml_Block_Dashboard_Abstract
 {
@@ -23,7 +26,7 @@ class Mage_Log_Block_Dashboard_EntryExit extends Mage_Adminhtml_Block_Dashboard_
     /**
      * Get entry (landing) pages
      *
-     * @return list<array{url: string, visits: int}>
+     * @return EntryPages
      */
     public function getEntryPages(): array
     {
@@ -33,7 +36,7 @@ class Mage_Log_Block_Dashboard_EntryExit extends Mage_Adminhtml_Block_Dashboard_
     /**
      * Get exit pages
      *
-     * @return list<array{url: string, exits: int}>
+     * @return ExitPages
      */
     public function getExitPages(): array
     {
