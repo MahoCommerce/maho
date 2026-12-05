@@ -169,7 +169,8 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
                         $sampleModel = Mage::getModel('downloadable/sample');
                         $files = [];
                         if (isset($sampleItem['file'])) {
-                            $files = Mage::helper('core')->jsonDecode($sampleItem['file']);
+                            $decoded = Mage::helper('core')->jsonDecode($sampleItem['file']);
+                            $files = is_array($decoded) ? $decoded : [];
                         }
 
                         if (isset($fields['sample_url'])) {
@@ -215,7 +216,8 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
                         }
                         $files = [];
                         if (isset($linkItem['file'])) {
-                            $files = Mage::helper('core')->jsonDecode($linkItem['file']);
+                            $decoded = Mage::helper('core')->jsonDecode($linkItem['file']);
+                            $files = is_array($decoded) ? $decoded : [];
                         }
                         $sample = $linkItem['sample'] ?? [];
                         foreach (['link_url', 'sample_url'] as $urlField) {
@@ -242,7 +244,8 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
                                 $linkModel->setSampleUrl(Mage::helper('core')->escapeUrl($sample['url']));
                             }
                             $linkModel->setSampleType($sample['type']);
-                            $sampleFile = Mage::helper('core')->jsonDecode($sample['file']);
+                            $decoded = Mage::helper('core')->jsonDecode($sample['file']);
+                            $sampleFile = is_array($decoded) ? $decoded : [];
                         }
                         if ($linkModel->getLinkType() == Mage_Downloadable_Helper_Download::LINK_TYPE_FILE) {
                             $linkFileName = Mage::helper('downloadable/file')->moveFileFromTmp(
