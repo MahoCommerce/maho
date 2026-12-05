@@ -47,7 +47,6 @@ parameters:
         -
             identifier: missingType.iterableValue
             paths:
-                - app/code/core/Mage/Adminhtml/*
                 - app/code/core/Mage/Catalog/Block/Layer/Filter/Abstract.php
                 - app/code/core/Mage/Catalog/Block/Layer/View.php
                 - app/code/core/Mage/Catalog/Block/Product/Abstract.php
@@ -81,7 +80,6 @@ parameters:
                 - app/code/core/Mage/Catalog/Model/Resource/Product/Indexer/Price/Grouped.php
                 - app/code/core/Mage/Catalog/Model/Resource/Product/Indexer/Price/Interface.php
                 - app/code/core/Mage/Catalog/Model/Resource/Product/Type/Configurable.php
-                - app/code/core/Mage/Core/Block/Abstract.php
                 - app/code/core/Mage/Core/Block/Html/Link.php
                 - app/code/core/Mage/Core/Block/Messages.php
                 - app/code/core/Mage/Core/Controller/Request/Http.php

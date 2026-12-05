@@ -103,9 +103,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Abstract extends Mage_Admi
     /**
      * Retrieve all items
      *
-     * @return array
+     * @return array<array-key, \Maho\DataObject>
      */
-    public function getItems()
+    public function getItems(): array
     {
         $items = [];
         $collection = $this->getItemCollection();

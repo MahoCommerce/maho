@@ -87,9 +87,9 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_Create_Items extends Mage_Admi
     /**
      * Retrieve order totals block settings
      *
-     * @return array
+     * @return array<string, string|bool> the settings of the totals block, by name
      */
-    public function getOrderTotalData()
+    public function getOrderTotalData(): array
     {
         return [];
     }
@@ -97,9 +97,9 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_Create_Items extends Mage_Admi
     /**
      * Retrieve order totalbar block data
      *
-     * @return array
+     * @return list<array{string, string, bool}> the label, the formatted amount and the grand total flag of each total of the bar
      */
-    public function getOrderTotalbarData()
+    public function getOrderTotalbarData(): array
     {
         $totalbarData = [];
         $this->setPriceDataObject($this->getOrder());

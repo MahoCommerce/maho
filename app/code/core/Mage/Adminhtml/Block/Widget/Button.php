@@ -10,6 +10,13 @@
 
 declare(strict_types=1);
 
+/**
+ * The data of a button, as setData() takes it. Each key is an HTML attribute or a part of the button HTML.
+ * - onclick, on_click: the JavaScript of a click; on_click wins over onclick
+ * - aria_labelledby: the ID of the element that names the button
+ * - before_html, after_html: the HTML before and after the button
+ * @phpstan-type ButtonData array{label?: string, title?: string, id?: string, element_name?: string, type?: string, class?: string, onclick?: string, on_click?: string, style?: string, value?: string, disabled?: bool, aria_labelledby?: string, before_html?: string, after_html?: string}
+ */
 class Mage_Adminhtml_Block_Widget_Button extends Mage_Adminhtml_Block_Widget
 {
     public function getType(): string

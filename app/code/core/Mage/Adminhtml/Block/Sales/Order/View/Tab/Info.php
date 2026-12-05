@@ -34,10 +34,10 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_Info extends Mage_Adminhtml_Bloc
     /**
      * Retrieve order totals block settings
      *
-     * @return array
+     * @return array<string, bool> the settings of the totals block, by name
      */
     #[\Override]
-    public function getOrderTotalData()
+    public function getOrderTotalData(): array
     {
         return [
             'can_display_total_due'      => true,
@@ -46,8 +46,11 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_Info extends Mage_Adminhtml_Bloc
         ];
     }
 
+    /**
+     * @return array<string, bool> the settings of the order info block, by name
+     */
     #[\Override]
-    public function getOrderInfoData()
+    public function getOrderInfoData(): array
     {
         return [
             'no_use_order_link' => true,
