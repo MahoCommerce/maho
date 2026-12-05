@@ -10,6 +10,9 @@
 
 class Mage_Downloadable_Model_System_Config_Source_Orderitemstatus
 {
+    /**
+     * @return list<array{value: int, label: string}>
+     */
     public function toOptionArray(): array
     {
         return [

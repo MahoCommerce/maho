@@ -47,7 +47,6 @@ parameters:
         -
             identifier: missingType.iterableValue
             paths:
-                - app/code/core/Mage/Admin/*
                 - app/code/core/Mage/Adminhtml/Block/Cache/*
                 - app/code/core/Mage/Adminhtml/Block/Catalog/*
                 - app/code/core/Mage/Adminhtml/Block/Cms/*
@@ -130,7 +129,6 @@ parameters:
                 - app/code/core/Mage/Core/Model/Template.php
                 - app/code/core/Mage/Core/Model/Translate.php
                 - app/code/core/Mage/Core/Model/Url.php
-                - app/code/core/Mage/Downloadable/*
                 - app/code/core/Mage/GoogleAnalytics/*
                 - app/code/core/Mage/Log/*
                 - app/code/core/Mage/Page/*
@@ -151,7 +149,5 @@ parameters:
                 - app/code/core/Mage/Sales/Model/Quote/Address/Total/Abstract.php
                 - app/code/core/Mage/Sales/Model/Quote/Config.php
                 - app/code/core/Mage/Sales/Model/Quote/Payment.php
-                - app/code/core/Mage/SalesRule/*
                 - app/code/core/Mage/Shipping/Model/Carrier/Abstract.php
                 - app/code/core/Mage/Shipping/Model/Carrier/Interface.php
-                - app/code/core/Mage/Usa/*

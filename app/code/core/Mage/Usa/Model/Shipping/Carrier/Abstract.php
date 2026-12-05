@@ -8,6 +8,18 @@
  * @package Mage_Usa
  */
 
+/**
+ * One step of the progress of a shipment, as the tracking popup shows it
+ * @phpstan-type TrackingEvent array{activity: string, deliverydate?: string, deliverytime?: string, deliverylocation?: string}
+ * The tracking data of a shipment that the carrier returns, as the tracking popup shows it
+ * @phpstan-type TrackingData array{status?: string, service?: string, weight?: string, deliverydate?: string, deliverytime?: string, deliveryto?: string, deliverylocation?: string, shippeddate?: string, signedby?: string, progressdetail?: list<TrackingEvent>}
+ * A shipping label that the carrier creates: the tracking number and the label image or PDF
+ * @phpstan-type ShipmentLabel array{tracking_number: string, label_content: string}
+ * The containers that the carrier allows for a set of shipping methods, with these keys.
+ * - containers: the container codes
+ * - filters: the shipping methods that the containers apply to, by filter name
+ * @phpstan-type ContainerFilter array{containers: list<string>, filters: array<string, array{method: list<string>}>}
+ */
 abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Model_Carrier_Abstract
 {
     public const string USA_COUNTRY_ID = 'US';
@@ -15,6 +27,11 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
     public const string GUAM_COUNTRY_ID = 'GU';
     public const string GUAM_REGION_CODE = 'GU';
 
+    /**
+     * Responses of the carrier service, by the cache key of the request
+     *
+     * @var array<int, string>
+     */
     protected static array $_quotesCache = [];
 
     /**
@@ -130,9 +147,9 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
      * bundle itself, otherwise we may not get a rate at all (e.g. when total weight of a bundle exceeds max weight
      * despite each item by itself is not)
      *
-     * @return array
+     * @return list<Mage_Sales_Model_Quote_Item_Abstract>
      */
-    public function getAllItems(Mage_Shipping_Model_Rate_Request $request)
+    public function getAllItems(Mage_Shipping_Model_Rate_Request $request): array
     {
         $items = [];
         if ($request->getAllItems()) {
@@ -219,22 +236,9 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
 
     /**
      * Returns cache key for some request to carrier quotes service
-     *
-     * @param string|array $requestParams
-     * @return int
      */
-    protected function _getQuotesCacheKey($requestParams)
+    protected function _getQuotesCacheKey(string $requestParams): int
     {
-        if (is_array($requestParams)) {
-            $requestParams = implode(
-                ',',
-                array_merge(
-                    [$this->getCarrierCode()],
-                    array_keys($requestParams),
-                    $requestParams,
-                ),
-            );
-        }
         return crc32($requestParams);
     }
 
@@ -243,11 +247,8 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
      * Used to reduce number of same requests done to carrier service during one session
      *
      * Returns cached response or null
-     *
-     * @param string|array $requestParams
-     * @return null|string
      */
-    protected function _getCachedQuotes($requestParams)
+    protected function _getCachedQuotes(string $requestParams): ?string
     {
         $key = $this->_getQuotesCacheKey($requestParams);
         return self::$_quotesCache[$key] ?? null;
@@ -255,12 +256,8 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
 
     /**
      * Sets received carrier quotes to cache
-     *
-     * @param string|array $requestParams
-     * @param string $response
-     * @return Mage_Usa_Model_Shipping_Carrier_Abstract
      */
-    protected function _setCachedQuotes($requestParams, $response)
+    protected function _setCachedQuotes(string $requestParams, string $response): static
     {
         $key = $this->_getQuotesCacheKey($requestParams);
         self::$_quotesCache[$key] = $response;
@@ -400,10 +397,9 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
      * request is failed
      *
      * @todo implement rollback logic
-     * @param array $data
-     * @return bool
+     * @param list<ShipmentLabel> $data
      */
-    public function rollBack($data)
+    public function rollBack(array $data): bool
     {
         return true;
     }

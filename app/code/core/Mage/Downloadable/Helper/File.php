@@ -18,10 +18,11 @@ class Mage_Downloadable_Helper_File extends Mage_Core_Helper_Abstract
      *
      * @param string $baseTmpPath Temporary directory on the downloadable mount
      * @param string $basePath Final directory on the downloadable mount
-     * @param array $file
-     * @return string
+     * @param array<int, array<string, mixed>> $file The decoded JSON of the file uploader field. Only the first file
+     *     counts. Each file holds 'file', the name of the file in the temporary or the final directory, and 'status',
+     *     'new' for a file that the admin uploaded now or 'old' for a saved file.
      */
-    public function moveFileFromTmp($baseTmpPath, $basePath, $file)
+    public function moveFileFromTmp(string $baseTmpPath, string $basePath, array $file): string
     {
         if (isset($file[0])) {
             $fileName = $file[0]['file'] ?? null;
@@ -33,7 +34,7 @@ class Mage_Downloadable_Helper_File extends Mage_Core_Helper_Abstract
                     $fileName = $this->_moveFileFromTmp(
                         $baseTmpPath,
                         $basePath,
-                        $file[0]['file'],
+                        $fileName,
                     );
                 } catch (Exception) {
                     Mage::throwException(Mage::helper('downloadable')->__('An error occurred while saving the file(s).'));
