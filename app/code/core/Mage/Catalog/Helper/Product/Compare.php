@@ -6,6 +6,7 @@
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Catalog
+ * @phpstan-type UrlParams array{product: int|string|null, uenc: string, form_key?: string}
  */
 
 class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
@@ -65,7 +66,7 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
     protected $_productVisibility;
 
     /**
-     * Mage_Catalog_Helper_Product_Compare constructor.
+     * @param array{log_condition?: Mage_Log_Helper_Data, catalog_session?: Mage_Catalog_Model_Session, customer_session?: Mage_Customer_Model_Session, core_session?: Mage_Core_Model_Session, product_visibility?: Mage_Catalog_Model_Product_Visibility, log_visitor?: Mage_Log_Model_Visitor} $data
      */
     public function __construct(array $data = [])
     {
@@ -110,10 +111,9 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
     /**
      * Get parameters used for build add product to compare list urls
      *
-     * @param   Mage_Catalog_Model_Product $product
-     * @return  array
+     * @return UrlParams
      */
-    protected function _getUrlParams($product)
+    protected function _getUrlParams(Mage_Catalog_Model_Product $product): array
     {
         return $this->_getUrlCustomParams($product);
     }
@@ -351,6 +351,8 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
 
     /**
      * Get parameters used for build add product to compare list urls with or without Form Key
+     *
+     * @return UrlParams
      */
     protected function _getUrlCustomParams(Mage_Catalog_Model_Product $product, bool $addFormKey = true, ?string $url = null): array
     {

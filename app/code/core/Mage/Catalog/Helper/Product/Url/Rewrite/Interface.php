@@ -15,6 +15,7 @@ interface Mage_Catalog_Helper_Product_Url_Rewrite_Interface
     /**
      * Prepare and return select
      *
+     * @param list<int|string> $productIds
      * @param int $categoryId
      * @param int $storeId
      * @return Maho\Db\Select

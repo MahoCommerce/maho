@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 class Mage_Catalog_Helper_Category extends Mage_Core_Helper_Abstract
 {
     public const string XML_PATH_CATEGORY_URL_SUFFIX          = 'catalog/seo/category_url_suffix';
@@ -24,27 +26,24 @@ class Mage_Catalog_Helper_Category extends Mage_Core_Helper_Abstract
     /**
      * Store categories cache
      *
-     * @var array
+     * @var array<string, Mage_Catalog_Model_Resource_Category_Collection|\Maho\Data\Tree\Node\Collection>
      */
-    protected $_storeCategories = [];
+    protected array $_storeCategories = [];
 
     /**
      * Cache for category rewrite suffix
      *
-     * @var array
+     * @var array<int, string>
      */
-    protected $_categoryUrlSuffix = [];
+    protected array $_categoryUrlSuffix = [];
 
     /**
      * Retrieve current store categories
      *
-     * @param bool|string $sorted
-     * @param bool $asCollection
-     * @param bool $toLoad
-     * @return array|Mage_Catalog_Model_Resource_Category_Collection|\Maho\Data\Collection|\Maho\Data\Tree\Node\Collection
+     * @return ($asCollection is true ? \Maho\Data\Collection : \Maho\Data\Tree\Node\Collection)
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getStoreCategories($sorted = false, $asCollection = false, $toLoad = true)
+    public function getStoreCategories(bool|string $sorted = false, bool $asCollection = false, bool $toLoad = true): \Maho\Data\Collection|\Maho\Data\Tree\Node\Collection
     {
         $parent     = Mage::app()->getStore()->getRootCategoryId();
         $cacheKey   = sprintf('%d-%d-%d-%d', $parent, (int) $sorted, (int) $asCollection, (int) $toLoad);
@@ -61,7 +60,7 @@ class Mage_Catalog_Helper_Category extends Mage_Core_Helper_Abstract
             if ($asCollection) {
                 return new \Maho\Data\Collection();
             }
-            return [];
+            return new \Maho\Data\Tree\Node\Collection(new \Maho\Data\Tree());
         }
 
         $recursionLevel  = max(0, (int) Mage::app()->getStore()->getConfig('catalog/navigation/max_depth'));
@@ -73,11 +72,8 @@ class Mage_Catalog_Helper_Category extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve category url
-     *
-     * @param   Mage_Catalog_Model_Category $category
-     * @return  string
      */
-    public function getCategoryUrl($category)
+    public function getCategoryUrl(\Maho\DataObject $category): string
     {
         if ($category instanceof Mage_Catalog_Model_Category) {
             return $category->getUrl();
@@ -120,7 +116,7 @@ class Mage_Catalog_Helper_Category extends Mage_Core_Helper_Abstract
     {
         $storeId ??= Mage::app()->getStore()->getId();
 
-        $this->_categoryUrlSuffix[$storeId] ??= Mage::getStoreConfig(self::XML_PATH_CATEGORY_URL_SUFFIX, $storeId);
+        $this->_categoryUrlSuffix[$storeId] ??= (string) Mage::getStoreConfig(self::XML_PATH_CATEGORY_URL_SUFFIX, $storeId);
         return $this->_categoryUrlSuffix[$storeId];
     }
 
@@ -147,7 +143,7 @@ class Mage_Catalog_Helper_Category extends Mage_Core_Helper_Abstract
             $replace    = '';
         }
 
-        return preg_replace($regexp, $replace, $urlPath);
+        return preg_replace($regexp, $replace, (string) $urlPath);
     }
 
     /**

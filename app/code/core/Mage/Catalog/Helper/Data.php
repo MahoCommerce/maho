@@ -42,9 +42,9 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Array of product types that MAP enabled
      *
-     * @var array
+     * @var list<string>|null
      */
-    protected $_mapApplyToProductType = null;
+    protected ?array $_mapApplyToProductType = null;
 
     /**
      * Currently selected store ID if applicable
@@ -164,11 +164,9 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
      * Split SKU of an item by dashes and spaces
      * Words will not be broken, unless thir length is greater than $length
      *
-     * @param string $sku
-     * @param int $length
-     * @return array
+     * @return list<string>
      */
-    public function splitSku($sku, $length = 30)
+    public function splitSku(?string $sku, int $length = 30): array
     {
         return Mage::helper('core/string')->str_split($sku, $length, true, false, '[\-\s]');
     }
@@ -176,9 +174,9 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Retrieve attribute hidden fields
      *
-     * @return array
+     * @return array<string, list<string>>
      */
-    public function getAttributeHiddenFields()
+    public function getAttributeHiddenFields(): array
     {
         if (Mage::registry('attribute_type_hidden_fields')) {
             return Mage::registry('attribute_type_hidden_fields');
@@ -189,9 +187,9 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Retrieve attribute disabled types
      *
-     * @return array
+     * @return array<string, list<string>>
      */
-    public function getAttributeDisabledTypes()
+    public function getAttributeDisabledTypes(): array
     {
         if (Mage::registry('attribute_type_disabled_types')) {
             return Mage::registry('attribute_type_disabled_types');
@@ -435,15 +433,19 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Initialize mapping for old and new field names
      *
-     * @return array
+     * @return array<string, string>
      */
-    public function getOldFieldMap()
+    public function getOldFieldMap(): array
     {
         $node = Mage::getConfig()->getNode('global/catalog_product/old_fields_map');
         if ($node === false) {
             return [];
         }
-        return (array) $node;
+        $map = [];
+        foreach ($node->children() as $oldField => $newField) {
+            $map[$oldField] = (string) $newField;
+        }
+        return $map;
     }
     /**
      * Check if Minimum Advertised Price is enabled
@@ -618,7 +620,7 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
      * Validate file extensions against forbidden list
      *
      * @param string $extensions Comma-separated list of extensions
-     * @return array Array with 'allowed', 'forbidden', and 'original' keys
+     * @return array{allowed: list<string>, forbidden: list<string>, original: string}
      */
     public function validateFileExtensionsAgainstForbiddenList(string $extensions): array
     {
