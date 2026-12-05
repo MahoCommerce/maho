@@ -86,7 +86,6 @@ parameters:
                 - app/code/core/Mage/Adminhtml/Model/Uploader/*
                 - app/code/core/Mage/Adminhtml/Model/Url.php
                 - app/code/core/Mage/Adminhtml/controllers/*
-                - app/code/core/Mage/Bundle/Model/CatalogIndex/Data/Bundle.php
                 - app/code/core/Mage/Catalog/*
                 - app/code/core/Mage/CatalogRule/*
                 - app/code/core/Mage/ConfigurableSwatches/*
