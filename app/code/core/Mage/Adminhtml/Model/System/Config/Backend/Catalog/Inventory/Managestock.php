@@ -15,6 +15,9 @@ class Mage_Adminhtml_Model_System_Config_Backend_Catalog_Inventory_Managestock e
      */
     protected $_stockStatusModel;
 
+    /**
+     * @param array<string, mixed> $parameters
+     */
     public function __construct(array $parameters = [])
     {
         if (!empty($parameters['stock_status_model'])) {

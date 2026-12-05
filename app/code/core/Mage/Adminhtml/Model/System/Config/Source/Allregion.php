@@ -10,9 +10,19 @@
 
 class Mage_Adminhtml_Model_System_Config_Source_Allregion
 {
+    /**
+     * @var array<string, string>|null
+     */
     protected ?array $_countries = null;
+
+    /**
+     * @var list<array{label: string, value: list<array{label: ?string, value: int|string|null}>}>|null
+     */
     protected ?array $_options = null;
 
+    /**
+     * @return list<array{label: string, value: ''|list<array{label: ?string, value: int|string|null}>}>
+     */
     public function toOptionArray(bool $isMultiselect = false): array
     {
         if (!$this->_options) {

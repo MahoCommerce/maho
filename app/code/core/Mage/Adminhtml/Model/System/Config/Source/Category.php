@@ -10,6 +10,9 @@
 
 class Mage_Adminhtml_Model_System_Config_Source_Category
 {
+    /**
+     * @return list<array{label: string, value: int|string|null}>
+     */
     public function toOptionArray(bool $addEmpty = true): array
     {
         $collection = Mage::getResourceModel('catalog/category_collection');

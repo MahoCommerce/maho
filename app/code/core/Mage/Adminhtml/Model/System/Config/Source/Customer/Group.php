@@ -10,8 +10,14 @@
 
 class Mage_Adminhtml_Model_System_Config_Source_Customer_Group
 {
+    /**
+     * @var list<array{value: int|string, label: string}>|null
+     */
     protected ?array $_options = null;
 
+    /**
+     * @return list<array{value: int|string, label: string}>
+     */
     public function toOptionArray(): array
     {
         if (!$this->_options) {

@@ -13,10 +13,13 @@ class Mage_Adminhtml_Model_System_Config_Source_Customer_Group_Multiselect
     /**
      * Customer groups options array
      *
-     * @var null|array
+     * @var list<array{value: int|string, label: string}>|null
      */
-    protected $_options;
+    protected ?array $_options = null;
 
+    /**
+     * @return list<array{value: int|string, label: string}>
+     */
     public function toOptionArray(): array
     {
         if (!$this->_options) {

@@ -8,10 +8,17 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * @phpstan-type MenuNode array{label: string, sort_order: int, url: string, level: int, path: string, children?: array<string, array<string, mixed>>, last?: true}
+ * @phpstan-type PageOption array{label: string, value: mixed}
+ */
 class Mage_Adminhtml_Model_System_Config_Source_Admin_Page
 {
     protected ?Mage_Adminhtml_Model_Url $_url = null;
 
+    /**
+     * @return list<PageOption>
+     */
     public function toOptionArray(): array
     {
         $options = [];
@@ -22,6 +29,10 @@ class Mage_Adminhtml_Model_System_Config_Source_Admin_Page
         return $options;
     }
 
+    /**
+     * @param list<PageOption> $optionArray
+     * @param array<string, array<string, mixed>> $menuNode
+     */
     protected function _createOptions(array &$optionArray, array $menuNode): void
     {
         $nonEscapableNbspChar = html_entity_decode('&#160;', ENT_NOQUOTES, 'UTF-8');
@@ -57,6 +68,9 @@ class Mage_Adminhtml_Model_System_Config_Source_Admin_Page
         return $this->_url;
     }
 
+    /**
+     * @return array<string, MenuNode>
+     */
     protected function _buildMenuArray(?\Maho\Simplexml\Element $parent = null, string $path = '', int $level = 0): array
     {
         $parent ??= Mage::getSingleton('admin/config')->getAdminhtmlConfig()->getNode('menu');
@@ -102,6 +116,10 @@ class Mage_Adminhtml_Model_System_Config_Source_Admin_Page
         return $parentArr;
     }
 
+    /**
+     * @param MenuNode $a
+     * @param MenuNode $b
+     */
     protected function _sortMenu(array $a, array $b): int
     {
         return $a['sort_order'] <=> $b['sort_order'];
