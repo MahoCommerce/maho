@@ -8,6 +8,9 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * @phpstan-import-type RouteParams from Mage_Core_Model_Url
+ */
 class Mage_Adminhtml_Helper_Data extends Mage_Core_Helper_Abstract
 {
     public const string XML_PATH_ADMINHTML_ROUTER_FRONTNAME   = 'admin/base_path';
@@ -26,7 +29,7 @@ class Mage_Adminhtml_Helper_Data extends Mage_Core_Helper_Abstract
     protected $adminFrontNames;
 
     /**
-     * @param array<string, mixed> $params
+     * @param RouteParams $params
      */
     public static function getUrl(string $route = '', array $params = []): string
     {
@@ -55,17 +58,21 @@ class Mage_Adminhtml_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Decode filter string
+     * Decode the base64 query string $filterString of a grid or a report filter. Keep a value only when it is
+     * a string or an array of strings, as the filter forms post them.
      *
-     * @return array<int|string, mixed>
+     * @return array<int|string, string|array<int|string, string>>
      */
     public function prepareFilterString(string $filterString): array
     {
         $data = [];
-        $filterString = base64_decode($filterString);
-        parse_str($filterString, $data);
+        parse_str(base64_decode($filterString), $data);
         array_walk_recursive($data, $this->decodeFilter(...));
-        return $data;
+        $filter = [];
+        foreach ($data as $key => $value) {
+            $filter[$key] = is_array($value) ? array_filter($value, is_string(...)) : $value;
+        }
+        return $filter;
     }
 
     /**

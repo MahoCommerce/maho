@@ -57,6 +57,10 @@ declare(strict_types=1);
  * - F: host_url
  * - G: route_path
  * - H: route_url
+ *
+ * @phpstan-type RouteParamValue int|string|float|bool|null
+ * @phpstan-type QueryParams array<array-key, int|string|float|bool|array<array-key, mixed>|null>
+ * @phpstan-type RouteParams array<string, RouteParamValue|Mage_Core_Model_Store|QueryParams>
  */
 class Mage_Core_Model_Url extends \Maho\DataObject
 {
@@ -307,7 +311,7 @@ class Mage_Core_Model_Url extends \Maho\DataObject
     /**
      * Retrieve Base URL
      *
-     * @param array<string, mixed> $params
+     * @param RouteParams $params
      */
     public function getBaseUrl(array $params = []): string
     {
@@ -412,7 +416,7 @@ class Mage_Core_Model_Url extends \Maho\DataObject
     /**
      * Retrieve route path
      *
-     * @param array<string, mixed> $routeParams
+     * @param RouteParams $routeParams
      */
     public function getRoutePath(array $routeParams = []): string
     {
@@ -540,7 +544,7 @@ class Mage_Core_Model_Url extends \Maho\DataObject
     /**
      * Set route params
      *
-     * @param array<string, mixed> $data
+     * @param RouteParams $data
      */
     public function setRouteParams(array $data, bool $unsetOldParams = true): static
     {
@@ -575,14 +579,15 @@ class Mage_Core_Model_Url extends \Maho\DataObject
         if (isset($data['_current'])) {
             if (is_array($data['_current'])) {
                 foreach ($data['_current'] as $key) {
-                    if (array_key_exists((string) $key, $data) || !$this->getRequest()->getUserParam($key)) {
+                    $value = $this->getRequest()->getUserParam($key);
+                    if (array_key_exists($key, $data) || !$value || !is_scalar($value)) {
                         continue;
                     }
-                    $data[$key] = $this->getRequest()->getUserParam($key);
+                    $data[$key] = $value;
                 }
             } elseif ($data['_current']) {
                 foreach ($this->getRequest()->getUserParams() as $key => $value) {
-                    if (array_key_exists($key, $data) || $this->getRouteParam($key)) {
+                    if (array_key_exists($key, $data) || $this->getRouteParam($key) || !(is_scalar($value) || $value === null)) {
                         continue;
                     }
                     $data[$key] = $value;
@@ -618,7 +623,7 @@ class Mage_Core_Model_Url extends \Maho\DataObject
     /**
      * Retrieve route params
      *
-     * @return array<string, mixed>|null
+     * @return array<array-key, RouteParamValue>|null
      */
     public function getRouteParams(): ?array
     {
@@ -627,12 +632,8 @@ class Mage_Core_Model_Url extends \Maho\DataObject
 
     /**
      * Set route param
-     *
-     * @param string $key
-     * @param mixed $data
-     * @return $this
      */
-    public function setRouteParam($key, $data)
+    public function setRouteParam(int|string $key, int|string|float|bool|null $data): static
     {
         $params = $this->_getData('route_params');
         if (isset($params[$key]) && $params[$key] == $data) {
@@ -657,7 +658,7 @@ class Mage_Core_Model_Url extends \Maho\DataObject
     /**
      * Retrieve route URL
      *
-     * @param array<string, mixed>|null $routeParams
+     * @param RouteParams|null $routeParams
      */
     public function getRouteUrl(?string $routePath = null, ?array $routeParams = null): string
     {
@@ -794,7 +795,7 @@ class Mage_Core_Model_Url extends \Maho\DataObject
     /**
      * Set query Params as array
      *
-     * @param array<string, mixed> $data
+     * @param QueryParams $data
      */
     public function setQueryParams(array $data): static
     {
@@ -831,7 +832,7 @@ class Mage_Core_Model_Url extends \Maho\DataObject
     /**
      * Return Query Params
      *
-     * @return array<string, mixed>
+     * @return QueryParams
      */
     public function getQueryParams(): array
     {
@@ -904,7 +905,7 @@ class Mage_Core_Model_Url extends \Maho\DataObject
     /**
      * Build url by requested path and parameters
      *
-     * @param array<string, mixed>|null $routeParams
+     * @param RouteParams|null $routeParams
      */
     public function getUrl(?string $routePath = null, ?array $routeParams = null): string
     {
@@ -1012,7 +1013,7 @@ class Mage_Core_Model_Url extends \Maho\DataObject
     /**
      * Build url by direct url and parameters
      *
-     * @param array<string, mixed> $params
+     * @param RouteParams $params
      */
     public function getDirectUrl(string $url, array $params = []): string
     {

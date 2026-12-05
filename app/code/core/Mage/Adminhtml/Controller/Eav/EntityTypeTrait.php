@@ -13,6 +13,8 @@ declare(strict_types=1);
 /**
  * The attribute model of the type gives the ACL resource, the titles and the properties tab through
  * Mage_Eav_Model_Entity_Attribute::getAdminPageSettings(). A type without settings is refused.
+ *
+ * @phpstan-import-type RouteParams from Mage_Core_Model_Url
  */
 trait Mage_Adminhtml_Controller_Eav_EntityTypeTrait
 {
@@ -74,7 +76,7 @@ trait Mage_Adminhtml_Controller_Eav_EntityTypeTrait
     /**
      * Keep the entity type in every url and redirect of the page.
      *
-     * @param array<string, mixed> $params
+     * @param RouteParams $params
      */
     #[\Override]
     public function getUrl(string $route = '', array $params = []): string

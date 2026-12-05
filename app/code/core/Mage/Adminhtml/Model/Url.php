@@ -12,6 +12,7 @@ declare(strict_types=1);
 
 /**
  * @package    Mage_Adminhtml
+ * @phpstan-import-type RouteParams from Mage_Core_Model_Url
  */
 class Mage_Adminhtml_Model_Url extends Mage_Core_Model_Url
 {
@@ -37,7 +38,7 @@ class Mage_Adminhtml_Model_Url extends Mage_Core_Model_Url
     /**
      * Force strip secret key param if _nosecret param specified
      *
-     * @param array<string, mixed> $data
+     * @param RouteParams $data
      */
     #[\Override]
     public function setRouteParams(array $data, bool $unsetOldParams = true): static
@@ -55,7 +56,7 @@ class Mage_Adminhtml_Model_Url extends Mage_Core_Model_Url
     /**
      * Custom logic to retrieve Urls
      *
-     * @param array<string, mixed>|null $routeParams
+     * @param RouteParams|null $routeParams
      */
     #[\Override]
     public function getUrl(?string $routePath = null, ?array $routeParams = null): string

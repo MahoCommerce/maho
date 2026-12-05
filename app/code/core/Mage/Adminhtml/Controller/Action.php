@@ -8,6 +8,9 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * @phpstan-import-type RouteParams from Mage_Core_Model_Url
+ */
 class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Action
 {
     public const string FLAG_IS_URLS_CHECKED = 'check_url_settings';
@@ -204,7 +207,7 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
     }
 
     /**
-     * @param array<mixed>|string|bool|null $ids
+     * @param array<string>|string|bool|null $ids
      * @return $this
      */
     #[\Override]
@@ -278,7 +281,7 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
      * Set redirect into response
      *
      * @param string $path
-     * @param array<mixed> $arguments
+     * @param RouteParams $arguments
      * @return $this
      */
     #[\Override]
@@ -290,7 +293,7 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
     }
 
     /**
-     * @param array<mixed>|null $params
+     * @param array<int|string, mixed>|null $params
      */
     #[\Override]
     protected function _forward($action, $controller = null, $module = null, ?array $params = null): void
@@ -302,7 +305,7 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
     /**
      * Generate url by route and parameters
      *
-     * @param array<string, mixed> $params
+     * @param RouteParams $params
      */
     public function getUrl(string $route = '', array $params = []): string
     {
