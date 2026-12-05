@@ -12,6 +12,9 @@ class Mage_Adminhtml_Model_System_Config_Source_Product_Options_Type
 {
     public const string PRODUCT_OPTIONS_GROUPS_PATH = 'global/catalog/product/options/custom/groups';
 
+    /**
+     * @return list<array{value: string|list<array{label: string, value: string}>, label: string}>
+     */
     public function toOptionArray(): array
     {
         $groups = [

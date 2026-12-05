@@ -11,45 +11,44 @@
 class Mage_Adminhtml_Model_System_Config_Source_Shipping_Allmethods
 {
     /**
-     * Return array of carriers.
-     * If $isActiveOnlyFlag is set to true, will return only active carriers
+     * Return the shipping methods of each carrier, grouped by carrier.
+     * When $isActiveOnlyFlag is true, return only the methods of the active carriers.
      *
-     * @param bool $isActiveOnlyFlag
-     * @return array
+     * @return array<int|string, array{value: string, label: string}|array{label: ?string, value: list<array{value: string, label: string}>}>
      */
-    public function toOptionArray($isActiveOnlyFlag = false)
+    public function toOptionArray(bool $isActiveOnlyFlag = false): array
     {
         $methods = [['value' => '', 'label' => '']];
         $carriers = Mage::getSingleton('shipping/config')->getAllCarriers();
         foreach ($carriers as $carrierCode => $carrierModel) {
-            if (!$carrierModel->isActive() && (bool) $isActiveOnlyFlag === true) {
+            if (!$carrierModel->isActive() && $isActiveOnlyFlag) {
                 continue;
             }
             $carrierMethods = $carrierModel->getAllowedMethods();
             if (!$carrierMethods) {
                 continue;
             }
-            $carrierTitle = Mage::getStoreConfig('carriers/' . $carrierCode . '/title');
-            $methods[$carrierCode] = [
-                'label'   => $carrierTitle,
-                'value' => [],
-            ];
+            $options = [];
             foreach ($carrierMethods as $methodCode => $methodTitle) {
                 // Handle cases where methodTitle might be an array (e.g., nested shipping method groups)
                 if (is_array($methodTitle)) {
                     foreach ($methodTitle as $subMethodCode => $subMethodTitle) {
-                        $methods[$carrierCode]['value'][] = [
+                        $options[] = [
                             'value' => $carrierCode . '_' . $subMethodCode,
                             'label' => '[' . $carrierCode . '] ' . $subMethodTitle,
                         ];
                     }
                 } else {
-                    $methods[$carrierCode]['value'][] = [
+                    $options[] = [
                         'value' => $carrierCode . '_' . $methodCode,
                         'label' => '[' . $carrierCode . '] ' . $methodTitle,
                     ];
                 }
             }
+            $methods[$carrierCode] = [
+                'label' => Mage::getStoreConfig('carriers/' . $carrierCode . '/title'),
+                'value' => $options,
+            ];
         }
 
         return $methods;

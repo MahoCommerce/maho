@@ -33,11 +33,9 @@ class Mage_Checkout_Helper_Cart extends Mage_Core_Helper_Url
     /**
      * Retrieve url for add product to cart
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param array $additional
-     * @return string
+     * @param array<string, mixed> $additional
      */
-    public function getAddUrl($product, $additional = [])
+    public function getAddUrl(Mage_Catalog_Model_Product $product, array $additional = []): string
     {
         return $this->getAddUrlCustom($product, $additional);
     }
@@ -131,12 +129,9 @@ class Mage_Checkout_Helper_Cart extends Mage_Core_Helper_Url
     /**
      * Retrieve url for add product to cart with or without Form Key
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param array $additional
-     * @param bool $addFormKey
-     * @return string
+     * @param array<string, mixed> $additional
      */
-    public function getAddUrlCustom($product, $additional = [], $addFormKey = true)
+    public function getAddUrlCustom(Mage_Catalog_Model_Product $product, array $additional = [], bool $addFormKey = true): string
     {
         $routeParams = [
             Mage_Core_Controller_Front_Action::PARAM_NAME_URL_ENCODED => Mage::helper('core')

@@ -139,16 +139,19 @@ class Mage_Sales_Helper_Data extends Mage_Core_Helper_Data
     /**
      * Get old field map
      *
-     * @param string $entityId
-     * @return array
+     * @return array<string, string> The new name of each old field name of $entityId
      */
-    public function getOldFieldMap($entityId)
+    public function getOldFieldMap(string $entityId): array
     {
         $node = Mage::getConfig()->getNode('global/sales/old_fields_map/' . $entityId);
         if ($node === false) {
             return [];
         }
-        return (array) $node;
+        $map = [];
+        foreach ($node->children() as $oldField => $newField) {
+            $map[$oldField] = (string) $newField;
+        }
+        return $map;
     }
 
     /**

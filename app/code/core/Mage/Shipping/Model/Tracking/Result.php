@@ -10,6 +10,9 @@
 
 class Mage_Shipping_Model_Tracking_Result
 {
+    /**
+     * @var list<Mage_Shipping_Model_Tracking_Result_Abstract>
+     */
     protected array $_trackings = [];
     protected ?string $_error = null;
 
@@ -59,6 +62,8 @@ class Mage_Shipping_Model_Tracking_Result
 
     /**
      * Return all trackings in the result
+     *
+     * @return list<Mage_Shipping_Model_Tracking_Result_Abstract>
      */
     public function getAllTrackings(): array
     {

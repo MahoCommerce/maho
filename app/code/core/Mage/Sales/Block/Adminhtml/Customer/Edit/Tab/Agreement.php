@@ -13,9 +13,9 @@ class Mage_Sales_Block_Adminhtml_Customer_Edit_Tab_Agreement extends Mage_Sales_
     /**
      * Columns, that should be removed from grid
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_columnsToRemove = [
+    protected array $_columnsToRemove = [
         'customer_email',
         'customer_firstname',
         'customer_middlename',

@@ -15,6 +15,9 @@
 
 declare(strict_types=1);
 
+/**
+ * @phpstan-import-type SourceRow from Mage_ImportExport_Model_Import_Adapter_Abstract
+ */
 class Mage_ImportExport_Model_Import_Entity_Category extends Mage_ImportExport_Model_Import_Entity_Abstract
 {
     public const int SCOPE_DEFAULT = 1;
@@ -77,7 +80,7 @@ class Mage_ImportExport_Model_Import_Entity_Category extends Mage_ImportExport_M
     /**
      * Particular attributes.
      *
-     * @var array
+     * @var list<string>
      */
     #[\Override]
     protected $_particularAttributes = [self::COL_STORE, self::COL_ROOT, self::COL_PATH, self::COL_ATTRIBUTE_SET];
@@ -143,7 +146,7 @@ class Mage_ImportExport_Model_Import_Entity_Category extends Mage_ImportExport_M
     /**
      * Message templates.
      *
-     * @var array
+     * @var array<string, string>
      */
     #[\Override]
     protected $_messageTemplates = [
@@ -232,6 +235,9 @@ class Mage_ImportExport_Model_Import_Entity_Category extends Mage_ImportExport_M
         return true;
     }
 
+    /**
+     * @param SourceRow $rowData
+     */
     public function getRowScope(array $rowData): int
     {
         if ($this->_value($rowData, self::COL_STORE) !== '') {
@@ -247,15 +253,15 @@ class Mage_ImportExport_Model_Import_Entity_Category extends Mage_ImportExport_M
     }
 
     /**
-     * @param int $rowNum
+     * @param SourceRow $rowData
      */
     #[\Override]
-    public function validateRow(array $rowData, $rowNum): bool
+    public function validateRow(array $rowData, int $rowNum): bool
     {
         if (!isset($this->_validatedRows[$rowNum])) {
             $this->_validatedRows[$rowNum] = Mage_ImportExport_Model_Import::BEHAVIOR_DELETE == $this->getBehavior()
-                ? $this->_validateDeleteRow($rowData, (int) $rowNum)
-                : $this->_validateSaveRow($rowData, (int) $rowNum);
+                ? $this->_validateDeleteRow($rowData, $rowNum)
+                : $this->_validateSaveRow($rowData, $rowNum);
             if ($this->_validatedRows[$rowNum] && $this->getRowScope($rowData) === self::SCOPE_DEFAULT) {
                 $this->_processedEntitiesCount++;
             }
@@ -263,6 +269,9 @@ class Mage_ImportExport_Model_Import_Entity_Category extends Mage_ImportExport_M
         return $this->_validatedRows[$rowNum];
     }
 
+    /**
+     * @param SourceRow $rowData
+     */
     protected function _validateSaveRow(array $rowData, int $rowNum): bool
     {
         $rowScope = $this->getRowScope($rowData);
@@ -369,6 +378,8 @@ class Mage_ImportExport_Model_Import_Entity_Category extends Mage_ImportExport_M
 
     /**
      * Refuse a value of an attribute that set $setId does not hold. The nightly cleanup deletes such a value.
+     *
+     * @param SourceRow $rowData
      */
     protected function _validateSetAttributes(array $rowData, int $rowNum, int $setId): bool
     {
@@ -431,6 +442,9 @@ class Mage_ImportExport_Model_Import_Entity_Category extends Mage_ImportExport_M
         return $this->_setAttributeCodes;
     }
 
+    /**
+     * @param SourceRow $rowData
+     */
     protected function _validateDeleteRow(array $rowData, int $rowNum): bool
     {
         if ($this->_getRowKey($rowData) === null && $this->_value($rowData, self::COL_CATEGORY_ID) === '') {
@@ -448,6 +462,8 @@ class Mage_ImportExport_Model_Import_Entity_Category extends Mage_ImportExport_M
 
     /**
      * Check the values that the save converts: flags, numbers, the display mode, the landing page and the image.
+     *
+     * @param SourceRow $rowData
      */
     protected function _validateValues(array $rowData, int $rowNum): bool
     {
@@ -508,6 +524,9 @@ class Mage_ImportExport_Model_Import_Entity_Category extends Mage_ImportExport_M
         return true;
     }
 
+    /**
+     * @param SourceRow $rowData
+     */
     protected function _saveRow(array $rowData): void
     {
         $key = $this->_getRowKey($rowData);
@@ -554,6 +573,7 @@ class Mage_ImportExport_Model_Import_Entity_Category extends Mage_ImportExport_M
     /**
      * A new category with the defaults of the admin form, below the parent of the row.
      *
+     * @param SourceRow $rowData
      * @param array{0: string, 1: string}|null $key
      */
     protected function _createCategory(array $rowData, ?array $key): Mage_Catalog_Model_Category
@@ -583,6 +603,9 @@ class Mage_ImportExport_Model_Import_Entity_Category extends Mage_ImportExport_M
         return $category->assignAttributeSet($setName === '' ? null : $this->_getSetIdsByName()[$setName]);
     }
 
+    /**
+     * @param SourceRow $rowData
+     */
     protected function _applyValues(Mage_Catalog_Model_Category $category, array $rowData): void
     {
         foreach ($rowData as $attrCode => $value) {
@@ -617,6 +640,9 @@ class Mage_ImportExport_Model_Import_Entity_Category extends Mage_ImportExport_M
         return $this->_convertLabelToValue($attrCode, $value);
     }
 
+    /**
+     * @param SourceRow $rowData
+     */
     protected function _deleteRow(array $rowData): void
     {
         $categoryId = $this->_findCategoryId($rowData);
@@ -629,6 +655,7 @@ class Mage_ImportExport_Model_Import_Entity_Category extends Mage_ImportExport_M
     /**
      * The root name and the path of the row, or null when the row has no _root.
      *
+     * @param SourceRow $rowData
      * @return array{0: string, 1: string}|null
      */
     protected function _getRowKey(array $rowData): ?array
@@ -642,6 +669,8 @@ class Mage_ImportExport_Model_Import_Entity_Category extends Mage_ImportExport_M
 
     /**
      * The ID of the category that the row names, or null when that category does not exist yet.
+     *
+     * @param SourceRow $rowData
      */
     protected function _findCategoryId(array $rowData): ?int
     {
@@ -655,6 +684,8 @@ class Mage_ImportExport_Model_Import_Entity_Category extends Mage_ImportExport_M
 
     /**
      * Whether category_id names the category that the row changes, so parent_id comes from this database too.
+     *
+     * @param SourceRow $rowData
      */
     protected function _isSameDatabase(array $rowData, int $categoryId): bool
     {
@@ -693,6 +724,9 @@ class Mage_ImportExport_Model_Import_Entity_Category extends Mage_ImportExport_M
         return $createdAt !== null && $createdAt < $rowNum;
     }
 
+    /**
+     * @param SourceRow $rowData
+     */
     protected function _getRowLabel(array $rowData): string
     {
         $key = $this->_getRowKey($rowData);
@@ -704,6 +738,8 @@ class Mage_ImportExport_Model_Import_Entity_Category extends Mage_ImportExport_M
 
     /**
      * The trimmed cell, or an empty string. The bunch table stores an empty cell as null.
+     *
+     * @param SourceRow $rowData
      */
     protected function _value(array $rowData, string $column): string
     {

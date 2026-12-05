@@ -29,6 +29,7 @@ trait SalesGridTrait
      * @template T of \Mage_Sales_Model_Abstract
      * @param class-string<T> $modelClass The model class of the collection
      * @param array<string, int> $states State values by name
+     * @param array<string, mixed> $context
      * @return array{models: list<T>, total: int, page: int, pageSize: int}
      */
     protected function loadGridPage(string $modelClass, string $collectionAlias, string $gridTable, string $nameColumn, array $states, array $context): array

@@ -77,9 +77,9 @@ class Mage_Checkout_Block_Cart_Crosssell extends Mage_Catalog_Block_Product_Abst
     /**
      * Get ids of products that are in cart
      *
-     * @return array
+     * @return list<int|string|null>
      */
-    protected function _getCartProductIds()
+    protected function _getCartProductIds(): array
     {
         $ids = $this->getData('_cart_product_ids');
         if (is_null($ids)) {
@@ -98,9 +98,9 @@ class Mage_Checkout_Block_Cart_Crosssell extends Mage_Catalog_Block_Product_Abst
      * Retrieve Array of product ids which have special relation with products in Cart
      * For example simple product as part of Grouped product
      *
-     * @return array
+     * @return list<int>
      */
-    protected function _getCartProductIdsRel()
+    protected function _getCartProductIdsRel(): array
     {
         $productIds = [];
         foreach ($this->getQuote()->getAllItems() as $quoteItem) {

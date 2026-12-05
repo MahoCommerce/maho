@@ -255,17 +255,15 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * @param string $configPath
-     * @param int $storeId
-     * @return array|false
+     * @return list<string>
      */
-    protected function _getEmails($configPath, $storeId)
+    protected function _getEmails(string $configPath, ?int $storeId): array
     {
         $data = Mage::getStoreConfig($configPath, $storeId);
         if (!empty($data)) {
             return explode(',', $data);
         }
-        return false;
+        return [];
     }
 
     /**
