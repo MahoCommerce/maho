@@ -18,55 +18,61 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
     protected ?Mage_Catalog_Model_Product $_productModel = null;
 
     /**
-     * product types collection array
+     * The product type codes by code
      *
-     * @var array|null
+     * @var array<string, string>|null
      */
-    protected $_productTypes;
+    protected ?array $_productTypes = null;
 
     /**
      * Product Type Instances singletons
      *
-     * @var array
+     * @var array<string, Mage_Catalog_Model_Product_Type_Abstract>
      */
-    protected $_productTypeInstances = [];
+    protected array $_productTypeInstances = [];
 
     /**
-     * product attribute set collection array
+     * The product attribute set IDs by name
      *
-     * @var array|null
+     * @var array<string, int>|null
      */
-    protected $_productAttributeSets;
+    protected ?array $_productAttributeSets = null;
 
+    /** @var array<string, Mage_Core_Model_Store>|null the stores by code */
     protected ?array $_stores = null;
 
     /**
-     * @var array
+     * @var array<int, string> the store codes by ID
      */
-    protected $_storesIdCode = [];
+    protected array $_storesIdCode = [];
 
+    /** @var array<string, Mage_Eav_Model_Entity_Attribute_Abstract|false> */
     protected array $_attributes = [];
 
+    /** @var list<string> */
     protected array $_configs = [];
 
+    /** @var list<string> */
     protected array $_requiredFields = [];
 
+    /** @var list<string> */
     protected array $_ignoreFields = [];
 
     /**
      * Inventory Fields array
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_inventoryFields             = [];
+    protected array $_inventoryFields = [];
 
     /**
      * Inventory Fields by product Types
      *
-     * @var array
+     * @var array<string, list<string>>
      */
-    protected $_inventoryFieldsProductTypes = [];
+    protected array $_inventoryFieldsProductTypes = [];
 
+    /** @var list<string> */
     protected array $_toNumber = [];
 
     /**
@@ -89,35 +95,25 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
     /**
      * Affected entity ids
      *
-     * @var array
+     * @var list<int>
      */
-    protected $_affectedEntityIds = [];
+    protected array $_affectedEntityIds = [];
 
     /**
      * Store affected entity ids
-     *
-     * @param  int|array $ids
-     * @return $this
      */
-    protected function _addAffectedEntityIds($ids)
+    protected function _addAffectedEntityIds(int $id): static
     {
-        if (is_array($ids)) {
-            foreach ($ids as $id) {
-                $this->_addAffectedEntityIds($id);
-            }
-        } else {
-            $this->_affectedEntityIds[] = $ids;
-        }
-
+        $this->_affectedEntityIds[] = $id;
         return $this;
     }
 
     /**
      * Retrieve affected entity ids
      *
-     * @return array
+     * @return list<int>
      */
-    public function getAffectedEntityIds()
+    public function getAffectedEntityIds(): array
     {
         return $this->_affectedEntityIds;
     }
@@ -217,9 +213,9 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
     /**
      * Retrieve product type collection array
      *
-     * @return array
+     * @return array<string, string> the product type codes by code
      */
-    public function getProductTypes()
+    public function getProductTypes(): array
     {
         if (is_null($this->_productTypes)) {
             $this->_productTypes = [];
@@ -249,9 +245,9 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
     /**
      * Retrieve product attribute set collection array
      *
-     * @return array
+     * @return array<string, int> the attribute set IDs by name
      */
-    public function getProductAttributeSets()
+    public function getProductAttributeSets(): array
     {
         if (is_null($this->_productAttributeSets)) {
             $this->_productAttributeSets = [];
@@ -263,7 +259,7 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
                 ->setEntityTypeFilter($entityTypeId);
             /** @var Mage_Eav_Model_Entity_Attribute_Set $set */
             foreach ($collection as $set) {
-                $this->_productAttributeSets[$set->getAttributeSetName()] = $set->getId();
+                $this->_productAttributeSets[$set->getAttributeSetName()] = (int) $set->getId();
             }
         }
         return $this->_productAttributeSets;
@@ -277,7 +273,7 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
         if (is_null($this->_stores)) {
             $this->_stores = Mage::app()->getStores(true, true);
             foreach ($this->_stores as $code => $store) {
-                $this->_storesIdCode[$store->getId()] = $code;
+                $this->_storesIdCode[(int) $store->getId()] = $code;
             }
         }
     }
@@ -551,12 +547,9 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
     /**
      * Save data row with gallery image info only
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param array $importData
-     *
-     * @return $this
+     * @param array<string, string|null> $importData
      */
-    public function saveImageDataRow($product, $importData)
+    public function saveImageDataRow(Mage_Catalog_Model_Product $product, array $importData): static
     {
         $imageData = [
             'label'         => $importData['_media_lable'],
@@ -580,7 +573,7 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
         }
         $this->_galleryBackendModel->updateImage($product, $updatedFileName, $imageData);
 
-        $this->_addAffectedEntityIds($product->getId());
+        $this->_addAffectedEntityIds((int) $product->getId());
         $product->setIsMassupdate()
             ->setExcludeUrlRewrite()
             ->save();
@@ -591,10 +584,10 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
     /**
      * Save product (import)
      *
+     * @param array<string, string|null> $importData
      * @throws Mage_Core_Exception
-     * @return bool
      */
-    public function saveRow(array $importData)
+    public function saveRow(array $importData): bool
     {
         $product = $this->getProductModel()
             ->reset();
@@ -834,7 +827,7 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
         $product->save();
 
         // Store affected products ids
-        $this->_addAffectedEntityIds($product->getId());
+        $this->_addAffectedEntityIds((int) $product->getId());
 
         return true;
     }
@@ -842,9 +835,9 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
     /**
      * Silently save product (import)
      *
-     * @return bool
+     * @param array<string, string|null> $importData
      */
-    public function saveRowSilently(array $importData)
+    public function saveRowSilently(array $importData): bool
     {
         try {
             return $this->saveRow($importData);

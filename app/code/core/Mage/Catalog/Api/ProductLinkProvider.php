@@ -14,19 +14,20 @@ use ApiPlatform\Metadata\Operation;
 use Mage_Catalog_Model_Product;
 use Maho\ApiPlatform\Service\StoreContext;
 use Maho\ApiPlatform\Trait\ProductLoaderTrait;
+use Symfony\Component\HttpFoundation\Request;
 
 final class ProductLinkProvider extends \Maho\ApiPlatform\Provider
 {
     use ProductLoaderTrait;
 
     /**
-     * @return ProductLink[]
+     * @return list<ProductLink>
      */
     #[\Override]
     public function provide(Operation $operation, array $uriVariables = [], array $context = []): array
     {
         $productId = (int) ($uriVariables['productId'] ?? 0);
-        $linkType = self::extractLinkType($context);
+        $linkType = self::extractLinkType($context['request'] ?? null);
 
         self::linkService()->assertType($linkType);
 
@@ -40,10 +41,9 @@ final class ProductLinkProvider extends \Maho\ApiPlatform\Provider
      * API Platform only populates uriVariables declared as Link objects,
      * so plain string path parameters must be extracted from the request URI.
      */
-    public static function extractLinkType(array $context): string
+    public static function extractLinkType(?Request $request): string
     {
-        $request = $context['request'] ?? null;
-        if (!$request) {
+        if ($request === null) {
             return '';
         }
 
@@ -59,10 +59,9 @@ final class ProductLinkProvider extends \Maho\ApiPlatform\Provider
     /**
      * Extract linkedProductId from the request path for DELETE operations.
      */
-    public static function extractLinkedProductId(array $context): int
+    public static function extractLinkedProductId(?Request $request): int
     {
-        $request = $context['request'] ?? null;
-        if (!$request) {
+        if ($request === null) {
             return 0;
         }
 
@@ -75,7 +74,7 @@ final class ProductLinkProvider extends \Maho\ApiPlatform\Provider
     }
 
     /**
-     * @return ProductLink[]
+     * @return list<ProductLink>
      */
     public function getLinks(Mage_Catalog_Model_Product $product, string $linkType, bool $visibleOnly = false): array
     {

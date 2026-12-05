@@ -11,6 +11,23 @@
 declare(strict_types=1);
 
 /**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * The price of one value of a configurable attribute, as the attribute collection loads it.
+ * - product_super_attribute_id: the ID of the configurable attribute of the product
+ * - value_index: the option ID of the value, as the child product holds it, so an int or a numeric string
+ * - pricing_value: the price change of the value, null when the value has no price
+ * - is_percent: 1 when pricing_value is a percent of the product price
+ * - use_default_value: true when the price comes from the global scope
+ * - order: the position of the value in the option list of the attribute
+ * - value_id: the ID of the price row, only when the value has a price
+ * @phpstan-type PriceRow array{product_super_attribute_id: int, value_index: int|string, label: string, default_label: string, store_label: string, is_percent: DbValue, pricing_value: DbValue, use_default_value: bool, order: int, value_id?: DbValue}
+ * The price of one value of a configurable attribute, as the admin product form sends it.
+ * - value_index: the option ID of the value, as a string of the request
+ * - pricing_value: the price change of the value
+ * - is_percent: 1 when pricing_value is a percent of the product price
+ * - use_default_value: true when the save keeps the global price for the website
+ * @phpstan-type ValueRow array{value_index?: int|string, pricing_value?: string|int|float|null, is_percent?: string|int|null, use_default_value?: bool, ...<string, string|int|float|bool|null>}
+ *
  * @method Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute _getResource()
  * @method Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute getResource()
  * @method Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection getCollection()
@@ -26,10 +43,9 @@ class Mage_Catalog_Model_Product_Type_Configurable_Attribute extends Mage_Core_M
     /**
      * Add price data to attribute
      *
-     * @param array $priceData
-     * @return $this
+     * @param PriceRow $priceData
      */
-    public function addPrice($priceData)
+    public function addPrice(array $priceData): static
     {
         $data = $this->getPrices();
         $data ??= [];
@@ -102,11 +118,17 @@ class Mage_Catalog_Model_Product_Type_Configurable_Attribute extends Mage_Core_M
         return $this->setData('position', $value);
     }
 
+    /**
+     * @return list<PriceRow>|null
+     */
     public function getPrices(): ?array
     {
         return $this->getData('prices');
     }
 
+    /**
+     * @param list<PriceRow>|null $value
+     */
     public function setPrices(?array $value): static
     {
         return $this->setData('prices', $value);
@@ -155,6 +177,11 @@ class Mage_Catalog_Model_Product_Type_Configurable_Attribute extends Mage_Core_M
         return $this->setData('use_default', $value);
     }
 
+    /**
+     * The price of each value of the attribute, as the admin product form sends them
+     *
+     * @return list<ValueRow>|null
+     */
     public function getValues(): ?array
     {
         return $this->getData('values');
