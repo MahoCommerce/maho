@@ -13,6 +13,10 @@ declare(strict_types=1);
 class Mage_Adminhtml_Model_Report_Item extends \Maho\DataObject
 {
     protected bool $_isEmpty  = false;
+
+    /**
+     * @var list<\Maho\DataObject>
+     */
     protected array $_children = [];
 
     public function setIsEmpty(bool $flag = true): static
@@ -28,11 +32,17 @@ class Mage_Adminhtml_Model_Report_Item extends \Maho\DataObject
 
     public function hasIsEmpty(): void {}
 
+    /**
+     * @return list<\Maho\DataObject>
+     */
     public function getChildren(): array
     {
         return $this->_children;
     }
 
+    /**
+     * @param list<\Maho\DataObject> $children
+     */
     public function setChildren(array $children): static
     {
         $this->_children = $children;

@@ -10,12 +10,18 @@
 
 class Mage_Adminhtml_Model_System_Config_Source_Cron_Frequency
 {
+    /**
+     * @var list<array{label: string, value: string}>|null
+     */
     protected static ?array $_options = null;
 
     public const string CRON_DAILY    = 'D';
     public const string CRON_WEEKLY   = 'W';
     public const string CRON_MONTHLY  = 'M';
 
+    /**
+     * @return list<array{label: string, value: string}>
+     */
     public function toOptionArray(): array
     {
         if (!self::$_options) {

@@ -12,6 +12,7 @@ declare(strict_types=1);
 
 /**
  * @package    Mage_Adminhtml
+ * @phpstan-import-type RouteParams from Mage_Core_Model_Url
  */
 class Mage_Adminhtml_Model_Url extends Mage_Core_Model_Url
 {
@@ -37,10 +38,10 @@ class Mage_Adminhtml_Model_Url extends Mage_Core_Model_Url
     /**
      * Force strip secret key param if _nosecret param specified
      *
-     * @return $this
+     * @param RouteParams $data
      */
     #[\Override]
-    public function setRouteParams(array $data, $unsetOldParams = true)
+    public function setRouteParams(array $data, bool $unsetOldParams = true): static
     {
         if (isset($data['_nosecret'])) {
             $this->setNoSecret();
@@ -55,12 +56,10 @@ class Mage_Adminhtml_Model_Url extends Mage_Core_Model_Url
     /**
      * Custom logic to retrieve Urls
      *
-     * @param string|null $routePath
-     * @param array|null $routeParams
-     * @return string
+     * @param RouteParams|null $routeParams
      */
     #[\Override]
-    public function getUrl($routePath = null, $routeParams = null)
+    public function getUrl(?string $routePath = null, ?array $routeParams = null): string
     {
         $cacheSecretKey = false;
         if (is_array($routeParams) && isset($routeParams['_cache_secret_key'])) {

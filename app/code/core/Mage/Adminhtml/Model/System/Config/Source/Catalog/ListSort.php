@@ -10,6 +10,9 @@
 
 class Mage_Adminhtml_Model_System_Config_Source_Catalog_ListSort
 {
+    /**
+     * @return list<array{label: string, value: string}>
+     */
     public function toOptionArray(): array
     {
         $options = [];
