@@ -22,8 +22,17 @@ declare(strict_types=1);
  * @phpstan-import-type ImagesFallback from Mage_ConfigurableSwatches_Helper_Mediafallback
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  * @phpstan-import-type CalculationStep from Mage_Tax_Model_Resource_Calculation
- * @phpstan-type MediaGallery array{images?: list<array<string, mixed>>|string, values?: array<string, string|null>|string, configurable_images?: list<array<string, mixed>>}
- * @phpstan-type LinkData array<int, array<string, mixed>>
+ * @phpstan-type MediaGalleryImage array{value_id?: int|string|null, file?: string, label?: string|null, position?: int|string|null, disabled?: bool|int|string|null, removed?: bool|int|string, label_use_default?: bool|int|string|null, position_use_default?: bool|int|string|null, new_file?: string, product_id?: int|string, ...<string, scalar|null>}
+ * @phpstan-type MediaGallery array{images?: list<MediaGalleryImage>|string, values?: array<string, string|null>|string, configurable_images?: list<MediaGalleryImage>, duplicate?: array<int|string, string>}
+ * @phpstan-type LinkData array<int, array<string, float|int|string|null>>
+ * @phpstan-type BundleOptionData array{option_id?: int|string, title?: string|null, default_title?: string|null, type?: string|null, required?: bool|int|string|null, position?: int|string|null, delete?: int|string}
+ * @phpstan-type BundleSelectionData array{selection_id?: int|string, option_id?: int|string, product_id?: int|string, delete?: int|string, selection_price_value?: float|int|string|null, selection_price_type?: int|string|null, default_price_scope?: int|string, selection_qty?: float|int|string|null, selection_can_change_qty?: int|string|null, position?: int|string|null, is_default?: int|string|null}
+ * @phpstan-type ConfigurableAttributeValue array{value_index?: int|string, label?: string|null, is_percent?: bool|int|string|null, pricing_value?: float|int|string|null, use_default_value?: bool|int|string|null, ...<string, scalar|null>}
+ * @phpstan-type ConfigurableAttributeData array{id?: int|string|null, attribute_id?: int|string|null, attribute_code?: string|null, label?: string|null, frontend_label?: string|null, store_label?: string|null, use_default?: bool|int|string|null, position?: int|string|null, values?: list<ConfigurableAttributeValue>}
+ * @phpstan-type DownloadableLinkData array{link_id?: int|string, is_delete?: int|string, type?: string, file?: string|null, sample?: array{type?: string, url?: string|null, file?: string|null}, title?: string|null, price?: float|int|string|null, number_of_downloads?: int|string|null, is_unlimited?: bool|int|string|null, is_shareable?: int|string|null, link_url?: string|null, sort_order?: int|string|null, use_default_title?: int|string|null, use_default_price?: int|string|null, sample_type?: string|null, sample_url?: string|null}
+ * @phpstan-type DownloadableSampleData array{sample_id?: int|string, is_delete?: int|string, type?: string, file?: string|null, title?: string|null, sample_url?: string|null, sort_order?: int|string|null, use_default_title?: int|string|null}
+ * @phpstan-type ProductOptionValueData array{option_type_id?: int|string, is_delete?: int|string, title?: string|null, price?: float|int|string|null, price_type?: string|null, sku?: string|null, sort_order?: int|string|null, scope?: array<string, string>}
+ * @phpstan-type ProductOptionData array{id?: int|string, option_id?: int|string, is_delete?: int|string, previous_type?: string, previous_group?: string, title?: string|null, type?: string|null, is_require?: bool|int|string|null, sort_order?: int|string|null, price?: float|int|string|null, price_type?: string|null, sku?: string|null, max_characters?: int|string|null, file_extension?: string|null, image_size_x?: int|string|null, image_size_y?: int|string|null, scope?: array<string, string>, values?: array<int|string, ProductOptionValueData>}
  * @phpstan-type TierPrice array{price_id?: DbValue, website_id?: DbValue, all_groups?: DbValue, cust_group: DbValue, price: DbValue, price_qty: DbValue, website_price: DbValue, is_percent?: bool|int}
  * @phpstan-type TierPriceFormatted array{price_id?: DbValue, website_id?: DbValue, all_groups?: DbValue, cust_group: DbValue, price: DbValue, price_qty: DbValue, website_price: DbValue, is_percent?: bool|int, formated_price: string}
  * @phpstan-type LabelMapping array<string, array{product_ids: list<int|string>, label: string, default_label: string, labels: array<int, string>}>
@@ -2284,7 +2293,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * @return array<int|string, array<string, mixed>>|null
+     * @return array<int|string, BundleOptionData>|null
      */
     public function getBundleOptionsData(): ?array
     {
@@ -2292,7 +2301,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * @param array<int|string, array<string, mixed>>|null $value
+     * @param array<int|string, BundleOptionData>|null $value
      */
     public function setBundleOptionsData(?array $value): static
     {
@@ -2300,7 +2309,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * @return array<int|string, array<int|string, array<string, mixed>>>|null
+     * @return array<int|string, array<int|string, BundleSelectionData>>|null
      */
     public function getBundleSelectionsData(): ?array
     {
@@ -2308,7 +2317,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * @param array<int|string, array<int|string, array<string, mixed>>>|null $value
+     * @param array<int|string, array<int|string, BundleSelectionData>>|null $value
      */
     public function setBundleSelectionsData(?array $value): static
     {
@@ -2412,7 +2421,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * @return list<array<string, mixed>>|null
+     * @return list<ConfigurableAttributeData>|null
      */
     public function getConfigurableAttributesData(): ?array
     {
@@ -2447,7 +2456,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * @return array<int, list<array<string, mixed>>>|null
+     * @return array<int, list<array<string, scalar|null>>>|null
      */
     public function getConfigurableProductsData(): ?array
     {
@@ -2549,7 +2558,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * @return array{link?: array<int|string, array<string, mixed>>, sample?: array<int|string, array<string, mixed>>}|null
+     * @return array{link?: array<int|string, DownloadableLinkData>, sample?: array<int|string, DownloadableSampleData>}|null
      */
     public function getDownloadableData(): ?array
     {
@@ -2557,7 +2566,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * @param array{link?: array<int|string, array<string, mixed>>, sample?: array<int|string, array<string, mixed>>}|null $value
+     * @param array{link?: array<int|string, DownloadableLinkData>, sample?: array<int|string, DownloadableSampleData>}|null $value
      */
     public function setDownloadableData(?array $value): static
     {
@@ -2959,7 +2968,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * @return array<int|string, array<string, mixed>>|null
+     * @return array<int|string, ProductOptionData>|null
      */
     public function getProductOptions(): ?array
     {
@@ -2967,7 +2976,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * @param array<int|string, array<string, mixed>>|null $value
+     * @param array<int|string, ProductOptionData>|null $value
      */
     public function setProductOptions(?array $value): static
     {
@@ -3184,7 +3193,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * @return array<string, mixed>|null
+     * @return array<string, scalar|null>|null
      */
     public function getStockData(): ?array
     {
@@ -3192,7 +3201,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * @param array<string, mixed>|null $value
+     * @param array<string, scalar|null>|null $value
      */
     public function setStockData(?array $value): static
     {

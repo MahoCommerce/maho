@@ -17,16 +17,13 @@ use Mage_Catalog_Model_Product_Option as Option;
  * A write saves the product with all its options in the format of the admin product save, so the product and the
  * options follow the same code: the option model checks each option, and the product sets has_options and
  * required_options. The write uses the admin scope.
+ *
+ * @phpstan-import-type ProductOptionData from Mage_Catalog_Model_Product
+ * @phpstan-import-type ProductOptionValueData from Mage_Catalog_Model_Product
+ * @phpstan-type NewValue array{title: string, price: float, price_type: string, sku: string, sort_order: int}
  */
 class Mage_Catalog_Service_Product_Option
 {
-    private const array FIELDS = [
-        'title', 'type', 'is_require', 'sort_order', 'price', 'price_type', 'sku',
-        'max_characters', 'file_extension', 'image_size_x', 'image_size_y',
-    ];
-
-    private const array VALUE_FIELDS = ['title', 'price', 'price_type', 'sku', 'sort_order'];
-
     /**
      * @throws Mage_Core_Exception_NoSuchEntity when $product has no option $optionId
      */
@@ -158,15 +155,48 @@ class Mage_Catalog_Service_Product_Option
     }
 
     /**
-     * Return $option in the format of the admin product save.
+     * Return the fields of $option that it holds, in the format of the admin product save.
      *
      * @param list<Mage_Catalog_Model_Product_Option_Value> $values the values that the option has now
-     * @param list<array<string, mixed>>|null $newValues the values that replace $values, or null to keep them
-     * @return array<string, mixed>
+     * @param list<NewValue>|null $newValues the values that replace $values, or null to keep them
+     * @return ProductOptionData
      */
     private function toArray(Option $option, array $values, ?array $newValues): array
     {
-        $data = array_intersect_key($option->getData(), array_flip(self::FIELDS));
+        $data = [];
+        if ($option->hasData('title')) {
+            $data['title'] = $option->getTitle();
+        }
+        if ($option->hasData('type')) {
+            $data['type'] = $option->getType();
+        }
+        if ($option->hasData('is_require')) {
+            $data['is_require'] = $option->getIsRequire();
+        }
+        if ($option->hasData('sort_order')) {
+            $data['sort_order'] = $option->getSortOrder();
+        }
+        if ($option->hasData('price')) {
+            $data['price'] = $option->getData('price');
+        }
+        if ($option->hasData('price_type')) {
+            $data['price_type'] = $option->getPriceType();
+        }
+        if ($option->hasData('sku')) {
+            $data['sku'] = $option->getSku();
+        }
+        if ($option->hasData('max_characters')) {
+            $data['max_characters'] = $option->getMaxCharacters();
+        }
+        if ($option->hasData('file_extension')) {
+            $data['file_extension'] = $option->getFileExtension();
+        }
+        if ($option->hasData('image_size_x')) {
+            $data['image_size_x'] = $option->getImageSizeX();
+        }
+        if ($option->hasData('image_size_y')) {
+            $data['image_size_y'] = $option->getImageSizeY();
+        }
         $data['option_id'] = (string) ($option->getId() ?: '0');
         $data['is_delete'] = '';
         if ($option->getGroupByType() !== Option::OPTION_GROUP_SELECT) {
@@ -175,13 +205,41 @@ class Mage_Catalog_Service_Product_Option
 
         $data['values'] = [];
         foreach ($newValues ?? [] as $value) {
-            $data['values'][] = array_intersect_key($value, array_flip(self::VALUE_FIELDS)) + ['option_type_id' => '-1', 'is_delete' => ''];
+            $data['values'][] = $value + ['option_type_id' => '-1', 'is_delete' => ''];
         }
         foreach ($values as $value) {
             $data['values'][] = $newValues === null
-                ? array_intersect_key($value->getData(), array_flip(self::VALUE_FIELDS)) + ['option_type_id' => $value->getId(), 'is_delete' => '']
-                : ['option_type_id' => $value->getId(), 'is_delete' => '1'];
+                ? $this->toValueData($value)
+                : ['option_type_id' => (int) $value->getId(), 'is_delete' => '1'];
         }
+        return $data;
+    }
+
+    /**
+     * Return the fields of $value that it holds, in the format of the admin product save.
+     *
+     * @return ProductOptionValueData
+     */
+    private function toValueData(Mage_Catalog_Model_Product_Option_Value $value): array
+    {
+        $data = [];
+        if ($value->hasData('title')) {
+            $data['title'] = $value->getTitle();
+        }
+        if ($value->hasData('price')) {
+            $data['price'] = $value->getData('price');
+        }
+        if ($value->hasData('price_type')) {
+            $data['price_type'] = $value->getPriceType();
+        }
+        if ($value->hasData('sku')) {
+            $data['sku'] = $value->getSku();
+        }
+        if ($value->hasData('sort_order')) {
+            $data['sort_order'] = $value->getSortOrder();
+        }
+        $data['option_type_id'] = (int) $value->getId();
+        $data['is_delete'] = '';
         return $data;
     }
 }
