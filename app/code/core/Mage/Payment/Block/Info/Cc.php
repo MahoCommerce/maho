@@ -62,12 +62,9 @@ class Mage_Payment_Block_Info_Cc extends Mage_Payment_Block_Info
 
     /**
      * Prepare credit card related payment info
-     *
-     * @param \Maho\DataObject|array $transport
-     * @return \Maho\DataObject
      */
     #[\Override]
-    protected function _prepareSpecificInformation($transport = null)
+    protected function _prepareSpecificInformation(?\Maho\DataObject $transport = null): \Maho\DataObject
     {
         if ($this->_paymentSpecificInformation !== null) {
             return $this->_paymentSpecificInformation;

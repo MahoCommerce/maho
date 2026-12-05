@@ -24,16 +24,10 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Billing_Method_Form extends Mage_P
 
     /**
      * Check existing of payment methods
-     *
-     * @return bool
      */
-    public function hasMethods()
+    public function hasMethods(): bool
     {
-        $methods = $this->getMethods();
-        if (is_array($methods) && count($methods)) {
-            return true;
-        }
-        return false;
+        return $this->getMethods() !== [];
     }
 
     /**

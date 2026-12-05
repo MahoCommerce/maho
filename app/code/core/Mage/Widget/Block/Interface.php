@@ -23,6 +23,7 @@ interface Mage_Widget_Block_Interface
      * Add data to the widget.
      * Retains previous data in the widget.
      *
+     * @param array<array-key, mixed> $arr
      * @return Mage_Widget_Block_Interface
      */
     public function addData(array $arr);
@@ -34,7 +35,7 @@ interface Mage_Widget_Block_Interface
      * If $key is string, the attribute value will be overwritten by $value.
      * If $key is an array, it will overwrite all the data in the widget.
      *
-     * @param string|array $key
+     * @param array-key|array<array-key, mixed> $key
      * @param mixed $value
      * @return \Maho\DataObject
      */

@@ -8,18 +8,20 @@
  * @package Mage_CatalogIndex
  */
 
+/**
+ * @phpstan-import-type MinimalPrice from Mage_CatalogIndex_Model_Data_Abstract
+ */
 class Mage_CatalogIndex_Model_Resource_Data_Grouped extends Mage_CatalogIndex_Model_Resource_Data_Abstract
 {
     /**
      * Return minimal prices for specified products
      *
-     * @param array $products
-     * @param array $priceAttributes
-     * @param int $store
-     * @return array
+     * @param list<int> $products the product IDs
+     * @param list<int> $priceAttributes the attribute IDs of the prices
+     * @return list<MinimalPrice>
      */
     #[\Override]
-    public function getMinimalPrice($products, $priceAttributes, $store)
+    public function getMinimalPrice(array $products, array $priceAttributes, int $store): array
     {
         $result = [];
         $store  = Mage::app()->getStore($store);
@@ -50,7 +52,7 @@ class Mage_CatalogIndex_Model_Resource_Data_Grouped extends Mage_CatalogIndex_Mo
                         $resultTaxClassId = $retreiver->getTaxClassId($id, $store);
                     }
 
-                    $tiers = $retreiver->getTierPrices($id, $store);
+                    $tiers = $retreiver->getTierPrices([$id], $store);
                     foreach ($tiers as $tier) {
                         if ($tier['customer_group_id'] != $customerGroup && !$tier['all_groups']) {
                             continue;
@@ -91,15 +93,11 @@ class Mage_CatalogIndex_Model_Resource_Data_Grouped extends Mage_CatalogIndex_Mo
     /**
      * Prepare select statement before 'fetchLinkInformation' function result fetch
      *
-     * @param int $store
-     * @param string $table
-     * @param string $idField
-     * @param string $whereField
-     * @param int $id
-     * @param array $additionalWheres
+     * @param list<int> $id the product IDs to find the links of
+     * @param array<string, int> $additionalWheres more column values that a link row must have, by column
      */
     #[\Override]
-    protected function _prepareLinkFetchSelect($store, $table, $idField, $whereField, $id, $additionalWheres = []): void
+    protected function _prepareLinkFetchSelect(int $store, string $table, string $idField, string $whereField, array $id, array $additionalWheres = []): void
     {
         $this->_addAttributeFilter($this->_getLinkSelect(), 'required_options', 'l', $idField, $store, 0);
     }
