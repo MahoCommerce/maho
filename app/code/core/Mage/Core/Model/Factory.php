@@ -37,10 +37,10 @@ class Mage_Core_Model_Factory
     /**
      * Retrieve model object
      *
-     * @param array<mixed>|object|string $arguments The one argument of the model constructor.
+     * @param array<mixed>|object $arguments The one argument of the model constructor.
      * @return bool|Mage_Core_Model_Abstract
      */
-    public function getModel(string $modelClass = '', array|object|string $arguments = [])
+    public function getModel(string $modelClass = '', array|object $arguments = [])
     {
         return Mage::getModel($modelClass, $arguments);
     }
@@ -59,10 +59,10 @@ class Mage_Core_Model_Factory
     /**
      * Retrieve object of resource model
      *
-     * @param array<mixed>|object|string $arguments The one argument of the resource model constructor.
+     * @param array<mixed> $arguments The one argument of the resource model constructor.
      * @return Object
      */
-    public function getResourceModel(string $modelClass, array|object|string $arguments = [])
+    public function getResourceModel(string $modelClass, array $arguments = [])
     {
         return Mage::getResourceModel($modelClass, $arguments);
     }
