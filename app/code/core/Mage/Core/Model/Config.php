@@ -669,11 +669,11 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * @param   string $data
      * @param   string $id
      * @param   list<string> $tags
-     * @param   int|false|null $lifetime
+     * @param   int|null $lifetime
      * @return  bool
      */
     #[\Override]
-    protected function _saveCache($data, $id, $tags = [], $lifetime = false)
+    protected function _saveCache($data, $id, $tags = [], $lifetime = null)
     {
         Mage::app()->saveCache($data, $id, $tags, $lifetime);
         return true;
