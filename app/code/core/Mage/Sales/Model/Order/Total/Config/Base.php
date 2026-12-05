@@ -8,6 +8,9 @@
  * @package Mage_Sales
  */
 
+/**
+ * @extends Mage_Sales_Model_Config_Ordered<Mage_Sales_Model_Order_Total_Abstract>
+ */
 class Mage_Sales_Model_Order_Total_Config_Base extends Mage_Sales_Model_Config_Ordered
 {
     /**

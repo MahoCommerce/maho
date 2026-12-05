@@ -16,6 +16,8 @@ declare(strict_types=1);
  * @method Mage_Sales_Model_Resource_Quote_Item_Collection getCollection()
  *
  * @method $this unsHasConfigurationUnavailableError()
+ *
+ * @phpstan-import-type StatusParams from Mage_Sales_Model_Status_List
  */
 class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
 {
@@ -794,10 +796,9 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      * $params can have following keys (if not set - then any item is good for this key):
      *   'origin', 'code', 'message'
      *
-     * @param array $params
-     * @return $this
+     * @param StatusParams $params
      */
-    public function removeErrorInfosByParams($params)
+    public function removeErrorInfosByParams(array $params): static
     {
         $removedItems = $this->_errorInfos->removeItemsByParams($params);
         foreach ($removedItems as $item) {
