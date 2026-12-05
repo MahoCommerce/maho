@@ -12,17 +12,22 @@ declare(strict_types=1);
 
 class Mage_Adminhtml_Model_System_Config_Source_Website
 {
+    /**
+     * @var list<array{value: int, label: ?string}>|null
+     */
     protected ?array $_options = null;
 
+    /**
+     * @return list<array{value: int, label: ?string}>
+     */
     public function toOptionArray(): array
     {
         if (!$this->_options) {
             $this->_options = [];
             foreach (Mage::app()->getWebsites() as $website) {
-                $id = $website->getId();
-                $name = $website->getName();
-                if ($id != 0) {
-                    $this->_options[] = ['value' => $id, 'label' => $name];
+                $id = $website->getWebsiteId();
+                if ($id) {
+                    $this->_options[] = ['value' => $id, 'label' => $website->getName()];
                 }
             }
         }

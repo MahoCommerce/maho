@@ -16,23 +16,22 @@ class Mage_Shipping_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Allowed hash keys
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_allowedHashKeys = ['ship_id', 'order_id', 'track_id'];
+    protected array $_allowedHashKeys = ['ship_id', 'order_id', 'track_id'];
 
     /**
-     * Decode url hash
+     * Decode the hash of a tracking URL. Return null when the hash is not valid.
      *
-     * @param  string $hash
-     * @return array
+     * @return array{key: string, id: int, hash: string}|null
      */
-    public function decodeTrackingHash($hash)
+    public function decodeTrackingHash(string $hash): ?array
     {
         $hash = explode(':', Mage::helper('core')->urlDecode($hash));
         if (count($hash) === 3 && in_array($hash[0], $this->_allowedHashKeys)) {
             return ['key' => $hash[0], 'id' => (int) $hash[1], 'hash' => $hash[2]];
         }
-        return [];
+        return null;
     }
 
     /**

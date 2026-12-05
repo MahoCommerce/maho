@@ -8,14 +8,17 @@
 
 declare(strict_types=1);
 
+/**
+ * @phpstan-import-type ArraySource from Mage_ImportExport_Model_Import_Adapter_Abstract
+ */
 class Mage_ImportExport_Model_Import_Adapter_Array extends Mage_ImportExport_Model_Import_Adapter_Abstract
 {
     /**
      * Import data array
      *
-     * @var array
+     * @var list<array<int|string, scalar|null>>
      */
-    protected $_data = [];
+    protected array $_data = [];
 
     /**
      * Data pointer
@@ -34,12 +37,11 @@ class Mage_ImportExport_Model_Import_Adapter_Array extends Mage_ImportExport_Mod
     /**
      * Handle array source data during construction.
      *
-     * @param array $data Import data array
-     * @return $this
+     * @param ArraySource $data Import data array
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    protected function _handleArraySource($data): self
+    protected function _handleArraySource(array $data): static
     {
         if (empty($data)) {
             Mage::throwException(Mage::helper('importexport')->__('Source data array cannot be empty'));
@@ -73,11 +75,11 @@ class Mage_ImportExport_Model_Import_Adapter_Array extends Mage_ImportExport_Mod
         }
 
         // Extract column names - use keys from first row
-        $this->_colNames = array_keys($firstRow);
+        $this->_colNames = array_map(strval(...), array_keys($firstRow));
 
         // If keys are numeric, treat first row as header
         if (is_numeric($this->_colNames[0])) {
-            $this->_colNames = array_values($firstRow);
+            $this->_colNames = array_map(strval(...), array_values($firstRow));
             // Remove header row from data
             array_shift($this->_data);
             $this->_count = count($this->_data);

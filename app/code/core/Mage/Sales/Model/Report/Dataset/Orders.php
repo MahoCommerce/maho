@@ -322,7 +322,11 @@ class Mage_Sales_Model_Report_Dataset_Orders implements DatasetProvider
         return $dataset;
     }
 
-    /** The order scopes, shared by every dataset that joins the order as "main" or as another alias. */
+    /**
+     * The order scopes, shared by every dataset that joins the order as "main" or as another alias.
+     *
+     * @param list<string> $joins the aliases of the joins that the conditions read
+     */
     public static function addScopes(Dataset $dataset, AdapterInterface $adapter, string $alias = 'main', array $joins = []): void
     {
         $helper = Mage::helper('sales');

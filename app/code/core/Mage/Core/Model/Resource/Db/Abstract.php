@@ -110,7 +110,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      *     ],
      * ]
      *
-     * @var array
+     * @var array<string, array{0: mixed, 1: mixed, 2?: bool}>
      */
     protected $_serializableFields = [];
 

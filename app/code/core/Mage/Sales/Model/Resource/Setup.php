@@ -8,14 +8,18 @@
  * @package Mage_Sales
  */
 
+/**
+ * @phpstan-import-type AttributeDefinition from Mage_Eav_Model_Entity_Setup
+ * @phpstan-import-type ColumnDefinition from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Sales_Model_Resource_Setup extends Mage_Eav_Model_Entity_Setup
 {
     /**
      * List of entities converted from EAV to flat data structure
      *
-     * @var array $_flatEntityTables
+     * @var array<string, string>
      */
-    protected $_flatEntityTables     = [
+    protected array $_flatEntityTables = [
         'quote'             => 'sales/quote',
         'quote_item'        => 'sales/quote_item',
         'quote_address'     => 'sales/quote_address',
@@ -41,9 +45,9 @@ class Mage_Sales_Model_Resource_Setup extends Mage_Eav_Model_Entity_Setup
     /**
      * List of entities used with separate grid table
      *
-     * @var array $_flatEntitiesGrid
+     * @var list<string>
      */
-    protected $_flatEntitiesGrid     = [
+    protected array $_flatEntitiesGrid = [
         'order',
         'invoice',
         'shipment',
@@ -86,12 +90,9 @@ class Mage_Sales_Model_Resource_Setup extends Mage_Eav_Model_Entity_Setup
     /**
      * Add attribute as separate column in the table
      *
-     * @param string $table
-     * @param string $attribute
-     * @param array $attr
-     * @return $this
+     * @param AttributeDefinition $attr
      */
-    protected function _addFlatAttribute($table, $attribute, $attr)
+    protected function _addFlatAttribute(string $table, string $attribute, array $attr): static
     {
         $tableInfo = $this->getConnection()->describeTable($this->getTable($table));
         if (isset($tableInfo[$attribute])) {
@@ -105,13 +106,9 @@ class Mage_Sales_Model_Resource_Setup extends Mage_Eav_Model_Entity_Setup
     /**
      * Add attribute to grid table if necessary
      *
-     * @param string $table
-     * @param string $attribute
-     * @param array $attr
-     * @param string $entityTypeId
-     * @return $this
+     * @param AttributeDefinition $attr
      */
-    protected function _addGridAttribute($table, $attribute, $attr, $entityTypeId)
+    protected function _addGridAttribute(string $table, string $attribute, array $attr, int|string $entityTypeId): static
     {
         if (in_array($entityTypeId, $this->_flatEntitiesGrid) && !empty($attr['grid'])) {
             $columnDefinition = $this->_getAttributeColumnDefinition($attribute, $attr);
@@ -123,12 +120,13 @@ class Mage_Sales_Model_Resource_Setup extends Mage_Eav_Model_Entity_Setup
     /**
      * Retrieve definition of column for create in flat table
      *
-     * @param string $code
-     * @param array $data
-     * @return array
+     * @param AttributeDefinition $data
+     * @return ColumnDefinition
      */
-    protected function _getAttributeColumnDefinition($code, $data)
+    protected function _getAttributeColumnDefinition(string $code, array $data): array
     {
+        // A column has no option list, so the definition keeps only the scalar keys of the attribute
+        unset($data['option']);
         // Convert attribute type to column info
         $data['type'] ??= 'varchar';
         $type = null;

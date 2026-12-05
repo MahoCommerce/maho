@@ -21,9 +21,9 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Collection_Abstract ext
      * List of ids
      * After collection will be loaded Items will be sorted as this list
      *
-     * @var array
+     * @var array<int|string>
      */
-    protected $_sortIds = [];
+    protected array $_sortIds = [];
 
     /**
      * Retrieve Product Index table name
@@ -82,10 +82,9 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Collection_Abstract ext
     /**
      * Add filter by product ids
      *
-     * @param array $ids
-     * @return Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
+     * @param array<int|string> $ids
      */
-    public function addFilterByIds($ids)
+    public function addFilterByIds(array $ids): static
     {
         if (empty($ids)) {
             $this->getSelect()->where('1=0');
@@ -96,11 +95,11 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Collection_Abstract ext
     }
 
     /**
-     * Retrieve Where Condition to Index table
+     * Return the value of the customer_id or the visitor_id column that the index rows must have
      *
-     * @return array
+     * @return array{customer_id?: int, visitor_id?: int}
      */
-    protected function _getWhereCondition()
+    protected function _getWhereCondition(): array
     {
         $condition = [];
 
@@ -146,9 +145,9 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Collection_Abstract ext
     /**
      * Set list of ids with expected order
      *
-     * @return Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
+     * @param array<int|string> $ids
      */
-    public function setSortIds(array $ids)
+    public function setSortIds(array $ids): static
     {
         $this->_sortIds = $ids;
         return $this;
@@ -189,10 +188,9 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Collection_Abstract ext
     /**
      * Add exclude Product Ids
      *
-     * @param int|array $productIds
-     * @return Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
+     * @param list<int> $productIds
      */
-    public function excludeProductIds($productIds)
+    public function excludeProductIds(array $productIds): static
     {
         if (empty($productIds)) {
             return $this;
