@@ -19,12 +19,11 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Attribute extends Mage_Core_Model
     /**
      * Apply attribute filter to product collection
      *
-     * @param Mage_Catalog_Model_Layer_Filter_Attribute $filter
-     * @param int|array $value single option id, or a list of option ids for a
+     * @param int|string|list<int|string> $value single option id, or a list of option ids for a
      *                         multi-select filter (matched with IN(), i.e. OR)
      * @return $this
      */
-    public function applyFilterToCollection($filter, $value)
+    public function applyFilterToCollection(Mage_Catalog_Model_Layer_Filter_Attribute $filter, int|string|array $value): static
     {
         $collection = $filter->getLayer()->getProductCollection();
         $attribute  = $filter->getAttributeModel();
@@ -72,10 +71,9 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Attribute extends Mage_Core_Model
     /**
      * Retrieve array with products counts per attribute option
      *
-     * @param Mage_Catalog_Model_Layer_Filter_Attribute $filter
-     * @return array
+     * @return array<int, int>
      */
-    public function getCount($filter)
+    public function getCount(Mage_Catalog_Model_Layer_Filter_Attribute $filter): array
     {
         // clone select from collection with filters
         $select = clone $filter->getLayer()->getProductCollection()->getSelect();
@@ -115,6 +113,6 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Attribute extends Mage_Core_Model
             )
             ->group("{$tableAlias}.value");
 
-        return $connection->fetchPairs($select);
+        return array_map(intval(...), $connection->fetchPairs($select));
     }
 }

@@ -8,6 +8,9 @@
  * @package Mage_Catalog
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Catalog_Model_Resource_Layer_Filter_Price extends Mage_Core_Model_Resource_Db_Abstract
 {
     /**
@@ -190,11 +193,9 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Price extends Mage_Core_Model_Res
     /**
      * Retrieve array with products counts per price range
      *
-     * @param Mage_Catalog_Model_Layer_Filter_Price $filter
-     * @param int $range
-     * @return array
+     * @return array<int, int>
      */
-    public function getCount($filter, $range)
+    public function getCount(Mage_Catalog_Model_Layer_Filter_Price $filter, float|int|string $range): array
     {
         $select = $this->_getSelect($filter);
         $priceExpression = $this->_getFullPriceExpression($filter, $select);
@@ -216,20 +217,15 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Price extends Mage_Core_Model_Res
         ]);
         $select->group($rangeExpr)->order($rangeOrderExpr);
 
-        return $this->_getReadAdapter()->fetchPairs($select);
+        return array_map(intval(...), $this->_getReadAdapter()->fetchPairs($select));
     }
 
     /**
      * Load range of product prices
      *
-     * @param Mage_Catalog_Model_Layer_Filter_Price $filter
-     * @param int $limit
-     * @param int|null $offset
-     * @param float|null $lowerPrice
-     * @param float|null $upperPrice
-     * @return array
+     * @return list<DbValue>
      */
-    public function loadPrices($filter, $limit, $offset = null, $lowerPrice = null, $upperPrice = null)
+    public function loadPrices(Mage_Catalog_Model_Layer_Filter_Price $filter, float|int $limit, float|int|null $offset = null, float|int|null $lowerPrice = null, float|int|null $upperPrice = null): array
     {
         $select = $this->_getSelect($filter);
         $priceExpression = $this->_getPriceExpression($filter, $select);
@@ -250,13 +246,9 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Price extends Mage_Core_Model_Res
     /**
      * Load range of product prices, preceding the price
      *
-     * @param Mage_Catalog_Model_Layer_Filter_Price $filter
-     * @param float $price
-     * @param int $index
-     * @param float|null $lowerPrice
-     * @return array|false
+     * @return list<DbValue>|false
      */
-    public function loadPreviousPrices($filter, $price, $index, $lowerPrice = null)
+    public function loadPreviousPrices(Mage_Catalog_Model_Layer_Filter_Price $filter, float $price, float|int $index, ?float $lowerPrice = null): array|false
     {
         $select = $this->_getSelect($filter);
         $priceExpression = $this->_getPriceExpression($filter, $select);
@@ -275,13 +267,9 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Price extends Mage_Core_Model_Res
     /**
      * Load range of product prices, next to the price
      *
-     * @param Mage_Catalog_Model_Layer_Filter_Price $filter
-     * @param float $price
-     * @param int $rightIndex
-     * @param float|null $upperPrice
-     * @return array|false
+     * @return list<DbValue>|false
      */
-    public function loadNextPrices($filter, $price, $rightIndex, $upperPrice = null)
+    public function loadNextPrices(Mage_Catalog_Model_Layer_Filter_Price $filter, float $price, float|int $rightIndex, ?float $upperPrice = null): array|false
     {
         $select = $this->_getSelect($filter);
 
@@ -339,7 +327,7 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Price extends Mage_Core_Model_Res
         }
 
         if ($from !== '') {
-            $select->where($priceExpr . ' >= ' . $this->_getComparingValue($from, $filter));
+            $select->where($priceExpr . ' >= ' . $this->_getComparingValue((float) $from, $filter));
         }
         if ($to !== '') {
             $select->where($priceExpr . ' < ' . $this->_getComparingValue($to, $filter));

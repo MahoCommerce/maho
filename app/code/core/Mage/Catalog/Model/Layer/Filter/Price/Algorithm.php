@@ -56,9 +56,9 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
     /**
      * Upper limits of skipped quantiles
      *
-     * @var array
+     * @var array<int, float|int>
      */
-    protected $_skippedQuantilesUpperLimits = [];
+    protected array $_skippedQuantilesUpperLimits = [];
 
     /**
      * Total count of prices
@@ -75,18 +75,18 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
     protected $_pricesModel = null;
 
     /**
-     * Current quantile interval
+     * Current quantile interval: [from, to]
      *
-     * @var array [from, to]
+     * @var array{float|int, float|int}
      */
-    protected $_quantileInterval = [0, 0];
+    protected array $_quantileInterval = [0, 0];
 
     /**
      * Prices of current quantile
      *
-     * @var array
+     * @var list<float>
      */
-    protected $_prices = [];
+    protected array $_prices = [];
 
     /**
      * Max price
@@ -103,20 +103,18 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
     protected $_minPrice = 0;
 
     /**
-     * Last price query limiter
+     * Last price query limiter: [index, value]
      *
-     * @var array [index, value]
+     * @var array{float|int|null, float|int}
      */
-    protected $_lastPriceLimiter = [null, 0];
+    protected array $_lastPriceLimiter = [null, 0];
 
     /**
      * Set lower and upper limit for algorithm
      *
-     * @param null|float $lowerLimit
-     * @param null|float $upperLimit
      * @return $this
      */
-    public function setLimits($lowerLimit = null, $upperLimit = null)
+    public function setLimits(float|string|null $lowerLimit = null, float|string|null $upperLimit = null): static
     {
         $this->_lowerLimit = empty($lowerLimit) ? null : (float) $lowerLimit;
         $this->_upperLimit = empty($upperLimit) ? null : (float) $upperLimit;
@@ -127,19 +125,15 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
      * Search first index of price, that satisfy conditions to be 'greater or equal' than $value
      * Returns -1 if index was not found
      *
-     * @param float $value
-     * @param null|array $limits search [from, to]
-     * @return int
+     * @param array{0?: int, 1?: int}|null $limits search [from, to]
      */
-    protected function _binarySearch($value, $limits = null)
+    protected function _binarySearch(float|int $value, ?array $limits = null): int
     {
         if (empty($this->_prices)) {
             return -1;
         }
 
-        if (!is_array($limits)) {
-            $limits = [];
-        }
+        $limits ??= [];
 
         $limits[0] ??= 0;
         $limits[1] ??= count($this->_prices) - 1;
@@ -249,9 +243,9 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
      * Get quantile interval
      *
      * @param int $quantileNumber should be from 1 to n-1 where n is number of intervals
-     * @return null|array [floatMin,floatMax]
+     * @return array{float|int, float|int}|null [floatMin,floatMax]
      */
-    protected function _getQuantileInterval($quantileNumber)
+    protected function _getQuantileInterval(int $quantileNumber): ?array
     {
         if ($quantileNumber < 1 || $quantileNumber >= $this->getIntervalsNumber()) {
             return null;
@@ -279,10 +273,10 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
     /**
      * Merge new round prices with old ones
      *
-     * @param array $oldRoundPrices
-     * @param array $newRoundPrices
+     * @param array<int, array<int, float>> $oldRoundPrices
+     * @param array<int, array<int, float>> $newRoundPrices
      */
-    protected function _mergeRoundPrices(&$oldRoundPrices, &$newRoundPrices): void
+    protected function _mergeRoundPrices(array &$oldRoundPrices, array &$newRoundPrices): void
     {
         foreach ($newRoundPrices as $roundingFactor => $roundPriceValues) {
             if (array_key_exists($roundingFactor, $oldRoundPrices)) {
@@ -300,9 +294,9 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
      * Find price separator for the quantile
      *
      * @param int $quantileNumber should be from 1 to n-1 where n is number of intervals
-     * @return array|null
+     * @return list<array<int, float>>|null
      */
-    protected function _findPriceSeparator($quantileNumber)
+    protected function _findPriceSeparator(int $quantileNumber): ?array
     {
         if ($quantileNumber < 1 || $quantileNumber >= $this->getIntervalsNumber()) {
             return null;
@@ -411,13 +405,11 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
     /**
      * Find max rounding factor with given price range
      *
-     * @param float $lowerPrice
-     * @param float $upperPrice
      * @param bool $returnEmpty whether empty result is acceptable
-     * @param null|float $roundingFactor if given, checks for range to contain the factor
-     * @return false|array
+     * @param float|int|null $roundingFactor if given, checks for range to contain the factor
+     * @return ($roundingFactor is null ? array<int, list<float>> : list<float>|false)
      */
-    protected function _findRoundPrice($lowerPrice, $upperPrice, $returnEmpty = true, $roundingFactor = null)
+    protected function _findRoundPrice(float $lowerPrice, float $upperPrice, bool $returnEmpty = true, float|int|null $roundingFactor = null): array|false
     {
         $lowerPrice = round($lowerPrice, 3);
         $upperPrice = round($upperPrice, 3);
@@ -475,11 +467,10 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
     /**
      * Get separator nearest to quantile among the separators
      *
-     * @param int $quantileNumber
-     * @param array $separators
-     * @return bool|array [deflection, separatorPrice, $priceIndex]
+     * @param list<float> $separators
+     * @return array{float|int, float, int}|false [deflection, separatorPrice, $priceIndex]
      */
-    protected function _findBestSeparator($quantileNumber, $separators)
+    protected function _findBestSeparator(int $quantileNumber, array $separators): array|false
     {
         $result = false;
 
@@ -506,9 +497,9 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
     /**
      * Calculate separators, each contains 'from', 'to' and 'count'
      *
-     * @return array
+     * @return list<array{from: float|int, to: float|int|string, count: float|int}>
      */
-    public function calculateSeparators()
+    public function calculateSeparators(): array
     {
         $result = [];
         $lastCount = 0;
