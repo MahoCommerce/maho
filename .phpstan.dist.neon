@@ -49,7 +49,6 @@ parameters:
             paths:
                 - app/code/core/Mage/Admin/*
                 - app/code/core/Mage/Adminhtml/Block/Catalog/*
-                - app/code/core/Mage/Adminhtml/Block/Dashboard/*
                 - app/code/core/Mage/Adminhtml/Block/Page/Menu.php
                 - app/code/core/Mage/Adminhtml/Block/Sales/*
                 - app/code/core/Mage/Adminhtml/Block/Store/Switcher.php
@@ -65,19 +64,16 @@ parameters:
                 - app/code/core/Mage/CatalogInventory/*
                 - app/code/core/Mage/CatalogRule/*
                 - app/code/core/Mage/CatalogSearch/*
-                - app/code/core/Mage/Checkout/*
                 - app/code/core/Mage/ConfigurableSwatches/*
                 - app/code/core/Mage/Core/*
                 - app/code/core/Mage/Customer/*
                 - app/code/core/Mage/Dataflow/*
                 - app/code/core/Mage/Downloadable/*
                 - app/code/core/Mage/GoogleAnalytics/*
-                - app/code/core/Mage/ImportExport/*
                 - app/code/core/Mage/Index/*
                 - app/code/core/Mage/Log/*
                 - app/code/core/Mage/Page/*
                 - app/code/core/Mage/Payment/*
-                - app/code/core/Mage/Reports/*
                 - app/code/core/Mage/Rss/*
                 - app/code/core/Mage/Sales/*
                 - app/code/core/Mage/SalesRule/*
