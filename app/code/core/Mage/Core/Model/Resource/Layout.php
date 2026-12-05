@@ -19,11 +19,9 @@ class Mage_Core_Model_Resource_Layout extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Retrieve layout updates by handle
      *
-     * @param string $handle
-     * @param array $params
-     * @return string
+     * @param array{store_id?: int, area?: string, package?: string, theme?: string} $params
      */
-    public function fetchUpdatesByHandle($handle, $params = [])
+    public function fetchUpdatesByHandle(string $handle, array $params = []): string
     {
         $bind = [
             'store_id'  => Mage::app()->getStore()->getId(),

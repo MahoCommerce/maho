@@ -8,6 +8,9 @@
  * @package Mage_Tax
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Tax_Model_Resource_Sales_Order_Tax_Item extends Mage_Core_Model_Resource_Db_Abstract
 {
     #[\Override]
@@ -20,9 +23,9 @@ class Mage_Tax_Model_Resource_Sales_Order_Tax_Item extends Mage_Core_Model_Resou
      * Get Tax Items with order tax information
      *
      * @param int $itemId
-     * @return array
+     * @return list<array<string, DbValue>>
      */
-    public function getTaxItemsByItemId($itemId)
+    public function getTaxItemsByItemId($itemId): array
     {
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()

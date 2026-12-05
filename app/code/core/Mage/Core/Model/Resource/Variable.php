@@ -10,6 +10,7 @@
 
 /**
  * @extends Mage_Core_Model_Resource_Db_Abstract<Mage_Core_Model_Variable>
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  */
 class Mage_Core_Model_Resource_Variable extends Mage_Core_Model_Resource_Db_Abstract
 {
@@ -36,12 +37,9 @@ class Mage_Core_Model_Resource_Variable extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Retrieve variable data by code
      *
-     * @param string $code
-     * @param bool $withValue
-     * @param int $storeId
-     * @return array
+     * @return array<string, DbValue>|false
      */
-    public function getVariableByCode($code, $withValue = false, $storeId = 0)
+    public function getVariableByCode(string $code, bool $withValue = false, ?int $storeId = 0): array|false
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getMainTable())

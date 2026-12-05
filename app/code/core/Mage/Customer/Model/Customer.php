@@ -92,16 +92,16 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * List of errors
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_errors = [];
+    protected array $_errors = [];
 
     /**
      * Assoc array of customer attributes
      *
-     * @var array|null
+     * @var array<string, Mage_Eav_Model_Entity_Attribute_Abstract>|null
      */
-    protected $_attributes;
+    protected ?array $_attributes = null;
 
     /**
      * Customer addresses array
@@ -423,10 +423,10 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * Retrieve all customer attributes
      *
-     * @return array
+     * @return array<string, Mage_Eav_Model_Entity_Attribute_Abstract>
      * @throws Mage_Core_Exception
      */
-    public function getAttributes()
+    public function getAttributes(): array
     {
         $this->_attributes ??= $this->_getResource()
         ->loadAllAttributes($this)
@@ -438,7 +438,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * Get customer attribute model object
      *
      * @param string $attributeCode
-     * @return Mage_Customer_Model_Customer|null
+     * @return Mage_Eav_Model_Entity_Attribute_Abstract|null
      * @throws Mage_Core_Exception
      */
     public function getAttribute($attributeCode)
@@ -591,9 +591,9 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * Retrieve ids of default addresses
      *
-     * @return array
+     * @return list<int>
      */
-    public function getPrimaryAddressIds()
+    public function getPrimaryAddressIds(): array
     {
         $ids = [];
         if ($this->getDefaultBilling()) {
@@ -808,12 +808,12 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      *
      * @param string $template configuration path of email template
      * @param string $sender configuration path of email identity
-     * @param array $templateParams
+     * @param array{customer?: Mage_Customer_Model_Customer, back_url?: string, new_email?: string, link_url?: string, link_hours?: int, token?: string} $templateParams
      * @param int|null $storeId
      * @param string|null $customerEmail
      * @return $this
      */
-    protected function _sendEmailTemplate($template, $sender, $templateParams = [], $storeId = null, $customerEmail = null)
+    protected function _sendEmailTemplate($template, $sender, array $templateParams = [], $storeId = null, $customerEmail = null)
     {
         $customerEmail = $customerEmail ?: $this->getEmail();
         /** @var Mage_Core_Model_Email_Template_Mailer $mailer */
@@ -1072,10 +1072,10 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * Retrieve shared store ids
      *
-     * @return array
+     * @return array<int, ?int>
      * @throws Mage_Core_Exception
      */
-    public function getSharedStoreIds()
+    public function getSharedStoreIds(): array
     {
         $ids = $this->_getData('shared_store_ids');
         if ($ids === null) {
@@ -1096,9 +1096,9 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * Retrieve shared website ids
      *
-     * @return array
+     * @return list<?int>
      */
-    public function getSharedWebsiteIds()
+    public function getSharedWebsiteIds(): array
     {
         $ids = $this->_getData('shared_website_ids');
         if ($ids === null) {
@@ -1107,7 +1107,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
                 $ids[] = $this->getWebsiteId();
             } else {
                 foreach (Mage::app()->getWebsites() as $website) {
-                    $ids[] = $website->getId();
+                    $ids[] = $website->getWebsiteId();
                 }
             }
             $this->setData('shared_website_ids', $ids);
@@ -1132,10 +1132,10 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * For existing customer password + confirmation will be validated
      * only when password is set (i.e. its change is requested)
      *
-     * @return array|true
+     * @return list<string>|true
      * @throws Mage_Core_Exception
      */
-    public function validate()
+    public function validate(): array|true
     {
         $errors = [];
 
@@ -1263,9 +1263,10 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
 
     /**
      * Validate customer password on reset
-     * @return array|true
+     *
+     * @return list<string>|true
      */
-    public function validateResetPassword()
+    public function validateResetPassword(): array|true
     {
         $errors   = [];
         $password = $this->getPassword();
@@ -1301,6 +1302,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * Import customer data from text array
      *
+     * @param array{i: int, row: array<string, string>} $row
      * @return $this|null
      * @throws Mage_Core_Exception
      * @throws Mage_Core_Model_Store_Exception
@@ -1514,9 +1516,9 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * Retrieve errors
      *
-     * @return array
+     * @return list<string>
      */
-    public function getErrors()
+    public function getErrors(): array
     {
         return $this->_errors;
     }
@@ -1536,7 +1538,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * Print error
      *
      * @param null|string $error
-     * @param string $line
+     * @param int|null $line
      * @return false|void
      */
     public function printError($error, $line = null)
@@ -1558,6 +1560,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * Validate address
      *
+     * @param array<string, int|string|null> $data
      * @param string $type
      * @return bool
      */
