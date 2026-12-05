@@ -17,10 +17,7 @@ abstract class Mage_CatalogIndex_Model_Indexer_Abstract extends Mage_Core_Model_
     protected bool $_processChildrenForConfigurable = true;
     protected bool $_runOnce = false;
 
-    /**
-     * @param int|string $forceId
-     */
-    public function processAfterSave(Mage_Catalog_Model_Product $object, $forceId = null): void
+    public function processAfterSave(Mage_Catalog_Model_Product $object, ?int $forceId = null): void
     {
         $associated = [];
         switch ($object->getTypeId()) {
@@ -66,7 +63,7 @@ abstract class Mage_CatalogIndex_Model_Indexer_Abstract extends Mage_Core_Model_
                 $function = 'saveIndices';
             }
 
-            $this->$function($data, $object->getStoreId(), ($forceId != null ? $forceId : $object->getId()));
+            $this->$function($data, $object->getStoreId(), $forceId ?: (int) $object->getId());
         }
 
         if (!$this->_processChildrenForConfigurable && $object->getTypeId() == Mage_Catalog_Model_Product_Type::TYPE_CONFIGURABLE) {
@@ -78,7 +75,7 @@ abstract class Mage_CatalogIndex_Model_Indexer_Abstract extends Mage_Core_Model_
                 $child
                     ->setStoreId($object->getStoreId())
                     ->setWebsiteId($object->getWebsiteId());
-                $this->processAfterSave($child, $object->getId());
+                $this->processAfterSave($child, (int) $object->getId());
             }
         }
     }
@@ -86,7 +83,7 @@ abstract class Mage_CatalogIndex_Model_Indexer_Abstract extends Mage_Core_Model_
     /**
      * @param IndexRow $data
      */
-    public function saveIndex(array $data, ?int $storeId, int|string $productId): void
+    public function saveIndex(array $data, ?int $storeId, int $productId): void
     {
         $this->_getResource()->saveIndex($data, $storeId, $productId);
     }
@@ -94,7 +91,7 @@ abstract class Mage_CatalogIndex_Model_Indexer_Abstract extends Mage_Core_Model_
     /**
      * @param list<IndexRow> $data
      */
-    public function saveIndices(array $data, ?int $storeId, int|string $productId): void
+    public function saveIndices(array $data, ?int $storeId, int $productId): void
     {
         $this->_getResource()->saveIndices($data, $storeId, $productId);
     }

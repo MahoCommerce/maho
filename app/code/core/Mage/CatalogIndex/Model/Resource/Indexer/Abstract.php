@@ -34,7 +34,7 @@ class Mage_CatalogIndex_Model_Resource_Indexer_Abstract extends Mage_Core_Model_
     /**
      * @param IndexRow $data
      */
-    public function saveIndex(array $data, ?int $storeId, int|string $productId): void
+    public function saveIndex(array $data, ?int $storeId, int $productId): void
     {
         $this->saveIndices([$data], $storeId, $productId);
     }
@@ -42,7 +42,7 @@ class Mage_CatalogIndex_Model_Resource_Indexer_Abstract extends Mage_Core_Model_
     /**
      * @param list<IndexRow> $data
      */
-    public function saveIndices(array $data, ?int $storeId, int|string $productId): void
+    public function saveIndices(array $data, ?int $storeId, int $productId): void
     {
         $this->_executeReplace($data, $storeId, $productId);
     }
@@ -50,7 +50,7 @@ class Mage_CatalogIndex_Model_Resource_Indexer_Abstract extends Mage_Core_Model_
     /**
      * @param list<IndexRow> $data
      */
-    protected function _executeReplace(array $data, ?int $storeId, int|string $productId): static
+    protected function _executeReplace(array $data, ?int $storeId, int $productId): static
     {
         $this->beginTransaction();
         try {

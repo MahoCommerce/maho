@@ -20,6 +20,15 @@ declare(strict_types=1);
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  * @phpstan-type LinkSettings array{table: string, parent_field: string, child_field: string, additional?: array<string, int|string>}
  * @phpstan-type MinimalPrice array<string, DbValue|float>
+ * A database row of a tier price of a product, with these keys. The tier columns are null when the product
+ * has no tier price.
+ * - entity_id: the product ID
+ * - type_id: the product type code
+ * - customer_group_id: the customer group of the tier
+ * - qty: the quantity from which the tier applies
+ * - value: the tier price
+ * - all_groups: 1 when the tier applies to all customer groups
+ * @phpstan-type TierPriceRow array<string, DbValue>
  */
 class Mage_CatalogIndex_Model_Data_Abstract extends Mage_Core_Model_Abstract
 {
@@ -208,12 +217,12 @@ class Mage_CatalogIndex_Model_Data_Abstract extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Return tier data for specified products in specified store
+     * Return the tier prices of $products in the website of $store
      *
-     * @param int|string|list<int|string> $products
-     * @return list<array<string, DbValue>>
+     * @param list<int> $products the product IDs
+     * @return list<TierPriceRow>
      */
-    public function getTierPrices(int|string|array $products, Mage_Core_Model_Store $store): array
+    public function getTierPrices(array $products, Mage_Core_Model_Store $store): array
     {
         return $this->getResource()->getTierPrices($products, $store->getWebsiteId());
     }

@@ -11,6 +11,7 @@
 /**
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  * @phpstan-import-type MinimalPrice from Mage_CatalogIndex_Model_Data_Abstract
+ * @phpstan-import-type TierPriceRow from Mage_CatalogIndex_Model_Data_Abstract
  */
 class Mage_CatalogIndex_Model_Resource_Data_Abstract extends Mage_Core_Model_Resource_Db_Abstract
 {
@@ -170,12 +171,12 @@ class Mage_CatalogIndex_Model_Resource_Data_Abstract extends Mage_Core_Model_Res
     }
 
     /**
-     * Return tier prices for specified product in specified website
+     * Return the tier prices of $products in $website
      *
-     * @param int|string|list<int|string> $products
-     * @return list<array<string, DbValue>>
+     * @param list<int> $products the product IDs
+     * @return list<TierPriceRow>
      */
-    public function getTierPrices(int|string|array $products, int $website): array
+    public function getTierPrices(array $products, int $website): array
     {
         $fields = [
             'entity_id',

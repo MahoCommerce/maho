@@ -52,7 +52,7 @@ class Mage_CatalogIndex_Model_Resource_Data_Grouped extends Mage_CatalogIndex_Mo
                         $resultTaxClassId = $retreiver->getTaxClassId($id, $store);
                     }
 
-                    $tiers = $retreiver->getTierPrices($id, $store);
+                    $tiers = $retreiver->getTierPrices([$id], $store);
                     foreach ($tiers as $tier) {
                         if ($tier['customer_group_id'] != $customerGroup && !$tier['all_groups']) {
                             continue;

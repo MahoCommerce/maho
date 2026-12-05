@@ -10,6 +10,7 @@
 
 /**
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * @phpstan-import-type TierPriceRow from Mage_CatalogIndex_Model_Data_Abstract
  * @phpstan-import-type MinimalPrice from Mage_CatalogIndex_Model_Data_Abstract
  */
 class Mage_CatalogIndex_Model_Resource_Indexer extends Mage_Core_Model_Resource_Db_Abstract
@@ -423,7 +424,7 @@ class Mage_CatalogIndex_Model_Resource_Indexer extends Mage_Core_Model_Resource_
      * Get tier prices data by set of products
      *
      * @param array<string, list<int>> $products the product IDs by product type
-     * @return list<array<string, DbValue>>
+     * @return list<TierPriceRow>
      */
     public function getTierData(array $products, Mage_Core_Model_Store $store): array
     {
