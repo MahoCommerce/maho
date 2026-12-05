@@ -19,11 +19,11 @@ declare(strict_types=1);
 class Mage_Payment_Model_Info extends Mage_Core_Model_Abstract
 {
     /**
-     * Additional information container
+     * Additional information container, null until _initAdditionalInformation() loads it
      *
-     * @var array|int
+     * @var array<string, mixed>|null
      */
-    protected $_additionalInformation = -1;
+    protected ?array $_additionalInformation = null;
 
     #[\Override]
     public function getData($key = '', $index = null)
@@ -103,12 +103,10 @@ class Mage_Payment_Model_Info extends Mage_Core_Model_Abstract
      * Updates data inside the 'additional_information' array
      * or all 'additional_information' if key is data array
      *
-     * @param string|array $key
-     * @param mixed $value
-     * @return $this
+     * @param string|array<string, mixed> $key
      * @throws Mage_Core_Exception
      */
-    public function setAdditionalInformation($key, $value = null)
+    public function setAdditionalInformation(string|array $key, mixed $value = null): static
     {
         if (is_object($value)) {
             Mage::throwException(Mage::helper('sales')->__('Payment disallow storing objects.'));
@@ -149,7 +147,7 @@ class Mage_Payment_Model_Info extends Mage_Core_Model_Abstract
             unset($this->_additionalInformation[$key]);
             return $this->setData('additional_information', $this->_additionalInformation);
         }
-        $this->_additionalInformation = -1;
+        $this->_additionalInformation = null;
         return $this->unsetData('additional_information');
     }
 
@@ -172,12 +170,7 @@ class Mage_Payment_Model_Info extends Mage_Core_Model_Abstract
      */
     protected function _initAdditionalInformation(): void
     {
-        if ($this->_additionalInformation === -1) {
-            $this->_additionalInformation = $this->_getData('additional_information');
-        }
-        if ($this->_additionalInformation === null) {
-            $this->_additionalInformation = [];
-        }
+        $this->_additionalInformation ??= $this->_getData('additional_information') ?? [];
     }
 
     public function getAdditionalData(): ?string

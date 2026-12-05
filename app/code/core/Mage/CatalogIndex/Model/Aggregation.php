@@ -19,6 +19,8 @@ declare(strict_types=1);
  *
  * @method Mage_CatalogIndex_Model_Resource_Aggregation _getResource()
  * @method Mage_CatalogIndex_Model_Resource_Aggregation getResource()
+ *
+ * @phpstan-import-type AggregatedData from Mage_CatalogIndex_Model_Resource_Aggregation
  */
 class Mage_CatalogIndex_Model_Aggregation extends Mage_Core_Model_Abstract
 {
@@ -30,22 +32,18 @@ class Mage_CatalogIndex_Model_Aggregation extends Mage_Core_Model_Abstract
         $this->_init('catalogindex/aggregation');
     }
 
-    /**
-     * @return array|bool
-     */
-    protected function _isEnabled()
+    protected function _isEnabled(): bool
     {
-        return Mage::app()->useCache(self::CACHE_FLAG_NAME);
+        return Mage::app()->useCache(self::CACHE_FLAG_NAME) !== false;
     }
 
     /**
      * Get aggregated data by data key and store
      *
-     * @param   string $key
-     * @param   null|int|string|Mage_Core_Model_Store $store
-     * @return  array|null
+     * @param int|null $store the store ID, or null for the current store
+     * @return AggregatedData|null
      */
-    public function getCacheData($key, $store = null)
+    public function getCacheData(string $key, ?int $store = null): ?array
     {
         if (!$this->_isEnabled()) {
             return null;
@@ -63,13 +61,11 @@ class Mage_CatalogIndex_Model_Aggregation extends Mage_Core_Model_Abstract
     /**
      * Save aggregation data to cache
      *
-     * @param array $data
-     * @param   string $key
-     * @param   array $tags
-     * @param   null|int|string|Mage_Core_Model_Store $store
-     * @return  Mage_CatalogIndex_Model_Aggregation
+     * @param AggregatedData $data
+     * @param list<string> $tags
+     * @param int|null $store the store ID, or null for the current store
      */
-    public function saveCacheData($data, $key, $tags, $store = null)
+    public function saveCacheData(array $data, string $key, array $tags, ?int $store = null): static
     {
         if (!$this->_isEnabled()) {
             return $this;
@@ -86,16 +82,12 @@ class Mage_CatalogIndex_Model_Aggregation extends Mage_Core_Model_Abstract
     /**
      * Delete cached aggregation data
      *
-     * @param   array $tags
-     * @param   int|null|string $store
-     * @return  Mage_CatalogIndex_Model_Aggregation
+     * @param list<string> $tags
+     * @param int|null $store the store ID, or null for all stores
      */
-    public function clearCacheData($tags = [], $store = null)
+    public function clearCacheData(array $tags = [], ?int $store = null): static
     {
         $tags    = $this->_processTags($tags);
-        if ($store !== null) {
-            $store = Mage::app()->getStore($store)->getId();
-        }
         $this->_getResource()->clearCacheData($tags, $store);
         return $this;
     }
@@ -103,10 +95,9 @@ class Mage_CatalogIndex_Model_Aggregation extends Mage_Core_Model_Abstract
     /**
      * Clear all cache data related with products
      *
-     * @param   array $productIds
-     * @return  Mage_CatalogIndex_Model_Aggregation
+     * @param list<int> $productIds
      */
-    public function clearProductData($productIds)
+    public function clearProductData(array $productIds): static
     {
         $categoryPaths = $this->_getResource()->getProductCategoryPaths($productIds);
         if (!empty($categoryPaths)) {
@@ -136,10 +127,10 @@ class Mage_CatalogIndex_Model_Aggregation extends Mage_Core_Model_Abstract
      * this method split tags like "category:1,2,3" to four
      * different tags: category, category1, category2, category3
      *
-     * @param array $tags
-     * @return array
+     * @param list<string> $tags
+     * @return list<string>
      */
-    protected function _processTags($tags)
+    protected function _processTags(array $tags): array
     {
         $newTags = [];
         foreach ($tags as $tag) {

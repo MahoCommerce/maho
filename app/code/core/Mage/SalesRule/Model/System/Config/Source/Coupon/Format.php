@@ -10,6 +10,9 @@
 
 class Mage_SalesRule_Model_System_Config_Source_Coupon_Format
 {
+    /**
+     * @return list<array{value: string, label: string}>
+     */
     public function toOptionArray(): array
     {
         $formatsList = Mage::helper('salesrule/coupon')->getFormatsList();

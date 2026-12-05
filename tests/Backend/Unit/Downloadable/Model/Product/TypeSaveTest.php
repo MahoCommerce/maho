@@ -63,7 +63,7 @@ class DownloadableTypeSaveLinkResource extends Mage_Downloadable_Model_Resource_
     public static array $deleted = [];
 
     #[\Override]
-    public function deleteItems($items)
+    public function deleteItems(array $items): static
     {
         self::$deleted[] = $items;
         return $this;
@@ -76,7 +76,7 @@ class DownloadableTypeSaveSampleResource extends Mage_Downloadable_Model_Resourc
     public static array $deleted = [];
 
     #[\Override]
-    public function deleteItems($items)
+    public function deleteItems(array $items): static
     {
         self::$deleted[] = $items;
         return $this;
@@ -140,4 +140,24 @@ it('writes only the fields of a link, with each URL escaped', function (): void 
         ->and(DownloadableTypeSaveLink::$saved[0]['sample_url'])->toBe('&quot;&gt;&lt;script&gt;alert(1)&lt;/script&gt;')
         ->and(DownloadableTypeSaveLink::$saved[0]['product_id'])->toBe(5)
         ->and(DownloadableTypeSaveLink::$saved[0]['link_file'] ?? null)->toBeNull();
+});
+
+it('saves a file link and a file sample whose file field is empty', function (): void {
+    $this->product->setDownloadableData([
+        'link' => [[
+            'link_id' => '', 'title' => 'Link', 'type' => 'file', 'file' => '', 'is_delete' => '',
+            'sample' => ['type' => 'file', 'url' => '', 'file' => ''],
+        ]],
+        'sample' => [[
+            'sample_id' => '', 'title' => 'Sample', 'type' => 'file', 'file' => '', 'is_delete' => '',
+        ]],
+    ]);
+
+    Mage::getModel('downloadable/product_type')->save($this->product);
+
+    expect(DownloadableTypeSaveLink::$saved)->toHaveCount(1)
+        ->and(DownloadableTypeSaveLink::$saved[0]['link_file'])->toBe('')
+        ->and(DownloadableTypeSaveLink::$saved[0]['sample_file'])->toBe('')
+        ->and(DownloadableTypeSaveSample::$saved)->toHaveCount(1)
+        ->and(DownloadableTypeSaveSample::$saved[0]['sample_file'])->toBe('');
 });

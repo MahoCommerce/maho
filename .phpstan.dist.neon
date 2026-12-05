@@ -47,7 +47,6 @@ parameters:
         -
             identifier: missingType.iterableValue
             paths:
-                - app/code/core/Mage/Admin/*
                 - app/code/core/Mage/Adminhtml/Block/Cache/*
                 - app/code/core/Mage/Adminhtml/Block/Catalog/*
                 - app/code/core/Mage/Adminhtml/Block/Cms/*
@@ -213,9 +212,7 @@ parameters:
                 - app/code/core/Mage/Catalog/Model/Session.php
                 - app/code/core/Mage/Catalog/Model/Template/Filter.php
                 - app/code/core/Mage/Catalog/Model/Url.php
-                - app/code/core/Mage/CatalogIndex/*
                 - app/code/core/Mage/CatalogRule/*
-                - app/code/core/Mage/CatalogSearch/*
                 - app/code/core/Mage/ConfigurableSwatches/*
                 - app/code/core/Mage/Core/Block/Abstract.php
                 - app/code/core/Mage/Core/Block/Template.php
@@ -243,14 +240,10 @@ parameters:
                 - app/code/core/Mage/Core/Model/Session/Abstract.php
                 - app/code/core/Mage/Core/Model/Translate.php
                 - app/code/core/Mage/Core/Model/Url.php
-                - app/code/core/Mage/Downloadable/*
                 - app/code/core/Mage/GoogleAnalytics/*
                 - app/code/core/Mage/Log/*
                 - app/code/core/Mage/Page/*
-                - app/code/core/Mage/Payment/*
                 - app/code/core/Mage/Rss/*
-                - app/code/core/Mage/Sales/Block/Payment/Info/Billing/Agreement.php
-                - app/code/core/Mage/Sales/Model/Billing/*
                 - app/code/core/Mage/Sales/Model/Order.php
                 - app/code/core/Mage/Sales/Model/Order/Config.php
                 - app/code/core/Mage/Sales/Model/Order/Creditmemo.php
@@ -267,8 +260,5 @@ parameters:
                 - app/code/core/Mage/Sales/Model/Quote/Address/Total/Abstract.php
                 - app/code/core/Mage/Sales/Model/Quote/Config.php
                 - app/code/core/Mage/Sales/Model/Quote/Payment.php
-                - app/code/core/Mage/SalesRule/*
                 - app/code/core/Mage/Shipping/Model/Carrier/Abstract.php
                 - app/code/core/Mage/Shipping/Model/Carrier/Interface.php
-                - app/code/core/Mage/Usa/*
-                - app/code/core/Mage/Widget/*

@@ -83,9 +83,9 @@ class Mage_Payment_Block_Form_Container extends Mage_Core_Block_Template
     /**
      * Retrieve available payment methods
      *
-     * @return array
+     * @return list<Mage_Payment_Model_Method_Abstract>
      */
-    public function getMethods()
+    public function getMethods(): array
     {
         $methods = $this->getData('methods');
         if ($methods === null) {

@@ -12,6 +12,8 @@ declare(strict_types=1);
 
 /**
  * Widget Instance Properties tab block
+ *
+ * @phpstan-import-type WidgetParameters from Mage_Widget_Model_Widget_Instance
  */
 class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Properties extends Mage_Widget_Block_Adminhtml_Widget_Options implements Mage_Adminhtml_Block_Widget_Tab_Interface
 {
@@ -101,6 +103,9 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Properties extends Ma
         return $this->setData('widget_type', $value);
     }
 
+    /**
+     * @param WidgetParameters|null $value
+     */
     public function setWidgetValues(?array $value): static
     {
         return $this->setData('widget_values', $value);

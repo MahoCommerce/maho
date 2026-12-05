@@ -10,6 +10,9 @@
 
 class Mage_Payment_Model_Source_Invoice
 {
+    /**
+     * @return list<array{value: string, label: string}>
+     */
     public function toOptionArray(): array
     {
         return [
