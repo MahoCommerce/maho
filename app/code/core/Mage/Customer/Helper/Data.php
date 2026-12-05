@@ -302,13 +302,16 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Retrieve parameters of customer login url
      *
-     * @return array
+     * @return array{referer?: string}
      */
-    public function getLoginUrlParams()
+    public function getLoginUrlParams(): array
     {
         $params = [];
 
         $referer = $this->_getRequest()->getParam(self::REFERER_QUERY_PARAM_NAME);
+        if (!is_string($referer)) {
+            $referer = null;
+        }
 
         if (!$referer && !Mage::getStoreConfigFlag(self::XML_PATH_CUSTOMER_LOGIN_REDIRECT_TO_DASHBOARD)
             && !Mage::getSingleton('customer/session')->getNoReferer()
@@ -533,9 +536,9 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
      * Retrieve name prefix dropdown options
      *
      * @param Mage_Core_Model_Store|int|string|null $store
-     * @return array|bool
+     * @return array<string, string>|false
      */
-    public function getNamePrefixOptions($store = null)
+    public function getNamePrefixOptions($store = null): array|false
     {
         return $this->_prepareNamePrefixSuffixOptions(
             Mage::helper('customer/address')->getConfig('prefix_options', $store),
@@ -546,9 +549,9 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
      * Retrieve name suffix dropdown options
      *
      * @param Mage_Core_Model_Store|int|string|null $store
-     * @return array|bool
+     * @return array<string, string>|false
      */
-    public function getNameSuffixOptions($store = null)
+    public function getNameSuffixOptions($store = null): array|false
     {
         return $this->_prepareNamePrefixSuffixOptions(
             Mage::helper('customer/address')->getConfig('suffix_options', $store),
@@ -558,12 +561,11 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Unserialize and clear name prefix or suffix options
      *
-     * @param string $options
-     * @return array|bool
+     * @return array<string, string>|false
      */
-    protected function _prepareNamePrefixSuffixOptions($options)
+    protected function _prepareNamePrefixSuffixOptions(?string $options): array|false
     {
-        $options = trim($options);
+        $options = trim($options ?? '');
         if (empty($options)) {
             return false;
         }

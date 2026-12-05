@@ -8,6 +8,9 @@
  * @package Mage_CatalogInventory
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_CatalogInventory_Model_Resource_Stock_Status extends Mage_Core_Model_Resource_Db_Abstract
 {
     #[\Override]
@@ -87,12 +90,12 @@ class Mage_CatalogInventory_Model_Resource_Stock_Status extends Mage_Core_Model_
      * Retrieve product status
      * Return array as key product id, value - stock status
      *
-     * @param int|array $productIds
+     * @param int|string|array<int|string> $productIds
      * @param int $websiteId
      * @param int $stockId
-     * @return array
+     * @return array<int|string, DbValue>
      */
-    public function getProductStatus($productIds, $websiteId, $stockId = 1)
+    public function getProductStatus($productIds, $websiteId, $stockId = 1): array
     {
         if (!is_array($productIds)) {
             $productIds = [$productIds];
@@ -109,12 +112,12 @@ class Mage_CatalogInventory_Model_Resource_Stock_Status extends Mage_Core_Model_
     /**
      * Retrieve product(s) data array
      *
-     * @param int|array $productIds
+     * @param int|string|array<int|string> $productIds
      * @param int $websiteId
      * @param int $stockId
-     * @return array
+     * @return array<int|string, array<string, DbValue>>
      */
-    public function getProductData($productIds, $websiteId, $stockId = 1)
+    public function getProductData($productIds, $websiteId, $stockId = 1): array
     {
         if (!is_array($productIds)) {
             $productIds = [$productIds];
@@ -132,9 +135,9 @@ class Mage_CatalogInventory_Model_Resource_Stock_Status extends Mage_Core_Model_
      * Retrieve websites and default stores
      * Return array as key website_id, value store_id
      *
-     * @return array
+     * @return array<int|string, DbValue>
      */
-    public function getWebsiteStores()
+    public function getWebsiteStores(): array
     {
         $select = Mage::getModel('core/website')->getDefaultStoresSelect(false);
         return $this->_getReadAdapter()->fetchPairs($select);
@@ -143,10 +146,10 @@ class Mage_CatalogInventory_Model_Resource_Stock_Status extends Mage_Core_Model_
     /**
      * Retrieve Product Type
      *
-     * @param array|int $productIds
-     * @return array
+     * @param int|string|array<int|string> $productIds
+     * @return array<int|string, DbValue>
      */
-    public function getProductsType($productIds)
+    public function getProductsType($productIds): array
     {
         if (!is_array($productIds)) {
             $productIds = [$productIds];
@@ -165,11 +168,9 @@ class Mage_CatalogInventory_Model_Resource_Stock_Status extends Mage_Core_Model_
      * Retrieve Product part Collection array
      * Return array as key product id, value product type
      *
-     * @param int $lastEntityId
-     * @param int $limit
-     * @return array
+     * @return array<int|string, DbValue>
      */
-    public function getProductCollection($lastEntityId = 0, $limit = 1000)
+    public function getProductCollection(int $lastEntityId = 0, int $limit = 1000): array
     {
         $select = $this->_getReadAdapter()->select()
             ->from(
