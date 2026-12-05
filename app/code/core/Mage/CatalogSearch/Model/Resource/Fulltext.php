@@ -28,11 +28,11 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
     protected $_separator                = '|';
 
     /**
-     * Array of DateTime objects per store
+     * Date formatters per store
      *
-     * @var array
+     * @var array<int, IntlDateFormatter>
      */
-    protected $_dates                    = [];
+    protected array $_dates              = [];
 
     /**
      * Product Type Instances cache
@@ -949,30 +949,19 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
      */
     protected function _getStoreDate($storeId, $date = null)
     {
-        if (!isset($this->_dates[$storeId])) {
-            $timezone = Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_TIMEZONE, $storeId);
-            $locale   = Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, $storeId);
-
-            $dateObj = new DateTime('now', new DateTimeZone($timezone));
-
-            // Get date format using IntlDateFormatter
-            $formatter = new IntlDateFormatter(
-                $locale,
-                IntlDateFormatter::SHORT,
-                IntlDateFormatter::NONE,
-            );
-            $dateFormat = $formatter->getPattern();
-
-            $this->_dates[$storeId] = [$dateObj, $dateFormat];
+        if (is_empty_date($date)) {
+            return null;
         }
 
-        if (!is_empty_date($date)) {
-            [$dateObj, $format] = $this->_dates[$storeId];
-            $dateObj->setDate($date, Mage_Core_Model_Locale::DATETIME_FORMAT);
+        // The value is a date of the catalog, so it keeps its day: the formatter does not convert the time zone
+        $this->_dates[$storeId] ??= new IntlDateFormatter(
+            Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, $storeId),
+            IntlDateFormatter::SHORT,
+            IntlDateFormatter::NONE,
+            'UTC',
+        );
+        $formatted = $this->_dates[$storeId]->format(new DateTimeImmutable($date, new DateTimeZone('UTC')));
 
-            return $dateObj->toString($format);
-        }
-
-        return null;
+        return $formatted === false ? null : $formatted;
     }
 }
