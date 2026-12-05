@@ -154,10 +154,9 @@ class Mage_Core_Model_Variable extends Mage_Core_Model_Abstract
     /**
      * Retrieve variables option array
      *
-     * @param bool $withGroup
-     * @return array
+     * @return list<array{value: string, label: string}>|array{label: string, value: list<array{value: string, label: string}>}
      */
-    public function getVariablesOptionArray($withGroup = false)
+    public function getVariablesOptionArray(bool $withGroup = false): array
     {
         /** @var Mage_Core_Model_Resource_Variable_Collection $collection */
         $collection = $this->getCollection();

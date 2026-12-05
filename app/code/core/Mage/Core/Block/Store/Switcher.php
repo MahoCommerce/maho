@@ -12,7 +12,9 @@ declare(strict_types=1);
 
 class Mage_Core_Block_Store_Switcher extends Mage_Core_Block_Template
 {
+    /** @var array<int, Mage_Core_Model_Store_Group> */
     protected array $_groups = [];
+    /** @var array<int, array<int, Mage_Core_Model_Store>> */
     protected array $_stores = [];
     protected bool $_loaded = false;
 
@@ -120,21 +122,33 @@ class Mage_Core_Block_Store_Switcher extends Mage_Core_Block_Template
         return Mage::app()->getStore()->getCode();
     }
 
+    /**
+     * @return array<int, Mage_Core_Model_Store>|null
+     */
     public function getLanguages(): ?array
     {
         return $this->getData('languages');
     }
 
+    /**
+     * @param array<int, Mage_Core_Model_Store>|null $value
+     */
     public function setLanguages(?array $value): static
     {
         return $this->setData('languages', $value);
     }
 
+    /**
+     * @return list<Mage_Core_Model_Store>|null
+     */
     public function getStores(): ?array
     {
         return $this->getData('stores');
     }
 
+    /**
+     * @param list<Mage_Core_Model_Store>|null $value
+     */
     public function setStores(?array $value): static
     {
         return $this->setData('stores', $value);

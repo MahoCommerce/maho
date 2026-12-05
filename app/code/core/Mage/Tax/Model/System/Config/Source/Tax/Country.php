@@ -10,9 +10,9 @@
 
 class Mage_Tax_Model_System_Config_Source_Tax_Country extends Mage_Adminhtml_Model_System_Config_Source_Country
 {
-    #[\Override]
-    protected ?array $_options = null;
-
+    /**
+     * @return list<array{title?: ?string, value: string, label: string}>
+     */
     #[\Override]
     public function toOptionArray(bool $noEmpty = false): array
     {

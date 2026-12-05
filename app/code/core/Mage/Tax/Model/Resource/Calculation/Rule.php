@@ -8,6 +8,9 @@
  * @package Mage_Tax
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Tax_Model_Resource_Calculation_Rule extends Mage_Core_Model_Resource_Db_Abstract
 {
     #[\Override]
@@ -35,12 +38,12 @@ class Mage_Tax_Model_Resource_Calculation_Rule extends Mage_Core_Model_Resource_
      * Fetches rules by rate, customer tax class and product tax class
      * Returns array of rule codes
      *
-     * @param array $rateId
-     * @param array $customerTaxClassId
-     * @param array $productTaxClassId
-     * @return array
+     * @param list<int> $rateId
+     * @param list<int> $customerTaxClassId
+     * @param list<int> $productTaxClassId
+     * @return list<DbValue>
      */
-    public function fetchRuleCodes($rateId, $customerTaxClassId, $productTaxClassId)
+    public function fetchRuleCodes(array $rateId, array $customerTaxClassId, array $productTaxClassId): array
     {
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()
