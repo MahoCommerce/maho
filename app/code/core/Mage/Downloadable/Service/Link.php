@@ -22,6 +22,8 @@ use Mage_Downloadable_Model_Link as Link;
  */
 class Mage_Downloadable_Service_Link
 {
+    private const array FIELDS = ['title', 'price', 'number_of_downloads', 'is_shareable', 'sort_order', 'link_url', 'sample_type', 'sample_url'];
+
     /**
      * @throws Mage_Core_Exception_Input when $linkId is not a positive ID
      * @throws Mage_Core_Exception_NoSuchEntity when $product has no link $linkId
@@ -91,29 +93,15 @@ class Mage_Downloadable_Service_Link
     private function toArray(Link $link): array
     {
         $item = [];
-        if ($link->hasData('title')) {
-            $item['title'] = $link->getTitle();
+        foreach (self::FIELDS as $field) {
+            if ($link->hasData($field)) {
+                $item[$field] = $link->getData($field);
+            }
         }
-        if ($link->hasData('price')) {
-            $item['price'] = $link->getData('price');
-        }
-        if ($link->hasData('number_of_downloads')) {
-            $item['number_of_downloads'] = $link->getNumberOfDownloads();
-        }
-        if ($link->hasData('is_shareable')) {
-            $item['is_shareable'] = $link->getIsShareable();
-        }
-        if ($link->hasData('sort_order')) {
-            $item['sort_order'] = $link->getSortOrder();
-        }
-        if ($link->hasData('link_url')) {
-            $item['link_url'] = $link->getData('link_url') === null ? null : $this->getUrlForSave($link, 'link_url');
-        }
-        if ($link->hasData('sample_type')) {
-            $item['sample_type'] = $link->getSampleType();
-        }
-        if ($link->hasData('sample_url')) {
-            $item['sample_url'] = $link->getData('sample_url') === null ? null : $this->getUrlForSave($link, 'sample_url');
+        foreach (['link_url', 'sample_url'] as $field) {
+            if (isset($item[$field])) {
+                $item[$field] = $this->getUrlForSave($link, $field);
+            }
         }
         $item['link_id'] = $link->getId() ? (string) $link->getId() : '';
         $item['type'] = (string) $link->getLinkType();

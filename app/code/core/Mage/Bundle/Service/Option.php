@@ -29,6 +29,8 @@ use Mage_Catalog_Model_Product as Product;
  */
 class Mage_Bundle_Service_Option
 {
+    private const array OPTION_FIELDS = ['title', 'type', 'required', 'position'];
+
     private const array SELECTION_FIELDS = [
         'selection_id', 'product_id', 'position', 'is_default', 'selection_price_type',
         'selection_price_value', 'selection_qty', 'selection_can_change_qty',
@@ -108,7 +110,7 @@ class Mage_Bundle_Service_Option
 
         $targetSelections = $selectionsByOption[(int) $target->getId()] ?? [];
         foreach ($newSelections as $selection) {
-            $targetSelections[] = ['selection_id' => '', 'delete' => ''] + $selection;
+            $targetSelections[] = ['selection_id' => '', 'delete' => ''] + array_intersect_key($selection, array_flip(self::SELECTION_FIELDS));
         }
         if ($delete) {
             $targetSelections = array_map(fn(array $selection): array => ['delete' => '1'] + $selection, $targetSelections);
@@ -130,17 +132,10 @@ class Mage_Bundle_Service_Option
     private function toArray(Option $option): array
     {
         $data = [];
-        if ($option->hasData('title')) {
-            $data['title'] = $option->getTitle();
-        }
-        if ($option->hasData('type')) {
-            $data['type'] = $option->getType();
-        }
-        if ($option->hasData('required')) {
-            $data['required'] = $option->getRequired();
-        }
-        if ($option->hasData('position')) {
-            $data['position'] = $option->getPosition();
+        foreach (self::OPTION_FIELDS as $field) {
+            if ($option->hasData($field)) {
+                $data[$field] = $option->getData($field);
+            }
         }
         $data['option_id'] = $option->getId() ? (string) $option->getId() : '';
         $data['delete'] = '';

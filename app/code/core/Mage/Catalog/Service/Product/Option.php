@@ -25,6 +25,13 @@ use Mage_Catalog_Model_Product_Option as Option;
  */
 class Mage_Catalog_Service_Product_Option
 {
+    private const array FIELDS = [
+        'title', 'type', 'is_require', 'sort_order', 'price', 'price_type', 'sku',
+        'max_characters', 'file_extension', 'image_size_x', 'image_size_y',
+    ];
+
+    private const array VALUE_FIELDS = ['title', 'price', 'price_type', 'sku', 'sort_order'];
+
     /**
      * @throws Mage_Core_Exception_NoSuchEntity when $product has no option $optionId
      */
@@ -165,38 +172,10 @@ class Mage_Catalog_Service_Product_Option
     private function toArray(Option $option, array $values, ?array $newValues): array
     {
         $data = [];
-        if ($option->hasData('title')) {
-            $data['title'] = $option->getTitle();
-        }
-        if ($option->hasData('type')) {
-            $data['type'] = $option->getType();
-        }
-        if ($option->hasData('is_require')) {
-            $data['is_require'] = $option->getIsRequire();
-        }
-        if ($option->hasData('sort_order')) {
-            $data['sort_order'] = $option->getSortOrder();
-        }
-        if ($option->hasData('price')) {
-            $data['price'] = $option->getData('price');
-        }
-        if ($option->hasData('price_type')) {
-            $data['price_type'] = $option->getPriceType();
-        }
-        if ($option->hasData('sku')) {
-            $data['sku'] = $option->getSku();
-        }
-        if ($option->hasData('max_characters')) {
-            $data['max_characters'] = $option->getMaxCharacters();
-        }
-        if ($option->hasData('file_extension')) {
-            $data['file_extension'] = $option->getFileExtension();
-        }
-        if ($option->hasData('image_size_x')) {
-            $data['image_size_x'] = $option->getImageSizeX();
-        }
-        if ($option->hasData('image_size_y')) {
-            $data['image_size_y'] = $option->getImageSizeY();
+        foreach (self::FIELDS as $field) {
+            if ($option->hasData($field)) {
+                $data[$field] = $option->getData($field);
+            }
         }
         $data['option_id'] = (string) ($option->getId() ?: '0');
         $data['is_delete'] = '';
@@ -206,7 +185,7 @@ class Mage_Catalog_Service_Product_Option
 
         $data['values'] = [];
         foreach ($newValues ?? [] as $value) {
-            $data['values'][] = $value + ['option_type_id' => '-1', 'is_delete' => ''];
+            $data['values'][] = array_intersect_key($value, array_flip(self::VALUE_FIELDS)) + ['option_type_id' => '-1', 'is_delete' => ''];
         }
         foreach ($values as $value) {
             $data['values'][] = $newValues === null
@@ -224,20 +203,10 @@ class Mage_Catalog_Service_Product_Option
     private function toValueData(Mage_Catalog_Model_Product_Option_Value $value): array
     {
         $data = [];
-        if ($value->hasData('title')) {
-            $data['title'] = $value->getTitle();
-        }
-        if ($value->hasData('price')) {
-            $data['price'] = $value->getData('price');
-        }
-        if ($value->hasData('price_type')) {
-            $data['price_type'] = $value->getPriceType();
-        }
-        if ($value->hasData('sku')) {
-            $data['sku'] = $value->getSku();
-        }
-        if ($value->hasData('sort_order')) {
-            $data['sort_order'] = $value->getSortOrder();
+        foreach (self::VALUE_FIELDS as $field) {
+            if ($value->hasData($field)) {
+                $data[$field] = $value->getData($field);
+            }
         }
         $data['option_type_id'] = (int) $value->getId();
         $data['is_delete'] = '';
