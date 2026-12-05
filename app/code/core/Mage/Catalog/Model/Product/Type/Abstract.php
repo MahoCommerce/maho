@@ -152,10 +152,10 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
     /**
      * Return the IDs of the parent products of the product $childId.
      *
-     * @param int|string|array<int|string> $childId
-     * @return list<int|string>
+     * @param int|array<int|string> $childId the product ID, or a list of product IDs
+     * @return list<int>
      */
-    public function getParentIdsByChild(int|string|array $childId): array
+    public function getParentIdsByChild(int|array $childId): array
     {
         return [];
     }

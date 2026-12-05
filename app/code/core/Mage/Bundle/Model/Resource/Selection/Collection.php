@@ -92,7 +92,7 @@ class Mage_Bundle_Model_Resource_Selection_Collection extends Mage_Catalog_Model
     /**
      * Apply option ids filter to collection
      *
-     * @param array<int|string> $optionIds
+     * @param array<int> $optionIds the bundle option IDs. An empty array applies no filter.
      */
     public function setOptionIdsFilter(array $optionIds): static
     {
@@ -105,7 +105,7 @@ class Mage_Bundle_Model_Resource_Selection_Collection extends Mage_Catalog_Model
     /**
      * Apply selection ids filter to collection
      *
-     * @param array<int|string> $selectionIds
+     * @param array<int> $selectionIds An empty array applies no filter.
      */
     public function setSelectionIdsFilter(array $selectionIds): static
     {

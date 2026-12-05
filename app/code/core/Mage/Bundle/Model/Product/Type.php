@@ -101,11 +101,11 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     }
 
     /**
-     * @param int|string|array<int|string> $childId
+     * @param int|array<int|string> $childId the product ID, or a list of product IDs
      * @return list<int>
      */
     #[\Override]
-    public function getParentIdsByChild(int|string|array $childId): array
+    public function getParentIdsByChild(int|array $childId): array
     {
         return Mage::getResourceSingleton('bundle/selection')
             ->getParentIdsByChild($childId);
@@ -494,7 +494,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     /**
      * Retrieve bundle selections collection based on used options
      *
-     * @param array<int|string> $optionIds
+     * @param array<int> $optionIds the bundle option IDs
      */
     public function getSelectionsCollection(array $optionIds, ?Mage_Catalog_Model_Product $product = null): Mage_Bundle_Model_Resource_Selection_Collection
     {
@@ -535,9 +535,8 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     {
         $optionProduct      = $option->getProduct();
         $optionUpdateFlag   = $option->getHasQtyOptionUpdate();
-        $optionCollection   = $this->getOptionsCollection($product);
 
-        $selections = $this->getSelectionsCollection($optionCollection->getAllIds(), $product);
+        $selections = $this->getSelectionsCollection($this->getOptionsIds($product), $product);
 
         foreach ($selections as $selection) {
             if ($selection->getProductId() == $optionProduct->getId()) {
@@ -596,7 +595,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
             }
         }
 
-        $selectionCollection = $this->getSelectionsCollection($optionCollection->getAllIds(), $product);
+        $selectionCollection = $this->getSelectionsCollection($this->getOptionsIds($product), $product);
 
         if (!count($selectionCollection->getItems())) {
             return false;
@@ -834,7 +833,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     /**
      * Retrieve bundle selections collection based on ids
      *
-     * @param array<int|string> $selectionIds
+     * @param array<int> $selectionIds
      */
     public function getSelectionsByIds(array $selectionIds, ?Mage_Catalog_Model_Product $product = null): Mage_Bundle_Model_Resource_Selection_Collection
     {
@@ -869,7 +868,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     /**
      * Retrieve bundle options collection based on ids
      *
-     * @param array<int|string> $optionIds
+     * @param array<int> $optionIds
      */
     public function getOptionsByIds(array $optionIds, ?Mage_Catalog_Model_Product $product = null): Mage_Bundle_Model_Resource_Option_Collection
     {
@@ -992,8 +991,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     {
         $product    = $this->getProduct($product);
         $this->setStoreFilter($product->getStoreId(), $product);
-        $optionIds  = $this->getOptionsCollection($product)->getAllIds();
-        $collection = $this->getSelectionsCollection($optionIds, $product);
+        $collection = $this->getSelectionsCollection($this->getOptionsIds($product), $product);
 
         if (count($collection) > 0 || $product->getOptions()) {
             return true;
@@ -1107,7 +1105,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
         $hasRequiredOptions = false;
         foreach ($this->getOptions($product) as $option) {
             $groupProducts = [];
-            foreach ($this->getSelectionsCollection([$option->getId()], $product) as $childProduct) {
+            foreach ($this->getSelectionsCollection([(int) $option->getId()], $product) as $childProduct) {
                 $groupProducts[] = $childProduct;
                 $allProducts[] = $childProduct;
             }
@@ -1127,7 +1125,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
      *
      * @param  Mage_Catalog_Model_Product $product
      * @param \Maho\DataObject $buyRequest
-     * @return array{bundle_option: array<int|string, mixed>, bundle_option_qty: array<int|string, mixed>}
+     * @return array{bundle_option: array<int, mixed>, bundle_option_qty: array<int, mixed>} the selections and the quantities of the buy request by option ID
      */
     #[\Override]
     public function processBuyRequest($product, $buyRequest): array

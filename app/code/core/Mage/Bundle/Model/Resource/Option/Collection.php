@@ -147,7 +147,7 @@ class Mage_Bundle_Model_Resource_Option_Collection extends Mage_Core_Model_Resou
     /**
      * Sets filter by option id
      *
-     * @param array<int|string> $ids
+     * @param array<int> $ids the option IDs
      */
     public function setIdFilter(array $ids): static
     {

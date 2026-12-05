@@ -14,6 +14,20 @@
  * This type builds in product attributes and existing simple products
  *
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * One option value of a super attribute, as the attribute collection loads it, with these keys. The IDs keep the type
+ * that the collection gives them (Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection::_loadPrices()).
+ * - product_super_attribute_id: the ID of the super attribute
+ * - value_index: the ID of the attribute option
+ * - is_percent, pricing_value: the price change of the value
+ * - use_default_value: false when the website of the store has its own price for the value
+ * - order: the position of the option in the attribute
+ * - value_id: the ID of the price row, when the value has a price
+ * @phpstan-type SuperAttributeValue array{product_super_attribute_id: int|string|null, value_index: int|string, label: string, default_label: string, store_label: string, is_percent: DbValue, pricing_value: DbValue, use_default_value: bool, order: int, value_id?: DbValue}
+ * A super attribute of a configurable product, with these keys.
+ * - id: the ID of the super attribute, null for an attribute that the product does not save yet
+ * - attribute_id: the ID of the product attribute
+ * - values: the option values of the attribute
+ * @phpstan-type SuperAttributeData array{id: ?int, label: ?string, use_default: ?int, position: ?int, values: list<SuperAttributeValue>, attribute_id: int, attribute_code: ?string, frontend_label: ?string, store_label: ?string}
  */
 class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Product_Type_Abstract
 {
@@ -115,14 +129,14 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
     }
 
     /**
-     * @param int|string|array<int|string> $childId
-     * @return list<int|string>
+     * @param int|array<int|string> $childId the product ID, or a list of product IDs
+     * @return list<int>
      */
     #[\Override]
-    public function getParentIdsByChild(int|string|array $childId): array
+    public function getParentIdsByChild(int|array $childId): array
     {
-        return Mage::getResourceSingleton('catalog/product_type_configurable')
-            ->getParentIdsByChild($childId);
+        return array_values(array_map(intval(...), Mage::getResourceSingleton('catalog/product_type_configurable')
+            ->getParentIdsByChild($childId)));
     }
 
     /**
@@ -165,7 +179,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
     /**
      * Declare attribute identifiers used for assign subproducts
      *
-     * @param array<int|string> $ids
+     * @param array<int|string> $ids the IDs of the product attributes
      */
     public function setUsedProductAttributeIds(array $ids, ?Mage_Catalog_Model_Product $product = null): static
     {
@@ -249,7 +263,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
     /**
      * Retrieve Configurable Attributes as array
      *
-     * @return list<array{id: int|string|null, label: ?string, use_default: ?int, position: ?int, values: list<array{product_super_attribute_id: int|string|null, value_index: int|string, label: string, default_label: string, store_label: string, is_percent: DbValue, pricing_value: DbValue, use_default_value: bool, order: int, value_id?: DbValue}>, attribute_id: int|string|null, attribute_code: ?string, frontend_label: ?string, store_label: ?string}>
+     * @return list<SuperAttributeData>
      */
     public function getConfigurableAttributesAsArray(?Mage_Catalog_Model_Product $product = null): array
     {
@@ -260,12 +274,12 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
                 continue;
             }
             $res[] = [
-                'id'             => $attribute->getId(),
+                'id'             => $attribute->getId() === null ? null : (int) $attribute->getId(),
                 'label'          => $attribute->getLabel(),
                 'use_default'    => $attribute->getUseDefault(),
                 'position'       => $attribute->getPosition(),
                 'values'         => $attribute->getPrices() ?: [],
-                'attribute_id'   => $productAttribute->getId(),
+                'attribute_id'   => (int) $productAttribute->getId(),
                 'attribute_code' => $productAttribute->getAttributeCode(),
                 'frontend_label' => $productAttribute->getFrontend()->getLabel(),
                 'store_label'    => $productAttribute->getStoreLabel(),
@@ -306,7 +320,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
     /**
      * Retrieve array of "subproducts"
      *
-     * @param list<int|string>|null $requiredAttributeIds the IDs or the codes of the attributes that each child must have
+     * @param list<string>|null $requiredAttributeIds the codes of the attributes that each child must have
      * @return list<Mage_Catalog_Model_Product>
      */
     public function getUsedProducts(?array $requiredAttributeIds = null, ?Mage_Catalog_Model_Product $product = null): array
@@ -537,7 +551,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      *      $attributeId => $attributeValue
      *  ]
      *
-     * @param array<int|string, string> $attributesInfo
+     * @param array<int, string> $attributesInfo
      */
     public function getProductByAttributes(array $attributesInfo, ?Mage_Catalog_Model_Product $product = null): ?Mage_Catalog_Model_Product
     {
@@ -889,7 +903,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      *
      * @param  Mage_Catalog_Model_Product $product
      * @param \Maho\DataObject $buyRequest
-     * @return array{super_attribute: array<int|string, mixed>}
+     * @return array{super_attribute: array<int, mixed>} the option IDs of the buy request by attribute ID
      */
     #[\Override]
     public function processBuyRequest($product, $buyRequest): array
@@ -917,7 +931,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
     /**
      * Prepare and retrieve options values with product data
      *
-     * @return array<int, list<array<string, DbValue>>>
+     * @return array<int, list<array<string, DbValue>>> the option rows of each used product attribute by attribute ID
      */
     public function getConfigurableOptions(Mage_Catalog_Model_Product $product): array
     {

@@ -111,17 +111,17 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
     }
 
     /**
-     * @param int|string|array<int|string> $childId
-     * @return list<int|string>
+     * @param int|array<int|string> $childId the product ID, or a list of product IDs
+     * @return list<int>
      */
     #[\Override]
-    public function getParentIdsByChild(int|string|array $childId): array
+    public function getParentIdsByChild(int|array $childId): array
     {
-        return Mage::getResourceSingleton('catalog/product_link')
+        return array_values(array_map(intval(...), Mage::getResourceSingleton('catalog/product_link')
             ->getParentIdsByChild(
                 $childId,
                 Mage_Catalog_Model_Product_Link::LINK_TYPE_GROUPED,
-            );
+            )));
     }
 
     /**
@@ -379,7 +379,7 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
      *
      * @param  Mage_Catalog_Model_Product $product
      * @param \Maho\DataObject $buyRequest
-     * @return array{super_group: array<int|string, mixed>}
+     * @return array{super_group: array<int, mixed>} the quantities of the buy request by product ID
      */
     #[\Override]
     public function processBuyRequest($product, $buyRequest): array
