@@ -29,7 +29,7 @@ class Mage_Adminhtml_Block_Dashboard_Searches_Top extends Mage_Adminhtml_Block_D
             ->getResourceCollection();
 
         if ($this->getRequest()->getParam('store')) {
-            $storeIds = $this->getRequest()->getParam('store');
+            $storeIds = [(int) $this->getRequest()->getParam('store')];
         } elseif ($this->getRequest()->getParam('website')) {
             $storeIds = Mage::app()->getWebsite($this->getRequest()->getParam('website'))->getStoreIds();
         } elseif ($this->getRequest()->getParam('group')) {

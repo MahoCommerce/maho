@@ -8,6 +8,9 @@
  * @package Mage_Widget
  */
 
+/**
+ * @phpstan-import-type WidgetInfo from Mage_Widget_Model_Widget
+ */
 class Mage_Widget_Block_Adminhtml_Widget_Form extends Mage_Adminhtml_Block_Widget_Form
 {
     /**
@@ -42,9 +45,9 @@ class Mage_Widget_Block_Adminhtml_Widget_Form extends Mage_Adminhtml_Block_Widge
     /**
      * Prepare options for widgets HTML select
      *
-     * @return array
+     * @return array<string, string>
      */
-    protected function _getWidgetSelectOptions()
+    protected function _getWidgetSelectOptions(): array
     {
         $options = [];
         foreach ($this->_getAvailableWidgets(true) as $data) {
@@ -72,17 +75,16 @@ class Mage_Widget_Block_Adminhtml_Widget_Form extends Mage_Adminhtml_Block_Widge
     /**
      * Return array of available widgets based on configuration
      *
-     * @param bool $withEmptyElement
-     * @return array
+     * @return list<WidgetInfo|array{type: string, name: string, description: string}>
      */
-    protected function _getAvailableWidgets($withEmptyElement = false)
+    protected function _getAvailableWidgets(bool $withEmptyElement = false): array
     {
         if (!$this->hasData('available_widgets')) {
             $result = [];
             $allWidgets = Mage::getModel('widget/widget')->getWidgetsArray();
             $skipped = $this->_getSkippedWidgets();
             foreach ($allWidgets as $widget) {
-                if (is_array($skipped) && in_array($widget['type'], $skipped)) {
+                if (in_array($widget['type'], $skipped)) {
                     continue;
                 }
                 $result[] = $widget;
@@ -103,10 +105,10 @@ class Mage_Widget_Block_Adminhtml_Widget_Form extends Mage_Adminhtml_Block_Widge
     /**
      * Return array of widgets disabled for selection
      *
-     * @return array
+     * @return list<string>
      */
-    protected function _getSkippedWidgets()
+    protected function _getSkippedWidgets(): array
     {
-        return Mage::registry('skip_widgets');
+        return Mage::registry('skip_widgets') ?? [];
     }
 }

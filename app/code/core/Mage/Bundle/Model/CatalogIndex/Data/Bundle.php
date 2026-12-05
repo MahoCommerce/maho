@@ -10,6 +10,9 @@
 
 declare(strict_types=1);
 
+/**
+ * @phpstan-import-type LinkSettings from Mage_CatalogIndex_Model_Data_Abstract
+ */
 class Mage_Bundle_Model_CatalogIndex_Data_Bundle extends Mage_CatalogIndex_Model_Data_Simple
 {
     /**
@@ -41,10 +44,10 @@ class Mage_Bundle_Model_CatalogIndex_Data_Bundle extends Mage_CatalogIndex_Model
     /**
      * Get child link table and field settings
      *
-     * @return array
+     * @return LinkSettings
      */
     #[\Override]
-    protected function _getLinkSettings()
+    protected function _getLinkSettings(): array
     {
         return [
             'table' => 'bundle/selection',
