@@ -147,7 +147,10 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
             if ($option->getType() !== Mage_Catalog_Model_Product_Option::OPTION_TYPE_FILE) {
                 Mage::throwException(Mage::helper('catalog')->__('File upload is only allowed for file-type options.'));
             }
-            $this->_validateApiFileData($apiFileData);
+            $this->_validateApiFileData([
+                'name' => is_string($apiFileData['name'] ?? null) ? $apiFileData['name'] : '',
+                'base64_encoded_data' => is_string($apiFileData['base64_encoded_data']) ? $apiFileData['base64_encoded_data'] : '',
+            ]);
             return $this;
         }
 
@@ -894,13 +897,13 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
      * 9. Image dimension validation
      * 10. Move to final destination
      *
-     * @param array<string, mixed> $fileData The file of the request, with the keys name and base64_encoded_data
+     * @param array{name: string, base64_encoded_data: string} $fileData The file of the request
      * @throws Mage_Core_Exception
      */
     protected function _validateApiFileData(array $fileData): static
     {
         $option = $this->getOption();
-        $fileName = $fileData['name'] ?? '';
+        $fileName = $fileData['name'];
 
         if (empty($fileName) || empty($fileData['base64_encoded_data'])) {
             Mage::throwException(Mage::helper('catalog')->__('File name and base64 data are required.'));
