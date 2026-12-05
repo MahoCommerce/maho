@@ -14,6 +14,7 @@ declare(strict_types=1);
  * Adminhtml menu block
  *
  * @package    Mage_Adminhtml
+ * @phpstan-type MenuItem array{id: string, label: string, sort_order: int, url: string, click?: string, active: bool, level: int, target?: string, children?: array<string, array<string, mixed>>, last?: true}
  */
 class Mage_Adminhtml_Block_Page_Menu extends Mage_Adminhtml_Block_Template
 {
@@ -52,10 +53,10 @@ class Mage_Adminhtml_Block_Page_Menu extends Mage_Adminhtml_Block_Template
     /**
      * Get Key pieces for caching block content
      *
-     * @return array
+     * @return list<int|string|null>
      */
     #[\Override]
-    public function getCacheKeyInfo()
+    public function getCacheKeyInfo(): array
     {
         $cacheKeyInfo = [
             'admin_top_nav',
@@ -65,7 +66,7 @@ class Mage_Adminhtml_Block_Page_Menu extends Mage_Adminhtml_Block_Template
         ];
         // Add additional key parameters if needed
         $additionalCacheKeyInfo = $this->getAdditionalCacheKeyInfo();
-        if (is_array($additionalCacheKeyInfo) && !empty($additionalCacheKeyInfo)) {
+        if (!empty($additionalCacheKeyInfo)) {
             $cacheKeyInfo = array_merge($cacheKeyInfo, $additionalCacheKeyInfo);
         }
         return $cacheKeyInfo;
@@ -74,9 +75,9 @@ class Mage_Adminhtml_Block_Page_Menu extends Mage_Adminhtml_Block_Template
     /**
      * Retrieve Adminhtml Menu array
      *
-     * @return array
+     * @return array<string, MenuItem>
      */
-    public function getMenuArray()
+    public function getMenuArray(): array
     {
         $parent = Mage::getSingleton('admin/config')->getAdminhtmlConfig()->getNode('menu');
 
@@ -103,11 +104,9 @@ class Mage_Adminhtml_Block_Page_Menu extends Mage_Adminhtml_Block_Template
     /**
      * Recursive Build Menu array
      *
-     * @param string $path
-     * @param int $level
-     * @return array
+     * @return array<string, MenuItem>
      */
-    protected function _buildMenuArray(\Maho\Simplexml\Element $parent, $path = '', $level = 0)
+    protected function _buildMenuArray(\Maho\Simplexml\Element $parent, string $path = '', int $level = 0): array
     {
         $parentArr = [];
         $sortOrder = 0;
@@ -138,7 +137,7 @@ class Mage_Adminhtml_Block_Page_Menu extends Mage_Adminhtml_Block_Template
             $menuArr['level'] = $level;
 
             if ($child->target) {
-                $menuArr['target'] = $child->target;
+                $menuArr['target'] = (string) $child->target;
             }
 
             if ($child->children) {
@@ -181,11 +180,10 @@ class Mage_Adminhtml_Block_Page_Menu extends Mage_Adminhtml_Block_Template
     /**
      * Sort menu comparison function
      *
-     * @param array $a
-     * @param array $b
-     * @return int
+     * @param MenuItem $a
+     * @param MenuItem $b
      */
-    protected function _sortMenu($a, $b)
+    protected function _sortMenu(array $a, array $b): int
     {
         return $a['sort_order'] <=> $b['sort_order'];
     }
@@ -250,10 +248,9 @@ class Mage_Adminhtml_Block_Page_Menu extends Mage_Adminhtml_Block_Template
     /**
      * Replace Callback Secret Key
      *
-     * @param array $match
-     * @return string
+     * @param array<int, string> $match
      */
-    protected function _callbackSecretKey($match)
+    protected function _callbackSecretKey(array $match): string
     {
         return Mage_Adminhtml_Model_Url::SECRET_KEY_PARAM_NAME . '/'
             . $this->_url->getSecretKey($match[1], $match[2]);
@@ -262,11 +259,9 @@ class Mage_Adminhtml_Block_Page_Menu extends Mage_Adminhtml_Block_Template
     /**
      * Get menu level HTML code
      *
-     * @param array $menu
-     * @param int $level
-     * @return string
+     * @param array<string, array<string, mixed>> $menu
      */
-    public function getMenuLevel($menu, $level = 0)
+    public function getMenuLevel(array $menu, int $level = 0): string
     {
         $html = '<ul ' . ($level ? 'class="d-menu"' : 'id="nav" class="d-menu d-menu-horizontal"') . '>' . PHP_EOL;
         foreach ($menu as $item) {
@@ -310,11 +305,17 @@ class Mage_Adminhtml_Block_Page_Menu extends Mage_Adminhtml_Block_Template
         return Mage::helper($helperName)->isModuleOutputEnabled();
     }
 
+    /**
+     * @param list<?string>|null $value
+     */
     public function setAdditionalCacheKeyInfo(?array $value): static
     {
         return $this->setData('additional_cache_key_info', $value);
     }
 
+    /**
+     * @return list<?string>|null
+     */
     public function getAdditionalCacheKeyInfo(): ?array
     {
         return $this->getData('additional_cache_key_info');
