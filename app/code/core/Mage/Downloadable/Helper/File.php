@@ -8,17 +8,45 @@
  * @package Mage_Downloadable
  */
 
+/**
+ * @phpstan-type UploaderFile array{file: ?string, status: ?string}
+ */
 class Mage_Downloadable_Helper_File extends Mage_Core_Helper_Abstract
 {
     #[\Override]
     protected $_moduleName = 'Mage_Downloadable';
 
     /**
+     * Decode $json, the value of a file uploader field. Keep the keys of the entries. In each entry, keep the
+     * file name and the status when they are strings, and put null in their place when they are not.
+     *
+     * @return array<array-key, UploaderFile>
+     */
+    public function decodeUploaderFiles(?string $json): array
+    {
+        $decoded = Mage::helper('core')->jsonDecode($json);
+        if (!is_array($decoded)) {
+            return [];
+        }
+
+        $files = [];
+        foreach ($decoded as $key => $entry) {
+            $name = $entry['file'] ?? null;
+            $status = $entry['status'] ?? null;
+            $files[$key] = [
+                'file' => is_string($name) ? $name : null,
+                'status' => is_string($status) ? $status : null,
+            ];
+        }
+        return $files;
+    }
+
+    /**
      * Checking file for moving and move it
      *
      * @param string $baseTmpPath Temporary directory on the downloadable mount
      * @param string $basePath Final directory on the downloadable mount
-     * @param array<int, array<string, mixed>> $file The decoded JSON of the file uploader field. Only the first file counts.
+     * @param array<array-key, UploaderFile> $file The files of the file uploader field, as decodeUploaderFiles() returns them. Only the first file counts.
      */
     public function moveFileFromTmp(string $baseTmpPath, string $basePath, array $file): string
     {
