@@ -15,6 +15,7 @@ declare(strict_types=1);
  * @method $this unsLimitPage()
  * @method $this unsSortDirection()
  * @method $this unsSortOrder()
+ * @phpstan-import-type StringTree from \Maho\Simplexml\Element
  */
 
 class Mage_Catalog_Model_Session extends Mage_Core_Model_Session_Abstract
@@ -53,11 +54,17 @@ class Mage_Catalog_Model_Session extends Mage_Core_Model_Session_Abstract
         return $this->setData('before_compare_url', $value);
     }
 
+    /**
+     * @return StringTree|null
+     */
     public function getFormData(bool $clear = false): ?array
     {
         return $this->getData('form_data', $clear ?: null);
     }
 
+    /**
+     * @param StringTree|null $value
+     */
     public function setFormData(?array $value): static
     {
         return $this->setData('form_data', $value);

@@ -298,10 +298,10 @@ class Mage_Catalog_Block_Category_View extends Mage_Core_Block_Template
     /**
      * Retrieve block cache tags based on category
      *
-     * @return array
+     * @return list<string>
      */
     #[\Override]
-    public function getCacheTags()
+    public function getCacheTags(): array
     {
         return array_merge(parent::getCacheTags(), $this->getCurrentCategory()->getCacheIdTags());
     }
