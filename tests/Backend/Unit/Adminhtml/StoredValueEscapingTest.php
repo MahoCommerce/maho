@@ -38,6 +38,26 @@ describe('admin blocks escape stored values', function () {
             ->toStartWith("Main Website<br />\n&quot;&gt;&lt;img src=x onerror=alert(1)&gt;");
     });
 
+    it('escapes the label of a customer attribute in the account data of an order', function () {
+        // The block lists the visible attributes that are neither system nor user-defined, so the test makes firstname one
+        $attribute = Mage::getSingleton('eav/config')->getAttribute('customer', 'firstname');
+        $label = $attribute->getFrontendLabel();
+        $isSystem = $attribute->getIsSystem();
+        $attribute->setFrontendLabel(STORED_VALUE_PAYLOAD)->setIsSystem(0);
+        try {
+            $order = Mage::getModel('sales/order');
+            $order->setData('customer_firstname', 'John');
+            $block = new Mage_Adminhtml_Block_Sales_Order_View_Info();
+            $block->setOrder($order);
+            $labels = implode('', array_column($block->getCustomerAccountData(), 'label'));
+        } finally {
+            $attribute->setFrontendLabel($label)->setIsSystem($isSystem);
+        }
+
+        expect($labels)->not->toContain('<img')
+            ->toContain('&quot;&gt;&lt;img src=x onerror=alert(1)&gt;');
+    });
+
     it('escapes the label of a deleted store in the store grid column', function () {
         $column = new Mage_Adminhtml_Block_Widget_Grid_Column();
         $column->setData('index', 'store_id');

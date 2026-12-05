@@ -42,7 +42,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Composite_Fieldset_Configurable exten
     /**
      * Returns additional values for js config, con be overridden by descendants
      *
-     * @return array<string, bool>
+     * @return array<string, bool> the options of the configurable script, by name
      */
     #[\Override]
     protected function _getAdditionalConfig(): array

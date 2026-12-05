@@ -47,16 +47,13 @@ parameters:
         -
             identifier: missingType.iterableValue
             paths:
-                - app/code/core/Mage/Adminhtml/*
                 - app/code/core/Mage/Catalog/Block/Product/Abstract.php
-                - app/code/core/Mage/Catalog/Block/Product/Widget/Abstract.php
                 - app/code/core/Mage/Catalog/Model/Abstract.php
                 - app/code/core/Mage/Catalog/Model/Layer/Filter/Abstract.php
                 - app/code/core/Mage/Catalog/Model/Product/Type/Abstract.php
                 - app/code/core/Mage/Catalog/Model/Product/Type/Price.php
                 - app/code/core/Mage/Catalog/Model/Resource/Abstract.php
                 - app/code/core/Mage/Catalog/Model/Resource/Product/Indexer/Abstract.php
-                - app/code/core/Mage/Core/Block/Abstract.php
                 - app/code/core/Mage/Core/Block/Template.php
                 - app/code/core/Mage/Core/Controller/Front/Action.php
                 - app/code/core/Mage/Core/Controller/Varien/Action.php

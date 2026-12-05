@@ -14,6 +14,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Options_Option extends Mage_
 {
     protected ?Mage_Catalog_Model_Product $_product = null;
     protected ?Mage_Catalog_Model_Product $_productInstance = null;
+    /** @var list<\Maho\DataObject>|null */
     protected ?array $_values = null;
     protected int $_itemCount = 1;
 
@@ -186,6 +187,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Options_Option extends Mage_
             . $this->getChildHtml('date_option_type');
     }
 
+    /**
+     * @return list<\Maho\DataObject>
+     */
     public function getOptionValues(): array
     {
         $optionsArr = array_reverse($this->getProduct()->getOptions(), true);
