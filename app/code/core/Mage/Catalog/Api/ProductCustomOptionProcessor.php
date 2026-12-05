@@ -110,6 +110,10 @@ final class ProductCustomOptionProcessor extends \Maho\ApiPlatform\Processor
         if (($imageSizeY = $input->int('imageSizeY', 'image_size_y')) !== null) {
             $option->setImageSizeY($imageSizeY);
         }
+        // As for a product, a POST takes no useDefault: a new option has no store view title to remove
+        if (!$isNew && ($useDefault = $input->stringList('useDefault', 'use_default')) !== null) {
+            $option->setData('use_default', $useDefault);
+        }
         $rows = $input->rows('values');
         if ($rows !== null) {
             $values = [];
@@ -121,6 +125,7 @@ final class ProductCustomOptionProcessor extends \Maho\ApiPlatform\Processor
                     'price_type' => $value->string('priceType', 'price_type'),
                     'sku' => $value->string('sku'),
                     'sort_order' => $value->int('sortOrder', 'sort_order'),
+                    'use_default' => $isNew ? null : $value->stringList('useDefault', 'use_default'),
                 ], fn(mixed $field): bool => $field !== null);
             }
             $option->setData('values', $values);

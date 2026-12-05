@@ -119,6 +119,10 @@ class ProductCustomOption extends \Maho\ApiPlatform\Resource
     #[ApiProperty(description: 'SKU suffix (for non-select types)')]
     public ?string $sku = null;
 
-    #[ApiProperty(description: 'Values for select-type options (drop_down, radio, checkbox, multiple): [{id, title, price, priceType, sku, sortOrder}]. Without a store view, a write sets the list of values: an entry with the id of a value changes the fields that it sends, and the value keeps its id and its store view titles; an entry without an id adds a value; a value that the list leaves out is deleted. An id must be a value of this option, once in the list, or the write answers 422, so the entries of a POST have no id. With ?store= or X-Store-Code, each value names an existing value by its id, and the write changes its title in that store view')]
+    #[ApiProperty(description: 'Values for select-type options (drop_down, radio, checkbox, multiple): [{id, title, price, priceType, sku, sortOrder}]. Without a store view, a write sets the list of values: an entry with the id of a value changes the fields that it sends, and the value keeps its id and its store view titles; an entry without an id adds a value; a value that the list leaves out is deleted. An id must be a value of this option, once in the list, or the write answers 422, so the entries of a POST have no id. With ?store= or X-Store-Code, each value names an existing value by its id, and the write changes its title in that store view, or removes it with "useDefault": ["title"], so the store view shows the default title')]
     public array $values = [];
+
+    /** @var list<string>|null Fields whose store view value reverts to the default value; only valid with an explicit ?store= scope */
+    #[ApiProperty(description: 'Fields to revert to their default values in the store view: only "title", which removes the store view title of the option. It wins over a title in the same request. Requires ?store= or X-Store-Code on a PUT; without a store view, the write answers 422', readable: false)]
+    public ?array $useDefault = null;
 }

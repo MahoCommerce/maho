@@ -64,8 +64,14 @@ class Mage_Catalog_Service_Product_Option
      * value, and the values that the list leaves out keep their titles. A new option gets its title as the default
      * title and as the title of the store view, as in the admin product form.
      *
+     * In a store view, the data "use_default" of an option from getById(), and the key "use_default" of an array in
+     * "values", list the fields whose store view value goes back to the default value, as the "Use Default Value"
+     * checkboxes of the admin product form: only "title". It deletes the store view title and wins over a title in
+     * the same data.
+     *
      * @throws Mage_Core_Exception_Input for an invalid title, type or value, a negative price of an option that has no
-     *     values, or a change of a field other than the title in a store view
+     *     values, a change of a field other than the title in a store view, or a "use_default" in the default scope
+     *     or with a field other than the title
      * @throws Mage_Core_Exception_Conflict when the product cannot have custom options, as a bundle with a dynamic price
      * @throws Mage_Core_Exception for a forbidden file extension
      */
@@ -74,6 +80,9 @@ class Mage_Catalog_Service_Product_Option
         $storeId = (int) $product->getStoreId();
         if ($storeId !== Mage_Core_Model_App::ADMIN_STORE_ID && $option->getId()) {
             return $this->saveStoreTitles($product, $option);
+        }
+        if ($storeId === Mage_Core_Model_App::ADMIN_STORE_ID) {
+            $this->assertNoUseDefault($option);
         }
         if ($option->getGroupByType() !== Option::OPTION_GROUP_SELECT && (float) $option->getData('price') < 0) {
             throw new Mage_Core_Exception_Input()->addError('price', Mage::helper('catalog')->__('Price must not be negative'));
@@ -164,7 +173,8 @@ class Mage_Catalog_Service_Product_Option
     {
         $helper = Mage::helper('catalog');
         $errors = new Mage_Core_Exception_Input();
-        if (trim((string) $option->getTitle()) === '') {
+        $optionUsesDefault = $this->usesDefaultTitle($option->getData('use_default'), null, $errors);
+        if (!$optionUsesDefault && trim((string) $option->getTitle()) === '') {
             $errors->addError('title', $helper->__('Title is required'));
         }
         $fields = array_diff(self::FIELDS, ['title']);
@@ -199,7 +209,9 @@ class Mage_Catalog_Service_Product_Option
                     break;
                 }
             }
-            if (array_key_exists('title', $row)) {
+            if ($this->usesDefaultTitle($row['use_default'] ?? null, $index, $errors)) {
+                $values[] = $value->setData('scope', ['title' => true]);
+            } elseif (array_key_exists('title', $row)) {
                 if (trim((string) $row['title']) === '') {
                     $errors->addError('values', $helper->__('Value at index %s must have a title', $index));
                 } elseif ($row['title'] !== $value->getTitle()) {
@@ -209,13 +221,51 @@ class Mage_Catalog_Service_Product_Option
         }
         $errors->throwIfErrors();
 
-        $this->saveTitles($option->dataHasChangedFor('title') ? $option : null, $values, (int) $product->getStoreId());
+        if ($optionUsesDefault) {
+            $option->setData('scope', ['title' => true]);
+        }
+        $this->saveTitles($optionUsesDefault || $option->dataHasChangedFor('title') ? $option : null, $values, (int) $product->getStoreId());
         $product->cleanModelCache();
         return $this->getById($product, (int) $option->getId());
     }
 
     /**
-     * Save the title of $option and the titles of $values as the titles of the store view $storeId.
+     * Whether $codes, the "use_default" of the option ($index null) or of the value at $index, asks for the default
+     * title. Adds an error to $errors for each other code.
+     */
+    private function usesDefaultTitle(mixed $codes, ?int $index, Mage_Core_Exception_Input $errors): bool
+    {
+        $codes = is_array($codes) ? array_map(strval(...), $codes) : [];
+        foreach (array_diff($codes, ['title']) as $code) {
+            $index === null
+                ? $errors->addError('use_default', Mage::helper('catalog')->__('Unknown field for the default value: %s', $code))
+                : $errors->addError('values', Mage::helper('catalog')->__('Value at index %s: unknown field for the default value: %s', $index, $code));
+        }
+        return in_array('title', $codes, true);
+    }
+
+    /**
+     * @throws Mage_Core_Exception_Input when $option or one of its "values" has a "use_default"
+     */
+    private function assertNoUseDefault(Option $option): void
+    {
+        $helper = Mage::helper('catalog');
+        $errors = new Mage_Core_Exception_Input();
+        if (($option->getData('use_default') ?? []) !== []) {
+            $errors->addError('use_default', $helper->__('Only a store view can use the default value: the default scope holds the default value.'));
+        }
+        $rows = $option->getData('values');
+        foreach (is_array($rows) ? array_values($rows) : [] as $index => $row) {
+            if (($row['use_default'] ?? []) !== []) {
+                $errors->addError('values', $helper->__('Value at index %s: only a store view can use the default value.', $index));
+            }
+        }
+        $errors->throwIfErrors();
+    }
+
+    /**
+     * Save the title of $option and the titles of $values as the titles of the store view $storeId. A model with the
+     * data "scope" ['title' => true] has its store view title deleted, as the admin product form does.
      *
      * @param array<Mage_Catalog_Model_Product_Option_Value> $values
      */

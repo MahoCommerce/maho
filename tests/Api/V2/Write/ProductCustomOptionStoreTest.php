@@ -18,19 +18,22 @@ use Tests\Helpers\ApiV2Helper;
  */
 
 const OPTION_STORE_CODE = 'apitest_option_store';
+const OPTION_OTHER_STORE_CODE = 'apitest_option_store_other';
 
 beforeAll(function (): void {
     ApiV2Helper::ensureMahoBootstrapped();
-    $store = Mage::getModel('core/store')->load(OPTION_STORE_CODE, 'code');
-    if (!$store->getId()) {
-        $website = Mage::app()->getWebsite(1);
-        $store->setCode(OPTION_STORE_CODE)
-            ->setWebsiteId((int) $website->getId())
-            ->setGroupId((int) $website->getDefaultGroupId())
-            ->setName('API Option Store Test Store')
-            ->setIsActive()
-            ->setSortOrder(97)
-            ->save();
+    foreach ([OPTION_STORE_CODE => 97, OPTION_OTHER_STORE_CODE => 98] as $code => $sortOrder) {
+        $store = Mage::getModel('core/store')->load($code, 'code');
+        if (!$store->getId()) {
+            $website = Mage::app()->getWebsite(1);
+            $store->setCode($code)
+                ->setWebsiteId((int) $website->getId())
+                ->setGroupId((int) $website->getDefaultGroupId())
+                ->setName('API Option Store Test Store ' . $sortOrder)
+                ->setIsActive()
+                ->setSortOrder($sortOrder)
+                ->save();
+        }
     }
 });
 
@@ -300,6 +303,174 @@ it('writes an option with a token limited to a store view only with that store v
             ->and($store['status'])->toBe(200)
             ->and(optionStoreRead($productId, $optionId)['title'])->toBe('Engraving')
             ->and(optionStoreRead($productId, $optionId, ['X-Store-Code' => OPTION_STORE_CODE])['title'])->toBe('Gravur');
+    } finally {
+        apiDelete("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", $token);
+    }
+});
+
+/**
+ * Create a drop-down option with the values Small and Large, with titles in the store view of the test and in the
+ * other store view of the test.
+ *
+ * @return array{int, int, int} the IDs of the option, of Small and of Large
+ */
+function optionStoreUseDefaultFixture(int $productId, string $token): array
+{
+    $create = apiPost("/api/rest/v2/products/{$productId}/custom-options", [
+        'title' => 'Size',
+        'type' => 'drop_down',
+        'values' => [['title' => 'Small'], ['title' => 'Large']],
+    ], $token);
+    expect($create['status'])->toBeIn([200, 201]);
+    $optionId = $create['json']['id'];
+    [$small, $large] = array_column($create['json']['values'], 'id');
+    foreach ([OPTION_STORE_CODE => ['Größe', 'Klein', 'Groß'], OPTION_OTHER_STORE_CODE => ['Taille', 'Petit', 'Grand']] as $code => [$title, $smallTitle, $largeTitle]) {
+        $write = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}?store={$code}", [
+            'title' => $title,
+            'values' => [['id' => $small, 'title' => $smallTitle], ['id' => $large, 'title' => $largeTitle]],
+        ], $token);
+        expect($write['status'])->toBe(200);
+    }
+    return [$optionId, $small, $large];
+}
+
+it('removes the store view titles of an option and of a value with useDefault', function (): void {
+    $productId = fixtures('product_id');
+    $token = serviceToken(['products/write', 'products/delete']);
+    [$optionId, $small] = optionStoreUseDefaultFixture($productId, $token);
+
+    try {
+        $update = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}?store=" . OPTION_STORE_CODE, [
+            'useDefault' => ['title'],
+            'values' => [['id' => $small, 'useDefault' => ['title']]],
+        ], $token);
+
+        expect($update['status'])->toBe(200)
+            ->and($update['json']['title'])->toBe('Size')
+            ->and(array_column($update['json']['values'], 'title'))->toBe(['Small', 'Groß']);
+
+        $store = optionStoreRead($productId, $optionId, ['X-Store-Code' => OPTION_STORE_CODE]);
+        $default = optionStoreRead($productId, $optionId);
+        $other = optionStoreRead($productId, $optionId, ['X-Store-Code' => OPTION_OTHER_STORE_CODE]);
+        expect($store['title'])->toBe('Size')
+            ->and(array_column($store['values'], 'title'))->toBe(['Small', 'Groß'])
+            ->and($default['title'])->toBe('Size')
+            ->and(array_column($default['values'], 'title'))->toBe(['Small', 'Large'])
+            ->and($other['title'])->toBe('Taille')
+            ->and(array_column($other['values'], 'title'))->toBe(['Petit', 'Grand']);
+    } finally {
+        apiDelete("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", $token);
+    }
+});
+
+it('refuses useDefault without a store view', function (): void {
+    $productId = fixtures('product_id');
+    $token = serviceToken(['products/write', 'products/delete']);
+    [$optionId, $small] = optionStoreUseDefaultFixture($productId, $token);
+
+    try {
+        $option = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", ['useDefault' => ['title']], $token);
+        $value = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", [
+            'values' => [['id' => $small, 'useDefault' => ['title']]],
+        ], $token);
+
+        expect($option['status'])->toBe(422)
+            ->and(array_column($option['json']['details']['errors'] ?? [], 'field'))->toBe(['useDefault'])
+            ->and($value['status'])->toBe(422)
+            ->and(array_column($value['json']['details']['errors'] ?? [], 'field'))->toBe(['values'])
+            ->and(array_column($value['json']['details']['errors'] ?? [], 'message'))->toBe(['Value at index 0: only a store view can use the default value.'])
+            ->and(optionStoreRead($productId, $optionId, ['X-Store-Code' => OPTION_STORE_CODE])['title'])->toBe('Größe');
+    } finally {
+        apiDelete("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", $token);
+    }
+});
+
+it('refuses a useDefault code other than title and names it', function (): void {
+    $productId = fixtures('product_id');
+    $token = serviceToken(['products/write', 'products/delete']);
+    [$optionId, $small] = optionStoreUseDefaultFixture($productId, $token);
+
+    try {
+        $update = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}?store=" . OPTION_STORE_CODE, [
+            'useDefault' => ['title', 'price'],
+            'values' => [['id' => $small, 'useDefault' => ['sku']]],
+        ], $token);
+
+        expect($update['status'])->toBe(422)
+            ->and(array_column($update['json']['details']['errors'] ?? [], 'field'))->toBe(['useDefault', 'values'])
+            ->and(array_column($update['json']['details']['errors'] ?? [], 'message'))->toBe([
+                'Unknown field for the default value: price',
+                'Value at index 0: unknown field for the default value: sku',
+            ]);
+        $store = optionStoreRead($productId, $optionId, ['X-Store-Code' => OPTION_STORE_CODE]);
+        expect($store['title'])->toBe('Größe')
+            ->and(array_column($store['values'], 'title'))->toBe(['Klein', 'Groß']);
+    } finally {
+        apiDelete("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", $token);
+    }
+});
+
+it('lets useDefault win over a title in the same object, as for a product', function (): void {
+    $productId = fixtures('product_id');
+    $token = serviceToken(['products/write', 'products/delete']);
+    [$optionId, $small] = optionStoreUseDefaultFixture($productId, $token);
+
+    try {
+        $update = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}?store=" . OPTION_STORE_CODE, [
+            'title' => 'Maß',
+            'useDefault' => ['title'],
+            'values' => [['id' => $small, 'title' => '', 'useDefault' => ['title']]],
+        ], $token);
+
+        expect($update['status'])->toBe(200)
+            ->and($update['json']['title'])->toBe('Size')
+            ->and(array_column($update['json']['values'], 'title'))->toBe(['Small', 'Groß']);
+    } finally {
+        apiDelete("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", $token);
+    }
+});
+
+it('refuses useDefault on a value without the ID of a value of the option', function (): void {
+    $productId = fixtures('product_id');
+    $token = serviceToken(['products/write', 'products/delete']);
+    [$optionId, $small] = optionStoreUseDefaultFixture($productId, $token);
+
+    try {
+        $update = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}?store=" . OPTION_STORE_CODE, [
+            'values' => [['useDefault' => ['title']], ['id' => $small + 100000, 'useDefault' => ['title']]],
+        ], $token);
+
+        expect($update['status'])->toBe(422)
+            ->and(array_column($update['json']['details']['errors'] ?? [], 'message'))->toBe([
+                'Value at index 0 must have the ID of a value of the option',
+                'Value at index 1 must have the ID of a value of the option',
+            ])
+            ->and(array_column(optionStoreRead($productId, $optionId, ['X-Store-Code' => OPTION_STORE_CODE])['values'], 'title'))->toBe(['Klein', 'Groß']);
+    } finally {
+        apiDelete("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", $token);
+    }
+});
+
+it('accepts useDefault for a title that has no store view title', function (): void {
+    $productId = fixtures('product_id');
+    $token = serviceToken(['products/write', 'products/delete']);
+    $create = apiPost("/api/rest/v2/products/{$productId}/custom-options", [
+        'title' => 'Size',
+        'type' => 'drop_down',
+        'values' => [['title' => 'Small']],
+    ], $token);
+    $optionId = $create['json']['id'];
+    $small = $create['json']['values'][0]['id'];
+
+    try {
+        $update = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}?store=" . OPTION_STORE_CODE, [
+            'useDefault' => ['title'],
+            'values' => [['id' => $small, 'useDefault' => ['title']]],
+        ], $token);
+
+        expect($update['status'])->toBe(200)
+            ->and($update['json']['title'])->toBe('Size')
+            ->and(array_column($update['json']['values'], 'title'))->toBe(['Small']);
     } finally {
         apiDelete("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", $token);
     }

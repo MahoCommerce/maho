@@ -171,6 +171,37 @@ it('accepts in a store view a field other than the title when it keeps its value
     expect($saved->getTitle())->toBe('Gravur');
 });
 
+it('deletes only the title rows of the store view with use_default', function (): void {
+    $option = optionStoreTitleNew('Size', Mage_Catalog_Model_Product_Option::OPTION_TYPE_DROP_DOWN)->setData('values', [
+        ['title' => 'Small', 'price' => 0.0, 'price_type' => 'fixed', 'sku' => '', 'sort_order' => 0],
+    ]);
+    $optionId = (int) $this->service->save(optionStoreTitleProduct($this->productId, 0), $option)->getId();
+    $otherStoreId = (int) Mage::getModel('core/store')->load('default', 'code')->getId();
+    foreach ([$this->storeId => ['Größe', 'Klein'], $otherStoreId => ['Taille', 'Petit']] as $storeId => [$title, $valueTitle]) {
+        $product = optionStoreTitleProduct($this->productId, $storeId);
+        $option = $this->service->getById($product, $optionId);
+        $small = (int) $option->getValuesCollection()->getFirstItem()->getId();
+        $this->service->save($product, $option->setTitle($title)->setData('values', [['option_type_id' => $small, 'title' => $valueTitle]]));
+    }
+    $product = optionStoreTitleProduct($this->productId, $this->storeId);
+
+    $saved = $this->service->save($product, $this->service->getById($product, $optionId)
+        ->setData('use_default', ['title'])
+        ->setData('values', [['option_type_id' => $small, 'use_default' => ['title']]]));
+
+    expect($saved->getTitle())->toBe('Size')
+        ->and(optionStoreTitleRows('catalog/product_option_title', 'option_id', $optionId))->toBe([0 => 'Size', $otherStoreId => 'Taille'])
+        ->and(optionStoreTitleRows('catalog/product_option_type_title', 'option_type_id', $small))->toBe([0 => 'Small', $otherStoreId => 'Petit']);
+});
+
+it('refuses use_default in the default scope', function (): void {
+    $optionId = (int) $this->service->save(optionStoreTitleProduct($this->productId, 0), optionStoreTitleNew('Engraving'))->getId();
+    $product = optionStoreTitleProduct($this->productId, 0);
+
+    expect(fn() => $this->service->save($product, $this->service->getById($product, $optionId)->setData('use_default', ['title'])))
+        ->toThrow(Mage_Core_Exception_Input::class, 'Only a store view can use the default value: the default scope holds the default value.');
+});
+
 it('adds an option in a store view with its title as the default and the store view title', function (): void {
     $saved = $this->service->save(optionStoreTitleProduct($this->productId, $this->storeId), optionStoreTitleNew('Gravur'));
 
