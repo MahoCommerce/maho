@@ -112,38 +112,6 @@ class Mage_Core_Model_Url_Rewrite extends Mage_Core_Model_Abstract implements Ma
     }
 
     /**
-     * @param string|array<string> $tags
-     */
-    public function loadByTags(string|array $tags): static
-    {
-        $this->setId(null);
-
-        $loadTags = is_array($tags) ? $tags : explode(',', $tags);
-
-        $search = $this->getResourceCollection();
-        foreach ($loadTags as $k => $t) {
-            if (!is_numeric($k)) {
-                $t = $k . '=' . $t;
-            }
-            $search->addTagsFilter($t);
-        }
-        if (!is_null($this->getStoreId())) {
-            $search->addStoreFilter($this->getStoreId());
-        }
-
-        $search->setPageSize(1)->load();
-
-        if ($search->getSize() > 0) {
-            /** @var Mage_Core_Model_Url_Rewrite $rewrite */
-            foreach ($search as $rewrite) {
-                $this->setData($rewrite->getData());
-            }
-        }
-
-        return $this;
-    }
-
-    /**
      * @param string $key
      * @return bool
      */
@@ -152,53 +120,6 @@ class Mage_Core_Model_Url_Rewrite extends Mage_Core_Model_Abstract implements Ma
         $optArr = explode(',', (string) $this->getOptions());
 
         return in_array($key, $optArr);
-    }
-
-    /**
-     * @param string|array<string> $tags
-     */
-    public function addTag(string|array $tags): static
-    {
-        $curTags = $this->getTags() ?? [];
-
-        $addTags = is_array($tags) ? $tags : explode(',', $tags);
-
-        foreach ($addTags as $k => $t) {
-            if (!is_numeric($k)) {
-                $t = $k . '=' . $t;
-            }
-            if (!in_array($t, $curTags)) {
-                $curTags[] = $t;
-            }
-        }
-
-        $this->setTags($curTags);
-
-        return $this;
-    }
-
-    /**
-     * @param string|array<string> $tags
-     */
-    public function removeTag(string|array $tags): static
-    {
-        $curTags = $this->getTags() ?? [];
-
-        $removeTags = is_array($tags) ? $tags : explode(',', $tags);
-
-        foreach ($removeTags as $k => $t) {
-            if (!is_numeric($k)) {
-                $t = $k . '=' . $t;
-            }
-            $key = array_search($t, $curTags);
-            if ($key !== false) {
-                unset($curTags[$key]);
-            }
-        }
-
-        $this->setTags($curTags);
-
-        return $this;
     }
 
     /**
@@ -289,22 +210,6 @@ class Mage_Core_Model_Url_Rewrite extends Mage_Core_Model_Abstract implements Ma
     public function setStoreId(?int $value): static
     {
         return $this->setData('store_id', $value);
-    }
-
-    /**
-     * @return array<int, string>|null
-     */
-    public function getTags(): ?array
-    {
-        return $this->getData('tags');
-    }
-
-    /**
-     * @param array<int, string>|null $value
-     */
-    public function setTags(?array $value): static
-    {
-        return $this->setData('tags', $value);
     }
 
     public function getTargetPath(): ?string
