@@ -27,7 +27,7 @@ class Mage_CatalogSearch_Block_Term extends Mage_Core_Block_Template
         if (empty($this->_terms)) {
             $this->_terms = [];
             $terms = Mage::getResourceModel('catalogsearch/query_collection')
-                ->setPopularQueryFilter(Mage::app()->getStore()->getId())
+                ->setPopularQueryFilter([(int) Mage::app()->getStore()->getId()])
                 ->setPageSize(100)
                 ->load()
                 ->getItems();

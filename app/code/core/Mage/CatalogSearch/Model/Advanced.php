@@ -18,7 +18,12 @@ declare(strict_types=1);
  * @method Mage_CatalogSearch_Model_Resource_Advanced getResource()
  * @method Mage_CatalogSearch_Model_Resource_Advanced_Collection getCollection()
  *
+ * The value of one field of the advanced search form: a text, the selected option IDs, or a range with the
+ * keys from, to and currency
  * @phpstan-type SearchValue string|array<int|string, string>
+ * One line of the summary of an advanced search, with these keys.
+ * - name: the label of the attribute
+ * - value: the text of the value, or the labels of the selected options
  * @phpstan-type SearchCriteria array{name: ?string, value: string|false|array<int|string, string>}
  */
 class Mage_CatalogSearch_Model_Advanced extends Mage_Core_Model_Abstract

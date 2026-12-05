@@ -9,7 +9,9 @@
  */
 
 /**
- * @phpstan-type ProductIndex array<string, scalar|null|array<int|string, scalar|null>>
+ * The data that the search index keeps for a product: the values of each attribute by attribute code. A value
+ * is one value, or the values of the product and of its children by product ID.
+ * @phpstan-type ProductIndex array<string, scalar|null|array<int, scalar|null>>
  */
 class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
 {

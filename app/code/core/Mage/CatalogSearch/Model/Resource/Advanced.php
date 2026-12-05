@@ -10,6 +10,8 @@
 
 /**
  * @phpstan-import-type SearchValue from Mage_CatalogSearch_Model_Advanced
+ * The condition that the advanced search applies to an attribute: a value, a range with the keys from and to,
+ * the option IDs of a multiselect (in_set) or of a select (in), or a text to search (like)
  * @phpstan-type SearchCondition string|array<int|string, string>|array{in_set: array<int|string, string>}|array{in: array<int|string, string>}|array{like: string}
  */
 class Mage_CatalogSearch_Model_Resource_Advanced extends Mage_Core_Model_Resource_Db_Abstract

@@ -115,7 +115,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog
     /**
      * Get found products ids
      *
-     * @return list<int|string>
+     * @return list<int>
      */
     public function getFoundIds(): array
     {
@@ -128,7 +128,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog
         if (isset($this->_orders[self::RELEVANCE_ORDER_NAME])) {
             $this->_resortFoundDataByRelevance();
         }
-        return array_keys($this->_foundData);
+        return array_map(intval(...), array_keys($this->_foundData));
     }
 
     /**

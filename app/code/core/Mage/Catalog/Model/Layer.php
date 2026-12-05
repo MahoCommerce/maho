@@ -18,9 +18,9 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
     public const string XML_PATH_MAX_SELECTED_FILTERS = 'catalog/layered_navigation/max_selected_filters';
 
     /**
-     * Product collections array
+     * The product collections, by category ID
      *
-     * @var array<int|string, TCollection>
+     * @var array<int, TCollection>
      */
     protected array $_productCollections = [];
 
@@ -79,12 +79,13 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
      */
     public function getProductCollection()
     {
-        if (isset($this->_productCollections[$this->getCurrentCategory()->getId()])) {
-            $collection = $this->_productCollections[$this->getCurrentCategory()->getId()];
+        $categoryId = (int) $this->getCurrentCategory()->getId();
+        if (isset($this->_productCollections[$categoryId])) {
+            $collection = $this->_productCollections[$categoryId];
         } else {
             $collection = $this->getCurrentCategory()->getProductCollection();
             $this->prepareProductCollection($collection);
-            $this->_productCollections[$this->getCurrentCategory()->getId()] = $collection;
+            $this->_productCollections[$categoryId] = $collection;
         }
 
         return $collection;

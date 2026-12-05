@@ -71,7 +71,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Engine extends Mage_Core_Model_
     /**
      * Multi add entities data to fulltext search table
      *
-     * @param array<int|string, string> $entityIndexes
+     * @param array<int, string> $entityIndexes the index text, by entity ID
      * @param string $entity 'product'|'cms'
      */
     public function saveEntityIndexes(int $storeId, array $entityIndexes, string $entity = 'product'): static
@@ -116,8 +116,8 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Engine extends Mage_Core_Model_
     /**
      * Remove entity data from fulltext search table
      *
-     * @param int $storeId
-     * @param int $entityId
+     * @param int|null $storeId
+     * @param list<int>|null $entityId the entity IDs, or null for all entities
      * @param string $entity 'product'|'cms'
      * @return $this
      */

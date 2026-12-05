@@ -83,11 +83,11 @@ class Mage_CatalogSearch_Model_Resource_Query_Collection extends Mage_Core_Model
     /**
      * Set Popular Search Query Filter
      *
-     * When $storeIds is null, filter by the current store. When it is an empty string, do not filter by store.
+     * When $storeIds is null, filter by the current store. When it is empty, do not filter by store.
      *
-     * @param int|string|array<int|string>|null $storeIds
+     * @param array<int>|''|null $storeIds the store IDs
      */
-    public function setPopularQueryFilter(int|string|array|null $storeIds = null): static
+    public function setPopularQueryFilter(array|string|null $storeIds = null): static
     {
         $ifSynonymFor = new Maho\Db\Expr($this->getConnection()
             ->getCheckSql("synonym_for IS NOT NULL AND synonym_for != ''", 'synonym_for', 'query_text'));
@@ -104,7 +104,7 @@ class Mage_CatalogSearch_Model_Resource_Query_Collection extends Mage_Core_Model
             $this->addStoreFilter($storeIds);
             $this->getSelect()->where('num_results > 0');
         } elseif ($storeIds === null) {
-            $this->addStoreFilter(Mage::app()->getStore()->getId());
+            $this->addStoreFilter([(int) Mage::app()->getStore()->getId()]);
             $this->getSelect()->where('num_results > 0');
         }
 
@@ -127,13 +127,10 @@ class Mage_CatalogSearch_Model_Resource_Query_Collection extends Mage_Core_Model
     /**
      * Filter collection by specified store ids
      *
-     * @param int|string|array<int|string> $storeIds
+     * @param array<int> $storeIds the store IDs
      */
-    public function addStoreFilter(int|string|array $storeIds): static
+    public function addStoreFilter(array $storeIds): static
     {
-        if (!is_array($storeIds)) {
-            $storeIds = [$storeIds];
-        }
         $this->getSelect()->where('main_table.store_id IN (?)', $storeIds);
         return $this;
     }

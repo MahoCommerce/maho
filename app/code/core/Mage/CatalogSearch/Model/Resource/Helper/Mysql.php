@@ -71,7 +71,7 @@ class Mage_CatalogSearch_Model_Resource_Helper_Mysql extends Mage_Eav_Model_Reso
     /**
      * Get field expression for order by
      *
-     * @param list<int|string> $orderedIds
+     * @param list<int> $orderedIds the IDs, in the order of the result
      */
     public function getFieldOrderExpression(string $fieldName, array $orderedIds): string
     {

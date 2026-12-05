@@ -10,6 +10,8 @@
 
 /**
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * A product that the search index reads, with the product ID, the product type code, in_stock, and the values
+ * of the static searchable attributes by attribute code.
  * @phpstan-type SearchableProduct array{entity_id: int, type_id: string, ...<string, DbValue>}
  */
 class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resource_Db_Abstract
@@ -20,7 +22,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
     /**
      * Searchable attributes cache
      *
-     * @var array<int|string, Mage_Catalog_Model_Resource_Eav_Attribute>|null
+     * @var array<int, Mage_Catalog_Model_Resource_Eav_Attribute>|null
      */
     protected ?array $_searchableAttributes = null;
 
@@ -79,9 +81,9 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
     /**
      * Regenerate search index for store(s)
      *
-     * @param int|array<int|string>|null $productIds
+     * @param list<int>|null $productIds the product IDs, or null for all products
      */
-    public function rebuildIndex(?int $storeId = null, int|array|null $productIds = null): static
+    public function rebuildIndex(?int $storeId = null, ?array $productIds = null): static
     {
         if (!is_null($storeId)) {
             $this->_rebuildStoreIndex($storeId, $productIds);
@@ -133,7 +135,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
      * dropping the old table discards its accumulated FULLTEXT garbage wholesale
      * rather than leaving OPTIMIZE TABLE for someone to remember.
      *
-     * @param list<int|string> $storeIds
+     * @param list<int> $storeIds
      * @return $this
      */
     protected function _rebuildViaShadowTable(array $storeIds)
@@ -180,9 +182,9 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
     /**
      * Regenerate search index for specific store
      *
-     * @param int|array<int|string>|null $productIds Product Entity Id
+     * @param list<int>|null $productIds the product IDs, or null for all products
      */
-    protected function _rebuildStoreIndex(int $storeId, int|array|null $productIds = null): static
+    protected function _rebuildStoreIndex(int $storeId, ?array $productIds = null): static
     {
         $this->cleanIndex($storeId, $productIds);
 
@@ -285,13 +287,13 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
      * Retrieve searchable products per store
      *
      * @param list<string> $staticFields
-     * @param int|array<int|string>|null $productIds
+     * @param list<int>|null $productIds the product IDs, or null for all products
      * @return list<SearchableProduct>
      */
     protected function _getSearchableProducts(
         int $storeId,
         array $staticFields,
-        int|array|null $productIds = null,
+        ?array $productIds = null,
         int $lastProductId = 0,
         int $limit = 100,
     ): array {
@@ -362,8 +364,8 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
     /**
      * Delete search index data for store
      *
-     * @param int $storeId Store View Id
-     * @param int $productId Product Entity Id
+     * @param int|null $storeId Store View Id
+     * @param list<int>|null $productId the product IDs, or null for all products
      * @return $this
      */
     public function cleanIndex($storeId = null, $productId = null)
@@ -500,7 +502,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
     /**
      * Retrieve searchable attributes
      *
-     * @return array<int|string, Mage_Catalog_Model_Resource_Eav_Attribute>
+     * @return array<int, Mage_Catalog_Model_Resource_Eav_Attribute> the attributes by attribute ID
      */
     protected function _getSearchableAttributes(?string $backendType = null): array
     {
@@ -593,9 +595,9 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
     /**
      * Load product(s) attributes
      *
-     * @param array<int|string, int|string> $productIds
-     * @param array<string, list<int|string>> $attributeTypes
-     * @return array<int|string, array<int|string, DbValue>>
+     * @param array<int, int> $productIds the product IDs, by product ID
+     * @param array<string, list<int>> $attributeTypes the attribute IDs, by backend type
+     * @return array<int, array<int, DbValue>> the attribute values by attribute ID, by product ID
      */
     protected function _getProductAttributes(int $storeId, array $productIds, array $attributeTypes): array
     {
@@ -644,7 +646,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
             $select = $adapter->select()->union($selects, Maho\Db\Select::SQL_UNION_ALL);
             $query = $adapter->query($select);
             while ($row = $query->fetch()) {
-                $result[$row['entity_id']][$row['attribute_id']] = $row['value'];
+                $result[(int) $row['entity_id']][(int) $row['attribute_id']] = $row['value'];
             }
         }
 
@@ -670,7 +672,9 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
     }
 
     /**
-     * @return list<int|string>|null
+     * Return the IDs of the children of $productId, or null when the product type has no children
+     *
+     * @return list<int>|null
      */
     protected function _getProductChildrenIds(int $productId, string $typeId, ?int $websiteId = null): ?array
     {
@@ -696,7 +700,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
                 'website_field' => $websiteId,
             ]);
 
-            return $this->_getReadAdapter()->fetchCol($select);
+            return array_map(intval(...), $this->_getReadAdapter()->fetchCol($select));
         }
 
         return null;
@@ -707,7 +711,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
      * A product that is not composite gets null. A composite product without children gets an empty array.
      *
      * @param list<SearchableProduct> $products
-     * @return array<int, list<int|string>|null>
+     * @return array<int, list<int>|null> the child product IDs, by product ID
      */
     protected function _getProductChildrenIdsBatch(array $products, ?int $websiteId = null): array
     {
@@ -752,7 +756,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
             ]);
 
             foreach ($adapter->fetchAll($select) as $row) {
-                $result[$row['parent_id']][] = $row['child_id'];
+                $result[(int) $row['parent_id']][] = (int) $row['child_id'];
             }
         }
 
@@ -769,9 +773,9 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
     }
 
     /**
-     * Return all product children ids
+     * Return the IDs of the children of $productId, or null when the product type has no children
      *
-     * @return list<int|string>|null
+     * @return list<int>|null
      */
     protected function _getProductChildIds(int $productId, string $typeId): ?array
     {
@@ -789,7 +793,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
     /**
      * Prepare Fulltext index value for product
      *
-     * @param array<int|string, array<int|string, DbValue>> $indexData
+     * @param array<int, array<int, DbValue>> $indexData the attribute values by attribute ID, by product ID
      * @param SearchableProduct $productData
      */
     protected function _prepareProductIndex(array $indexData, array $productData, int $storeId): string
@@ -929,7 +933,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
     /**
      * Save Multiply Product indexes
      *
-     * @param array<int|string, string> $productIndexes
+     * @param array<int, string> $productIndexes the index text, by product ID
      */
     protected function _saveProductIndexes(int $storeId, array $productIndexes): static
     {

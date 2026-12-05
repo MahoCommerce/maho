@@ -36,13 +36,13 @@ class Mage_CatalogSearch_Model_Fulltext extends Mage_Core_Model_Abstract
      * Examples:
      * (null, null) => Regenerate index for all stores
      * (1, null)    => Regenerate index for store Id=1
-     * (1, 2)       => Regenerate index for product Id=2 and its store view Id=1
-     * (null, 2)    => Regenerate index for all store views of product Id=2
+     * (1, [2])     => Regenerate index for product Id=2 and its store view Id=1
+     * (null, [2])  => Regenerate index for all store views of product Id=2
      *
      * @param int|null $storeId Store View Id
-     * @param int|array<int|string>|null $productIds Product Entity Id
+     * @param list<int>|null $productIds the product IDs, or null for all products
      */
-    public function rebuildIndex(?int $storeId = null, int|array|null $productIds = null): static
+    public function rebuildIndex(?int $storeId = null, ?array $productIds = null): static
     {
         Mage::dispatchEvent('catalogsearch_index_process_start', [
             'store_id'      => $storeId,
@@ -62,11 +62,11 @@ class Mage_CatalogSearch_Model_Fulltext extends Mage_Core_Model_Abstract
      * Examples:
      * (null, null) => Clean index of all stores
      * (1, null)    => Clean index of store Id=1
-     * (1, 2)       => Clean index of product Id=2 and its store view Id=1
-     * (null, 2)    => Clean index of all store views of product Id=2
+     * (1, [2])     => Clean index of product Id=2 and its store view Id=1
+     * (null, [2])  => Clean index of all store views of product Id=2
      *
-     * @param int $storeId Store View Id
-     * @param int $productId Product Entity Id
+     * @param int|null $storeId Store View Id
+     * @param list<int>|null $productId the product IDs, or null for all products
      * @return $this
      */
     public function cleanIndex($storeId = null, $productId = null)

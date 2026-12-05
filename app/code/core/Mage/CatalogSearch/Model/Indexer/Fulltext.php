@@ -350,20 +350,20 @@ class Mage_CatalogSearch_Model_Indexer_Fulltext extends Mage_Index_Model_Indexer
             $productId = (int) $data['catalogsearch_delete_product_id'];
 
             if (!$this->_isProductComposite($productId, $this->_getEventProductTypeId($event))) {
-                $parentIds = $this->_getResource()->getRelationsByChild($productId);
+                $parentIds = $this->_getResource()->getRelationsByChild([$productId]);
                 if (!empty($parentIds)) {
                     $this->_getIndexer()->rebuildIndex(null, $parentIds);
                 }
             }
 
-            $this->_getIndexer()->cleanIndex(null, $productId)
+            $this->_getIndexer()->cleanIndex(null, [$productId])
                 ->resetSearchResults();
         } elseif (!empty($data['catalogsearch_update_product_id'])) {
             $productId = (int) $data['catalogsearch_update_product_id'];
             $productIds = [$productId];
 
             if (!$this->_isProductComposite($productId, $this->_getEventProductTypeId($event))) {
-                $parentIds = $this->_getResource()->getRelationsByChild($productId);
+                $parentIds = $this->_getResource()->getRelationsByChild([$productId]);
                 if (!empty($parentIds)) {
                     $productIds = array_merge($productIds, $parentIds);
                 }
@@ -373,7 +373,7 @@ class Mage_CatalogSearch_Model_Indexer_Fulltext extends Mage_Index_Model_Indexer
                 ->resetSearchResults();
         } elseif (!empty($data['catalogsearch_product_ids'])) {
             // mass action
-            $productIds = $data['catalogsearch_product_ids'];
+            $productIds = array_values(array_map(intval(...), (array) $data['catalogsearch_product_ids']));
             $parentIds = $this->_getResource()->getRelationsByChild($productIds);
             if (!empty($parentIds)) {
                 $productIds = array_merge($productIds, $parentIds);
@@ -430,7 +430,7 @@ class Mage_CatalogSearch_Model_Indexer_Fulltext extends Mage_Index_Model_Indexer
     /**
      * A delete, a category change, a website change and a disable run alone: they clean the index.
      *
-     * @return array<int|string>|null
+     * @return list<int>|null
      */
     #[\Override]
     public function getBatchEntityIds(Mage_Index_Model_Event $event): ?array
@@ -451,7 +451,7 @@ class Mage_CatalogSearch_Model_Indexer_Fulltext extends Mage_Index_Model_Indexer
         if (isset($data['catalogsearch_force_reindex'])
             || (isset($data['catalogsearch_status']) && $data['catalogsearch_status'] == Mage_Catalog_Model_Product_Status::STATUS_ENABLED)
         ) {
-            return (array) $data['catalogsearch_product_ids'];
+            return array_values(array_map(intval(...), (array) $data['catalogsearch_product_ids']));
         }
         return isset($data['catalogsearch_status']) ? null : [];
     }

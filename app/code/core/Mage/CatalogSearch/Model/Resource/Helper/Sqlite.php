@@ -74,7 +74,7 @@ class Mage_CatalogSearch_Model_Resource_Helper_Sqlite extends Mage_Eav_Model_Res
      * Get field expression for order by
      * SQLite doesn't have FIELD() function, use CASE expression instead
      *
-     * @param list<int|string> $orderedIds
+     * @param list<int> $orderedIds the IDs, in the order of the result
      */
     public function getFieldOrderExpression(string $fieldName, array $orderedIds): string
     {
