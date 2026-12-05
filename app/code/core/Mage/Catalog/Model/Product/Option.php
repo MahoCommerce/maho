@@ -18,7 +18,15 @@ declare(strict_types=1);
  * An option row and a value row come from the admin product form, the custom option service, the SOAP API or the
  * data of a loaded option. Only an option row of the select group holds values.
  *
+ * One value of a select option: its columns, its title and its price, by column name.
+ * - option_type_id: the value ID, empty for a new value
+ * - is_delete: '1' when the save deletes the value
  * @phpstan-type OptionValueRow array<string, string|int|float|bool|null>
+ * One custom option: its columns, its title and its price, by column name.
+ * - option_id: the option ID, empty for a new option
+ * - is_delete: '1' when the save deletes the option
+ * - previous_type: the type of the option before the change, which tells the save which value rows to delete
+ * - values: the value rows of a select option
  * @phpstan-type OptionRow array{values?: array<array-key, OptionValueRow>, ...<string, string|int|float|bool|null>}
  *
  * @method Mage_Catalog_Model_Resource_Product_Option _getResource()
@@ -80,7 +88,9 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
     protected $_valueInstance;
 
     /**
-     * @var array<int|string, Mage_Catalog_Model_Product_Option_Value>
+     * The values of the option, by value ID
+     *
+     * @var array<int, Mage_Catalog_Model_Product_Option_Value>
      */
     protected array $_values = [];
 
@@ -114,7 +124,7 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
      */
     public function addValue(Mage_Catalog_Model_Product_Option_Value $value)
     {
-        $this->_values[$value->getId()] = $value;
+        $this->_values[(int) $value->getId()] = $value;
         return $this;
     }
 
@@ -517,7 +527,7 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
     public function getOptionValuesByOptionId(array $optionIds, ?int $storeId)
     {
         return Mage::getModel('catalog/product_option_value')
-            ->getValuesByOption($optionIds, $this->getId(), $storeId);
+            ->getValuesByOption($optionIds, $this->getOptionId(), $storeId);
     }
 
     /**
@@ -561,7 +571,7 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
      *
      * @return list<string>
      */
-    public function getSearchableData(int|string $productId, ?int $storeId): array
+    public function getSearchableData(int $productId, ?int $storeId): array
     {
         return $this->_getResource()->getSearchableData($productId, $storeId);
     }

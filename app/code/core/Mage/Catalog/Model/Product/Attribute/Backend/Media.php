@@ -11,15 +11,20 @@
 declare(strict_types=1);
 
 /**
- * An image of the gallery data comes from the gallery table, from the JSON of the admin gallery or from addImage().
- *
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * One image of the gallery data, by key. It comes from the gallery table, from the JSON of the admin gallery or
+ * from addImage().
+ * - file: the path of the image below the media folder of the products
+ * - value_id: the ID of the gallery row, not set for a new image
+ * - removed: not empty when the admin removes the image
  * @phpstan-type GalleryImage array{file: string, ...<string, string|int|float|bool|null>}
  * @extends Mage_Eav_Model_Entity_Attribute_Backend_Abstract<Mage_Catalog_Model_Product>
  */
 class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_Entity_Attribute_Backend_Abstract
 {
     /**
+     * The new path of each image file that the save renamed, by the old path
+     *
      * @var array<string, string>
      */
     protected array $_renamedImages = [];
@@ -255,8 +260,8 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
 
             if (!isset($image['value_id'])) {
                 $data = [];
-                $data['entity_id']      = $object->getId();
-                $data['attribute_id']   = $this->getAttribute()->getId();
+                $data['entity_id']      = (int) $object->getId();
+                $data['attribute_id']   = (int) $this->getAttribute()->getId();
                 $data['value']          = $image['file'];
                 $image['value_id']      = $this->_getResource()->insertGallery($data);
             }

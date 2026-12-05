@@ -183,7 +183,7 @@ class Mage_Catalog_Model_Resource_Product_Option_Value_Collection extends Mage_C
     /**
      * Add option filter
      *
-     * @param list<int|string> $optionIds
+     * @param list<int> $optionIds the IDs of the values
      */
     public function getValuesByOption(array $optionIds, ?int $storeId = null): static
     {
@@ -193,7 +193,7 @@ class Mage_Catalog_Model_Resource_Product_Option_Value_Collection extends Mage_C
     /**
      * Add option to filter
      *
-     * @param list<int|string>|Mage_Catalog_Model_Product_Option $option
+     * @param list<int>|Mage_Catalog_Model_Product_Option $option the option, or a list of option IDs
      */
     public function addOptionToFilter(array|Mage_Catalog_Model_Product_Option $option): static
     {

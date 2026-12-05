@@ -9,6 +9,10 @@
  */
 
 /**
+ * One attribute of a link type, such as position or qty.
+ * - id: the link attribute ID
+ * - code: the attribute code
+ * - type: the data type of the value: int, decimal or varchar
  * @phpstan-type LinkAttribute array{id: int, code: string, type: string}
  */
 class Mage_Catalog_Model_Resource_Product_Link extends Mage_Core_Model_Resource_Db_Abstract
@@ -157,9 +161,9 @@ class Mage_Catalog_Model_Resource_Product_Link extends Mage_Core_Model_Resource_
      *   group => [ids]
      * ]
      *
-     * @return array<int, array<int, int>>
+     * @return array<int, array<int, int>> the IDs of the linked products, by link type ID, each by itself
      */
-    public function getChildrenIds(int|string $parentId, int $typeId): array
+    public function getChildrenIds(int $parentId, int $typeId): array
     {
         $adapter     = $this->_getReadAdapter();
         $childrenIds = [];
@@ -192,7 +196,7 @@ class Mage_Catalog_Model_Resource_Product_Link extends Mage_Core_Model_Resource_
     /**
      * Retrieve parent ids array by required child
      *
-     * @param int|string|array<int|string> $childId
+     * @param int|string|array<int> $childId the product ID or a list of product IDs
      * @return list<int>
      */
     public function getParentIdsByChild(int|string|array $childId, int $typeId): array

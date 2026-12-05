@@ -69,10 +69,8 @@ class Mage_Catalog_Model_Product_Type_Configurable_Price extends Mage_Catalog_Mo
                 continue;
             }
             $attributeId = $productAttribute->getId();
-            $value = $this->_getValueByIndex(
-                $attribute->getPrices() ?: [],
-                $selectedAttributes[$attributeId] ?? null,
-            );
+            $index = $selectedAttributes[$attributeId] ?? null;
+            $value = $this->_getValueByIndex($attribute->getPrices() ?: [], $index === null ? null : (int) $index);
             if ($value) {
                 if ($value['pricing_value'] != 0) {
                     $product->setConfigurablePrice($this->calcSelectionPrice($value, (float) $finalPrice));
@@ -134,7 +132,7 @@ class Mage_Catalog_Model_Product_Type_Configurable_Price extends Mage_Catalog_Mo
      * @param list<PriceRow> $values
      * @return PriceRow|false
      */
-    protected function _getValueByIndex(array $values, int|string|null $index): array|false
+    protected function _getValueByIndex(array $values, ?int $index): array|false
     {
         foreach ($values as $value) {
             if ($value['value_index'] == $index) {

@@ -10,6 +10,13 @@
 
 /**
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * One image of a product gallery, as a database row with these keys.
+ * - value_id: the ID of the gallery row
+ * - file: the path of the image below the media folder of the products
+ * - product_id: the product ID
+ * - label, position, disabled: the values of the store view, null when the store view has no own value
+ * - label_default, position_default, disabled_default: the values of the default store view
+ * @phpstan-type GalleryRow array<string, DbValue>
  */
 class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Media extends Mage_Core_Model_Resource_Db_Abstract
 {
@@ -29,7 +36,7 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Media extends Mage_C
     /**
      * Load gallery images for product using reusable select method
      *
-     * @return list<array<string, DbValue>>
+     * @return list<GalleryRow>
      */
     public function loadGallery(Mage_Catalog_Model_Product $product, Mage_Catalog_Model_Product_Attribute_Backend_Media $object): array
     {
@@ -61,8 +68,8 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Media extends Mage_C
     /**
      * Remove duplicates
      *
-     * @param array<int, array<string, DbValue>> $result
-     * @param-out list<array<string, DbValue>> $result
+     * @param array<int, GalleryRow> $result
+     * @param-out list<GalleryRow> $result
      */
     protected function _removeDuplicates(array &$result): static
     {
@@ -86,7 +93,7 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Media extends Mage_C
     /**
      * Insert gallery value to db and retrieve last id
      *
-     * @param array{attribute_id: int|string|null, entity_id: int|string|null, value: DbValue} $data
+     * @param array{attribute_id: int, entity_id: int, value: DbValue} $data the gallery attribute ID, the product ID and the path of the image file
      */
     public function insertGallery(array $data): int
     {
@@ -167,7 +174,7 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Media extends Mage_C
     /**
      * Duplicates gallery db values
      *
-     * @param array<array-key, string> $newFiles
+     * @param array<array-key, string> $newFiles the path of each copied image file, by the value ID of its gallery row
      */
     public function duplicate(
         Mage_Catalog_Model_Product_Attribute_Backend_Media $object,
@@ -184,7 +191,7 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Media extends Mage_C
         // Duplicate main entries of gallery
         foreach ($this->_getReadAdapter()->fetchAll($select) as $row) {
             $data = [
-                'attribute_id' => $object->getAttribute()->getId(),
+                'attribute_id' => (int) $object->getAttribute()->getId(),
                 'entity_id'    => $newProductId,
                 'value'        => $newFiles[$row['value_id']] ?? $row['value'],
             ];
@@ -266,7 +273,7 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Media extends Mage_C
      * Get media gallery set for given product IDs
      *
      * @param list<int|string> $productIds
-     * @return list<array<string, DbValue>>
+     * @return list<GalleryRow>
      */
     public function loadGallerySet(array $productIds, int $storeId): array
     {

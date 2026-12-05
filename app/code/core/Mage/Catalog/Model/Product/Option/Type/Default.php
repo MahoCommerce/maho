@@ -11,8 +11,14 @@
 declare(strict_types=1);
 
 /**
+ * One custom option of a cart or order item, as the option list of the item shows it (label, value, option_id).
+ * - value: the value to show
+ * - option_value: the value that the item stores, which the option type formats again
  * @phpstan-type OptionInfo array{value: string|list<string>, option_value?: string, ...<array-key, string|int|bool|list<string>>}
- * @phpstan-type ProductOptionMap array<int|string, array{option_id: int|string, values: array<int|string, int>}>
+ * The custom options of a product, by option title. A title is an int key when it is numeric.
+ * - option_id: the ID of the option
+ * - values: the IDs of the values of a select option, by value title
+ * @phpstan-type ProductOptionMap array<int|string, array{option_id: int, values: array<int|string, int>}>
  *
  * @method array<int|string, mixed>|int|string|null getUserValue()
  * @method $this setUserValue(array<int|string, mixed>|int|string|null $value)
@@ -36,7 +42,7 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
     /**
      * The map of getProductOptions(), by product ID
      *
-     * @var array<int|string, ProductOptionMap>
+     * @var array<int, ProductOptionMap>
      */
     protected array $_productOptions = [];
 
@@ -320,7 +326,8 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
      */
     public function getProductOptions(): array
     {
-        if (!isset($this->_productOptions[$this->getProduct()->getId()])) {
+        $productId = (int) $this->getProduct()->getId();
+        if (!isset($this->_productOptions[$productId])) {
             foreach ($this->getProduct()->getOptions() as $option) {
                 $optionValues = [];
                 if ($option->getGroupByType() == Mage_Catalog_Model_Product_Option::OPTION_GROUP_SELECT) {
@@ -328,13 +335,13 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
                         $optionValues[$value->getTitle()] = (int) $value->getId();
                     }
                 }
-                $this->_productOptions[$this->getProduct()->getId()][$option->getTitle()] = [
-                    'option_id' => $option->getId(),
+                $this->_productOptions[$productId][$option->getTitle()] = [
+                    'option_id' => (int) $option->getId(),
                     'values' => $optionValues,
                 ];
             }
         }
-        return $this->_productOptions[$this->getProduct()->getId()] ?? [];
+        return $this->_productOptions[$productId] ?? [];
     }
 
     /**

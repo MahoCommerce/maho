@@ -10,8 +10,19 @@
 
 /**
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * The data of a product attribute that the URL rewrite index reads.
+ * - table: the value table of the attribute
+ * - is_global: the scope of the attribute: 0 store view, 1 global, 2 website
  * @phpstan-type ProductAttributeInfo array{entity_type_id: int, attribute_id: int, table: string|null, is_global: int}
+ * The data of a category attribute that the URL rewrite index reads.
+ * - table: the value table of the attribute
+ * - is_global: the scope of the attribute: 0 store view, 1 global, 2 website
+ * - is_static: true when the value is a column of the category table
  * @phpstan-type CategoryAttributeInfo array{entity_type_id: int, attribute_id: int, table: string|null, is_global: int, is_static: bool}
+ * One URL rewrite to save, by column name.
+ * - id_path: the system path that identifies the rewrite, such as product/12/3
+ * - is_system: 1 for a rewrite that the index writes, 0 for one that the admin writes
+ * - options: RP or R for a redirect, empty for no redirect
  * @phpstan-type RewriteData array{store_id: int, category_id: int|null, product_id: int|null, id_path: string, request_path: string, target_path: string, is_system: int, options?: string}
  */
 class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstract
@@ -591,7 +602,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     {
         $rootCategoryIds = [];
         foreach ($stores as $store) {
-            $rootCategoryId = $store->getRootCategoryId();
+            $rootCategoryId = (int) $store->getRootCategoryId();
             $rootCategoryIds[$rootCategoryId] = $rootCategoryId;
         }
         if ($rootCategoryIds) {
@@ -613,7 +624,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
      * Retrieve categories objects
      * Either $categoryIds or $path (with ending slash) must be specified
      *
-     * @param array<int|string>|null $categoryIds
+     * @param array<int>|null $categoryIds
      * @return array<int, \Maho\DataObject> the categories by ID
      */
     protected function _getCategories(?array $categoryIds, ?int $storeId = null, ?string $path = null): array
@@ -726,7 +737,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Retrieve categories data objects by their ids. Return only categories that belong to specified store.
      *
-     * @param array<int|string> $categoryIds
+     * @param array<int> $categoryIds
      * @return array<int, \Maho\DataObject> the categories by ID
      */
     public function getCategories(array $categoryIds, int $storeId): array
@@ -867,7 +878,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
             foreach ($categories as $category) {
                 $productId = $category['product_id'];
                 $categoryIds = $products[$productId]->getCategoryIds();
-                $categoryIds[] = $category['category_id'];
+                $categoryIds[] = (int) $category['category_id'];
                 $products[$productId]->setCategoryIds($categoryIds);
             }
 

@@ -176,9 +176,9 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param list<int|string> $optionIds
+     * @param list<int> $optionIds the IDs of the values
      */
-    public function getValuesByOption(array $optionIds, int|string|null $optionId, ?int $storeId): Mage_Catalog_Model_Resource_Product_Option_Value_Collection
+    public function getValuesByOption(array $optionIds, ?int $optionId, ?int $storeId): Mage_Catalog_Model_Resource_Product_Option_Value_Collection
     {
         return Mage::getResourceModel('catalog/product_option_value_collection')
             ->addFieldToFilter('option_id', $optionId)

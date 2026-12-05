@@ -103,7 +103,7 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
     }
 
     /**
-     * @param list<int|string> $exclude IDs of the nodes that the collection does not load
+     * @param list<int> $exclude IDs of the nodes that the collection does not load
      */
     public function addCollectionData(
         ?Mage_Catalog_Model_Resource_Category_Collection $collection = null,
@@ -418,7 +418,7 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
     /**
      * Load category tree including specified categories ids, their parents, children, and siblings.
      *
-     * @param array<int|string> $ids
+     * @param array<int|string> $ids the category IDs, also as the strings of a category path
      * @param int|null $recursionLevel Must be a non-negative integer or null
      */
     public function loadByIds(array $ids, bool $addCollectionData = true, bool $updateAnchorProductCount = true, ?int $recursionLevel = null): static|false
@@ -494,7 +494,7 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
     /**
      * Load array of category parents
      *
-     * @return list<array<string, DbValue>>
+     * @return list<array<string, DbValue>> the category rows of the path, with name, is_active, is_anchor and product_count
      */
     public function loadBreadcrumbsArray(?string $path, bool $addCollectionData = true, bool $withRootNode = false): array
     {
@@ -613,7 +613,7 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
     /**
      * Get real existing category ids by specified ids
      *
-     * @param array<int|string> $ids
+     * @param array<int> $ids
      * @return list<int>
      */
     public function getExistingCategoryIdsBySpecifiedIds(array $ids): array

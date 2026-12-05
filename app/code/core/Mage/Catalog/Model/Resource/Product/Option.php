@@ -379,7 +379,7 @@ class Mage_Catalog_Model_Resource_Product_Option extends Mage_Core_Model_Resourc
      *
      * @return list<string>
      */
-    public function getSearchableData(int|string $productId, ?int $storeId): array
+    public function getSearchableData(int $productId, ?int $storeId): array
     {
         $searchData = [];
 
