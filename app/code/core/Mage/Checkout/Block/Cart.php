@@ -105,9 +105,9 @@ class Mage_Checkout_Block_Cart extends Mage_Checkout_Block_Cart_Abstract
      * Return list of available checkout methods
      *
      * @param string $nameInLayout Container block alias in layout
-     * @return array
+     * @return list<string>
      */
-    public function getMethods($nameInLayout)
+    public function getMethods(string $nameInLayout): array
     {
         if ($this->getChild($nameInLayout) instanceof Mage_Core_Block_Abstract) {
             return $this->getChild($nameInLayout)->getSortedChildren();
@@ -134,10 +134,10 @@ class Mage_Checkout_Block_Cart extends Mage_Checkout_Block_Cart_Abstract
     /**
      * Return customer quote items
      *
-     * @return Mage_Sales_Model_Quote_Item[]
+     * @return list<Mage_Sales_Model_Quote_Item>
      */
     #[\Override]
-    public function getItems()
+    public function getItems(): array
     {
         if ($this->getCustomItems()) {
             return $this->getCustomItems();
@@ -169,6 +169,9 @@ class Mage_Checkout_Block_Cart extends Mage_Checkout_Block_Cart_Abstract
         return $value === null ? null : (int) $value;
     }
 
+    /**
+     * @return list<Mage_Sales_Model_Quote_Item>|null
+     */
     public function getCustomItems(): ?array
     {
         return $this->getData('custom_items');

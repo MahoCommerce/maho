@@ -23,9 +23,9 @@ class Mage_Sales_Model_Resource_Quote_Item_Collection extends Mage_Core_Model_Re
     /**
      * Product Ids array
      *
-     * @var array
+     * @var list<int>
      */
-    protected $_productIds   = [];
+    protected array $_productIds = [];
 
     #[\Override]
     protected function _construct()

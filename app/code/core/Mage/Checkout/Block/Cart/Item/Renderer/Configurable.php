@@ -77,9 +77,9 @@ class Mage_Checkout_Block_Cart_Item_Renderer_Configurable extends Mage_Checkout_
     /**
      * Get selected for configurable product attributes
      *
-     * @return array
+     * @return list<array{label: string|null, value: string|list<string>|false}>
      */
-    public function getProductAttributes()
+    public function getProductAttributes(): array
     {
         /** @var Mage_Catalog_Model_Product_Type_Configurable $productType */
         $productType = $this->getProduct()->getTypeInstance(true);
@@ -102,10 +102,10 @@ class Mage_Checkout_Block_Cart_Item_Renderer_Configurable extends Mage_Checkout_
     /**
      * Retrieve block cache tags
      *
-     * @return array
+     * @return array<int|string, string>
      */
     #[\Override]
-    public function getCacheTags()
+    public function getCacheTags(): array
     {
         return array_merge(parent::getCacheTags(), $this->getConfigurableProduct()->getCacheIdTags());
     }

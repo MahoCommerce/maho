@@ -10,11 +10,6 @@
 
 class Mage_Sales_Model_Resource_Order_Payment_Transaction extends Mage_Sales_Model_Resource_Order_Abstract
 {
-    /**
-     * Serializeable field: additional_information
-     *
-     * @var array
-     */
     #[\Override]
     protected $_serializableFields   = [
         'additional_information' => [null, []],
@@ -146,7 +141,7 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction extends Mage_Sales_Mod
                     Mage::helper('sales')->__('Not enough valid data to save the parent transaction ID.'),
                 );
             }
-            $parentId = (int) $this->_lookupByTxnId($orderId, $paymentId, $parentTxnId, $idFieldName);
+            $parentId = $this->_lookupByTxnId($orderId, $paymentId, $parentTxnId);
             if ($parentId) {
                 $transaction->setData('parent_id', $parentId);
             }
@@ -154,7 +149,7 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction extends Mage_Sales_Mod
 
         // make sure unique key won't cause trouble
         if ($transaction instanceof Mage_Sales_Model_Order_Payment_Transaction && $transaction->isFailsafe()) {
-            $autoincrementId = (int) $this->_lookupByTxnId($orderId, $paymentId, $txnId, $idFieldName);
+            $autoincrementId = $this->_lookupByTxnId($orderId, $paymentId, $txnId);
             if ($autoincrementId) {
                 $transaction->setData($idFieldName, $autoincrementId)->isObjectNew(false);
             }
@@ -164,38 +159,19 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction extends Mage_Sales_Mod
     }
 
     /**
-     * Load cell/row by specified unique key parts
-     *
-     * @param int $orderId
-     * @param int $paymentId
-     * @param string $txnId
-     * @param array|string|object $columns
-     * @param bool $isRow
-     * @param string $txnType
-     * @return array|string
+     * Return the ID of the transaction of $paymentId that has $txnId, or 0 when no transaction has it.
+     * The failsafe save of a transaction can give null for a key that it did not set.
      */
-    private function _lookupByTxnId($orderId, $paymentId, $txnId, $columns, $isRow = false, $txnType = null)
+    private function _lookupByTxnId(int|string|null $orderId, int|string|null $paymentId, int|string|null $txnId): int
     {
-        $select = $this->_getLoadByUniqueKeySelect($orderId, $paymentId, $txnId, $columns);
-        if ($txnType) {
-            $select->where('txn_type = ?', $txnType);
-        }
-        if ($isRow) {
-            return $this->_getWriteAdapter()->fetchRow($select);
-        }
-        return $this->_getWriteAdapter()->fetchOne($select);
+        $select = $this->_getLoadByUniqueKeySelect($orderId, $paymentId, $txnId, $this->getIdFieldName());
+        return (int) $this->_getWriteAdapter()->fetchOne($select);
     }
 
     /**
      * Get select object for loading transaction by the unique key of order_id, payment_id, txn_id
-     *
-     * @param int $orderId
-     * @param int $paymentId
-     * @param string $txnId
-     * @param string|array|Maho\Db\Expr $columns
-     * @return Maho\Db\Select
      */
-    private function _getLoadByUniqueKeySelect($orderId, $paymentId, $txnId, $columns = '*')
+    private function _getLoadByUniqueKeySelect(int|string|null $orderId, int|string|null $paymentId, int|string|null $txnId, string $columns = '*'): Maho\Db\Select
     {
         return $this->_getWriteAdapter()->select()
             ->from($this->getMainTable(), $columns)

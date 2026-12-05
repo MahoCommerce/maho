@@ -10,19 +10,19 @@
 
 class Mage_Adminhtml_Model_System_Config_Source_Security_Domainpolicy
 {
-    /**
-     * @var Mage_Adminhtml_Helper_Data
-     */
-    protected $_helper;
+    protected Mage_Adminhtml_Helper_Data $_helper;
 
     /**
-     * @param array $options
+     * @param array{helper?: Mage_Adminhtml_Helper_Data} $options
      */
-    public function __construct($options = [])
+    public function __construct(array $options = [])
     {
         $this->_helper = $options['helper'] ?? Mage::helper('adminhtml');
     }
 
+    /**
+     * @return list<array{value: int, label: string}>
+     */
     public function toOptionArray(): array
     {
         return [

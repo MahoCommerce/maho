@@ -14,6 +14,7 @@ declare(strict_types=1);
  * @method Mage_Sales_Model_Resource_Order_Shipment_Track _getResource()
  * @method Mage_Sales_Model_Resource_Order_Shipment_Track getResource()
  * @method Mage_Sales_Model_Resource_Order_Shipment_Track_Collection getCollection()
+ * @phpstan-import-type TrackingDetail from Mage_Shipping_Model_Info
  */
 class Mage_Sales_Model_Order_Shipment_Track extends Mage_Sales_Model_Abstract
 {
@@ -100,11 +101,12 @@ class Mage_Sales_Model_Order_Shipment_Track extends Mage_Sales_Model_Abstract
     }
 
     /**
-     * Retrieve detail for shipment track
+     * Return the tracking details that the carrier gives for this track. Return the title and the number when the
+     * carrier does not exist, and a message when the carrier gives no details.
      *
-     * @return string|array
+     * @return TrackingDetail
      */
-    public function getNumberDetail()
+    public function getNumberDetail(): Mage_Shipping_Model_Tracking_Result_Abstract|array|string
     {
         $carrierInstance = Mage::getSingleton('shipping/config')->getCarrierInstance($this->getCarrierCode());
         if (!$carrierInstance) {

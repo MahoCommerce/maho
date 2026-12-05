@@ -18,7 +18,7 @@ class ContinueShoppingButtonCartStub extends Mage_Checkout_Block_Cart
     }
 
     #[\Override]
-    public function getItems()
+    public function getItems(): array
     {
         return [];
     }
