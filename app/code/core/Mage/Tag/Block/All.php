@@ -10,7 +10,10 @@
 
 class Mage_Tag_Block_All extends Mage_Core_Block_Template
 {
-    protected ?array $_tags = null;
+    /**
+     * @var array<int|string, Mage_Tag_Model_Tag>
+     */
+    protected array $_tags = [];
     protected ?int $_minPopularity = null;
     protected ?int $_maxPopularity = null;
 
@@ -47,10 +50,10 @@ class Mage_Tag_Block_All extends Mage_Core_Block_Template
     }
 
     /**
-     * @return Mage_Tag_Model_Tag[]
+     * @return array<int|string, Mage_Tag_Model_Tag>
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getTags()
+    public function getTags(): array
     {
         $this->_loadTags();
         return $this->_tags;

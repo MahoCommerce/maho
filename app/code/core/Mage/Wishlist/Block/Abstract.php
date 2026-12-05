@@ -27,16 +27,16 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
     /**
      * List of block settings to render prices for different product types
      *
-     * @var array
+     * @var array<string, array{block: string, template: string}>
      */
-    protected $_itemPriceBlockTypes = [];
+    protected array $_itemPriceBlockTypes = [];
 
     /**
      * List of block instances to render prices for different product types
      *
-     * @var array
+     * @var array<string, Mage_Core_Block_Abstract>
      */
-    protected $_cachedItemPriceBlocks = [];
+    protected array $_cachedItemPriceBlocks = [];
 
     /**
      * Internal constructor, that is called from real constructor
@@ -295,11 +295,8 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
 
     /**
      * Returns block to render item with some product type
-     *
-     * @param string $productType
-     * @return Mage_Core_Block_Template
      */
-    protected function _getItemPriceBlock($productType)
+    protected function _getItemPriceBlock(string $productType): Mage_Core_Block_Abstract
     {
         if (!isset($this->_itemPriceBlockTypes[$productType])) {
             $productType = 'default';
@@ -353,7 +350,7 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
      * Retrieve URL to item Product
      *
      * @param  Mage_Wishlist_Model_Item|Mage_Catalog_Model_Product $item
-     * @param  array $additional
+     * @param  array<mixed> $additional
      * @return string
      */
     #[\Override]
