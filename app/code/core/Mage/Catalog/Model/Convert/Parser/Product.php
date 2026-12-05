@@ -17,40 +17,48 @@ class Mage_Catalog_Model_Convert_Parser_Product extends Mage_Eav_Model_Convert_P
     /**
      * Product collections per store
      *
-     * @var array
+     * @var array<int, Mage_Catalog_Model_Resource_Product_Collection>|null
      */
-    protected $_collections;
+    protected ?array $_collections = null;
 
     /**
      * Product Type Instances object cache
      *
-     * @var array
+     * @var array<string, Mage_Catalog_Model_Product_Type_Abstract>
      */
-    protected $_productTypeInstances = [];
+    protected array $_productTypeInstances = [];
 
     /**
      * Product Type cache
      *
-     * @var array|null
+     * @var array<string, string>|null the product type labels by code
      */
-    protected $_productTypes;
+    protected ?array $_productTypes = null;
 
+    /** @var list<string> */
     protected array $_inventoryFields = [];
 
+    /** @var list<string> */
     protected array $_imageFields = [];
 
+    /** @var list<string> */
     protected array $_systemFields = [];
+    /** @var list<string> */
     protected array $_internalFields = [];
+    /** @var array<string, string> */
     protected array $_externalFields = [];
 
+    /** @var array<string, array<string, string|null>> the inventory fields of each product by SKU */
     protected array $_inventoryItems = [];
 
     protected ?Mage_Catalog_Model_Product $_productModel = null;
 
+    /** @var array<string, array<int, Mage_Catalog_Model_Product_Type_Abstract>> the type instances by type and attribute set ID */
     protected array $_setInstances = [];
 
     protected ?Mage_Core_Model_Store $_store = null;
     protected ?int $_storeId = null;
+    /** @var array<string, Mage_Eav_Model_Entity_Attribute_Abstract|false> */
     protected array $_attributes = [];
 
     public function __construct()
@@ -93,9 +101,9 @@ class Mage_Catalog_Model_Convert_Parser_Product extends Mage_Eav_Model_Convert_P
     /**
      * Retrieve product type options
      *
-     * @return array
+     * @return array<string, string> the product type labels by code
      */
-    public function getProductTypes()
+    public function getProductTypes(): array
     {
         $this->_productTypes ??= Mage::getSingleton('catalog/product_type')
             ->getOptionArray();
@@ -181,13 +189,10 @@ class Mage_Catalog_Model_Convert_Parser_Product extends Mage_Eav_Model_Convert_P
         return $this;
     }
 
-    /**
-     * @return mixed
-     */
-    public function getAttributeSetInstance()
+    public function getAttributeSetInstance(): Mage_Catalog_Model_Product_Type_Abstract
     {
-        $productType = $this->getProductModel()->getTypeId();
-        $attributeSetId = $this->getProductModel()->getAttributeSetId();
+        $productType = (string) $this->getProductModel()->getTypeId();
+        $attributeSetId = $this->getProductModel()->getAttributeSetId() ?? 0;
 
         $this->_setInstances[$productType][$attributeSetId] ??= Mage::getSingleton('catalog/product_type')->factory($this->getProductModel());
 
@@ -196,11 +201,8 @@ class Mage_Catalog_Model_Convert_Parser_Product extends Mage_Eav_Model_Convert_P
 
     /**
      * Retrieve eav entity attribute model
-     *
-     * @param string $code
-     * @return Mage_Eav_Model_Entity_Attribute
      */
-    public function getAttribute($code)
+    public function getAttribute(string $code): Mage_Eav_Model_Entity_Attribute_Abstract|false
     {
         $this->_attributes[$code] ??= $this->getProductModel()->getResource()->getAttribute($code);
         return $this->_attributes[$code];
@@ -333,17 +335,17 @@ class Mage_Catalog_Model_Convert_Parser_Product extends Mage_Eav_Model_Convert_P
     }
 
     /**
-     * @param array $items
+     * @param array<string, array<string, string|null>> $items the inventory fields of each product by SKU
      */
-    public function setInventoryItems($items): void
+    public function setInventoryItems(array $items): void
     {
         $this->_inventoryItems = $items;
     }
 
     /**
-     * @return array
+     * @return array<string, array<string, string|null>> the inventory fields of each product by SKU
      */
-    public function getInventoryItems()
+    public function getInventoryItems(): array
     {
         return $this->_inventoryItems;
     }
@@ -492,9 +494,9 @@ class Mage_Catalog_Model_Convert_Parser_Product extends Mage_Eav_Model_Convert_P
     /**
      * Retrieve accessible external product attributes
      *
-     * @return array
+     * @return array<string, string> the attribute codes by code
      */
-    public function getExternalAttributes()
+    public function getExternalAttributes(): array
     {
         $productAttributes  = Mage::getResourceModel('catalog/product_attribute_collection')->load();
         $attributes         = $this->_externalFields;
