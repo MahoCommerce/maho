@@ -10,6 +10,8 @@
 
 /**
  * @phpstan-type ExportResult array{rows: int, value: string, type?: string}
+ * @phpstan-type ExportFilter array<string, string|array<int|string, string>>
+ * @phpstan-type ExportParameters array{entity?: string, file_format?: string, export_filter?: ExportFilter, skip_attr?: string|array<int|string, int|string>, destination?: ?string, ...<string, string|array<int|string, string>|null>}
  */
 abstract class Mage_ImportExport_Model_Export_Entity_Abstract
 {
@@ -91,7 +93,7 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
     /**
      * Parameters.
      *
-     * @var array<string, mixed>
+     * @var ExportParameters
      */
     protected array $_parameters = [];
 
@@ -495,7 +497,7 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
     /**
      * Set parameters.
      *
-     * @param array<string, mixed> $parameters
+     * @param ExportParameters $parameters
      */
     public function setParameters(array $parameters): static
     {

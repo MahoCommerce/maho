@@ -12,12 +12,15 @@
 
 declare(strict_types=1);
 
+/**
+ * @phpstan-import-type ExportFilter from Mage_ImportExport_Model_Export_Entity_Abstract
+ */
 final readonly class Mage_ImportExport_Model_ExportMessage
 {
     public const string QUEUE_NAME = 'importexport';
 
     /**
-     * @param array<string, mixed> $parameters
+     * @param array{entity?: string, file_format?: string, export_filter?: ExportFilter, skip_attr?: string|array<int|string, int|string>} $parameters
      */
     public function __construct(
         public array $parameters,

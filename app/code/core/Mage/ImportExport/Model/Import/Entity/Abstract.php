@@ -10,6 +10,7 @@
 
 /**
  * @phpstan-import-type SourceRow from Mage_ImportExport_Model_Import_Adapter_Abstract
+ * @phpstan-type ImportParameters array{behavior?: string, media_dir?: string, trusted_media?: bool, ...<string, string|bool|array<int|string, string>|null>}
  * @phpstan-type AttributeParams array{type: string, options: array<int|string, int|string>, is_unique?: ?bool, ...<string, scalar|array<int|string, int|string>|null>}
  */
 abstract class Mage_ImportExport_Model_Import_Entity_Abstract
@@ -114,7 +115,7 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
     /**
      * Entity model parameters.
      *
-     * @var array<string, mixed>
+     * @var ImportParameters
      */
     protected array $_parameters = [];
 
@@ -640,7 +641,7 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
     /**
      * Set data from outside to change behavior. I.e. for setting some default parameters etc.
      *
-     * @param array<string, mixed> $params
+     * @param ImportParameters $params
      */
     public function setParameters(array $params): static
     {
