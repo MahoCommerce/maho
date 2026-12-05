@@ -190,6 +190,6 @@ class Mage_Core_Model_Message_Collection
             }
             return 0;
         }
-        return count($this->_messages);
+        return count($this->getItems());
     }
 }
