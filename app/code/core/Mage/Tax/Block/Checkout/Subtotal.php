@@ -28,6 +28,8 @@ class Mage_Tax_Block_Checkout_Subtotal extends Mage_Checkout_Block_Total_Default
 
     /**
      * Initialize factory instance
+     *
+     * @param array{factory?: Mage_Core_Model_Factory, ...<string, mixed>} $args
      */
     public function __construct(array $args = [])
     {

@@ -31,7 +31,7 @@ class Mage_Catalog_Model_Category_Indexer_Product extends Mage_Index_Model_Index
     public const string EVENT_MATCH_RESULT_KEY = 'catalog_category_product_match_result';
 
     /**
-     * @var array
+     * @var array<string, list<string>>
      */
     #[\Override]
     protected $_matchedEntities = [

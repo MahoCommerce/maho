@@ -444,11 +444,17 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
         return $this->setData('add_action_referer', $value);
     }
 
+    /**
+     * @return array<string, mixed>|null
+     */
     public function getAddressFormData(bool $clear = false): ?array
     {
         return $this->getData('address_form_data', $clear ?: null);
     }
 
+    /**
+     * @param array<string, mixed>|null $value
+     */
     public function setAddressFormData(?array $value): static
     {
         return $this->setData('address_form_data', $value);
@@ -465,11 +471,17 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
         return $this->setData('before_url', $value);
     }
 
+    /**
+     * @return array<string, mixed>|null
+     */
     public function getBeforeWishlistRequest(bool $clear = false): ?array
     {
         return $this->getData('before_wishlist_request', $clear ?: null);
     }
 
+    /**
+     * @param array<string, mixed>|null $value
+     */
     public function setBeforeWishlistRequest(?array $value): static
     {
         return $this->setData('before_wishlist_request', $value);
@@ -486,11 +498,17 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
         return $this->setData('before_wishlist_url', $value);
     }
 
+    /**
+     * @return array<string, mixed>|null
+     */
     public function getCustomerFormData(bool $clear = false): ?array
     {
         return $this->getData('customer_form_data', $clear ?: null);
     }
 
+    /**
+     * @param array<string, mixed>|null $value
+     */
     public function setCustomerFormData(?array $value): static
     {
         return $this->setData('customer_form_data', $value);

@@ -218,7 +218,6 @@ parameters:
                 - app/code/core/Mage/Catalog/Model/Template/Filter.php
                 - app/code/core/Mage/Catalog/Model/Url.php
                 - app/code/core/Mage/CatalogIndex/*
-                - app/code/core/Mage/CatalogInventory/*
                 - app/code/core/Mage/CatalogRule/*
                 - app/code/core/Mage/CatalogSearch/*
                 - app/code/core/Mage/ConfigurableSwatches/*
@@ -227,16 +226,21 @@ parameters:
                 - app/code/core/Mage/Core/Api/StoreConfigProvider.php
                 - app/code/core/Mage/Core/Api/ThemeProvider.php
                 - app/code/core/Mage/Core/Block/Abstract.php
+                - app/code/core/Mage/Core/Block/Html/Link.php
                 - app/code/core/Mage/Core/Block/Html/Select.php
+                - app/code/core/Mage/Core/Block/Messages.php
                 - app/code/core/Mage/Core/Block/Store/Switcher.php
                 - app/code/core/Mage/Core/Block/Template.php
                 - app/code/core/Mage/Core/Block/Template/Facade.php
                 - app/code/core/Mage/Core/Block/Text.php
                 - app/code/core/Mage/Core/Block/Text/Tag.php
                 - app/code/core/Mage/Core/Controller/Front/Action.php
+                - app/code/core/Mage/Core/Controller/Request/Http.php
+                - app/code/core/Mage/Core/Controller/Response/Http.php
                 - app/code/core/Mage/Core/Controller/Varien/Action.php
                 - app/code/core/Mage/Core/Controller/Varien/Exception.php
                 - app/code/core/Mage/Core/Controller/Varien/Front.php
+                - app/code/core/Mage/Core/Exception.php
                 - app/code/core/Mage/Core/Helper/Abstract.php
                 - app/code/core/Mage/Core/Helper/Array.php
                 - app/code/core/Mage/Core/Helper/Cookie.php
@@ -255,6 +259,7 @@ parameters:
                 - app/code/core/Mage/Core/Model/App/Emulation.php
                 - app/code/core/Mage/Core/Model/Cache.php
                 - app/code/core/Mage/Core/Model/Cache/Marshaller.php
+                - app/code/core/Mage/Core/Model/Config.php
                 - app/code/core/Mage/Core/Model/Config/Data.php
                 - app/code/core/Mage/Core/Model/Config/Options.php
                 - app/code/core/Mage/Core/Model/Controller/Front/Observer.php
@@ -263,12 +268,15 @@ parameters:
                 - app/code/core/Mage/Core/Model/Design/Package.php
                 - app/code/core/Mage/Core/Model/Design/Tokens.php
                 - app/code/core/Mage/Core/Model/Domainpolicy.php
+                - app/code/core/Mage/Core/Model/Email/Attachment.php
                 - app/code/core/Mage/Core/Model/Email/Info.php
                 - app/code/core/Mage/Core/Model/Email/LoggingTransport.php
                 - app/code/core/Mage/Core/Model/Email/Queue.php
                 - app/code/core/Mage/Core/Model/Email/Template.php
                 - app/code/core/Mage/Core/Model/Email/Template/Abstract.php
+                - app/code/core/Mage/Core/Model/Email/Template/Filter.php
                 - app/code/core/Mage/Core/Model/Email/Template/Mailer.php
+                - app/code/core/Mage/Core/Model/Factory.php
                 - app/code/core/Mage/Core/Model/File/Validator/Image.php
                 - app/code/core/Mage/Core/Model/File/Validator/StreamWrapper.php
                 - app/code/core/Mage/Core/Model/Input/Filter.php
@@ -293,6 +301,7 @@ parameters:
                 - app/code/core/Mage/Core/Model/Resource/Design/Package/Collection.php
                 - app/code/core/Mage/Core/Model/Resource/Email/Template.php
                 - app/code/core/Mage/Core/Model/Resource/Entity/Abstract.php
+                - app/code/core/Mage/Core/Model/Resource/Helper/Abstract.php
                 - app/code/core/Mage/Core/Model/Resource/Helper/Mysql.php
                 - app/code/core/Mage/Core/Model/Resource/Helper/Pgsql.php
                 - app/code/core/Mage/Core/Model/Resource/Helper/Sqlite.php
@@ -300,6 +309,7 @@ parameters:
                 - app/code/core/Mage/Core/Model/Resource/Language/Collection.php
                 - app/code/core/Mage/Core/Model/Resource/Layout.php
                 - app/code/core/Mage/Core/Model/Resource/Resource.php
+                - app/code/core/Mage/Core/Model/Resource/Setup.php
                 - app/code/core/Mage/Core/Model/Resource/Setup/Query/Modifier.php
                 - app/code/core/Mage/Core/Model/Resource/Store/Collection.php
                 - app/code/core/Mage/Core/Model/Resource/Store/Group/Collection.php
@@ -317,8 +327,10 @@ parameters:
                 - app/code/core/Mage/Core/Model/Session/Abstract.php
                 - app/code/core/Mage/Core/Model/Source/Email/Variables.php
                 - app/code/core/Mage/Core/Model/Source/Js/Defer.php
+                - app/code/core/Mage/Core/Model/Store.php
                 - app/code/core/Mage/Core/Model/Store/Group.php
                 - app/code/core/Mage/Core/Model/System/Config/Source/Security/Referrer/Policy.php
+                - app/code/core/Mage/Core/Model/Template.php
                 - app/code/core/Mage/Core/Model/Translate.php
                 - app/code/core/Mage/Core/Model/Translate/String.php
                 - app/code/core/Mage/Core/Model/Url.php
@@ -328,11 +340,8 @@ parameters:
                 - app/code/core/Mage/Core/Model/Variable/Config.php
                 - app/code/core/Mage/Core/Model/Website.php
                 - app/code/core/Mage/Core/functions.php
-                - app/code/core/Mage/Customer/*
-                - app/code/core/Mage/Dataflow/*
                 - app/code/core/Mage/Downloadable/*
                 - app/code/core/Mage/GoogleAnalytics/*
-                - app/code/core/Mage/Index/*
                 - app/code/core/Mage/Log/*
                 - app/code/core/Mage/Page/*
                 - app/code/core/Mage/Payment/*
@@ -358,8 +367,5 @@ parameters:
                 - app/code/core/Mage/SalesRule/*
                 - app/code/core/Mage/Shipping/Model/Carrier/Abstract.php
                 - app/code/core/Mage/Shipping/Model/Carrier/Interface.php
-                - app/code/core/Mage/Tag/*
-                - app/code/core/Mage/Tax/*
                 - app/code/core/Mage/Usa/*
                 - app/code/core/Mage/Widget/*
-                - app/code/core/Mage/Wishlist/*

@@ -25,13 +25,6 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
     protected $_countAttribute           = 'tr.tag_id';
 
     /**
-     * Array with joined tables
-     *
-     * @var array
-     */
-    protected $_joinFlags                = [];
-
-    /**
      * Prepare select
      *
      * @return $this
@@ -72,12 +65,9 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
     }
 
     /**
-     * Apply filter by store id(s).
-     *
-     * @param int|array $storeId
-     * @return $this
+     * Apply filter by store id.
      */
-    public function addStoreFilter($storeId)
+    public function addStoreFilter(?int $storeId): static
     {
         $this->getSelect()->where('tr.store_id IN (?)', $storeId);
         return $this;

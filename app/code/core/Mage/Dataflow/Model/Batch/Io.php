@@ -141,6 +141,9 @@ class Mage_Dataflow_Model_Batch_Io
         return $content;
     }
 
+    /**
+     * @return list<string|null>|false
+     */
     public function readCsv(string $delimiter = ',', string $enclosure = '"'): array|false
     {
         return $this->getIoAdapter()->streamReadCsv($delimiter, $enclosure);

@@ -23,9 +23,9 @@ class Mage_Core_Model_App_Area
     /**
      * Array of area loaded parts
      *
-     * @var array
+     * @var array<string, true>
      */
-    protected $_loadedParts;
+    protected array $_loadedParts = [];
 
     /**
      * Area code

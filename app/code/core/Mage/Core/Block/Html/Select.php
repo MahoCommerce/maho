@@ -10,16 +10,26 @@
 
 declare(strict_types=1);
 
+/**
+ * @phpstan-type HtmlSelectParams array<string, string|int|float|array<string, string|int|float>>
+ * @phpstan-type HtmlSelectGroupOption array{value: int|string, label: string}
+ * @phpstan-type HtmlSelectOption array{value: int|string|array<array-key, HtmlSelectGroupOption|string>, label: string, params?: HtmlSelectParams|scalar|null, ...<string, scalar|null>}
+ */
 class Mage_Core_Block_Html_Select extends Mage_Core_Block_Abstract
 {
-    protected ?array $_options = [];
+    /**
+     * The options, each one as an array, or as a label keyed by its value
+     *
+     * @var array<array-key, HtmlSelectOption|string>
+     */
+    protected array $_options = [];
 
     /**
      * Get options of the element
      *
-     * @return array
+     * @return array<array-key, HtmlSelectOption|string>
      */
-    public function getOptions()
+    public function getOptions(): array
     {
         return $this->_options;
     }
@@ -27,17 +37,16 @@ class Mage_Core_Block_Html_Select extends Mage_Core_Block_Abstract
     /**
      * Set options for the HTML select
      *
-     * @param array $options
-     * @return $this
+     * @param array<array-key, HtmlSelectOption|string> $options
      */
-    public function setOptions($options)
+    public function setOptions(array $options): static
     {
         $this->_options = $options;
         return $this;
     }
 
     /**
-     * @param array<string, string|int|float|array<string, string|int|float>> $params HTML attributes
+     * @param HtmlSelectParams $params HTML attributes
      */
     public function addOption(string|int $value, string $label, array $params = []): static
     {
@@ -171,11 +180,9 @@ class Mage_Core_Block_Html_Select extends Mage_Core_Block_Abstract
     /**
      * Return option HTML node
      *
-     * @param array $option
-     * @param bool $selected
-     * @return string
+     * @param array{value: int|string, label: string, params?: HtmlSelectParams|scalar|null} $option
      */
-    protected function _optionToHtml($option, $selected = false)
+    protected function _optionToHtml(array $option, bool $selected = false): string
     {
         $selectedHtml = $selected ? ' selected="selected"' : '';
         if ($this->getIsRenderToJsTemplate() === true) {
@@ -247,11 +254,17 @@ class Mage_Core_Block_Html_Select extends Mage_Core_Block_Abstract
         return $this->setData('name', $value);
     }
 
+    /**
+     * @return array<int|string>|int|string|null
+     */
     public function getValue(): array|int|string|null
     {
         return $this->getData('value');
     }
 
+    /**
+     * @param array<int|string>|int|string|null $value
+     */
     public function setValue(array|int|string|null $value): static
     {
         return $this->setData('value', $value);

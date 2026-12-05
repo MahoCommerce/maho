@@ -10,6 +10,9 @@
 
 class Mage_Wishlist_Model_Config_Source_Summary
 {
+    /**
+     * @return list<array{value: int, label: string}>
+     */
     public function toOptionArray(): array
     {
         return [

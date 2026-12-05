@@ -10,6 +10,9 @@
 
 declare(strict_types=1);
 
+/**
+ * @phpstan-import-type ConnectionConfig from \Maho\Db\Adapter\AdapterInterface
+ */
 abstract class Mage_Core_Model_Resource_Type_Db extends Mage_Core_Model_Resource_Type_Abstract
 {
     public function __construct()
@@ -18,8 +21,7 @@ abstract class Mage_Core_Model_Resource_Type_Db extends Mage_Core_Model_Resource
     }
 
     /**
-     * @param array $config Connection config
-     * @return \Maho\Db\Adapter\AdapterInterface
+     * @param ConnectionConfig $config Connection config
      */
-    abstract public function getConnection($config);
+    abstract public function getConnection(array $config): \Maho\Db\Adapter\AdapterInterface;
 }

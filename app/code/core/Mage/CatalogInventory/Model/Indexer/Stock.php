@@ -26,7 +26,7 @@ class Mage_CatalogInventory_Model_Indexer_Stock extends Mage_Index_Model_Indexer
     public const string EVENT_MATCH_RESULT_KEY = 'cataloginventory_stock_match_result';
 
     /**
-     * @var array
+     * @var array<string, list<string>>
      */
     #[\Override]
     protected $_matchedEntities = [
@@ -55,9 +55,9 @@ class Mage_CatalogInventory_Model_Indexer_Stock extends Mage_Index_Model_Indexer
     /**
      * Related config settings
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_relatedConfigSettings = [
+    protected array $_relatedConfigSettings = [
         Mage_CatalogInventory_Model_Stock_Item::XML_PATH_MANAGE_STOCK,
         Mage_CatalogInventory_Helper_Data::XML_PATH_SHOW_OUT_OF_STOCK,
     ];
@@ -367,6 +367,9 @@ class Mage_CatalogInventory_Model_Indexer_Stock extends Mage_Index_Model_Indexer
         return true;
     }
 
+    /**
+     * @return array<int|string>|null
+     */
     #[\Override]
     public function getBatchEntityIds(Mage_Index_Model_Event $event): ?array
     {

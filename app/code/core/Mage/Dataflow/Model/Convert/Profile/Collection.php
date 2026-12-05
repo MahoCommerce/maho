@@ -14,6 +14,9 @@ class Mage_Dataflow_Model_Convert_Profile_Collection
 
     protected ?object $_containers = null;
 
+    /**
+     * @var array<string, Mage_Dataflow_Model_Convert_Profile_Interface>
+     */
     protected array $_profiles = [];
 
     protected string $_simplexmlDefaultClass = \Maho\Simplexml\Element::class;
@@ -49,6 +52,9 @@ class Mage_Dataflow_Model_Convert_Profile_Collection
         return $container;
     }
 
+    /**
+     * @return array<string, Mage_Dataflow_Model_Convert_Profile_Interface>
+     */
     public function getProfiles(): array
     {
         return $this->_profiles;
