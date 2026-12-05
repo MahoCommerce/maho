@@ -20,14 +20,12 @@ class Mage_Sales_Block_Order_Email_Items_Order_Grouped extends Mage_Sales_Block_
     #[\Override]
     protected function _toHtml()
     {
-        if ($this->getItem()->getOrderItem()) {
-            $item = $this->getItem()->getOrderItem();
-        } else {
-            $item = $this->getItem();
-        }
+        // The invoice and credit memo emails give an item of the document, which getItem() does not accept
+        $documentItem = $this->getData('item');
+        $item = $documentItem->getOrderItem() ?: $documentItem;
         if ($productType = $item->getRealProductType()) {
             $renderer = $this->getRenderedBlock()->getItemRenderer($productType);
-            $renderer->setItem($this->getItem());
+            $renderer->setItem($documentItem);
             return $renderer->toHtml();
         }
         return parent::_toHtml();
