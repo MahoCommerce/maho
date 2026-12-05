@@ -194,7 +194,7 @@ class Mage_ImportExport_Block_Adminhtml_Import_Frame_Result extends Mage_Adminht
     public function getResponseJson()
     {
         // add messages HTML if it is not already specified
-        if (!isset($this->_actions['import_validation_messages'])) {
+        if (!isset($this->_actions['innerHTML']['import_validation_messages'])) {
             $this->addAction('innerHTML', 'import_validation_messages', $this->getMessagesHtml());
         }
         return Mage::helper('core')->jsonEncode($this->_actions);
