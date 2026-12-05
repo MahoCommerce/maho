@@ -45,6 +45,9 @@ class Mage_Catalog_Model_Category_Dynamic_Processor
         return $this;
     }
 
+    /**
+     * @return array<int, Mage_Catalog_Model_Category_Dynamic_Rule>
+     */
     protected function getRulesForCategory(int $categoryId): array
     {
         /** @var Mage_Catalog_Model_Resource_Category_Dynamic_Rule_Collection $collection */
@@ -60,6 +63,9 @@ class Mage_Catalog_Model_Category_Dynamic_Processor
      *
      * Each rule resolves its own matches (see the rule's parent resolution setting) before the rules
      * are intersected, so only products wanted by every rule end up in the category.
+     *
+     * @param array<int, Mage_Catalog_Model_Category_Dynamic_Rule> $rules
+     * @return list<int>
      */
     protected function getMatchingProductIds(array $rules, Mage_Catalog_Model_Category $category): array
     {
@@ -78,6 +84,9 @@ class Mage_Catalog_Model_Category_Dynamic_Processor
         return array_values(array_unique($allProductIds ?? []));
     }
 
+    /**
+     * @param list<int> $productIds
+     */
     protected function updateCategoryProducts(Mage_Catalog_Model_Category $category, array $productIds): self
     {
         // Get current category products, positions included: manual ordering set in Category > Products
