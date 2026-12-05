@@ -13,6 +13,12 @@
  *
  * @package    Mage_Catalog
  *
+ * A price row comes from the price table, from the admin product form or from the price service. It holds
+ * website_id, cust_group and price. A tier price row holds price_qty too. A row of the table holds price_id,
+ * all_groups and is_percent. A row of the form can hold delete and is_percent. afterLoad() adds website_price.
+ *
+ * @phpstan-type PriceRow array<string, string|int|float|null>
+ *
  * @method Mage_Catalog_Model_Resource_Product_Attribute_Backend_Groupprice _getResource()
  * @method Mage_Catalog_Model_Resource_Eav_Attribute getAttribute()
  *
@@ -78,7 +84,7 @@ abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract 
     /**
      * Get additional unique fields
      *
-     * @param array<string, mixed> $objectArray
+     * @param PriceRow $objectArray
      * @return array<string, float>
      */
     protected function _getAdditionalUniqueFields(array $objectArray): array
@@ -182,7 +188,7 @@ abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract 
      * Add an error to $errors for each value of $priceRow that the store cannot use: a negative price,
      * a website or a customer group that does not exist.
      *
-     * @param array<string, mixed> $priceRow
+     * @param PriceRow $priceRow
      */
     protected function _validatePriceRow(array $priceRow, Mage_Core_Exception_Input $errors): void
     {
@@ -205,8 +211,8 @@ abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract 
     /**
      * Prepare group prices data for website
      *
-     * @param array<array-key, array<string, mixed>> $priceData
-     * @return array<array-key, array<string, mixed>>
+     * @param array<array-key, PriceRow> $priceData
+     * @return array<array-key, PriceRow>
      */
     public function preparePriceData(array $priceData, ?string $productTypeId, int $websiteId): array
     {

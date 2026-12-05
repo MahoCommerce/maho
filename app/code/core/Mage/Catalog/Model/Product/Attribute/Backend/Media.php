@@ -11,7 +11,10 @@
 declare(strict_types=1);
 
 /**
+ * An image of the gallery data comes from the gallery table, from the JSON of the admin gallery or from addImage().
+ *
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * @phpstan-type GalleryImage array{file: string, ...<string, string|int|float|bool|null>}
  * @extends Mage_Eav_Model_Entity_Attribute_Backend_Abstract<Mage_Catalog_Model_Product>
  */
 class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_Entity_Attribute_Backend_Abstract
@@ -466,7 +469,7 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
     /**
      * Retrieve image from gallery
      *
-     * @return array<string, mixed>|false
+     * @return GalleryImage|false
      */
     public function getImage(Mage_Catalog_Model_Product $product, string $file): array|false
     {

@@ -30,7 +30,7 @@ class Mage_Catalog_Model_Resource_Product_Link extends Mage_Core_Model_Resource_
     /**
      * Save Product Links process
      *
-     * @param array<int, array<string, mixed>> $data The attribute values of each link, by the ID of the linked product
+     * @param array<int, array<string, string|int|float|null>> $data The value of each link attribute (position, qty), by attribute code and by the ID of the linked product
      */
     public function saveProductLinks(Mage_Catalog_Model_Product $product, array $data, int $typeId): static
     {
@@ -215,7 +215,7 @@ class Mage_Catalog_Model_Resource_Product_Link extends Mage_Core_Model_Resource_
     /**
      * Save grouped product relations
      *
-     * @param array<int, array<string, mixed>> $data The attribute values of each link, by the ID of the linked product
+     * @param array<int, array<string, string|int|float|null>> $data The value of each link attribute (position, qty), by attribute code and by the ID of the linked product
      */
     public function saveGroupedLinks(Mage_Catalog_Model_Product $product, array $data, int $typeId): static
     {

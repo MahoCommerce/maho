@@ -11,7 +11,7 @@
 declare(strict_types=1);
 
 /**
- * @phpstan-type OptionInfo array{value: string|list<string>, option_value?: string, ...<string, mixed>}
+ * @phpstan-type OptionInfo array{value: string|list<string>, option_value?: string, ...<array-key, string|int|bool|list<string>>}
  * @phpstan-type ProductOptionMap array<int|string, array{option_id: int|string, values: array<int|string, int>}>
  *
  * @method array<int|string, mixed>|int|string|null getUserValue()

@@ -11,7 +11,12 @@
 declare(strict_types=1);
 
 /**
+ * FileInfo is the stored value of a file option, which this class writes and reads back from the quote, the order
+ * or the buy request. getFormattedOptionValue() adds the url. A value that an extension stored can hold other keys.
+ *
  * @phpstan-import-type OptionInfo from Mage_Catalog_Model_Product_Option_Type_Default
+ * @phpstan-type UrlParams array<string, string|int|bool>
+ * @phpstan-type FileInfo array{type?: string, title?: string, quote_path?: string, order_path?: string, fullpath?: string, size?: int, width?: int, height?: int, secret_key?: string, url?: array{route: string, params: UrlParams}, ...<string, string|int|float|bool|null>}
  */
 class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Product_Option_Type_Default
 {
@@ -94,7 +99,7 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
      * Returns file info array if we need to get file from already existing file.
      * Or returns null, if we need to get file from uploaded array.
      *
-     * @return array<string, mixed>|null
+     * @return FileInfo|null
      * @throws Mage_Core_Exception
      */
     protected function _getCurrentConfigFileInfo(): ?array
@@ -324,7 +329,7 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
     /**
      * Validate file
      *
-     * @param array<string, mixed> $optionValue
+     * @param FileInfo $optionValue
      * @throws Mage_Core_Exception
      */
     protected function _validateFile(array $optionValue): bool
@@ -487,7 +492,7 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
     /**
      * Format File option html
      *
-     * @param string|array<string, mixed> $optionValue Serialized string of option data or its data array
+     * @param string|FileInfo $optionValue Serialized string of option data or its data array
      * @throws Mage_Core_Exception
      */
     protected function _getOptionHtml(string|array $optionValue): string
@@ -520,8 +525,8 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
     /**
      * Create a value from a storable representation
      *
-     * @param string|array<string, mixed> $value
-     * @return array<string, mixed>
+     * @param string|FileInfo $value
+     * @return FileInfo
      */
     protected function _unserializeValue(string|array $value): array
     {
@@ -808,7 +813,7 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
     /**
      * Return URL for option file download
      *
-     * @param array<string, mixed> $params
+     * @param UrlParams $params
      * @throws Mage_Core_Model_Store_Exception
      */
     protected function _getOptionDownloadUrl(string $route, array $params): string
@@ -1079,7 +1084,7 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
     }
 
     /**
-     * @return array<string, mixed>|null
+     * @return UrlParams|null
      */
     public function getCustomOptionUrlParams(): ?array
     {

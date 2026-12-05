@@ -11,6 +11,8 @@
 declare(strict_types=1);
 
 /**
+ * @phpstan-import-type OptionValueRow from Mage_Catalog_Model_Product_Option
+ *
  * @method Mage_Catalog_Model_Resource_Product_Option_Value_Collection getCollection()
  * @method Mage_Catalog_Model_Resource_Product_Option_Value _getResource()
  * @method Mage_Catalog_Model_Resource_Product_Option_Value getResource()
@@ -20,7 +22,7 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
     /**
      * The value rows of the option save, as the admin form or the API sends them
      *
-     * @var list<array<string, mixed>>
+     * @var list<OptionValueRow>
      */
     protected array $_values = [];
 
@@ -35,7 +37,7 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param array<string, mixed> $value
+     * @param OptionValueRow $value
      */
     public function addValue(array $value): static
     {
@@ -44,7 +46,7 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @return list<array<string, mixed>>
+     * @return list<OptionValueRow>
      */
     public function getValues(): array
     {
@@ -52,7 +54,7 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param list<array<string, mixed>> $values
+     * @param list<OptionValueRow> $values
      */
     public function setValues(array $values): static
     {
@@ -206,7 +208,7 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
     /**
      * Prepare array of option values for duplicate
      *
-     * @return array<string, mixed>
+     * @return OptionValueRow
      */
     public function prepareValueForDuplicate(): array
     {

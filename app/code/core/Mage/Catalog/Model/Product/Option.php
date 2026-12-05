@@ -15,6 +15,12 @@ declare(strict_types=1);
  *
  * @package    Mage_Catalog
  *
+ * An option row and a value row come from the admin product form, the custom option service, the SOAP API or the
+ * data of a loaded option. Only an option row of the select group holds values.
+ *
+ * @phpstan-type OptionValueRow array<string, string|int|float|bool|null>
+ * @phpstan-type OptionRow array{values?: array<array-key, OptionValueRow>, ...<string, string|int|float|bool|null>}
+ *
  * @method Mage_Catalog_Model_Resource_Product_Option _getResource()
  * @method Mage_Catalog_Model_Resource_Product_Option getResource()
  * @method Mage_Catalog_Model_Resource_Product_Option_Collection getCollection()
@@ -62,7 +68,7 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
     /**
      * The option rows of the product save, as the admin form or the API sends them
      *
-     * @var list<array<string, mixed>>
+     * @var list<OptionRow>
      */
     protected array $_options = [];
 
@@ -149,7 +155,7 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
     /**
      * Add option for save it
      *
-     * @param array<string, mixed> $option
+     * @param OptionRow $option
      */
     public function addOption(array $option): static
     {
@@ -160,7 +166,7 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
     /**
      * Get all options
      *
-     * @return list<array<string, mixed>>
+     * @return list<OptionRow>
      */
     public function getOptions(): array
     {
@@ -170,7 +176,7 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
     /**
      * Set options for array
      *
-     * @param list<array<string, mixed>> $options
+     * @param list<OptionRow> $options
      */
     public function setOptions(array $options): static
     {
@@ -517,7 +523,7 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
     /**
      * Prepare array of options for duplicate
      *
-     * @return array<string, mixed>
+     * @return OptionRow
      */
     public function prepareOptionForDuplicate(): array
     {

@@ -8,6 +8,9 @@
  * @package Mage_Catalog
  */
 
+/**
+ * @phpstan-import-type PriceRow from Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract
+ */
 class Mage_Catalog_Model_Product_Attribute_Backend_Tierprice extends Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract
 {
     /**
@@ -23,7 +26,7 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Tierprice extends Mage_Catalo
     /**
      * Add price qty to unique fields
      *
-     * @param array<string, mixed> $objectArray
+     * @param PriceRow $objectArray
      * @return array<string, float>
      */
     #[\Override]

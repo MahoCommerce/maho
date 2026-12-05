@@ -13,6 +13,7 @@ declare(strict_types=1);
 /**
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  * @phpstan-type PriceRow array{product_super_attribute_id: int|string|null, value_index: int|string, label: string, default_label: string, store_label: string, is_percent: DbValue, pricing_value: DbValue, use_default_value: bool, order: int, value_id?: DbValue}
+ * @phpstan-type ValueRow array{value_index?: int|string, pricing_value?: string|int|float|null, is_percent?: string|int|null, use_default_value?: bool, ...<string, string|int|float|bool|null>}
  *
  * @method Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute _getResource()
  * @method Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute getResource()
@@ -164,7 +165,9 @@ class Mage_Catalog_Model_Product_Type_Configurable_Attribute extends Mage_Core_M
     }
 
     /**
-     * @return array<array-key, array<string, mixed>>|null
+     * The price of each value of the attribute, as the admin product form sends them
+     *
+     * @return list<ValueRow>|null
      */
     public function getValues(): ?array
     {
