@@ -154,7 +154,6 @@ parameters:
                 - app/code/core/Mage/Core/Exception.php
                 - app/code/core/Mage/Core/Helper/Abstract.php
                 - app/code/core/Mage/Core/Helper/Data.php
-                - app/code/core/Mage/Core/Helper/Js.php
                 - app/code/core/Mage/Core/Helper/Url.php
                 - app/code/core/Mage/Core/Model/Abstract.php
                 - app/code/core/Mage/Core/Model/App.php
@@ -180,6 +179,5 @@ parameters:
                 - app/code/core/Mage/Core/Model/Store.php
                 - app/code/core/Mage/Core/Model/Template.php
                 - app/code/core/Mage/Core/Model/Translate.php
-                - app/code/core/Mage/Core/Model/Url.php
                 - app/code/core/Mage/Sales/*
                 - app/code/core/Mage/Shipping/*

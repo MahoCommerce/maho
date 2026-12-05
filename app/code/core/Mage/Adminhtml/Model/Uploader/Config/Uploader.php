@@ -30,11 +30,17 @@ class Mage_Adminhtml_Model_Uploader_Config_Uploader extends Mage_Adminhtml_Model
         return $this->setData('file_parameter_name', $value);
     }
 
+    /**
+     * @param array<string, string>|null $value
+     */
     public function setQuery(?array $value): static
     {
         return $this->setData('query', $value);
     }
 
+    /**
+     * @param array<string, string>|null $value
+     */
     public function setHeaders(?array $value): static
     {
         return $this->setData('headers', $value);

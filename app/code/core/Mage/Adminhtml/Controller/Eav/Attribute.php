@@ -229,6 +229,7 @@ abstract class Mage_Adminhtml_Controller_Eav_Attribute extends Mage_Adminhtml_Co
      * Return the attribute of the attribute_id parameter, or a new attribute, with the values of the posted form.
      *
      * @throws Mage_Core_Exception_NoSuchEntity when the attribute is not an attribute of the entity type of the page
+     * @param array<string, mixed> $data
      * @throws Mage_Core_Exception_Forbidden when the page does not manage the attribute
      */
     protected function buildAttribute(array $data): Mage_Eav_Model_Entity_Attribute
@@ -279,6 +280,9 @@ abstract class Mage_Adminhtml_Controller_Eav_Attribute extends Mage_Adminhtml_Co
 
     /**
      * Set the values that a subclass needs before the attribute is saved.
+     *
+     * @param array<string, mixed> $data
+     * @return array<string, mixed>
      */
     protected function prepareSaveData(array $data, Mage_Eav_Model_Entity_Attribute $model): array
     {
