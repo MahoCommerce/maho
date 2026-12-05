@@ -8,6 +8,9 @@
  * @package Mage_Downloadable
  */
 
+/**
+ * @phpstan-import-type ProductOptions from Mage_Sales_Model_Order_Item
+ */
 class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Virtual
 {
     public const string TYPE_DOWNLOADABLE = 'downloadable';
@@ -366,7 +369,7 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
      * Prepare additional options/information for order item which will be
      * created from this product
      *
-     * @return array<string, mixed>
+     * @return ProductOptions
      */
     #[\Override]
     public function getOrderOptions(?Mage_Catalog_Model_Product $product = null): array

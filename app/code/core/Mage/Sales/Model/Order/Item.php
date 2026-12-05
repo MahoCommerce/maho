@@ -11,6 +11,33 @@
 declare(strict_types=1);
 
 /**
+ * The product options of an order item, as the type of the product gives them in getOrderOptions():
+ * - info_buyRequest: the buy request of the customer
+ * - options and additional_options: the custom options and the display notes of the item
+ * - super_product_config: the grouped product that added the item
+ * - attributes_info, simple_name and simple_sku: the chosen variant of a configurable product
+ * - bundle_options: the chosen selections of a bundle product, by option ID
+ * - bundle_selection_attributes: the serialized data of one selection of a bundle product
+ * - product_calculations and shipment_type: whether the parent item or the child items carry the price and the shipment
+ * - links, is_downloadable and real_product_type: the bought links of a downloadable product
+ * @phpstan-type ProductOptions array{
+ *     info_buyRequest?: array<string, mixed>,
+ *     options?: list<ItemOption>,
+ *     additional_options?: list<ItemOption>,
+ *     super_product_config?: array{product_code: ?string, product_type: string, product_id: ?int},
+ *     attributes_info?: list<array{label: string, value: string|list<string>}>,
+ *     simple_name?: ?string,
+ *     simple_sku?: ?string,
+ *     bundle_options?: array<int|string, array{option_id: int|string, label: ?string, value: list<array{title: ?string, qty: float|string, price: float}>}>,
+ *     bundle_selection_attributes?: string,
+ *     product_calculations?: int,
+ *     shipment_type?: ?int,
+ *     links?: list<string>,
+ *     is_downloadable?: bool,
+ *     real_product_type?: string,
+ * }
+ * @phpstan-import-type ItemOption from Mage_Catalog_Helper_Product_Configuration
+ *
  * @method Mage_Sales_Model_Resource_Order_Item _getResource()
  * @method Mage_Sales_Model_Resource_Order_Item getResource()
  * @method Mage_Sales_Model_Resource_Order_Item_Collection getCollection()
@@ -432,7 +459,7 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
     /**
      * Set product options
      *
-     * @param array<string, mixed> $options
+     * @param ProductOptions $options
      */
     public function setProductOptions(array $options): static
     {
@@ -443,13 +470,12 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
     /**
      * Get product options array
      *
-     * @return array<string, mixed>
+     * @return ProductOptions
      */
     public function getProductOptions()
     {
         if ($options = $this->_getData('product_options')) {
-            $options = Mage::helper('core/string')->unserialize($options);
-            return is_array($options) ? $options : [];
+            return Mage::helper('core/string')->unserialize($options) ?: [];
         }
         return [];
     }
@@ -465,12 +491,11 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
     /**
      * Display-only notes attached to the item, always a list.
      *
-     * @return array<int, array<string, mixed>>
+     * @return list<ItemOption>
      */
     public function getProductAdditionalOptions(): array
     {
-        $options = $this->getProductOptionByCode('additional_options');
-        return is_array($options) ? $options : [];
+        return $this->getProductOptions()['additional_options'] ?? [];
     }
 
     /**
