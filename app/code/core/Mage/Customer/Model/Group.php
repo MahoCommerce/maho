@@ -52,6 +52,9 @@ class Mage_Customer_Model_Group extends Mage_Core_Model_Abstract
     #[\Override]
     protected $_eventObject = 'object';
 
+    /**
+     * @var array<int, int|string|null>
+     */
     protected static array $_taxClassIds = [];
 
     #[\Override]

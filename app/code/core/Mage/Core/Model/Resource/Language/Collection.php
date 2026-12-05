@@ -28,10 +28,10 @@ class Mage_Core_Model_Resource_Language_Collection extends Mage_Core_Model_Resou
     /**
      * Convert items array to hash for select options
      *
-     * @return  array
+     * @return array<string, string>
      */
     #[\Override]
-    public function toOptionHash()
+    public function toOptionHash(): array
     {
         return $this->_toOptionHash('language_code', 'language_title');
     }

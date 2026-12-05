@@ -23,11 +23,10 @@ class Mage_Bundle_Model_Resource_Indexer_Stock extends Mage_CatalogInventory_Mod
     /**
      * Prepare stock status per Bundle options, website and stock
      *
-     * @param int|array $entityIds
+     * @param array<int>|null $entityIds
      * @param bool $usePrimaryTable use primary or temporary index table
-     * @return $this
      */
-    protected function _prepareBundleOptionStockData($entityIds = null, $usePrimaryTable = false)
+    protected function _prepareBundleOptionStockData(?array $entityIds = null, bool $usePrimaryTable = false): static
     {
         $this->_cleanBundleOptionStockData($entityIds);
         $idxTable = $usePrimaryTable ? $this->getMainTable() : $this->getIdxTable();
@@ -92,12 +91,11 @@ class Mage_Bundle_Model_Resource_Indexer_Stock extends Mage_CatalogInventory_Mod
     /**
      * Get the select object for get stock status by product ids
      *
-     * @param int|array $entityIds
+     * @param array<int>|null $entityIds
      * @param bool $usePrimaryTable use primary or temporary index table
-     * @return Maho\Db\Select
      */
     #[\Override]
-    protected function _getStockStatusSelect($entityIds = null, $usePrimaryTable = false)
+    protected function _getStockStatusSelect(?array $entityIds = null, bool $usePrimaryTable = false): \Maho\Db\Select
     {
         $this->_prepareBundleOptionStockData($entityIds, $usePrimaryTable);
 
@@ -165,11 +163,10 @@ class Mage_Bundle_Model_Resource_Indexer_Stock extends Mage_CatalogInventory_Mod
     /**
      * Prepare stock status data in temporary index table
      *
-     * @param int|array $entityIds  the product limitation
-     * @return $this
+     * @param array<int>|null $entityIds  the product limitation
      */
     #[\Override]
-    protected function _prepareIndexTable($entityIds = null)
+    protected function _prepareIndexTable(?array $entityIds = null): static
     {
         parent::_prepareIndexTable($entityIds);
         $this->_cleanBundleOptionStockData($entityIds);
@@ -180,11 +177,10 @@ class Mage_Bundle_Model_Resource_Indexer_Stock extends Mage_CatalogInventory_Mod
     /**
      * Update Stock status index by product ids
      *
-     * @param array|int $entityIds
-     * @return $this
+     * @param array<int> $entityIds
      */
     #[\Override]
-    protected function _updateIndex($entityIds)
+    protected function _updateIndex(array $entityIds): static
     {
         parent::_updateIndex($entityIds);
         $this->_cleanBundleOptionStockData($entityIds);
@@ -195,9 +191,9 @@ class Mage_Bundle_Model_Resource_Indexer_Stock extends Mage_CatalogInventory_Mod
     /**
      * Clean temporary bundle options stock data of $entityIds, or of all products when it is null
      *
-     * @return $this
+     * @param array<int>|null $entityIds
      */
-    protected function _cleanBundleOptionStockData(int|array|null $entityIds = null)
+    protected function _cleanBundleOptionStockData(?array $entityIds = null): static
     {
         $adapter = $this->_getWriteAdapter();
         $adapter->delete(

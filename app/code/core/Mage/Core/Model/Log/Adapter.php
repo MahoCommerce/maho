@@ -20,16 +20,16 @@ class Mage_Core_Model_Log_Adapter
     /**
      * Data to log
      *
-     * @var array
+     * @var array<string, mixed>
      */
-    protected $_data = [];
+    protected array $_data = [];
 
     /**
      * Fields that should be replaced in debug data with '***'
      *
-     * @var array
+     * @var array<string>
      */
-    protected $_debugReplacePrivateDataKeys = [];
+    protected array $_debugReplacePrivateDataKeys = [];
 
     /**
      * Set log file name
@@ -65,11 +65,9 @@ class Mage_Core_Model_Log_Adapter
     /**
      * Log data setter
      *
-     * @param string|array $key
-     * @param mixed $value
-     * @return $this
+     * @param string|array<string, mixed> $key
      */
-    public function setData($key, $value = null)
+    public function setData(string|array $key, mixed $value = null): static
     {
         if (is_array($key)) {
             $this->_data = $key;
@@ -82,14 +80,10 @@ class Mage_Core_Model_Log_Adapter
     /**
      * Setter for private data keys, that should be replaced in debug data with '***'
      *
-     * @param array $keys
-     * @return $this
+     * @param array<string> $keys
      */
-    public function setFilterDataKeys($keys)
+    public function setFilterDataKeys(array $keys): static
     {
-        if (!is_array($keys)) {
-            $keys = [$keys];
-        }
         $this->_debugReplacePrivateDataKeys = $keys;
         return $this;
     }
@@ -102,7 +96,7 @@ class Mage_Core_Model_Log_Adapter
      */
     protected function _filterDebugData($debugData)
     {
-        if (is_array($debugData) && is_array($this->_debugReplacePrivateDataKeys)) {
+        if (is_array($debugData)) {
             foreach (array_keys($debugData) as $key) {
                 if (in_array($key, $this->_debugReplacePrivateDataKeys)) {
                     $debugData[$key] = '****';

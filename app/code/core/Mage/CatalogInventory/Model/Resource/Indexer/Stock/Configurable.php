@@ -13,12 +13,11 @@ class Mage_CatalogInventory_Model_Resource_Indexer_Stock_Configurable extends Ma
     /**
      * Get the select object for get stock status by product ids
      *
-     * @param int|array $entityIds
+     * @param array<int>|null $entityIds
      * @param bool $usePrimaryTable use primary or temporary index table
-     * @return Maho\Db\Select
      */
     #[\Override]
-    protected function _getStockStatusSelect($entityIds = null, $usePrimaryTable = false)
+    protected function _getStockStatusSelect(?array $entityIds = null, bool $usePrimaryTable = false): \Maho\Db\Select
     {
         $adapter  = $this->_getWriteAdapter();
         $idxTable = $usePrimaryTable ? $this->getMainTable() : $this->getIdxTable();
