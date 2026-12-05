@@ -51,7 +51,7 @@ class Mage_Downloadable_Helper_File extends Mage_Core_Helper_Abstract
     public function moveFileFromTmp(string $baseTmpPath, string $basePath, array $file): string
     {
         if (isset($file[0])) {
-            $fileName = $file[0]['file'] ?? null;
+            $fileName = $file[0]['file'];
             if (!is_string($fileName) || \Maho\Io::getPathWithinMount(Mage::getStorage('downloadable'), $basePath, $fileName) === null) {
                 Mage::throwException(Mage::helper('downloadable')->__('An error occurred while saving the file(s).'));
             }
