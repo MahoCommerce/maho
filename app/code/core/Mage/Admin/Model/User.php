@@ -22,6 +22,7 @@ declare(strict_types=1);
  * @method $this unsPasswordConfirmation()
  *
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * @phpstan-type UserExtra array{configState?: array<string, string|int>, indirect_login?: bool, ...<string, mixed>}
  */
 class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
 {
@@ -156,7 +157,7 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
     /**
      * Save admin user extra data (like configuration sections state)
      *
-     * @param array<string, mixed> $data
+     * @param UserExtra $data
      */
     public function saveExtra(array $data): static
     {
@@ -955,7 +956,7 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @return array<string, mixed>|string|null
+     * @return UserExtra|string|null
      */
     public function getExtra(): array|string|null
     {
@@ -963,7 +964,7 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param array<string, mixed>|string|null $value
+     * @param UserExtra|string|null $value
      */
     public function setExtra(array|string|null $value): static
     {
