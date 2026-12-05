@@ -183,7 +183,8 @@ class Mage_Adminhtml_System_ConfigController extends Mage_Adminhtml_Controller_A
             );
         }
 
-        $this->_saveState($this->getRequest()->getPost('config_state'));
+        $configState = $this->getRequest()->getPost('config_state');
+        $this->_saveState(is_array($configState) ? $configState : null);
 
         $this->_redirect('*/*/edit', ['_current' => ['section', 'website', 'store']]);
     }
