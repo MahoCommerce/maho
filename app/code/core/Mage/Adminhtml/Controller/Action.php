@@ -345,20 +345,17 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
     }
 
     /**
-     * Validate request parameter
+     * Tell whether the request value $param matches $pattern. A value that is not a string or null does not match.
      *
-     * @param string $param - request parameter
      * @param string $pattern - pattern that should be contained in parameter
-     *
-     * @return bool
      */
-    protected function _validateRequestParam($param, $pattern = '')
+    protected function _validateRequestParam(mixed $param, string $pattern = ''): bool
     {
-        $pattern = empty($pattern) ? '/^[a-z0-9\-\_\/]*$/si' : $pattern;
-        if (preg_match($pattern, $param)) {
-            return true;
+        if (!is_string($param) && $param !== null) {
+            return false;
         }
-        return false;
+        $pattern = empty($pattern) ? '/^[a-z0-9\-\_\/]*$/si' : $pattern;
+        return preg_match($pattern, (string) $param) === 1;
     }
 
     /**
