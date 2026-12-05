@@ -49,6 +49,9 @@ class Mage_Sales_Model_Resource_Order_Shipment_Collection extends Mage_Sales_Mod
     #[\Override]
     protected function _afterLoad()
     {
+        foreach ($this->_items as $item) {
+            $this->getResource()->unserializeFields($item);
+        }
         $this->walk('afterLoad');
 
         return $this;
