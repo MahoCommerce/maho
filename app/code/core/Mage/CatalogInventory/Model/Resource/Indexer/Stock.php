@@ -273,7 +273,7 @@ class Mage_CatalogInventory_Model_Resource_Indexer_Stock extends Mage_Catalog_Mo
      *
      * @return array<int|string, DbValue>
      */
-    public function getProductParentsByChild(int|string $childId): array
+    public function getProductParentsByChild(int|string|null $childId): array
     {
         $write = $this->_getWriteAdapter();
         $select = $write->select()
