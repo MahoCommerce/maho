@@ -35,9 +35,9 @@ class Mage_Tax_Service_Rule
      */
     public function save(Mage_Tax_Model_Calculation_Rule $rule): Mage_Tax_Model_Calculation_Rule
     {
-        $rateIds = array_map(intval(...), (array) $rule->getTaxRate());
-        $customerClassIds = array_map(intval(...), (array) $rule->getTaxCustomerClass());
-        $productClassIds = array_map(intval(...), (array) $rule->getTaxProductClass());
+        $rateIds = $rule->getTaxRate() ?? [];
+        $customerClassIds = $rule->getTaxCustomerClass() ?? [];
+        $productClassIds = $rule->getTaxProductClass() ?? [];
         if ($rateIds !== [] && $customerClassIds !== [] && $productClassIds !== []) {
             $codes = array_diff($rule->fetchRuleCodes($rateIds, $customerClassIds, $productClassIds), [$rule->getOrigData('code')]);
             if ($codes !== []) {

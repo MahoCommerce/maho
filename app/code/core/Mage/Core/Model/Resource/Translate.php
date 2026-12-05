@@ -19,11 +19,9 @@ class Mage_Core_Model_Resource_Translate extends Mage_Core_Model_Resource_Db_Abs
     /**
      * Retrieve translation array for store / locale code
      *
-     * @param int $storeId
-     * @param string|null $locale
-     * @return array
+     * @return array<string|null>
      */
-    public function getTranslationArray($storeId = null, $locale = null)
+    public function getTranslationArray(?int $storeId = null, ?string $locale = null): array
     {
         if (!Mage::isInstalled()) {
             return [];
@@ -53,10 +51,10 @@ class Mage_Core_Model_Resource_Translate extends Mage_Core_Model_Resource_Db_Abs
     /**
      * Retrieve translations array by strings
      *
-     * @param int $storeId
-     * @return array
+     * @param list<string> $strings
+     * @return array<string|null>
      */
-    public function getTranslationArrayByStrings(array $strings, $storeId = null)
+    public function getTranslationArrayByStrings(array $strings, ?int $storeId = null): array
     {
         if (!Mage::isInstalled()) {
             return [];

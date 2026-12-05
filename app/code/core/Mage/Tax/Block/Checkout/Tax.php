@@ -31,6 +31,8 @@ class Mage_Tax_Block_Checkout_Tax extends Mage_Checkout_Block_Total_Default
 
     /**
      * Initialize factory instance
+     *
+     * @param array{factory?: Mage_Core_Model_Factory, ...<string, mixed>} $args
      */
     public function __construct(array $args = [])
     {
@@ -41,9 +43,9 @@ class Mage_Tax_Block_Checkout_Tax extends Mage_Checkout_Block_Total_Default
     /**
      * Get all FPTs
      *
-     * @return array
+     * @return array<array-key, float>
      */
-    public function getAllWeee()
+    public function getAllWeee(): array
     {
         $address = $this->getTotal()->getAddress();
         /** @var Mage_Weee_Helper_Data $helper */

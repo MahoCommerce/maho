@@ -93,4 +93,13 @@ describe('Customer address format checks', function (): void {
         expect($created['json']['message'])->toContain('The selected state/province is not valid for the chosen country.');
     });
 
+    it('rejects a street that is a number with 400', function () use ($usAddress): void {
+        $token = customerToken(createAddressFormatCustomer());
+
+        $created = apiPost('/api/rest/v2/customers/me/addresses', $usAddress(['street' => 123]), $token);
+
+        expect($created['status'])->toBe(400);
+        expect($created['json']['message'] ?? $created['json']['detail'] ?? '')->toContain('street');
+    });
+
 });

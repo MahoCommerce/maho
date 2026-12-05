@@ -11,9 +11,9 @@
 class Mage_Customer_Block_Account_Navigation extends Mage_Core_Block_Template
 {
     /**
-     * @var array
+     * @var array<string, \Maho\DataObject>
      */
-    protected $_links = [];
+    protected array $_links = [];
 
     /**
      * @var false|string
@@ -21,13 +21,9 @@ class Mage_Customer_Block_Account_Navigation extends Mage_Core_Block_Template
     protected $_activeLink = false;
 
     /**
-     * @param string $name
-     * @param string $path
-     * @param string $label
-     * @param array $urlParams
-     * @return $this
+     * @param array<string, mixed> $urlParams
      */
-    public function addLink($name, $path, $label, $urlParams = [])
+    public function addLink(string $name, string $path, string $label, $urlParams = []): static
     {
         $this->_links[$name] = new \Maho\DataObject([
             'name' => $name,
@@ -63,9 +59,9 @@ class Mage_Customer_Block_Account_Navigation extends Mage_Core_Block_Template
     }
 
     /**
-     * @return array
+     * @return array<string, \Maho\DataObject>
      */
-    public function getLinks()
+    public function getLinks(): array
     {
         return $this->_links;
     }

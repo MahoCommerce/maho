@@ -16,9 +16,9 @@ class Mage_Core_Model_Email_Template_Mailer extends \Maho\DataObject
      * List of email infos
      * @see Mage_Core_Model_Email_Info
      *
-     * @var array
+     * @var list<Mage_Core_Model_Email_Info>
      */
-    protected $_emailInfos = [];
+    protected array $_emailInfos = [];
 
     /**
      * Add new email info to corresponding list
@@ -67,10 +67,9 @@ class Mage_Core_Model_Email_Template_Mailer extends \Maho\DataObject
     /**
      * Set email sender
      *
-     * @param string|array $sender
-     * @return $this
+     * @param string|array{name: string, email: string}|null $sender
      */
-    public function setSender($sender)
+    public function setSender(string|array|null $sender): static
     {
         return $this->setData('sender', $sender);
     }
@@ -78,11 +77,11 @@ class Mage_Core_Model_Email_Template_Mailer extends \Maho\DataObject
     /**
      * Get email sender
      *
-     * @return string|array|null
+     * @return string|array{name: string, email: string}|null
      */
-    public function getSender()
+    public function getSender(): string|array|null
     {
-        return $this->_getData('sender');
+        return $this->getData('sender');
     }
 
     /**
@@ -130,9 +129,9 @@ class Mage_Core_Model_Email_Template_Mailer extends \Maho\DataObject
     /**
      * Set template parameters
      *
-     * @return $this
+     * @param array<string, mixed> $templateParams
      */
-    public function setTemplateParams(array $templateParams)
+    public function setTemplateParams(array $templateParams): static
     {
         return $this->setData('template_params', $templateParams);
     }
@@ -140,11 +139,11 @@ class Mage_Core_Model_Email_Template_Mailer extends \Maho\DataObject
     /**
      * Get template parameters
      *
-     * @return array|null
+     * @return array<string, mixed>|null
      */
-    public function getTemplateParams()
+    public function getTemplateParams(): ?array
     {
-        return $this->_getData('template_params');
+        return $this->getData('template_params');
     }
 
     public function getQueue(): ?Mage_Core_Model_Email_Queue

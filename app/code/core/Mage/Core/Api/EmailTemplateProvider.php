@@ -66,6 +66,7 @@ final class EmailTemplateProvider extends CrudProvider
     }
 
     /**
+     * @param array<string, mixed> $context
      * @return TraversablePaginator<EmailTemplate>
      */
     private function listDefaults(array $context): TraversablePaginator

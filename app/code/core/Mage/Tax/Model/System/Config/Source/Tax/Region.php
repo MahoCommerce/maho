@@ -1,6 +1,7 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -15,9 +16,9 @@ class Mage_Tax_Model_System_Config_Source_Tax_Region
     protected $_optionsModel;
 
     /**
-     * @param array $arguments
+     * @param array{region_model?: Mage_Directory_Model_Region} $arguments
      */
-    public function __construct($arguments = [])
+    public function __construct(array $arguments = [])
     {
         $this->_optionsModel = empty($arguments['region_model'])
             ? Mage::getModel('directory/region') : $arguments['region_model'];
@@ -26,11 +27,9 @@ class Mage_Tax_Model_System_Config_Source_Tax_Region
     /**
      * Return list of country's regions as array
      *
-     * @param bool $noEmpty
-     * @param null|string $country
-     * @return array
+     * @return array<int, array{title?: ?string, value: int|string, label: string}>
      */
-    public function toOptionArray($noEmpty = false, $country = null)
+    public function toOptionArray(bool $noEmpty = false, ?string $country = null): array
     {
         $options = $this->_optionsModel->getCollection()
             ->addCountryFilter($country)

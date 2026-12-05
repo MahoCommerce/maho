@@ -11,29 +11,32 @@
 /**
  * Modifier of queries, developed for backwards compatibility on MySQL,
  * while creating foreign keys
+ *
+ * @phpstan-type ColumnType array{type: string, unsigned: bool}
+ * @phpstan-import-type Bind from \Maho\Db\Adapter\AdapterInterface
  */
 class Mage_Core_Model_Resource_Setup_Query_Modifier
 {
     /**
      * MySQL adapter instance
      *
-     * @var Maho\Db\Adapter\Pdo\Mysql
+     * @var Maho\Db\Adapter\AdapterInterface
      */
     protected $_adapter;
 
     /**
      * Types of column we process for foreign keys
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_processedTypes = ['tinyint', 'smallint', 'mediumint', 'int', 'longint'];
+    protected array $_processedTypes = ['tinyint', 'smallint', 'mediumint', 'int', 'longint'];
 
     /**
      * Inits query modifier
      *
-     * @param Maho\Db\Adapter\Pdo\Mysql|array $args
+     * @param array{Maho\Db\Adapter\AdapterInterface} $args
      */
-    public function __construct($args)
+    public function __construct(array $args)
     {
         $this->_adapter = $args[0];
     }
@@ -41,11 +44,9 @@ class Mage_Core_Model_Resource_Setup_Query_Modifier
     /**
      * Returns column definition from CREATE TABLE sql
      *
-     * @param string $sql
-     * @param string $column
-     * @return array
+     * @return ColumnType|null
      */
-    protected function _getColumnDefinitionFromSql($sql, $column)
+    protected function _getColumnDefinitionFromSql(string $sql, string $column): ?array
     {
         $result = null;
         foreach ($this->_processedTypes as $type) {
@@ -98,12 +99,9 @@ class Mage_Core_Model_Resource_Setup_Query_Modifier
     /**
      * Fixes column definition in CREATE TABLE sql to match definition of column it's set to
      *
-     * @param string $sql
-     * @param string $column
-     * @param array $refColumnDefinition
-     * @return $this
+     * @param ColumnType $refColumnDefinition
      */
-    protected function _fixColumnDefinitionInSql(&$sql, $column, $refColumnDefinition)
+    protected function _fixColumnDefinitionInSql(string &$sql, string $column, array $refColumnDefinition): static
     {
         $pos = stripos($sql, "`{$column}`"); // First try to find column directly recorded
         if ($pos === false) {
@@ -156,12 +154,9 @@ class Mage_Core_Model_Resource_Setup_Query_Modifier
     /**
      * Fixes column definition in already existing table, so outgoing foreign key will be successfully set
      *
-     * @param string $table
-     * @param string $column
-     * @param array $refColumnDefinition
-     * @return $this
+     * @param ColumnType $refColumnDefinition
      */
-    protected function _fixColumnDefinitionInTable($table, $column, $refColumnDefinition)
+    protected function _fixColumnDefinitionInTable(string $table, string $column, array $refColumnDefinition): static
     {
         $description = $this->_adapter->fetchAll('DESCRIBE ' . $table);
         foreach ($description as $columnData) {
@@ -194,11 +189,9 @@ class Mage_Core_Model_Resource_Setup_Query_Modifier
     /**
      * Returns column definition from already existing table
      *
-     * @param string $table
-     * @param string $column
-     * @return array|null
+     * @return ColumnType|null
      */
-    protected function _getColumnDefinitionFromTable($table, $column)
+    protected function _getColumnDefinitionFromTable(string $table, string $column): ?array
     {
         $description = $this->_adapter->describeTable($table);
         if (!isset($description[$column])) {
@@ -243,11 +236,9 @@ class Mage_Core_Model_Resource_Setup_Query_Modifier
     /**
      * Processes query, modifies targeted columns to fit foreign keys restrictions
      *
-     * @param string $sql
-     * @param array $bind
-     * @return $this
+     * @param Bind $bind
      */
-    public function processQuery(&$sql, &$bind)
+    public function processQuery(string &$sql, array|int|string|float $bind): static
     {
         // Quick test to skip queries without foreign keys
         if (!stripos($sql, 'foreign')) {
