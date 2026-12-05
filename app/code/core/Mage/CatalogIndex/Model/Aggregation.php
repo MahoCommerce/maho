@@ -40,9 +40,10 @@ class Mage_CatalogIndex_Model_Aggregation extends Mage_Core_Model_Abstract
     /**
      * Get aggregated data by data key and store
      *
+     * @param int|null $store the store ID, or null for the current store
      * @return AggregatedData|null
      */
-    public function getCacheData(string $key, Mage_Core_Model_Store|int|null $store = null): ?array
+    public function getCacheData(string $key, ?int $store = null): ?array
     {
         if (!$this->_isEnabled()) {
             return null;
@@ -62,8 +63,9 @@ class Mage_CatalogIndex_Model_Aggregation extends Mage_Core_Model_Abstract
      *
      * @param AggregatedData $data
      * @param list<string> $tags
+     * @param int|null $store the store ID, or null for the current store
      */
-    public function saveCacheData(array $data, string $key, array $tags, Mage_Core_Model_Store|int|null $store = null): static
+    public function saveCacheData(array $data, string $key, array $tags, ?int $store = null): static
     {
         if (!$this->_isEnabled()) {
             return $this;
@@ -81,13 +83,11 @@ class Mage_CatalogIndex_Model_Aggregation extends Mage_Core_Model_Abstract
      * Delete cached aggregation data
      *
      * @param list<string> $tags
+     * @param int|null $store the store ID, or null for all stores
      */
-    public function clearCacheData(array $tags = [], Mage_Core_Model_Store|int|null $store = null): static
+    public function clearCacheData(array $tags = [], ?int $store = null): static
     {
         $tags    = $this->_processTags($tags);
-        if ($store !== null) {
-            $store = Mage::app()->getStore($store)->getId();
-        }
         $this->_getResource()->clearCacheData($tags, $store);
         return $this;
     }
