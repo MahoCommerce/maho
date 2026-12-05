@@ -84,10 +84,10 @@ class Mage_Catalog_Block_Product_Compare_Sidebar extends Mage_Catalog_Block_Prod
     /**
      * Retrieve block cache tags
      *
-     * @return array
+     * @return array<int, string>
      */
     #[\Override]
-    public function getCacheTags()
+    public function getCacheTags(): array
     {
         $compareItem = Mage::getModel('catalog/product_compare_item');
         foreach ($this->getItems() as $product) {

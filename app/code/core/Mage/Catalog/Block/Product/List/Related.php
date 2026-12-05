@@ -72,10 +72,10 @@ class Mage_Catalog_Block_Product_List_Related extends Mage_Catalog_Block_Product
     /**
      * Get tags array for saving cache
      *
-     * @return array
+     * @return list<string>
      */
     #[\Override]
-    public function getCacheTags()
+    public function getCacheTags(): array
     {
         return array_merge(parent::getCacheTags(), $this->getItemsTags($this->getItems()));
     }

@@ -8,6 +8,12 @@
  * @package Mage_Catalog
  */
 
+/**
+ * @phpstan-import-type StringTree from \Maho\Simplexml\Element
+ *
+ * The default models of an attribute input type, as class aliases.
+ * @phpstan-type InputTypeModels array{backend_model?: string, source_model?: string, frontend_model?: string}
+ */
 class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
 {
     public const string XML_PATH_PRODUCT_URL_SUFFIX           = 'catalog/seo/product_url_suffix';
@@ -29,10 +35,13 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
     /**
      * Cache for product rewrite suffix
      *
-     * @var array
+     * @var array<int, string> the URL suffixes, by store ID
      */
-    protected $_productUrlSuffix = [];
+    protected array $_productUrlSuffix = [];
 
+    /**
+     * @var array{}|null
+     */
     protected ?array $_statuses = null;
 
     protected ?Mage_Core_Block_Abstract $_priceBlock = null;
@@ -135,9 +144,9 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
     }
 
     /**
-     * @return array
+     * @return array{}
      */
-    public function getStatuses()
+    public function getStatuses(): array
     {
         if (is_null($this->_statuses)) {
             $this->_statuses = [];//Mage::getModel('catalog/product_status')->getResourceCollection()->load();
@@ -187,7 +196,7 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
     {
         $storeId ??= Mage::app()->getStore()->getId();
 
-        $this->_productUrlSuffix[$storeId] ??= Mage::getStoreConfig(self::XML_PATH_PRODUCT_URL_SUFFIX, $storeId);
+        $this->_productUrlSuffix[$storeId] ??= (string) Mage::getStoreConfig(self::XML_PATH_PRODUCT_URL_SUFFIX, $storeId);
         return $this->_productUrlSuffix[$storeId];
     }
 
@@ -207,10 +216,9 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
      * Only a small number of settings returned, so we won't break anything in current dataflow
      * As soon as development process goes on we need to add there all possible settings
      *
-     * @param string $inputType
-     * @return array
+     * @return ($inputType is null ? array<string, InputTypeModels> : InputTypeModels) the models by input type, or the models of $inputType
      */
-    public function getAttributeInputTypes($inputType = null)
+    public function getAttributeInputTypes(?string $inputType = null): array
     {
         $inputTypes = [
             'multiselect'   => [
@@ -387,11 +395,10 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
      * - 'files_prefix': string[a-z0-9_] - prefix that was added at frontend to names of file inputs,
      *   so they won't intersect with other submitted options
      *
-     * @param \Maho\DataObject|array $buyRequest
-     * @param \Maho\DataObject|array $params
-     * @return \Maho\DataObject
+     * @param \Maho\DataObject|StringTree $buyRequest
+     * @param \Maho\DataObject|array{current_config?: \Maho\DataObject|StringTree, files_prefix?: string} $params
      */
-    public function addParamsToBuyRequest($buyRequest, $params)
+    public function addParamsToBuyRequest(\Maho\DataObject|array $buyRequest, \Maho\DataObject|array $params): \Maho\DataObject
     {
         if (is_array($buyRequest)) {
             $buyRequest = new \Maho\DataObject($buyRequest);
@@ -541,14 +548,9 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
     }
 
     /**
-     * Return array from config by fieldset name and area
-     *
-     * @param null|string $field
-     * @param string $fieldset
-     * @param string $area
-     * @return array|null
+     * Return the node of $field in the fieldset $fieldset of the area $area of the config
      */
-    public function getFieldset($field = null, $fieldset = 'catalog_product_dataflow', $area = 'admin')
+    public function getFieldset(?string $field = null, string $fieldset = 'catalog_product_dataflow', string $area = 'admin'): ?Mage_Core_Model_Config_Element
     {
         $fieldsetData = Mage::getConfig()->getFieldset($fieldset, $area);
         if ($fieldsetData) {

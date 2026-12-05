@@ -34,15 +34,13 @@ class Mage_Catalog_Model_Product_Compare_List extends \Maho\DataObject
     /**
      * Add products to compare list
      *
-     * @param array $productIds
+     * @param list<int> $productIds
      * @return $this
      */
-    public function addProducts($productIds)
+    public function addProducts(array $productIds): static
     {
-        if (is_array($productIds)) {
-            foreach ($productIds as $productId) {
-                $this->addProduct($productId);
-            }
+        foreach ($productIds as $productId) {
+            $this->addProduct($productId);
         }
         return $this;
     }

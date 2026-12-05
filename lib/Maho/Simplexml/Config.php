@@ -35,7 +35,7 @@ class Config
     protected $_cacheTags = [];
 
     /**
-     * @var int
+     * @var int|null
      */
     protected $_cacheLifetime = null;
 
@@ -211,7 +211,7 @@ class Config
     }
 
     /**
-     * @param int $lifetime
+     * @param int|null $lifetime
      * @return $this
      */
     public function setCacheLifetime($lifetime)
@@ -221,7 +221,7 @@ class Config
     }
 
     /**
-     * @return int
+     * @return int|null
      */
     public function getCacheLifetime()
     {
@@ -384,10 +384,10 @@ class Config
      * @param string $data
      * @param string $id
      * @param list<string> $tags
-     * @param int|false|null $lifetime
+     * @param int|null $lifetime
      * @return bool
      */
-    protected function _saveCache($data, $id, $tags = [], $lifetime = false)
+    protected function _saveCache($data, $id, $tags = [], $lifetime = null)
     {
         return $this->getCache()->save($data, $id, $tags, $lifetime);
     }

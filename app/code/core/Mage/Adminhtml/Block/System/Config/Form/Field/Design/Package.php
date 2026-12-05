@@ -25,7 +25,7 @@ class Mage_Adminhtml_Block_System_Config_Form_Field_Design_Package extends Mage_
         $skinRoot = Mage::getBaseDir('skin') . DS . 'frontend';
         $map = [];
         foreach ($design->getPackageList() as $package) {
-            $designThemes = $design->getThemeList($package);
+            $designThemes = $design->getPackageThemeList($package);
             $skinThemes = Maho::listDirectories($skinRoot . DS . $package);
             sort($designThemes);
             sort($skinThemes);

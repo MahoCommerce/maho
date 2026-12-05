@@ -249,12 +249,11 @@ class Mage_Catalog_Helper_Image extends Mage_Core_Helper_Abstract implements \St
     }
 
     /**
-     * @param bool $flag
-     * @param array $position
+     * @param list<string> $position
      * @return $this
      */
     #[\Deprecated(message: 'the fit of the theme applies to all images', since: '26.11')]
-    public function keepFrame($flag, $position = ['center', 'middle'])
+    public function keepFrame(bool $flag, array $position = ['center', 'middle'])
     {
         return $this;
     }
@@ -281,11 +280,11 @@ class Mage_Catalog_Helper_Image extends Mage_Core_Helper_Abstract implements \St
     }
 
     /**
-     * @param array $colorRGB
+     * @param list<int>|int $colorRGB
      * @return $this
      */
     #[\Deprecated(message: 'the store config sets the background color of all images', since: '26.11')]
-    public function backgroundColor($colorRGB)
+    public function backgroundColor(array|int $colorRGB)
     {
         return $this;
     }

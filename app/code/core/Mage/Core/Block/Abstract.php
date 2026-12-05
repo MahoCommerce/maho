@@ -1470,13 +1470,15 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
         );
 
         $tags = $this->getCacheTags();
+        // A lifetime of false or 0 uses the default lifetime of the cache
+        $lifetime = (int) $this->getCacheLifetime() ?: null;
 
-        $this->_getApp()->saveCache($data, $cacheKey, $tags, $this->getCacheLifetime());
+        $this->_getApp()->saveCache($data, $cacheKey, $tags, $lifetime);
         $this->_getApp()->saveCache(
             json_encode($tags),
             $this->_getTagsCacheKey($cacheKey),
             $tags,
-            $this->getCacheLifetime(),
+            $lifetime,
         );
         return $this;
     }
