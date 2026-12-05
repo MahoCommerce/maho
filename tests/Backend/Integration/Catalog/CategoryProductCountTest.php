@@ -131,7 +131,7 @@ it('retains custom model and resource results and exceptions', function (string 
             public int $calls = 0;
 
             #[\Override]
-            public function getAllChildren($asArray = false)
+            public function getAllChildren($asArray = false): array|string
             {
                 $this->calls++;
                 if ($this->throws) {
@@ -145,7 +145,7 @@ it('retains custom model and resource results and exceptions', function (string 
         public int $calls = 0;
 
         #[\Override]
-        public function getAllChildren($category)
+        public function getAllChildren($category): array
         {
             $this->calls++;
             if ($this->throws) {

@@ -44,7 +44,7 @@ class ConfigSectionCacheProbe extends Mage_Core_Model_Config
     }
 
     #[\Override]
-    public function reinit($options = [])
+    public function reinit(array $options = []): static
     {
         $this->reinitCalled = true;
         return $this;
