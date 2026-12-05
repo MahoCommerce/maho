@@ -22,9 +22,9 @@ abstract class Mage_Payment_Model_Billing_AgreementAbstract extends Mage_Core_Mo
     /**
      * Billing Agreement Errors
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_errors = [];
+    protected array $_errors = [];
 
     /**
      * Init billing agreement

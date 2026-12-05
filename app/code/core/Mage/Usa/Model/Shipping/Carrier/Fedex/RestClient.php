@@ -8,6 +8,53 @@
 
 declare(strict_types=1);
 
+/**
+ * The response aliases name only the keys that the carrier reads. Their types are the types of the FedEx API.
+ * The other keys of a response go unread to the cache, the gateway response of the shipment and the debug log.
+ * A request body holds values of the shipping request object of any type. The client gives it unread to json_encode().
+ *
+ * The JSON body of a request to the FedEx API
+ * @phpstan-type FedexRequest array<string, mixed>
+ * An error that the FedEx API returns
+ * @phpstan-type FedexError array{code?: string, message?: string}
+ * An address in a FedEx tracking result
+ * @phpstan-type FedexAddress array{city?: string, stateOrProvinceCode?: string, countryCode?: string}
+ * The charge of a rate of a FedEx shipping service, for one rate type such as the account rate or the list rate
+ * @phpstan-type FedexCharge array{rateType?: string, totalNetCharge?: float|int, shipmentRateDetail?: array{totalNetCharge?: float|int}}
+ * The rates of one FedEx shipping service
+ * @phpstan-type FedexRateReply array{serviceType?: string, ratedShipmentDetails?: list<FedexCharge>}
+ * One scan of a package in a FedEx tracking result
+ * @phpstan-type FedexScanEvent array{eventDescription?: string, date?: string, scanLocation?: FedexAddress}
+ * The tracking result of one FedEx tracking number
+ * @phpstan-type FedexTrackResult array{
+ *     error?: FedexError,
+ *     latestStatusDetail?: array{statusByLocale?: string, description?: string},
+ *     serviceDetail?: array{description?: string, type?: string},
+ *     dateAndTimes?: list<array{type?: string, dateTime?: string}>,
+ *     estimatedDeliveryTimeWindow?: array{window?: array{ends?: string}},
+ *     deliveryDetails?: array{actualDeliveryAddress?: FedexAddress, receivedByName?: string},
+ *     lastUpdatedDestinationAddress?: FedexAddress,
+ *     packageDetails?: array{weightAndDimensions?: array{weight?: list<array{value?: string, unit?: string}>}},
+ *     scanEvents?: list<FedexScanEvent>,
+ * }
+ * A shipment that the FedEx API created, with its tracking numbers and labels
+ * @phpstan-type FedexShipment array{
+ *     masterTrackingNumber?: string,
+ *     pieceResponses?: list<array{trackingNumber?: string, packageDocuments?: list<array{encodedLabel?: string}>}>,
+ * }
+ * The decoded JSON body of a response of the FedEx API
+ * @phpstan-type FedexResponse array{
+ *     errors?: list<FedexError>,
+ *     output?: array{
+ *         rateReplyDetails?: list<FedexRateReply>,
+ *         completeTrackResults?: list<array{trackResults?: list<FedexTrackResult>}>,
+ *         transactionShipments?: list<FedexShipment>,
+ *         cancelledShipment?: bool,
+ *         message?: string,
+ *     },
+ *     ...<string, mixed>,
+ * }
+ */
 class Mage_Usa_Model_Shipping_Carrier_Fedex_RestClient
 {
     public const string BASE_URL_PRODUCTION = 'https://apis.fedex.com';
@@ -46,11 +93,18 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex_RestClient
         return $this->rateEndpoint;
     }
 
+    /**
+     * @param FedexRequest $requestData
+     * @return FedexResponse
+     */
     public function getRates(array $requestData): array
     {
         return $this->makeRequest('POST', $this->rateEndpoint, $requestData);
     }
 
+    /**
+     * @return FedexResponse
+     */
     public function track(string $trackingNumber): array
     {
         return $this->makeRequest('POST', self::ENDPOINT_TRACK, [
@@ -61,11 +115,19 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex_RestClient
         ]);
     }
 
+    /**
+     * @param FedexRequest $requestData
+     * @return FedexResponse
+     */
     public function createShipment(array $requestData): array
     {
         return $this->makeRequest('POST', self::ENDPOINT_SHIP, $requestData);
     }
 
+    /**
+     * @param FedexRequest $requestData
+     * @return FedexResponse
+     */
     public function cancelShipment(array $requestData): array
     {
         return $this->makeRequest('PUT', self::ENDPOINT_SHIP_CANCEL, $requestData);
@@ -76,6 +138,8 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex_RestClient
      *
      * FedEx answers both HTTP-error and HTTP-200 failures with a top-level
      * errors[] of {code, message}, so one extractor covers every path.
+     *
+     * @param FedexResponse $data
      */
     public static function extractErrorMessage(array $data): ?string
     {
@@ -100,6 +164,9 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex_RestClient
      *
      * Error payloads are returned rather than thrown so callers can surface them
      * through the carrier's own rate/tracking error results.
+     *
+     * @param FedexRequest $data
+     * @return FedexResponse
      */
     private function makeRequest(string $method, string $endpoint, array $data): array
     {
@@ -145,6 +212,9 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex_RestClient
         return $responseData;
     }
 
+    /**
+     * @param FedexRequest $data
+     */
     private function send(
         string $method,
         string $url,

@@ -80,6 +80,9 @@ class Mage_Usa_Model_Shipping_Carrier_UpsAuth extends Mage_Usa_Model_Shipping_Ca
         return new \Maho\DataObject();
     }
 
+    /**
+     * @return array<string, string>
+     */
     #[\Override]
     public function getAllowedMethods(): array
     {

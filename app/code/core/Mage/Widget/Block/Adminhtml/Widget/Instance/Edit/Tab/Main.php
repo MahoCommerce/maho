@@ -8,6 +8,9 @@
  * @package Mage_Widget
  */
 
+/**
+ * @phpstan-import-type SourceOption from Mage_Eav_Model_Entity_Attribute_Source_Interface
+ */
 class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Main extends Mage_Adminhtml_Block_Widget_Form implements Mage_Adminhtml_Block_Widget_Tab_Interface
 {
     #[\Override]
@@ -159,9 +162,9 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Main extends Mage_Adm
     /**
      * Retrieve array (widget_type => widget_name) of available widgets
      *
-     * @return array
+     * @return list<array{value: string, label: string}>
      */
-    public function getTypesOptionsArray()
+    public function getTypesOptionsArray(): array
     {
         return $this->getWidgetInstance()->getWidgetsOptionArray();
     }
@@ -169,9 +172,9 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Main extends Mage_Adm
     /**
      * Retrieve design package/theme options array
      *
-     * @return array
+     * @return list<SourceOption>
      */
-    public function getPackegeThemeOptionsArray()
+    public function getPackegeThemeOptionsArray(): array
     {
         return Mage::getModel('core/design_source_design')
             ->setIsFullLabel(true)->getAllOptions(true);
