@@ -8,21 +8,24 @@
  * @package Mage_Wishlist
  */
 
+/**
+ * @extends Mage_Core_Model_Resource_Db_Collection_Abstract<Mage_Wishlist_Model_Item_Option>
+ */
 class Mage_Wishlist_Model_Resource_Item_Option_Collection extends Mage_Core_Model_Resource_Db_Collection_Abstract
 {
     /**
      * Array of option ids grouped by item id
      *
-     * @var array
+     * @var array<int, list<int>>
      */
-    protected $_optionsByItem    = [];
+    protected array $_optionsByItem = [];
 
     /**
      * Array of option ids grouped by product id
      *
-     * @var array
+     * @var array<int, list<int>>
      */
-    protected $_optionsByProduct = [];
+    protected array $_optionsByProduct = [];
 
     /**
      * Define resource model for collection
@@ -44,7 +47,7 @@ class Mage_Wishlist_Model_Resource_Item_Option_Collection extends Mage_Core_Mode
         parent::_afterLoad();
 
         foreach ($this as $option) {
-            $optionId   = $option->getId();
+            $optionId   = (int) $option->getId();
             $itemId     = $option->getWishlistItemId();
             $productId  = $option->getProductId();
             if (isset($this->_optionsByItem[$itemId])) {
@@ -65,20 +68,17 @@ class Mage_Wishlist_Model_Resource_Item_Option_Collection extends Mage_Core_Mode
     /**
      * Apply quote item(s) filter to collection
      *
-     * @param  int|array|Mage_Wishlist_Model_Item $item
-     * @return $this
+     * @param list<int|string>|Mage_Wishlist_Model_Item $item
      */
-    public function addItemFilter($item)
+    public function addItemFilter(array|Mage_Wishlist_Model_Item $item): static
     {
-        if (empty($item)) {
+        if ($item instanceof Mage_Wishlist_Model_Item) {
+            $this->addFieldToFilter('wishlist_item_id', $item->getId());
+        } elseif ($item === []) {
             $this->_totalRecords = 0;
             $this->_setIsLoaded(true);
-        } elseif (is_array($item)) {
-            $this->addFieldToFilter('wishlist_item_id', ['in' => $item]);
-        } elseif ($item instanceof Mage_Wishlist_Model_Item) {
-            $this->addFieldToFilter('wishlist_item_id', $item->getId());
         } else {
-            $this->addFieldToFilter('wishlist_item_id', $item);
+            $this->addFieldToFilter('wishlist_item_id', ['in' => $item]);
         }
 
         return $this;
@@ -87,9 +87,9 @@ class Mage_Wishlist_Model_Resource_Item_Option_Collection extends Mage_Core_Mode
     /**
      * Get array of all product ids
      *
-     * @return array
+     * @return list<int>
      */
-    public function getProductIds()
+    public function getProductIds(): array
     {
         $this->load();
 
@@ -99,16 +99,11 @@ class Mage_Wishlist_Model_Resource_Item_Option_Collection extends Mage_Core_Mode
     /**
      * Get all option for item
      *
-     * @param  mixed $item
-     * @return array
+     * @return list<Mage_Wishlist_Model_Item_Option>
      */
-    public function getOptionsByItem($item)
+    public function getOptionsByItem(Mage_Wishlist_Model_Item $item): array
     {
-        if ($item instanceof Mage_Wishlist_Model_Item) {
-            $itemId = $item->getId();
-        } else {
-            $itemId = $item;
-        }
+        $itemId = $item->getId();
 
         $this->load();
 
@@ -125,10 +120,9 @@ class Mage_Wishlist_Model_Resource_Item_Option_Collection extends Mage_Core_Mode
     /**
      * Get all option for item
      *
-     * @param int|Mage_Catalog_Model_Product $product
-     * @return array
+     * @return list<Mage_Wishlist_Model_Item_Option>
      */
-    public function getOptionsByProduct($product)
+    public function getOptionsByProduct(int|Mage_Catalog_Model_Product $product): array
     {
         if ($product instanceof Mage_Catalog_Model_Product) {
             $productId = $product->getId();

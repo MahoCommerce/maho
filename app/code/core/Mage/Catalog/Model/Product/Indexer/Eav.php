@@ -21,7 +21,7 @@ declare(strict_types=1);
 class Mage_Catalog_Model_Product_Indexer_Eav extends Mage_Index_Model_Indexer_Abstract
 {
     /**
-     * @var array
+     * @var array<string, list<string>>
      */
     #[\Override]
     protected $_matchedEntities = [
@@ -44,9 +44,9 @@ class Mage_Catalog_Model_Product_Indexer_Eav extends Mage_Index_Model_Indexer_Ab
     /**
      * The list of attributes that have an effect on other attributes
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_dependentAttributes = [
+    protected array $_dependentAttributes = [
         'status',
     ];
 

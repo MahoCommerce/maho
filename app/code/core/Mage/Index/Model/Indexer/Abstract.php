@@ -17,7 +17,7 @@
 abstract class Mage_Index_Model_Indexer_Abstract extends Mage_Core_Model_Abstract
 {
     /**
-     * @var array
+     * @var array<string, list<string>>
      */
     protected $_matchedEntities = [];
 
@@ -220,6 +220,8 @@ abstract class Mage_Index_Model_Indexer_Abstract extends Mage_Core_Model_Abstrac
      * Return the entity ids that $event reindexes, [] when it has no work for this indexer,
      * or null when it must be processed alone. Read only the new data of $event: its data
      * object is not stored with a pending event.
+     *
+     * @return array<int|string>|null
      */
     public function getBatchEntityIds(Mage_Index_Model_Event $event): ?array
     {
@@ -236,6 +238,9 @@ abstract class Mage_Index_Model_Indexer_Abstract extends Mage_Core_Model_Abstrac
         $this->reindexEntity($entityIds);
     }
 
+    /**
+     * @param int|array<int> $entityIds
+     */
     public function reindexEntity(int|array $entityIds): self
     {
         if (!is_array($entityIds)) {
@@ -261,16 +266,25 @@ abstract class Mage_Index_Model_Indexer_Abstract extends Mage_Core_Model_Abstrac
         } elseif ($this->matchEntityAndType(Mage_Catalog_Model_Product::ENTITY, Mage_Index_Model_Event::TYPE_MASS_ACTION)) {
             // Create comprehensive mass action data object that all indexers expect
             $actionObject = new class ($entityIds) extends \Maho\DataObject {
+                /**
+                 * @param array<int> $productIds
+                 */
                 public function __construct(private array $productIds)
                 {
                     parent::__construct();
                 }
 
+                /**
+                 * @return array<int>
+                 */
                 public function getProductIds(): array
                 {
                     return $this->productIds;
                 }
 
+                /**
+                 * @return array{force_reindex_required: true}
+                 */
                 public function getAttributesData(): array
                 {
                     return ['force_reindex_required' => true];

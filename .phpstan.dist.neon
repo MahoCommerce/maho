@@ -89,7 +89,6 @@ parameters:
                 - app/code/core/Mage/Bundle/*
                 - app/code/core/Mage/Catalog/*
                 - app/code/core/Mage/CatalogIndex/*
-                - app/code/core/Mage/CatalogInventory/Model/Indexer/Stock.php
                 - app/code/core/Mage/CatalogRule/*
                 - app/code/core/Mage/CatalogSearch/*
                 - app/code/core/Mage/ConfigurableSwatches/*
@@ -132,9 +131,7 @@ parameters:
                 - app/code/core/Mage/Core/Model/Template.php
                 - app/code/core/Mage/Core/Model/Translate.php
                 - app/code/core/Mage/Core/Model/Url.php
-                - app/code/core/Mage/Dataflow/*
                 - app/code/core/Mage/GoogleAnalytics/*
-                - app/code/core/Mage/Index/*
                 - app/code/core/Mage/Log/*
                 - app/code/core/Mage/Page/*
                 - app/code/core/Mage/Payment/*
@@ -159,6 +156,4 @@ parameters:
                 - app/code/core/Mage/Sales/Model/Quote/Payment.php
                 - app/code/core/Mage/Shipping/Model/Carrier/Abstract.php
                 - app/code/core/Mage/Shipping/Model/Carrier/Interface.php
-                - app/code/core/Mage/Tag/*
                 - app/code/core/Mage/Widget/*
-                - app/code/core/Mage/Wishlist/*

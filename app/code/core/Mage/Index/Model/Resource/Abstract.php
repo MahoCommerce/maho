@@ -218,12 +218,10 @@ abstract class Mage_Index_Model_Resource_Abstract extends Mage_Core_Model_Resour
      * Insert data from select statement of read adapter to
      * destination table related with index adapter
      *
-     * @param Maho\Db\Select $select
-     * @param string $destTable
+     * @param list<string> $columns
      * @param bool $readToIndex data migration direction (true - read=>index, false - index=>read)
-     * @return Mage_Index_Model_Resource_Abstract
      */
-    public function insertFromSelect($select, $destTable, array $columns, $readToIndex = true)
+    public function insertFromSelect(Maho\Db\Select $select, string $destTable, array $columns, bool $readToIndex = true): static
     {
         if ($readToIndex) {
             $from   = $this->_getWriteAdapter();

@@ -10,13 +10,22 @@
 
 /**
  * @package    Mage_Dataflow
+ *
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * @phpstan-import-type GuiData from Mage_Dataflow_Model_Profile
  */
 abstract class Mage_Dataflow_Model_Convert_Profile_Abstract implements Mage_Dataflow_Model_Convert_Profile_Interface
 {
+    /**
+     * @var list<Mage_Dataflow_Model_Convert_Action_Interface>
+     */
     protected array $_actions = [];
 
     protected ?object $_containers = null;
 
+    /**
+     * @var list<Mage_Dataflow_Model_Convert_Exception>
+     */
     protected array $_exceptions = [];
 
     protected ?bool $_dryRun = null;
@@ -27,6 +36,9 @@ abstract class Mage_Dataflow_Model_Convert_Profile_Abstract implements Mage_Data
     /** @var class-string<Mage_Dataflow_Model_Convert_Container_Collection> */
     protected string $_containerCollectionDefaultClass = 'Mage_Dataflow_Model_Convert_Container_Collection';
 
+    /**
+     * @var array<string, DbValue|GuiData>|null
+     */
     protected ?array $_dataflow_profile = null;
 
     #[\Override]
@@ -68,6 +80,9 @@ abstract class Mage_Dataflow_Model_Convert_Profile_Abstract implements Mage_Data
         return $container;
     }
 
+    /**
+     * @return list<Mage_Dataflow_Model_Convert_Exception>
+     */
     public function getExceptions(): array
     {
         return $this->_exceptions;
@@ -134,6 +149,9 @@ abstract class Mage_Dataflow_Model_Convert_Profile_Abstract implements Mage_Data
         return $this;
     }
 
+    /**
+     * @return array<string, DbValue|GuiData>|null
+     */
     public function getDataflowProfile(): ?array
     {
         return $this->_dataflow_profile;
