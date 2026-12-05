@@ -8,6 +8,10 @@
  * @package Mage_ImportExport
  */
 
+/**
+ * @phpstan-import-type SourceRow from Mage_ImportExport_Model_Import_Adapter_Abstract
+ * @phpstan-type ProductAttributeParams array{id: int, code: string, for_configurable: ?bool, is_global: ?int, is_required: ?bool, is_unique: ?bool, frontend_label: array<int|string, string>|string|null, is_static: bool, apply_to: list<string>, type: string, default_value: ?string, options: array<int|string, int|string>}
+ */
 abstract class Mage_ImportExport_Model_Import_Entity_Product_Type_Abstract
 {
     /**
@@ -23,35 +27,35 @@ abstract class Mage_ImportExport_Model_Import_Entity_Product_Type_Abstract
      * ],
      * ...
      *
-     * @var array
+     * @var array<string, array<string, ProductAttributeParams>>
      */
-    protected $_attributes = [];
+    protected array $_attributes = [];
 
     /**
      * Attributes' codes which will be allowed anyway, independently from its visibility property.
      *
-     * @var array
+     * @var list<string>
      */
     protected $_forcedAttributesCodes = [];
 
     /**
      * Attributes with index (not label) value.
      *
-     * @var array
+     * @var list<string>
      */
     protected $_indexValueAttributes = [];
 
     /**
      * Validation failure message template definitions
      *
-     * @var array
+     * @var array<string, string>
      */
     protected $_messageTemplates = [];
 
     /**
      * Column names that holds values with particular meaning.
      *
-     * @var array
+     * @var list<string>
      */
     protected $_particularAttributes = [];
 
@@ -72,6 +76,7 @@ abstract class Mage_ImportExport_Model_Import_Entity_Product_Type_Abstract
     /**
      * Object constructor.
      *
+     * @param array{0: Mage_ImportExport_Model_Import_Entity_Product, 1: string, attributes?: array<string, array<string, ProductAttributeParams>>} $params
      * @throws Exception
      */
     final public function __construct(array $params)
@@ -101,10 +106,9 @@ abstract class Mage_ImportExport_Model_Import_Entity_Product_Type_Abstract
      * Add attribute parameters to appropriate attribute set.
      *
      * @param string $attrSetName Name of attribute set.
-     * @param array $attrParams Refined attribute parameters.
-     * @return Mage_ImportExport_Model_Import_Entity_Product_Type_Abstract
+     * @param ProductAttributeParams $attrParams Refined attribute parameters.
      */
-    protected function _addAttributeParams($attrSetName, array $attrParams)
+    protected function _addAttributeParams(string $attrSetName, array $attrParams): static
     {
         if (!$attrParams['apply_to'] || in_array($this->_type, $attrParams['apply_to'])) {
             $this->_attributes[$attrSetName][$attrParams['code']] = $attrParams;
@@ -115,23 +119,18 @@ abstract class Mage_ImportExport_Model_Import_Entity_Product_Type_Abstract
     /**
      * Return product attributes for its attribute set specified in row data.
      *
-     * @param array|string $attrSetData Product row data or simply attribute set name.
-     * @return array
+     * @param SourceRow $rowData
+     * @return array<string, ProductAttributeParams>
      */
-    protected function _getProductAttributes($attrSetData)
+    protected function _getProductAttributes(array $rowData): array
     {
-        if (is_array($attrSetData)) {
-            return $this->_attributes[$attrSetData[Mage_ImportExport_Model_Import_Entity_Product::COL_ATTR_SET]];
-        }
-        return $this->_attributes[$attrSetData];
+        return $this->_attributes[$rowData[Mage_ImportExport_Model_Import_Entity_Product::COL_ATTR_SET]];
     }
 
     /**
      * Initialize attributes parameters for all attributes' sets.
-     *
-     * @return Mage_ImportExport_Model_Import_Entity_Product_Type_Abstract
      */
-    protected function _initAttributes()
+    protected function _initAttributes(): static
     {
         // temporary storage for attributes' parameters to avoid double querying inside the loop
         $attributesCache = [];
@@ -142,9 +141,8 @@ abstract class Mage_ImportExport_Model_Import_Entity_Product_Type_Abstract
             foreach (Mage::getResourceModel('catalog/product_attribute_collection')
                 ->setAttributeSetFilter($attributeSet->getId()) as $attribute
             ) {
-                /** @var Mage_Eav_Model_Entity_Attribute $attribute */
                 $attributeCode = $attribute->getAttributeCode();
-                $attributeId   = $attribute->getId();
+                $attributeId   = (int) $attribute->getId();
 
                 if ($attribute->getIsVisible() || in_array($attributeCode, $this->_forcedAttributesCodes)) {
                     $attributesCache[$attributeId] ??= [
@@ -184,10 +182,9 @@ abstract class Mage_ImportExport_Model_Import_Entity_Product_Type_Abstract
     /**
      * Validate particular attributes columns.
      *
-     * @param int $rowNum
-     * @return bool
+     * @param SourceRow $rowData
      */
-    protected function _isParticularAttributesValid(array $rowData, $rowNum)
+    protected function _isParticularAttributesValid(array $rowData, int $rowNum): bool
     {
         return true;
     }
@@ -206,9 +203,9 @@ abstract class Mage_ImportExport_Model_Import_Entity_Product_Type_Abstract
     /**
      * Particular attribute names getter.
      *
-     * @return array
+     * @return list<string>
      */
-    public function getParticularAttributes()
+    public function getParticularAttributes(): array
     {
         return $this->_particularAttributes;
     }
@@ -216,11 +213,10 @@ abstract class Mage_ImportExport_Model_Import_Entity_Product_Type_Abstract
     /**
      * Validate row attributes. Pass VALID row data ONLY as argument.
      *
-     * @param int $rowNum
+     * @param SourceRow $rowData
      * @param bool $isNewProduct OPTIONAL.
-     * @return bool
      */
-    public function isRowValid(array $rowData, $rowNum, $isNewProduct = true)
+    public function isRowValid(array $rowData, int $rowNum, bool $isNewProduct = true): bool
     {
         $error    = false;
         $rowScope = $this->_entityModel->getRowScope($rowData);
@@ -266,10 +262,10 @@ abstract class Mage_ImportExport_Model_Import_Entity_Product_Type_Abstract
     /**
      * Prepare attributes values for save: remove non-existent, remove empty values, remove static.
      *
-     * @param bool $withDefaultValue
-     * @return array
+     * @param SourceRow $rowData
+     * @return array<string, scalar|null>
      */
-    public function prepareAttributesForSave(array $rowData, $withDefaultValue = true)
+    public function prepareAttributesForSave(array $rowData, bool $withDefaultValue = true): array
     {
         $resultAttrs = [];
 

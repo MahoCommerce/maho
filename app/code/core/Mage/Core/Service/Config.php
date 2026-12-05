@@ -138,11 +138,7 @@ class Mage_Core_Service_Config
         ) {
             return true;
         }
-        return $field['backendModel'] !== null && is_a(
-            Mage::getConfig()->getModelClassName($field['backendModel']),
-            Mage_Adminhtml_Model_System_Config_Backend_Encrypted::class,
-            true,
-        );
+        return $field['backendModel'] !== null && Mage_Core_Model_Store::isEncryptedBackendModel($field['backendModel']);
     }
 
     /**
@@ -301,10 +297,8 @@ class Mage_Core_Service_Config
         if ($changes === []) {
             return;
         }
-        if (in_array('advanced', array_column($changes, 0), true)) {
-            // The Disable Modules Output fields change the layout
-            Mage::app()->cleanCache(['layout', Mage_Core_Model_Layout_Update::LAYOUT_GENERAL_CACHE_TAG]);
-        }
+        // A config value can change the layout, such as an <update ifconfig> or Disable Modules Output
+        Mage::app()->cleanCache(['layout', Mage_Core_Model_Layout_Update::LAYOUT_GENERAL_CACHE_TAG]);
         Mage::getConfig()->reinit();
         foreach ($changes as [$section, $website, $store]) {
             Mage::dispatchEvent('admin_system_config_section_save_after', [

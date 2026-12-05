@@ -15,6 +15,8 @@ declare(strict_types=1);
  *
  * @package    Mage_AdminNotification
  *
+ * @phpstan-import-type Notice from Mage_AdminNotification_Model_Resource_Inbox
+ *
  * @method Mage_AdminNotification_Model_Resource_Inbox _getResource()
  * @method Mage_AdminNotification_Model_Resource_Inbox getResource()
  * @method Mage_AdminNotification_Model_Resource_Inbox_Collection getCollection()
@@ -33,25 +35,26 @@ class Mage_AdminNotification_Model_Inbox extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Retrieve Severity collection array
+     * Return the label of each severity, keyed by its SEVERITY_* constant.
      *
-     * @param int|null $severity
-     * @return array|string|null
+     * @return array<int, string>
      */
-    public function getSeverities($severity = null)
+    public function getSeverities(): array
     {
-        $severities = [
+        return [
             self::SEVERITY_CRITICAL => Mage::helper('adminnotification')->__('critical'),
             self::SEVERITY_MAJOR    => Mage::helper('adminnotification')->__('major'),
             self::SEVERITY_MINOR    => Mage::helper('adminnotification')->__('minor'),
             self::SEVERITY_NOTICE   => Mage::helper('adminnotification')->__('notice'),
         ];
+    }
 
-        if (!is_null($severity)) {
-            return $severities[$severity] ?? null;
-        }
-
-        return $severities;
+    /**
+     * Return the label of $severity, or null when $severity is not a SEVERITY_* constant.
+     */
+    public function getSeverityLabel(int $severity): ?string
+    {
+        return $this->getSeverities()[$severity] ?? null;
     }
 
     /**
@@ -69,15 +72,17 @@ class Mage_AdminNotification_Model_Inbox extends Mage_Core_Model_Abstract
     /**
      * Retrieve notice statuses
      *
-     * @return array
+     * @return array<int, int>
      */
-    public function getNoticeStatus()
+    public function getNoticeStatus(): array
     {
         return $this->getResource()->getNoticeStatus($this);
     }
 
     /**
      * Parse and save new data
+     *
+     * @param list<Notice> $data
      */
     public function parse(array $data): static
     {
@@ -88,22 +93,13 @@ class Mage_AdminNotification_Model_Inbox extends Mage_Core_Model_Abstract
     /**
      * Add new message
      *
-     * @param int $severity
-     * @param string $title
-     * @param string|array $description
-     * @param string $url
-     * @param bool $isInternal
      * @param ?int $adminUserId Only this administrator sees the message
      * @param ?string $aclResource Only the administrators allowed this ACL resource see the message
-     * @return $this
      */
-    public function add($severity, $title, $description, $url = '', $isInternal = true, ?int $adminUserId = null, ?string $aclResource = null)
+    public function add(int $severity, string $title, string $description, string $url = '', bool $isInternal = true, ?int $adminUserId = null, ?string $aclResource = null): static
     {
-        if (!$this->getSeverities($severity)) {
+        if ($this->getSeverityLabel($severity) === null) {
             Mage::throwException(Mage::helper('adminnotification')->__('Wrong message type'));
-        }
-        if (is_array($description)) {
-            $description = '<ul><li>' . implode('</li><li>', $description) . '</li></ul>';
         }
         $date = date(Maho\Db\Adapter\Pdo\Mysql::TIMESTAMP_FORMAT);
         $this->parse([[
@@ -143,14 +139,8 @@ class Mage_AdminNotification_Model_Inbox extends Mage_Core_Model_Abstract
 
     /**
      * Add critical severity message
-     *
-     * @param string $title
-     * @param string|array $description
-     * @param string $url
-     * @param bool $isInternal
-     * @return $this
      */
-    public function addCritical($title, $description, $url = '', $isInternal = true)
+    public function addCritical(string $title, string $description, string $url = '', bool $isInternal = true): static
     {
         $this->add(self::SEVERITY_CRITICAL, $title, $description, $url, $isInternal);
         return $this;
@@ -158,14 +148,8 @@ class Mage_AdminNotification_Model_Inbox extends Mage_Core_Model_Abstract
 
     /**
      * Add major severity message
-     *
-     * @param string $title
-     * @param string|array $description
-     * @param string $url
-     * @param bool $isInternal
-     * @return $this
      */
-    public function addMajor($title, $description, $url = '', $isInternal = true)
+    public function addMajor(string $title, string $description, string $url = '', bool $isInternal = true): static
     {
         $this->add(self::SEVERITY_MAJOR, $title, $description, $url, $isInternal);
         return $this;
@@ -173,14 +157,8 @@ class Mage_AdminNotification_Model_Inbox extends Mage_Core_Model_Abstract
 
     /**
      * Add minor severity message
-     *
-     * @param string $title
-     * @param string|array $description
-     * @param string $url
-     * @param bool $isInternal
-     * @return $this
      */
-    public function addMinor($title, $description, $url = '', $isInternal = true)
+    public function addMinor(string $title, string $description, string $url = '', bool $isInternal = true): static
     {
         $this->add(self::SEVERITY_MINOR, $title, $description, $url, $isInternal);
         return $this;
@@ -188,14 +166,8 @@ class Mage_AdminNotification_Model_Inbox extends Mage_Core_Model_Abstract
 
     /**
      * Add notice
-     *
-     * @param string $title
-     * @param string|array $description
-     * @param string $url
-     * @param bool $isInternal
-     * @return $this
      */
-    public function addNotice($title, $description, $url = '', $isInternal = true)
+    public function addNotice(string $title, string $description, string $url = '', bool $isInternal = true): static
     {
         $this->add(self::SEVERITY_NOTICE, $title, $description, $url, $isInternal);
         return $this;

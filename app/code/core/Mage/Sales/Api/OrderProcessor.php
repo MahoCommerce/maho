@@ -34,6 +34,9 @@ final class OrderProcessor extends \Maho\ApiPlatform\Processor
         'gender' => 'customer_gender',
     ];
 
+    /** The fields of a comment body. note is the name of the comment in statusHistory, so a client can send it back. */
+    private const array COMMENT_FIELDS = ['comment', 'note', 'status', 'notifyCustomer', 'visibleOnFront'];
+
     private \Mage_Checkout_Service_Cart $cartService;
     private OrderProvider $orderProvider;
     private \Mage_Sales_Service_Order $orderService;
@@ -61,6 +64,10 @@ final class OrderProcessor extends \Maho\ApiPlatform\Processor
         // fields. Parse the raw body so the placeOrder handler can read it.
         // GraphQL invocations already populate $context['args']['input'].
         $this->normalizeGraphQlInput($context);
+        if ($operationName === 'order_add_comment') {
+            // GraphQL checks its own arguments
+            self::rejectUnknownFields(self::withoutUriVariables($context['args']['input'] ?? [], $uriVariables), self::COMMENT_FIELDS);
+        }
 
         return match ($operationName) {
             'place', 'place_order', 'place_guest_order', 'place_customer_order' => $this->placeOrder($uriVariables, $context),
@@ -77,6 +84,9 @@ final class OrderProcessor extends \Maho\ApiPlatform\Processor
      * or orderId / incrementId in the GraphQL/body args. A customer finds only
      * the orders that the storefront shows them; admin and orders/write service
      * tokens are trusted (gated upstream by the operation security expression).
+     *
+     * @param array<string, mixed> $context
+     * @param array<string, mixed> $uriVariables
      */
     private function resolveManagedOrder(array $context, array $uriVariables): \Mage_Sales_Model_Order
     {
@@ -126,6 +136,9 @@ final class OrderProcessor extends \Maho\ApiPlatform\Processor
      * (e.g. /guest-carts/{id}/place-order) or the request body (cartId / maskedId) names.
      * The body can hold the addresses, the shipping method and the payment data of the order:
      * \Mage_Checkout_Service_Cart::applyCheckoutState() applies them before the order is placed.
+     *
+     * @param array<string, mixed> $uriVariables
+     * @param array<string, mixed> $context
      */
     private function placeOrder(array $uriVariables, array $context): Order
     {
@@ -185,6 +198,13 @@ final class OrderProcessor extends \Maho\ApiPlatform\Processor
             throw CartRequest::withAddressFieldNames($e, ['shipping_address' => 'shippingAddress', 'billing_address' => 'billingAddress']);
         }
 
+        // The log of the accepted agreements keeps the client that accepted them
+        if ($agreementIds !== null) {
+            $http = \Mage::helper('core/http');
+            $quote->setRemoteIp($quote->getRemoteIp() ?: ($http->getRemoteAddr() ?: null));
+            $quote->setRemoteUserAgent($http->getHttpUserAgent() ?: null);
+        }
+
         $placeOrder = fn(): array => $this->orderService->place(
             $quote,
             $guestEmail,
@@ -208,6 +228,9 @@ final class OrderProcessor extends \Maho\ApiPlatform\Processor
 
     /**
      * Cancel order
+     *
+     * @param array<string, mixed> $context
+     * @param array<string, mixed> $uriVariables
      */
     private function cancelOrder(array $context, array $uriVariables = []): Order
     {
@@ -221,6 +244,9 @@ final class OrderProcessor extends \Maho\ApiPlatform\Processor
 
     /**
      * Put an order on hold (admin / orders-write only).
+     *
+     * @param array<string, mixed> $context
+     * @param array<string, mixed> $uriVariables
      */
     private function holdOrder(array $context, array $uriVariables = []): Order
     {
@@ -234,6 +260,9 @@ final class OrderProcessor extends \Maho\ApiPlatform\Processor
 
     /**
      * Release an order from hold (admin / orders-write only).
+     *
+     * @param array<string, mixed> $context
+     * @param array<string, mixed> $uriVariables
      */
     private function unholdOrder(array $context, array $uriVariables = []): Order
     {
@@ -247,6 +276,9 @@ final class OrderProcessor extends \Maho\ApiPlatform\Processor
 
     /**
      * Add a status-history comment to an order (admin / orders-write only).
+     *
+     * @param array<string, mixed> $context
+     * @param array<string, mixed> $uriVariables
      */
     private function addOrderComment(array $context, array $uriVariables = []): Order
     {

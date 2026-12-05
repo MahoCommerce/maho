@@ -8,6 +8,10 @@
  * @package Mage_Rating
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * @extends Mage_Core_Model_Resource_Db_Abstract<Mage_Rating_Model_Rating>
+ */
 class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abstract
 {
     public const string RATING_STATUS_APPROVED = 'Approved';
@@ -36,13 +40,10 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Retrieve select object for load object data
      *
-     * @param string $field
-     * @param mixed $value
      * @param Mage_Rating_Model_Rating $object
-     * @return Maho\Db\Select
      */
     #[\Override]
-    protected function _getLoadSelect($field, $value, $object)
+    protected function _getLoadSelect(string $field, int|string $value, Mage_Core_Model_Abstract $object): \Maho\Db\Select
     {
         $adapter    = $this->_getReadAdapter();
 
@@ -95,15 +96,14 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Retrieve store IDs related to given rating
      *
-     * @param  int $ratingId
-     * @return array
+     * @return list<int>
      */
-    public function getStores($ratingId)
+    public function getStores(int $ratingId): array
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getTable('rating/rating_store'), 'store_id')
             ->where('rating_id = ?', $ratingId);
-        return $this->_getReadAdapter()->fetchCol($select);
+        return array_map(intval(...), $this->_getReadAdapter()->fetchCol($select));
     }
 
     /**
@@ -127,7 +127,7 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
                     ->from($ratingTitleTable, ['store_id', 'value'])
                     ->where('rating_id = :rating_id');
                 $old    = $adapter->fetchPairs($select, [':rating_id' => $ratingId]);
-                $new    = array_filter(array_map(trim(...), $object->getRatingCodes()));
+                $new    = array_filter(array_map(trim(...), $object->getRatingCodes()), boolval(...));
 
                 $insert = array_diff_assoc($new, $old);
                 $delete = array_diff_assoc($old, $new);
@@ -227,11 +227,9 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Return array of rating summary
      *
-     * @param Mage_Rating_Model_Rating $object
-     * @param bool $onlyForCurrentStore
-     * @return array|Mage_Rating_Model_Rating
+     * @return ($onlyForCurrentStore is false ? list<Mage_Rating_Model_Rating> : Mage_Rating_Model_Rating)
      */
-    public function getEntitySummary($object, $onlyForCurrentStore = true)
+    public function getEntitySummary(Mage_Rating_Model_Rating $object, bool $onlyForCurrentStore = true): array|Mage_Rating_Model_Rating
     {
         $data = $this->_getEntitySummaryData($object);
 
@@ -284,10 +282,9 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Return data of rating summary
      *
-     * @param Mage_Rating_Model_Rating $object
-     * @return array
+     * @return list<array<string, DbValue>>
      */
-    protected function _getEntitySummaryData($object)
+    protected function _getEntitySummaryData(Mage_Rating_Model_Rating $object): array
     {
         $adapter     = $this->_getReadAdapter();
         $sumColumn   = new Maho\Db\Expr("SUM(rating_vote.{$adapter->quoteIdentifier('percent')})");
@@ -339,11 +336,9 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Review summary
      *
-     * @param Mage_Rating_Model_Rating $object
-     * @param bool $onlyForCurrentStore
-     * @return array|Mage_Rating_Model_Rating
+     * @return ($onlyForCurrentStore is false ? list<Mage_Rating_Model_Rating> : Mage_Rating_Model_Rating)
      */
-    public function getReviewSummary($object, $onlyForCurrentStore = true)
+    public function getReviewSummary(Mage_Rating_Model_Rating $object, bool $onlyForCurrentStore = true): array|Mage_Rating_Model_Rating
     {
         $adapter = $this->_getReadAdapter();
 

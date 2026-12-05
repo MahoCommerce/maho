@@ -8,6 +8,9 @@
  * @package Mage_Catalog
  */
 
+/**
+ * @extends Mage_Eav_Model_Entity_Attribute_Backend_Abstract<Mage_Catalog_Model_Product>
+ */
 class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_Entity_Attribute_Backend_Abstract
 {
     /**
@@ -86,7 +89,7 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
 
     /**
      * @param Mage_Catalog_Model_Product $object
-     * @return $this|Mage_Eav_Model_Entity_Attribute_Backend_Abstract|void
+     * @return $this
      * @throws Exception
      */
     #[\Override]
@@ -95,7 +98,7 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
         $attrCode = $this->getAttribute()->getAttributeCode();
         $value = $object->getData($attrCode);
         if (!is_array($value) || !isset($value['images'])) {
-            return;
+            return $this;
         }
 
         if (!is_array($value['images']) && (string) $value['images'] !== '') {
@@ -196,7 +199,7 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
 
     /**
      * @param Mage_Catalog_Model_Product $object
-     * @return Mage_Eav_Model_Entity_Attribute_Backend_Abstract|void
+     * @return $this
      */
     #[\Override]
     public function afterSave($object)
@@ -205,13 +208,13 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
             if ($object->getDuplicateImages() === true) {
                 $this->duplicate($object);
             }
-            return;
+            return $this;
         }
 
         $attrCode = $this->getAttribute()->getAttributeCode();
         $value = $object->getData($attrCode);
         if (!is_array($value) || !isset($value['images']) || $object->isLockedAttribute($attrCode)) {
-            return;
+            return $this;
         }
 
         $storeId = $object->getStoreId();
@@ -231,8 +234,13 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
             $picturesInOtherStores[$image['filepath']] = true;
         }
 
+        // A value_id that is not an image of this product is ignored, so a save never changes another product
+        $ownValueIds = $this->_getResource()->getValueIds((int) $object->getId(), (int) $this->getAttribute()->getId());
         $toDelete = [];
         foreach ($value['images'] as &$image) {
+            if (isset($image['value_id']) && !in_array((int) $image['value_id'], $ownValueIds, true)) {
+                continue;
+            }
             if (!empty($image['removed'])) {
                 if (isset($image['value_id']) && !isset($picturesInOtherStores[$image['file']])) {
                     $toDelete[] = $image['value_id'];
@@ -270,6 +278,7 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
         }
 
         $this->_getResource()->deleteGallery($toDelete);
+        return $this;
     }
 
     /**
@@ -309,11 +318,8 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
             Mage::throwException(Mage::helper('catalog')->__('Invalid image file type.'));
         }
 
-        $fileName       = Mage_Core_Model_File_Uploader::getCorrectFileName($pathinfo['basename']);
-        $dispretionPath = str_replace(DS, '/', Mage_Core_Model_File_Uploader::getDispretionPath($fileName));
-        $fileName       = $dispretionPath . '/' . $fileName;
-
-        $fileName = $this->_getNotDuplicatedFilename($fileName, $dispretionPath);
+        $fileName = $this->getStoredFileName($pathinfo['basename']);
+        $fileName = $this->_getNotDuplicatedFilename($fileName, dirname($fileName));
 
         try {
             $this->_getMount()->copyFromLocalFile($file, $this->_getConfig()->getTmpMediaStoragePath($fileName));
@@ -574,11 +580,21 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
         if ($tmpPath === null) {
             throw new Exception('Detected malicious path or filename input.');
         }
-        $destFile = $this->_getUniqueFileName($file, '/');
+        // The stored name comes from the file name only, never from the folders in the request
+        $destFile = $this->_getUniqueFileName($this->getStoredFileName(basename($tmpPath)), '/');
 
         $this->_getMount()->move($tmpPath, $this->_getConfig()->getMediaStoragePath($destFile));
 
         return $destFile;
+    }
+
+    /**
+     * Return the stored name of the image file $baseName: the dispersion folders, then the corrected file name.
+     */
+    protected function getStoredFileName(string $baseName): string
+    {
+        $fileName = Mage_Core_Model_File_Uploader::getCorrectFileName($baseName);
+        return str_replace(DS, '/', Mage_Core_Model_File_Uploader::getDispretionPath($fileName)) . '/' . $fileName;
     }
 
     /**

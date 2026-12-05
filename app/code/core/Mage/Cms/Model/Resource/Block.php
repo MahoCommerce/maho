@@ -8,6 +8,9 @@
  * @package Mage_Cms
  */
 
+/**
+ * @extends Mage_Core_Model_Resource_Db_Abstract<Mage_Cms_Model_Block>
+ */
 class Mage_Cms_Model_Resource_Block extends Mage_Core_Model_Resource_Db_Abstract
 {
     #[\Override]
@@ -97,7 +100,7 @@ class Mage_Cms_Model_Resource_Block extends Mage_Core_Model_Resource_Db_Abstract
     }
 
     #[\Override]
-    public function load(Mage_Core_Model_Abstract $object, $value, $field = null)
+    public function load(Mage_Core_Model_Abstract $object, int|string|null $value, ?string $field = null): static
     {
         if (!is_numeric($value) && is_null($field)) {
             $field = 'identifier';
@@ -121,13 +124,10 @@ class Mage_Cms_Model_Resource_Block extends Mage_Core_Model_Resource_Db_Abstract
     /**
      * Retrieve select object for load object data
      *
-     * @param string $field
-     * @param mixed $value
      * @param Mage_Cms_Model_Block $object
-     * @return Maho\Db\Select
      */
     #[\Override]
-    protected function _getLoadSelect($field, $value, $object)
+    protected function _getLoadSelect(string $field, int|string $value, Mage_Core_Model_Abstract $object): \Maho\Db\Select
     {
         $select = parent::_getLoadSelect($field, $value, $object);
 
@@ -186,10 +186,9 @@ class Mage_Cms_Model_Resource_Block extends Mage_Core_Model_Resource_Db_Abstract
     /**
      * Get store ids to which specified item is assigned
      *
-     * @param int $id
-     * @return array
+     * @return list<int>
      */
-    public function lookupStoreIds($id)
+    public function lookupStoreIds(int|string $id): array
     {
         $adapter = $this->_getReadAdapter();
 
@@ -201,7 +200,7 @@ class Mage_Cms_Model_Resource_Block extends Mage_Core_Model_Resource_Db_Abstract
             ':block_id' => (int) $id,
         ];
 
-        return $adapter->fetchCol($select, $binds);
+        return array_map(intval(...), $adapter->fetchCol($select, $binds));
     }
 
     /**

@@ -15,9 +15,9 @@ class Mage_Sales_Block_Billing_Agreement_View extends Mage_Core_Block_Template
     /**
      * Payment methods array
      *
-     * @var array
+     * @var array<string, string> The title of each payment method code
      */
-    protected $_paymentMethods = [];
+    protected array $_paymentMethods = [];
 
     /**
      * Billing Agreement instance
@@ -88,7 +88,7 @@ class Mage_Sales_Block_Billing_Agreement_View extends Mage_Core_Block_Template
     /**
      * Set pager
      *
-     * @return Mage_Core_Block_Abstract
+     * @return $this
      */
     #[\Override]
     protected function _prepareLayout()
@@ -107,9 +107,9 @@ class Mage_Sales_Block_Billing_Agreement_View extends Mage_Core_Block_Template
     /**
      * Load available billing agreement methods
      *
-     * @return array
+     * @return array<string, string> The title of each payment method code
      */
-    protected function _loadPaymentMethods()
+    protected function _loadPaymentMethods(): array
     {
         if (!$this->_paymentMethods) {
             $helper = $this->helper('payment');

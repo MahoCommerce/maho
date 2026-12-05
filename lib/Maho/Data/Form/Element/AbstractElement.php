@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2020-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  */
@@ -16,6 +16,77 @@ use Maho\Data\Form\AbstractForm;
 use Maho\Data\Form\Element\Renderer\RendererInterface;
 
 /**
+ * @phpstan-type ElementConfig array{
+ *     name?: string,
+ *     label?: string,
+ *     title?: string,
+ *     required?: bool,
+ *     disabled?: bool,
+ *     readonly?: bool,
+ *     class?: string,
+ *     style?: string,
+ *     note?: string,
+ *     comment?: string,
+ *     tooltip?: string,
+ *     value?: mixed,
+ *     values?: array<array-key, int|float|string|array<string, mixed>|\Maho\DataObject>|null,
+ *     options?: array<array-key, int|float|string|array<string, mixed>|\Maho\DataObject>|string|null,
+ *     legend?: string,
+ *     text?: string,
+ *     id?: string,
+ *     after_element_html?: string,
+ *     before_element_html?: string,
+ *     onclick?: string,
+ *     onchange?: string,
+ *     tabindex?: int|string,
+ *     autocomplete?: string,
+ *     maxlength?: int,
+ *     size?: int,
+ *     rows?: int,
+ *     cols?: int,
+ *     wrap?: string,
+ *     no_span?: bool,
+ *     no_container?: bool,
+ *     container_id?: string,
+ *     fieldset_html_class?: string,
+ *     table_class?: string,
+ *     value_class?: string,
+ *     html_content?: string,
+ *     format?: string,
+ *     input_format?: string,
+ *     time?: bool,
+ *     locale?: string,
+ *     image?: string,
+ *     checked?: bool,
+ *     bold?: bool,
+ *     separator?: string,
+ *     line_count?: int,
+ *     select_all?: string,
+ *     deselect_all?: string,
+ *     can_be_empty?: bool,
+ *     config?: \Maho\DataObject|null,
+ *     wysiwyg?: bool,
+ *     force_load?: bool,
+ *     theme?: string,
+ *     config_path?: string,
+ *     placeholder?: string,
+ *     base_url?: string,
+ *     image_entity?: string,
+ *     value_name?: string,
+ *     scope?: string|bool,
+ *     scope_id?: int|string,
+ *     scope_label?: string,
+ *     inherit?: bool|int|string,
+ *     can_use_default_value?: bool,
+ *     can_use_website_value?: bool,
+ *     can_use_system_value?: bool,
+ *     field_config?: \Maho\Simplexml\Element,
+ *     action?: string,
+ *     method?: string,
+ *     enctype?: string,
+ *     ...<string, mixed>
+ * }
+ *
  * @method Form getForm()
  * @method mixed getValue(string|int|null $index = null)
  * @method $this unsCanUseDefaultValue()
@@ -37,7 +108,7 @@ abstract class AbstractElement extends AbstractForm
 
     /**
      * AbstractElement constructor.
-     * @param array $attributes
+     * @param ElementConfig $attributes
      */
     public function __construct($attributes = [])
     {
@@ -89,7 +160,6 @@ abstract class AbstractElement extends AbstractForm
     }
 
     /**
-     * @param string $id
      * @return $this
      */
     #[\Override]
@@ -149,7 +219,7 @@ abstract class AbstractElement extends AbstractForm
     }
 
     /**
-     * @return array
+     * @return list<string>
      */
     public function getHtmlAttributes()
     {
@@ -193,10 +263,14 @@ abstract class AbstractElement extends AbstractForm
     }
 
     /**
-     * @param string|null $index
-     * @return string
+     * Escape a value for a quoted HTML attribute. Existing entities are not encoded again.
      */
-    public function getEscapedValue($index = null)
+    protected function _escapeAttribute(mixed $value): string
+    {
+        return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', false);
+    }
+
+    public function getEscapedValue(?int $index = null): string
     {
         $value = $this->getValue($index);
 
@@ -301,6 +375,9 @@ abstract class AbstractElement extends AbstractForm
         return $this->getHtml();
     }
 
+    /**
+     * @param list<string> $attributes
+     */
     #[\Override]
     public function serialize($attributes = [], $valueSeparator = '=', $fieldSeparator = ' ', $quote = '"')
     {
@@ -313,6 +390,11 @@ abstract class AbstractElement extends AbstractForm
             $this->_data['checked'] = 'checked';
         } else {
             unset($this->_data['checked']);
+        }
+        if (empty($this->_data['readonly'])) {
+            unset($this->_data['readonly']);
+        } else {
+            $this->_data['readonly'] = 'readonly';
         }
         return parent::serialize($attributes, $valueSeparator, $fieldSeparator, $quote);
     }
@@ -346,7 +428,7 @@ abstract class AbstractElement extends AbstractForm
     /**
      * Add specified values to element values
      *
-     * @param string|int|array $values
+     * @param string|int|array<array-key, string> $values
      * @param bool $overwrite
      * @return $this
      */
@@ -422,11 +504,17 @@ abstract class AbstractElement extends AbstractForm
         return $value === null ? null : (bool) $value;
     }
 
+    /**
+     * @return array<array-key, int|float|string|array<string, mixed>|\Maho\DataObject>|null
+     */
     public function getValues(): ?array
     {
         return $this->getData('values');
     }
 
+    /**
+     * @param array<array-key, int|float|string|array<string, mixed>|\Maho\DataObject>|null $value
+     */
     public function setValues(?array $value): static
     {
         return $this->setData('values', $value);

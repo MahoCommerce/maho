@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2020-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Review
@@ -55,11 +55,14 @@ class Mage_Review_Block_Customer_View extends Mage_Catalog_Block_Product_Abstrac
     }
 
     /**
-     * @return Mage_Rating_Model_Resource_Rating_Option_Vote_Collection
+     * @return Mage_Rating_Model_Resource_Rating_Option_Vote_Collection|false false when the review has no vote, or when Mage_Rating is disabled
      * @throws Mage_Core_Model_Store_Exception
      */
     public function getRating()
     {
+        if (!Mage::helper('review')->isModuleEnabled('Mage_Rating')) {
+            return false;
+        }
         if (!$this->getRatingCollection()) {
             $ratingCollection = Mage::getModel('rating/rating_option_vote')
                 ->getResourceCollection()
@@ -74,10 +77,7 @@ class Mage_Review_Block_Customer_View extends Mage_Catalog_Block_Product_Abstrac
         return $this->getRatingCollection();
     }
 
-    /**
-     * @return Mage_Rating_Model_Rating|array
-     */
-    public function getRatingSummary()
+    public function getRatingSummary(): Mage_Rating_Model_Rating
     {
         if (!$this->getRatingSummaryCache()) {
             $this->setRatingSummaryCache(Mage::getModel('rating/rating')->getEntitySummary($this->getProductData()->getId()));
@@ -151,12 +151,12 @@ class Mage_Review_Block_Customer_View extends Mage_Catalog_Block_Product_Abstrac
         return $this->setData('rating_collection', $value);
     }
 
-    public function getRatingSummaryCache(): Mage_Rating_Model_Rating|array|null
+    public function getRatingSummaryCache(): ?Mage_Rating_Model_Rating
     {
         return $this->getData('rating_summary_cache');
     }
 
-    public function setRatingSummaryCache(Mage_Rating_Model_Rating|array|null $value): static
+    public function setRatingSummaryCache(?Mage_Rating_Model_Rating $value): static
     {
         return $this->setData('rating_summary_cache', $value);
     }

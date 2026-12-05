@@ -133,11 +133,9 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
     /**
      * Fields that should be replaced in debug with '***'
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_debugReplacePrivateDataKeys = [];
-
-    public function __construct() {}
+    protected array $_debugReplacePrivateDataKeys = [];
 
     /**
      * Check order availability
@@ -273,10 +271,9 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
     /**
      * Fetch transaction info
      *
-     * @param string $transactionId
-     * @return array
+     * @return array<string, mixed>
      */
-    public function fetchTransactionInfo(Mage_Payment_Model_Info $payment, $transactionId)
+    public function fetchTransactionInfo(Mage_Payment_Model_Info $payment, ?string $transactionId): array
     {
         return [];
     }
@@ -437,6 +434,7 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
     /**
      * Authorize payment abstract method
      *
+     * @param Mage_Sales_Model_Order_Payment $payment
      * @param float $amount
      * @return $this
      */
@@ -451,6 +449,7 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
     /**
      * Capture payment abstract method
      *
+     * @param Mage_Sales_Model_Order_Payment $payment
      * @param float $amount
      * @return $this
      */
@@ -493,6 +492,7 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
     /**
      * Refund specified amount for payment
      *
+     * @param Mage_Sales_Model_Order_Payment $payment
      * @param float $amount
      * @return $this
      */
@@ -520,6 +520,7 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
     /**
      * Cancel payment abstract method
      *
+     * @param Mage_Sales_Model_Order_Payment $payment
      * @return $this
      */
     public function cancel(\Maho\DataObject $payment)
@@ -530,6 +531,7 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
     /**
      * Void payment abstract method
      *
+     * @param Mage_Sales_Model_Order_Payment $payment
      * @return $this
      */
     public function void(\Maho\DataObject $payment)
@@ -739,7 +741,7 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
      * Get config payment action url
      * Used to universalize payment actions when processing payment place
      *
-     * @return string
+     * @return string|null
      */
     public function getConfigPaymentAction()
     {

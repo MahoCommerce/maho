@@ -20,12 +20,6 @@ class Mage_Shipping_Model_Shipping
     public const string XML_PATH_STORE_ZIP          = 'shipping/origin/postcode';
     public const string XML_PATH_STORE_COUNTRY_ID   = 'shipping/origin/country_id';
 
-    /**
-     * Default shipping orig for requests
-     *
-     * @var array
-     */
-    protected $_orig = null;
 
     /**
      * Cached result
@@ -54,15 +48,6 @@ class Mage_Shipping_Model_Shipping
         return $this->_result;
     }
 
-    /**
-     * Set shipping orig data
-     *
-     * @param array $data
-     */
-    public function setOrigData($data): void
-    {
-        $this->_orig = $data;
-    }
 
     /**
      * Reset cached result
@@ -184,7 +169,7 @@ class Mage_Shipping_Model_Shipping
         $singlePackage = count($packages) === 1;
         foreach ($packages as $weight => $packageCount) {
             $packageRequest = clone $request;
-            $packageRequest->setPackageWeight($weight);
+            $packageRequest->setPackageWeight((float) $weight);
             $packageResult = (clone $carrier)->collectRates($packageRequest);
             if ($packageResult instanceof Mage_Shipping_Model_Rate_Result_Error) {
                 $packageResult = Mage::getModel('shipping/rate_result')->append($packageResult);
@@ -248,11 +233,9 @@ class Mage_Shipping_Model_Shipping
      * Compose Packages For Carrier.
      * Divides order into items and items into parts if it's necessary
      *
-     * @param Mage_Shipping_Model_Carrier_Abstract $carrier
-     * @param Mage_Shipping_Model_Rate_Request $request
-     * @return array [int, float]
+     * @return array<int|string, int> The count of packages, keyed by the weight of one package
      */
-    public function composePackagesForCarrier($carrier, $request)
+    public function composePackagesForCarrier(Mage_Shipping_Model_Carrier_Abstract $carrier, Mage_Shipping_Model_Rate_Request $request): array
     {
         $allItems   = $request->getAllItems();
         $fullItems  = [];
@@ -351,11 +334,10 @@ class Mage_Shipping_Model_Shipping
      * Make pieces
      * Compose packeges list based on given items, so that each package is as heavy as possible
      *
-     * @param array $items
-     * @param float $maxWeight
-     * @return array
+     * @param list<float|int|null> $items The weight of each item, in ascending order
+     * @return array<int|string, int> The count of packages, keyed by the weight of one package
      */
-    protected function _makePieces($items, $maxWeight)
+    protected function _makePieces(array $items, float $maxWeight): array
     {
         $pieces = [];
         if (!empty($items)) {
@@ -403,10 +385,9 @@ class Mage_Shipping_Model_Shipping
     /**
      * Collect rates by address
      *
-     * @param null|bool|array $limitCarrier
-     * @return $this
+     * @param list<string>|string|null $limitCarrier
      */
-    public function collectRatesByAddress(\Maho\DataObject $address, $limitCarrier = null)
+    public function collectRatesByAddress(\Maho\DataObject $address, array|string|null $limitCarrier = null): static
     {
         /** @var Mage_Shipping_Model_Rate_Request $request */
         $request = Mage::getModel('shipping/rate_request');

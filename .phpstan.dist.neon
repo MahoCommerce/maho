@@ -1,5 +1,4 @@
 includes:
-    - .phpstan.dist.baseline.neon
     - vendor/mahocommerce/maho-phpstan-plugin/extension.neon
     - vendor/phpstan/phpstan/conf/bleedingEdge.neon
     - vendor/phpstan/phpstan-deprecation-rules/rules.neon
@@ -8,20 +7,24 @@ includes:
 parameters:
     strictRules:
         allRules: false
-        matchingInheritedMethodNames: true
+        booleansInLoopConditions: true
+        closureUsesThis: true
         disallowedBacktick: true
+        disallowedImplicitArrayCreation: true
+        illegalConstructorMethodCall: true
+        matchingInheritedMethodNames: true
+        numericOperandsInArithmeticOperators: true
+        overwriteVariablesWithLoop: true
+        requireParentConstructorCall: true
+        strictArrayFilter: true
+        switchConditionsMatchingType: true
 
     level: 6
     tmpDir: .phpstan.cache
     reportUnmatchedIgnoredErrors: true
-    checkFunctionNameCase: true
-    checkInternalClassCaseSensitivity: true
     checkMissingOverrideMethodAttribute: true
     treatPhpDocTypesAsCertain: false
-    reportMaybesInPropertyPhpDocTypes: true
 
-    # Disable strict-rules parameters that aren't controlled by allRules
-    reportMaybesInMethodSignatures: false
     fileExtensions:
         - php
         - phtml
@@ -33,4 +36,98 @@ parameters:
         - public
 
     ignoreErrors:
-        - identifier: missingType.iterableValue
+        # These files run the legacy API, so they use its deprecated classes. Remove this entry with the legacy API.
+        -
+            message: '#deprecated class Mage_\w+:\s+since 26\.7 Use Maho_ApiPlatform instead\.$#'
+            paths:
+                - app/design/adminhtml/default/default/template/api/user_roles_grid_js.phtml
+                - app/design/adminhtml/default/default/template/api2/role/users_grid_js.phtml
+                - lib/MahoCLI/Commands/HealthCheck.php
+                - public/api.php
+        -
+            identifier: missingType.iterableValue
+            paths:
+                - app/code/core/Mage/Admin/*
+                - app/code/core/Mage/Adminhtml/Block/Cache/*
+                - app/code/core/Mage/Adminhtml/Block/Catalog/*
+                - app/code/core/Mage/Adminhtml/Block/Cms/*
+                - app/code/core/Mage/Adminhtml/Block/Customer/*
+                - app/code/core/Mage/Adminhtml/Block/Newsletter/*
+                - app/code/core/Mage/Adminhtml/Block/Notification/*
+                - app/code/core/Mage/Adminhtml/Block/Page/*
+                - app/code/core/Mage/Adminhtml/Block/Permissions/*
+                - app/code/core/Mage/Adminhtml/Block/Promo/*
+                - app/code/core/Mage/Adminhtml/Block/Rating/*
+                - app/code/core/Mage/Adminhtml/Block/Report/*
+                - app/code/core/Mage/Adminhtml/Block/Review/*
+                - app/code/core/Mage/Adminhtml/Block/Sales/*
+                - app/code/core/Mage/Adminhtml/Block/Store/*
+                - app/code/core/Mage/Adminhtml/Block/System/*
+                - app/code/core/Mage/Adminhtml/Block/Tag/*
+                - app/code/core/Mage/Adminhtml/Block/Tax/*
+                - app/code/core/Mage/Adminhtml/Block/Urlrewrite/*
+                - app/code/core/Mage/Adminhtml/Block/Widget.php
+                - app/code/core/Mage/Adminhtml/Block/Widget/*
+                - app/code/core/Mage/Adminhtml/Controller/*
+                - app/code/core/Mage/Adminhtml/Helper/*
+                - app/code/core/Mage/Adminhtml/Model/Config.php
+                - app/code/core/Mage/Adminhtml/Model/Config/*
+                - app/code/core/Mage/Adminhtml/Model/Customer/*
+                - app/code/core/Mage/Adminhtml/Model/Email/*
+                - app/code/core/Mage/Adminhtml/Model/Giftmessage/*
+                - app/code/core/Mage/Adminhtml/Model/LayoutUpdate/*
+                - app/code/core/Mage/Adminhtml/Model/Report/*
+                - app/code/core/Mage/Adminhtml/Model/Sales/*
+                - app/code/core/Mage/Adminhtml/Model/Search/*
+                - app/code/core/Mage/Adminhtml/Model/Session.php
+                - app/code/core/Mage/Adminhtml/Model/Session/*
+                - app/code/core/Mage/Adminhtml/Model/System/Config/Backend/*
+                - 'app/code/core/Mage/Adminhtml/Model/System/Config/Source/[A-N]*'
+                - app/code/core/Mage/Adminhtml/Model/System/Store.php
+                - app/code/core/Mage/Adminhtml/Model/Uploader/*
+                - app/code/core/Mage/Adminhtml/Model/Url.php
+                - app/code/core/Mage/Adminhtml/controllers/*
+                - app/code/core/Mage/Bundle/*
+                - app/code/core/Mage/Catalog/*
+                - app/code/core/Mage/CatalogIndex/*
+                - app/code/core/Mage/CatalogInventory/*
+                - app/code/core/Mage/CatalogRule/*
+                - app/code/core/Mage/CatalogSearch/*
+                - app/code/core/Mage/ConfigurableSwatches/*
+                - app/code/core/Mage/Core/*
+                - app/code/core/Mage/Customer/*
+                - app/code/core/Mage/Dataflow/*
+                - app/code/core/Mage/Downloadable/*
+                - app/code/core/Mage/GoogleAnalytics/*
+                - app/code/core/Mage/Index/*
+                - app/code/core/Mage/Log/*
+                - app/code/core/Mage/Page/*
+                - app/code/core/Mage/Payment/*
+                - app/code/core/Mage/Rss/*
+                - app/code/core/Mage/Sales/Block/Payment/Info/Billing/Agreement.php
+                - app/code/core/Mage/Sales/Model/Billing/*
+                - app/code/core/Mage/Sales/Model/Order.php
+                - app/code/core/Mage/Sales/Model/Order/Config.php
+                - app/code/core/Mage/Sales/Model/Order/Creditmemo.php
+                - app/code/core/Mage/Sales/Model/Order/Invoice.php
+                - app/code/core/Mage/Sales/Model/Order/Item.php
+                - app/code/core/Mage/Sales/Model/Order/Payment.php
+                - app/code/core/Mage/Sales/Model/Order/Payment/*
+                - app/code/core/Mage/Sales/Model/Order/Pdf/*
+                - app/code/core/Mage/Sales/Model/Order/Shipment.php
+                - app/code/core/Mage/Sales/Model/Order/Shipment/*
+                - app/code/core/Mage/Sales/Model/Order/Status.php
+                - app/code/core/Mage/Sales/Model/Order/Total/Abstract.php
+                - app/code/core/Mage/Sales/Model/Quote.php
+                - app/code/core/Mage/Sales/Model/Quote/Address.php
+                - app/code/core/Mage/Sales/Model/Quote/Address/Total/Abstract.php
+                - app/code/core/Mage/Sales/Model/Quote/Config.php
+                - app/code/core/Mage/Sales/Model/Quote/Payment.php
+                - app/code/core/Mage/SalesRule/*
+                - app/code/core/Mage/Shipping/Model/Carrier/Abstract.php
+                - app/code/core/Mage/Shipping/Model/Carrier/Interface.php
+                - app/code/core/Mage/Tag/*
+                - app/code/core/Mage/Tax/*
+                - app/code/core/Mage/Usa/*
+                - app/code/core/Mage/Widget/*
+                - app/code/core/Mage/Wishlist/*

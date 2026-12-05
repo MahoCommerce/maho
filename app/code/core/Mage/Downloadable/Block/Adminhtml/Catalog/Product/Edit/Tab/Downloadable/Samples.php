@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2020-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Downloadable
@@ -69,9 +69,9 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Sa
         $samples = $productType->getSamples($this->getProduct());
         foreach ($samples as $item) {
             $tmpSampleItem = [
-                'sample_id' => $item->getId(),
+                'sample_id' => (int) $item->getId(),
                 'title' => $this->escapeHtml($item->getTitle()),
-                'sample_url' => $item->getSampleUrl(),
+                'sample_url' => $this->escapeHtml($item->getSampleUrl()),
                 'sample_type' => $item->getSampleType(),
                 'sort_order' => $item->getSortOrder(),
             ];

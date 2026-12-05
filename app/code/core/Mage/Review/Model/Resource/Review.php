@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Review
@@ -55,9 +55,9 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Cache of deleted rating data
      *
-     * @var array
+     * @var array{}|array{ratingIds: list<int>, entityPkValue: ?int}
      */
-    private $_deleteCache   = [];
+    private array $_deleteCache = [];
 
     #[\Override]
     protected function _construct(): void
@@ -71,16 +71,8 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
         $this->_aggregateTable      = $this->getTable('review/review_aggregate');
     }
 
-    /**
-     * Retrieve select object for load object data
-     *
-     * @param string $field
-     * @param mixed $value
-     * @param Mage_Core_Model_Abstract $object
-     * @return Maho\Db\Select
-     */
     #[\Override]
-    protected function _getLoadSelect($field, $value, $object)
+    protected function _getLoadSelect(string $field, int|string $value, Mage_Core_Model_Abstract $object): \Maho\Db\Select
     {
         $select = parent::_getLoadSelect($field, $value, $object);
         $select->join(
@@ -101,12 +93,10 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
         if (!$object->getId()) {
             $object->setCreatedAt(Mage::app()->getLocale()->formatDateForDb('now'));
         }
-        if ($object->hasData('stores') && is_array($object->getStores())) {
-            $stores = $object->getStores();
+        $stores = $object->getStores();
+        if ($stores !== null) {
             $stores[] = 0;
             $object->setStores($stores);
-        } elseif ($object->hasData('stores')) {
-            $object->setStores([$object->getStores(), 0]);
         }
         return $this;
     }
@@ -296,13 +286,21 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
     {
         $readAdapter  = $this->_getReadAdapter();
         $writeAdapter = $this->_getWriteAdapter();
-        $ratingModel  = Mage::getModel('rating/rating');
 
         if (!$object->getEntityPkValue() && $object->getId()) {
             $object->load($object->getReviewId());
         }
 
-        $ratingSummaries = $ratingModel->getEntitySummary($object->getEntityPkValue(), false);
+        $isRatingEnabled = Mage::helper('review')->isModuleEnabled('Mage_Rating');
+        if ($isRatingEnabled) {
+            $ratingSummaries = Mage::getModel('rating/rating')->getEntitySummary($object->getEntityPkValue(), false);
+        } else {
+            // Without ratings, each store still gets its count of reviews
+            $ratingSummaries = [];
+            foreach (Mage::app()->getStores(true) as $store) {
+                $ratingSummaries[] = new \Maho\DataObject(['store_id' => $store->getId(), 'count' => 0, 'sum' => 0]);
+            }
+        }
 
         foreach ($ratingSummaries as $ratingSummaryObject) {
             if ($ratingSummaryObject->getCount()) {
@@ -333,8 +331,11 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
             $data->setReviewsCount($reviewsCount)
                 ->setEntityPkValue($object->getEntityPkValue())
                 ->setEntityType($object->getEntityId())
-                ->setRatingSummary(($ratingSummary > 0) ? $ratingSummary : 0)
                 ->setStoreId($ratingSummaryObject->getStoreId());
+            // Without ratings, a stored summary keeps the stars of its votes for when Rating is enabled again
+            if ($isRatingEnabled || empty($oldData['primary_id'])) {
+                $data->setRatingSummary(($ratingSummary > 0) ? $ratingSummary : 0);
+            }
 
             $writeAdapter->beginTransaction();
             try {
@@ -354,35 +355,29 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Get rating IDs from review votes
      *
-     * @param int $reviewId
-     * @return array
+     * @return list<int>
      */
-    protected function _loadVotedRatingIds($reviewId)
+    protected function _loadVotedRatingIds(int|string|null $reviewId): array
     {
         $adapter = $this->_getReadAdapter();
-        if (empty($reviewId)) {
+        if (empty($reviewId) || !Mage::helper('review')->isModuleEnabled('Mage_Rating')) {
             return [];
         }
         $select = $adapter->select()
             ->from(['v' => $this->getTable('rating/rating_option_vote')], 'r.rating_id')
             ->joinInner(['r' => $this->getTable('rating/rating')], 'v.rating_id=r.rating_id')
             ->where('v.review_id = :revire_id');
-        return $adapter->fetchCol($select, [':revire_id' => $reviewId]);
+        return array_map(intval(...), $adapter->fetchCol($select, [':revire_id' => $reviewId]));
     }
 
     /**
      * Aggregate this review's ratings.
      * Useful, when changing the review.
      *
-     * @param array $ratingIds
-     * @param int $entityPkValue
-     * @return $this
+     * @param list<int> $ratingIds
      */
-    protected function _aggregateRatings($ratingIds, $entityPkValue)
+    protected function _aggregateRatings(array $ratingIds, ?int $entityPkValue): static
     {
-        if ($ratingIds && !is_array($ratingIds)) {
-            $ratingIds = [(int) $ratingIds];
-        }
         if ($ratingIds && $entityPkValue
             && ($resource = Mage::getResourceSingleton('rating/rating_option'))
         ) {

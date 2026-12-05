@@ -146,7 +146,7 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
     /**
      * Perform actions after object delete
      *
-     * @return Mage_Core_Model_Abstract
+     * @return $this
      */
     #[\Override]
     protected function _afterDeleteCommit()
@@ -194,7 +194,7 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @return Mage_Core_Model_Abstract
+     * @return $this
      * @throws Mage_Core_Exception
      */
     #[\Override]
@@ -313,11 +313,18 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
         return $this->setData('store_id', $value);
     }
 
+    /**
+     * @return list<int>|null
+     */
     public function getStores(): ?array
     {
-        return $this->getData('stores');
+        $value = $this->getData('stores');
+        return $value === null ? null : array_values(array_map(intval(...), $value));
     }
 
+    /**
+     * @param list<int|string>|null $value
+     */
     public function setStores(?array $value): static
     {
         return $this->setData('stores', $value);

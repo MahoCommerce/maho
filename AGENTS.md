@@ -141,7 +141,7 @@ public function setIsActive(?bool $value = true): static
 - `has` and `uns` stay on `__call`. A session getter keeps `bool $clear = false` and forwards it
   to `getData()`.
 - Read every call site: a `getFoo(true)` that `__call` forwarded becomes an `arguments.count`
-  error. Fix the method; CI fails a pull request whose PHPStan baseline grows.
+  error. Fix the method: Maho has no PHPStan baseline, so CI fails on every new error.
 - A parent and its subclasses convert in one commit when a subclass overrides the accessor.
 
 ### Configuration via PHP attributes
@@ -183,10 +183,16 @@ public function getTailwindContent(): iterable {}
   `openapiContext: ['enum' => …]`: it reaches the OpenAPI document only.
 - Writes follow HTTP. PATCH (`application/merge-patch+json`) changes the fields in the body. PUT
   replaces the record, so a field that the body leaves out gets its default value. Declare `Patch`
-  before `Put`: the MCP update tool comes from the first one. Set
-  `denormalizationContext: ['allow_extra_attributes' => false, 'collect_denormalization_errors' => true]`
-  so an unknown field is a 400 and every type error comes back at once. Many older resources still
-  use PUT as a partial update; they move one at a time.
+  before `Put`: the MCP update tool comes from the first one. Many older resources still use PUT as a
+  partial update; they move one at a time.
+- Every REST write refuses an unknown field, a read-only field and a value of the wrong type with one
+  400 that names each field (`StrictBodyResourceMetadataCollectionFactory`). Do not set
+  `allow_extra_attributes` in a core resource. A read-only property with a writable twin names it with
+  `extraProperties: ['writeAs' => 'isActive']`, so that the error tells the client what to write. A
+  body that is not the resource (an action such as `/orders/{id}/comments`) takes `deserialize: false`
+  and an inline `openapi:` request body, and the processor checks its keys with
+  `rejectUnknownFields()` and a constant list. Never add an input class for it. `OPEN_BODIES` lists the
+  older actions that still skip the check: it only shrinks
 - Pick the status code by what went wrong (RFC 9110). 400: the request cannot be read, such as
   invalid JSON, a value of the wrong type or shape, or a bad query string or header. 401: the client
   did not prove who it is. 403: the client is known and may not do the action. 404: the record in
@@ -393,6 +399,11 @@ All Zend Framework and Varien components have been deleted:
   (including `void`, `never`, nullable, union, and intersection types). A class constant takes the
   one type of its value (`public const string XML_PATH_ENABLED = '...'`), never a union. Reserve docblock `@param`/`@return` for what
   the type system can't express (array shapes, generics, `@throws`); don't restate a native type
+- An override never narrows a parameter of its parent, not even in PHPDoc: PHPStan fails on it. When
+  a subclass works with one class, the parent declares `@template TModel of X = X` (X is the bound
+  and the default) and the subclass declares `@extends Parent<Model>`. Name the parameter after what
+  it holds: `TItem` (a collection item), `TModel`, `TRow` (a grid row), `TCollection`. An abstract
+  class between them forwards it with `@extends Parent<TModel>`
 - Default to **no comments**. Add one only when the code can't carry the information itself: a
   non-obvious *why*, a workaround, a subtle invariant. Keep it to one line where possible. Never
   narrate what the code already says, and don't leave section banners, changelog notes, or
@@ -583,9 +594,16 @@ comments in `.github/workflows/pest.yml` explain the CI shards and how to refres
 - Validate/sanitize user input at the model layer
 - **Never pass user input as template text to a template filter** (`filter($userString)`). Pass it as a
   variable instead: `{{var}}` emits a value verbatim and never rescans it, so a directive inside a
-  customer name stays inert text. Template text is code (`{{var obj.anyMethod()}}` calls it), so only
+  customer name stays inert text. Template text is code (`{{var obj.getName()}}` calls a method), so only
   admin-owned content may be filtered. `tests/Backend/Integration/Core/Model/EmailTemplateVariableInertTest.php`
   locks the invariant
+- A template expression (`{{var}}`, `{{depend}}`, `{{if}}`, a `$` parameter) calls only a method whose name
+  starts with `get`, `is` or `has`, with no arguments, and the methods under `global/template/variable_methods`.
+  When a template of a module must call a method with arguments, the module declares the class and the method
+  there in its `config.xml`. Each refused call goes to the system log. While an expression runs,
+  `\Maho\Filter\Template::isProcessingVariable()` is true: `decrypt()` returns an empty string, a store
+  config value that is encrypted reads as empty, and a model save or delete throws.
+  `tests/Backend/Unit/Maho/Filter/TemplateShippedExpressionsTest.php` fails on a shipped template that calls a method that the list refuses
 - Doctrine DBAL parameterized queries are automatic
 
 ### Rate limiting & honeypot (shared `core` helper)

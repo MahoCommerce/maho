@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2017-2023 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2017-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Checkout
@@ -20,9 +20,9 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
     /**
      * List of product ids in shopping cart
      *
-     * @var array|null
+     * @var array<int, int|null>|null
      */
-    protected $_productIds;
+    protected ?array $_productIds = null;
 
     /**
      * Get shopping cart resource model
@@ -62,9 +62,9 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
     /**
      * List of shopping cart items
      *
-     * @return Mage_Sales_Model_Resource_Quote_Item_Collection|array
+     * @return Mage_Sales_Model_Resource_Quote_Item_Collection|array{}
      */
-    public function getItems()
+    public function getItems(): Mage_Sales_Model_Resource_Quote_Item_Collection|array
     {
         if (!$this->getQuote()->getId()) {
             return [];
@@ -75,9 +75,9 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
     /**
      * Retrieve array of cart product ids
      *
-     * @return array
+     * @return array<int|string, int|null>
      */
-    public function getQuoteProductIds()
+    public function getQuoteProductIds(): array
     {
         $products = $this->getData('product_ids');
         if (is_null($products)) {
@@ -260,10 +260,10 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
     /**
      * Adding products to cart by ids
      *
-     * @param   array $productIds
-     * @return  Mage_Checkout_Model_Cart
+     * @param list<int|string> $productIds
+     * @return $this
      */
-    public function addProductsByIds($productIds)
+    public function addProductsByIds(array $productIds): static
     {
         $allAvailable = true;
         $allAdded     = true;
@@ -307,10 +307,10 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
      *
      * $data is an array of ($quoteItemId => (item info array with 'qty' key), ...)
      *
-     * @param   array $data
-     * @return  array
+     * @param array<int|string, array<string, mixed>> $data
+     * @return array<int|string, array<string, mixed>>
      */
-    public function suggestItemsQty($data)
+    public function suggestItemsQty(array $data): array
     {
         foreach ($data as $itemId => $itemInfo) {
             if (!isset($itemInfo['qty'])) {
@@ -321,7 +321,7 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
                 continue;
             }
 
-            $quoteItem = $this->getQuote()->getItemById($itemId);
+            $quoteItem = $this->getQuote()->getVisibleItemById((int) $itemId);
             if (!$quoteItem) {
                 continue;
             }
@@ -346,10 +346,10 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
     /**
      * Update cart items information
      *
-     * @param   array $data
-     * @return  Mage_Checkout_Model_Cart
+     * @param array<int|string, array<string, mixed>> $data
+     * @return $this
      */
-    public function updateItems($data)
+    public function updateItems(array $data): static
     {
         Mage::dispatchEvent('checkout_cart_update_items_before', ['cart' => $this, 'info' => $data]);
 
@@ -358,7 +358,7 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
         $qtyRecalculatedFlag = false;
         $qtyByItemId = [];
         foreach ($data as $itemId => $itemInfo) {
-            $item = $this->getQuote()->getItemById($itemId);
+            $item = $this->getQuote()->getVisibleItemById((int) $itemId);
             if (!$item) {
                 continue;
             }
@@ -449,9 +449,9 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
     }
 
     /**
-     * @return array|null
+     * @return array<int, int|null>
      */
-    public function getProductIds()
+    public function getProductIds(): array
     {
         if ($this->_productIds === null) {
             $this->_productIds = [];
@@ -517,16 +517,17 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
      * $requestInfo - either qty (int) or buyRequest in form of array or \Maho\DataObject
      * $updatingParams - information on how to perform update, passed to Quote->updateItem() method
      *
-     * @param int $itemId
-     * @param int|array|\Maho\DataObject $requestInfo
-     * @param null|array|\Maho\DataObject $updatingParams
-     * @return Mage_Sales_Model_Quote_Item|string
+     * @param int|float|numeric-string|array<string, mixed>|\Maho\DataObject|null $requestInfo
+     * @param array<string, mixed>|\Maho\DataObject|null $updatingParams
      *
      * @see Mage_Sales_Model_Quote::updateItem()
      */
-    public function updateItem($itemId, $requestInfo = null, $updatingParams = null)
-    {
-        $item = $this->getQuote()->getItemById($itemId);
+    public function updateItem(
+        int $itemId,
+        int|float|string|array|\Maho\DataObject|null $requestInfo = null,
+        array|\Maho\DataObject|null $updatingParams = null,
+    ): Mage_Sales_Model_Quote_Item {
+        $item = $this->getQuote()->getVisibleItemById($itemId);
         if (!$item) {
             $this->getCheckoutSession()->setUseNotice(false);
             Mage::throwException(Mage::helper('checkout')->__('Quote item does not exist.'));
@@ -536,7 +537,7 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
         try {
             $result = $this->_getService()->reconfigureItem(
                 $this->getQuote(),
-                (int) $itemId,
+                $itemId,
                 $this->_getProductRequest($requestInfo),
                 Mage_Checkout_Model_Actor::Customer,
                 $updatingParams,

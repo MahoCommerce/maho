@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2022-2023 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2022-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Adminhtml
@@ -54,7 +54,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Store extends Mage_Adminh
         if (is_null($origStores) && $row->getStoreName()) {
             $scopes = [];
             foreach (explode("\n", $row->getStoreName()) as $k => $label) {
-                $scopes[] = str_repeat('&nbsp;', $k * 3) . $label;
+                $scopes[] = str_repeat('&nbsp;', $k * 3) . $this->escapeHtml($label);
             }
             $out .= implode('<br>', $scopes) . $this->__(' [deleted]');
             return $out;

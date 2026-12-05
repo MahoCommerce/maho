@@ -8,6 +8,12 @@
  * @package Mage_ImportExport
  */
 
+/**
+ * @phpstan-import-type SourceRow from Mage_ImportExport_Model_Import_Adapter_Abstract
+ * @phpstan-import-type ProductAttributeParams from Mage_ImportExport_Model_Import_Entity_Product_Type_Abstract
+ * @phpstan-type SuperData array{product_id: ?int, attr_set_code: string, used_attributes: array<int, array<int|string, bool>>, assoc_ids: array<int, true>}
+ * @phpstan-type SuperAttributes array{attributes: array<int, array<int, array{product_super_attribute_id: int, position: int}>>, labels: list<array{product_super_attribute_id: int, store_id: int, use_default: int, value: array<int|string, string>|string|null}>, pricing: list<array{product_super_attribute_id: ?int, value_index: int|string, is_percent: bool, pricing_value: float, website_id: int}>, super_link: list<array{product_id: int, parent_id: ?int}>, relation: list<array{parent_id: ?int, child_id: int}>}
+ */
 class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Mage_ImportExport_Model_Import_Entity_Product_Type_Abstract
 {
     /**
@@ -21,7 +27,7 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Ma
     /**
      * Validation failure message template definitions
      *
-     * @var array
+     * @var array<string, string>
      */
     #[\Override]
     protected $_messageTemplates = [
@@ -34,7 +40,7 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Ma
     /**
      * Column names that holds values with particular meaning.
      *
-     * @var array
+     * @var list<string>
      */
     #[\Override]
     protected $_particularAttributes = [
@@ -50,9 +56,9 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Ma
      * ...,
      * product_n (underscore) attribute_id_n => product_super_attr_id_n
      *
-     * @var array
+     * @var array<string, int>
      */
-    protected $_productSuperAttrs = [];
+    protected array $_productSuperAttrs = [];
 
     /**
      * Array of SKU to array of super attribute values for all products.
@@ -69,9 +75,9 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Ma
      *   ...
      * ]
      *
-     * @var array
+     * @var array<string, array<int, array<int, int|string>>>
      */
-    protected $_skuSuperAttributeValues = [];
+    protected array $_skuSuperAttributeValues = [];
 
     /**
      * Array of SKU to array of super attributes data for validation new associated products.
@@ -88,33 +94,24 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Ma
      *   ...
      * ]
      *
-     * @var array
+     * @var array<int, array<int, array<int, bool>>>
      */
-    protected $_skuSuperData = [];
+    protected array $_skuSuperData = [];
 
     /**
      * Super attributes codes in a form of code => TRUE array pairs.
      *
-     * @var array
+     * @var array<string, ProductAttributeParams>
      */
-    protected $_superAttributes = [];
-
-    /**
-     * All super attributes values combinations for each attribute set.
-     *
-     * @var array
-     */
-    protected $_superAttrValuesCombs = null;
+    protected array $_superAttributes = [];
 
     /**
      * Add attribute parameters to appropriate attribute set.
      *
-     * @param string $attrSetName
-     * @param array $attrParams Refined attribute parameters.
-     * @return Mage_ImportExport_Model_Import_Entity_Product_Type_Abstract
+     * @param ProductAttributeParams $attrParams Refined attribute parameters.
      */
     #[\Override]
-    protected function _addAttributeParams($attrSetName, array $attrParams)
+    protected function _addAttributeParams(string $attrSetName, array $attrParams): static
     {
         // save super attributes for simpler and quicker search in future
         if ($attrParams['type'] === 'select' && $attrParams['is_global'] == 1 && $attrParams['for_configurable']) {
@@ -125,12 +122,8 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Ma
 
     /**
      * Get super attribute ID (if it is not possible - return NULL).
-     *
-     * @param int $productId
-     * @param int $attributeId
-     * @return array|null
      */
-    protected function _getSuperAttributeId($productId, $attributeId)
+    protected function _getSuperAttributeId(int $productId, int $attributeId): ?int
     {
         return $this->_productSuperAttrs["{$productId}_{$attributeId}"] ?? null;
     }
@@ -161,11 +154,10 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Ma
     /**
      * Validate particular attributes columns.
      *
-     * @param int $rowNum
-     * @return bool
+     * @param SourceRow $rowData
      */
     #[\Override]
-    protected function _isParticularAttributesValid(array $rowData, $rowNum)
+    protected function _isParticularAttributesValid(array $rowData, int $rowNum): bool
     {
         if (!empty($rowData['_super_attribute_code'])) {
             $superAttrCode = $rowData['_super_attribute_code'];
@@ -278,9 +270,10 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Ma
     /**
      * Validate and prepare data about super attributes and associated products.
      *
-     * @return $this
+     * @param SuperData|array{} $superData
+     * @param SuperAttributes $superAttributes
      */
-    protected function _processSuperData(array $superData, array &$superAttributes)
+    protected function _processSuperData(array $superData, array &$superAttributes): static
     {
         if ($superData) {
             $usedCombs = [];
@@ -298,7 +291,6 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Ma
                             continue; // invalid value or value does not exists for associated product
                         }
                         $usedCombParts[] = $skuSuperValues[$usedAttrId];
-                        $superData['used_attributes'][$usedAttrId][$skuSuperValues[$usedAttrId]] = true;
                     }
                     $comb = implode('|', $usedCombParts);
 
@@ -313,20 +305,6 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Ma
                 $superAttributes['relation'][] = [
                     'parent_id' => $superData['product_id'], 'child_id' => $assocId,
                 ];
-            }
-            // clean up unused values pricing
-            foreach ($superData['used_attributes'] as $usedAttrId => $usedValues) {
-                foreach ($usedValues as $optionId => $isUsed) {
-                    if (!$isUsed
-                        && isset($superAttributes['pricing'][$superData['product_id']][$usedAttrId])
-                    ) {
-                        foreach ($superAttributes['pricing'][$superData['product_id']][$usedAttrId] as $k => $params) {
-                            if ($optionId == $params['value_index']) {
-                                unset($superAttributes['pricing'][$superData['product_id']][$usedAttrId][$k]);
-                            }
-                        }
-                    }
-                }
             }
         }
         return $this;
@@ -350,7 +328,6 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Ma
         $newSku          = $this->_entityModel->getNewSku();
         $oldSku          = $this->_entityModel->getOldSku();
         $productSuperData = [];
-        $productSuperAttrId = null;
         $productId       = null;
         $productData     = null;
         $helper          = Mage::getResourceHelper('importexport');
@@ -361,7 +338,7 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Ma
         }
         $this->_loadSkuSuperAttributeValues();
 
-        while ($bunch = $this->_entityModel->getNextBunch()) {
+        while (($bunch = $this->_entityModel->getNextBunch()) !== null && $bunch !== []) {
             $superAttributes = [
                 'attributes' => [],
                 'labels'     => [],
@@ -408,9 +385,10 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Ma
                 }
                 $attrParams = $this->_superAttributes[$rowData['_super_attribute_code']];
 
-                if ($this->_getSuperAttributeId($productId, $attrParams['id'])) {
-                    $productSuperAttrId = $this->_getSuperAttributeId($productId, $attrParams['id']);
-                } elseif (!isset($superAttributes['attributes'][$productId][$attrParams['id']])) {
+                $productSuperAttrId = $this->_getSuperAttributeId($productId, $attrParams['id'])
+                    ?? $superAttributes['attributes'][$productId][$attrParams['id']]['product_super_attribute_id']
+                    ?? null;
+                if ($productSuperAttrId === null) {
                     $productSuperAttrId = $nextAttrId++;
                     $superAttributes['attributes'][$productId][$attrParams['id']] = [
                         'product_super_attribute_id' => $productSuperAttrId, 'position' => 0,
@@ -451,9 +429,9 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Ma
             }
             $mainData = [];
 
-            foreach ($superAttributes['attributes'] as $productId => $attributesData) {
+            foreach ($superAttributes['attributes'] as $superProductId => $attributesData) {
                 foreach ($attributesData as $attrId => $row) {
-                    $row['product_id']   = $productId;
+                    $row['product_id']   = $superProductId;
                     $row['attribute_id'] = $attrId;
                     $mainData[]          = $row;
                 }

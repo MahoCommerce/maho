@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2020-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Review
@@ -65,22 +65,21 @@ class Mage_Review_Block_Form extends Mage_Core_Block_Template
         return $product->load($this->getRequest()->getParam('id'));
     }
 
-    /**
-     * @return string
-     */
-    #[\Override]
-    public function getAction()
+    public function getFormActionUrl(): string
     {
         $productId = Mage::app()->getRequest()->getParam('id', false);
         return Mage::getUrl('review/product/post', ['id' => $productId, '_secure' => $this->_isSecure()]);
     }
 
     /**
-     * @return Mage_Rating_Model_Resource_Rating_Collection
+     * @return Mage_Rating_Model_Resource_Rating_Collection|null null when Mage_Rating is disabled
      * @throws Mage_Core_Model_Store_Exception
      */
     public function getRatings()
     {
+        if (!Mage::helper('review')->isModuleEnabled('Mage_Rating')) {
+            return null;
+        }
         return Mage::getModel('rating/rating')
             ->getResourceCollection()
             ->addEntityFilter('product')

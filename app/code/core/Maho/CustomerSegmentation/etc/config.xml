@@ -52,6 +52,11 @@ SPDX-License-Identifier: AFL-3.0
                 <class>Maho_CustomerSegmentation_Block</class>
             </customersegmentation>
         </blocks>
+        <privacycenter>
+            <exporters>
+                <customer_segments>customersegmentation/privacy_exporter</customer_segments>
+            </exporters>
+        </privacycenter>
         <helpers>
             <customersegmentation>
                 <class>Maho_CustomerSegmentation_Helper</class>

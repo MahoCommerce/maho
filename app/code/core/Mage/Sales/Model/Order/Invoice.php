@@ -119,11 +119,8 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
 
     /**
      * Load invoice by increment id
-     *
-     * @param string $incrementId
-     * @return $this
      */
-    public function loadByIncrementId($incrementId)
+    public function loadByIncrementId(string $incrementId): static
     {
         return $this->load($incrementId, 'increment_id');
     }
@@ -424,6 +421,11 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
         return $price;
     }
 
+    public function clearItemsCollection(): void
+    {
+        $this->_items = null;
+    }
+
     /**
      * Get invoice items collection
      *
@@ -458,18 +460,14 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
         return $items;
     }
 
-    /**
-     * @param int|string $itemId
-     * @return false|Mage_Sales_Model_Order_Invoice_Item
-     */
-    public function getItemById($itemId)
+    public function getItemById(int $itemId): ?Mage_Sales_Model_Order_Invoice_Item
     {
         foreach ($this->getItemsCollection() as $item) {
-            if ($item->getId() == $itemId) {
+            if ((int) $item->getId() === $itemId) {
                 return $item;
             }
         }
-        return false;
+        return null;
     }
 
     /**
@@ -530,6 +528,13 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
     {
         if ($this->getId()) {
             Mage::throwException(Mage::helper('sales')->__('Cannot register existing invoice'));
+        }
+
+        // Check the finalized totals before registering items or attempting capture.
+        if ($this->getData('has_remaining_base_shipping_discount')
+            && $this->getStore()->roundPrice((float) $this->getBaseGrandTotal()) < 0.0
+        ) {
+            Mage::throwException(Mage::helper('sales')->__('The remaining shipping discount exceeds the amount of this invoice.'));
         }
 
         foreach ($this->getAllItems() as $item) {
@@ -840,7 +845,7 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
     }
 
     /**
-     * @return Mage_Sales_Model_Abstract
+     * @return $this
      * @throws Mage_Core_Exception
      */
     #[\Override]
@@ -859,7 +864,7 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
     {
         $this->unsetData();
         $this->_origData = null;
-        $this->_items = null;
+        $this->clearItemsCollection();
         $this->_comments = null;
         $this->_order = null;
         $this->_saveBeforeDestruct = false;

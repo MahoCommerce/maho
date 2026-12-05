@@ -13,7 +13,7 @@ class Mage_Adminhtml_Sales_OrderController extends Mage_Adminhtml_Controller_Act
     /**
      * Array of actions which can be processed without secret key validation
      *
-     * @var array
+     * @var string[]
      */
     #[\Override]
     protected $_publicActions = ['view', 'index'];
@@ -557,29 +557,46 @@ class Mage_Adminhtml_Sales_OrderController extends Mage_Adminhtml_Controller_Act
     }
 
     #[\Override]
-    protected function _isAllowed()
+    protected function _isAllowed(): bool
     {
+        $session = Mage::getSingleton('admin/session');
         $action = strtolower($this->getRequest()->getActionName());
+
+        // These actions show content of the order, which the order view shows only with the View permission
+        $viewActions = [
+            'pdfinvoices', 'pdfshipments', 'pdfcreditmemos', 'pdfdocs', 'commentshistory', 'addcomment',
+            'invoices', 'shipments', 'creditmemos', 'transactions',
+        ];
+        if (in_array($action, $viewActions, true) && !$session->isAllowed('sales/order/actions/view')) {
+            return false;
+        }
+
         $documentType = ['pdfinvoices' => 'invoice', 'pdfshipments' => 'shipment', 'pdfcreditmemos' => 'creditmemo'][$action] ?? null;
         if ($documentType !== null) {
-            return Mage::getSingleton('admin/session')->isAllowed('sales/order') && $this->_canViewDocuments($documentType);
+            return $this->_canViewDocuments($documentType);
         }
 
         $aclResource = match ($action) {
+            // pdfdocs prints only the documents that _canViewDocuments() allows
+            'pdfdocs', 'commentshistory' => 'sales/order/actions/view',
+            // The tab grids need the permission that shows their tab in the order view
+            'invoices' => 'sales/invoice',
+            'shipments' => 'sales/shipment',
+            'creditmemos' => 'sales/creditmemo',
+            'transactions' => 'sales/transactions',
             'hold', 'masshold' => 'sales/order/actions/hold',
             'unhold', 'massunhold' => 'sales/order/actions/unhold',
             'email' => 'sales/order/actions/email',
             'cancel', 'masscancel' => 'sales/order/actions/cancel',
             'view' => 'sales/order/actions/view',
             'addcomment' => 'sales/order/actions/comment',
-            'creditmemos' => 'sales/order/actions/creditmemo',
             'reviewpayment' => 'sales/order/actions/review_payment',
             // The order view shows the Void button only to a role with the Invoice permission
             'voidpayment' => 'sales/order/actions/invoice',
             'address', 'addresssave', 'guestorderemailchange' => 'sales/order/actions/edit',
             default => 'sales/order',
         };
-        return Mage::getSingleton('admin/session')->isAllowed($aclResource);
+        return $session->isAllowed($aclResource);
     }
 
     /**

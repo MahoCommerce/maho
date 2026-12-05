@@ -139,14 +139,14 @@ If limits are exceeded, users see a clear error message and must wait before req
 
 Magic link tokens are:
 
-- Generated using `Mage::helper('core')->getRandomString(32)` for cryptographic randomness
-- Stored unhashed in the database (required for email delivery, same as password reset)
+- Generated from 16 random bytes (`Mage::helper('core')->uniqHash()`)
+- Stored as a SHA-256 hash: the email gets the token, the database keeps only its hash
 - Valid for a configurable duration (default: 10 minutes)
 - Cleared immediately after successful use
 - Compared using timing-safe `hash_equals()` function
 
-!!! warning "Token Storage"
-    Like password reset tokens, magic link tokens are stored unhashed because they must be sent via email. This is the same security model used by password reset functionality and is industry standard for email-based authentication.
+!!! note "Token Storage"
+    Password reset tokens use the same storage. A token that somebody reads from the database, an export or a backup does not log in and does not reset a password. A link that the store sent before it kept the hash does not work: the customer requests a new link.
 
 ## API
 
@@ -168,5 +168,5 @@ You can customize this template in the admin panel under:
 
     Magic Link does not add its own database tables - it reuses the existing customer authentication infrastructure:
 
-    - `customer_entity.rp_token` - stores the magic link token
+    - `customer_entity.rp_token` - stores the SHA-256 hash of the magic link token
     - `customer_entity.rp_token_created_at` - token creation timestamp, used for expiration

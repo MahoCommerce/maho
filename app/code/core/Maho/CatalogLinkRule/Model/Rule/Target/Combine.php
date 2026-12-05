@@ -27,6 +27,9 @@ class Maho_CatalogLinkRule_Model_Rule_Target_Combine extends Mage_Rule_Model_Con
         return $html;
     }
 
+    /**
+     * @return list<array{value: string|list<array{value: string, label: string}>, label: string}>
+     */
     #[\Override]
     public function getNewChildSelectOptions(): array
     {
@@ -56,6 +59,7 @@ class Maho_CatalogLinkRule_Model_Rule_Target_Combine extends Mage_Rule_Model_Con
         return $conditions;
     }
 
+    #[\Override]
     public function collectValidatedAttributes(Mage_Catalog_Model_Resource_Product_Collection $productCollection): self
     {
         foreach ($this->getConditions() as $condition) {

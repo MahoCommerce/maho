@@ -18,15 +18,6 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Newsletter exte
     }
 
     #[\Override]
-    public function getNewChildSelectOptions(): array
-    {
-        return [
-            'value' => $this->getType(),
-            'label' => Mage::helper('customersegmentation')->__('Newsletter Subscription'),
-        ];
-    }
-
-    #[\Override]
     public function loadAttributeOptions(): self
     {
         $attributes = [
@@ -60,6 +51,9 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Newsletter exte
         };
     }
 
+    /**
+     * @return list<array{value: int|string|list<array{value: int|string, label: string}>, label: string}>
+     */
     #[\Override]
     public function getValueSelectOptions(): array
     {

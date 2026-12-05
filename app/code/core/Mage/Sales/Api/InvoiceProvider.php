@@ -24,8 +24,11 @@ class InvoiceProvider extends \Maho\ApiPlatform\Provider
         parent::__construct($security);
     }
 
-    private const array WRITE_OPERATIONS = ['order_invoice_create', 'invoice_capture', 'invoice_void', 'invoice_cancel'];
+    private const array WRITE_OPERATIONS = ['order_invoice_create', 'invoice_capture', 'invoice_void', 'invoice_cancel', 'invoice_add_comment'];
 
+    /**
+     * @return Invoice[]|Invoice|TraversablePaginator<Invoice>|Response|null
+     */
     #[\Override]
     public function provide(Operation $operation, array $uriVariables = [], array $context = []): array|Invoice|TraversablePaginator|Response|null
     {
@@ -43,6 +46,10 @@ class InvoiceProvider extends \Maho\ApiPlatform\Provider
         };
     }
 
+    /**
+     * @param array<string, mixed> $uriVariables
+     * @return Invoice[]
+     */
     private function listInvoices(array $uriVariables, string $operationName): array
     {
         $orderId = (int) ($uriVariables['orderId'] ?? 0);
@@ -68,6 +75,7 @@ class InvoiceProvider extends \Maho\ApiPlatform\Provider
     }
 
     /**
+     * @param array<string, mixed> $context
      * @return TraversablePaginator<Invoice>
      */
     private function listAllInvoices(array $context): TraversablePaginator
@@ -136,6 +144,9 @@ class InvoiceProvider extends \Maho\ApiPlatform\Provider
         }
     }
 
+    /**
+     * @param array<string, mixed> $uriVariables
+     */
     private function downloadPdf(array $uriVariables, string $operationName): Response
     {
         $order = $this->loadAndAuthorizeOrder((int) ($uriVariables['orderId'] ?? 0), $operationName);

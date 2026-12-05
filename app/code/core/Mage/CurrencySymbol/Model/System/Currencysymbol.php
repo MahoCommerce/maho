@@ -9,16 +9,16 @@
  */
 
 /**
- * @method $this resetValues()
+ * @phpstan-type SymbolRow array{currencyCode: string, localeCode: string, parentSymbol: string, displayName: string, localeName: string, displaySymbol: string, inherited: bool}
  */
 class Mage_CurrencySymbol_Model_System_Currencysymbol
 {
     /**
      * Custom currency symbol properties
      *
-     * @var array
+     * @var array<string, SymbolRow>
      */
-    protected $_symbolsData = [];
+    protected array $_symbolsData = [];
 
     /**
      * Store id
@@ -36,9 +36,9 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
     /**
      * Cache types which should be invalidated
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_cacheTypes = [
+    protected array $_cacheTypes = [
         'config',
         'block_html',
         'layout',
@@ -89,9 +89,9 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
      * Returns currency symbol properties array based on config values
      * Now returns currency/locale pairs instead of just currencies
      *
-     * @return array
+     * @return array<string, SymbolRow>
      */
-    public function getCurrencySymbolsData()
+    public function getCurrencySymbolsData(): array
     {
         if ($this->_symbolsData) {
             return $this->_symbolsData;
@@ -164,7 +164,7 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
                     $symbol = $currencyCode;
                 }
 
-                $name = $locale->getTranslation($currencyCode, 'nametocurrency');
+                $name = $locale->getTranslation($currencyCode, 'currency');
                 if (!$name) {
                     $name = $currencyCode;
                 }
@@ -176,7 +176,7 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
                     'localeCode' => $localeCode,
                     'parentSymbol' => $symbol,
                     'displayName' => $name,
-                    'localeName' => $locale->getTranslation($localeCode, 'language'),
+                    'localeName' => $locale->getTranslation($localeCode, 'language') ?: $localeCode,
                 ];
 
                 // Check if there's a custom symbol for this currency/locale pair
@@ -196,10 +196,9 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
     /**
      * Saves currency symbol to config
      *
-     * @param array $symbols
-     * @return $this
+     * @param array<string, string> $symbols
      */
-    public function setCurrencySymbolsData($symbols = [])
+    public function setCurrencySymbolsData(array $symbols = []): static
     {
         foreach ($this->getCurrencySymbolsData() as $key => $values) {
             if (isset($symbols[$key])) {
@@ -266,11 +265,9 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
     /**
      * Unserialize data from Store Config.
      *
-     * @param string $configPath
-     * @param int $storeId
-     * @return array
+     * @return array<string, string>
      */
-    protected function _unserializeStoreConfig($configPath, $storeId = null)
+    protected function _unserializeStoreConfig(string $configPath, ?int $storeId = null): array
     {
         $result = [];
         $configData = (string) Mage::getStoreConfig($configPath, $storeId);
@@ -282,6 +279,9 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
             }
         }
 
-        return is_array($result) ? $result : [];
+        if (!is_array($result)) {
+            return [];
+        }
+        return array_filter($result, fn($value, $key) => is_string($key) && is_string($value), ARRAY_FILTER_USE_BOTH);
     }
 }

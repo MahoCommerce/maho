@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2025-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2022-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2022-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Adminhtml
@@ -35,46 +35,39 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Form extends Mage_Adminhtml_Block_
     }
 
     /**
-     * @return string
+     * Return true when the order has a customer or is a guest order.
      */
-    public function getCustomerSelectorDisplay()
+    protected function _hasCustomer(): bool
     {
-        $customerId = $this->getCustomerId();
-        if (is_null($customerId)) {
-            return 'block';
-        }
-        return 'none';
+        return $this->getCustomerId() !== null || $this->_getSession()->getCustomerIsGuest();
+    }
+
+    public function getCustomerSelectorDisplay(): string
+    {
+        return $this->_hasCustomer() ? 'none' : 'block';
     }
 
     /**
-     * @return string
+     * Return true when the order has no customer and the admin may create orders. The grid of all customers needs both.
      */
-    public function getStoreSelectorDisplay()
+    public function canSelectCustomer(): bool
     {
-        $storeId    = $this->getStoreId();
-        $customerId = $this->getCustomerId();
-        if (!is_null($customerId) && !$storeId) {
-            return 'block';
-        }
-        return 'none';
+        return !$this->getCustomerId() && Mage::getSingleton('admin/session')->isAllowed('sales/order/actions/create');
     }
 
-    /**
-     * @return string
-     */
-    public function getDataSelectorDisplay()
+    public function getStoreSelectorDisplay(): string
     {
-        $storeId    = $this->getStoreId();
-        $customerId = $this->getCustomerId();
-        if (!is_null($customerId) && $storeId) {
-            return 'block';
-        }
-        return 'none';
+        return $this->_hasCustomer() && !$this->getStoreId() ? 'block' : 'none';
+    }
+
+    public function getDataSelectorDisplay(): string
+    {
+        return $this->_hasCustomer() && $this->getStoreId() ? 'block' : 'none';
     }
 
     public function getOrderDataJson(): string
     {
-        $data = [];
+        $data = ['is_guest' => (bool) $this->_getSession()->getCustomerIsGuest()];
         if (!is_null($this->getCustomerId())) {
             $data['customer_id'] = $this->getCustomerId();
             $data['addresses'] = [];

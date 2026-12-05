@@ -13,9 +13,9 @@ class Mage_Reports_Model_Resource_Product_Viewed_Collection extends Mage_Reports
     /**
      * List of store ids for the current collection will be filtered by
      *
-     * @var array
+     * @var list<int|null>
      */
-    protected $_storeIds = [];
+    protected array $_storeIds = [];
 
     /**
      * Join fields
@@ -49,10 +49,9 @@ class Mage_Reports_Model_Resource_Product_Viewed_Collection extends Mage_Reports
     /**
      * Set store ids
      *
-     * @param array $storeIds
-     * @return $this
+     * @param list<int> $storeIds
      */
-    public function setStoreIds($storeIds)
+    public function setStoreIds(array $storeIds): static
     {
         $storeId = array_pop($storeIds);
         $this->setStoreId($storeId);
@@ -64,10 +63,9 @@ class Mage_Reports_Model_Resource_Product_Viewed_Collection extends Mage_Reports
     /**
      * Add store ids to filter 'report_event' data by store
      *
-     * @param array|int $storeIds
-     * @return $this
+     * @param list<int>|int|null $storeIds
      */
-    public function addStoreIds($storeIds)
+    public function addStoreIds(array|int|null $storeIds): static
     {
         if (is_array($storeIds)) {
             $this->_storeIds = array_merge($this->_storeIds, $storeIds);
@@ -91,7 +89,7 @@ class Mage_Reports_Model_Resource_Product_Viewed_Collection extends Mage_Reports
     /**
      * Apply filters
      *
-     * @return Mage_Catalog_Model_Resource_Product_Collection
+     * @return $this
      */
     #[\Override]
     protected function _beforeLoad()

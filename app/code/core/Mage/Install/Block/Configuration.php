@@ -40,6 +40,9 @@ class Mage_Install_Block_Configuration extends Mage_Install_Block_Abstract
         return $data;
     }
 
+    /**
+     * @return array<string, string>
+     */
     public function getSessionSaveOptions(): array
     {
         return [

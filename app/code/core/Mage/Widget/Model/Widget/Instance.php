@@ -443,9 +443,10 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
             foreach ($supportedBlocks->children() as $block) {
                 if ((string) $block->block_name == $blockReference) {
                     if ($block->template && $block->template->children()) {
-                        foreach ($block->template->children() as $template) {
-                            if (isset($widgetTemplates[(string) $template])) {
-                                $templates[] = $widgetTemplates[(string) $template];
+                        foreach ($block->template->children() as $blockTemplate) {
+                            $template = $blockTemplate;
+                            if (isset($widgetTemplates[(string) $blockTemplate])) {
+                                $templates[] = $widgetTemplates[(string) $blockTemplate];
                             }
                         }
                     } else {
@@ -545,6 +546,9 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
         }
 
         $this->_validatePageGroupData($code, $pageGroupData);
+        if (($pageGroupData['for'] ?? self::ALL_ENTITIES) === self::SPECIFIC_ENTITIES) {
+            $pageGroupData['entities'] = $this->normalizeEntityIds($pageGroupData['entities'] ?? '');
+        }
         return $pageGroupData;
     }
 
@@ -563,7 +567,10 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
             Mage::throwException(Mage::helper('widget')->__('Wrong widget display option specified.'));
         }
 
-        if ($for === self::SPECIFIC_ENTITIES && !isset($this->_specificEntitiesLayoutHandles[$code])) {
+        if ($for === self::SPECIFIC_ENTITIES
+            && (!isset($this->_specificEntitiesLayoutHandles[$code])
+                || $this->normalizeEntityIds($pageGroupData['entities'] ?? '') === null)
+        ) {
             Mage::throwException(Mage::helper('widget')->__('Wrong widget display option specified.'));
         }
 
@@ -572,6 +579,30 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
         ) {
             Mage::throwException(Mage::helper('widget')->__('Templatepath or block reference contain special characters.'));
         }
+    }
+
+    /**
+     * Return the entity IDs of a "specific" page group as a list of IDs that commas separate, with no spaces.
+     *
+     * Return "" for no IDs, and null when the value is not a list of IDs.
+     */
+    public function normalizeEntityIds(mixed $entities): ?string
+    {
+        if (is_int($entities) && $entities >= 0) {
+            return (string) $entities;
+        }
+        if (!is_string($entities)) {
+            return null;
+        }
+
+        $entities = trim($entities);
+        if ($entities === '') {
+            return '';
+        }
+        if (preg_match('/^\d+(?:\s*,\s*\d+)*$/D', $entities) !== 1) {
+            return null;
+        }
+        return (string) preg_replace('/\s+/', '', $entities);
     }
 
     /**

@@ -8,6 +8,10 @@
  * @package Mage_Newsletter
  */
 
+/**
+ * @extends Mage_Core_Model_Resource_Db_Abstract<Mage_Newsletter_Model_Subscriber>
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Newsletter_Model_Resource_Subscriber extends Mage_Core_Model_Resource_Db_Abstract
 {
     /**
@@ -60,10 +64,9 @@ class Mage_Newsletter_Model_Resource_Subscriber extends Mage_Core_Model_Resource
     /**
      * Load subscriber from DB by email
      *
-     * @param string $subscriberEmail
-     * @return array
+     * @return array<string, DbValue>
      */
-    public function loadByEmail($subscriberEmail)
+    public function loadByEmail(?string $subscriberEmail): array
     {
         $select = $this->_read->select()
             ->from($this->getMainTable())
@@ -81,9 +84,9 @@ class Mage_Newsletter_Model_Resource_Subscriber extends Mage_Core_Model_Resource
     /**
      * Load subscriber by customer
      *
-     * @return array
+     * @return array<string, DbValue>
      */
-    public function loadByCustomer(Mage_Customer_Model_Customer $customer)
+    public function loadByCustomer(Mage_Customer_Model_Customer $customer): array
     {
         $select = $this->_read->select()
             ->from($this->getMainTable())
@@ -180,7 +183,7 @@ class Mage_Newsletter_Model_Resource_Subscriber extends Mage_Core_Model_Resource
     {
         $this->_write->beginTransaction();
         try {
-            $data['letter_sent_at'] = Mage::app()->getLocale()->formatDateForDb('now');
+            $data = ['letter_sent_at' => Mage::app()->getLocale()->formatDateForDb('now')];
             $this->_write->update($this->_subscriberLinkTable, $data, [
                 'subscriber_id = ?' => $subscriber->getId(),
                 'queue_id = ?' => $queue->getId(),

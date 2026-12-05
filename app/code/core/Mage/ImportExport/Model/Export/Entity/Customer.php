@@ -2,12 +2,17 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2025 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_ImportExport
  */
 
+/**
+ * @phpstan-import-type ExportRow from Mage_ImportExport_Model_Export_Adapter_Abstract
+ * @phpstan-import-type ExportResult from Mage_ImportExport_Model_Export_Entity_Abstract
+ * @phpstan-type AddressMultiSelect array<int, array<string, array<int|string, string|false>>>
+ */
 class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_Model_Export_Entity_Abstract
 {
     /**
@@ -23,9 +28,9 @@ class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_M
     /**
      * Overridden attributes parameters.
      *
-     * @var array
+     * @var array<string, array<string, string>>
      */
-    protected $_attributeOverrides = [
+    protected array $_attributeOverrides = [
         'created_at'                  => ['backend_type' => 'datetime'],
         'reward_update_notification'  => ['source_model' => 'eav/entity_attribute_source_boolean'],
         'reward_warning_notification' => ['source_model' => 'eav/entity_attribute_source_boolean'],
@@ -34,7 +39,7 @@ class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_M
     /**
      * Array of attributes codes which are disabled for export.
      *
-     * @var array
+     * @var list<string>
      */
     #[\Override]
     protected $_disabledAttrs = ['default_billing', 'default_shipping'];
@@ -42,7 +47,7 @@ class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_M
     /**
      * Attributes with index (not label) value.
      *
-     * @var array
+     * @var list<string>
      */
     #[\Override]
     protected $_indexValueAttributes = ['group_id', 'website_id', 'store_id'];
@@ -50,13 +55,14 @@ class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_M
     /**
      * Permanent entity columns.
      *
-     * @var array
+     * @var list<string>
      */
     #[\Override]
     protected $_permanentAttributes = [self::COL_EMAIL, self::COL_WEBSITE, self::COL_STORE];
 
     public function __construct()
     {
+        $this->_disabledAttrs = [...$this->_disabledAttrs, ...Mage::helper('customer')->getAccountTokenAttributeCodes()];
         parent::__construct();
 
         $this->_initAttrValues()
@@ -67,10 +73,12 @@ class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_M
     /**
      * Apply filter to collection and add not skipped attributes to select.
      *
-     * @return Mage_Eav_Model_Entity_Collection_Abstract
+     * @template TCollection of Mage_Eav_Model_Entity_Collection_Abstract
+     * @param TCollection $collection
+     * @return TCollection
      */
     #[\Override]
-    protected function _prepareEntityCollection(Mage_Eav_Model_Entity_Collection_Abstract $collection)
+    protected function _prepareEntityCollection(Mage_Eav_Model_Entity_Collection_Abstract $collection): Mage_Eav_Model_Entity_Collection_Abstract
     {
         // forced addition default billing and shipping addresses attributes
         return parent::_prepareEntityCollection($collection)->addAttributeToSelect(
@@ -88,10 +96,10 @@ class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_M
      *     'value' => path to created file
      * ]
      *
-     * @return array
+     * @return ExportResult
      */
     #[\Override]
-    public function exportFile()
+    public function exportFile(): array
     {
         $this->_prepareExport();
 
@@ -225,12 +233,11 @@ class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_M
     /**
      * Get Additional Rows Count
      *
-     * @param array $customerAddress
-     * @param array $addrMultiSelect
-     * @param array $customerMultiSelect
-     * @return int
+     * @param array<int, ExportRow> $customerAddress
+     * @param AddressMultiSelect $addrMultiSelect
+     * @param array<string, array<mixed>> $customerMultiSelect
      */
-    protected function _getAdditionalRowsCount($customerAddress, $addrMultiSelect, $customerMultiSelect)
+    protected function _getAdditionalRowsCount(array $customerAddress, array $addrMultiSelect, array $customerMultiSelect): int
     {
         $additionalRowsCount = count($customerAddress);
         $addressRowCount     = 0;
@@ -256,10 +263,11 @@ class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_M
     /**
      * Get Next Address Row
      *
-     * @param array $customerAddress
-     * @return array
+     * @param array<int, ExportRow> $customerAddress
+     * @param-out array<int, ExportRow> $customerAddress
+     * @return array{int, ExportRow}|array{null, null}
      */
-    protected function _getNextAddressRow(&$customerAddress)
+    protected function _getNextAddressRow(array &$customerAddress): array
     {
         if (!empty($customerAddress)) {
             $addressId  = array_key_first($customerAddress);
@@ -295,7 +303,7 @@ class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_M
     /**
      * Entity attributes collection getter.
      *
-     * @return Mage_Customer_Model_Resource_Attribute_Collection|Object
+     * @return Mage_Customer_Model_Resource_Attribute_Collection
      */
     #[\Override]
     public function getAttributeCollection()
@@ -317,10 +325,9 @@ class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_M
     /**
      * Get Address Attributes
      *
-     * @param Mage_Catalog_Model_Resource_Eav_Attribute $attribute
-     * @return array
+     * @return array<int|string, string>
      */
-    protected function _getAddressAttributeOptions($attribute)
+    protected function _getAddressAttributeOptions(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): array
     {
         $options  = [];
         $attrCode = $attribute->getAttributeCode();
@@ -342,11 +349,10 @@ class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_M
     /**
      * Prepare Export Row
      *
-     * @param Mage_Customer_Model_Customer $customer
-     * @param array $attributeMultiSelect
-     * @return array
+     * @param array<string, array<mixed>> $attributeMultiSelect
+     * @return ExportRow
      */
-    protected function _prepareExportRow($customer, &$attributeMultiSelect)
+    protected function _prepareExportRow(Mage_Customer_Model_Customer $customer, array &$attributeMultiSelect): array
     {
         $row            = [];
         $validAttrCodes = $this->_getExportAttrCodes();
@@ -380,10 +386,9 @@ class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_M
     /**
      * Prepare Default Address
      *
-     * @param Mage_Customer_Model_Customer $customer
-     * @return array
+     * @return array<int, list<string>>
      */
-    protected function _prepareDefaultAddress($customer)
+    protected function _prepareDefaultAddress(Mage_Customer_Model_Customer $customer): array
     {
         $defaultAddrMap = Mage_ImportExport_Model_Import_Entity_Customer_Address::getDefaultAddressAttrMapping();
         $defaultAddrs   = [];
@@ -399,12 +404,11 @@ class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_M
     /**
      * Add default fields to row
      *
-     * @param array $defaultAddrs
-     * @param int $addressId
-     * @param array $row
-     * @return array
+     * @param array<int, list<string>> $defaultAddrs
+     * @param ExportRow $row
+     * @return ExportRow
      */
-    protected function _addDefaultAddressFields($defaultAddrs, $addressId, $row)
+    protected function _addDefaultAddressFields(array $defaultAddrs, ?int $addressId, array $row): array
     {
         if (isset($defaultAddrs[$addressId])) {
             foreach ($defaultAddrs[$addressId] as $colName) {
@@ -418,12 +422,11 @@ class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_M
     /**
      * Get Next Address MultiSelect option
      *
-     * @param array $addrAttributeMultiSelect
-     * @param int $addressId
-     * @param array $addrRow
-     * @return array
+     * @param AddressMultiSelect $addrAttributeMultiSelect
+     * @param ExportRow|null $addrRow
+     * @return ExportRow|null
      */
-    protected function _addNextAddressOptions(&$addrAttributeMultiSelect, $addressId, $addrRow)
+    protected function _addNextAddressOptions(array &$addrAttributeMultiSelect, ?int $addressId, ?array $addrRow): ?array
     {
         if (!isset($addrAttributeMultiSelect[$addressId])) {
             return $addrRow;
@@ -440,11 +443,9 @@ class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_M
     /**
      * Check if exist MultiSelect Options
      *
-     * @param array $addrAttributeMultiSelect
-     * @param int $addressId
-     * @return bool
+     * @param AddressMultiSelect $addrAttributeMultiSelect
      */
-    protected function _isExistMultiSelectOptions($addrAttributeMultiSelect, $addressId)
+    protected function _isExistMultiSelectOptions(array $addrAttributeMultiSelect, ?int $addressId): bool
     {
         $result = false;
         if (!isset($addrAttributeMultiSelect[$addressId])) {

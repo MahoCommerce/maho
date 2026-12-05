@@ -10,6 +10,9 @@ declare(strict_types=1);
 
 /**
  * @method Maho_Blog_Model_Resource_Category getEntity()
+ * @extends Mage_Eav_Model_Entity_Collection_Abstract<Maho_Blog_Model_Category>
+ *
+ * @phpstan-import-type SqlCondition from \Maho\Db\Adapter\AdapterInterface
  */
 class Maho_Blog_Model_Resource_Category_Collection extends Mage_Eav_Model_Entity_Collection_Abstract
 {
@@ -17,6 +20,9 @@ class Maho_Blog_Model_Resource_Category_Collection extends Mage_Eav_Model_Entity
 
     protected bool $_isFilteringStaticAttribute = false;
 
+    /**
+     * @return list<string>
+     */
     protected function _getStaticAttributes(): array
     {
         return $this->getEntity()->getStaticAttributeCodes();
@@ -101,10 +107,16 @@ class Maho_Blog_Model_Resource_Category_Collection extends Mage_Eav_Model_Entity
         return in_array($attribute, $this->_getStaticAttributes(), true);
     }
 
+    /**
+     * @param Mage_Eav_Model_Entity_Attribute_Interface|int|string|list<SqlCondition>|null $attribute
+     * @param int|string|SqlCondition|null $condition
+     * @param string $joinType
+     * @return $this
+     */
     #[\Override]
     public function addAttributeToFilter($attribute, $condition = null, $joinType = 'inner')
     {
-        if ($this->isStaticAttribute($attribute) && !$this->_isFilteringStaticAttribute) {
+        if (is_string($attribute) && $this->isStaticAttribute($attribute) && !$this->_isFilteringStaticAttribute) {
             $this->_isFilteringStaticAttribute = true;
             $result = $this->addFieldToFilter($attribute, $condition);
             $this->_isFilteringStaticAttribute = false;
@@ -114,27 +126,22 @@ class Maho_Blog_Model_Resource_Category_Collection extends Mage_Eav_Model_Entity
         return parent::addAttributeToFilter($attribute, $condition, $joinType);
     }
 
+    /**
+     * @param array<string>|string|int $attribute
+     * @param bool|string $joinType
+     * @return $this
+     */
     #[\Override]
     public function addAttributeToSelect($attribute, $joinType = false)
     {
-        if ($attribute === '*' || (is_array($attribute) && in_array('*', $attribute))) {
-            $this->_selectAttributes = [];
-            foreach ($this->_getStaticAttributes() as $staticAttr) {
-                $this->_selectAttributes[] = $staticAttr;
-            }
-        }
-
         if (is_string($attribute) && $this->isStaticAttribute($attribute)) {
-            $this->_selectAttributes[] = $attribute;
             return $this;
         }
 
         if (is_array($attribute)) {
             $eavAttrs = [];
             foreach ($attribute as $attr) {
-                if ($this->isStaticAttribute($attr)) {
-                    $this->_selectAttributes[] = $attr;
-                } else {
+                if (!$this->isStaticAttribute($attr)) {
                     $eavAttrs[] = $attr;
                 }
             }

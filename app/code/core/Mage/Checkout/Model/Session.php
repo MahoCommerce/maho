@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Checkout
@@ -17,6 +17,9 @@ declare(strict_types=1);
  * @method $this unsLastSuccessQuoteId()
  *
  * @method $this unsRememberMeChecked()
+ *
+ * @phpstan-type StepData array<string, string|bool>
+ * @phpstan-type EstimatedAddress array{country_id: string, postcode: string, city: string, region_id: int|string|null, region: string}
  */
 class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
 {
@@ -55,6 +58,7 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
      */
     public function __construct()
     {
+        parent::__construct();
         $this->init('checkout');
     }
 
@@ -178,6 +182,7 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
             $xForwardIp = Mage::app()->getRequest()->getServer('HTTP_X_FORWARDED_FOR');
             $this->_quote->setXForwardedFor($xForwardIp);
         }
+        $this->_quote->setRemoteUserAgent(Mage::helper('core/http')->getHttpUserAgent() ?: null);
         return $this->_quote;
     }
 
@@ -238,7 +243,8 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
             $this->_quote = $customerQuote;
         } else {
             $this->getQuote()->getBillingAddress();
-            $this->getQuote()->getShippingAddress();
+            // The customer group can change the shipping rates
+            $this->getQuote()->getShippingAddress()->setCollectShippingRates(true);
             $this->getQuote()->setCustomer(Mage::getSingleton('customer/session')->getCustomer())
                 ->setTotalsCollectedFlag(false)
                 ->collectTotals()
@@ -252,14 +258,12 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
      * By providing the two parameters data and value, the data will be added to existing step data.
      * By providing an associative array [data => value, ...] the existing step data will be replaced.
      *
-     * @param string $step
-     * @param array|string $data
-     * @param mixed|null $value
+     * @param StepData|string $data
      * @return $this
      */
-    public function setStepData($step, $data, $value = null)
+    public function setStepData(string $step, array|string $data, ?bool $value = null): static
     {
-        $steps = $this->getSteps();
+        $steps = $this->getSteps() ?? [];
         if (is_null($value)) {
             if (is_array($data)) {
                 $steps[$step] = $data;
@@ -279,13 +283,11 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
      * Returns existing step data for all steps ($step = null) or the provided checkout step.
      * By providing $data only this data of the given step will be returned, or false if not set.
      *
-     * @param string|null $step
-     * @param string|null $data
-     * @return array|mixed|false
+     * @return array<string, StepData>|StepData|string|bool
      */
-    public function getStepData($step = null, $data = null)
+    public function getStepData(?string $step = null, ?string $data = null): array|string|bool
     {
-        $steps = $this->getSteps();
+        $steps = $this->getSteps() ?? [];
         if (is_null($step)) {
             return $steps;
         }
@@ -295,7 +297,7 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
         if (is_null($data)) {
             return $steps[$step];
         }
-        if (!is_string($data) || !isset($steps[$step][$data])) {
+        if (!isset($steps[$step][$data])) {
             return false;
         }
         return $steps[$step][$data];
@@ -306,11 +308,9 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
      * Returned: [itemKey => messageCollection, ...]
      * where itemKey is a unique hash (e.g 'quote_item17') to distinguish item messages among message collections
      *
-     * @param bool $clear
-     *
-     * @return array
+     * @return array<string, Mage_Core_Model_Message_Collection>
      */
-    public function getAdditionalMessages($clear = false)
+    public function getAdditionalMessages(bool $clear = false): array
     {
         $additionalMessages = $this->getData('additional_messages');
         if (!$additionalMessages) {
@@ -461,6 +461,9 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
         return Mage::getModel('sales/order');
     }
 
+    /**
+     * @param array<string, Mage_Core_Model_Message_Collection>|null $value
+     */
     public function setAdditionalMessages(?array $value): static
     {
         return $this->setData('additional_messages', $value);
@@ -521,11 +524,17 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
         return $this->setData('display_success', $value);
     }
 
+    /**
+     * @return EstimatedAddress|null
+     */
     public function getEstimatedShippingAddressData(bool $clear = false): ?array
     {
         return $this->getData('estimated_shipping_address_data', $clear ?: null);
     }
 
+    /**
+     * @param EstimatedAddress|null $value
+     */
     public function setEstimatedShippingAddressData(?array $value): static
     {
         return $this->setData('estimated_shipping_address_data', $value);
@@ -619,6 +628,9 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
         return $this->setData('last_success_quote_id', $value);
     }
 
+    /**
+     * @return array<string, mixed>|null
+     */
     public function getMethodData(bool $clear = false): ?array
     {
         return $this->getData('method_data', $clear ?: null);
@@ -635,6 +647,9 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
         return $this->setData('no_cart_redirect', $value);
     }
 
+    /**
+     * @return array<string, mixed>|null
+     */
     public function getPaypalTransactionData(bool $clear = false): ?array
     {
         return $this->getData('paypal_transaction_data', $clear ?: null);
@@ -684,11 +699,17 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
         return $this->setData('single_wishlist_id', $value);
     }
 
+    /**
+     * @return array<string, StepData>|null
+     */
     public function getSteps(bool $clear = false): ?array
     {
         return $this->getData('steps', $clear ?: null);
     }
 
+    /**
+     * @param array<string, StepData>|null $value
+     */
     public function setSteps(?array $value): static
     {
         return $this->setData('steps', $value);
@@ -716,31 +737,49 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
         return $this->setData('use_notice', $value);
     }
 
+    /**
+     * @return list<int>|null
+     */
     public function getWishlistIds(bool $clear = false): ?array
     {
         return $this->getData('wishlist_ids', $clear ?: null);
     }
 
+    /**
+     * @param list<int>|null $value
+     */
     public function setWishlistIds(?array $value): static
     {
         return $this->setData('wishlist_ids', $value);
     }
 
+    /**
+     * @return list<string>|null
+     */
     public function getWishlistPendingMessages(bool $clear = false): ?array
     {
         return $this->getData('wishlist_pending_messages', $clear ?: null);
     }
 
+    /**
+     * @param list<string>|null $value
+     */
     public function setWishlistPendingMessages(?array $value): static
     {
         return $this->setData('wishlist_pending_messages', $value);
     }
 
+    /**
+     * @return list<string>|null
+     */
     public function getWishlistPendingUrls(bool $clear = false): ?array
     {
         return $this->getData('wishlist_pending_urls', $clear ?: null);
     }
 
+    /**
+     * @param list<string>|null $value
+     */
     public function setWishlistPendingUrls(?array $value): static
     {
         return $this->setData('wishlist_pending_urls', $value);

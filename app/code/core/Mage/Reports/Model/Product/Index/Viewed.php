@@ -36,15 +36,15 @@ class Mage_Reports_Model_Product_Index_Viewed extends Mage_Reports_Model_Product
     /**
      * Retrieve Exclude Product Ids List for Collection
      *
-     * @return array
+     * @return list<int>
      */
     #[\Override]
-    public function getExcludeProductIds()
+    public function getExcludeProductIds(): array
     {
         $productIds = [];
 
         if (Mage::registry('current_product')) {
-            $productIds[] = Mage::registry('current_product')->getId();
+            $productIds[] = (int) Mage::registry('current_product')->getId();
         }
 
         return $productIds;

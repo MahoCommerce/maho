@@ -10,6 +10,9 @@
 
 class Mage_Adminhtml_Model_System_Config_Source_Watermark_Position
 {
+    /**
+     * @return list<array{value: string, label: string}>
+     */
     public function toOptionArray(): array
     {
         return [

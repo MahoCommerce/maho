@@ -13,30 +13,30 @@ abstract class Mage_ImportExport_Model_Export_Entity_Product_Type_Abstract
     /**
      * Overridden attributes parameters.
      *
-     * @var array
+     * @var array<string, array<string, string>>
      */
     protected $_attributeOverrides = [];
 
     /**
      * Array of attributes codes which are disabled for export.
      *
-     * @var array
+     * @var list<string>
      */
     protected $_disabledAttrs = [];
 
     /**
      * Attributes with index (not label) value.
      *
-     * @var array
+     * @var list<string>
      */
     protected $_indexValueAttributes = [];
 
     /**
      * Return disabled attributes codes.
      *
-     * @return array
+     * @return list<string>
      */
-    public function getDisabledAttrs()
+    public function getDisabledAttrs(): array
     {
         return $this->_disabledAttrs;
     }
@@ -44,9 +44,9 @@ abstract class Mage_ImportExport_Model_Export_Entity_Product_Type_Abstract
     /**
      * Get attribute codes with index (not label) value.
      *
-     * @return array
+     * @return list<string>
      */
-    public function getIndexValueAttributes()
+    public function getIndexValueAttributes(): array
     {
         return $this->_indexValueAttributes;
     }
@@ -63,10 +63,8 @@ abstract class Mage_ImportExport_Model_Export_Entity_Product_Type_Abstract
 
     /**
      * Add additional data to attribute.
-     *
-     * @return bool
      */
-    public function overrideAttribute(Mage_Catalog_Model_Resource_Eav_Attribute $attribute)
+    public function overrideAttribute(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): bool
     {
         if (!empty($this->_attributeOverrides[$attribute->getAttributeCode()])) {
             $data = $this->_attributeOverrides[$attribute->getAttributeCode()];

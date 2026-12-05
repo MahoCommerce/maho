@@ -48,7 +48,7 @@ describe('Customer password reset', function (): void {
 
             $customer->sendPasswordResetLinkEmail();
             $first = $reload($customer);
-            expect($first->getRpToken())->toMatch('/^[0-9a-f]{32}$/')
+            expect($first->getRpToken())->toMatch('/^[0-9a-f]{64}$/')
                 ->and($first->getRpCustomerId())->toMatch('/^[0-9a-f]{32}$/')
                 ->and($first->isResetPasswordLinkTokenExpired())->toBeFalse();
 
@@ -106,7 +106,7 @@ describe('Customer password reset', function (): void {
 
             $reloaded = $reload($customer);
             expect($reloaded->validatePassword('OldPassword1'))->toBeTrue()
-                ->and($reloaded->getRpToken())->toBe($token);
+                ->and($reloaded->validateResetPasswordLinkToken($token))->toBeTrue();
         } finally {
             $customer->delete();
         }

@@ -18,15 +18,6 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Address extends
     }
 
     #[\Override]
-    public function getNewChildSelectOptions(): array
-    {
-        return [
-            'value' => $this->getType(),
-            'label' => Mage::helper('customersegmentation')->__('Customer Address'),
-        ];
-    }
-
-    #[\Override]
     public function loadAttributeOptions(): self
     {
         $attributes = [
@@ -85,6 +76,9 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Address extends
         };
     }
 
+    /**
+     * @return list<array{value: string, label: string}>
+     */
     #[\Override]
     public function getOperatorSelectOptions(): array
     {
@@ -95,6 +89,9 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Address extends
         return parent::getOperatorSelectOptions();
     }
 
+    /**
+     * @return list<array{value: int|string|list<array{value: int|string, label: string}>, label: string, title?: string|null}>
+     */
     #[\Override]
     public function getValueSelectOptions(): array
     {

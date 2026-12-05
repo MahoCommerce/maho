@@ -1,7 +1,7 @@
 <?php
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2021-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2021-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: AFL-3.0
  * @package default_default
@@ -48,7 +48,7 @@
                         <td class="value">
                             <select id="template_select" name="code" class="select required-entry">
                                 <?php foreach ($this->getTemplateOptions() as $_option): ?>
-                                <option value="<?= $_option['value'] ?>"<?= $this->getOrigTemplateCode() == $_option['value'] ? ' selected="selected"' : '' ?>><?= $_option['label'] ?></option>
+                                <option value="<?= $this->escapeHtml($_option['value']) ?>"<?= $this->getOrigTemplateCode() == $_option['value'] ? ' selected="selected"' : '' ?>><?= $this->escapeHtml($_option['label']) ?></option>
                                 <?php endforeach ?>
                             </select>
                         </td>
@@ -89,7 +89,7 @@
     <?= $this->getBlockHtml('formkey') ?>
     <fieldset>
         <input type="hidden" id="change_flag_element" name="_change_type_flag" value="">
-        <input type="hidden" id="orig_template_code" name="orig_template_code" value="<?= $this->getOrigTemplateCode() ?>">
+        <input type="hidden" id="orig_template_code" name="orig_template_code" value="<?= $this->escapeHtml($this->getOrigTemplateCode()) ?>">
         <?= $this->getFormHtml() ?>
     </fieldset>
 </form>

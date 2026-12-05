@@ -90,7 +90,7 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Abstract extends Mage_C
     /**
      * Save Product Index data (forced save)
      *
-     * @return Mage_Reports_Model_Resource_Product_Index_Abstract
+     * @return $this
      * @throws Mage_Core_Exception
      */
     #[\Override]
@@ -157,10 +157,9 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Abstract extends Mage_C
     /**
      * Add information about product ids to visitor/customer
      *
-     * @param array $productIds
-     * @return Mage_Reports_Model_Resource_Product_Index_Abstract
+     * @param array<int|string> $productIds
      */
-    public function registerIds(\Maho\DataObject $object, $productIds)
+    public function registerIds(\Maho\DataObject $object, array $productIds): static
     {
         $row = [
             'visitor_id'    => $object->getVisitorId(),

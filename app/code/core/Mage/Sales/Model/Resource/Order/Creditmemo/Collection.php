@@ -8,6 +8,10 @@
  * @package Mage_Sales
  */
 
+/**
+ * @extends Mage_Sales_Model_Resource_Order_Collection_Abstract<Mage_Sales_Model_Order_Creditmemo>
+ * @phpstan-import-type SqlCondition from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Sales_Model_Resource_Order_Creditmemo_Collection extends Mage_Sales_Model_Resource_Order_Collection_Abstract
 {
     /**
@@ -51,15 +55,12 @@ class Mage_Sales_Model_Resource_Order_Creditmemo_Collection extends Mage_Sales_M
     /**
      * Add filtration conditions
      *
-     * @param array|null $filter
-     * @return $this
+     * @param array<string, int|string|SqlCondition|null>|null $filter
      */
-    public function getFiltered($filter = null)
+    public function getFiltered(?array $filter = null): static
     {
-        if (is_array($filter)) {
-            foreach ($filter as $field => $value) {
-                $this->addFieldToFilter($field, $value);
-            }
+        foreach ($filter ?? [] as $field => $value) {
+            $this->addFieldToFilter($field, $value);
         }
         return $this;
     }

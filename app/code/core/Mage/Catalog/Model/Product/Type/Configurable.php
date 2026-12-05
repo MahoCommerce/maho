@@ -298,8 +298,8 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
     {
         if (!$this->getProduct($product)->hasData($this->_usedProductIds)) {
             $usedProductIds = [];
-            foreach ($this->getUsedProducts(null, $product) as $product) {
-                $usedProductIds[] = $product->getId();
+            foreach ($this->getUsedProducts(null, $product) as $usedProduct) {
+                $usedProductIds[] = $usedProduct->getId();
             }
             $this->getProduct($product)->setData($this->_usedProductIds, $usedProductIds);
         }
@@ -614,14 +614,16 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      * Prepare product and its configuration to be added to some products list.
      * Perform standard preparation process and then add Configurable specific options.
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param string $processMode
-     * @return array|string
+     * @return list<Mage_Catalog_Model_Product>|string The products to add, or an error message
      */
     #[\Override]
-    protected function _prepareProduct(\Maho\DataObject $buyRequest, $product, $processMode)
+    protected function _prepareProduct(\Maho\DataObject $buyRequest, ?Mage_Catalog_Model_Product $product, string $processMode): array|string
     {
         $attributes = $buyRequest->getSuperAttribute();
+        // MySQL reads '4x' as 4 when it finds the child, so the cart and the price must keep the same ID
+        if (is_array($attributes)) {
+            $attributes = array_map(static fn(mixed $value): string => (string) (int) $value, $attributes);
+        }
         if ($attributes || !$this->_isStrictProcessMode($processMode)) {
             if (!$this->_isStrictProcessMode($processMode)) {
                 if (is_array($attributes)) {
@@ -656,8 +658,8 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
                 }
                 if ($subProduct) {
                     $product->addCustomOption('attributes', Mage::helper('core')->jsonEncode($attributes));
-                    $product->addCustomOption('product_qty_' . $subProduct->getId(), 1, $subProduct);
-                    $product->addCustomOption('simple_product', $subProduct->getId(), $subProduct);
+                    $product->addCustomOption('product_qty_' . $subProduct->getId(), '1', $subProduct);
+                    $product->addCustomOption('simple_product', (string) $subProduct->getId(), $subProduct);
                     $_result = $subProduct->getTypeInstance(true)->_prepareProduct(
                         $buyRequest,
                         $subProduct,
@@ -684,7 +686,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
                     $_result[0]->setParentProductId($product->getId())
                         // add custom option to simple product for protection of process
                         //when we add simple product separately
-                        ->addCustomOption('parent_product_id', $product->getId());
+                        ->addCustomOption('parent_product_id', (string) $product->getId());
                     if ($this->_isStrictProcessMode($processMode)) {
                         $_result[0]->setCartQty(1);
                     }
@@ -748,11 +750,10 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      * Prepare additional options/information for order item which will be
      * created from this product
      *
-     * @param  Mage_Catalog_Model_Product $product
-     * @return array
+     * @return array<string, mixed>
      */
     #[\Override]
-    public function getOrderOptions($product = null)
+    public function getOrderOptions(?Mage_Catalog_Model_Product $product = null): array
     {
         $options = parent::getOrderOptions($product);
         $options['attributes_info'] = $this->getSelectedAttributesInfo($product);

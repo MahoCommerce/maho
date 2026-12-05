@@ -2,20 +2,23 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Review
  */
 
+/**
+ * @phpstan-import-type SqlCondition from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_Model_Resource_Product_Collection
 {
     /**
      * Entities alias
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected $_entitiesAlias        = [];
+    protected array $_entitiesAlias = [];
 
     /**
      * Review store table
@@ -34,9 +37,9 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
     /**
      * Filter by stores for the collection
      *
-     * @var array
+     * @var array<int|string, int|string>
      */
-    protected $_storesIds           = [];
+    protected array $_storesIds = [];
 
     #[\Override]
     protected function _construct(): void
@@ -89,10 +92,9 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
     /**
      * Adds specific store id into array
      *
-     * @param array $storeId
-     * @return $this
+     * @param int|string|array<int|string, int|string> $storeId
      */
-    public function setStoreFilter($storeId)
+    public function setStoreFilter(int|string|array $storeId): static
     {
         if (is_array($storeId) && isset($storeId['eq'])) {
             $storeId = array_shift($storeId);
@@ -122,7 +124,7 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
         $storesIds = $this->_storesIds;
         $select ??= $this->getSelect();
 
-        if (is_array($storesIds) && (count($storesIds) == 1)) {
+        if (count($storesIds) == 1) {
             $storesIds = array_shift($storesIds);
         }
 
@@ -214,6 +216,9 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
      */
     public function addReviewSummary()
     {
+        if (!Mage::helper('review')->isModuleEnabled('Mage_Rating')) {
+            return $this;
+        }
         foreach ($this->getItems() as $item) {
             $model = Mage::getModel('rating/rating');
             $model->getReviewSummary($item->getReviewId());
@@ -229,6 +234,9 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
      */
     public function addRateVotes()
     {
+        if (!Mage::helper('review')->isModuleEnabled('Mage_Rating')) {
+            return $this;
+        }
         foreach ($this->getItems() as $item) {
             $votesCollection = Mage::getModel('rating/rating_option_vote')
                 ->getResourceCollection()
@@ -276,7 +284,7 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
         $idsSelect->reset(Maho\Db\Select::LIMIT_OFFSET);
         $idsSelect->reset(Maho\Db\Select::COLUMNS);
         $idsSelect->columns('rt.review_id');
-        return $this->getConnection()->fetchCol($idsSelect);
+        return $this->getConnection()->fetchIds($idsSelect);
     }
 
     /**
@@ -327,8 +335,8 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
     /**
      * Add attribute to filter
      *
-     * @param Mage_Eav_Model_Entity_Attribute_Abstract|string $attribute
-     * @param array $condition
+     * @param Mage_Eav_Model_Entity_Attribute_Interface|int|string|list<SqlCondition>|null $attribute
+     * @param int|string|SqlCondition|null $condition
      * @param string $joinType
      * @return $this
      */
@@ -378,7 +386,7 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
      * Retrieves column values
      *
      * @param string $colName
-     * @return array
+     * @return list<mixed>
      */
     #[\Override]
     public function getColumnValues($colName)

@@ -27,6 +27,9 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Set_Collection extends Mage_Core_
         return $this->addFieldToFilter('entity_type_id', $typeId);
     }
 
+    /**
+     * @return list<array{value: mixed, label: mixed}>
+     */
     #[\Override]
     public function toOptionArray(): array
     {
@@ -36,7 +39,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Set_Collection extends Mage_Core_
     /**
      * Convert collection items to select options hash array
      *
-     * @return array
+     * @return array<int|string, string> The set names by set ID
      */
     #[\Override]
     public function toOptionHash()

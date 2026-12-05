@@ -45,7 +45,8 @@ var ConfigurableMediaImages = {
         return !!fallbackImageUrl;
     },
 
-    getSwatchImage: function(productId, optionLabel, selectedLabels) {
+    // selectedProducts holds the IDs of the child products that match the selected options. If it is empty or null, the labels give the IDs.
+    getSwatchImage: function(productId, optionLabel, selectedLabels, selectedProducts) {
         var fallback = ConfigurableMediaImages.productImages[productId];
         if (!fallback) {
             return null;
@@ -60,7 +61,9 @@ var ConfigurableMediaImages = {
             }
         }
 
-        var compatibleProducts = ConfigurableMediaImages.getCompatibleProductImages(fallback, selectedLabels);
+        var compatibleProducts = selectedProducts?.length
+            ? selectedProducts
+            : ConfigurableMediaImages.getCompatibleProductImages(fallback, selectedLabels);
 
         if (compatibleProducts.length === 0) { // No compatible products
             return null; // Bail
@@ -128,17 +131,27 @@ var ConfigurableMediaImages = {
         var label = select.options[select.selectedIndex].getAttribute('data-label');
         var productId = optionsPrice.productId; // Get product ID from options price object
 
-        // Find all selected labels
+        // Find all selected labels, and the child products of each selected option
         var selectedLabels = [];
+        var productSets = [];
+        var optionProducts = ConfigurableMediaImages.productImages[productId]?.option_products;
 
         var superAttributeSelects = document.querySelectorAll('.product-options .super-attribute-select');
         superAttributeSelects.forEach(function(option) {
             if (option.value !== '') {
-                selectedLabels.push(option.options[option.selectedIndex].getAttribute('data-label'));
+                var selectedOption = option.options[option.selectedIndex];
+                selectedLabels.push(selectedOption.getAttribute('data-label'));
+                // The option map of a swatch keeps the children out of stock that the store shows. option.config drops them.
+                productSets.push(optionProducts?.[option.value] ?? selectedOption.config?.products);
             }
         });
 
-        var swatchImageUrl = ConfigurableMediaImages.getSwatchImage(productId, label, selectedLabels);
+        // Two attributes can have options with the same label, so the labels cannot identify the products
+        var selectedProducts = productSets.length > 0 && !productSets.includes(undefined)
+            ? productSets.reduce(ConfigurableMediaImages.arrayIntersect)
+            : null;
+
+        var swatchImageUrl = ConfigurableMediaImages.getSwatchImage(productId, label, selectedLabels, selectedProducts);
         if (!ConfigurableMediaImages.isValidImage(swatchImageUrl)) {
             // no image found
             return;
@@ -249,8 +262,10 @@ var ConfigurableMediaImages = {
         }
     },
 
-    swapListImageByOption: function(productId, optionLabel) {
-        var swatchImageUrl = ConfigurableMediaImages.getSwatchImage(productId, optionLabel, [optionLabel]);
+    swapListImageByOption: function(productId, optionLabel, optionId) {
+        var optionProducts = ConfigurableMediaImages.productImages[productId]?.option_products;
+        var selectedProducts = optionProducts?.[optionId] ?? null;
+        var swatchImageUrl = ConfigurableMediaImages.getSwatchImage(productId, optionLabel, [optionLabel], selectedProducts);
         if (!swatchImageUrl) {
             return;
         }

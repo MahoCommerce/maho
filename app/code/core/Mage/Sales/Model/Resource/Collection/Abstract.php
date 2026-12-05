@@ -8,6 +8,11 @@
  * @package Mage_Sales
  */
 
+/**
+ * @template TItem of Mage_Core_Model_Abstract = Mage_Core_Model_Abstract
+ * @extends Mage_Core_Model_Resource_Db_Collection_Abstract<TItem>
+ * @phpstan-import-type SqlCondition from \Maho\Db\Adapter\AdapterInterface
+ */
 abstract class Mage_Sales_Model_Resource_Collection_Abstract extends Mage_Core_Model_Resource_Db_Collection_Abstract
 {
     /**
@@ -47,11 +52,9 @@ abstract class Mage_Sales_Model_Resource_Collection_Abstract extends Mage_Core_M
      * Specify collection select filter by attribute value
      * Backward compatibility with EAV collection
      *
-     * @param string|Mage_Eav_Model_Entity_Attribute $attribute
-     * @param array|int|string|null $condition
-     * @return $this
+     * @param int|string|SqlCondition|null $condition
      */
-    public function addAttributeToFilter($attribute, $condition = null)
+    public function addAttributeToFilter(string|Mage_Eav_Model_Entity_Attribute $attribute, int|string|array|null $condition = null): static
     {
         $this->addFieldToFilter($this->_attributeToField($attribute), $condition);
         return $this;
@@ -112,12 +115,12 @@ abstract class Mage_Sales_Model_Resource_Collection_Abstract extends Mage_Core_M
      *
      * @param int $limit
      * @param int $offset
-     * @return array
+     * @return list<int|string>
      */
     #[\Override]
     public function getAllIds($limit = null, $offset = null)
     {
-        return $this->getConnection()->fetchCol(
+        return $this->getConnection()->fetchIds(
             $this->_getAllIdsSelect($limit, $offset),
             $this->_bindParams,
         );

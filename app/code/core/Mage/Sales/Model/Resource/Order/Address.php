@@ -25,9 +25,9 @@ class Mage_Sales_Model_Resource_Order_Address extends Mage_Sales_Model_Resource_
     /**
      * Return configuration for all attributes
      *
-     * @return array
+     * @return array<string, string> The label of each attribute code, sorted by label
      */
-    public function getAllAttributes()
+    public function getAllAttributes(): array
     {
         $attributes = [
             'city'       => Mage::helper('sales')->__('City'),
@@ -49,7 +49,7 @@ class Mage_Sales_Model_Resource_Order_Address extends Mage_Sales_Model_Resource_
     /**
      * Update related grid table after object save
      *
-     * @return Mage_Core_Model_Resource_Db_Abstract
+     * @return $this
      */
     #[\Override]
     protected function _afterSave(Mage_Core_Model_Abstract $object)

@@ -1,12 +1,18 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Sales
  */
 
+/**
+ * @template TItem of Mage_Core_Model_Abstract = Mage_Core_Model_Abstract
+ * @extends Mage_Sales_Model_Resource_Collection_Abstract<TItem>
+ * @phpstan-import-type SqlCondition from \Maho\Db\Adapter\AdapterInterface
+ */
 abstract class Mage_Sales_Model_Resource_Order_Collection_Abstract extends Mage_Sales_Model_Resource_Collection_Abstract
 {
     /**
@@ -56,10 +62,9 @@ abstract class Mage_Sales_Model_Resource_Order_Collection_Abstract extends Mage_
     /**
      * Add order filter
      *
-     * @param int|array|Mage_Sales_Model_Order $order
-     * @return $this
+     * @param int|string|SqlCondition|Mage_Sales_Model_Order|null $order
      */
-    public function setOrderFilter($order)
+    public function setOrderFilter(int|string|array|Mage_Sales_Model_Order|null $order): static
     {
         if ($order instanceof Mage_Sales_Model_Order) {
             $this->setSalesOrder($order);

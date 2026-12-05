@@ -254,3 +254,106 @@ it('keeps the swatch image when a thumbnail loads late', function () {
 
     expect($result)->toBe('true,false');
 });
+
+// The top color and the frame color both have the option "Antracite". The size is not a swatch, so the option map
+// has no entry for it. Only child 12 matches the three selected options.
+it('shows the image of the child that matches every selected option when two attributes share a label', function () {
+    $page = swatchScriptPage();
+
+    $result = $page->script("(() => {
+        ConfigurableMediaImages.setImageFallback(999999, {
+            option_labels: {
+                antracite: {configurable_product: {base_image: null}, products: [11, 12, 14, 13]},
+                bianco: {configurable_product: {base_image: null}, products: [13, 11]},
+            },
+            option_products: {101: [11, 12, 14], 201: [12, 13, 14]},
+            base_image: {11: '/c11.jpg', 12: '/c12.jpg', 13: '/c13.jpg', 14: '/c14.jpg'},
+        });
+        ConfigurableMediaImages.imageType = 'base_image';
+        window.optionsPrice = {productId: 999999};
+        const options = document.createElement('div');
+        options.className = 'product-options';
+        const selects = [
+            {label: '120x80', id: 301, products: [11, 12, 13]},
+            {label: 'antracite', id: 101, products: [11, 12, 14]},
+            {label: 'antracite', id: 201, products: [12, 13, 14]},
+        ].map((selected) => {
+            const select = document.createElement('select');
+            select.className = 'super-attribute-select';
+            select.add(new Option('', ''));
+            const option = new Option(selected.label, selected.id, true, true);
+            option.setAttribute('data-label', selected.label);
+            option.config = {id: selected.id, products: selected.products};
+            select.add(option);
+            options.append(select);
+            return select;
+        });
+        document.body.append(options);
+        let shown = null;
+        ConfigurableMediaImages.swapImage = (image) => { shown = image.getAttribute('src'); };
+        ConfigurableMediaImages.updateImage(selects[2]);
+        return shown;
+    })()");
+
+    expect($result)->toBe('/c12.jpg');
+});
+
+// The product lists of the options hold only the children in stock, so an out-of-stock selection gives an empty list.
+it('shows the image of an out-of-stock child that matches the selected labels', function () {
+    $page = swatchScriptPage();
+
+    $result = $page->script("(() => {
+        ConfigurableMediaImages.setImageFallback(999998, {
+            option_labels: {
+                rosso: {configurable_product: {base_image: null}, products: [21, 22]},
+                m: {configurable_product: {base_image: null}, products: [22, 23]},
+            },
+            base_image: {21: '/c21.jpg', 22: '/c22.jpg', 23: '/c23.jpg'},
+        });
+        ConfigurableMediaImages.imageType = 'base_image';
+        return ConfigurableMediaImages.getSwatchImage(999998, 'm', ['rosso', 'm'], []);
+    })()");
+
+    expect($result)->toBe('/c22.jpg');
+});
+
+// Child 33 is out of stock, so the product lists of option.config leave it out. The option map of the swatches keeps it.
+it('shows the image of an out-of-stock child when two swatch attributes share a label', function () {
+    $page = swatchScriptPage();
+
+    $result = $page->script("(() => {
+        ConfigurableMediaImages.setImageFallback(999997, {
+            option_labels: {
+                nero: {configurable_product: {base_image: null}, products: [31, 33, 32]},
+                bianco: {configurable_product: {base_image: null}, products: [32, 31]},
+            },
+            option_products: {101: [31, 33], 201: [32, 33]},
+            base_image: {31: '/c31.jpg', 32: '/c32.jpg', 33: '/c33.jpg'},
+        });
+        ConfigurableMediaImages.imageType = 'base_image';
+        window.optionsPrice = {productId: 999997};
+        const options = document.createElement('div');
+        options.className = 'product-options';
+        const selects = [
+            {id: 101, products: [31]},
+            {id: 201, products: [32]},
+        ].map((selected) => {
+            const select = document.createElement('select');
+            select.className = 'super-attribute-select';
+            select.add(new Option('', ''));
+            const option = new Option('nero', selected.id, true, true);
+            option.setAttribute('data-label', 'nero');
+            option.config = {id: selected.id, products: selected.products};
+            select.add(option);
+            options.append(select);
+            return select;
+        });
+        document.body.append(options);
+        let shown = null;
+        ConfigurableMediaImages.swapImage = (image) => { shown = image.getAttribute('src'); };
+        ConfigurableMediaImages.updateImage(selects[1]);
+        return shown;
+    })()");
+
+    expect($result)->toBe('/c33.jpg');
+});

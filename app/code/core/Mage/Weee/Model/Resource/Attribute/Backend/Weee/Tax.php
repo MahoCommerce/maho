@@ -8,6 +8,10 @@
  * @package Mage_Weee
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * @phpstan-import-type InsertRow from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Weee_Model_Resource_Attribute_Backend_Weee_Tax extends Mage_Core_Model_Resource_Db_Abstract
 {
     #[\Override]
@@ -19,11 +23,9 @@ class Mage_Weee_Model_Resource_Attribute_Backend_Weee_Tax extends Mage_Core_Mode
     /**
      * Load product data
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
-     * @return array
+     * @return list<array<string, DbValue>>
      */
-    public function loadProductData($product, $attribute)
+    public function loadProductData(Mage_Catalog_Model_Product $product, Mage_Eav_Model_Entity_Attribute_Abstract $attribute): array
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getMainTable(), [
@@ -73,11 +75,9 @@ class Mage_Weee_Model_Resource_Attribute_Backend_Weee_Tax extends Mage_Core_Mode
     /**
      * Insert product data
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param array $data
-     * @return $this
+     * @param InsertRow $data
      */
-    public function insertProductData($product, $data)
+    public function insertProductData(Mage_Catalog_Model_Product $product, array $data): static
     {
         $data['entity_id']      = (int) $product->getId();
         $data['entity_type_id'] = (int) $product->getEntityTypeId();

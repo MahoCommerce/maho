@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Checkout
@@ -34,6 +34,7 @@ class Mage_Checkout_Model_Cart_Customer_Api extends Mage_Checkout_Model_Api_Reso
     {
         $quote = $this->_getQuote($quoteId, $store);
 
+        $rawCustomerData = $customerData;
         $customerData = $this->_prepareCustomerData($customerData);
         if (!isset($customerData['mode'])) {
             $this->_fault('customer_mode_is_unknown');
@@ -47,6 +48,14 @@ class Mage_Checkout_Model_Cart_Customer_Api extends Mage_Checkout_Model_Api_Reso
 
             case self::MODE_REGISTER:
             case self::MODE_GUEST:
+                if ($this->_hasCustomerId($rawCustomerData) || $this->_hasCustomerId($customerData)) {
+                    $this->_fault(
+                        'customer_data_invalid',
+                        Mage::helper('checkout')->__('A customer ID cannot be set in register or guest mode. Use customer mode to assign an existing customer.'),
+                    );
+                }
+
+                unset($customerData['entity_id']);
                 $customer = Mage::getModel('customer/customer')
                 ->setData($customerData);
 
@@ -161,6 +170,23 @@ class Mage_Checkout_Model_Cart_Customer_Api extends Mage_Checkout_Model_Api_Reso
         }
 
         return true;
+    }
+
+    /**
+     * Check if the customer data sets a customer ID (entity_id or an alias such as customer_id).
+     *
+     * An empty value (null, '', 0, '0') does not count, so a SOAP v2 client can send an empty customer_id.
+     */
+    protected function _hasCustomerId(mixed $data): bool
+    {
+        $data = is_object($data) ? get_object_vars($data) : $data;
+        if (!is_array($data)) {
+            return false;
+        }
+        return array_any(
+            ['entity_id', ...array_keys($this->_attributesMap['quote_customer'])],
+            fn(string $idKey): bool => !in_array($data[$idKey] ?? null, [null, '', 0, '0'], true),
+        );
     }
 
     /**

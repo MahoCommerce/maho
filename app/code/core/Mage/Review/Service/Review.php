@@ -219,6 +219,9 @@ class Mage_Review_Service_Review
      */
     private function getRatingOptions(?int $storeId): array
     {
+        if (!Mage::helper('review')->isModuleEnabled('Mage_Rating')) {
+            return [];
+        }
         $collection = Mage::getModel('rating/rating')->getResourceCollection()
             ->addEntityFilter(Review::ENTITY_PRODUCT_CODE);
         if ($storeId !== null) {
@@ -239,6 +242,9 @@ class Mage_Review_Service_Review
      */
     private function saveVotes(Review $review, array $votes, ?int $customerId): void
     {
+        if ($votes === []) {
+            return;
+        }
         $existing = Mage::getModel('rating/rating_option_vote')->getResourceCollection()
             ->setReviewFilter($review->getId())
             ->load();

@@ -8,6 +8,9 @@
  * @package Mage_Cms
  */
 
+/**
+ * @extends Mage_Core_Model_Resource_Db_Collection_Abstract<Mage_Cms_Model_Page>
+ */
 class Mage_Cms_Model_Resource_Page_Collection extends Mage_Core_Model_Resource_Db_Collection_Abstract
 {
     /**
@@ -38,15 +41,16 @@ class Mage_Cms_Model_Resource_Page_Collection extends Mage_Core_Model_Resource_D
      * Returns pairs identifier - title for unique identifiers
      * and pairs identifier|page_id - title for non-unique after first
      *
-     * @return array
+     * @return list<array{value: string, label: ?string}>
      */
-    public function toOptionIdArray()
+    public function toOptionIdArray(): array
     {
         $res = [];
         $existingIdentifiers = [];
         foreach ($this as $item) {
             $identifier = $item->getData('identifier');
 
+            $data = [];
             $data['value'] = $identifier;
             $data['label'] = $item->getData('title');
 

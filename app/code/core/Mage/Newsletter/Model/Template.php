@@ -148,10 +148,9 @@ class Mage_Newsletter_Model_Template extends Mage_Core_Model_Email_Template_Abst
     /**
      * Retrieve processed template
      *
-     * @param bool $usePreprocess
-     * @return string
+     * @param array<string, mixed> $variables
      */
-    public function getProcessedTemplate(array $variables = [], $usePreprocess = false)
+    public function getProcessedTemplate(array $variables = [], bool $usePreprocess = false): string
     {
         /** @var Mage_Newsletter_Model_Template_Filter $processor */
         $processor = Mage::helper('newsletter')->getTemplateProcessor();
@@ -217,10 +216,9 @@ class Mage_Newsletter_Model_Template extends Mage_Core_Model_Email_Template_Abst
     /**
      * Retrieve included template
      *
-     * @param string $templateCode
-     * @return string
+     * @param array<string, mixed> $variables
      */
-    public function getInclude($templateCode, array $variables)
+    public function getInclude(string $templateCode, array $variables): string
     {
         return Mage::getModel('newsletter/template')
             ->loadByCode($templateCode)
@@ -230,9 +228,9 @@ class Mage_Newsletter_Model_Template extends Mage_Core_Model_Email_Template_Abst
     /**
      * Retrieve processed template subject
      *
-     * @return string
+     * @param array<string, mixed> $variables
      */
-    public function getProcessedTemplateSubject(array $variables)
+    public function getProcessedTemplateSubject(array $variables): string
     {
         $processor = new \Maho\Filter\Template();
 

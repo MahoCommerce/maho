@@ -8,14 +8,16 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Model_System_Config_Backend_Cache extends Mage_Core_Model_Config_Data
 {
     /**
      * Cache tags to clean
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_cacheTags = [];
+    protected array $_cacheTags = [];
 
     /**
      * Clean cache, value was changed

@@ -20,26 +20,37 @@ declare(strict_types=1);
 class Mage_Checkout_Block_Agreements extends Mage_Core_Block_Template
 {
     /**
-     * @return mixed
+     * @return list<Mage_Checkout_Model_Agreement>
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getAgreements()
+    public function getAgreements(): array
     {
         if (!$this->hasAgreements()) {
-            if (!Mage::getStoreConfigFlag('checkout/options/enable_agreements')) {
-                $agreements = [];
-            } else {
-                $agreements = Mage::getModel('checkout/agreement')->getCollection()
-                    ->addStoreFilter(Mage::app()->getStore()->getId())
-                    ->addFieldToFilter('is_active', 1)
-                    ->setOrder('position', \Maho\Data\Collection::SORT_ORDER_ASC);
-            }
-            $this->setAgreements($agreements);
+            $this->setAgreements(Mage::getService('checkout/agreement')->getActive(
+                (int) Mage::app()->getStore()->getId(),
+                $this->getLocation(),
+            ));
         }
         return $this->getData('agreements');
     }
 
-    public function setAgreements(array|Mage_Checkout_Model_Resource_Agreement_Collection|null $value): static
+    /**
+     * The place where the block shows, a Mage_Checkout_Model_Agreement::LOCATION_* value. A layout sets it.
+     */
+    public function getLocation(): string
+    {
+        return (string) ($this->getData('location') ?: Mage_Checkout_Model_Agreement::LOCATION_CHECKOUT);
+    }
+
+    public function setLocation(string $value): static
+    {
+        return $this->setData('location', $value);
+    }
+
+    /**
+     * @param list<Mage_Checkout_Model_Agreement> $value
+     */
+    public function setAgreements(array $value): static
     {
         return $this->setData('agreements', $value);
     }

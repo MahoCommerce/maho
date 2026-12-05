@@ -9,7 +9,7 @@
  */
 
 /**
- * @method Mage_Rating_Model_Rating|null getItemById(int|string $idValue)
+ * @extends Mage_Core_Model_Resource_Db_Collection_Abstract<Mage_Rating_Model_Rating>
  */
 class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resource_Db_Collection_Abstract
 {
@@ -72,10 +72,9 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
     /**
      * Set store filter
      *
-     * @param int|array $storeId
-     * @return $this
+     * @param int|string|array<int, int|string>|null $storeId
      */
-    public function setStoreFilter($storeId)
+    public function setStoreFilter(int|string|array|null $storeId): static
     {
         $adapter = $this->getConnection();
         if (!is_array($storeId)) {

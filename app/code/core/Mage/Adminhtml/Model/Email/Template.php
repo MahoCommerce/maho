@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Adminhtml
@@ -16,32 +16,30 @@ class Mage_Adminhtml_Model_Email_Template extends Mage_Core_Model_Email_Template
     public const string XML_PATH_TEMPLATE_EMAIL = '//sections/*/groups/*/fields/*[source_model="adminhtml/system_config_source_email_template"]';
 
     /**
-     * Collect all system config paths where current template is used as default
+     * Return the paths of the config fields whose default value is the original template code.
      *
-     * @return array
+     * @return list<array{path: string}>
      */
-    public function getSystemConfigPathsWhereUsedAsDefault()
+    public function getSystemConfigPathsWhereUsedAsDefault(): array
     {
-        $templateCode = $this->getOrigTemplateCode();
-        if (!$templateCode) {
+        $templateCode = (string) $this->getOrigTemplateCode();
+        $default = Mage::getConfig()->getNode('default');
+        if ($templateCode === '' || !$default) {
             return [];
         }
 
-        $paths = [];
+        // The caller reads the labels of these paths with getSystemConfigNodeLabel(), which needs the loaded sections
         Mage::getSingleton('adminhtml/config')->getSections();
 
-        // find nodes which are using $templateCode value
-        $defaultCfgNodes = Mage::getConfig()->getXpath('default/*/*[*="' . $templateCode . '"]');
-        if (!is_array($defaultCfgNodes)) {
-            return [];
-        }
-
-        foreach ($defaultCfgNodes as $node) {
-            // create email template path in system.xml
-            $sectionName = $node->getParent()->getName();
-            $groupName = $node->getName();
-            $fieldName = substr($templateCode, strlen($sectionName . '_' . $groupName . '_'));
-            $paths[] = ['path' => implode('/', [$sectionName, $groupName, $fieldName])];
+        $paths = [];
+        foreach ($default->children() as $sectionName => $section) {
+            foreach ($section->children() as $groupName => $group) {
+                foreach ($group->children() as $fieldName => $field) {
+                    if ((string) $field === $templateCode) {
+                        $paths[] = ['path' => "{$sectionName}/{$groupName}/{$fieldName}"];
+                    }
+                }
+            }
         }
         return $paths;
     }

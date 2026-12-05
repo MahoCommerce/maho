@@ -550,7 +550,7 @@ class Mage_Checkout_Service_Cart
     /**
      * Add item to cart
      *
-     * @param array $options Custom options (option_id => value), or the keys of a buy request
+     * @param array<int|string, mixed> $options Custom options (option_id => value), or the keys of a buy request
      * @param float|null $customPrice the unit price in the currency of the cart, which only staff can set
      */
     #[\Deprecated(message: 'use getProductBySku() and addProduct()', since: '27.1')]
@@ -569,7 +569,7 @@ class Mage_Checkout_Service_Cart
             'giftcard_recipient_email', 'giftcard_message', 'giftcard_delivery_date',
         ];
         if (array_intersect_key($options, array_flip(['options', 'links', 'super_group', 'bundle_option', 'giftcard_amount', 'options_files']))) {
-            $buyRequest->addData(array_filter(array_intersect_key($options, array_flip($structuredKeys))));
+            $buyRequest->addData(array_filter(array_intersect_key($options, array_flip($structuredKeys)), boolval(...)));
         } elseif ($options !== []) {
             $buyRequest->setData('options', $options);
         }
@@ -581,6 +581,8 @@ class Mage_Checkout_Service_Cart
     }
 
     /**
+     * Return the cart line $itemId. A child item of a bundle or a configurable product is not a cart line.
+     *
      * @throws \Mage_Core_Exception_Input when $itemId is empty
      * @throws \Mage_Core_Exception_NoSuchEntity when the cart has no line $itemId
      */
@@ -590,7 +592,7 @@ class Mage_Checkout_Service_Cart
         if ($itemId <= 0) {
             throw new \Mage_Core_Exception_Input()->addError('item_id', $helper->__('Item ID is required'));
         }
-        $item = $quote->getItemById($itemId);
+        $item = $quote->getVisibleItemById($itemId);
         if (!$item) {
             throw new \Mage_Core_Exception_NoSuchEntity($helper->__("Cart item with ID '%s' not found", $itemId));
         }
@@ -851,7 +853,7 @@ class Mage_Checkout_Service_Cart
         foreach ($quote->getAllAddresses() as $address) {
             $ruleIds = $address->getAppliedRuleIds();
             $ruleIds = is_string($ruleIds) ? $ruleIds : '';
-            $applied = array_filter(explode(',', $ruleIds), static fn(string $id): bool => $id !== '');
+            $applied = array_filter(explode(',', $ruleIds), boolval(...));
             if (in_array((string) $ruleId, $applied, true)) {
                 return true;
             }
@@ -1275,6 +1277,7 @@ class Mage_Checkout_Service_Cart
      * applies to a customer cart only. The address is no longer the same as the billing address, as on the shipping
      * step of the checkout, so that the order adds it to the address book on its own.
      *
+     * @param array<string, mixed> $addressData
      * @throws \Mage_Core_Exception_Input when the address is not valid
      */
     public function applyShippingAddress(
@@ -1298,6 +1301,7 @@ class Mage_Checkout_Service_Cart
      * Give the billing address of $quote the fields of $addressData and check it, without a save. The
      * save_in_address_book field applies to a customer cart only.
      *
+     * @param array<string, mixed> $addressData
      * @throws \Mage_Core_Exception_Input when the address is not valid
      */
     public function applyBillingAddress(
@@ -1315,6 +1319,8 @@ class Mage_Checkout_Service_Cart
     /**
      * Mark $address for the address book of the customer when $addressData asks for it, as the Save in Address Book
      * checkbox of the checkout and of the admin order create does. Mage_Sales_Service_Order::submit() adds it.
+     *
+     * @param array<string, mixed> $addressData
      */
     private function applySaveInAddressBook(\Mage_Sales_Model_Quote $quote, \Mage_Sales_Model_Quote_Address $address, array $addressData): void
     {
@@ -1322,6 +1328,7 @@ class Mage_Checkout_Service_Cart
     }
 
     /**
+     * @param array<string, mixed> $addressData
      * @throws \Mage_Core_Exception_Input when the address is not valid
      */
     public function setShippingAddress(\Mage_Sales_Model_Quote $quote, array $addressData): \Mage_Sales_Model_Quote
@@ -1338,6 +1345,7 @@ class Mage_Checkout_Service_Cart
      * applies, and the shipping address becomes the same as the billing address, so that the order adds the address
      * to the address book once.
      *
+     * @param array<string, mixed> $addressData
      * @throws \Mage_Core_Exception_Conflict when $sameAsShipping is true and the cart has no shipping address
      * @throws \Mage_Core_Exception_Input when the address is not valid
      */
@@ -1351,7 +1359,8 @@ class Mage_Checkout_Service_Cart
             $addressData = ['save_in_address_book' => $addressData['save_in_address_book'] ?? false]
                 + array_filter(
                     array_combine(self::ADDRESS_FIELDS, array_map($shippingAddress->getData(...), self::ADDRESS_FIELDS)),
-                    static fn(mixed $value): bool => $value !== null,
+                    static fn(mixed $value, string $field): bool => $value !== null || $field !== 'email',
+                    ARRAY_FILTER_USE_BOTH,
                 );
             $shippingAddress->setSameAsBilling(true);
         }
@@ -1389,7 +1398,7 @@ class Mage_Checkout_Service_Cart
     public function assertShippingMethodAvailable(\Mage_Sales_Model_Quote $quote, string $shippingMethod): void
     {
         $rate = $quote->getShippingAddress()->getShippingRateByCode($shippingMethod);
-        if (!$rate || $rate->getErrorMessage()) {
+        if (!$rate || !$rate->isSelectable()) {
             throw new \Mage_Core_Exception(\Mage::helper('checkout')->__('Shipping method is not available for this address'));
         }
     }
@@ -1399,6 +1408,7 @@ class Mage_Checkout_Service_Cart
      * is for a client that cannot send card data: it refuses a card method and removes the keys that
      * buildPaymentImportData() lists. $actor gives the checks of the method, see getPaymentChecks().
      *
+     * @param array<string, mixed>|null $additionalData
      * @throws \Mage_Core_Exception_Input when $methodCode is empty
      * @throws \Mage_Core_Exception when the method is not available for the cart, or refuses the data
      */
@@ -1430,6 +1440,7 @@ class Mage_Checkout_Service_Cart
      * Import the client payment data that buildPaymentImportData() accepts onto the payment of $quote, as
      * selectPaymentMethod() does, without a save, and keep the backup copy.
      *
+     * @param array<string, mixed>|null $additionalData
      * @throws \Mage_Core_Exception when the method is not available for the cart, or refuses the data
      */
     public function importPaymentData(\Mage_Sales_Model_Quote $quote, string $methodCode, ?array $additionalData, int $checks): void
@@ -1444,6 +1455,10 @@ class Mage_Checkout_Service_Cart
         $this->backupPaymentAdditionalData($quote->getPayment(), $paymentData);
     }
 
+    /**
+     * @param array<string, mixed>|null $additionalData
+     * @return array<string, scalar|null>
+     */
     public function buildPaymentImportData(string $methodCode, ?array $additionalData, int $checks): array
     {
         // assignData() puts these flat keys straight onto the quote payment. The paypal_*
@@ -1476,6 +1491,8 @@ class Mage_Checkout_Service_Cart
      * Keep the accepted client data, which importData() delivers flat and the save then drops
      * unless the method owns a column for it. Nesting keeps it away from assignData() and from
      * any top-level additional_information lookup.
+     *
+     * @param array<string, scalar|null> $paymentImportData
      */
     public function backupPaymentAdditionalData(\Mage_Sales_Model_Quote_Payment $payment, array $paymentImportData): void
     {
@@ -1518,7 +1535,7 @@ class Mage_Checkout_Service_Cart
     }
 
     /**
-     * Assignment changes the quote's customer group, so totals must be recollected.
+     * Assignment changes the quote's customer group, so collect the totals and the shipping rates again.
      *
      * @throws \Mage_Core_Exception_Input when $customer does not exist
      */
@@ -1529,9 +1546,8 @@ class Mage_Checkout_Service_Cart
         }
         $quote->assignCustomer($customer);
         $quote->setCustomerIsGuest(false);
-        $this->collectAndSave($quote);
 
-        return $quote;
+        return $this->refreshShippingRates($quote);
     }
 
     /**
@@ -1683,7 +1699,7 @@ class Mage_Checkout_Service_Cart
      *
      * @param \Mage_Catalog_Model_Product $configurableProduct The parent configurable product
      * @param \Mage_Catalog_Model_Product $simpleProduct The child simple product
-     * @return array Attribute ID => Option Value ID mapping
+     * @return array<int, int|string> Attribute ID => Option Value ID mapping
      */
     private function getSuperAttributesForSimple(
         \Mage_Catalog_Model_Product $configurableProduct,

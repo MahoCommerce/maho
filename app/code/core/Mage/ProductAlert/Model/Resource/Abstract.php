@@ -8,14 +8,19 @@
  * @package Mage_ProductAlert
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * @template TModel of Mage_Core_Model_Abstract = Mage_Core_Model_Abstract
+ * @extends Mage_Core_Model_Resource_Db_Abstract<TModel>
+ */
 abstract class Mage_ProductAlert_Model_Resource_Abstract extends Mage_Core_Model_Resource_Db_Abstract
 {
     /**
      * Retrieve alert row by object parameters
      *
-     * @return array|false
+     * @return array<string, DbValue>|false
      */
-    protected function _getAlertRow(Mage_Core_Model_Abstract $object)
+    protected function _getAlertRow(Mage_Core_Model_Abstract $object): array|false
     {
         $adapter = $this->_getReadAdapter();
         if ($object->getCustomerId() && $object->getProductId() && $object->getWebsiteId()) {

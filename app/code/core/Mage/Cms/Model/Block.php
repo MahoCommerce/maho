@@ -33,7 +33,7 @@ class Mage_Cms_Model_Block extends Mage_Core_Model_Abstract
      * Prevent blocks recursion
      *
      * @throws Mage_Core_Exception_Input
-     * @return Mage_Core_Model_Abstract
+     * @return $this
      */
     #[\Override]
     protected function _beforeSave()
@@ -108,12 +108,25 @@ class Mage_Cms_Model_Block extends Mage_Core_Model_Abstract
         return $this->setData('is_active', $value);
     }
 
-    public function getStoreId(): array|int|string|null
+    /**
+     * Return the store view ids of the block after a load, or the store view id that a caller set before a load.
+     *
+     * @return list<int>|int|null
+     */
+    public function getStoreId(): array|int|null
     {
-        return $this->getData('store_id');
+        $value = $this->getData('store_id');
+        return match (true) {
+            $value === null => null,
+            is_array($value) => array_values(array_map(intval(...), $value)),
+            default => (int) $value,
+        };
     }
 
-    public function setStoreId(array|int|string|null $value): static
+    /**
+     * @param list<int>|int|null $value
+     */
+    public function setStoreId(array|int|null $value): static
     {
         return $this->setData('store_id', $value);
     }

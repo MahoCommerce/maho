@@ -297,17 +297,27 @@ class Mage_Customer_Service_Authentication
         $this->emailConfirmationLink($email, $websiteId);
     }
 
+    /**
+     * Count one confirmation link to $email, for the client and for $email.
+     *
+     * @throws Mage_Core_Exception_TooManyRequests when the client or $email is over the confirmation link limit
+     */
+    public function throwIfTooManyConfirmationLinks(#[\SensitiveParameter]
+        string $email): void
+    {
+        $core = Mage::helper('core');
+        // The limit of the client comes first: a client that sends many addresses gets past the limit of one address
+        $limit = (int) Mage::getStoreConfig(self::XML_PATH_CONFIRMATION_LINK_RATE_LIMIT);
+        $core->rateLimiter('confirmation_link', $limit, self::RATE_LIMIT_WINDOW, RateLimitScope::Ip)->attemptOrThrow();
+        $core->rateLimiterBy('confirmation_link', 'confirmation_link:email:' . strtolower($email), $limit, self::RATE_LIMIT_WINDOW)->attemptOrThrow();
+    }
+
     protected function emailConfirmationLink(
         #[\SensitiveParameter]
         string $email,
         int $websiteId,
     ): void {
-        $core = Mage::helper('core');
-
-        // The limit of the client comes first: a client that sends many addresses gets past the limit of one address
-        $limit = (int) Mage::getStoreConfig(self::XML_PATH_CONFIRMATION_LINK_RATE_LIMIT);
-        $core->rateLimiter('confirmation_link', $limit, self::RATE_LIMIT_WINDOW, RateLimitScope::Ip)->attemptOrThrow();
-        $core->rateLimiterBy('confirmation_link', 'confirmation_link:email:' . strtolower($email), $limit, self::RATE_LIMIT_WINDOW)->attemptOrThrow();
+        $this->throwIfTooManyConfirmationLinks($email);
 
         $customer = Mage::getModel('customer/customer')->setWebsiteId($websiteId)->loadByEmail($email);
         if ($customer->getId() && $customer->getConfirmation()) {
@@ -372,7 +382,7 @@ class Mage_Customer_Service_Authentication
     ): Customer {
         return $this->checkToken(function () use ($customerId, $token): Customer {
             $customer = $this->getCustomerService()->findById($customerId);
-            if ($customer === null || !$this->isResetTokenValid($customer, $token)) {
+            if ($customer === null || !$customer->validateResetPasswordLinkToken($token)) {
                 throw new Mage_Core_Exception(Mage::helper('customer')->__('Your password reset link has expired.'));
             }
             return $customer;
@@ -419,7 +429,7 @@ class Mage_Customer_Service_Authentication
     ): bool {
         $customer = $this->checkToken(function () use ($email, $token): Customer {
             $customer = $this->getCustomerService()->getByEmail($email);
-            if ($customer === null || !$this->isResetTokenValid($customer, $token)) {
+            if ($customer === null || !$customer->validateResetPasswordLinkToken($token)) {
                 throw new Mage_Core_Exception(Mage::helper('customer')->__('Invalid or expired reset token.'));
             }
             return $customer;
@@ -564,7 +574,7 @@ class Mage_Customer_Service_Authentication
             /** @var Customer $customer */
             $customer = Mage::getModel('customer/customer')->getCollection()
                 ->addAttributeToSelect('*')
-                ->addFieldToFilter('rp_token', $token)
+                ->addFieldToFilter('rp_token', hash('sha256', $token))
                 ->getFirstItem();
             if (!$customer->getId()) {
                 throw new Mage_Core_Exception($helper->__('Invalid or expired login link.'));
@@ -721,15 +731,6 @@ class Mage_Customer_Service_Authentication
         Mage_Core_Exception_Input::assertValid($customer->validateResetPassword(), 'password');
 
         $customer->completePasswordReset()->save();
-    }
-
-    private function isResetTokenValid(
-        Customer $customer,
-        #[\SensitiveParameter]
-        string $token,
-    ): bool {
-        $stored = $customer->getRpToken();
-        return $token !== '' && $stored !== null && hash_equals($stored, $token) && !$customer->isResetPasswordLinkTokenExpired();
     }
 
     /**

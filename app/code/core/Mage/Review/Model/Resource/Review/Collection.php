@@ -2,14 +2,14 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Review
  */
 
 /**
- * @method Mage_Review_Model_Review[] getItems()
+ * @extends Mage_Core_Model_Resource_Db_Collection_Abstract<Mage_Review_Model_Review>
  */
 class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resource_Db_Collection_Abstract
 {
@@ -71,7 +71,7 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
     /**
      * init select
      *
-     * @return Mage_Review_Model_Resource_Review_Collection
+     * @return $this
      */
     #[\Override]
     protected function _initSelect()
@@ -103,10 +103,9 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
     /**
      * Add store filter
      *
-     * @param int|array $storeId
-     * @return $this
+     * @param int|string|array<int, int|string> $storeId
      */
-    public function addStoreFilter($storeId)
+    public function addStoreFilter(int|string|array $storeId): static
     {
         $inCond = $this->getConnection()->prepareSqlCondition('store.store_id', ['in' => $storeId]);
         $this->getSelect()->join(
@@ -208,6 +207,9 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
      */
     public function addRateVotes()
     {
+        if (!Mage::helper('review')->isModuleEnabled('Mage_Rating')) {
+            return $this;
+        }
         foreach ($this->getItems() as $item) {
             $votesCollection = Mage::getModel('rating/rating_option_vote')
                 ->getResourceCollection()

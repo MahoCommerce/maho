@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2022-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2022-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Adminhtml
@@ -32,8 +32,10 @@ class Mage_Adminhtml_Block_Newsletter_Template_Preview extends Mage_Adminhtml_Bl
         $vars = [];
 
         $vars['subscriber'] = Mage::getModel('newsletter/subscriber');
-        if ($this->getRequest()->getParam('subscriber')) {
-            $vars['subscriber']->load($this->getRequest()->getParam('subscriber'));
+        // The request can hold the text of the template, so only a role that can see subscribers gets their data
+        $subscriberId = (int) $this->getRequest()->getParam('subscriber');
+        if ($subscriberId > 0 && Mage::getSingleton('admin/session')->isAllowed('newsletter/subscriber')) {
+            $vars['subscriber']->load($subscriberId);
         }
 
         $templateProcessed = Mage::app()->emulate((int) $storeId, fn() => $template->getProcessedTemplate($vars, true));

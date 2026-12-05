@@ -27,27 +27,28 @@ class Mage_Sales_Model_Resource_Report_Order_Collection extends Mage_Sales_Model
     /**
      * Selected columns
      *
-     * @var array
+     * @var array<string, string|\Maho\Db\Expr>
      */
-    protected $_selectedColumns    = [];
+    protected array $_selectedColumns = [];
+
+    private bool $isConstructed = false;
 
     /**
      * Initialize custom resource model
      */
     public function __construct()
     {
-        parent::_construct();
+        parent::__construct(Mage::getResourceModel('sales/report')->init($this->_aggregationTable));
+        $this->isConstructed = true;
         $this->setModel('adminhtml/report_item');
-        $this->_resource = Mage::getResourceModel('sales/report')->init($this->_aggregationTable);
-        $this->setConnection($this->getResource()->getReadConnection());
     }
 
     /**
      * Get selected columns
      *
-     * @return array
+     * @return array<string, string|\Maho\Db\Expr>
      */
-    protected function _getSelectedColumns()
+    protected function _getSelectedColumns(): array
     {
         $adapter = $this->getConnection();
         if ($this->_period == 'month') {
@@ -95,6 +96,11 @@ class Mage_Sales_Model_Resource_Report_Order_Collection extends Mage_Sales_Model
     #[\Override]
     protected function _initSelect()
     {
+        // The parent constructor calls this method before the caller sets the period and the filters
+        if (!$this->isConstructed) {
+            return $this;
+        }
+
         $this->getSelect()->from($this->getResource()->getMainTable(), $this->_getSelectedColumns());
         if (!$this->isTotals()) {
             $this->getSelect()->group($this->_periodFormat);

@@ -27,6 +27,9 @@ use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
  *
  * Handles product reviews, customer reviews, and caching.
  * DTO construction uses CrudResource::fromModel() via afterLoad for computed fields.
+ * A cache entry from an older release can miss the keys that are optional in ReviewRow.
+ *
+ * @phpstan-type ReviewRow array{id: ?int, productId: ?int, productName?: ?string, title: string, detail: string, nickname: string, rating: ?int, ratings?: array<int, array{code: string, value: int, percent: float}>|null, status: ?string, createdAt: ?string, customerId?: ?int, stores?: array<int|string>|null}
  */
 final class ReviewProvider extends CrudProvider
 {
@@ -191,6 +194,7 @@ final class ReviewProvider extends CrudProvider
      * restricted to specific stores only see reviews assigned to those stores.
      * Not cached: results depend on the token and change on every moderation.
      *
+     * @param array<string, mixed> $context
      * @return TraversablePaginator<Review>
      */
     private function getModerationQueue(array $context, int $page, int $pageSize): TraversablePaginator
@@ -252,10 +256,13 @@ final class ReviewProvider extends CrudProvider
     /**
      * All votes of a review, as the admin review form loads them. addRateVotes()
      * keeps only the votes of the current store, but a moderator sees the reviews
-     * of every store.
+     * of every store. Null when Mage_Rating is disabled.
      */
-    private function loadAllVotes(int $reviewId): \Mage_Rating_Model_Resource_Rating_Option_Vote_Collection
+    private function loadAllVotes(int $reviewId): ?\Mage_Rating_Model_Resource_Rating_Option_Vote_Collection
     {
+        if (!\Mage::helper('review')->isModuleEnabled('Mage_Rating')) {
+            return null;
+        }
         /** @var \Mage_Rating_Model_Resource_Rating_Option_Vote_Collection $votes */
         $votes = \Mage::getModel('rating/rating_option_vote')->getResourceCollection();
         $votes->setReviewFilter($reviewId);
@@ -340,7 +347,7 @@ final class ReviewProvider extends CrudProvider
     }
 
     /**
-     * @return array<string, mixed>
+     * @return ReviewRow
      */
     private function reviewDtoToArray(Review $review): array
     {
@@ -360,6 +367,9 @@ final class ReviewProvider extends CrudProvider
         ];
     }
 
+    /**
+     * @param ReviewRow $data
+     */
     private function arrayToReviewDto(array $data): Review
     {
         $review = new Review();
@@ -369,7 +379,7 @@ final class ReviewProvider extends CrudProvider
         $review->title = $data['title'];
         $review->detail = $data['detail'];
         $review->nickname = $data['nickname'];
-        $review->rating = (int) $data['rating'];
+        $review->rating = isset($data['rating']) ? (int) $data['rating'] : null;
         $review->ratings = $data['ratings'] ?? null;
         $review->status = $data['status'];
         $review->createdAt = $data['createdAt'];

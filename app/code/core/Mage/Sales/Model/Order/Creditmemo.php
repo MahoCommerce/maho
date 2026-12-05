@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2017-2025 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2017-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Sales
@@ -182,18 +182,14 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
         return $items;
     }
 
-    /**
-     * @param int $itemId
-     * @return bool
-     */
-    public function getItemById($itemId)
+    public function getItemById(int $itemId): ?Mage_Sales_Model_Order_Creditmemo_Item
     {
         foreach ($this->getItemsCollection() as $item) {
-            if ($item->getId() == $itemId) {
+            if ((int) $item->getId() === $itemId) {
                 return $item;
             }
         }
-        return false;
+        return null;
     }
 
     /**
@@ -411,6 +407,17 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
             Mage::throwException(
                 Mage::helper('sales')->__('Cannot register an existing credit memo.'),
             );
+        }
+
+        if ($this->getData('is_split_shipping_discount_invoice_refund')
+            && !$this->getOfflineRequested() && !$this->getPaymentRefundDisallowed()
+            && ($invoice = $this->getInvoice()) && $this->getOrder()->getPayment()->canRefund()
+        ) {
+            $store = Mage::app()->getStore();
+            $baseAmount = $store->roundPrice($this->getBaseGrandTotal());
+            if ($store->roundPrice($invoice->getBaseTotalRefunded() + $baseAmount) > $store->roundPrice($invoice->getBaseGrandTotal())) {
+                Mage::throwException(Mage::helper('sales')->__('The refund amount exceeds the refundable balance of this invoice.'));
+            }
         }
 
         foreach ($this->getAllItems() as $item) {
@@ -790,7 +797,7 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
     }
 
     /**
-     * @return Mage_Sales_Model_Abstract
+     * @return $this
      * @throws Mage_Core_Exception
      */
     #[\Override]
@@ -815,7 +822,10 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
             }
         }
 
-        return parent::_afterSave();
+        parent::_afterSave();
+        // The save_after observers see a new credit memo once, so a later save of this instance does not register it again
+        $this->isObjectNew(false);
+        return $this;
     }
 
     /**

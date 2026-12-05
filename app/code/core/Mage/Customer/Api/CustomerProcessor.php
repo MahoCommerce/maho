@@ -13,15 +13,22 @@ namespace Mage\Customer\Api;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
+use Maho\ApiPlatform\Exception\ValidationException;
 use Maho\ApiPlatform\Http\RequestInput;
 use Maho\ApiPlatform\Security\ApiUser;
 use Maho\ApiPlatform\Service\StoreContext;
+use Symfony\Component\Serializer\Exception\ExtraAttributesException;
 
 /**
  * Customer State Processor - Handles customer mutations for API Platform.
  */
 final class CustomerProcessor extends \Maho\ApiPlatform\Processor
 {
+    /** Writable fields of other operations, which an update of the account does not read. */
+    private const array FIELDS_NOT_UPDATED = ['password', 'newPassword', 'captchaToken', 'twofaEnabled', 'twofaCode', 'twofaSecret'];
+
+    private const array CONFIRM_EMAIL_CHANGE_FIELDS = ['token'];
+
     #[\Override]
     public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): Customer
     {
@@ -35,9 +42,17 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
         $args = $context['args']['input'] ?? [];
         $input = RequestInput::of($args);
 
+        $isAdminUpdate = $operation instanceof Put && isset($uriVariables['id']);
+        if ($operationName === 'update_profile' || $isAdminUpdate) {
+            $ignored = array_intersect(array_keys($args), $isAdminUpdate ? [...self::FIELDS_NOT_UPDATED, 'currentPassword'] : self::FIELDS_NOT_UPDATED);
+            if ($ignored !== []) {
+                throw new ExtraAttributesException(array_values($ignored));
+            }
+        }
+
         return match (true) {
             $operationName === 'update_profile' => $this->updateProfile($data->firstname, $data->lastname, $data->email !== '' ? $data->email : null, $this->extractProfileFields($data), $data->customAttributes, $data->currentPassword),
-            $operation instanceof Put && isset($uriVariables['id']) => $this->updateCustomerAdmin((int) $uriVariables['id'], $data),
+            $isAdminUpdate => $this->updateCustomerAdmin((int) $uriVariables['id'], $data),
             $operationName === 'change_password' => $this->changePassword($data->currentPassword ?? '', $data->newPassword ?? ''),
             $operationName === 'forgot_password_rest', $operationName === 'forgotPassword' => $this->forgotPassword($args),
             $operationName === 'reset_password_rest', $operationName === 'resetPassword' => $this->resetPassword($args),
@@ -45,6 +60,7 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
             $operationName === 'magic_link_rest', $operationName === 'requestMagicLink' => $this->requestMagicLink($args),
             $operationName === 'confirm_rest', $operationName === 'confirm' => $this->confirm($args),
             $operationName === 'confirmation_link_rest', $operationName === 'sendConfirmationLink' => $this->sendConfirmationLink($args),
+            $operationName === 'confirm_email_change', $operationName === 'confirmEmailChange' => $this->confirmEmailChange($args),
             $operationName === 'two_factor_rest', $operationName === 'setTwoFactor' => $this->setTwoFactor($args),
             $operationName === 'two_factor_secret_rest', $operationName === 'createTwoFactorSecret' => $this->createTwoFactorSecret(),
             $operation instanceof Post => $this->createCustomer($data),
@@ -104,7 +120,13 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
         if ($isPrivileged) {
             $this->getService()->create($customer, $storeId, $storeId);
         } else {
-            $this->getService()->register($customer, $storeId, captchaFields: ['captchaToken' => $data->captchaToken]);
+            $this->getService()->register(
+                $customer,
+                $storeId,
+                captchaFields: ['captchaToken' => $data->captchaToken],
+                agreementIds: $data->agreementIds ?? [],
+                client: \Mage::helper('checkout')->getAcceptanceClient(),
+            );
         }
 
         return Customer::fromModel($customer);
@@ -173,7 +195,22 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
         }
 
         // The API asks the current password for a new email only, and checks it when the client sends it
-        return Customer::fromModel($this->getService()->updateAccount($customer, $currentPassword, requirePassword: false));
+        $dto = Customer::fromModel($this->getService()->updateAccount($customer, $currentPassword, requirePassword: false));
+        $dto->pendingEmail = $this->getService()->getPendingEmail($customer);
+        return $dto;
+    }
+
+    /**
+     * Change the email of a customer with the token of the confirmation link. The client has no token of the customer.
+     *
+     * @param array<array-key, mixed> $body
+     */
+    private function confirmEmailChange(array $body): Customer
+    {
+        self::rejectUnknownFields($body, self::CONFIRM_EMAIL_CHANGE_FIELDS);
+        $token = RequestInput::of($body)->string('token') ?? throw ValidationException::requiredField('token');
+        $this->getService()->confirmEmailChange($token);
+        return new Customer();
     }
 
     /**

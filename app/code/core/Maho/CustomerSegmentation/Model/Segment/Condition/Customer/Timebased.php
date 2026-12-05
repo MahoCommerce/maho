@@ -22,12 +22,6 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Timebased exten
     }
 
     #[\Override]
-    public function getNewChildSelectOptions(): array
-    {
-        return ['value' => $this->getType(), 'label' => Mage::helper('customersegmentation')->__('Customer Time-based')];
-    }
-
-    #[\Override]
     public function loadAttributeOptions(): self
     {
         $attributes = [

@@ -13,9 +13,9 @@ class Mage_Sales_Model_Resource_Sale_Collection extends \Maho\Data\Collection\Db
     /**
      * Totals data
      *
-     * @var array
+     * @var array{lifetime: int|float, base_lifetime: int|float, base_avgsale: int|float, num_orders: int|float, avgsale?: int|float}
      */
-    protected $_totals = [
+    protected array $_totals = [
         'lifetime' => 0, 'base_lifetime' => 0, 'base_avgsale' => 0, 'num_orders' => 0];
 
     /**
@@ -26,13 +26,6 @@ class Mage_Sales_Model_Resource_Sale_Collection extends \Maho\Data\Collection\Db
     protected $_customer;
 
     /**
-     * Order state value
-     *
-     * @var null|string|array
-     */
-    protected $_state = null;
-
-    /**
      * Order state condition
      *
      * @var string
@@ -40,17 +33,16 @@ class Mage_Sales_Model_Resource_Sale_Collection extends \Maho\Data\Collection\Db
     protected $_orderStateCondition = null;
 
     /**
-     * @var array|null
+     * @var list<string>|null
      */
-    protected $_orderStateValue;
+    protected ?array $_orderStateValue = null;
 
     /**
      * Set sales order entity and establish read connection
      */
     public function __construct()
     {
-        $conn = Mage::getResourceSingleton('sales/order')->getReadConnection();
-        $this->setConnection($conn);
+        parent::__construct(Mage::getResourceSingleton('sales/order')->getReadConnection());
     }
 
     /**
@@ -67,32 +59,27 @@ class Mage_Sales_Model_Resource_Sale_Collection extends \Maho\Data\Collection\Db
     /**
      * Add filter by stores
      *
-     * @param array $storeIds
-     * @return $this
+     * @param array<int> $storeIds
      */
-    public function addStoreFilter($storeIds)
+    public function addStoreFilter(array $storeIds): static
     {
         return $this->addFieldToFilter('store_id', ['in' => $storeIds]);
     }
 
     /**
      * Set filter by order state
-     *
-     * @param string|array $state
-     * @param bool $exclude
-     * @return $this
      */
-    public function setOrderStateFilter($state, $exclude = false)
+    public function setOrderStateFilter(string $state, bool $exclude = false): static
     {
         $this->_orderStateCondition = $exclude ? 'NOT IN' : 'IN';
-        $this->_orderStateValue     = is_array($state) ? $state : [$state];
+        $this->_orderStateValue     = [$state];
         return $this;
     }
 
     /**
      * Before load action
      *
-     * @return \Maho\Data\Collection\Db
+     * @return $this
      */
     #[\Override]
     protected function _beforeLoad()
@@ -137,7 +124,7 @@ class Mage_Sales_Model_Resource_Sale_Collection extends \Maho\Data\Collection\Db
      *
      * @param bool $printQuery
      * @param bool $logQuery
-     * @return \Maho\Data\Collection\Db
+     * @return $this
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]

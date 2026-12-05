@@ -239,7 +239,7 @@ class Mage_Wishlist_Service_Wishlist
      */
     public function moveFromCart(Wishlist $wishlist, \Mage_Sales_Model_Quote $quote, int $itemId): Item
     {
-        $cartItem = $quote->getItemById($itemId);
+        $cartItem = $quote->getVisibleItemById($itemId);
         if (!$cartItem) {
             throw new Mage_Core_Exception_NoSuchEntity(Mage::helper('wishlist')->__("Requested cart item doesn't exist"));
         }
@@ -300,7 +300,7 @@ class Mage_Wishlist_Service_Wishlist
         $core->assertCaptcha($fields);
 
         $emails = array_values(array_unique(array_filter(array_map(fn(#[\SensitiveParameter]
-            mixed $email): string => trim((string) $email), $emails))));
+            mixed $email): string => trim((string) $email), $emails), boolval(...))));
         $error = match (true) {
             $emails === [] => $helper->__("Email address can't be empty."),
             count($emails) > self::SHARE_MAX_RECIPIENTS => $helper->__('Please enter no more than 5 email addresses.'),

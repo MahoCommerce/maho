@@ -131,7 +131,7 @@ class EmailTemplate extends CrudResource
     #[ApiProperty(description: 'Sender email override. Null uses the store contact.')]
     public ?string $templateSenderEmail = null;
 
-    #[ApiProperty(description: 'Code of the built-in default template this one was created from')]
+    #[ApiProperty(description: 'Code of the built-in default template this one was created from. The save stores null for a code that is not a default template.')]
     public ?string $origTemplateCode = null;
 
     #[ApiProperty(description: 'Variables the template may use, as the admin variable picker stores them')]

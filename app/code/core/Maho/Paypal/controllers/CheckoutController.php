@@ -149,11 +149,7 @@ class Maho_Paypal_CheckoutController extends Mage_Core_Controller_Front_Action
             $paypalOrderId = $paypalOrder['id'] ?? null;
             if (!$paypalOrderId) {
                 Mage::log('PayPal createOrder response: ' . Mage::helper('core')->jsonEncode($paypalOrder), Mage::LOG_ERROR, 'paypal.log');
-                $apiMessage = $paypalOrder['message'] ?? $paypalOrder['details'][0]['description'] ?? '';
-                $errorMsg = $apiMessage
-                    ? Mage::helper('paypal')->__('Failed to create PayPal order: %s', $apiMessage)
-                    : Mage::helper('paypal')->__('Failed to create PayPal order.');
-                Mage::throwException($errorMsg);
+                Mage::throwException(Mage::helper('paypal')->__('Failed to create PayPal order.'));
             }
 
             // Store PayPal order ID on quote payment
@@ -234,6 +230,9 @@ class Maho_Paypal_CheckoutController extends Mage_Core_Controller_Front_Action
             $methodCode = $this->_validateMethodCode(
                 $this->getRequest()->getParam('method', Maho_Paypal_Model_Config::METHOD_STANDARD_CHECKOUT),
             );
+            // The review step of the checkout sends the accepted agreements. The buttons of the cart have no such step.
+            $agreementIds = $this->getRequest()->getParam('agreement_ids');
+            $agreementIds = is_array($agreementIds) ? array_values(array_map(intval(...), array_filter($agreementIds, is_numeric(...)))) : null;
 
             // Acquire lock to prevent concurrent order placement with webhook handlers
             /** @var Maho_Paypal_Helper_Data $paypalHelper */
@@ -302,18 +301,15 @@ class Maho_Paypal_CheckoutController extends Mage_Core_Controller_Front_Action
 
                     // Prepare and validate the quote BEFORE capturing. A missing or
                     // invalid shipping method must fail here, not after the money moves.
-                    $paypalHelper->prepareQuoteForPaypalOrder($quote, $paypalResult, $methodCode);
+                    $quote->setRemoteUserAgent(Mage::helper('core/http')->getHttpUserAgent() ?: null);
+                    $paypalHelper->prepareQuoteForPaypalOrder($quote, $paypalResult, $methodCode, $agreementIds);
 
                     $status = $paypalResult['status'] ?? '';
 
                     // If order is not yet completed (standard/advanced checkout flow),
                     // authorize or capture it now
                     if ($status !== 'COMPLETED') {
-                        if ($intent === Maho_Paypal_Model_Config::PAYMENT_ACTION_CAPTURE) {
-                            $paypalResult = $client->captureOrder($paypalOrderId);
-                        } else {
-                            $paypalResult = $client->authorizeOrder($paypalOrderId);
-                        }
+                        $paypalResult = $paypalHelper->chargeApprovedOrder($client, $paypalOrderId, $intent);
                         $status = $paypalResult['status'] ?? '';
                     }
 
@@ -321,7 +317,7 @@ class Maho_Paypal_CheckoutController extends Mage_Core_Controller_Front_Action
                         Mage::throwException(Mage::helper('paypal')->__('PayPal order could not be approved. Status: %s', $status));
                     }
 
-                    Mage::helper('paypal')->placeOrderFromPaypalResult($quote, $paypalResult, $methodCode, $intent);
+                    Mage::helper('paypal')->placeOrderFromPaypalResult($quote, $paypalResult, $methodCode, $intent, $agreementIds);
 
                     $result['success'] = true;
                     $result['redirect_url'] = Mage::getUrl('checkout/onepage/success', ['_secure' => true]);

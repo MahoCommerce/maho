@@ -11,32 +11,28 @@
 class Mage_Adminhtml_Block_Dashboard_Graph extends Mage_Adminhtml_Block_Dashboard_Abstract
 {
     /**
-     * All series
-     *
-     * @var array
+     * @var array<string, list<float>>
      */
-    protected $_allSeries = [];
+    protected array $_allSeries = [];
 
     /**
-     * Axis labels
-     *
-     * @var array
+     * @var array<string, list<string>>
      */
-    protected $_axisLabels = [];
+    protected array $_axisLabels = [];
 
     /**
-     * Axis maps
+     * The collection column that gives the labels of each axis
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected $_axisMaps = [];
+    protected array $_axisMaps = [];
 
     /**
-     * Data rows
+     * The collection columns that give the values of the series
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_dataRows = [];
+    protected array $_dataRows = [];
 
     /**
      * Chart width
@@ -79,41 +75,40 @@ class Mage_Adminhtml_Block_Dashboard_Graph extends Mage_Adminhtml_Block_Dashboar
     }
 
     /**
-     * Set data rows
-     *
-     * @param mixed $rows
+     * Set the collection column that gives the values of the series
      */
-    public function setDataRows($rows): void
+    public function setDataRows(string $rows): void
     {
-        $this->_dataRows = (array) $rows;
+        $this->_dataRows = [$rows];
     }
 
     /**
-     * Add series
-     *
-     * @param string $seriesId
+     * @param list<float> $options
      */
-    public function addSeries($seriesId, array $options): void
+    public function addSeries(string $seriesId, array $options): void
     {
         $this->_allSeries[$seriesId] = $options;
     }
 
     /**
-     * Get series
-     *
-     * @param string $seriesId
-     * @return mixed
+     * @return list<float>|false
      */
-    public function getSeries($seriesId)
+    public function getSeries(string $seriesId): array|false
     {
         return $this->_allSeries[$seriesId] ?? false;
     }
 
+    /**
+     * @return array<string, list<float>>
+     */
     public function getAllSeries(): array
     {
         return $this->_allSeries;
     }
 
+    /**
+     * @return list<string>
+     */
     public function getAxisLabels(string $axis): array
     {
         return $this->_axisLabels[$axis];
@@ -126,7 +121,7 @@ class Mage_Adminhtml_Block_Dashboard_Graph extends Mage_Adminhtml_Block_Dashboar
     {
         $this->_allSeries = $this->getRowsData($this->_dataRows);
         foreach ($this->_axisMaps as $axis => $attr) {
-            $this->setAxisLabels($axis, $this->getRowsData($attr, true));
+            $this->setAxisLabels($axis, array_map(strval(...), $this->getCollection()->getColumnValues($attr)));
         }
 
         $timezoneLocal = new DateTimeZone(Mage::app()->getStore()->getConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_TIMEZONE));
@@ -172,7 +167,7 @@ class Mage_Adminhtml_Block_Dashboard_Graph extends Mage_Adminhtml_Block_Dashboar
                 if (in_array($d, $this->_axisLabels['x'])) {
                     $datas[$index][] = (float) array_shift($this->_allSeries[$index]);
                 } else {
-                    $datas[$index][] = 0;
+                    $datas[$index][] = 0.0;
                 }
             }
             $dates[] = $d;
@@ -181,7 +176,7 @@ class Mage_Adminhtml_Block_Dashboard_Graph extends Mage_Adminhtml_Block_Dashboar
         $this->_axisLabels['x'] = $dates;
         $this->_allSeries = $datas;
 
-        $format = null;
+        $monthFormatter = null;
         foreach ($this->_axisLabels['x'] as $_index => $_label) {
             if ($_label === '') {
                 continue;
@@ -199,47 +194,43 @@ class Mage_Adminhtml_Block_Dashboard_Graph extends Mage_Adminhtml_Block_Dashboar
                     break;
                 case '1y':
                 case '2y':
-                    $format ??= str_replace(
-                        ['yyyy', 'yy', 'MM'],
-                        ['Y', 'y', 'm'],
-                        Mage::app()->getLocale()->getTranslationList('datetime')['yyMM'] ?? 'MM/yyyy',
+                    $localeCode = Mage::app()->getLocale()->getLocaleCode();
+                    $monthFormatter ??= new IntlDateFormatter(
+                        $localeCode,
+                        IntlDateFormatter::NONE,
+                        IntlDateFormatter::NONE,
+                        null,
+                        null,
+                        new IntlDatePatternGenerator($localeCode)->getBestPattern('yyyyMM') ?: 'MM/yyyy',
                     );
-                    $this->_axisLabels['x'][$_index] = date($format, strtotime($_label));
+                    $this->_axisLabels['x'][$_index] = $monthFormatter->format(strtotime($_label)) ?: $_label;
                     break;
             }
         }
     }
 
     /**
-     * Get rows data
+     * Get the values of each attribute in the collection rows, with negative values set to 0
      *
-     * @param array $attributes
-     * @param bool $single
-     * @return array
+     * @param list<string> $attributes
+     * @return array<string, list<float>>
      */
-    protected function getRowsData($attributes, $single = false)
+    protected function getRowsData(array $attributes): array
     {
         $items = $this->getCollection()->getItems();
         $options = [];
         foreach ($items as $item) {
-            if ($single) {
-                $options[] = max(0, $item->getData($attributes));
-            } else {
-                foreach ((array) $attributes as $attr) {
-                    $options[$attr][] = max(0, $item->getData($attr));
-                }
+            foreach ($attributes as $attr) {
+                $options[$attr][] = max(0.0, (float) $item->getData($attr));
             }
         }
         return $options;
     }
 
     /**
-     * Set axis labels
-     *
-     * @param string $axis
-     * @param array $labels
+     * @param list<string> $labels
      */
-    public function setAxisLabels($axis, $labels): void
+    public function setAxisLabels(string $axis, array $labels): void
     {
         $this->_axisLabels[$axis] = $labels;
     }

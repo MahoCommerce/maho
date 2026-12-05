@@ -190,22 +190,19 @@ class Mage_Cms_Helper_Page extends Mage_Core_Helper_Abstract
         return Mage::getUrl(null, ['_direct' => $page->getIdentifier()]);
     }
 
-    public static function getUsedInStoreConfigPaths(?array $paths = []): array
+    /**
+     * Return the configuration paths that can hold a CMS page, and the $paths.
+     *
+     * @param list<string> $paths
+     * @return list<string>
+     */
+    public static function getUsedInStoreConfigPaths(array $paths = []): array
     {
-        $searchPaths = [
+        return [
             self::XML_PATH_NO_ROUTE_PAGE,
             self::XML_PATH_HOME_PAGE,
             self::XML_PATH_NO_COOKIES_PAGE,
+            ...$paths,
         ];
-
-        if (is_array($paths) && $paths !== []) {
-            $searchPaths = array_merge($searchPaths, $paths);
-        }
-
-        if (is_null($paths)) {
-            $searchPaths = [];
-        }
-
-        return $searchPaths;
     }
 }

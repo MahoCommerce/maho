@@ -14,6 +14,8 @@ class Mage_Install_Model_Installer_Db_Sqlite extends Mage_Install_Model_Installe
      * Retrieve connection data from config
      *
      * SQLite uses file path instead of host/user/password
+     *
+     * @return array<string, mixed>
      */
     #[\Override]
     public function getConnectionData(): array

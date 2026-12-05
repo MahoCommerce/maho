@@ -52,6 +52,9 @@ class Maho_Blog_Model_Post extends Mage_Core_Model_Abstract
             || $publishDate <= Mage::app()->getLocale()->utcToStore($storeId)->format(Mage_Core_Model_Locale::DATE_FORMAT);
     }
 
+    /**
+     * @return array<int|string>
+     */
     public function getStores(): array
     {
         if (!$this->hasStores()) {
@@ -70,14 +73,23 @@ class Maho_Blog_Model_Post extends Mage_Core_Model_Abstract
         return $this->_getResource()->getPostIdByUrlKey($urlKey, $storeId, $isActive);
     }
 
-    public function getImageUrl(): ?string
+    /**
+     * @param array<string, mixed> $urlOptions the options of Mount::publicUrl(), such as StoreBaseUrlGenerator::OPTION_STORE
+     */
+    public function getImageUrl(array $urlOptions = []): ?string
     {
         $image = $this->getImage();
         if (!$image) {
             return null;
         }
 
-        return Mage::getBaseUrl('media') . 'blog/' . $image;
+        try {
+            return Mage::getStorage('media')->publicUrl('blog/' . $image, $urlOptions);
+        } catch (\League\Flysystem\FilesystemException $e) {
+            // A name that an older save accepted, such as one with a control character, has no URL.
+            Mage::logException($e);
+            return null;
+        }
     }
 
     /**
@@ -104,6 +116,8 @@ class Maho_Blog_Model_Post extends Mage_Core_Model_Abstract
 
     /**
      * Get list of static attribute codes
+     *
+     * @return list<string>
      */
     public function getStaticAttributes(): array
     {
@@ -124,7 +138,7 @@ class Maho_Blog_Model_Post extends Mage_Core_Model_Abstract
     /**
      * The attributes of the set of this record, keyed by code.
      *
-     * @return array<string, Maho_Blog_Model_Resource_Eav_Attribute>
+     * @return array<string, Mage_Eav_Model_Entity_Attribute_Abstract>
      */
     public function getAttributes(): array
     {
@@ -135,6 +149,8 @@ class Maho_Blog_Model_Post extends Mage_Core_Model_Abstract
 
     /**
      * Get category IDs assigned to this post
+     *
+     * @return array<int|string>
      */
     public function getCategories(): array
     {
@@ -196,6 +212,8 @@ class Maho_Blog_Model_Post extends Mage_Core_Model_Abstract
     /**
      * The admin file widget posts an array such as ['delete' => 1], which
      * Maho_Blog_Model_Post_Attribute_Backend_Image consumes on save.
+     *
+     * @return string|array<string, int|string>|null
      */
     public function getImage(): string|array|null
     {
@@ -203,6 +221,9 @@ class Maho_Blog_Model_Post extends Mage_Core_Model_Abstract
         return $value === null || is_array($value) ? $value : (string) $value;
     }
 
+    /**
+     * @param string|array<string, int|string>|null $value
+     */
     public function setImage(string|array|null $value): static
     {
         return $this->setData('image', $value);

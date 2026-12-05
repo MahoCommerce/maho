@@ -350,18 +350,13 @@ class Mage_CatalogRule_Model_Action_Index_Refresh
     }
 
     /**
-     * Fill Index Data
-     *
-     * Rules chain: within one product/customer group, each rule applies to the price the previous
-     * one produced, until a rule with action_stop breaks the chain. That is a running calculation
-     * over ordered rows, which used to be done with MySQL user variables (SET @price := ...) and
-     * so only ever worked on MySQL. It is done here instead, once per row, in the same order.
+     * Keep the running price and rule stop separate for each indexed date.
      */
     protected function _fillIndexData(Mage_Core_Model_Website $website, int $time): void
     {
         $table = $this->_resource->getTable('catalogrule/rule_product_price');
         $websiteId = (int) $website->getId();
-        $dates = $this->_getRuleDates($time);
+        $dates = array_keys($this->_getRuleDates($time));
 
         $statement = $this->_connection->query(
             $this->_connection->select()
@@ -370,8 +365,7 @@ class Mage_CatalogRule_Model_Action_Index_Refresh
         );
 
         $groupedId = null;
-        $price = 0.0;
-        $actionStop = 0;
+        $chains = [];
         $group = [];
         $pending = [];
 
@@ -384,19 +378,20 @@ class Mage_CatalogRule_Model_Action_Index_Refresh
                     }
                     $group = [];
                     $groupedId = (string) $row['grouped_id'];
-                    $price = $this->_applyRuleAction((float) $row['price'], $row);
-                    $actionStop = (int) $row['action_stop'];
-                } else {
+                    $chains = [];
+                }
+
+                foreach ($dates as $date) {
+                    if (!$this->_isRuleActiveAt($row, $date)) {
+                        continue;
+                    }
+
+                    [$price, $actionStop] = $chains[$date] ?? [(float) $row['price'], 0];
                     if ($actionStop === 0) {
                         $price = $this->_applyRuleAction($price, $row);
                     }
-                    $actionStop += (int) $row['action_stop'];
-                }
-
-                foreach ($dates as $date => $timestamp) {
-                    if ($this->_isRuleActiveAt($row, $timestamp)) {
-                        $this->_collectRulePrice($group, $date, $row, $price, $websiteId);
-                    }
+                    $chains[$date] = [$price, $actionStop + (int) $row['action_stop']];
+                    $this->_collectRulePrice($group, $date, $row, $price, $websiteId);
                 }
 
                 if (count($pending) >= self::INDEX_INSERT_BATCH) {
@@ -438,12 +433,13 @@ class Mage_CatalogRule_Model_Action_Index_Refresh
     }
 
     /**
+     * Tell whether the rule of $row is active on $date, a 'Y-m-d' date.
+     *
      * @param array<string, mixed> $row
      */
-    protected function _isRuleActiveAt(array $row, int $timestamp): bool
+    protected function _isRuleActiveAt(array $row, string $date): bool
     {
-        $toTime = (int) $row['to_time'];
-        return $timestamp >= (int) $row['from_time'] && ($toTime === 0 || $timestamp <= $toTime);
+        return (string) $row['from_date'] <= $date && (empty($row['to_date']) || $date <= $row['to_date']);
     }
 
     /**

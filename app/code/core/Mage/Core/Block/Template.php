@@ -97,11 +97,31 @@ class Mage_Core_Block_Template extends Mage_Core_Block_Abstract
     public function getTemplateFile()
     {
         $params = ['_relative' => true];
-        $area = $this->getArea();
-        if ($area) {
+        $area = $this->getTemplateArea();
+        if ($area !== null) {
             $params['_area'] = $area;
         }
         return Mage::getDesign()->getTemplateFilename($this->getTemplate(), $params);
+    }
+
+    /**
+     * Return the area of getArea() for the template file, or null to use the area of the design package.
+     *
+     * The area is a directory of the design, so only a plain area name counts. A block outside the admin area
+     * cannot use the admin area, because a custom layout update can set the "area" data of a storefront block.
+     */
+    protected function getTemplateArea(): ?string
+    {
+        $area = $this->getArea();
+        if (!is_string($area) || preg_match('/^[a-z]+$/D', $area) !== 1) {
+            return null;
+        }
+        if ($area === Mage_Core_Model_App_Area::AREA_ADMINHTML
+            && Mage::getDesign()->getArea() !== Mage_Core_Model_App_Area::AREA_ADMINHTML
+        ) {
+            return null;
+        }
+        return $area;
     }
 
     /**

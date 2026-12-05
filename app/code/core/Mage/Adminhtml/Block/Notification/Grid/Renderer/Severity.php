@@ -18,20 +18,20 @@ class Mage_Adminhtml_Block_Notification_Grid_Renderer_Severity extends Mage_Admi
         switch ($row->getData($this->getColumn()->getIndex())) {
             case Mage_AdminNotification_Model_Inbox::SEVERITY_CRITICAL:
                 $class = 'critical';
-                $value = $notice->getSeverities(Mage_AdminNotification_Model_Inbox::SEVERITY_CRITICAL);
+                $value = $notice->getSeverityLabel(Mage_AdminNotification_Model_Inbox::SEVERITY_CRITICAL);
                 break;
             case Mage_AdminNotification_Model_Inbox::SEVERITY_MAJOR:
                 $class = 'major';
-                $value = $notice->getSeverities(Mage_AdminNotification_Model_Inbox::SEVERITY_MAJOR);
+                $value = $notice->getSeverityLabel(Mage_AdminNotification_Model_Inbox::SEVERITY_MAJOR);
                 break;
             case Mage_AdminNotification_Model_Inbox::SEVERITY_MINOR:
                 $class = 'minor';
-                $value = $notice->getSeverities(Mage_AdminNotification_Model_Inbox::SEVERITY_MINOR);
+                $value = $notice->getSeverityLabel(Mage_AdminNotification_Model_Inbox::SEVERITY_MINOR);
                 break;
             default:
             case Mage_AdminNotification_Model_Inbox::SEVERITY_NOTICE:
                 $class = 'notice';
-                $value = $notice->getSeverities(Mage_AdminNotification_Model_Inbox::SEVERITY_NOTICE);
+                $value = $notice->getSeverityLabel(Mage_AdminNotification_Model_Inbox::SEVERITY_NOTICE);
                 break;
         }
         return '<span class="grid-severity-' . $class . '"><span>' . $value . '</span></span>';

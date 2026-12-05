@@ -36,7 +36,7 @@ class Mage_Checkout_Model_Cart_Shipping_Api extends Mage_Checkout_Model_Api_Reso
         }
 
         $rate = $quote->getShippingAddress()->collectShippingRates()->getShippingRateByCode($shippingMethod);
-        if (!$rate) {
+        if (!$rate || !$rate->isSelectable()) {
             $this->_fault('shipping_method_is_not_available');
         }
 

@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2017-2025 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2017-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Adminhtml
@@ -17,6 +17,16 @@ declare(strict_types=1);
  */
 class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implements Mage_Checkout_Model_Cart_Interface
 {
+    /**
+     * The posted address fields that link the address to other rows. The quote sets them, the request does not.
+     */
+    protected const array ADDRESS_LINK_FIELDS = ['address_id', 'quote_id', 'customer_id', 'gift_message_id'];
+
+    /**
+     * The quote fields that the comment form posts.
+     */
+    protected const array COMMENT_FIELDS = ['customer_note', 'customer_note_notify'];
+
     /**
      * Quote session object
      *
@@ -103,6 +113,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
 
     public function __construct()
     {
+        parent::__construct();
         $this->_session = Mage::getSingleton('adminhtml/session_quote');
     }
 
@@ -140,7 +151,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
             return $item;
         }
         if (is_numeric($item)) {
-            return $this->getSession()->getQuote()->getItemById($item);
+            return $this->getSession()->getQuote()->getItemById((int) $item);
         }
         return false;
     }
@@ -776,7 +787,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
      * $config can be either buyRequest config, or just qty
      *
      * @param   int|Mage_Catalog_Model_Product $product
-     * @param float|array|\Maho\DataObject $config
+     * @param \Maho\DataObject|array|int|float|string|null $config
      * @return  Mage_Adminhtml_Model_Sales_Order_Create
      */
     #[\Override]
@@ -1197,6 +1208,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
     public function setShippingAddress($address)
     {
         if (is_array($address)) {
+            $address = array_diff_key($address, array_flip(static::ADDRESS_LINK_FIELDS));
             $address['save_in_address_book'] = isset($address['save_in_address_book'])
                 && !empty($address['save_in_address_book']);
             $shippingAddress = Mage::getModel('sales/quote_address')
@@ -1246,6 +1258,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
     public function setBillingAddress(array|Mage_Sales_Model_Quote_Address $address)
     {
         if (is_array($address)) {
+            $address = array_diff_key($address, array_flip(static::ADDRESS_LINK_FIELDS));
             $address['save_in_address_book'] = isset($address['save_in_address_book']) ? 1 : 0;
             $billingAddress = Mage::getModel('sales/quote_address')
                 ->setData($address)
@@ -1382,8 +1395,8 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
             $this->setAccountData($data['account']);
         }
 
-        if (isset($data['comment'])) {
-            $this->getQuote()->addData($data['comment']);
+        if (isset($data['comment']) && is_array($data['comment'])) {
+            $this->getQuote()->addData(array_intersect_key($data['comment'], array_flip(static::COMMENT_FIELDS)));
             if (empty($data['comment']['customer_note_notify'])) {
                 $this->getQuote()->setCustomerNoteNotify(false);
             } else {

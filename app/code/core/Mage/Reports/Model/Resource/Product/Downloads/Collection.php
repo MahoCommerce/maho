@@ -8,6 +8,9 @@
  * @package Mage_Reports
  */
 
+/**
+ * @phpstan-import-type SqlCondition from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Reports_Model_Resource_Product_Downloads_Collection extends Mage_Catalog_Model_Resource_Product_Collection
 {
     /**
@@ -81,12 +84,11 @@ class Mage_Reports_Model_Resource_Product_Downloads_Collection extends Mage_Cata
     /**
      * Add filtering
      *
-     * @param string $field
-     * @param string $condition
-     * @return $this
+     * @param string|list<string> $field
+     * @param int|string|SqlCondition|null $condition
      */
     #[\Override]
-    public function addFieldToFilter($field, $condition = null)
+    public function addFieldToFilter($field, $condition = null): static
     {
         if ($field == 'link_title') {
             $conditionSql = $this->_getConditionSql('l.title', $condition);

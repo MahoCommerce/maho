@@ -29,11 +29,13 @@ trait SalesGridTrait
      * @template T of \Mage_Sales_Model_Abstract
      * @param class-string<T> $modelClass The model class of the collection
      * @param array<string, int> $states State values by name
+     * @param array<string, mixed> $context
      * @return array{models: list<T>, total: int, page: int, pageSize: int}
      */
     protected function loadGridPage(string $modelClass, string $collectionAlias, string $gridTable, string $nameColumn, array $states, array $context): array
     {
         $filters = $context['filters'] ?? [];
+        /** @var \Mage_Core_Model_Resource_Db_Collection_Abstract<T> $collection */
         $collection = \Mage::getResourceModel($collectionAlias);
         $collection->getSelect()->joinLeft(
             ['grid' => $collection->getTable($gridTable)],

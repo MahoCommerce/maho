@@ -90,12 +90,11 @@ class Mage_Cms_Model_Adminhtml_Template_Filter extends Mage_Cms_Model_Template_F
     /**
      * Retrieve the path of the file on the media mount with MEDIA_PREFIX, instead of its URL
      *
-     * @param array $construction
-     * @return string
+     * @param array<int, string> $construction
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function mediaDirective($construction)
+    public function mediaDirective(array $construction): string
     {
         $params = $this->_getIncludeParameters($construction[2]);
         if (!isset($params['url'])) {
@@ -116,12 +115,11 @@ class Mage_Cms_Model_Adminhtml_Template_Filter extends Mage_Cms_Model_Template_F
      * Only url, _area, _package and _theme are used. Each of the last three must be one directory name,
      * and the file must be inside a skin directory.
      *
-     * @param array $construction
-     * @return string
+     * @param array<int, string> $construction
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function skinDirective($construction)
+    public function skinDirective(array $construction): string
     {
         $params = $this->_getIncludeParameters($construction[2]);
         if (!isset($params['url'])) {

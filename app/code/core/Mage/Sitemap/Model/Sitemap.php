@@ -10,6 +10,8 @@
 
 declare(strict_types=1);
 
+use Maho\Storage\Url\StoreBaseUrlGenerator;
+
 /**
  * @method Mage_Sitemap_Model_Resource_Sitemap _getResource()
  * @method Mage_Sitemap_Model_Resource_Sitemap getResource()
@@ -26,6 +28,8 @@ class Mage_Sitemap_Model_Sitemap extends Mage_Core_Model_Abstract
 
     /**
      * Array to store generated sitemap files for index
+     *
+     * @var list<array{filename: string, lastmod: string}>
      */
     protected array $_sitemapFiles = [];
 
@@ -396,6 +400,8 @@ class Mage_Sitemap_Model_Sitemap extends Mage_Core_Model_Abstract
 
     /**
      * Write a single sitemap file for a collection page
+     *
+     * @param array<int, \Maho\DataObject> $items
      */
     public function writeSingleSitemapFile(string $type, array $items, string $baseUrl, string $lastmod, string $changefreq, float $priority, int $pageNumber, int $totalItems, int $maxUrlsPerFile): void
     {
@@ -412,24 +418,24 @@ class Mage_Sitemap_Model_Sitemap extends Mage_Core_Model_Abstract
         ];
 
         $urlHelper = Mage::helper('core/url');
+        $storeId = $this->getStoreId();
+        $includeProductImages = Mage::getStoreConfigFlag('sitemap/product/include_images', $storeId);
+        $includeCategoryImages = Mage::getStoreConfigFlag('sitemap/category/include_images', $storeId);
+        $media = Mage::getStorage('media');
+        // Use the unsecure URL, like the page URLs. The request that starts the job then does not change the result.
+        $mediaUrlOptions = [StoreBaseUrlGenerator::OPTION_STORE => $storeId, StoreBaseUrlGenerator::OPTION_SECURE => false];
+
         foreach ($items as $item) {
-            // Write URL to sitemap
             $imageUrl = $item->getImageUrl();
             $imageTitle = $item->getImageTitle();
 
-            // Handle product images for sitemap (only if enabled in configuration)
-            $storeId = $this->getStoreId();
-            $includeProductImages = Mage::getStoreConfigFlag('sitemap/product/include_images', $storeId);
-            $includeCategoryImages = Mage::getStoreConfigFlag('sitemap/category/include_images', $storeId);
-
             if ($type === 'products' && $includeProductImages && $item->getImage() && $item->getImage() !== 'no_selection') {
-                $imageUrl = Mage::getBaseUrl('media') . 'catalog/product' . $item->getImage();
+                $imageUrl = $media->publicUrl('catalog/product' . $item->getImage(), $mediaUrlOptions);
                 $imageTitle = $item->getName();
             }
 
-            // Handle category images for sitemap (only if enabled in configuration)
             if ($type === 'categories' && $includeCategoryImages && $item->getImage()) {
-                $imageUrl = Mage::getBaseUrl('media') . 'catalog/category/' . $item->getImage();
+                $imageUrl = $media->publicUrl('catalog/category/' . $item->getImage(), $mediaUrlOptions);
                 $imageTitle = $item->getName();
             }
 

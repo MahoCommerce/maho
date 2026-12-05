@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2020-2023 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2020-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Sales
@@ -53,6 +53,16 @@ class Mage_Sales_Model_Quote_Address_Rate extends Mage_Shipping_Model_Rate_Abstr
     public function getAddress()
     {
         return $this->_address;
+    }
+
+    /**
+     * Tell if the rate can be the shipping method of its address. A carrier that does not apply to the address gives
+     * a rate with an error message and no method when "Show Method if Not Applicable" is on. The checkout shows that
+     * rate, but it has no price and is not a shipping offer.
+     */
+    public function isSelectable(): bool
+    {
+        return (string) $this->getErrorMessage() === '' && (string) $this->getMethod() !== '';
     }
 
     /**

@@ -1,6 +1,7 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2019-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -30,13 +31,11 @@ class Mage_Review_Model_Resource_Review_Summary_Collection extends \Maho\Data\Co
     /**
      * Add entity filter
      *
-     * @param int|array $entityId
-     * @param int $entityType
-     * @return $this
+     * @param list<int|string> $entityIds
      */
-    public function addEntityFilter($entityId, $entityType = 1)
+    public function addEntityFilter(array $entityIds, int $entityType = 1): static
     {
-        $this->_select->where('entity_pk_value IN(?)', $entityId)
+        $this->_select->where('entity_pk_value IN(?)', $entityIds)
             ->where('entity_type = ?', $entityType);
         return $this;
     }
