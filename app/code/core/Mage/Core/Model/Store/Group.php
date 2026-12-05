@@ -298,7 +298,7 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
      */
     public function getRootCategoryId()
     {
-        return $this->_getData('root_category_id');
+        return (int) $this->_getData('root_category_id');
     }
 
     /**

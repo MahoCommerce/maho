@@ -15,6 +15,8 @@ declare(strict_types=1);
  *
  * @package    Mage_Catalog
  *
+ * @phpstan-import-type LinkAttribute from Mage_Catalog_Model_Resource_Product_Link
+ *
  * @method Mage_Catalog_Model_Resource_Product_Link _getResource()
  * @method Mage_Catalog_Model_Resource_Product_Link getResource()
  */
@@ -105,10 +107,9 @@ class Mage_Catalog_Model_Product_Link extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param int|null $type
-     * @return array
+     * @return list<LinkAttribute>
      */
-    public function getAttributes($type = null)
+    public function getAttributes(?int $type = null): array
     {
         $type ??= $this->getLinkTypeId();
         return $this->_getResource()->getAttributesByType($type);

@@ -15,6 +15,7 @@ use Mage;
 use Mage_Catalog_Model_Product;
 use Mage_Catalog_Model_Product_Option;
 use Maho\ApiPlatform\Trait\ProductLoaderTrait;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 final class ProductCustomOptionProvider extends \Maho\ApiPlatform\Provider
@@ -30,7 +31,7 @@ final class ProductCustomOptionProvider extends \Maho\ApiPlatform\Provider
         $operationName = $operation->getName();
 
         if ($operationName === 'download_option_file') {
-            return $this->downloadOptionFile($context);
+            return $this->downloadOptionFile($context['request'] ?? null);
         }
 
         $productId = (int) ($uriVariables['productId'] ?? 0);
@@ -44,14 +45,13 @@ final class ProductCustomOptionProvider extends \Maho\ApiPlatform\Provider
         return $this->getAllOptions($product);
     }
 
-    private function downloadOptionFile(array $context): Response
+    private function downloadOptionFile(?Request $request): Response
     {
         // {optionId} and {key} are not declared as uriVariables on this route, so
         // API Platform would coerce them toward the resource's int identifier and
         // mangle the hex secret key. Read both straight from the request path to
         // keep the key intact.
-        $request = $context['request'] ?? null;
-        $path = $request instanceof \Symfony\Component\HttpFoundation\Request ? $request->getPathInfo() : '';
+        $path = $request?->getPathInfo() ?? '';
         $optionId = 0;
         $key = '';
         if (preg_match('#/custom-option-file/(\d+)/([^/?]+)#', $path, $m)) {

@@ -20,10 +20,16 @@ class Mage_Catalog_Block_Product_List_Upsell extends Mage_Catalog_Block_Product_
 
     protected int $_columnCount = 4;
 
+    /**
+     * @var array<Mage_Catalog_Model_Product>|null
+     */
     protected ?array $_items = null;
 
     protected ?Mage_Catalog_Model_Resource_Product_Link_Product_Collection $_itemCollection = null;
 
+    /**
+     * @var array<string, int> the item limits by item type, such as upsell or bundle
+     */
     protected array $_itemLimits = [];
 
     /**
@@ -58,7 +64,7 @@ class Mage_Catalog_Block_Product_List_Upsell extends Mage_Catalog_Block_Product_
         Mage::dispatchEvent('catalog_product_upsell', [
             'product'       => $product,
             'collection'    => $this->_itemCollection,
-            'limit'         => $this->getItemLimit(),
+            'limit'         => $this->getItemLimits(),
         ]);
 
         foreach ($this->_itemCollection as $product) {
@@ -106,10 +112,9 @@ class Mage_Catalog_Block_Product_List_Upsell extends Mage_Catalog_Block_Product_
     }
 
     /**
-     * @param array $columns
      * @return $this
      */
-    public function setColumnCount($columns)
+    public function setColumnCount(int|string $columns): static
     {
         if ((int) $columns > 0) {
             $this->_columnCount = (int) $columns;
@@ -159,24 +164,28 @@ class Mage_Catalog_Block_Product_List_Upsell extends Mage_Catalog_Block_Product_
     }
 
     /**
-     * @param string $type
-     * @return array|int|mixed
+     * Return the limit of $type items that the block shows, or 0 for no limit
      */
-    public function getItemLimit($type = '')
+    public function getItemLimit(string $type): int
     {
-        if ($type == '') {
-            return $this->_itemLimits;
-        }
         return $this->_itemLimits[$type] ?? 0;
+    }
+
+    /**
+     * @return array<string, int>
+     */
+    public function getItemLimits(): array
+    {
+        return $this->_itemLimits;
     }
 
     /**
      * Get tags array for saving cache
      *
-     * @return array
+     * @return list<string>
      */
     #[\Override]
-    public function getCacheTags()
+    public function getCacheTags(): array
     {
         return array_merge(parent::getCacheTags(), $this->getItemsTags($this->getItems()));
     }

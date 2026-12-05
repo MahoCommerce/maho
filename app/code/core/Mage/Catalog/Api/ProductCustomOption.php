@@ -118,6 +118,7 @@ class ProductCustomOption extends \Maho\ApiPlatform\Resource
     #[ApiProperty(description: 'SKU suffix (for non-select types)')]
     public ?string $sku = null;
 
+    /** @var list<array{id: int, title: string, price: float, priceType: string, sku: string|null, sortOrder: int}> */
     #[ApiProperty(description: 'Values for select-type options (drop_down, radio, checkbox, multiple): [{title, price, priceType, sku, sortOrder}]')]
     public array $values = [];
 }

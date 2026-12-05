@@ -8,6 +8,11 @@
 
 /**
  * @extends Mage_Core_Model_Resource_Db_Abstract<Mage_Catalog_Model_Category_Dynamic_Rule>
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ *
+ * A database row of the catalog_category_dynamic_rule table, with this key.
+ * - parent_resolution: one of the PARENT_RESOLUTION_* values of Mage_Catalog_Model_Category_Dynamic_Rule
+ * @phpstan-type RuleRow array<string, DbValue>
  */
 class Mage_Catalog_Model_Resource_Category_Dynamic_Rule extends Mage_Core_Model_Resource_Db_Abstract
 {
@@ -20,10 +25,9 @@ class Mage_Catalog_Model_Resource_Category_Dynamic_Rule extends Mage_Core_Model_
     /**
      * Get rules for category
      *
-     * @param int $categoryId
-     * @return array
+     * @return list<RuleRow> the active rules of the category
      */
-    public function getRulesForCategory($categoryId)
+    public function getRulesForCategory(int $categoryId): array
     {
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()
@@ -37,9 +41,9 @@ class Mage_Catalog_Model_Resource_Category_Dynamic_Rule extends Mage_Core_Model_
     /**
      * Get all active dynamic categories
      *
-     * @return array
+     * @return list<int> the IDs of the categories that have an active rule
      */
-    public function getActiveDynamicCategories()
+    public function getActiveDynamicCategories(): array
     {
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()
@@ -47,7 +51,7 @@ class Mage_Catalog_Model_Resource_Category_Dynamic_Rule extends Mage_Core_Model_
             ->where('is_active = ?', 1)
             ->group('category_id');
 
-        return $adapter->fetchCol($select);
+        return array_map(intval(...), $adapter->fetchCol($select));
     }
 
     /**

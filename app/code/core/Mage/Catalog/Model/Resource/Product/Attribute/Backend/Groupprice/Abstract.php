@@ -8,16 +8,17 @@
  * @package Mage_Catalog
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 abstract class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Groupprice_Abstract extends Mage_Core_Model_Resource_Db_Abstract
 {
     /**
      * Load Tier Prices for product
      *
-     * @param int $productId
-     * @param int $websiteId
-     * @return array
+     * @return list<array<string, DbValue>> the price rows: price_id, website_id, all_groups, cust_group, price and the columns that _loadPriceDataColumns() adds
      */
-    public function loadPriceData($productId, $websiteId = null)
+    public function loadPriceData(int $productId, ?int $websiteId = null): array
     {
         $adapter = $this->_getReadAdapter();
 
@@ -37,8 +38,8 @@ abstract class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Groupprice_
 
         $this->_loadPriceDataSelect($select);
 
-        if (!is_null($websiteId)) {
-            if ($websiteId == '0') {
+        if ($websiteId !== null) {
+            if ($websiteId === 0) {
                 $select->where('website_id = ?', $websiteId);
             } else {
                 $select->where('website_id IN(?)', [0, $websiteId]);
@@ -51,10 +52,10 @@ abstract class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Groupprice_
     /**
      * Load specific sql columns
      *
-     * @param array $columns
-     * @return array
+     * @param array<string, string> $columns the price columns to load, by alias
+     * @return array<string, string> the price columns to load, by alias
      */
-    protected function _loadPriceDataColumns($columns)
+    protected function _loadPriceDataColumns(array $columns): array
     {
         return $columns;
     }

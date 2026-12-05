@@ -13,6 +13,17 @@
  *
  * @package    Mage_Catalog
  *
+ * One group price or tier price of a product, by column name. It comes from the price table, from the admin product
+ * form or from the price service.
+ * - website_id, cust_group: the website and the customer group of the price
+ * - price_qty: the quantity from which a tier price applies, only in a tier price row
+ * - price_id: the ID of the row, only in a row of the table
+ * - all_groups: 1 when the price applies to all customer groups
+ * - is_percent: 1 when price is a percent of the product price
+ * - delete: not empty when the admin form removes the price
+ * - website_price: the price in the base currency of the website, which afterLoad() adds
+ * @phpstan-type PriceRow array<string, string|int|float|null>
+ *
  * @method Mage_Catalog_Model_Resource_Product_Attribute_Backend_Groupprice _getResource()
  * @method Mage_Catalog_Model_Resource_Eav_Attribute getAttribute()
  *
@@ -78,10 +89,10 @@ abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract 
     /**
      * Get additional unique fields
      *
-     * @param array $objectArray
-     * @return array
+     * @param PriceRow $objectArray
+     * @return array<string, float> the fields other than website and customer group that make a price unique, by name
      */
-    protected function _getAdditionalUniqueFields($objectArray)
+    protected function _getAdditionalUniqueFields(array $objectArray): array
     {
         return [];
     }
@@ -182,7 +193,7 @@ abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract 
      * Add an error to $errors for each value of $priceRow that the store cannot use: a negative price,
      * a website or a customer group that does not exist.
      *
-     * @param array<string, mixed> $priceRow
+     * @param PriceRow $priceRow
      */
     protected function _validatePriceRow(array $priceRow, Mage_Core_Exception_Input $errors): void
     {
@@ -205,11 +216,10 @@ abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract 
     /**
      * Prepare group prices data for website
      *
-     * @param string $productTypeId
-     * @param int $websiteId
-     * @return array
+     * @param array<array-key, PriceRow> $priceData
+     * @return array<array-key, PriceRow>
      */
-    public function preparePriceData(array $priceData, $productTypeId, $websiteId)
+    public function preparePriceData(array $priceData, ?string $productTypeId, int $websiteId): array
     {
         $rates  = $this->_getWebsiteCurrencyRates($websiteId);
         $data   = [];
@@ -253,10 +263,10 @@ abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract 
             $websiteId = Mage::app()->getStore($storeId)->getWebsiteId();
         }
 
-        $data = $this->_getResource()->loadPriceData($object->getId(), $websiteId);
+        $data = $this->_getResource()->loadPriceData((int) $object->getId(), $websiteId);
         foreach ($data as $k => $v) {
             $data[$k]['website_price'] = $v['price'];
-            $data[$k]['is_percent']    = isset($v['is_percent']) ?: 0;
+            $data[$k]['is_percent']    = $v['is_percent'] ?? 0;
             if ($v['all_groups']) {
                 $data[$k]['cust_group'] = Mage_Customer_Model_Group::CUST_GROUP_ALL;
             }
@@ -318,14 +328,7 @@ abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract 
 
         // prepare data for save
         foreach ($priceRows as $data) {
-            $hasEmptyData = false;
-            foreach ($this->_getAdditionalUniqueFields($data) as $field) {
-                if (empty($field)) {
-                    $hasEmptyData = true;
-                    break;
-                }
-            }
-
+            $hasEmptyData = array_any($this->_getAdditionalUniqueFields($data), fn($field) => empty($field));
             if ($hasEmptyData || !isset($data['cust_group']) || !empty($data['delete'])) {
                 continue;
             }
