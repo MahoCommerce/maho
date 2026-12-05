@@ -436,9 +436,9 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
     /**
      * Add session error method
      *
-     * @param string|array $errors
+     * @param list<string>|string $errors
      */
-    protected function _addSessionError($errors): void
+    protected function _addSessionError(array|string $errors): void
     {
         $session = $this->_getSession();
         $session->setCustomerFormData($this->getRequest()->getPost());
@@ -454,10 +454,9 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
     /**
      * Validate customer data and return errors if they are
      *
-     * @param Mage_Customer_Model_Customer $customer
-     * @return array
+     * @return list<string>
      */
-    protected function _getCustomerErrors($customer)
+    protected function _getCustomerErrors(Mage_Customer_Model_Customer $customer): array
     {
         $errors = [];
         $request = $this->getRequest();
@@ -495,10 +494,9 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
     /**
      * Gets customer address
      *
-     * @param Mage_Customer_Model_Customer $customer
-     * @return array $errors
+     * @return list<string>
      */
-    protected function _getErrorsOnCustomerAddress($customer)
+    protected function _getErrorsOnCustomerAddress(Mage_Customer_Model_Customer $customer): array
     {
         $errors = [];
         $address = Mage::getModel('customer/address')->setCustomer($customer);
@@ -639,11 +637,9 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
     /**
      * Get Url method
      *
-     * @param string $url
-     * @param array $params
-     * @return string
+     * @param array<string, mixed> $params
      */
-    protected function _getUrl($url, $params = [])
+    protected function _getUrl(string $url, array $params = []): string
     {
         return Mage::getUrl($url, $params);
     }
@@ -1106,18 +1102,6 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
     }
 
     /**
-     * Filtering posted data. Converting localized data if needed
-     *
-     * @param array $data
-     * @return array
-     */
-    protected function _filterPostData($data)
-    {
-        $data = $this->_filterDates($data, ['dob']);
-        return $data;
-    }
-
-    /**
      * Check whether VAT ID validation is enabled
      *
      * @param Mage_Core_Model_Store|string|int $store
@@ -1133,9 +1117,9 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
     /**
      * Get restore password params.
      *
-     * @return array array ($customerId, $resetPasswordToken)
+     * @return array{int, string} the customer ID and the reset password token
      */
-    protected function _getRestorePasswordParameters(Mage_Customer_Model_Session $session)
+    protected function _getRestorePasswordParameters(Mage_Customer_Model_Session $session): array
     {
         return [
             (int) $session->getData(self::CUSTOMER_ID_SESSION_NAME),

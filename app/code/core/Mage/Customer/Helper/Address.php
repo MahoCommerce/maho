@@ -25,24 +25,23 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
     /**
      * Array of Customer Address Attributes
      *
-     * @var array|null
+     * @var array<string, Mage_Customer_Model_Attribute>|null
      */
-    protected $_attributes;
+    protected ?array $_attributes = null;
 
     /**
      * Customer address config node per website
      *
-     * @var array
+     * @var array<int, array<string, mixed>|null>
      */
-    protected $_config          = [];
+    protected array $_config = [];
 
     /**
      * Customer Number of Lines in a Street Address per website
      *
-     * @var array
+     * @var array<int, int>
      */
-    protected $_streetLines     = [];
-    protected array $_formatTemplate  = [];
+    protected array $_streetLines = [];
 
     /**
      * Addresses url
@@ -127,16 +126,14 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
     /**
      * Return array of Customer Address Attributes
      *
-     * @return array
+     * @return array<string, Mage_Customer_Model_Attribute>
      */
-    public function getAttributes()
+    public function getAttributes(): array
     {
         if (is_null($this->_attributes)) {
             $this->_attributes = [];
-            /** @var Mage_Eav_Model_Config $config */
-            $config = Mage::getSingleton('eav/config');
-            foreach ($config->getEntityAttributeCodes('customer_address') as $attributeCode) {
-                $this->_attributes[$attributeCode] = $config->getAttribute('customer_address', $attributeCode);
+            foreach (Mage::getSingleton('eav/config')->getEntityAttributeCodes('customer_address') as $attributeCode) {
+                $this->_attributes[$attributeCode] = $this->_loadAttribute($attributeCode);
             }
         }
         return $this->_attributes;
@@ -147,8 +144,22 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
      */
     public function getAttribute(string $attributeCode): Mage_Customer_Model_Attribute
     {
-        return $this->_attributes[$attributeCode]
-            ?? Mage::getSingleton('eav/config')->getAttribute('customer_address', $attributeCode);
+        return $this->_attributes[$attributeCode] ?? $this->_loadAttribute($attributeCode);
+    }
+
+    /**
+     * Load the customer address attribute $attributeCode. The attribute model of the entity type in the
+     * configuration decides its class.
+     *
+     * @throws \RuntimeException when no customer address attribute has the code $attributeCode
+     */
+    protected function _loadAttribute(string $attributeCode): Mage_Customer_Model_Attribute
+    {
+        $attribute = Mage::getSingleton('eav/config')->getAttribute('customer_address', $attributeCode);
+        if (!$attribute instanceof Mage_Customer_Model_Attribute) {
+            throw new \RuntimeException("Customer address attribute {$attributeCode} does not exist.");
+        }
+        return $attribute;
     }
 
     /**
@@ -190,11 +201,10 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
      *  Result:
      *   ['street1 street2', 'street3 street4']
      *
-     * @param array $origStreets
-     * @param int   $toCount
-     * @return array
+     * @param list<string> $origStreets
+     * @return list<string>
      */
-    public function convertStreetLines($origStreets, $toCount)
+    public function convertStreetLines(array $origStreets, int $toCount): array
     {
         $lines = [];
         if (!empty($origStreets) && $toCount > 0) {

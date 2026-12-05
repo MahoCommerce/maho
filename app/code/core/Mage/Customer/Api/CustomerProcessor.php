@@ -135,6 +135,8 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
     /**
      * Check the email and the password of a customer (GraphQL login), in the website of the request first and then
      * in the others, as the token endpoint does. The service answers a wrong email, password or 2FA code with a 401.
+     *
+     * @param array<string, mixed> $args
      */
     private function customerLogin(array $args): Customer
     {
@@ -262,6 +264,8 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
 
     /**
      * Email a password reset link. The answer is the same whether an account has the email or not.
+     *
+     * @param array<string, mixed> $args
      */
     private function forgotPassword(array $args): Customer
     {
@@ -280,6 +284,8 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
 
     /**
      * Email a login link. The answer is the same whether an active account has the email or not.
+     *
+     * @param array<string, mixed> $args
      */
     private function requestMagicLink(array $args): Customer
     {
@@ -294,6 +300,8 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
 
     /**
      * Confirm an account with the customer ID and the key of the confirmation email.
+     *
+     * @param array<string, mixed> $args
      */
     private function confirm(array $args): Customer
     {
@@ -314,6 +322,8 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
 
     /**
      * Email the confirmation link again. The answer is the same whether an account waits for a confirmation or not.
+     *
+     * @param array<string, mixed> $args
      */
     private function sendConfirmationLink(array $args): Customer
     {
@@ -332,6 +342,8 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
 
     /**
      * Turn 2FA on or off for the customer of the token.
+     *
+     * @param array<string, mixed> $args
      */
     private function setTwoFactor(array $args): Customer
     {
@@ -369,6 +381,9 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
         return (int) \Mage::app()->getStore(StoreContext::getStoreId())->getWebsiteId();
     }
 
+    /**
+     * @param array<string, mixed> $args
+     */
     private function resetPassword(array $args): Customer
     {
         StoreContext::ensureStore();
@@ -389,6 +404,8 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
 
     /**
      * Create a customer account from a placed guest order, with the HMAC-signed accountToken of the order.
+     *
+     * @param array<string, mixed> $args
      */
     private function createAccountFromOrder(array $args): Customer
     {

@@ -24,6 +24,8 @@ use Maho\ApiPlatform\Service\StoreContext;
  * Handles all customer-related GraphQL operations for admin API.
  * Uses CustomerProvider::mapToDto() for model-based mapping to ensure
  * events (api_customer_dto_build) and extensions fire consistently.
+ *
+ * @phpstan-import-type AdminContext from \Maho\ApiPlatform\Controller\AdminGraphQlController
  */
 class CustomerQueryHandler
 {
@@ -42,6 +44,9 @@ class CustomerQueryHandler
 
     /**
      * Handle searchCustomers query
+     *
+     * @param array<array-key, mixed> $variables
+     * @return array{customers: array{edges: list<array{node: array<string, mixed>}>, items: list<array<string, mixed>>, total: int}}
      */
     public function handleSearchCustomers(array $variables): array
     {
@@ -68,6 +73,9 @@ class CustomerQueryHandler
 
     /**
      * Handle getCustomer query
+     *
+     * @param array<array-key, mixed> $variables
+     * @return array{customer: array<string, mixed>|null}
      */
     public function handleGetCustomer(array $variables): array
     {
@@ -87,6 +95,10 @@ class CustomerQueryHandler
      * Handle createCustomer mutation on the store of the request. The customer gets a random password and the
      * email with the link to set one. Address fields in the input become the default address, which must be
      * complete.
+     *
+     * @param array<array-key, mixed> $variables
+     * @param AdminContext $context
+     * @return array{createCustomer: array{customer: array<string, mixed>, success: true}}
      */
     public function handleCreateCustomer(array $variables, array $context): array
     {
@@ -132,6 +144,9 @@ class CustomerQueryHandler
     /**
      * Handle updateCustomerAddress mutation: change the email of the customer and its default billing address,
      * or create that address.
+     *
+     * @param array<array-key, mixed> $variables
+     * @return array{updateCustomerAddress: array{success: true, customer: array<string, mixed>}}
      */
     public function handleUpdateCustomerAddress(array $variables): array
     {
@@ -170,6 +185,8 @@ class CustomerQueryHandler
 
     /**
      * Write the address fields of $input into $address.
+     *
+     * @param array<array-key, mixed> $input
      */
     private function fillAddress(\Mage_Customer_Model_Address $address, array $input): \Mage_Customer_Model_Address
     {
@@ -184,6 +201,8 @@ class CustomerQueryHandler
     /**
      * Map customer model to array using the Provider DTO.
      * Fires api_customer_dto_build and includes extensions.
+     *
+     * @return array<string, mixed>
      */
     private function mapCustomer(\Mage_Customer_Model_Customer $customer): array
     {

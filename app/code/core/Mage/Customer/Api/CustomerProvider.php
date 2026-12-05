@@ -107,7 +107,11 @@ final class CustomerProvider extends \Maho\ApiPlatform\Provider
         $this->assertWebsiteAllowed($customer->getWebsiteId(), $this->requireUser(), 'customer');
     }
 
-    /** A registration date bound as the other collections take it: UTC, a bare date covering the whole day. */
+    /**
+     * A registration date bound as the other collections take it: UTC, a bare date covering the whole day.
+     *
+     * @param array<string, mixed> $filters
+     */
     private function dateBoundFilter(array $filters, string $key, bool $isUpperBound): ?string
     {
         $value = $this->stringFilter($filters, $key);
@@ -118,6 +122,7 @@ final class CustomerProvider extends \Maho\ApiPlatform\Provider
     /**
      * Get customer collection with pagination and search
      *
+     * @param array<string, mixed> $context
      * @return TraversablePaginator<Customer>
      */
     private function getCollection(array $context): TraversablePaginator
