@@ -20,9 +20,9 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
     /**
      * Product collections array
      *
-     * @var array
+     * @var array<int|string, TCollection>
      */
-    protected $_productCollections = [];
+    protected array $_productCollections = [];
 
     /**
      * Key which can be used for load/save aggregation data
@@ -60,9 +60,10 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
     /**
      * Get default tags for current layer state
      *
-     * @return  array
+     * @param list<string> $additionalTags
+     * @return list<string>
      */
-    public function getStateTags(array $additionalTags = [])
+    public function getStateTags(array $additionalTags = []): array
     {
         $additionalTags = array_merge($additionalTags, [
             Mage_Catalog_Model_Category::CACHE_TAG . $this->getCurrentCategory()->getId(),
@@ -337,9 +338,9 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
     /**
      * Get attribute sets identifiers of current product set
      *
-     * @return array
+     * @return list<int>
      */
-    protected function _getSetIds()
+    protected function _getSetIds(): array
     {
         $key = $this->getStateKey() . '_SET_IDS';
         $setIds = $this->getAggregator()->getCacheData($key);
@@ -349,7 +350,7 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
             $this->getAggregator()->saveCacheData($setIds, $key, $this->getStateTags());
         }
 
-        return $setIds;
+        return array_map(intval(...), array_values($setIds));
     }
 
     public function setStore(?int $value): static
