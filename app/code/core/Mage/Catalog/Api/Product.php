@@ -27,14 +27,42 @@ use Maho\ApiPlatform\CrudResource;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 /**
+ * One tier price of the product.
+ * - qty: the quantity from which the tier applies
+ * - price: the unit price of the tier
+ * - savePercent: the percent that the tier saves against the product price
  * @phpstan-type TierPriceRow array{qty: float, price: float, savePercent: int}
+ * One configurable attribute of the product.
+ * - id: the attribute ID
+ * - code: the attribute code
+ * - values: the option ID and the label of each value
  * @phpstan-type ConfigurableOptionRow array{id: int, code: string, label: string|null, values: list<array{id: int, label: string}>}
+ * One child product of a configurable product.
+ * - stockQty: the quantity in stock, null when the store hides it from this client
+ * - attributes: the option ID of the child for each configurable attribute, by attribute code
  * @phpstan-type VariantRow array{id: int, sku: string, price: float, finalPrice: float, stockQty: float|null, inStock: bool, attributes: array<string, int>, barcode?: string, imageUrl?: string}
+ * One value of a custom option of the select group.
+ * - priceType: fixed or percent
  * @phpstan-type CustomOptionValueRow array{id: int, title: string|null, price: float, priceType: string|null, sortOrder: int}
+ * One custom option of the product.
+ * - values: the values of a select option, empty for the other types
  * @phpstan-type CustomOptionRow array{id: int, title: string|null, type: string|null, required: bool, sortOrder: int, values: list<CustomOptionValueRow>}
+ * One link of a downloadable product.
+ * - numberOfDownloads: the number of downloads that a customer gets, 0 for no limit
+ * - sampleUrl: the URL of the sample of the link, null when the link has no sample
  * @phpstan-type DownloadableLinkRow array{id: int, title: string|null, price: float, sortOrder: int, numberOfDownloads: int, sampleUrl: string|null}
+ * One child product of a grouped product.
+ * - stockQty: the quantity in stock, null when the store hides it from this client
+ * - defaultQty: the quantity that the product page shows for the child
  * @phpstan-type GroupedProductRow array{id: int, sku: string, name: string|null, price: float, finalPrice: float, imageUrl: string|null, inStock: bool, stockQty: float|null, defaultQty: float, position: int}
+ * One selection of a bundle option.
+ * - id: the selection ID
+ * - productId: the ID of the product of the selection
+ * - priceType: how price changes the bundle price, for a bundle with a fixed price
+ * - canChangeQty: true when the customer can change the quantity of the selection
  * @phpstan-type BundleSelectionRow array{id: int, productId: int, sku: string, name: string|null, price: float, priceType: 'percent'|'fixed', inStock: bool, isDefault: bool, canChangeQty: bool, defaultQty: float, position: int, tierPrices?: list<TierPriceRow>}
+ * One option of a bundle product.
+ * - type: the input of the option: select, radio, checkbox or multi
  * @phpstan-type BundleOptionRow array{id: int, title: string|null, type: string|null, required: bool, position: int, selections: list<BundleSelectionRow>}
  */
 #[ApiResource(

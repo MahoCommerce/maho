@@ -15,7 +15,13 @@ declare(strict_types=1);
  * or the buy request. getFormattedOptionValue() adds the url. A value that an extension stored can hold other keys.
  *
  * @phpstan-import-type OptionInfo from Mage_Catalog_Model_Product_Option_Type_Default
+ * The parameters of the download URL of a file option, by name (id, key).
  * @phpstan-type UrlParams array<string, string|int|bool>
+ * The stored value of a file option.
+ * - quote_path, order_path: the path of the file for the quote and for the order, relative to the Maho root
+ * - fullpath: the absolute path of the file
+ * - secret_key: the key that the download URL must hold
+ * - url: the route and the parameters of the download URL
  * @phpstan-type FileInfo array{type?: string, title?: string, quote_path?: string, order_path?: string, fullpath?: string, size?: int, width?: int, height?: int, secret_key?: string, url?: array{route: string, params: UrlParams}, ...<string, string|int|float|bool|null>}
  */
 class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Product_Option_Type_Default

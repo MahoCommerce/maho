@@ -84,14 +84,14 @@ class Mage_Catalog_Model_Url
     protected static ?Mage_Catalog_Model_Resource_Product $_productResourceSingleton = null;
 
     /**
-     * Array of categories id without default url_key before reindex
+     * The IDs of the categories without a default url_key before the reindex, each by itself
      *
      * @var array<int, int>
      */
     protected static array $_mustCreateCategoryUrlkey = [];
 
     /**
-     * Array of products id without default url_key before reindex
+     * The IDs of the products without a default url_key before the reindex, each by itself
      *
      * @var array<int, int>
      */

@@ -16,7 +16,7 @@ abstract class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Groupprice_
     /**
      * Load Tier Prices for product
      *
-     * @return list<array<string, DbValue>>
+     * @return list<array<string, DbValue>> the price rows: price_id, website_id, all_groups, cust_group, price and the columns that _loadPriceDataColumns() adds
      */
     public function loadPriceData(int $productId, ?int $websiteId = null): array
     {
@@ -52,8 +52,8 @@ abstract class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Groupprice_
     /**
      * Load specific sql columns
      *
-     * @param array<string, string> $columns
-     * @return array<string, string>
+     * @param array<string, string> $columns the price columns to load, by alias
+     * @return array<string, string> the price columns to load, by alias
      */
     protected function _loadPriceDataColumns(array $columns): array
     {

@@ -30,12 +30,26 @@ use Maho\ApiPlatform\Service\StoreContext;
  * BAD_USER_INPUT.
  *
  * @phpstan-import-type AdminContext from \Maho\ApiPlatform\Controller\AdminGraphQlController
+ * The variables of a query for one product by ID. productId is the other name of id.
  * @phpstan-type ProductIdVariables array{id?: mixed, productId?: mixed, ...<array-key, mixed>}
+ * The variables of a query for one product by SKU.
  * @phpstan-type SkuVariables array{sku?: mixed, ...<array-key, mixed>}
+ * The variables of a query for one product by barcode.
  * @phpstan-type BarcodeVariables array{barcode?: mixed, ...<array-key, mixed>}
+ * The variables of a product search. query is the other name of search, and limit is the other name of pageSize.
+ * - categoryId: the category that the products must be in
  * @phpstan-type SearchVariables array{search?: mixed, query?: mixed, page?: mixed, pageSize?: mixed, limit?: mixed, categoryId?: mixed, ...<array-key, mixed>}
+ * The variables of a query for the category tree.
+ * - maxDepth: the number of levels below the parent category, 3 when not set
+ * - includeInactive: true to also return the disabled categories
+ * - parentId: the category whose children the tree holds, the root category of the store when not set
  * @phpstan-type CategoryTreeVariables array{maxDepth?: mixed, includeInactive?: mixed, parentId?: mixed, ...<array-key, mixed>}
+ * One product, as a node of a GraphQL connection.
+ * - __typename: the GraphQL type of the product
+ * - stockStatus: IN_STOCK or OUT_OF_STOCK
  * @phpstan-type RelayProduct array{__typename: string, id: int|null, sku: string, name: string, type: string, currency: string, finalPrice: float, stockStatus: string, stockQty: int, images: list<array{url: string, label: string}>}
+ * One category of the category tree.
+ * - path: the IDs of the category and of its parents, separated by a slash
  * @phpstan-type CategoryRow array{id: int, name: string, parentId: int, level: int, position: int, isActive: bool, childrenCount: int, path: string|null, image: string|null}
  */
 class ProductQueryHandler

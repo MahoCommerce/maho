@@ -17,6 +17,10 @@ use ApiPlatform\Metadata\GraphQl\QueryCollection;
 use ApiPlatform\Metadata\GraphQl\Query;
 
 /**
+ * One value of a layered filter.
+ * - value: the value that the client sends to apply the filter
+ * - count: the number of products with this value
+ * - swatch: the image or the color of the value, null when the attribute has no swatches
  * @phpstan-type FilterOptionRow array{value: string, label: string, count: int, swatch: array{type: 'image'|'color', value: string}|null}
  */
 #[ApiResource(

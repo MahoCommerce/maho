@@ -13,10 +13,15 @@
  *
  * @package    Mage_Catalog
  *
- * A price row comes from the price table, from the admin product form or from the price service. It holds
- * website_id, cust_group and price. A tier price row holds price_qty too. A row of the table holds price_id,
- * all_groups and is_percent. A row of the form can hold delete and is_percent. afterLoad() adds website_price.
- *
+ * One group price or tier price of a product, by column name. It comes from the price table, from the admin product
+ * form or from the price service.
+ * - website_id, cust_group: the website and the customer group of the price
+ * - price_qty: the quantity from which a tier price applies, only in a tier price row
+ * - price_id: the ID of the row, only in a row of the table
+ * - all_groups: 1 when the price applies to all customer groups
+ * - is_percent: 1 when price is a percent of the product price
+ * - delete: not empty when the admin form removes the price
+ * - website_price: the price in the base currency of the website, which afterLoad() adds
  * @phpstan-type PriceRow array<string, string|int|float|null>
  *
  * @method Mage_Catalog_Model_Resource_Product_Attribute_Backend_Groupprice _getResource()
@@ -85,7 +90,7 @@ abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract 
      * Get additional unique fields
      *
      * @param PriceRow $objectArray
-     * @return array<string, float>
+     * @return array<string, float> the fields other than website and customer group that make a price unique, by name
      */
     protected function _getAdditionalUniqueFields(array $objectArray): array
     {

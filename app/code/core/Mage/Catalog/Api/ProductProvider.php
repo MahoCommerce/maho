@@ -1220,7 +1220,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
 
     /**
      * @param list<int> $productIds
-     * @return array<int, list<int>>
+     * @return array<int, list<int>> the category IDs of each product, by product ID
      */
     private function batchLoadCategoryIds(array $productIds): array
     {

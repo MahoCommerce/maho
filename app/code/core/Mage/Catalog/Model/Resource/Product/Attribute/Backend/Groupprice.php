@@ -21,8 +21,8 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Groupprice extends M
     /**
      * Add is_percent column
      *
-     * @param array<string, string> $columns
-     * @return array<string, string>
+     * @param array<string, string> $columns the price columns to load, by alias
+     * @return array<string, string> the price columns to load, by alias
      */
     #[\Override]
     protected function _loadPriceDataColumns(array $columns): array

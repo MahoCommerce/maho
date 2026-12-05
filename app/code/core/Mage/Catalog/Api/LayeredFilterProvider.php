@@ -18,6 +18,9 @@ use Maho\ApiPlatform\Service\StoreContext;
  * Layered Filter Provider, uses Maho's built-in catalog layer to build facets.
  *
  * @phpstan-import-type FilterOptionRow from LayeredFilter
+ * One layered filter, as the cache keeps it.
+ * - code: the attribute code of the filter
+ * - multiple: true when the client can select more than one value
  * @phpstan-type CachedFilter array{code: string, label: string, type: string, position: int, multiple: bool, options: list<FilterOptionRow>}
  */
 final class LayeredFilterProvider extends \Maho\ApiPlatform\Provider
