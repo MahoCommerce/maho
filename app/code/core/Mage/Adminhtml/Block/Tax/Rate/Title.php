@@ -10,6 +10,9 @@
 
 class Mage_Adminhtml_Block_Tax_Rate_Title extends Mage_Core_Block_Template
 {
+    /**
+     * @var array<int, ?string>|null
+     */
     protected ?array $_titles = null;
 
     #[\Override]
@@ -18,6 +21,9 @@ class Mage_Adminhtml_Block_Tax_Rate_Title extends Mage_Core_Block_Template
         $this->setTemplate('tax/rate/title.phtml');
     }
 
+    /**
+     * @return array<int, ?string> the title of the tax rate by store ID
+     */
     public function getTitles(): array
     {
         if (is_null($this->_titles)) {

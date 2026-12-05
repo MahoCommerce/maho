@@ -111,13 +111,19 @@ class Mage_Adminhtml_Block_Permissions_Role_Grid_User extends Mage_Adminhtml_Blo
         return $this->getUrl('*/*/editrolegrid', ['rid' => $roleId]);
     }
 
+    /**
+     * Return the IDs of the users of the role: the IDs that the request sends, or else the saved IDs
+     *
+     * @return list<int>
+     */
     public function _getUsers(): array
     {
-        if ($this->getRequest()->getParam('in_role_user') != '') {
-            return (array) $this->getRequest()->getParam('in_role_user');
+        $users = $this->getRequest()->getParam('in_role_user');
+        if ($users != '') {
+            return array_values(array_map(intval(...), array_filter((array) $users, is_string(...))));
         }
         $roleId = ($this->getRequest()->getParam('rid') > 0) ? $this->getRequest()->getParam('rid') : Mage::registry('RID');
-        return array_values(Mage::getModel('admin/roles')->setId($roleId)->getRoleUsers());
+        return array_values(array_map(intval(...), Mage::getModel('admin/roles')->setId($roleId)->getRoleUsers()));
     }
 
     /**

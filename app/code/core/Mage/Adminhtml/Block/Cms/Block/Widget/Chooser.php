@@ -13,9 +13,9 @@ class Mage_Adminhtml_Block_Cms_Block_Widget_Chooser extends Mage_Adminhtml_Block
     /**
      * Block construction, prepare grid params
      *
-     * @param array $arguments Object data
+     * @param array<string, mixed> $arguments Object data
      */
-    public function __construct($arguments = [])
+    public function __construct(array $arguments = [])
     {
         parent::__construct($arguments);
         $this->setDefaultSort('block_id');

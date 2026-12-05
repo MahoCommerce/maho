@@ -47,25 +47,13 @@ parameters:
         -
             identifier: missingType.iterableValue
             paths:
-                - app/code/core/Mage/Adminhtml/Block/Cache/*
                 - app/code/core/Mage/Adminhtml/Block/Catalog/*
-                - app/code/core/Mage/Adminhtml/Block/Cms/*
-                - app/code/core/Mage/Adminhtml/Block/Customer/*
-                - app/code/core/Mage/Adminhtml/Block/Newsletter/*
-                - app/code/core/Mage/Adminhtml/Block/Notification/*
-                - app/code/core/Mage/Adminhtml/Block/Permissions/*
-                - app/code/core/Mage/Adminhtml/Block/Promo/*
-                - app/code/core/Mage/Adminhtml/Block/Rating/*
-                - app/code/core/Mage/Adminhtml/Block/Report/*
-                - app/code/core/Mage/Adminhtml/Block/Review/*
+                - app/code/core/Mage/Adminhtml/Block/Page/Menu.php
                 - app/code/core/Mage/Adminhtml/Block/Sales/*
-                - app/code/core/Mage/Adminhtml/Block/Store/*
+                - app/code/core/Mage/Adminhtml/Block/Store/Switcher.php
                 - app/code/core/Mage/Adminhtml/Block/System/*
-                - app/code/core/Mage/Adminhtml/Block/Tag/*
-                - app/code/core/Mage/Adminhtml/Block/Tax/*
-                - app/code/core/Mage/Adminhtml/Block/Urlrewrite/*
-                - app/code/core/Mage/Adminhtml/Block/Widget.php
-                - app/code/core/Mage/Adminhtml/Block/Widget/*
+                - app/code/core/Mage/Adminhtml/Block/Urlrewrite/Category/Tree.php
+                - app/code/core/Mage/Adminhtml/Model/*
                 - app/code/core/Mage/Bundle/*
                 - app/code/core/Mage/Catalog/*
                 - app/code/core/Mage/CatalogRule/*

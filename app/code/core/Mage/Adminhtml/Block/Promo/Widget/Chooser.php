@@ -13,9 +13,9 @@ class Mage_Adminhtml_Block_Promo_Widget_Chooser extends Mage_Adminhtml_Block_Wid
     /**
      * Block constructor, prepare grid params
      *
-     * @param array $arguments
+     * @param array<string, mixed> $arguments
      */
-    public function __construct($arguments = [])
+    public function __construct(array $arguments = [])
     {
         parent::__construct($arguments);
         $this->setDefaultSort('rule_id');
