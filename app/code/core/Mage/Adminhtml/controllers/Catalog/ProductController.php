@@ -746,7 +746,7 @@ class Mage_Adminhtml_Catalog_ProductController extends Mage_Adminhtml_Controller
     }
 
     /**
-     * @param array<int|string, int|string> $stores list of store pairs: [toStore => fromStore, ...]
+     * @param array<int, int> $stores the ID of the source store view, by the ID of the target store view
      * @param Mage_Catalog_Model_Product $product whose attributes should be copied
      */
     #[\Deprecated('Use Mage_Catalog_Service_Product::copyToStores()')]
@@ -895,7 +895,7 @@ class Mage_Adminhtml_Catalog_ProductController extends Mage_Adminhtml_Controller
     }
 
     /**
-     * @param array<int|string> $productIds
+     * @param array<int> $productIds
      * @throws Mage_Core_Exception
      */
     #[\Deprecated('Mage_Catalog_Service_Product::updateStatus() makes this check')]

@@ -15,6 +15,10 @@ declare(strict_types=1);
  *
  * @package    Mage_Adminhtml
  * @phpstan-import-type ItemInput from Mage_Adminhtml_Model_Sales_Order_Create
+ *
+ * A gift message as the admin posts it, with these keys.
+ * - type: the entity of the message: main (the quote), item (a quote item), order or order_item
+ * - sender, recipient, message: the fields of the message
  * @phpstan-type GiftMessageInput array{type: string, sender?: string, recipient?: string, message?: string}
  */
 class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
@@ -63,7 +67,7 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
      * Return the posted gift messages whose type is one of $types. Keep only the string fields of the form.
      *
      * @param list<string> $types
-     * @return array<int|string, GiftMessageInput>
+     * @return array<int, GiftMessageInput> the gift messages, by entity ID
      */
     protected function _getGiftmessagesOfTypes(array $types): array
     {
@@ -73,7 +77,7 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
             if (!is_string($type) || !in_array($type, $types, true)) {
                 continue;
             }
-            $result[$entityId] = ['type' => $type] + array_filter([
+            $result[(int) $entityId] = ['type' => $type] + array_filter([
                 'sender' => $giftmessage['sender'] ?? null,
                 'recipient' => $giftmessage['recipient'] ?? null,
                 'message' => $giftmessage['message'] ?? null,
@@ -88,11 +92,11 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
      * @param GiftMessageInput $giftmessage
      * @throws Throwable
      */
-    protected function _saveOne(int|string $entityId, array $giftmessage): static
+    protected function _saveOne(int $entityId, array $giftmessage): static
     {
         $entityType = $this->_getMappedType($giftmessage['type']);
         if ($entityType === 'quote' || $entityType === 'quote_item') {
-            return $this->_saveOneInQuote($entityType === 'quote' ? null : (int) $entityId, $giftmessage);
+            return $this->_saveOneInQuote($entityType === 'quote' ? null : $entityId, $giftmessage);
         }
 
         /** @var Mage_GiftMessage_Model_Message $giftmessageModel */
@@ -165,11 +169,11 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
     /**
      * Set allowed quote items for gift messages
      *
-     * @param array<int|string> $items
+     * @param array<int> $items the IDs of the quote items
      */
     public function setAllowQuoteItems(array $items): static
     {
-        $this->_getSession()->setAllowQuoteItemsGiftMessage(array_values(array_map(intval(...), $items)));
+        $this->_getSession()->setAllowQuoteItemsGiftMessage(array_values($items));
         return $this;
     }
 
@@ -228,7 +232,7 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
     {
         if (!in_array($item->getId(), $this->getAllowQuoteItems())) {
             if ($item->getGiftMessageId() && $this->isGiftMessagesAvailable($item)) {
-                $this->addAllowQuoteItem($item->getId());
+                $this->addAllowQuoteItem((int) $item->getId());
                 return true;
             }
             return false;
@@ -253,7 +257,7 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
     }
 
     /**
-     * @param array<int, ItemInput> $items
+     * @param array<int, ItemInput> $items the posted fields, by quote item ID
      */
     public function importAllowQuoteItemsFromItems(array $items): static
     {
@@ -271,11 +275,11 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
             if (in_array($item->getId(), $allowedItems)
                 && !isset($data['giftmessage'])
             ) {
-                $deleteAllowedItems[] = $item->getId();
+                $deleteAllowedItems[] = (int) $item->getId();
             } elseif (!in_array($item->getId(), $allowedItems)
                       && isset($data['giftmessage'])
             ) {
-                $allowedItems[] = $item->getId();
+                $allowedItems[] = (int) $item->getId();
             }
         }
 

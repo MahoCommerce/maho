@@ -87,11 +87,11 @@ class Mage_Adminhtml_Helper_Catalog_Product_Edit_Action_Attribute extends Mage_C
     /**
      * Return array of attribute sets by selected products
      *
-     * @return list<int|string>
+     * @return list<int>
      */
     public function getProductsSetIds(): array
     {
-        return $this->getProducts()->getSetIds();
+        return array_map(intval(...), $this->getProducts()->getSetIds());
     }
 
     /**

@@ -29,7 +29,7 @@ class Mage_Adminhtml_Helper_Js extends Mage_Core_Helper_Js
      *
      * The values of an entry are its strings, as the grid serializer posts them. Other values are ignored.
      *
-     * @return list<int|string>|array<int|string, array<int|string, string>>
+     * @return list<int>|array<int, array<int|string, string>> the IDs, or the fields of each ID, by ID
      */
     public function decodeGridSerializedInput(string $encoded): array
     {
@@ -39,10 +39,10 @@ class Mage_Adminhtml_Helper_Js extends Mage_Core_Helper_Js
         foreach ($decoded as $key => $value) {
             if (is_numeric($key)) {
                 if ($isSimplified) {
-                    $result[] = $key;
+                    $result[] = (int) $key;
                 } else {
                     parse_str(base64_decode($value), $fields);
-                    $result[$key] = array_filter($fields, is_string(...));
+                    $result[(int) $key] = array_filter($fields, is_string(...));
                 }
             }
         }
