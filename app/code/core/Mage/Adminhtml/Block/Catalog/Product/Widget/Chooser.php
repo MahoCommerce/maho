@@ -17,14 +17,17 @@
  */
 class Mage_Adminhtml_Block_Catalog_Product_Widget_Chooser extends Mage_Adminhtml_Block_Widget_Grid
 {
+    /**
+     * @var array<array-key, string> the IDs of the selected products, as the widget parameter gives them
+     */
     protected array $_selectedProducts = [];
 
     /**
      * Block construction, prepare grid params
      *
-     * @param array $arguments Object data
+     * @param array<string, mixed> $arguments Object data
      */
-    public function __construct($arguments = [])
+    public function __construct(array $arguments = [])
     {
         parent::__construct($arguments);
         $this->setDefaultSort('name');
@@ -245,17 +248,23 @@ class Mage_Adminhtml_Block_Catalog_Product_Widget_Chooser extends Mage_Adminhtml
         ]);
     }
 
+    /**
+     * @param array<array-key, string> $selectedProducts the IDs of the selected products, as the widget parameter gives them
+     */
     public function setSelectedProducts(array $selectedProducts): static
     {
         $this->_selectedProducts = $selectedProducts;
         return $this;
     }
 
+    /**
+     * @return array<array-key, string> the IDs of the selected products, as the widget parameter gives them
+     */
     public function getSelectedProducts(): array
     {
         $selectedProducts = $this->getRequest()->getParam('selected_products');
         if (is_array($selectedProducts) && $selectedProducts) {
-            $this->setSelectedProducts($selectedProducts);
+            $this->setSelectedProducts(array_filter($selectedProducts, is_string(...)));
         }
         return $this->_selectedProducts;
     }

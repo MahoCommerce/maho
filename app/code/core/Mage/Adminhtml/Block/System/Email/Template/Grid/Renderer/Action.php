@@ -31,6 +31,9 @@ class Mage_Adminhtml_Block_System_Email_Template_Grid_Renderer_Action extends Ma
         return addcslashes(htmlspecialchars($value), '\\\'');
     }
 
+    /**
+     * @param list<array{'@': array<string, string>, '#': string}> $actions
+     */
     protected function _actionsToHtml(array $actions): string
     {
         $html = [];

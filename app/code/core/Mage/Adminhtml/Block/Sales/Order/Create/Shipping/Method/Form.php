@@ -10,6 +10,7 @@
 
 class Mage_Adminhtml_Block_Sales_Order_Create_Shipping_Method_Form extends Mage_Adminhtml_Block_Sales_Order_Create_Abstract
 {
+    /** @var array<string, list<Mage_Sales_Model_Quote_Address_Rate>>|null the shipping rates by carrier code */
     protected ?array $_rates = null;
 
     public function __construct()
@@ -31,9 +32,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Shipping_Method_Form extends Mage_
     /**
      * Retrieve array of shipping rates groups
      *
-     * @return array
+     * @return array<string, list<Mage_Sales_Model_Quote_Address_Rate>> the shipping rates by carrier code
      */
-    public function getShippingRates()
+    public function getShippingRates(): array
     {
         if (empty($this->_rates)) {
             $groups = $this->getAddress()->getGroupedAllShippingRates();
@@ -95,13 +96,10 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Shipping_Method_Form extends Mage_
      */
     public function getActiveMethodRate()
     {
-        $rates = $this->getShippingRates();
-        if (is_array($rates)) {
-            foreach ($rates as $group) {
-                foreach ($group as $rate) {
-                    if ($rate->getCode() == $this->getShippingMethod()) {
-                        return $rate;
-                    }
+        foreach ($this->getShippingRates() as $group) {
+            foreach ($group as $rate) {
+                if ($rate->getCode() == $this->getShippingMethod()) {
+                    return $rate;
                 }
             }
         }

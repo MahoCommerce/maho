@@ -10,6 +10,9 @@
 
 class Mage_Adminhtml_Block_Sales_Order_Totalbar extends Mage_Adminhtml_Block_Sales_Order_Abstract
 {
+    /**
+     * @var list<array{label: string, value: string, grand: bool}>
+     */
     protected array $_totals = [];
 
     /**
@@ -32,6 +35,9 @@ class Mage_Adminhtml_Block_Sales_Order_Totalbar extends Mage_Adminhtml_Block_Sal
         return parent::_beforeToHtml();
     }
 
+    /**
+     * @return list<array{label: string, value: string, grand: bool}>
+     */
     protected function getTotals(): array
     {
         return $this->_totals;

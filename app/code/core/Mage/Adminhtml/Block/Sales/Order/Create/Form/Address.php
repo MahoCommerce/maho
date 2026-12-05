@@ -21,9 +21,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Form_Address extends Mage_Adminhtm
      * Return Customer Address Collection as array
      * Ignore addresses when the country is not allowed
      *
-     * @return array
+     * @return array<int, Mage_Customer_Model_Address>
      */
-    public function getAddressCollection()
+    public function getAddressCollection(): array
     {
         $addresses = [];
         $countries = explode(',', Mage::getStoreConfig('general/country/allow', Mage::getSingleton('adminhtml/session_quote')->getStoreId()));

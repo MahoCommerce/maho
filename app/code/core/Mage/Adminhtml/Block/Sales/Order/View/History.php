@@ -24,6 +24,9 @@ class Mage_Adminhtml_Block_Sales_Order_View_History extends Mage_Adminhtml_Block
         return parent::_prepareLayout();
     }
 
+    /**
+     * @return array<string, string> the label of each status, by status code
+     */
     public function getStatuses(): array
     {
         $state = $this->getOrder()->getState();

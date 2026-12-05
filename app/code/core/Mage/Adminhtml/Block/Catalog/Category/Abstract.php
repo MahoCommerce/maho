@@ -14,6 +14,21 @@ declare(strict_types=1);
  * Category tree abstract block
  *
  * @package    Mage_Adminhtml
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * One piece of information that the tree shows next to a category name.
+ * - key: what the value is: id or count
+ * - visible: false when the tree hides the value
+ * @phpstan-type NodeMeta array{key: string, value: string, title: string, visible: bool}
+ * One category node of the admin category tree, as the tree script reads it.
+ * - text: the name of the category, with the product count when the tree shows it
+ * - type, cls: the CSS classes of the node, with active-category or no-active-category in cls
+ * - store: the ID of the store view of the tree
+ * - path: the IDs of the category and of its parents, separated by a slash
+ * - checked: true when the category is selected
+ * - expanded: true when the tree shows the children of the node
+ * @phpstan-type NodeJson array{id: int, text: string, title: string, meta: list<NodeMeta>, type: string, cls: string, store: int, path: string, children?: list<ChildNodeJson>, checked?: bool, expanded?: bool, allowDrag?: bool, disabled?: bool, selectable?: bool, is_anchor?: bool, url_key?: ?string}
+ * One child node of the admin category tree. It has the keys of NodeJson, one level deeper.
+ * @phpstan-type ChildNodeJson array{id: int, text: string, title: string, meta: list<NodeMeta>, type: string, cls: string, store: int, path: string, children?: list<array<string, mixed>>, checked?: bool, expanded?: bool, allowDrag?: bool, disabled?: bool, selectable?: bool, is_anchor?: bool, url_key?: ?string}
  */
 class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Block_Template
 {
@@ -199,16 +214,15 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
      * Tree with minimal required nodes (all parents and neighbours) will be built.
      * If ids are empty, default tree with depth = $recursionLevel will be returned.
      *
-     * @param array $ids list of category ids
-     * @param int $recursionLevel how many levels to load
-     * @return \Maho\Data\Tree\Node|null
+     * @param array<int|string> $ids the category IDs, also as the strings of a category path or of a widget parameter
+     * @param ?int $recursionLevel how many levels to load
      */
-    public function getRootByIds($ids, $recursionLevel = null)
+    public function getRootByIds(array $ids, ?int $recursionLevel = null): ?\Maho\Data\Tree\Node
     {
         if (!is_null($recursionLevel)) {
             $this->setRecursionLevel($recursionLevel);
         }
-        if (!is_array($ids) || empty($ids)) {
+        if ($ids === []) {
             return $this->getRoot();
         }
         $root = Mage::registry('root');
@@ -300,10 +314,9 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
     /**
      * Get category children as array
      *
-     * @param Mage_Catalog_Model_Category|int|string $parentNodeCategory
-     * @return array
+     * @return list<ChildNodeJson>
      */
-    public function getTree($parentNodeCategory = null)
+    public function getTree(Mage_Catalog_Model_Category|int|null $parentNodeCategory = null): array
     {
         $rootArray = $this->_getNodeJson($this->getRoot($parentNodeCategory));
         return $rootArray['children'] ?? [];
@@ -323,26 +336,25 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
 
     /**
      * Get JSON of a tree node or an associative array
+     *
+     * @param \Maho\Data\Tree\Node|array<string, DbValue> $node
+     * @return NodeJson
      */
     public function getNodeJson(\Maho\Data\Tree\Node|array $node, int $level = 0): array
     {
+        if (is_array($node)) {
+            $node = new \Maho\Data\Tree\Node($node, 'entity_id', new \Maho\Data\Tree());
+        }
         return $this->_getNodeJson($node, $level);
     }
 
     /**
-     * Get JSON of a tree node or an associative array
+     * Get JSON of a tree node
      *
-     * @param \Maho\Data\Tree\Node|array $node
-     * @param int $level
-     * @return array
+     * @return NodeJson
      */
-    protected function _getNodeJson($node, $level = 0)
+    protected function _getNodeJson(\Maho\Data\Tree\Node $node, int $level = 0): array
     {
-        // create a node from data array
-        if (is_array($node)) {
-            $node = new \Maho\Data\Tree\Node($node, 'entity_id', new \Maho\Data\Tree());
-        }
-
         $item = [
             'id'    => (int) $node->getId(),
             'text'  => $this->buildNodeName($node),
@@ -449,9 +461,9 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
     }
 
     /**
-     * @return string
+     * @param array<string, mixed> $args
      */
-    public function getSaveUrl(array $args = [])
+    public function getSaveUrl(array $args = []): string
     {
         return $this->getUrl('*/*/save', [
             '_current' => true, '_query' => false, ...$args,

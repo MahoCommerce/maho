@@ -19,9 +19,9 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging_Grid extends Mage_Admi
     /**
      * Return collection of shipment items
      *
-     * @return array
+     * @return Mage_Sales_Model_Resource_Order_Shipment_Item_Collection|array<array-key, Mage_Sales_Model_Order_Shipment_Item>
      */
-    public function getCollection()
+    public function getCollection(): Mage_Sales_Model_Resource_Order_Shipment_Item_Collection|array
     {
         if ($this->getShipment()->getId()) {
             $collection = Mage::getModel('sales/order_shipment_item')->getCollection()
@@ -34,6 +34,8 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging_Grid extends Mage_Admi
 
     /**
      * Return collection of shipment items available to be packed
+     *
+     * @return list<Mage_Sales_Model_Order_Shipment_Item>
      */
     public function getAvailableItems(): array
     {
