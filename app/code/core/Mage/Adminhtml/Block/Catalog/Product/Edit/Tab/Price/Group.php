@@ -8,6 +8,9 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * @phpstan-import-type PriceRow from Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstract
+ */
 class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group extends Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstract
 {
     /**
@@ -24,8 +27,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group extends Mage_Adm
     /**
      * Sort values
      *
-     * @param array<array-key, array<string, mixed>> $data
-     * @return list<array<string, mixed>>
+     * @param array<array-key, PriceRow> $data
+     * @return list<PriceRow>
      */
     #[\Override]
     protected function _sortValues(array $data): array
@@ -37,8 +40,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group extends Mage_Adm
     /**
      * Sort group price values callback method
      *
-     * @param array<string, mixed> $a
-     * @param array<string, mixed> $b
+     * @param PriceRow $a
+     * @param PriceRow $b
      */
     protected function _sortGroupPrices(array $a, array $b): int
     {

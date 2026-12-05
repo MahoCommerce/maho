@@ -207,14 +207,14 @@ class Mage_Adminhtml_Block_Catalog_Category_Tab_Product extends Mage_Adminhtml_B
     }
 
     /**
-     * @return array<array-key, mixed>
+     * @return list<int>
      * @throws Exception
      */
     protected function _getSelectedProducts(): array
     {
         $products = $this->getRequest()->getPost('selected_products');
         if (is_array($products)) {
-            return $products;
+            return array_values(array_map(intval(...), $products));
         }
         return array_keys($this->getCategory()->getProductsPosition());
     }

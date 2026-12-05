@@ -8,6 +8,9 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * @phpstan-import-type ChildNodeJson from Mage_Adminhtml_Block_Catalog_Category_Abstract
+ */
 class Mage_Adminhtml_Block_Urlrewrite_Category_Tree extends Mage_Adminhtml_Block_Catalog_Category_Abstract
 {
     /**
@@ -43,7 +46,7 @@ class Mage_Adminhtml_Block_Urlrewrite_Category_Tree extends Mage_Adminhtml_Block
     /**
      * Get categories tree as recursive array
      *
-     * @return ($asJson is true ? string : list<array<string, mixed>>)
+     * @return ($asJson is true ? string : list<ChildNodeJson>)
      */
     public function getTreeArray(int|string|null $parentId = null, bool $asJson = false, ?int $recursionLevel = null): string|array
     {

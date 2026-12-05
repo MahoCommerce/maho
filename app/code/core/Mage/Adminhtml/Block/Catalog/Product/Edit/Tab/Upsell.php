@@ -206,15 +206,15 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Upsell extends Mage_Adminhtm
     /**
      * Retrieve selected upsell products
      *
-     * @return array<array-key, mixed>
+     * @return list<int>
      */
     protected function _getSelectedProducts(): array
     {
         $products = $this->getProductsUpsell();
         if (!is_array($products)) {
-            $products = array_keys($this->getSelectedUpsellProducts());
+            return array_keys($this->getSelectedUpsellProducts());
         }
-        return $products;
+        return array_values(array_map(intval(...), $products));
     }
 
     /**

@@ -83,17 +83,17 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Grid extends Ma
     }
 
     /**
-     * @return array<array-key, mixed>
+     * @return list<int>
      * @throws Exception
      */
     protected function _getCreatedProducts(): array
     {
         $products = $this->getRequest()->getPost('new_products');
         if (!is_array($products)) {
-            $products = [];
+            return [];
         }
 
-        return $products;
+        return array_values(array_map(intval(...), $products));
     }
 
     /**
@@ -143,7 +143,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Grid extends Ma
     }
 
     /**
-     * @return array<array-key, mixed>
+     * @return list<int>
      */
     protected function _getSelectedProducts(): array
     {
@@ -153,7 +153,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Grid extends Ma
             $productType = $this->_getProduct()->getTypeInstance(true);
             $products = $productType->getUsedProductIds($this->_getProduct());
         }
-        return $products;
+        return array_values(array_map(intval(...), $products));
     }
 
     /**
@@ -344,7 +344,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Grid extends Ma
     /**
      * Retrieve item row configurable attribute data
      *
-     * @return array<string, mixed>
+     * @return array<string, int|string>
      */
     protected function _retrieveRowData(\Maho\DataObject $item): array
     {

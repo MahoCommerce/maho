@@ -10,6 +10,7 @@
 
 /**
  * @phpstan-import-type NodeMeta from Mage_Adminhtml_Block_Catalog_Category_Abstract
+ * @phpstan-import-type ChildNodeJson from Mage_Adminhtml_Block_Catalog_Category_Abstract
  */
 class Mage_Adminhtml_Block_Catalog_Category_Tree extends Mage_Adminhtml_Block_Catalog_Category_Abstract
 {
@@ -120,7 +121,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Tree extends Mage_Adminhtml_Block_Ca
     /**
      * Get root category information
      *
-     * @return array{data: list<array<string, mixed>>, parameters: array{text: string, title: string, meta: list<NodeMeta>, allowDrag: false, allowDrop: bool, id: int, store_id: int, category_id: int, checked: bool, root_visible: bool, can_add_root: bool, expanded: bool}}
+     * @return array{data: list<ChildNodeJson>, parameters: array{text: string, title: string, meta: list<NodeMeta>, allowDrag: false, allowDrop: bool, id: int, store_id: int, category_id: int, checked: bool, root_visible: bool, can_add_root: bool, expanded: bool}}
      */
     public function getRootTreeParameters(): array
     {

@@ -8,6 +8,10 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * @phpstan-type PriceRow array{website_id: DbValue, cust_group: DbValue, price: DbValue, price_qty?: DbValue, ...<string, DbValue|bool>}
+ */
 abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstract extends Mage_Adminhtml_Block_Widget implements \Maho\Data\Form\Element\Renderer\RendererInterface
 {
     /**
@@ -77,7 +81,7 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
     /**
      * Prepare group price values
      *
-     * @return array<array-key, array<string, mixed>>
+     * @return array<array-key, array{website_id: DbValue, cust_group: DbValue, price: DbValue, price_qty?: DbValue, readonly: bool, ...<string, DbValue|bool>}>
      */
     public function getValues(): array
     {
@@ -100,8 +104,8 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
     /**
      * Sort values
      *
-     * @param array<array-key, array<string, mixed>> $data
-     * @return array<array-key, array<string, mixed>>
+     * @param array<array-key, PriceRow> $data
+     * @return array<array-key, PriceRow>
      */
     protected function _sortValues(array $data): array
     {

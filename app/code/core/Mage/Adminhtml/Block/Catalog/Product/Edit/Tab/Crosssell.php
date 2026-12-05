@@ -199,15 +199,15 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Crosssell extends Mage_Admin
     /**
      * Retrieve selected crosssell products
      *
-     * @return array<array-key, mixed>
+     * @return list<int>
      */
     protected function _getSelectedProducts(): array
     {
         $products = $this->getProductsCrossSell();
         if (!is_array($products)) {
-            $products = array_keys($this->getSelectedCrossSellProducts());
+            return array_keys($this->getSelectedCrossSellProducts());
         }
-        return $products;
+        return array_values(array_map(intval(...), $products));
     }
 
     /**

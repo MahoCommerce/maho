@@ -14,8 +14,10 @@ declare(strict_types=1);
  * Category tree abstract block
  *
  * @package    Mage_Adminhtml
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  * @phpstan-type NodeMeta array{key: string, value: string, title: string, visible: bool}
- * @phpstan-type NodeJson array{id: int, text: string, title: string, meta: list<NodeMeta>, type: string, cls: string, store: int, path: string, children?: list<array<string, mixed>>, checked?: bool, expanded?: bool, allowDrag?: bool, disabled?: bool, selectable?: bool, is_anchor?: bool, url_key?: ?string}
+ * @phpstan-type NodeJson array{id: int, text: string, title: string, meta: list<NodeMeta>, type: string, cls: string, store: int, path: string, children?: list<ChildNodeJson>, checked?: bool, expanded?: bool, allowDrag?: bool, disabled?: bool, selectable?: bool, is_anchor?: bool, url_key?: ?string}
+ * @phpstan-type ChildNodeJson array{id: int, text: string, title: string, meta: list<NodeMeta>, type: string, cls: string, store: int, path: string, children?: list<array<string, mixed>>, checked?: bool, expanded?: bool, allowDrag?: bool, disabled?: bool, selectable?: bool, is_anchor?: bool, url_key?: ?string}
  */
 class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Block_Template
 {
@@ -301,7 +303,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
     /**
      * Get category children as array
      *
-     * @return list<array<string, mixed>>
+     * @return list<ChildNodeJson>
      */
     public function getTree(Mage_Catalog_Model_Category|int|string|null $parentNodeCategory = null): array
     {
@@ -324,7 +326,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
     /**
      * Get JSON of a tree node or an associative array
      *
-     * @param \Maho\Data\Tree\Node|array<string, mixed> $node
+     * @param \Maho\Data\Tree\Node|array<string, DbValue> $node
      * @return NodeJson
      */
     public function getNodeJson(\Maho\Data\Tree\Node|array $node, int $level = 0): array

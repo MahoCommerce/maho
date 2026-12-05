@@ -18,7 +18,7 @@
 class Mage_Adminhtml_Block_Catalog_Product_Widget_Chooser extends Mage_Adminhtml_Block_Widget_Grid
 {
     /**
-     * @var array<array-key, mixed>
+     * @var array<array-key, string>
      */
     protected array $_selectedProducts = [];
 
@@ -249,7 +249,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Widget_Chooser extends Mage_Adminhtml
     }
 
     /**
-     * @param array<array-key, mixed> $selectedProducts
+     * @param array<array-key, string> $selectedProducts
      */
     public function setSelectedProducts(array $selectedProducts): static
     {
@@ -258,13 +258,13 @@ class Mage_Adminhtml_Block_Catalog_Product_Widget_Chooser extends Mage_Adminhtml
     }
 
     /**
-     * @return array<array-key, mixed>
+     * @return array<array-key, string>
      */
     public function getSelectedProducts(): array
     {
         $selectedProducts = $this->getRequest()->getParam('selected_products');
         if (is_array($selectedProducts) && $selectedProducts) {
-            $this->setSelectedProducts($selectedProducts);
+            $this->setSelectedProducts(array_filter($selectedProducts, is_string(...)));
         }
         return $this->_selectedProducts;
     }

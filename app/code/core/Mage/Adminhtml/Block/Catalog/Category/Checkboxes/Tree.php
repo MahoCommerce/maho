@@ -28,7 +28,10 @@ class Mage_Adminhtml_Block_Catalog_Category_Checkboxes_Tree extends Mage_Adminht
         return $this->_selectedIds;
     }
 
-    public function setCategoryIds(mixed $ids): static
+    /**
+     * @param array<array-key, string>|string|null $ids
+     */
+    public function setCategoryIds(array|string|null $ids): static
     {
         if (empty($ids)) {
             $ids = [];

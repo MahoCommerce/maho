@@ -207,15 +207,15 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Related extends Mage_Adminht
     /**
      * Retrieve selected related products
      *
-     * @return array<array-key, mixed>
+     * @return list<int>
      */
     protected function _getSelectedProducts(): array
     {
         $products = $this->getProductsRelated();
         if (!is_array($products)) {
-            $products = array_keys($this->getSelectedRelatedProducts());
+            return array_keys($this->getSelectedRelatedProducts());
         }
-        return $products;
+        return array_values(array_map(intval(...), $products));
     }
 
     /**
