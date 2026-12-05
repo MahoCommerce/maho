@@ -436,18 +436,14 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
     /**
      * Add session error method
      *
-     * @param list<string>|string $errors
+     * @param list<string> $errors
      */
-    protected function _addSessionError(array|string $errors): void
+    protected function _addSessionError(array $errors): void
     {
         $session = $this->_getSession();
         $session->setCustomerFormData($this->getRequest()->getPost());
-        if (is_array($errors)) {
-            foreach ($errors as $errorMessage) {
-                $session->addError($errorMessage);
-            }
-        } else {
-            $session->addError($this->__('Invalid customer data'));
+        foreach ($errors as $errorMessage) {
+            $session->addError($errorMessage);
         }
     }
 
