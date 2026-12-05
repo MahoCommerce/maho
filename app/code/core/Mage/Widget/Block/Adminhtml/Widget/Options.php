@@ -208,6 +208,9 @@ class Mage_Widget_Block_Adminhtml_Widget_Options extends Mage_Adminhtml_Block_Wi
         return $value === null ? null : (string) $value;
     }
 
+    /**
+     * @return array<string, mixed>|null
+     */
     public function getWidgetValues(): ?array
     {
         return $this->getData('widget_values');

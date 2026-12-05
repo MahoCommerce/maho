@@ -19,10 +19,9 @@ class Mage_Widget_Model_Resource_Widget extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Retrieves pre-configured parameters for widget
      *
-     * @param int $widgetId
-     * @return array|false
+     * @return array{widget_id: int, widget_code: ?string, widget_type: ?string, parameters: array<string, mixed>}|false
      */
-    public function loadPreconfiguredWidget($widgetId)
+    public function loadPreconfiguredWidget(int|string $widgetId): array|false
     {
         $readAdapter = $this->_getReadAdapter();
         $select = $readAdapter->select()
@@ -30,12 +29,15 @@ class Mage_Widget_Model_Resource_Widget extends Mage_Core_Model_Resource_Db_Abst
             ->where($this->getIdFieldName() . '=:' . $this->getIdFieldName());
         $bind = [$this->getIdFieldName() => $widgetId];
         $widget = $readAdapter->fetchRow($select, $bind);
-        if (is_array($widget)) {
-            if ($widget['parameters']) {
-                $widget['parameters'] = unserialize($widget['parameters'], ['allowed_classes' => false]);
-            }
-            return $widget;
+        if ($widget === false) {
+            return false;
         }
-        return false;
+        $parameters = $widget['parameters'] ? unserialize((string) $widget['parameters'], ['allowed_classes' => false]) : [];
+        return [
+            'widget_id' => (int) $widget['widget_id'],
+            'widget_code' => $widget['widget_code'] === null ? null : (string) $widget['widget_code'],
+            'widget_type' => $widget['widget_type'] === null ? null : (string) $widget['widget_type'],
+            'parameters' => is_array($parameters) ? $parameters : [],
+        ];
     }
 }

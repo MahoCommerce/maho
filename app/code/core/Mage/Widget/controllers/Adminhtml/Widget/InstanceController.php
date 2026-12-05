@@ -254,7 +254,7 @@ class Mage_Widget_Adminhtml_Widget_InstanceController extends Mage_Adminhtml_Con
             $this->getResponse()->setBody('');
             return;
         }
-        $layout = $this->getRequest()->getParam('layout');
+        $layout = (string) $this->getRequest()->getParam('layout');
         $selected = $this->getRequest()->getParam('selected');
         $blocksChooser = $this->getLayout()
             ->createBlock('widget/adminhtml_widget_instance_edit_chooser_block')
@@ -290,9 +290,9 @@ class Mage_Widget_Adminhtml_Widget_InstanceController extends Mage_Adminhtml_Con
     /**
      * Prepare widget parameters
      *
-     * @return array
+     * @return array<string, mixed>
      */
-    protected function _prepareParameters()
+    protected function _prepareParameters(): array
     {
         $result = [];
         $parameters = $this->getRequest()->getPost('parameters');
@@ -307,11 +307,9 @@ class Mage_Widget_Adminhtml_Widget_InstanceController extends Mage_Adminhtml_Con
     /**
      * Validates update xml post data
      *
-     * @param Mage_Widget_Model_Widget_Instance $widgetInstance
-     * @param array $data
-     * @return bool
+     * @param array<string, mixed> $data
      */
-    protected function _validatePostData($widgetInstance, $data)
+    protected function _validatePostData(Mage_Widget_Model_Widget_Instance $widgetInstance, array $data): bool
     {
         $errorNo = true;
         if (!empty($data['widget_instance']) && is_array($data['widget_instance'])) {

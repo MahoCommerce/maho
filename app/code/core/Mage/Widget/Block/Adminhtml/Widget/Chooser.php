@@ -187,6 +187,9 @@ class Mage_Widget_Block_Adminhtml_Widget_Chooser extends Mage_Adminhtml_Block_Te
         ';
     }
 
+    /**
+     * @param array{label?: string, button?: array<string, string>, ...<string, mixed>}|\Maho\DataObject|null $value
+     */
     public function setConfig(array|\Maho\DataObject|null $value): static
     {
         return $this->setData('config', $value);

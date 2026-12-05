@@ -9,6 +9,7 @@
  */
 
 /**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  * @phpstan-type LayoutLink array{store_id: int, area: string, package: string, theme: string}
  * @phpstan-type LayoutUpdate array{layout_update_id: int, handle: string, sort_order: int, xml: string, links: list<LayoutLink>}
  * @phpstan-type LayoutUpdateRemoval array{layout_update_id: int, handle: string, sort_order: int, xml: string, links: list<LayoutLink>, instance_id: int, type: string, reason: string}
@@ -104,11 +105,10 @@ class Mage_Widget_Model_Resource_Widget_Instance extends Mage_Core_Model_Resourc
     /**
      * Prepare and save layout updates data
      *
-     * @param Mage_Widget_Model_Widget_Instance $widgetInstance
-     * @param array $pageGroupData
-     * @return array of inserted layout updates ids
+     * @param array{layout_handle_updates: list<string>, block_reference: string, template: string, ...<string, mixed>} $pageGroupData
+     * @return list<int|string> the IDs of the inserted layout updates
      */
-    protected function _saveLayoutUpdates($widgetInstance, $pageGroupData)
+    protected function _saveLayoutUpdates(Mage_Widget_Model_Widget_Instance $widgetInstance, array $pageGroupData): array
     {
         $writeAdapter          = $this->_getWriteAdapter();
         $pageLayoutUpdateIds   = [];
@@ -151,12 +151,12 @@ class Mage_Widget_Model_Resource_Widget_Instance extends Mage_Core_Model_Resourc
      * Prepare store ids.
      * If one of store id is default (0) return all store ids
      *
-     * @param array $storeIds
-     * @return array
+     * @param list<int> $storeIds
+     * @return list<int>
      */
-    protected function _prepareStoreIds($storeIds)
+    protected function _prepareStoreIds(array $storeIds): array
     {
-        if (in_array('0', $storeIds)) {
+        if (in_array(0, $storeIds, true)) {
             $storeIds = [0];
         }
         return $storeIds;
@@ -198,10 +198,9 @@ class Mage_Widget_Model_Resource_Widget_Instance extends Mage_Core_Model_Resourc
     /**
      * Delete widget instance pages by given ids
      *
-     * @param array $pageIds
-     * @return $this
+     * @param array<int, DbValue> $pageIds
      */
-    protected function _deleteWidgetInstancePages($pageIds)
+    protected function _deleteWidgetInstancePages(array $pageIds): static
     {
         $writeAdapter = $this->_getWriteAdapter();
         if ($pageIds) {
@@ -219,10 +218,9 @@ class Mage_Widget_Model_Resource_Widget_Instance extends Mage_Core_Model_Resourc
     /**
      * Delete layout updates by given ids
      *
-     * @param array $layoutUpdateIds
-     * @return $this
+     * @param array<int, DbValue> $layoutUpdateIds
      */
-    protected function _deleteLayoutUpdates($layoutUpdateIds)
+    protected function _deleteLayoutUpdates(array $layoutUpdateIds): static
     {
         $writeAdapter = $this->_getWriteAdapter();
         if ($layoutUpdateIds) {
@@ -477,17 +475,16 @@ class Mage_Widget_Model_Resource_Widget_Instance extends Mage_Core_Model_Resourc
     /**
      * Get store ids to which specified item is assigned
      *
-     * @param int $id
-     * @return array
+     * @return list<int>
      */
-    public function lookupStoreIds($id)
+    public function lookupStoreIds(int $id): array
     {
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()
             ->from($this->getMainTable(), 'store_ids')
-            ->where("{$this->getIdFieldName()} = ?", (int) $id);
-        $storeIds = $adapter->fetchOne($select);
-        return $storeIds ? explode(',', $storeIds) : [];
+            ->where("{$this->getIdFieldName()} = ?", $id);
+        $storeIds = (string) $adapter->fetchOne($select);
+        return $storeIds === '' ? [] : array_map(intval(...), explode(',', $storeIds));
     }
 
     /**

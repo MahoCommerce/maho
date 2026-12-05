@@ -37,8 +37,10 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
 
     public const string LAYOUT_UPDATE_UNEXPECTED_XML = 'unexpected layout update XML';
 
+    /** @var array<string, string> */
     protected array $_layoutHandles = [];
 
+    /** @var array<string, string> */
     protected array $_specificEntitiesLayoutHandles = [];
 
     /**
@@ -303,43 +305,43 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Getter
-     * Explode to array if string is set
+     * Return the store IDs. The database and _beforeSave() keep them as a string that commas separate.
      *
-     * @return array
+     * @return list<int>
      */
-    public function getStoreIds()
+    public function getStoreIds(): array
     {
-        if (is_string($this->getData('store_ids'))) {
-            return explode(',', $this->getData('store_ids'));
+        $storeIds = $this->getData('store_ids') ?? [];
+        if (is_string($storeIds)) {
+            $storeIds = $storeIds === '' ? [] : explode(',', $storeIds);
         }
-        return $this->getData('store_ids');
+        return array_map(intval(...), array_values($storeIds));
     }
 
     /**
-     * Getter
-     * Unserialize if serialized string is set
+     * Return the widget parameters. The database and _beforeSave() keep them as a JSON string.
      *
-     * @return array
+     * @return array<string, mixed>
      */
-    public function getWidgetParameters()
+    public function getWidgetParameters(): array
     {
-        if (is_string($this->getData('widget_parameters'))) {
+        $parameters = $this->getData('widget_parameters');
+        if (is_string($parameters)) {
             try {
-                return Mage::helper('core/unserializeArray')->unserialize($this->getData('widget_parameters'));
+                $parameters = Mage::helper('core/unserializeArray')->unserialize($parameters);
             } catch (Exception $e) {
                 Mage::logException($e);
             }
         }
-        return (is_array($this->getData('widget_parameters'))) ? $this->getData('widget_parameters') : [];
+        return is_array($parameters) ? $parameters : [];
     }
 
     /**
      * Retrieve option array of widget types
      *
-     * @return array
+     * @return list<array{value: string, label: string}>
      */
-    public function getWidgetsOptionArray()
+    public function getWidgetsOptionArray(): array
     {
         $widgets = [];
         $widgetsArr = Mage::getSingleton('widget/widget')->getWidgetsArray();
@@ -385,9 +387,9 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
     /**
      * Retrieve widget available templates
      *
-     * @return array
+     * @return array<string, array{value: string, label: string}>
      */
-    public function getWidgetTemplates()
+    public function getWidgetTemplates(): array
     {
         $templates = [];
         if ($this->getWidgetConfig() && ($configTemplates = $this->getWidgetConfig()->parameters->template)) {
@@ -412,9 +414,9 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
     /**
      * Retrieve blocks that widget support
      *
-     * @return array
+     * @return list<string>
      */
-    public function getWidgetSupportedBlocks()
+    public function getWidgetSupportedBlocks(): array
     {
         $blocks = [];
         if ($this->getWidgetConfig() && ($supportedBlocks = $this->getWidgetConfig()->supported_blocks)) {
@@ -428,10 +430,9 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
     /**
      * Retrieve widget templates that supported by given block reference
      *
-     * @param string $blockReference
-     * @return array
+     * @return array<array-key, array{value: string, label: string}>
      */
-    public function getWidgetSupportedTemplatesByBlock($blockReference)
+    public function getWidgetSupportedTemplatesByBlock(?string $blockReference): array
     {
         $templates = [];
         $widgetTemplates = $this->getWidgetTemplates();
@@ -844,11 +845,19 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
         return parent::_beforeDelete();
     }
 
+    /**
+     * Return the page groups: the POST data before a save, the saved data after a save, or the rows of the database after a load
+     *
+     * @return array<int|string, mixed>|null
+     */
     public function getPageGroups(): ?array
     {
         return $this->getData('page_groups');
     }
 
+    /**
+     * @param array<int|string, mixed>|null $value
+     */
     public function setPageGroups(?array $value): static
     {
         return $this->setData('page_groups', $value);
@@ -865,6 +874,9 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
         return $this->setData('sort_order', $value);
     }
 
+    /**
+     * @param list<int|string>|string|null $value
+     */
     public function setStoreIds(array|string|null $value): static
     {
         return $this->setData('store_ids', $value);
@@ -881,6 +893,9 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
         return $this->setData('title', $value);
     }
 
+    /**
+     * @param array<string, mixed>|string|null $value
+     */
     public function setWidgetParameters(array|string|null $value): static
     {
         return $this->setData('widget_parameters', $value);
