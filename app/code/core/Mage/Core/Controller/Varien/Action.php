@@ -10,6 +10,8 @@
 
 /**
  * Allows dispatching before and after events for each controller action
+ *
+ * @phpstan-import-type RouteParams from Mage_Core_Model_Url
  */
 abstract class Mage_Core_Controller_Varien_Action
 {
@@ -203,7 +205,7 @@ abstract class Mage_Core_Controller_Varien_Action
     /**
      * Load layout by handles(s)
      *
-     * @param   array|string|null|bool $handles
+     * @param   array<string>|string|null|bool $handles
      * @param   bool $generateBlocks
      * @param   bool $generateXml
      * @return  $this
@@ -629,7 +631,7 @@ abstract class Mage_Core_Controller_Varien_Action
      * Set redirect into response
      *
      * @param   string $path
-     * @param   array $arguments
+     * @param   RouteParams $arguments
      * @return  $this
      */
     protected function _redirect($path, $arguments = [])
@@ -639,6 +641,7 @@ abstract class Mage_Core_Controller_Varien_Action
 
     /**
      * @param   string $path
+     * @param   RouteParams $arguments
      * @return  $this
      */
     public function setRedirectWithCookieCheck($path, array $arguments = [])

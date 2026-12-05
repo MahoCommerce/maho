@@ -39,6 +39,9 @@ class Mage_Adminhtml_Model_System_Config_Backend_Image_Favicon extends Mage_Admi
         return true;
     }
 
+    /**
+     * @return list<string>
+     */
     #[\Override]
     protected function _getAllowedExtensions(): array
     {

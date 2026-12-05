@@ -14,6 +14,9 @@ class Mage_Adminhtml_Model_System_Config_Source_Design_Package
 {
     public const string CONFIG_PATH = 'design/package/name';
 
+    /**
+     * @return list<array{value: string, label: string}>
+     */
     public function toOptionArray(): array
     {
         $options = [];

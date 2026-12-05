@@ -10,6 +10,9 @@
 
 class Mage_Adminhtml_Model_System_Config_Source_Log_Level
 {
+    /**
+     * @return array<int, string> the labels, by log level
+     */
     public function toOptionArray(): array
     {
         $helper = Mage::helper('adminhtml');

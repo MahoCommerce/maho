@@ -44,10 +44,9 @@ abstract class Mage_Adminhtml_Controller_Report_Abstract extends Mage_Adminhtml_
     /**
      * Report action init operations
      *
-     * @param array|\Maho\DataObject $blocks
-     * @return Mage_Adminhtml_Controller_Report_Abstract
+     * @param list<\Maho\DataObject|false>|\Maho\DataObject $blocks
      */
-    public function _initReportAction($blocks)
+    public function _initReportAction(array|\Maho\DataObject $blocks): static
     {
         if (!is_array($blocks)) {
             $blocks = [$blocks];
