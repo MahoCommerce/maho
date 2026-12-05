@@ -8,6 +8,9 @@
  * @package Mage_Catalog
  */
 
+/**
+ * @phpstan-import-type RewriteData from Mage_Catalog_Model_Resource_Url
+ */
 class Mage_Catalog_Model_Url
 {
     /**
@@ -31,23 +34,23 @@ class Mage_Catalog_Model_Url
     /**
      * Categories cache for products
      *
-     * @var array
+     * @var array<int, \Maho\DataObject|false>
      */
-    protected $_categories = [];
+    protected array $_categories = [];
 
     /**
      * Store root categories cache
      *
-     * @var array
+     * @var array<int, \Maho\DataObject|false|null>
      */
-    protected $_rootCategories = [];
+    protected array $_rootCategories = [];
 
     /**
      * Rewrite cache
      *
-     * @var array
+     * @var array<string, \Maho\DataObject> the rewrites by ID path
      */
-    protected $_rewrites = [];
+    protected array $_rewrites = [];
 
     /**
      * Current url rewrite rule
@@ -55,20 +58,6 @@ class Mage_Catalog_Model_Url
      * @var \Maho\DataObject|null
      */
     protected $_rewrite;
-
-    /**
-     * Cache for product rewrite suffix
-     *
-     * @var array
-     */
-    protected $_productUrlSuffix = [];
-
-    /**
-     * Cache for category rewrite suffix
-     *
-     * @var array
-     */
-    protected $_categoryUrlSuffix = [];
 
     /**
      * Flag to overwrite config settings for Catalog URL rewrites history maintenance
@@ -95,18 +84,18 @@ class Mage_Catalog_Model_Url
     protected static ?Mage_Catalog_Model_Resource_Product $_productResourceSingleton = null;
 
     /**
-     * Array of categories id without default url_key before reindex
+     * The IDs of the categories without a default url_key before the reindex, each by itself
      *
-     * @var array
+     * @var array<int, int>
      */
-    protected static $_mustCreateCategoryUrlkey = [];
+    protected static array $_mustCreateCategoryUrlkey = [];
 
     /**
-     * Array of products id without default url_key before reindex
+     * The IDs of the products without a default url_key before the reindex, each by itself
      *
-     * @var array
+     * @var array<int, int>
      */
-    protected static $_mustCreateProductUrlkey = [];
+    protected static array $_mustCreateProductUrlkey = [];
 
     /**
      * Adds url_path property for non-root category - to ensure that url path is not empty.
@@ -283,7 +272,7 @@ class Mage_Catalog_Model_Url
      */
     protected function _refreshCategoryRewrites(\Maho\DataObject $category, $parentPath = null, $refreshProducts = true)
     {
-        $idCategory = $category->getId();
+        $idCategory = (int) $category->getId();
         if ($idCategory != $this->getStores($category->getStoreId())->getRootCategoryId()) {
             $locale = Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, $category->getStoreId());
             if ($category->getUrlKey() == '' || in_array($idCategory, self::$_mustCreateCategoryUrlkey)) {
@@ -312,7 +301,7 @@ class Mage_Catalog_Model_Url
             $requestPath = $this->getCategoryRequestPath($category, $parentPath);
 
             $rewriteData = [
-                'store_id'      => $category->getStoreId(),
+                'store_id'      => (int) $category->getStoreId(),
                 'category_id'   => $idCategory,
                 'product_id'    => null,
                 'id_path'       => $idPath,
@@ -368,7 +357,7 @@ class Mage_Catalog_Model_Url
             return $this;
         }
 
-        $idProduct = $product->getId();
+        $idProduct = (int) $product->getId();
         $locale = Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, $product->getStoreId());
         if ($product->getUrlKey() == '' || in_array($idProduct, self::$_mustCreateProductUrlkey)) {
             if (!self::$_productResourceSingleton) {
@@ -398,12 +387,12 @@ class Mage_Catalog_Model_Url
         $categoryId = null;
         $updateKeys = true;
         if ($category->getLevel() > 1) {
-            $categoryId = $category->getId();
+            $categoryId = (int) $category->getId();
             $updateKeys = false;
         }
 
         $rewriteData = [
-            'store_id'      => $category->getStoreId(),
+            'store_id'      => (int) $category->getStoreId(),
             'category_id'   => $categoryId,
             'product_id'    => $idProduct,
             'id_path'       => $idPath,
@@ -439,7 +428,7 @@ class Mage_Catalog_Model_Url
     {
         $originalRewrites = $this->_rewrites;
         $hasProducts = false;
-        $productIds = array_map(intval(...), $this->getResource()->getProductIdsByCategory($category));
+        $productIds = $this->getResource()->getProductIdsByCategory($category);
         foreach (array_chunk($productIds, 250) as $chunkIds) {
             $products = $this->getResource()->getProductsByIds($chunkIds, (int) $category->getStoreId());
             if (!$products) {
@@ -448,9 +437,9 @@ class Mage_Catalog_Model_Url
 
             // Prepare rewrites for generation
             $rootCategory = $this->getStoreRootCategory($category->getStoreId());
-            $categoryIds = [$category->getId(), $rootCategory->getId()];
+            $categoryIds = [(int) $category->getId(), (int) $rootCategory->getId()];
             $this->_rewrites = $this->getResource()->prepareRewrites(
-                $category->getStoreId(),
+                (int) $category->getStoreId(),
                 $categoryIds,
                 array_keys($products),
             );
@@ -465,7 +454,7 @@ class Mage_Catalog_Model_Url
             unset($products);
         }
         if (!$hasProducts) {
-            $this->getResource()->deleteCategoryProductStoreRewrites($category->getId(), [], $category->getStoreId());
+            $this->getResource()->deleteCategoryProductStoreRewrites((int) $category->getId(), [], (int) $category->getStoreId());
         }
         $this->_rewrites = $originalRewrites;
         return $this;
@@ -496,7 +485,7 @@ class Mage_Catalog_Model_Url
 
         // Load all children and refresh all categories
         $category = $this->getResource()->loadCategoryChilds($category);
-        $categoryIds = [$category->getId()];
+        $categoryIds = [(int) $category->getId()];
         if ($category->getAllChilds()) {
             $categoryIds = array_merge($categoryIds, array_keys($category->getAllChilds()));
         }
@@ -561,11 +550,11 @@ class Mage_Catalog_Model_Url
                     $categoryIds[$categoryId] = $categoryId;
                 }
             }
-            $chunkCategories = $this->getResource()->getCategories(array_values($categoryIds), $storeId) ?: [];
+            $chunkCategories = $this->getResource()->getCategories(array_values($categoryIds), $storeId);
             if ($products && !isset($chunkCategories[$storeRootCategoryId])) {
                 $rootCategory ??= $this->getResource()->getCategory($storeRootCategoryId, $storeId);
             }
-            $this->_rewrites = $products ? $this->getResource()->prepareRewrites($storeId, false, array_keys($products)) : [];
+            $this->_rewrites = $products ? $this->getResource()->prepareRewrites($storeId, [], array_keys($products)) : [];
 
             foreach ($chunkIds as $productId) {
                 $product = $products[$productId] ?? null;
@@ -618,7 +607,7 @@ class Mage_Catalog_Model_Url
                 break;
             }
 
-            $this->_rewrites = $this->getResource()->prepareRewrites($storeId, false, array_keys($products));
+            $this->_rewrites = $this->getResource()->prepareRewrites($storeId, [], array_keys($products));
 
             $loadCategories = [];
             foreach ($products as $product) {
@@ -630,7 +619,7 @@ class Mage_Catalog_Model_Url
             }
 
             if ($loadCategories && $useCategoryPath) {
-                $categories = $this->getResource()->getCategories($loadCategories, $storeId) ?: [];
+                $categories = $this->getResource()->getCategories($loadCategories, $storeId);
                 foreach ($categories as $category) {
                     $this->_categories[$category->getId()] = $category;
                 }
@@ -1055,17 +1044,15 @@ class Mage_Catalog_Model_Url
      * Create Custom URL Rewrite for old product/category URL after url_key changed
      * It will perform permanent redirect from old URL to new URL
      *
-     * @param array $rewriteData New rewrite data
-     * @param \Maho\DataObject $rewrite Rewrite model
-     * @return $this
+     * @param RewriteData $rewriteData New rewrite data
      */
-    protected function _saveRewriteHistory($rewriteData, $rewrite)
+    protected function _saveRewriteHistory(array $rewriteData, ?\Maho\DataObject $rewrite): static
     {
-        if ($rewrite instanceof \Maho\DataObject && $rewrite->getId()
+        if ($rewrite !== null && $rewrite->getId()
             && (string) $rewrite->getRequestPath() !== (string) $rewriteData['request_path']
         ) {
             $rewriteData['target_path'] = $rewriteData['request_path'];
-            $rewriteData['request_path'] = $rewrite->getRequestPath();
+            $rewriteData['request_path'] = (string) $rewrite->getRequestPath();
             $rewriteData['id_path'] = $this->generateUniqueIdPath();
             $rewriteData['is_system'] = 0;
             $rewriteData['options'] = 'RP'; // Redirect = Permanent

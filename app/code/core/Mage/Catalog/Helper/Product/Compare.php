@@ -8,6 +8,13 @@
  * @package Mage_Catalog
  */
 
+/**
+ * The parameters of a URL that adds a product to the compare list, with these keys.
+ * - product: the product ID
+ * - uenc: the encoded URL to go back to
+ * - form_key: the form key, when the URL needs one
+ * @phpstan-type UrlParams array{product: int, uenc: string, form_key?: string}
+ */
 class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
 {
     #[\Override]
@@ -65,7 +72,7 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
     protected $_productVisibility;
 
     /**
-     * Mage_Catalog_Helper_Product_Compare constructor.
+     * @param array{log_condition?: Mage_Log_Helper_Data, catalog_session?: Mage_Catalog_Model_Session, customer_session?: Mage_Customer_Model_Session, core_session?: Mage_Core_Model_Session, product_visibility?: Mage_Catalog_Model_Product_Visibility, log_visitor?: Mage_Log_Model_Visitor} $data
      */
     public function __construct(array $data = [])
     {
@@ -110,10 +117,9 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
     /**
      * Get parameters used for build add product to compare list urls
      *
-     * @param   Mage_Catalog_Model_Product $product
-     * @return  array
+     * @return UrlParams
      */
-    protected function _getUrlParams($product)
+    protected function _getUrlParams(Mage_Catalog_Model_Product $product): array
     {
         return $this->_getUrlCustomParams($product);
     }
@@ -351,11 +357,13 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
 
     /**
      * Get parameters used for build add product to compare list urls with or without Form Key
+     *
+     * @return UrlParams
      */
     protected function _getUrlCustomParams(Mage_Catalog_Model_Product $product, bool $addFormKey = true, ?string $url = null): array
     {
         $params = [
-            'product' => $product->getId(),
+            'product' => (int) $product->getId(),
             Mage_Core_Controller_Front_Action::PARAM_NAME_URL_ENCODED => $this->getEncodedUrl($url),
         ];
         if ($addFormKey) {

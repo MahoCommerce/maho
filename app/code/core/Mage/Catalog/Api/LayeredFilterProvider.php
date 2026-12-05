@@ -16,6 +16,12 @@ use Maho\ApiPlatform\Service\StoreContext;
 
 /**
  * Layered Filter Provider, uses Maho's built-in catalog layer to build facets.
+ *
+ * @phpstan-import-type FilterOptionRow from LayeredFilter
+ * One layered filter, as the cache keeps it.
+ * - code: the attribute code of the filter
+ * - multiple: true when the client can select more than one value
+ * @phpstan-type CachedFilter array{code: string, label: string, type: string, position: int, multiple: bool, options: list<FilterOptionRow>}
  */
 final class LayeredFilterProvider extends \Maho\ApiPlatform\Provider
 {
@@ -117,7 +123,7 @@ final class LayeredFilterProvider extends \Maho\ApiPlatform\Provider
             $items = $filterModel->getItems();
             foreach ($items as $item) {
                 // Build a plain array shape (not a FilterOption DTO) - the
-                // $dto->options property is typed as array<int, array<string, mixed>>
+                // $dto->options property is typed as a list of array shapes
                 // so GraphQL exposes it as Iterable scalar instead of wrapping
                 // in a broken CursorConnection (FilterOption is a non-ApiResource
                 // DTO with no Read operation for edge resolution).
@@ -143,6 +149,8 @@ final class LayeredFilterProvider extends \Maho\ApiPlatform\Provider
 
     /**
      * Convert DTO to array for caching
+     *
+     * @return CachedFilter
      */
     private function dtoToArray(LayeredFilter $dto): array
     {
@@ -161,6 +169,8 @@ final class LayeredFilterProvider extends \Maho\ApiPlatform\Provider
 
     /**
      * Reconstruct DTO from cached array
+     *
+     * @param CachedFilter $data
      */
     private function arrayToDto(array $data): LayeredFilter
     {

@@ -8,6 +8,9 @@
  * @package Mage_Catalog
  */
 
+/**
+ * @phpstan-import-type PriceRow from Mage_Catalog_Model_Product_Type_Configurable_Attribute
+ */
 class Mage_Catalog_Model_Product_Type_Configurable_Price extends Mage_Catalog_Model_Product_Type_Price
 {
     /**
@@ -66,10 +69,8 @@ class Mage_Catalog_Model_Product_Type_Configurable_Price extends Mage_Catalog_Mo
                 continue;
             }
             $attributeId = $productAttribute->getId();
-            $value = $this->_getValueByIndex(
-                $attribute->getPrices() ?: [],
-                $selectedAttributes[$attributeId] ?? null,
-            );
+            $index = $selectedAttributes[$attributeId] ?? null;
+            $value = $this->_getValueByIndex($attribute->getPrices() ?: [], $index === null ? null : (int) $index);
             if ($value) {
                 if ($value['pricing_value'] != 0) {
                     $product->setConfigurablePrice($this->calcSelectionPrice($value, (float) $finalPrice));
@@ -128,11 +129,10 @@ class Mage_Catalog_Model_Product_Type_Configurable_Price extends Mage_Catalog_Mo
     }
 
     /**
-     * @param array $values
-     * @param string $index
-     * @return array|false
+     * @param list<PriceRow> $values
+     * @return PriceRow|false
      */
-    protected function _getValueByIndex($values, $index)
+    protected function _getValueByIndex(array $values, ?int $index): array|false
     {
         foreach ($values as $value) {
             if ($value['value_index'] == $index) {
@@ -196,6 +196,8 @@ class Mage_Catalog_Model_Product_Type_Configurable_Price extends Mage_Catalog_Mo
 
     /**
      * Get all visible items from cart
+     *
+     * @return array<Mage_Sales_Model_Quote_Item>
      */
     protected function getAllVisibleItems(): array
     {

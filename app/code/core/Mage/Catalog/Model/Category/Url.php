@@ -33,6 +33,8 @@ class Mage_Catalog_Model_Category_Url
 
     /**
      * Initialize Url model
+     *
+     * @param array{factory?: Mage_Catalog_Model_Factory} $args
      */
     public function __construct(array $args = [])
     {

@@ -53,8 +53,11 @@ class Mage_Catalog_Block_Product_Widget_List extends Mage_Catalog_Block_Product_
         return (string) $this->getData('sort');
     }
 
+    /**
+     * @return array<int|string, int|string|null>
+     */
     #[\Override]
-    public function getCacheKeyInfo()
+    public function getCacheKeyInfo(): array
     {
         return array_merge(parent::getCacheKeyInfo(), [
             (int) $this->getCategoryId(),

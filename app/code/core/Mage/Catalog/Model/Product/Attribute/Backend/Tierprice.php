@@ -8,6 +8,9 @@
  * @package Mage_Catalog
  */
 
+/**
+ * @phpstan-import-type PriceRow from Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract
+ */
 class Mage_Catalog_Model_Product_Attribute_Backend_Tierprice extends Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract
 {
     /**
@@ -23,11 +26,11 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Tierprice extends Mage_Catalo
     /**
      * Add price qty to unique fields
      *
-     * @param array $objectArray
-     * @return array
+     * @param PriceRow $objectArray
+     * @return array<string, float> the fields other than website and customer group that make a price unique, by name
      */
     #[\Override]
-    protected function _getAdditionalUniqueFields($objectArray)
+    protected function _getAdditionalUniqueFields(array $objectArray): array
     {
         $uniqueFields = parent::_getAdditionalUniqueFields($objectArray);
         $uniqueFields['qty'] = (float) $objectArray['price_qty'];
