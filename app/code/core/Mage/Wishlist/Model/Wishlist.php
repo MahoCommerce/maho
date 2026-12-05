@@ -43,13 +43,6 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
     protected $_store = null;
 
     /**
-     * Shared store ids (website stores)
-     *
-     * @var array|null
-     */
-    protected $_storeIds = null;
-
-    /**
      * Entity cache tag
      *
      * @var string|bool|list<string>
@@ -173,9 +166,9 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
     /**
      * Get all available store ids for wishlist
      *
-     * @return array
+     * @return array<int, int>
      */
-    public function getSharedStoreIds()
+    public function getSharedStoreIds(): array
     {
         $ids = $this->_getData('shared_store_ids');
         if (is_null($ids) || !is_array($ids)) {
@@ -272,9 +265,9 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
     /**
      * Retrieve data for save
      *
-     * @return array
+     * @return array<string, int|string|null>
      */
-    public function getDataForSave()
+    public function getDataForSave(): array
     {
         $data = [];
         $data[$this->_getResource()->getCustomerIdFieldName()] = $this->getCustomerId();
@@ -554,14 +547,9 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
      *
      * For more options see Mage_Catalog_Helper_Product->addParamsToBuyRequest()
      *
-     * @param int|Mage_Wishlist_Model_Item $itemId
-     * @param \Maho\DataObject $buyRequest
-     * @param null|array|\Maho\DataObject $params
-     * @return $this
-     *
      * @see Mage_Catalog_Helper_Product::addParamsToBuyRequest()
      */
-    public function updateItem($itemId, $buyRequest, $params = null)
+    public function updateItem(int $itemId, \Maho\DataObject $buyRequest, ?\Maho\DataObject $params = null): static
     {
         $item = $this->getItemById($itemId);
         if (!$item) {
@@ -575,11 +563,7 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
             ->setStoreId($this->getStore()->getId())
             ->load($productId);
 
-        if (is_array($params)) {
-            $params = new \Maho\DataObject($params);
-        } elseif (!$params instanceof \Maho\DataObject) {
-            $params = new \Maho\DataObject();
-        }
+        $params ??= new \Maho\DataObject();
         $params->setCurrentConfig($item->getBuyRequest());
         $buyRequest = Mage::helper('catalog/product')->addParamsToBuyRequest($buyRequest, $params);
 

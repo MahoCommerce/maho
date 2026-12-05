@@ -62,6 +62,7 @@ final class ConfigSettingProvider extends \Maho\ApiPlatform\Provider
     /**
      * @param array<string, mixed> $filters
      * @param ScopeInfo $scope
+     * @param array<string, mixed> $context
      * @return TraversablePaginator<ConfigSetting>
      */
     private function provideSettings(array $filters, array $scope, ApiUser $user, array $context): TraversablePaginator

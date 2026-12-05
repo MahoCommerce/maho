@@ -17,9 +17,9 @@ class Mage_Customer_Model_Address_Config extends Mage_Core_Model_Config_Base
     /**
      * Customer Address Templates per store
      *
-     * @var array
+     * @var array<int, list<\Maho\DataObject>>
      */
-    protected $_types           = [];
+    protected array $_types = [];
 
     /**
      * Current store instance
@@ -29,17 +29,11 @@ class Mage_Customer_Model_Address_Config extends Mage_Core_Model_Config_Base
     protected $_store           = null;
 
     /**
-     * Default types per store
-     * Using for invalid code
+     * Default type per store, for an invalid code
      *
-     * @var array
+     * @var array<int, \Maho\DataObject>
      */
-    protected $_defaultTypes    = [];
-
-    /**
-     * @var array
-     */
-    private $_defaultType       = [];
+    private array $_defaultType = [];
 
     /**
      * @param null|string|bool|int|Mage_Core_Model_Store $store
@@ -74,9 +68,9 @@ class Mage_Customer_Model_Address_Config extends Mage_Core_Model_Config_Base
     /**
      * Retrieve address formats
      *
-     * @return \Maho\DataObject[]
+     * @return list<\Maho\DataObject>
      */
-    public function getFormats()
+    public function getFormats(): array
     {
         $store = $this->getStore();
         $storeId = $store->getId();

@@ -15,6 +15,20 @@ use Symfony\Component\Mime\Address;
 use Symfony\Component\Mime\Email;
 use Symfony\Component\Mime\RawMessage;
 
+/**
+ * @phpstan-type LogData array{
+ *     subject: string,
+ *     email_to: string,
+ *     email_from: string,
+ *     email_cc: ?string,
+ *     email_bcc: ?string,
+ *     template: ?string,
+ *     content_type: string,
+ *     status: string,
+ *     error_message: ?string,
+ *     email_body?: string,
+ * }
+ */
 class Mage_Core_Model_Email_LoggingTransport implements TransportInterface
 {
     public function __construct(
@@ -45,6 +59,9 @@ class Mage_Core_Model_Email_LoggingTransport implements TransportInterface
         return (string) $this->innerTransport;
     }
 
+    /**
+     * @return LogData
+     */
     private function extractLogData(RawMessage $message): array
     {
         $data = [
@@ -98,6 +115,9 @@ class Mage_Core_Model_Email_LoggingTransport implements TransportInterface
         ));
     }
 
+    /**
+     * @param LogData $data
+     */
     private function saveLog(array $data): void
     {
         try {
