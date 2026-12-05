@@ -121,12 +121,16 @@ class Mage_Tax_Model_Resource_Calculation_Rate_Collection extends Mage_Core_Mode
     /**
      * Retrieve option hash
      *
-     * @return array
+     * @return array<int, ?string>
      */
     #[\Override]
-    public function toOptionHash()
+    public function toOptionHash(): array
     {
-        return $this->_toOptionHash('tax_calculation_rate_id', 'code');
+        $hash = [];
+        foreach ($this as $rate) {
+            $hash[(int) $rate->getId()] = $rate->getCode();
+        }
+        return $hash;
     }
 
     /**
@@ -135,9 +139,9 @@ class Mage_Tax_Model_Resource_Calculation_Rate_Collection extends Mage_Core_Mode
      *
      * @see     _toOptionHashOptimized()
      *
-     * @return  array
+     * @return array<array-key, mixed>
      */
-    public function toOptionHashOptimized()
+    public function toOptionHashOptimized(): array
     {
         return $this->_toOptionHashOptimized('tax_calculation_rate_id', 'code');
     }
@@ -145,9 +149,9 @@ class Mage_Tax_Model_Resource_Calculation_Rate_Collection extends Mage_Core_Mode
     /**
      * Get rates array without memory leak
      *
-     * @return array
+     * @return list<array{value: mixed, label: mixed, ...<string, mixed>}>
      */
-    public function getOptionRates()
+    public function getOptionRates(): array
     {
         $size = self::TAX_RULES_CHUNK_SIZE;
         $page = 1;

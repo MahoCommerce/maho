@@ -19,10 +19,11 @@ class Mage_Tax_Model_Sales_Pdf_Grandtotal extends Mage_Sales_Model_Order_Pdf_Tot
      *      'font_size'=> $fontSize
      *  ]
      * ]
-     * @return array
+     *
+     * @return list<array{amount: string, label: string, font_size: int|string, ...<string, mixed>}>
      */
     #[\Override]
-    public function getTotalsForDisplay()
+    public function getTotalsForDisplay(): array
     {
         $store = $this->getOrder()->getStore();
         $config = Mage::getSingleton('tax/config');

@@ -10,8 +10,14 @@
 
 class Mage_Tax_Model_System_Config_Source_Tax_Display_Type
 {
+    /**
+     * @var list<array{value: int, label: string}>|null
+     */
     protected ?array $_options = null;
 
+    /**
+     * @return list<array{value: int, label: string}>
+     */
     public function toOptionArray(): array
     {
         if (!$this->_options) {

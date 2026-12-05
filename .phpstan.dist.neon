@@ -72,7 +72,6 @@ parameters:
                 - app/code/core/Mage/SalesRule/*
                 - app/code/core/Mage/Shipping/*
                 - app/code/core/Mage/Tag/*
-                - app/code/core/Mage/Tax/*
                 - app/code/core/Mage/Usa/*
                 - app/code/core/Mage/Widget/*
                 - app/code/core/Mage/Wishlist/*
