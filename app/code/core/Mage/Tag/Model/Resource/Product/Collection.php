@@ -124,14 +124,19 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
      * Filter the relations by the customer with the ID $customerId.
      * When $customerId is ['null' => true], keep the relations that have no customer.
      * When $customerId is ['null' => false], keep the relations that have a customer.
+     * When $customerId is null, as for a guest, keep no relation.
      *
-     * @param int|array{null: bool} $customerId
+     * @param int|array{null: bool}|null $customerId
      */
-    public function addCustomerFilter(int|array $customerId): static
+    public function addCustomerFilter(int|array|null $customerId): static
     {
         if (is_array($customerId)) {
             $condition = $customerId['null'] ? 'IS NULL' : 'IS NOT NULL';
             $this->getSelect()->where('relation.customer_id ' . $condition);
+            return $this;
+        }
+        if ($customerId === null) {
+            $this->getSelect()->where('1 = 0');
             return $this;
         }
         $this->getSelect()->where('relation.customer_id = ?', $customerId);
