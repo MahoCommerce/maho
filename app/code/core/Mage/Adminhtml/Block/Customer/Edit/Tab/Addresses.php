@@ -299,11 +299,9 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Addresses extends Mage_Adminhtml_Bl
 
     /**
      * Return predefined additional element types
-     *
-     * @return array
      */
     #[\Override]
-    protected function _getAdditionalElementTypes()
+    protected function _getAdditionalElementTypes(): array
     {
         return [
             'file'      => Mage::getConfig()->getBlockClassName('adminhtml/customer_form_element_file'),
@@ -333,11 +331,8 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Addresses extends Mage_Adminhtml_Bl
 
     /**
      * Add specified values to name prefix element values
-     *
-     * @param string|int|array $values
-     * @return $this
      */
-    public function addValuesToNamePrefixElement($values)
+    public function addValuesToNamePrefixElement(?string $values): static
     {
         if ($this->getForm() && $this->getForm()->getElement('prefix')) {
             $this->getForm()->getElement('prefix')->addElementValues($values);
@@ -347,11 +342,8 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Addresses extends Mage_Adminhtml_Bl
 
     /**
      * Add specified values to name suffix element values
-     *
-     * @param string|int|array $values
-     * @return $this
      */
-    public function addValuesToNameSuffixElement($values)
+    public function addValuesToNameSuffixElement(?string $values): static
     {
         if ($this->getForm() && $this->getForm()->getElement('suffix')) {
             $this->getForm()->getElement('suffix')->addElementValues($values);

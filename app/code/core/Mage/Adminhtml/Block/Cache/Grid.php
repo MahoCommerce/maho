@@ -12,6 +12,9 @@ use Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract as MassAction;
 
 class Mage_Adminhtml_Block_Cache_Grid extends Mage_Adminhtml_Block_Widget_Grid
 {
+    /**
+     * @var array<string, \Maho\DataObject>
+     */
     protected array $_invalidatedTypes = [];
     /**
      * Class constructor
