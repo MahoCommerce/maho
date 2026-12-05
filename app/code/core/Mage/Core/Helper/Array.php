@@ -26,7 +26,7 @@ class Mage_Core_Helper_Array extends Mage_Core_Helper_Abstract
     {
         foreach ($mergeArray as $key => $value) {
             if (is_array($value)) {
-                if (array_key_exists($key, $baseArray)) {
+                if (is_array($baseArray[$key] ?? null)) {
                     $baseArray[$key] = $this->mergeRecursiveWithoutOverwriteNumKeys($baseArray[$key], $value);
                 } else {
                     $baseArray[$key] = $value;
