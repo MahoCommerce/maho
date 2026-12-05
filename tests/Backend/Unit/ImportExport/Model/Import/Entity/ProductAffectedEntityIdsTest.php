@@ -17,7 +17,7 @@ describe('Mage_ImportExport_Model_Import_Entity_Product getAffectedEntityIds()',
                 public function __construct() {}
 
                 #[\Override]
-                public function validateRow(array $rowData, $rowNum)
+                public function validateRow(array $rowData, int $rowNum): bool
                 {
                     return true;
                 }

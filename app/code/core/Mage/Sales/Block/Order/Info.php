@@ -10,6 +10,9 @@
 
 class Mage_Sales_Block_Order_Info extends Mage_Core_Block_Template
 {
+    /**
+     * @var array<string, \Maho\DataObject>
+     */
     protected array $_links = [];
 
     #[\Override]
@@ -86,9 +89,9 @@ class Mage_Sales_Block_Order_Info extends Mage_Core_Block_Template
     }
 
     /**
-     * @return array
+     * @return array<string, \Maho\DataObject>
      */
-    public function getLinks()
+    public function getLinks(): array
     {
         $this->checkLinks();
         return $this->_links;
