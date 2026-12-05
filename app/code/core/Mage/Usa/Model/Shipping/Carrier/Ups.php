@@ -1194,7 +1194,7 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
     }
 
     /**
-     * @param array<array-key, array<string, string|int|float>> $items The data of each order item in the package
+     * @param array<array-key, array<string, string|int|float|null>> $items The data of each order item in the package
      */
     private function generateShipmentDescription(array $items): string
     {
