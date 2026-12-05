@@ -43,7 +43,7 @@ class Mage_Bundle_Block_Adminhtml_Sales_Order_Items_Renderer extends Mage_Adminh
     }
 
     /**
-     * @param Mage_Sales_Model_Order_Invoice_Item $item
+     * @param Mage_Sales_Model_Order_Item|Mage_Sales_Model_Order_Invoice_Item|Mage_Sales_Model_Order_Creditmemo_Item|Mage_Sales_Model_Order_Shipment_Item|null $item
      * @return bool
      */
     public function isShipmentSeparately($item = null)
@@ -84,7 +84,7 @@ class Mage_Bundle_Block_Adminhtml_Sales_Order_Items_Renderer extends Mage_Adminh
     }
 
     /**
-     * @param Mage_Sales_Model_Order_Invoice_Item $item
+     * @param Mage_Sales_Model_Order_Item|Mage_Sales_Model_Order_Invoice_Item|Mage_Sales_Model_Order_Creditmemo_Item|Mage_Sales_Model_Order_Shipment_Item|null $item
      * @return bool
      */
     public function isChildCalculated($item = null)
@@ -125,7 +125,7 @@ class Mage_Bundle_Block_Adminhtml_Sales_Order_Items_Renderer extends Mage_Adminh
     }
 
     /**
-     * @param \Maho\DataObject|Mage_Sales_Model_Order_Invoice_Item $item
+     * @param \Maho\DataObject|Mage_Sales_Model_Order_Item|Mage_Sales_Model_Order_Invoice_Item|Mage_Sales_Model_Order_Creditmemo_Item|Mage_Sales_Model_Order_Shipment_Item $item
      * @return mixed|null
      */
     public function getSelectionAttributes($item)
@@ -173,7 +173,7 @@ class Mage_Bundle_Block_Adminhtml_Sales_Order_Items_Renderer extends Mage_Adminh
     }
 
     /**
-     * @param Mage_Sales_Model_Order_Invoice_Item $item
+     * @param Mage_Sales_Model_Order_Item|Mage_Sales_Model_Order_Invoice_Item|Mage_Sales_Model_Order_Creditmemo_Item|Mage_Sales_Model_Order_Shipment_Item $item
      * @return string
      */
     public function getValueHtml($item)
