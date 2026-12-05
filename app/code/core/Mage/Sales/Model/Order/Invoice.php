@@ -50,6 +50,9 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
      */
     public const string HISTORY_ENTITY_NAME = 'invoice';
 
+    /**
+     * @var array<int, string>|null the label of each invoice state, by state ID
+     */
     protected static ?array $_states = null;
 
     /**
@@ -70,9 +73,9 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
     /**
      * Calculator instances for delta rounding of prices
      *
-     * @var array
+     * @var array<string, Mage_Core_Model_Calculator> the rounding calculator of each amount type, by type
      */
-    protected $_rounders = [];
+    protected array $_rounders = [];
 
     protected bool $_saveBeforeDestruct = false;
 
@@ -489,9 +492,9 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
     /**
      * Retrieve invoice states array
      *
-     * @return array
+     * @return array<int, string> the label of each invoice state, by state ID
      */
-    public static function getStates()
+    public static function getStates(): array
     {
         self::$_states ??= [
             self::STATE_OPEN       => Mage::helper('sales')->__('Pending'),
@@ -832,16 +835,15 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
     }
 
     /**
-     * @param string $configPath
-     * @return array|bool
+     * @return list<string>
      */
-    protected function _getEmails($configPath)
+    protected function _getEmails(string $configPath): array
     {
         $data = Mage::getStoreConfig($configPath, $this->getStoreId());
         if (!empty($data)) {
             return explode(',', $data);
         }
-        return false;
+        return [];
     }
 
     /**

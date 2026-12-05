@@ -8,6 +8,8 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 class Mage_Sales_Model_Order_Pdf_Items_Invoice_Grouped extends Mage_Sales_Model_Order_Pdf_Items_Invoice_Default
 {
     public function __construct()
@@ -19,9 +21,9 @@ class Mage_Sales_Model_Order_Pdf_Items_Invoice_Grouped extends Mage_Sales_Model_
     /**
      * Get children items for grouped product
      *
-     * @return array
+     * @return list<Mage_Sales_Model_Order_Item>
      */
-    public function getChildrenItems()
+    public function getChildrenItems(): array
     {
         $orderItem = $this->getOrderItem();
         if (!$orderItem) {

@@ -10,6 +10,9 @@
 
 declare(strict_types=1);
 
+/**
+ * @extends Mage_Sales_Model_Order_Pdf_Abstract<Mage_Sales_Model_Order_Creditmemo>
+ */
 class Mage_Sales_Model_Order_Pdf_Creditmemo extends Mage_Sales_Model_Order_Pdf_Abstract
 {
     /**
@@ -46,7 +49,7 @@ class Mage_Sales_Model_Order_Pdf_Creditmemo extends Mage_Sales_Model_Order_Pdf_A
     /**
      * Return PDF document
      *
-     * @param array|\Maho\Data\Collection $creditmemos Array or collection of creditmemos
+     * @param array<Mage_Sales_Model_Order_Creditmemo>|\Maho\Data\Collection<Mage_Sales_Model_Order_Creditmemo> $creditmemos Array or collection of creditmemos
      */
     #[\Override]
     public function getPdf(array|\Maho\Data\Collection $creditmemos = []): string
