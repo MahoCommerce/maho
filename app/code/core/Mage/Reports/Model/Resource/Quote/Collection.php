@@ -9,6 +9,10 @@
  */
 
 /**
+ * The filter of the abandoned carts grid, with these keys. Each value is the text that the admin user typed.
+ * - customer_name: a part of the name of the customer
+ * - email: a part of the email address of the customer
+ * - subtotal: the lowest and the highest subtotal of the cart
  * @phpstan-type AbandonedCartFilter array{customer_name?: string, email?: string, subtotal?: array{from?: string, to?: string}}
  */
 class Mage_Reports_Model_Resource_Quote_Collection extends Mage_Sales_Model_Resource_Quote_Collection
