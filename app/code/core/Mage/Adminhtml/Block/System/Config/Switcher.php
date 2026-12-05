@@ -18,9 +18,9 @@ class Mage_Adminhtml_Block_System_Config_Switcher extends Mage_Adminhtml_Block_T
     }
 
     /**
-     * @return array
+     * @return array<string, array{label?: ?string, url?: string, selected?: bool, style?: string, is_group?: bool, is_close?: bool}>
      */
-    public function getStoreSelectOptions()
+    public function getStoreSelectOptions(): array
     {
         $section = $this->getRequest()->getParam('section');
 

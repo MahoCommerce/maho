@@ -11,9 +11,9 @@
 class Mage_Adminhtml_Block_System_Config_Tabs extends Mage_Adminhtml_Block_Widget
 {
     /**
-     * @var array
+     * @var array<string, \Maho\DataObject>
      */
-    protected $_tabs;
+    protected array $_tabs = [];
 
     #[\Override]
     protected function _construct()
@@ -114,11 +114,9 @@ class Mage_Adminhtml_Block_System_Config_Tabs extends Mage_Adminhtml_Block_Widge
     /**
      * Add tab
      *
-     * @param string $code
-     * @param array $config
-     * @return $this
+     * @param array<string, string> $config
      */
-    public function addTab($code, $config)
+    public function addTab(string $code, array $config): static
     {
         $tab = new \Maho\DataObject($config);
         $tab->setId($code);
@@ -128,22 +126,16 @@ class Mage_Adminhtml_Block_System_Config_Tabs extends Mage_Adminhtml_Block_Widge
 
     /**
      * Retrieve tab
-     *
-     * @param string $code
-     * @return \Maho\DataObject
      */
-    public function getTab($code)
+    public function getTab(string $code): ?\Maho\DataObject
     {
         return $this->_tabs[$code] ?? null;
     }
 
     /**
-     * @param string $code
-     * @param string $tabCode
-     * @param array $config
-     * @return $this
+     * @param array<string, string> $config
      */
-    public function addSection($code, $tabCode, $config)
+    public function addSection(string $code, string $tabCode, array $config): static
     {
         if ($tab = $this->getTab($tabCode)) {
             if (!$tab->getSections()) {
@@ -159,17 +151,17 @@ class Mage_Adminhtml_Block_System_Config_Tabs extends Mage_Adminhtml_Block_Widge
     /**
      * Get tabs
      *
-     * @return array
+     * @return array<string, \Maho\DataObject>
      */
-    public function getTabs()
+    public function getTabs(): array
     {
         return $this->_tabs;
     }
 
     /**
-     * @return array
+     * @return array<string, array{label?: ?string, url?: string, selected?: bool, style?: string, is_group?: bool, is_close?: bool}>
      */
-    public function getStoreSelectOptions()
+    public function getStoreSelectOptions(): array
     {
         $section = $this->getRequest()->getParam('section');
 

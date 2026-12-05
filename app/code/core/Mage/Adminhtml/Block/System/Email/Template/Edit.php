@@ -8,6 +8,9 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * @phpstan-type PathPart array{title: string, url?: string, scope?: string}
+ */
 class Mage_Adminhtml_Block_System_Email_Template_Edit extends Mage_Adminhtml_Block_Widget
 {
     public function __construct()
@@ -275,11 +278,17 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit extends Mage_Adminhtml_Blo
         return Mage::registry('current_email_template');
     }
 
+    /**
+     * @return list<array{value: string, label: string}>
+     */
     public function getLocaleOptions(): array
     {
         return Mage::app()->getLocale()->getOptionLocales();
     }
 
+    /**
+     * @return list<array{value: string, label: string}>
+     */
     public function getTemplateOptions(): array
     {
         return Mage_Core_Model_Email_Template::getDefaultTemplatesAsOptionsArray();
@@ -303,10 +312,9 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit extends Mage_Adminhtml_Blo
     /**
      * Get paths of where current template is used as default
      *
-     * @param bool $asJSON
-     * @return string|array
+     * @return ($asJSON is true ? string : list<list<PathPart>>)
      */
-    public function getUsedDefaultForPaths($asJSON = true)
+    public function getUsedDefaultForPaths(bool $asJSON = true): string|array
     {
         $paths = $this->getEmailTemplate()->getSystemConfigPathsWhereUsedAsDefault();
         $pathsParts = $this->_getSystemConfigPathsParts($paths);
@@ -319,10 +327,9 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit extends Mage_Adminhtml_Blo
     /**
      * Get paths of where current template is currently used
      *
-     * @param bool $asJSON
-     * @return string|array
+     * @return ($asJSON is true ? string : list<list<PathPart>>)
      */
-    public function getUsedCurrentlyForPaths($asJSON = true)
+    public function getUsedCurrentlyForPaths(bool $asJSON = true): string|array
     {
         $paths = $this->getEmailTemplate()->getSystemConfigPathsWhereUsedCurrently();
         $pathsParts = $this->_getSystemConfigPathsParts($paths);
@@ -335,10 +342,10 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit extends Mage_Adminhtml_Blo
     /**
      * Convert xml config paths to decorated names
      *
-     * @param array $paths
-     * @return array
+     * @param list<array{path: string, scope?: string, scope_id?: int|string}> $paths
+     * @return list<list<PathPart>>
      */
-    protected function _getSystemConfigPathsParts($paths)
+    protected function _getSystemConfigPathsParts(array $paths): array
     {
         $result = $prefixParts = [];
         $scopeLabel = Mage::helper('adminhtml')->__('GLOBAL');

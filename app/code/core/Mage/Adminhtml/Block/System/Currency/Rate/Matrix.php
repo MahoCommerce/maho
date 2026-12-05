@@ -10,6 +10,9 @@
 
 class Mage_Adminhtml_Block_System_Currency_Rate_Matrix extends Mage_Adminhtml_Block_Template
 {
+    /**
+     * @param array<string, mixed> $args
+     */
     public function __construct(array $args = [])
     {
         parent::__construct($args);
@@ -54,6 +57,10 @@ class Mage_Adminhtml_Block_System_Currency_Rate_Matrix extends Mage_Adminhtml_Bl
         return $this->getUrl('*/*/saveRates');
     }
 
+    /**
+     * @param array<string, array<string, mixed>>|null $array
+     * @return array<string, array<string, ?string>>|null
+     */
     protected function _prepareRates(?array $array): ?array
     {
         if (!is_array($array)) {

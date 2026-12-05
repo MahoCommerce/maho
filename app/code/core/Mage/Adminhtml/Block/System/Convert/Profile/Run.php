@@ -129,9 +129,10 @@ class Mage_Adminhtml_Block_System_Convert_Profile_Run extends Mage_Adminhtml_Blo
     }
     /**
      * Generating exceptions data
-     * @return array
+     *
+     * @return list<array{style: string, src: string, message: string, position: ?string}>
      */
-    public function getExceptions()
+    public function getExceptions(): array
     {
         if (!is_null(parent::getExceptions())) {
             return parent::getExceptions();

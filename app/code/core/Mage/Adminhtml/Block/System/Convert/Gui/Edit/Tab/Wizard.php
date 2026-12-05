@@ -13,15 +13,16 @@ declare(strict_types=1);
 class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Adminhtml_Block_Widget_Container
 {
     protected ?Mage_Adminhtml_Model_System_Store $_storeModel = null;
+    /** @var array<string, array<int|string, string>> */
     protected array $_attributes = [];
     protected ?string $_addMapButtonHtml = null;
     protected ?string $_removeMapButtonHtml = null;
     protected ?string $_shortDateFormat = null;
 
     /**
-     * @var array
+     * @var array<string, string>|null
      */
-    protected $_filterStores;
+    protected ?array $_filterStores = null;
 
     /**
      * Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard constructor.
@@ -45,10 +46,9 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
     }
 
     /**
-     * @param string $entityType
-     * @return array|string[]
+     * @return array<int|string, string>
      */
-    public function getAttributes($entityType)
+    public function getAttributes(string $entityType): array
     {
         if (!isset($this->_attributes[$entityType])) {
             $attributes = [];
@@ -104,10 +104,9 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
     }
 
     /**
-     * @param string $entityType
-     * @return array
+     * @return array<int, string>
      */
-    public function getMappings($entityType)
+    public function getMappings(string $entityType): array
     {
         $maps = $this->getData('gui_data/map/' . $entityType . '/db');
         return $maps ?: [];
@@ -140,9 +139,9 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
     }
 
     /**
-     * @return array
+     * @return array<int|string, string>
      */
-    public function getProductTypeFilterOptions()
+    public function getProductTypeFilterOptions(): array
     {
         $options = Mage::getSingleton('catalog/product_type')->getOptionArray();
         array_splice($options, 0, 0, ['' => $this->__('Any Type')]);
@@ -150,9 +149,9 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
     }
 
     /**
-     * @return array
+     * @return array<int|string, string>
      */
-    public function getProductAttributeSetFilterOptions()
+    public function getProductAttributeSetFilterOptions(): array
     {
         $options = Mage::getResourceModel('eav/entity_attribute_set_collection')
             ->setEntityTypeFilter(Mage::getModel('catalog/product')->getResource()->getTypeId())
@@ -169,9 +168,9 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
     }
 
     /**
-     * @return array
+     * @return array<int|string, string>
      */
-    public function getProductVisibilityFilterOptions()
+    public function getProductVisibilityFilterOptions(): array
     {
         $options = Mage::getSingleton('catalog/product_visibility')->getOptionArray();
         array_splice($options, 0, 0, ['' => $this->__('Any Visibility')]);
@@ -179,9 +178,9 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
     }
 
     /**
-     * @return array
+     * @return array<int|string, string>
      */
-    public function getProductStatusFilterOptions()
+    public function getProductStatusFilterOptions(): array
     {
         $options = Mage::getSingleton('catalog/product_status')->getOptionArray();
         array_splice($options, 0, 0, ['' => $this->__('Any Status')]);
@@ -189,9 +188,9 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
     }
 
     /**
-     * @return array
+     * @return array<string, string>
      */
-    public function getStoreFilterOptions()
+    public function getStoreFilterOptions(): array
     {
         if (!$this->_filterStores) {
             $this->_filterStores = [];
@@ -203,9 +202,9 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
     }
 
     /**
-     * @return array
+     * @return array<int|string, string>
      */
-    public function getCustomerGroupFilterOptions()
+    public function getCustomerGroupFilterOptions(): array
     {
         $options = Mage::getResourceModel('customer/group_collection')
             ->addFieldToFilter('customer_group_id', ['gt' => 0])
@@ -217,9 +216,9 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
     }
 
     /**
-     * @return array
+     * @return list<array{value: string, label: string, title?: ?string}>
      */
-    public function getCountryFilterOptions()
+    public function getCountryFilterOptions(): array
     {
         $options = Mage::getResourceModel('directory/country_collection')
             ->load()->toOptionArray(false);
@@ -239,25 +238,25 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
     }
 
     /**
-     * @return array
+     * @return array<Mage_Core_Model_Website>
      */
-    public function getWebsiteCollection()
+    public function getWebsiteCollection(): array
     {
         return $this->_getStoreModel()->getWebsiteCollection();
     }
 
     /**
-     * @return array
+     * @return array<Mage_Core_Model_Store_Group>
      */
-    public function getGroupCollection()
+    public function getGroupCollection(): array
     {
         return $this->_getStoreModel()->getGroupCollection();
     }
 
     /**
-     * @return array
+     * @return array<Mage_Core_Model_Store>
      */
-    public function getStoreCollection()
+    public function getStoreCollection(): array
     {
         return $this->_getStoreModel()->getStoreCollection();
     }

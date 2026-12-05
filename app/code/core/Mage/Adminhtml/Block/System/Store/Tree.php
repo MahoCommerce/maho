@@ -44,9 +44,9 @@ class Mage_Adminhtml_Block_System_Store_Tree extends Mage_Adminhtml_Block_Widget
     /**
      * Get table data
      *
-     * @return array
+     * @return array<int, array{object: Mage_Core_Model_Website, storeGroups: array<int, array{object: Mage_Core_Model_Store_Group, stores: array<int, array{object: Mage_Core_Model_Store}>, count: int}>, count: int}>
      */
-    public function getTableData()
+    public function getTableData(): array
     {
         $data = [];
         foreach (Mage::getModel('core/website')->getCollection() as $website) {
