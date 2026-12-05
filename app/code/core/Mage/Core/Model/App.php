@@ -13,8 +13,17 @@
  *
  * Application should have: areas, store, locale, translator, design package
  *
+ * An observer of an event, from the XML configuration or from a #[Maho\Config\Observer] attribute, with these keys.
+ * - type: singleton, disabled, or any other value for a new model on each event
+ * - model: the class alias or the class name of the observer
+ * - args: the <args> node of the XML observer
+ * - module: the module that declares the attribute observer, which runs only while the module is enabled
  * @phpstan-type ObserverConfig array{type: string, model: string, method: string, args?: array<string, mixed>, module?: string}
  * @phpstan-import-type CacheOptions from Mage_Core_Model_Cache
+ * The options of the application start, with these keys. The other keys are options of the configuration model,
+ * such as etc_dir.
+ * - is_installed: the installed state of the application. It replaces the check of local.xml.
+ * - config_model: the class of the configuration model
  * @phpstan-type AppOptions array{is_installed?: bool, cache?: CacheOptions, request?: Mage_Core_Controller_Request_Http, response?: Mage_Core_Controller_Response_Http, config_model?: string, ...<string, string>}
  */
 class Mage_Core_Model_App
@@ -1292,7 +1301,7 @@ class Mage_Core_Model_App
     /**
      * Save cache usage settings
      *
-     * @param array<string, int|string> $data
+     * @param array<string, int> $data the state of each cache type, by type code: 1 when the cache type is enabled, 0 when not
      */
     public function saveUseCache(array $data): static
     {

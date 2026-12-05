@@ -9,6 +9,12 @@
  */
 
 /**
+ * The options of the cache, from the <global><cache> node of local.xml, with these keys. The cache ignores the
+ * other keys.
+ * - id_prefix, prefix: the text before each cache ID and each tag. id_prefix wins over prefix.
+ * - backend: file or redis
+ * - backend_options: the options of the backend adapter, such as the Redis server
+ * - lifetime: the default lifetime in seconds
  * @phpstan-type CacheOptions array{
  *     cache_dir?: string,
  *     id_prefix?: string,
@@ -273,7 +279,7 @@ class Mage_Core_Model_Cache
     /**
      * Save cache usage options
      *
-     * @param array<string, int|string> $options
+     * @param array<string, int> $options the state of each cache type, by type code: 1 when the cache type is enabled, 0 when not
      */
     public function saveOptions(array $options): self
     {
