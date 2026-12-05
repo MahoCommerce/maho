@@ -16,6 +16,8 @@ use Maho\ApiPlatform\Service\StoreContext;
 
 /**
  * Layered Filter Provider, uses Maho's built-in catalog layer to build facets.
+ *
+ * @phpstan-type CachedFilter array{code: string, label: string, type: string, position: int, multiple: bool, options: array<int, array<string, mixed>>}
  */
 final class LayeredFilterProvider extends \Maho\ApiPlatform\Provider
 {
@@ -143,6 +145,8 @@ final class LayeredFilterProvider extends \Maho\ApiPlatform\Provider
 
     /**
      * Convert DTO to array for caching
+     *
+     * @return CachedFilter
      */
     private function dtoToArray(LayeredFilter $dto): array
     {
@@ -161,6 +165,8 @@ final class LayeredFilterProvider extends \Maho\ApiPlatform\Provider
 
     /**
      * Reconstruct DTO from cached array
+     *
+     * @param CachedFilter $data
      */
     private function arrayToDto(array $data): LayeredFilter
     {

@@ -44,6 +44,9 @@ final class ProductCustomOptionProvider extends \Maho\ApiPlatform\Provider
         return $this->getAllOptions($product);
     }
 
+    /**
+     * @param array<string, mixed> $context
+     */
     private function downloadOptionFile(array $context): Response
     {
         // {optionId} and {key} are not declared as uriVariables on this route, so

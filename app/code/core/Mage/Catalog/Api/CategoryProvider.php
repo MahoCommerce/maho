@@ -157,6 +157,8 @@ final class CategoryProvider extends \Maho\ApiPlatform\Provider
     /**
      * Whether a backend caller asked for the categories of every root tree (?scope=all), as the
      * admin category tree shows them. Guests and customers are refused.
+     *
+     * @param array<string, mixed> $filters
      */
     private function isScopeAll(array $filters): bool
     {
@@ -194,6 +196,7 @@ final class CategoryProvider extends \Maho\ApiPlatform\Provider
     /**
      * Get category collection (tree)
      *
+     * @param array<string, mixed> $context
      * @return TraversablePaginator<Category>
      */
     private function getCollection(array $context): TraversablePaginator

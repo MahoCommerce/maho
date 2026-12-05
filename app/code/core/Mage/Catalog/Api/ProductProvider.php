@@ -20,6 +20,8 @@ use Maho\ApiPlatform\Trait\DateRangeFilterTrait;
 
 /**
  * Product State Provider - Fetches product data for API Platform.
+ *
+ * @phpstan-import-type BundleOptionRow from Product
  */
 final class ProductProvider extends \Maho\ApiPlatform\Provider
 {
@@ -158,9 +160,8 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
             return;
         }
 
-        $convert = fn(?float $value): ?float => $value === null
-            ? null
-            : (float) $store->roundPrice($value * $rate);
+        $convertAmount = fn(float $value): float => (float) $store->roundPrice($value * $rate);
+        $convert = fn(?float $value): ?float => $value === null ? null : $convertAmount($value);
 
         $dto->price = $convert($dto->price);
         $dto->finalPrice = $convert($dto->finalPrice);
@@ -173,27 +174,27 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
         if ($dto->type !== \Mage_Catalog_Model_Product_Type::TYPE_BUNDLE) {
             $dto->specialPrice = $convert($dto->specialPrice);
             foreach ($dto->tierPrices as &$tier) {
-                $tier['price'] = $convert((float) $tier['price']);
+                $tier['price'] = $convertAmount($tier['price']);
             }
             unset($tier);
         }
 
         foreach ($dto->variants as &$variant) {
-            $variant['price'] = $convert((float) $variant['price']);
-            $variant['finalPrice'] = $convert((float) $variant['finalPrice']);
+            $variant['price'] = $convertAmount($variant['price']);
+            $variant['finalPrice'] = $convertAmount($variant['finalPrice']);
         }
         unset($variant);
 
         foreach ($dto->groupedProducts as &$child) {
-            $child['price'] = $convert((float) $child['price']);
-            $child['finalPrice'] = $convert((float) $child['finalPrice']);
+            $child['price'] = $convertAmount($child['price']);
+            $child['finalPrice'] = $convertAmount($child['finalPrice']);
         }
         unset($child);
 
         foreach ($dto->customOptions as &$option) {
             foreach ($option['values'] as &$value) {
                 if (($value['priceType'] ?? 'fixed') !== 'percent') {
-                    $value['price'] = $convert((float) $value['price']);
+                    $value['price'] = $convertAmount($value['price']);
                 }
             }
             unset($value);
@@ -206,10 +207,10 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
         foreach ($dto->bundleOptions as &$bundleOption) {
             foreach ($bundleOption['selections'] as &$selection) {
                 if ($bundleIsDynamic || ($selection['priceType'] ?? 'fixed') !== 'percent') {
-                    $selection['price'] = $convert((float) $selection['price']);
+                    $selection['price'] = $convertAmount($selection['price']);
                 }
                 foreach ($selection['tierPrices'] ?? [] as $i => $tier) {
-                    $selection['tierPrices'][$i]['price'] = $convert((float) $tier['price']);
+                    $selection['tierPrices'][$i]['price'] = $convertAmount($tier['price']);
                 }
             }
             unset($selection);
@@ -217,7 +218,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
         unset($bundleOption);
 
         foreach ($dto->downloadableLinks as &$link) {
-            $link['price'] = $convert((float) $link['price']);
+            $link['price'] = $convertAmount($link['price']);
         }
         unset($link);
     }
@@ -379,6 +380,8 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
 
     /**
      * Generate cache key for product collection
+     *
+     * @param array<string, mixed> $filters
      */
     private function getCollectionCacheKey(array $filters): string
     {
@@ -434,6 +437,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
     /**
      * Get product collection with pagination and search
      *
+     * @param array<string, mixed> $context
      * @return TraversablePaginator<Product>
      */
     private function getCollection(array $context): TraversablePaginator
@@ -725,6 +729,8 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
     /**
      * Apply the admin filters of a backend product list: search, sku, status, type,
      * category, and the website allowlist of the token.
+     *
+     * @param array<string, mixed> $filters
      */
     private function applyBackendFilters(\Mage_Catalog_Model_Resource_Product_Collection $collection, array $filters, string $search): void
     {
@@ -796,6 +802,9 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
      * response cache stores. Serialization drops them per request, so the cached
      * payload can stay the same for every caller. The stock quantities are the
      * exception: stockQtyFor() masks them here, since only public reads use the cache.
+     *
+     * @param array{reviews_count: int, rating_summary: float|null}|null $reviewSummary
+     * @param list<int>|null $categoryIds
      */
     private function enrichProduct(
         Product $dto,
@@ -892,7 +901,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
                 $values = [];
                 foreach ($prodAttr->getSource()->getAllOptions() as $opt) {
                     if (($opt['value'] ?? '') !== '' && isset($usedValues[$code][$opt['value']])) {
-                        $values[] = ['id' => (int) $opt['value'], 'label' => $opt['label'] ?: $opt['value']];
+                        $values[] = ['id' => (int) $opt['value'], 'label' => $opt['label'] ?: (string) $opt['value']];
                     }
                 }
                 $dto->configurableOptions[] = [
@@ -921,7 +930,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
                     'sku' => $child->getSku(),
                     'price' => $prices['price'],
                     'finalPrice' => $prices['finalPrice'],
-                    'stockQty' => $si ? $this->stockQtyFor($si) : 0,
+                    'stockQty' => $si ? $this->stockQtyFor($si) : 0.0,
                     'inStock' => $si ? (bool) $si->getIsInStock() : false,
                     'attributes' => $attrs,
                 ];
@@ -993,7 +1002,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
                         'finalPrice' => (float) $child->getFinalPrice(),
                         'imageUrl' => $imgUrl,
                         'inStock' => $si ? (bool) $si->getIsInStock() : false,
-                        'stockQty' => $si ? $this->stockQtyFor($si) : 0,
+                        'stockQty' => $si ? $this->stockQtyFor($si) : 0.0,
                         'defaultQty' => (float) ($child->getQty() ?: 0),
                         'position' => (int) ($child->getPosition() ?: 0),
                     ];
@@ -1210,8 +1219,8 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
     }
 
     /**
-     * @param int[] $productIds
-     * @return array<int, int[]>
+     * @param list<int> $productIds
+     * @return array<int, list<int>>
      */
     private function batchLoadCategoryIds(array $productIds): array
     {
@@ -1317,6 +1326,8 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
     /**
      * Bundle options with selections, kept as helper due to complexity
      * (dynamic vs fixed pricing, batch stock + price loading).
+     *
+     * @return list<BundleOptionRow>
      */
     private function getBundleOptions(\Mage_Catalog_Model_Product $product): array
     {

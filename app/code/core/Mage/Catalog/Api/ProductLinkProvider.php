@@ -20,7 +20,7 @@ final class ProductLinkProvider extends \Maho\ApiPlatform\Provider
     use ProductLoaderTrait;
 
     /**
-     * @return ProductLink[]
+     * @return list<ProductLink>
      */
     #[\Override]
     public function provide(Operation $operation, array $uriVariables = [], array $context = []): array
@@ -39,6 +39,8 @@ final class ProductLinkProvider extends \Maho\ApiPlatform\Provider
      * Extract linkType from the request path.
      * API Platform only populates uriVariables declared as Link objects,
      * so plain string path parameters must be extracted from the request URI.
+     *
+     * @param array<string, mixed> $context
      */
     public static function extractLinkType(array $context): string
     {
@@ -58,6 +60,8 @@ final class ProductLinkProvider extends \Maho\ApiPlatform\Provider
 
     /**
      * Extract linkedProductId from the request path for DELETE operations.
+     *
+     * @param array<string, mixed> $context
      */
     public static function extractLinkedProductId(array $context): int
     {
@@ -75,7 +79,7 @@ final class ProductLinkProvider extends \Maho\ApiPlatform\Provider
     }
 
     /**
-     * @return ProductLink[]
+     * @return list<ProductLink>
      */
     public function getLinks(Mage_Catalog_Model_Product $product, string $linkType, bool $visibleOnly = false): array
     {

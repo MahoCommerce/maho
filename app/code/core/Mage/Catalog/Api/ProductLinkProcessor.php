@@ -28,6 +28,9 @@ final class ProductLinkProcessor extends \Maho\ApiPlatform\Processor
         parent::__construct($security);
     }
 
+    /**
+     * @return ProductLink|list<ProductLink>|null
+     */
     #[\Override]
     public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): ProductLink|array|null
     {
