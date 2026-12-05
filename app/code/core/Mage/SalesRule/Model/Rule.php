@@ -113,7 +113,7 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
     /**
      * Store already validated addresses and validation results
      *
-     * @var array<int|string, bool>
+     * @var array<int, bool> the validation results, by address ID
      */
     protected array $_validatedAddresses = [];
 

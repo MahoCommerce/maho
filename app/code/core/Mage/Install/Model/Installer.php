@@ -176,7 +176,7 @@ class Mage_Install_Model_Installer extends Maho\DataObject
     /**
      * Validate $user and add each error to the data model. Return the errors, or an empty array when $user is valid.
      *
-     * @return array<int|string, string>
+     * @return array<int|string, string> the error messages, by field name or by position
      */
     public function validateAdministrator(Mage_Admin_Model_User $user): array
     {

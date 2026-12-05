@@ -71,7 +71,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     /**
      * Errors placeholder
      *
-     * @var array<int|string, string>
+     * @var array<int|string, string> the error messages, by error code
      */
     protected array $_errors = [];
 
@@ -366,7 +366,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     /**
      * Get allowed shipping methods
      *
-     * @return array<string, string|false>
+     * @return array<string, string|false> the names of the shipping methods by method code, or false for a code that has no name
      */
     #[\Override]
     public function getAllowedMethods(): array
@@ -450,7 +450,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
      * Returns DHL shipment methods (depending on package content type, if necessary)
      *
      * @param ?string $doc Package content type (doc/non-doc) see DHL_CONTENT_TYPE_* constants
-     * @return array<int|string, string>
+     * @return array<int|string, string> the names of the DHL products, by product code
      */
     public function getDhlProducts(?string $doc): array
     {

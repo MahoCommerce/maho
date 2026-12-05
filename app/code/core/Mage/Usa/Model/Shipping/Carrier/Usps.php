@@ -1829,7 +1829,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
     /**
      * Return container types of carrier
      *
-     * @return array<int|string, string>
+     * @return array<int|string, string> the labels of the container types, by container code
      */
     #[\Override]
     public function getContainerTypes(?\Maho\DataObject $params = null): array
@@ -1843,7 +1843,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
     /**
      * Return all container types of carrier
      *
-     * @return array<int|string, string>
+     * @return array<int|string, string> the labels of the container types, by container code
      */
     #[\Override]
     public function getContainerTypesAll(): array
@@ -1854,7 +1854,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
     /**
      * Return structured data of containers witch related with shipping methods
      *
-     * @return array<int|string, ContainerFilter>
+     * @return array<int|string, ContainerFilter> the containers of each group of shipping methods
      */
     #[\Override]
     public function getContainerTypesFilter(): array
@@ -1865,7 +1865,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
     /**
      * Return delivery confirmation types of carrier
      *
-     * @return array<int|string, string>
+     * @return array<int|string, string> the labels of the delivery confirmation types, by type code
      */
     #[\Override]
     public function getDeliveryConfirmationTypes(?\Maho\DataObject $params = null): array

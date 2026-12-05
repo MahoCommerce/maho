@@ -22,6 +22,9 @@ declare(strict_types=1);
  * @method $this unsPasswordConfirmation()
  *
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * The extra data of an administrator, with these keys and the keys that extensions add.
+ * - configState: the open or closed state of each fieldset of the configuration pages, by fieldset ID
+ * - indirect_login: true when the administrator logged in once through the HTTP authentication of an RSS feed
  * @phpstan-type UserExtra array{configState?: array<string, string|int>, indirect_login?: bool, ...<string, mixed>}
  */
 class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
@@ -670,7 +673,7 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
      * Validate user attribute values.
      * Returns TRUE or array of errors. An observer of admin_user_validate can add an error with the name of a field as key.
      *
-     * @return array<int|string, string>|true
+     * @return array<int|string, string>|true the error messages, by field name or by position
      */
     public function validate(): array|true
     {

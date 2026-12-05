@@ -9,9 +9,15 @@
  */
 
 /**
+ * One step of the progress of a shipment, as the tracking popup shows it
  * @phpstan-type TrackingEvent array{activity: string, deliverydate?: string, deliverytime?: string, deliverylocation?: string}
+ * The tracking data of a shipment that the carrier returns, as the tracking popup shows it
  * @phpstan-type TrackingData array{status?: string, service?: string, weight?: string, deliverydate?: string, deliverytime?: string, deliveryto?: string, deliverylocation?: string, shippeddate?: string, signedby?: string, progressdetail?: list<TrackingEvent>}
+ * A shipping label that the carrier creates: the tracking number and the label image or PDF
  * @phpstan-type ShipmentLabel array{tracking_number: string, label_content: string}
+ * The containers that the carrier allows for a set of shipping methods, with these keys.
+ * - containers: the container codes
+ * - filters: the shipping methods that the containers apply to, by filter name
  * @phpstan-type ContainerFilter array{containers: list<string>, filters: array<string, array{method: list<string>}>}
  */
 abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Model_Carrier_Abstract

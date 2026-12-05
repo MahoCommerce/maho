@@ -13,12 +13,19 @@ declare(strict_types=1);
  * The other keys of a response go unread to the cache, the gateway response of the shipment and the debug log.
  * A request body holds values of the shipping request object of any type. The client gives it unread to json_encode().
  *
+ * The JSON body of a request to the FedEx API
  * @phpstan-type FedexRequest array<string, mixed>
+ * An error that the FedEx API returns
  * @phpstan-type FedexError array{code?: string, message?: string}
+ * An address in a FedEx tracking result
  * @phpstan-type FedexAddress array{city?: string, stateOrProvinceCode?: string, countryCode?: string}
+ * The charge of a rate of a FedEx shipping service, for one rate type such as the account rate or the list rate
  * @phpstan-type FedexCharge array{rateType?: string, totalNetCharge?: float|int, shipmentRateDetail?: array{totalNetCharge?: float|int}}
+ * The rates of one FedEx shipping service
  * @phpstan-type FedexRateReply array{serviceType?: string, ratedShipmentDetails?: list<FedexCharge>}
+ * One scan of a package in a FedEx tracking result
  * @phpstan-type FedexScanEvent array{eventDescription?: string, date?: string, scanLocation?: FedexAddress}
+ * The tracking result of one FedEx tracking number
  * @phpstan-type FedexTrackResult array{
  *     error?: FedexError,
  *     latestStatusDetail?: array{statusByLocale?: string, description?: string},
@@ -30,10 +37,12 @@ declare(strict_types=1);
  *     packageDetails?: array{weightAndDimensions?: array{weight?: list<array{value?: string, unit?: string}>}},
  *     scanEvents?: list<FedexScanEvent>,
  * }
+ * A shipment that the FedEx API created, with its tracking numbers and labels
  * @phpstan-type FedexShipment array{
  *     masterTrackingNumber?: string,
  *     pieceResponses?: list<array{trackingNumber?: string, packageDocuments?: list<array{encodedLabel?: string}>}>,
  * }
+ * The decoded JSON body of a response of the FedEx API
  * @phpstan-type FedexResponse array{
  *     errors?: list<FedexError>,
  *     output?: array{

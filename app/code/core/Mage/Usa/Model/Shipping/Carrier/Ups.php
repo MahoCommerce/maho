@@ -11,13 +11,17 @@
 /**
  * @phpstan-import-type TrackingData from Mage_Usa_Model_Shipping_Carrier_Abstract
  * @phpstan-import-type ContainerFilter from Mage_Usa_Model_Shipping_Carrier_Abstract
+ * An amount in a UPS rate response
  * @phpstan-type UpsCharge array{CurrencyCode?: string, MonetaryValue?: string}
+ * The rate of one UPS shipping service
  * @phpstan-type UpsRatedShipment array{
  *     Service?: array{Code?: string},
  *     NegotiatedRateCharges?: array{TotalChargesWithTaxes?: UpsCharge, TotalCharge?: UpsCharge},
  *     TotalChargesWithTaxes?: UpsCharge,
  *     TotalCharges?: UpsCharge,
  * }
+ * The data of a UPS rate request, as setRequest() prepares it from the shipping request. The keys with a number
+ * are the field numbers of the old UPS rate form.
  * @phpstan-type RateRequestData array{
  *     '10_action': string,
  *     '13_product': string,
@@ -849,7 +853,7 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
     /**
      * Get allowed shipping methods.
      *
-     * @return array<int|string, string>
+     * @return array<int|string, string> the names of the shipping methods, by method code
      */
     #[\Override]
     public function getAllowedMethods(): array
@@ -1212,7 +1216,7 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
     /**
      * Return container types of carrier
      *
-     * @return array<int|string, string>
+     * @return array<int|string, string> the labels of the container types, by container code
      */
     #[\Override]
     public function getContainerTypes(?\Maho\DataObject $params = null): array
@@ -1269,7 +1273,7 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
     /**
      * Return all container types of carrier
      *
-     * @return array<int|string, string>
+     * @return array<int|string, string> the labels of the container types, by container code
      */
     #[\Override]
     public function getContainerTypesAll(): array
@@ -1286,7 +1290,7 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
     /**
      * Return structured data of containers witch related with shipping methods
      *
-     * @return array<int|string, ContainerFilter>
+     * @return array<int|string, ContainerFilter> the containers of each group of shipping methods
      */
     #[\Override]
     public function getContainerTypesFilter(): array
@@ -1555,8 +1559,8 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
     }
 
     /**
-     * @param array<int|string, float|string> $priceArr
-     * @param array<int|string, float> $costArr
+     * @param array<int|string, float|string> $priceArr the prices, by method code
+     * @param array<int|string, float> $costArr the costs, by method code
      */
     private function setRatePriceData(
         array $priceArr,
@@ -1607,8 +1611,8 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
      * @param UpsRatedShipment $shipElement One RatedShipment entry of the decoded JSON response
      * @param list<string> $allowedMethods
      * @param array<int, string> $allowedCurrencies
-     * @param array<int|string, float> $costArr
-     * @param array<int|string, float|string> $priceArr
+     * @param array<int|string, float> $costArr the costs, by method code
+     * @param array<int|string, float|string> $priceArr the prices, by method code
      */
     private function processShippingRestRateForItem(
         array $shipElement,

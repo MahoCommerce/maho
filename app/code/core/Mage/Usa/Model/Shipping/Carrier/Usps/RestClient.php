@@ -13,10 +13,15 @@ declare(strict_types=1);
  * The other keys of a response go unread to the cache and the debug log.
  * A request body holds values of the shipping request object of any type. The client gives it unread to json_encode().
  *
+ * The JSON body of a request to the USPS API
  * @phpstan-type UspsRequest array<string, mixed>
+ * An error that the USPS API returns
  * @phpstan-type UspsError array{errors?: list<array{message?: string, detail?: string}>, message?: string}
+ * One rate of a USPS shipping option
  * @phpstan-type UspsRateOption array{totalBasePrice?: float|int, totalPrice?: float|int, rates?: list<array{description?: string}>}
+ * One event of a USPS tracking result
  * @phpstan-type UspsTrackingEvent array{eventType?: string, eventTimestamp?: string, eventCity?: string, eventState?: string, eventZIP?: string, eventCountry?: string}
+ * The decoded JSON body of a response of the USPS API
  * @phpstan-type UspsResponse array{
  *     error?: UspsError,
  *     pricingOptions?: list<array{shippingOptions?: list<array{rateOptions?: list<UspsRateOption>}>}>,
