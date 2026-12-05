@@ -8,17 +8,18 @@
  * @package Mage_Bundle
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Bundle_Model_Resource_Bundle extends Mage_CatalogIndex_Model_Resource_Data_Abstract
 {
     /**
      * Preparing select for getting selection's raw data by product id
      * also can be specified extra parameter for limit which columns should be selected
      *
-     * @param int $productId
-     * @param array $columns
-     * @return Maho\Db\Select
+     * @param list<string> $columns
      */
-    protected function _getSelect($productId, $columns = [])
+    protected function _getSelect(?int $productId, array $columns = []): Maho\Db\Select
     {
         return $this->_getReadAdapter()->select()
             ->from(['bundle_option' => $this->getTable('bundle/option')], ['type', 'option_id'])
@@ -35,10 +36,9 @@ class Mage_Bundle_Model_Resource_Bundle extends Mage_CatalogIndex_Model_Resource
     /**
      * Retrieve selection data for specified product id
      *
-     * @param int $productId
-     * @return array
+     * @return list<array<string, DbValue>>
      */
-    public function getSelectionsData($productId)
+    public function getSelectionsData(?int $productId): array
     {
         return $this->_getReadAdapter()->fetchAll($this->_getSelect(
             $productId,
@@ -71,10 +71,9 @@ class Mage_Bundle_Model_Resource_Bundle extends Mage_CatalogIndex_Model_Resource
     /**
      * Removes specified selections by ids for specified product id
      *
-     * @param int $productId
-     * @param array $ids
+     * @param list<int> $ids
      */
-    public function dropAllUnneededSelections($productId, $ids): void
+    public function dropAllUnneededSelections(int $productId, array $ids): void
     {
         $where = [
             'parent_product_id = ?' => $productId,
@@ -89,11 +88,9 @@ class Mage_Bundle_Model_Resource_Bundle extends Mage_CatalogIndex_Model_Resource
     /**
      * Save product relations
      *
-     * @param int $parentId
-     * @param array $childIds
-     * @return $this
+     * @param array<int> $childIds
      */
-    public function saveProductRelations($parentId, $childIds)
+    public function saveProductRelations(int $parentId, array $childIds): static
     {
         Mage::getResourceSingleton('catalog/product_relation')
             ->processRelations($parentId, $childIds);

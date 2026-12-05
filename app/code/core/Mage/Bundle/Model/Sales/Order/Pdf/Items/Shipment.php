@@ -16,6 +16,8 @@ class Mage_Bundle_Model_Sales_Order_Pdf_Items_Shipment extends Mage_Bundle_Model
 
     /**
      * Get bundle children items for display in shipment
+     *
+     * @return list<Mage_Sales_Model_Order_Invoice_Item|Mage_Sales_Model_Order_Shipment_Item|Mage_Sales_Model_Order_Creditmemo_Item>
      */
     public function getBundleChildren(): array
     {
@@ -37,6 +39,9 @@ class Mage_Bundle_Model_Sales_Order_Pdf_Items_Shipment extends Mage_Bundle_Model
 
     /**
      * Get bundle options for display
+     *
+     * @param \Maho\DataObject $item
+     * @return array<int|string, array<string, mixed>>
      */
     #[\Override]
     public function getBundleOptions($item = null): array

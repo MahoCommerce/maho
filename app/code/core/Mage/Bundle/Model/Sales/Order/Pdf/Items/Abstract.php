@@ -11,12 +11,12 @@
 abstract class Mage_Bundle_Model_Sales_Order_Pdf_Items_Abstract extends Mage_Sales_Model_Order_Pdf_Items_Abstract
 {
     /**
-     * Getting all available children for Invoice, Shipmen or Creditmemo item
+     * Return the items of the invoice, the shipment or the credit memo of $item that belong to the same bundle as
+     * $item, by order item ID.
      *
-     * @param \Maho\DataObject $item
-     * @return array
+     * @return array<int, Mage_Sales_Model_Order_Invoice_Item|Mage_Sales_Model_Order_Shipment_Item|Mage_Sales_Model_Order_Creditmemo_Item>|null
      */
-    public function getChilds($item): ?array
+    public function getChilds(\Maho\DataObject $item): ?array
     {
         $orderItems = [];
         $itemsArray = [];
@@ -141,15 +141,11 @@ abstract class Mage_Bundle_Model_Sales_Order_Pdf_Items_Abstract extends Mage_Sal
      * Retrieve Bundle Options
      *
      * @param \Maho\DataObject $item
+     * @return array<int|string, array<string, mixed>>
      */
     public function getBundleOptions($item = null): array
     {
-        $options = $this->getOrderItem()->getProductOptions();
-        if (!$options) {
-            return $options['bundle_options'] ?? [];
-        }
-
-        return $options['bundle_options'] ?? [];
+        return $this->getOrderItem()->getProductOptions()['bundle_options'] ?? [];
     }
 
     /**
@@ -174,6 +170,7 @@ abstract class Mage_Bundle_Model_Sales_Order_Pdf_Items_Abstract extends Mage_Sal
      * Retrieve Order options
      *
      * @param \Maho\DataObject $item
+     * @return list<array<string, mixed>>
      */
     public function getOrderOptions($item = null): array
     {

@@ -109,11 +109,7 @@ class Mage_Bundle_Block_Sales_Order_Items_Renderer extends Mage_Sales_Block_Orde
         return null;
     }
 
-    /**
-     * @param Mage_Sales_Model_Order_Item $item
-     * @return string
-     */
-    public function getValueHtml($item)
+    public function getValueHtml(Mage_Sales_Model_Order_Item|Mage_Sales_Model_Order_Invoice_Item|Mage_Sales_Model_Order_Shipment_Item|Mage_Sales_Model_Order_Creditmemo_Item $item): string
     {
         if ($attributes = $this->getSelectionAttributes($item)) {
             return sprintf('%d', $attributes['qty']) . ' x '
@@ -124,12 +120,12 @@ class Mage_Bundle_Block_Sales_Order_Items_Renderer extends Mage_Sales_Block_Orde
     }
 
     /**
-     * Getting all available children for Invoice, Shipment or Credit Memo item
+     * Return the items of the invoice, the shipment or the credit memo of $item that belong to the same bundle as
+     * $item, by order item ID.
      *
-     * @param \Maho\DataObject $item
-     * @return array
+     * @return array<int, Mage_Sales_Model_Order_Invoice_Item|Mage_Sales_Model_Order_Shipment_Item|Mage_Sales_Model_Order_Creditmemo_Item>|null
      */
-    public function getChilds($item)
+    public function getChilds(Mage_Sales_Model_Order_Invoice_Item|Mage_Sales_Model_Order_Shipment_Item|Mage_Sales_Model_Order_Creditmemo_Item $item): ?array
     {
         $orderItems = [];
         $itemsArray = [];

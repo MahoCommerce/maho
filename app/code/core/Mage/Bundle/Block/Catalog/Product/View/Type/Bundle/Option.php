@@ -20,9 +20,9 @@ class Mage_Bundle_Block_Catalog_Product_View_Type_Bundle_Option extends Mage_Bun
     /**
      * Store preconfigured options
      *
-     * @var int|array|string|null
+     * @var int|string|array<int|string>|null
      */
-    protected $_selectedOptions = null;
+    protected int|string|array|null $_selectedOptions = null;
 
     /**
      * Show if option has a single selection
@@ -49,11 +49,11 @@ class Mage_Bundle_Block_Catalog_Product_View_Type_Bundle_Option extends Mage_Bun
     }
 
     /**
-     * Retrieve default values for template
+     * Return the default quantity of the option, and whether the customer can change it.
      *
-     * @return array
+     * @return array{float|int, bool|null}
      */
-    protected function _getDefaultValues()
+    protected function _getDefaultValues(): array
     {
         $option             = $this->getOption();
         $default            = $option->getDefaultSelection();
@@ -89,9 +89,9 @@ class Mage_Bundle_Block_Catalog_Product_View_Type_Bundle_Option extends Mage_Bun
     /**
      * Collect selected options
      *
-     * @return int|array|string
+     * @return int|string|array<int|string>
      */
-    protected function _getSelectedOptions()
+    protected function _getSelectedOptions(): int|string|array
     {
         if (is_null($this->_selectedOptions)) {
             $this->_selectedOptions = [];

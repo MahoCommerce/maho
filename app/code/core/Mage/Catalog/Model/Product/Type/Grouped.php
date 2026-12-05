@@ -111,13 +111,11 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
     }
 
     /**
-     * Retrieve parent ids array by requered child
-     *
-     * @param int|array $childId
-     * @return array
+     * @param int|string|array<int|string> $childId
+     * @return list<int|string>
      */
     #[\Override]
-    public function getParentIdsByChild($childId)
+    public function getParentIdsByChild(int|string|array $childId): array
     {
         return Mage::getResourceSingleton('catalog/product_link')
             ->getParentIdsByChild(

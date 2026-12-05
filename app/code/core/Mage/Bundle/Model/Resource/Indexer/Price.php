@@ -33,7 +33,7 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
     /**
      * Reindex temporary (price result data) for defined product(s)
      *
-     * @param int|array $entityIds
+     * @param int|array<mixed> $entityIds
      */
     #[\Override]
     public function reindexEntity($entityIds): static
@@ -118,11 +118,9 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
     /**
      * Prepare temporary price index data for bundle products by price type
      *
-     * @param int $priceType
-     * @param int|array $entityIds the entity ids limitatation
-     * @return $this
+     * @param int|array<mixed>|null $entityIds the entity ids limitatation
      */
-    protected function _prepareBundlePriceByType($priceType, $entityIds = null)
+    protected function _prepareBundlePriceByType(int $priceType, int|array|null $entityIds = null): static
     {
         $write = $this->_getWriteAdapter();
         $table = $this->_getBundlePriceTable();
@@ -515,10 +513,9 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
     /**
      * Prepare temporary index price for bundle products
      *
-     * @param int|array $entityIds  the entity ids limitation
-     * @return $this
+     * @param int|array<mixed>|null $entityIds  the entity ids limitation
      */
-    protected function _prepareBundlePrice($entityIds = null)
+    protected function _prepareBundlePrice(int|array|null $entityIds = null): static
     {
         $this->_prepareTierPriceIndex($entityIds);
         $this->_prepareGroupPriceIndex($entityIds);
@@ -558,10 +555,9 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
      *
      * @see Mage_Catalog_Model_Resource_Product_Indexer_Price::_prepareTierPriceIndex
      *
-     * @param int|array $entityIds
-     * @return $this
+     * @param int|array<mixed>|null $entityIds
      */
-    protected function _prepareTierPriceIndex($entityIds = null)
+    protected function _prepareTierPriceIndex(int|array|null $entityIds = null): static
     {
         $adapter = $this->_getWriteAdapter();
 
@@ -620,10 +616,9 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
      *
      * @see Mage_Catalog_Model_Resource_Product_Indexer_Price::_prepareGroupPriceIndex
      *
-     * @param int|array $entityIds
-     * @return $this
+     * @param int|array<mixed>|null $entityIds
      */
-    protected function _prepareGroupPriceIndex($entityIds = null)
+    protected function _prepareGroupPriceIndex(int|array|null $entityIds = null): static
     {
         $adapter = $this->_getWriteAdapter();
 

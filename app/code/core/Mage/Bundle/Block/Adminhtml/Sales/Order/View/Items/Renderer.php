@@ -104,9 +104,9 @@ class Mage_Bundle_Block_Adminhtml_Sales_Order_View_Items_Renderer extends Mage_A
     }
 
     /**
-     * @return array
+     * @return list<array<string, mixed>>
      */
-    public function getOrderOptions()
+    public function getOrderOptions(): array
     {
         $result = [];
         if ($options = $this->getItem()->getProductOptions()) {

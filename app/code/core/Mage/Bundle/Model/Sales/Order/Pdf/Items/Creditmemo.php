@@ -14,6 +14,9 @@ class Mage_Bundle_Model_Sales_Order_Pdf_Items_Creditmemo extends Mage_Bundle_Mod
         $this->setTemplate('sales/order/pdf/creditmemo/items/bundle.phtml');
     }
 
+    /**
+     * @return list<Mage_Sales_Model_Order_Invoice_Item|Mage_Sales_Model_Order_Shipment_Item|Mage_Sales_Model_Order_Creditmemo_Item>
+     */
     public function getBundleChildren(): array
     {
         $children = $this->getChilds($this->getItem());
@@ -31,6 +34,10 @@ class Mage_Bundle_Model_Sales_Order_Pdf_Items_Creditmemo extends Mage_Bundle_Mod
         return $bundleChildren;
     }
 
+    /**
+     * @param \Maho\DataObject $item
+     * @return array<int|string, array<string, mixed>>
+     */
     #[\Override]
     public function getBundleOptions($item = null): array
     {

@@ -151,16 +151,13 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
     }
 
     /**
-     * Retrieve Price considering tier price
+     * Return the minimal and the maximal price of the bundle $product. When $which is 'min' or 'max', return only
+     * that price.
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param string|null $which
-     * @param bool|null $includeTax
-     * @param bool $takeTierPrice
-     * @return float|array
+     * @return ($which is 'min'|'max' ? float : array{float, float})
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getTotalPrices($product, $which = null, $includeTax = null, $takeTierPrice = true)
+    public function getTotalPrices(Mage_Catalog_Model_Product $product, ?string $which = null, ?bool $includeTax = null, bool $takeTierPrice = true): float|array
     {
         $this->_isPricesCalculatedByIndex = ($product->getData('min_price') && $product->getData('max_price'));
         /** @var Mage_Tax_Helper_Data $taxHelper */
@@ -242,9 +239,8 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
             $selectionPricesWithTax = $this->_getSelectionPrices($product, $option, $takeTierPrice, true);
 
             if (count($selectionPrices)) {
-                $selectionMinPrice = is_array($selectionPrices) ? min($selectionPrices) : $selectionPrices;
-                $selectMinPriceWithTax = is_array($selectionPricesWithTax)
-                    ? min($selectionPricesWithTax) : $selectionPricesWithTax;
+                $selectionMinPrice = min($selectionPrices);
+                $selectMinPriceWithTax = min($selectionPricesWithTax);
                 if ($option->getRequired()) {
                     $minimalPrice += $selectionMinPrice;
                     $minimalPriceWithTax += $selectMinPriceWithTax;
@@ -310,14 +306,10 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
     /**
      * Get all prices for bundle option selection
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param Mage_Bundle_Model_Option $option
-     * @param bool $takeTierPrice
-     * @param bool|null $includeTax
-     * @return array
+     * @return list<float>
      * @throws Mage_Core_Model_Store_Exception
      */
-    protected function _getSelectionPrices($product, $option, $takeTierPrice, $includeTax)
+    protected function _getSelectionPrices(Mage_Catalog_Model_Product $product, Mage_Bundle_Model_Option $option, bool $takeTierPrice, ?bool $includeTax): array
     {
         $selectionPrices = [];
         /** @var Mage_Tax_Helper_Data $taxHelper */
@@ -577,11 +569,11 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
      *
      * @param float|null $qty
      * @param Mage_Catalog_Model_Product $product
-     * @return float|array
+     * @return float|array<int, array<string, mixed>>
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function getTierPrice($qty, $product)
+    public function getTierPrice($qty, $product): float|array
     {
         $allGroups = Mage_Customer_Model_Group::CUST_GROUP_ALL;
         $prices = $product->getData('tier_price');
@@ -596,7 +588,7 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
 
         if (is_null($prices) || !is_array($prices)) {
             if (!is_null($qty)) {
-                return 0;
+                return 0.0;
             }
             return [[
                 'price' => 0,
@@ -637,7 +629,7 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
                 }
             }
 
-            return $prevPrice;
+            return (float) $prevPrice;
         }
 
         $qtyCache = [];
@@ -942,10 +934,9 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
     /**
      * Get all custom option values prices
      *
-     * @param Mage_Catalog_Model_Product_Option $option
-     * @return array
+     * @return list<float|int>
      */
-    protected function _getCustomOptionValuesPrices($option)
+    protected function _getCustomOptionValuesPrices(Mage_Catalog_Model_Product_Option $option): array
     {
         $values = $option->getValues();
         $prices = [];

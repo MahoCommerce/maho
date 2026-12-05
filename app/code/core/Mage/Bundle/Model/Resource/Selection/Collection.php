@@ -92,10 +92,9 @@ class Mage_Bundle_Model_Resource_Selection_Collection extends Mage_Catalog_Model
     /**
      * Apply option ids filter to collection
      *
-     * @param array $optionIds
-     * @return $this
+     * @param array<int|string> $optionIds
      */
-    public function setOptionIdsFilter($optionIds)
+    public function setOptionIdsFilter(array $optionIds): static
     {
         if (!empty($optionIds)) {
             $this->getSelect()->where('selection.option_id IN (?)', $optionIds);
@@ -106,10 +105,9 @@ class Mage_Bundle_Model_Resource_Selection_Collection extends Mage_Catalog_Model
     /**
      * Apply selection ids filter to collection
      *
-     * @param array $selectionIds
-     * @return $this
+     * @param array<int|string> $selectionIds
      */
-    public function setSelectionIdsFilter($selectionIds)
+    public function setSelectionIdsFilter(array $selectionIds): static
     {
         if (!empty($selectionIds)) {
             $this->getSelect()->where('selection.selection_id IN (?)', $selectionIds);

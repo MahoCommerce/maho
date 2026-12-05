@@ -105,12 +105,9 @@ class Mage_Bundle_Model_Resource_Option_Collection extends Mage_Core_Model_Resou
      * stripBefore - indicates to reload
      * appendAll - indicates do we need to filter by saleable and required custom options
      *
-     * @param Mage_Bundle_Model_Resource_Selection_Collection $selectionsCollection
-     * @param bool $stripBefore
-     * @param bool $appendAll
-     * @return array
+     * @return array<array-key, Mage_Bundle_Model_Option>
      */
-    public function appendSelections($selectionsCollection, $stripBefore = false, $appendAll = true)
+    public function appendSelections(Mage_Bundle_Model_Resource_Selection_Collection $selectionsCollection, bool $stripBefore = false, bool $appendAll = true): array
     {
         if ($stripBefore) {
             $this->_stripSelections();
@@ -150,16 +147,11 @@ class Mage_Bundle_Model_Resource_Option_Collection extends Mage_Core_Model_Resou
     /**
      * Sets filter by option id
      *
-     * @param array|int $ids
-     * @return $this
+     * @param array<int|string> $ids
      */
-    public function setIdFilter($ids)
+    public function setIdFilter(array $ids): static
     {
-        if (is_array($ids)) {
-            $this->addFieldToFilter('main_table.option_id', ['in' => $ids]);
-        } elseif ($ids != '') {
-            $this->addFieldToFilter('main_table.option_id', $ids);
-        }
+        $this->addFieldToFilter('main_table.option_id', ['in' => $ids]);
         return $this;
     }
 
