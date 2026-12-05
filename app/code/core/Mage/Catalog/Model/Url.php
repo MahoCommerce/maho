@@ -554,7 +554,7 @@ class Mage_Catalog_Model_Url
             if ($products && !isset($chunkCategories[$storeRootCategoryId])) {
                 $rootCategory ??= $this->getResource()->getCategory($storeRootCategoryId, $storeId);
             }
-            $this->_rewrites = $products ? $this->getResource()->prepareRewrites($storeId, false, array_keys($products)) : [];
+            $this->_rewrites = $products ? $this->getResource()->prepareRewrites($storeId, [], array_keys($products)) : [];
 
             foreach ($chunkIds as $productId) {
                 $product = $products[$productId] ?? null;
@@ -607,7 +607,7 @@ class Mage_Catalog_Model_Url
                 break;
             }
 
-            $this->_rewrites = $this->getResource()->prepareRewrites($storeId, false, array_keys($products));
+            $this->_rewrites = $this->getResource()->prepareRewrites($storeId, [], array_keys($products));
 
             $loadCategories = [];
             foreach ($products as $product) {

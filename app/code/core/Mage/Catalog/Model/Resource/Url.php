@@ -203,11 +203,11 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Prepare rewrites for condition
      *
-     * @param list<int>|false|null $categoryIds null selects the rewrites without category, false does not filter
+     * @param list<int>|null $categoryIds null selects the rewrites without category, an empty list does not filter
      * @param list<int>|null $productIds null selects the rewrites without product
      * @return array<string, \Maho\DataObject> the rewrites by ID path
      */
-    public function prepareRewrites(int $storeId, array|false|null $categoryIds = null, ?array $productIds = null): array
+    public function prepareRewrites(int $storeId, ?array $categoryIds = null, ?array $productIds = null): array
     {
         $rewrites   = [];
         $adapter    = $this->_getWriteAdapter();
@@ -218,7 +218,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
         $bind = ['store_id' => $storeId];
         if ($categoryIds === null) {
             $select->where('category_id IS NULL');
-        } elseif ($categoryIds) {
+        } elseif ($categoryIds !== []) {
             $catIds = $categoryIds;
 
             // Check maybe we request products and root category id is within categoryIds,
