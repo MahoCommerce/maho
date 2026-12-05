@@ -225,6 +225,7 @@ abstract class Mage_Adminhtml_Controller_Eav_Set extends Mage_Adminhtml_Controll
     }
 
     /**
+     * @param array<string, mixed> $data
      * @throws Mage_Core_Exception_Conflict
      */
     #[\Deprecated('Mage_Eav_Service_Attribute_Set::saveTree() makes this check')]
@@ -234,6 +235,7 @@ abstract class Mage_Adminhtml_Controller_Eav_Set extends Mage_Adminhtml_Controll
     }
 
     /**
+     * @param array<string, mixed> $data
      * @return list<Mage_Eav_Model_Entity_Attribute_Abstract>
      */
     #[\Deprecated('Use Mage_Eav_Service_Attribute_Set::getRemovedAttributes()')]

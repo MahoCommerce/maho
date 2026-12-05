@@ -10,6 +10,9 @@
 
 class Mage_Adminhtml_Model_System_Config_Source_Frequency
 {
+    /**
+     * @return list<array{value: string, label: string}>
+     */
     public function toOptionArray(): array
     {
         return [

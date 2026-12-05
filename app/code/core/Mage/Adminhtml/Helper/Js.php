@@ -27,10 +27,11 @@ class Mage_Adminhtml_Helper_Js extends Mage_Core_Helper_Js
      *   2 => [...],
      * ]
      *
-     * @param   string $encoded
-     * @return  array
+     * The values of an entry are its strings, as the grid serializer posts them. Other values are ignored.
+     *
+     * @return list<int>|array<int, array<int|string, string>> the IDs, or the fields of each ID, by ID
      */
-    public function decodeGridSerializedInput($encoded)
+    public function decodeGridSerializedInput(string $encoded): array
     {
         $isSimplified = !str_contains($encoded, '=');
         $result = [];
@@ -38,10 +39,10 @@ class Mage_Adminhtml_Helper_Js extends Mage_Core_Helper_Js
         foreach ($decoded as $key => $value) {
             if (is_numeric($key)) {
                 if ($isSimplified) {
-                    $result[] = $key;
+                    $result[] = (int) $key;
                 } else {
-                    $result[$key] = null;
-                    parse_str(base64_decode($value), $result[$key]);
+                    parse_str(base64_decode($value), $fields);
+                    $result[(int) $key] = array_filter($fields, is_string(...));
                 }
             }
         }

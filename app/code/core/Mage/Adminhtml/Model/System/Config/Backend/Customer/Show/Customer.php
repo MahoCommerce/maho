@@ -28,9 +28,9 @@ class Mage_Adminhtml_Model_System_Config_Backend_Customer_Show_Customer extends 
     /**
      * Retrieve attribute objects
      *
-     * @return array
+     * @return list<Mage_Eav_Model_Entity_Attribute_Abstract|false>
      */
-    protected function _getAttributeObjects()
+    protected function _getAttributeObjects(): array
     {
         return [
             Mage::getSingleton('eav/config')->getAttribute('customer', $this->_getAttributeCode()),
