@@ -15,10 +15,9 @@ class Mage_Reports_Model_Resource_Tag_Collection extends Mage_Tag_Model_Resource
     /**
      * Add tag popularity to select by specified store ids
      *
-     * @param int|array $storeIds
-     * @return $this
+     * @param int|string|array<int|string> $storeIds The store ID or IDs to count the tags of, all the stores when empty
      */
-    public function addPopularity($storeIds)
+    public function addPopularity(int|string|array $storeIds): static
     {
         $select = $this->getSelect()
             ->joinLeft(
