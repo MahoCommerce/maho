@@ -123,20 +123,16 @@ class Mage_Catalog_Model_Resource_Product_Status extends Mage_Core_Model_Resourc
      * Retrieve Product(s) status for store
      * Return array where key is a product_id, value - status
      *
-     * @param int|string|array<int|string> $productIds
-     * @return array<int, int>
+     * @param list<int> $productIds
+     * @return array<int, int> the statuses by product ID, -1 for a product that has no status
      */
-    public function getProductStatus(int|string|array $productIds, int|string|null $storeId = null): array
+    public function getProductStatus(array $productIds, ?int $storeId = null): array
     {
         $statuses = [];
 
         $attribute      = $this->_getProductAttribute('status');
         $attributeTable = $attribute->getBackend()->getTable();
         $adapter        = $this->_getReadAdapter();
-
-        if (!is_array($productIds)) {
-            $productIds = [$productIds];
-        }
 
         if ($storeId === null || $storeId == Mage_Catalog_Model_Abstract::DEFAULT_STORE_ID) {
             $select = $adapter->select()
@@ -167,11 +163,7 @@ class Mage_Catalog_Model_Resource_Product_Status extends Mage_Core_Model_Resourc
         }
 
         foreach ($productIds as $productId) {
-            if (isset($rows[$productId])) {
-                $statuses[(int) $productId] = (int) $rows[$productId];
-            } else {
-                $statuses[(int) $productId] = -1;
-            }
+            $statuses[$productId] = isset($rows[$productId]) ? (int) $rows[$productId] : -1;
         }
 
         return $statuses;

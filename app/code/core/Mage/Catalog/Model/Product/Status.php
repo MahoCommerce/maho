@@ -67,7 +67,7 @@ class Mage_Catalog_Model_Product_Status extends Mage_Core_Model_Abstract
     /**
      * Retrieve option array
      *
-     * @return array<int, string>
+     * @return array<int, string> the labels, by status
      */
     public static function getOptionArray(): array
     {
@@ -171,10 +171,10 @@ class Mage_Catalog_Model_Product_Status extends Mage_Core_Model_Abstract
      * Retrieve Product(s) status for store
      * Return array where key is product, value - status
      *
-     * @param int|string|array<int|string> $productIds
-     * @return array<int, int>
+     * @param list<int> $productIds
+     * @return array<int, int> the statuses by product ID, -1 for a product that has no status
      */
-    public function getProductStatus(int|string|array $productIds, int|string|null $storeId = null): array
+    public function getProductStatus(array $productIds, ?int $storeId = null): array
     {
         return $this->getResource()->getProductStatus($productIds, $storeId);
     }

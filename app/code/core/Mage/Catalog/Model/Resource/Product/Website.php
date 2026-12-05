@@ -29,8 +29,8 @@ class Mage_Catalog_Model_Resource_Product_Website extends Mage_Core_Model_Resour
     /**
      * Removes products from websites
      *
-     * @param list<int|string> $websiteIds
-     * @param list<int|string> $productIds
+     * @param array<int|string> $websiteIds
+     * @param list<int> $productIds
      * @return $this
      * @throws Exception
      */
@@ -64,8 +64,8 @@ class Mage_Catalog_Model_Resource_Product_Website extends Mage_Core_Model_Resour
      *
      * @throws Exception
      *
-     * @param list<int|string> $websiteIds
-     * @param list<int|string> $productIds
+     * @param array<int|string> $websiteIds
+     * @param list<int> $productIds
      */
     public function addProducts(array $websiteIds, array $productIds): static
     {
@@ -111,10 +111,10 @@ class Mage_Catalog_Model_Resource_Product_Website extends Mage_Core_Model_Resour
     /**
      * Retrieve product(s) website ids.
      *
-     * @param int|string|array<int|string> $productIds
-     * @return array<int, list<int>>
+     * @param list<int> $productIds
+     * @return array<int, list<int>> the website IDs by product ID
      */
-    public function getWebsites(int|string|array $productIds): array
+    public function getWebsites(array $productIds): array
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getMainTable(), ['product_id', 'website_id'])
