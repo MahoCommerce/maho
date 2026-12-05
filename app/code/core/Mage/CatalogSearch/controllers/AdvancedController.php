@@ -13,6 +13,8 @@
  *
  * @package    Mage_CatalogSearch
  * @module     Catalog
+ *
+ * @phpstan-import-type SearchValue from Mage_CatalogSearch_Model_Advanced
  */
 
 class Mage_CatalogSearch_AdvancedController extends Mage_Core_Controller_Front_Action
@@ -40,7 +42,7 @@ class Mage_CatalogSearch_AdvancedController extends Mage_Core_Controller_Front_A
 
         $this->loadLayout();
         try {
-            Mage::getSingleton('catalogsearch/advanced')->addFilters($this->getRequest()->getQuery());
+            Mage::getSingleton('catalogsearch/advanced')->addFilters($this->_getSearchValues());
         } catch (Mage_Core_Exception $e) {
             Mage::getSingleton('catalogsearch/session')->addError($e->getMessage());
             $this->_redirectError(
@@ -52,5 +54,19 @@ class Mage_CatalogSearch_AdvancedController extends Mage_Core_Controller_Front_A
         }
         $this->_initLayoutMessages('catalog/session');
         $this->renderLayout();
+    }
+
+    /**
+     * Return the query parameters of the request. In each array value, keep only the strings: the form sends no nested arrays.
+     *
+     * @return array<int|string, SearchValue>
+     */
+    protected function _getSearchValues(): array
+    {
+        $values = [];
+        foreach ($this->getRequest()->getQuery() as $code => $value) {
+            $values[$code] = is_array($value) ? array_filter($value, is_string(...)) : $value;
+        }
+        return $values;
     }
 }

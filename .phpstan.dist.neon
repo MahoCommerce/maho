@@ -47,7 +47,6 @@ parameters:
         -
             identifier: missingType.iterableValue
             paths:
-                - app/code/core/Mage/Admin/*
                 - app/code/core/Mage/Adminhtml/Block/Cache/Grid.php
                 - app/code/core/Mage/Adminhtml/Block/Cache/Notifications.php
                 - app/code/core/Mage/Adminhtml/Block/Catalog/Category/Tab/Attributes.php
@@ -230,9 +229,7 @@ parameters:
                 - app/code/core/Mage/Adminhtml/controllers/System/ConfigController.php
                 - app/code/core/Mage/Bundle/*
                 - app/code/core/Mage/Catalog/*
-                - app/code/core/Mage/CatalogIndex/*
                 - app/code/core/Mage/CatalogRule/*
-                - app/code/core/Mage/CatalogSearch/*
                 - app/code/core/Mage/ConfigurableSwatches/*
                 - app/code/core/Mage/Core/Block/Abstract.php
                 - app/code/core/Mage/Core/Block/Html/Link.php
@@ -273,14 +270,9 @@ parameters:
                 - app/code/core/Mage/Core/Model/Template.php
                 - app/code/core/Mage/Core/Model/Translate.php
                 - app/code/core/Mage/Core/Model/Url.php
-                - app/code/core/Mage/Downloadable/*
                 - app/code/core/Mage/GoogleAnalytics/*
                 - app/code/core/Mage/Log/*
                 - app/code/core/Mage/Page/*
-                - app/code/core/Mage/Payment/*
                 - app/code/core/Mage/Rss/*
                 - app/code/core/Mage/Sales/*
-                - app/code/core/Mage/SalesRule/*
                 - app/code/core/Mage/Shipping/*
-                - app/code/core/Mage/Usa/*
-                - app/code/core/Mage/Widget/*

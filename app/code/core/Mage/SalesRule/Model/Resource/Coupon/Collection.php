@@ -43,9 +43,9 @@ class Mage_SalesRule_Model_Resource_Coupon_Collection extends Mage_Core_Model_Re
     /**
      * Add rule IDs to filter
      *
-     * @return $this
+     * @param list<int> $ruleIds
      */
-    public function addRuleIdsToFilter(array $ruleIds)
+    public function addRuleIdsToFilter(array $ruleIds): static
     {
         $this->addFieldToFilter('rule_id', ['in' => $ruleIds]);
         return $this;
