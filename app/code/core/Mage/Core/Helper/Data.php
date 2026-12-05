@@ -872,21 +872,17 @@ XML;
      *
      * @template TKey of array-key
      * @param array<TKey, string|int|float|null> $data
-     * @return array<TKey, string|int|float|null>
+     * @return array<TKey, string>
      */
-    public function getEscapedCSVData(array $data)
+    public function getEscapedCSVData(array $data): array
     {
-        if (Mage::getStoreConfigFlag(Mage_ImportExport_Model_Export_Adapter_Csv::CONFIG_ESCAPING_FLAG)) {
-            foreach ($data as $key => $value) {
-                $value = (string) $value;
-
-                $firstLetter = substr($value, 0, 1);
-                if ($firstLetter && in_array($firstLetter, ['=', '+', '-', '@'])) {
-                    $data[$key] = ' ' . $value;
-                }
-            }
+        $escape = Mage::getStoreConfigFlag(Mage_ImportExport_Model_Export_Adapter_Csv::CONFIG_ESCAPING_FLAG);
+        $result = [];
+        foreach ($data as $key => $value) {
+            $value = (string) $value;
+            $result[$key] = $escape && in_array(substr($value, 0, 1), ['=', '+', '-', '@'], true) ? ' ' . $value : $value;
         }
-        return $data;
+        return $result;
     }
 
     /**
