@@ -8,6 +8,9 @@
  * @package Mage_Sales
  */
 
+/**
+ * @extends Mage_Sales_Model_Order_Total_Config_Base<Mage_Sales_Model_Order_Invoice_Total_Abstract>
+ */
 class Mage_Sales_Model_Order_Invoice_Config extends Mage_Sales_Model_Order_Total_Config_Base
 {
     /**
@@ -17,6 +20,9 @@ class Mage_Sales_Model_Order_Invoice_Config extends Mage_Sales_Model_Order_Total
      */
     #[\Override]
     protected $_collectorsCacheKey = 'sorted_order_invoice_collectors';
+
+    #[\Override]
+    protected string $_totalModelClass = Mage_Sales_Model_Order_Invoice_Total_Abstract::class;
 
     public function __construct()
     {

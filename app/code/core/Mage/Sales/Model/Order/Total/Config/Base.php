@@ -9,7 +9,8 @@
  */
 
 /**
- * @extends Mage_Sales_Model_Config_Ordered<Mage_Sales_Model_Order_Total_Abstract>
+ * @template TTotal of Mage_Sales_Model_Order_Total_Abstract = Mage_Sales_Model_Order_Total_Abstract
+ * @extends Mage_Sales_Model_Config_Ordered<TTotal>
  */
 class Mage_Sales_Model_Order_Total_Config_Base extends Mage_Sales_Model_Config_Ordered
 {
@@ -24,9 +25,16 @@ class Mage_Sales_Model_Order_Total_Config_Base extends Mage_Sales_Model_Config_O
     /**
      * Total models list
      *
-     * @var array
+     * @var array<string, TTotal>
      */
-    protected $_totalModels = [];
+    protected array $_totalModels = [];
+
+    /**
+     * Class that each total model must extend
+     *
+     * @var class-string<TTotal>
+     */
+    protected string $_totalModelClass = Mage_Sales_Model_Order_Total_Abstract::class;
 
     /**
      * Configuration path where to collect registered totals
@@ -48,6 +56,9 @@ class Mage_Sales_Model_Order_Total_Config_Base extends Mage_Sales_Model_Config_O
         if (!$model instanceof Mage_Sales_Model_Order_Total_Abstract) {
             Mage::throwException(Mage::helper('sales')->__('Total model should be extended from Mage_Sales_Model_Order_Total_Abstract.'));
         }
+        if (!$model instanceof $this->_totalModelClass) {
+            throw new LogicException(sprintf('The total model %s must extend %s.', $class, $this->_totalModelClass));
+        }
 
         $model->setCode($totalCode);
         $model->setTotalConfigNode($totalConfig);
@@ -59,9 +70,9 @@ class Mage_Sales_Model_Order_Total_Config_Base extends Mage_Sales_Model_Config_O
     /**
      * Retrieve total calculation models
      *
-     * @return array
+     * @return array<string, TTotal>
      */
-    public function getTotalModels()
+    public function getTotalModels(): array
     {
         if (empty($this->_totalModels)) {
             $this->_initModels();

@@ -21,9 +21,9 @@ class Mage_Sales_Model_Quote_Address_Total_Collector extends Mage_Sales_Model_Co
     /**
      * Total models array ordered for right display sequence
      *
-     * @var array
+     * @var array<int, Mage_Sales_Model_Quote_Address_Total_Abstract>
      */
-    protected $_retrievers = [];
+    protected array $_retrievers = [];
 
     /**
      * Corresponding store object
@@ -51,9 +51,9 @@ class Mage_Sales_Model_Quote_Address_Total_Collector extends Mage_Sales_Model_Co
     /**
      * Init corresponding total models
      *
-     * @param array $options
+     * @param array{store?: Mage_Core_Model_Store} $options
      */
-    public function __construct($options)
+    public function __construct(array $options)
     {
         parent::__construct();
         if (isset($options['store'])) {
@@ -69,9 +69,9 @@ class Mage_Sales_Model_Quote_Address_Total_Collector extends Mage_Sales_Model_Co
     /**
      * Get total models array ordered for right calculation logic
      *
-     * @return array
+     * @return array<string, Mage_Sales_Model_Quote_Address_Total_Abstract>
      */
-    public function getCollectors()
+    public function getCollectors(): array
     {
         return $this->_collectors;
     }
@@ -79,9 +79,9 @@ class Mage_Sales_Model_Quote_Address_Total_Collector extends Mage_Sales_Model_Co
     /**
      * Get total models array ordered for right display sequence
      *
-     * @return array
+     * @return array<int, Mage_Sales_Model_Quote_Address_Total_Abstract>
      */
-    public function getRetrievers()
+    public function getRetrievers(): array
     {
         return $this->_retrievers;
     }
