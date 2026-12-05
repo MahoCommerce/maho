@@ -57,14 +57,14 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
     /**
      * List of available order fields
      *
-     * @var array<string, ?string>
+     * @var array<string, ?string> the labels of the sort orders, by attribute code
      */
     protected array $_availableOrder = [];
 
     /**
      * List of available view types
      *
-     * @var array<string, string>
+     * @var array<string, string> the labels of the view modes, by mode
      */
     protected array $_availableMode = [];
 
@@ -106,7 +106,7 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
     /**
      * Available page limits for different list modes
      *
-     * @var array<string, array<int|string, string>>
+     * @var array<string, array<int|string, string>> the labels of the page sizes of each view mode, by mode and page size, such as 12 or 'all'
      */
     protected array $_availableLimit = [];
 
@@ -392,7 +392,7 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
     /**
      * Retrieve available Order fields list
      *
-     * @return array<string, ?string>
+     * @return array<string, ?string> the labels of the sort orders, by attribute code
      */
     public function getAvailableOrders(): array
     {
@@ -402,7 +402,7 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
     /**
      * Set Available order fields list
      *
-     * @param array<string, ?string> $orders
+     * @param array<string, ?string> $orders the labels of the sort orders, by attribute code
      * @return $this
      */
     public function setAvailableOrders(array $orders): static
@@ -526,7 +526,7 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
     /**
      * Retrieve availables view modes
      *
-     * @return array<string, string>
+     * @return array<string, string> the labels of the view modes, by mode
      */
     public function getModes(): array
     {
@@ -536,7 +536,7 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
     /**
      * Set available view modes list
      *
-     * @param array<string, string> $modes
+     * @param array<string, string> $modes the labels of the view modes, by mode
      * @return $this
      */
     public function setModes(array $modes): static
@@ -662,7 +662,7 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
     /**
      * Retrieve available limits for current view mode
      *
-     * @return array<int|string, int|string>
+     * @return array<int|string, int|string> the labels of the page sizes, by page size, such as 12 or 'all'
      */
     public function getAvailableLimit(): array
     {
@@ -676,7 +676,7 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
     /**
      * Retrieve available limits for specified view mode
      *
-     * @return array<int|string, string>
+     * @return array<int|string, string> the labels of the page sizes, by page size, such as 12 or 'all'
      */
     protected function _getAvailableLimit(string $mode): array
     {

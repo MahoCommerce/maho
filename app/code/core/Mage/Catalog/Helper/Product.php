@@ -6,10 +6,14 @@
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Catalog
- * @phpstan-import-type StringTree from \Maho\Simplexml\Element
- * @phpstan-type InputTypeModels array{backend_model?: string, source_model?: string, frontend_model?: string}
  */
 
+/**
+ * @phpstan-import-type StringTree from \Maho\Simplexml\Element
+ *
+ * The default models of an attribute input type, as class aliases.
+ * @phpstan-type InputTypeModels array{backend_model?: string, source_model?: string, frontend_model?: string}
+ */
 class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
 {
     public const string XML_PATH_PRODUCT_URL_SUFFIX           = 'catalog/seo/product_url_suffix';
@@ -31,7 +35,7 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
     /**
      * Cache for product rewrite suffix
      *
-     * @var array<int, string>
+     * @var array<int, string> the URL suffixes, by store ID
      */
     protected array $_productUrlSuffix = [];
 
@@ -212,7 +216,7 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
      * Only a small number of settings returned, so we won't break anything in current dataflow
      * As soon as development process goes on we need to add there all possible settings
      *
-     * @return ($inputType is null ? array<string, InputTypeModels> : InputTypeModels)
+     * @return ($inputType is null ? array<string, InputTypeModels> : InputTypeModels) the models by input type, or the models of $inputType
      */
     public function getAttributeInputTypes(?string $inputType = null): array
     {

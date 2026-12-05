@@ -27,7 +27,7 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
     /**
      * Array of level position counters
      *
-     * @var array<int, int>
+     * @var array<int, int> the position counters, by category level
      */
     protected array $_itemLevelPositions = [];
 

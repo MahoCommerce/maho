@@ -16,7 +16,7 @@ class Mage_Catalog_Helper_Output extends Mage_Core_Helper_Abstract
     /**
      * Array of existing handlers
      *
-     * @var array<string, list<object>>
+     * @var array<string, list<object>> the handlers, by method name in lowercase
      */
     protected array $_handlers = [];
 

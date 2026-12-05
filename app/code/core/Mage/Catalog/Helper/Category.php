@@ -26,14 +26,14 @@ class Mage_Catalog_Helper_Category extends Mage_Core_Helper_Abstract
     /**
      * Store categories cache
      *
-     * @var array<string, Mage_Catalog_Model_Resource_Category_Collection|\Maho\Data\Tree\Node\Collection>
+     * @var array<string, Mage_Catalog_Model_Resource_Category_Collection|\Maho\Data\Tree\Node\Collection> the store categories, by cache key
      */
     protected array $_storeCategories = [];
 
     /**
      * Cache for category rewrite suffix
      *
-     * @var array<int, string>
+     * @var array<int, string> the URL suffixes, by store ID
      */
     protected array $_categoryUrlSuffix = [];
 

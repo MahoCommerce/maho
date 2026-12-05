@@ -55,7 +55,7 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Decimal extends Mage_Core_Model_R
     /**
      * Retrieve array of minimal and maximal values
      *
-     * @return array{DbValue, DbValue}
+     * @return array{DbValue, DbValue} the minimum and the maximum value
      */
     public function getMinMax(Mage_Catalog_Model_Layer_Filter_Decimal $filter): array
     {
@@ -108,7 +108,7 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Decimal extends Mage_Core_Model_R
     /**
      * Retrieve array with products counts per range
      *
-     * @return array<int, int>
+     * @return array<int, int> the product counts by range index
      */
     public function getCount(Mage_Catalog_Model_Layer_Filter_Decimal $filter, float|int|string $range): array
     {

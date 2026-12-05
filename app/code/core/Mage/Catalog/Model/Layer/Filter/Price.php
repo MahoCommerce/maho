@@ -123,7 +123,7 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
     /**
      * Get information about products count in range
      *
-     * @return array<int, int>
+     * @return array<int, int> the product counts by range index
      */
     public function getRangeItemCounts(float|int|string $range): array
     {
@@ -486,7 +486,7 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
     /**
      * Load range of product prices
      *
-     * @return list<float>
+     * @return list<float> the prices, in ascending order
      */
     public function loadPrices(float|int $limit, float|int|null $offset = null, float|int|null $lowerPrice = null, float|int|null $upperPrice = null): array
     {
@@ -501,7 +501,7 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
     /**
      * Load range of product prices, preceding the price
      *
-     * @return list<float>|false
+     * @return list<float>|false the prices, in ascending order
      */
     public function loadPreviousPrices(float $price, float|int $index, ?float $lowerPrice = null): array|false
     {
@@ -516,7 +516,7 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
     /**
      * Load range of product prices, next to the price
      *
-     * @return list<float>|false
+     * @return list<float>|false the prices, in ascending order
      */
     public function loadNextPrices(float $price, float|int $rightIndex, ?float $upperPrice = null): array|false
     {

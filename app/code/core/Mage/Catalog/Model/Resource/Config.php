@@ -10,6 +10,10 @@
 
 /**
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ *
+ * A database row of a product attribute: the columns of the eav_attribute table, and this key.
+ * - store_label: the label of the attribute in the current store, or its frontend label when the store has no label
+ * @phpstan-type AttributeRow array<string, DbValue>
  */
 class Mage_Catalog_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abstract
 {
@@ -72,7 +76,7 @@ class Mage_Catalog_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abs
     /**
      * Retrieve Product Attributes Used in Catalog Product listing
      *
-     * @return list<array<string, DbValue>>
+     * @return list<AttributeRow> the attributes, with the columns of the catalog_eav_attribute table too
      */
     public function getAttributesUsedInListing(): array
     {
@@ -99,7 +103,7 @@ class Mage_Catalog_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abs
     /**
      * Retrieve Used Product Attributes for Catalog Product Listing Sort By
      *
-     * @return list<array<string, DbValue>>
+     * @return list<AttributeRow>
      */
     public function getAttributesUsedForSortBy(): array
     {

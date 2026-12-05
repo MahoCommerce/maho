@@ -56,7 +56,7 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
     /**
      * Upper limits of skipped quantiles
      *
-     * @var array<int, float|int>
+     * @var array<int, float|int> the upper limits, by quantile number
      */
     protected array $_skippedQuantilesUpperLimits = [];
 
@@ -273,8 +273,8 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
     /**
      * Merge new round prices with old ones
      *
-     * @param array<int, array<int, float>> $oldRoundPrices
-     * @param array<int, array<int, float>> $newRoundPrices
+     * @param array<int, array<int, float>> $oldRoundPrices the round prices, by rounding factor index
+     * @param array<int, array<int, float>> $newRoundPrices the round prices, by rounding factor index
      */
     protected function _mergeRoundPrices(array &$oldRoundPrices, array &$newRoundPrices): void
     {
@@ -294,7 +294,7 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
      * Find price separator for the quantile
      *
      * @param int $quantileNumber should be from 1 to n-1 where n is number of intervals
-     * @return list<array<int, float>>|null
+     * @return list<array<int, float>>|null the round prices that can separate the quantile
      */
     protected function _findPriceSeparator(int $quantileNumber): ?array
     {
@@ -407,7 +407,7 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
      *
      * @param bool $returnEmpty whether empty result is acceptable
      * @param float|int|null $roundingFactor if given, checks for range to contain the factor
-     * @return ($roundingFactor is null ? array<int, list<float>> : list<float>|false)
+     * @return ($roundingFactor is null ? array<int, list<float>> : list<float>|false) the round prices, by rounding factor index when $roundingFactor is null
      */
     protected function _findRoundPrice(float $lowerPrice, float $upperPrice, bool $returnEmpty = true, float|int|null $roundingFactor = null): array|false
     {

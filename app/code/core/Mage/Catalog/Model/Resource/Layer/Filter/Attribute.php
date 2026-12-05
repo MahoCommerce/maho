@@ -71,7 +71,7 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Attribute extends Mage_Core_Model
     /**
      * Retrieve array with products counts per attribute option
      *
-     * @return array<int, int>
+     * @return array<int, int> the product counts by option ID
      */
     public function getCount(Mage_Catalog_Model_Layer_Filter_Attribute $filter): array
     {

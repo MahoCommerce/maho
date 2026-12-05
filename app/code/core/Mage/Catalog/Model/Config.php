@@ -23,32 +23,32 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
     public const array DESCENDING_SORTS = [self::SORT_NEWEST, self::SORT_BESTSELLERS, self::SORT_MOST_VIEWED];
 
     /**
-     * @var array<int, array<int, ?string>>|null
+     * @var array<int, array<int, ?string>>|null the attribute set names, by entity type ID and attribute set ID
      */
     protected ?array $_attributeSetsById = null;
 
     /**
-     * @var array<int, array<string, int>>|null
+     * @var array<int, array<string, int>>|null the attribute set IDs, by entity type ID and attribute set name in lowercase
      */
     protected ?array $_attributeSetsByName = null;
 
     /**
-     * @var array<int, array<int, ?string>>|null
+     * @var array<int, array<int, ?string>>|null the attribute group names, by attribute set ID and attribute group ID
      */
     protected ?array $_attributeGroupsById = null;
 
     /**
-     * @var array<int, array<string, int>>|null
+     * @var array<int, array<string, int>>|null the attribute group IDs, by attribute set ID and attribute group name in lowercase
      */
     protected ?array $_attributeGroupsByName = null;
 
     /**
-     * @var array<string, string>|null
+     * @var array<string, string>|null the product type names, by product type ID
      */
     protected ?array $_productTypesById = null;
 
     /**
-     * @var array<string, string>|null
+     * @var array<string, string>|null the product type IDs, by product type name in lowercase
      */
     protected ?array $_productTypesByName = null;
 
@@ -371,7 +371,7 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
      * Retrieve Attributes Used for Sort by as array
      * key = code, value = name
      *
-     * @return array<string, ?string>
+     * @return array<string, ?string> the labels, by attribute code
      */
     public function getAttributeUsedForSortByArray(): array
     {

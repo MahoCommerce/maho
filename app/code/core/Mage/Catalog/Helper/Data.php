@@ -174,7 +174,7 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Retrieve attribute hidden fields
      *
-     * @return array<string, list<string>>
+     * @return array<string, list<string>> the hidden fields of the attribute form, by input type
      */
     public function getAttributeHiddenFields(): array
     {
@@ -187,7 +187,7 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Retrieve attribute disabled types
      *
-     * @return array<string, list<string>>
+     * @return array<string, list<string>> the input types that the attribute form disables, by input type
      */
     public function getAttributeDisabledTypes(): array
     {
@@ -433,7 +433,7 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Initialize mapping for old and new field names
      *
-     * @return array<string, string>
+     * @return array<string, string> the new field names, by old field name
      */
     public function getOldFieldMap(): array
     {

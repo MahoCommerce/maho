@@ -22,7 +22,7 @@ class Mage_Catalog_Helper_Product_Url extends Mage_Core_Helper_Url
     /**
      * Symbol convert table
      *
-     * @var array<string, string>
+     * @var array<string, string> the replacements, by character
      */
     protected array $_convertTable = ['&amp;' => 'and', '@' => 'at', '©' => 'c', '®' => 'r', '™' => 'tm'];
 
@@ -42,7 +42,7 @@ class Mage_Catalog_Helper_Product_Url extends Mage_Core_Helper_Url
     /**
      * Get chars conversion table
      *
-     * @return array<string, string>
+     * @return array<string, string> the replacements, by character
      */
     public function getConvertTable(): array
     {

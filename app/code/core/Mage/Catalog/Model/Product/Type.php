@@ -10,6 +10,14 @@
 
 /**
  * @phpstan-import-type StringTree from \Maho\Simplexml\Element
+ *
+ * The config of a product type under global/catalog/product/type, with these keys, and the other child nodes of the type.
+ * - label: the translated name of the type
+ * - model: the class alias of the type model
+ * - price_model: the class alias of the price model
+ * - composite: '1' when a product of the type has child products
+ * - index_priority: the order of the type when the indexers run, lowest first
+ * - @: the attributes of the node, such as module
  * @phpstan-type TypeConfig array{label: string, model?: string, price_model?: string, composite?: string, index_priority?: string, '@'?: array<string, string>, ...<string, string|StringTree>}
  */
 class Mage_Catalog_Model_Product_Type
@@ -28,7 +36,7 @@ class Mage_Catalog_Model_Product_Type
     public const string DEFAULT_PRICE_MODEL   = 'catalog/product_type_price';
 
     /**
-     * @var array<string, TypeConfig>|null
+     * @var array<string, TypeConfig>|null the product types by type ID
      */
     protected static ?array $_types = null;
 
@@ -39,7 +47,7 @@ class Mage_Catalog_Model_Product_Type
     /** @var array<string, Mage_Catalog_Model_Product_Type_Price>|null */
     protected static ?array $_priceModels = null;
     /**
-     * @var array<string, TypeConfig>|null
+     * @var array<string, TypeConfig>|null the product types by type ID, simple types first
      */
     protected static ?array $_typesPriority = null;
 
@@ -94,7 +102,7 @@ class Mage_Catalog_Model_Product_Type
     }
 
     /**
-     * @return array<string, string>
+     * @return array<string, string> the labels, by product type ID
      */
     public static function getOptionArray(): array
     {
@@ -166,7 +174,7 @@ class Mage_Catalog_Model_Product_Type
     }
 
     /**
-     * @return array<string, TypeConfig>
+     * @return array<string, TypeConfig> the product types by type ID
      */
     public static function getTypes(): array
     {
@@ -205,7 +213,7 @@ class Mage_Catalog_Model_Product_Type
     /**
      * Return product types by type indexing priority
      *
-     * @return array<string, TypeConfig>
+     * @return array<string, TypeConfig> the product types by type ID, simple types first
      */
     public static function getTypesByPriority(): array
     {

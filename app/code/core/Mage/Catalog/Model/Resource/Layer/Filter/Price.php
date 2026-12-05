@@ -193,7 +193,7 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Price extends Mage_Core_Model_Res
     /**
      * Retrieve array with products counts per price range
      *
-     * @return array<int, int>
+     * @return array<int, int> the product counts by range index
      */
     public function getCount(Mage_Catalog_Model_Layer_Filter_Price $filter, float|int|string $range): array
     {
@@ -223,7 +223,7 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Price extends Mage_Core_Model_Res
     /**
      * Load range of product prices
      *
-     * @return list<DbValue>
+     * @return list<DbValue> the prices, in ascending order
      */
     public function loadPrices(Mage_Catalog_Model_Layer_Filter_Price $filter, float|int $limit, float|int|null $offset = null, float|int|null $lowerPrice = null, float|int|null $upperPrice = null): array
     {
@@ -246,7 +246,7 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Price extends Mage_Core_Model_Res
     /**
      * Load range of product prices, preceding the price
      *
-     * @return list<DbValue>|false
+     * @return list<DbValue>|false the prices, in ascending order
      */
     public function loadPreviousPrices(Mage_Catalog_Model_Layer_Filter_Price $filter, float $price, float|int $index, ?float $lowerPrice = null): array|false
     {
@@ -267,7 +267,7 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Price extends Mage_Core_Model_Res
     /**
      * Load range of product prices, next to the price
      *
-     * @return list<DbValue>|false
+     * @return list<DbValue>|false the prices, in ascending order
      */
     public function loadNextPrices(Mage_Catalog_Model_Layer_Filter_Price $filter, float $price, float|int $rightIndex, ?float $upperPrice = null): array|false
     {

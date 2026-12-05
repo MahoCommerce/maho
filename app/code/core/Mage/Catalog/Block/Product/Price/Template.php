@@ -15,7 +15,7 @@ class Mage_Catalog_Block_Product_Price_Template extends Mage_Core_Block_Abstract
     /**
      * Product Price block types cache
      *
-     * @var array<string, array{block: string, template: string}>
+     * @var array<string, array{block: string, template: string}> the price blocks, by product type
      */
     protected array $_priceBlockTypes = [];
 
@@ -25,7 +25,7 @@ class Mage_Catalog_Block_Product_Price_Template extends Mage_Core_Block_Abstract
      * Key is price block type name and value is array of
      * template and block strings
      *
-     * @return array<string, array{block: string, template: string}>
+     * @return array<string, array{block: string, template: string}> the price blocks, by product type
      */
     public function getPriceBlockTypes(): array
     {

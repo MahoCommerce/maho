@@ -46,7 +46,7 @@ class Mage_Catalog_Model_Category_Dynamic_Processor
     }
 
     /**
-     * @return array<int, Mage_Catalog_Model_Category_Dynamic_Rule>
+     * @return array<int, Mage_Catalog_Model_Category_Dynamic_Rule> the active rules of the category, by rule ID
      */
     protected function getRulesForCategory(int $categoryId): array
     {

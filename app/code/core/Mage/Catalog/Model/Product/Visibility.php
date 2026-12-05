@@ -94,7 +94,7 @@ class Mage_Catalog_Model_Product_Visibility extends \Maho\DataObject
     /**
      * Retrieve option array
      *
-     * @return array<int, string>
+     * @return array<int, string> the labels, by visibility
      */
     public static function getOptionArray(): array
     {

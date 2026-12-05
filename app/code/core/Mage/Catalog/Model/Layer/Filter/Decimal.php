@@ -186,7 +186,7 @@ class Mage_Catalog_Model_Layer_Filter_Decimal extends Mage_Catalog_Model_Layer_F
     /**
      * Retrieve information about products count in range
      *
-     * @return array<int, int>
+     * @return array<int, int> the product counts by range index
      */
     public function getRangeItemCounts(float|int|string $range): array
     {
