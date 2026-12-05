@@ -14,6 +14,8 @@ declare(strict_types=1);
  * Adminhtml config data model
  *
  * @package    Mage_Adminhtml
+ * @phpstan-type ConfigGroups array<string, array{fields?: array<string, array<string, mixed>>}>
+ * @phpstan-type ConfigRow array{path: ?string, value: ?string, config_id: int}
  */
 class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
 {
@@ -24,9 +26,9 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
     /**
      * Config data for sections
      *
-     * @var array|null
+     * @var array<string, ?string>|null
      */
-    protected $_configData;
+    protected ?array $_configData = null;
 
     /**
      * Root config node
@@ -289,9 +291,9 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
     /**
      * Load config data for section
      *
-     * @return array
+     * @return array<string, ?string>
      */
-    public function load()
+    public function load(): array
     {
         if (is_null($this->_configData)) {
             $this->_validate();
@@ -306,13 +308,13 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
      *
      * @param string $path Config path prefix
      * @param bool $full Simple config structure or not
-     * @param array $oldConfig Config data to extend
-     * @return array
+     * @param ($full is true ? array<string, ConfigRow> : array<string, ?string>) $oldConfig Config data to extend
+     * @return ($full is true ? array<string, ConfigRow> : array<string, ?string>)
      */
-    public function extendConfig($path, $full = true, $oldConfig = [])
+    public function extendConfig(string $path, bool $full = true, array $oldConfig = []): array
     {
         $extended = $this->_getPathConfig($path, $full);
-        if (is_array($oldConfig) && !empty($oldConfig)) {
+        if (!empty($oldConfig)) {
             return $oldConfig + $extended;
         }
         return $extended;
@@ -385,9 +387,9 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
      * Return formatted config data for current section
      *
      * @param bool $full Simple config structure or not
-     * @return array
+     * @return ($full is true ? array<string, ConfigRow> : array<string, ?string>)
      */
-    protected function _getConfig($full = true)
+    protected function _getConfig(bool $full = true): array
     {
         return $this->_getPathConfig($this->getSection(), $full);
     }
@@ -397,9 +399,9 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
      *
      * @param string $path Config path prefix
      * @param bool $full Simple config structure or not
-     * @return array
+     * @return ($full is true ? array<string, ConfigRow> : array<string, ?string>)
      */
-    protected function _getPathConfig($path, $full = true)
+    protected function _getPathConfig(string $path, bool $full = true): array
     {
         $configDataCollection = Mage::getModel('core/config_data')
             ->getCollection()
@@ -410,11 +412,11 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
             if ($full) {
                 $config[$data->getPath()] = [
                     'path'      => $data->getPath(),
-                    'value'     => $data->getValue(),
-                    'config_id' => $data->getConfigId(),
+                    'value'     => $data->getData('value'),
+                    'config_id' => (int) $data->getConfigId(),
                 ];
             } else {
-                $config[$data->getPath()] = $data->getValue();
+                $config[$data->getPath()] = $data->getData('value');
             }
         }
         return $config;
@@ -423,13 +425,12 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
     /**
      * Get config data value
      *
-     * @param string $path
      * @param null|bool $inherit
-     * @param null|array $configData
+     * @param array<string, ?string>|null $configData
      * @param-out bool $inherit
      * @return \Maho\Simplexml\Element
      */
-    public function getConfigDataValue($path, &$inherit = null, $configData = null)
+    public function getConfigDataValue(string $path, &$inherit = null, ?array $configData = null)
     {
         $this->load();
         $configData ??= $this->_configData;
@@ -461,6 +462,7 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
     /**
      * Secure set groups
      *
+     * @param ConfigGroups $groups
      * @throws Mage_Core_Exception
      */
     public function setGroupsSecure(array $groups): static
@@ -638,11 +640,10 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
     /**
      * Select group setter is secure or not based on the configuration
      *
-     * @param array $groups
-     * @return Mage_Adminhtml_Model_Config_Data
+     * @param ConfigGroups $groups
      * @throws Mage_Core_Exception
      */
-    public function setGroupsSelector($groups)
+    public function setGroupsSelector(array $groups): static
     {
         if (Mage::getStoreConfigFlag('admin/security/secure_system_configuration_save_disabled')) {
             return $this->setGroups($groups);
@@ -651,11 +652,17 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
         return $this->setGroupsSecure($groups);
     }
 
+    /**
+     * @return ConfigGroups|null
+     */
     public function getGroups(): ?array
     {
         return $this->getData('groups');
     }
 
+    /**
+     * @param ConfigGroups|null $value
+     */
     public function setGroups(?array $value): static
     {
         return $this->setData('groups', $value);

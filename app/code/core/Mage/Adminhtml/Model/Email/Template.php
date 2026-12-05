@@ -47,9 +47,9 @@ class Mage_Adminhtml_Model_Email_Template extends Mage_Core_Model_Email_Template
     /**
      * Collect all system config paths where current template is currently used
      *
-     * @return array
+     * @return list<array{scope: string, scope_id: int|string, path: string}>
      */
-    public function getSystemConfigPathsWhereUsedCurrently()
+    public function getSystemConfigPathsWhereUsedCurrently(): array
     {
         $templateId = $this->getId();
         if (!$templateId) {

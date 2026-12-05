@@ -33,9 +33,9 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
     protected $_tabs;
 
     /**
-     * @var string[]|null
+     * @var list<string>|null
      */
-    protected $_encryptedPaths;
+    protected ?array $_encryptedPaths = null;
 
     /**
      * @param string $sectionCode
@@ -83,11 +83,10 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
     }
 
     /**
-     * @param array|null $tags
-     * @return $this
+     * @param list<string>|null $tags
      */
     #[\Override]
-    public function saveCache($tags = null)
+    public function saveCache($tags = null): static
     {
         if ($this->getCacheSaved()) {
             return $this;
@@ -258,6 +257,8 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
      * Config paths whose values are stored encrypted: every system.xml field with the encrypted
      * backend (resolved through config_path) plus every node in the merged default, website and
      * store config trees that declares that backend.
+     *
+     * @return ($explodePathToEntities is true ? list<array{section: string, group: string, field: string}> : list<string>)
      */
     public function getEncryptedNodeEntriesPaths(bool $explodePathToEntities = false): array
     {
@@ -279,7 +280,7 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
     }
 
     /**
-     * @return string[]
+     * @return list<string>
      */
     protected function _collectEncryptedSystemXmlPaths(): array
     {
@@ -305,7 +306,7 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
     }
 
     /**
-     * @return string[]
+     * @return list<string>
      */
     protected function _collectEncryptedConfigTreePaths(): array
     {

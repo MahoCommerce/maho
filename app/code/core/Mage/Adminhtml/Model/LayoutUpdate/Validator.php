@@ -30,16 +30,16 @@ class Mage_Adminhtml_Model_LayoutUpdate_Validator
     /**
      * XPath expression for checking layout update
      *
-     * @var array
+     * @var array<string>
      */
-    protected $_disallowedXPathExpressions = [];
+    protected array $_disallowedXPathExpressions = [];
 
     /**
      * Disallowed template name
      *
-     * @var array
+     * @var array<string>
      */
-    protected $_disallowedBlock = [];
+    protected array $_disallowedBlock = [];
 
     /**
      * @var Mage_Core_Model_Layout_Validator
@@ -49,10 +49,13 @@ class Mage_Adminhtml_Model_LayoutUpdate_Validator
     /**
      * Protected expressions
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected $_protectedExpressions = [];
+    protected array $_protectedExpressions = [];
 
+    /**
+     * @var array<string, string>
+     */
     protected array $_messageTemplates = [];
 
     public function __construct()
@@ -64,9 +67,9 @@ class Mage_Adminhtml_Model_LayoutUpdate_Validator
     /**
      * Returns array of validation failure messages
      *
-     * @return array
+     * @return array<string>
      */
-    public function getMessages()
+    public function getMessages(): array
     {
         return $this->_validator->getMessages();
     }
@@ -146,6 +149,8 @@ class Mage_Adminhtml_Model_LayoutUpdate_Validator
     /**
      * Validate template path for preventing access to the directory above
      * If template path value has "../" @throws Exception
+     *
+     * @param array<\Maho\Simplexml\Element> $templatePaths
      */
     protected function _validateTemplatePath(array $templatePaths): void
     {
