@@ -20,23 +20,23 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction_Collection extends Mag
     /**
      * Columns of order info that should be selected
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_addOrderInformation    = [];
+    protected array $_addOrderInformation = [];
 
     /**
      * Columns of payment info that should be selected
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_addPaymentInformation  = [];
+    protected array $_addPaymentInformation = [];
 
     /**
      * Order Store ids
      *
-     * @var array
+     * @var list<int>
      */
-    protected $_storeIds               = [];
+    protected array $_storeIds = [];
 
     /**
      * Payment ID filter
@@ -55,9 +55,9 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction_Collection extends Mag
     /**
      * Filter by transaction type
      *
-     * @var array
+     * @var list<string>|null
      */
-    protected $_txnTypes               = null;
+    protected ?array $_txnTypes = null;
 
     /**
      * Order field for setOrderFilter
@@ -80,9 +80,9 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction_Collection extends Mag
     /**
      * Join order information
      *
-     * @return $this
+     * @param list<string> $keys The columns of the order to select
      */
-    public function addOrderInformation(array $keys)
+    public function addOrderInformation(array $keys): static
     {
         $this->_addOrderInformation = array_merge($this->_addOrderInformation, $keys);
         $this->addFilterToMap('created_at', 'main_table.created_at');
@@ -92,9 +92,9 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction_Collection extends Mag
     /**
      * Join payment information
      *
-     * @return $this
+     * @param list<string> $keys The columns of the payment to select
      */
-    public function addPaymentInformation(array $keys)
+    public function addPaymentInformation(array $keys): static
     {
         $this->_addPaymentInformation = array_merge($this->_addPaymentInformation, $keys);
         return $this;
@@ -143,26 +143,19 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction_Collection extends Mag
 
     /**
      * Transaction type filter setter
-     *
-     * @param array|string $txnType
-     * @return $this
      */
-    public function addTxnTypeFilter($txnType)
+    public function addTxnTypeFilter(string $txnType): static
     {
-        if (!is_array($txnType)) {
-            $txnType = [$txnType];
-        }
-        $this->_txnTypes = $txnType;
+        $this->_txnTypes = [$txnType];
         return $this;
     }
 
     /**
      * Add filter by store ids
      *
-     * @param int|array $storeIds
-     * @return $this
+     * @param int|array<int> $storeIds
      */
-    public function addStoreFilter($storeIds)
+    public function addStoreFilter(int|array $storeIds): static
     {
         $storeIds = (is_array($storeIds)) ? $storeIds : [$storeIds];
         $this->_storeIds = array_merge($this->_storeIds, $storeIds);
