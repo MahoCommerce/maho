@@ -797,7 +797,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      */
     public function getTierPrice(?float $qty = null): float|array|null
     {
-        return $this->getPriceModel()->getTierPrice($qty, $this);
+        $price = $this->getPriceModel()->getTierPrice($qty, $this);
+        return is_string($price) ? (float) $price : $price;
     }
 
     /**
