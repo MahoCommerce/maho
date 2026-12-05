@@ -25,18 +25,18 @@ class Mage_Log_Block_Dashboard_Trends extends Mage_Adminhtml_Block_Dashboard_Gra
         $maxValue = empty($trendData['data']) ? 0 : max($trendData['data']);
         $this->_axisLabels = [
             'x' => $trendData['labels'],
-            'y' => range(0, $maxValue),
+            'y' => array_map(strval(...), range(0, $maxValue)),
         ];
 
         $this->_allSeries = [
-            'visitors' => $trendData['data'],
+            'visitors' => array_map(floatval(...), $trendData['data']),
         ];
 
         // Don't call parent as we're handling data differently
     }
 
     /**
-     * @return list<string>|list<int> the dates for the x axis, the visitor counts for the y axis
+     * @return list<string> the dates for the x axis, the visitor counts for the y axis
      */
     #[\Override]
     public function getAxisLabels(string $axis = 'x'): array
@@ -48,7 +48,7 @@ class Mage_Log_Block_Dashboard_Trends extends Mage_Adminhtml_Block_Dashboard_Gra
     }
 
     /**
-     * @return array<string, list<int>>
+     * @return array<string, list<float>>
      */
     #[\Override]
     public function getAllSeries(): array
