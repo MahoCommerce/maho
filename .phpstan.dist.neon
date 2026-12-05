@@ -118,10 +118,8 @@ parameters:
                 - app/code/core/Mage/Catalog/Block/Seo/Sitemap/Tree/Pager.php
                 - app/code/core/Mage/Catalog/Model/Abstract.php
                 - app/code/core/Mage/Catalog/Model/Category.php
-                - app/code/core/Mage/Catalog/Model/Category/Indexer/Product.php
                 - app/code/core/Mage/Catalog/Model/Convert/Adapter/Product.php
                 - app/code/core/Mage/Catalog/Model/Convert/Parser/Product.php
-                - app/code/core/Mage/Catalog/Model/Indexer/Url.php
                 - app/code/core/Mage/Catalog/Model/Layer.php
                 - app/code/core/Mage/Catalog/Model/Layer/Filter/Abstract.php
                 - app/code/core/Mage/Catalog/Model/Layer/Filter/Attribute.php
@@ -130,8 +128,6 @@ parameters:
                 - app/code/core/Mage/Catalog/Model/Product/Attribute/Backend/Groupprice/Abstract.php
                 - app/code/core/Mage/Catalog/Model/Product/Attribute/Backend/Media.php
                 - app/code/core/Mage/Catalog/Model/Product/Attribute/Backend/Tierprice.php
-                - app/code/core/Mage/Catalog/Model/Product/Indexer/Eav.php
-                - app/code/core/Mage/Catalog/Model/Product/Indexer/Price.php
                 - app/code/core/Mage/Catalog/Model/Product/Link.php
                 - app/code/core/Mage/Catalog/Model/Product/Option.php
                 - app/code/core/Mage/Catalog/Model/Product/Option/Type/Date.php
