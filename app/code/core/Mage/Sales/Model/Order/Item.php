@@ -490,7 +490,9 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Return chilgren items of this item
+     * Return the child items that addChildItem() added to this item, such as the selections of a bundle
+     *
+     * @return list<Mage_Sales_Model_Order_Item>
      */
     public function getChildrenItems(): array
     {
