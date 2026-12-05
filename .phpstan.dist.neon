@@ -119,7 +119,6 @@ parameters:
                 - app/code/core/Mage/Catalog/Model/Category.php
                 - app/code/core/Mage/Catalog/Model/Convert/Adapter/Product.php
                 - app/code/core/Mage/Catalog/Model/Convert/Parser/Product.php
-                - app/code/core/Mage/Catalog/Model/Layer.php
                 - app/code/core/Mage/Catalog/Model/Layer/Filter/Abstract.php
                 - app/code/core/Mage/Catalog/Model/Layer/Filter/Attribute.php
                 - app/code/core/Mage/Catalog/Model/Product.php
