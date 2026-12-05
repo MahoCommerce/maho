@@ -77,7 +77,6 @@ parameters:
                 - app/code/core/Mage/Sales/Model/Config/*
                 - app/code/core/Mage/Sales/Model/Observer.php
                 - app/code/core/Mage/Sales/Model/Order/Item.php
-                - app/code/core/Mage/Sales/Model/Order/Payment/Transaction.php
                 - app/code/core/Mage/Sales/Model/Order/Pdf/Items/Abstract.php
                 - app/code/core/Mage/Sales/Model/Order/Pdf/Total/*
                 - app/code/core/Mage/Sales/Model/Order/Shipment/Track.php

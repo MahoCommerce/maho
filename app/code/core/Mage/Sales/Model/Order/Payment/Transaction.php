@@ -58,6 +58,8 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
 
     /**
      * Child transactions, assoc array of transaction_id => instance
+     *
+     * @var array<int, Mage_Sales_Model_Order_Payment_Transaction>|null
      */
     protected ?array $_children = null;
 
@@ -65,6 +67,8 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
      * Child transactions, assoc array of txn_id => instance
      * Filled only in case when all child transactions have txn_id
      * Used for quicker search of child transactions using isset() as opposite to foreaching $_children
+     *
+     * @var array<int|string, Mage_Sales_Model_Order_Payment_Transaction>|null
      */
     protected ?array $_identifiedChildren = null;
 
@@ -633,7 +637,7 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
             if ($payment) {
                 $child->setOrderPaymentObject($payment);
             }
-            $this->_children[$child->getId()] = $child;
+            $this->_children[(int) $child->getId()] = $child;
             $childTxnId = $child->getTxnId();
             if (!$childTxnId || $childTxnId == '0') {
                 $allIdentified = false;
