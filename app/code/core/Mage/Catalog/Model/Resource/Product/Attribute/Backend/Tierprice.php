@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Tierprice extends Mage_Catalog_Model_Resource_Product_Attribute_Backend_Groupprice_Abstract
 {
     #[\Override]
@@ -19,11 +21,11 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Tierprice extends Ma
     /**
      * Add qty column
      *
-     * @param array $columns
-     * @return array
+     * @param array<string, string> $columns the price columns to load, by alias
+     * @return array<string, string> the price columns to load, by alias
      */
     #[\Override]
-    protected function _loadPriceDataColumns($columns)
+    protected function _loadPriceDataColumns(array $columns): array
     {
         $columns = parent::_loadPriceDataColumns($columns);
         $columns['price_qty'] = 'qty';

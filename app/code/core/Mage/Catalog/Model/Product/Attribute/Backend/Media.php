@@ -8,15 +8,26 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 /**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * One image of the gallery data, by key. It comes from the gallery table, from the JSON of the admin gallery or
+ * from addImage().
+ * - file: the path of the image below the media folder of the products
+ * - value_id: the ID of the gallery row, not set for a new image
+ * - removed: not empty when the admin removes the image
+ * @phpstan-type GalleryImage array{file: string, ...<string, string|int|float|bool|null>}
  * @extends Mage_Eav_Model_Entity_Attribute_Backend_Abstract<Mage_Catalog_Model_Product>
  */
 class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_Entity_Attribute_Backend_Abstract
 {
     /**
-     * @var array
+     * The new path of each image file that the save renamed, by the old path
+     *
+     * @var array<string, string>
      */
-    protected $_renamedImages = [];
+    protected array $_renamedImages = [];
 
     /**
      * Load attribute data after product loaded
@@ -50,11 +61,10 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
     }
 
     /**
-     * @param string $key
-     * @param array $image
-     * @return string
+     * @param array<string, DbValue> $image
+     * @return DbValue
      */
-    protected function _getDefaultValue($key, &$image)
+    protected function _getDefaultValue(string $key, array &$image)
     {
         return $image[$key . '_default'] ?? '';
     }
@@ -243,15 +253,15 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
             }
             if (!empty($image['removed'])) {
                 if (isset($image['value_id']) && !isset($picturesInOtherStores[$image['file']])) {
-                    $toDelete[] = $image['value_id'];
+                    $toDelete[] = (int) $image['value_id'];
                 }
                 continue;
             }
 
             if (!isset($image['value_id'])) {
                 $data = [];
-                $data['entity_id']      = $object->getId();
-                $data['attribute_id']   = $this->getAttribute()->getId();
+                $data['entity_id']      = (int) $object->getId();
+                $data['attribute_id']   = (int) $this->getAttribute()->getId();
                 $data['value']          = $image['file'];
                 $image['value_id']      = $this->_getResource()->insertGallery($data);
             }
@@ -284,21 +294,20 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
     /**
      * Add image to media gallery and return new filename
      *
-     * @param string                     $file              file path of image in file system
-     * @param string|array               $mediaAttribute    code of attribute with type 'media_image',
-     *                                                      leave blank if image should be only in gallery
-     * @param bool                    $move              if true, it will move source file
-     * @param bool                    $exclude           mark image as disabled in product page view
-     * @return string
+     * @param string                          $file              file path of image in file system
+     * @param string|array<array-key, string>|null $mediaAttribute code of attribute with type 'media_image',
+     *                                                           leave blank if image should be only in gallery
+     * @param bool                            $move              if true, it will move source file
+     * @param bool                            $exclude           mark image as disabled in product page view
      * @throws Mage_Core_Exception
      */
     public function addImage(
         Mage_Catalog_Model_Product $product,
-        $file,
-        $mediaAttribute = null,
-        $move = false,
-        $exclude = true,
-    ) {
+        string $file,
+        string|array|null $mediaAttribute = null,
+        bool $move = false,
+        bool $exclude = true,
+    ): string {
         if (str_contains($file, chr(0))
             || preg_match('#(^|[\\\\/])\.\.($|[\\\\/])#', $file)
         ) {
@@ -366,20 +375,20 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
      * Add images with different media attributes.
      * Image will be added only once if the same image is used with different media attributes
      *
-     * @param array $fileAndAttributesArray array of arrays of filename and corresponding media attribute
+     * @param list<array{file: string, mediaAttribute: string}> $fileAndAttributesArray the file name and the media attribute of each image
      * @param string $filePath path, where image cand be found
      * @param bool $move if true, it will move source file
      * @param bool $exclude mark image as disabled in product page view
-     * @return array array of parallel arrays with original and renamed files
+     * @return array{alreadyAddedFiles: array<int, string>, alreadyAddedFilesNames: array<int, string>} parallel arrays with original and renamed files
      * @throws Mage_Core_Exception
      */
     public function addImagesWithDifferentMediaAttributes(
         Mage_Catalog_Model_Product $product,
-        $fileAndAttributesArray,
-        $filePath = '',
-        $move = false,
-        $exclude = true,
-    ) {
+        array $fileAndAttributesArray,
+        string $filePath = '',
+        bool $move = false,
+        bool $exclude = true,
+    ): array {
         $alreadyAddedFiles = [];
         $alreadyAddedFilesNames = [];
 
@@ -393,9 +402,7 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
                 $savedFileName = $alreadyAddedFilesNames[$keyInAddedFiles];
             }
 
-            if (!is_null($value['mediaAttribute'])) {
-                $this->setMediaAttribute($product, $value['mediaAttribute'], $savedFileName);
-            }
+            $this->setMediaAttribute($product, $value['mediaAttribute'], $savedFileName);
         }
 
         return ['alreadyAddedFiles' => $alreadyAddedFiles, 'alreadyAddedFilesNames' => $alreadyAddedFilesNames];
@@ -404,11 +411,9 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
     /**
      * Update image in gallery
      *
-     * @param string $file
-     * @param array $data
-     * @return $this
+     * @param array<string, mixed> $data
      */
-    public function updateImage(Mage_Catalog_Model_Product $product, $file, $data)
+    public function updateImage(Mage_Catalog_Model_Product $product, string $file, array $data): static
     {
         $fieldsMap = [
             'label'    => 'label',
@@ -469,10 +474,9 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
     /**
      * Retrieve image from gallery
      *
-     * @param string $file
-     * @return array|bool
+     * @return GalleryImage|false
      */
-    public function getImage(Mage_Catalog_Model_Product $product, $file)
+    public function getImage(Mage_Catalog_Model_Product $product, string $file): array|false
     {
         $attrCode = $this->getAttribute()->getAttributeCode();
         $mediaGalleryData = $product->getData($attrCode);
@@ -492,21 +496,16 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
     /**
      * Clear media attribute value
      *
-     * @param string|array $mediaAttribute
-     * @return $this
+     * @param array<array-key, string> $mediaAttribute
      */
-    public function clearMediaAttribute(Mage_Catalog_Model_Product $product, $mediaAttribute)
+    public function clearMediaAttribute(Mage_Catalog_Model_Product $product, array $mediaAttribute): static
     {
         $mediaAttributeCodes = array_keys($product->getMediaAttributes());
 
-        if (is_array($mediaAttribute)) {
-            foreach ($mediaAttribute as $attribute) {
-                if (in_array($attribute, $mediaAttributeCodes)) {
-                    $product->setData($attribute);
-                }
+        foreach ($mediaAttribute as $attribute) {
+            if (in_array($attribute, $mediaAttributeCodes)) {
+                $product->setData($attribute);
             }
-        } elseif (in_array($mediaAttribute, $mediaAttributeCodes)) {
-            $product->setData($mediaAttribute);
         }
 
         return $this;
@@ -515,11 +514,9 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
     /**
      * Set media attribute value
      *
-     * @param string|array $mediaAttribute
-     * @param string $value
-     * @return $this
+     * @param string|array<array-key, string> $mediaAttribute
      */
-    public function setMediaAttribute(Mage_Catalog_Model_Product $product, $mediaAttribute, $value)
+    public function setMediaAttribute(Mage_Catalog_Model_Product $product, string|array $mediaAttribute, string $value): static
     {
         $mediaAttributeCodes = array_keys($product->getMediaAttributes());
         $mediaAttribute = is_array($mediaAttribute)
@@ -669,7 +666,7 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
             $this,
             $mediaGalleryData['duplicate'] ?? [],
             $object->getOriginalId(),
-            $object->getId(),
+            (int) $object->getId(),
         );
 
         return $this;

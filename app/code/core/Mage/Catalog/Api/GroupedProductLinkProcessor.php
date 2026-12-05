@@ -30,6 +30,9 @@ final class GroupedProductLinkProcessor extends \Maho\ApiPlatform\Processor
         parent::__construct($security);
     }
 
+    /**
+     * @return array<GroupedProductLink>|null
+     */
     #[\Override]
     public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): ?array
     {

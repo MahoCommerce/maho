@@ -161,10 +161,9 @@ class Mage_Catalog_Model_Resource_Product_Option_Collection extends Mage_Core_Mo
     /**
      * Add product_id filter to select
      *
-     * @param array|Mage_Catalog_Model_Product|int $product
-     * @return $this
+     * @param array<int|string>|Mage_Catalog_Model_Product|int|string|null $product the product, its ID or a list of product IDs
      */
-    public function addProductToFilter($product)
+    public function addProductToFilter(array|Mage_Catalog_Model_Product|int|string|null $product): static
     {
         if (empty($product)) {
             $this->addFieldToFilter('product_id', '');

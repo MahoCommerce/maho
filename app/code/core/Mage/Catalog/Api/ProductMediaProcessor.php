@@ -29,6 +29,9 @@ final class ProductMediaProcessor extends \Maho\ApiPlatform\Processor
         parent::__construct($security);
     }
 
+    /**
+     * @return ProductMedia|array<ProductMedia>|null
+     */
     #[\Override]
     public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): ProductMedia|array|null
     {

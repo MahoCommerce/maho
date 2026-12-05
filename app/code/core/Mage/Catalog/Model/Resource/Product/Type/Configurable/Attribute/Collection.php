@@ -243,7 +243,7 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
                     if (array_key_exists((string) $optionValue, $optionsByValue)) {
                         // If option available in associated product
                         $values[$item->getId() . ':' . $optionValue] ??= [
-                            'product_super_attribute_id' => $item->getId(),
+                            'product_super_attribute_id' => (int) $item->getId(),
                             'value_index'                => $optionValue,
                             'label'                      => $optionsByValue[$optionValue]['label'],
                             'default_label'              => $optionsByValue[$optionValue]['label'],
