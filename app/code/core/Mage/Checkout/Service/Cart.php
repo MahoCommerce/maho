@@ -16,10 +16,9 @@ use Maho\Security\RateLimitScope;
  * The payment data that the client sends with a payment method, by field. buildPaymentImportData() keeps the scalar
  * values that the method can take.
  * @phpstan-type ApiPaymentData array<string, mixed>
- * The fields of a quote address. CartRequest::mapAddress() gives them from the API body. setBillingAddress() copies
- * them from the shipping address, so a value can have the type of the database column, such as a string region_id or
- * a street in one string.
- * @phpstan-type AddressData array{prefix?: ?string, firstname?: ?string, middlename?: ?string, lastname?: ?string, suffix?: ?string, company?: ?string, street?: string|list<string>|null, city?: ?string, region?: ?string, region_id?: int|string|null, postcode?: ?string, country_id?: ?string, telephone?: ?string, fax?: ?string, email?: ?string, vat_id?: ?string, save_in_address_book?: bool}
+ * The fields of a quote address. CartRequest::mapAddress() gives them from the API body, and setBillingAddress()
+ * copies them from the shipping address.
+ * @phpstan-type AddressData array{prefix?: ?string, firstname?: ?string, middlename?: ?string, lastname?: ?string, suffix?: ?string, company?: ?string, street?: list<string>, city?: ?string, region?: ?string, region_id?: ?int, postcode?: ?string, country_id?: ?string, telephone?: ?string, fax?: ?string, email?: ?string, vat_id?: ?string, save_in_address_book?: bool}
  */
 class Mage_Checkout_Service_Cart
 {
@@ -1364,8 +1363,11 @@ class Mage_Checkout_Service_Cart
             if (!$shippingAddress->getCountryId()) {
                 throw new \Mage_Core_Exception_Conflict('Cart has no shipping address to copy');
             }
-            $addressData = ['save_in_address_book' => $addressData['save_in_address_book'] ?? false]
-                + array_filter(
+            $addressData = [
+                'save_in_address_book' => $addressData['save_in_address_book'] ?? false,
+                'street' => array_values($shippingAddress->getStreet()),
+                'region_id' => $shippingAddress->getRegionId(),
+            ] + array_filter(
                     array_combine(self::ADDRESS_FIELDS, array_map($shippingAddress->getData(...), self::ADDRESS_FIELDS)),
                     static fn(mixed $value, string $field): bool => $value !== null || $field !== 'email',
                     ARRAY_FILTER_USE_BOTH,

@@ -14,7 +14,7 @@
  * - before_suggest_qty: the quantity that the customer typed, when suggestItemsQty() replaced it
  * - remove: a non-empty value removes the item
  * - wishlist: a non-empty value moves the item to the wishlist
- * @phpstan-type CartUpdateRow array{qty?: string|int|float|false, before_suggest_qty?: float, remove?: string, wishlist?: string, ...<string, string|array<int|string, string>>}
+ * @phpstan-type CartUpdateRow array{qty?: float, before_suggest_qty?: float, remove?: string, wishlist?: string, ...<string, string|array<int|string, string>>}
  */
 class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout_Model_Cart_Interface
 {
@@ -345,7 +345,7 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
             }
 
             $data[$itemId]['before_suggest_qty'] = $qty;
-            $data[$itemId]['qty'] = $stockItem->suggestQty($qty);
+            $data[$itemId]['qty'] = (float) $stockItem->suggestQty($qty);
         }
 
         return $data;
