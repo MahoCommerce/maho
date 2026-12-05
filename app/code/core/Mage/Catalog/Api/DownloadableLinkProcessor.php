@@ -30,6 +30,9 @@ final class DownloadableLinkProcessor extends \Maho\ApiPlatform\Processor
         parent::__construct($security);
     }
 
+    /**
+     * @return DownloadableLink|array<DownloadableLink>|null
+     */
     #[\Override]
     public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): DownloadableLink|array|null
     {

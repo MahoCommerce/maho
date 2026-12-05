@@ -27,12 +27,10 @@ class Mage_Catalog_Model_Product_Action extends Mage_Core_Model_Abstract
     /**
      * Update attribute values for entity list per store
      *
-     * @param array $productIds
-     * @param array $attrData
-     * @param int $storeId
-     * @return $this
+     * @param list<int> $productIds
+     * @param array<string, mixed> $attrData The value of each attribute, by attribute code
      */
-    public function updateAttributes($productIds, $attrData, $storeId)
+    public function updateAttributes(array $productIds, array $attrData, int $storeId): static
     {
         Mage::dispatchEvent('catalog_product_attribute_update_before', [
             'attributes_data' => &$attrData,
@@ -207,11 +205,10 @@ class Mage_Catalog_Model_Product_Action extends Mage_Core_Model_Abstract
      * - add
      * - remove
      *
-     * @param array $productIds
-     * @param array $websiteIds
-     * @param string $type
+     * @param list<int> $productIds
+     * @param array<int> $websiteIds
      */
-    public function updateWebsites($productIds, $websiteIds, $type): void
+    public function updateWebsites(array $productIds, array $websiteIds, string $type): void
     {
         Mage::dispatchEvent('catalog_product_website_update_before', [
             'website_ids'   => $websiteIds,
