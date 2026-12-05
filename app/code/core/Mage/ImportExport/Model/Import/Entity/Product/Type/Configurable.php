@@ -298,7 +298,6 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Ma
                             continue; // invalid value or value does not exists for associated product
                         }
                         $usedCombParts[] = $skuSuperValues[$usedAttrId];
-                        $superData['used_attributes'][$usedAttrId][$skuSuperValues[$usedAttrId]] = true;
                     }
                     $comb = implode('|', $usedCombParts);
 
@@ -313,20 +312,6 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Ma
                 $superAttributes['relation'][] = [
                     'parent_id' => $superData['product_id'], 'child_id' => $assocId,
                 ];
-            }
-            // clean up unused values pricing
-            foreach ($superData['used_attributes'] as $usedAttrId => $usedValues) {
-                foreach ($usedValues as $optionId => $isUsed) {
-                    if (!$isUsed
-                        && isset($superAttributes['pricing'][$superData['product_id']][$usedAttrId])
-                    ) {
-                        foreach ($superAttributes['pricing'][$superData['product_id']][$usedAttrId] as $k => $params) {
-                            if ($optionId == $params['value_index']) {
-                                unset($superAttributes['pricing'][$superData['product_id']][$usedAttrId][$k]);
-                            }
-                        }
-                    }
-                }
             }
         }
         return $this;
