@@ -95,9 +95,9 @@ class Mage_Catalog_Helper_Product_Type_Composite extends Mage_Core_Helper_Abstra
      * @see Mage_Catalog_Block_Product_View::getJsonConfig()
      * @see Mage_ConfigurableSwatches_Block_Catalog_Product_List_Price::getJsonConfig()
      *
-     * @return array
+     * @return array{priceFormat: array<string, int|string>, includeTax: 'true'|'false', showIncludeTax: bool, showBothPrices: bool, idSuffix: string, oldPlusDisposition: int, plusDisposition: int, plusDispositionTax: int, oldMinusDisposition: int, minusDisposition: int}
      */
-    public function prepareJsonGeneralConfig()
+    public function prepareJsonGeneralConfig(): array
     {
         return [
             'priceFormat'       => Mage::app()->getLocale()->getJsPriceFormat(),
@@ -118,10 +118,9 @@ class Mage_Catalog_Helper_Product_Type_Composite extends Mage_Core_Helper_Abstra
      * @see Mage_Catalog_Block_Product_View::getJsonConfig()
      * @see Mage_ConfigurableSwatches_Block_Catalog_Product_List_Price::getJsonConfig()
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @return array
+     * @return array{productId: int, productPrice: float, productOldPrice: float, priceInclTax: float, priceExclTax: float, defaultTax: float, currentTax: float, tierPrices: list<float>, tierPricesInclTax: list<float>, swatchPrices: array<string, array{price: float, oldPrice: string}>|null}
      */
-    public function prepareJsonProductConfig($product)
+    public function prepareJsonProductConfig(Mage_Catalog_Model_Product $product): array
     {
         $_request = Mage::getSingleton('tax/calculation')->getDefaultRateRequest();
         $_request->setProductClassId($product->getTaxClassId());
@@ -195,7 +194,7 @@ class Mage_Catalog_Helper_Product_Type_Composite extends Mage_Core_Helper_Abstra
         }
 
         return [
-            'productId'           => $product->getId(),
+            'productId'           => (int) $product->getId(),
             'productPrice'        => $toCurrentCurrency($_shownFinalPrice),
             'productOldPrice'     => $toCurrentCurrency($_shownRegularPrice),
             'priceInclTax'        => $toCurrentCurrency($_priceInclTax),

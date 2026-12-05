@@ -10,6 +10,9 @@
 
 class Mage_Catalog_Block_Product_View_Additional extends Mage_Core_Block_Template
 {
+    /**
+     * @var list<string>|null
+     */
     protected ?array $_list = null;
 
     public function __construct()
@@ -19,9 +22,9 @@ class Mage_Catalog_Block_Product_View_Additional extends Mage_Core_Block_Templat
     }
 
     /**
-     * @return array
+     * @return list<string>
      */
-    public function getChildHtmlList()
+    public function getChildHtmlList(): array
     {
         if (is_null($this->_list)) {
             $this->_list = [];

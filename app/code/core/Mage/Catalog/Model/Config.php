@@ -22,42 +22,56 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
      */
     public const array DESCENDING_SORTS = [self::SORT_NEWEST, self::SORT_BESTSELLERS, self::SORT_MOST_VIEWED];
 
+    /**
+     * @var array<int, array<int, ?string>>|null the attribute set names, by entity type ID and attribute set ID
+     */
     protected ?array $_attributeSetsById = null;
+
+    /**
+     * @var array<int, array<string, int>>|null the attribute set IDs, by entity type ID and attribute set name in lowercase
+     */
     protected ?array $_attributeSetsByName = null;
 
+    /**
+     * @var array<int, array<int, ?string>>|null the attribute group names, by attribute set ID and attribute group ID
+     */
     protected ?array $_attributeGroupsById = null;
+
+    /**
+     * @var array<int, array<string, int>>|null the attribute group IDs, by attribute set ID and attribute group name in lowercase
+     */
     protected ?array $_attributeGroupsByName = null;
 
     /**
-     * @var array
+     * @var array<string, string>|null the product type names, by product type ID
      */
-    protected $_productTypesById;
+    protected ?array $_productTypesById = null;
 
     /**
-     * @var array
+     * @var array<string, string>|null the product type IDs, by product type name in lowercase
      */
-    protected $_productTypesByName;
+    protected ?array $_productTypesByName = null;
 
     /**
      * Array of attributes codes needed for product load
      *
-     * @var array|null
+     * @var list<string>|null
      */
-    protected $_productAttributes;
+    protected ?array $_productAttributes = null;
 
     /**
      * Product Attributes used in product listing
      *
-     * @var array|null
+     * @var array<string, Mage_Eav_Model_Entity_Attribute_Abstract>|null
      */
-    protected $_usedInProductListing;
+    protected ?array $_usedInProductListing = null;
 
     /**
      * Product Attributes For Sort By
      *
-     * @var array|null
+     * @var array<string, Mage_Eav_Model_Entity_Attribute_Abstract>|null
      */
-    protected $_usedForSortBy;
+    protected ?array $_usedForSortBy = null;
 
     protected ?int $_storeId = null;
 
@@ -281,9 +295,9 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
     /**
      * Load Product attributes
      *
-     * @return array
+     * @return list<string>
      */
-    public function getProductAttributes()
+    public function getProductAttributes(): array
     {
         $this->_productAttributes ??= array_keys($this->getAttributesUsedInProductListing());
         return $this->_productAttributes;
@@ -293,9 +307,9 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
      * Retrieve Product Collection Attributes from XML config file
      * Used only for install/upgrade
      *
-     * @return array
+     * @return list<string>
      */
-    public function getProductCollectionAttributes()
+    public function getProductCollectionAttributes(): array
     {
         $attributes = Mage::getConfig()
             ->getNode(self::XML_PATH_PRODUCT_COLLECTION_ATTRIBUTES)
@@ -316,9 +330,9 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
     /**
      * Retrieve Attributes used in product listing
      *
-     * @return array
+     * @return array<string, Mage_Eav_Model_Entity_Attribute_Abstract>
      */
-    public function getAttributesUsedInProductListing()
+    public function getAttributesUsedInProductListing(): array
     {
         if (is_null($this->_usedInProductListing)) {
             $allAttributes = Mage::getSingleton('eav/config')
@@ -336,9 +350,9 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
     /**
      * Retrieve Attributes array used for sort by
      *
-     * @return array
+     * @return array<string, Mage_Eav_Model_Entity_Attribute_Abstract>
      */
-    public function getAttributesUsedForSortBy()
+    public function getAttributesUsedForSortBy(): array
     {
         if (is_null($this->_usedForSortBy)) {
             $allAttributes = Mage::getSingleton('eav/config')
@@ -357,9 +371,9 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
      * Retrieve Attributes Used for Sort by as array
      * key = code, value = name
      *
-     * @return array
+     * @return array<string, ?string> the labels, by attribute code
      */
-    public function getAttributeUsedForSortByArray()
+    public function getAttributeUsedForSortByArray(): array
     {
         $options = [
             'position'  => Mage::helper('catalog')->__('Position'),
