@@ -15,7 +15,7 @@ declare(strict_types=1);
  *
  * @package    Mage_Shipping
  *
- * @method array<int|string, string|false|null> getAllowedMethods()
+ * @method array<int|string, string> getAllowedMethods()
  */
 abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
 {
@@ -157,9 +157,9 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
     /**
      * Return container types of carrier
      *
-     * @return array
+     * @return array<int|string, string> the labels of the container types, by container code
      */
-    public function getContainerTypes(?\Maho\DataObject $params = null)
+    public function getContainerTypes(?\Maho\DataObject $params = null): array
     {
         return [];
     }
@@ -219,9 +219,9 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
     /**
      * Get Container Types, that could be customized
      *
-     * @return array
+     * @return array<int|string, string> the codes of the container types that the form shows with dimensions
      */
-    public function getCustomizableContainerTypes()
+    public function getCustomizableContainerTypes(): array
     {
         return $this->_customizableContainerTypes;
     }
@@ -229,9 +229,9 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
     /**
      * Return delivery confirmation types of carrier
      *
-     * @return array
+     * @return array<int|string, string> the labels of the delivery confirmation types, by type code
      */
-    public function getDeliveryConfirmationTypes(?\Maho\DataObject $params = null)
+    public function getDeliveryConfirmationTypes(?\Maho\DataObject $params = null): array
     {
         return [];
     }
@@ -598,9 +598,9 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
     /**
      * Return content types of package
      *
-     * @return array
+     * @return array<string, string> the labels of the content types, by content type code
      */
-    public function getContentTypes(\Maho\DataObject $params)
+    public function getContentTypes(\Maho\DataObject $params): array
     {
         return [];
     }

@@ -249,6 +249,8 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
 
     /**
      * Get item prices for display based on tax configuration
+     *
+     * @return list<array{label?: string, price: string, subtotal: string}>
      */
     public function getItemPricesForDisplay(): array
     {

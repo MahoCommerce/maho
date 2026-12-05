@@ -293,7 +293,7 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
     }
 
     /**
-     * @param array<int|string, mixed>|null $params
+     * @param array<string, string>|null $params
      */
     #[\Override]
     protected function _forward($action, $controller = null, $module = null, ?array $params = null): void

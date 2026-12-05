@@ -1215,7 +1215,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
     /**
      * Get allowed shipping methods
      *
-     * @return array<string, ?string>
+     * @return array<string, string>
      */
     #[\Override]
     public function getAllowedMethods(): array
@@ -1223,7 +1223,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
         $allowed = explode(',', $this->getConfigData('allowed_methods'));
         $arr = [];
         foreach ($allowed as $k) {
-            $arr[$k] = $this->getCodeValue('method', $k);
+            $arr[$k] = (string) $this->getCodeValue('method', $k);
         }
         return $arr;
     }

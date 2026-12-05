@@ -152,7 +152,7 @@ class Maho_ShippingBridge_Model_Carrier extends Mage_Shipping_Model_Carrier_Abst
             return $this->_lastMethods;
         }
 
-        return ['shippingbridge' => $this->getConfigData('title')];
+        return ['shippingbridge' => (string) $this->getConfigData('title')];
     }
 
     /**
