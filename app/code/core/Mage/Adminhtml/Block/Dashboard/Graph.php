@@ -176,7 +176,7 @@ class Mage_Adminhtml_Block_Dashboard_Graph extends Mage_Adminhtml_Block_Dashboar
         $this->_axisLabels['x'] = $dates;
         $this->_allSeries = $datas;
 
-        $format = null;
+        $monthFormatter = null;
         foreach ($this->_axisLabels['x'] as $_index => $_label) {
             if ($_label === '') {
                 continue;
@@ -194,12 +194,16 @@ class Mage_Adminhtml_Block_Dashboard_Graph extends Mage_Adminhtml_Block_Dashboar
                     break;
                 case '1y':
                 case '2y':
-                    $format ??= str_replace(
-                        ['yyyy', 'yy', 'MM'],
-                        ['Y', 'y', 'm'],
-                        Mage::app()->getLocale()->getTranslationList('datetime')['yyMM'] ?? 'MM/yyyy',
+                    $localeCode = Mage::app()->getLocale()->getLocaleCode();
+                    $monthFormatter ??= new IntlDateFormatter(
+                        $localeCode,
+                        IntlDateFormatter::NONE,
+                        IntlDateFormatter::NONE,
+                        null,
+                        null,
+                        new IntlDatePatternGenerator($localeCode)->getBestPattern('yyyyMM') ?: 'MM/yyyy',
                     );
-                    $this->_axisLabels['x'][$_index] = date($format, strtotime($_label));
+                    $this->_axisLabels['x'][$_index] = $monthFormatter->format(strtotime($_label)) ?: $_label;
                     break;
             }
         }
