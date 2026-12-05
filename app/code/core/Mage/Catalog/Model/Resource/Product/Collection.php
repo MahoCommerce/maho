@@ -11,6 +11,19 @@
 /**
  * @template TItem of Mage_Catalog_Model_Product = Mage_Catalog_Model_Product
  * @extends Mage_Catalog_Model_Resource_Collection_Abstract<TItem>
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ *
+ * The filters that _applyProductLimitations() adds to the select, with these keys.
+ * - store_id: the store view of the category index and of the website join
+ * - category_id: the category whose products the collection keeps
+ * - category_is_anchor: 1 when the category is not an anchor, so that only the products of the category itself match
+ * - visibility: the visibility values that the products must have
+ * - website_ids: the websites that the products must be assigned to
+ * - store_table: the alias of a joined table whose store_id column gives the store view of each row
+ * - use_price_index: true when the collection joins the price index
+ * - customer_group_id: the customer group of the price index rows
+ * - website_id: the website of the price index rows
+ * @phpstan-type LimitationFilters array{store_id?: int, category_id?: int, category_is_anchor?: int, visibility?: list<int>, website_ids?: list<int>, store_table?: string, use_price_index?: bool, customer_group_id?: int, website_id?: int}
  */
 class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_Resource_Collection_Abstract
 {
@@ -63,7 +76,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Cache for all ids
      *
-     * @var array|null
+     * @var list<int>|null
      */
     protected $_allIdsCache                  = null;
 
@@ -76,18 +89,8 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Product limitation filters
-     * Allowed filters
-     *  store_id                int;
-     *  category_id             int;
-     *  category_is_anchor      int;
-     *  visibility              array|int;
-     *  website_ids             array|int;
-     *  store_table             string;
-     *  use_price_index         bool;   join price index table flag
-     *  customer_group_id       int;    required for price; customer group limitation for price
-     *  website_id              int;    required for price; website limitation for price
      *
-     * @var array
+     * @var LimitationFilters
      */
     protected $_productLimitationFilters     = [];
 
@@ -104,9 +107,10 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     protected $_isWebsiteFilter              = false;
 
     /**
-     * Additional field filters, applied in _productLimitationJoinPrice()
+     * Additional field filters, applied in _productLimitationJoinPrice().
+     * Each filter is a sprintf() format, then the mapped names of the fields that the format compares.
      *
-     * @var array
+     * @var list<list<string>>
      */
     protected $_priceDataFieldFilters = [];
 
@@ -437,13 +441,13 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Add website filter to collection
      *
-     * @param array|string|int $websites
+     * @param list<int>|int|null $websites the website IDs, or one website ID, or null for the current website
      * @return $this
      */
-    public function addWebsiteFilter($websites = null)
+    public function addWebsiteFilter(array|int|null $websites = null)
     {
         if (!is_array($websites)) {
-            $websites = [Mage::app()->getWebsite($websites)->getId()];
+            $websites = [(int) Mage::app()->getWebsite($websites)->getId()];
         }
 
         $this->_productLimitationFilters['website_ids'] = $websites;
@@ -455,7 +459,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Get filters applied to collection
      *
-     * @return array
+     * @return LimitationFilters
      */
     public function getLimitationFilters()
     {
@@ -469,7 +473,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      */
     public function addCategoryFilter(Mage_Catalog_Model_Category $category)
     {
-        $this->_productLimitationFilters['category_id'] = $category->getId();
+        $this->_productLimitationFilters['category_id'] = (int) $category->getId();
         if ($category->getIsAnchor()) {
             unset($this->_productLimitationFilters['category_is_anchor']);
         } else {
@@ -533,7 +537,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      *
      * @param string $attribute
      * @param int $range
-     * @return array
+     * @return array<int, int> the product count, by range number
      */
     public function getAttributeValueCountByRange($attribute, $range)
     {
@@ -566,7 +570,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
         $res    = [];
 
         foreach ($data as $row) {
-            $res[$row['range_' . $attributeCode]] = $row['count_' . $attributeCode];
+            $res[(int) $row['range_' . $attributeCode]] = (int) $row['count_' . $attributeCode];
         }
         return $res;
     }
@@ -575,7 +579,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * Retrieve product count by some value of attribute
      *
      * @param string $attribute
-     * @return array ($value=>$count)
+     * @return array<int|string, int> the product count, by attribute value
      */
     public function getAttributeValueCount($attribute)
     {
@@ -606,7 +610,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
         $res    = [];
 
         foreach ($data as $row) {
-            $res[$row['value_' . $attributeCode]] = $row['count_' . $attributeCode];
+            $res[$row['value_' . $attributeCode]] = (int) $row['count_' . $attributeCode];
         }
         return $res;
     }
@@ -624,7 +628,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * ]
      *
      * @param string $attribute attribute code
-     * @return array
+     * @return array<int, array<int, DbValue>>
      */
     public function getAllAttributeValues($attribute)
     {
@@ -639,7 +643,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
         $res  = [];
 
         foreach ($data as $row) {
-            $res[$row['entity_id']][$row['store_id']] = $row['value'];
+            $res[(int) $row['entity_id']][(int) $row['store_id']] = $row['value'];
         }
 
         return $res;
@@ -838,7 +842,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Retrieve unique attribute set ids in collection
      *
-     * @return array
+     * @return list<int>
      */
     public function getSetIds()
     {
@@ -846,13 +850,13 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
         $select->reset(Maho\Db\Select::COLUMNS);
         $select->distinct(true);
         $select->columns('attribute_set_id');
-        return $this->getConnection()->fetchCol($select);
+        return array_map(intval(...), $this->getConnection()->fetchCol($select));
     }
 
     /**
      * Return array of unique product type ids in collection
      *
-     * @return array
+     * @return list<string>
      */
     public function getProductTypeIds()
     {
@@ -860,7 +864,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
         $select->reset(Maho\Db\Select::COLUMNS);
         $select->distinct(true);
         $select->columns('type_id');
-        return $this->getConnection()->fetchCol($select);
+        return array_map(strval(...), $this->getConnection()->fetchCol($select));
     }
 
     /**
@@ -999,7 +1003,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * Retrieve all ids
      *
      * @param bool $resetCache
-     * @return array
+     * @return list<int>
      */
     public function getAllIdsCache($resetCache = false)
     {
@@ -1009,7 +1013,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
         }
 
         if (is_null($ids)) {
-            $ids = $this->getAllIds();
+            $ids = array_map(intval(...), $this->getAllIds());
             $this->setAllIdsCache($ids);
         }
 
@@ -1019,7 +1023,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Set all ids
      *
-     * @param array $value
+     * @param list<int> $value
      * @return $this
      */
     public function setAllIdsCache($value)
@@ -1163,10 +1167,10 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Set product visibility filter for enabled products
      *
-     * @param array $visibility
+     * @param list<int> $visibility
      * @return $this
      */
-    public function setVisibility($visibility)
+    public function setVisibility(array $visibility)
     {
         $this->_productLimitationFilters['visibility'] = $visibility;
         $this->_applyProductLimitations();
@@ -1732,19 +1736,16 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * Add field comparison expression
      *
      * @param string $comparisonFormat - expression for sprintf()
-     * @param array $fields - list of fields
+     * @param list<string> $fields - list of fields
      * @return $this
      * @throws Exception
      */
-    public function addPriceDataFieldFilter($comparisonFormat, $fields)
+    public function addPriceDataFieldFilter($comparisonFormat, array $fields)
     {
         if (!preg_match('/^%s( (<|>|=|<=|>=|<>) %s)*$/', $comparisonFormat)) {
             throw new Exception('Invalid comparison format.');
         }
 
-        if (!is_array($fields)) {
-            $fields = [$fields];
-        }
         foreach ($fields as $key => $field) {
             $fields[$key] = $this->_getMappedField($field);
         }

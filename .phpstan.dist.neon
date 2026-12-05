@@ -110,7 +110,6 @@ parameters:
                 - app/code/core/Mage/Catalog/Model/Resource/Product/Attribute/Backend/Groupprice/Abstract.php
                 - app/code/core/Mage/Catalog/Model/Resource/Product/Attribute/Backend/Media.php
                 - app/code/core/Mage/Catalog/Model/Resource/Product/Attribute/Backend/Tierprice.php
-                - app/code/core/Mage/Catalog/Model/Resource/Product/Collection.php
                 - app/code/core/Mage/Catalog/Model/Resource/Product/Compare/Item/Collection.php
                 - app/code/core/Mage/Catalog/Model/Resource/Product/Indexer/Abstract.php
                 - app/code/core/Mage/Catalog/Model/Resource/Product/Indexer/Eav.php
