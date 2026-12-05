@@ -84,11 +84,9 @@ class Mage_Core_Model_Resource_Store_Group_Collection extends Mage_Core_Model_Re
     /**
      * Add filter by website to collection
      *
-     * @param int|array $website
-     *
-     * @return $this
+     * @param int|string|array<int|string>|null $website
      */
-    public function addWebsiteFilter($website)
+    public function addWebsiteFilter(int|string|array|null $website): static
     {
         return $this->addFieldToFilter('main_table.website_id', ['in' => $website]);
     }

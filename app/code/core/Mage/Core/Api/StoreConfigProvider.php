@@ -15,6 +15,29 @@ use Maho\ApiPlatform\Service\StoreContext;
 
 /**
  * StoreConfig State Provider - Provides store configuration data.
+ *
+ * @phpstan-type StoreConfigData array{
+ *     id: string,
+ *     storeCode: string,
+ *     storeName: string,
+ *     baseCurrencyCode: string,
+ *     defaultDisplayCurrencyCode: string,
+ *     locale: string,
+ *     timezone: string,
+ *     weightUnit: string,
+ *     baseUrl: string,
+ *     baseMediaUrl: string,
+ *     allowedCountries: array<string>,
+ *     isGuestCheckoutAllowed: bool,
+ *     newsletterEnabled: bool,
+ *     wishlistEnabled: bool,
+ *     reviewsEnabled: bool,
+ *     logoUrl: ?string,
+ *     logoAlt: ?string,
+ *     defaultTitle: ?string,
+ *     defaultDescription: ?string,
+ *     cmsHomePage: string,
+ * }
  */
 final class StoreConfigProvider extends \Maho\ApiPlatform\Provider
 {
@@ -106,6 +129,8 @@ final class StoreConfigProvider extends \Maho\ApiPlatform\Provider
 
     /**
      * Convert DTO to array for caching
+     *
+     * @return StoreConfigData
      */
     private function dtoToArray(StoreConfig $dto): array
     {
@@ -135,6 +160,8 @@ final class StoreConfigProvider extends \Maho\ApiPlatform\Provider
 
     /**
      * Reconstruct DTO from cached array
+     *
+     * @param array<mixed> $data
      */
     private function arrayToDto(array $data): StoreConfig
     {

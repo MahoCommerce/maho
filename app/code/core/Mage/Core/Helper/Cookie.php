@@ -51,6 +51,7 @@ class Mage_Core_Helper_Cookie extends Mage_Core_Helper_Abstract
     /**
      * Initializes store, cookie and website objects.
      *
+     * @param array{current_store?: Mage_Core_Model_Store, cookie_model?: Mage_Core_Model_Cookie, website?: Mage_Core_Model_Website} $data
      * @throws InvalidArgumentException
      */
     public function __construct(array $data = [])
@@ -101,9 +102,9 @@ class Mage_Core_Helper_Cookie extends Mage_Core_Helper_Abstract
     /**
      * Get accepted save cookies websites
      *
-     * @return array
+     * @return array<mixed>
      */
-    protected function _getAcceptedSaveCookiesWebsites()
+    protected function _getAcceptedSaveCookiesWebsites(): array
     {
         $serializedList = $this->_cookieModel->get(self::IS_USER_ALLOWED_SAVE_COOKIE);
         $unSerializedList = $serializedList ? json_decode($serializedList, true) : null;

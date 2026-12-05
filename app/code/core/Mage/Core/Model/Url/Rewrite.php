@@ -62,11 +62,10 @@ class Mage_Core_Model_Url_Rewrite extends Mage_Core_Model_Abstract implements Ma
      * Load rewrite information for request
      * If $path is array - we must load possible records and choose one matching earlier record in array
      *
-     * @param   mixed $path
-     * @return  Mage_Core_Model_Url_Rewrite
+     * @param string|array<string> $path
      */
     #[\Override]
-    public function loadByRequestPath($path)
+    public function loadByRequestPath(string|array $path): static
     {
         $this->setId(null);
         $this->_getResource()->loadByRequestPath($this, $path);
@@ -113,10 +112,9 @@ class Mage_Core_Model_Url_Rewrite extends Mage_Core_Model_Abstract implements Ma
     }
 
     /**
-     * @param string|array $tags
-     * @return $this
+     * @param string|array<string> $tags
      */
-    public function loadByTags($tags)
+    public function loadByTags(string|array $tags): static
     {
         $this->setId(null);
 
@@ -157,10 +155,9 @@ class Mage_Core_Model_Url_Rewrite extends Mage_Core_Model_Abstract implements Ma
     }
 
     /**
-     * @param string|array $tags
-     * @return $this
+     * @param string|array<string> $tags
      */
-    public function addTag($tags)
+    public function addTag(string|array $tags): static
     {
         $curTags = $this->getTags();
 
@@ -181,10 +178,9 @@ class Mage_Core_Model_Url_Rewrite extends Mage_Core_Model_Abstract implements Ma
     }
 
     /**
-     * @param string|array $tags
-     * @return $this
+     * @param string|array<string> $tags
      */
-    public function removeTag($tags)
+    public function removeTag(string|array $tags): static
     {
         $curTags = $this->getTags();
 
@@ -295,12 +291,18 @@ class Mage_Core_Model_Url_Rewrite extends Mage_Core_Model_Abstract implements Ma
         return $this->setData('store_id', $value);
     }
 
-    public function getTags(): array|string|null
+    /**
+     * @return array<int, string>|null
+     */
+    public function getTags(): ?array
     {
         return $this->getData('tags');
     }
 
-    public function setTags(array|string|null $value): static
+    /**
+     * @param array<int, string>|null $value
+     */
+    public function setTags(?array $value): static
     {
         return $this->setData('tags', $value);
     }

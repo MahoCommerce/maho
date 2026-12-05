@@ -81,19 +81,16 @@ class Mage_Core_Model_Input_Filter
     /**
      * Filters data collectors
      *
-     * @var array
+     * @var array<string, array<mixed>>
      */
-    protected $_filters = [];
+    protected array $_filters = [];
 
     /**
      * Add filter
      *
-     * @param string $name
-     * @param callable|array $filter
-     * @param string $placement
-     * @return $this
+     * @param callable|string|array<mixed> $filter
      */
-    public function addFilter($name, $filter, $placement = 'append')
+    public function addFilter(string $name, callable|string|array $filter, string $placement = 'append'): static
     {
         if ($placement == 'prepend') {
             array_unshift($this->_filters[$name], $filter);
@@ -106,9 +103,9 @@ class Mage_Core_Model_Input_Filter
     /**
      * Add a filter to the end of the chain
      *
-     * @return $this
+     * @param callable|array<mixed> $filter
      */
-    public function appendFilter(string $name, callable|array $filter): self
+    public function appendFilter(string $name, callable|array $filter): static
     {
         return $this->addFilter($name, $filter, 'append');
     }
@@ -116,9 +113,9 @@ class Mage_Core_Model_Input_Filter
     /**
      * Add a filter to the start of the chain
      *
-     * @return $this
+     * @param callable|array<mixed> $filter
      */
-    public function prependFilter(string $name, callable|array $filter): self
+    public function prependFilter(string $name, callable|array $filter): static
     {
         return $this->addFilter($name, $filter, 'prepend');
     }
@@ -133,9 +130,9 @@ class Mage_Core_Model_Input_Filter
      *          'key2' => $filters
      *      ]
      *
-     * @return $this
+     * @param array<string, array<mixed>> $filters
      */
-    public function addFilters(array $filters)
+    public function addFilters(array $filters): static
     {
         $this->_filters = array_merge_recursive($this->_filters, $filters);
         return $this;
@@ -144,9 +141,9 @@ class Mage_Core_Model_Input_Filter
     /**
      * Set filters
      *
-     * @return $this
+     * @param array<string, array<mixed>> $filters
      */
-    public function setFilters(array $filters)
+    public function setFilters(array $filters): static
     {
         $this->_filters = $filters;
         return $this;
@@ -156,9 +153,9 @@ class Mage_Core_Model_Input_Filter
      * Get filters
      *
      * @param string|null $name     Get filter for selected name
-     * @return array
+     * @return ($name is null ? array<string, array<mixed>> : array<mixed>|null)
      */
-    public function getFilters($name = null)
+    public function getFilters(?string $name = null): ?array
     {
         if ($name === null) {
             return $this->_filters;
@@ -169,10 +166,10 @@ class Mage_Core_Model_Input_Filter
     /**
      * Filter data
      *
-     * @param array $data
-     * @return array    Return filtered data
+     * @param array<string, mixed> $data
+     * @return array<string, mixed>    Return filtered data
      */
-    public function filter($data)
+    public function filter(array $data): array
     {
         return $this->_filter($data);
     }
@@ -180,13 +177,14 @@ class Mage_Core_Model_Input_Filter
     /**
      * Recursive filtering
      *
-     * @param array|null $filters
-     * @param bool $isFilterListSimple
-     * @param-out array $filters
-     * @return array
+     * @template TKey of array-key
+     * @param array<TKey, mixed> $data
+     * @param array<mixed>|null $filters
+     * @param-out array<mixed> $filters
+     * @return array<TKey, mixed>
      * @throws Exception    Exception when filter is not found or not instance of defined instances
      */
-    protected function _filter(array $data, &$filters = null, $isFilterListSimple = false)
+    protected function _filter(array $data, ?array &$filters = null, bool $isFilterListSimple = false): array
     {
         if ($filters === null) {
             $filters = &$this->_filters;
@@ -227,10 +225,9 @@ class Mage_Core_Model_Input_Filter
     /**
      * Call specified helper method for $value filtration
      *
-     * @param mixed $value
-     * @return mixed
+     * @param array<mixed> $filterData
      */
-    protected function _applyFiltrationWithHelper($value, Mage_Core_Helper_Abstract $helper, array $filterData)
+    protected function _applyFiltrationWithHelper(mixed $value, Mage_Core_Helper_Abstract $helper, array $filterData): mixed
     {
         if (!isset($filterData['method']) || empty($filterData['method'])) {
             throw new Exception('Helper filtration method is not set');
@@ -247,11 +244,10 @@ class Mage_Core_Model_Input_Filter
     /**
      * Try to create Maho helper for filtration based on $filterData. Return false on failure
      *
-     * @param array $filterData
-     * @return Mage_Core_Helper_Abstract|false
+     * @param array{helper?: string|Mage_Core_Helper_Abstract} $filterData
      * @throws Exception
      */
-    protected function _getFiltrationHelper($filterData)
+    protected function _getFiltrationHelper(array $filterData): Mage_Core_Helper_Abstract|false
     {
         $helper = false;
         if (isset($filterData['helper'])) {

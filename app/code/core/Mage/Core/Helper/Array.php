@@ -18,9 +18,11 @@ class Mage_Core_Helper_Array extends Mage_Core_Helper_Abstract
      * PHP function array_merge_recursive merge array
      * with overwrite num keys
      *
-     * @return array
+     * @param array<mixed> $baseArray
+     * @param array<mixed> $mergeArray
+     * @return array<mixed>
      */
-    public function mergeRecursiveWithoutOverwriteNumKeys(array $baseArray, array $mergeArray)
+    public function mergeRecursiveWithoutOverwriteNumKeys(array $baseArray, array $mergeArray): array
     {
         foreach ($mergeArray as $key => $value) {
             if (is_array($value)) {

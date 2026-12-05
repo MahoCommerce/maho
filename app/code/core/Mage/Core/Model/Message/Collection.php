@@ -13,9 +13,9 @@ class Mage_Core_Model_Message_Collection
     /**
      * All messages by type array
      *
-     * @var array
+     * @var array<string, array<int, Mage_Core_Model_Message_Abstract>>
      */
-    protected $_messages = [];
+    protected array $_messages = [];
     protected ?\Mage_Core_Model_Message_Abstract $_lastAddedMessage = null;
 
     /**
@@ -126,10 +126,9 @@ class Mage_Core_Model_Message_Collection
     /**
      * Retrieve messages collection items
      *
-     * @param   string $type
-     * @return  array
+     * @return array<int, Mage_Core_Model_Message_Abstract>
      */
-    public function getItems($type = null)
+    public function getItems(?string $type = null): array
     {
         if ($type) {
             return $this->_messages[$type] ?? [];
@@ -146,10 +145,9 @@ class Mage_Core_Model_Message_Collection
     /**
      * Retrieve all messages by type
      *
-     * @param   string $type
-     * @return  array
+     * @return array<int, Mage_Core_Model_Message_Abstract>
      */
-    public function getItemsByType($type)
+    public function getItemsByType(string $type): array
     {
         return $this->_messages[$type] ?? [];
     }
@@ -157,9 +155,9 @@ class Mage_Core_Model_Message_Collection
     /**
      * Retrieve all error messages
      *
-     * @return array
+     * @return array<int, Mage_Core_Model_Message_Abstract>
      */
-    public function getErrors()
+    public function getErrors(): array
     {
         return $this->getItemsByType(Mage_Core_Model_Message::ERROR);
     }

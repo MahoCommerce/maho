@@ -19,7 +19,7 @@ class Mage_Core_Helper_Security extends Mage_Core_Helper_Abstract
     ];
 
     /**
-     * @param string[] $args
+     * @param array<mixed> $args
      * @throws Mage_Core_Exception
      */
     public function ensureBlockMethodAllowed(Mage_Core_Block_Abstract $block, string $method, array $args): void
@@ -37,6 +37,9 @@ class Mage_Core_Helper_Security extends Mage_Core_Helper_Abstract
         }
     }
 
+    /**
+     * @param array<mixed> $args
+     */
     #[\Deprecated(message: 'since 26.1, use ensureBlockMethodAllowed() instead')]
     public function validateAgainstBlockMethodBlacklist(Mage_Core_Block_Abstract $block, string $method, array $args): void
     {

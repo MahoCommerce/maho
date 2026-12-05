@@ -10,6 +10,7 @@
 
 /**
  * @extends Mage_Core_Model_Resource_Db_Abstract<Mage_Core_Model_Email_Template>
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  */
 class Mage_Core_Model_Resource_Email_Template extends Mage_Core_Model_Resource_Db_Abstract
 {
@@ -22,10 +23,9 @@ class Mage_Core_Model_Resource_Email_Template extends Mage_Core_Model_Resource_D
     /**
      * Load by template code from DB.
      *
-     * @param string $templateCode
-     * @return array
+     * @return array<string, DbValue>
      */
-    public function loadByCode($templateCode)
+    public function loadByCode(string $templateCode): array
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getMainTable())
@@ -87,11 +87,10 @@ class Mage_Core_Model_Resource_Email_Template extends Mage_Core_Model_Resource_D
     /**
      * Retrieve config scope and scope id of specified email template by email paths
      *
-     * @param array $paths
-     * @param int|string $templateId
-     * @return array
+     * @param list<string> $paths
+     * @return list<array<string, DbValue>>
      */
-    public function getSystemConfigByPathsAndTemplateId($paths, $templateId)
+    public function getSystemConfigByPathsAndTemplateId(array $paths, int|string $templateId): array
     {
         $orWhere = [];
         $pathesCounter = 1;

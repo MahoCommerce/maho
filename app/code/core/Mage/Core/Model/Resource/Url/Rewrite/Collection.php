@@ -22,10 +22,9 @@ class Mage_Core_Model_Resource_Url_Rewrite_Collection extends Mage_Core_Model_Re
     /**
      * Add filter for tags (combined by OR)
      *
-     * @param string|array $tags
-     * @return $this
+     * @param string|array<string> $tags
      */
-    public function addTagsFilter($tags)
+    public function addTagsFilter(string|array $tags): static
     {
         $tags = is_array($tags) ? $tags : explode(',', $tags);
 
