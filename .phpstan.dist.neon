@@ -120,7 +120,6 @@ parameters:
                 - app/code/core/Mage/Core/Model/Email/Template/Abstract.php
                 - app/code/core/Mage/Core/Model/Email/Template/Filter.php
                 - app/code/core/Mage/Core/Model/Factory.php
-                - app/code/core/Mage/Core/Model/File/Uploader.php
                 - app/code/core/Mage/Core/Model/Locale.php
                 - app/code/core/Mage/Core/Model/Resource/Abstract.php
                 - app/code/core/Mage/Core/Model/Resource/Db/Abstract.php
@@ -155,7 +154,6 @@ parameters:
                 - app/code/core/Mage/Sales/Model/Order/Payment/*
                 - app/code/core/Mage/Sales/Model/Order/Pdf/*
                 - app/code/core/Mage/Sales/Model/Order/Shipment.php
-                - app/code/core/Mage/Sales/Model/Order/Shipment/*
                 - app/code/core/Mage/Sales/Model/Order/Status.php
                 - app/code/core/Mage/Sales/Model/Order/Total/Abstract.php
                 - app/code/core/Mage/Sales/Model/Quote.php
