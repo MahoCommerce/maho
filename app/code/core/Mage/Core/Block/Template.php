@@ -28,7 +28,7 @@ class Mage_Core_Block_Template extends Mage_Core_Block_Abstract
     /**
      * Assigned variables for view
      *
-     * @var array
+     * @var array<string, mixed>
      */
     protected $_viewVars = [];
 
@@ -136,7 +136,7 @@ class Mage_Core_Block_Template extends Mage_Core_Block_Abstract
     /**
      * Assign variable
      *
-     * @param   string|array $key
+     * @param   string|array<string, mixed> $key
      * @param   mixed $value
      * @return  $this
      */
@@ -400,6 +400,9 @@ HTML;
         return $object->getDataUsingMethod((string) $key);
     }
 
+    /**
+     * @return array<int|string, mixed>
+     */
     #[\Override]
     public function getCacheKeyInfo()
     {

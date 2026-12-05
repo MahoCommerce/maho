@@ -88,14 +88,14 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
     }
 
     /**
-     * Fetch (Retrieve data as array)
+     * Add the totals of this collector to $address
      *
-     * @return $this|array
+     * @return $this
      */
     public function fetch(Mage_Sales_Model_Quote_Address $address)
     {
         $this->_setAddress($address);
-        return [];
+        return $this;
     }
 
     /**

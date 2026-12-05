@@ -17,6 +17,11 @@ use Symfony\Component\HttpFoundation\Session\Storage\Handler\NativeFileSessionHa
 use Symfony\Component\HttpFoundation\Session\Storage\Handler\RedisSessionHandler;
 use Symfony\Component\Cache\Adapter\RedisAdapter;
 
+/**
+ * The client data that the session checks on each request: the IP address, the Via, X-Forwarded-For and
+ * User-Agent headers, and the time when the customer last changed the password.
+ * @phpstan-type ValidatorData array{remote_addr: string, http_via: string, http_x_forwarded_for: string, http_user_agent: string, password_create_timestamp?: int}
+ */
 class Mage_Core_Model_Session_Abstract extends \Maho\DataObject
 {
     public const string REGISTRY_KEY                          = 'symfony_session';
@@ -68,6 +73,7 @@ class Mage_Core_Model_Session_Abstract extends \Maho\DataObject
     /**
      * Map of session enabled hosts
      * @example ['host.name' => true]
+     * @var array<string, true>
      */
     protected array $_sessionHosts = [];
 
@@ -491,6 +497,7 @@ class Mage_Core_Model_Session_Abstract extends \Maho\DataObject
      * Bookkeeping keys, empty values, empty message collections and the disposable keys of each
      * namespace hold no state. Any other value does, false and 0 included.
      *
+     * @param array<string, mixed> $session the session data, by namespace
      * @param array<string, string[]> $disposableKeys the disposable keys of each namespace
      */
     public static function holdsState(array $session, array $disposableKeys = []): bool
@@ -751,6 +758,8 @@ class Mage_Core_Model_Session_Abstract extends \Maho\DataObject
 
     /**
      * Retrieve User Agent strings exempted from session validation
+     *
+     * @return list<string>
      */
     public function getValidateHttpUserAgentSkip(): array
     {
@@ -829,6 +838,8 @@ class Mage_Core_Model_Session_Abstract extends \Maho\DataObject
 
     /**
      * Adding messages array to message collection
+     *
+     * @param list<Mage_Core_Model_Message_Abstract> $messages
      */
     public function addMessages(array $messages): self
     {
@@ -841,7 +852,7 @@ class Mage_Core_Model_Session_Abstract extends \Maho\DataObject
     /**
      * Adds messages array to message collection, but doesn't add duplicates to it
      *
-     * @param   array|string|Mage_Core_Model_Message_Abstract $messages
+     * @param   list<Mage_Core_Model_Message_Abstract>|Mage_Core_Model_Message_Abstract $messages
      * @return  $this
      */
     public function addUniqueMessages($messages)
@@ -919,11 +930,17 @@ class Mage_Core_Model_Session_Abstract extends \Maho\DataObject
         return $this;
     }
 
+    /**
+     * @return array<string, true>
+     */
     public function getSessionHosts(): array
     {
         return $this->_sessionHosts;
     }
 
+    /**
+     * @param array<string, true> $hosts
+     */
     public function setSessionHosts(array $hosts): self
     {
         $this->_sessionHosts = $hosts;
@@ -1060,6 +1077,8 @@ class Mage_Core_Model_Session_Abstract extends \Maho\DataObject
 
     /**
      * Retrieve unique user data for validator
+     *
+     * @return ValidatorData
      */
     public function getValidatorData(): array
     {
@@ -1074,12 +1093,15 @@ class Mage_Core_Model_Session_Abstract extends \Maho\DataObject
         // get time when password was last changed
         if (isset($this->_data['visitor_data']['customer_id'])) {
             $parts[self::VALIDATOR_PASSWORD_CREATE_TIMESTAMP]
-                = Mage::helper('customer')->getPasswordTimestamp($this->_data['visitor_data']['customer_id']);
+                = (int) Mage::helper('customer')->getPasswordTimestamp($this->_data['visitor_data']['customer_id']);
         }
 
         return $parts;
     }
 
+    /**
+     * @return ValidatorData
+     */
     public function getSessionValidatorData(): array
     {
         return $_SESSION[self::VALIDATOR_KEY];

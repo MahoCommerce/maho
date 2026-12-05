@@ -11,8 +11,8 @@
 declare(strict_types=1);
 
 /**
- * @phpstan-type ResultFlag array{string, string, string|int|bool}
- * @phpstan-type ForwardParams array{string, ?string, ?string, array<string, mixed>}
+ * @phpstan-type ResultFlag array{string, string, bool}
+ * @phpstan-type ForwardParams array{string, ?string, ?string, array<string, string>}
  * @phpstan-type RedirectParams array{string, array<string, mixed>}
  */
 class Mage_Core_Controller_Varien_Exception extends Exception
@@ -30,7 +30,7 @@ class Mage_Core_Controller_Varien_Exception extends Exception
     /**
      * Prepare data for forwarding action
      *
-     * @param array<string, mixed> $params
+     * @param array<string, string> $params
      */
     public function prepareForward(?string $actionName = null, ?string $controllerName = null, ?string $moduleName = null, array $params = []): static
     {
@@ -68,7 +68,7 @@ class Mage_Core_Controller_Varien_Exception extends Exception
     /**
      * Prepare a flag data
      */
-    public function prepareFlag(string $action, string $flag, string|int|bool $value): static
+    public function prepareFlag(string $action, string $flag, bool $value): static
     {
         $this->_flags[] = [$action, $flag, $value];
         return $this;

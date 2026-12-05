@@ -10,6 +10,10 @@
 
 /**
  * @template TModel of Mage_Core_Model_Abstract = Mage_Core_Model_Abstract
+ *
+ * A unique key of the main table that save() checks: the column or the columns of the key, and the name
+ * of the key in the error message.
+ * @phpstan-type UniqueField array{field: string|list<string>, title: string}
  */
 abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Resource_Abstract
 {
@@ -30,7 +34,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
     /**
      * Connections cache for this resource model
      *
-     * @var array
+     * @var array<string, Maho\Db\Adapter\AdapterInterface|false>
      */
     protected $_connections = [];
 
@@ -44,7 +48,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
     /**
      * Tables used in this resource model
      *
-     * @var array
+     * @var array<string, string> the name of each table, by entity name
      */
     protected $_tables = [];
 
@@ -77,13 +81,6 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
     protected $_useIsObjectNew = false;
 
     /**
-     * Fields of main table
-     *
-     * @var array
-     */
-    protected $_mainTableFields;
-
-    /**
      * Main table unique keys field names
      * could [
      *   ['field' => 'db_field_name1', 'title' => 'Field 1 should be unique']
@@ -93,10 +90,8 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      *      'title' => 'Field 3 and Field 4 combination should be unique'
      *   ]
      * ]
-     * or string 'my_field_name' - will be autoconverted to
-     *      [ [ 'field' => 'my_field_name', 'title' => 'my_field_name' ] ]
      *
-     * @var array|null
+     * @var list<UniqueField>|null
      */
     protected $_uniqueFields = null;
 
@@ -126,35 +121,16 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
     }
 
     /**
-     * Initialize connections and tables for this resource model
-     * If one or both arguments are string, will be used as prefix
-     * If $tables is null and $connections is string, $tables will be the same
+     * Use $connections as the prefix of the connection names, and $tables as the resource model of the table
+     * names. When $tables is null, use $connections for the table names too.
      *
-     * @param string|array $connections
-     * @param string|array|null $tables
      * @return Mage_Core_Model_Resource_Abstract
      */
-    protected function _setResource($connections, $tables = null)
+    protected function _setResource(string $connections, ?string $tables = null)
     {
         $this->_resources = Mage::getSingleton('core/resource');
-
-        if (is_array($connections)) {
-            foreach ($connections as $k => $v) {
-                $this->_connections[$k] = $this->_resources->getConnection($v);
-            }
-        } elseif (is_string($connections)) {
-            $this->_resourcePrefix = $connections;
-        }
-
-        if (is_null($tables) && is_string($connections)) {
-            $this->_resourceModel = $this->_resourcePrefix;
-        } elseif (is_array($tables)) {
-            foreach ($tables as $k => $v) {
-                $this->_tables[$k] = $this->_resources->getTableName($v);
-            }
-        } elseif (is_string($tables)) {
-            $this->_resourceModel = $tables;
-        }
+        $this->_resourcePrefix = $connections;
+        $this->_resourceModel = $tables ?? $connections;
         return $this;
     }
 
@@ -214,7 +190,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
     /**
      * Get table name for the entity, validated by db adapter
      *
-     * @param string|array $entityName
+     * @param string|array{string, string} $entityName the entity name, or the entity name and the suffix of the table
      * @return string
      */
     public function getTable($entityName)
@@ -476,7 +452,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
     /**
      * Add unique field restriction
      *
-     * @param array|string $field
+     * @param UniqueField $field
      * @return $this
      */
     public function addUniqueField($field)
@@ -528,21 +504,21 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
     /**
      * Get configuration of all unique fields
      *
-     * @return array
+     * @return list<UniqueField>
      */
     public function getUniqueFields()
     {
         if (is_null($this->_uniqueFields)) {
             $this->_initUniqueFields();
         }
-        return $this->_uniqueFields;
+        return $this->_uniqueFields ?? [];
     }
 
     /**
      * Prepare data for save
      *
      * @param TModel $object
-     * @return array
+     * @return array<string, mixed>
      */
     protected function _prepareDataForSave(Mage_Core_Model_Abstract $object)
     {
@@ -607,15 +583,6 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
         $existent = [];
         $fields = $this->getUniqueFields();
         if (!empty($fields)) {
-            if (!is_array($fields)) {
-                $this->_uniqueFields = [
-                    [
-                        'field' => $fields,
-                        'title' => $fields,
-                    ],
-                ];
-            }
-
             $data = new \Maho\DataObject($this->_prepareDataForSave($object));
             $select = $this->_getWriteAdapter()->select()
                 ->from($this->getMainTable());

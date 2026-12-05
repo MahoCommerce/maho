@@ -41,14 +41,14 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
     /**
      * Fields to select in query
      *
-     * @var array|null
+     * @var array<int|string, string>|null the fields of the main table, by alias, or by position for a field without alias
      */
     protected $_fieldsToSelect         = null;
 
     /**
      * Fields initial fields to select like id_field
      *
-     * @var array|null
+     * @var list<string>|null
      */
     protected $_initialFieldsToSelect  = null;
 
@@ -62,7 +62,7 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
     /**
      * Store joined tables here
      *
-     * @var array
+     * @var array<string, true> the aliases of the joined tables
      */
     protected $_joinedTables           = [];
 
@@ -248,7 +248,7 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
     /**
      * Retrieve initial fields to select like id field
      *
-     * @return array
+     * @return list<string>
      */
     protected function _getInitialFieldsToSelect()
     {
@@ -277,7 +277,7 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
     /**
      * Add field to select
      *
-     * @param string|array $field
+     * @param string|array<int|string, string> $field a field, or the fields by alias or by position
      * @param string|null $alias
      * @return $this
      */
@@ -321,7 +321,7 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
      *
      * @param string $alias
      * @param string $expression
-     * @param array|string $fields
+     * @param string|array<string, string> $fields the field of each placeholder of $expression, by placeholder name
      * @return $this
      */
     public function addExpressionFieldToSelect($alias, $expression, $fields)
@@ -408,10 +408,9 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
     /**
      * Get model instance
      *
-     * @param array $args
      * @return string
      */
-    public function getModelName($args = [])
+    public function getModelName()
     {
         return $this->_model;
     }
@@ -521,9 +520,9 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
     /**
      * Join table to collection select
      *
-     * @param  array|string|Maho\Db\Expr $table Table name
+     * @param  string|array<string, string> $table the table name, or the table name by alias
      * @param  string $cond Join on this condition
-     * @param  array|string $cols The columns to select from the joined table
+     * @param  array<int|string, string|Maho\Db\Expr|Maho\Db\Select|null>|string|Maho\Db\Expr $cols The columns to select from the joined table
      * @return $this
      */
     public function join($table, $cond, $cols = '*')
@@ -652,7 +651,7 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
     /**
      * Save collection data to cache
      *
-     * @param array $data
+     * @param list<array<string, DbValue>> $data
      * @param Maho\Db\Select $select
      * @return $this
      */
