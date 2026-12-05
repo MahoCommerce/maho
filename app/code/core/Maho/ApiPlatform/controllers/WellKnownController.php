@@ -20,7 +20,7 @@ class Maho_ApiPlatform_WellKnownController extends Mage_Core_Controller_Front_Ac
     #[\Override]
     public function preDispatch()
     {
-        $this->setFlag('', self::FLAG_NO_START_SESSION, 1);
+        $this->setFlag('', self::FLAG_NO_START_SESSION, true);
         return parent::preDispatch();
     }
 

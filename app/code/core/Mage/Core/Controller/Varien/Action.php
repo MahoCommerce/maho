@@ -61,7 +61,7 @@ abstract class Mage_Core_Controller_Varien_Action
      *
      * for example used to disable rendering default layout
      *
-     * @var array<string, array<string, string|int|bool>>
+     * @var array<string, array<string, bool>>
      */
     protected $_flags = [];
 
@@ -153,15 +153,11 @@ abstract class Mage_Core_Controller_Varien_Action
      *
      * @param   string $action
      * @param   string $flag
-     * @return array<string, array<string, string|int|bool>>|string|int|bool
      */
-    public function getFlag($action, $flag = '')
+    public function getFlag($action, $flag = ''): bool
     {
         if ($action === '') {
             $action = $this->getRequest()->getActionName() ?? '';
-        }
-        if ($flag === '') {
-            return $this->_flags;
         }
         return $this->_flags[$action][$flag] ?? false;
     }
@@ -171,10 +167,9 @@ abstract class Mage_Core_Controller_Varien_Action
      *
      * @param   string $action
      * @param   string $flag
-     * @param   string|int|bool $value
      * @return  $this
      */
-    public function setFlag($action, $flag, $value)
+    public function setFlag($action, $flag, bool $value)
     {
         if ($action === '') {
             $action = $this->getRequest()->getActionName() ?? '';
@@ -560,7 +555,7 @@ abstract class Mage_Core_Controller_Varien_Action
      * @param string $action
      * @param string|null $controller
      * @param string|null $module
-     * @param array<string, mixed>|null $params
+     * @param array<string, string>|null $params
      */
     protected function _forward($action, $controller = null, $module = null, ?array $params = null): void
     {
