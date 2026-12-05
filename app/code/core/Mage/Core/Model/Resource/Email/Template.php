@@ -88,7 +88,7 @@ class Mage_Core_Model_Resource_Email_Template extends Mage_Core_Model_Resource_D
      * Retrieve config scope and scope id of specified email template by email paths
      *
      * @param list<string> $paths
-     * @return list<array<string, DbValue>>
+     * @return list<array{scope: string, scope_id: int, path: string}>
      */
     public function getSystemConfigByPathsAndTemplateId(array $paths, int|string $templateId): array
     {
@@ -107,6 +107,13 @@ class Mage_Core_Model_Resource_Email_Template extends Mage_Core_Model_Resource_D
             ->where('value LIKE :template_id')
             ->where(implode(' OR ', $orWhere));
 
-        return $this->_getReadAdapter()->fetchAll($select, $bind);
+        return array_map(
+            static fn(array $row): array => [
+                'scope' => (string) $row['scope'],
+                'scope_id' => (int) $row['scope_id'],
+                'path' => (string) $row['path'],
+            ],
+            $this->_getReadAdapter()->fetchAll($select, $bind),
+        );
     }
 }
