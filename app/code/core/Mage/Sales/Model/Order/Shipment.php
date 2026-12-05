@@ -11,6 +11,13 @@
 declare(strict_types=1);
 
 /**
+ * One package of the admin packaging form. The form sends each value as a string.
+ * - params: the fields of the package, such as container, weight, length, width, height, weight_units,
+ *   dimension_units, customs_value and content_type. A carrier can add its own fields.
+ * - items: the packed items by order item ID, each with qty, customs_value, price, name, weight, product_id
+ *   and order_item_id.
+ * @phpstan-type Package array{params: array<string, string>, items: array<int, array<string, string>>}
+ *
  * @method Mage_Sales_Model_Resource_Order_Shipment _getResource()
  * @method Mage_Sales_Model_Resource_Order_Shipment getResource()
  * @method Mage_Sales_Model_Resource_Order_Shipment_Collection getCollection()
@@ -595,10 +602,6 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
             $this->setShippingAddressId($this->getOrder()->getShippingAddress()->getId());
         }
 
-        if ($this->getPackages() && !is_scalar($this->getPackages())) {
-            $this->setPackages(Mage::helper('core')->jsonEncode($this->getPackages()));
-        }
-
         return parent::_beforeSave();
     }
 
@@ -745,26 +748,19 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
     }
 
     /**
-     * Return the packages of the admin packaging form, by package number. _beforeSave() stores them as a JSON string.
+     * Return the packages of the admin packaging form, by package number. The resource model stores them as JSON.
      *
-     * Each package holds two keys:
-     * - params: the fields of the package, such as container, weight, length, width, height, weight_units,
-     *   dimension_units, customs_value and content_type. A carrier can add its own fields.
-     * - items: the packed items by order item ID, each with qty, customs_value, price, name, weight, product_id
-     *   and order_item_id.
-     * The values stay as the form or the carrier wrote them, so their types are not checked here.
-     *
-     * @return array<int, array<string, mixed>>|string|null
+     * @return array<int, Package>|null
      */
-    public function getPackages(): array|string|null
+    public function getPackages(): ?array
     {
         return $this->getData('packages');
     }
 
     /**
-     * @param array<int, array<string, mixed>>|string|null $value the packages, as getPackages() describes them
+     * @param array<int, Package>|null $value
      */
-    public function setPackages(array|string|null $value): static
+    public function setPackages(?array $value): static
     {
         return $this->setData('packages', $value);
     }
