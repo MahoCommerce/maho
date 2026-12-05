@@ -12,7 +12,10 @@ declare(strict_types=1);
 
 class Mage_Page_Block_Html extends Mage_Core_Block_Template
 {
-    protected array $_urls = [];
+    /**
+     * @var array{base: string, baseSecure: string, current: ?string}
+     */
+    protected array $_urls;
     protected string $_title = '';
 
     public function __construct()
@@ -47,10 +50,7 @@ class Mage_Page_Block_Html extends Mage_Core_Block_Template
         return $this->_urls['baseSecure'];
     }
 
-    /**
-     * @return string
-     */
-    public function getCurrentUrl()
+    public function getCurrentUrl(): ?string
     {
         return $this->_urls['current'];
     }

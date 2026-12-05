@@ -17,6 +17,7 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
     protected ?\Maho\Data\Collection $_collection = null;
     protected string $_pageVarName    = 'p';
     protected string $_limitVarName   = 'limit';
+    /** @var array<int|string, int|string> the labels of the limits, by limit */
     protected array $_availableLimit = [10 => 10,20 => 20,50 => 50];
     protected int $_dispersion     = 3;
     protected int $_displayPages   = 5;
@@ -190,15 +191,18 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
         return $this->_limitVarName;
     }
 
+    /**
+     * @param array<int|string, int|string> $limits the labels of the limits, by limit
+     */
     public function setAvailableLimit(array $limits): void
     {
         $this->_availableLimit = $limits;
     }
 
     /**
-     * @return array
+     * @return array<int|string, int|string>
      */
-    public function getAvailableLimit()
+    public function getAvailableLimit(): array
     {
         return $this->_availableLimit;
     }
@@ -272,9 +276,9 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
     }
 
     /**
-     * @return array
+     * @return list<int>
      */
-    public function getPages()
+    public function getPages(): array
     {
         $collection = $this->getCollection();
 
@@ -283,7 +287,7 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
         if ($collection->getLastPageNumber() <= $this->_displayPages) {
             $pages = range(1, $collection->getLastPageNumber());
         } else {
-            $half = ceil($this->_displayPages / 2);
+            $half = (int) ceil($this->_displayPages / 2);
             if ($collection->getCurPage() >= $half
                 && $collection->getCurPage() <= $collection->getLastPageNumber() - $half
             ) {
@@ -358,10 +362,9 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
     }
 
     /**
-     * @param array $params
-     * @return string
+     * @param array<string, int|string|null> $params a null value removes the parameter from the URL
      */
-    public function getPagerUrl($params = [])
+    public function getPagerUrl(array $params = []): string
     {
         $urlParams = [];
         $urlParams['_current']  = true;
@@ -396,9 +399,9 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
     /**
      * Return array of pages in frame
      *
-     * @return array
+     * @return list<int>
      */
-    public function getFramePages()
+    public function getFramePages(): array
     {
         $start = $this->getFrameStart();
         $end = $this->getFrameEnd();

@@ -23,7 +23,7 @@ class Mage_Log_Helper_Data extends Mage_Core_Helper_Abstract
     protected $_logLevel;
 
     /**
-     * Mage_Log_Helper_Data constructor.
+     * @param array{log_level?: int} $data
      */
     public function __construct(array $data = [])
     {

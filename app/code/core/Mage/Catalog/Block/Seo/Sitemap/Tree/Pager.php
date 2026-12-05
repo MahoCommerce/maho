@@ -156,10 +156,10 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Pager extends Mage_Page_Block_Html_Pag
     }
 
     /**
-     * @return array
+     * @return list<int>
      */
     #[\Override]
-    public function getPages()
+    public function getPages(): array
     {
         $start = 1;
         $finish = 1;
@@ -167,7 +167,7 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Pager extends Mage_Page_Block_Html_Pag
         if ($this->getLastPageNum() <= $this->_displayPages) {
             $pages = range(1, $this->getLastPageNum());
         } else {
-            $half = ceil($this->_displayPages / 2);
+            $half = (int) ceil($this->_displayPages / 2);
             if ($this->getCurrentPage() >= $half && $this->getCurrentPage() <= $this->getLastPageNum() - $half) {
                 $start  = ($this->getCurrentPage() - $half) + 1;
                 $finish = ($start + $this->_displayPages) - 1;

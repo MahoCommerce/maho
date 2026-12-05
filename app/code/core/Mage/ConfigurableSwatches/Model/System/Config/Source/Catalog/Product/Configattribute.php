@@ -13,10 +13,13 @@ class Mage_ConfigurableSwatches_Model_System_Config_Source_Catalog_Product_Confi
     /**
      * Attributes array
      *
-     * @var null|array
+     * @var list<array{label: ?string, value: int}>|null
      */
-    protected $_attributes = null;
+    protected ?array $_attributes = null;
 
+    /**
+     * @return list<array{label: ?string, value: int}>
+     */
     public function toOptionArray(): array
     {
         if (is_null($this->_attributes)) {
@@ -32,7 +35,7 @@ class Mage_ConfigurableSwatches_Model_System_Config_Source_Catalog_Product_Confi
             foreach ($attrCollection as $attribute) {
                 $this->_attributes[] = [
                     'label' => $attribute->getFrontendLabel(),
-                    'value' => $attribute->getId(),
+                    'value' => (int) $attribute->getId(),
                 ];
             }
         }

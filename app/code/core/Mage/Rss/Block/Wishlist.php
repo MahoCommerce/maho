@@ -186,11 +186,10 @@ class Mage_Rss_Block_Wishlist extends Mage_Wishlist_Block_Abstract
      * Retrieve Product View URL
      *
      * @param Mage_Wishlist_Model_Item|Mage_Catalog_Model_Product $product
-     * @param array $additional
-     * @return string
+     * @param array<mixed> $additional
      */
     #[\Override]
-    public function getProductUrl($product, $additional = [])
+    public function getProductUrl($product, $additional = []): string
     {
         $additional['_rss'] = true;
         return parent::getProductUrl($product, $additional);

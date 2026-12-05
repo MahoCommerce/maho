@@ -16,9 +16,9 @@ class Mage_ConfigurableSwatches_Model_Resource_Catalog_Product_Attribute_Super_C
     /**
      * Filter parent products to these IDs
      *
-     * @return $this
+     * @param list<int> $parentProductIds
      */
-    public function addParentProductsFilter(array $parentProductIds)
+    public function addParentProductsFilter(array $parentProductIds): static
     {
         $this->addFieldToFilter('product_id', ['in' => $parentProductIds]);
         return $this;
@@ -95,11 +95,11 @@ class Mage_ConfigurableSwatches_Model_Resource_Catalog_Product_Attribute_Super_C
     }
 
     /**
-     * Get Option Labels
+     * Get the labels of the options of the attributes, by option ID and store ID
      *
-     * @return array
+     * @return array<int, array<int, ?string>>
      */
-    protected function _getOptionLabels()
+    protected function _getOptionLabels(): array
     {
         $attributeIds = $this->_getAttributeIds();
 
@@ -133,18 +133,15 @@ class Mage_ConfigurableSwatches_Model_Resource_Catalog_Product_Attribute_Super_C
     }
 
     /**
-     * Get Attribute IDs
-     *
-     * @return array
+     * @return list<int>
      */
-    protected function _getAttributeIds()
+    protected function _getAttributeIds(): array
     {
         $attributeIds = [];
         foreach ($this->getItems() as $item) {
             $attributeIds[] = $item->getAttributeId();
         }
-        $attributeIds = array_unique($attributeIds);
 
-        return $attributeIds;
+        return array_values(array_unique($attributeIds));
     }
 }
