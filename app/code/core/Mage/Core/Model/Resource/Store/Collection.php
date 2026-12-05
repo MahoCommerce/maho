@@ -57,10 +57,9 @@ class Mage_Core_Model_Resource_Store_Collection extends Mage_Core_Model_Resource
      * Add filter by group id.
      * Group id can be passed as one single value or array of values.
      *
-     * @param int|array $groupId
-     * @return $this
+     * @param int|array<int> $groupId
      */
-    public function addGroupFilter($groupId)
+    public function addGroupFilter(int|array $groupId): static
     {
         return $this->addFieldToFilter('main_table.group_id', ['in' => $groupId]);
     }
@@ -68,10 +67,9 @@ class Mage_Core_Model_Resource_Store_Collection extends Mage_Core_Model_Resource
     /**
      * Add store id(s) filter to collection
      *
-     * @param int|array $store
-     * @return $this
+     * @param int|array<int> $store
      */
-    public function addIdFilter($store)
+    public function addIdFilter(int|array $store): static
     {
         return $this->addFieldToFilter('main_table.store_id', ['in' => $store]);
     }
@@ -79,10 +77,9 @@ class Mage_Core_Model_Resource_Store_Collection extends Mage_Core_Model_Resource
     /**
      * Add filter by website to collection
      *
-     * @param int|array $website
-     * @return $this
+     * @param int|array<int> $website
      */
-    public function addWebsiteFilter($website)
+    public function addWebsiteFilter(int|array $website): static
     {
         return $this->addFieldToFilter('main_table.website_id', ['in' => $website]);
     }
@@ -90,10 +87,9 @@ class Mage_Core_Model_Resource_Store_Collection extends Mage_Core_Model_Resource
     /**
      * Add root category id filter to store collection
      *
-     * @param int|array $category
-     * @return $this
+     * @param int|array<int> $category
      */
-    public function addCategoryFilter($category)
+    public function addCategoryFilter(int|array $category): static
     {
         if (!is_array($category)) {
             $category = [$category];
@@ -110,10 +106,10 @@ class Mage_Core_Model_Resource_Store_Collection extends Mage_Core_Model_Resource
     /**
      * Convert items array to hash for select options
      *
-     * @return array
+     * @return array<int, string>
      */
     #[\Override]
-    public function toOptionHash()
+    public function toOptionHash(): array
     {
         return $this->_toOptionHash('store_id', 'name');
     }
@@ -136,9 +132,9 @@ class Mage_Core_Model_Resource_Store_Collection extends Mage_Core_Model_Resource
     /**
      * Add root category id filter to store collection
      *
-     * @return $this
+     * @param array<int> $categories
      */
-    public function loadByCategoryIds(array $categories)
+    public function loadByCategoryIds(array $categories): static
     {
         $this->addRootCategoryIdAttribute();
         $this->addFieldToFilter('group_table.root_category_id', ['in' => $categories]);

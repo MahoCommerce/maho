@@ -60,9 +60,9 @@ class Mage_Customer_Block_Widget_Name extends Mage_Customer_Block_Widget_Abstrac
     /**
      * Retrieve name prefix drop-down options
      *
-     * @return array|bool
+     * @return array<string, string>|false
      */
-    public function getPrefixOptions()
+    public function getPrefixOptions(): array|false
     {
         /** @var Mage_Customer_Helper_Data $helper */
         $helper = $this->helper('customer');
@@ -117,9 +117,9 @@ class Mage_Customer_Block_Widget_Name extends Mage_Customer_Block_Widget_Abstrac
     /**
      * Retrieve name suffix drop-down options
      *
-     * @return array|bool
+     * @return array<string, string>|false
      */
-    public function getSuffixOptions()
+    public function getSuffixOptions(): array|false
     {
         /** @var Mage_Customer_Helper_Data $helper */
         $helper = $this->helper('customer');

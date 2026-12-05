@@ -8,6 +8,11 @@
  * @package Mage_Tax
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * @phpstan-import-type CalculationStep from Mage_Tax_Model_Resource_Calculation
+ * @phpstan-type CalculatedTax array{tax_amount: float|string, base_tax_amount: float|string, hidden_tax_amount?: float, title: DbValue, percent: DbValue}
+ */
 class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
 {
     /**
@@ -102,6 +107,8 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Initialize helper instance
+     *
+     * @param array{app?: Mage_Core_Model_App} $args
      */
     public function __construct(array $args = [])
     {
@@ -648,10 +655,10 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      * independently.
      *
      * @param float $price
-     * @param array $appliedRates
+     * @param list<CalculationStep> $appliedRates
      * @return float
      */
-    protected function _calculatePriceInclTaxWithMultipleRates($price, $appliedRates)
+    protected function _calculatePriceInclTaxWithMultipleRates($price, array $appliedRates)
     {
         $calculator = $this->getCalculator();
         $tax = 0;
@@ -949,9 +956,9 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      * ]
      *
      * @param Mage_Sales_Model_Order $source
-     * @return array
+     * @return list<CalculatedTax>
      */
-    public function getCalculatedTaxes($source)
+    public function getCalculatedTaxes($source): array
     {
         if (Mage::registry('current_invoice')) {
             $current = Mage::registry('current_invoice');
@@ -967,7 +974,7 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
                 // use the actuals
                 $rates = $this->_getTaxRateSubtotals($source);
                 foreach ($rates['items'] as $rate) {
-                    $taxClassId = $rate['tax_id'];
+                    $taxClassId = (int) $rate['tax_id'];
                     $taxClassAmount[$taxClassId]['tax_amount'] = $rate['amount'];
                     $taxClassAmount[$taxClassId]['base_tax_amount'] = $rate['base_amount'];
                     $taxClassAmount[$taxClassId]['title'] = $rate['title'];
@@ -989,8 +996,8 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
                         );
 
                     foreach ($taxCollection as $tax) {
-                        $taxClassId = $tax['tax_id'];
-                        $percent = $tax['tax_percent'];
+                        $taxClassId = (int) $tax['tax_id'];
+                        $percent = (float) $tax['tax_percent'];
 
                         $price = $item->getRowTotal();
                         $basePrice = $item->getBaseRowTotal();
@@ -1030,9 +1037,9 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      * Returns the array of tax rates for the order
      *
      * @param Mage_Sales_Model_Order $order
-     * @return array
+     * @return array{totalRecords: int, items: list<array<array-key, mixed>>}|array<array-key, array<array-key, mixed>>
      */
-    protected function _getTaxRateSubtotals($order)
+    protected function _getTaxRateSubtotals($order): array
     {
         return Mage::getModel('tax/sales_order_tax')->getCollection()->loadByOrder($order)->toArray();
     }
@@ -1052,9 +1059,9 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      * ]
      *
      * @param Mage_Sales_Model_Order $source
-     * @return array
+     * @return list<array{tax_amount: float, base_tax_amount: float, hidden_tax_amount?: float, title: string, percent: null}>
      */
-    public function getShippingTax($source)
+    public function getShippingTax($source): array
     {
         if (Mage::registry('current_invoice')) {
             $current = Mage::registry('current_invoice');
@@ -1084,10 +1091,10 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      * Get all FPTs
      *
      * @param mixed|null $source
-     * @return array
+     * @return array<array-key, float>
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getAllWeee($source = null)
+    public function getAllWeee($source = null): array
     {
         if (Mage::registry('current_invoice')) {
             $source = Mage::registry('current_invoice');
