@@ -15,9 +15,9 @@ class Mage_Admin_Model_Resource_Block extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Disallowed names for block
      *
-     * @var array
+     * @var list<string>
      */
-    protected $disallowedBlockNames = ['install/complete'];
+    protected array $disallowedBlockNames = ['install/complete'];
 
     #[\Override]
     protected function _construct(): void
@@ -28,9 +28,9 @@ class Mage_Admin_Model_Resource_Block extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Get allowed types
      *
-     * @return array
+     * @return array<string, int> The position of each allowed block type, by block type
      */
-    public function getAllowedTypes()
+    public function getAllowedTypes(): array
     {
         $data = Mage::app()->getCache()->load(self::CACHE_ID);
         if ($data === false) {
@@ -48,6 +48,8 @@ class Mage_Admin_Model_Resource_Block extends Mage_Core_Model_Resource_Db_Abstra
 
     /**
      * Regenerate cache and return the freshly built allowlist, indexed by block name.
+     *
+     * @return array<string, int>
      */
     protected function _generateCache(): array
     {
@@ -55,7 +57,7 @@ class Mage_Admin_Model_Resource_Block extends Mage_Core_Model_Resource_Db_Abstra
         $collection = Mage::getResourceModel('admin/block_collection');
         $collection->addFieldToFilter('is_allowed', ['eq' => 1]);
         $disallowedBlockNames = $this->getDisallowedBlockNames();
-        if (is_array($disallowedBlockNames) && count($disallowedBlockNames) > 0) {
+        if (count($disallowedBlockNames) > 0) {
             $collection->addFieldToFilter('block_name', ['nin' => $disallowedBlockNames]);
         }
         $data = $collection->getColumnValues('block_name');
@@ -85,9 +87,9 @@ class Mage_Admin_Model_Resource_Block extends Mage_Core_Model_Resource_Db_Abstra
     /**
      *  Get disallowed names for block
      *
-     * @return array
+     * @return list<string>
      */
-    public function getDisallowedBlockNames()
+    public function getDisallowedBlockNames(): array
     {
         return $this->disallowedBlockNames;
     }

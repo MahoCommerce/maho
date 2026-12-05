@@ -8,6 +8,9 @@
  * @package Mage_Widget
  */
 
+/**
+ * @phpstan-import-type SourceOption from Mage_Eav_Model_Entity_Attribute_Source_Interface
+ */
 class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Settings extends Mage_Adminhtml_Block_Widget_Form implements Mage_Adminhtml_Block_Widget_Tab_Interface
 {
     #[\Override]
@@ -136,9 +139,9 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Settings extends Mage
     /**
      * Retrieve array (widget_type => widget_name) of available widgets
      *
-     * @return array
+     * @return list<array{value: string, label: string}>
      */
-    public function getTypesOptionsArray()
+    public function getTypesOptionsArray(): array
     {
         $widgets = $this->getWidgetInstance()->getWidgetsOptionArray();
         array_unshift($widgets, [
@@ -149,23 +152,11 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Settings extends Mage
     }
 
     /**
-     * User-defined widgets sorting by Name
-     *
-     * @param array $a
-     * @param array $b
-     * @return int<-1, 1>
-     */
-    protected function _sortWidgets($a, $b)
-    {
-        return strcmp($a['label'], $b['label']);
-    }
-
-    /**
      * Retrieve package/theme options array
      *
-     * @return array
+     * @return list<SourceOption>
      */
-    public function getPackegeThemeOptionsArray()
+    public function getPackegeThemeOptionsArray(): array
     {
         return Mage::getModel('core/design_source_design')
             ->setIsFullLabel(true)->getAllOptions(true);

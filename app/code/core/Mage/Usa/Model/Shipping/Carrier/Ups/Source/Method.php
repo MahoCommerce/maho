@@ -10,6 +10,9 @@
 
 class Mage_Usa_Model_Shipping_Carrier_Ups_Source_Method
 {
+    /**
+     * @return list<array{value: int|string, label: string}>
+     */
     public function toOptionArray(): array
     {
         $ups = Mage::getSingleton('usa/shipping_carrier_ups');

@@ -104,21 +104,14 @@ class Mage_Downloadable_Model_Resource_Link extends Mage_Core_Model_Resource_Db_
     }
 
     /**
-     * Delete data by item(s)
+     * Delete the links with the IDs in $items, with their titles and prices
      *
-     * @param Mage_Downloadable_Model_Link|array|int $items
-     * @return $this
+     * @param list<int> $items
      */
-    public function deleteItems($items)
+    public function deleteItems(array $items): static
     {
         $writeAdapter   = $this->_getWriteAdapter();
-        if ($items instanceof Mage_Downloadable_Model_Link) {
-            $where = ['link_id = ?'    => $items->getId()];
-        } elseif (is_array($items)) {
-            $where = ['link_id in (?)' => $items];
-        } else {
-            $where = ['link_id = ?'  => $items];
-        }
+        $where = ['link_id in (?)' => $items];
         $writeAdapter->delete(
             $this->getMainTable(),
             $where,
@@ -137,11 +130,9 @@ class Mage_Downloadable_Model_Resource_Link extends Mage_Core_Model_Resource_Db_
     /**
      * Retrieve links searchable data
      *
-     * @param int $productId
-     * @param int $storeId
-     * @return array
+     * @return list<string>
      */
-    public function getSearchableData($productId, $storeId)
+    public function getSearchableData(int $productId, ?int $storeId): array
     {
         $adapter    = $this->_getReadAdapter();
         $ifNullDefaultTitle = $adapter->getIfNullSql('st.title', 's.title');
@@ -163,6 +154,6 @@ class Mage_Downloadable_Model_Resource_Link extends Mage_Core_Model_Resource_Db_
             ':product_id' => $productId,
         ];
 
-        return $adapter->fetchCol($select, $bind);
+        return array_map(strval(...), $adapter->fetchCol($select, $bind));
     }
 }

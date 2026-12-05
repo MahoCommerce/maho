@@ -343,7 +343,8 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
             /**
              * Validate entered data for administrator user
              */
-            $user = $installer->validateAndPrepareAdministrator($this->_getDataModel()->getAdminData());
+            $user = $installer->prepareAdministrator($this->_getDataModel()->getAdminData());
+            $installer->validateAdministrator($user);
 
             // @phpstan-ignore if.alwaysFalse (defensive check - errors can be added by sub-components)
             if ($this->hasErrors()) {
