@@ -8,6 +8,9 @@
  * @package Mage_Catalog
  */
 
+/**
+ * @phpstan-import-type ProductOptions from Mage_Sales_Model_Order_Item
+ */
 abstract class Mage_Catalog_Model_Product_Type_Abstract
 {
     /**
@@ -528,7 +531,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * Prepare additional options/information for order item which will be
      * created from this product
      *
-     * @return array<string, mixed>
+     * @return ProductOptions
      */
     public function getOrderOptions(?Mage_Catalog_Model_Product $product = null): array
     {

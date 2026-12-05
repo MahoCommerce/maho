@@ -19,6 +19,7 @@ declare(strict_types=1);
  *
  * @phpstan-import-type StatusItem from Mage_Sales_Model_Status_List
  * @phpstan-import-type StatusParams from Mage_Sales_Model_Status_List
+ * @phpstan-import-type ProductOptions from Mage_Sales_Model_Order_Item
  */
 class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
 {
@@ -955,7 +956,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
     }
 
     /**
-     * @param array<string, mixed>|null $value
+     * @param ProductOptions|null $value
      */
     public function setProductOrderOptions(?array $value): static
     {
