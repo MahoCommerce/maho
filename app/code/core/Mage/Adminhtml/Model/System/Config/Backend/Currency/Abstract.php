@@ -27,7 +27,8 @@ abstract class Mage_Adminhtml_Model_System_Config_Backend_Currency_Abstract exte
         if ($this->getData('groups/options/fields/allow/inherit')) {
             return explode(',', Mage::getConfig()->getNode('currency/options/allow', $this->getScope(), $this->getScopeId()));
         }
-        return $this->getData('groups/options/fields/allow/value');
+        $allowed = $this->getData('groups/options/fields/allow/value');
+        return is_array($allowed) ? $allowed : null;
     }
 
     /**
