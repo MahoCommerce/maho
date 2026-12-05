@@ -633,7 +633,7 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
     /**
      * Get Url method
      *
-     * @param array<string, mixed> $params
+     * @param array{_secure?: bool, email?: string} $params
      */
     protected function _getUrl(string $url, array $params = []): string
     {

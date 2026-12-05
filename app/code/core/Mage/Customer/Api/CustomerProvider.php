@@ -107,15 +107,9 @@ final class CustomerProvider extends \Maho\ApiPlatform\Provider
         $this->assertWebsiteAllowed($customer->getWebsiteId(), $this->requireUser(), 'customer');
     }
 
-    /**
-     * A registration date bound as the other collections take it: UTC, a bare date covering the whole day.
-     *
-     * @param array<string, mixed> $filters
-     */
-    private function dateBoundFilter(array $filters, string $key, bool $isUpperBound): ?string
+    /** A registration date bound as the other collections take it: UTC, a bare date covering the whole day. */
+    private function dateBound(?string $value, bool $isUpperBound): ?string
     {
-        $value = $this->stringFilter($filters, $key);
-
         return $value === null ? null : $this->normalizeBoundary($value, $isUpperBound);
     }
 
@@ -139,8 +133,8 @@ final class CustomerProvider extends \Maho\ApiPlatform\Provider
             websiteIds: $this->allowedWebsiteIds($this->requireUser()),
             groupId: $this->intFilter($filters, 'groupId'),
             websiteId: $this->intFilter($filters, 'websiteId'),
-            createdFrom: $this->dateBoundFilter($filters, 'createdFrom', false),
-            createdTo: $this->dateBoundFilter($filters, 'createdTo', true),
+            createdFrom: $this->dateBound($this->stringFilter($filters, 'createdFrom'), false),
+            createdTo: $this->dateBound($this->stringFilter($filters, 'createdTo'), true),
         );
 
         if ($result['customers'] === []) {

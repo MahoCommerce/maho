@@ -808,7 +808,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      *
      * @param string $template configuration path of email template
      * @param string $sender configuration path of email identity
-     * @param array<string, mixed> $templateParams
+     * @param array{customer?: Mage_Customer_Model_Customer, back_url?: string, new_email?: string, link_url?: string, link_hours?: int, token?: string} $templateParams
      * @param int|null $storeId
      * @param string|null $customerEmail
      * @return $this
@@ -1302,7 +1302,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * Import customer data from text array
      *
-     * @param array{i: int, row: array<string, mixed>} $row
+     * @param array{i: int, row: array<string, string>} $row
      * @return $this|null
      * @throws Mage_Core_Exception
      * @throws Mage_Core_Model_Store_Exception
@@ -1560,7 +1560,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * Validate address
      *
-     * @param array<string, mixed> $data
+     * @param array<string, int|string|null> $data
      * @param string $type
      * @return bool
      */

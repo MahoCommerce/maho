@@ -414,7 +414,7 @@ class Mage_Customer_Model_Convert_Adapter_Customer extends Mage_Eav_Model_Conver
     /**
      * saveRow function for saving each customer data
      *
-     * @param array<string, mixed> $importData
+     * @param array<string, string|null> $importData a row of the CSV or Excel XML parser of Dataflow
      */
     public function saveRow(array $importData): static
     {

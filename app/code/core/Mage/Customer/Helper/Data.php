@@ -302,13 +302,16 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Retrieve parameters of customer login url
      *
-     * @return array{referer?: mixed}
+     * @return array{referer?: string}
      */
     public function getLoginUrlParams(): array
     {
         $params = [];
 
         $referer = $this->_getRequest()->getParam(self::REFERER_QUERY_PARAM_NAME);
+        if (!is_string($referer)) {
+            $referer = null;
+        }
 
         if (!$referer && !Mage::getStoreConfigFlag(self::XML_PATH_CUSTOMER_LOGIN_REDIRECT_TO_DASHBOARD)
             && !Mage::getSingleton('customer/session')->getNoReferer()

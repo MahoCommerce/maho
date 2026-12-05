@@ -32,7 +32,7 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
     /**
      * Customer address config node per website
      *
-     * @var array<int, array<string, mixed>|null>
+     * @var array<int, array<string, string>>
      */
     protected array $_config = [];
 
@@ -76,8 +76,11 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
     public function getConfig($key, $store = null)
     {
         $websiteId = Mage::app()->getStore($store)->getWebsiteId();
-        $this->_config[$websiteId] ??= Mage::getStoreConfig('customer/address', $store);
-        return isset($this->_config[$websiteId][$key]) ? (string) $this->_config[$websiteId][$key] : null;
+        if (!isset($this->_config[$websiteId])) {
+            $config = Mage::getStoreConfig('customer/address', $store);
+            $this->_config[$websiteId] = is_array($config) ? array_filter($config, is_string(...)) : [];
+        }
+        return $this->_config[$websiteId][$key] ?? null;
     }
 
     /**
