@@ -23,9 +23,9 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
     /**
      * Related agreement orders
      *
-     * @var array
+     * @var list<int|Mage_Sales_Model_Order>
      */
-    protected $_relatedOrders = [];
+    protected array $_relatedOrders = [];
 
     /**
      * Init model
@@ -167,9 +167,9 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
     /**
      * Retrieve billing agreement statuses array
      *
-     * @return array
+     * @return array<string, string>
      */
-    public function getStatusesArray()
+    public function getStatusesArray(): array
     {
         return [
             self::STATUS_ACTIVE     => Mage::helper('sales')->__('Active'),
