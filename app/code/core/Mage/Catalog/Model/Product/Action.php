@@ -27,7 +27,7 @@ class Mage_Catalog_Model_Product_Action extends Mage_Core_Model_Abstract
     /**
      * Update attribute values for entity list per store
      *
-     * @param list<int|string> $productIds
+     * @param list<int> $productIds
      * @param array<string, mixed> $attrData The value of each attribute, by attribute code
      */
     public function updateAttributes(array $productIds, array $attrData, int $storeId): static
@@ -206,7 +206,7 @@ class Mage_Catalog_Model_Product_Action extends Mage_Core_Model_Abstract
      * - remove
      *
      * @param list<int> $productIds
-     * @param array<int|string> $websiteIds
+     * @param array<int> $websiteIds
      */
     public function updateWebsites(array $productIds, array $websiteIds, string $type): void
     {

@@ -198,10 +198,10 @@ class Mage_Catalog_Service_Product
         /** @var Mage_Catalog_Model_Product_Action $action */
         $action = Mage::getSingleton('catalog/product_action');
         if ($removeIds !== []) {
-            $action->updateWebsites($productIds, $removeIds, 'remove');
+            $action->updateWebsites($productIds, array_map(intval(...), $removeIds), 'remove');
         }
         if ($addIds !== []) {
-            $action->updateWebsites($productIds, $addIds, 'add');
+            $action->updateWebsites($productIds, array_map(intval(...), $addIds), 'add');
         }
         if ($addIds !== [] || $removeIds !== []) {
             Mage::dispatchEvent('catalog_product_to_website_change', ['products' => $productIds]);
@@ -438,7 +438,7 @@ class Mage_Catalog_Service_Product
             return;
         }
         $this->assertDateRanges($productIds, $data, $storeId);
-        Mage::getSingleton('catalog/product_action')->updateAttributes($productIds, $data, $storeId);
+        Mage::getSingleton('catalog/product_action')->updateAttributes(array_map(intval(...), $productIds), $data, $storeId);
     }
 
     /**
