@@ -87,10 +87,10 @@ class Mage_Shipping_Model_Carrier_Flatrate extends Mage_Shipping_Model_Carrier_A
     }
 
     /**
-     * @return array
+     * @return array<string, string|false>
      */
     #[\Override]
-    public function getAllowedMethods()
+    public function getAllowedMethods(): array
     {
         return ['flatrate' => $this->getConfigData('name')];
     }

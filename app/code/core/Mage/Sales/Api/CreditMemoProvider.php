@@ -59,6 +59,9 @@ final class CreditMemoProvider extends CrudProvider
         return CreditMemo::fromModel($creditmemo);
     }
 
+    /**
+     * @param array<string, mixed> $context
+     */
     private function getCreditMemosForOrder(int $orderId, array $context): TraversablePaginator
     {
         $order = \Mage::getService('sales/order')->getById($orderId);
@@ -88,6 +91,7 @@ final class CreditMemoProvider extends CrudProvider
      * List-all across every order, DB-paginated. Admin/API access is already
      * enforced by the operation's security expression.
      *
+     * @param array<string, mixed> $context
      * @return TraversablePaginator<CreditMemo>
      */
     private function getAllCreditMemos(array $context): TraversablePaginator

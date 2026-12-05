@@ -1,6 +1,7 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2022-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -11,15 +12,17 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
 {
     /**
      * Available Carriers Instances
-     * @var null|array
+     *
+     * @var list<Mage_Shipping_Model_Carrier_Abstract>|null
      */
-    protected $_carriers = null;
+    protected ?array $_carriers = null;
 
     /**
      * Estimate Rates
-     * @var array
+     *
+     * @var array<string, list<Mage_Sales_Model_Quote_Address_Rate>>
      */
-    protected $_rates = [];
+    protected array $_rates = [];
 
     /**
      * Address Model
@@ -31,9 +34,9 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
     /**
      * Get Estimate Rates
      *
-     * @return array
+     * @return array<string, list<Mage_Sales_Model_Quote_Address_Rate>>
      */
-    public function getEstimateRates()
+    public function getEstimateRates(): array
     {
         if (empty($this->_rates)) {
             $groups = $this->getAddress()->getGroupedAllShippingRates();
@@ -185,9 +188,9 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
     /**
      * Obtain available carriers instances
      *
-     * @return array
+     * @return list<Mage_Shipping_Model_Carrier_Abstract>
      */
-    public function getCarriers()
+    public function getCarriers(): array
     {
         if ($this->_carriers === null) {
             $this->_carriers = [];
@@ -210,12 +213,7 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
      */
     public function isStateProvinceRequired()
     {
-        foreach ($this->getCarriers() as $carrier) {
-            if ($carrier->isStateProvinceRequired()) {
-                return true;
-            }
-        }
-        return false;
+        return array_any($this->getCarriers(), fn($carrier) => $carrier->isStateProvinceRequired());
     }
 
     /**
@@ -225,12 +223,7 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
      */
     public function isCityRequired()
     {
-        foreach ($this->getCarriers() as $carrier) {
-            if ($carrier->isCityRequired()) {
-                return true;
-            }
-        }
-        return false;
+        return array_any($this->getCarriers(), fn($carrier) => $carrier->isCityRequired());
     }
 
     /**
@@ -240,12 +233,7 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
      */
     public function isZipCodeRequired()
     {
-        foreach ($this->getCarriers() as $carrier) {
-            if ($carrier->isZipCodeRequired($this->getEstimateCountryId())) {
-                return true;
-            }
-        }
-        return false;
+        return array_any($this->getCarriers(), fn($carrier) => $carrier->isZipCodeRequired($this->getEstimateCountryId()));
     }
 
     /**

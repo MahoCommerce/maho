@@ -8,6 +8,9 @@
  * @package Mage_ImportExport
  */
 
+/**
+ * @phpstan-type ExportRow array<string, scalar|null>
+ */
 abstract class Mage_ImportExport_Model_Export_Adapter_Abstract
 {
     /**
@@ -40,9 +43,9 @@ abstract class Mage_ImportExport_Model_Export_Adapter_Abstract
     /**
      * Header columns names.
      *
-     * @var array
+     * @var array<string, false>|null
      */
-    protected $_headerCols = null;
+    protected ?array $_headerCols = null;
 
     /**
      * Count of rows
@@ -141,10 +144,10 @@ abstract class Mage_ImportExport_Model_Export_Adapter_Abstract
     /**
      * Set column names.
      *
+     * @param list<string> $headerCols
      * @throws Exception
-     * @return Mage_ImportExport_Model_Export_Adapter_Abstract
      */
-    public function setHeaderCols(array $headerCols)
+    public function setHeaderCols(array $headerCols): static
     {
         if ($this->_headerCols !== null) {
             Mage::throwException(Mage::helper('importexport')->__('Header column names already set'));
@@ -170,7 +173,7 @@ abstract class Mage_ImportExport_Model_Export_Adapter_Abstract
     /**
      * Write row data to source file.
      *
-     * @return Mage_ImportExport_Model_Export_Adapter_Abstract
+     * @param ExportRow $rowData
      */
-    abstract public function writeRow(array $rowData);
+    abstract public function writeRow(array $rowData): static;
 }
