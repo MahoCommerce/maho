@@ -10,6 +10,10 @@
 
 /**
  * @phpstan-import-type SourceRow from Mage_ImportExport_Model_Import_Adapter_Abstract
+ * The parameters of an import, with these keys. The others are the fields of the import form.
+ * - behavior: append, replace or delete, see Mage_ImportExport_Model_Import::BEHAVIOR_*
+ * - media_dir: the folder of the images of the import
+ * - trusted_media: true when the operator placed the images on the server, which skips their security re-encode
  * @phpstan-type ImportParameters array{behavior?: string, media_dir?: string, trusted_media?: bool, ...<string, string|bool|array<int|string, string>|null>}
  * @phpstan-type AttributeParams array{type: string, options: array<int|string, int|string>, is_unique?: ?bool, ...<string, scalar|array<int|string, int|string>|null>}
  */

@@ -20,7 +20,7 @@ final readonly class Mage_ImportExport_Model_ExportMessage
     public const string QUEUE_NAME = 'importexport';
 
     /**
-     * @param array{entity?: string, file_format?: string, export_filter?: ExportFilter, skip_attr?: string|array<int|string, int|string>} $parameters
+     * @param array{entity?: string, file_format?: string, export_filter?: ExportFilter, skip_attr?: list<int>} $parameters the parameters of the export, as Mage_ImportExport_Model_Export::queueExport() takes them
      */
     public function __construct(
         public array $parameters,
