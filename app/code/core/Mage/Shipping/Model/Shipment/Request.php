@@ -12,8 +12,6 @@ declare(strict_types=1);
 
 /**
  * @package    Mage_Shipping
- *
- * @phpstan-import-type ShipmentPackage from Mage_Sales_Model_Order_Shipment
  */
 
 class Mage_Shipping_Model_Shipment_Request extends \Maho\DataObject
@@ -320,7 +318,7 @@ class Mage_Shipping_Model_Shipment_Request extends \Maho\DataObject
     }
 
     /**
-     * @param array<int, ShipmentPackage>|null $value
+     * @param array<int|string, array{params: array<string, mixed>, items: array<int|string, array<string, mixed>>}>|null $value
      */
     public function setPackages(?array $value): static
     {

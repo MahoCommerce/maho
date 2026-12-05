@@ -6,9 +6,6 @@
  * @package Mage_Sales
  */
 
-/**
- * @phpstan-import-type ShipmentPackage from Mage_Sales_Model_Order_Shipment
- */
 class Mage_Sales_Block_Order_Pdf_Shipment_Packaging extends Mage_Sales_Block_Order_Pdf_Abstract
 {
     protected ?Mage_Sales_Model_Order_Shipment $_shipment = null;
@@ -84,7 +81,7 @@ class Mage_Sales_Block_Order_Pdf_Shipment_Packaging extends Mage_Sales_Block_Ord
     }
 
     /**
-     * @return array<int, ShipmentPackage> The packages that the admin stored on the shipment
+     * @return array<int|string, array<string, mixed>> The packages that the admin stored on the shipment, as the packaging form or the API sent them
      */
     public function getPackages(): array
     {
@@ -93,11 +90,12 @@ class Mage_Sales_Block_Order_Pdf_Shipment_Packaging extends Mage_Sales_Block_Ord
     }
 
     /**
-     * @param ShipmentPackage $package
+     * @param array<string, mixed> $package
      */
     public function getPackageHtml(array $package): string
     {
-        $packageObj = new \Maho\DataObject($package['params']);
+        $params = $package['params'] ?? [];
+        $packageObj = new \Maho\DataObject(is_array($params) ? $params : []);
         $html = '<div class="package-details">';
 
         // Package type
