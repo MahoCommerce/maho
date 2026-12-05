@@ -9,8 +9,11 @@
  */
 
 /**
- * The icon of one option: an icon name, a list of icon names, or the icon with its variant and its CSS class
- * @phpstan-type IconDefinition string|list<string>|array{icon?: string|list<string>, variant?: string, class?: string}
+ * The icons of one option of the column.
+ * - icons: the names of the icons that the cell shows, in order
+ * - variant: the icon variant, 'outline' (the default) or 'filled'
+ * - class: a CSS class for the cell, empty by default
+ * @phpstan-type IconDefinition array{icons: list<string>, variant?: string, class?: string}
  */
 class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Iconoptions extends Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Options
 {
@@ -62,29 +65,13 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Iconoptions extends Mage_
     }
 
     /**
-     * Normalize an icon definition into ['icons' => string[], 'variant' => string, 'class' => string].
-     *
-     * Accepts a single icon name, a list of icon names, or an associative
-     * descriptor with 'icon' (string|string[]), 'variant' and 'class' keys.
+     * Return $definition with the default variant and class where it has none
      *
      * @param IconDefinition $definition
      * @return array{icons: list<string>, variant: string, class: string}
      */
-    public static function normalizeIcon(string|array $definition): array
+    public static function normalizeIcon(array $definition): array
     {
-        if (is_string($definition)) {
-            return ['icons' => [$definition], 'variant' => 'outline', 'class' => ''];
-        }
-
-        if (array_is_list($definition)) {
-            return ['icons' => $definition, 'variant' => 'outline', 'class' => ''];
-        }
-
-        $icon = $definition['icon'] ?? [];
-        return [
-            'icons' => is_array($icon) ? $icon : [$icon],
-            'variant' => $definition['variant'] ?? 'outline',
-            'class' => $definition['class'] ?? '',
-        ];
+        return $definition + ['variant' => 'outline', 'class' => ''];
     }
 }
