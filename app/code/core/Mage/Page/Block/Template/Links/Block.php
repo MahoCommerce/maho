@@ -47,17 +47,13 @@ class Mage_Page_Block_Template_Links_Block extends Mage_Core_Block_Template
 
     /**
      * Li element params
-     *
-     * @var string
      */
-    protected $_liParams = null;
+    protected ?string $_liParams = null;
 
     /**
      * A element params
-     *
-     * @var string
      */
-    protected $_aParams = null;
+    protected ?string $_aParams = null;
 
     /**
      * Message before link text
@@ -175,23 +171,10 @@ class Mage_Page_Block_Template_Links_Block extends Mage_Core_Block_Template
 
     /**
      * Prepare tag attributes
-     *
-     * @param string|array $params
-     * @return string
      */
-    protected function _prepareParams($params)
+    protected function _prepareParams(?string $params): string
     {
-        if (is_string($params)) {
-            return $params;
-        }
-        if (is_array($params)) {
-            $result = '';
-            foreach ($params as $key => $value) {
-                $result .= ' ' . $key . '="' . addslashes($value) . '"';
-            }
-            return $result;
-        }
-        return '';
+        return $params ?? '';
     }
 
     /**

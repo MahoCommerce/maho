@@ -28,10 +28,10 @@ class Mage_Page_Block_Html_Footer extends Mage_Core_Block_Template
     /**
      * Get cache key informative items
      *
-     * @return array
+     * @return list<scalar|null>
      */
     #[\Override]
-    public function getCacheKeyInfo()
+    public function getCacheKeyInfo(): array
     {
         return [
             $this->getIsMinimal() ? 'PAGE_FOOTER_MINIMAL' : 'PAGE_FOOTER',

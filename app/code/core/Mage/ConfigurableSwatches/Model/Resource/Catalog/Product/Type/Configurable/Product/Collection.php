@@ -12,6 +12,8 @@ class Mage_ConfigurableSwatches_Model_Resource_Catalog_Product_Type_Configurable
 {
     /**
      * Filter by parent product set
+     *
+     * @param list<int> $productIds
      */
     public function addProductSetFilter(array $productIds): void
     {

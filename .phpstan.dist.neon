@@ -47,17 +47,7 @@ parameters:
         -
             identifier: missingType.iterableValue
             paths:
-                - app/code/core/Mage/Adminhtml/Block/Catalog/*
-                - app/code/core/Mage/Adminhtml/Block/Page/Menu.php
-                - app/code/core/Mage/Adminhtml/Block/Sales/*
-                - app/code/core/Mage/Adminhtml/Block/Store/Switcher.php
-                - app/code/core/Mage/Adminhtml/Block/System/*
-                - app/code/core/Mage/Adminhtml/Block/Urlrewrite/Category/Tree.php
-                - app/code/core/Mage/Adminhtml/Controller/*
-                - app/code/core/Mage/Adminhtml/Helper/*
-                - app/code/core/Mage/Adminhtml/Model/*
-                - app/code/core/Mage/Adminhtml/controllers/*
-                - app/code/core/Mage/Bundle/*
+                - app/code/core/Mage/Adminhtml/*
                 - app/code/core/Mage/Catalog/Block/Category/View.php
                 - app/code/core/Mage/Catalog/Block/Layer/Filter/Abstract.php
                 - app/code/core/Mage/Catalog/Block/Layer/State.php
@@ -158,8 +148,6 @@ parameters:
                 - app/code/core/Mage/Catalog/Model/Resource/Product/Website.php
                 - app/code/core/Mage/Catalog/Model/Session.php
                 - app/code/core/Mage/Catalog/Model/Template/Filter.php
-                - app/code/core/Mage/CatalogRule/*
-                - app/code/core/Mage/ConfigurableSwatches/*
                 - app/code/core/Mage/Core/Block/Abstract.php
                 - app/code/core/Mage/Core/Block/Html/Link.php
                 - app/code/core/Mage/Core/Block/Messages.php
@@ -171,7 +159,6 @@ parameters:
                 - app/code/core/Mage/Core/Exception.php
                 - app/code/core/Mage/Core/Helper/Abstract.php
                 - app/code/core/Mage/Core/Helper/Data.php
-                - app/code/core/Mage/Core/Helper/Http.php
                 - app/code/core/Mage/Core/Helper/Js.php
                 - app/code/core/Mage/Core/Helper/Url.php
                 - app/code/core/Mage/Core/Model/Abstract.php
@@ -199,9 +186,5 @@ parameters:
                 - app/code/core/Mage/Core/Model/Template.php
                 - app/code/core/Mage/Core/Model/Translate.php
                 - app/code/core/Mage/Core/Model/Url.php
-                - app/code/core/Mage/GoogleAnalytics/*
-                - app/code/core/Mage/Log/*
-                - app/code/core/Mage/Page/*
-                - app/code/core/Mage/Rss/*
                 - app/code/core/Mage/Sales/*
                 - app/code/core/Mage/Shipping/*

@@ -22,6 +22,8 @@ class Mage_Log_Block_Dashboard_Sources extends Mage_Adminhtml_Block_Dashboard_Ab
 
     /**
      * Get traffic sources breakdown
+     *
+     * @return array<string, int> the number of visitors, by referrer domain or 'direct'
      */
     public function getSources(): array
     {

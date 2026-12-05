@@ -98,9 +98,9 @@ class Mage_Rss_Block_Catalog_Category extends Mage_Rss_Block_Catalog_Abstract
     /**
      * Preparing data and adding to rss object
      *
-     * @param array $args
+     * @param array{rssObj: Mage_Rss_Model_Rss, product: Mage_Catalog_Model_Product} $args
      */
-    public function addNewItemXmlCallback($args): void
+    public function addNewItemXmlCallback(array $args): void
     {
         $product = $args['product'];
         $product->setAllowedInRss(true);
