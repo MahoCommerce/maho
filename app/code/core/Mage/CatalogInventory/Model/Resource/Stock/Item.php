@@ -10,6 +10,7 @@
 
 /**
  * @extends Mage_Core_Model_Resource_Db_Abstract<Mage_CatalogInventory_Model_Stock_Item>
+ * @phpstan-import-type InsertRow from \Maho\Db\Adapter\AdapterInterface
  */
 class Mage_CatalogInventory_Model_Resource_Stock_Item extends Mage_Core_Model_Resource_Db_Abstract
 {
@@ -82,10 +83,10 @@ class Mage_CatalogInventory_Model_Resource_Stock_Item extends Mage_Core_Model_Re
      * Use qty correction for qty column update
      *
      * @param Mage_CatalogInventory_Model_Stock_Item $object
-     * @return array
+     * @return InsertRow
      */
     #[\Override]
-    protected function _prepareDataForSave(Mage_Core_Model_Abstract $object)
+    protected function _prepareDataForSave(Mage_Core_Model_Abstract $object): array
     {
         $data = parent::_prepareDataForSave($object);
         if (!$object->isObjectNew() && $object->getQtyCorrection()) {

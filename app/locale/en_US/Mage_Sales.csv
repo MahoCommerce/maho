@@ -334,7 +334,6 @@
 "Invalid capture mode; expected one of: %s","Invalid capture mode; expected one of: %s"
 "Invalid carrier specified.","Invalid carrier specified."
 "Invalid entity model","Invalid entity model"
-"Invalid item option format.","Invalid item option format."
 "Invalid order data.","Invalid order data."
 "Invalid qty to invoice item ""%s""","Invalid qty to invoice item ""%s"""
 "Invalid qty to refund item ""%s""","Invalid qty to refund item ""%s"""

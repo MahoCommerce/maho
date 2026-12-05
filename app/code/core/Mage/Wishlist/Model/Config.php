@@ -14,6 +14,8 @@ class Mage_Wishlist_Model_Config
 
     /**
      * Get product attributes that need in wishlist
+     *
+     * @return list<string>
      */
     public function getProductAttributes(): array
     {

@@ -18,6 +18,9 @@ class Mage_Customer_Model_Config_Registrationmode
     public const string MODE_REQUIRE_PASSWORD = 'require_password';
     public const string MODE_NO_PASSWORD = 'no_password';
 
+    /**
+     * @return list<array{value: string, label: string}>
+     */
     public function toOptionArray(): array
     {
         return [
@@ -32,6 +35,9 @@ class Mage_Customer_Model_Config_Registrationmode
         ];
     }
 
+    /**
+     * @return array<string, string>
+     */
     public function toArray(): array
     {
         return [

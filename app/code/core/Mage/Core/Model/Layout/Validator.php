@@ -105,6 +105,8 @@ class Mage_Core_Model_Layout_Validator
 
     /**
      * Returns array of errors
+     *
+     * @return array<string>
      */
     public function getMessages(): array
     {
@@ -393,6 +395,9 @@ class Mage_Core_Model_Layout_Validator
         return ltrim((string) Mage::getConfig()->getBlockClassName($blockType), '\\');
     }
 
+    /**
+     * @return array<string>
+     */
     public function getDisallowedBlocks(): array
     {
         if (!count($this->_disallowedBlocks)) {
@@ -406,22 +411,28 @@ class Mage_Core_Model_Layout_Validator
         return $this->_disallowedBlocks;
     }
 
+    /**
+     * @return array<string, string>
+     */
     public function getProtectedExpressions(): array
     {
         return $this->_protectedExpressions;
     }
 
+    /**
+     * @param array<\Maho\Simplexml\Element> $templatePaths
+     */
     public function validateTemplatePath(array $templatePaths): void
     {
         $this->_validateTemplatePath($templatePaths);
     }
 
     /**
+     * @param array<\Maho\Simplexml\Element> $templatePaths
      * @throws Mage_Core_Exception
      */
     protected function _validateTemplatePath(array $templatePaths): void
     {
-        /** @var \Maho\Simplexml\Element $path */
         foreach ($templatePaths as $path) {
             $path = $path->hasChildren()
                 ? stripcslashes(trim((string) $path->children(), '"'))
@@ -432,6 +443,9 @@ class Mage_Core_Model_Layout_Validator
         }
     }
 
+    /**
+     * @return array<string>
+     */
     public function getDisallowedXpathValidationExpression(): array
     {
         return $this->_disallowedXPathExpressions;
@@ -445,9 +459,9 @@ class Mage_Core_Model_Layout_Validator
     /**
      * Set messages for validator
      *
-     * @return $this
+     * @param array<string, string> $messages
      */
-    public function setMessages(array $messages): self
+    public function setMessages(array $messages): static
     {
         // Merge any custom messages with existing templates
         $this->_messageTemplates = array_merge($this->_messageTemplates, $messages);

@@ -30,9 +30,9 @@ class Mage_CatalogInventory_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * All product types registry in scope of quantity availability
      *
-     * @var array
+     * @var array<string, bool>|null
      */
-    protected static $_isQtyTypeIds;
+    protected static ?array $_isQtyTypeIds = null;
 
     /**
      * Check if quantity defined for specified product type
@@ -49,10 +49,9 @@ class Mage_CatalogInventory_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Get all registered product type ids and if quantity is defined for them
      *
-     * @param bool $filter
-     * @return array
+     * @return array<string, bool>
      */
-    public function getIsQtyTypeIds($filter = null)
+    public function getIsQtyTypeIds(?bool $filter = null): array
     {
         if (self::$_isQtyTypeIds === null) {
             self::$_isQtyTypeIds = [];
@@ -76,9 +75,9 @@ class Mage_CatalogInventory_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Retrieve inventory item options (used in config)
      *
-     * @return array
+     * @return list<string>
      */
-    public function getConfigItemOptions()
+    public function getConfigItemOptions(): array
     {
         return [
             'min_qty',

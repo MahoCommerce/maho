@@ -8,6 +8,12 @@
  * @package Mage_Core
  */
 
+/**
+ * PHPStan cannot declare a recursive alias, so the values of a nested array are mixed.
+ *
+ * @phpstan-type QueryTree array<int|string, string|array<int|string, mixed>>
+ * @phpstan-type QueryParam array{key: string, value: string|QueryTree}
+ */
 class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
 {
     public const string ICONV_CHARSET = 'UTF-8';
@@ -139,19 +145,14 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
      * + option to trim spaces (between each word)
      * + option to set character(s) (pcre pattern) to be considered as words separator
      *
-     * @param string $str
-     * @param int $length
-     * @param bool $keepWords
-     * @param bool $trim
-     * @param string $wordSeparatorRegex
-     * @return array
+     * @return list<string>
      */
     // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps
-    public function str_split($str, $length = 1, $keepWords = false, $trim = false, $wordSeparatorRegex = '\s')
+    public function str_split(?string $str, int $length = 1, bool $keepWords = false, bool $trim = false, string $wordSeparatorRegex = '\s'): array
     {
         $result = [];
         $strlen = $this->strlen($str);
-        if ((!$strlen) || (!is_int($length)) || ($length <= 0)) {
+        if ((!$strlen) || ($length <= 0)) {
             return $result;
         }
         // trim
@@ -230,15 +231,13 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
     /**
      * Split words
      *
-     * @param string|null $str The source string
      * @param bool $uniqueOnly Unique words only
      * @param int $maxWordLength Limit words count
-     * @param string $wordSeparatorRegexp
-     * @return array
+     * @return array<string>
      */
-    public function splitWords($str, $uniqueOnly = false, $maxWordLength = 0, $wordSeparatorRegexp = '\s+')
+    public function splitWords(?string $str, bool $uniqueOnly = false, int $maxWordLength = 0, string $wordSeparatorRegexp = '\s+'): array
     {
-        if (is_null($str) || $str === '') {
+        if ($str === null || $str === '') {
             return [];
         }
 
@@ -302,9 +301,11 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
     /**
      * Sorts array with multibyte string values
      *
-     * @return array|false
+     * @param array<string> $sort
+     * @param-out array<string> $sort
+     * @return array<string>|false
      */
-    public function sortMultibyte(array &$sort, bool $preserveKeys = false)
+    public function sortMultibyte(array &$sort, bool $preserveKeys = false): array|false
     {
         if (empty($sort)) {
             return false;
@@ -318,9 +319,12 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
     /**
      * Sorts array with multibyte string keys
      *
-     * @return array|false
+     * @template TValue
+     * @param array<TValue> $sort
+     * @param-out array<TValue> $sort
+     * @return array<TValue>|false
      */
-    public function ksortMultibyte(array &$sort)
+    public function ksortMultibyte(array &$sort): array|false
     {
         if (empty($sort)) {
             return false;
@@ -331,6 +335,12 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
         return $sort;
     }
 
+    /**
+     * @template TKey of array-key
+     * @template TValue of array-key
+     * @param array<TKey, TValue> $values
+     * @return array<TKey, TValue>
+     */
     private function sortByStoreLocale(array $values): array
     {
         $locale = Mage::app()->getLocale()->getLocaleCode();
@@ -352,12 +362,11 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
     /**
      * Parse query string to array
      *
-     * @param string $str
-     * @return array
+     * @return QueryTree
      */
-    public function parseQueryStr($str)
+    public function parseQueryStr(?string $str): array
     {
-        if (is_null($str)) {
+        if ($str === null) {
             return [];
         }
         $argSeparator = '&';
@@ -391,10 +400,9 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
     /**
      * Prepare param
      *
-     * @param string $str
-     * @return array
+     * @return QueryParam
      */
-    protected function _explodeAndDecodeParam($str)
+    protected function _explodeAndDecodeParam(string $str): array
     {
         $preparedParam = [];
         $param = explode('=', $str);
@@ -407,15 +415,17 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
     /**
      * Append param to general result
      *
-     * @return array
+     * @param QueryTree $result
+     * @param QueryParam $param
+     * @return QueryTree
      */
-    protected function _appendParam(array $result, array $param)
+    protected function _appendParam(array $result, array $param): array
     {
         $key   = $param['key'];
         $value = $param['value'];
 
         if ($key) {
-            if (is_array($value) && array_key_exists((string) $key, $result)) {
+            if (is_array($value) && is_array($result[$key] ?? null)) {
                 $helper = $this->getArrayHelper();
                 $result[$key] = $helper->mergeRecursiveWithoutOverwriteNumKeys($result[$key], $value);
             } else {
@@ -429,9 +439,10 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
     /**
      * Handle param recursively
      *
-     * @return array
+     * @param QueryParam $param
+     * @return QueryParam
      */
-    protected function _handleRecursiveParamForQueryStr(array $param)
+    protected function _handleRecursiveParamForQueryStr(array $param): array
     {
         $value = $param['value'];
         $key = $param['key'];

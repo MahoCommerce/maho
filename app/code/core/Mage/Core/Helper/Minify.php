@@ -19,7 +19,9 @@ class Mage_Core_Helper_Minify extends Mage_Core_Helper_Abstract
      * Runtime cache to avoid processing the same file multiple times
      * Static so all instances share the same cache
      */
+    /** @var array<string, string> */
     private static array $processedCssFiles = [];
+    /** @var array<string, string> */
     private static array $processedJsFiles = [];
 
     private bool $hasUnsentPreloadHeaders = false;

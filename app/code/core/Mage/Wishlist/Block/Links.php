@@ -69,11 +69,11 @@ class Mage_Wishlist_Block_Links extends Mage_Page_Block_Template_Links_Block
     /**
      * Retrieve block cache tags
      *
-     * @return array
+     * @return array<int, string>
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    public function getCacheTags()
+    public function getCacheTags(): array
     {
         /** @var Mage_Wishlist_Helper_Data $helper */
         $helper = $this->helper('wishlist');

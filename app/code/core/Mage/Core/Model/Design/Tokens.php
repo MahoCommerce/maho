@@ -342,6 +342,8 @@ class Mage_Core_Model_Design_Tokens
     /**
      * A value the emitter will accept verbatim inside a CSS declaration. A url token is
      * never emitted as CSS, so its query string may carry the ';' a font host uses.
+     *
+     * @param array{type: string, range: string, options: list<string>}|null $rule
      */
     public static function isValidValue(string $value, ?array $rule = null): bool
     {

@@ -50,9 +50,11 @@ class Mage_CatalogInventory_Model_Resource_Indexer_Stock_Default extends Mage_Ca
 
     /**
      * Reindex stock data for defined product ids
+     *
+     * @param array<int> $entityIds
      */
     #[\Override]
-    public function reindexEntity(int|array $entityIds): static
+    public function reindexEntity(array $entityIds): static
     {
         $this->_updateIndex($entityIds);
         return $this;
@@ -118,11 +120,10 @@ class Mage_CatalogInventory_Model_Resource_Indexer_Stock_Default extends Mage_Ca
     /**
      * Get the select object for get stock status by product ids
      *
-     * @param int|array $entityIds
+     * @param array<int>|null $entityIds
      * @param bool $usePrimaryTable use primary or temporary index table
-     * @return Maho\Db\Select
      */
-    protected function _getStockStatusSelect($entityIds = null, $usePrimaryTable = false)
+    protected function _getStockStatusSelect(?array $entityIds = null, bool $usePrimaryTable = false): \Maho\Db\Select
     {
         $adapter = $this->_getWriteAdapter();
         $qtyExpr = $adapter->getCheckSql('cisi.qty > 0', 'cisi.qty', '0');
@@ -182,10 +183,9 @@ class Mage_CatalogInventory_Model_Resource_Indexer_Stock_Default extends Mage_Ca
     /**
      * Prepare stock status data in temporary index table
      *
-     * @param int|array $entityIds  the product limitation
-     * @return $this
+     * @param array<int>|null $entityIds  the product limitation
      */
-    protected function _prepareIndexTable($entityIds = null)
+    protected function _prepareIndexTable(?array $entityIds = null): static
     {
         $adapter = $this->_getWriteAdapter();
         $select  = $this->_getStockStatusSelect($entityIds);
@@ -198,10 +198,9 @@ class Mage_CatalogInventory_Model_Resource_Indexer_Stock_Default extends Mage_Ca
     /**
      * Update Stock status index by product ids
      *
-     * @param array|int $entityIds
-     * @return $this
+     * @param array<int> $entityIds
      */
-    protected function _updateIndex($entityIds)
+    protected function _updateIndex(array $entityIds): static
     {
         // Not INSERT ... SELECT: on MySQL it locks the rows that it reads, and two checkouts can deadlock
         $query = $this->_getWriteAdapter()->query($this->_getStockStatusSelect($entityIds, true));
@@ -227,10 +226,9 @@ class Mage_CatalogInventory_Model_Resource_Indexer_Stock_Default extends Mage_Ca
     /**
      * Update stock status index table (INSERT ... ON DUPLICATE KEY UPDATE ...)
      *
-     * @param array $data
-     * @return $this
+     * @param list<array{product_id: int, website_id: int, stock_id: int, qty: float, stock_status: int}> $data
      */
-    protected function _updateIndexTable($data)
+    protected function _updateIndexTable(array $data): static
     {
         if (empty($data)) {
             return $this;
