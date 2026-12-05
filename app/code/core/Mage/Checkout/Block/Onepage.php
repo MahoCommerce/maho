@@ -13,9 +13,9 @@ class Mage_Checkout_Block_Onepage extends Mage_Checkout_Block_Onepage_Abstract
     /**
      * Get 'one step checkout' step data
      *
-     * @return array
+     * @return array<string, array<string, string|bool>|false>
      */
-    public function getSteps()
+    public function getSteps(): array
     {
         $steps = [];
         foreach ($this->_getStepCodes() as $step) {

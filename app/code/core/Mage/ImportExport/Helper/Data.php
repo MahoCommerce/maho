@@ -35,12 +35,12 @@ class Mage_ImportExport_Helper_Data extends Mage_Core_Helper_Data
     /**
      * Get valid path masks to files for importing/exporting
      *
-     * @return array
+     * @return array<string, array<string, string>>
      */
     #[\Deprecated(message: 'since 26.1 Use Maho\Io::getPathWithinDir() for path validation instead')]
-    public function getLocalValidPaths()
+    public function getLocalValidPaths(): array
     {
-        return Mage::getStoreConfig(self::XML_PATH_EXPORT_LOCAL_VALID_PATH);
+        return Mage::getStoreConfig(self::XML_PATH_EXPORT_LOCAL_VALID_PATH) ?? [];
     }
 
     /**

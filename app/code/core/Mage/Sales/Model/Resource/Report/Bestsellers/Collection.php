@@ -20,9 +20,9 @@ class Mage_Sales_Model_Resource_Report_Bestsellers_Collection extends Mage_Sales
     /**
      * Columns for select
      *
-     * @var array
+     * @var array<string, string|\Maho\Db\Expr>
      */
-    protected $_selectedColumns    = [];
+    protected array $_selectedColumns = [];
 
     private bool $isConstructed = false;
 
@@ -41,9 +41,9 @@ class Mage_Sales_Model_Resource_Report_Bestsellers_Collection extends Mage_Sales
     /**
      * Retrieve columns for select
      *
-     * @return array
+     * @return array<string, string|\Maho\Db\Expr>
      */
-    protected function _getSelectedColumns()
+    protected function _getSelectedColumns(): array
     {
         $adapter = $this->getConnection();
 

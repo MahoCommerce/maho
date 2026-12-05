@@ -10,6 +10,9 @@
 
 class Mage_Shipping_Model_Source_HandlingType
 {
+    /**
+     * @return list<array{value: string, label: string}>
+     */
     public function toOptionArray(): array
     {
         return [

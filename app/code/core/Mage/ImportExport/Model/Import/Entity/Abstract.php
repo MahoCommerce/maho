@@ -8,6 +8,10 @@
  * @package Mage_ImportExport
  */
 
+/**
+ * @phpstan-import-type SourceRow from Mage_ImportExport_Model_Import_Adapter_Abstract
+ * @phpstan-type AttributeParams array{type: string, options: array<int|string, int|string>, is_unique?: ?bool, ...<string, scalar|array<int|string, int|string>|null>}
+ */
 abstract class Mage_ImportExport_Model_Import_Entity_Abstract
 {
     /**
@@ -54,9 +58,9 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
     /**
      * Error codes with arrays of corresponding row numbers.
      *
-     * @var array
+     * @var array<string, list<array{int, ?string}>>
      */
-    protected $_errors = [];
+    protected array $_errors = [];
 
     /**
      * Error counter.
@@ -82,49 +86,49 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
     /**
      * Attributes with index (not label) value.
      *
-     * @var array
+     * @var list<string>
      */
     protected $_indexValueAttributes = [];
 
     /**
      * Array of invalid rows numbers.
      *
-     * @var array
+     * @var array<int, true>
      */
-    protected $_invalidRows = [];
+    protected array $_invalidRows = [];
 
     /**
      * Validation failure message template definitions.
      *
-     * @var array
+     * @var array<string, string>
      */
     protected $_messageTemplates = [];
 
     /**
      * Notice messages.
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_notices = [];
+    protected array $_notices = [];
 
     /**
      * Entity model parameters.
      *
-     * @var array
+     * @var array<string, mixed>
      */
-    protected $_parameters = [];
+    protected array $_parameters = [];
 
     /**
      * Column names that holds values with particular meaning.
      *
-     * @var array
+     * @var list<string>
      */
     protected $_particularAttributes = [];
 
     /**
      * Permanent entity columns.
      *
-     * @var array
+     * @var list<string>
      */
     protected $_permanentAttributes = [];
 
@@ -149,16 +153,16 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
      * ...
      * [Row number N] => true
      *
-     * @var array
+     * @var array<int, true>
      */
-    protected $_rowsToSkip = [];
+    protected array $_rowsToSkip = [];
 
     /**
-     * Array of numbers of validated rows as keys and boolean TRUE as values.
+     * Array of numbers of validated rows as keys and the result of their validation as values.
      *
-     * @var array
+     * @var array<int, bool>
      */
-    protected $_validatedRows = [];
+    protected array $_validatedRows = [];
 
     /**
      * Source model.
@@ -170,9 +174,9 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
     /**
      * Array of unique attributes
      *
-     * @var array
+     * @var array<string, array<int|string, true>>
      */
-    protected $_uniqueAttributes = [];
+    protected array $_uniqueAttributes = [];
 
     public function __construct()
     {
@@ -209,9 +213,9 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
     /**
      * Returns boolean TRUE if row scope is default (fundamental) scope.
      *
-     * @return true
+     * @param SourceRow $rowData
      */
-    protected function _isRowScopeDefault(array $rowData)
+    protected function _isRowScopeDefault(array $rowData): bool
     {
         return true;
     }
@@ -219,9 +223,10 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
     /**
      * Change row data before saving in DB table.
      *
-     * @return array
+     * @param SourceRow $rowData
+     * @return SourceRow
      */
-    protected function _prepareRowForDb(array $rowData)
+    protected function _prepareRowForDb(array $rowData): array
     {
         /**
          * Convert all empty strings to null values, as
@@ -329,10 +334,10 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
     /**
      * Returns attributes all values in label-value or value-value pairs form. Labels are lower-cased.
      *
-     * @param array $indexValAttrs OPTIONAL Additional attributes' codes with index values.
-     * @return array
+     * @param list<string> $indexValAttrs OPTIONAL Additional attributes' codes with index values.
+     * @return array<int|string, int|string>
      */
-    public function getAttributeOptions(Mage_Eav_Model_Entity_Attribute_Abstract $attribute, $indexValAttrs = [])
+    public function getAttributeOptions(Mage_Eav_Model_Entity_Attribute_Abstract $attribute, array $indexValAttrs = []): array
     {
         $options = [];
 
@@ -400,9 +405,9 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
     /**
      * Returns error information grouped by error types and translated (if possible).
      *
-     * @return array
+     * @return array<string, list<int>>
      */
-    public function getErrorMessages()
+    public function getErrorMessages(): array
     {
         $translator = Mage::helper('importexport');
         $messages   = [];
@@ -452,9 +457,9 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
     /**
      * Returns model notices.
      *
-     * @return array
+     * @return list<string>
      */
-    public function getNotices()
+    public function getNotices(): array
     {
         return $this->_notices;
     }
@@ -520,7 +525,7 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
      * A label that itself contains the separator wins over the split, so a cell that
      * imported as one value before pipes were accepted still does.
      *
-     * @param array<string, int|string> $options lowercased label => option id
+     * @param array<int|string, int|string> $options lowercased label => option id
      * @return list<int|string>|null
      */
     public static function multiselectOptionIds(array $options, string $value): ?array
@@ -544,12 +549,10 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
      * Check one attribute. Can be overridden in child.
      *
      * @param string $attrCode Attribute code
-     * @param array $attrParams Attribute params
-     * @param array $rowData Row data
-     * @param int $rowNum
-     * @return bool
+     * @param AttributeParams $attrParams Attribute params
+     * @param SourceRow $rowData Row data
      */
-    public function isAttributeValid($attrCode, array $attrParams, array $rowData, $rowNum)
+    public function isAttributeValid(string $attrCode, array $attrParams, array $rowData, int $rowNum): bool
     {
         switch ($attrParams['type']) {
             case 'varchar':
@@ -620,10 +623,9 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
     /**
      * Returns TRUE if row is valid and not in skipped rows array.
      *
-     * @param int $rowNum
-     * @return bool
+     * @param SourceRow $rowData
      */
-    public function isRowAllowedToImport(array $rowData, $rowNum)
+    public function isRowAllowedToImport(array $rowData, int $rowNum): bool
     {
         return $this->validateRow($rowData, $rowNum) && !isset($this->_rowsToSkip[$rowNum]);
     }
@@ -631,17 +633,16 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
     /**
      * Validate data row.
      *
-     * @param int $rowNum
-     * @return bool
+     * @param SourceRow $rowData
      */
-    abstract public function validateRow(array $rowData, $rowNum);
+    abstract public function validateRow(array $rowData, int $rowNum): bool;
 
     /**
      * Set data from outside to change behavior. I.e. for setting some default parameters etc.
      *
-     * @return Mage_ImportExport_Model_Import_Entity_Abstract
+     * @param array<string, mixed> $params
      */
-    public function setParameters(array $params)
+    public function setParameters(array $params): static
     {
         $this->_parameters = $params;
         return $this;

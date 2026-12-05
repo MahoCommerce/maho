@@ -114,11 +114,11 @@ class Mage_Reports_Model_Resource_Product_Lowstock_Collection extends Mage_Repor
     /**
      * Join catalog inventory stock item table for further stock_item values filters
      *
-     * @param array|string $fields
-     * @return $this
+     * @param string|array<int|string, string> $fields The field or the fields of the stock item to select, keyed by
+     *                                                 their alias when the key is a string
      * @throws Mage_Core_Exception
      */
-    public function joinInventoryItem($fields = [])
+    public function joinInventoryItem(string|array $fields = []): static
     {
         if (!$this->_inventoryItemJoined) {
             $this->getSelect()->join(
@@ -154,16 +154,10 @@ class Mage_Reports_Model_Resource_Product_Lowstock_Collection extends Mage_Repor
     /**
      * Add filter by product type(s)
      *
-     * @param array|string $typeFilter
-     * @return $this
+     * @param string|list<string> $typeFilter
      */
-    public function filterByProductType($typeFilter)
+    public function filterByProductType(string|array $typeFilter): static
     {
-        if (!is_string($typeFilter) && !is_array($typeFilter)) {
-            Mage::throwException(
-                Mage::helper('catalog')->__('Wrong product type filter specified'),
-            );
-        }
         $this->addAttributeToFilter('type_id', $typeFilter);
         return $this;
     }

@@ -42,24 +42,12 @@ class Mage_Sales_Block_Order_Email_Items_Default extends Mage_Core_Block_Templat
         return $result;
     }
 
-    /**
-     * @param array|string $value
-     * @return string
-     */
-    public function getValueHtml($value)
+    public function getValueHtml(string $value): string
     {
-        if (is_array($value)) {
-            return sprintf('%d', $value['qty']) . ' x ' . $this->escapeHtml($value['title']) . ' '
-                . $this->getItem()->getOrder()->formatPrice($value['price']);
-        }
         return $this->escapeHtml($value);
     }
 
-    /**
-     * @param Mage_Sales_Model_Order_Creditmemo_Item | Mage_Sales_Model_Order_Invoice_Item | Mage_Core_Model_Abstract $item
-     * @return array|string
-     */
-    public function getSku($item)
+    public function getSku(Mage_Sales_Model_Order_Invoice_Item|Mage_Sales_Model_Order_Creditmemo_Item|Mage_Sales_Model_Order_Shipment_Item $item): ?string
     {
         if ($item->getOrderItem()->getProductOptionByCode('simple_sku')) {
             return $item->getOrderItem()->getProductOptionByCode('simple_sku');

@@ -10,13 +10,21 @@
 
 class Mage_Adminhtml_Model_System_Config_Source_Store
 {
+    /**
+     * @var list<array{value: int, label: string}>|null
+     */
     protected ?array $_options = null;
 
+    /**
+     * @return list<array{value: int, label: string}>
+     */
     public function toOptionArray(): array
     {
         if (!$this->_options) {
-            $this->_options = Mage::getResourceModel('core/store_collection')
-                ->load()->toOptionArray();
+            $this->_options = [];
+            foreach (Mage::getResourceModel('core/store_collection')->load() as $store) {
+                $this->_options[] = ['value' => $store->getId(), 'label' => $store->getName()];
+            }
         }
         return $this->_options;
     }
