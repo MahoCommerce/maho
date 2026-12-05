@@ -18,7 +18,7 @@ declare(strict_types=1);
  * The custom options of a product, by option title. A title is an int key when it is numeric.
  * - option_id: the ID of the option
  * - values: the IDs of the values of a select option, by value title
- * @phpstan-type ProductOptionMap array<int|string, array{option_id: int, values: array<int|string, int>}>
+ * @phpstan-type ProductOptionMap array<int|string, array{option_id: int|string, values: array<int|string, int>}>
  *
  * @method array<int|string, mixed>|int|string|null getUserValue()
  * @method $this setUserValue(array<int|string, mixed>|int|string|null $value)
@@ -336,7 +336,7 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
                     }
                 }
                 $this->_productOptions[$productId][$option->getTitle()] = [
-                    'option_id' => (int) $option->getId(),
+                    'option_id' => $option->getId(),
                     'values' => $optionValues,
                 ];
             }
