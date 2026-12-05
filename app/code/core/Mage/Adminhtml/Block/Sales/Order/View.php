@@ -42,7 +42,7 @@ class Mage_Adminhtml_Block_Sales_Order_View extends Mage_Adminhtml_Block_Widget_
             ]);
             // see if order has non-editable products as items
             $nonEditableTypes = array_keys($this->getOrder()->getResource()->aggregateProductsByTypes(
-                $order->getId(),
+                (int) $order->getId(),
                 array_keys(Mage::getConfig()
                     ->getNode('adminhtml/sales/order/create/available_product_types')
                     ->asArray()),
