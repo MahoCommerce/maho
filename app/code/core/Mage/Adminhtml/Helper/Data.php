@@ -26,11 +26,9 @@ class Mage_Adminhtml_Helper_Data extends Mage_Core_Helper_Abstract
     protected $adminFrontNames;
 
     /**
-     * @param string $route
-     * @param array $params
-     * @return string
+     * @param array<string, mixed> $params
      */
-    public static function getUrl($route = '', $params = [])
+    public static function getUrl(string $route = '', array $params = []): string
     {
         return Mage::getModel('adminhtml/url')->getUrl($route, $params);
     }
@@ -59,10 +57,9 @@ class Mage_Adminhtml_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Decode filter string
      *
-     * @param string $filterString
-     * @return array
+     * @return array<int|string, mixed>
      */
-    public function prepareFilterString($filterString)
+    public function prepareFilterString(string $filterString): array
     {
         $data = [];
         $filterString = base64_decode($filterString);

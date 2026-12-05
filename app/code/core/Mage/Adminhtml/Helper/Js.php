@@ -27,10 +27,9 @@ class Mage_Adminhtml_Helper_Js extends Mage_Core_Helper_Js
      *   2 => [...],
      * ]
      *
-     * @param   string $encoded
-     * @return  array
+     * @return list<int|string>|array<int|string, array<int|string, mixed>>
      */
-    public function decodeGridSerializedInput($encoded)
+    public function decodeGridSerializedInput(string $encoded): array
     {
         $isSimplified = !str_contains($encoded, '=');
         $result = [];

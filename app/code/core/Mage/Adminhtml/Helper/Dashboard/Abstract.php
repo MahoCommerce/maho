@@ -27,6 +27,9 @@ abstract class Mage_Adminhtml_Helper_Dashboard_Abstract extends Mage_Core_Helper
 
     abstract protected function _initCollection(): void;
 
+    /**
+     * @return array<\Maho\DataObject>
+     */
     public function getItems(): array
     {
         return $this->getCollection()->getItems();
@@ -37,21 +40,14 @@ abstract class Mage_Adminhtml_Helper_Dashboard_Abstract extends Mage_Core_Helper
         return count($this->getItems());
     }
 
+    /**
+     * @return list<mixed>
+     */
     public function getColumn(string $index): array
     {
         $result = [];
         foreach ($this->getItems() as $item) {
-            if (is_array($item)) {
-                if (isset($item[$index])) {
-                    $result[] = $item[$index];
-                } else {
-                    $result[] = null;
-                }
-            } elseif ($item instanceof \Maho\DataObject) {
-                $result[] = $item->getData($index);
-            } else {
-                $result[] = null;
-            }
+            $result[] = $item->getData($index);
         }
         return $result;
     }
@@ -61,6 +57,9 @@ abstract class Mage_Adminhtml_Helper_Dashboard_Abstract extends Mage_Core_Helper
         $this->_params[$name] = $value;
     }
 
+    /**
+     * @param array<string, ?string> $params
+     */
     public function setParams(array $params): void
     {
         $this->_params = $params;
@@ -71,6 +70,9 @@ abstract class Mage_Adminhtml_Helper_Dashboard_Abstract extends Mage_Core_Helper
         return $this->_params[$name] ?? null;
     }
 
+    /**
+     * @return array<string, ?string>
+     */
     public function getParams(): array
     {
         return $this->_params;
