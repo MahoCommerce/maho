@@ -10,6 +10,9 @@
 
 declare(strict_types=1);
 
+/**
+ * @phpstan-type ButtonData array{label?: string, title?: string, id?: string, element_name?: string, type?: string, class?: string, onclick?: string, on_click?: string, style?: string, value?: string, disabled?: bool, aria_labelledby?: string, before_html?: string, after_html?: string}
+ */
 class Mage_Adminhtml_Block_Widget_Button extends Mage_Adminhtml_Block_Widget
 {
     public function getType(): string

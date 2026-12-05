@@ -176,7 +176,7 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
     /**
      * Get packed products in packages
      *
-     * @return array<array-key, array<string, mixed>>|string
+     * @return array<array-key, array{params: array<string, string>, items: array<array-key, array<string, string>>}>|string
      */
     public function getPackages(): array|string
     {

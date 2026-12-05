@@ -8,12 +8,15 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Adminhtml_Block_Sales_Order_Totals_Tax extends Mage_Tax_Block_Sales_Order_Tax
 {
     /**
      * Get full information about taxes applied to order
      *
-     * @return array<array-key, array<string, mixed>>
+     * @return list<array{tax_amount: float|string, base_tax_amount: float|string, hidden_tax_amount?: float, title: DbValue, percent: DbValue}>
      */
     public function getFullTaxInfo(): array
     {

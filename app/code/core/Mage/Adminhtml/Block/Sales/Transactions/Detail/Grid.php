@@ -69,7 +69,7 @@ class Mage_Adminhtml_Block_Sales_Transactions_Detail_Grid extends Mage_Adminhtml
     /**
      * Retrieve Transaction additional info
      *
-     * @return array<array-key, mixed>
+     * @return array<string, mixed>
      */
     public function getTransactionAdditionalInfo(): array
     {

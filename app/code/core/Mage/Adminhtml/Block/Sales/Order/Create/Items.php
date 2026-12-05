@@ -10,13 +10,14 @@
 
 /**
  * @phpstan-import-type SourceOption from Mage_Eav_Model_Entity_Attribute_Source_Interface
+ * @phpstan-import-type ButtonData from Mage_Adminhtml_Block_Widget_Button
  */
 class Mage_Adminhtml_Block_Sales_Order_Create_Items extends Mage_Adminhtml_Block_Sales_Order_Create_Abstract
 {
     /**
      * Contains button descriptions to be shown at the top of accordion
      *
-     * @var list<array<string, mixed>>
+     * @var list<ButtonData>
      */
     protected array $_buttons = [];
 
@@ -67,7 +68,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items extends Mage_Adminhtml_Block
     /**
      * Add button to the items header
      *
-     * @param array<string, mixed> $args
+     * @param ButtonData $args
      */
     public function addButton(array $args): void
     {
