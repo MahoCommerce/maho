@@ -81,14 +81,11 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable extends Mage_Core_Mo
     }
 
     /**
-     * Retrieve Required children ids
-     * Return grouped array, ex [
-     *   group => [ids]
-     * ]
+     * Return the IDs of the child products of $parentId that have no required options, in group 0 and by product ID
      *
      * @param int $parentId
      * @param bool $required
-     * @return array
+     * @return array{0: array<int, int>}
      */
     public function getChildrenIds($parentId, $required = true)
     {
@@ -103,7 +100,7 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable extends Mage_Core_Mo
 
         $childrenIds = [0 => []];
         foreach ($this->_getReadAdapter()->fetchAll($select) as $row) {
-            $childrenIds[0][$row['product_id']] = $row['product_id'];
+            $childrenIds[0][(int) $row['product_id']] = (int) $row['product_id'];
         }
 
         return $childrenIds;

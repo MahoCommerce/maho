@@ -152,7 +152,6 @@ parameters:
                 - app/code/core/Mage/Catalog/Model/Resource/Product/Collection.php
                 - app/code/core/Mage/Catalog/Model/Resource/Product/Compare/Item/Collection.php
                 - app/code/core/Mage/Catalog/Model/Resource/Product/Indexer/Abstract.php
-                - app/code/core/Mage/Catalog/Model/Resource/Product/Indexer/Price/Default.php
                 - app/code/core/Mage/Catalog/Model/Resource/Product/Link.php
                 - app/code/core/Mage/Catalog/Model/Resource/Product/Link/Product/Collection.php
                 - app/code/core/Mage/Catalog/Model/Resource/Product/Option.php
@@ -160,7 +159,6 @@ parameters:
                 - app/code/core/Mage/Catalog/Model/Resource/Product/Option/Value/Collection.php
                 - app/code/core/Mage/Catalog/Model/Resource/Product/Relation.php
                 - app/code/core/Mage/Catalog/Model/Resource/Product/Status.php
-                - app/code/core/Mage/Catalog/Model/Resource/Product/Type/Configurable.php
                 - app/code/core/Mage/Catalog/Model/Resource/Product/Type/Configurable/Attribute.php
                 - app/code/core/Mage/Catalog/Model/Resource/Product/Website.php
                 - app/code/core/Mage/Catalog/Model/Resource/Url.php
