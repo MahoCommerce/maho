@@ -19,7 +19,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Decimal extends Mage_Catal
     /**
      * Prepare data index for indexable attributes
      *
-     * @param array<int|string>|null $entityIds
+     * @param array<int>|null $entityIds the product IDs, or null for all products
      */
     #[\Override]
     protected function _prepareIndex(?array $entityIds = null, ?int $attributeId = null): static
@@ -85,7 +85,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Decimal extends Mage_Catal
     /**
      * Retrieve decimal indexable attributes
      *
-     * @return list<int|string>
+     * @return list<int> the attribute IDs
      */
     protected function _getIndexableAttributes(): array
     {
@@ -101,7 +101,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Decimal extends Mage_Catal
             ->where($this->_getIndexableAttributesCondition())
             ->where('ea.backend_type=?', 'decimal');
 
-        return $adapter->fetchCol($select);
+        return array_map(intval(...), $adapter->fetchCol($select));
     }
 
     /**
