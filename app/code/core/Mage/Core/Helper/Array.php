@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 class Mage_Core_Helper_Array extends Mage_Core_Helper_Abstract
 {
     #[\Override]
