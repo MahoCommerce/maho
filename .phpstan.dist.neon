@@ -96,7 +96,6 @@ parameters:
                 - app/code/core/Mage/ConfigurableSwatches/*
                 - app/code/core/Mage/Core/Block/Abstract.php
                 - app/code/core/Mage/Core/Block/Html/Link.php
-                - app/code/core/Mage/Core/Block/Html/Select.php
                 - app/code/core/Mage/Core/Block/Messages.php
                 - app/code/core/Mage/Core/Block/Template.php
                 - app/code/core/Mage/Core/Controller/Front/Action.php
