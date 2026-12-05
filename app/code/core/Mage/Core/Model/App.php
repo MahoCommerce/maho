@@ -1240,7 +1240,7 @@ class Mage_Core_Model_App
      * Saving cache data
      *
      * @param array<int, string> $tags
-     * @param int|string|false|null $lifeTime the lifetime in seconds. With false, null, 0, '' or a text that is not a number, the cache uses its configured default lifetime.
+     * @param int|string|false|null $lifeTime the lifetime in seconds. A text is cast to an int. When the value casts to 0, the cache uses its configured default lifetime.
      */
     public function saveCache(mixed $data, string $id, array $tags = [], int|string|false|null $lifeTime = false): static
     {
