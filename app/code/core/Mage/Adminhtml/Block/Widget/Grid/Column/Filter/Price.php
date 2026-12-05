@@ -10,8 +10,16 @@
 
 declare(strict_types=1);
 
+/**
+ * @phpstan-import-type StringTree from \Maho\Simplexml\Element
+ * The value of a price filter of a grid: the limits of the range and the currency code
+ * @phpstan-type PriceFilterValue array{from?: string, to?: string, currency?: string}
+ */
 class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Price extends Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Abstract
 {
+    /**
+     * @var array<int, string>|null
+     */
     protected ?array $_currencyList = null;
     protected ?Mage_Directory_Model_Currency $_currencyModel = null;
 
@@ -85,32 +93,49 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Price extends Mage_Adminhtm
         return $html;
     }
 
+    /**
+     * @return array<int, string>
+     */
     protected function _getCurrencyList(): array
     {
         $this->_currencyList ??= $this->_getCurrencyModel()->getConfigAllowCurrencies();
         return $this->_currencyList;
     }
 
+    /**
+     * @param StringTree|string|null $value
+     */
+    public function setValue(array|string|null $value): static
+    {
+        return $this->setData('value', is_array($value) ? array_filter(array_intersect_key($value, array_flip(['from', 'to', 'currency'])), is_string(...)) : null);
+    }
+
+    /**
+     * @return ($index is null ? PriceFilterValue|null : string|null)
+     */
     public function getValue(?string $index = null): array|string|null
     {
         if ($index) {
             return $this->getData('value', $index);
         }
         $value = $this->getData('value');
-        if ((isset($value['from']) && (string) $value['from'] !== '')
-            || (isset($value['to']) && (string) $value['to'] !== '')
+        if ((isset($value['from']) && $value['from'] !== '')
+            || (isset($value['to']) && $value['to'] !== '')
         ) {
             return $value;
         }
         return null;
     }
 
+    /**
+     * @return PriceFilterValue|null the from and to prices of the filter in the currency of the column, or null for no filter
+     */
     #[\Override]
-    public function getCondition()
+    public function getCondition(): ?array
     {
         $value = $this->getValue();
 
-        if (is_string($value['currency'] ?? null) && $this->getCurrencyAffect()) {
+        if (isset($value['currency']) && $this->getCurrencyAffect()) {
             $displayCurrency = $value['currency'];
         } else {
             $displayCurrency = $this->getColumn()->getCurrencyCode();

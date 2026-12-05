@@ -18,6 +18,9 @@ class Mage_Adminhtml_Block_Customer_Edit_Renderer_Region extends Mage_Adminhtml_
     #[\Override]
     protected $_factory;
 
+    /**
+     * @param array{factory?: Mage_Core_Model_Factory, ...<string, mixed>} $args
+     */
     public function __construct(array $args = [])
     {
         parent::__construct($args);
