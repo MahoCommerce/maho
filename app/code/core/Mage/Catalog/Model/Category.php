@@ -344,13 +344,9 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
             return [];
         }
 
-        $nodes = [];
-        foreach ($this->getPathIds() as $id) {
-            $nodes[] = $id;
-        }
-
         $storeIds = [];
-        $storeCollection = Mage::getModel('core/store')->getCollection()->loadByCategoryIds($nodes);
+        $storeCollection = Mage::getModel('core/store')->getCollection()
+            ->loadByCategoryIds(array_map(intval(...), $this->getPathIds()));
         /** @var Mage_Core_Model_Store $store */
         foreach ($storeCollection as $store) {
             $storeId = $store->getId();
