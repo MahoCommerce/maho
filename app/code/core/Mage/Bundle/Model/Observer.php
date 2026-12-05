@@ -195,13 +195,13 @@ class Mage_Bundle_Model_Observer
             ];
             foreach ($option->getSelections() as $selection) {
                 $selectionRawData[$i][] = [
-                    'product_id' => $selection->getProductId(),
+                    'product_id' => (int) $selection->getProductId(),
                     'position' => $selection->getPosition(),
-                    'is_default' => $selection->getIsDefault(),
+                    'is_default' => (int) $selection->getIsDefault(),
                     'selection_price_type' => $selection->getSelectionPriceType(),
                     'selection_price_value' => $selection->getSelectionPriceValue(),
                     'selection_qty' => $selection->getSelectionQty(),
-                    'selection_can_change_qty' => $selection->getSelectionCanChangeQty(),
+                    'selection_can_change_qty' => (int) $selection->getSelectionCanChangeQty(),
                     'delete' => '',
                 ];
             }
