@@ -475,7 +475,7 @@ class Mage_Core_Model_Translate
         if (!$this->_canUseCache()) {
             return $this;
         }
-        Mage::app()->saveCache($this->getData(), $this->getCacheId(), [self::CACHE_TAG], null);
+        Mage::app()->saveCache($this->getData(), $this->getCacheId(), [self::CACHE_TAG]);
         return $this;
     }
 
