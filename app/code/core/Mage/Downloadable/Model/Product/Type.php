@@ -167,9 +167,11 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
                             $fields['sample_id'] = $sampleId;
                         }
                         $sampleModel = Mage::getModel('downloadable/sample');
-                        $files = isset($sampleItem['file'])
-                            ? Mage::helper('downloadable/file')->decodeUploaderFiles($sampleItem['file'])
-                            : [];
+                        $files = [];
+                        if (isset($sampleItem['file'])) {
+                            $decoded = Mage::helper('core')->jsonDecode($sampleItem['file']);
+                            $files = is_array($decoded) ? $decoded : [];
+                        }
 
                         if (isset($fields['sample_url'])) {
                             $fields['sample_url'] = Mage::helper('core')->escapeUrl($fields['sample_url']);
@@ -212,9 +214,11 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
                         if ($linkId) {
                             $fields['link_id'] = $linkId;
                         }
-                        $files = isset($linkItem['file'])
-                            ? Mage::helper('downloadable/file')->decodeUploaderFiles($linkItem['file'])
-                            : [];
+                        $files = [];
+                        if (isset($linkItem['file'])) {
+                            $decoded = Mage::helper('core')->jsonDecode($linkItem['file']);
+                            $files = is_array($decoded) ? $decoded : [];
+                        }
                         $sample = $linkItem['sample'] ?? [];
                         foreach (['link_url', 'sample_url'] as $urlField) {
                             if (isset($fields[$urlField])) {
@@ -240,7 +244,8 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
                                 $linkModel->setSampleUrl(Mage::helper('core')->escapeUrl($sample['url']));
                             }
                             $linkModel->setSampleType($sample['type']);
-                            $sampleFile = Mage::helper('downloadable/file')->decodeUploaderFiles($sample['file']);
+                            $decoded = Mage::helper('core')->jsonDecode($sample['file']);
+                            $sampleFile = is_array($decoded) ? $decoded : [];
                         }
                         if ($linkModel->getLinkType() == Mage_Downloadable_Helper_Download::LINK_TYPE_FILE) {
                             $linkFileName = Mage::helper('downloadable/file')->moveFileFromTmp(
