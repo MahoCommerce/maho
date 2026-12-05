@@ -10,6 +10,9 @@
 
 /**
  * @package    Mage_Dataflow
+ *
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * @phpstan-import-type GuiData from Mage_Dataflow_Model_Profile
  */
 abstract class Mage_Dataflow_Model_Convert_Profile_Abstract implements Mage_Dataflow_Model_Convert_Profile_Interface
 {
@@ -34,7 +37,7 @@ abstract class Mage_Dataflow_Model_Convert_Profile_Abstract implements Mage_Data
     protected string $_containerCollectionDefaultClass = 'Mage_Dataflow_Model_Convert_Container_Collection';
 
     /**
-     * @var array<string, mixed>|null
+     * @var array<string, DbValue|GuiData>|null
      */
     protected ?array $_dataflow_profile = null;
 
@@ -147,7 +150,7 @@ abstract class Mage_Dataflow_Model_Convert_Profile_Abstract implements Mage_Data
     }
 
     /**
-     * @return array<string, mixed>|null
+     * @return array<string, DbValue|GuiData>|null
      */
     public function getDataflowProfile(): ?array
     {

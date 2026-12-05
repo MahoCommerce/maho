@@ -17,6 +17,8 @@ declare(strict_types=1);
  *
  * @method Mage_Dataflow_Model_Resource_Profile _getResource()
  * @method Mage_Dataflow_Model_Resource_Profile getResource()
+ *
+ * @phpstan-type GuiData array<string, array<string, string|array<int|string, string|array<string, string>>>>
  */
 class Mage_Dataflow_Model_Profile extends Mage_Core_Model_Abstract
 {
@@ -561,7 +563,7 @@ class Mage_Dataflow_Model_Profile extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @return array<string, mixed>|string|null
+     * @return GuiData|string|null
      */
     public function getGuiData(): array|string|null
     {
@@ -569,7 +571,7 @@ class Mage_Dataflow_Model_Profile extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param array<string, mixed>|string|null $value
+     * @param GuiData|string|null $value
      */
     public function setGuiData(array|string|null $value): static
     {

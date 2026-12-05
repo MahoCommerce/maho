@@ -65,7 +65,7 @@ class Mage_Dataflow_Model_Batch extends Mage_Core_Model_Abstract
     /**
      * Parse row fields
      *
-     * @param array<string, mixed> $row
+     * @param array<string, scalar|null> $row
      */
     public function parseFieldList(array $row): void
     {
