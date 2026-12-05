@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Groupprice extends Mage_Catalog_Model_Resource_Product_Attribute_Backend_Groupprice_Abstract
 {
     #[\Override]
@@ -19,11 +21,11 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Groupprice extends M
     /**
      * Add is_percent column
      *
-     * @param array $columns
-     * @return array
+     * @param array<string, string> $columns
+     * @return array<string, string>
      */
     #[\Override]
-    protected function _loadPriceDataColumns($columns)
+    protected function _loadPriceDataColumns(array $columns): array
     {
         $columns               = parent::_loadPriceDataColumns($columns);
         $columns['is_percent'] = 'is_percent';

@@ -23,11 +23,11 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Tierprice extends Mage_Catalo
     /**
      * Add price qty to unique fields
      *
-     * @param array $objectArray
-     * @return array
+     * @param array<string, mixed> $objectArray
+     * @return array<string, float>
      */
     #[\Override]
-    protected function _getAdditionalUniqueFields($objectArray)
+    protected function _getAdditionalUniqueFields(array $objectArray): array
     {
         $uniqueFields = parent::_getAdditionalUniqueFields($objectArray);
         $uniqueFields['qty'] = (float) $objectArray['price_qty'];

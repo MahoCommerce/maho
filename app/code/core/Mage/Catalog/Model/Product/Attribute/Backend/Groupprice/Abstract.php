@@ -78,10 +78,10 @@ abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract 
     /**
      * Get additional unique fields
      *
-     * @param array $objectArray
-     * @return array
+     * @param array<string, mixed> $objectArray
+     * @return array<string, float>
      */
-    protected function _getAdditionalUniqueFields($objectArray)
+    protected function _getAdditionalUniqueFields(array $objectArray): array
     {
         return [];
     }
@@ -205,11 +205,10 @@ abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract 
     /**
      * Prepare group prices data for website
      *
-     * @param string $productTypeId
-     * @param int $websiteId
-     * @return array
+     * @param array<array-key, array<string, mixed>> $priceData
+     * @return array<array-key, array<string, mixed>>
      */
-    public function preparePriceData(array $priceData, $productTypeId, $websiteId)
+    public function preparePriceData(array $priceData, ?string $productTypeId, int $websiteId): array
     {
         $rates  = $this->_getWebsiteCurrencyRates($websiteId);
         $data   = [];
@@ -253,7 +252,7 @@ abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract 
             $websiteId = Mage::app()->getStore($storeId)->getWebsiteId();
         }
 
-        $data = $this->_getResource()->loadPriceData($object->getId(), $websiteId);
+        $data = $this->_getResource()->loadPriceData((int) $object->getId(), $websiteId);
         foreach ($data as $k => $v) {
             $data[$k]['website_price'] = $v['price'];
             $data[$k]['is_percent']    = isset($v['is_percent']) ?: 0;
@@ -318,14 +317,7 @@ abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract 
 
         // prepare data for save
         foreach ($priceRows as $data) {
-            $hasEmptyData = false;
-            foreach ($this->_getAdditionalUniqueFields($data) as $field) {
-                if (empty($field)) {
-                    $hasEmptyData = true;
-                    break;
-                }
-            }
-
+            $hasEmptyData = array_any($this->_getAdditionalUniqueFields($data), fn($field) => empty($field));
             if ($hasEmptyData || !isset($data['cust_group']) || !empty($data['delete'])) {
                 continue;
             }
