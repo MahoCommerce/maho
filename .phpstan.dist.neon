@@ -65,7 +65,6 @@ parameters:
                 - app/code/core/Mage/Core/Exception.php
                 - app/code/core/Mage/Core/Helper/Abstract.php
                 - app/code/core/Mage/Core/Helper/Data.php
-                - app/code/core/Mage/Core/Helper/Http.php
                 - app/code/core/Mage/Core/Helper/Js.php
                 - app/code/core/Mage/Core/Helper/Url.php
                 - app/code/core/Mage/Core/Model/Abstract.php
