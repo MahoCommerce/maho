@@ -8,13 +8,19 @@
  * @package Mage_Checkout
  */
 
+/**
+ * @phpstan-type ItemRender array{block: string, template: string, blockInstance: Mage_Checkout_Block_Cart_Item_Renderer|null}
+ */
 abstract class Mage_Checkout_Block_Cart_Abstract extends Mage_Core_Block_Template
 {
     protected ?Mage_Customer_Model_Customer $_customer = null;
     protected ?Mage_Checkout_Model_Session $_checkout = null;
     protected ?Mage_Sales_Model_Quote $_quote = null;
 
+    /** @var array<string, Mage_Sales_Model_Quote_Address_Total>|null */
     protected ?array $_totals = null;
+
+    /** @var array<string, ItemRender> */
     protected array $_itemRenders = [];
 
     public function __construct()
@@ -44,31 +50,35 @@ abstract class Mage_Checkout_Block_Cart_Abstract extends Mage_Core_Block_Templat
     /**
      * Get renderer information by product type code
      *
-     * @param   string $type
-     * @return  array
+     * @return ItemRender
      */
-    public function getItemRendererInfo($type)
+    public function getItemRendererInfo(string $type): array
     {
         return $this->_itemRenders[$type] ?? $this->_itemRenders['default'];
     }
 
     /**
      * Get renderer block instance by product type code
-     *
-     * @param   string $type
-     * @return  Mage_Checkout_Block_Cart_Item_Renderer
      */
-    public function getItemRenderer($type)
+    public function getItemRenderer(?string $type): Mage_Checkout_Block_Cart_Item_Renderer
     {
         if (!isset($this->_itemRenders[$type])) {
             $type = 'default';
         }
-        $this->_itemRenders[$type]['blockInstance'] ??= $this->getLayout()
-            ->createBlock($this->_itemRenders[$type]['block'])
-                ->setTemplate($this->_itemRenders[$type]['template'])
-                ->setRenderedBlock($this);
+        return $this->_itemRenders[$type]['blockInstance'] ??= $this->_createItemRenderer($this->_itemRenders[$type]);
+    }
 
-        return $this->_itemRenders[$type]['blockInstance'];
+    /**
+     * @param ItemRender $render
+     */
+    protected function _createItemRenderer(array $render): Mage_Checkout_Block_Cart_Item_Renderer
+    {
+        $block = $this->getLayout()->createBlock($render['block']);
+        if (!$block instanceof Mage_Checkout_Block_Cart_Item_Renderer) {
+            throw new \RuntimeException("Block {$render['block']} is not a cart item renderer block.");
+        }
+        $block->setTemplate($render['template'])->setRenderedBlock($this);
+        return $block;
     }
 
     /**
@@ -107,9 +117,9 @@ abstract class Mage_Checkout_Block_Cart_Abstract extends Mage_Core_Block_Templat
     /**
      * Get all cart items
      *
-     * @return array
+     * @return list<Mage_Sales_Model_Quote_Item>
      */
-    public function getItems()
+    public function getItems(): array
     {
         return $this->getQuote()->getAllVisibleItems();
     }
@@ -121,23 +131,22 @@ abstract class Mage_Checkout_Block_Cart_Abstract extends Mage_Core_Block_Templat
      */
     public function getItemHtml(Mage_Sales_Model_Quote_Item $item)
     {
-        /** @var Mage_Checkout_Block_Cart_Item_Renderer $renderer */
         $renderer = $this->getItemRenderer($item->getProductType())->setItem($item);
         return $renderer->toHtml();
     }
 
     /**
-     * @return array
+     * @return array<string, Mage_Sales_Model_Quote_Address_Total>
      */
-    public function getTotals()
+    public function getTotals(): array
     {
         return $this->getTotalsCache();
     }
 
     /**
-     * @return array
+     * @return array<string, Mage_Sales_Model_Quote_Address_Total>
      */
-    public function getTotalsCache()
+    public function getTotalsCache(): array
     {
         if (empty($this->_totals)) {
             $this->_totals = $this->getQuote()->getTotals();

@@ -15,7 +15,7 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Simple extends Mage_Imp
     /**
      * Attributes' codes which will be allowed anyway, independently from its visibility property.
      *
-     * @var array
+     * @var list<string>
      */
     #[\Override]
     protected $_forcedAttributesCodes = [

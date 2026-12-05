@@ -13,16 +13,16 @@ class Mage_Sales_Block_Order_Print_Shipment extends Mage_Sales_Block_Items_Abstr
     /**
      * Tracks for Shippings
      *
-     * @var array
+     * @var array<int, list<Mage_Sales_Model_Order_Shipment_Track>> The tracks of each shipment ID
      */
-    protected $_tracks = [];
+    protected array $_tracks = [];
 
     /**
      * Order shipments collection
      *
-     * @var array|Mage_Sales_Model_Resource_Order_Shipment_Collection
+     * @var list<Mage_Sales_Model_Order_Shipment>|Mage_Sales_Model_Resource_Order_Shipment_Collection
      */
-    protected $_shipmentsCollection;
+    protected array|Mage_Sales_Model_Resource_Order_Shipment_Collection $_shipmentsCollection = [];
 
     /**
      * Load all tracks and save it to local cache by shipments
@@ -41,7 +41,7 @@ class Mage_Sales_Block_Order_Print_Shipment extends Mage_Sales_Block_Items_Abstr
         if ($shipment) {
             $this->_shipmentsCollection = [$shipment];
         } else {
-            $this->_shipmentsCollection = $this->getOrder()->getShipmentsCollection();
+            $this->_shipmentsCollection = $this->getOrder()->getShipmentsCollection() ?: [];
         }
 
         return parent::_beforeToHtml();
@@ -116,9 +116,9 @@ class Mage_Sales_Block_Order_Print_Shipment extends Mage_Sales_Block_Items_Abstr
     /**
      * Retrieve order shipments collection
      *
-     * @return array|Mage_Sales_Model_Resource_Order_Shipment_Collection
+     * @return list<Mage_Sales_Model_Order_Shipment>|Mage_Sales_Model_Resource_Order_Shipment_Collection
      */
-    public function getShipmentsCollection()
+    public function getShipmentsCollection(): array|Mage_Sales_Model_Resource_Order_Shipment_Collection
     {
         return $this->_shipmentsCollection;
     }
@@ -126,10 +126,9 @@ class Mage_Sales_Block_Order_Print_Shipment extends Mage_Sales_Block_Items_Abstr
     /**
      * Getter for order tracking numbers collection per shipment
      *
-     * @param Mage_Sales_Model_Order_Shipment $shipment
-     * @return array
+     * @return list<Mage_Sales_Model_Order_Shipment_Track>
      */
-    public function getShipmentTracks($shipment)
+    public function getShipmentTracks(Mage_Sales_Model_Order_Shipment $shipment): array
     {
         $tracks = [];
         if (!empty($this->_tracks[$shipment->getId()])) {
@@ -169,12 +168,11 @@ class Mage_Sales_Block_Order_Print_Shipment extends Mage_Sales_Block_Items_Abstr
     }
 
     /**
-     * Getter for billing address of order by format
+     * Return the items of $shipment that have no parent item
      *
-     * @param Mage_Sales_Model_Order_Shipment $shipment
-     * @return array
+     * @return list<Mage_Sales_Model_Order_Shipment_Item>
      */
-    public function getShipmentItems($shipment)
+    public function getShipmentItems(Mage_Sales_Model_Order_Shipment $shipment): array
     {
         $res = [];
         foreach ($shipment->getItemsCollection() as $item) {

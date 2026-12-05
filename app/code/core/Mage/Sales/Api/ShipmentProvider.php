@@ -87,6 +87,7 @@ final class ShipmentProvider extends CrudProvider
     /**
      * Admin/API list-all across every order, DB-paginated.
      *
+     * @param array<string, mixed> $context
      * @return TraversablePaginator<Shipment>
      */
     private function getAllShipments(array $context): TraversablePaginator

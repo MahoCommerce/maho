@@ -41,6 +41,17 @@ it('escapes the carrier data in the tracking popup', function () use ($payload):
         ->and($html)->not->toContain('<img src=x');
 });
 
+it('shows the message of a tracking number that the carrier has no details for', function () use ($payload): void {
+    Mage::register('current_shipping_info', new Maho\DataObject(['tracking_info' => [1 => ['No detail for number "' . $payload . '"']]]));
+
+    $html = Mage::app()->getLayout()->createBlock('shipping/tracking_popup')
+        ->setTemplate('shipping/tracking/popup.phtml')
+        ->toHtml();
+
+    expect($html)->toContain('No detail for number &quot;&lt;img src=x')
+        ->and($html)->not->toContain('<img src=x');
+});
+
 it('escapes the carrier data in the order tracking info', function () use ($payload): void {
     $html = Mage::app()->getLayout()->createBlock('core/template')
         ->setTemplate('sales/order/trackinginfo.phtml')

@@ -94,6 +94,9 @@ class Mage_Sales_Block_Order_Pdf_Invoice extends Mage_Sales_Block_Order_Pdf_Abst
         return $paymentBlock->toHtml();
     }
 
+    /**
+     * @return list<Mage_Sales_Model_Order_Invoice_Item>
+     */
     public function getItems(): array
     {
         $items = [];
@@ -125,6 +128,9 @@ class Mage_Sales_Block_Order_Pdf_Invoice extends Mage_Sales_Block_Order_Pdf_Abst
         return $renderer->toHtml();
     }
 
+    /**
+     * @return list<array{label: string, value: string, strong?: bool}>
+     */
     public function getTotals(): array
     {
         if (!$this->_invoice) {
