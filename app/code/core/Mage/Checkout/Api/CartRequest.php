@@ -133,6 +133,8 @@ final class CartRequest
      * Resolve a cart from API request context.
      * Handles both /carts/{id} (numeric) and /guest-carts/{maskedId} (hex) patterns.
      *
+     * @param array<string, mixed> $uriVariables
+     * @param array<string, mixed> $context
      * @return array{quote: \Mage_Sales_Model_Quote|null, accessedByMaskedId: bool, maskedId: string|null}
      */
     public static function resolve(

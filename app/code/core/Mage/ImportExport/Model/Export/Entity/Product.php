@@ -8,6 +8,11 @@
  * @package Mage_ImportExport
  */
 
+/**
+ * @phpstan-import-type ExportRow from Mage_ImportExport_Model_Export_Adapter_Abstract
+ * @phpstan-import-type ExportResult from Mage_ImportExport_Model_Export_Entity_Abstract
+ * @phpstan-type LinkRow array{sku: ?string, position: string|int|float|null, default_qty: string|int|float|null}
+ */
 class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Model_Export_Entity_Abstract
 {
     public const string CONFIG_KEY_PRODUCT_TYPES = 'global/importexport/export_product_types';
@@ -33,28 +38,28 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Pairs of attribute set ID-to-name.
      *
-     * @var array
+     * @var array<int, string>
      */
-    protected $_attrSetIdToName = [];
+    protected array $_attrSetIdToName = [];
 
     /**
      * Categories ID to text-path hash.
      *
-     * @var array
+     * @var array<int, string>
      */
-    protected $_categories = [];
+    protected array $_categories = [];
 
     /**
      * Root category names for each category
      *
-     * @var array
+     * @var array<int, string>
      */
-    protected $_rootCategories = [];
+    protected array $_rootCategories = [];
 
     /**
      * Attributes with index (not label) value.
      *
-     * @var array
+     * @var list<string>
      */
     #[\Override]
     protected $_indexValueAttributes = [
@@ -68,7 +73,7 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Permanent entity columns.
      *
-     * @var array
+     * @var list<string>
      */
     #[\Override]
     protected $_permanentAttributes = [self::COL_SKU];
@@ -76,23 +81,23 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Array of supported product types as keys with appropriate model object as value.
      *
-     * @var array
+     * @var array<string, Mage_ImportExport_Model_Export_Entity_Product_Type_Abstract>
      */
-    protected $_productTypeModels = [];
+    protected array $_productTypeModels = [];
 
     /**
      * Attribute types
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected $_attributeTypes = [];
+    protected array $_attributeTypes = [];
 
     /**
      * Attribute scopes
      *
-     * @var array
+     * @var array<string, int>
      */
-    protected $_attributeScopes = [];
+    protected array $_attributeScopes = [];
 
     public function __construct()
     {
@@ -178,7 +183,7 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
         if (!$this->_productTypeModels) {
             Mage::throwException(Mage::helper('importexport')->__('There are no product types available for export'));
         }
-        $this->_disabledAttrs = array_unique($this->_disabledAttrs);
+        $this->_disabledAttrs = array_values(array_unique($this->_disabledAttrs));
 
         return $this;
     }
@@ -200,9 +205,10 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Prepare products tier prices
      *
-     * @return array
+     * @param list<int|string> $productIds
+     * @return array<int, list<ExportRow>>
      */
-    protected function _prepareTierPrices(array $productIds)
+    protected function _prepareTierPrices(array $productIds): array
     {
         if (empty($productIds)) {
             return [];
@@ -232,9 +238,10 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Prepare products group prices
      *
-     * @return array
+     * @param list<int|string> $productIds
+     * @return array<int, list<ExportRow>>
      */
-    protected function _prepareGroupPrices(array $productIds)
+    protected function _prepareGroupPrices(array $productIds): array
     {
         if (empty($productIds)) {
             return [];
@@ -264,9 +271,10 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Prepare products media gallery
      *
-     * @return array
+     * @param list<int|string> $productIds
+     * @return array<int, list<ExportRow>>
      */
-    protected function _prepareMediaGallery(array $productIds)
+    protected function _prepareMediaGallery(array $productIds): array
     {
         if (empty($productIds)) {
             return [];
@@ -305,9 +313,10 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Prepare catalog inventory
      *
-     * @return array
+     * @param list<int|string> $productIds
+     * @return array<int, ExportRow>
      */
-    protected function _prepareCatalogInventory(array $productIds)
+    protected function _prepareCatalogInventory(array $productIds): array
     {
         if (empty($productIds)) {
             return [];
@@ -335,9 +344,10 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Prepare product links
      *
-     * @return array
+     * @param list<int|string> $productIds
+     * @return array<int, array<int, list<LinkRow>>>
      */
-    protected function _prepareLinks(array $productIds)
+    protected function _prepareLinks(array $productIds): array
     {
         if (empty($productIds)) {
             return [];
@@ -407,12 +417,10 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Update data row with information about categories. Return true, if data row was updated
      *
-     * @param array $dataRow
-     * @param array $rowCategories
-     * @param int $productId
-     * @return bool
+     * @param ExportRow $dataRow
+     * @param array<int, array<int, int|string>> $rowCategories
      */
-    protected function _updateDataWithCategoryColumns(&$dataRow, &$rowCategories, $productId)
+    protected function _updateDataWithCategoryColumns(array &$dataRow, array &$rowCategories, int $productId): bool
     {
         if (!isset($rowCategories[$productId])) {
             return false;
@@ -439,10 +447,10 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
      *     'value' => path to created file
      * ]
      *
-     * @return array
+     * @return ExportResult
      */
     #[\Override]
-    public function exportFile()
+    public function exportFile(): array
     {
         $this->_prepareExport();
 

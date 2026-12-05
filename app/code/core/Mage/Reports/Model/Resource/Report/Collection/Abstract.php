@@ -37,7 +37,7 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
     /**
      * Store ids
      *
-     * @var int|array
+     * @var int|string|array<int|string|null>|null
      */
     protected $_storesIds          = 0;
 
@@ -63,18 +63,18 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
     protected $_isSubTotals        = false;
 
     /**
-     * Aggregated columns
+     * The SQL expression of each aggregated column, keyed by the column ID
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected $_aggregatedColumns  = [];
+    protected array $_aggregatedColumns = [];
 
     /**
      * Set array of columns that should be aggregated
      *
-     * @return $this
+     * @param array<string, string> $columns The SQL expression of each column, keyed by the column ID
      */
-    public function setAggregatedColumns(array $columns)
+    public function setAggregatedColumns(array $columns): static
     {
         $this->_aggregatedColumns = $columns;
         return $this;
@@ -83,9 +83,9 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
     /**
      * Retrieve array of columns that should be aggregated
      *
-     * @return array
+     * @return array<string, string>
      */
-    public function getAggregatedColumns()
+    public function getAggregatedColumns(): array
     {
         return $this->_aggregatedColumns;
     }
@@ -277,16 +277,12 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
     /**
      * Set ids for store restrictions
      *
-     * @param  array $storeIds
-     * @return $this
+     * @param list<int> $storeIds
      * @see Mage_Reports_Model_Resource_Report_Product_Viewed_Collection
      * @see Mage_Sales_Model_Resource_Report_Bestsellers_Collection
      */
-    public function addStoreRestrictions($storeIds)
+    public function addStoreRestrictions(array $storeIds): static
     {
-        if (!is_array($storeIds)) {
-            $storeIds = [$storeIds];
-        }
         $currentStoreIds = $this->_storesIds;
         if (isset($currentStoreIds) && $currentStoreIds != Mage_Core_Model_App::ADMIN_STORE_ID
             && $currentStoreIds != [Mage_Core_Model_App::ADMIN_STORE_ID]

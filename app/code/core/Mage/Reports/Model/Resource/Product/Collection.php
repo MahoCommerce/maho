@@ -392,19 +392,11 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Add store restrictions to product collection
      *
-     * @param  array $storeIds
-     * @param  array $websiteIds
-     * @return $this
+     * @param list<int> $storeIds
+     * @param list<int> $websiteIds
      */
-    public function addStoreRestrictions($storeIds, $websiteIds)
+    public function addStoreRestrictions(array $storeIds, array $websiteIds): static
     {
-        if (!is_array($storeIds)) {
-            $storeIds = [$storeIds];
-        }
-        if (!is_array($websiteIds)) {
-            $websiteIds = [$websiteIds];
-        }
-
         $filters = $this->_productLimitationFilters;
         if (isset($filters['store_id'])) {
             if (!in_array($filters['store_id'], $storeIds)) {

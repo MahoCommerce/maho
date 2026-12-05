@@ -8,6 +8,9 @@
  * @package Mage_Shipping
  */
 
+/**
+ * @phpstan-import-type TablerateRow from Mage_Shipping_Model_Resource_Carrier_Tablerate
+ */
 class Mage_Shipping_Model_Carrier_Tablerate extends Mage_Shipping_Model_Carrier_Abstract implements Mage_Shipping_Model_Carrier_Interface
 {
     /**
@@ -34,9 +37,9 @@ class Mage_Shipping_Model_Carrier_Tablerate extends Mage_Shipping_Model_Carrier_
     /**
      * Condition names
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_conditionNames = [];
+    protected array $_conditionNames = [];
 
     public function __construct()
     {
@@ -182,11 +185,11 @@ class Mage_Shipping_Model_Carrier_Tablerate extends Mage_Shipping_Model_Carrier_
     }
 
     /**
-     * Get Rate
+     * Return the table rate row that matches $request, or false when no row matches
      *
-     * @return array|bool
+     * @return TablerateRow|false
      */
-    public function getRate(Mage_Shipping_Model_Rate_Request $request)
+    public function getRate(Mage_Shipping_Model_Rate_Request $request): array|false
     {
         return Mage::getResourceModel('shipping/carrier_tablerate')->getRate($request);
     }
@@ -219,10 +222,10 @@ class Mage_Shipping_Model_Carrier_Tablerate extends Mage_Shipping_Model_Carrier_
     /**
      * Get allowed shipping methods
      *
-     * @return array
+     * @return array<string, string|false>
      */
     #[\Override]
-    public function getAllowedMethods()
+    public function getAllowedMethods(): array
     {
         return ['bestway' => $this->getConfigData('name')];
     }
