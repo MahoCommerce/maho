@@ -34,6 +34,9 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
     #[\Override]
     protected $_eventObject = 'item';
 
+    /**
+     * @var array<int, string>|null
+     */
     protected static ?array $_statuses = null;
 
     /**
@@ -44,6 +47,10 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
     protected $_order       = null;
 
     protected ?Mage_Sales_Model_Order_Item $_parentItem = null;
+
+    /**
+     * @var list<Mage_Sales_Model_Order_Item>
+     */
     protected array $_children = [];
 
     /**
@@ -390,9 +397,9 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
     /**
      * Retrieve order item statuses array
      *
-     * @return array
+     * @return array<int, string>
      */
-    public static function getStatuses()
+    public static function getStatuses(): array
     {
         self::$_statuses ??= [
             self::STATUS_PENDING        => Mage::helper('sales')->__('Ordered'),
@@ -425,9 +432,9 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
     /**
      * Set product options
      *
-     * @return  $this
+     * @param array<string, mixed> $options
      */
-    public function setProductOptions(array $options)
+    public function setProductOptions(array $options): static
     {
         $this->setData('product_options', Mage::helper('core')->jsonEncode($options));
         return $this;
@@ -436,30 +443,23 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
     /**
      * Get product options array
      *
-     * @return array
+     * @return array<string, mixed>
      */
     public function getProductOptions()
     {
         if ($options = $this->_getData('product_options')) {
-            return Mage::helper('core/string')->unserialize($options);
+            $options = Mage::helper('core/string')->unserialize($options);
+            return is_array($options) ? $options : [];
         }
         return [];
     }
 
     /**
-     * Get product options array by code.
-     * If code is null return all options
-     *
-     * @param string $code
-     * @return array|string|null
+     * Return the product option $code of the item, or null when the item has no such option
      */
-    public function getProductOptionByCode($code = null)
+    public function getProductOptionByCode(string $code): mixed
     {
-        $options = $this->getProductOptions();
-        if (is_null($code)) {
-            return $options;
-        }
-        return $options[$code] ?? null;
+        return $this->getProductOptions()[$code] ?? null;
     }
 
     /**
@@ -475,37 +475,24 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
 
     /**
      * Return real product type of item or NULL if item is not composite
-     *
-     * @return array|null
      */
-    public function getRealProductType()
+    public function getRealProductType(): ?string
     {
-        if ($productType = $this->getProductOptionByCode('real_product_type')) {
-            return $productType;
-        }
-        return null;
+        return $this->getProductOptionByCode('real_product_type') ?: null;
     }
 
     /**
      * Adds child item to this item
-     *
-     * @param Mage_Sales_Model_Order_Item $item
      */
-    public function addChildItem($item): void
+    public function addChildItem(Mage_Sales_Model_Order_Item $item): void
     {
-        if ($item instanceof Mage_Sales_Model_Order_Item) {
-            $this->_children[] = $item;
-        } elseif (is_array($item)) {
-            $this->_children = array_merge($this->_children, $item);
-        }
+        $this->_children[] = $item;
     }
 
     /**
      * Return chilgren items of this item
-     *
-     * @return array
      */
-    public function getChildrenItems()
+    public function getChildrenItems(): array
     {
         return $this->_children;
     }

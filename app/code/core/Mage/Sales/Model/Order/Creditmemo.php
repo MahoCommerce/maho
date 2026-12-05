@@ -17,6 +17,8 @@ declare(strict_types=1);
  * @method Mage_Sales_Model_Resource_Order_Creditmemo_Collection getResourceCollection()
  *
  * @method bool hasBaseShippingAmount()
+ *
+ * @phpstan-import-type SqlCondition from \Maho\Db\Adapter\AdapterInterface
  */
 class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
 {
@@ -47,6 +49,9 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
      */
     public const string HISTORY_ENTITY_NAME = 'creditmemo';
 
+    /**
+     * @var array<int, string>|null
+     */
     protected static ?array $_states = null;
 
     /**
@@ -67,9 +72,9 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
     /**
      * Calculator instances for delta rounding of prices
      *
-     * @var array
+     * @var array<string, Mage_Core_Model_Calculator>
      */
-    protected $_calculators = [];
+    protected array $_calculators = [];
 
     #[\Override]
     protected $_eventPrefix = 'sales_order_creditmemo';
@@ -464,9 +469,9 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
     /**
      * Retrieve Creditmemo states array
      *
-     * @return array
+     * @return array<int, string>
      */
-    public static function getStates()
+    public static function getStates(): array
     {
         self::$_states ??= [
             self::STATE_OPEN       => Mage::helper('sales')->__('Pending'),
@@ -784,16 +789,15 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
     }
 
     /**
-     * @param string $configPath
-     * @return array|bool
+     * @return list<string>
      */
-    protected function _getEmails($configPath)
+    protected function _getEmails(string $configPath): array
     {
         $data = Mage::getStoreConfig($configPath, $this->getStoreId());
         if (!empty($data)) {
             return explode(',', $data);
         }
-        return false;
+        return [];
     }
 
     /**
@@ -849,10 +853,9 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
     /**
      * Get creditmemos collection filtered by $filter
      *
-     * @param array|null $filter
-     * @return Mage_Sales_Model_Resource_Order_Creditmemo_Collection
+     * @param array<string, int|string|SqlCondition|null>|null $filter
      */
-    public function getFilteredCollectionItems($filter = null)
+    public function getFilteredCollectionItems(?array $filter = null): Mage_Sales_Model_Resource_Order_Creditmemo_Collection
     {
         return $this->getResourceCollection()->getFiltered($filter);
     }

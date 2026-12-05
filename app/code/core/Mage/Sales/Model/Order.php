@@ -31,6 +31,8 @@ declare(strict_types=1);
  * @method bool hasForcedCanCreditmemo()
  * @method bool hasShippingAddressId()
  * @method $this unsShippingAddressId()
+ *
+ * @phpstan-import-type AppliedTax from Mage_Sales_Model_Quote_Address
  */
 class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 {
@@ -148,6 +150,9 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      */
     protected $_creditmemos;
 
+    /**
+     * @var list<Mage_Core_Model_Abstract>
+     */
     protected array $_relatedObjects  = [];
     protected ?Mage_Directory_Model_Currency $_orderCurrency = null;
     protected ?Mage_Directory_Model_Currency $_baseCurrency = null;
@@ -155,9 +160,9 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     /**
      * Array of action flags for canUnhold, canEdit, etc.
      *
-     * @var array
+     * @var array<string, bool>
      */
-    protected $_actionFlag = [];
+    protected array $_actionFlag = [];
 
     /**
      * Flag: if after order placing we can send new email to the customer.
@@ -983,9 +988,9 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     /**
      * Retrieve tracking numbers
      *
-     * @return array
+     * @return list<string>
      */
-    public function getTrackingNumbers()
+    public function getTrackingNumbers(): array
     {
         if ($this->getData('tracking_numbers')) {
             return explode(',', $this->getData('tracking_numbers'));
@@ -1245,16 +1250,15 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     }
 
     /**
-     * @param string $configPath
-     * @return array|false
+     * @return list<string>
      */
-    protected function _getEmails($configPath)
+    protected function _getEmails(string $configPath): array
     {
         $data = Mage::getStoreConfig($configPath, $this->getStoreId());
         if (!empty($data)) {
             return explode(',', $data);
         }
-        return false;
+        return [];
     }
 
     /*********************** ADDRESSES ***************************/
@@ -1306,11 +1310,9 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     }
 
     /**
-     * @param array $filterByTypes
-     * @param bool $nonChildrenOnly
-     * @return Mage_Sales_Model_Resource_Order_Item_Collection
+     * @param list<string> $filterByTypes
      */
-    public function getItemsCollection($filterByTypes = [], $nonChildrenOnly = false)
+    public function getItemsCollection(array $filterByTypes = [], bool $nonChildrenOnly = false): Mage_Sales_Model_Resource_Order_Item_Collection
     {
         if (is_null($this->_items)) {
             $this->_items = Mage::getResourceModel('sales/order_item_collection')
@@ -1410,9 +1412,9 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     }
 
     /**
-     * @return array
+     * @return list<Mage_Sales_Model_Order_Item>
      */
-    public function getAllVisibleItems()
+    public function getAllVisibleItems(): array
     {
         $items = [];
         foreach ($this->getItemsCollection() as $item) {
@@ -1575,9 +1577,9 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     /**
      * Return collection of visible on frontend order status history items.
      *
-     * @return array
+     * @return list<Mage_Sales_Model_Order_Status_History>
      */
-    public function getVisibleStatusHistory()
+    public function getVisibleStatusHistory(): array
     {
         $history = [];
         foreach ($this->getStatusHistoryCollection() as $status) {
@@ -1889,9 +1891,9 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      *
      * Used for order saving
      *
-     * @return array
+     * @return list<Mage_Core_Model_Abstract>
      */
-    public function getRelatedObjects()
+    public function getRelatedObjects(): array
     {
         return $this->_relatedObjects;
     }
@@ -2169,23 +2171,23 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     /**
      * Create new invoice with maximum qty for invoice for each item
      *
-     * @param array $qtys
-     * @return Mage_Sales_Model_Order_Invoice
+     * @param array<int|string, mixed>|null $qtys Order item id => qty to invoice, as the request gives it. The legacy
+     *                                             API gives null when the client sends null for the qtys.
      */
-    public function prepareInvoice($qtys = [])
+    public function prepareInvoice(?array $qtys = []): Mage_Sales_Model_Order_Invoice
     {
-        return Mage::getService('sales/order_document')->buildInvoice($this, (array) $qtys);
+        return Mage::getService('sales/order_document')->buildInvoice($this, $qtys ?? []);
     }
 
     /**
      * Create new shipment with maximum qty for shipping for each item
      *
-     * @param array $qtys
-     * @return Mage_Sales_Model_Order_Shipment
+     * @param array<int|string, mixed>|null $qtys Order item id => qty to ship, as the request gives it. The legacy
+     *                                             API gives null when the client sends null for the qtys.
      */
-    public function prepareShipment($qtys = [])
+    public function prepareShipment(?array $qtys = []): Mage_Sales_Model_Order_Shipment
     {
-        return Mage::getService('sales/order_document')->buildShipment($this, (array) $qtys);
+        return Mage::getService('sales/order_document')->buildShipment($this, $qtys ?? []);
     }
 
     /**
@@ -2241,11 +2243,17 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
         return $this->setData('applied_rule_ids', $value);
     }
 
+    /**
+     * @return array<int|string, AppliedTax>|null
+     */
     public function getAppliedTaxes(): ?array
     {
         return $this->getData('applied_taxes');
     }
 
+    /**
+     * @param array<int|string, AppliedTax>|null $value
+     */
     public function setAppliedTaxes(?array $value): static
     {
         return $this->setData('applied_taxes', $value);

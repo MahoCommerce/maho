@@ -58,17 +58,15 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
 
     /**
      * Child transactions, assoc array of transaction_id => instance
-     * @var array
      */
-    protected $_children = null;
+    protected ?array $_children = null;
 
     /**
      * Child transactions, assoc array of txn_id => instance
      * Filled only in case when all child transactions have txn_id
      * Used for quicker search of child transactions using isset() as opposite to foreaching $_children
-     * @var array|false
      */
-    protected $_identifiedChildren = null;
+    protected ?array $_identifiedChildren = null;
 
     /**
      * Whether to perform automatic actions on transactions, such as auto-closing and putting as a parent
@@ -205,62 +203,48 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
     }
 
     /**
-     * Child transaction(s) getter
-     * Will attempt to load them first
-     * Can be filtered by types and/or transaction_id
-     * Returns transaction object if transaction_id is specified, otherwise - array
-     * The method ignores $recursive
+     * Load the child transactions of this transaction and return them by transaction ID. When $type is not null,
+     * return only the children of the transaction type $type.
      *
-     * @param array|string $types
-     * @param string $txnId
-     * @param bool $recursive
-     * @return $this|array|null
+     * @return array<int, Mage_Sales_Model_Order_Payment_Transaction>
      */
-    public function getChildTransactions($types = null, $txnId = null, $recursive = false)
+    public function getChildTransactions(?string $type = null): array
     {
         $this->_loadChildren();
-        // grab all transactions
-        if (empty($types) && $txnId === null) {
+        if ($type === null) {
             return $this->_children;
         }
 
-        if ($types && !is_array($types)) {
-            $types = [$types];
+        return array_filter($this->_children, static fn(self $child): bool => $child->getTxnType() === $type);
+    }
+
+    /**
+     * Load the child transactions of this transaction and return the child with the gateway transaction ID $txnId.
+     * Return null when no child has this ID, or when $type is not null and the child has another transaction type.
+     */
+    public function getChildTransactionByTxnId(string $txnId, ?string $type = null): ?self
+    {
+        $this->_loadChildren();
+        if (!$txnId || empty($this->_children)) {
+            return null;
         }
 
-        // get a specific transaction
-        if ($txnId) {
-            if (empty($this->_children)) {
-                return null;
-            }
-            $transaction = null;
-            if ($this->_identifiedChildren) {
-                if (isset($this->_identifiedChildren[$txnId])) {
-                    $transaction = $this->_identifiedChildren[$txnId];
-                }
-            } else {
-                foreach ($this->_children as $child) {
-                    if ($child->getTxnId() === $txnId) {
-                        $transaction = $child;
-                        break;
-                    }
+        $transaction = null;
+        if ($this->_identifiedChildren) {
+            $transaction = $this->_identifiedChildren[$txnId] ?? null;
+        } else {
+            foreach ($this->_children as $child) {
+                if ($child->getTxnId() === $txnId) {
+                    $transaction = $child;
+                    break;
                 }
             }
-            // return transaction only if type matches
-            if (!$transaction || $types && !in_array($transaction->getTxnType(), $types, true)) {
-                return null;
-            }
-            return $transaction;
         }
 
-        // filter transactions by types
-        $result = [];
-        foreach ($this->_children as $child) {
-            if (in_array($child->getTxnType(), $types, true)) {
-                $result[$child->getId()] = $child;
-            }
+        if (!$transaction || ($type !== null && $transaction->getTxnType() !== $type)) {
+            return null;
         }
-        return $result;
+        return $transaction;
     }
 
     /**
@@ -683,9 +667,9 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
     /**
      * Retrieve transaction types
      *
-     * @return array
+     * @return array<string, string>
      */
-    public function getTransactionTypes()
+    public function getTransactionTypes(): array
     {
         return [
             self::TYPE_ORDER   => Mage::helper('sales')->__('Order'),

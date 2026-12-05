@@ -69,7 +69,27 @@ parameters:
                 - app/code/core/Mage/Payment/*
                 - app/code/core/Mage/Reports/*
                 - app/code/core/Mage/Rss/*
-                - app/code/core/Mage/Sales/*
+                - app/code/core/Mage/Sales/Api/*
+                - app/code/core/Mage/Sales/Block/*
+                - app/code/core/Mage/Sales/Helper/*
+                - app/code/core/Mage/Sales/Model/Billing/*
+                - app/code/core/Mage/Sales/Model/Config.php
+                - app/code/core/Mage/Sales/Model/Config/*
+                - app/code/core/Mage/Sales/Model/Observer.php
+                - app/code/core/Mage/Sales/Model/Order/Item.php
+                - app/code/core/Mage/Sales/Model/Order/Payment/Transaction.php
+                - app/code/core/Mage/Sales/Model/Order/Pdf/Items/Abstract.php
+                - app/code/core/Mage/Sales/Model/Order/Pdf/Total/*
+                - app/code/core/Mage/Sales/Model/Order/Shipment/Track.php
+                - app/code/core/Mage/Sales/Model/Order/Total/Config/*
+                - app/code/core/Mage/Sales/Model/Quote/Address/Total/*
+                - app/code/core/Mage/Sales/Model/Quote/Item.php
+                - app/code/core/Mage/Sales/Model/Quote/Item/*
+                - app/code/core/Mage/Sales/Model/Report/*
+                - app/code/core/Mage/Sales/Model/Resource/*
+                - app/code/core/Mage/Sales/Model/Service/*
+                - app/code/core/Mage/Sales/Model/Status/*
+                - app/code/core/Mage/Sales/Service/*
                 - app/code/core/Mage/SalesRule/*
                 - app/code/core/Mage/Shipping/*
                 - app/code/core/Mage/Tag/*

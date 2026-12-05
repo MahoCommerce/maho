@@ -20,6 +20,9 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
     public const int STATUS_NEW      = 1;
     public const int STATUS_CANCELED = 2;
 
+    /**
+     * @var array<int, string>|null
+     */
     protected static ?array $_statuses = null;
 
     public const string XML_PATH_EMAIL_TEMPLATE               = 'sales_email/shipment/template';
@@ -187,6 +190,8 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve the shipment status id => label map
+     *
+     * @return array<int, string>
      */
     public static function getStatuses(): array
     {
@@ -565,16 +570,15 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
     }
 
     /**
-     * @param string $configPath
-     * @return array|false
+     * @return list<string>
      */
-    protected function _getEmails($configPath)
+    protected function _getEmails(string $configPath): array
     {
         $data = Mage::getStoreConfig($configPath, $this->getStoreId());
         if (!empty($data)) {
             return explode(',', $data);
         }
-        return false;
+        return [];
     }
 
     #[\Override]
@@ -740,11 +744,19 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
         return $this->setData('order_id', $value);
     }
 
+    /**
+     * Return the packages of the admin packaging form, by package number. _beforeSave() stores them as a JSON string.
+     *
+     * @return array<int, array<string, mixed>>|string|null
+     */
     public function getPackages(): array|string|null
     {
         return $this->getData('packages');
     }
 
+    /**
+     * @param array<int, array<string, mixed>>|string|null $value
+     */
     public function setPackages(array|string|null $value): static
     {
         return $this->setData('packages', $value);

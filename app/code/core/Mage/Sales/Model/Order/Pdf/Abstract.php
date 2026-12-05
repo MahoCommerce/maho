@@ -82,6 +82,8 @@ abstract class Mage_Sales_Model_Order_Pdf_Abstract extends \Maho\DataObject
 
     /**
      * Render documents to HTML using layout/templates
+     *
+     * @param array<TDocument> $documents
      */
     protected function _renderDocumentsHtml(array $documents): string
     {
@@ -153,6 +155,8 @@ abstract class Mage_Sales_Model_Order_Pdf_Abstract extends \Maho\DataObject
 
     /**
      * Get total list
+     *
+     * @return list<Mage_Sales_Model_Order_Pdf_Total_Default>
      */
     protected function _getTotalsList(Mage_Sales_Model_Abstract $source): array
     {
@@ -182,6 +186,9 @@ abstract class Mage_Sales_Model_Order_Pdf_Abstract extends \Maho\DataObject
 
     /**
      * Sort totals list
+     *
+     * @param array<string, mixed> $a
+     * @param array<string, mixed> $b
      */
     protected function _sortTotalsList(array $a, array $b): int
     {

@@ -13,23 +13,23 @@ class Mage_Sales_Model_Order_Config extends Mage_Core_Model_Config_Base
     /**
      * Statuses per state array
      *
-     * @var array
+     * @var array<string, array<string, string>|list<string>>
      */
-    protected $_stateStatuses;
+    protected array $_stateStatuses = [];
 
     /**
-     * Statuses array
+     * The label of each status in a store, by "status code/store ID"
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected $_statuses;
+    protected array $_statuses = [];
 
     /**
      * States array
      *
-     * @var array
+     * @var array{all: list<string>, visible: list<string>, invisible: list<string>, statuses: array<string, list<string>>}|null
      */
-    private $_states;
+    private ?array $_states = null;
 
     public function __construct()
     {
@@ -107,9 +107,9 @@ class Mage_Sales_Model_Order_Config extends Mage_Core_Model_Config_Base
     /**
      * Retrieve all statuses
      *
-     * @return array
+     * @return array<string, string>
      */
-    public function getStatuses()
+    public function getStatuses(): array
     {
         return Mage::getResourceModel('sales/order_status_collection')
             ->toOptionHash();
@@ -118,9 +118,9 @@ class Mage_Sales_Model_Order_Config extends Mage_Core_Model_Config_Base
     /**
      * Order states getter
      *
-     * @return array
+     * @return array<string, string>
      */
-    public function getStates()
+    public function getStates(): array
     {
         $states = [];
         foreach ($this->getNode('states')->children() as $state) {
@@ -135,11 +135,10 @@ class Mage_Sales_Model_Order_Config extends Mage_Core_Model_Config_Base
      * Get all possible statuses, or for specified state, or specified states array
      * Add labels by default. Return plain array of statuses, if no labels.
      *
-     * @param mixed $state
-     * @param bool $addLabels
-     * @return array
+     * @param string|list<string>|null $state
+     * @return ($addLabels is true ? array<string, string> : list<string>)
      */
-    public function getStateStatuses($state, $addLabels = true)
+    public function getStateStatuses(string|array|null $state, bool $addLabels = true): array
     {
         if (is_array($state)) {
             $key = implode('|', $state) . $addLabels;
@@ -183,10 +182,9 @@ class Mage_Sales_Model_Order_Config extends Mage_Core_Model_Config_Base
      * Retrieve state available for status
      * Get all assigned states for specified status
      *
-     * @param string $status
-     * @return array
+     * @return list<Mage_Sales_Model_Order_Status>
      */
-    public function getStatusStates($status)
+    public function getStatusStates(string $status): array
     {
         $states = [];
         $collection = Mage::getResourceModel('sales/order_status_collection')->addStatusFilter($status);
@@ -199,9 +197,9 @@ class Mage_Sales_Model_Order_Config extends Mage_Core_Model_Config_Base
     /**
      * Retrieve states which are visible on front end
      *
-     * @return array
+     * @return list<string>
      */
-    public function getVisibleOnFrontStates()
+    public function getVisibleOnFrontStates(): array
     {
         $this->_getStates();
         return $this->_states['visible'];
@@ -210,9 +208,9 @@ class Mage_Sales_Model_Order_Config extends Mage_Core_Model_Config_Base
     /**
      * Get order states, visible on frontend
      *
-     * @return array
+     * @return list<string>
      */
-    public function getInvisibleOnFrontStates()
+    public function getInvisibleOnFrontStates(): array
     {
         $this->_getStates();
         return $this->_states['invisible'];

@@ -67,9 +67,9 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
     /**
      * Transactions registry to spare resource calls
      * [txn_id => sales/order_payment_transaction]
-     * @var array
+     * @var array<int|string, Mage_Sales_Model_Order_Payment_Transaction|false>
      */
-    protected $_transactionsLookup = [];
+    protected array $_transactionsLookup = [];
 
     /**
      * @var string
@@ -86,9 +86,9 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
     /**
      * Transaction addditional information container
      *
-     * @var array
+     * @var array<string, mixed>
      */
-    protected $_transactionAdditionalInfo = [];
+    protected array $_transactionAdditionalInfo = [];
 
     #[\Override]
     protected function _construct()
@@ -1220,9 +1220,9 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * Totals updater utility method
      * Updates self totals by keys in data ['key' => $delta]
      *
-     * @param array $data
+     * @param array<string, float|int|null> $data
      */
-    protected function _updateTotals($data): void
+    protected function _updateTotals(array $data): void
     {
         foreach ($data as $key => $amount) {
             if ($amount !== null) {
@@ -1731,6 +1731,9 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
         return $this->setData('base_shipping_refunded', $value);
     }
 
+    /**
+     * @return array{billing_agreement_id: string, method_code?: string}|null
+     */
     public function getBillingAgreementData(): ?array
     {
         return $this->getData('billing_agreement_data');

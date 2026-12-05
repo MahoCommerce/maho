@@ -28,6 +28,8 @@ declare(strict_types=1);
  * @method bool hasForcedCurrency()
  * @method bool hasItemsCollection()
  * @method bool hasStoreId()
+ *
+ * @phpstan-import-type CalculationStep from Mage_Tax_Model_Resource_Calculation
  */
 class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 {
@@ -75,9 +77,9 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     /**
      * Different groups of error infos
      *
-     * @var array
+     * @var array<string, Mage_Sales_Model_Status_List>
      */
-    protected $_errorInfoGroups = [];
+    protected array $_errorInfoGroups = [];
 
     /**
      * Whether quote should not be saved
@@ -134,9 +136,9 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     /**
      * Get all available store ids for quote
      *
-     * @return array
+     * @return array<int, int>
      */
-    public function getSharedStoreIds()
+    public function getSharedStoreIds(): array
     {
         $ids = $this->_getData('shared_store_ids');
         if (is_null($ids) || !is_array($ids)) {
@@ -1327,9 +1329,9 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      * Get all quote totals (sorted by priority)
      * Method process quote states isVirtual
      *
-     * @return array
+     * @return array<string, Mage_Sales_Model_Quote_Address_Total>
      */
-    public function getTotals()
+    public function getTotals(): array
     {
         /**
          * If quote is virtual we are using totals of billing address because
@@ -1406,9 +1408,9 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     /**
      * Retrieve current quote errors
      *
-     * @return array
+     * @return list<Mage_Core_Model_Message_Abstract>
      */
-    public function getErrors()
+    public function getErrors(): array
     {
         $errors = [];
         foreach ($this->getMessages() as $message) {
@@ -1494,10 +1496,9 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      *   'origin', 'code', 'message'
      *
      * @param string|null $type An internal error type ('error', 'qty', etc.), passed then to adding messages routine
-     * @param array $params
-     * @return $this
+     * @param array{origin?: string|null, code?: int|null, message?: string|null} $params
      */
-    public function removeErrorInfosByParams($type, $params)
+    public function removeErrorInfosByParams(?string $type, array $params): static
     {
         if ($type && !isset($this->_errorInfoGroups[$type])) {
             return $this;
@@ -1513,14 +1514,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
                 }
             }
         }
-
-        $errorsExist = false;
-        foreach ($this->_errorInfoGroups as $errorListCheck) {
-            if ($errorListCheck->getItems()) {
-                $errorsExist = true;
-                break;
-            }
-        }
+        $errorsExist = array_any($this->_errorInfoGroups, static fn(Mage_Sales_Model_Status_List $errorList): bool => $errorList->getItems() !== []);
         if (!$errorsExist) {
             $this->_setHasError(false);
         }
@@ -2329,6 +2323,9 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
         return $this->setData('reserved_order_id', $value);
     }
 
+    /**
+     * @param array<int, int>|null $value
+     */
     public function setSharedStoreIds(?array $value): static
     {
         return $this->setData('shared_store_ids', $value);
@@ -2394,11 +2391,17 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
         return $this->setData('subtotal_with_discount', $value);
     }
 
+    /**
+     * @return array<int|string, list<CalculationStep>>|null The tax steps of each quote item, by quote item ID
+     */
     public function getTaxesForItems(): ?array
     {
         return $this->getData('taxes_for_items');
     }
 
+    /**
+     * @param array<int|string, list<CalculationStep>>|null $value
+     */
     public function setTaxesForItems(?array $value): static
     {
         return $this->setData('taxes_for_items', $value);
