@@ -122,9 +122,9 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Li
     /**
      * Return array of links
      *
-     * @return array
+     * @return list<\Maho\DataObject>
      */
-    public function getLinkData()
+    public function getLinkData(): array
     {
         $linkArr = [];
         /** @var Mage_Downloadable_Model_Product_Type $productType */

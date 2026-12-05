@@ -10,6 +10,10 @@
 
 /**
  * @method bool hasIsSecureMode()
+ *
+ * The value of one line of the payment information, such as a card type: one text, or several texts that the
+ * block shows on separate lines
+ * @phpstan-type SpecificValue string|list<string>|null
  */
 class Mage_Payment_Block_Info extends Mage_Core_Block_Template
 {
@@ -66,9 +70,9 @@ class Mage_Payment_Block_Info extends Mage_Core_Block_Template
      *
      * Children must have toPdf() callable
      * Known issue: not sorted
-     * @return array
+     * @return list<string>
      */
-    public function getChildPdfAsArray()
+    public function getChildPdfAsArray(): array
     {
         $result = [];
         foreach ($this->getChild() as $child) {
@@ -82,9 +86,9 @@ class Mage_Payment_Block_Info extends Mage_Core_Block_Template
     /**
      * Get some specific information in format of [$label => $value]
      *
-     * @return array
+     * @return array<string, SpecificValue>
      */
-    public function getSpecificInformation()
+    public function getSpecificInformation(): array
     {
         return $this->_prepareSpecificInformation()->getData();
     }
@@ -92,11 +96,10 @@ class Mage_Payment_Block_Info extends Mage_Core_Block_Template
     /**
      * Render the value as an array
      *
-     * @param mixed $value
-     * @param bool $escapeHtml
-     * @return array $array
+     * @param SpecificValue $value
+     * @return list<?string>
      */
-    public function getValueAsArray($value, $escapeHtml = false)
+    public function getValueAsArray(string|array|null $value, bool $escapeHtml = false): array
     {
         if (empty($value)) {
             return [];
@@ -135,18 +138,11 @@ class Mage_Payment_Block_Info extends Mage_Core_Block_Template
 
     /**
      * Prepare information specific to current payment method
-     *
-     * @param \Maho\DataObject|array $transport
-     * @return \Maho\DataObject
      */
-    protected function _prepareSpecificInformation($transport = null)
+    protected function _prepareSpecificInformation(?\Maho\DataObject $transport = null): \Maho\DataObject
     {
         if ($this->_paymentSpecificInformation === null) {
-            if ($transport === null) {
-                $transport = new \Maho\DataObject();
-            } elseif (is_array($transport)) {
-                $transport = new \Maho\DataObject($transport);
-            }
+            $transport ??= new \Maho\DataObject();
             Mage::dispatchEvent('payment_info_block_prepare_specific_information', [
                 'transport' => $transport,
                 'payment'   => $this->getInfo(),

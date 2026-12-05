@@ -16,9 +16,9 @@ class Mage_Admin_Model_Redirectpolicy
     protected $_urlModel;
 
     /**
-     * @param array $parameters ['urlModel' => object]
+     * @param array{urlModel?: Mage_Adminhtml_Model_Url} $parameters
      */
-    public function __construct($parameters = [])
+    public function __construct(array $parameters = [])
     {
         $this->_urlModel = (empty($parameters['urlModel']))
             ? Mage::getModel('adminhtml/url') : $parameters['urlModel'];

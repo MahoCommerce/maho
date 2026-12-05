@@ -35,9 +35,9 @@ class Mage_SalesRule_Model_Resource_Report_Rule extends Mage_Reports_Model_Resou
     /**
      * Get all unique Rule Names from aggregated coupons usage data
      *
-     * @return array
+     * @return list<string>
      */
-    public function getUniqRulesNamesList()
+    public function getUniqRulesNamesList(): array
     {
         $adapter = $this->_getReadAdapter();
         $tableName = $this->getTable('salesrule/coupon_aggregated');
@@ -55,7 +55,7 @@ class Mage_SalesRule_Model_Resource_Report_Rule extends Mage_Reports_Model_Resou
         $result = [];
 
         foreach ($rulesNames as $row) {
-            $result[] = $row['rule_name'];
+            $result[] = (string) $row['rule_name'];
         }
 
         return $result;

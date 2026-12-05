@@ -14,6 +14,9 @@ class Mage_Downloadable_Model_Sales_Order_Pdf_Items_Invoice extends Mage_Downloa
         $this->setTemplate('sales/order/pdf/invoice/items/downloadable.phtml');
     }
 
+    /**
+     * @return list<array{title: ?string, url: ?string, type: ?string}>
+     */
     public function getPurchasedLinks(): array
     {
         $links = $this->getLinks();

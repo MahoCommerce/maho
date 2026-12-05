@@ -30,31 +30,31 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
      * Set of available indexers
      * Each indexer type is responsible for index data storage
      *
-     * @var array
+     * @var array<string, Mage_CatalogIndex_Model_Indexer_Abstract>
      */
-    protected $_indexers = [];
+    protected array $_indexers = [];
 
     /**
      * Predefined set of indexer types which are related with product price
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_priceIndexers = ['price', 'tier_price', 'minimal_price'];
+    protected array $_priceIndexers = ['price', 'tier_price', 'minimal_price'];
 
     /**
      * Predefined sets of indexer types which are related
      * with product filterable attributes
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_attributeIndexers = ['eav'];
+    protected array $_attributeIndexers = ['eav'];
 
     /**
      * Tproduct types sorted by index priority
      *
-     * @var array|null
+     * @var array<int|string, string>|null
      */
-    protected $_productTypePriority = null;
+    protected ?array $_productTypePriority = null;
 
     /**
      * Initialize all indexers and resource model
@@ -82,9 +82,9 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
     /**
      * Get all registered in configuration indexers
      *
-     * @return array
+     * @return array<string, string> the model alias of each indexer, by indexer code
      */
-    protected function _getRegisteredIndexers()
+    protected function _getRegisteredIndexers(): array
     {
         $result = [];
         $indexerRegistry = Mage::getConfig()->getNode('global/catalogindex/indexer');
@@ -99,17 +99,13 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
      * Get array of attribute codes required for indexing
      * Each indexer type provide his own set of attributes
      *
-     * @return array
+     * @return list<int>
      */
-    protected function _getIndexableAttributeCodes()
+    protected function _getIndexableAttributeCodes(): array
     {
         $result = [];
         foreach ($this->_indexers as $indexer) {
-            $codes = $indexer->getIndexableAttributeCodes();
-
-            if (is_array($codes)) {
-                $result = array_merge($result, $codes);
-            }
+            $result = array_merge($result, $indexer->getIndexableAttributeCodes());
         }
         return $result;
     }
@@ -117,9 +113,9 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
     /**
      * Retrieve store collection
      *
-     * @return array
+     * @return array<int, Mage_Core_Model_Store>
      */
-    protected function _getStores()
+    protected function _getStores(): array
     {
         $stores = $this->getData('_stores');
         if (is_null($stores)) {
@@ -308,12 +304,13 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
     /**
      * After plain reindex process
      *
-     * @param Mage_Core_Model_Store|array|int|Mage_Core_Model_Website $store
-     * @param int|array|Mage_Catalog_Model_Product_Condition_Interface|Mage_Catalog_Model_Product $products
-     * @return $this
+     * @param array<int, Mage_Core_Model_Store|int> $store the stores, or their IDs
+     * @param list<int>|null $products the product IDs
      */
-    protected function _afterPlainReindex($store, $products = null)
-    {
+    protected function _afterPlainReindex(
+        Mage_Core_Model_Store|Mage_Core_Model_Website|array|int $store,
+        Mage_Catalog_Model_Product|Mage_Catalog_Model_Product_Condition_Interface|array|null $products = null,
+    ): static {
         Mage::dispatchEvent('catalogindex_plain_reindex_after', [
             'products' => $products,
         ]);
@@ -348,14 +345,15 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
     /**
      * Walk Product Collection for Relation Parent products
      *
-     * @param Mage_Catalog_Model_Resource_Product_Collection $collection
-     * @param Mage_Core_Model_Store|Mage_Core_Model_Website $store
-     * @param array $attributes
-     * @param array $prices
-     * @return $this
+     * @param list<int> $attributes
+     * @param list<int> $prices
      */
-    public function _walkCollectionRelation($collection, $store, $attributes = [], $prices = [])
-    {
+    public function _walkCollectionRelation(
+        Mage_Catalog_Model_Resource_Product_Collection $collection,
+        Mage_Core_Model_Store|Mage_Core_Model_Website $store,
+        array $attributes = [],
+        array $prices = [],
+    ): static {
         if ($store instanceof Mage_Core_Model_Website) {
             $storeObject = $store->getDefaultStore();
         } elseif ($store instanceof Mage_Core_Model_Store) {
@@ -377,8 +375,8 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
                     continue;
                 }
 
-                $parentIds = $retriever->getTypeInstance()
-                    ->getParentIdsByChild($stepData);
+                $parentIds = array_map(\intval(...), $retriever->getTypeInstance()
+                    ->getParentIdsByChild($stepData));
                 if (isset($storeObject) && $parentIds) {
                     $parentCollection = $this->_getProductCollection($storeObject, $parentIds);
                     $parentCollection->addAttributeToFilter('status', $statusCond);
@@ -395,6 +393,9 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
 
     /**
      * Run indexing process for product collection
+     *
+     * @param list<int> $attributes
+     * @param list<int> $prices
      */
     protected function _walkCollection(Mage_Catalog_Model_Resource_Product_Collection $collection, Mage_Core_Model_Store $store, array $attributes = [], array $prices = []): static
     {
@@ -408,7 +409,7 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
             try {
                 $deleteKill = false;
 
-                $stepData = $collection->getAllIds(self::STEP_SIZE, $i * self::STEP_SIZE);
+                $stepData = array_map(\intval(...), $collection->getAllIds(self::STEP_SIZE, $i * self::STEP_SIZE));
 
                 /**
                  * Reindex EAV attributes if required
@@ -427,7 +428,7 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
                     $this->_getResource()->reindexFinalPrices($stepData, $store);
                 }
 
-                Mage::getResourceSingleton('catalog/product')->refreshEnabledIndex($store, array_map(\intval(...), $stepData));
+                Mage::getResourceSingleton('catalog/product')->refreshEnabledIndex($store, $stepData);
 
                 $kill = Mage::getModel('catalogindex/catalog_index_kill_flag')->loadSelf();
                 if ($kill->checkIsThisProcess()) {
@@ -480,9 +481,9 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
      * example: before indexing complex (configurable, grouped etc.) products
      * we have to index all simple products
      *
-     * @return array
+     * @return array<int|string, string> the product type codes, by index priority
      */
-    protected function _getPriorifiedProductTypes()
+    protected function _getPriorifiedProductTypes(): array
     {
         if (is_null($this->_productTypePriority)) {
             $this->_productTypePriority = [];
@@ -525,14 +526,17 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
     /**
      * Build Entity price filter
      *
-     * @param array $attributes
-     * @param array $values
-     * @param array $filteredAttributes
-     * @param Mage_Catalog_Model_Resource_Product_Collection $productCollection
-     * @return array
+     * @param iterable<Mage_Eav_Model_Entity_Attribute_Abstract> $attributes
+     * @param array<string, string|array<int|string, string>> $values
+     * @param list<string|null> $filteredAttributes the codes of the attributes that the filter uses
+     * @return array<string, Maho\Db\Select>
      */
-    public function buildEntityPriceFilter($attributes, $values, &$filteredAttributes, $productCollection)
-    {
+    public function buildEntityPriceFilter(
+        iterable $attributes,
+        array $values,
+        array &$filteredAttributes,
+        Mage_Catalog_Model_Resource_Product_Collection $productCollection,
+    ): array {
         $filter = [];
         $website = Mage::app()->getStore()->getWebsiteId();
 
@@ -605,14 +609,17 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
     /**
      * Build Entity filter
      *
-     * @param array $attributes
-     * @param array $values
-     * @param array $filteredAttributes
-     * @param Mage_Catalog_Model_Resource_Product_Collection $productCollection
-     * @return array
+     * @param iterable<Mage_Eav_Model_Entity_Attribute_Abstract> $attributes
+     * @param array<string, string|array<int|string, string>> $values
+     * @param list<string|null> $filteredAttributes the codes of the attributes that the filter uses
+     * @return array<string, Maho\Db\Select>
      */
-    public function buildEntityFilter($attributes, $values, &$filteredAttributes, $productCollection)
-    {
+    public function buildEntityFilter(
+        iterable $attributes,
+        array $values,
+        array &$filteredAttributes,
+        Mage_Catalog_Model_Resource_Product_Collection $productCollection,
+    ): array {
         $filter = [];
         $store = Mage::app()->getStore()->getId();
 

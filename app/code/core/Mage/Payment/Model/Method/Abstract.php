@@ -812,10 +812,4 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
     {
         return $this->setData('store', $value);
     }
-
-    public function getBillingAgreementTokenInfo(): ?array
-    {
-        return $this->getData('billing_agreement_token_info');
-    }
-
 }
