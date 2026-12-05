@@ -11,6 +11,8 @@
 declare(strict_types=1);
 
 /**
+ * @phpstan-type ShipmentPackage array{params: array<string, string|int|float>, items: array<int, array<string, string|int|float>>}
+ *
  * @method Mage_Sales_Model_Resource_Order_Shipment _getResource()
  * @method Mage_Sales_Model_Resource_Order_Shipment getResource()
  * @method Mage_Sales_Model_Resource_Order_Shipment_Collection getCollection()
@@ -747,19 +749,61 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
     /**
      * Return the packages of the admin packaging form, by package number. _beforeSave() stores them as a JSON string.
      *
-     * @return array<int, array<string, mixed>>|string|null
+     * @return array<int, ShipmentPackage>|string|null
      */
     public function getPackages(): array|string|null
     {
-        return $this->getData('packages');
+        $packages = $this->getData('packages');
+        return is_array($packages) ? self::normalizePackages($packages) : $packages;
     }
 
     /**
-     * @param array<int, array<string, mixed>>|string|null $value
+     * @param array<int, ShipmentPackage>|string|null $value
      */
     public function setPackages(array|string|null $value): static
     {
         return $this->setData('packages', $value);
+    }
+
+    /**
+     * Keep the packages of $packages that have an integer number, with their params and their items. Keep a param or
+     * an item field only when it has a string key and a string or a number as value.
+     *
+     * @param array<array-key, mixed> $packages The packages of the admin packaging form, or the packages of the database
+     * @return array<int, ShipmentPackage>
+     */
+    public static function normalizePackages(array $packages): array
+    {
+        $normalized = [];
+        foreach ($packages as $number => $package) {
+            if (!is_int($number) || !is_array($package)) {
+                continue;
+            }
+            $items = [];
+            foreach (is_array($package['items'] ?? null) ? $package['items'] : [] as $itemId => $item) {
+                if (is_int($itemId) && is_array($item)) {
+                    $items[$itemId] = self::normalizePackageFields($item);
+                }
+            }
+            $params = is_array($package['params'] ?? null) ? self::normalizePackageFields($package['params']) : [];
+            $normalized[$number] = ['params' => $params, 'items' => $items];
+        }
+        return $normalized;
+    }
+
+    /**
+     * @param array<array-key, mixed> $fields
+     * @return array<string, string|int|float>
+     */
+    private static function normalizePackageFields(array $fields): array
+    {
+        $kept = [];
+        foreach ($fields as $key => $value) {
+            if (is_string($key) && (is_string($value) || is_int($value) || is_float($value))) {
+                $kept[$key] = $value;
+            }
+        }
+        return $kept;
     }
 
     public function getShipmentStatus(): ?int

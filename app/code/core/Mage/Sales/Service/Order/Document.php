@@ -17,6 +17,8 @@ use Mage_Sales_Model_Order_Shipment as Shipment;
 /**
  * Creates and changes the invoices, the shipments and the credit memos of orders, for the admin, the API, the
  * importer and the payment methods.
+ *
+ * @phpstan-import-type ShipmentPackage from Mage_Sales_Model_Order_Shipment
  */
 class Mage_Sales_Service_Order_Document
 {
@@ -286,7 +288,7 @@ class Mage_Sales_Service_Order_Document
      *
      * @param array<int, float|string> $qtys Order item id => qty to ship. An empty map ships every item.
      * @param list<\Mage_Sales_Model_Order_Shipment_Track> $tracks Tracking numbers to add to the shipment.
-     * @param array<int, array<string, mixed>>|null $packages The packages of the admin packaging form.
+     * @param array<array-key, mixed>|null $packages The packages of the admin packaging form, as the request gives them.
      * @throws \Mage_Core_Exception_Conflict When the order cannot be shipped, or another request holds the order lock.
      * @throws \Mage_Core_Exception When the shipment has no items, a tracking number is empty, or the carrier refuses a label.
      */
@@ -316,7 +318,7 @@ class Mage_Sales_Service_Order_Document
                 $shipment->setEmailSent();
             }
             if ($packages !== null) {
-                $this->requestShippingLabel($shipment, $packages);
+                $this->requestShippingLabel($shipment, Shipment::normalizePackages($packages));
             }
 
             // Without a change on the order itself its save() short-circuits, so the
@@ -376,12 +378,12 @@ class Mage_Sales_Service_Order_Document
      * Ask the carrier of the order of the saved shipment $shipment for the labels of $packages, and save the shipment
      * with the labels and their tracking numbers. Return false when the carrier makes no label.
      *
-     * @param array<int, array<string, mixed>> $packages
+     * @param array<array-key, mixed> $packages The packages of the admin packaging form, as the request gives them.
      * @throws Mage_Core_Exception when the carrier returns an error
      */
     public function createShippingLabel(Shipment $shipment, array $packages): bool
     {
-        if (!$this->requestShippingLabel($shipment, $packages)) {
+        if (!$this->requestShippingLabel($shipment, Shipment::normalizePackages($packages))) {
             return false;
         }
         $shipment->save();
@@ -393,7 +395,7 @@ class Mage_Sales_Service_Order_Document
      * Ask the carrier of the order of $shipment for the labels of $packages. Put the labels and their tracking numbers
      * on the shipment, which the caller saves. Return false when the carrier makes no label.
      *
-     * @param array<int, array<string, mixed>> $packages
+     * @param array<int, ShipmentPackage> $packages
      * @throws Mage_Core_Exception when the carrier returns an error
      */
     private function requestShippingLabel(Shipment $shipment, array $packages): bool

@@ -1142,7 +1142,7 @@ class Mage_Sales_Service_Order
     /**
      * @param array<int, float|string> $qtys
      * @param list<\Mage_Sales_Model_Order_Shipment_Track> $tracks
-     * @param array<int, array<string, mixed>>|null $packages
+     * @param array<array-key, mixed>|null $packages The packages of the admin packaging form, as the request gives them.
      */
     #[\Deprecated('Use Mage_Sales_Service_Order_Document::ship().', since: '27.1')]
     public function ship(

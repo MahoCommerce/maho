@@ -461,7 +461,8 @@ class Mage_Shipping_Model_Shipping
         $packages = $orderShipment->getPackages();
         // A DB-loaded shipment stores packages as JSON (see Mage_Sales_Model_Order_Shipment::_beforeSave())
         if (is_string($packages)) {
-            $packages = Mage::helper('core')->jsonDecode($packages);
+            $decoded = Mage::helper('core')->jsonDecode($packages);
+            $packages = is_array($decoded) ? Mage_Sales_Model_Order_Shipment::normalizePackages($decoded) : null;
         }
         $request->setPackages($packages);
         $request->setBaseCurrencyCode($baseCurrencyCode);
