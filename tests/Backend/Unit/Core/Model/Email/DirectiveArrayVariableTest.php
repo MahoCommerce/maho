@@ -19,3 +19,10 @@ it('renders an htmlescape directive whose variable holds an array', function ():
 
     expect($filter->filter('{{htmlescape var=$list}}'))->toBeString();
 });
+
+it('renders a protocol directive whose URL variables hold an array', function (): void {
+    $filter = Mage::getModel('core/email_template_filter');
+    $filter->setVariables(['list' => ['a', 'b']]);
+
+    expect($filter->filter('{{protocol http=$list https=$list}}'))->toBeString();
+});

@@ -464,9 +464,9 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
         }
         if (isset($params['http']) && isset($params['https'])) {
             if ($isSecure) {
-                return $params['https'];
+                return (string) $params['https'];
             }
-            return $params['http'];
+            return (string) $params['http'];
         }
 
         return $protocol;
