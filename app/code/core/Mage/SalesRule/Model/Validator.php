@@ -16,6 +16,13 @@ declare(strict_types=1);
  * Allows dispatching before and after events for each controller action
  *
  * @package    Mage_SalesRule
+ * The totals of the items that a cart fixed rule applies to, with these keys.
+ * - lines: for each quote item by object ID, the price, the base price, the total quantity, the quantity that the
+ *   rule applies to, and the row total and the base row total that the discount can take
+ * - items_price: the sum of the prices of the items
+ * - base_items_price: the same sum in the base currency
+ * - items_count: the number of the items
+ * @phpstan-type RuleItemTotals array{lines: array<int, array{float, float, float, float, ?float, ?float}>, items_price: float, base_items_price: float, items_count: int}
  */
 class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
 {
@@ -27,18 +34,18 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
     protected $_rules;
 
     /**
-     * Rounding deltas
+     * Rounding deltas, by discount percent
      *
-     * @var array
+     * @var array<string, float>
      */
-    protected $_roundingDeltas = [];
+    protected array $_roundingDeltas = [];
 
     /**
-     * Base rounding deltas
+     * Base rounding deltas, by discount percent
      *
-     * @var array
+     * @var array<string, float>
      */
-    protected $_baseRoundingDeltas = [];
+    protected array $_baseRoundingDeltas = [];
 
     /**
      * Quote address
@@ -56,17 +63,17 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
     protected $_isFirstTimeResetRun = true;
 
     /**
-     * Information about item totals for rules.
-     * @var array
+     * Information about item totals for rules, by rule ID
+     * @var array<int, RuleItemTotals>
      */
-    protected $_rulesItemTotals = [];
+    protected array $_rulesItemTotals = [];
 
     /**
      * Store information about addresses which cart fixed rule applied for
      *
-     * @var array
+     * @var array<int, int>
      */
-    protected $_cartFixedRuleUsedForAddress = [];
+    protected array $_cartFixedRuleUsedForAddress = [];
 
     /**
      * Defines if rule with stop further rules is already applied
@@ -823,6 +830,9 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
         return $this->roundDiscountWithDelta((float) $amount, (string) $key, $store, $this->_baseRoundingDeltas);
     }
 
+    /**
+     * @param array<string, float> $deltas
+     */
     private function roundDiscountWithDelta(float $amount, string $key, Mage_Core_Model_Store $store, array &$deltas): float
     {
         if ($amount === 0.0) {
@@ -1196,26 +1206,14 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Merge two sets of ids
+     * Add the rule IDs in $a2 to the comma-separated rule IDs in $a1. Return the IDs separated by commas, each one time.
      *
-     * @param array|string $a1
-     * @param array|string $a2
-     * @param bool $asString
-     * @return ($asString is true ? string : array<int, string>)
+     * @param array<?int> $a2
      */
-    public function mergeIds($a1, $a2, $asString = true)
+    public function mergeIds(?string $a1, array $a2): string
     {
-        if (!is_array($a1)) {
-            $a1 = empty($a1) ? [] : explode(',', $a1);
-        }
-        if (!is_array($a2)) {
-            $a2 = empty($a2) ? [] : explode(',', $a2);
-        }
-        $a = array_unique(array_merge($a1, $a2));
-        if ($asString) {
-            $a = implode(',', $a);
-        }
-        return $a;
+        $a1 = empty($a1) ? [] : explode(',', $a1);
+        return implode(',', array_unique(array_merge($a1, $a2)));
     }
 
     /**
@@ -1264,8 +1262,8 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
                 && $this->_canProcessRule($rule, $address)
             ) {
                 $lines = [];
-                $ruleTotalItemsPrice = 0;
-                $ruleTotalBaseItemsPrice = 0;
+                $ruleTotalItemsPrice = 0.0;
+                $ruleTotalBaseItemsPrice = 0.0;
                 $validItemsCount = 0;
 
                 foreach ($this->getDiscountItems($items) as $item) {
@@ -1467,10 +1465,11 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
     /**
      * Return items list sorted by possibility to apply prioritized rules
      *
-     * @param array $items
-     * @return array $items
+     * @template TItem of Mage_Sales_Model_Quote_Item_Abstract
+     * @param array<TItem> $items
+     * @return array<TItem>
      */
-    public function sortItemsByPriority($items)
+    public function sortItemsByPriority(array $items): array
     {
         $itemsSorted = [];
         foreach ($this->_getRules() as $rule) {

@@ -26,6 +26,8 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Dhl_International_Source_Method_A
 
     /**
      * Returns array to be used in multiselect on back-end
+     *
+     * @return list<array{value: int|string, label: string}>
      */
     public function toOptionArray(): array
     {

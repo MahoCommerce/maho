@@ -10,6 +10,9 @@
 
 class Mage_Usa_Model_Shipping_Carrier_Abstract_Source_Mode
 {
+    /**
+     * @return list<array{value: string, label: string}>
+     */
     public function toOptionArray(): array
     {
         return [

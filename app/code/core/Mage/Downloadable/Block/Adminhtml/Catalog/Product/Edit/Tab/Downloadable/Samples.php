@@ -59,9 +59,9 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Sa
     /**
      * Retrieve samples array
      *
-     * @return array
+     * @return list<\Maho\DataObject>
      */
-    public function getSampleData()
+    public function getSampleData(): array
     {
         $samplesArr = [];
         /** @var Mage_Downloadable_Model_Product_Type $productType */
