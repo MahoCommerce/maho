@@ -6,6 +6,7 @@
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Catalog
+ * @phpstan-import-type StringTree from \Maho\Simplexml\Element
  * @phpstan-type InputTypeModels array{backend_model?: string, source_model?: string, frontend_model?: string}
  */
 
@@ -390,8 +391,8 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
      * - 'files_prefix': string[a-z0-9_] - prefix that was added at frontend to names of file inputs,
      *   so they won't intersect with other submitted options
      *
-     * @param \Maho\DataObject|array<string, mixed> $buyRequest
-     * @param \Maho\DataObject|array{current_config?: \Maho\DataObject|array<string, mixed>, files_prefix?: string} $params
+     * @param \Maho\DataObject|StringTree $buyRequest
+     * @param \Maho\DataObject|array{current_config?: \Maho\DataObject|StringTree, files_prefix?: string} $params
      */
     public function addParamsToBuyRequest(\Maho\DataObject|array $buyRequest, \Maho\DataObject|array $params): \Maho\DataObject
     {

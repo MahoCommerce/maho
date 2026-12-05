@@ -15,6 +15,7 @@ declare(strict_types=1);
  * @method $this unsLimitPage()
  * @method $this unsSortDirection()
  * @method $this unsSortOrder()
+ * @phpstan-import-type StringTree from \Maho\Simplexml\Element
  */
 
 class Mage_Catalog_Model_Session extends Mage_Core_Model_Session_Abstract
@@ -54,7 +55,7 @@ class Mage_Catalog_Model_Session extends Mage_Core_Model_Session_Abstract
     }
 
     /**
-     * @return array<string, mixed>|null
+     * @return StringTree|null
      */
     public function getFormData(bool $clear = false): ?array
     {
@@ -62,7 +63,7 @@ class Mage_Catalog_Model_Session extends Mage_Core_Model_Session_Abstract
     }
 
     /**
-     * @param array<string, mixed>|null $value
+     * @param StringTree|null $value
      */
     public function setFormData(?array $value): static
     {

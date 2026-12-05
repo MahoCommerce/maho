@@ -9,7 +9,8 @@
  */
 
 /**
- * @phpstan-type TypeConfig array{label: string, model?: string, price_model?: string, composite?: string, index_priority?: string, '@'?: array<string, string>, ...<string, mixed>}
+ * @phpstan-import-type StringTree from \Maho\Simplexml\Element
+ * @phpstan-type TypeConfig array{label: string, model?: string, price_model?: string, composite?: string, index_priority?: string, '@'?: array<string, string>, ...<string, string|StringTree>}
  */
 class Mage_Catalog_Model_Product_Type
 {

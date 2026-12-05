@@ -148,11 +148,11 @@ class Mage_Catalog_Model_Category_Dynamic_Rule extends Mage_Rule_Model_Abstract
     }
 
     /**
-     * @param array{conditions?: array<string, mixed>} $rule
+     * @param array{conditions?: ConditionArray} $rule
      */
     public function loadArray(array $rule): self
     {
-        if (!empty($rule['conditions']) && is_array($rule['conditions'])) {
+        if (!empty($rule['conditions'])) {
             $this->getConditions()->loadArray($rule['conditions']);
         }
         return $this;
