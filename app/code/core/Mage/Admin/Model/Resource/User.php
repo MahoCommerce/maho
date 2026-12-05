@@ -521,18 +521,18 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
     protected function _unserializeExtraData(Mage_Core_Model_Abstract $user)
     {
         try {
-            $extra = Mage::helper('core/unserializeArray')->unserialize($user->getExtra());
+            $extra = Mage::helper('core/unserializeArray')->unserialize($user->getData('extra'));
             // Rows saved through the old loadByUsername() path hold a JSON string inside JSON
             while (is_string($extra) && json_validate($extra)) {
                 $extra = Mage::helper('core')->jsonDecode($extra);
             }
-            $user->setExtra($extra);
+            $user->setExtra(is_array($extra) ? $extra : []);
         } catch (\Throwable) {
             // Catch Throwable, not Exception — PHP 8's TypeError extends
             // Error (not Exception), and the helper called above can throw
             // TypeError (json_validate requires string) on a re-load where
             // setExtra(array) was already called by a previous pass.
-            $user->setExtra(false);
+            $user->setExtra([]);
         }
         return $user;
     }

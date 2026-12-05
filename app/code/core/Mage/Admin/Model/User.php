@@ -97,7 +97,7 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
             'lastname'  => $this->getLastname(),
             'email'     => $this->getEmail(),
             'modified'  => Mage::app()->getLocale()->formatDateForDb('now'),
-            'extra'     => is_string($extra = $this->getExtra()) ? $extra : Mage::helper('core')->jsonEncode($extra),
+            'extra'     => is_string($extra = $this->getData('extra')) ? $extra : Mage::helper('core')->jsonEncode($extra),
         ];
 
         if ($this->getId() > 0) {
@@ -959,17 +959,21 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @return UserExtra|string|null
+     * Return the extra data of the administrator. The resource model decodes the JSON of the extra column when
+     * it loads the administrator.
+     *
+     * @return UserExtra
      */
-    public function getExtra(): array|string|null
+    public function getExtra(): array
     {
-        return $this->getData('extra');
+        $value = $this->getData('extra');
+        return is_array($value) ? $value : [];
     }
 
     /**
-     * @param UserExtra|string|null $value
+     * @param UserExtra $value
      */
-    public function setExtra(array|string|null $value): static
+    public function setExtra(array $value): static
     {
         return $this->setData('extra', $value);
     }
