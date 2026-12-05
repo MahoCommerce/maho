@@ -12,6 +12,9 @@ class Mage_Rss_Block_List extends Mage_Core_Block_Template
 {
     public const string XML_PATH_RSS_METHODS = 'rss';
 
+    /**
+     * @var list<\Maho\DataObject>
+     */
     protected array $_rssFeeds = [];
 
     /**
@@ -35,26 +38,20 @@ class Mage_Rss_Block_List extends Mage_Core_Block_Template
     }
 
     /**
-     * Retrieve rss feeds
-     *
-     * @return array|false
+     * @return list<\Maho\DataObject>
      */
-    public function getRssFeeds()
+    public function getRssFeeds(): array
     {
-        return empty($this->_rssFeeds) ? false : $this->_rssFeeds;
+        return $this->_rssFeeds;
     }
 
     /**
      * Add new rss feed
      *
-     * @param string $url
-     * @param string $label
-     * @param array $param
-     * @param bool $customerGroup
-     * @return $this
+     * @param array<string, int|string> $param
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function addRssFeed($url, $label, $param = [], $customerGroup = false)
+    public function addRssFeed(string $url, string $label, array $param = [], bool $customerGroup = false): static
     {
         $param = array_merge($param, ['store_id' => $this->getCurrentStoreId()]);
         if ($customerGroup) {
@@ -93,13 +90,9 @@ class Mage_Rss_Block_List extends Mage_Core_Block_Template
     }
 
     /**
-     * Retrieve rss catalog feeds
-     *
-     * array structure:
-     *
-     * @return  array
+     * @return list<\Maho\DataObject>
      */
-    public function getRssCatalogFeeds()
+    public function getRssCatalogFeeds(): array
     {
         $this->resetRssFeed();
         $this->categoriesRssFeed();
@@ -107,10 +100,10 @@ class Mage_Rss_Block_List extends Mage_Core_Block_Template
     }
 
     /**
-     * @return array|false
+     * @return list<\Maho\DataObject>
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getRssMiscFeeds()
+    public function getRssMiscFeeds(): array
     {
         $this->resetRssFeed();
         $this->newProductRssFeed();

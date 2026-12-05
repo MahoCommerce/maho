@@ -107,9 +107,9 @@ it('preloads only the missing prices in the current context', function (): void 
         public array $calls = [];
 
         #[\Override]
-        public function getRulePrices($date, $websiteId, $customerGroupId, $productIds)
+        public function getRulePrices(int|string|DateTimeInterface $date, int $websiteId, int $customerGroupId, array $productIds): array
         {
-            $this->calls[] = [(int) $customerGroupId, $productIds];
+            $this->calls[] = [$customerGroupId, $productIds];
             return in_array(42, $productIds, true) ? [42 => 90.0] : [];
         }
     };

@@ -14,6 +14,9 @@ class Mage_Page_Model_Source_Demonotice
     public const string MODE_TEXT = '1'; // Use '1' for backward compatibility with old boolean config
     public const string MODE_CMS_BLOCK = '2';
 
+    /**
+     * @return list<array{value: string, label: string}>
+     */
     public function toOptionArray(): array
     {
         return [
