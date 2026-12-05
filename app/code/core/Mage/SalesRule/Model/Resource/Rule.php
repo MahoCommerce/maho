@@ -220,7 +220,8 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
         $select = $this->_getReadAdapter()->select()
             ->from($this->getTable('salesrule/label'), ['store_id', 'label'])
             ->where('rule_id = :rule_id');
-        return array_map(strval(...), $this->_getReadAdapter()->fetchPairs($select, [':rule_id' => $ruleId]));
+        $labels = array_filter($this->_getReadAdapter()->fetchPairs($select, [':rule_id' => $ruleId]), fn($label) => $label !== null);
+        return array_map(strval(...), $labels);
     }
 
     /**
