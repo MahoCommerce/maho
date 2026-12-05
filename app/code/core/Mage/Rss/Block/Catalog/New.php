@@ -8,6 +8,9 @@
  * @package Mage_Rss
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Rss_Block_Catalog_New extends Mage_Rss_Block_Catalog_Abstract
 {
     #[\Override]
@@ -94,9 +97,9 @@ class Mage_Rss_Block_Catalog_New extends Mage_Rss_Block_Catalog_Abstract
     /**
      * Preparing data and adding to rss object
      *
-     * @param array $args
+     * @param array{rssObj: Mage_Rss_Model_Rss, product: Mage_Catalog_Model_Product, row: array<string, DbValue>, idx: int} $args
      */
-    public function addNewItemXmlCallback($args): void
+    public function addNewItemXmlCallback(array $args): void
     {
         $product = $args['product'];
 
