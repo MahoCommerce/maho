@@ -136,7 +136,6 @@ parameters:
                 - app/code/core/Mage/Catalog/Model/Category/Url.php
                 - app/code/core/Mage/Catalog/Model/Config.php
                 - app/code/core/Mage/Catalog/Model/Entity/Attribute.php
-                - app/code/core/Mage/Catalog/Model/Layer.php
                 - app/code/core/Mage/Catalog/Model/Layer/Filter/Abstract.php
                 - app/code/core/Mage/Catalog/Model/Layer/Filter/Attribute.php
                 - app/code/core/Mage/Catalog/Model/Layer/Filter/Category.php
