@@ -229,7 +229,7 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
     public function getChildTransactionByTxnId(string $txnId, ?string $type = null): ?self
     {
         $this->_loadChildren();
-        if (!$txnId || empty($this->_children)) {
+        if ($txnId === '' || empty($this->_children)) {
             return null;
         }
 
