@@ -95,12 +95,13 @@ parameters:
                 - app/code/core/Mage/Adminhtml/Block/Review/Grid/Filter/Type.php
                 - app/code/core/Mage/Adminhtml/Block/Review/Rating/Summary.php
                 - app/code/core/Mage/Adminhtml/Block/Sales/Order/Grid.php
+                - app/code/core/Mage/Adminhtml/Block/Store/Switcher.php
                 - app/code/core/Mage/Adminhtml/Block/System/Config/Form.php
                 - app/code/core/Mage/Adminhtml/Block/System/Email/Template/Grid/Filter/Type.php
                 - app/code/core/Mage/Adminhtml/Block/Tag/Assigned/Grid.php
                 - app/code/core/Mage/Adminhtml/Block/Tax/Rate/Title.php
+                - app/code/core/Mage/Adminhtml/Block/Urlrewrite/Category/Tree.php
                 - app/code/core/Mage/Adminhtml/Block/Urlrewrite/Selector.php
-                - app/code/core/Mage/Adminhtml/Block/Widget.php
                 - app/code/core/Mage/Adminhtml/Block/Widget/Accordion.php
                 - app/code/core/Mage/Adminhtml/Block/Widget/Breadcrumbs.php
                 - app/code/core/Mage/Adminhtml/Block/Widget/Container.php
@@ -147,7 +148,7 @@ parameters:
                 - app/code/core/Mage/Adminhtml/Helper/Dashboard/Data.php
                 - app/code/core/Mage/Adminhtml/Helper/Data.php
                 - app/code/core/Mage/Adminhtml/Helper/Js.php
-                - app/code/core/Mage/Adminhtml/Model/Config.php
+                - app/code/core/Mage/Adminhtml/Model/*
                 - app/code/core/Mage/Adminhtml/Model/Config/Data.php
                 - app/code/core/Mage/Adminhtml/Model/Customer/Renderer/Region.php
                 - app/code/core/Mage/Adminhtml/Model/Email/Template.php
@@ -158,7 +159,6 @@ parameters:
                 - app/code/core/Mage/Adminhtml/Model/Search/Catalog.php
                 - app/code/core/Mage/Adminhtml/Model/Search/Customer.php
                 - app/code/core/Mage/Adminhtml/Model/Search/Order.php
-                - app/code/core/Mage/Adminhtml/Model/Session.php
                 - app/code/core/Mage/Adminhtml/Model/Session/Quote.php
                 - app/code/core/Mage/Adminhtml/Model/System/Config/Backend/Catalog/Inventory/Managestock.php
                 - app/code/core/Mage/Adminhtml/Model/System/Config/Backend/Currency/Abstract.php
@@ -213,10 +213,8 @@ parameters:
                 - app/code/core/Mage/Adminhtml/Model/System/Config/Source/Log/Level.php
                 - app/code/core/Mage/Adminhtml/Model/System/Config/Source/Nooptreq.php
                 - app/code/core/Mage/Adminhtml/Model/System/Config/Source/Notification/Frequency.php
-                - app/code/core/Mage/Adminhtml/Model/System/Store.php
                 - app/code/core/Mage/Adminhtml/Model/Uploader/Config/Browsebutton.php
                 - app/code/core/Mage/Adminhtml/Model/Uploader/Config/Uploader.php
-                - app/code/core/Mage/Adminhtml/Model/Url.php
                 - app/code/core/Mage/Adminhtml/controllers/Catalog/Product/AttributeController.php
                 - app/code/core/Mage/Adminhtml/controllers/Catalog/ProductController.php
                 - app/code/core/Mage/Adminhtml/controllers/Cms/PageController.php

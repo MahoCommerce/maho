@@ -8,10 +8,17 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * One option in a group of options of a select filter: the value, the label and an optional title
+ * @phpstan-type FilterSubOption array{value: int|string|null, label: string, title?: string|null}
+ * One option of a select filter, or a group of options when the value is an array of options
+ * @phpstan-type FilterOption array{value: int|string|null|array<array-key, FilterSubOption>, label: string, title?: string|null}
+ * @phpstan-import-type SqlCondition from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Select extends Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Abstract
 {
     /**
-     * @return array[]
+     * @return array<array-key, FilterOption>
      */
     protected function _getOptions(): array
     {
@@ -37,11 +44,10 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Select extends Mage_Adminht
     /**
      * Render an option with selected value
      *
-     * @param array $option
+     * @param FilterSubOption $option
      * @param string|null $value
-     * @return string
      */
-    protected function _renderOption($option, $value)
+    protected function _renderOption(array $option, $value): string
     {
         $selected = (($option['value'] == $value && (!is_null($value))) ? ' selected="selected"' : '');
         return '<option value="' . $this->escapeHtml($option['value']) . '"' . $selected . '>' . $this->escapeHtml($option['label']) . '</option>';
@@ -68,10 +74,13 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Select extends Mage_Adminht
     }
 
     /**
-     * @return array|int|null
+     * Return ['eq' => the selected value], or null for no filter. A subclass can return another condition, as the
+     * base filter describes.
+     *
+     * @return SqlCondition|int|null
      */
     #[\Override]
-    public function getCondition()
+    public function getCondition(): array|int|null
     {
         if (is_null($this->getValue())) {
             return null;

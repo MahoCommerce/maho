@@ -8,6 +8,9 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * @phpstan-import-type FilterOption from Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Select
+ */
 class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Theme extends Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract
 {
     #[\Override]
@@ -27,9 +30,9 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Theme extends Mage_Adminh
      * Retrieve options set in column.
      * Or load if options was not set.
      *
-     * @return array
+     * @return list<FilterOption>
      */
-    public function getOptions()
+    public function getOptions(): array
     {
         if ($this->getColumn()->getFilter()) {
             $options = $this->getColumn()->getFilter()->getOptions();
@@ -47,13 +50,12 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Theme extends Mage_Adminh
     /**
      * Retrieve value label from options array
      *
-     * @param array $options
+     * @param list<FilterOption> $options
      * @param string $value
-     * @return mixed
      */
-    protected function _getValueLabel($options, $value)
+    protected function _getValueLabel(array $options, $value): string|false
     {
-        if (empty($options) || !is_array($options)) {
+        if (empty($options)) {
             return false;
         }
 
