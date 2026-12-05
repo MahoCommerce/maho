@@ -10,6 +10,8 @@
 
 /**
  * @method bool hasIsSecureMode()
+ *
+ * @phpstan-type SpecificValue string|list<string>|null
  */
 class Mage_Payment_Block_Info extends Mage_Core_Block_Template
 {
@@ -82,7 +84,7 @@ class Mage_Payment_Block_Info extends Mage_Core_Block_Template
     /**
      * Get some specific information in format of [$label => $value]
      *
-     * @return array<string, mixed>
+     * @return array<string, SpecificValue>
      */
     public function getSpecificInformation(): array
     {
@@ -92,9 +94,10 @@ class Mage_Payment_Block_Info extends Mage_Core_Block_Template
     /**
      * Render the value as an array
      *
-     * @return array<mixed>
+     * @param SpecificValue $value
+     * @return list<?string>
      */
-    public function getValueAsArray(mixed $value, bool $escapeHtml = false): array
+    public function getValueAsArray(string|array|null $value, bool $escapeHtml = false): array
     {
         if (empty($value)) {
             return [];

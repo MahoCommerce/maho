@@ -9,7 +9,7 @@
  */
 
 /**
- * @phpstan-type MethodConfig array{model?: string, title?: string, group?: string, active?: string, order_status?: string, ...<string, mixed>}
+ * @phpstan-type MethodConfig array{model?: string, title?: string, group?: string, active?: string, order_status?: string, ...<string, string>}
  * @phpstan-type MethodOption array{value: string, label: string}
  * @phpstan-type MethodGroupOption array{label: string, value?: array<string, MethodOption>}
  */
