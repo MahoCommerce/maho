@@ -47,23 +47,23 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
     /**
      * List of errors
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_errors = [];
+    protected array $_errors = [];
 
     /**
      * Directory country models
      *
-     * @var array
+     * @var array<string, Mage_Directory_Model_Country>
      */
-    protected static $_countryModels = [];
+    protected static array $_countryModels = [];
 
     /**
      * Directory region models
      *
-     * @var array
+     * @var array<int|string, Mage_Directory_Model_Region>
      */
-    protected static $_regionModels = [];
+    protected static array $_regionModels = [];
 
     /**
      * Get full customer name
@@ -91,10 +91,10 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
     /**
      * get address street
      *
-     * @param   int $line address line index
-     * @return  string|array
+     * @param int|null $line address line index
+     * @return ($line is -1 ? string|null : ($line is 0|null ? array<int, string> : string))
      */
-    public function getStreet($line = 0)
+    public function getStreet(?int $line = 0): array|string|null
     {
         $street = parent::getData('street');
         if ($line === -1) {
@@ -161,10 +161,9 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
     /**
      * set address street
      *
-     * @param array|string $street
-     * @return $this
+     * @param array<int, string>|string|null $street
      */
-    public function setStreet($street)
+    public function setStreet(array|string|null $street): static
     {
         if (is_array($street)) {
             $street = trim(implode("\n", $street));
@@ -298,10 +297,10 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Retrieve country model
+     * Retrieve region model
      *
-     * @param int|null $region
-     * @return Mage_Directory_Model_Country
+     * @param int|string|null $region
+     * @return Mage_Directory_Model_Region
      */
     public function getRegionModel($region = null)
     {
@@ -370,9 +369,9 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
     /**
      * Validate address attribute values
      *
-     * @return array | bool
+     * @return list<string>|true
      */
-    public function validate()
+    public function validate(): array|true
     {
         $this->_resetErrors();
 
@@ -487,9 +486,9 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
     /**
      * Retrieve errors
      *
-     * @return array
+     * @return list<string>
      */
-    protected function _getErrors()
+    protected function _getErrors(): array
     {
         return $this->_errors;
     }

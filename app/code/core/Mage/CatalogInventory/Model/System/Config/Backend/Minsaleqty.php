@@ -17,9 +17,10 @@ class Mage_CatalogInventory_Model_System_Config_Backend_Minsaleqty extends Mage_
     #[\Override]
     protected function _afterLoad()
     {
+        // Without a saved value, the admin form gives the config.xml node or false.
         $value = $this->getValue();
-        $value = Mage::helper('cataloginventory/minsaleqty')->makeArrayFieldValue($value);
-        $this->setValue($value);
+        $value = is_scalar($value) || $value instanceof \Stringable ? (string) $value : '';
+        $this->setValue(Mage::helper('cataloginventory/minsaleqty')->makeArrayFieldValue($value));
         return $this;
     }
 

@@ -44,9 +44,9 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
     public const string ENTITY                         = 'cataloginventory_stock_item';
 
     /**
-     * @var array
+     * @var array<int, float>
      */
-    private $_minSaleQtyCache = [];
+    private array $_minSaleQtyCache = [];
 
     /**
      * @var float|false

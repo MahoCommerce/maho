@@ -17,7 +17,7 @@ declare(strict_types=1);
 class Mage_Tag_Model_Indexer_Summary extends Mage_Index_Model_Indexer_Abstract
 {
     /**
-     * @var array
+     * @var array<string, list<string>>
      */
     #[\Override]
     protected $_matchedEntities = [
@@ -65,9 +65,9 @@ class Mage_Tag_Model_Indexer_Summary extends Mage_Index_Model_Indexer_Abstract
     /**
      * Retrieve attribute list that has an effect on tags
      *
-     * @return array
+     * @return list<string>
      */
-    protected function _getProductAttributesDependOn()
+    protected function _getProductAttributesDependOn(): array
     {
         return [
             'visibility',
@@ -132,7 +132,7 @@ class Mage_Tag_Model_Indexer_Summary extends Mage_Index_Model_Indexer_Abstract
         $attrData = $actionObject->getAttributesData();
         if (is_array($attrData)) {
             foreach ($attributes as $attributeCode) {
-                if (array_key_exists((string) $attributeCode, $attrData)) {
+                if (array_key_exists($attributeCode, $attrData)) {
                     $reindexTags = true;
                     break;
                 }

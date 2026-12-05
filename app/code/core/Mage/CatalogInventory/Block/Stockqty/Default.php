@@ -27,10 +27,10 @@ class Mage_CatalogInventory_Block_Stockqty_Default extends Mage_CatalogInventory
     /**
      * Retrieve block cache tags
      *
-     * @return array
+     * @return list<string>
      */
     #[\Override]
-    public function getCacheTags()
+    public function getCacheTags(): array
     {
         return array_merge(parent::getCacheTags(), $this->_getProduct()->getCacheIdTags());
     }

@@ -151,6 +151,8 @@ final class AddressProcessor extends \Maho\ApiPlatform\Processor
     /**
      * Write the arguments of the GraphQL createAddress or updateAddress mutation into $dto. An argument that the
      * mutation leaves out keeps the value of $dto.
+     *
+     * @param array<string, mixed> $args
      */
     private function fromGraphQlArgs(Address $dto, array $args): Address
     {
