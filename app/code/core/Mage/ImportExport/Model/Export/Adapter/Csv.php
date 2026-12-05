@@ -8,6 +8,9 @@
  * @package Mage_ImportExport
  */
 
+/**
+ * @phpstan-import-type ExportRow from Mage_ImportExport_Model_Export_Adapter_Abstract
+ */
 class Mage_ImportExport_Model_Export_Adapter_Csv extends Mage_ImportExport_Model_Export_Adapter_Abstract
 {
     /** config string for escaping export */
@@ -93,11 +96,11 @@ class Mage_ImportExport_Model_Export_Adapter_Csv extends Mage_ImportExport_Model
     /**
      * Write row data to source file.
      *
+     * @param ExportRow $rowData
      * @throws Exception
-     * @return Mage_ImportExport_Model_Export_Adapter_Abstract
      */
     #[\Override]
-    public function writeRow(array $rowData)
+    public function writeRow(array $rowData): static
     {
         if ($this->_headerCols === null) {
             $this->setHeaderCols(array_keys($rowData));

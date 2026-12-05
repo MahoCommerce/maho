@@ -10,6 +10,9 @@
 
 class Mage_ImportExport_Model_Source_Import_Behavior
 {
+    /**
+     * @return list<array{value: string, label: string}>
+     */
     public function toOptionArray(): array
     {
         return [

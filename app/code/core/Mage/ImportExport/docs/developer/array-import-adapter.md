@@ -364,16 +364,16 @@ All standard import behaviors are supported:
 
 ### Mage_ImportExport_Model_Import_Adapter
 
-#### `static createArrayAdapter($data): Mage_ImportExport_Model_Import_Adapter_Abstract`
+#### `static createArrayAdapter(array $data): Mage_ImportExport_Model_Import_Adapter_Abstract`
 
-Creates a new array adapter instance. The `$data` parameter is untyped in the signature and validated at runtime (it must be an array). The declared return type is the abstract base class `Mage_ImportExport_Model_Import_Adapter_Abstract`; the concrete instance returned is always a `Mage_ImportExport_Model_Import_Adapter_Array`.
+Creates a new array adapter instance. The declared return type is the abstract base class `Mage_ImportExport_Model_Import_Adapter_Abstract`; the concrete instance returned is always a `Mage_ImportExport_Model_Import_Adapter_Array`.
 
 **Parameters:**
-- `$data`: Import data array in a supported format
+- `$data`: Import data array in a supported format. Each row is an array of scalar values or `null`.
 
 **Returns:** Array adapter instance (`Mage_ImportExport_Model_Import_Adapter_Array`)
 
-**Throws:** `Mage_Core_Exception` ("Source data must be an array") if `$data` is not an array
+**Throws:** `Mage_Core_Exception` if `$data` is empty or holds no data row
 
 ### Mage_ImportExport_Model_Import
 

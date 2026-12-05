@@ -550,7 +550,7 @@ class Mage_Checkout_Service_Cart
     /**
      * Add item to cart
      *
-     * @param array $options Custom options (option_id => value), or the keys of a buy request
+     * @param array<int|string, mixed> $options Custom options (option_id => value), or the keys of a buy request
      * @param float|null $customPrice the unit price in the currency of the cart, which only staff can set
      */
     #[\Deprecated(message: 'use getProductBySku() and addProduct()', since: '27.1')]
@@ -1277,6 +1277,7 @@ class Mage_Checkout_Service_Cart
      * applies to a customer cart only. The address is no longer the same as the billing address, as on the shipping
      * step of the checkout, so that the order adds it to the address book on its own.
      *
+     * @param array<string, mixed> $addressData
      * @throws \Mage_Core_Exception_Input when the address is not valid
      */
     public function applyShippingAddress(
@@ -1300,6 +1301,7 @@ class Mage_Checkout_Service_Cart
      * Give the billing address of $quote the fields of $addressData and check it, without a save. The
      * save_in_address_book field applies to a customer cart only.
      *
+     * @param array<string, mixed> $addressData
      * @throws \Mage_Core_Exception_Input when the address is not valid
      */
     public function applyBillingAddress(
@@ -1317,6 +1319,8 @@ class Mage_Checkout_Service_Cart
     /**
      * Mark $address for the address book of the customer when $addressData asks for it, as the Save in Address Book
      * checkbox of the checkout and of the admin order create does. Mage_Sales_Service_Order::submit() adds it.
+     *
+     * @param array<string, mixed> $addressData
      */
     private function applySaveInAddressBook(\Mage_Sales_Model_Quote $quote, \Mage_Sales_Model_Quote_Address $address, array $addressData): void
     {
@@ -1324,6 +1328,7 @@ class Mage_Checkout_Service_Cart
     }
 
     /**
+     * @param array<string, mixed> $addressData
      * @throws \Mage_Core_Exception_Input when the address is not valid
      */
     public function setShippingAddress(\Mage_Sales_Model_Quote $quote, array $addressData): \Mage_Sales_Model_Quote
@@ -1340,6 +1345,7 @@ class Mage_Checkout_Service_Cart
      * applies, and the shipping address becomes the same as the billing address, so that the order adds the address
      * to the address book once.
      *
+     * @param array<string, mixed> $addressData
      * @throws \Mage_Core_Exception_Conflict when $sameAsShipping is true and the cart has no shipping address
      * @throws \Mage_Core_Exception_Input when the address is not valid
      */
@@ -1402,6 +1408,7 @@ class Mage_Checkout_Service_Cart
      * is for a client that cannot send card data: it refuses a card method and removes the keys that
      * buildPaymentImportData() lists. $actor gives the checks of the method, see getPaymentChecks().
      *
+     * @param array<string, mixed>|null $additionalData
      * @throws \Mage_Core_Exception_Input when $methodCode is empty
      * @throws \Mage_Core_Exception when the method is not available for the cart, or refuses the data
      */
@@ -1433,6 +1440,7 @@ class Mage_Checkout_Service_Cart
      * Import the client payment data that buildPaymentImportData() accepts onto the payment of $quote, as
      * selectPaymentMethod() does, without a save, and keep the backup copy.
      *
+     * @param array<string, mixed>|null $additionalData
      * @throws \Mage_Core_Exception when the method is not available for the cart, or refuses the data
      */
     public function importPaymentData(\Mage_Sales_Model_Quote $quote, string $methodCode, ?array $additionalData, int $checks): void
@@ -1447,6 +1455,10 @@ class Mage_Checkout_Service_Cart
         $this->backupPaymentAdditionalData($quote->getPayment(), $paymentData);
     }
 
+    /**
+     * @param array<string, mixed>|null $additionalData
+     * @return array<string, scalar|null>
+     */
     public function buildPaymentImportData(string $methodCode, ?array $additionalData, int $checks): array
     {
         // assignData() puts these flat keys straight onto the quote payment. The paypal_*
@@ -1479,6 +1491,8 @@ class Mage_Checkout_Service_Cart
      * Keep the accepted client data, which importData() delivers flat and the save then drops
      * unless the method owns a column for it. Nesting keeps it away from assignData() and from
      * any top-level additional_information lookup.
+     *
+     * @param array<string, scalar|null> $paymentImportData
      */
     public function backupPaymentAdditionalData(\Mage_Sales_Model_Quote_Payment $payment, array $paymentImportData): void
     {
@@ -1685,7 +1699,7 @@ class Mage_Checkout_Service_Cart
      *
      * @param \Mage_Catalog_Model_Product $configurableProduct The parent configurable product
      * @param \Mage_Catalog_Model_Product $simpleProduct The child simple product
-     * @return array Attribute ID => Option Value ID mapping
+     * @return array<int, int|string> Attribute ID => Option Value ID mapping
      */
     private function getSuperAttributesForSimple(
         \Mage_Catalog_Model_Product $configurableProduct,

@@ -8,6 +8,11 @@
  * @package Mage_ImportExport
  */
 
+/**
+ * @phpstan-import-type SourceRow from Mage_ImportExport_Model_Import_Adapter_Abstract
+ * @phpstan-import-type InsertRow from Maho\Db\Adapter\AdapterInterface
+ * @phpstan-type CustomerAttributeParams array{id: int, is_required: ?bool, is_static: bool, rules: array<string, int|string>|null, type: string, options: array<int|string, int|string>}
+ */
 class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_Model_Import_Entity_Abstract
 {
     /**
@@ -69,16 +74,16 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
      *  ],
      *  ...
      *
-     * @var array
+     * @var array<string, CustomerAttributeParams>
      */
-    protected $_attributes = [];
+    protected array $_attributes = [];
 
     /**
      * MultiSelect Attributes
      *
-     * @var array
+     * @var array<string, CustomerAttributeParams>
      */
-    protected $_multiSelectAttributes = [];
+    protected array $_multiSelectAttributes = [];
 
     /**
      * Customer account sharing. TRUE - is global, FALSE - is per website.
@@ -90,9 +95,9 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
     /**
      * Customer groups ID-to-name.
      *
-     * @var array
+     * @var array<int, true>
      */
-    protected $_customerGroups = [];
+    protected array $_customerGroups = [];
 
     /**
      * Customer entity DB table name.
@@ -106,14 +111,14 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
      * For example, when entity attribute has own validation and import procedures
      * or just to deny this attribute processing.
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_ignoredAttributes = ['website_id', 'store_id', 'default_billing', 'default_shipping'];
+    protected array $_ignoredAttributes = ['website_id', 'store_id', 'default_billing', 'default_shipping'];
 
     /**
      * Attributes with index (not label) value.
      *
-     * @var array
+     * @var list<string>
      */
     #[\Override]
     protected $_indexValueAttributes = ['group_id'];
@@ -121,7 +126,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
     /**
      * Validation failure message template definitions
      *
-     * @var array
+     * @var array<string, string>
      */
     #[\Override]
     protected $_messageTemplates = [
@@ -139,9 +144,9 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
     /**
      * Dry-ran customers information from import file.
      *
-     * @var array
+     * @var array<string, array<string, int|false>>
      */
-    protected $_newCustomers = [];
+    protected array $_newCustomers = [];
 
     /**
      * Existing customers information. In form of:
@@ -153,14 +158,14 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
      *    [website code n] => customer_id n,
      * ]
      *
-     * @var array
+     * @var array<string, array<string, int>>
      */
-    protected $_oldCustomers = [];
+    protected array $_oldCustomers = [];
 
     /**
      * Column names that holds values with particular meaning.
      *
-     * @var array
+     * @var list<string>
      */
     #[\Override]
     protected $_particularAttributes = [self::COL_WEBSITE, self::COL_STORE];
@@ -168,7 +173,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
     /**
      * Permanent entity columns.
      *
-     * @var array
+     * @var list<string>
      */
     #[\Override]
     protected $_permanentAttributes = [self::COL_EMAIL, self::COL_WEBSITE];
@@ -176,23 +181,23 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
     /**
      * All stores code-ID pairs.
      *
-     * @var array
+     * @var array<string, int>
      */
-    protected $_storeCodeToId = [];
+    protected array $_storeCodeToId = [];
 
     /**
      * Website code-to-ID
      *
-     * @var array
+     * @var array<string, int>
      */
-    protected $_websiteCodeToId = [];
+    protected array $_websiteCodeToId = [];
 
     /**
      * Website ID-to-code
      *
-     * @var array
+     * @var array<int, string>
      */
-    protected $_websiteIdToCode = [];
+    protected array $_websiteIdToCode = [];
 
     public function __construct()
     {
@@ -264,12 +269,10 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
         /** @var Mage_Eav_Model_Attribute $attribute */
         foreach ($collection as $attribute) {
             $attributeArray = [
-                'id'          => $attribute->getId(),
+                'id'          => (int) $attribute->getId(),
                 'is_required' => $attribute->getIsRequired(),
                 'is_static'   => $attribute->isStatic(),
-                'rules'       => $attribute->getValidateRules()
-                    ? Mage::helper('core/unserializeArray')->unserialize($attribute->getValidateRules())
-                    : null,
+                'rules'       => $attribute->getValidateRules() ?: null,
                 'type'        => Mage_ImportExport_Model_Import::getAttributeType($attribute),
                 'options'     => $this->getAttributeOptions($attribute),
             ];
@@ -305,7 +308,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
             $email = $customer->getEmail();
 
             $this->_oldCustomers[$email] ??= [];
-            $this->_oldCustomers[$email][$this->_websiteIdToCode[$customer->getWebsiteId()]] = $customer->getId();
+            $this->_oldCustomers[$email][$this->_websiteIdToCode[$customer->getWebsiteId()]] = (int) $customer->getId();
         }
         $this->_customerGlobal = Mage::getModel('customer/customer')->getSharingConfig()->isGlobalScope();
 
@@ -333,7 +336,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
     protected function _initWebsites()
     {
         foreach (Mage::app()->getWebsites(true) as $website) {
-            $this->_websiteCodeToId[$website->getCode()] = $website->getId();
+            $this->_websiteCodeToId[$website->getCode()] = (int) $website->getId();
             $this->_websiteIdToCode[$website->getId()]   = $website->getCode();
         }
         return $this;
@@ -454,9 +457,9 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
     /**
      * Save customer attributes.
      *
-     * @return $this
+     * @param array<string, array<int, array<int, scalar|null>>> $attributesData
      */
-    protected function _saveCustomerAttributes(array $attributesData)
+    protected function _saveCustomerAttributes(array $attributesData): static
     {
         foreach ($attributesData as $tableName => $data) {
             $tableData = [];
@@ -479,11 +482,10 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
     /**
      * Update and insert data in entity table.
      *
-     * @param array $entityRowsIn Row for insert
-     * @param array $entityRowsUp Row for update
-     * @return $this
+     * @param list<InsertRow> $entityRowsIn Row for insert
+     * @param list<InsertRow> $entityRowsUp Row for update
      */
-    protected function _saveCustomerEntity(array $entityRowsIn, array $entityRowsUp)
+    protected function _saveCustomerEntity(array $entityRowsIn, array $entityRowsUp): static
     {
         if ($entityRowsIn) {
             $this->_connection->insertMultiple($this->_entityTable, $entityRowsIn);
@@ -501,16 +503,15 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
     /**
      * Get customer ID. Method tries to find ID from old and new customers. If it fails - it returns NULL.
      *
-     * @param string $email
-     * @param string $websiteCode
-     * @return string|null
+     * A row that failed its validation has no customer ID.
      */
     public function getCustomerId(
         #[\SensitiveParameter]
-        $email,
-        $websiteCode,
-    ) {
-        return $this->_oldCustomers[$email][$websiteCode] ?? $this->_newCustomers[$email][$websiteCode] ?? null;
+        string $email,
+        string $websiteCode,
+    ): ?int {
+        $customerId = $this->_oldCustomers[$email][$websiteCode] ?? $this->_newCustomers[$email][$websiteCode] ?? null;
+        return $customerId === false ? null : $customerId;
     }
 
     /**
@@ -528,9 +529,9 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
     /**
      * Obtain scope of the row from row data.
      *
-     * @return int
+     * @param SourceRow $rowData
      */
-    public function getRowScope(array $rowData)
+    public function getRowScope(array $rowData): int
     {
         $foundOptions = false;
         foreach (array_keys($this->_multiSelectAttributes) as $attrCode) {
@@ -563,11 +564,10 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
     /**
      * Validate data row.
      *
-     * @param int $rowNum
-     * @return bool
+     * @param SourceRow $rowData
      */
     #[\Override]
-    public function validateRow(array $rowData, $rowNum)
+    public function validateRow(array $rowData, int $rowNum): bool
     {
         static $email   = null; // e-mail is remembered through all customer rows
         static $website = null; // website is remembered through all customer rows

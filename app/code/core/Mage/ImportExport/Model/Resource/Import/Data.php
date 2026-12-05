@@ -9,7 +9,8 @@
  */
 
 /**
- * @implements IteratorAggregate<int, array>
+ * @implements IteratorAggregate<int, array{string}>
+ * @phpstan-import-type SourceRow from Mage_ImportExport_Model_Import_Adapter_Abstract
  */
 class Mage_ImportExport_Model_Resource_Import_Data extends Mage_Core_Model_Resource_Db_Abstract implements IteratorAggregate
 {
@@ -106,9 +107,9 @@ class Mage_ImportExport_Model_Resource_Import_Data extends Mage_Core_Model_Resou
     /**
      * Get next bunch of validated rows.
      *
-     * @return array|null
+     * @return array<int, SourceRow>|null
      */
-    public function getNextBunch()
+    public function getNextBunch(): ?array
     {
         if ($this->_iterator === null) {
             $this->_iterator = $this->getIterator();
@@ -128,11 +129,9 @@ class Mage_ImportExport_Model_Resource_Import_Data extends Mage_Core_Model_Resou
     /**
      * Save import rows bunch.
      *
-     * @param string $entity
-     * @param string $behavior
-     * @return int
+     * @param array<int, SourceRow> $data
      */
-    public function saveBunch($entity, $behavior, array $data)
+    public function saveBunch(string $entity, string $behavior, array $data): int
     {
         return $this->_getWriteAdapter()->insert(
             $this->getMainTable(),
