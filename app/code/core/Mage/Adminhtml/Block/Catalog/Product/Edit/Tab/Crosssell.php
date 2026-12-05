@@ -199,9 +199,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Crosssell extends Mage_Admin
     /**
      * Retrieve selected crosssell products
      *
-     * @return array
+     * @return array<array-key, mixed>
      */
-    protected function _getSelectedProducts()
+    protected function _getSelectedProducts(): array
     {
         $products = $this->getProductsCrossSell();
         if (!is_array($products)) {
@@ -213,9 +213,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Crosssell extends Mage_Admin
     /**
      * Retrieve crosssell products
      *
-     * @return array
+     * @return array<int, array{position: ?int}>
      */
-    public function getSelectedCrossSellProducts()
+    public function getSelectedCrossSellProducts(): array
     {
         $products = [];
         foreach (Mage::registry('current_product')->getCrossSellProducts() as $product) {

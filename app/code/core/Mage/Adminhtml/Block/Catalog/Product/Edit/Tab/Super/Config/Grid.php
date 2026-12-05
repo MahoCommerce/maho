@@ -20,9 +20,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Grid extends Ma
     /**
      * Config attribute codes
      *
-     * @var null|array
+     * @var list<?string>|null
      */
-    protected $_configAttributeCodes = null;
+    protected ?array $_configAttributeCodes = null;
 
     public function __construct()
     {
@@ -83,10 +83,10 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Grid extends Ma
     }
 
     /**
-     * @return array
+     * @return array<array-key, mixed>
      * @throws Exception
      */
-    protected function _getCreatedProducts()
+    protected function _getCreatedProducts(): array
     {
         $products = $this->getRequest()->getPost('new_products');
         if (!is_array($products)) {
@@ -142,6 +142,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Grid extends Ma
         return $this;
     }
 
+    /**
+     * @return array<array-key, mixed>
+     */
     protected function _getSelectedProducts(): array
     {
         $products = $this->getRequest()->getPost('products');
@@ -264,9 +267,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Grid extends Ma
     }
 
     /**
-     * @return array
+     * @return array{base: string, params: array{required: string, popup: int, product: int|string|null}}
      */
-    public function getEditParamsForAssociated()
+    public function getEditParamsForAssociated(): array
     {
         return [
             'base'      =>  '*/*/edit',
@@ -295,6 +298,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Grid extends Ma
         return implode(',', $attributesIds);
     }
 
+    /**
+     * @return array<int|string, string>
+     */
     public function getOptions(\Maho\DataObject $attribute): array
     {
         $result = [];
@@ -316,9 +322,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Grid extends Ma
     /**
      * Retrieving configurable attributes
      *
-     * @return array
+     * @return list<?string>
      */
-    protected function _getConfigAttributeCodes()
+    protected function _getConfigAttributeCodes(): array
     {
         if (is_null($this->_configAttributeCodes)) {
             $product = $this->_getProduct();
@@ -338,9 +344,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Grid extends Ma
     /**
      * Retrieve item row configurable attribute data
      *
-     * @return array
+     * @return array<string, mixed>
      */
-    protected function _retrieveRowData(\Maho\DataObject $item)
+    protected function _retrieveRowData(\Maho\DataObject $item): array
     {
         $attributeValues = [];
         foreach ($this->_getConfigAttributeCodes() as $attributeCode) {

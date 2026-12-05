@@ -178,10 +178,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config extends Mage_Ad
     /**
      * Retrieve configurable settings
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @return array
+     * @return list<array{attribute_id: int|string|null, label: string, value_index: int|string|null}>
      */
-    public function getConfigurableSettings($product)
+    public function getConfigurableSettings(Mage_Catalog_Model_Product $product): array
     {
         $data = [];
         /** @var Mage_Catalog_Model_Product_Type_Configurable $productType */

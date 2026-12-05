@@ -52,10 +52,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Websites extends Mage_Adminh
     /**
      * Retrieve array of website IDs of current product
      *
-     * @return array
+     * @return array<int|string>
      */
-    #[\Override]
-    public function getWebsites()
+    public function getProductWebsiteIds(): array
     {
         return $this->getProduct()->getWebsiteIds();
     }

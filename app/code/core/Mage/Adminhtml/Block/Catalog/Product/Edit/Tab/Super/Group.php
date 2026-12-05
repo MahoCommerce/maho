@@ -192,9 +192,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Group extends Mage_Adm
     /**
      * Retrieve selected grouped products
      *
-     * @return array
+     * @return array<array-key, mixed>
      */
-    protected function _getSelectedProducts()
+    protected function _getSelectedProducts(): array
     {
         $products = $this->getProductsGrouped();
         if (!is_array($products)) {
@@ -206,9 +206,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Group extends Mage_Adm
     /**
      * Retrieve grouped products
      *
-     * @return array
+     * @return array<int, array{qty: ?float, position: ?int}>
      */
-    public function getSelectedGroupedProducts()
+    public function getSelectedGroupedProducts(): array
     {
         $associatedProducts = Mage::registry('current_product')->getTypeInstance(true)
             ->getAssociatedProducts(Mage::registry('current_product'));

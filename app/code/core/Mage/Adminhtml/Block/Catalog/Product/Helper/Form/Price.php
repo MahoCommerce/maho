@@ -8,12 +8,15 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * @phpstan-import-type ElementConfig from \Maho\Data\Form\Element\AbstractElement
+ */
 class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Price extends \Maho\Data\Form\Element\Text
 {
     /**
-     * @param array $attributes
+     * @param ElementConfig $attributes
      */
-    public function __construct($attributes = [])
+    public function __construct(array $attributes = [])
     {
         parent::__construct($attributes);
         $this->addClass('validate-zero-or-greater');

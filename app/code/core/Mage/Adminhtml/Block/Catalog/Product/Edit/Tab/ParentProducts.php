@@ -26,6 +26,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_ParentProducts extends Mage_
 
     /**
      * Get all parent product IDs (configurable, grouped, bundle)
+     *
+     * @return array<int, int|string>
      */
     protected function _getParentProductIds(): array
     {

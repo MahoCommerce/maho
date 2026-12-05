@@ -207,9 +207,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Related extends Mage_Adminht
     /**
      * Retrieve selected related products
      *
-     * @return array
+     * @return array<array-key, mixed>
      */
-    protected function _getSelectedProducts()
+    protected function _getSelectedProducts(): array
     {
         $products = $this->getProductsRelated();
         if (!is_array($products)) {
@@ -221,9 +221,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Related extends Mage_Adminht
     /**
      * Retrieve related products
      *
-     * @return array
+     * @return array<int, array{position: ?int}>
      */
-    public function getSelectedRelatedProducts()
+    public function getSelectedRelatedProducts(): array
     {
         $products = [];
         foreach (Mage::registry('current_product')->getRelatedProducts() as $product) {

@@ -11,9 +11,9 @@
 class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
 {
     /**
-     * @var array
+     * @var array<int|string>|null
      */
-    protected $_storeIds;
+    protected ?array $_storeIds = null;
 
     /**
      * Name of store variable
@@ -55,9 +55,9 @@ class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
     /**
      * Get websites
      *
-     * @return array
+     * @return array<int, Mage_Core_Model_Website>
      */
-    public function getWebsites()
+    public function getWebsites(): array
     {
         $websites = Mage::app()->getWebsites();
         if ($websiteIds = $this->getWebsiteIds()) {
@@ -85,14 +85,10 @@ class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
     /**
      * Get store groups for specified website
      *
-     * @param Mage_Core_Model_Website|int|string|null $website
-     * @return array
+     * @return array<int, Mage_Core_Model_Store_Group>
      */
-    public function getStoreGroups($website)
+    public function getStoreGroups(Mage_Core_Model_Website $website): array
     {
-        if (!$website instanceof Mage_Core_Model_Website) {
-            $website = Mage::app()->getWebsite($website);
-        }
         return $website->getGroups();
     }
 
@@ -116,14 +112,10 @@ class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
     /**
      * Get store views for specified store group
      *
-     * @param Mage_Core_Model_Store_Group|int|string|null $group
-     * @return array
+     * @return array<int, Mage_Core_Model_Store>
      */
-    public function getStores($group)
+    public function getStores(Mage_Core_Model_Store_Group $group): array
     {
-        if (!$group instanceof Mage_Core_Model_Store_Group) {
-            $group = Mage::app()->getGroup($group);
-        }
         $stores = $group->getStores();
         if ($storeIds = $this->getStoreIds()) {
             foreach (array_keys($stores) as $storeId) {
@@ -166,19 +158,18 @@ class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
     }
 
     /**
-     * @param array $storeIds
-     * @return $this
+     * @param array<int|string>|null $storeIds
      */
-    public function setStoreIds($storeIds)
+    public function setStoreIds(?array $storeIds): static
     {
         $this->_storeIds = $storeIds;
         return $this;
     }
 
     /**
-     * @return array
+     * @return array<int|string>|null
      */
-    public function getStoreIds()
+    public function getStoreIds(): ?array
     {
         return $this->_storeIds;
     }

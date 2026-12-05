@@ -206,9 +206,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Upsell extends Mage_Adminhtm
     /**
      * Retrieve selected upsell products
      *
-     * @return array
+     * @return array<array-key, mixed>
      */
-    protected function _getSelectedProducts()
+    protected function _getSelectedProducts(): array
     {
         $products = $this->getProductsUpsell();
         if (!is_array($products)) {
@@ -220,9 +220,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Upsell extends Mage_Adminhtm
     /**
      * Retrieve upsell products
      *
-     * @return array
+     * @return array<int, array{position: ?int}>
      */
-    public function getSelectedUpsellProducts()
+    public function getSelectedUpsellProducts(): array
     {
         $products = [];
         foreach (Mage::registry('current_product')->getUpSellProducts() as $product) {

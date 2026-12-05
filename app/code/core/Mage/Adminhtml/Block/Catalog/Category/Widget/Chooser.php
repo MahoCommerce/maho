@@ -10,6 +10,9 @@
 
 class Mage_Adminhtml_Block_Catalog_Category_Widget_Chooser extends Mage_Adminhtml_Block_Catalog_Category_Abstract
 {
+    /**
+     * @var array<int, string>
+     */
     protected array $_selectedCategories = [];
 
     /**
@@ -24,26 +27,18 @@ class Mage_Adminhtml_Block_Catalog_Category_Widget_Chooser extends Mage_Adminhtm
     }
 
     /**
-     * Setter
-     *
-     * @param array $selectedCategories
-     * @return $this
+     * @param list<string> $selectedCategories
      */
-    public function setSelectedCategories($selectedCategories)
+    public function setSelectedCategories(array $selectedCategories): static
     {
-        if (!is_array($selectedCategories)) {
-            $selectedCategories = [$selectedCategories];
-        }
         $this->_selectedCategories = array_filter($selectedCategories, boolval(...));
         return $this;
     }
 
     /**
-     * Getter
-     *
-     * @return array
+     * @return array<int, string>
      */
-    public function getSelectedCategories()
+    public function getSelectedCategories(): array
     {
         return $this->_selectedCategories;
     }
@@ -151,7 +146,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Widget_Chooser extends Mage_Adminhtm
     }
 
     #[\Override]
-    protected function _getNodeJson($node, $level = 0)
+    protected function _getNodeJson(\Maho\Data\Tree\Node $node, int $level = 0): array
     {
         $item = parent::_getNodeJson($node, $level);
         if (in_array($node->getId(), $this->getSelectedCategories())) {

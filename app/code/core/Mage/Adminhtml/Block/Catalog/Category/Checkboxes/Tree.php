@@ -28,11 +28,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Checkboxes_Tree extends Mage_Adminht
         return $this->_selectedIds;
     }
 
-    /**
-     * @param array $ids
-     * @return $this
-     */
-    public function setCategoryIds($ids)
+    public function setCategoryIds(mixed $ids): static
     {
         if (empty($ids)) {
             $ids = [];
@@ -45,7 +41,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Checkboxes_Tree extends Mage_Adminht
                 unset($ids[$key]);
             }
         }
-        $this->_selectedIds = array_unique($ids);
+        $this->_selectedIds = array_values(array_unique($ids));
         return $this;
     }
 
@@ -59,7 +55,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Checkboxes_Tree extends Mage_Adminht
     }
 
     #[\Override]
-    protected function _getNodeJson($node, $level = 1)
+    protected function _getNodeJson(\Maho\Data\Tree\Node $node, int $level = 1): array
     {
         $item = parent::_getNodeJson($node, $level);
         if (in_array($node->getId(), $this->getCategoryIds())) {

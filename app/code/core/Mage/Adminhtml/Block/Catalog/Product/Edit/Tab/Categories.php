@@ -13,7 +13,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
     /**
      * Cache for selected tree nodes
      *
-     * list<\Maho\Data\Tree\Node>
+     * @var list<\Maho\Data\Tree\Node|null>|null
      */
     protected ?array $_selectedNodes = null;
 
@@ -46,9 +46,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
     /**
      * Return array with category IDs which the product is assigned to
      *
-     * @return array
+     * @return array<int|string>
      */
-    protected function getCategoryIds()
+    protected function getCategoryIds(): array
     {
         return $this->getProduct()->getCategoryIds();
     }
@@ -87,7 +87,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
     }
 
     #[\Override]
-    protected function _getNodeJson($node, $level = 1)
+    protected function _getNodeJson(\Maho\Data\Tree\Node $node, int $level = 1): array
     {
         $item = parent::_getNodeJson($node, $level);
         if (in_array($node->getId(), $this->getCategoryIds())) {
@@ -117,9 +117,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
     /**
      * Returns array with nodes those are selected (contain current product)
      *
-     * @return array
+     * @return list<\Maho\Data\Tree\Node|null>
      */
-    protected function _getSelectedNodes()
+    protected function _getSelectedNodes(): array
     {
         if ($this->_selectedNodes === null) {
             $this->_selectedNodes = [];

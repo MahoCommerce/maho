@@ -18,18 +18,18 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
     protected $_element;
 
     /**
-     * Customer groups cache
+     * The code of each customer group, by group ID
      *
-     * @var array
+     * @var array<int, ?string>|null
      */
-    protected $_customerGroups;
+    protected ?array $_customerGroups = null;
 
     /**
-     * Websites cache
+     * The name and base currency of each website that the price rows can use, by website ID
      *
-     * @var array|null
+     * @var array<int, array{name: ?string, currency: string}>|null
      */
-    protected $_websites;
+    protected ?array $_websites = null;
 
     /**
      * Retrieve current product instance
@@ -77,9 +77,9 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
     /**
      * Prepare group price values
      *
-     * @return array
+     * @return array<array-key, array<string, mixed>>
      */
-    public function getValues()
+    public function getValues(): array
     {
         $values = [];
         $data = $this->getElement()->getValue();
@@ -100,10 +100,10 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
     /**
      * Sort values
      *
-     * @param array $data
-     * @return array
+     * @param array<array-key, array<string, mixed>> $data
+     * @return array<array-key, array<string, mixed>>
      */
-    protected function _sortValues($data)
+    protected function _sortValues(array $data): array
     {
         return $data;
     }
@@ -111,10 +111,9 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
     /**
      * Retrieve allowed customer groups
      *
-     * @param int|null $groupId  return name by customer group id
-     * @return array|string
+     * @return array<int, ?string>
      */
-    public function getCustomerGroups($groupId = null)
+    public function getCustomerGroups(): array
     {
         if ($this->_customerGroups === null) {
             if (!$this->isModuleEnabled('Mage_Customer', 'catalog')) {
@@ -129,19 +128,23 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
             }
         }
 
-        if ($groupId !== null) {
-            return $this->_customerGroups[$groupId] ?? [];
-        }
-
         return $this->_customerGroups;
+    }
+
+    /**
+     * Return the code of the customer group $groupId, or null when the block does not show this group
+     */
+    public function getCustomerGroupCode(int|string $groupId): ?string
+    {
+        return $this->getCustomerGroups()[$groupId] ?? null;
     }
 
     /**
      * Retrieve list of initial customer groups
      *
-     * @return array
+     * @return array<int, string>
      */
-    protected function _getInitialCustomerGroups()
+    protected function _getInitialCustomerGroups(): array
     {
         return [];
     }
@@ -169,9 +172,9 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
     /**
      * Retrieve allowed for edit websites
      *
-     * @return array
+     * @return array<int, array{name: ?string, currency: string}>
      */
-    public function getWebsites()
+    public function getWebsites(): array
     {
         if (!is_null($this->_websites)) {
             return $this->_websites;

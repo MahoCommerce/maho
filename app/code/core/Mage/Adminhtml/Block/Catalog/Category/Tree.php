@@ -8,6 +8,9 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * @phpstan-import-type NodeMeta from Mage_Adminhtml_Block_Catalog_Category_Abstract
+ */
 class Mage_Adminhtml_Block_Catalog_Category_Tree extends Mage_Adminhtml_Block_Catalog_Category_Abstract
 {
     public function __construct()
@@ -116,6 +119,8 @@ class Mage_Adminhtml_Block_Catalog_Category_Tree extends Mage_Adminhtml_Block_Ca
 
     /**
      * Get root category information
+     *
+     * @return array{data: list<array<string, mixed>>, parameters: array{text: string, title: string, meta: list<NodeMeta>, allowDrag: false, allowDrop: bool, id: int, store_id: int, category_id: int, checked: bool, root_visible: bool, can_add_root: bool, expanded: bool}}
      */
     public function getRootTreeParameters(): array
     {
@@ -140,13 +145,8 @@ class Mage_Adminhtml_Block_Catalog_Category_Tree extends Mage_Adminhtml_Block_Ca
     }
 
     #[\Override]
-    protected function _getNodeJson($node, $level = 0)
+    protected function _getNodeJson(\Maho\Data\Tree\Node $node, int $level = 0): array
     {
-        // create a node from data array
-        if (is_array($node)) {
-            $node = new \Maho\Data\Tree\Node($node, 'entity_id', new \Maho\Data\Tree());
-        }
-
         $item = parent::_getNodeJson($node, $level);
 
         $allowMove = (bool) $this->_isCategoryMoveable($node);

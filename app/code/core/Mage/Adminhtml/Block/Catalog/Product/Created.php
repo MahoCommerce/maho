@@ -74,6 +74,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Created extends Mage_Adminhtml_Block_
         return Mage::helper('core')->jsonEncode($result);
     }
 
+    /**
+     * @return array<int|string, Mage_Eav_Model_Entity_Attribute_Abstract>
+     */
     public function getAttributes(): array
     {
         if ($this->getConfigurableProduct()->getId()) {
