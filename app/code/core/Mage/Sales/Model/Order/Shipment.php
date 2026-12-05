@@ -747,6 +747,13 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
     /**
      * Return the packages of the admin packaging form, by package number. _beforeSave() stores them as a JSON string.
      *
+     * Each package holds two keys:
+     * - params: the fields of the package, such as container, weight, length, width, height, weight_units,
+     *   dimension_units, customs_value and content_type. A carrier can add its own fields.
+     * - items: the packed items by order item ID, each with qty, customs_value, price, name, weight, product_id
+     *   and order_item_id.
+     * The values stay as the form or the carrier wrote them, so their types are not checked here.
+     *
      * @return array<int, array<string, mixed>>|string|null
      */
     public function getPackages(): array|string|null
@@ -755,7 +762,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
     }
 
     /**
-     * @param array<int, array<string, mixed>>|string|null $value
+     * @param array<int, array<string, mixed>>|string|null $value the packages, as getPackages() describes them
      */
     public function setPackages(array|string|null $value): static
     {
