@@ -26,6 +26,9 @@ use Maho\ApiPlatform\Trait\AdminQuoteTrait;
  *
  * Handles all order-related GraphQL operations for admin API.
  * Extracted from AdminGraphQlController for better code organization.
+ *
+ * @phpstan-import-type AdminContext from \Maho\ApiPlatform\Controller\AdminGraphQlController
+ * @phpstan-type OrderSummary array{id: int, incrementId: ?string, status: ?string, customerName: string, createdAt: string, currency: string, grandTotal: float, items: list<array{id: int, name: ?string, qty: int}>}
  */
 class OrderMutationHandler
 {
@@ -40,6 +43,9 @@ class OrderMutationHandler
 
     /**
      * Handle placeOrder mutation
+     *
+     * @param array<string, mixed> $variables
+     * @return array{placeOrder: array{order: array{orderId: int, incrementId: ?string, status: ?string, currency: string, grandTotal: float}}}
      */
     public function handlePlaceOrder(array $variables): array
     {
@@ -93,6 +99,9 @@ class OrderMutationHandler
 
     /**
      * Handle lookupOrder query
+     *
+     * @param array<string, mixed> $variables
+     * @return array{lookupOrder: array<string, mixed>}
      */
     public function handleLookupOrder(array $variables): array
     {
@@ -107,6 +116,9 @@ class OrderMutationHandler
 
     /**
      * Handle getCustomerOrders query
+     *
+     * @param array<string, mixed> $variables
+     * @return array{customerOrders: list<array<string, mixed>>}
      */
     public function handleGetCustomerOrders(array $variables): array
     {
@@ -131,6 +143,9 @@ class OrderMutationHandler
 
     /**
      * Handle recentOrders query
+     *
+     * @param array<string, mixed> $variables
+     * @return array{recentOrders: list<OrderSummary>}
      */
     public function handleRecentOrders(array $variables): array
     {
@@ -150,6 +165,9 @@ class OrderMutationHandler
 
     /**
      * Handle searchOrders query
+     *
+     * @param array<string, mixed> $variables
+     * @return array{searchOrders: list<OrderSummary>}
      */
     public function handleSearchOrders(array $variables): array
     {
@@ -175,6 +193,10 @@ class OrderMutationHandler
 
     /**
      * Handle createCreditMemo mutation: refund the listed items of an order offline
+     *
+     * @param array<string, mixed> $variables
+     * @param AdminContext $context
+     * @return array{createCreditMemo: array{success: bool, creditmemo: array{id: int, incrementId: ?string, currency: string, grandTotal: float, createdAt: ?string}, order: array<string, mixed>}}
      */
     public function handleCreateCreditMemo(array $variables, array $context): array
     {
@@ -205,7 +227,7 @@ class OrderMutationHandler
 
     /**
      * @param list<RequestInput> $items
-     * @return array<string, mixed>
+     * @return array{createCreditMemo: array{success: bool, creditmemo: array{id: int, incrementId: ?string, currency: string, grandTotal: float, createdAt: ?string}, order: array<string, mixed>}}
      */
     private function buildCreditMemo(\Mage_Sales_Model_Order $order, array $items, ?string $comment, RequestInput $input): array
     {
@@ -245,6 +267,8 @@ class OrderMutationHandler
 
     /**
      * Map order summary for list views
+     *
+     * @return OrderSummary
      */
     private function mapOrderSummary(\Mage_Sales_Model_Order $order): array
     {
@@ -277,6 +301,8 @@ class OrderMutationHandler
      * Map order to full response array.
      * Uses the Provider DTO to ensure api_order_dto_build fires, then reshapes
      * for GraphQL-specific format (nested money objects, computed fields).
+     *
+     * @return array<string, mixed> The fields of the order DTO, with the GraphQL fields added
      */
     public function mapOrder(\Mage_Sales_Model_Order $order): array
     {
