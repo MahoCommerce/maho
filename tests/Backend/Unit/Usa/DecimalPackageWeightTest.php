@@ -375,7 +375,7 @@ it('quotes USPS packages using the same unit for validation and packing', functi
     'indivisible item over the limit' => ['kgs', 40.0, [], null],
 ]);
 
-it('validates a bundle selection outside its quantity increments by the weight ordered', function (): void {
+it('does not refuse a bundle selection outside its quantity increments for the weight of one increment', function (): void {
     $request = decimalPackageRequest(8.0, 1.5, true, 20.0, [], 1.0)
         ->setDestCountryId('US')->setDestPostcode('90210');
     foreach ($request->getAllItems() as $index => $item) {
