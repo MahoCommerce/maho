@@ -10,6 +10,9 @@ declare(strict_types=1);
 
 class Mage_Adminhtml_Model_System_Config_Source_Design_Darkmode
 {
+    /**
+     * @return list<array{value: int, label: string}>
+     */
     public function toOptionArray(): array
     {
         $helper = Mage::helper('adminhtml');

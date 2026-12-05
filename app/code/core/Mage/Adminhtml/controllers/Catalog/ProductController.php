@@ -145,11 +145,10 @@ class Mage_Adminhtml_Catalog_ProductController extends Mage_Adminhtml_Controller
     /**
      * Create serializer block for a grid
      *
-     * @param string $inputName
-     * @param array $productsArray
+     * @param array<Mage_Catalog_Model_Product> $productsArray
      * @return Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Ajax_Serializer
      */
-    protected function _createSerializerBlock($inputName, Mage_Adminhtml_Block_Widget_Grid $gridBlock, $productsArray)
+    protected function _createSerializerBlock(string $inputName, Mage_Adminhtml_Block_Widget_Grid $gridBlock, array $productsArray)
     {
         return $this->getLayout()->createBlock('adminhtml/catalog_product_edit_tab_ajax_serializer')
             ->setGridBlock($gridBlock)
@@ -672,9 +671,9 @@ class Mage_Adminhtml_Catalog_ProductController extends Mage_Adminhtml_Controller
     /**
      * Filter product stock data
      *
-     * @param array $stockData
+     * @param array<string, int|string>|null $stockData
      */
-    protected function _filterStockData(&$stockData): void
+    protected function _filterStockData(?array &$stockData): void
     {
         if (is_null($stockData)) {
             return;
@@ -747,12 +746,11 @@ class Mage_Adminhtml_Catalog_ProductController extends Mage_Adminhtml_Controller
     }
 
     /**
-     * @param array $stores list of store pairs: [toStore => fromStore, ...]
+     * @param array<int, int> $stores the ID of the source store view, by the ID of the target store view
      * @param Mage_Catalog_Model_Product $product whose attributes should be copied
-     * @return $this
      */
     #[\Deprecated('Use Mage_Catalog_Service_Product::copyToStores()')]
-    protected function _copyAttributesBetweenStores(array $stores, Mage_Catalog_Model_Product $product)
+    protected function _copyAttributesBetweenStores(array $stores, Mage_Catalog_Model_Product $product): static
     {
         $this->_getService()->copyToStores($product, $stores);
         return $this;
@@ -897,11 +895,11 @@ class Mage_Adminhtml_Catalog_ProductController extends Mage_Adminhtml_Controller
     }
 
     /**
-     * @param int $status
+     * @param array<int> $productIds
      * @throws Mage_Core_Exception
      */
     #[\Deprecated('Mage_Catalog_Service_Product::updateStatus() makes this check')]
-    public function _validateMassStatus(array $productIds, $status): void
+    public function _validateMassStatus(array $productIds, int $status): void
     {
         if ($status == Mage_Catalog_Model_Product_Status::STATUS_ENABLED) {
             $this->_getService()->assertHaveSku($productIds);

@@ -12,6 +12,8 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
 {
     /**
      * Initialize shipment items QTY
+     *
+     * @return array<int, string> the posted quantities, by order item ID
      */
     protected function _getItemQtys(): array
     {
@@ -515,7 +517,7 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
     /**
      * Create ZIP archive with shipping labels
      *
-     * @param array $files Array of ['filename' => 'content'] pairs
+     * @param array<string, string> $files Array of ['filename' => 'content'] pairs
      * @param string $tempFilePrefix Prefix for temporary file
      * @return string ZIP file binary content
      * @throws \RuntimeException when the archive cannot be written
@@ -528,12 +530,12 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
     /**
      * Create ZIP archive containing multiple shipping labels
      *
-     * @param array $labelsContent Array of label content (PDF binary data)
+     * @param list<string> $labelsContent Array of label content (PDF binary data)
      * @param Mage_Sales_Model_Resource_Order_Shipment_Collection $shipments Shipment collection
      * @return string ZIP file binary content
      * @throws Mage_Core_Exception
      */
-    protected function createLabelsZip(array $labelsContent, $shipments): string
+    protected function createLabelsZip(array $labelsContent, Mage_Sales_Model_Resource_Order_Shipment_Collection $shipments): string
     {
         $files = [];
         $labelIndex = 0;

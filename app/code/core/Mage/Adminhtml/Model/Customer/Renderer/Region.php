@@ -11,15 +11,11 @@
 class Mage_Adminhtml_Model_Customer_Renderer_Region implements \Maho\Data\Form\Element\Renderer\RendererInterface
 {
     /**
-     * Country region collections
+     * Region options of each country, by country ID
      *
-     * [
-     *      [$countryId] => \Maho\Data\Collection\Db
-     * ]
-     *
-     * @var array
+     * @var array<string, list<array{title: ?string, value: int|string, label: string}>>
      */
-    protected static $_regionCollections;
+    protected static array $_regionCollections = [];
 
     /**
      * @return string
