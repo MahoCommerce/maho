@@ -12,6 +12,8 @@ declare(strict_types=1);
 
 /**
  * WYSIWYG widget options form
+ *
+ * @phpstan-import-type WidgetParameters from Mage_Widget_Model_Widget_Instance
  */
 class Mage_Widget_Block_Adminhtml_Widget_Options extends Mage_Adminhtml_Block_Widget_Form
 {
@@ -209,7 +211,7 @@ class Mage_Widget_Block_Adminhtml_Widget_Options extends Mage_Adminhtml_Block_Wi
     }
 
     /**
-     * @return array<string, mixed>|null
+     * @return WidgetParameters|null
      */
     public function getWidgetValues(): ?array
     {

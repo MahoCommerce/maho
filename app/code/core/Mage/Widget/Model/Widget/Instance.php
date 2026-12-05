@@ -14,6 +14,11 @@ declare(strict_types=1);
  * @method Mage_Widget_Model_Resource_Widget_Instance _getResource()
  * @method Mage_Widget_Model_Resource_Widget_Instance getResource()
  * @method Mage_Widget_Model_Resource_Widget_Instance_Collection getCollection()
+ *
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * @phpstan-type WidgetParameters array<string, string|list<string>>
+ * @phpstan-type PageGroupPost array<string, string|array<string, string>>
+ * @phpstan-type PageGroup array{page_id: string, group: string, layout_handle: string, for: string, block_reference: string, entities: string, layout_handle_updates: list<string>, template: string}
  */
 class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
 {
@@ -321,7 +326,7 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
     /**
      * Return the widget parameters. The database and _beforeSave() keep them as a JSON string.
      *
-     * @return array<string, mixed>
+     * @return WidgetParameters
      */
     public function getWidgetParameters(): array
     {
@@ -848,7 +853,7 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
     /**
      * Return the page groups: the POST data before a save, the saved data after a save, or the rows of the database after a load
      *
-     * @return array<int|string, mixed>|null
+     * @return array<int|string, PageGroupPost>|list<PageGroup>|list<array<string, DbValue>>|null
      */
     public function getPageGroups(): ?array
     {
@@ -856,7 +861,7 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param array<int|string, mixed>|null $value
+     * @param array<int|string, PageGroupPost>|list<array<string, DbValue>>|null $value
      */
     public function setPageGroups(?array $value): static
     {
@@ -894,7 +899,7 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param array<string, mixed>|string|null $value
+     * @param WidgetParameters|string|null $value
      */
     public function setWidgetParameters(array|string|null $value): static
     {

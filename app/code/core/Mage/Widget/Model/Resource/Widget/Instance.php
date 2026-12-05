@@ -10,6 +10,7 @@
 
 /**
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * @phpstan-import-type PageGroup from Mage_Widget_Model_Widget_Instance
  * @phpstan-type LayoutLink array{store_id: int, area: string, package: string, theme: string}
  * @phpstan-type LayoutUpdate array{layout_update_id: int, handle: string, sort_order: int, xml: string, links: list<LayoutLink>}
  * @phpstan-type LayoutUpdateRemoval array{layout_update_id: int, handle: string, sort_order: int, xml: string, links: list<LayoutLink>, instance_id: int, type: string, reason: string}
@@ -105,7 +106,7 @@ class Mage_Widget_Model_Resource_Widget_Instance extends Mage_Core_Model_Resourc
     /**
      * Prepare and save layout updates data
      *
-     * @param array{layout_handle_updates: list<string>, block_reference: string, template: string, ...<string, mixed>} $pageGroupData
+     * @param PageGroup $pageGroupData
      * @return list<int|string> the IDs of the inserted layout updates
      */
     protected function _saveLayoutUpdates(Mage_Widget_Model_Widget_Instance $widgetInstance, array $pageGroupData): array

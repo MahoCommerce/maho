@@ -8,6 +8,10 @@
  * @package Mage_Widget
  */
 
+/**
+ * @phpstan-import-type WidgetParameters from Mage_Widget_Model_Widget_Instance
+ * @phpstan-import-type PageGroupPost from Mage_Widget_Model_Widget_Instance
+ */
 class Mage_Widget_Adminhtml_Widget_InstanceController extends Mage_Adminhtml_Controller_Action
 {
     public const string ADMIN_RESOURCE = 'cms/widget_instance';
@@ -288,9 +292,9 @@ class Mage_Widget_Adminhtml_Widget_InstanceController extends Mage_Adminhtml_Con
     }
 
     /**
-     * Prepare widget parameters
+     * Return the widget parameters of the POST data. In each array value, keep only the strings: the form sends no nested arrays.
      *
-     * @return array<string, mixed>
+     * @return WidgetParameters
      */
     protected function _prepareParameters(): array
     {
@@ -298,7 +302,7 @@ class Mage_Widget_Adminhtml_Widget_InstanceController extends Mage_Adminhtml_Con
         $parameters = $this->getRequest()->getPost('parameters');
         if (is_array($parameters) && count($parameters)) {
             foreach ($parameters as $key => $value) {
-                $result[Mage::helper('core')->stripTags($key)] = $value;
+                $result[Mage::helper('core')->stripTags($key)] = is_array($value) ? array_values(array_filter($value, is_string(...))) : $value;
             }
         }
         return $result;
@@ -307,7 +311,7 @@ class Mage_Widget_Adminhtml_Widget_InstanceController extends Mage_Adminhtml_Con
     /**
      * Validates update xml post data
      *
-     * @param array<string, mixed> $data
+     * @param array<string, string|array<int|string, string|PageGroupPost>> $data the POST data of the form
      */
     protected function _validatePostData(Mage_Widget_Model_Widget_Instance $widgetInstance, array $data): bool
     {
