@@ -163,10 +163,9 @@ abstract class Mage_Bundle_Model_Sales_Order_Pdf_Items_Abstract extends Mage_Sal
      *
      * @return SelectionAttributes|null
      */
-    public function getSelectionAttributes(Mage_Sales_Model_Order_Item|Mage_Sales_Model_Order_DocumentItemInterface $item): ?array
+    public function getSelectionAttributes(Mage_Sales_Model_Order_DocumentItemInterface $item): ?array
     {
-        $orderItem = $item instanceof Mage_Sales_Model_Order_Item ? $item : $item->getOrderItem();
-        $options = $orderItem->getProductOptions();
+        $options = $item->getOrderItem()->getProductOptions();
         if (!isset($options['bundle_selection_attributes'])) {
             return null;
         }
@@ -210,11 +209,10 @@ abstract class Mage_Bundle_Model_Sales_Order_Pdf_Items_Abstract extends Mage_Sal
     }
 
     /**
-     * Retrieve Value HTML
-     *
-     * @param Mage_Sales_Model_Order_Invoice_Item $item
+     * Return the name of the bundle child $item, with its quantity when the bundle ships its children together, and
+     * with its price when the bundle calculates its price
      */
-    public function getValueHtml($item): string
+    public function getValueHtml(Mage_Sales_Model_Order_DocumentItemInterface $item): string
     {
         $result = strip_tags($item->getName());
         if (!$this->isShipmentSeparately($item)) {

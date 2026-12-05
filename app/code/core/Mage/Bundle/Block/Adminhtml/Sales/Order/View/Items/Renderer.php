@@ -94,10 +94,9 @@ class Mage_Bundle_Block_Adminhtml_Sales_Order_View_Items_Renderer extends Mage_A
      *
      * @return SelectionAttributes|null
      */
-    public function getSelectionAttributes(Mage_Sales_Model_Order_Item|Mage_Sales_Model_Order_DocumentItemInterface $item): ?array
+    public function getSelectionAttributes(Mage_Sales_Model_Order_Item $item): ?array
     {
-        $orderItem = $item instanceof Mage_Sales_Model_Order_Item ? $item : $item->getOrderItem();
-        $options = $orderItem->getProductOptions();
+        $options = $item->getProductOptions();
         if (!isset($options['bundle_selection_attributes'])) {
             return null;
         }

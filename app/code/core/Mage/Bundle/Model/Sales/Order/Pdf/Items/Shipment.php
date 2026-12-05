@@ -56,7 +56,7 @@ class Mage_Bundle_Model_Sales_Order_Pdf_Items_Shipment extends Mage_Bundle_Model
      * Get formatted value HTML for bundle child item
      */
     #[\Override]
-    public function getValueHtml(mixed $item): string
+    public function getValueHtml(Mage_Sales_Model_Order_DocumentItemInterface $item): string
     {
         return parent::getValueHtml($item);
     }
