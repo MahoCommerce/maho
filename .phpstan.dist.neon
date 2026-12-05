@@ -48,12 +48,10 @@ parameters:
             identifier: missingType.iterableValue
             paths:
                 - app/code/core/Mage/Adminhtml/Block/Catalog/*
-                - app/code/core/Mage/Adminhtml/Block/Page/Menu.php
                 - app/code/core/Mage/Adminhtml/Block/Sales/*
                 - app/code/core/Mage/Adminhtml/Block/Store/Switcher.php
                 - app/code/core/Mage/Adminhtml/Block/System/*
                 - app/code/core/Mage/Adminhtml/Block/Urlrewrite/Category/Tree.php
-                - app/code/core/Mage/Adminhtml/Model/*
                 - app/code/core/Mage/Bundle/*
                 - app/code/core/Mage/Catalog/*
                 - app/code/core/Mage/CatalogRule/*
