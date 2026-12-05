@@ -10,8 +10,14 @@
 
 class Mage_Adminhtml_Model_System_Config_Source_Country
 {
+    /**
+     * @var list<array{title: ?string, value: string, label: string}>|null
+     */
     protected ?array $_options = null;
 
+    /**
+     * @return list<array{title?: ?string, value: string, label: string}>
+     */
     public function toOptionArray(bool $isMultiselect = false): array
     {
         if (!$this->_options) {

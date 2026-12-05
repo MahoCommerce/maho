@@ -14,6 +14,9 @@ class Mage_Adminhtml_Model_System_Config_Source_Catalog_Trailingslash
     public const string ADD_TRAILING_SLASH = 'add';
     public const string DO_NOTHING = 'nothing';
 
+    /**
+     * @return list<array{value: string, label: string}>
+     */
     public function toOptionArray(): array
     {
         return [
