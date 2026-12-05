@@ -71,7 +71,8 @@ parameters:
                 - app/code/core/Mage/Rss/*
                 - app/code/core/Mage/Sales/*
                 - app/code/core/Mage/SalesRule/*
-                - app/code/core/Mage/Shipping/*
+                - app/code/core/Mage/Shipping/Model/Carrier/Abstract.php
+                - app/code/core/Mage/Shipping/Model/Carrier/Interface.php
                 - app/code/core/Mage/Tag/*
                 - app/code/core/Mage/Tax/*
                 - app/code/core/Mage/Usa/*
