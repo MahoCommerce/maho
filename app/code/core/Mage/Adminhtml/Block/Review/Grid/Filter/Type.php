@@ -10,9 +10,6 @@
 
 class Mage_Adminhtml_Block_Review_Grid_Filter_Type extends Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Select
 {
-    /**
-     * @return array[]
-     */
     #[\Override]
     protected function _getOptions(): array
     {
@@ -24,11 +21,8 @@ class Mage_Adminhtml_Block_Review_Grid_Filter_Type extends Mage_Adminhtml_Block_
         ];
     }
 
-    /**
-     * @return int|null
-     */
     #[\Override]
-    public function getCondition()
+    public function getCondition(): ?int
     {
         if (is_null($this->getValue())) {
             return null;

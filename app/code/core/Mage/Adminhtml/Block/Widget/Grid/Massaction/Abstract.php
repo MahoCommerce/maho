@@ -16,6 +16,7 @@ use Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract as MassAction;
  * Grid widget massaction block
  *
  * @package    Mage_Adminhtml
+ * @phpstan-import-type MassactionItem from Mage_Adminhtml_Block_Widget_Grid_Massaction_Item
  */
 abstract class Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract extends Mage_Adminhtml_Block_Widget
 {
@@ -63,9 +64,9 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract extends Mage
     /**
      * Massaction items
      *
-     * @var array
+     * @var array<string, Mage_Adminhtml_Block_Widget_Grid_Massaction_Item>
      */
-    protected $_items = [];
+    protected array $_items = [];
 
     /**
      * Sets Massaction template
@@ -80,20 +81,11 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract extends Mage
     /**
      * Add new massaction item
      *
-     * $item = [
-     *      'label'    => string,
-     *      'complete' => string, // Only for ajax enabled grid (optional)
-     *      'url'      => string,
-     *      'confirm'  => string, // text of confirmation of this action (optional)
-     *      'additional' => string|array|Mage_Core_Block_Abstract // (optional)
-     * ];
-     *
-     * @param string $itemId
-     * @return Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract
+     * @param MassactionItem $item
      */
-    public function addItem($itemId, array $item)
+    public function addItem(string $itemId, array $item): static
     {
-        if (is_string($itemId) && $this->isConfirmMassAction($itemId) && !isset($item['confirm'])) {
+        if ($this->isConfirmMassAction($itemId) && !isset($item['confirm'])) {
             $item['confirm'] = Mage::helper('core')->__('Are you sure?');
         }
 
@@ -124,9 +116,9 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract extends Mage
     /**
      * Retrieve massaction items
      *
-     * @return array
+     * @return array<string, Mage_Adminhtml_Block_Widget_Grid_Massaction_Item>
      */
-    public function getItems()
+    public function getItems(): array
     {
         return $this->_items;
     }
@@ -223,9 +215,9 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract extends Mage
     /**
      * Retrieve array of selected checkboxes
      *
-     * @return array
+     * @return list<string>
      */
-    public function getSelected()
+    public function getSelected(): array
     {
         if ($selected = $this->getRequest()->getParam($this->getFormFieldNameInternal())) {
             $selected = explode(',', $this->quoteEscape($selected));
@@ -324,6 +316,8 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract extends Mage
 
     /**
      * Group items for optgroups
+     *
+     * @return array{default: array<string, Mage_Adminhtml_Block_Widget_Grid_Massaction_Item>, grouped?: array<string, array<string, Mage_Adminhtml_Block_Widget_Grid_Massaction_Item>>}
      */
     public function getGroupedItems(): array
     {

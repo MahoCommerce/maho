@@ -10,6 +10,11 @@
 
 declare(strict_types=1);
 
+/**
+ * @phpstan-import-type StringTree from \Maho\Simplexml\Element
+ * @phpstan-import-type GridColumnData from Mage_Adminhtml_Block_Widget_Grid_Column
+ * @phpstan-import-type GridColumnSetting from Mage_Adminhtml_Block_Widget_Grid_Column
+ */
 class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 {
     /**
@@ -21,20 +26,9 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     public const string UNBOUND_FORM_ID = 'maho-grid-unbound';
 
     /**
-     * Columns array
-     *
-     * [
-     *      'header'    => string,
-     *      'width'     => int,
-     *      'sortable'  => bool,
-     *      'index'     => string,
-     *      //'renderer'  => Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Interface,
-     *      'format'    => string
-     *      'total'     => string (sum, avg)
-     * ]
-     * @var array
+     * @var array<string, Mage_Adminhtml_Block_Widget_Grid_Column>
      */
-    protected $_columns = [];
+    protected array $_columns = [];
 
     protected int|string|null $_lastColumnId = null;
 
@@ -75,9 +69,9 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     protected $_defaultDir      = 'DESC';
 
     /**
-     * @var array
+     * @var array<string, int|string>
      */
-    protected $_defaultFilter   = [];
+    protected array $_defaultFilter = [];
 
     protected bool $_enableEntityNavigation = false;
 
@@ -159,18 +153,14 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     protected $_varTotals;
 
     /**
-     * SubTotals
-     *
-     * @var array
+     * @var array<array-key, \Maho\DataObject>
      */
-    protected $_subtotals = [];
+    protected array $_subtotals = [];
 
     /**
-     * Grid export types
-     *
-     * @var array
+     * @var list<\Maho\DataObject>
      */
-    protected $_exportTypes = [];
+    protected array $_exportTypes = [];
 
     /**
      * Rows per page for import
@@ -201,25 +191,23 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     protected $_massactionBlockName = 'adminhtml/widget_grid_massaction';
 
     /**
-     * RSS list
-     *
-     * @var array
+     * @var list<\Maho\DataObject>
      */
-    protected $_rssLists = [];
+    protected array $_rssLists = [];
 
     /**
-     * Columns view order
+     * The ID of the column that each column ID follows
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected $_columnsOrder = [];
+    protected array $_columnsOrder = [];
 
     /**
-     * Columns to group by
+     * The indexes of the columns that group the rows
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_groupedColumn = [];
+    protected array $_groupedColumn = [];
 
     /**
      * Label for empty cell
@@ -229,7 +217,7 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     protected $_emptyCellLabel = '';
 
     /**
-     * @var null|array[][]
+     * @var array{index: array<string, array<string, GridColumnSetting>>, type: array<string, array<string, GridColumnSetting>>}|null
      */
     protected ?array $defaultColumnSettings = null;
 
@@ -239,10 +227,9 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     protected array $isAllowedCache = [];
 
     /**
-     * Mage_Adminhtml_Block_Widget_Grid constructor.
-     * @param array $attributes
+     * @param array<string, mixed> $attributes
      */
-    public function __construct($attributes = [])
+    public function __construct(array $attributes = [])
     {
         parent::__construct($attributes);
         $this->setTemplate('widget/grid.phtml');
@@ -332,27 +319,24 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     /**
      * Add column to grid
      *
-     * @param string $columnId
-     * @param array $column
-     * @return $this
-     * @throws Exception
+     * @param GridColumnData $column
      */
-    public function addColumn($columnId, $column)
+    public function addColumn(string $columnId, array $column): static
     {
-        if (is_array($column)) {
-            $column = $this->addColumnDefaultData($column);
-            $this->_columns[$columnId] = $this->getLayout()->createBlock('adminhtml/widget_grid_column')
-                ->setData($column)
-                ->setGrid($this);
-        } else {
-            throw new Exception(Mage::helper('adminhtml')->__('Wrong column format.'));
-        }
+        $column = $this->addColumnDefaultData($column);
+        $this->_columns[$columnId] = $this->getLayout()->createBlock('adminhtml/widget_grid_column')
+            ->setData($column)
+            ->setGrid($this);
 
         $this->_columns[$columnId]->setId($columnId);
         $this->_lastColumnId = $columnId;
         return $this;
     }
 
+    /**
+     * @param GridColumnData $column
+     * @return GridColumnData
+     */
     public function addColumnDefaultData(array $column): array
     {
         $config = $this->getConfigDefaultColumnSettings();
@@ -390,6 +374,9 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
         return $column;
     }
 
+    /**
+     * @return array{index: array<string, array<string, GridColumnSetting>>, type: array<string, array<string, GridColumnSetting>>}
+     */
     public function getConfigDefaultColumnSettings(): array
     {
         if (is_null($this->defaultColumnSettings)) {
@@ -399,13 +386,20 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
                 Mage::app()->getCache()->cleanType('config');
                 $configNode = Mage::getConfig()->getNode('grid/column/default');
             }
-            $config = $configNode->asArray();
-            array_walk_recursive($config, function (&$value, $key) {
-                $boolean = ['display_deleted', 'filter', 'sortable', 'store_view'];
-                if (in_array($key, $boolean)) {
-                    $value = filter_var($value, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
+            $boolean = ['display_deleted', 'filter', 'sortable', 'store_view'];
+            $config = ['index' => [], 'type' => []];
+            foreach (array_keys($config) as $group) {
+                foreach ($configNode->{$group}->children() as $name => $settings) {
+                    $config[$group][$name] = [];
+                    foreach ($settings->children() as $key => $value) {
+                        $config[$group][$name][$key] = match (true) {
+                            $value->hasChildren() => $value->asArray(),
+                            in_array($key, $boolean, true) => filter_var((string) $value, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE),
+                            default => (string) $value,
+                        };
+                    }
                 }
-            });
+            }
             $this->defaultColumnSettings = $config;
         }
 
@@ -432,13 +426,9 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     /**
      * Add column to grid after specified column.
      *
-     * @param string $columnId
-     * @param array|\Maho\DataObject $column
-     * @param string $after
-     * @return $this
-     * @throws Exception
+     * @param GridColumnData $column
      */
-    public function addColumnAfter($columnId, $column, $after)
+    public function addColumnAfter(string $columnId, array $column, string $after): static
     {
         $this->addColumn($columnId, $column);
         $this->addColumnsOrder($columnId, $after);
@@ -447,12 +437,8 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Add column view order
-     *
-     * @param string $columnId
-     * @param string $after
-     * @return $this
      */
-    public function addColumnsOrder($columnId, $after)
+    public function addColumnsOrder(string $columnId, string $after): static
     {
         $this->_columnsOrder[$columnId] = $after;
         return $this;
@@ -461,9 +447,9 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     /**
      * Retrieve columns order
      *
-     * @return array
+     * @return array<string, string>
      */
-    public function getColumnsOrder()
+    public function getColumnsOrder(): array
     {
         return $this->_columnsOrder;
     }
@@ -536,14 +522,12 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     }
 
     /**
-     * @param array $data
-     *
-     * @return $this
+     * @param array<array-key, int|string|StringTree> $data
      */
-    protected function _setFilterValues($data)
+    protected function _setFilterValues(array $data): static
     {
         foreach (array_keys($data) as $columnId) {
-            $column = $this->getColumn($columnId);
+            $column = $this->getColumn((string) $columnId);
             if ($column instanceof Mage_Adminhtml_Block_Widget_Grid_Column
                 && (!empty($data[$columnId]) || (string) $data[$columnId] !== '')
                 && $column->getFilter()
@@ -1005,10 +989,9 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     }
 
     /**
-     * @param array $filter
-     * @return $this
+     * @param array<string, int|string> $filter
      */
-    public function setDefaultFilter($filter)
+    public function setDefaultFilter(array $filter): static
     {
         $this->_defaultFilter = $filter;
         return $this;
@@ -1017,9 +1000,9 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     /**
      * Retrieve grid export types
      *
-     * @return array|false
+     * @return list<\Maho\DataObject>|false
      */
-    public function getExportTypes()
+    public function getExportTypes(): array|false
     {
         return empty($this->_exportTypes) ? false : $this->_exportTypes;
     }
@@ -1045,9 +1028,9 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     /**
      * Retrieve rss lists types
      *
-     * @return array|false
+     * @return list<\Maho\DataObject>|false
      */
-    public function getRssLists()
+    public function getRssLists(): array|false
     {
         return empty($this->_rssLists) ? false : $this->_rssLists;
     }
@@ -1102,9 +1085,9 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     /**
      * Retrieve file content from file container array
      *
-     * @return string
+     * @param array{type: string, value: string, rm?: bool} $fileData
      */
-    protected function _getFileContainerContent(array $fileData)
+    protected function _getFileContainerContent(array $fileData): string|bool
     {
         $io = new \Maho\Io\File();
         $path = $io->dirname($fileData['value']);
@@ -1115,9 +1098,9 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     /**
      * Retrieve Headers row array for Export
      *
-     * @return array
+     * @return list<string>
      */
-    protected function _getExportHeaders()
+    protected function _getExportHeaders(): array
     {
         $row = [];
         foreach ($this->_columns as $column) {
@@ -1131,9 +1114,9 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     /**
      * Retrieve Totals row array for Export
      *
-     * @return array
+     * @return list<string>
      */
-    protected function _getExportTotals()
+    protected function _getExportTotals(): array
     {
         $totals = $this->getTotals();
         $row    = [];
@@ -1149,10 +1132,9 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
      * Iterate collection and call callback method per item
      * For callback method first argument always is item object
      *
-     * @param string $callback
-     * @param array $args additional arguments for callback method
+     * @param list<\Maho\Io\File|\Maho\Convert\Parser\Xml\Excel> $args additional arguments for callback method
      */
-    public function _exportIterateCollection($callback, array $args): void
+    public function _exportIterateCollection(string $callback, array $args): void
     {
         $originalCollection = $this->getCollection();
         $count = null;
@@ -1209,6 +1191,7 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
      *      or (with right content type): $this->_prepareDownloadResponse($fileName, $grid->getCsvFile($fileName), 'text/csv');
      *                       the new way: $this->_prepareDownloadResponse(...$grid->getCsvFile($fileName, -1));
      *
+     * @return array{type: 'filename', value: string, rm: true}|array{0: string, 1: array{type: 'filename', value: string, rm: true}, 2: 'text/csv'}
      * @throws Exception
      */
     public function getCsvFile(string $fileName = '', int $limit = 0): array
@@ -1388,6 +1371,7 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
      *      or (with right content type): $this->_prepareDownloadResponse($fileName, $grid->getExcelFile($fileName), 'text/csv');
      *                       the new way: $this->_prepareDownloadResponse(...$grid->getExcelFile($fileName, -1));
      *
+     * @return array{type: 'filename', value: string, rm: true}|array{0: string, 1: array{type: 'filename', value: string, rm: true}, 2: 'application/vnd.ms-excel'}
      * @throws Exception
      */
     public function getExcelFile(string $sheetName = '', int $limit = 0): array
@@ -1768,9 +1752,9 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     /**
      * Set subtotal items
      *
-     * @return $this
+     * @param array<array-key, \Maho\DataObject> $items
      */
-    public function setSubTotals(array $items)
+    public function setSubTotals(array $items): static
     {
         $this->_subtotals = $items;
         return $this;
@@ -1797,9 +1781,9 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     /**
      * Retrieve subtotal items
      *
-     * @return array
+     * @return array<array-key, \Maho\DataObject>
      */
-    public function getSubTotals()
+    public function getSubTotals(): array
     {
         return $this->_subtotals;
     }
@@ -1861,7 +1845,7 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
      * Get children of specified item
      *
      * @param \Maho\DataObject $item
-     * @return array
+     * @return array<array-key, \Maho\DataObject>|null
      */
     public function getMultipleRows($item)
     {
@@ -1871,9 +1855,9 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     /**
      * Retrieve columns for multiple rows
      *
-     * @return array
+     * @return array<string, Mage_Adminhtml_Block_Widget_Grid_Column>
      */
-    public function getMultipleRowColumns()
+    public function getMultipleRowColumns(): array
     {
         $columns = $this->getColumns();
         foreach ($this->_groupedColumn as $column) {
