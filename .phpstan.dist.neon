@@ -48,27 +48,6 @@ parameters:
             identifier: missingType.iterableValue
             paths:
                 - app/code/core/Mage/Adminhtml/*
-                - app/code/core/Mage/Adminhtml/Controller/Action.php
-                - app/code/core/Mage/Adminhtml/Controller/Eav/Attribute.php
-                - app/code/core/Mage/Adminhtml/Controller/Eav/EntityTypeTrait.php
-                - app/code/core/Mage/Adminhtml/Controller/Eav/Set.php
-                - app/code/core/Mage/Adminhtml/Controller/Report/Abstract.php
-                - app/code/core/Mage/Adminhtml/Helper/Catalog/Product/Edit/Action/Attribute.php
-                - app/code/core/Mage/Adminhtml/Helper/Config.php
-                - app/code/core/Mage/Adminhtml/Helper/Dashboard/Abstract.php
-                - app/code/core/Mage/Adminhtml/Helper/Dashboard/Data.php
-                - app/code/core/Mage/Adminhtml/Helper/Data.php
-                - app/code/core/Mage/Adminhtml/Helper/Js.php
-                - app/code/core/Mage/Adminhtml/controllers/Catalog/Product/AttributeController.php
-                - app/code/core/Mage/Adminhtml/controllers/Catalog/ProductController.php
-                - app/code/core/Mage/Adminhtml/controllers/Cms/PageController.php
-                - app/code/core/Mage/Adminhtml/controllers/CustomerController.php
-                - app/code/core/Mage/Adminhtml/controllers/IndexController.php
-                - app/code/core/Mage/Adminhtml/controllers/Sales/Order/CreateController.php
-                - app/code/core/Mage/Adminhtml/controllers/Sales/Order/CreditmemoController.php
-                - app/code/core/Mage/Adminhtml/controllers/Sales/Order/InvoiceController.php
-                - app/code/core/Mage/Adminhtml/controllers/Sales/Order/ShipmentController.php
-                - app/code/core/Mage/Adminhtml/controllers/System/ConfigController.php
                 - app/code/core/Mage/Catalog/*
                 - app/code/core/Mage/Core/Block/Abstract.php
                 - app/code/core/Mage/Core/Block/Html/Link.php
