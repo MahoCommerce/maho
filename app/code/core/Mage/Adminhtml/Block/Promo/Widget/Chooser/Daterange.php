@@ -26,9 +26,9 @@ class Mage_Adminhtml_Block_Promo_Widget_Chooser_Daterange extends Mage_Adminhtml
     /**
      * From/To values to be rendered
      *
-     * @var array
+     * @var array{from: string, to: string}
      */
-    protected $_rangeValues     = ['from' => '', 'to' => ''];
+    protected array $_rangeValues = ['from' => '', 'to' => ''];
 
     /**
      * Range string delimiter for from/to dates

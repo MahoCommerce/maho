@@ -18,11 +18,10 @@
 class Mage_Adminhtml_Block_Promo_Widget_Chooser_Sku extends Mage_Adminhtml_Block_Widget_Grid
 {
     /**
-     * Mage_Adminhtml_Block_Promo_Widget_Chooser_Sku constructor.
-     * @param array $arguments
+     * @param array<string, mixed> $arguments
      * @throws Exception
      */
-    public function __construct($arguments = [])
+    public function __construct(array $arguments = [])
     {
         parent::__construct($arguments);
 
@@ -163,11 +162,11 @@ class Mage_Adminhtml_Block_Promo_Widget_Chooser_Sku extends Mage_Adminhtml_Block
     }
 
     /**
-     * @return array
-     * @throws Exception
+     * @return list<string>
      */
-    protected function _getSelectedProducts()
+    protected function _getSelectedProducts(): array
     {
-        return $this->getRequest()->getPost('selected', []);
+        $selected = $this->getRequest()->getPost('selected', []);
+        return is_array($selected) ? array_values(array_filter($selected, is_string(...))) : [];
     }
 }

@@ -18,8 +18,9 @@
  * @phpstan-type MethodConfig array{model?: string, title?: string, group?: string, active?: string, order_status?: string, ...<string, string>}
  * One payment method in a list of options: the method code and its title
  * @phpstan-type MethodOption array{value: string, label: string}
- * One group of payment methods in a list of options: the title of the group and its methods by method code
- * @phpstan-type MethodGroupOption array{label: string, value?: array<string, MethodOption>}
+ * One group of payment methods in a list of options: the title of the group and its methods by method code.
+ * The methods are empty when no active method belongs to the group.
+ * @phpstan-type MethodGroupOption array{label: string, value: array<string, MethodOption>}
  */
 class Mage_Payment_Helper_Data extends Mage_Core_Helper_Abstract
 {
@@ -243,6 +244,7 @@ class Mage_Payment_Helper_Data extends Mage_Core_Helper_Abstract
             foreach ($methods as $code => $title) {
                 if (isset($groups[$code])) {
                     $labelValues[$code]['label'] = $title;
+                    $labelValues[$code]['value'] ??= [];
                 } elseif (isset($groupRelations[$code])) {
                     unset($labelValues[$code]);
                     $groupCode = $groupRelations[$code];

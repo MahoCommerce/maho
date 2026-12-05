@@ -10,15 +10,15 @@
 
 class Mage_Adminhtml_Block_System_Email_Template_Grid_Filter_Type extends Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Select
 {
+    /**
+     * @var array<''|Mage_Core_Model_Template::TYPE_*, string>
+     */
     protected static array $_types = [
-        ''                                  =>  null,
+        ''                                  =>  '',
         Mage_Core_Model_Template::TYPE_HTML => 'HTML',
         Mage_Core_Model_Template::TYPE_TEXT => 'Text',
     ];
 
-    /**
-     * @return array[]
-     */
     #[\Override]
     protected function _getOptions(): array
     {
