@@ -49,7 +49,7 @@ class Mage_Core_Controller_Response_Http implements \Stringable
     /**
      * Body content
      *
-     * @var array<string, string>
+     * @var array<string, string> the body segments, by segment name
      */
     protected array $_body = [];
 
@@ -396,7 +396,7 @@ class Mage_Core_Controller_Response_Http implements \Stringable
     /**
      * Return the body content
      *
-     * @return ($spec is true ? array<string, string> : string)
+     * @return ($spec is true ? array<string, string> : string) the body segments by segment name, or the body text
      */
     public function getBody(bool|string $spec = false): string|array
     {
@@ -479,7 +479,7 @@ class Mage_Core_Controller_Response_Http implements \Stringable
     /**
      * Set body segment output order
      *
-     * @param list<string> $order
+     * @param list<string> $order the segment names
      */
     public function setOutputOrder(array $order): self
     {

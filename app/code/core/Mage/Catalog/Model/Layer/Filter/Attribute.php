@@ -20,7 +20,8 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
     protected $_resource;
 
     /**
-     * Option values currently applied for a multi-select attribute filter
+     * Option values currently applied for a multi-select attribute filter. A numeric option value is an int,
+     * because the values come from the keys of an array.
      *
      * @var list<int|string>
      */
@@ -125,7 +126,7 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
      * single-select path the facet is left renderable, so the remaining
      * option values stay available to be OR-ed into the current selection.
      *
-     * @param array<int|string, mixed>|string|null $filter
+     * @param array<int|string, mixed>|string|null $filter the request value, as _parseRequestValues() reads it
      */
     protected function _applyMultiple(array|string|null $filter): static
     {
@@ -161,8 +162,8 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
      * PHP into an array) and the comma-separated form (?code=a,b). Values are
      * trimmed, empties dropped and duplicates removed.
      *
-     * @param array<int|string, mixed>|string|null $filter
-     * @return list<string>
+     * @param array<int|string, mixed>|string|null $filter the request value of the filter
+     * @return list<string> the requested values
      */
     protected function _parseRequestValues(array|string|null $filter): array
     {
@@ -216,7 +217,7 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
     /**
      * Option values currently applied for this multi-select filter.
      *
-     * @return list<int|string>
+     * @return list<int|string> the option values. A numeric option value is an int.
      */
     #[\Override]
     public function getAppliedValues(): array
@@ -238,7 +239,8 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
     /**
      * Get data array for building attribute filter items
      *
-     * @return list<array{label: string, value: int|string, count: int|string}>
+     * @return list<array{label: string, value: int|string, count: int|string}> the filter items: the option label,
+     *     the option value and the number of products, as the select options and the database give them
      */
     #[\Override]
     protected function _getItemsData(): array

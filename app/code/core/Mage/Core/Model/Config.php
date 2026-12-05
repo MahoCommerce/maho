@@ -9,6 +9,7 @@
  */
 
 /**
+ * A module of the configuration. depends holds the names of the modules that it depends on, as keys.
  * @phpstan-type ModuleDepends array{module: string, depends: array<string, true>, active: bool}
  */
 class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
@@ -114,7 +115,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Storage for generated class names
      *
-     * @var array<string, array<string, array<string, string>>>
+     * @var array<string, array<string, array<string, string>>> the class names, by group root node, group and class
      */
     protected array $_classNameCache = [];
 
@@ -128,7 +129,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Storage of validated secure urls
      *
-     * @var array<string, bool>
+     * @var array<string, bool> true when the URL must be secure, by URL
      */
     protected array $_secureUrlCache = [];
 
@@ -178,7 +179,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Property used during cache save process
      *
-     * @var array<string, string>
+     * @var array<string, string> the XML of each configuration part, by cache ID
      */
     protected array $_cachePartsForSave = [];
 
@@ -204,7 +205,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Active modules array per namespace
      *
-     * @var array<string, array<string, string>>|null
+     * @var array<string, array<string, string>>|null the module names, by namespace and by module name, both in lowercase
      */
     private ?array $_moduleNamespaces = null;
 
@@ -1553,7 +1554,8 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      *
      * @param list<string> $allowValues
      * @param 'id'|'code'|'name' $useAsKey
-     * @return ($useAsKey is 'id' ? array<int, string> : array<int|string, string>)
+     * @return ($useAsKey is 'id' ? array<int, string> : array<int|string, string>) the value of $path, by store ID,
+     *     code or name. PHP makes a numeric code or name an int key.
      */
     public function getStoresConfigByPath(string $path, array $allowValues = [], string $useAsKey = 'id'): array
     {

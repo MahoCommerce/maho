@@ -128,7 +128,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
     /**
      * Store configuration cache
      *
-     * @var array<string, mixed>|null
+     * @var array<string, mixed>|null the configuration values, by configuration path
      */
     protected ?array $_configCache = null;
 
@@ -308,7 +308,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
     /**
      * Get the basic configuration nodes for this store view
      *
-     * @return array<string, mixed>
+     * @return array<string, mixed> the configuration values, by configuration path
      */
     public function getConfigCache(): array
     {

@@ -83,7 +83,7 @@ abstract class Mage_Core_Model_Template extends Mage_Core_Model_Abstract
     /**
      * Initialize design information for template processing
      *
-     * @param array{area?: string, store?: int|string|null} $config
+     * @param array{area?: string, store?: int|null} $config the design area and the store ID
      */
     public function setDesignConfig(array $config): static
     {
@@ -105,7 +105,7 @@ abstract class Mage_Core_Model_Template extends Mage_Core_Model_Abstract
             // save current design settings
             $this->_emulatedDesignConfig = clone $this->getDesignConfig();
             if ($this->getDesignConfig()->getStore() != $storeId) {
-                $this->setDesignConfig(['area' => $area, 'store' => $storeId]);
+                $this->setDesignConfig(['area' => $area, 'store' => (int) Mage::app()->getStore($storeId)->getId()]);
                 if ((int) Mage::app()->getStore($storeId)->getId() !== (int) Mage::app()->getStore()->getId()) {
                     $this->emulatedEnvironment = Mage::getSingleton('core/app_emulation')->startEnvironmentEmulation($storeId, $area);
                 }

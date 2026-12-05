@@ -9,6 +9,10 @@
  */
 
 /**
+ * The options of a LIKE value, with these keys.
+ * - allow_symbol_mask: true to keep _ as a wildcard
+ * - allow_string_mask: true to keep % as a wildcard
+ * - position: where the value can be in the text. Without it, the text must be equal to the value.
  * @phpstan-type LikeOptions array{allow_symbol_mask?: bool, allow_string_mask?: bool, position?: 'any'|'start'|'end'}
  */
 abstract class Mage_Core_Model_Resource_Helper_Abstract

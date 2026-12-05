@@ -17,6 +17,8 @@ use Symfony\Component\Mime\Email;
  * queue as a compact descriptor (see toArray()/fromArray()) and be materialized only at
  * send time, avoiding storing binary blobs in the queue's TEXT column.
  *
+ * The descriptor of an attachment. The source model renders the PDF of the entity that entity_model and
+ * entity_id load.
  * @phpstan-type AttachmentDescriptor array{source_model: string, entity_model: string, entity_id: int, filename: string, mime_type?: string}
  */
 class Mage_Core_Model_Email_Attachment

@@ -9,6 +9,7 @@
  */
 
 /**
+ * An install or upgrade script of the module, with the version that it brings the module to and its path.
  * @phpstan-type SqlFile array{toVersion: string, fileName: string}
  * @phpstan-import-type Bind from \Maho\Db\Adapter\AdapterInterface
  * @phpstan-import-type BindValue from \Maho\Db\Adapter\AdapterInterface
@@ -77,7 +78,8 @@ class Mage_Core_Model_Resource_Setup
     /**
      * Tables data cache array
      *
-     * @var array<string, array<int|string, array<int|string, array<string, DbValue|BindValue>|false>>>
+     * @var array<string, array<int|string, array<int|string, array<string, DbValue|BindValue>|false>>> the rows that
+     *     getTableRow() read, by table, by parent ID and by the ID or the code of the row. false means no row.
      */
     protected array $_setupCache = [];
 

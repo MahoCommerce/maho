@@ -249,6 +249,9 @@ class Mage_Catalog_Block_Product_View_Type_Configurable extends Mage_Catalog_Blo
      * Validation of super product option
      *
      * @param array{id: int|string|null, code: string, label: string|null, options: list<array{id: int|string, label: string, price: float|null, oldPrice: string, products: list<int|string>}>} $info
+     *     the config of one attribute for the storefront script. id is the attribute ID, an option id is the option
+     *     ID, and products holds the IDs of the products that have the option. The JSON keeps the IDs in the form
+     *     that the database gives, so the script sees no change.
      */
     protected function _validateAttributeInfo(array &$info): bool
     {

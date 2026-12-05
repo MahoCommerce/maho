@@ -80,7 +80,7 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
      * Retrieve attributes load select
      *
      * @param string $table
-     * @param array<int|string|null> $attributeIds
+     * @param array<int|string|null> $attributeIds the attribute IDs, as the parent method declares them
      * @return Maho\Db\Select
      * @throws Mage_Core_Exception
      */
@@ -181,7 +181,8 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
     }
 
     /**
-     * @param array<string, DbValue> $valueInfo
+     * @param array<string, DbValue> $valueInfo a row of the attribute values select, with the entity ID, the
+     *     attribute ID, the value and the store_value of the store, which is null when the store has no value
      * @return $this
      */
     #[\Override]
@@ -212,7 +213,7 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
      * @param string $method
      * @param object $attribute
      * @param string $tableAlias
-     * @param list<string> $condition
+     * @param list<string> $condition the SQL conditions of the join
      * @param string $fieldCode
      * @param string $fieldAlias
      * @return $this

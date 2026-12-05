@@ -23,7 +23,8 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
     /**
      * Modifier Callbacks
      *
-     * @var array<string, string|Closure>
+     * @var array<string, string|Closure> the callback of each modifier, by modifier name. An empty text calls the PHP
+     *     function with the name of the modifier.
      */
     protected array $_modifiers = ['nl2br'  => ''];
 
@@ -105,7 +106,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
     /**
      * Retrieve Block html directive
      *
-     * @param array<int, string> $construction
+     * @param array<int, string> $construction the regex match of the directive
      */
     public function blockDirective(array $construction): string
     {
@@ -155,7 +156,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
     /**
      * Retrieve layout html directive
      *
-     * @param array<int, string> $construction
+     * @param array<int, string> $construction the regex match of the directive
      * @throws Mage_Core_Exception
      */
     public function layoutDirective(array $construction): string
@@ -235,7 +236,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
     /**
      * Retrieve block parameters
      *
-     * @return array<string, string>
+     * @return array<string, string> the parameter values, by parameter name
      */
     protected function _getBlockParameters(string $value): array
     {
@@ -248,7 +249,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
     /**
      * Retrieve Skin URL directive
      *
-     * @param array<int, string> $construction
+     * @param array<int, string> $construction the regex match of the directive
      * @throws Exception
      */
     public function skinDirective(array $construction): string
@@ -266,7 +267,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      * the sanitizer would otherwise strip as inline SVG. Decorative by default (aria-hidden);
      * pass a label to expose it as an image.
      *
-     * @param array<int, string> $construction
+     * @param array<int, string> $construction the regex match of the directive
      */
     public function iconDirective(array $construction): string
     {
@@ -301,7 +302,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      * Write the media query of a breakpoint preset, for the media attribute of a <source>. An
      * unknown preset gets a query that matches no device.
      *
-     * @param array<int, string> $construction
+     * @param array<int, string> $construction the regex match of the directive
      */
     public function breakpointDirective(array $construction): string
     {
@@ -313,7 +314,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
     /**
      * Retrieve media file URL directive
      *
-     * @param array<int, string> $construction
+     * @param array<int, string> $construction the regex match of the directive
      */
     public function mediaDirective(array $construction): string
     {
@@ -325,7 +326,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      * Retrieve store URL directive
      * Support url and direct_url properties
      *
-     * @param array<int, string> $construction
+     * @param array<int, string> $construction the regex match of the directive
      * @throws Mage_Core_Model_Store_Exception
      */
     public function storeDirective(array $construction): string
@@ -357,7 +358,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      * Supported options:
      *     allowed_tags - Comma separated html tags that have not to be converted
      *
-     * @param array<int, string> $construction
+     * @param array<int, string> $construction the regex match of the directive
      */
     public function htmlescapeDirective(array $construction): string
     {
@@ -450,7 +451,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      * {{protocol http="http://url" https="https://url"}
      * also allow additional parameter "store"
      *
-     * @param array<int, string> $construction
+     * @param array<int, string> $construction the regex match of the directive
      * @throws Mage_Core_Model_Store_Exception
      */
     public function protocolDirective(array $construction): string
@@ -474,7 +475,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
     /**
      * Store config directive
      *
-     * @param array<int, string> $construction
+     * @param array<int, string> $construction the regex match of the directive
      * @throws Mage_Core_Model_Store_Exception
      */
     public function configDirective(array $construction): string
@@ -491,7 +492,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
     /**
      * Custom Variable directive
      *
-     * @param array<int, string> $construction
+     * @param array<int, string> $construction the regex match of the directive
      * @throws Mage_Core_Model_Store_Exception
      */
     public function customvarDirective(array $construction): string
@@ -517,7 +518,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      * Syntax: {{inlinecss file=""}}  If this directive is used, the file will be stored on this object so that
      * it can be retrieved later
      *
-     * @param array<int, string> $construction
+     * @param array<int, string> $construction the regex match of the directive
      */
     public function inlinecssDirective(array $construction): string
     {

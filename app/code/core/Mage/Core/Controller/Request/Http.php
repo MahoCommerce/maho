@@ -15,7 +15,10 @@ use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
  *
  * Provides compatibility layer for Mage_Core_Controller_Request_Http while using Symfony HttpFoundation
  *
+ * The route, the controller and the action that the client requested, before a URL rewrite changed them. The
+ * getRequested*Name() methods read them first.
  * @phpstan-type RoutingInfo array{requested_route?: string, requested_controller?: string, requested_action?: string, aliases?: array<string, string>}
+ * The parameters and the module, controller and action names of the request before the first _forward().
  * @phpstan-type BeforeForwardInfo array{params?: array<int|string, mixed>, action_name?: ?string, controller_name?: ?string, module_name?: ?string}
  */
 class Mage_Core_Controller_Request_Http
@@ -49,7 +52,7 @@ class Mage_Core_Controller_Request_Http
     /** @var RoutingInfo */
     protected array $_routingInfo = [];
     protected ?string $_route = null;
-    /** @var array<int|string, array<mixed>|string>|null */
+    /** @var array<int|string, array<mixed>|string>|null the <direct_front_name> node as an array, with the front names as keys */
     protected ?array $_directFrontNames = null;
     protected ?string $_controllerModule = null;
 
@@ -670,7 +673,7 @@ class Mage_Core_Controller_Request_Http
     /**
      * Get all headers
      *
-     * @return array<string, list<string|null>>
+     * @return array<string, list<string|null>> the values of each header, by header name in lowercase
      */
     public function getHeaders(): array
     {
@@ -817,7 +820,7 @@ class Mage_Core_Controller_Request_Http
     /**
      * Get list of front names available with access without store code
      *
-     * @return array<int|string, array<mixed>|string>
+     * @return array<int|string, array<mixed>|string> the <direct_front_name> node as an array, with the front names as keys
      */
     public function getDirectFrontNames(): array
     {
@@ -977,7 +980,7 @@ class Mage_Core_Controller_Request_Http
      * If property was not changed during _forward call null will be returned.
      * If passed name will be null whole state array will be returned.
      *
-     * @return ($name is null ? BeforeForwardInfo : array<int|string, mixed>|string|null)
+     * @return ($name is null ? BeforeForwardInfo : array<int|string, mixed>|string|null) all the values, or the value $name
      */
     public function getBeforeForwardInfo(?string $name = null): array|string|null
     {
