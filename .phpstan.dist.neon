@@ -102,8 +102,6 @@ parameters:
                 - app/code/core/Mage/Log/*
                 - app/code/core/Mage/Page/*
                 - app/code/core/Mage/Rss/*
-                - app/code/core/Mage/Sales/Block/Payment/Info/Billing/Agreement.php
-                - app/code/core/Mage/Sales/Model/Billing/*
                 - app/code/core/Mage/Sales/Model/Order.php
                 - app/code/core/Mage/Sales/Model/Order/Config.php
                 - app/code/core/Mage/Sales/Model/Order/Creditmemo.php
@@ -113,7 +111,6 @@ parameters:
                 - app/code/core/Mage/Sales/Model/Order/Payment/*
                 - app/code/core/Mage/Sales/Model/Order/Pdf/*
                 - app/code/core/Mage/Sales/Model/Order/Shipment.php
-                - app/code/core/Mage/Sales/Model/Order/Shipment/*
                 - app/code/core/Mage/Sales/Model/Order/Status.php
                 - app/code/core/Mage/Sales/Model/Order/Total/Abstract.php
                 - app/code/core/Mage/Sales/Model/Quote.php
