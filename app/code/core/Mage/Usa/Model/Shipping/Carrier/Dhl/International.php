@@ -8,6 +8,9 @@
  * @package Mage_Usa
  */
 
+/**
+ * @phpstan-import-type ContainerFilter from Mage_Usa_Model_Shipping_Carrier_Abstract
+ */
 class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_Shipping_Carrier_Dhl_Abstract implements Mage_Shipping_Model_Carrier_Interface
 {
     /**
@@ -25,7 +28,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     /**
      * Container types that could be customized
      *
-     * @var array
+     * @var list<string>
      */
     #[\Override]
     protected $_customizableContainerTypes = [self::DHL_CONTENT_TYPE_NON_DOC];
@@ -68,14 +71,14 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     /**
      * Errors placeholder
      *
-     * @var array
+     * @var array<int|string, string> the error messages, by error code
      */
-    protected $_errors = [];
+    protected array $_errors = [];
 
     /**
      * Dhl rates result
      *
-     * @var array|null
+     * @var list<array{service: string, data: array{term: string|false, price_total: float|string}}>|null
      */
     #[\Override]
     protected $_rates = [];
@@ -113,9 +116,9 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     /**
      * Request variables array
      *
-     * @var array
+     * @var array<string, array{code: string, setCode: string}>
      */
-    protected $_requestVariables = [
+    protected array $_requestVariables = [
         'id'                => ['code' => 'dhl_id',                'setCode' => 'id'],
         'password'          => ['code' => 'dhl_password',          'setCode' => 'password'],
         'account'           => ['code' => 'dhl_account',           'setCode' => 'account_nbr'],
@@ -363,10 +366,10 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     /**
      * Get allowed shipping methods
      *
-     * @return array
+     * @return array<string, string|false> the names of the shipping methods by method code, or false for a code that has no name
      */
     #[\Override]
-    public function getAllowedMethods()
+    public function getAllowedMethods(): array
     {
         $contentType = $this->getConfigData('content_type');
         if ($this->_isDomestic) {
@@ -446,10 +449,10 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     /**
      * Returns DHL shipment methods (depending on package content type, if necessary)
      *
-     * @param string $doc Package content type (doc/non-doc) see DHL_CONTENT_TYPE_* constants
-     * @return array
+     * @param ?string $doc Package content type (doc/non-doc) see DHL_CONTENT_TYPE_* constants
+     * @return array<int|string, string> the names of the DHL products, by product code
      */
-    public function getDhlProducts($doc)
+    public function getDhlProducts(?string $doc): array
     {
         $docType = [
             '2' => Mage::helper('usa')->__('Easy shop'),
@@ -505,9 +508,8 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
      * Returns title of DHL shipping method by its code
      *
      * @param string $code One-symbol code (see getDhlProducts())
-     * @return bool
      */
-    public function getDhlProductTitle($code)
+    public function getDhlProductTitle(string $code): string|false
     {
         $contentType = $this->getConfigData('content_type');
         $dhlProducts = $this->getDhlProducts($contentType);
@@ -548,9 +550,9 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     /**
      * Prepare items to pieces
      *
-     * @return array
+     * @return list<float> The weight of each piece
      */
-    protected function _getAllItems()
+    protected function _getAllItems(): array
     {
         $allItems   = $this->_request->getAllItems();
         $fullItems  = [];
@@ -1156,10 +1158,10 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     /**
      * Return container types of carrier
      *
-     * @return array
+     * @return array<string, string>
      */
     #[\Override]
-    public function getContainerTypes(?\Maho\DataObject $params = null)
+    public function getContainerTypes(?\Maho\DataObject $params = null): array
     {
         return [
             self::DHL_CONTENT_TYPE_DOC      => Mage::helper('usa')->__('Documents'),
@@ -1529,9 +1531,9 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     /**
      * Send request for tracking
      *
-     * @param array $trackings
+     * @param array<string> $trackings
      */
-    protected function _getXMLTracking($trackings): void
+    protected function _getXMLTracking(array $trackings): void
     {
         $xmlStr = '<?xml version="1.0" encoding="UTF-8"?>'
             . '<req:KnownTrackingRequest'
@@ -1601,10 +1603,9 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     /**
      * Parse xml tracking response
      *
-     * @param array $trackings
-     * @param string $response
+     * @param array<string> $trackings
      */
-    protected function _parseXmlTrackingResponse($trackings, $response): void
+    protected function _parseXmlTrackingResponse(array $trackings, string $response): void
     {
         $errorTitle = Mage::helper('usa')->__('Unable to retrieve tracking');
         $resultArr = [];

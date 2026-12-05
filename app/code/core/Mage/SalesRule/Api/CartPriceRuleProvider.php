@@ -198,10 +198,10 @@ final class CartPriceRuleProvider extends \Maho\ApiPlatform\Provider
         $dto->simpleFreeShipping = (int) $rule->getSimpleFreeShipping();
         $dto->timesUsed = (int) $rule->getTimesUsed();
 
-        $labels = (array) $rule->getStoreLabels();
+        $labels = $rule->getStoreLabels();
         ksort($labels);
         foreach ($labels as $storeId => $label) {
-            $dto->storeLabels[] = ['storeId' => (int) $storeId, 'label' => (string) $label];
+            $dto->storeLabels[] = ['storeId' => $storeId, 'label' => $label];
         }
 
         $primaryCouponId = $rule->hasData('primary_coupon_id') ? $rule->getData('primary_coupon_id') : $rule->getPrimaryCoupon()->getId();

@@ -75,9 +75,9 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Grid extends Mage_Adminhtml_Bl
     /**
      * Retrieve array (widget_type => widget_name) of available widgets
      *
-     * @return array
+     * @return array<string, string>
      */
-    public function getTypesOptionsArray()
+    public function getTypesOptionsArray(): array
     {
         $widgets = [];
         $widgetsOptionsArr = Mage::getModel('widget/widget_instance')->getWidgetsOptionArray();
@@ -90,9 +90,9 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Grid extends Mage_Adminhtml_Bl
     /**
      * Retrieve design package/theme options array
      *
-     * @return array
+     * @return array<int|string, string> the labels of the themes, by package and theme
      */
-    public function getPackageThemeOptionsArray()
+    public function getPackageThemeOptionsArray(): array
     {
         $packageThemeArray = [];
         $packageThemeOptions = Mage::getModel('core/design_source_design')

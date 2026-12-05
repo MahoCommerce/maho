@@ -10,6 +10,9 @@
 
 declare(strict_types=1);
 
+/**
+ * @phpstan-import-type LinkSettings from Mage_CatalogIndex_Model_Data_Abstract
+ */
 class Mage_CatalogIndex_Model_Data_Configurable extends Mage_CatalogIndex_Model_Data_Abstract
 {
     /**
@@ -52,10 +55,10 @@ class Mage_CatalogIndex_Model_Data_Configurable extends Mage_CatalogIndex_Model_
     /**
      * Get child link table and field settings
      *
-     * @return mixed
+     * @return LinkSettings
      */
     #[\Override]
-    protected function _getLinkSettings()
+    protected function _getLinkSettings(): array
     {
         return [
             'table' => 'catalog/product_super_link',

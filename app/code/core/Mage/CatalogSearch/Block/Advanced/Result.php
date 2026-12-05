@@ -14,6 +14,8 @@ declare(strict_types=1);
  * Advanced search result
  *
  * @package    Mage_CatalogSearch
+ *
+ * @phpstan-import-type SearchCriteria from Mage_CatalogSearch_Model_Advanced
  */
 class Mage_CatalogSearch_Block_Advanced_Result extends Mage_Core_Block_Template
 {
@@ -115,9 +117,9 @@ class Mage_CatalogSearch_Block_Advanced_Result extends Mage_Core_Block_Template
     }
 
     /**
-     * @return array
+     * @return array{left: list<SearchCriteria>, right: list<SearchCriteria>}
      */
-    public function getSearchCriterias()
+    public function getSearchCriterias(): array
     {
         $searchCriterias = $this->getSearchModel()->getSearchCriterias();
         $middle = (int) ceil(count($searchCriterias) / 2);

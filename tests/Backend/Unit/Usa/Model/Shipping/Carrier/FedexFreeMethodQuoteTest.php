@@ -61,7 +61,7 @@ final class FedexFreeMethodQuoteProbe extends Mage_Usa_Model_Shipping_Carrier_Fe
     }
 
     #[\Override]
-    protected function _doRatesRequest($purpose)
+    protected function _doRatesRequest(string $purpose): array
     {
         $this->calls[] = [
             'purpose' => (string) $purpose,

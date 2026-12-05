@@ -11,11 +11,11 @@
 class Mage_Admin_Helper_Block extends Mage_Core_Helper_Abstract
 {
     /**
-     * Types cache
+     * Types cache, by block type
      *
-     * @var array
+     * @var array<string, int>
      */
-    protected $_allowedTypes;
+    protected array $_allowedTypes;
 
     public function __construct()
     {
@@ -37,9 +37,9 @@ class Mage_Admin_Helper_Block extends Mage_Core_Helper_Abstract
     /**
      *  Get disallowed names for block
      *
-     * @return array
+     * @return list<string>
      */
-    public function getDisallowedBlockNames()
+    public function getDisallowedBlockNames(): array
     {
         return Mage::getResourceModel('admin/block')->getDisallowedBlockNames();
     }

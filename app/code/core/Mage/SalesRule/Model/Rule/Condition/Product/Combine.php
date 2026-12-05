@@ -10,6 +10,7 @@
 
 /**
  * @phpstan-import-type ChildSelectOption from Mage_Rule_Model_Condition_Abstract
+ * @phpstan-import-type SelectOption from Mage_Rule_Model_Condition_Abstract
  */
 class Mage_SalesRule_Model_Rule_Condition_Product_Combine extends Mage_Rule_Model_Condition_Combine
 {
@@ -29,10 +30,10 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Combine extends Mage_Rule_Mode
     public const string PRODUCT_ATTRIBUTES_TYPE_ISSET = 'product_attribute_isset';
 
     /**
-     * Products attributes info
-     * @var array|null
+     * Products attributes info, by condition group and by condition key
+     * @var array<string, array<string, SelectOption>>|null
      */
-    protected $_productAttributesInfo = null;
+    protected ?array $_productAttributesInfo = null;
 
     /**
      * Initialize and retrieve a helper instance
@@ -80,11 +81,10 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Combine extends Mage_Rule_Mode
 
     /**
      * Retrieve a conditions by group_id
-     * @param string $conditionsGroup
      *
-     * @return array
+     * @return array<string, SelectOption>
      */
-    protected function _getAttributeConditions($conditionsGroup)
+    protected function _getAttributeConditions(string $conditionsGroup): array
     {
         $this->_initializeProductAttributesInfo();
         return array_key_exists($conditionsGroup, $this->_productAttributesInfo)
