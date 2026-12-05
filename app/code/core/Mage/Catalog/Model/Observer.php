@@ -178,13 +178,8 @@ class Mage_Catalog_Model_Observer
 
     /**
      * Recursively adds categories to top menu
-     *
-     * @param \Maho\Data\Tree\Node\Collection|array $categories
-     * @param \Maho\Data\Tree\Node $parentCategoryNode
-     * @param Mage_Page_Block_Html_Topmenu $menuBlock
-     * @param bool $addTags
      */
-    protected function _addCategoriesToMenu($categories, $parentCategoryNode, $menuBlock, $addTags = false): void
+    protected function _addCategoriesToMenu(\Maho\Data\Tree\Node\Collection $categories, \Maho\Data\Tree\Node $parentCategoryNode, Mage_Page_Block_Html_Topmenu $menuBlock, bool $addTags = false): void
     {
         $categoryModel = Mage::getModel('catalog/category');
         foreach ($categories as $category) {

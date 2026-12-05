@@ -64,9 +64,9 @@ class Mage_Catalog_Model_Product_Visibility extends \Maho\DataObject
     /**
      * Retrieve visible in catalog ids array
      *
-     * @return array
+     * @return list<int>
      */
-    public static function getVisibleInCatalogIds()
+    public static function getVisibleInCatalogIds(): array
     {
         return [self::VISIBILITY_IN_CATALOG, self::VISIBILITY_BOTH];
     }
@@ -74,9 +74,9 @@ class Mage_Catalog_Model_Product_Visibility extends \Maho\DataObject
     /**
      * Retrieve visible in search ids array
      *
-     * @return array
+     * @return list<int>
      */
-    public static function getVisibleInSearchIds()
+    public static function getVisibleInSearchIds(): array
     {
         return [self::VISIBILITY_IN_SEARCH, self::VISIBILITY_BOTH];
     }
@@ -84,9 +84,9 @@ class Mage_Catalog_Model_Product_Visibility extends \Maho\DataObject
     /**
      * Retrieve visible in site ids array
      *
-     * @return array
+     * @return list<int>
      */
-    public static function getVisibleInSiteIds()
+    public static function getVisibleInSiteIds(): array
     {
         return [self::VISIBILITY_IN_SEARCH, self::VISIBILITY_IN_CATALOG, self::VISIBILITY_BOTH];
     }
@@ -94,9 +94,9 @@ class Mage_Catalog_Model_Product_Visibility extends \Maho\DataObject
     /**
      * Retrieve option array
      *
-     * @return array
+     * @return array<int, string> the labels, by visibility
      */
-    public static function getOptionArray()
+    public static function getOptionArray(): array
     {
         return [
             self::VISIBILITY_NOT_VISIBLE => Mage::helper('catalog')->__('Not Individually'),
@@ -106,6 +106,9 @@ class Mage_Catalog_Model_Product_Visibility extends \Maho\DataObject
         ];
     }
 
+    /**
+     * @return array<int, string>
+     */
     public static function toOptionArray(): array
     {
         return self::getOptionArray();
@@ -114,9 +117,9 @@ class Mage_Catalog_Model_Product_Visibility extends \Maho\DataObject
     /**
      * Retrieve all options
      *
-     * @return array
+     * @return array<int, array{value: '', label: ''}|string>
      */
-    public static function getAllOption()
+    public static function getAllOption(): array
     {
         $options = self::getOptionArray();
         array_unshift($options, ['value' => '', 'label' => '']);
@@ -126,9 +129,9 @@ class Mage_Catalog_Model_Product_Visibility extends \Maho\DataObject
     /**
      * Retireve all options
      *
-     * @return array
+     * @return list<array{value: int|'', label: string}>
      */
-    public static function getAllOptions()
+    public static function getAllOptions(): array
     {
         $res = [];
         $res[] = ['value' => '', 'label' => Mage::helper('catalog')->__('-- Please Select --')];

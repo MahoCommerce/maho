@@ -1,6 +1,7 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2022-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -26,10 +27,10 @@ class Mage_Catalog_Model_Layer_State extends \Maho\DataObject
     /**
      * Set layer state filter items
      *
-     * @param   array $filters
-     * @return  Mage_Catalog_Model_Layer_State
+     * @param list<Mage_Catalog_Model_Layer_Filter_Item> $filters
+     * @return $this
      */
-    public function setFilters($filters)
+    public function setFilters($filters): static
     {
         if (!is_array($filters)) {
             Mage::throwException(Mage::helper('catalog')->__('The filters must be an array.'));
@@ -41,9 +42,9 @@ class Mage_Catalog_Model_Layer_State extends \Maho\DataObject
     /**
      * Get applied to layer filter items
      *
-     * @return array
+     * @return list<Mage_Catalog_Model_Layer_Filter_Item>
      */
-    public function getFilters()
+    public function getFilters(): array
     {
         $filters = $this->getData('filters');
         if (is_null($filters)) {
