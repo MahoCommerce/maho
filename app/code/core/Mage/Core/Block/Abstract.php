@@ -1089,7 +1089,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
     /**
      * Retrieve formatting time
      *
-     * @param   string|DateTime|null $time
+     * @param   string|DateTimeInterface|null $time
      * @param   string $format
      * @param   bool $showDate
      * @return  string
