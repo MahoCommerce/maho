@@ -8,6 +8,9 @@
  * @package Mage_Tax
  */
 
+/**
+ * @phpstan-import-type PdfTotal from Mage_Sales_Model_Order_Pdf_Total_Default
+ */
 class Mage_Tax_Model_Sales_Pdf_Grandtotal extends Mage_Sales_Model_Order_Pdf_Total_Default
 {
     /**
@@ -20,7 +23,7 @@ class Mage_Tax_Model_Sales_Pdf_Grandtotal extends Mage_Sales_Model_Order_Pdf_Tot
      *  ]
      * ]
      *
-     * @return list<array{amount: string, label: string, font_size: int|string, ...<string, mixed>}>
+     * @return list<PdfTotal>
      */
     #[\Override]
     public function getTotalsForDisplay(): array
