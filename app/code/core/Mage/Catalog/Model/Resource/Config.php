@@ -8,6 +8,9 @@
  * @package Mage_Catalog
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Catalog_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abstract
 {
     /**
@@ -69,9 +72,9 @@ class Mage_Catalog_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abs
     /**
      * Retrieve Product Attributes Used in Catalog Product listing
      *
-     * @return array
+     * @return list<array<string, DbValue>>
      */
-    public function getAttributesUsedInListing()
+    public function getAttributesUsedInListing(): array
     {
         $adapter = $this->_getReadAdapter();
         $storeLabelExpr = $adapter->getCheckSql('al.value IS NOT NULL', 'al.value', 'main_table.frontend_label');
@@ -96,9 +99,9 @@ class Mage_Catalog_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abs
     /**
      * Retrieve Used Product Attributes for Catalog Product Listing Sort By
      *
-     * @return array
+     * @return list<array<string, DbValue>>
      */
-    public function getAttributesUsedForSortBy()
+    public function getAttributesUsedForSortBy(): array
     {
         $adapter = $this->_getReadAdapter();
         $storeLabelExpr = $adapter->getCheckSql('al.value IS NULL', 'main_table.frontend_label', 'al.value');

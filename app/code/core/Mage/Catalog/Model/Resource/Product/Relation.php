@@ -19,11 +19,10 @@ class Mage_Catalog_Model_Resource_Product_Relation extends Mage_Core_Model_Resou
     /**
      * Save (rebuild) product relations
      *
-     * @param int $parentId
-     * @param array $childIds
+     * @param array<int|string> $childIds
      * @return $this
      */
-    public function processRelations($parentId, $childIds)
+    public function processRelations(int|string $parentId, array $childIds): static
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getMainTable(), ['child_id'])
