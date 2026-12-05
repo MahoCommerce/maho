@@ -12,7 +12,16 @@ declare(strict_types=1);
 
 /**
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
- * @phpstan-type NewDataValue scalar|list<int|string>|null
+ * A value that an indexer stores on the event in _registerEvent(), to read it back at reindex time. It is one of:
+ * - a flag, such as true for 'reindex_eav' or 1 for 'reindex_attribute'
+ * - an ID, such as the product ID or the entity_pk of the event
+ * - a code, such as a product type or an attribute index type
+ * - a list of IDs, such as the product IDs of a mass action. Request input gives them as strings.
+ * - null, when the source of the value has no data, such as the website IDs of a mass action
+ * The event saves the values as JSON in the new_data column.
+ * @phpstan-type NewDataValue bool|int|string|list<int|string>|null
+ * The data of the event: the values by key. When an indexer sets a data namespace (its class name), its values
+ * are under the namespace key, so that two indexers can use the same key.
  * @phpstan-type NewData array<string, NewDataValue|array<string, NewDataValue>>
  *
  * @method Mage_Index_Model_Resource_Event _getResource()
@@ -235,22 +244,19 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Add new values to new data array (overwrite if value with same key exist)
+     * Store $value under $key in the data of the event, in the data namespace when one is set. A value that
+     * the key already has is replaced.
      *
-     * @param NewData|string $key
-     * @param NewDataValue|array<string, NewDataValue> $value
+     * @param NewDataValue $value
      */
-    public function addNewData(array|string $key, array|string|int|float|bool|null $value = null): static
+    public function addNewData(string $key, bool|int|string|array|null $value = null): static
     {
         $newData = $this->getNewData(false);
-        if (!is_array($key)) {
-            $key = [$key => $value];
-        }
         if ($this->_dataNamespace) {
             $newData[$this->_dataNamespace] ??= [];
-            $newData[$this->_dataNamespace] = array_merge($newData[$this->_dataNamespace], $key);
+            $newData[$this->_dataNamespace][$key] = $value;
         } else {
-            $newData = array_merge($newData, $key);
+            $newData[$key] = $value;
         }
         $this->setNewData($newData);
         return $this;

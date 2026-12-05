@@ -125,9 +125,9 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Main_Layout extends M
      * - Products (product types depend on configuration)
      * - Generic (predefined) pages (all pages and single layout update)
      *
-     * @return array
+     * @return list<array{value: string|list<array{value: string, label: string}>, label: string}>
      */
-    protected function _getDisplayOnOptions()
+    protected function _getDisplayOnOptions(): array
     {
         $options = [];
         $options[] = [
@@ -181,9 +181,9 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Main_Layout extends M
     /**
      * Generate array of parameters for every container type to create html template
      *
-     * @return array
+     * @return array<string, array{label: string, code: string, name: string, layout_handle: string, is_anchor_only: int|string, product_type_id: string}>
      */
-    public function getDisplayOnContainers()
+    public function getDisplayOnContainers(): array
     {
         $container = [];
         $container['anchor'] = [
@@ -274,9 +274,9 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Main_Layout extends M
     /**
      * Prepare and retrieve page groups data of widget instance
      *
-     * @return array
+     * @return list<array<string, int|string|null>> the "Display on" rules for the form, with the keys page_id, group, block, for_value, layout_handle, <group>_entities and template
      */
-    public function getPageGroups()
+    public function getPageGroups(): array
     {
         $widgetInstance = $this->getWidgetInstance();
         $pageGroups = [];

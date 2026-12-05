@@ -8,15 +8,17 @@
  * @package Mage_CatalogSearch
  */
 
+/**
+ * @phpstan-import-type SearchCondition from Mage_CatalogSearch_Model_Resource_Advanced
+ */
 class Mage_CatalogSearch_Model_Resource_Advanced_Collection extends Mage_Catalog_Model_Resource_Product_Collection
 {
     /**
      * Add not indexable fields to search
      *
-     * @param array $fields
-     * @return $this
+     * @param array<string, array<int|string, SearchCondition>> $fields the conditions by table and attribute
      */
-    public function addFieldsToFilter($fields)
+    public function addFieldsToFilter(array $fields): static
     {
         if ($fields) {
             $previousSelect = null;

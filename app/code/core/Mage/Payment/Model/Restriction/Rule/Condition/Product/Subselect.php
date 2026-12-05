@@ -23,12 +23,11 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Subselect extends Ma
     /**
      * Load array
      *
-     * @param array $arr
+     * @param array<string, mixed> $arr
      * @param string $key
-     * @return $this
      */
     #[\Override]
-    public function loadArray($arr, $key = 'conditions')
+    public function loadArray($arr, $key = 'conditions'): static
     {
         $this->setAttribute($arr['attribute']);
         $this->setOperator($arr['operator']);
