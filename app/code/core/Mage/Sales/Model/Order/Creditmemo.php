@@ -50,7 +50,7 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
     public const string HISTORY_ENTITY_NAME = 'creditmemo';
 
     /**
-     * @var array<int, string>|null
+     * @var array<int, string>|null the label of each credit memo state, by state ID
      */
     protected static ?array $_states = null;
 
@@ -72,7 +72,7 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
     /**
      * Calculator instances for delta rounding of prices
      *
-     * @var array<string, Mage_Core_Model_Calculator>
+     * @var array<string, Mage_Core_Model_Calculator> the rounding calculator of each amount type, by type
      */
     protected array $_calculators = [];
 
@@ -469,7 +469,7 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
     /**
      * Retrieve Creditmemo states array
      *
-     * @return array<int, string>
+     * @return array<int, string> the label of each credit memo state, by state ID
      */
     public static function getStates(): array
     {
@@ -853,7 +853,7 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
     /**
      * Get creditmemos collection filtered by $filter
      *
-     * @param array<string, int|string|SqlCondition|null>|null $filter
+     * @param array<string, int|string|SqlCondition|null>|null $filter the filter of each field, by field name, as the API sends it
      */
     public function getFilteredCollectionItems(?array $filter = null): Mage_Sales_Model_Resource_Order_Creditmemo_Collection
     {

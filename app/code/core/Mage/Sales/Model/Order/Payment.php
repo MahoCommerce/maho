@@ -67,6 +67,9 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
     /**
      * Transactions registry to spare resource calls
      * [txn_id => sales/order_payment_transaction]
+     * A txn_id is the transaction ID of the payment gateway, so a numeric one is an int key. false marks a txn_id
+     * that has no transaction.
+     *
      * @var array<int|string, Mage_Sales_Model_Order_Payment_Transaction|false>
      */
     protected array $_transactionsLookup = [];
@@ -86,7 +89,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
     /**
      * Transaction addditional information container
      *
-     * @var array<string, string|bool|null>
+     * @var array<string, string|bool|null> the additional information of the next transaction, by key
      */
     protected array $_transactionAdditionalInfo = [];
 
@@ -1220,7 +1223,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * Totals updater utility method
      * Updates self totals by keys in data ['key' => $delta]
      *
-     * @param array<string, float|int|null> $data
+     * @param array<string, float|int|null> $data the amount to add to each total of the payment, by field name
      */
     protected function _updateTotals(array $data): void
     {

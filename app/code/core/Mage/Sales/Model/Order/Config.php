@@ -13,7 +13,7 @@ class Mage_Sales_Model_Order_Config extends Mage_Core_Model_Config_Base
     /**
      * Statuses per state array
      *
-     * @var array<string, array<string, string>|list<string>>
+     * @var array<string, array<string, string>|list<string>> the statuses of each state, with or without labels, by the cache key of the state
      */
     protected array $_stateStatuses = [];
 
@@ -107,7 +107,7 @@ class Mage_Sales_Model_Order_Config extends Mage_Core_Model_Config_Base
     /**
      * Retrieve all statuses
      *
-     * @return array<string, string>
+     * @return array<string, string> the label of each status, by status code
      */
     public function getStatuses(): array
     {
@@ -118,7 +118,7 @@ class Mage_Sales_Model_Order_Config extends Mage_Core_Model_Config_Base
     /**
      * Order states getter
      *
-     * @return array<string, string>
+     * @return array<string, string> the label of each state, by state code
      */
     public function getStates(): array
     {

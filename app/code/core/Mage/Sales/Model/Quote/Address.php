@@ -23,8 +23,23 @@ declare(strict_types=1);
  * @method $this unsSubtotalInclTax()
  *
  * @phpstan-import-type AppliedRate from Mage_Tax_Model_Resource_Calculation
+ * One fixed product tax (FPT) as a rate of an applied tax.
+ * - code: the code of the FPT attribute
+ * - percent: always null, because a fixed tax has no percent
+ * - priority: the order of calculation, negative so that the fixed tax comes first
+ * - base_real_amount: the row amount in the base currency
  * @phpstan-type FixedTaxRate array{code: string, title: string, percent: null, position: int, priority: int, amount: float|int, base_amount: float|int, base_real_amount: float|int}
+ * One tax that the address applies, with the rates that make it.
+ * - percent: the sum of the percents of the rates, null for a fixed product tax
+ * - id: the codes of the rates, joined, or the code of the FPT attribute
+ * - process: the order in which the tax applies
+ * - hidden: true when the store adds the fixed product tax to the subtotal
  * @phpstan-type AppliedTax array{rates: list<AppliedRate|FixedTaxRate>, percent: float|null, id: string, process: int, amount: float|int, base_amount: float|int, hidden?: bool, base_real_amount?: string}
+ * One total of the address, as the totals block shows it.
+ * - code: the code of the total, such as subtotal or tax
+ * - area: the area of the totals block, such as footer, null for the default area
+ * - full_info: the taxes of a tax total, by tax ID
+ * - value_incl_tax, value_excl_tax: the value with and without tax, when the store shows both
  * @phpstan-type TotalData array{code: string, title: string, value: float|null, area?: string|null, full_info?: array<int|string, AppliedTax>, value_incl_tax?: float|null, value_excl_tax?: float|null, giftcard_codes?: string}
  */
 class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstract
@@ -91,14 +106,14 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
     /**
      * Total amounts
      *
-     * @var array<string, float|int>
+     * @var array<string, float|int> the amount of each total, by total code
      */
     protected array $_totalAmounts = [];
 
     /**
      * Total base amounts
      *
-     * @var array<string, float|int>
+     * @var array<string, float|int> the base amount of each total, by total code
      */
     protected array $_baseTotalAmounts = [];
 
@@ -783,7 +798,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
     /**
      * Retrieve total models
      *
-     * @return array<int, Mage_Sales_Model_Quote_Address_Total_Abstract>
+     * @return array<int, Mage_Sales_Model_Quote_Address_Total_Abstract> the total collectors, in the order in which they run
      */
     #[\Deprecated]
     public function getTotalModels(): array
@@ -873,7 +888,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
     /**
      * Retrieve applied taxes
      *
-     * @return array<int|string, AppliedTax>
+     * @return array<int|string, AppliedTax> the taxes of the address, by tax ID
      */
     public function getAppliedTaxes(): array
     {
@@ -892,7 +907,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
     /**
      * Set applied taxes
      *
-     * @param array<int|string, AppliedTax> $data
+     * @param array<int|string, AppliedTax> $data the taxes of the address, by tax ID
      */
     public function setAppliedTaxes(array $data): static
     {
@@ -1010,7 +1025,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
     /**
      * Get all total amount values
      *
-     * @return array<string, float|int>
+     * @return array<string, float|int> the amount of each total, by total code
      */
     public function getAllTotalAmounts(): array
     {
@@ -1020,7 +1035,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
     /**
      * Get all total amount values in base currency
      *
-     * @return array<string, float|int>
+     * @return array<string, float|int> the base amount of each total, by total code
      */
     public function getAllBaseTotalAmounts(): array
     {
@@ -1308,7 +1323,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
     }
 
     /**
-     * @param array<int, float>|null $value
+     * @param array<int, float>|null $value the base amount that each cart fixed rule can still discount, by rule ID
      */
     public function setCartFixedRules(?array $value): static
     {
@@ -1432,7 +1447,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
     }
 
     /**
-     * @param array<int, string>|null $value
+     * @param array<int, string>|null $value the discount label of each rule, by rule ID
      */
     public function setDiscountDescriptionArray(?array $value): static
     {
@@ -1625,7 +1640,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
     }
 
     /**
-     * @param array<string, array<int|string, float>>|null $value
+     * @param array<string, array<int|string, float>>|null $value the rounding delta of each price type and tax rate
      */
     public function setRoundingDeltas(?array $value): static
     {

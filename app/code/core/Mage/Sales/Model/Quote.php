@@ -77,7 +77,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     /**
      * Different groups of error infos
      *
-     * @var array<string, Mage_Sales_Model_Status_List>
+     * @var array<string, Mage_Sales_Model_Status_List> the error information of the quote, by error type
      */
     protected array $_errorInfoGroups = [];
 
@@ -136,7 +136,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     /**
      * Get all available store ids for quote
      *
-     * @return array<int, int>
+     * @return array<int, int> the IDs of the store views that share the quote
      */
     public function getSharedStoreIds(): array
     {
@@ -2324,7 +2324,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param array<int, int>|null $value
+     * @param array<int, int>|null $value the IDs of the store views that share the quote
      */
     public function setSharedStoreIds(?array $value): static
     {
@@ -2392,7 +2392,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @return array<int|string, list<CalculationStep>>|null The tax steps of each quote item, by quote item ID
+     * @return array<int|string, list<CalculationStep>>|null The tax steps of each quote item, by quote item ID, '' for an item that is not saved yet
      */
     public function getTaxesForItems(): ?array
     {
@@ -2400,7 +2400,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param array<int|string, list<CalculationStep>>|null $value
+     * @param array<int|string, list<CalculationStep>>|null $value the tax steps of each quote item, by quote item ID, '' for an item that is not saved yet
      */
     public function setTaxesForItems(?array $value): static
     {

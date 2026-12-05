@@ -59,7 +59,7 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
     /**
      * Child transactions, assoc array of transaction_id => instance
      *
-     * @var array<int, Mage_Sales_Model_Order_Payment_Transaction>|null
+     * @var array<int, Mage_Sales_Model_Order_Payment_Transaction>|null the child transactions, by transaction ID
      */
     protected ?array $_children = null;
 
@@ -67,6 +67,7 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
      * Child transactions, assoc array of txn_id => instance
      * Filled only in case when all child transactions have txn_id
      * Used for quicker search of child transactions using isset() as opposite to foreaching $_children
+     * A txn_id is the transaction ID of the payment gateway, so a numeric one is an int key.
      *
      * @var array<int|string, Mage_Sales_Model_Order_Payment_Transaction>|null
      */
@@ -210,7 +211,7 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
      * Load the child transactions of this transaction and return them by transaction ID. When $type is not null,
      * return only the children of the transaction type $type.
      *
-     * @return array<int, Mage_Sales_Model_Order_Payment_Transaction>
+     * @return array<int, Mage_Sales_Model_Order_Payment_Transaction> the child transactions, by transaction ID
      */
     public function getChildTransactions(?string $type = null): array
     {
@@ -671,7 +672,7 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
     /**
      * Retrieve transaction types
      *
-     * @return array<string, string>
+     * @return array<string, string> the label of each transaction type, by type code
      */
     public function getTransactionTypes(): array
     {

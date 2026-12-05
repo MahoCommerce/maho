@@ -21,7 +21,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
     public const int STATUS_CANCELED = 2;
 
     /**
-     * @var array<int, string>|null
+     * @var array<int, string>|null the label of each shipment status, by status ID
      */
     protected static ?array $_statuses = null;
 
@@ -191,7 +191,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
     /**
      * Retrieve the shipment status id => label map
      *
-     * @return array<int, string>
+     * @return array<int, string> the label of each shipment status, by status ID
      */
     public static function getStatuses(): array
     {

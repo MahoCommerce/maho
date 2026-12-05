@@ -35,7 +35,7 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
     protected $_eventObject = 'item';
 
     /**
-     * @var array<int, string>|null
+     * @var array<int, string>|null the label of each item status, by status ID
      */
     protected static ?array $_statuses = null;
 
@@ -397,7 +397,7 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
     /**
      * Retrieve order item statuses array
      *
-     * @return array<int, string>
+     * @return array<int, string> the label of each item status, by status ID
      */
     public static function getStatuses(): array
     {

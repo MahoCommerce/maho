@@ -187,8 +187,8 @@ abstract class Mage_Sales_Model_Order_Pdf_Abstract extends \Maho\DataObject
     /**
      * Compare the totals $a and $b of the configuration global/pdf/totals by their sort_order.
      *
-     * @param array<string, string> $a
-     * @param array<string, string> $b
+     * @param array<string, string> $a the PDF settings of a total, with its sort_order
+     * @param array<string, string> $b the PDF settings of a total, with its sort_order
      */
     protected function _sortTotalsList(array $a, array $b): int
     {
