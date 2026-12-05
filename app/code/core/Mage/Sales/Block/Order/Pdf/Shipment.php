@@ -85,6 +85,9 @@ class Mage_Sales_Block_Order_Pdf_Shipment extends Mage_Sales_Block_Order_Pdf_Abs
         return $this->_order ? $this->_order->getShippingDescription() : '';
     }
 
+    /**
+     * @return list<Mage_Sales_Model_Order_Shipment_Item>
+     */
     public function getItems(): array
     {
         $items = [];
@@ -116,6 +119,9 @@ class Mage_Sales_Block_Order_Pdf_Shipment extends Mage_Sales_Block_Order_Pdf_Abs
         return $renderer->toHtml();
     }
 
+    /**
+     * @return list<array{title: ?string, number: ?string}>
+     */
     public function getTracking(): array
     {
         $tracks = [];

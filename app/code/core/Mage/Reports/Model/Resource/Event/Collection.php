@@ -8,6 +8,8 @@
  * @package Mage_Reports
  */
 
+declare(strict_types=1);
+
 /**
  * @method Mage_Reports_Model_Resource_Event _getResource()
  * @method Mage_Reports_Model_Resource_Event getResource()
@@ -17,9 +19,9 @@ class Mage_Reports_Model_Resource_Event_Collection extends Mage_Core_Model_Resou
     /**
      * Store Ids
      *
-     * @var array
+     * @var array<int|string|null>|null
      */
-    protected $_storeIds;
+    protected ?array $_storeIds = null;
 
     /**
      * Use analytic function flag
@@ -39,9 +41,9 @@ class Mage_Reports_Model_Resource_Event_Collection extends Mage_Core_Model_Resou
     /**
      * Add store ids filter
      *
-     * @return $this
+     * @param array<int|string|null> $storeIds
      */
-    public function addStoreFilter(array $storeIds)
+    public function addStoreFilter(array $storeIds): static
     {
         $this->_storeIds = $storeIds;
         return $this;
@@ -50,14 +52,9 @@ class Mage_Reports_Model_Resource_Event_Collection extends Mage_Core_Model_Resou
     /**
      * Add recently filter
      *
-     * @param int $typeId
-     * @param int $subjectId
-     * @param int $subtype
-     * @param int|array $ignore
-     * @param int $limit
-     * @return $this
+     * @param list<int> $ignore The IDs of the objects to leave out
      */
-    public function addRecentlyFiler($typeId, $subjectId, $subtype = 0, $ignore = null, $limit = 15)
+    public function addRecentlyFiler(int $typeId, ?int $subjectId, int $subtype = 0, array $ignore = [], int $limit = 15): static
     {
         $stores = $this->getResource()->getCurrentStoreIds($this->_storeIds);
         $select = $this->getSelect();
@@ -77,11 +74,7 @@ class Mage_Reports_Model_Resource_Event_Collection extends Mage_Core_Model_Resou
             ->where('subtype = ?', $subtype)
             ->where('store_id IN(?)', $stores);
         if ($ignore) {
-            if (is_array($ignore)) {
-                $select->where('object_id NOT IN(?)', $ignore);
-            } else {
-                $select->where('object_id <> ?', $ignore);
-            }
+            $select->where('object_id NOT IN(?)', $ignore);
         }
         $select->group('object_id')
             ->limit($limit);

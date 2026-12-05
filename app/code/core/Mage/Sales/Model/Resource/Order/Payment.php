@@ -10,11 +10,6 @@
 
 class Mage_Sales_Model_Resource_Order_Payment extends Mage_Sales_Model_Resource_Order_Abstract
 {
-    /**
-     * Serializeable field: additional_information
-     *
-     * @var array
-     */
     #[\Override]
     protected $_serializableFields   = [
         'additional_information' => [null, []],

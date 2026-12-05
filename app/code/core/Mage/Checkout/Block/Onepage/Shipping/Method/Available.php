@@ -10,14 +10,15 @@
 
 class Mage_Checkout_Block_Onepage_Shipping_Method_Available extends Mage_Checkout_Block_Onepage_Abstract
 {
+    /** @var array<string, list<Mage_Sales_Model_Quote_Address_Rate>>|null */
     protected ?array $_rates = null;
     protected ?Mage_Sales_Model_Quote_Address $_address = null;
 
     /**
-     * @return array
+     * @return array<string, list<Mage_Sales_Model_Quote_Address_Rate>>
      * @throws Exception
      */
-    public function getShippingRates()
+    public function getShippingRates(): array
     {
         if (empty($this->_rates)) {
             $this->getAddress()->collectShippingRates()->save();

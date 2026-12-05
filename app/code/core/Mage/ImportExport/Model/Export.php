@@ -10,6 +10,9 @@
 
 declare(strict_types=1);
 
+/**
+ * @phpstan-import-type ExportResult from Mage_ImportExport_Model_Export_Entity_Abstract
+ */
 class Mage_ImportExport_Model_Export extends Mage_ImportExport_Model_Abstract
 {
     public const string FILTER_ELEMENT_GROUP = 'export_filter';
@@ -138,9 +141,9 @@ class Mage_ImportExport_Model_Export extends Mage_ImportExport_Model_Abstract
      * ]
      *
      * @throws Mage_Core_Exception
-     * @return array
+     * @return ExportResult
      */
-    public function exportFile()
+    public function exportFile(): array
     {
         if (isset($this->_data[self::FILTER_ELEMENT_GROUP])) {
             $this->addLogComment(Mage::helper('importexport')->__('Begin export of %s', $this->getEntity()));

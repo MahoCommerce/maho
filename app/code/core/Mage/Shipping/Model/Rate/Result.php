@@ -13,9 +13,9 @@ class Mage_Shipping_Model_Rate_Result
     /**
      * Shippin method rates
      *
-     * @var array
+     * @var list<Mage_Shipping_Model_Rate_Result_Abstract>
      */
-    protected $_rates = [];
+    protected array $_rates = [];
 
     /**
      * Shipping errors
@@ -80,31 +80,27 @@ class Mage_Shipping_Model_Rate_Result
     /**
      * Return all quotes in the result
      *
-     * @return array
+     * @return list<Mage_Shipping_Model_Rate_Result_Abstract>
      */
-    public function getAllRates()
+    public function getAllRates(): array
     {
         return $this->_rates;
     }
 
     /**
      * Return rate by id in array
-     *
-     * @param int $id
-     * @return Mage_Shipping_Model_Rate_Result_Method|null
      */
-    public function getRateById($id)
+    public function getRateById(int $id): ?Mage_Shipping_Model_Rate_Result_Abstract
     {
         return $this->_rates[$id] ?? null;
     }
 
     /**
-     * Return quotes for specified type
+     * Return the rates of the carrier $carrier
      *
-     * @param string $carrier
-     * @return array
+     * @return list<Mage_Shipping_Model_Rate_Result_Abstract>
      */
-    public function getRatesByCarrier($carrier)
+    public function getRatesByCarrier(string $carrier): array
     {
         $result = [];
         foreach ($this->_rates as $rate) {
@@ -116,11 +112,11 @@ class Mage_Shipping_Model_Rate_Result
     }
 
     /**
-     * Converts object to array
+     * Return the title and the methods of each carrier, keyed by the carrier code
      *
-     * @return array
+     * @return array<string, array{title: ?string, methods: array<string, array{title: ?string, price: ?float, price_formatted: string}>}>
      */
-    public function asArray()
+    public function asArray(): array
     {
         $currencyFilter = Mage::app()->getStore()->getPriceFilter();
         $rates = [];
@@ -146,7 +142,7 @@ class Mage_Shipping_Model_Rate_Result
         $cheapest = null;
         $minPrice = 100000;
         foreach ($this->getAllRates() as $rate) {
-            if (is_numeric($rate->getPrice()) && $rate->getPrice() < $minPrice) {
+            if ($rate instanceof Mage_Shipping_Model_Rate_Result_Method && $rate->getPrice() !== null && $rate->getPrice() < $minPrice) {
                 $cheapest = $rate;
                 $minPrice = $rate->getPrice();
             }
@@ -161,7 +157,7 @@ class Mage_Shipping_Model_Rate_Result
      */
     public function sortRatesByPrice()
     {
-        if (!is_array($this->_rates) || !count($this->_rates)) {
+        if (!count($this->_rates)) {
             return $this;
         }
         $tmp = [];

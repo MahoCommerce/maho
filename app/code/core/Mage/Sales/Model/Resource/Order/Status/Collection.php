@@ -31,10 +31,10 @@ class Mage_Sales_Model_Resource_Order_Status_Collection extends Mage_Core_Model_
     /**
      * Get collection data as options hash
      *
-     * @return array
+     * @return array<string, string> The label of each status code
      */
     #[\Override]
-    public function toOptionHash()
+    public function toOptionHash(): array
     {
         return $this->_toOptionHash('status', 'label');
     }

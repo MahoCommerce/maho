@@ -10,6 +10,9 @@
 
 class Mage_Adminhtml_Model_System_Config_Source_Payment_Allmethods
 {
+    /**
+     * @return array<string, array{value: string, label: string}|array{label: string, value?: array<string, array{value: string, label: string}>}>
+     */
     public function toOptionArray(): array
     {
         return Mage::helper('payment')->getPaymentMethodList(true, true, true);
