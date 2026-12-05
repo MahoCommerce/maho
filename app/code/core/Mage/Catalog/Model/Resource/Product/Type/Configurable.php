@@ -23,7 +23,8 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable extends Mage_Core_Mo
      * Save configurable product relations
      *
      * @param Mage_Catalog_Model_Product $mainProduct the parent id
-     * @param array<int|string> $productIds the children id array
+     * @param array<int|string> $productIds the child product IDs. The product type gives them as the keys of the
+     *     posted configurable products data.
      */
     public function saveProducts($mainProduct, array $productIds): static
     {
@@ -111,8 +112,8 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable extends Mage_Core_Mo
     /**
      * Retrieve parent ids array by requered child
      *
-     * @param int|string|array<int|string> $childId
-     * @return list<int|string>
+     * @param int|string|array<int|string> $childId the child product ID or IDs, as the product type passes them
+     * @return list<int> the parent product IDs
      */
     public function getParentIdsByChild(int|string|array $childId): array
     {
@@ -122,7 +123,7 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable extends Mage_Core_Mo
             ->from($this->getMainTable(), ['product_id', 'parent_id'])
             ->where('product_id IN(?)', $childId);
         foreach ($this->_getReadAdapter()->fetchAll($select) as $row) {
-            $parentIds[] = $row['parent_id'];
+            $parentIds[] = (int) $row['parent_id'];
         }
 
         return $parentIds;
@@ -132,7 +133,8 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable extends Mage_Core_Mo
      * Collect product options with values according to the product instance and attributes, that were received
      *
      * @param array<Mage_Catalog_Model_Resource_Eav_Attribute> $attributes
-     * @return array<int, list<array<string, DbValue>>>
+     * @return array<int, list<array<string, DbValue>>> the option rows of each attribute, by attribute ID. A row has
+     *     the keys sku, product_id, attribute_code, option_title, pricing_value and pricing_is_percent.
      */
     public function getConfigurableOptions(Mage_Catalog_Model_Product $product, array $attributes): array
     {

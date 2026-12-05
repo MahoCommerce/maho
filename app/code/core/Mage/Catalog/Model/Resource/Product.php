@@ -67,7 +67,7 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
      * Retrieve product website identifiers
      *
      * @param Mage_Catalog_Model_Product|int $product
-     * @return list<int|string>
+     * @return list<int> the website IDs of the product
      */
     public function getWebsiteIds($product): array
     {
@@ -83,14 +83,14 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
             ->from($this->_productWebsiteTable, 'website_id')
             ->where('product_id = ?', (int) $productId);
 
-        return $adapter->fetchCol($select);
+        return array_map(intval(...), $adapter->fetchCol($select));
     }
 
     /**
      * Retrieve product website identifiers by product identifiers
      *
-     * @param array<int|string> $productIds
-     * @return array<int, list<int|string>>
+     * @param array<int> $productIds
+     * @return array<int, list<int>> the website IDs of each product, by product ID
      */
     public function getWebsiteIdsByProductIds(array $productIds): array
     {
@@ -99,9 +99,9 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
             ->where('product_id IN (?)', $productIds);
         $productsWebsites = [];
         foreach ($this->_getWriteAdapter()->fetchAll($select) as $productInfo) {
-            $productId = $productInfo['product_id'];
+            $productId = (int) $productInfo['product_id'];
             $productsWebsites[$productId] ??= [];
-            $productsWebsites[$productId][] = $productInfo['website_id'];
+            $productsWebsites[$productId][] = (int) $productInfo['website_id'];
         }
 
         return $productsWebsites;
@@ -120,10 +120,10 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
             return [];
         }
         $websiteIds = array_map(intval(...), $websiteIds);
-        $productWebsites = $this->getWebsiteIdsByProductIds($productIds);
+        $productWebsites = $this->getWebsiteIdsByProductIds(array_map(intval(...), $productIds));
         $outside = [];
         foreach ($productIds as $productId) {
-            if (array_intersect(array_map(intval(...), $productWebsites[$productId] ?? []), $websiteIds) === []) {
+            if (array_intersect($productWebsites[$productId] ?? [], $websiteIds) === []) {
                 $outside[] = (int) $productId;
             }
         }
@@ -134,7 +134,7 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
      * Retrieve product category identifiers
      *
      * @param Mage_Catalog_Model_Product|\Maho\DataObject $product
-     * @return list<int|string>
+     * @return list<int> the IDs of the categories that the product is assigned to
      */
     public function getCategoryIds($product): array
     {
@@ -144,7 +144,7 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
             ->from($this->_productCategoryTable, 'category_id')
             ->where('product_id = ?', (int) $product->getId());
 
-        return $adapter->fetchCol($select);
+        return array_map(intval(...), $adapter->fetchCol($select));
     }
 
     /**
@@ -184,7 +184,7 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
          */
         if ($object->hasCategoryIds()) {
             $categoryIds = Mage::getResourceSingleton('catalog/category')->verifyIds(
-                $object->getCategoryIds(),
+                array_map(intval(...), $object->getCategoryIds()),
             );
             $object->setCategoryIds($categoryIds);
         }
@@ -447,7 +447,7 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
     /**
      * Retrieve category ids where product is available
      *
-     * @return list<int|string>
+     * @return list<int> the category IDs
      */
     public function getAvailableInCategories(Mage_Catalog_Model_Product $object): array
     {
@@ -457,7 +457,7 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
             ->from($this->getTable('catalog/category_product_index'), ['category_id'])
             ->where('product_id = ? AND is_parent = 1', (int) $object->getEntityId());
 
-        return $this->_getReadAdapter()->fetchCol($select);
+        return array_map(intval(...), $this->_getReadAdapter()->fetchCol($select));
     }
 
     /**
@@ -634,8 +634,8 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
     /**
      * Get SKU through product identifiers
      *
-     * @param array<int|string> $productIds
-     * @return list<array<string, DbValue>>
+     * @param array<int|string> $productIds the product IDs
+     * @return list<array<string, DbValue>> the rows, with the keys entity_id and sku
      */
     public function getProductsSku(array $productIds): array
     {
@@ -648,8 +648,8 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
     /**
      * Retrieve product entities info
      *
-     * @param list<string>|string|null $columns
-     * @return list<array<string, DbValue>>
+     * @param list<string>|string|null $columns the columns of the product table, or null for the default columns
+     * @return list<array<string, DbValue>> a row of the product table for each product, with the columns $columns
      */
     public function getProductEntitiesInfo(array|string|null $columns = null): array
     {
@@ -670,14 +670,12 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
     /**
      * Return assigned images for specific stores
      *
-     * @param int|array<int> $storeIds
-     * @return list<array<string, DbValue>>
+     * @param array<int> $storeIds
+     * @return list<array<string, DbValue>> the base images of the product in the stores $storeIds, with the keys
+     *     filepath, store_id and attribute_code
      */
-    public function getAssignedImages(Mage_Catalog_Model_Product $product, int|array $storeIds): array
+    public function getAssignedImages(Mage_Catalog_Model_Product $product, array $storeIds): array
     {
-        if (!is_array($storeIds)) {
-            $storeIds = [$storeIds];
-        }
 
         $mainTable = $product->getResource()->getAttribute('image')
             ->getBackend()
@@ -703,7 +701,7 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
     /**
      * Retrieve product categories
      *
-     * @return list<int|string>
+     * @return list<int> the IDs of the categories that list the product in the category index, without the root categories
      */
     public function getCategoryIdsWithAnchors(Mage_Catalog_Model_Product $object): array
     {
@@ -722,6 +720,6 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
             ->where('product_id = ?', (int) $object->getEntityId())
             ->where('category_id NOT IN(?)', $rootIds);
 
-        return $this->_getReadAdapter()->fetchCol($select);
+        return array_map(intval(...), $this->_getReadAdapter()->fetchCol($select));
     }
 }
