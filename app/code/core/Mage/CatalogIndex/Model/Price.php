@@ -18,6 +18,9 @@ declare(strict_types=1);
  * @method Mage_CatalogIndex_Model_Resource_Price _getResource()
  * @method Mage_CatalogIndex_Model_Resource_Price getResource()
  */
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_CatalogIndex_Model_Price extends Mage_Core_Model_Abstract
 {
     #[\Override]
@@ -40,24 +43,18 @@ class Mage_CatalogIndex_Model_Price extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param Mage_Eav_Model_Entity_Attribute $attribute
-     * @param int $range
-     * @param Maho\Db\Select $entitySelect
-     * @return array
+     * @return array<int|string, DbValue> the number of products by price range
      */
-    public function getCount($attribute, $range, $entitySelect)
+    public function getCount(Mage_Eav_Model_Entity_Attribute $attribute, int $range, Maho\Db\Select $entitySelect): array
     {
         return $this->_getResource()->getCount($range, $attribute, $entitySelect);
     }
 
     /**
-     * @param Mage_Eav_Model_Entity_Attribute $attribute
-     * @param int $range
-     * @param int $index
-     * @param array $entityIdsFilter
-     * @return array
+     * @param list<int|string> $entityIdsFilter
+     * @return list<DbValue>
      */
-    public function getFilteredEntities($attribute, $range, $index, $entityIdsFilter)
+    public function getFilteredEntities(Mage_Eav_Model_Entity_Attribute $attribute, int $range, int $index, array $entityIdsFilter): array
     {
         return $this->_getResource()->getFilteredEntities($range, $index, $attribute, $entityIdsFilter);
     }

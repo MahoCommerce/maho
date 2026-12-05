@@ -10,7 +10,7 @@
 
 class Mage_CatalogIndex_Model_Observer extends Mage_Core_Model_Abstract
 {
-    protected array $_parentProductIds = [];
+    /** @var list<int|string> */
     protected array $_productIdsMassupdate = [];
 
     /**

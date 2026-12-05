@@ -8,6 +8,9 @@
  * @package Mage_CatalogIndex
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_CatalogIndex_Model_Resource_Aggregation extends Mage_Core_Model_Resource_Db_Abstract
 {
     /**
@@ -35,11 +38,9 @@ class Mage_CatalogIndex_Model_Resource_Aggregation extends Mage_Core_Model_Resou
     /**
      * Get aggregated cache data by data key and store
      *
-     * @param string $key
-     * @param int $storeId
-     * @return array
+     * @return array<int|string, mixed>
      */
-    public function getCacheData($key, $storeId)
+    public function getCacheData(string $key, int|string|null $storeId): array
     {
         $select = $this->_getReadAdapter()->select()
             ->from(['a' => $this->getMainTable()], 'data')
@@ -47,23 +48,18 @@ class Mage_CatalogIndex_Model_Resource_Aggregation extends Mage_Core_Model_Resou
             ->where('a.key=?', $key);
         $data = $this->_getReadAdapter()->fetchOne($select);
         if ($data) {
-            $data = unserialize($data, ['allowed_classes' => false]);
-        } else {
-            $data = [];
+            $data = unserialize((string) $data, ['allowed_classes' => false]);
         }
-        return $data;
+        return is_array($data) ? $data : [];
     }
 
     /**
      * Save data to aggreagation table with tags relations
      *
-     * @param array $data
-     * @param string $key
-     * @param array|string $tags
-     * @param int $storeId
-     * @return $this
+     * @param array<int|string, mixed> $data
+     * @param list<string>|string $tags
      */
-    public function saveCacheData($data, $key, $tags, $storeId)
+    public function saveCacheData(array $data, string $key, array|string $tags, int|string|null $storeId): static
     {
         $data = serialize($data);
         $tags = $this->_getTagIds($tags);
@@ -108,11 +104,9 @@ class Mage_CatalogIndex_Model_Resource_Aggregation extends Mage_Core_Model_Resou
     /**
      * Clear data in cache
      *
-     * @param   array $tags
-     * @param   int|null|string $storeId
-     * @return $this
+     * @param list<string> $tags
      */
-    public function clearCacheData($tags, $storeId)
+    public function clearCacheData(array $tags, int|string|null $storeId): static
     {
         $conditions = [];
         if (!$write = $this->_getWriteAdapter()) {
@@ -137,11 +131,9 @@ class Mage_CatalogIndex_Model_Resource_Aggregation extends Mage_Core_Model_Resou
     /**
      * Save related tags for aggreagation data
      *
-     * @param int $aggregationId
-     * @param array $tags
-     * @return $this
+     * @param array<int|string, DbValue> $tags the tag IDs
      */
-    protected function _saveTagRelations($aggregationId, $tags)
+    protected function _saveTagRelations(int|string $aggregationId, array $tags): static
     {
         $query = "REPLACE INTO `{$this->_toTagTable}` (aggregation_id, tag_id) VALUES ";
         $data = [];
@@ -157,10 +149,10 @@ class Mage_CatalogIndex_Model_Resource_Aggregation extends Mage_Core_Model_Resou
      * Get identifiers of tags
      * if some tags not exist they will be added
      *
-     * @param array $tags
-     * @return array
+     * @param list<string>|string $tags
+     * @return array<int|string, DbValue> the tag IDs by tag code
      */
-    protected function _getTagIds($tags)
+    protected function _getTagIds(array|string $tags): array
     {
         if (!is_array($tags)) {
             $tags = [$tags];
@@ -189,10 +181,9 @@ class Mage_CatalogIndex_Model_Resource_Aggregation extends Mage_Core_Model_Resou
     /**
      * Insert tags to tag table
      *
-     * @param string | array $tags
-     * @return $this
+     * @param array<int, string>|string $tags
      */
-    protected function _addTags($tags)
+    protected function _addTags(array|string $tags): static
     {
         if (is_array($tags)) {
             $tags = array_unique($tags);
@@ -212,10 +203,10 @@ class Mage_CatalogIndex_Model_Resource_Aggregation extends Mage_Core_Model_Resou
     /**
      * ProductCategoryPaths getter
      *
-     * @param array $productIds
-     * @return array
+     * @param list<int|string> $productIds
+     * @return list<string>
      */
-    public function getProductCategoryPaths($productIds)
+    public function getProductCategoryPaths(array $productIds): array
     {
         $select = $this->_getReadAdapter()->select()
             ->from(['cat' => $this->getTable('catalog/category')], 'path')
@@ -227,6 +218,6 @@ class Mage_CatalogIndex_Model_Resource_Aggregation extends Mage_Core_Model_Resou
                 ),
                 [],
             );
-        return $this->_getReadAdapter()->fetchCol($select);
+        return array_map(strval(...), $this->_getReadAdapter()->fetchCol($select));
     }
 }

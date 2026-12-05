@@ -12,12 +12,16 @@ declare(strict_types=1);
 
 /**
  * Catalog indexer interface
+ *
+ * @phpstan-type IndexRow array<string, int|float|string|null>
  */
 
 interface Mage_CatalogIndex_Model_Indexer_Interface
 {
     /**
-     * @return mixed
+     * Return one index row, a list of index rows, or false when the product has no data for the index
+     *
+     * @return IndexRow|list<IndexRow>|false
      */
-    public function createIndexData(Mage_Catalog_Model_Product $object, ?Mage_Eav_Model_Entity_Attribute_Abstract $attribute = null);
+    public function createIndexData(Mage_Catalog_Model_Product $object, ?Mage_Eav_Model_Entity_Attribute_Abstract $attribute = null): array|false;
 }

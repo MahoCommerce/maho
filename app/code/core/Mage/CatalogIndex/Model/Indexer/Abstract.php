@@ -8,6 +8,9 @@
  * @package Mage_CatalogIndex
  */
 
+/**
+ * @phpstan-import-type IndexRow from Mage_CatalogIndex_Model_Indexer_Interface
+ */
 abstract class Mage_CatalogIndex_Model_Indexer_Abstract extends Mage_Core_Model_Abstract implements Mage_CatalogIndex_Model_Indexer_Interface
 {
     protected bool $_processChildren = true;
@@ -47,7 +50,7 @@ abstract class Mage_CatalogIndex_Model_Indexer_Abstract extends Mage_Core_Model_
             foreach ($attributes as $attribute) {
                 if ($this->_isAttributeIndexable($attribute) && $object->getData($attribute->getAttributeCode()) != null) {
                     $row = $this->createIndexData($object, $attribute);
-                    if ($row && is_array($row)) {
+                    if ($row) {
                         if (isset($row[0]) && is_array($row[0])) {
                             $data = array_merge($data, $row);
                         } else {
@@ -58,7 +61,7 @@ abstract class Mage_CatalogIndex_Model_Indexer_Abstract extends Mage_Core_Model_
             }
         }
         $function = 'saveIndex';
-        if ($data && is_array($data)) {
+        if ($data) {
             if (isset($data[0]) && is_array($data[0])) {
                 $function = 'saveIndices';
             }
@@ -81,20 +84,17 @@ abstract class Mage_CatalogIndex_Model_Indexer_Abstract extends Mage_Core_Model_
     }
 
     /**
-     * @param array $data
-     * @param int $storeId
-     * @param int $productId
+     * @param IndexRow $data
      */
-    public function saveIndex($data, $storeId, $productId): void
+    public function saveIndex(array $data, ?int $storeId, int|string $productId): void
     {
         $this->_getResource()->saveIndex($data, $storeId, $productId);
     }
 
     /**
-     * @param int $storeId
-     * @param int $productId
+     * @param list<IndexRow> $data
      */
-    public function saveIndices(array $data, $storeId, $productId): void
+    public function saveIndices(array $data, ?int $storeId, int|string $productId): void
     {
         $this->_getResource()->saveIndices($data, $storeId, $productId);
     }
@@ -134,17 +134,21 @@ abstract class Mage_CatalogIndex_Model_Indexer_Abstract extends Mage_Core_Model_
     }
 
     /**
-     * @return array
+     * Return the IDs of the attributes that the indexer reads
+     *
+     * @return list<int>
      */
-    public function getIndexableAttributeCodes()
+    public function getIndexableAttributeCodes(): array
     {
         return $this->_getResource()->loadAttributeCodesByCondition($this->_getIndexableAttributeConditions());
     }
 
     /**
-     * @return array|string
+     * Return the conditions of loadAttributeCodesByCondition(): values by field, or an SQL condition
+     *
+     * @return array<string, int|string|list<int|string>>|string
      */
-    protected function _getIndexableAttributeConditions()
+    protected function _getIndexableAttributeConditions(): array|string
     {
         return [];
     }

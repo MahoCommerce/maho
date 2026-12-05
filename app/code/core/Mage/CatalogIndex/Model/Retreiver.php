@@ -24,8 +24,6 @@ class Mage_CatalogIndex_Model_Retreiver extends Mage_Core_Model_Abstract
     public const int CHILDREN_FOR_PRICES = 2;
     public const int CHILDREN_FOR_ATTRIBUTES = 3;
 
-    protected array $_attributeIdCache = [];
-
     /**
      * Customer group cache
      *
@@ -36,9 +34,9 @@ class Mage_CatalogIndex_Model_Retreiver extends Mage_Core_Model_Abstract
     /**
      * Retriever model names cache
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected $_retreivers = [];
+    protected array $_retreivers = [];
 
     /**
      * Retriever factory init, load retriever settings
@@ -85,15 +83,15 @@ class Mage_CatalogIndex_Model_Retreiver extends Mage_Core_Model_Abstract
     /**
      * Return product ids sorted by type
      *
-     * @param array $products
-     * @return array
+     * @param array<int|string> $products
+     * @return array<string, list<int>>
      */
-    public function assignProductTypes($products)
+    public function assignProductTypes(array $products): array
     {
         $flat = $this->_getResource()->getProductTypes($products);
         $result = [];
         foreach ($flat as $one) {
-            $result[$one['type']][] = $one['id'];
+            $result[(string) $one['type']][] = (int) $one['id'];
         }
         return $result;
     }

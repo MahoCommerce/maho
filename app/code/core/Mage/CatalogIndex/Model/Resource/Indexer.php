@@ -8,22 +8,30 @@
  * @package Mage_CatalogIndex
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * @phpstan-import-type MinimalPrice from Mage_CatalogIndex_Model_Data_Abstract
+ */
 class Mage_CatalogIndex_Model_Resource_Indexer extends Mage_Core_Model_Resource_Db_Abstract
 {
     /**
-     * @var array
+     * Rows that wait for _commitInsert(), by table
+     *
+     * @var array<string, list<list<DbValue|float>>>
      */
-    protected $_insertData       = [];
+    protected array $_insertData     = [];
 
     /**
-     * @var array
+     * Columns of the rows of each table
+     *
+     * @var array<string, list<string>>
      */
-    protected $_tableFields      = [];
+    protected array $_tableFields    = [];
 
     /**
-     * @var array
+     * @var array<int|string, Mage_Eav_Model_Entity_Attribute>
      */
-    protected $_attributeCache   = [];
+    protected array $_attributeCache = [];
 
     #[\Override]
     protected function _construct(): void
@@ -45,22 +53,22 @@ class Mage_CatalogIndex_Model_Resource_Indexer extends Mage_Core_Model_Resource_
     /**
      * Delete index data by specific conditions
      *
-     * @param bool $eav clear eav index data flag
-     * @param bool $price clear price index data flag
+     * @param bool|list<int> $eav clear eav index data flag, or the attribute IDs to clear
+     * @param bool|list<int> $price clear price index data flag, or the attribute IDs to clear
      * @param bool $minimal clear minimal price index data flag
      * @param bool $finalPrice clear final price index data flag
      * @param bool $tierPrice clear tier price index data flag
-     * @param Mage_Catalog_Model_Product|Mage_Catalog_Model_Product_Condition_Interface|int|array|null $products applicable products
-     * @param mixed $store applicable stores
+     * @param Mage_Catalog_Model_Product|Mage_Catalog_Model_Product_Condition_Interface|int|string|list<int|string>|null $products applicable products
+     * @param Mage_Core_Model_Store|Mage_Core_Model_Resource_Store_Collection|array<int|string, Mage_Core_Model_Store|int|string>|null $store applicable stores
      */
     public function clear(
-        $eav = true,
-        $price = true,
-        $minimal = true,
-        $finalPrice = true,
-        $tierPrice = true,
-        $products = null,
-        $store = null,
+        bool|array $eav = true,
+        bool|array $price = true,
+        bool $minimal = true,
+        bool $finalPrice = true,
+        bool $tierPrice = true,
+        Mage_Catalog_Model_Product|Mage_Catalog_Model_Product_Condition_Interface|int|string|array|null $products = null,
+        Mage_Core_Model_Store|Mage_Core_Model_Resource_Store_Collection|array|null $store = null,
     ): void {
         $suffix = '';
         $priceSuffix = '';
@@ -151,9 +159,9 @@ class Mage_CatalogIndex_Model_Resource_Indexer extends Mage_Core_Model_Resource_
     /**
      * Get tables which are used for index related with price
      *
-     * @return array
+     * @return list<string>
      */
-    protected function _getPriceTables()
+    protected function _getPriceTables(): array
     {
         return ['catalogindex/price', 'catalogindex/minimal_price'];
     }
@@ -161,12 +169,10 @@ class Mage_CatalogIndex_Model_Resource_Indexer extends Mage_Core_Model_Resource_
     /**
      * Reindex data for tier prices
      *
-     * @param array $products array of product ids
-     * @param Mage_Core_Model_Store $store
-     * @param int | null $forcedId identifier of "parent" product
-     * @return $this
+     * @param array<int|string> $products array of product ids
+     * @param int|string|null $forcedId identifier of "parent" product
      */
-    public function reindexTiers($products, $store, $forcedId = null)
+    public function reindexTiers(array $products, Mage_Core_Model_Store $store, int|string|null $forcedId = null): static
     {
         $websiteId = $store->getWebsiteId();
         $attribute = Mage::getSingleton('eav/entity_attribute')->getIdByCode(Mage_Catalog_Model_Product::ENTITY, 'tier_price');
@@ -228,12 +234,10 @@ class Mage_CatalogIndex_Model_Resource_Indexer extends Mage_Core_Model_Resource_
     /**
      * Reindex product prices
      *
-     * @param array | int $products product ids
-     * @param array $attributeIds
-     * @param Mage_Core_Model_Store $store
-     * @return $this
+     * @param array<int|string> $products product ids
+     * @param list<int> $attributeIds
      */
-    public function reindexPrices($products, $attributeIds, $store)
+    public function reindexPrices(array $products, array $attributeIds, Mage_Core_Model_Store $store): static
     {
         $this->reindexAttributes($products, $attributeIds, $store, null, 'catalogindex/price', true);
         return $this;
@@ -242,12 +246,10 @@ class Mage_CatalogIndex_Model_Resource_Indexer extends Mage_Core_Model_Resource_
     /**
      * Reindex product final prices
      *
-     * @param array $products array of product ids
-     * @param Mage_Core_Model_Store $store
-     * @param int | null $forcedId identifier of "parent" product
-     * @return $this
+     * @param array<int|string> $products array of product ids
+     * @param int|string|null $forcedId identifier of "parent" product
      */
-    public function reindexFinalPrices($products, $store, $forcedId = null)
+    public function reindexFinalPrices(array $products, Mage_Core_Model_Store $store, int|string|null $forcedId = null): static
     {
         $priceAttribute = Mage::getSingleton('eav/entity_attribute')->getIdByCode(Mage_Catalog_Model_Product::ENTITY, 'price');
         $this->_beginInsert('catalogindex/price', [
@@ -299,11 +301,9 @@ class Mage_CatalogIndex_Model_Resource_Indexer extends Mage_Core_Model_Resource_
     /**
      * Reindex product minimal prices
      *
-     * @param array $products array of product ids
-     * @param Mage_Core_Model_Store $store
-     * @return $this
+     * @param array<int|string> $products array of product ids
      */
-    public function reindexMinimalPrices($products, $store)
+    public function reindexMinimalPrices(array $products, Mage_Core_Model_Store $store): static
     {
         $this->_beginInsert('catalogindex/minimal_price', [
             'website_id',
@@ -329,17 +329,15 @@ class Mage_CatalogIndex_Model_Resource_Indexer extends Mage_Core_Model_Resource_
                     $minimal = $this->getMinimalPrice([$type => [$id]], $store);
                 }
 
-                if (is_array($minimal)) {
-                    foreach ($minimal as $price) {
-                        $price['tax_class_id'] ??= 0;
-                        $this->_insert('catalogindex/minimal_price', [
-                            $store->getWebsiteId(),
-                            $id,
-                            $price['customer_group_id'],
-                            $price['minimal_value'],
-                            $price['tax_class_id'],
-                        ]);
-                    }
+                foreach ($minimal as $price) {
+                    $price['tax_class_id'] ??= 0;
+                    $this->_insert('catalogindex/minimal_price', [
+                        $store->getWebsiteId(),
+                        $id,
+                        $price['customer_group_id'],
+                        $price['minimal_value'],
+                        $price['tax_class_id'],
+                    ]);
                 }
             }
         }
@@ -351,31 +349,22 @@ class Mage_CatalogIndex_Model_Resource_Indexer extends Mage_Core_Model_Resource_
     /**
      * Reindex attributes data
      *
-     * @param array $products
-     * @param array $attributeIds
-     * @param mixed $store
-     * @param int|null $forcedId
-     * @param string $table
-     * @param bool $storeIsWebsite
-     * @return $this
+     * @param array<int|string> $products
+     * @param list<int> $attributeIds
      */
     public function reindexAttributes(
-        $products,
-        $attributeIds,
-        $store,
-        $forcedId = null,
-        $table = 'catalogindex/eav',
-        $storeIsWebsite = false,
-    ) {
+        array $products,
+        array $attributeIds,
+        Mage_Core_Model_Store $store,
+        int|string|null $forcedId = null,
+        string $table = 'catalogindex/eav',
+        bool $storeIsWebsite = false,
+    ): static {
         $storeField = 'store_id';
         $websiteId = null;
         if ($storeIsWebsite) {
             $storeField = 'website_id';
-            if ($store instanceof Mage_Core_Model_Store) {
-                $websiteId = $store->getWebsiteId();
-            } else {
-                $websiteId = Mage::app()->getStore($store)->getWebsiteId();
-            }
+            $websiteId = $store->getWebsiteId();
         }
 
         $this->_beginInsert($table, ['entity_id', 'attribute_id', 'value', $storeField]);
@@ -433,11 +422,10 @@ class Mage_CatalogIndex_Model_Resource_Indexer extends Mage_Core_Model_Resource_
     /**
      * Get tier prices data by set of products
      *
-     * @param array $products
-     * @param Mage_Core_Model_Store $store
-     * @return array
+     * @param array<string, list<int>> $products the product IDs by product type
+     * @return list<array<string, DbValue>>
      */
-    public function getTierData($products, $store)
+    public function getTierData(array $products, Mage_Core_Model_Store $store): array
     {
         $result = [];
         foreach ($products as $type => $typeIds) {
@@ -453,11 +441,10 @@ class Mage_CatalogIndex_Model_Resource_Indexer extends Mage_Core_Model_Resource_
     /**
      * Get minimal prices by set of the products
      *
-     * @param array $products
-     * @param Mage_Core_Model_Store $store
-     * @return array
+     * @param array<string, list<int>> $products the product IDs by product type
+     * @return list<MinimalPrice>
      */
-    public function getMinimalPrice($products, $store)
+    public function getMinimalPrice(array $products, Mage_Core_Model_Store $store): array
     {
         $result = [];
         foreach ($products as $type => $typeIds) {
@@ -473,12 +460,11 @@ class Mage_CatalogIndex_Model_Resource_Indexer extends Mage_Core_Model_Resource_
     /**
      * Get data for products
      *
-     * @param array $products
-     * @param array $attributeIds
-     * @param Mage_Core_Model_Store $store
-     * @return array
+     * @param array<string, list<int>> $products the product IDs by product type
+     * @param list<int> $attributeIds
+     * @return list<array<string, DbValue>>
      */
-    public function getProductData($products, $attributeIds, $store)
+    public function getProductData(array $products, array $attributeIds, Mage_Core_Model_Store $store): array
     {
         $result = [];
         foreach ($products as $type => $typeIds) {
@@ -494,11 +480,9 @@ class Mage_CatalogIndex_Model_Resource_Indexer extends Mage_Core_Model_Resource_
     /**
      * Prepare base information for data insert
      *
-     * @param string $table
-     * @param array $fields
-     * @return $this
+     * @param list<string> $fields
      */
-    protected function _beginInsert($table, $fields)
+    protected function _beginInsert(string $table, array $fields): static
     {
         $this->_tableFields[$table] = $fields;
         return $this;
@@ -530,11 +514,9 @@ class Mage_CatalogIndex_Model_Resource_Indexer extends Mage_Core_Model_Resource_
     /**
      * Insert data to table
      *
-     * @param string $table
-     * @param array $data
-     * @return $this
+     * @param list<DbValue|float> $data
      */
-    protected function _insert($table, $data)
+    protected function _insert(string $table, array $data): static
     {
         $this->_insertData[$table][] = $data;
         $this->_commitInsert($table, false);

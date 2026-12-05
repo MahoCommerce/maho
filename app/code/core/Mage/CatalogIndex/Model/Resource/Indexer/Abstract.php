@@ -8,6 +8,9 @@
  * @package Mage_CatalogIndex
  */
 
+/**
+ * @phpstan-import-type IndexRow from Mage_CatalogIndex_Model_Indexer_Interface
+ */
 class Mage_CatalogIndex_Model_Resource_Indexer_Abstract extends Mage_Core_Model_Resource_Db_Abstract
 {
     /**
@@ -29,32 +32,25 @@ class Mage_CatalogIndex_Model_Resource_Indexer_Abstract extends Mage_Core_Model_
     protected function _construct(): void {}
 
     /**
-     * @param array $data
-     * @param int $storeId
-     * @param int $productId
-     * @return void
+     * @param IndexRow $data
      */
-    public function saveIndex($data, $storeId, $productId)
+    public function saveIndex(array $data, ?int $storeId, int|string $productId): void
     {
         $this->saveIndices([$data], $storeId, $productId);
     }
 
     /**
-     * @param int $storeId
-     * @param int $productId
+     * @param list<IndexRow> $data
      */
-    public function saveIndices(array $data, $storeId, $productId): void
+    public function saveIndices(array $data, ?int $storeId, int|string $productId): void
     {
         $this->_executeReplace($data, $storeId, $productId);
     }
 
     /**
-     * @param array $data
-     * @param int $storeId
-     * @param int $productId
-     * @return $this
+     * @param list<IndexRow> $data
      */
-    protected function _executeReplace($data, $storeId, $productId)
+    protected function _executeReplace(array $data, ?int $storeId, int|string $productId): static
     {
         $this->beginTransaction();
         try {
@@ -94,10 +90,12 @@ class Mage_CatalogIndex_Model_Resource_Indexer_Abstract extends Mage_Core_Model_
     }
 
     /**
-     * @param array|string $conditions
-     * @return array
+     * Return the IDs of the attributes that match $conditions: values by field, or an SQL condition
+     *
+     * @param array<string, int|string|array<int|string, int|string|list<int|string>>>|string $conditions
+     * @return list<int>
      */
-    public function loadAttributeCodesByCondition($conditions)
+    public function loadAttributeCodesByCondition(array|string $conditions): array
     {
         $table = $this->getTable('eav/attribute');
         $select = $this->_getReadAdapter()->select();
@@ -129,6 +127,6 @@ class Mage_CatalogIndex_Model_Resource_Indexer_Abstract extends Mage_Core_Model_
         } else {
             $select->where($conditions);
         }
-        return $this->_getReadAdapter()->fetchCol($select);
+        return array_map(intval(...), $this->_getReadAdapter()->fetchCol($select));
     }
 }

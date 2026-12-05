@@ -8,18 +8,20 @@
  * @package Mage_CatalogIndex
  */
 
+/**
+ * @phpstan-import-type MinimalPrice from Mage_CatalogIndex_Model_Data_Abstract
+ */
 class Mage_CatalogIndex_Model_Resource_Data_Grouped extends Mage_CatalogIndex_Model_Resource_Data_Abstract
 {
     /**
      * Return minimal prices for specified products
      *
-     * @param array $products
-     * @param array $priceAttributes
-     * @param int $store
-     * @return array
+     * @param list<int|string> $products
+     * @param list<int> $priceAttributes
+     * @return list<MinimalPrice>
      */
     #[\Override]
-    public function getMinimalPrice($products, $priceAttributes, $store)
+    public function getMinimalPrice(array $products, array $priceAttributes, int $store): array
     {
         $result = [];
         $store  = Mage::app()->getStore($store);
@@ -91,15 +93,11 @@ class Mage_CatalogIndex_Model_Resource_Data_Grouped extends Mage_CatalogIndex_Mo
     /**
      * Prepare select statement before 'fetchLinkInformation' function result fetch
      *
-     * @param int $store
-     * @param string $table
-     * @param string $idField
-     * @param string $whereField
-     * @param int $id
-     * @param array $additionalWheres
+     * @param int|list<int|string> $id
+     * @param array<string, int|string> $additionalWheres
      */
     #[\Override]
-    protected function _prepareLinkFetchSelect($store, $table, $idField, $whereField, $id, $additionalWheres = []): void
+    protected function _prepareLinkFetchSelect(int $store, string $table, string $idField, string $whereField, int|array $id, array $additionalWheres = []): void
     {
         $this->_addAttributeFilter($this->_getLinkSelect(), 'required_options', 'l', $idField, $store, 0);
     }

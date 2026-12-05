@@ -16,6 +16,10 @@ declare(strict_types=1);
  * @package    Mage_CatalogIndex
  *
  * @method Mage_CatalogIndex_Model_Resource_Data_Abstract getResource()
+ *
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * @phpstan-type LinkSettings array{table: string, parent_field: string, child_field: string, additional?: array<string, int|string>}
+ * @phpstan-type MinimalPrice array<string, DbValue|float>
  */
 class Mage_CatalogIndex_Model_Data_Abstract extends Mage_Core_Model_Abstract
 {
@@ -59,11 +63,10 @@ class Mage_CatalogIndex_Model_Data_Abstract extends Mage_Core_Model_Abstract
     /**
      * Return all children ids
      *
-     * @param Mage_Core_Model_Store $store
-     * @param int|array $parentIds
-     * @return array|false
+     * @param int|list<int|string> $parentIds
+     * @return list<int>|false
      */
-    public function getChildProductIds($store, $parentIds)
+    public function getChildProductIds(Mage_Core_Model_Store $store, int|array $parentIds): array|false
     {
         if (!$this->_haveChildren) {
             return false;
@@ -79,11 +82,10 @@ class Mage_CatalogIndex_Model_Data_Abstract extends Mage_Core_Model_Abstract
     /**
      * Return all parent ids
      *
-     * @param Mage_Core_Model_Store $store
-     * @param int|array $childIds
-     * @return array|false
+     * @param int|list<int|string> $childIds
+     * @return list<int>|false
      */
-    public function getParentProductIds($store, $childIds)
+    public function getParentProductIds(Mage_Core_Model_Store $store, int|array $childIds): array|false
     {
         if (!$this->_haveParents) {
             return false;
@@ -99,13 +101,11 @@ class Mage_CatalogIndex_Model_Data_Abstract extends Mage_Core_Model_Abstract
     /**
      * Returns an array of product children/parents
      *
-     * @param Mage_Core_Model_Store $store
-     * @param array $settings
-     * @param int $type
-     * @param int|array $suppliedId
-     * @return array
+     * @param LinkSettings $settings
+     * @param int|list<int|string> $suppliedId
+     * @return list<int>
      */
-    protected function fetchLinkInformation($store, $settings, $type, $suppliedId)
+    protected function fetchLinkInformation(Mage_Core_Model_Store $store, array $settings, int $type, int|array $suppliedId): array
     {
         switch ($type) {
             case self::LINK_GET_CHILDREN:
@@ -122,10 +122,7 @@ class Mage_CatalogIndex_Model_Data_Abstract extends Mage_Core_Model_Abstract
                 throw new InvalidArgumentException("Unknown link type {$type}.");
         }
 
-        $additional = [];
-        if (isset($settings['additional']) && is_array($settings['additional'])) {
-            $additional = $settings['additional'];
-        }
+        $additional = $settings['additional'] ?? [];
 
         return $this->getResource()->fetchLinkInformation($store->getId(), $settings['table'], $idField, $whereField, $suppliedId, $additional);
     }
@@ -172,11 +169,10 @@ class Mage_CatalogIndex_Model_Data_Abstract extends Mage_Core_Model_Abstract
     /**
      * Return minimal prices for specified products
      *
-     * @param array $products
-     * @param Mage_Core_Model_Store $store
-     * @return array
+     * @param list<int|string> $products
+     * @return list<MinimalPrice>|null
      */
-    public function getMinimalPrice($products, $store)
+    public function getMinimalPrice(array $products, Mage_Core_Model_Store $store): ?array
     {
         $priceAttributes = [
             Mage::getSingleton('eav/entity_attribute')->getIdByCode(Mage_Catalog_Model_Product::ENTITY, 'tier_price'),
@@ -214,11 +210,10 @@ class Mage_CatalogIndex_Model_Data_Abstract extends Mage_Core_Model_Abstract
     /**
      * Return tier data for specified products in specified store
      *
-     * @param array $products
-     * @param Mage_Core_Model_Store $store
-     * @return mixed
+     * @param int|string|list<int|string> $products
+     * @return list<array<string, DbValue>>
      */
-    public function getTierPrices($products, $store)
+    public function getTierPrices(int|string|array $products, Mage_Core_Model_Store $store): array
     {
         return $this->getResource()->getTierPrices($products, $store->getWebsiteId());
     }
@@ -226,12 +221,11 @@ class Mage_CatalogIndex_Model_Data_Abstract extends Mage_Core_Model_Abstract
     /**
      * Retrieve specified attribute data for specified products from specified store
      *
-     * @param array|string $products
-     * @param array $attributes
-     * @param Mage_Core_Model_Store $store
-     * @return array
+     * @param list<int|string>|string $products the product IDs, or an SQL expression that gives them
+     * @param list<int> $attributes
+     * @return list<array<string, DbValue>>
      */
-    public function getAttributeData($products, $attributes, $store)
+    public function getAttributeData(array|string $products, array $attributes, Mage_Core_Model_Store $store): array
     {
         return $this->getResource()->getAttributeData($products, $attributes, $store->getId());
     }
@@ -249,9 +243,9 @@ class Mage_CatalogIndex_Model_Data_Abstract extends Mage_Core_Model_Abstract
     /**
      * Get child link table and field settings
      *
-     * @return mixed
+     * @return LinkSettings|false
      */
-    protected function _getLinkSettings()
+    protected function _getLinkSettings(): array|false
     {
         return false;
     }
@@ -284,11 +278,17 @@ class Mage_CatalogIndex_Model_Data_Abstract extends Mage_Core_Model_Abstract
         return $this->_typeInstance;
     }
 
+    /**
+     * @return list<MinimalPrice>|null
+     */
     public function getMinimalPriceData(): ?array
     {
         return $this->getData('minimal_price_data');
     }
 
+    /**
+     * @param list<MinimalPrice>|null $value
+     */
     public function setMinimalPriceData(?array $value): static
     {
         return $this->setData('minimal_price_data', $value);

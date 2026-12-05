@@ -8,15 +8,12 @@
  * @package Mage_CatalogIndex
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * @phpstan-import-type MinimalPrice from Mage_CatalogIndex_Model_Data_Abstract
+ */
 class Mage_CatalogIndex_Model_Resource_Data_Abstract extends Mage_Core_Model_Resource_Db_Abstract
 {
-    /**
-     * Attribute id by code cache
-     *
-     * @var array
-     */
-    protected $_attributeCodeIds     = [];
-
     /**
      * Link select object
      *
@@ -55,12 +52,11 @@ class Mage_CatalogIndex_Model_Resource_Data_Abstract extends Mage_Core_Model_Res
     /**
      * Retrieve specified attribute data for specified products from specified store
      *
-     * @param array|string $products
-     * @param array $attributes
-     * @param int $store
-     * @return array
+     * @param list<int|string>|string $products the product IDs, or an SQL expression that gives them
+     * @param list<int> $attributes
+     * @return list<array<string, DbValue>>
      */
-    public function getAttributeData($products, $attributes, $store)
+    public function getAttributeData(array|string $products, array $attributes, int $store): array
     {
         $suffixes = ['decimal', 'varchar', 'int', 'text', 'datetime'];
         if (!is_array($products)) {
@@ -102,15 +98,11 @@ class Mage_CatalogIndex_Model_Resource_Data_Abstract extends Mage_Core_Model_Res
     /**
      * Returns an array of product children/parents
      *
-     * @param int $store
-     * @param string $table
-     * @param string $idField
-     * @param string $whereField
-     * @param int|array $id
-     * @param array $additionalWheres
-     * @return array
+     * @param int|list<int|string> $id
+     * @param array<string, int|string> $additionalWheres
+     * @return list<int>
      */
-    public function fetchLinkInformation($store, $table, $idField, $whereField, $id, $additionalWheres = [])
+    public function fetchLinkInformation(int $store, string $table, string $idField, string $whereField, int|array $id, array $additionalWheres = []): array
     {
         $idsConditionSymbol = '= ?';
         if (is_array($id)) {
@@ -145,30 +137,25 @@ class Mage_CatalogIndex_Model_Resource_Data_Abstract extends Mage_Core_Model_Res
         $this->_setLinkSelect($select);
         $this->_prepareLinkFetchSelect($store, $table, $idField, $whereField, $id, $additionalWheres);
 
-        return $this->_getWriteAdapter()->fetchCol($this->_getLinkSelect());
+        return array_map(intval(...), $this->_getWriteAdapter()->fetchCol($this->_getLinkSelect()));
     }
 
     /**
      * Prepare select statement before 'fetchLinkInformation' function result fetch
      *
-     * @param int $store
-     * @param string $table
-     * @param string $idField
-     * @param string $whereField
-     * @param int $id
-     * @param array $additionalWheres
+     * @param int|list<int|string> $id
+     * @param array<string, int|string> $additionalWheres
      */
-    protected function _prepareLinkFetchSelect($store, $table, $idField, $whereField, $id, $additionalWheres = []): void {}
+    protected function _prepareLinkFetchSelect(int $store, string $table, string $idField, string $whereField, int|array $id, array $additionalWheres = []): void {}
 
     /**
      * Return minimal prices for specified products
      *
-     * @param array $products
-     * @param array $priceAttributes
-     * @param int $store
-     * @return mixed
+     * @param list<int|string> $products
+     * @param list<int> $priceAttributes
+     * @return list<MinimalPrice>
      */
-    public function getMinimalPrice($products, $priceAttributes, $store)
+    public function getMinimalPrice(array $products, array $priceAttributes, int $store): array
     {
         $website = Mage::app()->getStore($store)->getWebsiteId();
 
@@ -185,11 +172,10 @@ class Mage_CatalogIndex_Model_Resource_Data_Abstract extends Mage_Core_Model_Res
     /**
      * Return tier prices for specified product in specified website
      *
-     * @param array $products
-     * @param int $website
-     * @return mixed
+     * @param int|string|list<int|string> $products
+     * @return list<array<string, DbValue>>
      */
-    public function getTierPrices($products, $website)
+    public function getTierPrices(int|string|array $products, int $website): array
     {
         $fields = [
             'entity_id',
@@ -219,14 +205,11 @@ class Mage_CatalogIndex_Model_Resource_Data_Abstract extends Mage_Core_Model_Res
     /**
      * Add attribute filter to select
      *
-     * @param string $attributeCode
      * @param string $table the main table name or alias
      * @param string $field entity_id field name
-     * @param int $store
-     * @param int|string|array $value the filter value
-     * @return $this
+     * @param int|string|list<int|string> $value the filter value
      */
-    protected function _addAttributeFilter(\Maho\Db\Select $select, $attributeCode, $table, $field, $store, $value)
+    protected function _addAttributeFilter(\Maho\Db\Select $select, string $attributeCode, string $table, string $field, int $store, int|string|array $value): static
     {
         $adapter = $this->_getReadAdapter();
         $attribute = Mage::getSingleton('eav/config')

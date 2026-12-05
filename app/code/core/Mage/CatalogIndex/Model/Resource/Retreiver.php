@@ -8,6 +8,9 @@
  * @package Mage_CatalogIndex
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_CatalogIndex_Model_Resource_Retreiver extends Mage_Core_Model_Resource_Db_Abstract
 {
     #[\Override]
@@ -19,10 +22,10 @@ class Mage_CatalogIndex_Model_Resource_Retreiver extends Mage_Core_Model_Resourc
     /**
      * Return id-type pairs
      *
-     * @param array $ids
-     * @return array
+     * @param array<int|string> $ids
+     * @return list<array<string, DbValue>>
      */
-    public function getProductTypes($ids)
+    public function getProductTypes(array $ids): array
     {
         $select = $this->_getReadAdapter()->select()
             ->from(['main_table' => $this->getTable('catalog/product')], ['id' => 'main_table.entity_id', 'type' => 'main_table.type_id'])

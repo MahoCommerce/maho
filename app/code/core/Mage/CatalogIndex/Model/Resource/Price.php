@@ -8,6 +8,9 @@
  * @package Mage_CatalogIndex
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_CatalogIndex_Model_Resource_Price extends Mage_CatalogIndex_Model_Resource_Abstract
 {
     /**
@@ -19,11 +22,6 @@ class Mage_CatalogIndex_Model_Resource_Price extends Mage_CatalogIndex_Model_Res
      * @var int
      */
     protected $_customerGroupId;
-
-    /**
-     * @var array
-     */
-    protected $_taxRates           = null;
 
     #[\Override]
     protected function _construct(): void
@@ -94,12 +92,9 @@ class Mage_CatalogIndex_Model_Resource_Price extends Mage_CatalogIndex_Model_Res
     }
 
     /**
-     * @param int $range
-     * @param Mage_Eav_Model_Entity_Attribute $attribute
-     * @param Maho\Db\Select $entitySelect
-     * @return array
+     * @return array<int|string, DbValue> the number of products by price range
      */
-    public function getCount($range, $attribute, $entitySelect)
+    public function getCount(int $range, Mage_Eav_Model_Entity_Attribute $attribute, Maho\Db\Select $entitySelect): array
     {
         $select = clone $entitySelect;
         $select->reset(Maho\Db\Select::COLUMNS);
@@ -131,14 +126,10 @@ class Mage_CatalogIndex_Model_Resource_Price extends Mage_CatalogIndex_Model_Res
     }
 
     /**
-     * @param int $range
-     * @param int $index
-     * @param Mage_Eav_Model_Entity_Attribute $attribute
-     * @param array $entityIdsFilter
-     * @param string $tableName
-     * @return array
+     * @param list<int|string> $entityIdsFilter
+     * @return list<DbValue>
      */
-    public function getFilteredEntities($range, $index, $attribute, $entityIdsFilter, $tableName = 'price_table')
+    public function getFilteredEntities(int $range, int $index, Mage_Eav_Model_Entity_Attribute $attribute, array $entityIdsFilter, string $tableName = 'price_table'): array
     {
         $select = $this->_getReadAdapter()->select();
         $select->from([$tableName => $this->getMainTable()], $tableName . '.entity_id');
@@ -196,10 +187,10 @@ class Mage_CatalogIndex_Model_Resource_Price extends Mage_CatalogIndex_Model_Res
     }
 
     /**
-     * @param array $ids
-     * @return array
+     * @param list<int|string> $ids
+     * @return list<array<string, DbValue>>
      */
-    public function getMinimalPrices($ids)
+    public function getMinimalPrices(array $ids): array
     {
         if (!$ids) {
             return [];
