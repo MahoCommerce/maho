@@ -11,7 +11,7 @@
 declare(strict_types=1);
 
 /**
- * @phpstan-import-type ItemOption from Mage_Catalog_Helper_Product_Configuration
+ * @phpstan-import-type OptionInfo from Mage_Catalog_Model_Product_Option_Type_Default
  */
 class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Product_Option_Type_Default
 {
@@ -55,7 +55,7 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
     /**
      * Return option html
      *
-     * @param array{value: string|list<string>, option_value?: string, ...<int|string, mixed>} $optionInfo
+     * @param OptionInfo $optionInfo
      * @return string|list<string>
      */
     #[\Override]

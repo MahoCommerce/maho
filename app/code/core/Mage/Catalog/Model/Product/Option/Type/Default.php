@@ -11,7 +11,7 @@
 declare(strict_types=1);
 
 /**
- * @phpstan-import-type ItemOption from Mage_Catalog_Helper_Product_Configuration
+ * @phpstan-type OptionInfo array{value: string|list<string>, option_value?: string, ...<string, mixed>}
  * @phpstan-type ProductOptionMap array<int|string, array{option_id: int|string, values: array<int|string, int>}>
  *
  * @method array<int|string, mixed>|int|string|null getUserValue()
@@ -230,7 +230,7 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
     /**
      * Return option html
      *
-     * @param array{value: string|list<string>, option_value?: string, ...<int|string, mixed>} $optionInfo
+     * @param OptionInfo $optionInfo
      * @return string|list<string>
      */
     public function getCustomizedView(array $optionInfo): string|array
