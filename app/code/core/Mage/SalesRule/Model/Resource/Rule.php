@@ -11,6 +11,8 @@
 /**
  * @extends Mage_Rule_Model_Resource_Abstract<Mage_SalesRule_Model_Rule>
  * @phpstan-import-type AssociatedEntityInfo from Mage_Rule_Model_Resource_Abstract
+ * @phpstan-import-type ConditionArray from Mage_Rule_Model_Condition_Abstract
+ * @phpstan-import-type ActionArray from Mage_Rule_Model_Action_Abstract
  */
 class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstract
 {
@@ -305,7 +307,7 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
     /**
      * Collect all product attributes used in rule's action or condition array
      *
-     * @param array<string, mixed> $data The array of asArray(), whose children have the same structure
+     * @param ConditionArray|ActionArray $data
      * @return list<string>
      */
     public function getProductAttributes(array $data): array

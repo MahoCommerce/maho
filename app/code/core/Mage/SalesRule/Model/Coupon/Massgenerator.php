@@ -147,7 +147,7 @@ class Mage_SalesRule_Model_Coupon_Massgenerator extends Mage_Core_Model_Abstract
     /**
      * Validate input
      *
-     * @param array<string, mixed> $data
+     * @param array<string, int|string|null> $data
      */
     public function validateData(array $data): bool
     {
