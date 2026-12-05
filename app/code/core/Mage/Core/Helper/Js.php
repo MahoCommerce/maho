@@ -26,9 +26,9 @@ class Mage_Core_Helper_Js extends Mage_Core_Helper_Abstract
     /**
      * Array of sentences of JS translations
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected $_translateData = [];
+    protected array $_translateData = [];
 
     /**
      * Translate config
@@ -116,10 +116,10 @@ class Mage_Core_Helper_Js extends Mage_Core_Helper_Abstract
     /**
      * Add messages to the JS translation array
      *
-     * @param string|array $messageText a single or array of messages to translate
-     * @param ?string $module the helper module to use for translating, defaults to 'core'
+     * @param string|list<string> $messageText a single or array of messages to translate
+     * @param string $module the helper module to use for translating, the 'core' helper when empty
      */
-    public function addTranslateData(string|array $messageText, ?string $module): void
+    public function addTranslateData(string|array $messageText, string $module): void
     {
         $module = $module ?: 'core';
         $messageText = is_array($messageText) ? $messageText : [$messageText];
@@ -134,9 +134,9 @@ class Mage_Core_Helper_Js extends Mage_Core_Helper_Abstract
     /**
      * Retrieve JS translation array
      *
-     * @return array
+     * @return array<string, string>
      */
-    protected function _getTranslateData()
+    protected function _getTranslateData(): array
     {
         // Get current area, i.e. "adminhtml" or "frontend" plus "global"
         $areas = [
