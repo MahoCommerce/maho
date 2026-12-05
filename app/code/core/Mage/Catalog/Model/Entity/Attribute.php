@@ -56,6 +56,9 @@ class Mage_Catalog_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribut
         return parent::_afterSave();
     }
 
+    /**
+     * @param list<string>|string|null $value
+     */
     public function setApplyTo(array|string|null $value): static
     {
         return $this->setData('apply_to', $value);
