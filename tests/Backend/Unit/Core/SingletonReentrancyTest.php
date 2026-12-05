@@ -72,9 +72,9 @@ class Maho_Test_Reentrancy_Resource_Helper extends Mage_Core_Model_Resource_Help
     }
 
     #[\Override]
-    public function addLikeEscape($value, $options = [])
+    public function addLikeEscape(string $value, array $options = []): Maho\Db\Expr
     {
-        return $value;
+        return new Maho\Db\Expr($value);
     }
 
     #[\Override]

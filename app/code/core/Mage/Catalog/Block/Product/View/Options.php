@@ -8,6 +8,9 @@
  * @package Mage_Catalog
  */
 
+/**
+ * @phpstan-type OptionRender array{block: string, template: string, renderer: Mage_Core_Block_Abstract|null}
+ */
 class Mage_Catalog_Block_Product_View_Options extends Mage_Core_Block_Template
 {
     /**
@@ -15,6 +18,7 @@ class Mage_Catalog_Block_Product_View_Options extends Mage_Core_Block_Template
      */
     protected $_product;
 
+    /** @var array<string, OptionRender> */
     protected array $_optionRenders = [];
 
     public function __construct()
@@ -56,13 +60,8 @@ class Mage_Catalog_Block_Product_View_Options extends Mage_Core_Block_Template
 
     /**
      * Add option renderer to renderers array
-     *
-     * @param string $type
-     * @param string $block
-     * @param string $template
-     * @return $this
      */
-    public function addOptionRenderer($type, $block, $template)
+    public function addOptionRenderer(string $type, string $block, string $template): static
     {
         $this->_optionRenders[$type] = [
             'block' => $block,
@@ -75,10 +74,9 @@ class Mage_Catalog_Block_Product_View_Options extends Mage_Core_Block_Template
     /**
      * Get option render by given type
      *
-     * @param string $type
-     * @return array
+     * @return OptionRender
      */
-    public function getOptionRender($type)
+    public function getOptionRender(string $type): array
     {
         return $this->_optionRenders[$type] ?? $this->_optionRenders['default'];
     }
@@ -97,9 +95,9 @@ class Mage_Catalog_Block_Product_View_Options extends Mage_Core_Block_Template
     /**
      * Get product options
      *
-     * @return array
+     * @return array<int, Mage_Catalog_Model_Product_Option>
      */
-    public function getOptions()
+    public function getOptions(): array
     {
         return $this->getProduct()->getOptions();
     }
@@ -118,10 +116,9 @@ class Mage_Catalog_Block_Product_View_Options extends Mage_Core_Block_Template
     /**
      * Get price configuration
      *
-     * @param Mage_Catalog_Model_Product_Option_Value|Mage_Catalog_Model_Product_Option $option
-     * @return array
+     * @return array{price: float, oldPrice: float, priceValue: float|int, type: ?string, excludeTax: float, includeTax: float}
      */
-    protected function _getPriceConfiguration($option)
+    protected function _getPriceConfiguration(Mage_Catalog_Model_Product_Option_Value|Mage_Catalog_Model_Product_Option $option): array
     {
         $data = [];
         $data['price']      = Mage::helper('core')->currency($option->getPrice(true), false, false);

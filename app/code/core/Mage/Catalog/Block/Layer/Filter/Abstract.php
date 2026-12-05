@@ -103,9 +103,9 @@ abstract class Mage_Catalog_Block_Layer_Filter_Abstract extends Mage_Core_Block_
     /**
      * Retrieve filter items
      *
-     * @return array
+     * @return list<Mage_Catalog_Model_Layer_Filter_Item>
      */
-    public function getItems()
+    public function getItems(): array
     {
         return $this->_filter->getItems();
     }

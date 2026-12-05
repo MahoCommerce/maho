@@ -41,9 +41,9 @@ class Mage_Core_Block_Messages extends Mage_Core_Block_Template
     /**
      * Storage for used types of message storages
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_usedStorageTypes = ['core/session'];
+    protected array $_usedStorageTypes = ['core/session'];
 
     #[\Override]
     protected function _prepareLayout()

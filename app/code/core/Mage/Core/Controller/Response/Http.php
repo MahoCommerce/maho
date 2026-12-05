@@ -29,6 +29,8 @@ class Mage_Core_Controller_Response_Http implements \Stringable
 
     /**
      * Array of raw headers
+     *
+     * @var array<int, string>
      */
     protected array $_headersRaw = [];
 
@@ -39,16 +41,22 @@ class Mage_Core_Controller_Response_Http implements \Stringable
 
     /**
      * Array of exceptions
+     *
+     * @var list<Throwable>
      */
     protected array $_exceptions = [];
 
     /**
      * Body content
+     *
+     * @var array<string, string> the body segments, by segment name
      */
     protected array $_body = [];
 
     /**
      * Body segment order
+     *
+     * @var list<string>
      */
     protected array $_bodyOrder = [];
 
@@ -68,6 +76,9 @@ class Mage_Core_Controller_Response_Http implements \Stringable
      */
     protected bool $_headersSent = false;
 
+    /**
+     * @param array{0?: SymfonyResponse}|SymfonyResponse|null $args
+     */
     public function __construct(array|SymfonyResponse|null $args = null)
     {
         // Handle both array (Mage factory) and SymfonyResponse (direct instantiation) arguments
@@ -156,6 +167,8 @@ class Mage_Core_Controller_Response_Http implements \Stringable
     /**
      * Return headers as [['name' => ..., 'value' => ..., 'replace' => ...], ...]
      * (legacy M1 format, derived from the Symfony header bag)
+     *
+     * @return list<array{name: string, value: string|null, replace: true}>
      */
     public function getHeaders(): array
     {
@@ -210,6 +223,8 @@ class Mage_Core_Controller_Response_Http implements \Stringable
 
     /**
      * Get all header values as an array
+     *
+     * @return array<int, string>
      */
     public function getRawHeaders(): array
     {
@@ -380,6 +395,8 @@ class Mage_Core_Controller_Response_Http implements \Stringable
 
     /**
      * Return the body content
+     *
+     * @return ($spec is true ? array<string, string> : string) the body segments by segment name, or the body text
      */
     public function getBody(bool|string $spec = false): string|array
     {
@@ -461,6 +478,8 @@ class Mage_Core_Controller_Response_Http implements \Stringable
 
     /**
      * Set body segment output order
+     *
+     * @param list<string> $order the segment names
      */
     public function setOutputOrder(array $order): self
     {
@@ -521,6 +540,8 @@ class Mage_Core_Controller_Response_Http implements \Stringable
 
     /**
      * Retrieve the exception stack
+     *
+     * @return list<Throwable>
      */
     public function getException(): array
     {
@@ -529,6 +550,8 @@ class Mage_Core_Controller_Response_Http implements \Stringable
 
     /**
      * Retrieve the exception stack (alias)
+     *
+     * @return list<Throwable>
      */
     public function getExceptions(): array
     {
