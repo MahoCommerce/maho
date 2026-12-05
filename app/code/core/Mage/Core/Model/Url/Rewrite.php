@@ -159,7 +159,7 @@ class Mage_Core_Model_Url_Rewrite extends Mage_Core_Model_Abstract implements Ma
      */
     public function addTag(string|array $tags): static
     {
-        $curTags = $this->getTags();
+        $curTags = $this->getTags() ?? [];
 
         $addTags = is_array($tags) ? $tags : explode(',', $tags);
 
@@ -182,7 +182,7 @@ class Mage_Core_Model_Url_Rewrite extends Mage_Core_Model_Abstract implements Ma
      */
     public function removeTag(string|array $tags): static
     {
-        $curTags = $this->getTags();
+        $curTags = $this->getTags() ?? [];
 
         $removeTags = is_array($tags) ? $tags : explode(',', $tags);
 
