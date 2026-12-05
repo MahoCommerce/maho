@@ -65,19 +65,25 @@ class Mage_Adminhtml_Block_Permissions_User_Edit_Tab_Roles extends Mage_Adminhtm
         return $this->getUrl('*/*/rolesGrid', ['user_id' => Mage::registry('permissions_user')->getUserId()]);
     }
 
+    /**
+     * Return the IDs of the roles of the user: the IDs that the request sends, or else the saved IDs
+     *
+     * @return list<int>
+     */
     public function _getSelectedRoles(): array
     {
-        if ($this->getRequest()->getParam('user_roles') != '') {
-            return (array) $this->getRequest()->getParam('user_roles');
+        $roles = $this->getRequest()->getParam('user_roles');
+        if ($roles != '') {
+            return array_values(array_map(intval(...), array_filter((array) $roles, is_string(...))));
         }
         /** @var Mage_Admin_Model_User $user */
         $user = Mage::registry('permissions_user');
         //checking if we have this data and we
         //don't need load it through resource model
         if ($user->hasData('roles')) {
-            return (array) $user->getData('roles');
+            return array_values(array_map(intval(...), array_filter((array) $user->getData('roles'), is_string(...))));
         }
-        return $user->getRoles();
+        return array_values(array_map(intval(...), $user->getRoles()));
     }
 
     /**

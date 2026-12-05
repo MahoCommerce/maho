@@ -35,14 +35,8 @@ class Mage_Adminhtml_Block_Customer_Grid_Renderer_Multiaction extends Mage_Admin
         return $html;
     }
 
-    /**
-     * Render single action as link html
-     *
-     * @param  array $action
-     * @return string
-     */
     #[\Override]
-    protected function _toLinkHtml($action, \Maho\DataObject $row)
+    protected function _toLinkHtml(array $action, \Maho\DataObject $row): string
     {
         $product = $row->getProduct();
 

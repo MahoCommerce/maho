@@ -15,14 +15,13 @@ class Mage_Adminhtml_Block_Newsletter_Subscriber_Grid_Filter_Website extends Mag
      */
     protected $_websiteCollection = null;
 
-    /**
-     * @return array[]
-     */
     #[\Override]
     protected function _getOptions(): array
     {
-        $result = $this->getCollection()->toOptionArray();
-        array_unshift($result, ['label' => null, 'value' => null]);
+        $result = [['label' => '', 'value' => null]];
+        foreach ($this->getCollection() as $website) {
+            $result[] = ['label' => $website->getName() ?? '', 'value' => $website->getWebsiteId()];
+        }
         return $result;
     }
 
@@ -41,11 +40,10 @@ class Mage_Adminhtml_Block_Newsletter_Subscriber_Grid_Filter_Website extends Mag
     }
 
     /**
-     * @return array|null
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function getCondition()
+    public function getCondition(): ?array
     {
         $id = $this->getValue();
         if (!$id) {

@@ -12,6 +12,9 @@ use Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract as MassAction;
 
 class Mage_Adminhtml_Block_Sales_Order_Grid extends Mage_Adminhtml_Block_Widget_Grid
 {
+    /**
+     * @var array<string, string>|null
+     */
     protected ?array $orderStatusColors = null;
 
     public function __construct()

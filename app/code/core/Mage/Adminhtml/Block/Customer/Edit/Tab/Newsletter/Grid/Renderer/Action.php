@@ -37,6 +37,9 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Newsletter_Grid_Renderer_Action ext
         return addcslashes(htmlspecialchars($value), '\\\'');
     }
 
+    /**
+     * @param list<array{'@': array<string, string>, '#': string}> $actions
+     */
     protected function _actionsToHtml(array $actions): string
     {
         $html = [];
