@@ -69,9 +69,9 @@ class Mage_Adminhtml_Block_Sales_Order_Abstract extends Mage_Adminhtml_Block_Wid
     /**
      * Retrieve order totals block settings
      *
-     * @return array
+     * @return array<string, string|bool> the settings of the totals block, by name
      */
-    public function getOrderTotalData()
+    public function getOrderTotalData(): array
     {
         return [];
     }
@@ -79,9 +79,9 @@ class Mage_Adminhtml_Block_Sales_Order_Abstract extends Mage_Adminhtml_Block_Wid
     /**
      * Retrieve order info block settings
      *
-     * @return array
+     * @return array<string, bool> the settings of the order info block, by name
      */
-    public function getOrderInfoData()
+    public function getOrderInfoData(): array
     {
         return [];
     }

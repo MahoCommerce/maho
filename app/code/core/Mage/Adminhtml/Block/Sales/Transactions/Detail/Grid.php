@@ -69,9 +69,9 @@ class Mage_Adminhtml_Block_Sales_Transactions_Detail_Grid extends Mage_Adminhtml
     /**
      * Retrieve Transaction additional info
      *
-     * @return array
+     * @return array<string, mixed> the raw details of the transaction that the payment gateway sent, by name
      */
-    public function getTransactionAdditionalInfo()
+    public function getTransactionAdditionalInfo(): array
     {
         $info = Mage::registry('current_transaction')->getAdditionalInformation(
             Mage_Sales_Model_Order_Payment_Transaction::RAW_DETAILS,
