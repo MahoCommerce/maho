@@ -30,7 +30,7 @@ function feedVariantFixture(): ?array
         }
         foreach ($type->getUsedProducts(null, $product) as $child) {
             // The mapper takes the first parent, so the child must have only this one
-            if (count($type->getParentIdsByChild($child->getId())) !== 1) {
+            if (count($type->getParentIdsByChild((int) $child->getId())) !== 1) {
                 continue;
             }
             return [

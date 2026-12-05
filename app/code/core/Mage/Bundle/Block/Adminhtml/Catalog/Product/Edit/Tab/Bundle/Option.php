@@ -27,14 +27,16 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option extends
     /**
      * List of bundle product options
      *
-     * @var array|null
+     * @var array<array-key, Mage_Bundle_Model_Option>|null
      */
-    protected $_options = null;
+    protected ?array $_options = null;
 
     /**
      * Bundle option renderer class constructor
      *
      * Sets block template and necessary data
+     *
+     * @param array<string, mixed> $args
      */
     public function __construct(array $args = [])
     {
@@ -180,9 +182,9 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option extends
     /**
      * Retrieve list of bundle product options
      *
-     * @return array
+     * @return array<array-key, Mage_Bundle_Model_Option>
      */
-    public function getOptions()
+    public function getOptions(): array
     {
         if (!$this->_options) {
             $product = $this->getProduct();

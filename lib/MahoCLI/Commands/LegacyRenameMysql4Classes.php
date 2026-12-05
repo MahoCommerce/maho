@@ -56,7 +56,6 @@ class LegacyRenameMysql4Classes extends BaseMahoCommand
             'Mage_Bundle_Model_Mysql4_Indexer_Stock' => 'Mage_Bundle_Model_Resource_Indexer_Stock',
             'Mage_Bundle_Model_Mysql4_Option' => 'Mage_Bundle_Model_Resource_Option',
             'Mage_Bundle_Model_Mysql4_Option_Collection' => 'Mage_Bundle_Model_Resource_Option_Collection',
-            'Mage_Bundle_Model_Mysql4_Price_Index' => 'Mage_Bundle_Model_Resource_Price_Index',
             'Mage_Bundle_Model_Mysql4_Selection' => 'Mage_Bundle_Model_Resource_Selection',
             'Mage_Bundle_Model_Mysql4_Selection_Collection' => 'Mage_Bundle_Model_Resource_Selection_Collection',
             'Mage_Catalog_Model_Resource_Eav_Mysql4_Abstract' => 'Mage_Catalog_Model_Resource_Abstract',

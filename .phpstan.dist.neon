@@ -57,7 +57,6 @@ parameters:
                 - app/code/core/Mage/Adminhtml/Helper/*
                 - app/code/core/Mage/Adminhtml/Model/*
                 - app/code/core/Mage/Adminhtml/controllers/*
-                - app/code/core/Mage/Bundle/*
                 - app/code/core/Mage/Catalog/*
                 - app/code/core/Mage/CatalogRule/*
                 - app/code/core/Mage/ConfigurableSwatches/*

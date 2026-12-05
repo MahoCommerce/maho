@@ -74,7 +74,7 @@ class Mage_Bundle_Model_Observer
         }
 
         // retrieve bundle product ids
-        $bundleIds  = $resource->getParentIdsByChild($product->getId());
+        $bundleIds  = $resource->getParentIdsByChild((int) $product->getId());
         // exclude up-sell product ids
         $bundleIds  = array_diff($bundleIds, $productIds);
 
