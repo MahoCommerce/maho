@@ -9,6 +9,15 @@
  */
 
 /**
+ * A file that the cart saves after it adds the product. File options of the product add it, and processFileQueue()
+ * saves it.
+ * - operation: receive_uploaded_file saves the upload of the uploader to dst_name in the custom_options storage.
+ *   move_uploaded_file moves the uploaded file src_name to dst_name.
+ * - src_name: the name of the upload field, or the path of the uploaded file
+ * - dst_name: the path of the saved file
+ * - uploader: the uploader of the file, for receive_uploaded_file
+ * - option: the file option that sends the file, which becomes invalid when the save fails
+ * @phpstan-type FileQueueItem array{operation: string, src_name: string, dst_name: string, uploader?: Mage_Core_Model_File_Uploader, option?: Mage_Catalog_Model_Product_Option_Type_File}
  * @phpstan-import-type ProductOptions from Mage_Sales_Model_Order_Item
  */
 abstract class Mage_Catalog_Model_Product_Type_Abstract
@@ -54,9 +63,9 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
     protected $_canUseQtyDecimals  = true;
 
     /**
-     * File queue array
+     * The files to save. processFileQueue() sets each item that it saved to null.
      *
-     * @var array
+     * @var list<FileQueueItem|null>
      */
     protected $_fileQueue       = [];
 
@@ -145,9 +154,9 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      *
      * @param int $parentId
      * @param bool $required
-     * @return array
+     * @return array<int, array<int, int|string>>
      */
-    public function getChildrenIds($parentId, $required = true)
+    public function getChildrenIds($parentId, $required = true): array
     {
         return [];
     }
@@ -167,9 +176,9 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * Get array of product set attributes
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return array
+     * @return array<string, Mage_Eav_Model_Entity_Attribute_Abstract>
      */
-    public function getSetAttributes($product = null)
+    public function getSetAttributes($product = null): array
     {
         return $this->getProduct($product)->getResource()
             ->loadAllAttributes($this->getProduct($product))
@@ -202,9 +211,9 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * Retrieve product type attributes
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return array
+     * @return array<string, Mage_Catalog_Model_Resource_Eav_Attribute>
      */
-    public function getEditableAttributes($product = null)
+    public function getEditableAttributes($product = null): array
     {
         if (!$this->getProduct($product)->hasData($this->cacheKeyEditableAttributes)) {
             $editableAttributes = [];
@@ -340,13 +349,13 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      *
      * @param Mage_Catalog_Model_Product $product
      * @param string $processMode
-     * @return array|string
+     * @return list<Mage_Catalog_Model_Product>|string The products to add, or an error message
      */
     public function processConfiguration(
         \Maho\DataObject $buyRequest,
         $product = null,
         $processMode = self::PROCESS_MODE_LITE,
-    ) {
+    ): array|string {
         $_products = $this->_prepareProduct($buyRequest, $product, $processMode);
 
         $this->processFileQueue();
@@ -360,7 +369,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      *
      * @param Mage_Catalog_Model_Product $product
      * @param null|string $processMode
-     * @return array|string
+     * @return list<Mage_Catalog_Model_Product>|string The products to add, or an error message
      */
     public function prepareForCartAdvanced(\Maho\DataObject $buyRequest, $product = null, $processMode = null)
     {
@@ -376,9 +385,9 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * Initialize product(s) for add to cart process
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return array|string
+     * @return list<Mage_Catalog_Model_Product>|string The products to add, or an error message
      */
-    public function prepareForCart(\Maho\DataObject $buyRequest, $product = null)
+    public function prepareForCart(\Maho\DataObject $buyRequest, $product = null): array|string
     {
         return $this->prepareForCartAdvanced($buyRequest, $product, self::PROCESS_MODE_FULL);
     }
@@ -398,7 +407,6 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
                 switch ($operation) {
                     case 'receive_uploaded_file':
                         $dst = $queueOptions['dst_name'] ?? '';
-                        /** @var Mage_Core_Model_File_Uploader $uploader */
                         $uploader = $queueOptions['uploader'] ?? null;
 
                         if (empty($dst) || !$uploader) {
@@ -433,13 +441,11 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
     }
 
     /**
-     * Add file to File Queue
-     * @param array $queueOptions   Array of File Queue
-     *                              (eg. ['operation'=>'move',
-     *                                    'src_name'=>'filename',
-     *                                    'dst_name'=>'filename2'])
+     * Add a file to the queue of the files that the cart saves after it adds the product
+     *
+     * @param FileQueueItem $queueOptions
      */
-    public function addFileQueue($queueOptions): void
+    public function addFileQueue(array $queueOptions): void
     {
         $this->_fileQueue[] = $queueOptions;
     }
@@ -470,7 +476,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      *
      * @param Mage_Catalog_Model_Product $product
      * @param string $processMode
-     * @return array
+     * @return array<int, int|string> the value of each custom option by option ID
      */
     protected function _prepareOptions(\Maho\DataObject $buyRequest, $product, $processMode)
     {
@@ -882,7 +888,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
     /**
      * Setting specified product type variables
      *
-     * @param array $config
+     * @param array<string, mixed> $config the node of the product type in global/catalog/product/type
      * @return Mage_Catalog_Model_Product_Type_Abstract
      */
     public function setConfig($config)
@@ -903,9 +909,9 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * Using based on product id and store_id data
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return array
+     * @return list<string>
      */
-    public function getSearchableData($product = null)
+    public function getSearchableData($product = null): array
     {
         $product    = $this->getProduct($product);
         $searchData = [];
@@ -922,9 +928,9 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * At least one product in each group has to be purchased
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return array
+     * @return list<list<Mage_Catalog_Model_Product>>
      */
-    public function getProductsToPurchaseByReqGroups($product = null)
+    public function getProductsToPurchaseByReqGroups($product = null): array
     {
         $product = $this->getProduct($product);
         if ($this->isComposite($product)) {
@@ -938,7 +944,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      *
      * @param  Mage_Catalog_Model_Product $product
      * @param \Maho\DataObject $buyRequest
-     * @return array
+     * @return array<string, mixed> the values of the buy request that the type uses, by field
      */
     public function processBuyRequest($product, $buyRequest)
     {
@@ -950,9 +956,9 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      *
      * @param  Mage_Catalog_Model_Product $product
      * @param \Maho\DataObject $buyRequest
-     * @return array
+     * @return list<string> the error messages
      */
-    public function checkProductConfiguration($product, $buyRequest)
+    public function checkProductConfiguration($product, $buyRequest): array
     {
         $errors = [];
 
@@ -968,7 +974,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
                 $errors[] = $result;
             }
         } catch (Mage_Core_Exception $e) {
-            $errors[] = $e->getMessages();
+            $errors[] = $e->getMessage();
         } catch (Exception $e) {
             Mage::logException($e);
             $errors[] = Mage::helper('catalog')->__('There was an error while request processing.');

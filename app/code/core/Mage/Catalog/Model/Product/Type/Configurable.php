@@ -168,7 +168,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      *
      * @return  bool
      */
-    public function canUseAttribute(Mage_Eav_Model_Entity_Attribute $attribute)
+    public function canUseAttribute(Mage_Eav_Model_Entity_Attribute_Abstract $attribute)
     {
         return $attribute->getIsGlobal() == Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_GLOBAL
             && $attribute->getIsVisible()
@@ -411,7 +411,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
                         'Attribute %s is not in the attribute set of the product.',
                         $attributeData['attribute_id'],
                     ));
-                } elseif (!$attribute instanceof Mage_Eav_Model_Entity_Attribute || !$this->canUseAttribute($attribute)) {
+                } elseif (!$this->canUseAttribute($attribute)) {
                     $errors->addError('super_attributes', Mage::helper('catalog')->__(
                         'Attribute "%s" cannot be used for a configurable product: it must have the global scope, a list of options and "Use To Create Configurable Product".',
                         $attribute->getAttributeCode(),

@@ -8,10 +8,21 @@
  * @package Mage_Catalog
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * @phpstan-import-type TierPrice from Mage_Catalog_Model_Product
+ * @phpstan-import-type TierPriceFormatted from Mage_Catalog_Model_Product
+ * @phpstan-import-type AttributeValueRow from Mage_CatalogIndex_Model_Data_Abstract
+ */
 class Mage_Catalog_Model_Product_Type_Price
 {
     public const string CACHE_TAG = 'PRODUCT_PRICE';
 
+    /**
+     * The rows of the price_type attribute of each bundle product, by product ID
+     *
+     * @var array<int, array{price_type: list<AttributeValueRow>}>
+     */
     public static array $attributeCache = [];
 
     /**
@@ -154,7 +165,7 @@ class Mage_Catalog_Model_Product_Type_Price
      *
      * @param float|null $qty
      * @param Mage_Catalog_Model_Product $product
-     * @return  float|array
+     * @return DbValue|array<int, TierPrice> the tier price for $qty, or the tiers of the customer group when $qty is empty
      */
     public function getTierPrice($qty, $product)
     {
@@ -277,7 +288,7 @@ class Mage_Catalog_Model_Product_Type_Price
      *
      * @param float|null $qty
      * @param Mage_Catalog_Model_Product $product
-     * @return  array|float|string
+     * @return array<int, TierPriceFormatted>|string the formatted tier price for $qty, or the tiers of the customer group when $qty is empty
      */
     public function getFormatedTierPrice($qty, $product)
     {

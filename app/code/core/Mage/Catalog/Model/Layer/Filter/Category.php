@@ -8,6 +8,9 @@
  * @package Mage_Catalog
  */
 
+/**
+ * @phpstan-import-type FilterItemData from Mage_Catalog_Model_Layer_Filter_Abstract
+ */
 class Mage_Catalog_Model_Layer_Filter_Category extends Mage_Catalog_Model_Layer_Filter_Abstract
 {
     /**
@@ -154,7 +157,7 @@ class Mage_Catalog_Model_Layer_Filter_Category extends Mage_Catalog_Model_Layer_
     /**
      * Get data array for building category filter items
      *
-     * @return list<array{label: ?string, value: int, count: int}>
+     * @return list<FilterItemData>
      */
     #[\Override]
     protected function _getItemsData(): array
@@ -173,8 +176,8 @@ class Mage_Catalog_Model_Layer_Filter_Category extends Mage_Catalog_Model_Layer_
             foreach ($categories as $category) {
                 if ($category->getIsActive() && $category->getProductCount()) {
                     $data[] = [
-                        'label' => Mage::helper('core')->escapeHtml($category->getName()),
-                        'value' => (int) $category->getId(),
+                        'label' => (string) Mage::helper('core')->escapeHtml($category->getName()),
+                        'value' => (string) $category->getId(),
                         'count' => (int) $category->getProductCount(),
                     ];
                 }

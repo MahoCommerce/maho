@@ -8,6 +8,9 @@
  * @package Mage_Catalog
  */
 
+/**
+ * @phpstan-import-type FilterItemData from Mage_Catalog_Model_Layer_Filter_Abstract
+ */
 class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer_Filter_Abstract
 {
     public const int OPTIONS_ONLY_WITH_RESULTS = 1;
@@ -239,8 +242,7 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
     /**
      * Get data array for building attribute filter items
      *
-     * @return list<array{label: string, value: int|string, count: int|string}> the filter items: the option label,
-     *     the option value and the number of products, as the select options and the database give them
+     * @return list<FilterItemData>
      */
     #[\Override]
     protected function _getItemsData(): array
@@ -271,15 +273,15 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
                         if (!empty($optionsCount[$option['value']])) {
                             $data[] = [
                                 'label' => $option['label'],
-                                'value' => $option['value'],
-                                'count' => $optionsCount[$option['value']],
+                                'value' => (string) $option['value'],
+                                'count' => (int) $optionsCount[$option['value']],
                             ];
                         }
                     } else {
                         $data[] = [
                             'label' => $option['label'],
-                            'value' => $option['value'],
-                            'count' => $optionsCount[$option['value']] ?? 0,
+                            'value' => (string) $option['value'],
+                            'count' => (int) ($optionsCount[$option['value']] ?? 0),
                         ];
                     }
                 }

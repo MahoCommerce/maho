@@ -9,15 +9,17 @@
  */
 
 /**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  * @template TModel of Mage_Catalog_Model_Abstract = Mage_Catalog_Model_Abstract
  * @extends Mage_Eav_Model_Entity_Abstract<TModel>
  */
 abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entity_Abstract
 {
     /**
-     * Store firstly set attributes to filter selected attributes when used specific store_id
+     * The first value row that the load reads for each attribute, by attribute ID. A later row of the same
+     * attribute is the store view value, and the first row is the default value.
      *
-     * @var array
+     * @var array<int, array<string, DbValue>>
      */
     protected $_attributes   = [];
 
@@ -61,7 +63,7 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
      *
      * @param Mage_Eav_Model_Entity_Attribute_Abstract|Mage_Eav_Model_Entity_Attribute_Backend_Abstract|Mage_Eav_Model_Entity_Attribute_Frontend_Abstract|Mage_Eav_Model_Entity_Attribute_Source_Abstract $instance
      * @param string $method
-     * @param array $args array of arguments
+     * @param list<TModel> $args array of arguments
      * @return bool
      */
     #[\Override]
@@ -160,27 +162,28 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
      * Initialize attribute value for object
      *
      * @param TModel $object
-     * @param array $valueRow
+     * @param array<string, DbValue> $valueRow
      * @return $this
      */
     #[\Override]
     protected function _setAttributeValue($object, $valueRow)
     {
-        $attribute = $this->getAttribute($valueRow['attribute_id']);
+        $attributeId = (int) $valueRow['attribute_id'];
+        $attribute = $this->getAttribute($attributeId);
         if ($attribute) {
             $attributeCode = $attribute->getAttributeCode();
             $isDefaultStore = $valueRow['store_id'] == $this->getDefaultStoreId();
-            if (isset($this->_attributes[$valueRow['attribute_id']])) {
+            if (isset($this->_attributes[$attributeId])) {
                 if ($isDefaultStore) {
                     $object->setAttributeDefaultValue($attributeCode, $valueRow['value']);
                 } else {
                     $object->setAttributeDefaultValue(
                         $attributeCode,
-                        $this->_attributes[$valueRow['attribute_id']]['value'],
+                        $this->_attributes[$attributeId]['value'],
                     );
                 }
             } else {
-                $this->_attributes[$valueRow['attribute_id']] = $valueRow;
+                $this->_attributes[$attributeId] = $valueRow;
             }
 
             $value   = $valueRow['value'];
@@ -401,7 +404,7 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
      *
      * @param \Maho\DataObject $object
      * @param string $table
-     * @param array $info
+     * @param list<array{attribute_id: int, value_id: ?int}> $info
      * @return $this
      */
     #[\Override]
@@ -582,9 +585,10 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
      * Retrieve attribute's raw value from DB.
      *
      * @param int $entityId
-     * @param int|string|array $attribute attribute's ids or codes
+     * @param int|string|list<int|string> $attribute attribute's ids or codes
      * @param int|Mage_Core_Model_Store $store
-     * @return bool|string|null|array
+     * @return DbValue|array<string, DbValue>|false the value, the values by attribute code when $attribute
+     *     has more than one attribute, or false when the entity has no value
      */
     public function getAttributeRawValue($entityId, $attribute, $store)
     {
@@ -731,9 +735,11 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
      * Retrieve attribute's raw value from DB using its source model if available.
      *
      * @param int $entityId
-     * @param int|string|array $attribute attribute's ids or codes
+     * @param int|string|list<int|string> $attribute attribute's ids or codes
      * @param int|Mage_Core_Model_Store $store
-     * @return bool|string|array
+     * @return DbValue|list<string>|array<string, DbValue|list<string>|false>|false the value or the option text,
+     *     the values by attribute code when $attribute has more than one attribute, or false when the entity has
+     *     no value or the source has no option for the value
      */
     public function getAttributeRawText($entityId, $attribute, $store)
     {

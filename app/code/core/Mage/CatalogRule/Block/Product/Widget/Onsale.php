@@ -39,7 +39,7 @@ class Mage_CatalogRule_Block_Product_Widget_Onsale extends Mage_Catalog_Block_Pr
     }
 
     /**
-     * @return array<int|string, scalar|null>
+     * @return array<int|string, int|string|null>
      */
     #[\Override]
     public function getCacheKeyInfo(): array

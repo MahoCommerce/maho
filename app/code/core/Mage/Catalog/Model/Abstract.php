@@ -29,21 +29,21 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
      * This array contain default values for attributes which was redefine
      * value for store
      *
-     * @var array
+     * @var array<string, mixed>
      */
     protected $_defaultValues = [];
 
     /**
      * This array contains codes of attributes which have value in current store
      *
-     * @var array
+     * @var array<string, true>
      */
     protected $_storeValuesFlags = [];
 
     /**
      * Locked attributes
      *
-     * @var array
+     * @var array<string, true>
      */
     protected $_lockedAttributes = [];
 
@@ -102,9 +102,9 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
     /**
      * Retrieve locked attributes
      *
-     * @return array
+     * @return list<string>
      */
-    public function getLockedAttributes()
+    public function getLockedAttributes(): array
     {
         return array_keys($this->_lockedAttributes);
     }
@@ -231,9 +231,9 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
     /**
      * Retrieve all store ids of object current website
      *
-     * @return array
+     * @return array<int, int>
      */
-    public function getWebsiteStoreIds()
+    public function getWebsiteStoreIds(): array
     {
         return $this->getStore()->getWebsite()->getStoreIds();
     }
@@ -244,7 +244,7 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
      * Default value existing is flag for using store value in data
      *
      * @param string $attributeCode
-     * @param string $value
+     * @param mixed $value the value of the attribute in the default store
      * @return  $this
      */
     public function setAttributeDefaultValue($attributeCode, $value)
@@ -257,9 +257,9 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
      * Retrieve default value for attribute code
      *
      * @param   string $attributeCode
-     * @return  array|false
+     * @return  mixed the value of the attribute in the default store, or false when no value is recorded
      */
-    public function getAttributeDefaultValue($attributeCode)
+    public function getAttributeDefaultValue($attributeCode): mixed
     {
         return array_key_exists($attributeCode, $this->_defaultValues) ? $this->_defaultValues[$attributeCode] : false;
     }
