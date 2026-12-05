@@ -8,6 +8,8 @@
  * @package Mage_Bundle
  */
 
+declare(strict_types=1);
+
 class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Price
 {
     public const int PRICE_TYPE_FIXED = 1;
@@ -82,7 +84,7 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
                                 $product,
                                 $selection,
                                 $qty,
-                                $selectionQty->getValue(),
+                                (float) $selectionQty->getValue(),
                             );
                         }
                     }
