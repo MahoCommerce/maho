@@ -13,7 +13,12 @@ use Maho\Security\RateLimitScope;
 /**
  * Creates and finds carts, changes their items, codes, addresses, shipping and payment, and merges them.
  *
+ * The payment data that the client sends with a payment method, by field. buildPaymentImportData() keeps the scalar
+ * values that the method can take.
  * @phpstan-type ApiPaymentData array<string, mixed>
+ * The fields of a quote address. CartRequest::mapAddress() gives them from the API body. setBillingAddress() copies
+ * them from the shipping address, so a value can have the type of the database column, such as a string region_id or
+ * a street in one string.
  * @phpstan-type AddressData array{prefix?: ?string, firstname?: ?string, middlename?: ?string, lastname?: ?string, suffix?: ?string, company?: ?string, street?: string|list<string>|null, city?: ?string, region?: ?string, region_id?: int|string|null, postcode?: ?string, country_id?: ?string, telephone?: ?string, fax?: ?string, email?: ?string, vat_id?: ?string, save_in_address_book?: bool}
  */
 class Mage_Checkout_Service_Cart

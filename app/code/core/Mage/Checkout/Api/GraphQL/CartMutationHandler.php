@@ -26,7 +26,9 @@ use Maho\Giftcard\Api\GiftCard;
  * events (api_cart_dto_build) and extensions fire consistently.
  *
  * @phpstan-import-type AdminContext from \Maho\ApiPlatform\Controller\AdminGraphQlController
+ * The variables of a GraphQL operation, by name, as the client sent them.
  * @phpstan-type Variables array<string, mixed>
+ * A cart as \Mage\Checkout\Api\Cart::toArray() gives it: the properties of the Cart resource by name.
  * @phpstan-type CartArray array<string, mixed>
  */
 class CartMutationHandler

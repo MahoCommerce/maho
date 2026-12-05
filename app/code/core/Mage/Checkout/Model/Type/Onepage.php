@@ -10,6 +10,8 @@
 
 /**
  * @phpstan-type StepResult array{}|array{error: int, message: string|list<string>}
+ * The fields of one step of the onepage checkout form, as the browser posts them. An array is a field with several
+ * inputs, such as the lines of street.
  * @phpstan-type StepPost array<string, string|array<int|string, string>>
  */
 class Mage_Checkout_Model_Type_Onepage

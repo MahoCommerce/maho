@@ -16,9 +16,17 @@ use Maho\ApiPlatform\Http\RequestInput;
 use Maho\ApiPlatform\Service\StoreContext;
 
 /**
+ * The fields of the body of a cart request, or of the input of a GraphQL cart mutation, as the client sent them.
  * @phpstan-type CartInput array<string, mixed>
+ * The API Platform context of a cart operation, with these keys.
+ * - request: the HTTP request of a REST operation
+ * - args: the GraphQL arguments, with the body of the mutation under input. process() puts a REST body there too.
  * @phpstan-type CartContext array{request?: \Symfony\Component\HttpFoundation\Request, args?: array{input?: CartInput, ...<string, mixed>}, ...<string, mixed>}
- * @phpstan-type CartUriVariables array{id?: int|string, itemId?: int|string, code?: int|string, ...<string, mixed>}
+ * The placeholders of the URI of a cart operation, with these keys.
+ * - id: the cart ID, which API Platform casts to int, or the masked ID of a guest cart as it is in the path
+ * - itemId: the ID of the cart item, from the route parameters
+ * - code: the gift card code, from the route parameters
+ * @phpstan-type CartUriVariables array{id?: int|string, itemId?: string, code?: string, ...<string, mixed>}
  */
 final class CartRequest
 {

@@ -9,6 +9,11 @@
  */
 
 /**
+ * The fields of one item of the cart form, as the browser posts them, with these keys.
+ * - qty: the quantity that the customer typed. suggestItemsQty() replaces it with the quantity that the stock allows.
+ * - before_suggest_qty: the quantity that the customer typed, when suggestItemsQty() replaced it
+ * - remove: a non-empty value removes the item
+ * - wishlist: a non-empty value moves the item to the wishlist
  * @phpstan-type CartUpdateRow array{qty?: string|int|float|false, before_suggest_qty?: float, remove?: string, wishlist?: string, ...<string, string|array<int|string, string>>}
  */
 class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout_Model_Cart_Interface
@@ -310,8 +315,8 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
      *
      * $data is an array of ($quoteItemId => (item info array with 'qty' key), ...)
      *
-     * @param array<int|string, CartUpdateRow> $data
-     * @return array<int|string, CartUpdateRow>
+     * @param array<int, CartUpdateRow> $data the rows of the cart form by quote item ID
+     * @return array<int, CartUpdateRow> the rows of $data with the suggested quantities
      */
     public function suggestItemsQty(array $data): array
     {
@@ -349,7 +354,7 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
     /**
      * Update cart items information
      *
-     * @param array<int|string, CartUpdateRow> $data
+     * @param array<int, CartUpdateRow> $data the rows of the cart form by quote item ID
      * @return $this
      */
     public function updateItems(array $data): static

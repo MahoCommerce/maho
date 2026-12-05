@@ -33,7 +33,7 @@ class Mage_Checkout_Helper_Cart extends Mage_Core_Helper_Url
     /**
      * Retrieve url for add product to cart
      *
-     * @param array<string, string|int|float|bool> $additional
+     * @param array<string, string|int|float|bool> $additional the route parameters to add to the URL
      */
     public function getAddUrl(Mage_Catalog_Model_Product $product, array $additional = []): string
     {
@@ -129,7 +129,7 @@ class Mage_Checkout_Helper_Cart extends Mage_Core_Helper_Url
     /**
      * Retrieve url for add product to cart with or without Form Key
      *
-     * @param array<string, string|int|float|bool> $additional
+     * @param array<string, string|int|float|bool> $additional the route parameters to add to the URL
      */
     public function getAddUrlCustom(Mage_Catalog_Model_Product $product, array $additional = [], bool $addFormKey = true): string
     {
