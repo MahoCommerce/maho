@@ -8,8 +8,14 @@
  * @package Mage_Dataflow
  */
 
+/**
+ * @phpstan-import-type ContainerVars from Mage_Dataflow_Model_Convert_Container_Interface
+ */
 class Mage_Dataflow_Model_Convert
 {
+    /**
+     * @param ContainerVars $vars
+     */
     public static function convert(string $class, string $method, mixed $data, array $vars = []): mixed
     {
         $action = new Mage_Dataflow_Model_Convert_Action();

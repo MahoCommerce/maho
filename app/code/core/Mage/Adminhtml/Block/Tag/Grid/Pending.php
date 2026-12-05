@@ -87,7 +87,7 @@ class Mage_Adminhtml_Block_Tag_Grid_Pending extends Mage_Adminhtml_Block_Widget_
     protected function _addColumnFilterToCollection(Mage_Adminhtml_Block_Widget_Grid_Column $column): static
     {
         if ($column->getIndex() === 'stores') {
-            $this->getCollection()->addStoreFilter($column->getFilter()->getCondition(), false);
+            $this->getCollection()->addStoreFilter((int) $column->getFilter()->getValue(), false);
         } else {
             parent::_addColumnFilterToCollection($column);
         }

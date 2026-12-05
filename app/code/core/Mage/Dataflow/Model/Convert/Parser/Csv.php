@@ -10,8 +10,14 @@
 
 class Mage_Dataflow_Model_Convert_Parser_Csv extends Mage_Dataflow_Model_Convert_Parser_Abstract
 {
+    /**
+     * @var array<int, string|null>|null
+     */
     protected ?array $_fields = null;
 
+    /**
+     * @var array<int, string>
+     */
     protected array $_mapfields = [];
 
     /**
@@ -112,6 +118,10 @@ class Mage_Dataflow_Model_Convert_Parser_Csv extends Mage_Dataflow_Model_Convert
         return $this;
     }
 
+    /**
+     * @param list<string|null> $line
+     * @return array<string, string|null>|false|null
+     */
     public function parseRow(int $i, array $line): array|false|null
     {
         if (count($line) === 1) {
@@ -179,10 +189,9 @@ class Mage_Dataflow_Model_Convert_Parser_Csv extends Mage_Dataflow_Model_Convert
     }
 
     /**
-     * @param array $args
-     * @return string
+     * @param array{row: array<string, string>} $args
      */
-    public function unparseRow($args)
+    public function unparseRow(array $args): string
     {
         $row = $args['row'];
 
@@ -206,10 +215,9 @@ class Mage_Dataflow_Model_Convert_Parser_Csv extends Mage_Dataflow_Model_Convert
     /**
      * Retrieve csv string from array
      *
-     * @param array $fields
-     * @return string
+     * @param array<int|string, scalar|null> $fields
      */
-    public function getCsvString($fields = [])
+    public function getCsvString(array $fields = []): string
     {
         $delimiter  = $this->getVar('delimiter', ',');
         $enclosure  = $this->getVar('enclose', '');

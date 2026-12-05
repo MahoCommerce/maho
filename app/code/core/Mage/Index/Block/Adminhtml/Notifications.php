@@ -13,9 +13,9 @@ class Mage_Index_Block_Adminhtml_Notifications extends Mage_Adminhtml_Block_Temp
     /**
      * Get array of index names which require data reindex
      *
-     * @return array
+     * @return list<string>
      */
-    public function getProcessesForReindex()
+    public function getProcessesForReindex(): array
     {
         $res = [];
         $processes = Mage::getSingleton('index/indexer')->getProcessesCollection()->addEventsStats();

@@ -18,6 +18,8 @@ use Maho\ApiPlatform\Service\StoreContext;
 
 /**
  * Wishlist State Provider.
+ *
+ * @phpstan-type WishlistItemRow array{id: ?int, customerId: ?int, productId: ?int, productName: ?string, productSku: ?string, productPrice: ?float, productFinalPrice: ?float, productImageUrl: ?string, productUrl: ?string, productType: ?string, qty: int, description: ?string, addedAt: ?string, inStock: bool}
  */
 final class WishlistProvider extends \Maho\ApiPlatform\Provider
 {
@@ -143,7 +145,7 @@ final class WishlistProvider extends \Maho\ApiPlatform\Provider
     }
 
     /**
-     * @return array<string, mixed>
+     * @return WishlistItemRow
      */
     private function wishlistDtoToArray(WishlistItem $item): array
     {
@@ -165,6 +167,9 @@ final class WishlistProvider extends \Maho\ApiPlatform\Provider
         ];
     }
 
+    /**
+     * @param WishlistItemRow $data
+     */
     private function arrayToWishlistDto(array $data): WishlistItem
     {
         $item = new WishlistItem();
@@ -179,8 +184,8 @@ final class WishlistProvider extends \Maho\ApiPlatform\Provider
         $item->productUrl = $data['productUrl'] ?? '';
         $item->productType = $data['productType'] ?? 'simple';
         $item->qty = (int) ($data['qty'] ?? 1);
-        $item->description = $data['description'] ?? null;
-        $item->addedAt = $data['addedAt'] ?? null;
+        $item->description = $data['description'];
+        $item->addedAt = $data['addedAt'];
         $item->inStock = (bool) ($data['inStock'] ?? true);
 
         \Mage::dispatchEvent('api_wishlist_item_dto_build', ['dto' => $item]);
