@@ -192,10 +192,10 @@ class Mage_Adminhtml_Cms_PageController extends Mage_Adminhtml_Controller_Action
     /**
      * Filtering posted data. Converting localized data if needed
      *
-     * @param array $data
-     * @return array
+     * @param array<string, mixed> $data
+     * @return array<string, mixed>
      */
-    protected function _filterPostData($data)
+    protected function _filterPostData(array $data): array
     {
         $data = $this->_filterDates($data, ['custom_theme_from', 'custom_theme_to']);
         return $data;

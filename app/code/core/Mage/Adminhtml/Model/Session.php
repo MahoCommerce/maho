@@ -24,11 +24,17 @@ class Mage_Adminhtml_Model_Session extends Mage_Core_Model_Session_Abstract
         $this->init('adminhtml');
     }
 
+    /**
+     * @return list<int>|null
+     */
     public function getProductIds(bool $clear = false): ?array
     {
         return $this->getData('product_ids', $clear ?: null);
     }
 
+    /**
+     * @param list<int>|null $value
+     */
     public function setProductIds(?array $value): static
     {
         return $this->setData('product_ids', $value);

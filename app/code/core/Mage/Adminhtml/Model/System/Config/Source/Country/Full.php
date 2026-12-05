@@ -12,6 +12,9 @@ declare(strict_types=1);
 
 class Mage_Adminhtml_Model_System_Config_Source_Country_Full extends Mage_Adminhtml_Model_System_Config_Source_Country
 {
+    /**
+     * @return list<array{title?: ?string, value: string, label: string}>
+     */
     #[\Override]
     public function toOptionArray(bool $isMultiselect = false): array
     {

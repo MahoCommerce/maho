@@ -33,9 +33,9 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
     protected $_tabs;
 
     /**
-     * @var string[]|null
+     * @var list<string>|null
      */
-    protected $_encryptedPaths;
+    protected ?array $_encryptedPaths = null;
 
     /**
      * @param string $sectionCode
@@ -83,11 +83,10 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
     }
 
     /**
-     * @param array|null $tags
-     * @return $this
+     * @param list<string>|null $tags
      */
     #[\Override]
-    public function saveCache($tags = null)
+    public function saveCache($tags = null): static
     {
         if ($this->getCacheSaved()) {
             return $this;
@@ -258,28 +257,37 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
      * Config paths whose values are stored encrypted: every system.xml field with the encrypted
      * backend (resolved through config_path) plus every node in the merged default, website and
      * store config trees that declares that backend.
+     *
+     * @return list<string>
      */
-    public function getEncryptedNodeEntriesPaths(bool $explodePathToEntities = false): array
+    public function getEncryptedNodeEntriesPaths(): array
     {
-        $this->_encryptedPaths ??= array_values(array_unique(array_merge(
+        return $this->_encryptedPaths ??= array_values(array_unique(array_merge(
             $this->_collectEncryptedSystemXmlPaths(),
             $this->_collectEncryptedConfigTreePaths(),
         )));
-        if (!$explodePathToEntities) {
-            return $this->_encryptedPaths;
-        }
-        $paths = [];
-        foreach ($this->_encryptedPaths as $path) {
-            $parts = explode('/', $path);
-            if (count($parts) === 3) {
-                $paths[] = ['section' => $parts[0], 'group' => $parts[1], 'field' => $parts[2]];
-            }
-        }
-        return $paths;
     }
 
     /**
-     * @return string[]
+     * Return the section, the group and the field of each path of getEncryptedNodeEntriesPaths() that has
+     * these three parts.
+     *
+     * @return list<array{section: string, group: string, field: string}>
+     */
+    public function getEncryptedNodeEntries(): array
+    {
+        $entries = [];
+        foreach ($this->getEncryptedNodeEntriesPaths() as $path) {
+            $parts = explode('/', $path);
+            if (count($parts) === 3) {
+                $entries[] = ['section' => $parts[0], 'group' => $parts[1], 'field' => $parts[2]];
+            }
+        }
+        return $entries;
+    }
+
+    /**
+     * @return list<string>
      */
     protected function _collectEncryptedSystemXmlPaths(): array
     {
@@ -305,7 +313,7 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
     }
 
     /**
-     * @return string[]
+     * @return list<string>
      */
     protected function _collectEncryptedConfigTreePaths(): array
     {

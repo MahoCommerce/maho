@@ -10,8 +10,14 @@
 
 class Mage_Adminhtml_Model_System_Config_Source_Language
 {
+    /**
+     * @var list<array{value: mixed, label: mixed, ...<string, mixed>}>|null
+     */
     protected ?array $_options = null;
 
+    /**
+     * @return list<array{value: mixed, label: mixed, ...<string, mixed>}>
+     */
     public function toOptionArray(bool $isMultiselect): array
     {
         if (!$this->_options) {

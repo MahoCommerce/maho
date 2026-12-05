@@ -10,8 +10,14 @@
 
 class Mage_Adminhtml_Model_System_Config_Source_Locale_Currency
 {
+    /**
+     * @var list<array{value: string, label: string}>|null
+     */
     protected ?array $_option = null;
 
+    /**
+     * @return list<array{value: string, label: string}>
+     */
     public function toOptionArray(): array
     {
         return Mage::app()->getLocale()->getOptionCurrencies();

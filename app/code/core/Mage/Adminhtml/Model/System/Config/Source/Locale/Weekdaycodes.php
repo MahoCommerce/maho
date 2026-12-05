@@ -10,6 +10,9 @@
 
 class Mage_Adminhtml_Model_System_Config_Source_Locale_Weekdaycodes
 {
+    /**
+     * @return list<array{label: string|false, value: string}>
+     */
     public function toOptionArray(): array
     {
         return Mage::app()->getLocale()->getOptionWeekdays(true, true);

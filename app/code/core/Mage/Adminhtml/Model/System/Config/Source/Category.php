@@ -10,6 +10,9 @@
 
 class Mage_Adminhtml_Model_System_Config_Source_Category
 {
+    /**
+     * @return list<array{label: string, value: int|''}> the root categories, with the category IDs as values
+     */
     public function toOptionArray(bool $addEmpty = true): array
     {
         $collection = Mage::getResourceModel('catalog/category_collection');
@@ -29,7 +32,7 @@ class Mage_Adminhtml_Model_System_Config_Source_Category
         foreach ($collection as $category) {
             $options[] = [
                 'label' => $category->getName(),
-                'value' => $category->getId(),
+                'value' => (int) $category->getId(),
             ];
         }
 

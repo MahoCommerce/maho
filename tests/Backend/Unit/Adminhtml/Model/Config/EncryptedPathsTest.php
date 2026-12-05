@@ -56,7 +56,7 @@ describe('Encrypted config paths', function () {
     });
 
     test('the exploded form follows the real path', function () {
-        $entries = Mage::getSingleton('adminhtml/config')->getEncryptedNodeEntriesPaths(true);
+        $entries = Mage::getSingleton('adminhtml/config')->getEncryptedNodeEntries();
 
         expect($entries)->toContain(['section' => 'paypal', 'group' => 'credentials', 'field' => 'client_secret']);
     });
