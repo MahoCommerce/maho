@@ -104,7 +104,7 @@ class Mage_Adminhtml_Block_Sales_Order_View_Info extends Mage_Adminhtml_Block_Sa
             $attribute = $config->getAttribute($entityType, $row['code']);
             $sortOrder = $this->_prepareAccountDataSortOrder($accountData, (int) $attribute->getSortOrder() + 200);
             $accountData[$sortOrder] = [
-                'label' => $row['label'],
+                'label' => $this->escapeHtml($row['label']),
                 'value' => $this->escapeHtml($row['value']),
             ];
         }
@@ -124,7 +124,7 @@ class Mage_Adminhtml_Block_Sales_Order_View_Info extends Mage_Adminhtml_Block_Sa
                 $sortOrder  = (int) $attribute->getSortOrder();
                 $sortOrder  = $this->_prepareAccountDataSortOrder($accountData, $sortOrder);
                 $accountData[$sortOrder] = [
-                    'label' => $attribute->getFrontendLabel(),
+                    'label' => $this->escapeHtml($attribute->getFrontendLabel()),
                     'value' => $this->escapeHtml($value, ['br']),
                 ];
             }
