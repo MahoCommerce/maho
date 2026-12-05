@@ -24,20 +24,20 @@ class Mage_Catalog_Model_Category_Dynamic_Rule extends Mage_Rule_Model_Abstract
     public const string PARENT_RESOLUTION_DISCARD_ORPHANS = 'discard_orphans';
 
     /**
-     * @var list<int>|null
+     * @var list<int>|null the IDs of the products that match the rule
      */
     protected ?array $_productIds = null;
 
     /**
-     * @var int|list<int>|null
+     * @var list<int>|null the IDs of the products that the rule validates, all products when empty or null
      */
-    protected int|array|null $_productsFilter = null;
+    protected ?array $_productsFilter = null;
     protected ?Mage_Catalog_Model_Category $_category = null;
 
     /**
      * Options for the "When products match" rule setting.
      *
-     * @return array<string, string>
+     * @return array<string, string> the labels, by option value
      */
     public static function getParentResolutionOptions(): array
     {
@@ -278,7 +278,7 @@ class Mage_Catalog_Model_Category_Dynamic_Rule extends Mage_Rule_Model_Abstract
     }
 
     /**
-     * @param array{attributes: array<string, bool>|null, product: Mage_Catalog_Model_Product, row: array<string, DbValue>, idx: int} $args
+     * @param array{attributes: array<string, bool>|null, product: Mage_Catalog_Model_Product, row: array<string, DbValue>, idx: int} $args the arguments of the resource iterator: the row is a product of the collection
      */
     public function callbackValidateProduct(array $args): void
     {
@@ -291,9 +291,9 @@ class Mage_Catalog_Model_Category_Dynamic_Rule extends Mage_Rule_Model_Abstract
     }
 
     /**
-     * @param int|list<int> $productIds
+     * @param list<int> $productIds
      */
-    public function setProductsFilter(int|array $productIds): self
+    public function setProductsFilter(array $productIds): self
     {
         $this->_productsFilter = $productIds;
         return $this;
