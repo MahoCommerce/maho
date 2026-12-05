@@ -8,6 +8,11 @@
  * @package Mage_Core
  */
 
+/**
+ * The scope of the translator: the area, the locale, the store ID, and the package and the theme of the
+ * translate.csv of the theme. Each value is also a part of the cache ID.
+ * @phpstan-type TranslateConfig array{area?: string, locale?: string, store?: int|null, package?: string, theme?: string}
+ */
 class Mage_Core_Model_Translate
 {
     public const string CSV_SEPARATOR     = ',';
@@ -35,9 +40,9 @@ class Mage_Core_Model_Translate
     /**
      * Translator configuration array
      *
-     * @var array
+     * @var TranslateConfig
      */
-    protected $_config;
+    protected array $_config = [];
 
     protected bool $_useCache = true;
 
@@ -51,16 +56,16 @@ class Mage_Core_Model_Translate
     /**
      * Translation data
      *
-     * @var array|null
+     * @var array<string, string>
      */
-    protected $_data = [];
+    protected array $_data = [];
 
     /**
      * Translation data for data scope (per module)
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected $_dataScope;
+    protected array $_dataScope = [];
 
     /**
      * Initialization translation data
@@ -75,8 +80,9 @@ class Mage_Core_Model_Translate
 
         if (!$forceReload) {
             if ($this->_canUseCache()) {
-                $this->_data = $this->_loadCache();
-                if ($this->_data !== false) {
+                $data = $this->_loadCache();
+                if ($data !== false) {
+                    $this->_data = $data;
                     return $this;
                 }
             }
@@ -102,30 +108,30 @@ class Mage_Core_Model_Translate
     }
 
     /**
-     * Retrieve modules configuration by translation
+     * Return the <translate><modules> declaration of each module for the area of the translator, by module name.
      *
-     * @return array|SimpleXMLElement
+     * @return array<string, \Maho\Simplexml\Element>
      */
-    public function getModulesConfig()
+    public function getModulesConfig(): array
     {
-        if (!Mage::getConfig()->getNode($this->getConfig(self::CONFIG_KEY_AREA) . '/translate/modules')) {
+        $node = Mage::getConfig()->getNode($this->getConfig(self::CONFIG_KEY_AREA) . '/translate/modules');
+        if (!$node) {
             return [];
         }
 
-        $config = Mage::getConfig()->getNode($this->getConfig(self::CONFIG_KEY_AREA) . '/translate/modules')->children();
-        if (!$config) {
-            return [];
+        $modules = [];
+        foreach ($node->children() as $moduleName => $info) {
+            $modules[$moduleName] = $info;
         }
-        return $config;
+        return $modules;
     }
 
     /**
      * Initialize configuration
      *
-     * @param   array $config
-     * @return  $this
+     * @param TranslateConfig $config
      */
-    public function setConfig($config)
+    public function setConfig(array $config): static
     {
         $this->_config = $config;
         $this->_cacheId = null;
@@ -150,11 +156,9 @@ class Mage_Core_Model_Translate
     /**
      * Loading data from module translation files
      *
-     * @param string $moduleName
-     * @param array $files
-     * @return $this
+     * @param array<string, string> $files
      */
-    protected function _loadModuleTranslation($moduleName, $files)
+    protected function _loadModuleTranslation(string $moduleName, array $files): static
     {
         foreach ($files as $file) {
             $file = $this->_getModuleFilePath($moduleName, $file);
@@ -166,11 +170,9 @@ class Mage_Core_Model_Translate
     /**
      * Adding translation data
      *
-     * @param array $data
-     * @param string $scope
-     * @return $this
+     * @param array<int|string, ?string> $data the translations, by source text. PHP makes a numeric source text an int key.
      */
-    protected function _addData($data, $scope)
+    protected function _addData(array $data, string $scope): static
     {
         foreach ($data as $key => $value) {
             if ($key === $value) {
@@ -231,7 +233,7 @@ class Mage_Core_Model_Translate
     protected function _loadDbTranslation()
     {
         $arr = $this->getResource()->getTranslationArray(null, $this->getLocale());
-        $this->_addData($arr, $this->getConfig(self::CONFIG_KEY_STORE));
+        $this->_addData($arr, (string) $this->getConfig(self::CONFIG_KEY_STORE));
         return $this;
     }
 
@@ -250,13 +252,13 @@ class Mage_Core_Model_Translate
     /**
      * Retrieve data from file
      *
-     * @param   string $file
-     * @return  array
+     * @param string|false $file the path of the CSV file, or false when the design or the module has no such file
+     * @return array<int|string, ?string> the translations, by source text
      */
-    protected function _getFileData($file)
+    protected function _getFileData(string|false $file): array
     {
         $data = [];
-        if (file_exists($file)) {
+        if ($file !== false && file_exists($file)) {
             $parser = new \Maho\File\Csv();
             $parser->setDelimiter(self::CSV_SEPARATOR);
             $data = $parser->getDataPairs($file);
@@ -267,14 +269,10 @@ class Mage_Core_Model_Translate
     /**
      * Retrieve translation data
      *
-     * @return array
+     * @return array<string, string>
      */
-    public function getData()
+    public function getData(): array
     {
-        if (is_null($this->_data)) {
-            return [];
-            //Mage::throwException('Translation data is not initialized. Please contact developers.');
-        }
         return $this->_data;
     }
 
@@ -336,10 +334,9 @@ class Mage_Core_Model_Translate
     /**
      * Translate
      *
-     * @param   array $args
-     * @return  string
+     * @param list<Mage_Core_Model_Translate_Expr|\DateTimeInterface|\Stringable|scalar|null> $args
      */
-    public function translate($args)
+    public function translate(array $args): string
     {
         $text = array_shift($args);
 
@@ -456,9 +453,9 @@ class Mage_Core_Model_Translate
     /**
      * Loading data cache
      *
-     * @return array|false
+     * @return array<string, string>|false
      */
-    protected function _loadCache()
+    protected function _loadCache(): array|false
     {
         if (!$this->_canUseCache()) {
             return false;
@@ -484,10 +481,8 @@ class Mage_Core_Model_Translate
 
     /**
      * Check cache usage availability
-     *
-     * @return false|array
      */
-    protected function _canUseCache()
+    protected function _canUseCache(): bool
     {
         return Mage::app()->useCache('translate');
     }

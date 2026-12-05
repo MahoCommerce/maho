@@ -18,6 +18,9 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Category extends Mage_Catalog_Block_Se
     protected int|float $_from = 0;
     protected int $_to = 0;
     protected int $_currentPage = 0;
+    /**
+     * @var array<int, array<int, array{path: ?string, children_count: int}>> the categories of each page, by page number and category ID
+     */
     protected array $_categoriesToPages = [];
     /**
      * Initialize categories collection
@@ -81,7 +84,7 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Category extends Mage_Catalog_Block_Se
             $children = $item->getChildrenCount() + 1;
             $this->_total += $children;
             if (($children + $count) >= $linesPerPage) {
-                $categories[$page][$item->getId()] = [
+                $categories[$page][(int) $item->getId()] = [
                     'path' => $item->getPath(),
                     'children_count' => $this->_total,
                 ];
@@ -89,7 +92,7 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Category extends Mage_Catalog_Block_Se
                 $count = 0;
                 continue;
             }
-            $categories[$page][$item->getId()] = [
+            $categories[$page][(int) $item->getId()] = [
                 'path' => $item->getPath(),
                 'children_count' => $this->_total,
             ];

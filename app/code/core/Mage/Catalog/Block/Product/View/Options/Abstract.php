@@ -83,12 +83,10 @@ abstract class Mage_Catalog_Block_Product_View_Options_Abstract extends Mage_Cor
     /**
      * Return formatted price
      *
-     * @param array $value
-     * @param bool $flag
-     * @return string
+     * @param array{is_percent: bool, pricing_value: float|int} $value
      * @throws Mage_Core_Model_Store_Exception
      */
-    protected function _formatPrice($value, $flag = true)
+    protected function _formatPrice(array $value, bool $flag = true): string
     {
         if ($value['pricing_value'] == 0) {
             return '';

@@ -12,6 +12,9 @@ declare(strict_types=1);
 
 class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Image extends Mage_Eav_Model_Entity_Attribute_Backend_Abstract
 {
+    /**
+     * @return list<string>
+     */
     public function getAllowedExtensions(): array
     {
         return \Maho\Io\File::ALLOWED_IMAGES_EXTENSIONS;

@@ -10,18 +10,21 @@
 
 declare(strict_types=1);
 
+/**
+ * @phpstan-import-type TranslateConfig from Mage_Core_Model_Translate
+ */
 final readonly class Mage_Core_Model_Translate_State
 {
     /**
-     * @param array<string, mixed>|null $config the area, the locale, the store, the package and the theme
-     * @param array<string, string>|null $data the translations, by source text
-     * @param array<string, string>|null $dataScope the module of each source text that a module translates
+     * @param TranslateConfig $config the area, the locale, the store, the package and the theme
+     * @param array<string, string> $data the translations, by source text
+     * @param array<string, string> $dataScope the scope of each source text: the module, the store ID, or an empty string for the theme
      */
     public function __construct(
         public ?string $locale,
-        public ?array $config,
+        public array $config,
         public ?string $cacheId,
-        public ?array $data,
-        public ?array $dataScope,
+        public array $data,
+        public array $dataScope,
     ) {}
 }

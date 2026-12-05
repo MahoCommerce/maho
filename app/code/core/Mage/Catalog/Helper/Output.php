@@ -16,9 +16,9 @@ class Mage_Catalog_Helper_Output extends Mage_Core_Helper_Abstract
     /**
      * Array of existing handlers
      *
-     * @var array
+     * @var array<string, list<object>> the handlers, by method name in lowercase
      */
-    protected $_handlers;
+    protected array $_handlers = [];
 
     /**
      * Template processor instance
@@ -67,10 +67,9 @@ class Mage_Catalog_Helper_Output extends Mage_Core_Helper_Abstract
     /**
      * Get all handlers for some method
      *
-     * @param   string $method
-     * @return  array
+     * @return list<object>
      */
-    public function getHandlers($method)
+    public function getHandlers(string $method): array
     {
         $method = strtolower($method);
         return $this->_handlers[$method] ?? [];
@@ -79,12 +78,11 @@ class Mage_Catalog_Helper_Output extends Mage_Core_Helper_Abstract
     /**
      * Process all method handlers
      *
-     * @param string $method
      * @param mixed $result
-     * @param array $params
+     * @param array{product: Mage_Catalog_Model_Product, attribute: string}|array{category: Mage_Catalog_Model_Category, attribute: string} $params
      * @return mixed
      */
-    public function process($method, $result, $params)
+    public function process(string $method, $result, array $params)
     {
         foreach ($this->getHandlers($method) as $handler) {
             if (method_exists($handler, $method)) {

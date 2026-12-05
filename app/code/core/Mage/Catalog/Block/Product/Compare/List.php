@@ -20,9 +20,9 @@ class Mage_Catalog_Block_Product_Compare_List extends Mage_Catalog_Block_Product
     /**
      * Compare Products comparable attributes cache
      *
-     * @var array|null
+     * @var array<string, Mage_Eav_Model_Entity_Attribute_Abstract>|null
      */
-    protected $_attributes;
+    protected ?array $_attributes = null;
 
     /**
      * Flag which allow/disallow to use link for as low as price
@@ -103,9 +103,9 @@ class Mage_Catalog_Block_Product_Compare_List extends Mage_Catalog_Block_Product
     /**
      * Retrieve Product Compare Attributes
      *
-     * @return Mage_Eav_Model_Entity_Attribute_Abstract[]
+     * @return array<string, Mage_Eav_Model_Entity_Attribute_Abstract>
      */
-    public function getAttributes()
+    public function getAttributes(): array
     {
         $this->_attributes ??= $this->getItems()->getComparableAttributes();
 
