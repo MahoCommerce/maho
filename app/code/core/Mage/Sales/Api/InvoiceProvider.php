@@ -47,6 +47,7 @@ class InvoiceProvider extends \Maho\ApiPlatform\Provider
     }
 
     /**
+     * @param array<string, mixed> $uriVariables
      * @return Invoice[]
      */
     private function listInvoices(array $uriVariables, string $operationName): array
@@ -74,6 +75,7 @@ class InvoiceProvider extends \Maho\ApiPlatform\Provider
     }
 
     /**
+     * @param array<string, mixed> $context
      * @return TraversablePaginator<Invoice>
      */
     private function listAllInvoices(array $context): TraversablePaginator
@@ -142,6 +144,9 @@ class InvoiceProvider extends \Maho\ApiPlatform\Provider
         }
     }
 
+    /**
+     * @param array<string, mixed> $uriVariables
+     */
     private function downloadPdf(array $uriVariables, string $operationName): Response
     {
         $order = $this->loadAndAuthorizeOrder((int) ($uriVariables['orderId'] ?? 0), $operationName);

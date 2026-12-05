@@ -39,6 +39,10 @@ final class InvoiceProcessor extends \Maho\ApiPlatform\Processor
         };
     }
 
+    /**
+     * @param array<string, mixed> $uriVariables
+     * @param array<string, mixed> $context
+     */
     private function createInvoice(array $uriVariables, array $context): Invoice
     {
         $input = RequestInput::of($context['args']['input'] ?? []);
@@ -65,6 +69,9 @@ final class InvoiceProcessor extends \Maho\ApiPlatform\Processor
 
     /**
      * Add a comment to an existing invoice. Email the comment to the customer when notifyCustomer is true.
+     *
+     * @param array<string, mixed> $uriVariables
+     * @param array<string, mixed> $context
      */
     private function addComment(array $uriVariables, array $context): Invoice
     {
@@ -87,6 +94,7 @@ final class InvoiceProcessor extends \Maho\ApiPlatform\Processor
 
     /**
      * @param 'captureInvoice'|'voidInvoice'|'cancelInvoice' $method
+     * @param array<string, mixed> $uriVariables
      */
     private function executeLifecycleAction(string $method, array $uriVariables): Invoice
     {

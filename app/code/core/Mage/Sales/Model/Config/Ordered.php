@@ -8,6 +8,10 @@
  * @package Mage_Sales
  */
 
+/**
+ * @template TTotal of object
+ * @phpstan-import-type TotalConfig from Mage_Sales_Model_Quote_Address_Total_Abstract
+ */
 abstract class Mage_Sales_Model_Config_Ordered extends Mage_Core_Model_Config_Base
 {
     /**
@@ -27,23 +31,23 @@ abstract class Mage_Sales_Model_Config_Ordered extends Mage_Core_Model_Config_Ba
     /**
      * Prepared models
      *
-     * @var array
+     * @var array<string, TTotal>
      */
-    protected $_models = [];
+    protected array $_models = [];
 
     /**
      * Models configuration
      *
-     * @var array
+     * @var array<string, TotalConfig>
      */
-    protected $_modelsConfig = [];
+    protected array $_modelsConfig = [];
 
     /**
      * Sorted models
      *
-     * @var array
+     * @var array<string, TTotal>
      */
-    protected $_collectors = [];
+    protected array $_collectors = [];
 
     /**
      * Initialize total models configuration and objects
@@ -68,17 +72,17 @@ abstract class Mage_Sales_Model_Config_Ordered extends Mage_Core_Model_Config_Ba
 
     /**
      * Init model class by configuration
+     *
+     * @return TTotal
      */
     abstract protected function _initModelInstance(string $class, string $totalCode, Mage_Core_Model_Config_Element $totalConfig): object;
 
     /**
      * Prepare configuration array for total model
      *
-     * @param   string $code
-     * @param   Mage_Core_Model_Config_Element $totalConfig
-     * @return  array
+     * @return TotalConfig
      */
-    protected function _prepareConfigArray($code, $totalConfig)
+    protected function _prepareConfigArray(string $code, Mage_Core_Model_Config_Element $totalConfig): array
     {
         $totalConfig = (array) $totalConfig;
         if (isset($totalConfig['before'])) {
@@ -98,9 +102,9 @@ abstract class Mage_Sales_Model_Config_Ordered extends Mage_Core_Model_Config_Ba
     /**
      * Aggregate before/after information from all items and sort totals based on this data
      *
-     * @return array
+     * @return list<string>
      */
-    protected function _getSortedCollectorCodes()
+    protected function _getSortedCollectorCodes(): array
     {
         if (Mage::app()->useCache('config')) {
             $cachedData = Mage::app()->loadCache($this->_collectorsCacheKey);
@@ -177,11 +181,10 @@ abstract class Mage_Sales_Model_Config_Ordered extends Mage_Core_Model_Config_Ba
     /**
      * Callback that uses after/before for comparison
      *
-     * @param   array $a
-     * @param   array $b
-     * @return  int
+     * @param TotalConfig $a
+     * @param TotalConfig $b
      */
-    protected function _compareTotals($a, $b)
+    protected function _compareTotals(array $a, array $b): int
     {
         $aCode = $a['_code'];
         $bCode = $b['_code'];
@@ -198,11 +201,10 @@ abstract class Mage_Sales_Model_Config_Ordered extends Mage_Core_Model_Config_Ba
     /**
      * Callback that uses sort_order for comparison
      *
-     * @param array $a
-     * @param array $b
-     * @return int
+     * @param TotalConfig $a
+     * @param TotalConfig $b
      */
-    protected function _compareSortOrder($a, $b)
+    protected function _compareSortOrder(array $a, array $b): int
     {
         if (!isset($a['sort_order']) || !isset($b['sort_order'])) {
             return 0;

@@ -14,9 +14,9 @@ class Mage_Sales_Block_Order_Totals extends Mage_Core_Block_Template
      * Associated array of totals
      * [$totalCode => $totalObject]
      *
-     * @var array
+     * @var array<string, \Maho\DataObject>
      */
-    protected $_totals;
+    protected array $_totals = [];
     protected ?Mage_Sales_Model_Order $_order = null;
 
     /**
@@ -180,10 +180,9 @@ class Mage_Sales_Block_Order_Totals extends Mage_Core_Block_Template
     /**
      * Add new total to totals array before specific total or after first total by default
      *
-     * @param null|array|string $before
-     * @return  Mage_Sales_Block_Order_Totals
+     * @param string|list<string>|null $before The code of the total, or the codes of the totals in the order to try
      */
-    public function addTotalBefore(\Maho\DataObject $total, $before = null)
+    public function addTotalBefore(\Maho\DataObject $total, string|array|null $before = null): static
     {
         if ($before !== null) {
             if (!is_array($before)) {
@@ -242,10 +241,9 @@ class Mage_Sales_Block_Order_Totals extends Mage_Core_Block_Template
      * Array should have next structure
      * [$totalCode => $totalSortOrder]
      *
-     * @param   array $order
-     * @return  Mage_Sales_Block_Order_Totals
+     * @param array<string, int> $order
      */
-    public function applySortOrder($order)
+    public function applySortOrder(array $order): static
     {
         return $this;
     }
@@ -253,16 +251,14 @@ class Mage_Sales_Block_Order_Totals extends Mage_Core_Block_Template
     /**
      * get totals array for visualization
      *
-     * @param null|string $area
-     * @return array
+     * @return array<int|string, \Maho\DataObject> All the totals by code when $area is null, else the list of the totals of $area
      */
-    public function getTotals($area = null)
+    public function getTotals(?string $area = null): array
     {
         $totals = [];
         if ($area === null) {
             $totals = $this->_totals;
         } else {
-            $area = (string) $area;
             foreach ($this->_totals as $total) {
                 $totalArea = (string) $total->getArea();
                 if ($totalArea == $area) {

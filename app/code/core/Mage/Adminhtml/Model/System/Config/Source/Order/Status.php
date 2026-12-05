@@ -10,7 +10,11 @@
 
 class Mage_Adminhtml_Model_System_Config_Source_Order_Status
 {
-    // set null to enable all possible
+    /**
+     * The order states whose statuses the source lists. When this is null, the source lists every status.
+     *
+     * @var list<string>|null
+     */
     protected ?array $_stateStatuses = [
         Mage_Sales_Model_Order::STATE_NEW,
         Mage_Sales_Model_Order::STATE_PROCESSING,
@@ -20,6 +24,9 @@ class Mage_Adminhtml_Model_System_Config_Source_Order_Status
         Mage_Sales_Model_Order::STATE_HOLDED,
     ];
 
+    /**
+     * @return list<array{value: string, label: string}>
+     */
     public function toOptionArray(): array
     {
         if ($this->_stateStatuses) {
@@ -34,7 +41,7 @@ class Mage_Adminhtml_Model_System_Config_Source_Order_Status
         ];
         foreach ($statuses as $code => $label) {
             $options[] = [
-                'value' => $code,
+                'value' => (string) $code,
                 'label' => $label,
             ];
         }

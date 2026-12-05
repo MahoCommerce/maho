@@ -8,6 +8,9 @@
  * @package Mage_ImportExport
  */
 
+/**
+ * @phpstan-import-type ArraySource from Mage_ImportExport_Model_Import_Adapter_Abstract
+ */
 class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
 {
     public const string CONFIG_KEY_ENTITIES  = 'global/importexport/import_entities';
@@ -109,10 +112,9 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
     /**
      * Returns source adapter object.
      *
-     * @param string|array $source Full path to source file or array data
-     * @return Mage_ImportExport_Model_Import_Adapter_Abstract
+     * @param string|ArraySource $source Full path to source file or array data
      */
-    protected function _getSourceAdapter($source)
+    protected function _getSourceAdapter(string|array $source): Mage_ImportExport_Model_Import_Adapter_Abstract
     {
         if (is_array($source)) {
             return Mage_ImportExport_Model_Import_Adapter::createArrayAdapter($source);
@@ -124,10 +126,9 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
     /**
      * Return operation result messages
      *
-     * @param bool $validationResult
-     * @return array
+     * @return list<string>
      */
-    public function getOperationResultMessages($validationResult)
+    public function getOperationResultMessages(bool $validationResult): array
     {
         $messages = [];
         if ($this->getProcessedRowsCount()) {
@@ -157,10 +158,7 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
                     $messages[] = Mage::helper('importexport')->__('File is valid, but import is not possible');
                 }
             }
-            $notices = $this->getNotices();
-            if (is_array($notices)) {
-                $messages = array_merge($messages, $notices);
-            }
+            $messages = array_merge($messages, $this->getNotices());
             $messages[] = Mage::helper('importexport')->__('Checked rows: %d, checked entities: %d, invalid rows: %d, total errors: %d', $this->getProcessedRowsCount(), $this->getProcessedEntitiesCount(), $this->getInvalidRowsCount(), $this->getErrorsCount());
         } else {
             $messages[] = Mage::helper('importexport')->__('File does not contain data.');
@@ -224,9 +222,9 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
     /**
      * Get entity adapter errors.
      *
-     * @return array
+     * @return array<string, list<int>>
      */
-    public function getErrors()
+    public function getErrors(): array
     {
         return $this->_getEntityAdapter()->getErrorMessages();
     }
@@ -264,9 +262,9 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
     /**
      * Returns entity model noticees.
      *
-     * @return array
+     * @return list<string>
      */
-    public function getNotices()
+    public function getNotices(): array
     {
         return $this->_getEntityAdapter()->getNotices();
     }
@@ -437,10 +435,9 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
     /**
      * Validates source file and returns validation result.
      *
-     * @param string|array $source Full path to source file or array data
-     * @return bool
+     * @param string|ArraySource $source Full path to source file or array data
      */
-    public function validateSource($source)
+    public function validateSource(string|array $source): bool
     {
         // The validation replaces the rows that an import reads, so it holds the import lock too
         $lock = Mage::getSingleton('core/lock');

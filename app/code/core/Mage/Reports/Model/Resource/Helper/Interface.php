@@ -1,6 +1,7 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -9,17 +10,18 @@
 
 declare(strict_types=1);
 
+/**
+ * @phpstan-import-type InsertRow from \Maho\Db\Adapter\AdapterInterface
+ */
 interface Mage_Reports_Model_Resource_Helper_Interface
 {
     /**
-     * Merge Index data
+     * Insert the row $data in $mainTable, or update the row that has the same unique key
      *
-     * @param string $mainTable
-     * @param array $data
-     * @param mixed $matchFields
-     * @return int
+     * @param InsertRow $data
+     * @param list<string> $matchFields
      */
-    public function mergeVisitorProductIndex($mainTable, $data, $matchFields);
+    public function mergeVisitorProductIndex(string $mainTable, array $data, array $matchFields): int;
 
     /**
      * Update rating position

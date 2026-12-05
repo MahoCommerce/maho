@@ -20,10 +20,10 @@ declare(strict_types=1);
 class Mage_Checkout_Block_Agreements extends Mage_Core_Block_Template
 {
     /**
-     * @return mixed
+     * @return list<Mage_Checkout_Model_Agreement>
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getAgreements()
+    public function getAgreements(): array
     {
         if (!$this->hasAgreements()) {
             $this->setAgreements(Mage::getService('checkout/agreement')->getActive(
@@ -47,7 +47,10 @@ class Mage_Checkout_Block_Agreements extends Mage_Core_Block_Template
         return $this->setData('location', $value);
     }
 
-    public function setAgreements(array|Mage_Checkout_Model_Resource_Agreement_Collection|null $value): static
+    /**
+     * @param list<Mage_Checkout_Model_Agreement> $value
+     */
+    public function setAgreements(array $value): static
     {
         return $this->setData('agreements', $value);
     }

@@ -25,22 +25,6 @@ class Mage_Core_Model_File_Uploader extends \Maho\File\Uploader
     protected $_fileNameMaxLength = 200;
 
     /**
-     * Save file to storage
-     *
-     * @param  array $result
-     * @return $this
-     */
-    #[\Override]
-    protected function _afterSave($result)
-    {
-        if (empty($result['path']) || empty($result['file'])) {
-            return $this;
-        }
-
-        return $this;
-    }
-
-    /**
      * Getter/Setter for _skipDbProcessing flag
      *
      * @param null|bool $flag

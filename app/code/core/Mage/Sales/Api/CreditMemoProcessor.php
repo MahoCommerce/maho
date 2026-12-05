@@ -45,6 +45,9 @@ final class CreditMemoProcessor extends \Maho\ApiPlatform\Processor
 
     /**
      * Add a comment to an existing credit memo. Email the comment to the customer when notifyCustomer is true.
+     *
+     * @param array<string, mixed> $uriVariables
+     * @param array<string, mixed> $context
      */
     private function addComment(array $uriVariables, array $context): CreditMemo
     {
@@ -65,6 +68,10 @@ final class CreditMemoProcessor extends \Maho\ApiPlatform\Processor
         return CreditMemo::fromModel(\Mage::getModel('sales/order_creditmemo')->load($creditmemo->getId()));
     }
 
+    /**
+     * @param array<string, mixed> $uriVariables
+     * @param array<string, mixed> $context
+     */
     private function createCreditMemo(array $uriVariables, array $context): CreditMemo
     {
         $args = $context['args']['input'] ?? [];
