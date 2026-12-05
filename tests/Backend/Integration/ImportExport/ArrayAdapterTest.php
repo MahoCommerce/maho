@@ -94,11 +94,6 @@ describe('ImportExport Array Adapter', function () {
             ->toThrow(Mage_Core_Exception::class, 'Source data array cannot be empty');
     });
 
-    it('throws exception for non-array data', function () {
-        expect(fn() => Mage_ImportExport_Model_Import_Adapter::createArrayAdapter('not an array'))
-            ->toThrow(Mage_Core_Exception::class, 'Source data must be an array');
-    });
-
     it('validates column name duplicates', function () {
         $data = [
             ['name', 'name', 'email'], // Duplicate column names

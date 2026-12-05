@@ -10,13 +10,11 @@
 
 class Mage_Adminhtml_Block_Dashboard_Bar extends Mage_Adminhtml_Block_Dashboard_Abstract
 {
+    /**
+     * @var list<array{label: string, value: string, decimals: string}>
+     */
     protected array $_totals = [];
     protected ?Mage_Directory_Model_Currency $_currentCurrencyCode = null;
-
-    /**
-     * @var Mage_Directory_Model_Currency
-     */
-    protected $_currency;
 
     #[\Override]
     protected function _construct()
@@ -25,6 +23,9 @@ class Mage_Adminhtml_Block_Dashboard_Bar extends Mage_Adminhtml_Block_Dashboard_
         $this->setTemplate('dashboard/bar.phtml');
     }
 
+    /**
+     * @return list<array{label: string, value: string, decimals: string}>
+     */
     protected function getTotals(): array
     {
         return $this->_totals;
@@ -32,14 +33,10 @@ class Mage_Adminhtml_Block_Dashboard_Bar extends Mage_Adminhtml_Block_Dashboard_
 
     public function addTotal(string $label, ?float $value, bool $isQuantity = false): static
     {
-        if (!$isQuantity) {
-            $value = $this->format($value);
-        }
-        $decimals = '';
         $this->_totals[] = [
             'label' => $label,
-            'value' => $value,
-            'decimals' => $decimals,
+            'value' => $isQuantity ? (string) $value : $this->format($value),
+            'decimals' => '',
         ];
 
         return $this;
@@ -65,13 +62,11 @@ class Mage_Adminhtml_Block_Dashboard_Bar extends Mage_Adminhtml_Block_Dashboard_
     }
 
     /**
-     * Setting currency model
-     *
-     * @param Mage_Directory_Model_Currency $currency
+     * Set the currency that format() uses
      */
-    public function setCurrency($currency): void
+    public function setCurrency(Mage_Directory_Model_Currency $currency): void
     {
-        $this->_currency = $currency;
+        $this->_currentCurrencyCode = $currency;
     }
 
     /**

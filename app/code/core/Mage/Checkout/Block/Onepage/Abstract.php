@@ -181,9 +181,9 @@ abstract class Mage_Checkout_Block_Onepage_Abstract extends Mage_Core_Block_Temp
     /**
      * Get checkout steps codes
      *
-     * @return array
+     * @return list<string>
      */
-    protected function _getStepCodes()
+    protected function _getStepCodes(): array
     {
         return ['billing', 'shipping', 'shipping_method', 'payment', 'review'];
     }

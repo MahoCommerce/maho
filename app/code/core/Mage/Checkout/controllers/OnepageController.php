@@ -13,9 +13,9 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
     /**
      * List of functions for section update
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected $_sectionUpdateFunctions = [
+    protected array $_sectionUpdateFunctions = [
         'payment-method'  => '_getPaymentMethodsHtml',
         'shipping-method' => '_getShippingMethodsHtml',
         'review'          => '_getReviewHtml',
@@ -705,10 +705,10 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
     /**
      * Filtering posted data. Converting localized data if needed
      *
-     * @param array $data
-     * @return array
+     * @param array<string, mixed> $data
+     * @return array<string, mixed>
      */
-    protected function _filterPostData($data)
+    protected function _filterPostData(array $data): array
     {
         $data = $this->_filterDates($data, ['dob']);
         return $data;
