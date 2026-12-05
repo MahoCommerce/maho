@@ -38,6 +38,6 @@ it('reads the stores again after a failed read of the stores', function (): void
 
     // The constructor reads the table name too, so the failure starts after it
     $indexer->failStoreTable = true;
-    expect(fn() => $indexer->readStoresInfo())->toThrow(Throwable::class);
+    expect(fn() => $indexer->readStoresInfo())->toThrow(Exception::class);
     expect($indexer->readStoresInfo())->not->toBeEmpty();
 });
