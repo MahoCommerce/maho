@@ -10,7 +10,7 @@
 
 class Mage_CatalogIndex_Model_Observer extends Mage_Core_Model_Abstract
 {
-    protected array $_parentProductIds = [];
+    /** @var list<int> */
     protected array $_productIdsMassupdate = [];
 
     /**
@@ -70,12 +70,12 @@ class Mage_CatalogIndex_Model_Observer extends Mage_Core_Model_Abstract
         $productIds = [];
         /** @var Mage_Catalog_Model_Product $eventProduct */
         $eventProduct = $observer->getEvent()->getProduct();
-        $productIds[] = $eventProduct->getId();
+        $productIds[] = (int) $eventProduct->getId();
 
         if (!$eventProduct->getIsMassupdate()) {
             $this->_getIndexer()->plainReindex($eventProduct);
         } else {
-            $this->_productIdsMassupdate[] = $eventProduct->getId();
+            $this->_productIdsMassupdate[] = (int) $eventProduct->getId();
         }
         $this->_getAggregator()->clearProductData($productIds);
         return $this;
@@ -273,7 +273,7 @@ class Mage_CatalogIndex_Model_Observer extends Mage_Core_Model_Abstract
     {
         /** @var Mage_Catalog_Model_Product $product */
         $product = $observer->getEvent()->getProduct();
-        $this->_getAggregator()->clearProductData([$product->getId()]);
+        $this->_getAggregator()->clearProductData([(int) $product->getId()]);
         return $this;
     }
 

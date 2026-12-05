@@ -59,9 +59,7 @@ parameters:
                 - app/code/core/Mage/Adminhtml/controllers/*
                 - app/code/core/Mage/Bundle/*
                 - app/code/core/Mage/Catalog/*
-                - app/code/core/Mage/CatalogIndex/*
                 - app/code/core/Mage/CatalogRule/*
-                - app/code/core/Mage/CatalogSearch/*
                 - app/code/core/Mage/ConfigurableSwatches/*
                 - app/code/core/Mage/Core/Block/Abstract.php
                 - app/code/core/Mage/Core/Block/Html/Link.php
@@ -105,8 +103,6 @@ parameters:
                 - app/code/core/Mage/GoogleAnalytics/*
                 - app/code/core/Mage/Log/*
                 - app/code/core/Mage/Page/*
-                - app/code/core/Mage/Payment/*
                 - app/code/core/Mage/Rss/*
                 - app/code/core/Mage/Sales/*
                 - app/code/core/Mage/Shipping/*
-                - app/code/core/Mage/Widget/*
