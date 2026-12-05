@@ -8,6 +8,9 @@
  * @package Mage_Catalog
  */
 
+/**
+ * @phpstan-import-type SqlCondition from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_Catalog_Model_Resource_Product_Collection
 {
     /**
@@ -121,15 +124,11 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
     /**
      * Exclude products from filter
      *
-     * @param array $products
-     * @return $this
+     * @param array<int|string> $products
      */
-    public function addExcludeProductFilter($products)
+    public function addExcludeProductFilter(array $products): static
     {
         if (!empty($products)) {
-            if (!is_array($products)) {
-                $products = [$products];
-            }
             $this->_hasLinkFilter = true;
             $this->getSelect()->where('links.linked_product_id NOT IN (?)', $products);
         }
@@ -139,10 +138,9 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
     /**
      * Add products to filter
      *
-     * @param array|int|string $products
-     * @return $this
+     * @param int|array<int|string> $products
      */
-    public function addProductFilter($products)
+    public function addProductFilter(int|array $products): static
     {
         if (!empty($products)) {
             if (!is_array($products)) {
@@ -323,12 +321,9 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
     /**
      * Add specific link model attribute to collection filter
      *
-     * @param string $attributeCode
-     * @param array|null $condition
-     *
-     * @return $this
+     * @param int|SqlCondition|null $condition
      */
-    public function addLinkModelFieldToFilter($attributeCode, $condition = null)
+    public function addLinkModelFieldToFilter(string $attributeCode, int|array|null $condition = null): static
     {
         if (!$this->getProduct() || !$this->getProduct()->getId()) {
             return $this;

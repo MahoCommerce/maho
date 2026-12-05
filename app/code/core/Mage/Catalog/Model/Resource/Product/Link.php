@@ -8,6 +8,9 @@
  * @package Mage_Catalog
  */
 
+/**
+ * @phpstan-type LinkAttribute array{id: int, code: string, type: string}
+ */
 class Mage_Catalog_Model_Resource_Product_Link extends Mage_Core_Model_Resource_Db_Abstract
 {
     /**
@@ -27,17 +30,10 @@ class Mage_Catalog_Model_Resource_Product_Link extends Mage_Core_Model_Resource_
     /**
      * Save Product Links process
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param array $data
-     * @param int $typeId
-     * @return $this
+     * @param array<int, array<string, mixed>> $data The attribute values of each link, by the ID of the linked product
      */
-    public function saveProductLinks($product, $data, $typeId)
+    public function saveProductLinks(Mage_Catalog_Model_Product $product, array $data, int $typeId): static
     {
-        if (!is_array($data)) {
-            $data = [];
-        }
-
         $attributes = $this->getAttributesByType($typeId);
         $adapter    = $this->_getWriteAdapter();
 
@@ -125,10 +121,9 @@ class Mage_Catalog_Model_Resource_Product_Link extends Mage_Core_Model_Resource_
     /**
      * Retrieve product link attributes by link type
      *
-     * @param int $typeId
-     * @return array
+     * @return list<LinkAttribute>
      */
-    public function getAttributesByType($typeId)
+    public function getAttributesByType(?int $typeId): array
     {
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()
@@ -138,7 +133,11 @@ class Mage_Catalog_Model_Resource_Product_Link extends Mage_Core_Model_Resource_
                 'type'  => 'data_type',
             ])
             ->where('link_type_id = ?', $typeId);
-        return $adapter->fetchAll($select);
+        $attributes = [];
+        foreach ($adapter->fetchAll($select) as $row) {
+            $attributes[] = ['id' => (int) $row['id'], 'code' => $row['code'], 'type' => $row['type']];
+        }
+        return $attributes;
     }
 
     /**
@@ -158,11 +157,9 @@ class Mage_Catalog_Model_Resource_Product_Link extends Mage_Core_Model_Resource_
      *   group => [ids]
      * ]
      *
-     * @param int $parentId
-     * @param int $typeId
-     * @return array
+     * @return array<int, array<int, int>>
      */
-    public function getChildrenIds($parentId, $typeId)
+    public function getChildrenIds(int|string $parentId, int $typeId): array
     {
         $adapter     = $this->_getReadAdapter();
         $childrenIds = [];
@@ -185,7 +182,8 @@ class Mage_Catalog_Model_Resource_Product_Link extends Mage_Core_Model_Resource_
         $childrenIds[$typeId] = [];
         $result = $adapter->fetchAll($select, $bind);
         foreach ($result as $row) {
-            $childrenIds[$typeId][$row['linked_product_id']] = $row['linked_product_id'];
+            $childId = (int) $row['linked_product_id'];
+            $childrenIds[$typeId][$childId] = $childId;
         }
 
         return $childrenIds;
@@ -194,11 +192,10 @@ class Mage_Catalog_Model_Resource_Product_Link extends Mage_Core_Model_Resource_
     /**
      * Retrieve parent ids array by required child
      *
-     * @param int|array $childId
-     * @param int $typeId
-     * @return array
+     * @param int|string|array<int|string> $childId
+     * @return list<int>
      */
-    public function getParentIdsByChild($childId, $typeId)
+    public function getParentIdsByChild(int|string|array $childId, int $typeId): array
     {
         $parentIds  = [];
         $adapter    = $this->_getReadAdapter();
@@ -209,7 +206,7 @@ class Mage_Catalog_Model_Resource_Product_Link extends Mage_Core_Model_Resource_
 
         $result = $adapter->fetchAll($select);
         foreach ($result as $row) {
-            $parentIds[] = $row['product_id'];
+            $parentIds[] = (int) $row['product_id'];
         }
 
         return $parentIds;
@@ -218,12 +215,9 @@ class Mage_Catalog_Model_Resource_Product_Link extends Mage_Core_Model_Resource_
     /**
      * Save grouped product relations
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param array $data
-     * @param int $typeId
-     * @return $this
+     * @param array<int, array<string, mixed>> $data The attribute values of each link, by the ID of the linked product
      */
-    public function saveGroupedLinks($product, $data, $typeId)
+    public function saveGroupedLinks(Mage_Catalog_Model_Product $product, array $data, int $typeId): static
     {
         $adapter = $this->_getWriteAdapter();
         // check for change relations
