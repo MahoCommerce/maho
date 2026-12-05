@@ -1074,15 +1074,16 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
                         'root_id'   => 'entity_id',
                     ],
                 );
-            $this->_storesInfo = [];
+            $storesInfo = [];
             foreach ($adapter->fetchAll($select) as $row) {
-                $this->_storesInfo[] = [
+                $storesInfo[] = [
                     'store_id'   => (int) $row['store_id'],
                     'website_id' => (int) $row['website_id'],
                     'root_path'  => (string) $row['root_path'],
                     'root_id'    => (int) $row['root_id'],
                 ];
             }
+            $this->_storesInfo = $storesInfo;
         }
 
         return $this->_storesInfo;
