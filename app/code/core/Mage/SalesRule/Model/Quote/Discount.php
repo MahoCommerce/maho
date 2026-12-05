@@ -54,7 +54,6 @@ class Mage_SalesRule_Model_Quote_Discount extends Mage_Sales_Model_Quote_Address
         $this->_calculator->initTotals($items, $address);
 
         $address->setDiscountDescription('');
-        /** @var Mage_Sales_Model_Quote_Item[] $items */
         $items = $this->_calculator->sortItemsByPriority($items);
         foreach ($this->_calculator->processItems($items) as $item) {
             $eventArgs['item'] = $item;
@@ -97,11 +96,9 @@ class Mage_SalesRule_Model_Quote_Discount extends Mage_Sales_Model_Quote_Address
 
     /**
      * Add discount total information to address
-     *
-     * @return $this|array
      */
     #[\Override]
-    public function fetch(Mage_Sales_Model_Quote_Address $address)
+    public function fetch(Mage_Sales_Model_Quote_Address $address): static
     {
         $amount = $address->getDiscountAmount();
 

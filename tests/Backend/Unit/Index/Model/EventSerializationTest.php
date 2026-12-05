@@ -92,7 +92,8 @@ describe('Index Event addNewData round-trip', function () {
         // Then getNewData checks is_string() — if setNewData stores an array,
         // getNewData should return it directly.
         $event = Mage::getModel('index/event');
-        $event->addNewData(['key1' => 'val1', 'key2' => 'val2']);
+        $event->addNewData('key1', 'val1');
+        $event->addNewData('key2', 'val2');
 
         $data = $event->getNewData(false);
         expect($data['key1'])->toBe('val1')
@@ -109,9 +110,8 @@ describe('Index Event mergePreviousData handles both formats', function () {
         ];
 
         $event = Mage::getModel('index/event');
-        $event->addNewData('Mage_Catalog_Model_Indexer_Url', [
-            'product_ids' => [99],
-        ]);
+        $event->setDataNamespace('Mage_Catalog_Model_Indexer_Url');
+        $event->addNewData('product_ids', [99]);
 
         $event->mergePreviousData([
             'new_data' => serialize($previousData),
@@ -131,9 +131,8 @@ describe('Index Event mergePreviousData handles both formats', function () {
         ];
 
         $event = Mage::getModel('index/event');
-        $event->addNewData('Mage_Catalog_Model_Indexer_Url', [
-            'product_ids' => [99],
-        ]);
+        $event->setDataNamespace('Mage_Catalog_Model_Indexer_Url');
+        $event->addNewData('product_ids', [99]);
 
         $event->mergePreviousData([
             'new_data' => Mage::helper('core')->jsonEncode($previousData),

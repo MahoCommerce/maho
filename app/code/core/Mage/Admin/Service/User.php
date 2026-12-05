@@ -70,7 +70,7 @@ class Mage_Admin_Service_User
                 throw new Mage_Core_Exception_Conflict(Mage::helper('adminhtml')->__('You cannot deactivate your own account.'));
             }
             // A session loses the permissions of its old role on the next request, so a change can lock the admin out
-            if ($roleId !== null && !in_array($roleId, array_map(intval(...), $user->getRoles()), true)) {
+            if ($roleId !== null && !in_array($roleId, $user->getRoles(), true)) {
                 throw new Mage_Core_Exception_Conflict(Mage::helper('adminhtml')->__('You cannot change your own role.'));
             }
         }

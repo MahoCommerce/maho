@@ -8,6 +8,9 @@
  * @package Mage_CatalogIndex
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_CatalogIndex_Model_Resource_Attribute extends Mage_CatalogIndex_Model_Resource_Abstract
 {
     #[\Override]
@@ -17,12 +20,12 @@ class Mage_CatalogIndex_Model_Resource_Attribute extends Mage_CatalogIndex_Model
     }
 
     /**
-     * @param Mage_Eav_Model_Entity_Attribute $attribute
-     * @param string $filter
-     * @param int|array $entityFilter
-     * @return array
+     * Return the IDs of the products in $entityFilter that have the value $filter for $attribute
+     *
+     * @param list<int> $entityFilter the product IDs
+     * @return list<DbValue>
      */
-    public function getFilteredEntities($attribute, $filter, $entityFilter)
+    public function getFilteredEntities(Mage_Eav_Model_Entity_Attribute $attribute, string $filter, array $entityFilter): array
     {
         $select = $this->_getReadAdapter()->select();
 
@@ -38,11 +41,9 @@ class Mage_CatalogIndex_Model_Resource_Attribute extends Mage_CatalogIndex_Model
     }
 
     /**
-     * @param Mage_Eav_Model_Entity_Attribute $attribute
-     * @param Maho\Db\Select $entitySelect
-     * @return array
+     * @return array<int|string, DbValue> the number of products by value
      */
-    public function getCount($attribute, $entitySelect)
+    public function getCount(Mage_Eav_Model_Entity_Attribute $attribute, Maho\Db\Select $entitySelect): array
     {
         $select = clone $entitySelect;
         $select->reset(Maho\Db\Select::COLUMNS);

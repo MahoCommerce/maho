@@ -116,7 +116,7 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
         $product = $this->getProduct($product);
         if (is_null($product->getDownloadableSamples())) {
             $_sampleCollection = Mage::getModel('downloadable/sample')->getCollection()
-                ->addProductToFilter($product->getId())
+                ->addProductToFilter((int) $product->getId())
                 ->addTitleToResult($product->getStoreId());
             $product->setDownloadableSamples($_sampleCollection);
         }
@@ -151,7 +151,7 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
             if (isset($data['sample'])) {
                 // An ID that is not a sample of this product makes a new sample, so a save never changes another product
                 $ownIds = array_map(intval(...), Mage::getResourceModel('downloadable/sample_collection')
-                    ->addProductToFilter($product->getId())
+                    ->addProductToFilter((int) $product->getId())
                     ->getAllIds());
                 $_deleteItems = [];
                 foreach ($data['sample'] as $sampleItem) {
@@ -169,7 +169,8 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
                         $sampleModel = Mage::getModel('downloadable/sample');
                         $files = [];
                         if (isset($sampleItem['file'])) {
-                            $files = Mage::helper('core')->jsonDecode($sampleItem['file']);
+                            $decoded = Mage::helper('core')->jsonDecode($sampleItem['file']);
+                            $files = is_array($decoded) ? $decoded : [];
                         }
 
                         if (isset($fields['sample_url'])) {
@@ -215,7 +216,8 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
                         }
                         $files = [];
                         if (isset($linkItem['file'])) {
-                            $files = Mage::helper('core')->jsonDecode($linkItem['file']);
+                            $decoded = Mage::helper('core')->jsonDecode($linkItem['file']);
+                            $files = is_array($decoded) ? $decoded : [];
                         }
                         $sample = $linkItem['sample'] ?? [];
                         foreach (['link_url', 'sample_url'] as $urlField) {
@@ -229,7 +231,7 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
                             ->setProductId($product->getId())
                             ->setStoreId($product->getStoreId())
                             ->setWebsiteId($product->getStore()->getWebsiteId())
-                            ->setProductWebsiteIds($product->getWebsiteIds());
+                            ->setProductWebsiteIds(array_map(intval(...), $product->getWebsiteIds()));
                         if ($linkModel->getPrice() === null) {
                             $linkModel->setPrice(0);
                         }
@@ -242,7 +244,8 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
                                 $linkModel->setSampleUrl(Mage::helper('core')->escapeUrl($sample['url']));
                             }
                             $linkModel->setSampleType($sample['type']);
-                            $sampleFile = Mage::helper('core')->jsonDecode($sample['file']);
+                            $decoded = Mage::helper('core')->jsonDecode($sample['file']);
+                            $sampleFile = is_array($decoded) ? $decoded : [];
                         }
                         if ($linkModel->getLinkType() == Mage_Downloadable_Helper_Download::LINK_TYPE_FILE) {
                             $linkFileName = Mage::helper('downloadable/file')->moveFileFromTmp(
@@ -426,10 +429,10 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
      * Using based on product id and store_id data
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return array
+     * @return list<string>
      */
     #[\Override]
-    public function getSearchableData($product = null)
+    public function getSearchableData($product = null): array
     {
         $searchData = parent::getSearchableData($product);
         $product = $this->getProduct($product);
@@ -466,14 +469,13 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
      *
      * @param  Mage_Catalog_Model_Product $product
      * @param \Maho\DataObject $buyRequest
-     * @return array
+     * @return array{links: list<int>}
      */
     #[\Override]
-    public function processBuyRequest($product, $buyRequest)
+    public function processBuyRequest($product, $buyRequest): array
     {
         $links = $buyRequest->getLinks();
-        // Keep only values that are non-zero when cast to int
-        $links = (is_array($links)) ? array_filter($links, fn(mixed $o) => (int) $o !== 0) : [];
+        $links = is_array($links) ? array_values(array_filter(array_map(intval(...), $links), fn(int $id) => $id !== 0)) : [];
 
         return ['links' => $links];
     }

@@ -47,11 +47,11 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
     protected $_handle          = null;
 
     /**
-     * Remote server headers
+     * Remote server headers, by lowercase name
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected $_urlHeaders      = [];
+    protected array $_urlHeaders = [];
 
     /**
      * MIME Content-type for a file
@@ -177,10 +177,9 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * @return array|string
      * @throws Exception
      */
-    public function getContentType()
+    public function getContentType(): string
     {
         $this->_prepareResource();
         if ($this->_linkType == self::LINK_TYPE_FILE) {
@@ -276,7 +275,7 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
             return null;
         }
 
-        $contentType = (string) $this->getContentType();
+        $contentType = $this->getContentType();
         $disposition = $this->getContentDisposition($store);
         $disposition = $disposition ? $disposition . '; filename="' . addcslashes((string) $this->getFilename(), '"\\') . '"' : null;
 

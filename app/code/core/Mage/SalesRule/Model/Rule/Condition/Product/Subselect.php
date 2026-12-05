@@ -25,12 +25,11 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Subselect extends Mage_SalesRu
     }
 
     /**
-     * @param array $arr
+     * @param array<string, mixed> $arr
      * @param string $key
-     * @return $this
      */
     #[\Override]
-    public function loadArray($arr, $key = 'conditions')
+    public function loadArray($arr, $key = 'conditions'): static
     {
         $this->setAttribute($arr['attribute']);
         $this->setOperator($arr['operator']);
@@ -139,6 +138,9 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Subselect extends Mage_SalesRu
         return $this->validateAttribute($total);
     }
 
+    /**
+     * @param array<string, string>|null $value
+     */
     public function setAttributeOption(?array $value): static
     {
         return $this->setData('attribute_option', $value);

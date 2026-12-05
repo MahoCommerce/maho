@@ -155,7 +155,7 @@ it('escapes the titles of downloadable links in the item options', function (): 
     };
     $helper = new class extends Mage_Downloadable_Helper_Catalog_Product_Configuration {
         #[\Override]
-        public function getLinks(Mage_Catalog_Model_Product_Configuration_Item_Interface $item)
+        public function getLinks(Mage_Catalog_Model_Product_Configuration_Item_Interface $item): array
         {
             return [new Maho\DataObject(['title' => '<img src=x onerror=alert(1)>'])];
         }

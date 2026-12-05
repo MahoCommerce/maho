@@ -43,9 +43,9 @@ class Mage_SalesRule_Helper_Coupon extends Mage_Core_Helper_Abstract
     /**
      * Get all possible coupon codes formats
      *
-     * @return array
+     * @return array<string, string>
      */
-    public function getFormatsList()
+    public function getFormatsList(): array
     {
         return [
             self::COUPON_FORMAT_ALPHANUMERIC => $this->__('Alphanumeric'),
@@ -107,10 +107,9 @@ class Mage_SalesRule_Helper_Coupon extends Mage_Core_Helper_Abstract
     /**
      * Get Coupon's alphabet as array of chars
      *
-     * @param string $format
-     * @return array
+     * @return list<string>
      */
-    public function getCharset($format)
+    public function getCharset(string $format): array
     {
         return str_split((string) Mage::app()->getConfig()->getNode(sprintf(self::XML_CHARSET_NODE, $format)));
     }

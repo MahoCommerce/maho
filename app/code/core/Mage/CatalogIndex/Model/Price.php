@@ -18,6 +18,9 @@ declare(strict_types=1);
  * @method Mage_CatalogIndex_Model_Resource_Price _getResource()
  * @method Mage_CatalogIndex_Model_Resource_Price getResource()
  */
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_CatalogIndex_Model_Price extends Mage_Core_Model_Abstract
 {
     #[\Override]
@@ -40,24 +43,20 @@ class Mage_CatalogIndex_Model_Price extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param Mage_Eav_Model_Entity_Attribute $attribute
-     * @param int $range
-     * @param Maho\Db\Select $entitySelect
-     * @return array
+     * @return array<int|string, DbValue> the number of products by price range
      */
-    public function getCount($attribute, $range, $entitySelect)
+    public function getCount(Mage_Eav_Model_Entity_Attribute $attribute, int $range, Maho\Db\Select $entitySelect): array
     {
         return $this->_getResource()->getCount($range, $attribute, $entitySelect);
     }
 
     /**
-     * @param Mage_Eav_Model_Entity_Attribute $attribute
-     * @param int $range
-     * @param int $index
-     * @param array $entityIdsFilter
-     * @return array
+     * Return the IDs of the products in $entityIdsFilter that have a price in the range $index of the size $range
+     *
+     * @param list<int> $entityIdsFilter the product IDs
+     * @return list<DbValue>
      */
-    public function getFilteredEntities($attribute, $range, $index, $entityIdsFilter)
+    public function getFilteredEntities(Mage_Eav_Model_Entity_Attribute $attribute, int $range, int $index, array $entityIdsFilter): array
     {
         return $this->_getResource()->getFilteredEntities($range, $index, $attribute, $entityIdsFilter);
     }
@@ -76,7 +75,7 @@ class Mage_CatalogIndex_Model_Price extends Mage_Core_Model_Abstract
 
     public function addMinimalPrices(Mage_Catalog_Model_Resource_Product_Collection $collection): void
     {
-        $minimalPrices = $this->_getResource()->getMinimalPrices($collection->getLoadedIds());
+        $minimalPrices = $this->_getResource()->getMinimalPrices(array_map(intval(...), $collection->getLoadedIds()));
 
         foreach ($minimalPrices as $row) {
             $item = $collection->getItemById($row['entity_id']);
