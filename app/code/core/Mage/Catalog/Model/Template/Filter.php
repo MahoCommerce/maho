@@ -39,11 +39,10 @@ class Mage_Catalog_Model_Template_Filter extends \Maho\Filter\Template
     /**
      * Retrieve Skin URL directive
      *
-     * @param array $construction
-     * @return string
+     * @param array<int, string> $construction
      * @see Mage_Core_Model_Email_Template_Filter::skinDirective() method has been copypasted
      */
-    public function skinDirective($construction)
+    public function skinDirective(array $construction): string
     {
         $params = $this->_getIncludeParameters($construction[2]);
         $params['_absolute'] = $this->_useAbsoluteLinks;
@@ -54,6 +53,7 @@ class Mage_Catalog_Model_Template_Filter extends \Maho\Filter\Template
     /**
      * Breakpoint directive: {{breakpoint code=mobile}}
      *
+     * @param array<int, string> $construction
      * @see Mage_Core_Model_Email_Template_Filter::breakpointDirective()
      */
     public function breakpointDirective(array $construction): string
@@ -65,11 +65,10 @@ class Mage_Catalog_Model_Template_Filter extends \Maho\Filter\Template
     /**
      * Retrieve media file URL directive
      *
-     * @param array $construction
-     * @return string
+     * @param array<int, string> $construction
      * @see Mage_Core_Model_Email_Template_Filter::mediaDirective() method has been copypasted
      */
-    public function mediaDirective($construction)
+    public function mediaDirective(array $construction): string
     {
         $params = $this->_getIncludeParameters($construction[2]);
         return Mage::getBaseUrl('media') . $params['url'];
@@ -79,11 +78,10 @@ class Mage_Catalog_Model_Template_Filter extends \Maho\Filter\Template
      * Retrieve store URL directive
      * Support url and direct_url properties
      *
-     * @param array $construction
-     * @return string
+     * @param array<int, string> $construction
      * @see Mage_Core_Model_Email_Template_Filter::storeDirective() method has been copypasted
      */
-    public function storeDirective($construction)
+    public function storeDirective(array $construction): string
     {
         $params = $this->_getIncludeParameters($construction[2]);
         $params['_query'] ??= [];

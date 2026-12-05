@@ -48,6 +48,22 @@ parameters:
             identifier: missingType.iterableValue
             paths:
                 - app/code/core/Mage/Adminhtml/*
+                - app/code/core/Mage/Catalog/Api/BundleOptionProcessor.php
+                - app/code/core/Mage/Catalog/Api/CategoryProvider.php
+                - app/code/core/Mage/Catalog/Api/ConfigurableSetup.php
+                - app/code/core/Mage/Catalog/Api/DownloadableLinkProcessor.php
+                - app/code/core/Mage/Catalog/Api/GraphQL/ProductQueryHandler.php
+                - app/code/core/Mage/Catalog/Api/GroupedProductLinkProcessor.php
+                - app/code/core/Mage/Catalog/Api/LayeredFilterProvider.php
+                - app/code/core/Mage/Catalog/Api/Product.php
+                - app/code/core/Mage/Catalog/Api/ProductCustomOption.php
+                - app/code/core/Mage/Catalog/Api/ProductCustomOptionProvider.php
+                - app/code/core/Mage/Catalog/Api/ProductGroupPriceProcessor.php
+                - app/code/core/Mage/Catalog/Api/ProductLinkProcessor.php
+                - app/code/core/Mage/Catalog/Api/ProductLinkProvider.php
+                - app/code/core/Mage/Catalog/Api/ProductMediaProcessor.php
+                - app/code/core/Mage/Catalog/Api/ProductProvider.php
+                - app/code/core/Mage/Catalog/Api/ProductTierPriceProcessor.php
                 - app/code/core/Mage/Catalog/Block/Category/View.php
                 - app/code/core/Mage/Catalog/Block/Layer/Filter/Abstract.php
                 - app/code/core/Mage/Catalog/Block/Layer/State.php
@@ -94,6 +110,8 @@ parameters:
                 - app/code/core/Mage/Catalog/Model/Category/Dynamic/Rule.php
                 - app/code/core/Mage/Catalog/Model/Category/Url.php
                 - app/code/core/Mage/Catalog/Model/Config.php
+                - app/code/core/Mage/Catalog/Model/Convert/Adapter/Product.php
+                - app/code/core/Mage/Catalog/Model/Convert/Parser/Product.php
                 - app/code/core/Mage/Catalog/Model/Entity/Attribute.php
                 - app/code/core/Mage/Catalog/Model/Layer/Filter/Abstract.php
                 - app/code/core/Mage/Catalog/Model/Layer/Filter/Attribute.php
@@ -104,13 +122,28 @@ parameters:
                 - app/code/core/Mage/Catalog/Model/Layer/Filter/Price/Algorithm.php
                 - app/code/core/Mage/Catalog/Model/Layer/State.php
                 - app/code/core/Mage/Catalog/Model/Observer.php
+                - app/code/core/Mage/Catalog/Model/Product/Action.php
+                - app/code/core/Mage/Catalog/Model/Product/Attribute/Backend/Groupprice/Abstract.php
+                - app/code/core/Mage/Catalog/Model/Product/Attribute/Backend/Media.php
+                - app/code/core/Mage/Catalog/Model/Product/Attribute/Backend/Tierprice.php
                 - app/code/core/Mage/Catalog/Model/Product/Attribute/Source/Msrp/Type.php
                 - app/code/core/Mage/Catalog/Model/Product/Compare/Item.php
                 - app/code/core/Mage/Catalog/Model/Product/Compare/List.php
+                - app/code/core/Mage/Catalog/Model/Product/Link.php
+                - app/code/core/Mage/Catalog/Model/Product/Option.php
+                - app/code/core/Mage/Catalog/Model/Product/Option/Type/Date.php
+                - app/code/core/Mage/Catalog/Model/Product/Option/Type/Default.php
+                - app/code/core/Mage/Catalog/Model/Product/Option/Type/File.php
+                - app/code/core/Mage/Catalog/Model/Product/Option/Type/Select.php
+                - app/code/core/Mage/Catalog/Model/Product/Option/Type/Text.php
+                - app/code/core/Mage/Catalog/Model/Product/Option/Value.php
                 - app/code/core/Mage/Catalog/Model/Product/Status.php
                 - app/code/core/Mage/Catalog/Model/Product/Type.php
                 - app/code/core/Mage/Catalog/Model/Product/Type/Abstract.php
+                - app/code/core/Mage/Catalog/Model/Product/Type/Configurable/Attribute.php
+                - app/code/core/Mage/Catalog/Model/Product/Type/Configurable/Price.php
                 - app/code/core/Mage/Catalog/Model/Product/Type/Price.php
+                - app/code/core/Mage/Catalog/Model/Product/Url.php
                 - app/code/core/Mage/Catalog/Model/Product/Visibility.php
                 - app/code/core/Mage/Catalog/Model/Product/Website.php
                 - app/code/core/Mage/Catalog/Model/Resource/Abstract.php
@@ -118,6 +151,7 @@ parameters:
                 - app/code/core/Mage/Catalog/Model/Resource/Category/Collection.php
                 - app/code/core/Mage/Catalog/Model/Resource/Category/Dynamic/Rule.php
                 - app/code/core/Mage/Catalog/Model/Resource/Category/Indexer/Product.php
+                - app/code/core/Mage/Catalog/Model/Resource/Category/Tree.php
                 - app/code/core/Mage/Catalog/Model/Resource/Collection/Abstract.php
                 - app/code/core/Mage/Catalog/Model/Resource/Config.php
                 - app/code/core/Mage/Catalog/Model/Resource/Eav/Attribute.php
@@ -125,8 +159,14 @@ parameters:
                 - app/code/core/Mage/Catalog/Model/Resource/Layer/Filter/Decimal.php
                 - app/code/core/Mage/Catalog/Model/Resource/Layer/Filter/Price.php
                 - app/code/core/Mage/Catalog/Model/Resource/Product.php
+                - app/code/core/Mage/Catalog/Model/Resource/Product/Action.php
+                - app/code/core/Mage/Catalog/Model/Resource/Product/Attribute/Backend/Groupprice.php
+                - app/code/core/Mage/Catalog/Model/Resource/Product/Attribute/Backend/Groupprice/Abstract.php
                 - app/code/core/Mage/Catalog/Model/Resource/Product/Attribute/Backend/Image.php
+                - app/code/core/Mage/Catalog/Model/Resource/Product/Attribute/Backend/Media.php
+                - app/code/core/Mage/Catalog/Model/Resource/Product/Attribute/Backend/Tierprice.php
                 - app/code/core/Mage/Catalog/Model/Resource/Product/Collection.php
+                - app/code/core/Mage/Catalog/Model/Resource/Product/Compare/Item/Collection.php
                 - app/code/core/Mage/Catalog/Model/Resource/Product/Indexer/Abstract.php
                 - app/code/core/Mage/Catalog/Model/Resource/Product/Indexer/Eav.php
                 - app/code/core/Mage/Catalog/Model/Resource/Product/Indexer/Eav/Abstract.php
@@ -137,12 +177,20 @@ parameters:
                 - app/code/core/Mage/Catalog/Model/Resource/Product/Indexer/Price/Default.php
                 - app/code/core/Mage/Catalog/Model/Resource/Product/Indexer/Price/Grouped.php
                 - app/code/core/Mage/Catalog/Model/Resource/Product/Indexer/Price/Interface.php
+                - app/code/core/Mage/Catalog/Model/Resource/Product/Link.php
+                - app/code/core/Mage/Catalog/Model/Resource/Product/Link/Product/Collection.php
+                - app/code/core/Mage/Catalog/Model/Resource/Product/Option.php
+                - app/code/core/Mage/Catalog/Model/Resource/Product/Option/Collection.php
+                - app/code/core/Mage/Catalog/Model/Resource/Product/Option/Value/Collection.php
                 - app/code/core/Mage/Catalog/Model/Resource/Product/Relation.php
                 - app/code/core/Mage/Catalog/Model/Resource/Product/Status.php
                 - app/code/core/Mage/Catalog/Model/Resource/Product/Type/Configurable.php
+                - app/code/core/Mage/Catalog/Model/Resource/Product/Type/Configurable/Attribute.php
                 - app/code/core/Mage/Catalog/Model/Resource/Product/Website.php
+                - app/code/core/Mage/Catalog/Model/Resource/Url.php
                 - app/code/core/Mage/Catalog/Model/Session.php
                 - app/code/core/Mage/Catalog/Model/Template/Filter.php
+                - app/code/core/Mage/Catalog/Model/Url.php
                 - app/code/core/Mage/Core/Block/Abstract.php
                 - app/code/core/Mage/Core/Block/Html/Link.php
                 - app/code/core/Mage/Core/Block/Messages.php
@@ -156,17 +204,13 @@ parameters:
                 - app/code/core/Mage/Core/Helper/Data.php
                 - app/code/core/Mage/Core/Helper/Url.php
                 - app/code/core/Mage/Core/Model/Abstract.php
-                - app/code/core/Mage/Core/Model/App.php
-                - app/code/core/Mage/Core/Model/Cache.php
                 - app/code/core/Mage/Core/Model/Config.php
                 - app/code/core/Mage/Core/Model/Config/Data.php
-                - app/code/core/Mage/Core/Model/Design/Package.php
                 - app/code/core/Mage/Core/Model/Email/Attachment.php
                 - app/code/core/Mage/Core/Model/Email/Template.php
                 - app/code/core/Mage/Core/Model/Email/Template/Abstract.php
                 - app/code/core/Mage/Core/Model/Email/Template/Filter.php
                 - app/code/core/Mage/Core/Model/Factory.php
-                - app/code/core/Mage/Core/Model/Locale.php
                 - app/code/core/Mage/Core/Model/Resource/Abstract.php
                 - app/code/core/Mage/Core/Model/Resource/Db/Abstract.php
                 - app/code/core/Mage/Core/Model/Resource/Db/Collection/Abstract.php
@@ -178,6 +222,5 @@ parameters:
                 - app/code/core/Mage/Core/Model/Session/Abstract.php
                 - app/code/core/Mage/Core/Model/Store.php
                 - app/code/core/Mage/Core/Model/Template.php
-                - app/code/core/Mage/Core/Model/Translate.php
                 - app/code/core/Mage/Sales/*
                 - app/code/core/Mage/Shipping/*

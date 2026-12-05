@@ -71,11 +71,11 @@ class Mage_Api_Model_Wsdl_Config extends Mage_Api_Model_Wsdl_Config_Base
      * @param string $data
      * @param string $id
      * @param array $tags
-     * @param int|false|null $lifetime
+     * @param int|null $lifetime
      * @return bool|Mage_Core_Model_App
      */
     #[\Override]
-    protected function _saveCache($data, $id, $tags = [], $lifetime = false)
+    protected function _saveCache($data, $id, $tags = [], $lifetime = null)
     {
         return Mage::app()->saveCache($data, $id, $tags, $lifetime);
     }

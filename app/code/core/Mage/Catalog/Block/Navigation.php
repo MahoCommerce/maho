@@ -27,9 +27,9 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
     /**
      * Array of level position counters
      *
-     * @var array
+     * @var array<int, int> the position counters, by category level
      */
-    protected $_itemLevelPositions = [];
+    protected array $_itemLevelPositions = [];
 
     /**
      * Current child categories collection
@@ -54,10 +54,10 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
     /**
      * Get Key pieces for caching block content
      *
-     * @return array
+     * @return array<int|string, int|string|null>
      */
     #[\Override]
-    public function getCacheKeyInfo()
+    public function getCacheKeyInfo(): array
     {
         $shortCacheId = [
             'CATALOG_NAVIGATION',
@@ -328,9 +328,9 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
     }
 
     /**
-     * @return array
+     * @return list<string>
      */
-    public function getCurrentCategoryPath()
+    public function getCurrentCategoryPath(): array
     {
         if ($this->getCurrentCategory()) {
             return explode(',', $this->getCurrentCategory()->getPathInStore());
