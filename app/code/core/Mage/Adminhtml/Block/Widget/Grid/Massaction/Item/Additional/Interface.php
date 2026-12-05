@@ -10,7 +10,15 @@
 
 declare(strict_types=1);
 
+/**
+ * One field that a mass action shows after the select: the form element settings and, for a select, the
+ * options by value
+ * @phpstan-type AdditionalField array{name: string, type: string, label?: string, class?: string, values?: array<array-key, string|array{value: int|string, label: string}>}
+ */
 interface Mage_Adminhtml_Block_Widget_Grid_Massaction_Item_Additional_Interface
 {
+    /**
+     * @param array<string, AdditionalField> $configuration the element data by element ID
+     */
     public function createFromConfiguration(array $configuration): static;
 }

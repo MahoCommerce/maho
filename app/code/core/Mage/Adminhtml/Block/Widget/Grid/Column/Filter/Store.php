@@ -70,11 +70,9 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Store extends Mage_Adminhtm
 
     /**
      * Form condition from element's value
-     *
-     * @return array|null
      */
     #[\Override]
-    public function getCondition()
+    public function getCondition(): ?array
     {
         if (is_null($this->getValue())) {
             return null;

@@ -132,10 +132,10 @@ class Mage_Adminhtml_Block_Newsletter_Subscriber_Grid extends Mage_Adminhtml_Blo
     /**
      * Convert OptionsValue array to Options array
      *
-     * @param array $optionsArray
-     * @return array
+     * @param list<array{value: int|string, label: string}> $optionsArray
+     * @return array<int|string, string>
      */
-    protected function _getOptions($optionsArray)
+    protected function _getOptions(array $optionsArray): array
     {
         $options = [];
         foreach ($optionsArray as $option) {
@@ -147,9 +147,9 @@ class Mage_Adminhtml_Block_Newsletter_Subscriber_Grid extends Mage_Adminhtml_Blo
     /**
      * Retrieve Website Options array
      *
-     * @return array
+     * @return array<int, string>
      */
-    protected function _getWebsiteOptions()
+    protected function _getWebsiteOptions(): array
     {
         return Mage::getModel('adminhtml/system_store')->getWebsiteOptionHash();
     }
@@ -157,9 +157,9 @@ class Mage_Adminhtml_Block_Newsletter_Subscriber_Grid extends Mage_Adminhtml_Blo
     /**
      * Retrieve Store Group Options array
      *
-     * @return array
+     * @return array<int, string>
      */
-    protected function _getStoreGroupOptions()
+    protected function _getStoreGroupOptions(): array
     {
         return Mage::getModel('adminhtml/system_store')->getStoreGroupOptionHash();
     }
@@ -167,9 +167,9 @@ class Mage_Adminhtml_Block_Newsletter_Subscriber_Grid extends Mage_Adminhtml_Blo
     /**
      * Retrieve Store Options array
      *
-     * @return array
+     * @return array<int, string>
      */
-    protected function _getStoreOptions()
+    protected function _getStoreOptions(): array
     {
         return Mage::getModel('adminhtml/system_store')->getStoreOptionHash();
     }

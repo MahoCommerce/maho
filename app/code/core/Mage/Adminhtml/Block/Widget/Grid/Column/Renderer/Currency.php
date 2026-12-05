@@ -13,11 +13,6 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Currency extends Mage_Adm
     #[\Override]
     protected ?int $_defaultWidth = 100;
 
-    /**
-     * Currency objects cache
-     */
-    protected static array $_currencies = [];
-
     #[\Override]
     public function render(\Maho\DataObject $row): string
     {

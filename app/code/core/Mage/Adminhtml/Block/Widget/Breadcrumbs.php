@@ -11,14 +11,12 @@
 class Mage_Adminhtml_Block_Widget_Breadcrumbs extends Mage_Adminhtml_Block_Template
 {
     /**
-     * breadcrumbs links
-     *
-     * @var array
+     * @var list<array{label: string, title: string, url: ?string}>
      */
-    protected $_links = [];
+    protected array $_links = [];
 
     /**
-     * Mage_Adminhtml_Block_Widget_Breadcrumbs constructor.
+     * @param array<string, mixed> $args
      */
     public function __construct(array $args = [])
     {
@@ -27,13 +25,7 @@ class Mage_Adminhtml_Block_Widget_Breadcrumbs extends Mage_Adminhtml_Block_Templ
         $this->addLink(Mage::helper('adminhtml')->__('Home'), Mage::helper('adminhtml')->__('Home'), $this->getUrl('*'));
     }
 
-    /**
-     * @param string $label
-     * @param string|null $title
-     * @param string|null $url
-     * @return $this
-     */
-    public function addLink($label, $title = null, $url = null)
+    public function addLink(string $label, ?string $title = null, ?string $url = null): static
     {
         if (empty($title)) {
             $title = $label;
