@@ -144,18 +144,15 @@ final class CartProcessor extends \Maho\ApiPlatform\Processor
     }
 
     /**
-     * Create an empty cart (GraphQL mutation / guest-cart REST endpoint).
-     * customerId is whatever the GraphQL caller passed in context; null
-     * yields a guest quote with a masked ID.
+     * Create an empty guest cart with a masked ID (GraphQL mutation / guest-cart REST endpoint).
      *
      * @param array<string, mixed> $context
      */
     private function createEmptyCart(array $context): Cart
     {
-        $customerId = $context['customer_id'] ?? null;
         $storeId = $this->resolveRequestedStoreId($context);
 
-        $quote = $this->cartService->create($customerId, CartRequest::storeId($storeId));
+        $quote = $this->cartService->create(null, CartRequest::storeId($storeId));
 
         return $this->cartMapper->mapQuoteToCart($quote, false);
     }
