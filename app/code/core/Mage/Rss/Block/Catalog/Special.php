@@ -83,12 +83,16 @@ class Mage_Rss_Block_Catalog_Special extends Mage_Rss_Block_Catalog_Abstract
         $rssObj->_addHeader($data);
 
         $results = [];
-        foreach ($specials->getConnection()->fetchAll($specials->getSelect()) as $idx => $specialRow) {
-            $row = $this->addSpecialXmlCallback(['rssObj' => $rssObj, 'row' => $specialRow, 'idx' => $idx]);
-            if ($row !== null) {
-                $results[] = $row;
-            }
-        }
+        // The iterator loads one row at a time, so a large catalog does not fill the memory.
+        Mage::getSingleton('core/resource_iterator')->walk(
+            $specials->getSelect(),
+            [function (array $args) use (&$results, $rssObj): void {
+                $row = $this->addSpecialXmlCallback(['rssObj' => $rssObj, 'row' => $args['row'], 'idx' => $args['idx']]);
+                if ($row !== null) {
+                    $results[] = $row;
+                }
+            }],
+        );
 
         if (count($results)) {
             /** @var Mage_Catalog_Helper_Image $imageHelper */
