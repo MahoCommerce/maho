@@ -14,6 +14,7 @@ declare(strict_types=1);
  * Catalog Layer Decimal Attribute Filter Model
  *
  * @package    Mage_Catalog
+ * @phpstan-import-type FilterItemData from Mage_Catalog_Model_Layer_Filter_Abstract
  */
 class Mage_Catalog_Model_Layer_Filter_Decimal extends Mage_Catalog_Model_Layer_Filter_Abstract
 {
@@ -202,7 +203,7 @@ class Mage_Catalog_Model_Layer_Filter_Decimal extends Mage_Catalog_Model_Layer_F
     /**
      * Retrieve data for build decimal filter items
      *
-     * @return list<array{label: string, value: string, count: int}>
+     * @return list<FilterItemData>
      */
     #[\Override]
     protected function _getItemsData(): array

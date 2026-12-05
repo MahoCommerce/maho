@@ -10,6 +10,13 @@
 
 declare(strict_types=1);
 
+/**
+ * The data of one filter item:
+ * - label: the text of the item
+ * - value: the value of the request parameter that applies the item
+ * - count: the number of products that the item matches
+ * @phpstan-type FilterItemData array{label: string, value: string, count: int}
+ */
 abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
 {
     /**
@@ -131,14 +138,9 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
     }
 
     /**
-     * Get data array for building filter items. Each item is an array with these keys:
-     * - label: the text of the item
-     * - value: the value of the request parameter that applies the item
-     * - count: the number of products that the item matches
+     * Get data array for building filter items
      *
-     * The overrides in the Attribute, Category, Decimal and Price filters still declare a plain array.
-     *
-     * @return array<mixed>
+     * @return list<FilterItemData>
      */
     protected function _getItemsData()
     {
