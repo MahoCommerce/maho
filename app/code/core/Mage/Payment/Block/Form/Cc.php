@@ -67,7 +67,7 @@ class Mage_Payment_Block_Form_Cc extends Mage_Payment_Block_Form
     /**
      * Retrieve credit card expire years
      *
-     * @return array<int, int|string>
+     * @return array<int, int|string> the years by year, after the label "Year" at the key 0
      */
     public function getCcYears(): array
     {
@@ -116,7 +116,7 @@ class Mage_Payment_Block_Form_Cc extends Mage_Payment_Block_Form
     /**
      * Retrieve the solo/switch card start years
      *
-     * @return array<int, int|string>
+     * @return array<int, int|string> the years by year, after the label "Year" at the key 0
      */
     public function getSsStartYears(): array
     {

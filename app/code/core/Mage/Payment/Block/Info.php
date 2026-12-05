@@ -11,6 +11,8 @@
 /**
  * @method bool hasIsSecureMode()
  *
+ * The value of one line of the payment information, such as a card type: one text, or several texts that the
+ * block shows on separate lines
  * @phpstan-type SpecificValue string|list<string>|null
  */
 class Mage_Payment_Block_Info extends Mage_Core_Block_Template

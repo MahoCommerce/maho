@@ -25,7 +25,7 @@ class Mage_Payment_Model_Config
      *
      * @return array<string, Mage_Payment_Model_Method_Abstract>
      */
-    public function getActiveMethods(Mage_Core_Model_Store|int|string|null $store = null): array
+    public function getActiveMethods(Mage_Core_Model_Store|int|null $store = null): array
     {
         $methods = [];
         $config = Mage::getStoreConfig('payment', $store);
@@ -45,7 +45,7 @@ class Mage_Payment_Model_Config
      *
      * @return array<string, Mage_Payment_Model_Method_Abstract>
      */
-    public function getAllMethods(Mage_Core_Model_Store|int|string|null $store = null): array
+    public function getAllMethods(Mage_Core_Model_Store|int|null $store = null): array
     {
         $methods = [];
         $config = Mage::getStoreConfig('payment', $store);
@@ -61,7 +61,7 @@ class Mage_Payment_Model_Config
     /**
      * @param MethodConfig $config
      */
-    protected function _getMethod(string $code, array $config, Mage_Core_Model_Store|int|string|null $store = null): Mage_Payment_Model_Method_Abstract|false
+    protected function _getMethod(string $code, array $config, Mage_Core_Model_Store|int|null $store = null): Mage_Payment_Model_Method_Abstract|false
     {
         if (isset(self::$_methods[$code])) {
             return self::$_methods[$code];
