@@ -14,6 +14,7 @@ use ApiPlatform\Metadata\Operation;
 use Mage_Catalog_Model_Product;
 use Maho\ApiPlatform\Service\StoreContext;
 use Maho\ApiPlatform\Trait\ProductLoaderTrait;
+use Symfony\Component\HttpFoundation\Request;
 
 final class ProductLinkProvider extends \Maho\ApiPlatform\Provider
 {
@@ -26,7 +27,7 @@ final class ProductLinkProvider extends \Maho\ApiPlatform\Provider
     public function provide(Operation $operation, array $uriVariables = [], array $context = []): array
     {
         $productId = (int) ($uriVariables['productId'] ?? 0);
-        $linkType = self::extractLinkType($context);
+        $linkType = self::extractLinkType($context['request'] ?? null);
 
         self::linkService()->assertType($linkType);
 
@@ -39,13 +40,10 @@ final class ProductLinkProvider extends \Maho\ApiPlatform\Provider
      * Extract linkType from the request path.
      * API Platform only populates uriVariables declared as Link objects,
      * so plain string path parameters must be extracted from the request URI.
-     *
-     * @param array<string, mixed> $context
      */
-    public static function extractLinkType(array $context): string
+    public static function extractLinkType(?Request $request): string
     {
-        $request = $context['request'] ?? null;
-        if (!$request) {
+        if ($request === null) {
             return '';
         }
 
@@ -60,13 +58,10 @@ final class ProductLinkProvider extends \Maho\ApiPlatform\Provider
 
     /**
      * Extract linkedProductId from the request path for DELETE operations.
-     *
-     * @param array<string, mixed> $context
      */
-    public static function extractLinkedProductId(array $context): int
+    public static function extractLinkedProductId(?Request $request): int
     {
-        $request = $context['request'] ?? null;
-        if (!$request) {
+        if ($request === null) {
             return 0;
         }
 

@@ -25,7 +25,16 @@ use Maho\ApiPlatform\Service\StoreContext;
  * Uses ProductProvider::toDto() for model-based mapping to ensure
  * events (api_product_dto_build) and extensions fire consistently.
  *
+ * Each handler gets the variables of the query as the client sent them, so a value can be any JSON value. Each
+ * shape names the variables that the handler reads through RequestInput, which refuses a wrong type with
+ * BAD_USER_INPUT.
+ *
  * @phpstan-import-type AdminContext from \Maho\ApiPlatform\Controller\AdminGraphQlController
+ * @phpstan-type ProductIdVariables array{id?: mixed, productId?: mixed, ...<array-key, mixed>}
+ * @phpstan-type SkuVariables array{sku?: mixed, ...<array-key, mixed>}
+ * @phpstan-type BarcodeVariables array{barcode?: mixed, ...<array-key, mixed>}
+ * @phpstan-type SearchVariables array{search?: mixed, query?: mixed, page?: mixed, pageSize?: mixed, limit?: mixed, categoryId?: mixed, ...<array-key, mixed>}
+ * @phpstan-type CategoryTreeVariables array{maxDepth?: mixed, includeInactive?: mixed, parentId?: mixed, ...<array-key, mixed>}
  * @phpstan-type RelayProduct array{__typename: string, id: int|null, sku: string, name: string, type: string, currency: string, finalPrice: float, stockStatus: string, stockQty: int, images: list<array{url: string, label: string}>}
  * @phpstan-type CategoryRow array{id: int, name: string, parentId: int, level: int, position: int, isActive: bool, childrenCount: int, path: string|null, image: string|null}
  */
@@ -36,7 +45,7 @@ class ProductQueryHandler
     /**
      * Handle getProduct query
      *
-     * @param array<array-key, mixed> $variables
+     * @param ProductIdVariables $variables
      * @return array{product: array<string, mixed>|null}
      */
     public function handleGetProduct(array $variables): array
@@ -55,7 +64,7 @@ class ProductQueryHandler
     /**
      * Handle getProductBySku query
      *
-     * @param array<array-key, mixed> $variables
+     * @param SkuVariables $variables
      * @return array{productBySku: array<string, mixed>|null}
      */
     public function handleGetProductBySku(array $variables): array
@@ -74,7 +83,7 @@ class ProductQueryHandler
     /**
      * Handle getProductByBarcode query
      *
-     * @param array<array-key, mixed> $variables
+     * @param BarcodeVariables $variables
      * @return array{productByBarcode: array<string, mixed>|null}
      */
     public function handleGetProductByBarcode(array $variables): array
@@ -93,7 +102,7 @@ class ProductQueryHandler
     /**
      * Handle searchProducts query
      *
-     * @param array<array-key, mixed> $variables
+     * @param SearchVariables $variables
      * @param AdminContext $context
      * @return array{products: array{edges: list<array{node: RelayProduct}>, pageInfo: array{totalCount: int, currentPage: int, pageSize: int}}}
      */
@@ -107,7 +116,7 @@ class ProductQueryHandler
     }
 
     /**
-     * @param array<array-key, mixed> $variables
+     * @param SearchVariables $variables
      * @return array{products: array{edges: list<array{node: RelayProduct}>, pageInfo: array{totalCount: int, currentPage: int, pageSize: int}}}
      */
     private function searchProductsInCurrentScope(array $variables): array
@@ -165,7 +174,7 @@ class ProductQueryHandler
     /**
      * Handle getConfigurableProduct query
      *
-     * @param array<array-key, mixed> $variables
+     * @param SkuVariables $variables
      * @return array{getConfigurableProduct: array<string, mixed>|null}
      */
     public function handleGetConfigurableProduct(array $variables): array
@@ -208,7 +217,7 @@ class ProductQueryHandler
     /**
      * Handle getCategories query
      *
-     * @param array<array-key, mixed> $variables
+     * @param CategoryTreeVariables $variables
      * @param AdminContext $context
      * @return array{categories: list<CategoryRow>}
      */
@@ -221,7 +230,7 @@ class ProductQueryHandler
     }
 
     /**
-     * @param array<array-key, mixed> $variables
+     * @param CategoryTreeVariables $variables
      * @return array{categories: list<CategoryRow>}
      */
     private function getCategoriesInCurrentScope(array $variables, int $storeId): array

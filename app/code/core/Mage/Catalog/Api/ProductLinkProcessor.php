@@ -40,13 +40,13 @@ final class ProductLinkProcessor extends \Maho\ApiPlatform\Processor
 
         /** @var \Mage_Catalog_Service_Product_Link $service */
         $service = \Mage::getService('catalog/product_link');
-        $linkType = ProductLinkProvider::extractLinkType($context);
+        $linkType = ProductLinkProvider::extractLinkType($context['request'] ?? null);
         $service->assertType($linkType);
         $product = $this->loadProductForWrite($productId, $user);
         $websiteIds = $this->allowedWebsiteIds($user);
 
         if ($operation instanceof DeleteOperationInterface) {
-            $service->removeLink($product, $linkType, ProductLinkProvider::extractLinkedProductId($context));
+            $service->removeLink($product, $linkType, ProductLinkProvider::extractLinkedProductId($context['request'] ?? null));
             return null;
         }
 
