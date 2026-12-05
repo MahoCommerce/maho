@@ -230,9 +230,9 @@ class Mage_Adminhtml_Block_Tag_Assigned_Grid extends Mage_Adminhtml_Block_Widget
     }
 
     /**
-     * Retrieve related products
+     * Return the IDs of the products of the tag: the IDs that the request sends, or else the saved IDs
      *
-     * @return list<int|string>
+     * @return list<int>
      */
     protected function _getSelectedProducts(): array
     {
@@ -240,7 +240,7 @@ class Mage_Adminhtml_Block_Tag_Assigned_Grid extends Mage_Adminhtml_Block_Widget
         if (!is_array($products)) {
             return $this->getRelatedProducts();
         }
-        return array_values(array_filter($products, is_string(...)));
+        return array_values(array_map(intval(...), array_filter($products, is_string(...))));
     }
 
     /**

@@ -199,7 +199,7 @@ class Mage_Adminhtml_Block_Newsletter_Queue_Edit_Form extends Mage_Adminhtml_Blo
      * Only called if CustomerSegmentation module is enabled
      *
      * @param list<int> $selectedIds
-     * @return list<array{value: int|string, label: string}>
+     * @return list<array{value: int, label: string}> the segments, with the segment ID as the value
      */
     protected function getCustomerSegmentOptions(array $selectedIds = []): array
     {
@@ -218,9 +218,10 @@ class Mage_Adminhtml_Block_Newsletter_Queue_Edit_Form extends Mage_Adminhtml_Blo
         $options = [];
         $known = [];
         foreach ($collection as $segment) {
-            $known[] = (int) $segment->getId();
+            $segmentId = (int) $segment->getId();
+            $known[] = $segmentId;
             $options[] = [
-                'value' => $segment->getId(),
+                'value' => $segmentId,
                 'label' => $segment->getName(),
             ];
         }
