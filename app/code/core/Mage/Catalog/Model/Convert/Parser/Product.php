@@ -186,7 +186,7 @@ class Mage_Catalog_Model_Convert_Parser_Product extends Mage_Eav_Model_Convert_P
      */
     public function getAttributeSetInstance()
     {
-        $productType = $this->getProductModel()->getType();
+        $productType = $this->getProductModel()->getTypeId();
         $attributeSetId = $this->getProductModel()->getAttributeSetId();
 
         $this->_setInstances[$productType][$attributeSetId] ??= Mage::getSingleton('catalog/product_type')->factory($this->getProductModel());
