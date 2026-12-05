@@ -106,13 +106,11 @@ class Mage_Downloadable_Model_Sample extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Retrieve links searchable data
+     * Retrieve samples searchable data
      *
-     * @param int $productId
-     * @param int $storeId
-     * @return array
+     * @return list<string>
      */
-    public function getSearchableData($productId, $storeId)
+    public function getSearchableData(int $productId, ?int $storeId): array
     {
         return $this->_getResource()
             ->getSearchableData($productId, $storeId);

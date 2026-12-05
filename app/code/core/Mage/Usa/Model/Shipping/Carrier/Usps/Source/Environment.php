@@ -10,6 +10,9 @@ declare(strict_types=1);
 
 class Mage_Usa_Model_Shipping_Carrier_Usps_Source_Environment
 {
+    /**
+     * @return list<array{value: string, label: string}>
+     */
     public function toOptionArray(): array
     {
         return [

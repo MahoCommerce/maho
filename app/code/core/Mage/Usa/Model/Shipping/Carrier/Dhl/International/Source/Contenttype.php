@@ -10,6 +10,9 @@
 
 class Mage_Usa_Model_Shipping_Carrier_Dhl_International_Source_Contenttype
 {
+    /**
+     * @return list<array{label: string, value: string}>
+     */
     public function toOptionArray(): array
     {
         return [

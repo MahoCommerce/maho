@@ -11,11 +11,11 @@
 class Mage_Admin_Helper_Variable extends Mage_Core_Helper_Abstract
 {
     /**
-     * Paths cache
+     * Paths cache, by configuration path
      *
-     * @var array
+     * @var array<string, int>
      */
-    protected $_allowedPaths;
+    protected array $_allowedPaths;
 
     public function __construct()
     {

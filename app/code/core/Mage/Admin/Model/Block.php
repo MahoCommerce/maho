@@ -27,9 +27,9 @@ class Mage_Admin_Model_Block extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @return array|true
+     * @return list<string>|true
      */
-    public function validate()
+    public function validate(): array|true
     {
         $errors = [];
 
