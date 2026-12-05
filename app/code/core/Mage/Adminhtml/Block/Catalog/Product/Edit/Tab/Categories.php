@@ -102,13 +102,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
     #[\Override]
     protected function _isParentSelectedCategory($node)
     {
-        foreach ($this->_getSelectedNodes() as $selected) {
-            if (in_array($node->getId(), explode('/', $selected->getPathId()))) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any($this->_getSelectedNodes(), fn($selected) => in_array($node->getId(), explode('/', $selected->getPathId())));
     }
 
     /**
