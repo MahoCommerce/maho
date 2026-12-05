@@ -77,10 +77,10 @@ class Mage_CatalogIndex_Model_Indexer_Minimalprice extends Mage_CatalogIndex_Mod
     }
 
     /**
-     * @return list<IndexRow>|false
+     * @return list<IndexRow>
      */
     #[\Override]
-    public function createIndexData(Mage_Catalog_Model_Product $object, ?Mage_Eav_Model_Entity_Attribute_Abstract $attribute = null): array|false
+    public function createIndexData(Mage_Catalog_Model_Product $object, ?Mage_Eav_Model_Entity_Attribute_Abstract $attribute = null): array
     {
         $searchEntityId = [(int) $object->getId()];
         $priceAttributeId = (int) $this->getTierPriceAttribute()->getId();
@@ -97,7 +97,7 @@ class Mage_CatalogIndex_Model_Indexer_Minimalprice extends Mage_CatalogIndex_Mod
         }
 
         if (!count($searchEntityId)) {
-            return false;
+            return [];
         }
 
         $result = [];

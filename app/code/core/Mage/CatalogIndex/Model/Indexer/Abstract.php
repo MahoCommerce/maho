@@ -46,24 +46,12 @@ abstract class Mage_CatalogIndex_Model_Indexer_Abstract extends Mage_Core_Model_
             $attributes = $object->getAttributes();
             foreach ($attributes as $attribute) {
                 if ($this->_isAttributeIndexable($attribute) && $object->getData($attribute->getAttributeCode()) != null) {
-                    $row = $this->createIndexData($object, $attribute);
-                    if ($row) {
-                        if (isset($row[0]) && is_array($row[0])) {
-                            $data = array_merge($data, $row);
-                        } else {
-                            $data[] = $row;
-                        }
-                    }
+                    $data = array_merge($data, $this->createIndexData($object, $attribute));
                 }
             }
         }
-        $function = 'saveIndex';
         if ($data) {
-            if (isset($data[0]) && is_array($data[0])) {
-                $function = 'saveIndices';
-            }
-
-            $this->$function($data, $object->getStoreId(), $forceId ?: (int) $object->getId());
+            $this->saveIndices($data, $object->getStoreId(), $forceId ?: (int) $object->getId());
         }
 
         if (!$this->_processChildrenForConfigurable && $object->getTypeId() == Mage_Catalog_Model_Product_Type::TYPE_CONFIGURABLE) {

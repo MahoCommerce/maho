@@ -36,7 +36,7 @@ class Mage_CatalogIndex_Model_Indexer_Price extends Mage_CatalogIndex_Model_Inde
     }
 
     /**
-     * @return IndexRow|list<IndexRow>
+     * @return list<IndexRow>
      */
     #[\Override]
     public function createIndexData(Mage_Catalog_Model_Product $object, ?Mage_Eav_Model_Entity_Attribute_Abstract $attribute = null): array
@@ -61,7 +61,7 @@ class Mage_CatalogIndex_Model_Indexer_Price extends Mage_CatalogIndex_Model_Inde
             return $result;
         }
 
-        return $data;
+        return [$data];
     }
 
     /**

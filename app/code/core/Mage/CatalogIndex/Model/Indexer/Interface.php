@@ -25,9 +25,10 @@ declare(strict_types=1);
 interface Mage_CatalogIndex_Model_Indexer_Interface
 {
     /**
-     * Return one index row, a list of index rows, or false when the product has no data for the index
+     * Return the index rows of $object, or of its $attribute. The list is empty when the product has no data for
+     * the index.
      *
-     * @return IndexRow|list<IndexRow>|false
+     * @return list<IndexRow>
      */
-    public function createIndexData(Mage_Catalog_Model_Product $object, ?Mage_Eav_Model_Entity_Attribute_Abstract $attribute = null): array|false;
+    public function createIndexData(Mage_Catalog_Model_Product $object, ?Mage_Eav_Model_Entity_Attribute_Abstract $attribute = null): array;
 }
