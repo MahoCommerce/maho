@@ -221,7 +221,7 @@ class Mage_Catalog_Block_Product_View extends Mage_Catalog_Block_Product_Abstrac
         }
 
         if ($this->getRequest()->getParam('wishlist_next')) {
-            $additional['wishlist_next'] = 1;
+            $additional['wishlist_next'] = '1';
         }
 
         $addUrlValue = Mage::getUrl('*/*/*', ['_use_rewrite' => true, '_current' => true]);

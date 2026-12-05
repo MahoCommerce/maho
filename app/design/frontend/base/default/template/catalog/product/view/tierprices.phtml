@@ -184,7 +184,7 @@ if (Mage::helper('weee')->typeOfDisplay($_product, [1,2,4])) {
             <script>
             <?php
                     $addToCartUrl = $this->getProduct()->isSalable()
-                        ? $this->getAddToCartUrlCustom($_product, ['qty' => $_price['price_qty']], false)
+                        ? $this->getAddToCartUrlCustom($_product, ['qty' => (string) $_price['price_qty']], false)
                         : '';
             ?>
             <?php if (!$this->getInGrouped()): ?>

@@ -10,6 +10,9 @@
 
 /**
  * @phpstan-type StepResult array{}|array{error: int, message: string|list<string>}
+ * The fields of one step of the onepage checkout form, as the browser posts them. An array is a field with several
+ * inputs, such as the lines of street.
+ * @phpstan-type StepPost array<string, string|array<int|string, string>>
  */
 class Mage_Checkout_Model_Type_Onepage
 {
@@ -181,7 +184,7 @@ class Mage_Checkout_Model_Type_Onepage
      * Save billing address information to quote
      * This method is called by One Page Checkout JS (AJAX) while saving the billing information.
      *
-     * @param array<string, mixed> $data
+     * @param StepPost $data
      * @param int|string|false|null $customerAddressId
      * @return StepResult
      * @throws Mage_Core_Exception
@@ -253,7 +256,7 @@ class Mage_Checkout_Model_Type_Onepage
      * Put the fields of the address form of $data into $address. A field of the form that $data does not hold is
      * emptied.
      *
-     * @param array<string, mixed> $data
+     * @param StepPost $data
      */
     protected function _importAddressForm(Mage_Sales_Model_Quote_Address $address, array $data): void
     {
@@ -281,7 +284,7 @@ class Mage_Checkout_Model_Type_Onepage
      * Validate customer data and set some its data for further usage in quote
      * Will return either true or array with error messages
      *
-     * @param array<string, mixed> $data
+     * @param StepPost $data
      * @return true|array{error: int, message: string}
      */
     protected function _validateCustomerData(array $data): true|array
@@ -352,7 +355,7 @@ class Mage_Checkout_Model_Type_Onepage
     /**
      * Save checkout shipping address
      *
-     * @param array<string, mixed> $data
+     * @param StepPost $data
      * @param int|string|false|null $customerAddressId
      * @return StepResult
      */
@@ -418,7 +421,7 @@ class Mage_Checkout_Model_Type_Onepage
     /**
      * Specify quote payment method
      *
-     * @param array<string, mixed> $data
+     * @param StepPost $data
      * @return StepResult
      * @throws Mage_Core_Exception when the method is not available for the cart, or refuses the data
      */

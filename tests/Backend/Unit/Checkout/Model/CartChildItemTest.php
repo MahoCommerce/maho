@@ -41,7 +41,7 @@ beforeEach(function (): void {
 describe('Mage_Checkout_Model_Cart', function () {
 
     it('ignores the qty of a child item in the cart form', function (): void {
-        $this->cart->updateItems($this->cart->suggestItemsQty([2 => ['qty' => '50']]));
+        $this->cart->updateItems($this->cart->suggestItemsQty([2 => ['qty' => 50.0]]));
 
         expect($this->child->getQty())->toBe(1.0);
     });
@@ -50,7 +50,7 @@ describe('Mage_Checkout_Model_Cart', function () {
         $this->quote->expects($this->never())->method('removeItem');
 
         $this->cart->updateItems([2 => ['remove' => '1']]);
-        $this->cart->updateItems([2 => ['qty' => '0']]);
+        $this->cart->updateItems([2 => ['qty' => 0.0]]);
         $this->cart->removeItem(2);
     });
 
