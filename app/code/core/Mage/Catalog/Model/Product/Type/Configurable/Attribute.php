@@ -11,6 +11,9 @@
 declare(strict_types=1);
 
 /**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * @phpstan-type PriceRow array{product_super_attribute_id: int|string|null, value_index: int|string, label: string, default_label: string, store_label: string, is_percent: DbValue, pricing_value: DbValue, use_default_value: bool, order: int, value_id?: DbValue}
+ *
  * @method Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute _getResource()
  * @method Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute getResource()
  * @method Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection getCollection()
@@ -26,10 +29,9 @@ class Mage_Catalog_Model_Product_Type_Configurable_Attribute extends Mage_Core_M
     /**
      * Add price data to attribute
      *
-     * @param array $priceData
-     * @return $this
+     * @param PriceRow $priceData
      */
-    public function addPrice($priceData)
+    public function addPrice(array $priceData): static
     {
         $data = $this->getPrices();
         $data ??= [];
@@ -102,11 +104,17 @@ class Mage_Catalog_Model_Product_Type_Configurable_Attribute extends Mage_Core_M
         return $this->setData('position', $value);
     }
 
+    /**
+     * @return list<PriceRow>|null
+     */
     public function getPrices(): ?array
     {
         return $this->getData('prices');
     }
 
+    /**
+     * @param list<PriceRow>|null $value
+     */
     public function setPrices(?array $value): static
     {
         return $this->setData('prices', $value);
@@ -155,6 +163,9 @@ class Mage_Catalog_Model_Product_Type_Configurable_Attribute extends Mage_Core_M
         return $this->setData('use_default', $value);
     }
 
+    /**
+     * @return array<array-key, array<string, mixed>>|null
+     */
     public function getValues(): ?array
     {
         return $this->getData('values');

@@ -8,6 +8,9 @@
  * @package Mage_Catalog
  */
 
+/**
+ * @phpstan-import-type PriceRow from Mage_Catalog_Model_Product_Type_Configurable_Attribute
+ */
 class Mage_Catalog_Model_Product_Type_Configurable_Price extends Mage_Catalog_Model_Product_Type_Price
 {
     /**
@@ -128,11 +131,10 @@ class Mage_Catalog_Model_Product_Type_Configurable_Price extends Mage_Catalog_Mo
     }
 
     /**
-     * @param array $values
-     * @param string $index
-     * @return array|false
+     * @param list<PriceRow> $values
+     * @return PriceRow|false
      */
-    protected function _getValueByIndex($values, $index)
+    protected function _getValueByIndex(array $values, int|string|null $index): array|false
     {
         foreach ($values as $value) {
             if ($value['value_index'] == $index) {
@@ -196,6 +198,8 @@ class Mage_Catalog_Model_Product_Type_Configurable_Price extends Mage_Catalog_Mo
 
     /**
      * Get all visible items from cart
+     *
+     * @return array<Mage_Sales_Model_Quote_Item>
      */
     protected function getAllVisibleItems(): array
     {
