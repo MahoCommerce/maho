@@ -22,15 +22,12 @@ class Mage_Dataflow_Model_Resource_Profile_Collection extends Mage_Core_Model_Re
     }
 
     /**
-     * Filter collection by specified store ids
-     *
-     * @param array|int $storeIds
-     * @return $this
+     * Filter collection by the store with the ID $storeId and by the admin store
      */
-    public function addStoreFilter($storeIds)
+    public function addStoreFilter(int $storeId): static
     {
         $this->getSelect()
-            ->where('main_table.store_id IN (?)', [0, $storeIds]);
+            ->where('main_table.store_id IN (?)', [0, $storeId]);
         return $this;
     }
 }
