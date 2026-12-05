@@ -16,11 +16,6 @@ class Mage_Adminhtml_Block_Dashboard_Bar extends Mage_Adminhtml_Block_Dashboard_
     protected array $_totals = [];
     protected ?Mage_Directory_Model_Currency $_currentCurrencyCode = null;
 
-    /**
-     * @var Mage_Directory_Model_Currency
-     */
-    protected $_currency;
-
     #[\Override]
     protected function _construct()
     {
@@ -67,13 +62,11 @@ class Mage_Adminhtml_Block_Dashboard_Bar extends Mage_Adminhtml_Block_Dashboard_
     }
 
     /**
-     * Setting currency model
-     *
-     * @param Mage_Directory_Model_Currency $currency
+     * Set the currency that format() uses
      */
-    public function setCurrency($currency): void
+    public function setCurrency(Mage_Directory_Model_Currency $currency): void
     {
-        $this->_currency = $currency;
+        $this->_currentCurrencyCode = $currency;
     }
 
     /**
