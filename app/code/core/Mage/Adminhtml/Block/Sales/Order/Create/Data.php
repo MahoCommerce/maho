@@ -13,9 +13,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Data extends Mage_Adminhtml_Block_
     /**
      * Retrieve available currency codes
      *
-     * @return array
+     * @return list<string>
      */
-    public function getAvailableCurrencies()
+    public function getAvailableCurrencies(): array
     {
         // The order's store, not the admin store
         $store = $this->getStore();

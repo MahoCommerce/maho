@@ -15,9 +15,10 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items extends Mage_Adminhtml_Block
 {
     /**
      * Contains button descriptions to be shown at the top of accordion
-     * @var list<array>
+     *
+     * @var list<array<string, mixed>>
      */
-    protected $_buttons = [];
+    protected array $_buttons = [];
 
     public function __construct()
     {
@@ -56,9 +57,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items extends Mage_Adminhtml_Block
     /**
      * Returns all visible items
      *
-     * @return array
+     * @return list<Mage_Sales_Model_Quote_Item>
      */
-    public function getItems()
+    public function getItems(): array
     {
         return $this->getQuote()->getAllVisibleItems();
     }
@@ -66,9 +67,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items extends Mage_Adminhtml_Block
     /**
      * Add button to the items header
      *
-     * @param array $args
+     * @param array<string, mixed> $args
      */
-    public function addButton($args): void
+    public function addButton(array $args): void
     {
         $this->_buttons[] = $args;
     }

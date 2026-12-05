@@ -83,9 +83,9 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_Create_Items extends Mage_Adminht
     /**
      * Retrieve order totals block settings
      *
-     * @return array
+     * @return array<string, string|bool>
      */
-    public function getOrderTotalData()
+    public function getOrderTotalData(): array
     {
         return [];
     }
@@ -93,9 +93,9 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_Create_Items extends Mage_Adminht
     /**
      * Retrieve order totalbar block data
      *
-     * @return array
+     * @return list<array{string, string, bool}>
      */
-    public function getOrderTotalbarData()
+    public function getOrderTotalbarData(): array
     {
         $totalbarData = [];
         $this->setPriceDataObject($this->getInvoice()->getOrder());

@@ -12,9 +12,10 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Search extends Mage_Adminhtml_Bloc
 {
     /**
      * Contains button descriptions to be shown at the top of accordion
-     * @var list<array>
+     *
+     * @var list<array<string, mixed>>
      */
-    protected $_buttons = [];
+    protected array $_buttons = [];
 
     public function __construct()
     {
@@ -42,9 +43,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Search extends Mage_Adminhtml_Bloc
     /**
      * Add button to the items header
      *
-     * @param array $args
+     * @param array<string, mixed> $args
      */
-    public function addButton($args): void
+    public function addButton(array $args): void
     {
         $this->_buttons[] = $args;
     }

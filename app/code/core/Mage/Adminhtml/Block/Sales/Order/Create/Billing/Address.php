@@ -51,10 +51,10 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Billing_Address extends Mage_Admin
     /**
      * Return Form Elements values
      *
-     * @return array
+     * @return array<string, mixed>
      */
     #[\Override]
-    public function getFormValues()
+    public function getFormValues(): array
     {
         return $this->getCreateOrderModel()->getBillingAddress()->getData();
     }

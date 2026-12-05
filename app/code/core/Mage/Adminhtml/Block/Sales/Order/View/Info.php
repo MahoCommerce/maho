@@ -75,10 +75,9 @@ class Mage_Adminhtml_Block_Sales_Order_View_Info extends Mage_Adminhtml_Block_Sa
      * Find sort order for account data
      * Sort Order used as array key
      *
-     * @param int $sortOrder
-     * @return int
+     * @param array<int, array{label: ?string, value: ?string}> $data
      */
-    protected function _prepareAccountDataSortOrder(array $data, $sortOrder)
+    protected function _prepareAccountDataSortOrder(array $data, int $sortOrder): int
     {
         if (isset($data[$sortOrder])) {
             return $this->_prepareAccountDataSortOrder($data, $sortOrder + 1);
@@ -90,9 +89,9 @@ class Mage_Adminhtml_Block_Sales_Order_View_Info extends Mage_Adminhtml_Block_Sa
      * Return array of additional account data
      * Value is option style array
      *
-     * @return array
+     * @return array<int, array{label: ?string, value: ?string}>
      */
-    public function getCustomerAccountData()
+    public function getCustomerAccountData(): array
     {
         $accountData = [];
 

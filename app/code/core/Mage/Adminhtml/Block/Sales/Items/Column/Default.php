@@ -18,6 +18,9 @@ class Mage_Adminhtml_Block_Sales_Items_Column_Default extends Mage_Adminhtml_Blo
         return $this->_getData('item')->getOrderItem();
     }
 
+    /**
+     * @return list<array<string, mixed>>
+     */
     public function getOrderOptions(): array
     {
         $result = [];
@@ -36,10 +39,10 @@ class Mage_Adminhtml_Block_Sales_Items_Column_Default extends Mage_Adminhtml_Blo
     /**
      * Return custom option html
      *
-     * @param array $optionInfo
+     * @param array<string, mixed> $optionInfo
      * @return string
      */
-    public function getCustomizedOptionValue($optionInfo)
+    public function getCustomizedOptionValue(array $optionInfo)
     {
         // render customized option view
         $default = $optionInfo['value'];

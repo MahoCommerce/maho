@@ -11,24 +11,18 @@
 class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Template
 {
     /**
-     * Renderers with render type key
-     * block    => the block name
-     * template => the template file
-     * renderer => the block object
+     * The block type, the template and the block instance of each item renderer, by product type
      *
-     * @var array
+     * @var array<string, array{block: string, template: string, renderer: Mage_Core_Block_Abstract|null}>
      */
-    protected $_itemRenders = [];
+    protected array $_itemRenders = [];
 
     /**
-     * Renderers for other column with column name key
-     * block    => the block name
-     * template => the template file
-     * renderer => the block object
+     * The block type, the template and the block instance of each column renderer, by column name
      *
-     * @var array
+     * @var array<string, array{block: string, template: string, renderer: Mage_Core_Block_Abstract|null}>
      */
-    protected $_columnRenders = [];
+    protected array $_columnRenders = [];
 
     /**
      * Flag - if it is set method canEditQty will return value of it

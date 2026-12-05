@@ -90,9 +90,9 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
     /**
      * Return container types of carrier
      *
-     * @return array
+     * @return array<int|string, string>
      */
-    public function getContainers()
+    public function getContainers(): array
     {
         $order = $this->getShipment()->getOrder();
         $storeId = $this->getShipment()->getStoreId();
@@ -113,9 +113,9 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
     /**
      * Get codes of customizable container types of carrier
      *
-     * @return array
+     * @return list<string>
      */
-    protected function _getCustomizableContainers()
+    protected function _getCustomizableContainers(): array
     {
         $carrier = $this->getShipment()->getOrder()->getShippingCarrier();
         if ($carrier) {
@@ -176,9 +176,9 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
     /**
      * Get packed products in packages
      *
-     * @return array
+     * @return array<array-key, array<string, mixed>>|string
      */
-    public function getPackages()
+    public function getPackages(): array|string
     {
         return $this->getShipment()->getPackages() ?: [];
     }
@@ -228,9 +228,9 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
     /**
      * Return delivery confirmation types of current carrier
      *
-     * @return array
+     * @return array<int|string, string>
      */
-    public function getDeliveryConfirmationTypes()
+    public function getDeliveryConfirmationTypes(): array
     {
         $countryId = $this->getShipment()->getOrder()->getShippingAddress()->getCountryId();
         $carrier = $this->getShipment()->getOrder()->getShippingCarrier();
@@ -276,9 +276,9 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
     /**
      * Return content types of package
      *
-     * @return array
+     * @return array<int|string, string>
      */
-    public function getContentTypes()
+    public function getContentTypes(): array
     {
         $order = $this->getShipment()->getOrder();
         $storeId = $this->getShipment()->getStoreId();

@@ -13,9 +13,9 @@ class Mage_Adminhtml_Block_Sales_Order_Totals_Tax extends Mage_Tax_Block_Sales_O
     /**
      * Get full information about taxes applied to order
      *
-     * @return array
+     * @return array<array-key, array<string, mixed>>
      */
-    public function getFullTaxInfo()
+    public function getFullTaxInfo(): array
     {
         /** @var Mage_Sales_Model_Order $source */
         $source = $this->getOrder();
