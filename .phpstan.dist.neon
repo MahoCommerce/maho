@@ -70,7 +70,6 @@ parameters:
                 - app/code/core/Mage/Catalog/Block/Layer/View.php
                 - app/code/core/Mage/Catalog/Block/Navigation.php
                 - app/code/core/Mage/Catalog/Block/Product.php
-                - app/code/core/Mage/Catalog/Block/Product/Abstract.php
                 - app/code/core/Mage/Catalog/Block/Product/Compare/List.php
                 - app/code/core/Mage/Catalog/Block/Product/Compare/Sidebar.php
                 - app/code/core/Mage/Catalog/Block/Product/List.php
@@ -87,7 +86,6 @@ parameters:
                 - app/code/core/Mage/Catalog/Block/Product/View/Options/Abstract.php
                 - app/code/core/Mage/Catalog/Block/Product/View/Type/Configurable.php
                 - app/code/core/Mage/Catalog/Block/Product/View/Type/Grouped.php
-                - app/code/core/Mage/Catalog/Block/Product/Widget/Abstract.php
                 - app/code/core/Mage/Catalog/Block/Product/Widget/List.php
                 - app/code/core/Mage/Catalog/Block/Product/Widget/New.php
                 - app/code/core/Mage/Catalog/Block/Seo/Sitemap/Category.php

@@ -83,6 +83,9 @@ abstract class Mage_Catalog_Block_Product_Widget_Abstract extends Mage_Catalog_B
         return parent::_beforeToHtml();
     }
 
+    /**
+     * @return array<int|string, int|string|null>
+     */
     #[\Override]
     public function getCacheKeyInfo()
     {
