@@ -484,10 +484,8 @@ class Mage_Core_Model_Translate
 
     /**
      * Check cache usage availability
-     *
-     * @return false|array
      */
-    protected function _canUseCache()
+    protected function _canUseCache(): bool
     {
         return Mage::app()->useCache('translate');
     }

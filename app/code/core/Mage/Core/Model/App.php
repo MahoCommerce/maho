@@ -12,6 +12,9 @@
  * Application model
  *
  * Application should have: areas, store, locale, translator, design package
+ *
+ * @phpstan-type ObserverConfig array{type: string, model: string, method: string, args?: array<string, mixed>, module?: string}
+ * @phpstan-import-type CacheOptions from Mage_Core_Model_Cache
  */
 class Mage_Core_Model_App
 {
@@ -65,9 +68,9 @@ class Mage_Core_Model_App
     /**
      * Application loaded areas array
      *
-     * @var array
+     * @var array<string, Mage_Core_Model_App_Area>
      */
-    protected $_areas = [];
+    protected array $_areas = [];
 
     /**
      * Application store object
@@ -133,13 +136,6 @@ class Mage_Core_Model_App
     protected $_cache;
 
     /**
-     * Use Cache
-     *
-     * @var array
-     */
-    protected $_useCache;
-
-    /**
      * Websites cache
      *
      * @var Mage_Core_Model_Website[]
@@ -196,9 +192,9 @@ class Mage_Core_Model_App
     /**
      * Events cache
      *
-     * @var array
+     * @var array<string, array<string, array{observers: array<string, ObserverConfig>}|false>>
      */
-    protected $_events = [];
+    protected array $_events = [];
 
     /**
      * Update process run flag
@@ -231,12 +227,9 @@ class Mage_Core_Model_App
     /**
      * Initialize application without request processing
      *
-     * @param  string|array $code
-     * @param  string $type
-     * @param  string|array $options
-     * @return $this
+     * @param string|array<string, mixed> $options
      */
-    public function init($code, $type = null, $options = [])
+    public function init(string $code, ?string $type = null, string|array $options = []): static
     {
         $this->_initEnvironment();
         if (is_string($options)) {
@@ -263,10 +256,9 @@ class Mage_Core_Model_App
     /**
      * Common logic for all run types
      *
-     * @param  string|array $options
-     * @return $this
+     * @param string|array<string, mixed> $options
      */
-    public function baseInit($options)
+    public function baseInit(string|array $options): static
     {
         $this->_initEnvironment();
 
@@ -285,13 +277,10 @@ class Mage_Core_Model_App
      *
      * @see Mage_Core_Model_App::run()
      *
-     * @param  string|array $scopeCode
-     * @param  string $scopeType
-     * @param  string|array $options
-     * @param  string|array $modules
-     * @return $this
+     * @param array<string, mixed> $options
+     * @param string|list<string> $modules
      */
-    public function initSpecified($scopeCode, $scopeType = null, $options = [], $modules = [])
+    public function initSpecified(string $scopeCode, ?string $scopeType = null, array $options = [], string|array $modules = []): static
     {
         $this->baseInit($options);
 
@@ -311,10 +300,9 @@ class Mage_Core_Model_App
      *  scope_type - type of default scope (website/group/store)
      *  options    - configuration options
      *
-     * @param  array $params application run parameters
-     * @return $this
+     * @param array{scope_code?: string, scope_type?: string, options?: string|array<string, mixed>} $params
      */
-    public function run($params)
+    public function run(array $params): static
     {
         $options = $params['options'] ?? [];
         $this->baseInit($options);
@@ -414,9 +402,9 @@ class Mage_Core_Model_App
     /**
      * Initialize application cache instance
      *
-     * @return $this
+     * @param CacheOptions $cacheInitOptions
      */
-    protected function _initCache(array $cacheInitOptions = [])
+    protected function _initCache(array $cacheInitOptions = []): static
     {
         $this->_isCacheLocked = true;
         $options = $this->_config->getNode('global/cache');
@@ -1251,15 +1239,12 @@ class Mage_Core_Model_App
     /**
      * Saving cache data
      *
-     * @param   mixed $data
-     * @param   string $id
-     * @param   array $tags
-     * @param null|false|int $lifeTime
-     * @return  $this
+     * @param array<int, string> $tags
+     * @param int|string|false|null $lifeTime the lifetime in seconds. With false, null, 0 or '', the data stays until a clean.
      */
-    public function saveCache($data, $id, $tags = [], $lifeTime = false)
+    public function saveCache(mixed $data, string $id, array $tags = [], int|string|false|null $lifeTime = false): static
     {
-        $this->_cache->save($data, $id, $tags, $lifeTime);
+        $this->_cache->save($data, $id, $tags, $lifeTime ? (int) $lifeTime : null);
         return $this;
     }
 
@@ -1286,10 +1271,9 @@ class Mage_Core_Model_App
     /**
      * Cleaning cache
      *
-     * @param   array $tags
-     * @return  $this
+     * @param array<int, string> $tags
      */
-    public function cleanCache($tags = [])
+    public function cleanCache(array $tags = []): static
     {
         $this->_cache->clean($tags);
         Mage::dispatchEvent('application_clean_cache', ['tags' => $tags]);
@@ -1298,11 +1282,8 @@ class Mage_Core_Model_App
 
     /**
      * Check whether to use cache for specific component
-     *
-     * @param null|string $type
-     * @return false|array
      */
-    public function useCache($type = null)
+    public function useCache(string $type): bool
     {
         return $this->_cache->canUse($type);
     }
@@ -1310,10 +1291,9 @@ class Mage_Core_Model_App
     /**
      * Save cache usage settings
      *
-     * @param array $data
-     * @return $this
+     * @param array<string, int|string> $data
      */
-    public function saveUseCache($data)
+    public function saveUseCache(array $data): static
     {
         $this->_cache->saveOptions($data);
         return $this;
@@ -1425,12 +1405,10 @@ class Mage_Core_Model_App
     /**
      * Dispatch event to observers
      *
-     * @param string $eventName
-     * @param array $args
-     * @return $this
+     * @param array<string, mixed> $args
      * @throws Mage_Core_Exception
      */
-    public function dispatchEvent($eventName, $args)
+    public function dispatchEvent(string $eventName, array $args): static
     {
         $eventName = strtolower($eventName);
         foreach ($this->_events as $area => $events) {
@@ -1446,7 +1424,7 @@ class Mage_Core_Model_App
                     foreach ($eventConfig->observers->children() as $obsName => $obsConfig) {
                         $observers[$obsName] = [
                             'type'  => (string) $obsConfig->type,
-                            'model' => $obsConfig->class ? (string) $obsConfig->class : $obsConfig->getClassName(),
+                            'model' => $obsConfig->class ? (string) $obsConfig->class : ($obsConfig->getClassName() ?: ''),
                             'method' => (string) $obsConfig->method,
                             'args'  => (array) $obsConfig->args,
                         ];
@@ -1542,6 +1520,9 @@ class Mage_Core_Model_App
         return $this;
     }
 
+    /**
+     * @param ObserverConfig $observer
+     */
     protected function _getObserverModulePosition(array $observer): int
     {
         static $positions = null;
@@ -1577,6 +1558,9 @@ class Mage_Core_Model_App
         return PHP_INT_MAX;
     }
 
+    /**
+     * @param array<string, ObserverConfig> $observers
+     */
     protected function _applyCompiledReplaces(string $area, string $eventName, array &$observers): void
     {
         foreach (Maho::getCompiledAttributes()['replaces'][$area][$eventName] ?? [] as $replace) {

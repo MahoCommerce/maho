@@ -61,7 +61,7 @@ function translatorWithFixtureFiles(): Mage_Core_Model_Translate
         }
 
         #[\Override]
-        protected function _canUseCache()
+        protected function _canUseCache(): bool
         {
             return false;
         }
@@ -125,7 +125,7 @@ describe('Translator sets', function () {
             }
 
             #[\Override]
-            protected function _canUseCache()
+            protected function _canUseCache(): bool
             {
                 return true;
             }

@@ -8,6 +8,17 @@
  * @package Mage_Core
  */
 
+/**
+ * @phpstan-type CacheOptions array{
+ *     cache_dir?: string,
+ *     id_prefix?: string,
+ *     prefix?: string,
+ *     backend?: string,
+ *     backend_options?: array<string, string>|string,
+ *     lifetime?: string,
+ *     ...<string, mixed>
+ * }
+ */
 class Mage_Core_Model_Cache
 {
     /**
@@ -27,11 +38,15 @@ class Mage_Core_Model_Cache
     protected \Symfony\Component\Cache\Adapter\AbstractTagAwareAdapter $cacheAdapter;
 
     protected string $defaultAdapter = 'file';
+    /** @var array<string, string> */
     protected array $defaultAdapterOptions = [];
+    /** @var array<string, bool>|null */
     protected ?array $allowedCacheOptions = null;
 
     /**
      * Class constructor. Initialize cache instance based on options
+     *
+     * @param CacheOptions $options
      */
     public function __construct(array $options = [])
     {
@@ -63,6 +78,10 @@ class Mage_Core_Model_Cache
         };
     }
 
+    /**
+     * @param CacheOptions $cacheOptions
+     * @return array{lifetime: int, type: string, options: array<string, string>}
+     */
     protected function getCacheAdapterOptions(array $cacheOptions): array
     {
         $type = strtolower($cacheOptions['backend'] ?? $this->defaultAdapter);
@@ -72,23 +91,13 @@ class Mage_Core_Model_Cache
             $options = [];
         }
 
-        $backendType = $type;
         if (!in_array($type, ['file', 'redis'])) {
             throw new Exception("Supported cache backend are file/redis, $type passed.");
         }
 
-        if (!$backendType) {
-            $backendType = $this->defaultAdapter;
-            foreach ($this->defaultAdapterOptions as $option => $value) {
-                if (!array_key_exists($option, $options)) {
-                    $options[$option] = $value;
-                }
-            }
-        }
-
         return [
-            'lifetime' => $cacheOptions['lifetime'] ?? self::DEFAULT_LIFETIME,
-            'type' => $backendType,
+            'lifetime' => (int) ($cacheOptions['lifetime'] ?? self::DEFAULT_LIFETIME),
+            'type' => $type,
             'options' => $options,
         ];
     }
@@ -107,10 +116,10 @@ class Mage_Core_Model_Cache
     /**
      * Prepare cache tags.
      *
-     * @param   array $tags
-     * @return  array
+     * @param array<int, string> $tags
+     * @return array<int, string>
      */
-    protected function _tags($tags = [])
+    protected function _tags(array $tags = []): array
     {
         foreach ($tags as $key => $value) {
             $tags[$key] = $this->_id($value);
@@ -138,6 +147,9 @@ class Mage_Core_Model_Cache
         }
     }
 
+    /**
+     * @param array<int, string> $tags
+     */
     public function save(mixed $data, string $id, array $tags = [], ?int $lifeTime = null): bool
     {
         \Maho\Profiler::start('cache.save', static fn(): array => [
@@ -182,6 +194,8 @@ class Mage_Core_Model_Cache
 
     /**
      * Clean cached data by specific tag
+     *
+     * @param array<int, string>|string $tags
      */
     public function clean(array|string $tags = []): bool
     {
@@ -233,23 +247,19 @@ class Mage_Core_Model_Cache
 
     /**
      * Initialize cache types options
-     *
-     * @return $this
      */
-    protected function _initOptions()
+    protected function _initOptions(): static
     {
         $options = $this->load(self::OPTIONS_CACHE_ID);
         if ($options === false) {
             $options = $this->_getResource()->getAllOptions();
             if (is_array($options)) {
-                $this->allowedCacheOptions = $options;
-                $this->save($this->allowedCacheOptions, self::OPTIONS_CACHE_ID);
+                $this->save($options, self::OPTIONS_CACHE_ID);
             } else {
-                $this->allowedCacheOptions = [];
+                $options = [];
             }
-        } else {
-            $this->allowedCacheOptions = $options;
         }
+        $this->allowedCacheOptions = array_map(boolval(...), $options);
 
         if (Mage::getConfig()->getOptions()->getData('global_ban_use_cache')) {
             foreach ($this->allowedCacheOptions as $key => $val) {
@@ -262,6 +272,8 @@ class Mage_Core_Model_Cache
 
     /**
      * Save cache usage options
+     *
+     * @param array<string, int|string> $options
      */
     public function saveOptions(array $options): self
     {
@@ -272,33 +284,20 @@ class Mage_Core_Model_Cache
 
     /**
      * Check if cache can be used for specific data type
-     *
-     * @param string $typeCode
-     * @return bool|array
      */
-    public function canUse($typeCode)
+    public function canUse(string $typeCode): bool
     {
         if (is_null($this->allowedCacheOptions)) {
             $this->_initOptions();
         }
 
-        if (empty($typeCode)) {
-            return $this->allowedCacheOptions;
-        }
-
-        if (isset($this->allowedCacheOptions[$typeCode])) {
-            return (bool) $this->allowedCacheOptions[$typeCode];
-        }
-        return false;
+        return $this->allowedCacheOptions[$typeCode] ?? false;
     }
 
     /**
      * Disable cache usage for specific data type
-     *
-     * @param string $typeCode
-     * @return $this
      */
-    public function banUse($typeCode)
+    public function banUse(string $typeCode): static
     {
         $this->allowedCacheOptions[$typeCode] = false;
         return $this;
@@ -306,11 +305,8 @@ class Mage_Core_Model_Cache
 
     /**
      * Enable cache usage for specific data type
-     *
-     * @param string $typeCode
-     * @return $this
      */
-    public function unbanUse($typeCode)
+    public function unbanUse(string $typeCode): static
     {
         $this->allowedCacheOptions[$typeCode] = true;
         return $this;
@@ -326,7 +322,7 @@ class Mage_Core_Model_Cache
      */
     public function runWithout(string $typeCode, callable $callback): mixed
     {
-        $allowed = (bool) $this->canUse($typeCode);
+        $allowed = $this->canUse($typeCode);
         $this->banUse($typeCode);
         try {
             return $callback();
@@ -340,28 +336,20 @@ class Mage_Core_Model_Cache
     /**
      * Get cache tags by cache type from configuration
      *
-     * @param string $type
-     * @return array
+     * @return list<string>
      */
-    public function getTagsByType($type)
+    public function getTagsByType(string $type): array
     {
-        $path = self::XML_PATH_TYPES . '/' . $type . '/tags';
-        $tagsConfig = Mage::getConfig()->getNode($path);
-        if ($tagsConfig) {
-            $tags = (string) $tagsConfig;
-            $tags = explode(',', $tags);
-        } else {
-            $tags = false;
-        }
-        return $tags;
+        $tagsConfig = Mage::getConfig()->getNode(self::XML_PATH_TYPES . '/' . $type . '/tags');
+        return $tagsConfig ? explode(',', (string) $tagsConfig) : [];
     }
 
     /**
      * Get information about all declared cache types
      *
-     * @return array
+     * @return array<string, \Maho\DataObject>
      */
-    public function getTypes()
+    public function getTypes(): array
     {
         $types = [];
         $config = Mage::getConfig()->getNode(self::XML_PATH_TYPES);
@@ -382,9 +370,9 @@ class Mage_Core_Model_Cache
     /**
      * Get invalidate types codes
      *
-     * @return array
+     * @return array<string, int>
      */
-    protected function _getInvalidatedTypes()
+    protected function _getInvalidatedTypes(): array
     {
         $types = $this->load(self::INVALIDATED_TYPES);
         if (!$types) {
@@ -396,10 +384,9 @@ class Mage_Core_Model_Cache
     /**
      * Save invalidated cache types
      *
-     * @param array $types
-     * @return $this
+     * @param array<string, int> $types
      */
-    protected function _saveInvalidatedTypes($types)
+    protected function _saveInvalidatedTypes(array $types): static
     {
         $this->save($types, self::INVALIDATED_TYPES);
         return $this;
@@ -408,9 +395,9 @@ class Mage_Core_Model_Cache
     /**
      * Get array of all invalidated cache types
      *
-     * @return array
+     * @return array<string, \Maho\DataObject>
      */
-    public function getInvalidatedTypes()
+    public function getInvalidatedTypes(): array
     {
         $invalidatedTypes = [];
         $types = $this->_getInvalidatedTypes();
@@ -426,34 +413,22 @@ class Mage_Core_Model_Cache
     }
 
     /**
-     * Mark specific cache type(s) as invalidated
-     *
-     * @param string|array $typeCode
-     * @return $this
+     * Mark specific cache type as invalidated
      */
-    public function invalidateType($typeCode)
+    public function invalidateType(string $typeCode): static
     {
         $types = $this->_getInvalidatedTypes();
-        if (!is_array($typeCode)) {
-            $typeCode = [$typeCode];
-        }
-        foreach ($typeCode as $code) {
-            $types[$code] = 1;
-        }
+        $types[$typeCode] = 1;
         $this->_saveInvalidatedTypes($types);
         return $this;
     }
 
     /**
      * Clean cached data for specific cache type
-     *
-     * @param string $typeCode
-     * @return $this
      */
-    public function cleanType($typeCode)
+    public function cleanType(string $typeCode): static
     {
-        $tags = $this->getTagsByType($typeCode);
-        $this->clean($tags);
+        $this->clean($this->getTagsByType($typeCode));
 
         $types = $this->_getInvalidatedTypes();
         unset($types[$typeCode]);
