@@ -63,16 +63,13 @@ class Mage_Bundle_Model_Resource_Selection extends Mage_Core_Model_Resource_Db_A
     }
 
     /**
-     * Retrieve Required children ids
-     * Return grouped array, ex [
-     *   group => [ids]
-     * ]
+     * Return the IDs of the child products of the bundle $parentId in groups: [group => [productId => productId]].
+     * Each option is one group. When $required is true, return only the groups of the required options. When no
+     * option is required, return all the children in one group.
      *
-     * @param int $parentId
-     * @param bool $required
-     * @return array
+     * @return array<int, array<int, int>>
      */
-    public function getChildrenIds($parentId, $required = true)
+    public function getChildrenIds(?int $parentId, bool $required = true): array
     {
         $childrenIds = [];
         $notRequired = [];
@@ -94,10 +91,11 @@ class Mage_Bundle_Model_Resource_Selection extends Mage_Core_Model_Resource_Db_A
             )
             ->where('tbl_selection.parent_product_id = :parent_id');
         foreach ($adapter->fetchAll($select, ['parent_id' => $parentId]) as $row) {
+            $productId = (int) $row['product_id'];
             if ($row['required']) {
-                $childrenIds[$row['option_id']][$row['product_id']] = $row['product_id'];
+                $childrenIds[(int) $row['option_id']][$productId] = $productId;
             } else {
-                $notRequired[$row['option_id']][$row['product_id']] = $row['product_id'];
+                $notRequired[(int) $row['option_id']][$productId] = $productId;
             }
         }
 
@@ -120,12 +118,12 @@ class Mage_Bundle_Model_Resource_Selection extends Mage_Core_Model_Resource_Db_A
     }
 
     /**
-     * Retrieve array of related bundle product ids by selection product id(s)
+     * Return the IDs of the bundles that have a selection of the product $childId.
      *
-     * @param int|array $childId
-     * @return array
+     * @param int|array<int> $childId the product ID, or a list of product IDs
+     * @return list<int>
      */
-    public function getParentIdsByChild($childId)
+    public function getParentIdsByChild(int|array $childId): array
     {
         $adapter = $this->_getReadAdapter();
         $select  = $adapter->select()
@@ -133,7 +131,7 @@ class Mage_Bundle_Model_Resource_Selection extends Mage_Core_Model_Resource_Db_A
             ->from($this->getMainTable(), 'parent_product_id')
             ->where('product_id IN(?)', $childId);
 
-        return $adapter->fetchCol($select);
+        return array_map(intval(...), $adapter->fetchCol($select));
     }
 
     /**

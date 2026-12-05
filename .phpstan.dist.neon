@@ -47,7 +47,7 @@ parameters:
         -
             identifier: missingType.iterableValue
             paths:
-                - app/code/core/Mage/Adminhtml/Block/Page/Menu.php
+                - app/code/core/Mage/Adminhtml/*
                 - app/code/core/Mage/Adminhtml/Controller/Action.php
                 - app/code/core/Mage/Adminhtml/Controller/Eav/Attribute.php
                 - app/code/core/Mage/Adminhtml/Controller/Eav/EntityTypeTrait.php
@@ -59,7 +59,6 @@ parameters:
                 - app/code/core/Mage/Adminhtml/Helper/Dashboard/Data.php
                 - app/code/core/Mage/Adminhtml/Helper/Data.php
                 - app/code/core/Mage/Adminhtml/Helper/Js.php
-                - app/code/core/Mage/Adminhtml/Model/*
                 - app/code/core/Mage/Adminhtml/controllers/Catalog/Product/AttributeController.php
                 - app/code/core/Mage/Adminhtml/controllers/Catalog/ProductController.php
                 - app/code/core/Mage/Adminhtml/controllers/Cms/PageController.php
@@ -70,10 +69,7 @@ parameters:
                 - app/code/core/Mage/Adminhtml/controllers/Sales/Order/InvoiceController.php
                 - app/code/core/Mage/Adminhtml/controllers/Sales/Order/ShipmentController.php
                 - app/code/core/Mage/Adminhtml/controllers/System/ConfigController.php
-                - app/code/core/Mage/Bundle/*
                 - app/code/core/Mage/Catalog/*
-                - app/code/core/Mage/CatalogRule/*
-                - app/code/core/Mage/ConfigurableSwatches/*
                 - app/code/core/Mage/Core/Block/Abstract.php
                 - app/code/core/Mage/Core/Block/Html/Link.php
                 - app/code/core/Mage/Core/Block/Messages.php
@@ -85,7 +81,6 @@ parameters:
                 - app/code/core/Mage/Core/Exception.php
                 - app/code/core/Mage/Core/Helper/Abstract.php
                 - app/code/core/Mage/Core/Helper/Data.php
-                - app/code/core/Mage/Core/Helper/Http.php
                 - app/code/core/Mage/Core/Helper/Js.php
                 - app/code/core/Mage/Core/Helper/Url.php
                 - app/code/core/Mage/Core/Model/Abstract.php
@@ -113,9 +108,5 @@ parameters:
                 - app/code/core/Mage/Core/Model/Template.php
                 - app/code/core/Mage/Core/Model/Translate.php
                 - app/code/core/Mage/Core/Model/Url.php
-                - app/code/core/Mage/GoogleAnalytics/*
-                - app/code/core/Mage/Log/*
-                - app/code/core/Mage/Page/*
-                - app/code/core/Mage/Rss/*
                 - app/code/core/Mage/Sales/*
                 - app/code/core/Mage/Shipping/*

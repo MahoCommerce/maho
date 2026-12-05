@@ -8,6 +8,9 @@
 
 declare(strict_types=1);
 
+/**
+ * @phpstan-import-type DeviceBreakdown from Mage_Log_Helper_Dashboard
+ */
 class Mage_Log_Block_Dashboard_Devices extends Mage_Adminhtml_Block_Dashboard_Abstract
 {
     #[\Override]
@@ -19,6 +22,8 @@ class Mage_Log_Block_Dashboard_Devices extends Mage_Adminhtml_Block_Dashboard_Ab
 
     /**
      * Get device and browser breakdown
+     *
+     * @return DeviceBreakdown
      */
     public function getBreakdown(): array
     {

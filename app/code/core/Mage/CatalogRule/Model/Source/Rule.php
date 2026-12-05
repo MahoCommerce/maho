@@ -13,6 +13,9 @@ declare(strict_types=1);
  */
 class Mage_CatalogRule_Model_Source_Rule
 {
+    /**
+     * @return list<array{value: int|string, label: ?string}> the active rules by rule ID, after an option with the value '' for all active rules
+     */
     public function toOptionArray(): array
     {
         $options = [
@@ -27,7 +30,7 @@ class Mage_CatalogRule_Model_Source_Rule
 
         foreach ($collection as $rule) {
             $options[] = [
-                'value' => $rule->getId(),
+                'value' => (int) $rule->getId(),
                 'label' => $rule->getName(),
             ];
         }

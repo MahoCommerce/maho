@@ -8,15 +8,18 @@
  * @package Mage_Bundle
  */
 
+/**
+ * @phpstan-import-type SelectionAttributes from Mage_Bundle_Model_Product_Type
+ */
 class Mage_Bundle_Block_Adminhtml_Sales_Order_Items_Renderer extends Mage_Adminhtml_Block_Sales_Items_Renderer_Default
 {
     /**
-     * Getting all available children for Invoice, Shipmen or Credit memo item
+     * Return the items of the invoice, the shipment or the credit memo of $item that belong to the same bundle as
+     * $item, by order item ID.
      *
-     * @param \Maho\DataObject $item
-     * @return array
+     * @return array<int, Mage_Sales_Model_Order_Invoice_Item|Mage_Sales_Model_Order_Shipment_Item|Mage_Sales_Model_Order_Creditmemo_Item>|null
      */
-    public function getChilds($item)
+    public function getChilds(Mage_Sales_Model_Order_DocumentItemInterface $item): ?array
     {
         $orderItems = [];
         $itemsArray = [];
@@ -43,7 +46,7 @@ class Mage_Bundle_Block_Adminhtml_Sales_Order_Items_Renderer extends Mage_Adminh
     }
 
     /**
-     * @param Mage_Sales_Model_Order_Invoice_Item $item
+     * @param Mage_Sales_Model_Order_Item|Mage_Sales_Model_Order_DocumentItemInterface|null $item
      * @return bool
      */
     public function isShipmentSeparately($item = null)
@@ -84,7 +87,7 @@ class Mage_Bundle_Block_Adminhtml_Sales_Order_Items_Renderer extends Mage_Adminh
     }
 
     /**
-     * @param Mage_Sales_Model_Order_Invoice_Item $item
+     * @param Mage_Sales_Model_Order_Item|Mage_Sales_Model_Order_DocumentItemInterface|null $item
      * @return bool
      */
     public function isChildCalculated($item = null)
@@ -125,27 +128,26 @@ class Mage_Bundle_Block_Adminhtml_Sales_Order_Items_Renderer extends Mage_Adminh
     }
 
     /**
-     * @param \Maho\DataObject|Mage_Sales_Model_Order_Invoice_Item $item
-     * @return mixed|null
+     * Return the attributes of the bundle selection of $item, or null when its order item has none
+     *
+     * @return SelectionAttributes|null
      */
-    public function getSelectionAttributes($item)
+    public function getSelectionAttributes(Mage_Sales_Model_Order_DocumentItemInterface $item): ?array
     {
-        if ($item instanceof Mage_Sales_Model_Order_Item) {
-            $options = $item->getProductOptions();
-        } else {
-            $options = $item->getOrderItem()->getProductOptions();
+        $options = $item->getOrderItem()->getProductOptions();
+        if (!isset($options['bundle_selection_attributes'])) {
+            return null;
         }
-        if (isset($options['bundle_selection_attributes'])) {
-            return Mage::helper('core/string')->unserialize($options['bundle_selection_attributes']);
-        }
-        return null;
+        $attributes = Mage::helper('core/string')->unserialize($options['bundle_selection_attributes']);
+        return is_array($attributes) ? $attributes : null;
     }
 
     /**
-     * @param null $item deprecated
-     * @return array
+     * Return the options of the order item of this renderer. The method does not use $item.
+     *
+     * @return list<array<string, mixed>> the custom options, the additional options and the configurable attributes of the order item, each with its label and its value
      */
-    public function getOrderOptions($item = null)
+    public function getOrderOptions(?Mage_Sales_Model_Order_Item $item = null): array
     {
         $result = [];
 
@@ -172,7 +174,7 @@ class Mage_Bundle_Block_Adminhtml_Sales_Order_Items_Renderer extends Mage_Adminh
     }
 
     /**
-     * @param Mage_Sales_Model_Order_Invoice_Item $item
+     * @param Mage_Sales_Model_Order_Item|Mage_Sales_Model_Order_DocumentItemInterface $item
      * @return string
      */
     public function getValueHtml($item)

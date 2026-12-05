@@ -10,24 +10,14 @@
 
 class Mage_Rss_Model_Observer
 {
-    /**
-     * Factory instance
-     *
-     * @var Mage_Core_Model_Abstract
-     */
-    protected $_factory;
+    protected Mage_Core_Model_App $_app;
 
     /**
-     * Application instance
-     *
-     * @var Mage_Core_Model_App
+     * @param array{app?: Mage_Core_Model_App} $args
      */
-    protected $_app;
-
     public function __construct(array $args = [])
     {
-        $this->_factory = empty($args['factory']) ? Mage::getSingleton('core/factory') : $args['factory'];
-        $this->_app = empty($args['app']) ? Mage::app() : $args['app'];
+        $this->_app = $args['app'] ?? Mage::app();
     }
 
     /**
@@ -64,7 +54,7 @@ class Mage_Rss_Model_Observer
      */
     protected function _cleanCache($tag): void
     {
-        if ($this->_factory->getHelper('rss')->isRssEnabled()) {
+        if (Mage::helper('rss')->isRssEnabled()) {
             $this->_app->cleanCache([$tag]);
         }
     }
