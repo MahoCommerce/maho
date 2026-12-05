@@ -15,7 +15,7 @@ uses(Tests\MahoBackendTestCase::class);
  */
 it('reads the stores again after a failed read of the stores', function (): void {
     $indexer = new class extends Mage_Catalog_Model_Resource_Category_Indexer_Product {
-        public bool $failStoreTable = true;
+        public bool $failStoreTable = false;
 
         #[\Override]
         public function getTable($entityName)
@@ -36,6 +36,8 @@ it('reads the stores again after a failed read of the stores', function (): void
         }
     };
 
+    // The constructor reads the table name too, so the failure starts after it
+    $indexer->failStoreTable = true;
     expect(fn() => $indexer->readStoresInfo())->toThrow(Throwable::class);
     expect($indexer->readStoresInfo())->not->toBeEmpty();
 });
