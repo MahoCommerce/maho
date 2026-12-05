@@ -714,7 +714,7 @@ class Mage_CatalogInventory_Model_Observer
         $productIds = [];
         foreach ($this->_itemsForReindex as $item) {
             $item->save();
-            $productIds[] = $item->getProductId();
+            $productIds[] = (int) $item->getProductId();
         }
         Mage::getResourceSingleton('catalog/product_indexer_price')->reindexProductIds($productIds);
 

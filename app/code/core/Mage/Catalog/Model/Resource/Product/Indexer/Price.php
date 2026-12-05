@@ -34,9 +34,9 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
      * Retrieve parent ids and types by child id
      * Return array with key product_id and value as product type id
      *
-     * @return array<int, string>
+     * @return array<int, string> the type ID of each parent product, by parent product ID
      */
-    public function getProductParentsByChild(int|string $childId): array
+    public function getProductParentsByChild(int $childId): array
     {
         $write = $this->_getWriteAdapter();
         $select = $write->select()
@@ -87,7 +87,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
     /**
      * Copy data from temporary index table to main table by defined ids
      *
-     * @param array<int|string> $processIds
+     * @param array<int> $processIds the product IDs
      * @throws Exception
      */
     protected function _copyIndexDataToMainTable(array $processIds): static
@@ -124,7 +124,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
      */
     public function catalogProductSave(Mage_Index_Model_Event $event)
     {
-        $productId = $event->getEntityPk();
+        $productId = (int) $event->getEntityPk();
         $data = $event->getNewData();
 
         /**
@@ -141,19 +141,19 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
             $indexer = $this->_getIndexer($data['product_type_id']);
             $processIds = [$productId];
             if ($indexer->getIsComposite()) {
-                $this->_copyRelationIndexData($productId);
-                $this->_prepareTierPriceIndex($productId);
-                $this->_prepareGroupPriceIndex($productId);
-                $indexer->reindexEntity($productId);
+                $this->_copyRelationIndexData($processIds);
+                $this->_prepareTierPriceIndex($processIds);
+                $this->_prepareGroupPriceIndex($processIds);
+                $indexer->reindexEntity($processIds);
             } else {
                 $parentIds = $this->getProductParentsByChild($productId);
 
                 if ($parentIds) {
                     $processIds = array_merge($processIds, array_keys($parentIds));
-                    $this->_copyRelationIndexData(array_keys($parentIds), $productId);
+                    $this->_copyRelationIndexData(array_keys($parentIds), [$productId]);
                     $this->_prepareTierPriceIndex($processIds);
                     $this->_prepareGroupPriceIndex($processIds);
-                    $indexer->reindexEntity($productId);
+                    $indexer->reindexEntity([$productId]);
 
                     $parentByType = [];
                     foreach ($parentIds as $parentId => $parentType) {
@@ -164,9 +164,9 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
                         $this->_getIndexer($parentType)->reindexEntity($entityIds);
                     }
                 } else {
-                    $this->_prepareTierPriceIndex($productId);
-                    $this->_prepareGroupPriceIndex($productId);
-                    $indexer->reindexEntity($productId);
+                    $this->_prepareTierPriceIndex($processIds);
+                    $this->_prepareGroupPriceIndex($processIds);
+                    $indexer->reindexEntity($processIds);
                 }
             }
 
@@ -188,7 +188,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
             return $this;
         }
 
-        $processIds = $data['reindex_price_product_ids'];
+        $processIds = array_map(intval(...), $data['reindex_price_product_ids']);
 
         $write  = $this->_getWriteAdapter();
         $select = $write->select()
@@ -221,15 +221,12 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
     /**
      * Reindex product prices for specified product ids
      *
-     * @param array<int|string>|int|string $ids
+     * @param array<int> $ids the product IDs
      */
-    public function reindexProductIds(array|int|string $ids): static
+    public function reindexProductIds(array $ids): static
     {
         if (empty($ids)) {
             return $this;
-        }
-        if (!is_array($ids)) {
-            $ids = [$ids];
         }
         self::runWithTmpTableLock(function () use ($ids): void {
             $this->clearTemporaryIndexTable();
@@ -394,9 +391,9 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
     /**
      * Prepare tier price index table
      *
-     * @param array<int|string>|int|null $entityIds the entity ids limitation
+     * @param array<int>|null $entityIds the product IDs, or null for all products
      */
-    protected function _prepareTierPriceIndex(array|int|null $entityIds = null): static
+    protected function _prepareTierPriceIndex(?array $entityIds = null): static
     {
         $write = $this->_getWriteAdapter();
         $table = $this->_getTierPriceIndexTable();
@@ -440,9 +437,9 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
     /**
      * Prepare group price index table
      *
-     * @param array<int|string>|int|null $entityIds the entity ids limitation
+     * @param array<int>|null $entityIds the product IDs, or null for all products
      */
-    protected function _prepareGroupPriceIndex(array|int|null $entityIds = null): static
+    protected function _prepareGroupPriceIndex(?array $entityIds = null): static
     {
         $write = $this->_getWriteAdapter();
         $table = $this->_getGroupPriceIndexTable();
@@ -486,10 +483,10 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
     /**
      * Copy relations product index from primary index to temporary index table by parent entity
      *
-     * @param array<int|string>|int $parentIds
-     * @param array<int|string>|int|null $excludeIds
+     * @param array<int> $parentIds the parent product IDs
+     * @param array<int>|null $excludeIds the child product IDs to skip
      */
-    protected function _copyRelationIndexData(array|int $parentIds, array|int|null $excludeIds = null): static
+    protected function _copyRelationIndexData(array $parentIds, ?array $excludeIds = null): static
     {
         $write    = $this->_getWriteAdapter();
         $children = $write->select()

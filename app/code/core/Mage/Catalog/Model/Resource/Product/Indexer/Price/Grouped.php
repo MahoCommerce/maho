@@ -31,10 +31,10 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Grouped extends Mage_Cat
     /**
      * Reindex temporary (price result data) for defined product(s)
      *
-     * @param array<int|string>|int $entityIds
+     * @param array<int> $entityIds the product IDs
      */
     #[\Override]
-    public function reindexEntity(array|int $entityIds): static
+    public function reindexEntity(array $entityIds): static
     {
         $this->_prepareGroupedProductPriceData($entityIds);
 
@@ -45,9 +45,9 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Grouped extends Mage_Cat
      * Calculate minimal and maximal prices for Grouped products
      * Use calculated price for relation products
      *
-     * @param array<int|string>|int|null $entityIds the parent entity ids limitation
+     * @param array<int>|null $entityIds the grouped product IDs, or null for all grouped products
      */
-    protected function _prepareGroupedProductPriceData(array|int|null $entityIds = null): static
+    protected function _prepareGroupedProductPriceData(?array $entityIds = null): static
     {
         $write = $this->_getWriteAdapter();
         $table = $this->getIdxTable();

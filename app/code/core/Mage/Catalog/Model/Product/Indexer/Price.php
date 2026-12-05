@@ -146,7 +146,7 @@ class Mage_Catalog_Model_Product_Indexer_Price extends Mage_Index_Model_Indexer_
         /** @var Mage_Catalog_Model_Product $product */
         $product = $event->getDataObject();
 
-        $parentIds = $this->_getResource()->getProductParentsByChild($product->getId());
+        $parentIds = $this->_getResource()->getProductParentsByChild((int) $product->getId());
         if ($parentIds) {
             $event->addNewData('reindex_price_parent_ids', $parentIds);
         }
@@ -245,7 +245,7 @@ class Mage_Catalog_Model_Product_Indexer_Price extends Mage_Index_Model_Indexer_
     {
         $data = $event->getNewData();
         if ($event->getType() == self::EVENT_TYPE_REINDEX_PRICE) {
-            $this->_getResource()->reindexProductIds($data['id']);
+            $this->_getResource()->reindexProductIds([(int) $data['id']]);
             return;
         }
         if (!empty($data['catalog_product_price_reindex_all'])) {
