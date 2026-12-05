@@ -82,10 +82,9 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
     /**
      * Add Id filter
      *
-     * @param int|string|array $categoryIds
-     * @return $this
+     * @param int|string|array<int|string> $categoryIds
      */
-    public function addIdFilter($categoryIds)
+    public function addIdFilter(int|string|array $categoryIds): static
     {
         if (is_array($categoryIds)) {
             if (empty($categoryIds)) {
@@ -96,7 +95,7 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
             $condition = ['in' => $categoryIds];
         } elseif (is_numeric($categoryIds)) {
             $condition = $categoryIds;
-        } elseif (is_string($categoryIds)) {
+        } else {
             if ($categoryIds === '') {
                 // No IDs - use impossible condition to return no results
                 $this->getSelect()->where('1 = 0');
@@ -109,8 +108,6 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
                 return $this;
             }
             $condition = ['in' => $ids];
-        } else {
-            return $this;
         }
         $this->addFieldToFilter('entity_id', $condition);
         return $this;
@@ -211,12 +208,11 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
     /**
      * Load product count for specified items
      *
-     * @param array $items
+     * @param array<int|string, Mage_Catalog_Model_Category> $items
      * @param bool $countRegular get product count for regular (non-anchor) categories
      * @param bool $countAnchor get product count for anchor categories
-     * @return $this
      */
-    public function loadProductCount($items, $countRegular = true, $countAnchor = true)
+    public function loadProductCount(array $items, bool $countRegular = true, bool $countAnchor = true): static
     {
         $anchor     = [];
         $regular    = [];
@@ -399,10 +395,9 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
     /**
      * Add category path filter
      *
-     * @param array|string $paths
-     * @return $this
+     * @param string|list<string> $paths
      */
-    public function addPathsFilter($paths)
+    public function addPathsFilter(string|array $paths): static
     {
         if (!is_array($paths)) {
             $paths = [$paths];

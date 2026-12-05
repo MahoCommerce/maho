@@ -13,9 +13,9 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav extends Mage_Catalog_Model
     /**
      * EAV Indexers by type
      *
-     * @var array|null
+     * @var array<string, Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract>|null
      */
-    protected $_types;
+    protected ?array $_types = null;
 
     #[\Override]
     protected function _construct(): void
@@ -26,9 +26,9 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav extends Mage_Catalog_Model
     /**
      * Retrieve array of EAV type indexers
      *
-     * @return array
+     * @return array<string, Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract>
      */
-    public function getIndexers()
+    public function getIndexers(): array
     {
         $this->_types ??= [
             'source'    => Mage::getResourceModel('catalog/product_indexer_eav_source'),
@@ -118,6 +118,8 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav extends Mage_Catalog_Model
 
     /**
      * Rebuild the EAV index rows of $productIds and of their parents
+     *
+     * @param array<int|string> $productIds
      */
     public function reindexEntities(array $productIds): static
     {

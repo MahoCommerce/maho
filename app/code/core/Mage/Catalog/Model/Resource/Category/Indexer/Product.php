@@ -8,6 +8,9 @@
  * @package Mage_Catalog
  */
 
+/**
+ * @phpstan-type StoreInfo array{store_id: int, website_id: int, root_path: string, root_id: int}
+ */
 class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Model_Resource_Abstract
 {
     /**
@@ -48,9 +51,9 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
     /**
      * Array of info about stores
      *
-     * @var array|null
+     * @var list<StoreInfo>|null
      */
-    protected $_storesInfo;
+    protected ?array $_storesInfo = null;
 
     #[\Override]
     protected function _construct(): void
@@ -106,6 +109,8 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
 
     /**
      * Rebuild the index rows of $productIds in every category and store
+     *
+     * @param array<int|string> $productIds
      */
     public function reindexProductIds(array $productIds): static
     {
@@ -154,9 +159,9 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
     /**
      * Return array of used root category id - path pairs
      *
-     * @return array
+     * @return array<int, string>
      */
-    protected function _getRootCategories()
+    protected function _getRootCategories(): array
     {
         $rootCategories = [];
         $stores = $this->_getStoresInfo();
@@ -272,10 +277,10 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
     /**
      * Reindex not anchor root categories
      *
-     * @return $this
+     * @param array<int|string>|null $categoryIds
      * @throws Doctrine\DBAL\Exception
      */
-    protected function _refreshNotAnchorRootCategories(?array $categoryIds = null)
+    protected function _refreshNotAnchorRootCategories(?array $categoryIds = null): static
     {
         if (empty($categoryIds)) {
             return $this;
@@ -313,18 +318,18 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
                 )
                 ->joinLeft(
                     ['ie' => $this->getMainTable()],
-                    'ie.category_id = ' . (int) $rootId
-                        . ' AND ie.product_id=i.product_id AND ie.store_id = ' . (int) $storeId,
+                    'ie.category_id = ' . $rootId
+                        . ' AND ie.product_id=i.product_id AND ie.store_id = ' . $storeId,
                     [],
                 )
                 ->where('cc.path LIKE ?', $rootPath . '/%')
                 ->where('ie.category_id IS NULL')
                 ->columns([
-                    'category_id'   => new Maho\Db\Expr($rootId),
+                    'category_id'   => new Maho\Db\Expr((string) $rootId),
                     'product_id'    => 'i.product_id',
                     'position'      => new Maho\Db\Expr('0'),
                     'is_parent'     => new Maho\Db\Expr('0'),
-                    'store_id'      => new Maho\Db\Expr($storeId),
+                    'store_id'      => new Maho\Db\Expr((string) $storeId),
                     'visibility'    => 'i.visibility',
                 ]);
             $query = $select->insertFromSelect($this->getMainTable());
@@ -337,8 +342,8 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
                 ->from(['pw' => $this->_productWebsiteTable], [])
                 ->joinLeft(
                     ['i' => $this->getMainTable()],
-                    'i.product_id = pw.product_id AND i.category_id = ' . (int) $rootId
-                        . ' AND i.store_id = ' . (int) $storeId,
+                    'i.product_id = pw.product_id AND i.category_id = ' . $rootId
+                        . ' AND i.store_id = ' . $storeId,
                     [],
                 )
                 ->join(
@@ -349,7 +354,7 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
                 ->joinLeft(
                     ['sv' => $visibilityInfo['table']],
                     "sv.entity_id = pw.product_id AND sv.attribute_id = {$visibilityInfo['id']}"
-                        . ' AND sv.store_id = ' . (int) $storeId,
+                        . ' AND sv.store_id = ' . $storeId,
                     [],
                 )
                 ->join(
@@ -360,7 +365,7 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
                 ->joinLeft(
                     ['ss' => $statusInfo['table']],
                     "ss.entity_id = pw.product_id AND ss.attribute_id = {$statusInfo['id']}"
-                        . ' AND ss.store_id = ' . (int) $storeId,
+                        . ' AND ss.store_id = ' . $storeId,
                     [],
                 )
                 ->where('i.product_id IS NULL')
@@ -370,11 +375,11 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
                     Mage_Catalog_Model_Product_Status::STATUS_ENABLED,
                 )
                 ->columns([
-                    'category_id'   => new Maho\Db\Expr($rootId),
+                    'category_id'   => new Maho\Db\Expr((string) $rootId),
                     'product_id'    => 'pw.product_id',
                     'position'      => new Maho\Db\Expr('0'),
                     'is_parent'     => new Maho\Db\Expr('1'),
-                    'store_id'      => new Maho\Db\Expr($storeId),
+                    'store_id'      => new Maho\Db\Expr((string) $storeId),
                     'visibility'    => $adapter->getCheckSql('sv.value_id IS NOT NULL', 'sv.value', 'dv.value'),
                 ]);
 
@@ -388,11 +393,10 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
     /**
      * Rebuild index for direct associations categories and products
      *
-     * @param null|array $categoryIds
-     * @param null|array|int $productIds
-     * @return $this
+     * @param array<int|string>|null $categoryIds
+     * @param array<int|string>|int|null $productIds
      */
-    protected function _refreshDirectRelations($categoryIds = null, $productIds = null)
+    protected function _refreshDirectRelations(?array $categoryIds = null, array|int|null $productIds = null): static
     {
         if (!$categoryIds && !$productIds) {
             return $this;
@@ -480,11 +484,10 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
     /**
      * Rebuild index for anchor categories and associated to child categories products
      *
-     * @param null|array $categoryIds
-     * @param null|array|int $productIds
-     * @return $this
+     * @param array<int|string>|null $categoryIds
+     * @param array<int|string>|int|null $productIds
      */
-    protected function _refreshAnchorRelations($categoryIds = null, $productIds = null)
+    protected function _refreshAnchorRelations(?array $categoryIds = null, array|int|null $productIds = null): static
     {
         if (!$categoryIds && !$productIds) {
             return $this;
@@ -591,10 +594,9 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
     /**
      * Add product association with root store category for products which are not assigned to any another category
      *
-     * @param int | array $productIds
-     * @return $this
+     * @param array<int|string>|int $productIds
      */
-    protected function _refreshRootRelations($productIds)
+    protected function _refreshRootRelations(array|int $productIds): static
     {
         $visibilityInfo = $this->_getVisibilityAttributeInfo();
         $statusInfo     = $this->_getStatusAttributeInfo();
@@ -714,9 +716,9 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
     /**
      * Get is_anchor category attribute information
      *
-     * @return array ['id' => $id, 'table'=>$table]
+     * @return array{id: int|string|null, table: ?string}
      */
-    protected function _getAnchorAttributeInfo()
+    protected function _getAnchorAttributeInfo(): array
     {
         $isAnchorAttribute = Mage::getSingleton('eav/config')
             ->getAttribute(Mage_Catalog_Model_Category::ENTITY, 'is_anchor');
@@ -729,9 +731,9 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
     /**
      * Get visibility product attribute information
      *
-     * @return array ['id' => $id, 'table'=>$table]
+     * @return array{id: int|string|null, table: ?string}
      */
-    protected function _getVisibilityAttributeInfo()
+    protected function _getVisibilityAttributeInfo(): array
     {
         $visibilityAttribute = Mage::getSingleton('eav/config')
             ->getAttribute(Mage_Catalog_Model_Product::ENTITY, 'visibility');
@@ -744,9 +746,9 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
     /**
      * Get status product attribute information
      *
-     * @return array ['id' => $id, 'table'=>$table]
+     * @return array{id: int|string|null, table: ?string}
      */
-    protected function _getStatusAttributeInfo()
+    protected function _getStatusAttributeInfo(): array
     {
         $statusAttribute = Mage::getSingleton('eav/config')->getAttribute(Mage_Catalog_Model_Product::ENTITY, 'status');
         return [
@@ -796,7 +798,7 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
                 $select->from(
                     ['cp' => $this->_categoryProductTable],
                     ['category_id', 'product_id', 'position', 'is_parent' => new Maho\Db\Expr('1'),
-                        'store_id' => new Maho\Db\Expr($storeId)],
+                        'store_id' => new Maho\Db\Expr((string) $storeId)],
                 )
                 ->joinInner(['pv' => $enabledTable], 'pv.product_id=cp.product_id', ['visibility'])
                 ->joinLeft(['ac' => $anchorTable], 'ac.category_id=cp.category_id', [])
@@ -816,8 +818,8 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
                 $select = $idxAdapter->select();
                 $select->from(
                     ['pv' => $enabledTable],
-                    [new Maho\Db\Expr($rootId), 'product_id', new Maho\Db\Expr('0'), new Maho\Db\Expr('1'),
-                        new Maho\Db\Expr($storeId), 'visibility'],
+                    [new Maho\Db\Expr((string) $rootId), 'product_id', new Maho\Db\Expr('0'), new Maho\Db\Expr('1'),
+                        new Maho\Db\Expr((string) $storeId), 'visibility'],
                 )
                 ->joinLeft(['cp' => $this->_categoryProductTable], 'pv.product_id=cp.product_id', [])
                 ->where('cp.product_id IS NULL');
@@ -892,7 +894,7 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
                     ['category_id', 'product_id',
                         'position', // => new Maho\Db\Expr('MIN('. $idxAdapter->quoteIdentifier('ap.position').')'),
                         'is_parent' => $idxAdapter->getCheckSql('cp.product_id > 0', '1', '0'),
-                        'store_id' => new Maho\Db\Expr($storeId)],
+                        'store_id' => new Maho\Db\Expr((string) $storeId)],
                 )
                 ->joinLeft(
                     ['cp' => $this->_categoryProductTable],
@@ -922,11 +924,11 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
                     )
                     ->where('i.product_id IS NULL')
                     ->columns([
-                        'category_id'   => new Maho\Db\Expr($rootId),
+                        'category_id'   => new Maho\Db\Expr((string) $rootId),
                         'product_id'    => 'e.entity_id',
                         'position'      => new Maho\Db\Expr('0'),
                         'is_parent'     => new Maho\Db\Expr('1'),
-                        'store_id'      => new Maho\Db\Expr($storeId),
+                        'store_id'      => new Maho\Db\Expr((string) $storeId),
                         'visibility'    => 'ei.visibility',
                     ]);
 
@@ -1049,9 +1051,9 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
     /**
      * Get array with store|website|root_categry path information
      *
-     * @return array
+     * @return list<StoreInfo>
      */
-    protected function _getStoresInfo()
+    protected function _getStoresInfo(): array
     {
         if (is_null($this->_storesInfo)) {
             $adapter = $this->_getReadAdapter();
@@ -1070,7 +1072,15 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
                         'root_id'   => 'entity_id',
                     ],
                 );
-            $this->_storesInfo = $adapter->fetchAll($select);
+            $this->_storesInfo = [];
+            foreach ($adapter->fetchAll($select) as $row) {
+                $this->_storesInfo[] = [
+                    'store_id'   => (int) $row['store_id'],
+                    'website_id' => (int) $row['website_id'],
+                    'root_path'  => (string) $row['root_path'],
+                    'root_id'    => (int) $row['root_id'],
+                ];
+            }
         }
 
         return $this->_storesInfo;

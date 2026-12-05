@@ -34,10 +34,10 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Configurable extends Mag
     /**
      * Reindex temporary (price result data) for defined product(s)
      *
-     * @param int|array $entityIds
+     * @param array<int|string>|int $entityIds
      */
     #[\Override]
-    public function reindexEntity($entityIds): static
+    public function reindexEntity(array|int $entityIds): static
     {
         $this->_prepareFinalPriceData($entityIds);
         $this->_applyCustomOption();

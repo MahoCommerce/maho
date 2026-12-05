@@ -1,6 +1,7 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2019-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -10,9 +11,9 @@
 class Mage_Catalog_Block_Product_View_Type_Grouped extends Mage_Catalog_Block_Product_View_Abstract
 {
     /**
-     * @return array
+     * @return list<Mage_Catalog_Model_Product>
      */
-    public function getAssociatedProducts()
+    public function getAssociatedProducts(): array
     {
         /** @var Mage_Catalog_Model_Product_Type_Grouped $productType */
         $productType = $this->getProduct()->getTypeInstance(true);

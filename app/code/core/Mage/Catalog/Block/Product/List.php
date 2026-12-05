@@ -197,11 +197,10 @@ class Mage_Catalog_Block_Product_List extends Mage_Catalog_Block_Product_Abstrac
     }
 
     /**
-     * @param array|string|integer|Mage_Core_Model_Config_Element $code
-     * @return $this
+     * @param string|array<string> $code
      * @throws Mage_Core_Exception
      */
-    public function addAttribute($code)
+    public function addAttribute(string|array $code): static
     {
         $this->_getProductCollection()->addAttributeToSelect($code);
         return $this;
@@ -254,10 +253,10 @@ class Mage_Catalog_Block_Product_List extends Mage_Catalog_Block_Product_Abstrac
     /**
      * Retrieve block cache tags based on product collection
      *
-     * @return array
+     * @return list<string>
      */
     #[\Override]
-    public function getCacheTags()
+    public function getCacheTags(): array
     {
         return array_merge(
             parent::getCacheTags(),
@@ -265,11 +264,17 @@ class Mage_Catalog_Block_Product_List extends Mage_Catalog_Block_Product_Abstrac
         );
     }
 
+    /**
+     * @return array<string, string>|null
+     */
     public function getAvailableOrders(): ?array
     {
         return $this->getData('available_orders');
     }
 
+    /**
+     * @param array<string, string>|null $value
+     */
     public function setAvailableOrders(?array $value): static
     {
         return $this->setData('available_orders', $value);
@@ -297,11 +302,17 @@ class Mage_Catalog_Block_Product_List extends Mage_Catalog_Block_Product_Abstrac
         return $this->setData('default_direction', $value);
     }
 
+    /**
+     * @return array<string, string>|null
+     */
     public function getModes(): ?array
     {
         return $this->getData('modes');
     }
 
+    /**
+     * @param array<string, string>|null $value
+     */
     public function setModes(?array $value): static
     {
         return $this->setData('modes', $value);

@@ -31,11 +31,10 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract extends 
     /**
      * Rebuild index data by entities
      *
-     * @param int|array $processIds
-     * @return Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract
+     * @param array<int|string>|int $processIds
      * @throws Exception
      */
-    public function reindexEntities($processIds)
+    public function reindexEntities(array|int $processIds): static
     {
         self::runWithTmpTableLock(function () use ($processIds): void {
             $adapter = $this->_getWriteAdapter();
@@ -107,6 +106,8 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract extends 
 
     /**
      * Prepare data index for indexable attributes
+     *
+     * @param array<int|string>|null $entityIds
      */
     abstract protected function _prepareIndex(?array $entityIds = null, ?int $attributeId = null): static;
 
@@ -141,10 +142,9 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract extends 
     /**
      * Prepare data index for product relations
      *
-     * @param array $parentIds  the parent entity ids limitation
-     * @return Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract
+     * @param array<int|string>|null $parentIds the parent entity ids limitation
      */
-    protected function _prepareRelationIndex($parentIds = null)
+    protected function _prepareRelationIndex(?array $parentIds = null): static
     {
         $write      = $this->_getWriteAdapter();
         $idxTable   = $this->getIdxTable();

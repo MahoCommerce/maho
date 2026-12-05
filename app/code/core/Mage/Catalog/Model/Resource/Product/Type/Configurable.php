@@ -8,6 +8,9 @@
  * @package Mage_Catalog
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Catalog_Model_Resource_Product_Type_Configurable extends Mage_Core_Model_Resource_Db_Abstract
 {
     #[\Override]
@@ -20,10 +23,9 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable extends Mage_Core_Mo
      * Save configurable product relations
      *
      * @param Mage_Catalog_Model_Product $mainProduct the parent id
-     * @param array $productIds the children id array
-     * @return $this
+     * @param array<int|string> $productIds the children id array
      */
-    public function saveProducts($mainProduct, $productIds)
+    public function saveProducts($mainProduct, array $productIds): static
     {
         $isProductInstance = false;
         if ($mainProduct instanceof Mage_Catalog_Model_Product) {
@@ -109,10 +111,10 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable extends Mage_Core_Mo
     /**
      * Retrieve parent ids array by requered child
      *
-     * @param int|array $childId
-     * @return array
+     * @param int|string|array<int|string> $childId
+     * @return list<int|string>
      */
-    public function getParentIdsByChild($childId)
+    public function getParentIdsByChild(int|string|array $childId): array
     {
         $parentIds = [];
 
@@ -129,11 +131,10 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable extends Mage_Core_Mo
     /**
      * Collect product options with values according to the product instance and attributes, that were received
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param array $attributes
-     * @return array
+     * @param array<Mage_Catalog_Model_Resource_Eav_Attribute> $attributes
+     * @return array<int, list<array<string, DbValue>>>
      */
-    public function getConfigurableOptions($product, $attributes)
+    public function getConfigurableOptions(Mage_Catalog_Model_Product $product, array $attributes): array
     {
         $attributesOptionsData = [];
         foreach ($attributes as $superAttribute) {

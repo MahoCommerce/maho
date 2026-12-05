@@ -10,6 +10,7 @@
 
 /**
  * @extends Mage_Catalog_Model_Resource_Abstract<Mage_Catalog_Model_Product>
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  */
 class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Abstract
 {
@@ -66,9 +67,9 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
      * Retrieve product website identifiers
      *
      * @param Mage_Catalog_Model_Product|int $product
-     * @return array
+     * @return list<int|string>
      */
-    public function getWebsiteIds($product)
+    public function getWebsiteIds($product): array
     {
         $adapter = $this->_getReadAdapter();
 
@@ -88,10 +89,10 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
     /**
      * Retrieve product website identifiers by product identifiers
      *
-     * @param array $productIds
-     * @return  array
+     * @param array<int|string> $productIds
+     * @return array<int, list<int|string>>
      */
-    public function getWebsiteIdsByProductIds($productIds)
+    public function getWebsiteIdsByProductIds(array $productIds): array
     {
         $select = $this->_getWriteAdapter()->select()
             ->from($this->_productWebsiteTable, ['product_id', 'website_id'])
@@ -133,9 +134,9 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
      * Retrieve product category identifiers
      *
      * @param Mage_Catalog_Model_Product|\Maho\DataObject $product
-     * @return array
+     * @return list<int|string>
      */
-    public function getCategoryIds($product)
+    public function getCategoryIds($product): array
     {
         $adapter = $this->_getReadAdapter();
 
@@ -446,10 +447,9 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
     /**
      * Retrieve category ids where product is available
      *
-     * @param Mage_Catalog_Model_Product $object
-     * @return array
+     * @return list<int|string>
      */
-    public function getAvailableInCategories($object)
+    public function getAvailableInCategories(Mage_Catalog_Model_Product $object): array
     {
         // is_parent=1 ensures that we'll get only category IDs those are direct parents of the product, instead of
         // fetching all parent IDs, including those are higher on the tree
@@ -634,9 +634,10 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
     /**
      * Get SKU through product identifiers
      *
-     * @return array
+     * @param array<int|string> $productIds
+     * @return list<array<string, DbValue>>
      */
-    public function getProductsSku(array $productIds)
+    public function getProductsSku(array $productIds): array
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getTable('catalog/product'), ['entity_id', 'sku'])
@@ -647,10 +648,10 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
     /**
      * Retrieve product entities info
      *
-     * @param  array|string|null $columns
-     * @return array
+     * @param list<string>|string|null $columns
+     * @return list<array<string, DbValue>>
      */
-    public function getProductEntitiesInfo($columns = null)
+    public function getProductEntitiesInfo(array|string|null $columns = null): array
     {
         if (!empty($columns) && is_string($columns)) {
             $columns = [$columns];
@@ -669,11 +670,10 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
     /**
      * Return assigned images for specific stores
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param int|array $storeIds
-     * @return array
+     * @param int|array<int> $storeIds
+     * @return list<array<string, DbValue>>
      */
-    public function getAssignedImages($product, $storeIds)
+    public function getAssignedImages(Mage_Catalog_Model_Product $product, int|array $storeIds): array
     {
         if (!is_array($storeIds)) {
             $storeIds = [$storeIds];
@@ -703,10 +703,9 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
     /**
      * Retrieve product categories
      *
-     * @param Mage_Catalog_Model_Product $object
-     * @return array
+     * @return list<int|string>
      */
-    public function getCategoryIdsWithAnchors($object)
+    public function getCategoryIdsWithAnchors(Mage_Catalog_Model_Product $object): array
     {
         $selectRootCategories = $this->_getReadAdapter()->select()
             ->from(

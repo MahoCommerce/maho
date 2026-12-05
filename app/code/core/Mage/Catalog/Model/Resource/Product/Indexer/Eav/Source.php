@@ -19,10 +19,9 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Source extends Mage_Catalo
     /**
      * Retrieve indexable eav attribute ids
      *
-     * @param bool $multiSelect
-     * @return array
+     * @return list<int|string>
      */
-    protected function _getIndexableAttributes($multiSelect)
+    protected function _getIndexableAttributes(bool $multiSelect): array
     {
         $select = $this->_getReadAdapter()->select()
             ->from(['ca' => $this->getTable('catalog/eav_attribute')], 'attribute_id')
@@ -46,6 +45,8 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Source extends Mage_Catalo
 
     /**
      * Prepare data index for indexable attributes
+     *
+     * @param array<int|string>|null $entityIds
      */
     #[\Override]
     protected function _prepareIndex(?array $entityIds = null, ?int $attributeId = null): static
@@ -59,11 +60,10 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Source extends Mage_Catalo
     /**
      * Prepare data index for indexable select attributes
      *
-     * @param array $entityIds      the entity ids limitation
-     * @param int $attributeId      the attribute id limitation
-     * @return $this
+     * @param array<int|string>|null $entityIds the entity ids limitation
+     * @param int|null $attributeId the attribute id limitation
      */
-    protected function _prepareSelectIndex($entityIds = null, $attributeId = null)
+    protected function _prepareSelectIndex(?array $entityIds = null, ?int $attributeId = null): static
     {
         $adapter    = $this->_getWriteAdapter();
         $idxTable   = $this->getIdxTable();
@@ -139,11 +139,10 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Source extends Mage_Catalo
     /**
      * Prepare data index for indexable multiply select attributes
      *
-     * @param array $entityIds      the entity ids limitation
-     * @param int $attributeId      the attribute id limitation
-     * @return $this
+     * @param array<int|string>|null $entityIds the entity ids limitation
+     * @param int|null $attributeId the attribute id limitation
      */
-    protected function _prepareMultiselectIndex($entityIds = null, $attributeId = null)
+    protected function _prepareMultiselectIndex(?array $entityIds = null, ?int $attributeId = null): static
     {
         $adapter    = $this->_getWriteAdapter();
 
@@ -242,9 +241,9 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Source extends Mage_Catalo
     /**
      * Save a data to temporary source index table
      *
-     * @return $this
+     * @param list<array{int|string, int|string, int|string, string}> $data
      */
-    protected function _saveIndexData(array $data)
+    protected function _saveIndexData(array $data): static
     {
         if (!$data) {
             return $this;

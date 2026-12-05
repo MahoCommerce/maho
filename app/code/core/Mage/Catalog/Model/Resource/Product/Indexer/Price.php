@@ -20,9 +20,9 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
     /**
      * Product Type Price indexer resource models
      *
-     * @var array|null
+     * @var array<string, Mage_Catalog_Model_Resource_Product_Indexer_Price_Interface>|null
      */
-    protected $_indexers;
+    protected ?array $_indexers = null;
 
     #[\Override]
     protected function _construct(): void
@@ -34,10 +34,9 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
      * Retrieve parent ids and types by child id
      * Return array with key product_id and value as product type id
      *
-     * @param int $childId
-     * @return array
+     * @return array<int, string>
      */
-    public function getProductParentsByChild($childId)
+    public function getProductParentsByChild(int|string $childId): array
     {
         $write = $this->_getWriteAdapter();
         $select = $write->select()
@@ -79,7 +78,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
                 $this->_getIndexer($parentType)->reindexEntity($entityIds);
             }
 
-            $this->_copyIndexDataToMainTable($parentIds);
+            $this->_copyIndexDataToMainTable($processIds);
         });
 
         return $this;
@@ -88,11 +87,10 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
     /**
      * Copy data from temporary index table to main table by defined ids
      *
-     * @param array $processIds
-     * @return $this
+     * @param array<int|string> $processIds
      * @throws Exception
      */
-    protected function _copyIndexDataToMainTable($processIds)
+    protected function _copyIndexDataToMainTable(array $processIds): static
     {
         $write = $this->_getWriteAdapter();
         $this->beginTransaction();
@@ -223,10 +221,9 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
     /**
      * Reindex product prices for specified product ids
      *
-     * @param array | int $ids
-     * @return $this
+     * @param array<int|string>|int|string $ids
      */
-    public function reindexProductIds($ids)
+    public function reindexProductIds(array|int|string $ids): static
     {
         if (empty($ids)) {
             return $this;
@@ -397,10 +394,9 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
     /**
      * Prepare tier price index table
      *
-     * @param int|array $entityIds the entity ids limitation
-     * @return $this
+     * @param array<int|string>|int|null $entityIds the entity ids limitation
      */
-    protected function _prepareTierPriceIndex($entityIds = null)
+    protected function _prepareTierPriceIndex(array|int|null $entityIds = null): static
     {
         $write = $this->_getWriteAdapter();
         $table = $this->_getTierPriceIndexTable();
@@ -444,10 +440,9 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
     /**
      * Prepare group price index table
      *
-     * @param int|array $entityIds the entity ids limitation
-     * @return $this
+     * @param array<int|string>|int|null $entityIds the entity ids limitation
      */
-    protected function _prepareGroupPriceIndex($entityIds = null)
+    protected function _prepareGroupPriceIndex(array|int|null $entityIds = null): static
     {
         $write = $this->_getWriteAdapter();
         $table = $this->_getGroupPriceIndexTable();
@@ -491,11 +486,10 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
     /**
      * Copy relations product index from primary index to temporary index table by parent entity
      *
-     * @param array|int $parentIds
-     * @param array|int|null $excludeIds
-     * @return $this
+     * @param array<int|string>|int $parentIds
+     * @param array<int|string>|int|null $excludeIds
      */
-    protected function _copyRelationIndexData($parentIds, $excludeIds = null)
+    protected function _copyRelationIndexData(array|int $parentIds, array|int|null $excludeIds = null): static
     {
         $write    = $this->_getWriteAdapter();
         $children = $write->select()

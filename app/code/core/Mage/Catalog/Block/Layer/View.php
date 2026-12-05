@@ -130,9 +130,9 @@ class Mage_Catalog_Block_Layer_View extends Mage_Core_Block_Template
     /**
      * Get all fiterable attributes of current category
      *
-     * @return array
+     * @return array<int, Mage_Catalog_Model_Resource_Eav_Attribute>
      */
-    protected function _getFilterableAttributes()
+    protected function _getFilterableAttributes(): array
     {
         $attributes = $this->getData('_filterable_attributes');
         if (is_null($attributes)) {
@@ -156,18 +156,23 @@ class Mage_Catalog_Block_Layer_View extends Mage_Core_Block_Template
     /**
      * Get all layer filters
      *
-     * @return array
+     * @return list<Mage_Catalog_Block_Layer_Filter_Abstract>
      */
-    public function getFilters()
+    public function getFilters(): array
     {
         $filters = [];
-        if ($categoryFilter = $this->_getCategoryFilter()) {
+        // Layout XML can replace or remove a child, so keep only the filter blocks
+        $categoryFilter = $this->_getCategoryFilter();
+        if ($categoryFilter instanceof Mage_Catalog_Block_Layer_Filter_Abstract) {
             $filters[] = $categoryFilter;
         }
 
         $filterableAttributes = $this->_getFilterableAttributes();
         foreach ($filterableAttributes as $attribute) {
-            $filters[] = $this->getChild($attribute->getAttributeCode() . '_filter');
+            $filter = $this->getChild($attribute->getAttributeCode() . '_filter');
+            if ($filter instanceof Mage_Catalog_Block_Layer_Filter_Abstract) {
+                $filters[] = $filter;
+            }
         }
 
         return $filters;
@@ -195,13 +200,7 @@ class Mage_Catalog_Block_Layer_View extends Mage_Core_Block_Template
             return false;
         }
 
-        foreach ($this->getFilters() as $filter) {
-            if ($filter->getItemsCount()) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any($this->getFilters(), fn($filter) => $filter->getItemsCount());
     }
 
     /**

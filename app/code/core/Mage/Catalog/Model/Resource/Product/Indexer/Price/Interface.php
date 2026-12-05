@@ -20,9 +20,9 @@ interface Mage_Catalog_Model_Resource_Product_Indexer_Price_Interface
     /**
      * Reindex temporary (price result data) for defined product(s)
      *
-     * @param int|array $entityIds
+     * @param array<int|string>|int $entityIds
      */
-    public function reindexEntity($entityIds): static;
+    public function reindexEntity(array|int $entityIds): static;
 
     /**
      * Register data required by product type process in event object
