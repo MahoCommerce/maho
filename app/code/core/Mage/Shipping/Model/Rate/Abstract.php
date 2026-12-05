@@ -17,6 +17,9 @@ declare(strict_types=1);
  */
 abstract class Mage_Shipping_Model_Rate_Abstract extends Mage_Core_Model_Abstract
 {
+    /**
+     * @var array<string, Mage_Shipping_Model_Carrier_Abstract|false>
+     */
     protected static array $_instances = [];
 
     /**

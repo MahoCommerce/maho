@@ -15,11 +15,10 @@ interface Mage_Checkout_Model_Cart_Interface
     /**
      * Add product to shopping cart (quote)
      *
-     * @param   int|Mage_Catalog_Model_Product $productInfo
-     * @param   \Maho\DataObject|array|int|float|numeric-string|null $requestInfo
-     * @return  Mage_Checkout_Model_Cart_Interface
+     * @param \Maho\DataObject|array<string, mixed>|int|float|numeric-string|null $requestInfo
+     * @return Mage_Checkout_Model_Cart_Interface
      */
-    public function addProduct($productInfo, $requestInfo = null);
+    public function addProduct(int|Mage_Catalog_Model_Product $productInfo, \Maho\DataObject|array|int|float|string|null $requestInfo = null);
 
     /**
      * Save cart

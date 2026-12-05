@@ -71,10 +71,10 @@ class Mage_Reports_Block_Product_Viewed extends Mage_Reports_Block_Product_Abstr
     /**
      * Retrieve block cache tags
      *
-     * @return array
+     * @return list<string>
      */
     #[\Override]
-    public function getCacheTags()
+    public function getCacheTags(): array
     {
         return array_merge(
             parent::getCacheTags(),

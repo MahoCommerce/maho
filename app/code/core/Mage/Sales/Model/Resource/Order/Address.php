@@ -25,9 +25,9 @@ class Mage_Sales_Model_Resource_Order_Address extends Mage_Sales_Model_Resource_
     /**
      * Return configuration for all attributes
      *
-     * @return array
+     * @return array<string, string> The label of each attribute code, sorted by label
      */
-    public function getAllAttributes()
+    public function getAllAttributes(): array
     {
         $attributes = [
             'city'       => Mage::helper('sales')->__('City'),

@@ -8,6 +8,10 @@
  * @package Mage_Shipping
  */
 
+/**
+ * @phpstan-type TablerateRow array{pk: int|string, website_id: int|string, dest_country_id: string, dest_region_id: int|string, dest_zip: string, condition_name: string, condition_value: float|string, price: float|string, cost: float|string}
+ * @phpstan-type TablerateImportRow array{int, string, int, string, string, float, float}
+ */
 class Mage_Shipping_Model_Resource_Carrier_Tablerate extends Mage_Core_Model_Resource_Db_Abstract
 {
     /**
@@ -20,9 +24,9 @@ class Mage_Shipping_Model_Resource_Carrier_Tablerate extends Mage_Core_Model_Res
     /**
      * Errors in import process
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_importErrors        = [];
+    protected array $_importErrors = [];
 
     /**
      * Count of imported table rates
@@ -34,31 +38,30 @@ class Mage_Shipping_Model_Resource_Carrier_Tablerate extends Mage_Core_Model_Res
     /**
      * Array of unique table rate keys to protect from duplicates
      *
-     * @var array
+     * @var array<string, true>
      */
-    protected $_importUniqueHash    = [];
+    protected array $_importUniqueHash = [];
 
     /**
-     * Array of countries keyed by iso2 code
+     * The country IDs, keyed by their ISO 2 code
      *
-     * @var array|null
+     * @var array<string, string>|null
      */
-    protected $_importIso2Countries;
+    protected ?array $_importIso2Countries = null;
 
     /**
-     * Array of countries keyed by iso3 code
+     * The country IDs, keyed by their ISO 3 code
      *
-     * @var array|null
+     * @var array<string, string>|null
      */
-    protected $_importIso3Countries;
+    protected ?array $_importIso3Countries = null;
 
     /**
-     * Associative array of countries and regions
-     * [country_id][region_code] = region_id
+     * The region IDs, keyed by the country ID and the region code
      *
-     * @var array|null
+     * @var array<string, array<int|string, int>>|null
      */
-    protected $_importRegions;
+    protected ?array $_importRegions = null;
 
     /**
      * Import Table Rate condition name
@@ -68,11 +71,11 @@ class Mage_Shipping_Model_Resource_Carrier_Tablerate extends Mage_Core_Model_Res
     protected $_importConditionName;
 
     /**
-     * Array of condition full names
+     * The full names of the conditions, keyed by the condition name
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected $_conditionFullNames  = [];
+    protected array $_conditionFullNames = [];
 
     #[\Override]
     protected function _construct(): void
@@ -81,11 +84,11 @@ class Mage_Shipping_Model_Resource_Carrier_Tablerate extends Mage_Core_Model_Res
     }
 
     /**
-     * Return table rate array or false by rate request
+     * Return the table rate row that matches $request, or false when no row matches
      *
-     * @return array|bool
+     * @return TablerateRow|false
      */
-    public function getRate(Mage_Shipping_Model_Rate_Request $request)
+    public function getRate(Mage_Shipping_Model_Rate_Request $request): array|false
     {
         $adapter = $this->_getReadAdapter();
         $bind = [
@@ -304,11 +307,10 @@ class Mage_Shipping_Model_Resource_Carrier_Tablerate extends Mage_Core_Model_Res
      * Validate row for import and return table rate array or false
      * Error will be add to _importErrors array
      *
-     * @param array $row
-     * @param int $rowNumber
-     * @return array|false
+     * @param list<string|null> $row The cells of one line of the CSV file
+     * @return TablerateImportRow|false
      */
-    protected function _getImportRow($row, $rowNumber = 0)
+    protected function _getImportRow(array $row, int $rowNumber = 0): array|false
     {
         // validate row
         if (count($row) < 5) {
@@ -386,9 +388,9 @@ class Mage_Shipping_Model_Resource_Carrier_Tablerate extends Mage_Core_Model_Res
     /**
      * Save import data batch
      *
-     * @return $this
+     * @param list<TablerateImportRow> $data
      */
-    protected function _saveImportData(array $data)
+    protected function _saveImportData(array $data): static
     {
         if (!empty($data)) {
             $columns = ['website_id', 'dest_country_id', 'dest_region_id', 'dest_zip',

@@ -10,6 +10,9 @@
 
 class Mage_Checkout_Model_Config_Source_Cart_Summary
 {
+    /**
+     * @return list<array{value: int, label: string}>
+     */
     public function toOptionArray(): array
     {
         return [

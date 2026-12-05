@@ -10,6 +10,9 @@
 
 class Mage_Adminhtml_Model_System_Config_Source_Shipping_Tablerate
 {
+    /**
+     * @return list<array{value: string, label: string}>
+     */
     public function toOptionArray(): array
     {
         $tableRate = Mage::getSingleton('shipping/carrier_tablerate');

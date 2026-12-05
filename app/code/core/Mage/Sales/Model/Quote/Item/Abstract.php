@@ -29,6 +29,7 @@ declare(strict_types=1);
  * @method bool hasOriginalCustomPrice()
  * @method $this unsPriceInclTax()
  * @method $this unsRowTotalInclTax()
+ * @phpstan-import-type CalculationStep from Mage_Tax_Model_Resource_Calculation
  */
 abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abstract implements Mage_Catalog_Model_Product_Configuration_Item_Interface
 {
@@ -47,14 +48,14 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
     protected $_children    = [];
 
     /**
-     * @var array
+     * @var array<int, string>
      */
-    protected $_messages    = [];
+    protected array $_messages = [];
 
     /**
-     * @var array
+     * @var array<string, Mage_Sales_Model_Quote_Item_Option>
      */
-    protected $_optionsByCode;
+    protected array $_optionsByCode = [];
 
     /**
      * Retrieve Quote instance
@@ -83,9 +84,7 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
          * Reset product final price because it related to custom options
          */
         $product->setFinalPrice(null);
-        if (is_array($this->_optionsByCode)) {
-            $product->setCustomOptions($this->_optionsByCode);
-        }
+        $product->setCustomOptions($this->_optionsByCode);
         return $product;
     }
 
@@ -167,32 +166,20 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
     }
 
     /**
-     * Adds message(s) for quote item. Duplicated messages are not added.
-     *
-     * @param  array|string $messages
-     * @return $this
+     * Add $message to the messages of the quote item, when the item does not have it yet.
      */
-    public function setMessage($messages)
+    public function setMessage(string $message): static
     {
-        $messagesExists = $this->getMessage(false);
-        if (!is_array($messages)) {
-            $messages = [$messages];
-        }
-        foreach ($messages as $message) {
-            if (!in_array($message, $messagesExists)) {
-                $this->addMessage($message);
-            }
+        if (!in_array($message, $this->_messages, true)) {
+            $this->addMessage($message);
         }
         return $this;
     }
 
     /**
      * Add message of quote item to array of messages
-     *
-     * @param   string $message
-     * @return  $this
      */
-    public function addMessage($message)
+    public function addMessage(string $message): static
     {
         $this->_messages[] = $message;
         return $this;
@@ -201,10 +188,10 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
     /**
      * Get messages array of quote item
      *
-     * @param   bool $string flag for converting messages to string
-     * @return  array|string
+     * @param bool $string flag for converting messages to string
+     * @return ($string is true ? string : array<int, string>)
      */
-    public function getMessage($string = true)
+    public function getMessage(bool $string = true): string|array
     {
         if ($string) {
             return implode("\n", $this->_messages);
@@ -1044,6 +1031,9 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
         return $this->setData('product', $value);
     }
 
+    /**
+     * @return array<string, mixed>|null
+     */
     public function getProductOrderOptions(): ?array
     {
         return $this->getData('product_order_options');
@@ -1154,6 +1144,9 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
         return $value === null ? null : (float) $value;
     }
 
+    /**
+     * @param list<CalculationStep>|null $value
+     */
     public function setTaxRates(?array $value): static
     {
         return $this->setData('tax_rates', $value);
