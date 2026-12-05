@@ -12,6 +12,7 @@ declare(strict_types=1);
 
 /**
  * @phpstan-import-type StringTree from \Maho\Simplexml\Element
+ * The value of a price filter of a grid: the limits of the range and the currency code
  * @phpstan-type PriceFilterValue array{from?: string, to?: string, currency?: string}
  */
 class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Price extends Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Abstract

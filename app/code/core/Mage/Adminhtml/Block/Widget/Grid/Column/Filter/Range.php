@@ -12,6 +12,7 @@ declare(strict_types=1);
 
 /**
  * @phpstan-import-type StringTree from \Maho\Simplexml\Element
+ * The value of a range filter of a grid: the limits of the range
  * @phpstan-type RangeFilterValue array{from?: string, to?: string}
  */
 class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Range extends Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Abstract

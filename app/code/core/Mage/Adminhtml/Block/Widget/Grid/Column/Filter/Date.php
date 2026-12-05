@@ -12,6 +12,11 @@ declare(strict_types=1);
 
 /**
  * @phpstan-import-type StringTree from \Maho\Simplexml\Element
+ * The value of a date filter of a grid, with these keys.
+ * - from, to: the dates of the range, in UTC after the filter converts them
+ * - orig_from, orig_to: the dates as the admin typed them
+ * - locale: the locale of the typed dates
+ * - date, datetime: true when the filter is for a date or for a date and a time
  * @phpstan-type DateFilterValue array{from?: string|null, to?: string|null, locale?: string, orig_from?: string, orig_to?: string, date?: true, datetime?: true}
  */
 class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Date extends Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Abstract

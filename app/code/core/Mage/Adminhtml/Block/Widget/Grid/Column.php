@@ -14,9 +14,17 @@ declare(strict_types=1);
  * @phpstan-import-type StringTree from \Maho\Simplexml\Element
  * @phpstan-import-type FilterOption from Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Select
  * @phpstan-import-type IconDefinition from Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Iconoptions
+ * One action of an action column, with these keys and the other attributes of the link.
+ * - url: the URL, or its route and parameters
+ * - field: the name of the URL parameter that gets the value of the row
+ * - popup: true to open the URL in a new window
  * @phpstan-type GridAction array{caption?: string, url?: string|array{base: string, params?: array<string, scalar|null>}, field?: string, popup?: bool, confirm?: string, ...<string, string|bool>}
+ * One action of an action column, as the grid configuration gives it
  * @phpstan-type GridActionData array<string, string|bool|array<string, string|array<string, scalar|null>>>
+ * One setting of a grid column in the grid configuration
  * @phpstan-type GridColumnSetting string|bool|StringTree|null
+ * The settings of a grid column, as addColumn() takes them. The keys are the setters of the column and of its
+ * filter and renderer.
  * @phpstan-type GridColumnData array{
  *     header?: string,
  *     header_export?: string,

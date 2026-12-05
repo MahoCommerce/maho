@@ -9,7 +9,9 @@
  */
 
 /**
+ * One option in a group of options of a select filter: the value, the label and an optional title
  * @phpstan-type FilterSubOption array{value: int|string|null, label: string, title?: string|null}
+ * One option of a select filter, or a group of options when the value is a list
  * @phpstan-type FilterOption array{value: int|string|null|list<FilterSubOption>, label: string, title?: string|null}
  */
 class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Select extends Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Abstract

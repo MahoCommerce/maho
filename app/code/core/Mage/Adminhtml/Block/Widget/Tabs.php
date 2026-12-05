@@ -9,6 +9,11 @@
  */
 
 /**
+ * The settings of one tab, with these keys and the other settings of the tab block.
+ * - content: the HTML of the tab
+ * - url: the URL that gives the HTML of an AJAX tab
+ * - after: the ID of the tab that this tab follows
+ * - skip_generate_content: true when the tabs do not render the HTML of the tab block
  * @phpstan-type TabData array{label?: string, title?: string, content?: string, url?: string, class?: string, active?: bool, code?: string|null, after?: string, is_hidden?: bool, skip_generate_content?: bool, tab_id?: string}
  */
 class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget

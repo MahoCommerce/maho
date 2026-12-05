@@ -9,7 +9,13 @@
  */
 
 /**
+ * A node of the ACL tree below the second level, for the tree script, with these keys.
+ * - text: the title of the ACL resource
+ * - id: the path of the ACL resource, such as admin/sales/order
+ * - checked: true when the role has the resource
+ * - children: the nodes below it
  * @phpstan-type AclChild array{text: string, sort_order: int|string, id: string, checked?: true, children?: list<array<string, mixed>>}
+ * A node of the first two levels of the ACL tree, with the keys of AclChild
  * @phpstan-type AclNode array{text: string, sort_order: int|string, id: string, checked?: true, children?: list<AclChild>}
  */
 class Mage_Adminhtml_Block_Permissions_Tab_Rolesedit extends Mage_Adminhtml_Block_Widget_Form implements Mage_Adminhtml_Block_Widget_Tab_Interface

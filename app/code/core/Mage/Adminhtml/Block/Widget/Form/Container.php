@@ -11,6 +11,10 @@
 declare(strict_types=1);
 
 /**
+ * The links to the previous and the next record of the grid on an edit page, with these keys.
+ * - prev_id, next_id: the IDs of the previous and the next record, or null at an end of the list
+ * - position: the position of the record in the grid, from 1
+ * - total: the number of the records in the grid
  * @phpstan-type GridNavigation array{prev_id: ?int, next_id: ?int, prev_url: ?string, next_url: ?string, position: int, total: int}
  */
 class Mage_Adminhtml_Block_Widget_Form_Container extends Mage_Adminhtml_Block_Widget_Container

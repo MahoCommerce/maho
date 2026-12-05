@@ -9,6 +9,7 @@
  */
 
 /**
+ * The icon of one option: an icon name, a list of icon names, or the icon with its variant and its CSS class
  * @phpstan-type IconDefinition string|list<string>|array{icon?: string|list<string>, variant?: string, class?: string}
  */
 class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Iconoptions extends Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Options

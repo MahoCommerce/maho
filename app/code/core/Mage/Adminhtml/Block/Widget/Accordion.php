@@ -9,6 +9,10 @@
  */
 
 /**
+ * The settings of one item of an accordion, with these keys and the other settings of the item block.
+ * - content: the HTML of the item, or a block that gives it
+ * - content_url: the URL that gives the HTML, when ajax is true
+ * - open: true when the item is open on load
  * @phpstan-type AccordionItem array{title: string, content?: string|Mage_Core_Block_Abstract, content_url?: string, ajax?: bool, open?: bool, class?: string}
  */
 class Mage_Adminhtml_Block_Widget_Accordion extends Mage_Adminhtml_Block_Widget

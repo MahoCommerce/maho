@@ -9,6 +9,12 @@
  */
 
 /**
+ * The settings of a button of a container, with the attributes of the button and these keys.
+ * - onclick, on_click: the JavaScript of the click
+ * - element_name: the name of the button block in the layout
+ * - before_html, after_html: the HTML around the button
+ * - area: the area of the container that shows the button, such as header or footer
+ * - level: the group of the button. The container shows the buttons group by group.
  * @phpstan-type ButtonData array{label?: string, title?: string, onclick?: string, on_click?: string, class?: string, id?: string, name?: string, element_name?: string, type?: string, style?: string, value?: string, disabled?: bool, aria_labelledby?: string, before_html?: string, after_html?: string, area?: string|null, sort_order?: int, level?: int}
  */
 class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Template
