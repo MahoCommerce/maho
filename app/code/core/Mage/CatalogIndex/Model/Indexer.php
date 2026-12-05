@@ -304,12 +304,12 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
     /**
      * After plain reindex process
      *
-     * @param array<int|string, Mage_Core_Model_Store|int|string> $store
-     * @param list<int|string>|int|string|null $products
+     * @param array<int, Mage_Core_Model_Store|int> $store the stores, or their IDs
+     * @param list<int>|null $products the product IDs
      */
     protected function _afterPlainReindex(
         Mage_Core_Model_Store|Mage_Core_Model_Website|array|int $store,
-        Mage_Catalog_Model_Product|Mage_Catalog_Model_Product_Condition_Interface|array|int|string|null $products = null,
+        Mage_Catalog_Model_Product|Mage_Catalog_Model_Product_Condition_Interface|array|null $products = null,
     ): static {
         Mage::dispatchEvent('catalogindex_plain_reindex_after', [
             'products' => $products,
@@ -375,8 +375,8 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
                     continue;
                 }
 
-                $parentIds = $retriever->getTypeInstance()
-                    ->getParentIdsByChild($stepData);
+                $parentIds = array_map(\intval(...), $retriever->getTypeInstance()
+                    ->getParentIdsByChild($stepData));
                 if (isset($storeObject) && $parentIds) {
                     $parentCollection = $this->_getProductCollection($storeObject, $parentIds);
                     $parentCollection->addAttributeToFilter('status', $statusCond);
@@ -409,7 +409,7 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
             try {
                 $deleteKill = false;
 
-                $stepData = $collection->getAllIds(self::STEP_SIZE, $i * self::STEP_SIZE);
+                $stepData = array_map(\intval(...), $collection->getAllIds(self::STEP_SIZE, $i * self::STEP_SIZE));
 
                 /**
                  * Reindex EAV attributes if required
@@ -428,7 +428,7 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
                     $this->_getResource()->reindexFinalPrices($stepData, $store);
                 }
 
-                Mage::getResourceSingleton('catalog/product')->refreshEnabledIndex($store, array_map(\intval(...), $stepData));
+                Mage::getResourceSingleton('catalog/product')->refreshEnabledIndex($store, $stepData);
 
                 $kill = Mage::getModel('catalogindex/catalog_index_kill_flag')->loadSelf();
                 if ($kill->checkIsThisProcess()) {

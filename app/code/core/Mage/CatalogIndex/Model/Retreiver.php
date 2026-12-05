@@ -83,8 +83,8 @@ class Mage_CatalogIndex_Model_Retreiver extends Mage_Core_Model_Abstract
     /**
      * Return product ids sorted by type
      *
-     * @param array<int|string> $products
-     * @return array<string, list<int>>
+     * @param list<int> $products the product IDs
+     * @return array<string, list<int>> the product IDs by product type
      */
     public function assignProductTypes(array $products): array
     {

@@ -13,6 +13,12 @@ declare(strict_types=1);
 /**
  * Catalog indexer interface
  *
+ * A row of a catalog index table, with these keys. The price indexers add customer_group_id, and the tier
+ * price indexer adds qty.
+ * - store_id: the store
+ * - entity_id: the product ID
+ * - attribute_id: the attribute ID
+ * - value: the indexed value
  * @phpstan-type IndexRow array<string, int|float|string|null>
  */
 

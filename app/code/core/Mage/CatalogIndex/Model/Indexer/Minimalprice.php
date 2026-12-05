@@ -82,17 +82,17 @@ class Mage_CatalogIndex_Model_Indexer_Minimalprice extends Mage_CatalogIndex_Mod
     #[\Override]
     public function createIndexData(Mage_Catalog_Model_Product $object, ?Mage_Eav_Model_Entity_Attribute_Abstract $attribute = null): array|false
     {
-        $searchEntityId = $object->getId();
-        $priceAttributeId = $this->getTierPriceAttribute()->getId();
+        $searchEntityId = [(int) $object->getId()];
+        $priceAttributeId = (int) $this->getTierPriceAttribute()->getId();
         if ($object->isGrouped()) {
-            $priceAttributeId = $this->getPriceAttribute()->getId();
+            $priceAttributeId = (int) $this->getPriceAttribute()->getId();
             /** @var Mage_Catalog_Model_Product_Type_Grouped $productType */
             $productType = $object->getTypeInstance(true);
             $associated = $productType->getAssociatedProducts($object);
             $searchEntityId = [];
 
             foreach ($associated as $product) {
-                $searchEntityId[] = $product->getId();
+                $searchEntityId[] = (int) $product->getId();
             }
         }
 
@@ -112,7 +112,7 @@ class Mage_CatalogIndex_Model_Indexer_Minimalprice extends Mage_CatalogIndex_Mod
         $search['attribute_id'] = $priceAttributeId;
 
         foreach ($this->_customerGroups as $group) {
-            $search['customer_group_id'] = $group->getId();
+            $search['customer_group_id'] = (int) $group->getId();
             $data['customer_group_id'] = $group->getId();
 
             $value = $this->_getResource()->getMinimalValue($search);

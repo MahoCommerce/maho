@@ -51,7 +51,9 @@ class Mage_CatalogIndex_Model_Price extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param list<int|string> $entityIdsFilter
+     * Return the IDs of the products in $entityIdsFilter that have a price in the range $index of the size $range
+     *
+     * @param list<int> $entityIdsFilter the product IDs
      * @return list<DbValue>
      */
     public function getFilteredEntities(Mage_Eav_Model_Entity_Attribute $attribute, int $range, int $index, array $entityIdsFilter): array
@@ -73,7 +75,7 @@ class Mage_CatalogIndex_Model_Price extends Mage_Core_Model_Abstract
 
     public function addMinimalPrices(Mage_Catalog_Model_Resource_Product_Collection $collection): void
     {
-        $minimalPrices = $this->_getResource()->getMinimalPrices($collection->getLoadedIds());
+        $minimalPrices = $this->_getResource()->getMinimalPrices(array_map(intval(...), $collection->getLoadedIds()));
 
         foreach ($minimalPrices as $row) {
             $item = $collection->getItemById($row['entity_id']);

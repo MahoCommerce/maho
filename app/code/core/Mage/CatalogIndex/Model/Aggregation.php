@@ -42,7 +42,7 @@ class Mage_CatalogIndex_Model_Aggregation extends Mage_Core_Model_Abstract
      *
      * @return AggregatedData|null
      */
-    public function getCacheData(string $key, Mage_Core_Model_Store|int|string|null $store = null): ?array
+    public function getCacheData(string $key, Mage_Core_Model_Store|int|null $store = null): ?array
     {
         if (!$this->_isEnabled()) {
             return null;
@@ -63,7 +63,7 @@ class Mage_CatalogIndex_Model_Aggregation extends Mage_Core_Model_Abstract
      * @param AggregatedData $data
      * @param list<string> $tags
      */
-    public function saveCacheData(array $data, string $key, array $tags, Mage_Core_Model_Store|int|string|null $store = null): static
+    public function saveCacheData(array $data, string $key, array $tags, Mage_Core_Model_Store|int|null $store = null): static
     {
         if (!$this->_isEnabled()) {
             return $this;
@@ -82,7 +82,7 @@ class Mage_CatalogIndex_Model_Aggregation extends Mage_Core_Model_Abstract
      *
      * @param list<string> $tags
      */
-    public function clearCacheData(array $tags = [], Mage_Core_Model_Store|int|string|null $store = null): static
+    public function clearCacheData(array $tags = [], Mage_Core_Model_Store|int|null $store = null): static
     {
         $tags    = $this->_processTags($tags);
         if ($store !== null) {
@@ -95,7 +95,7 @@ class Mage_CatalogIndex_Model_Aggregation extends Mage_Core_Model_Abstract
     /**
      * Clear all cache data related with products
      *
-     * @param list<int|string> $productIds
+     * @param list<int> $productIds
      */
     public function clearProductData(array $productIds): static
     {

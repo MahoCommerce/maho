@@ -20,10 +20,12 @@ class Mage_CatalogIndex_Model_Resource_Attribute extends Mage_CatalogIndex_Model
     }
 
     /**
-     * @param int|list<int|string> $entityFilter
+     * Return the IDs of the products in $entityFilter that have the value $filter for $attribute
+     *
+     * @param list<int> $entityFilter the product IDs
      * @return list<DbValue>
      */
-    public function getFilteredEntities(Mage_Eav_Model_Entity_Attribute $attribute, string $filter, int|array $entityFilter): array
+    public function getFilteredEntities(Mage_Eav_Model_Entity_Attribute $attribute, string $filter, array $entityFilter): array
     {
         $select = $this->_getReadAdapter()->select();
 

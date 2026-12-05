@@ -20,10 +20,10 @@ class Mage_CatalogIndex_Model_Resource_Retreiver extends Mage_Core_Model_Resourc
     }
 
     /**
-     * Return id-type pairs
+     * Return the product type of each product in $ids
      *
-     * @param array<int|string> $ids
-     * @return list<array<string, DbValue>>
+     * @param list<int> $ids the product IDs
+     * @return list<array<string, DbValue>> one row for each product, with the keys id (the product ID) and type (the product type code)
      */
     public function getProductTypes(array $ids): array
     {

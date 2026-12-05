@@ -141,9 +141,9 @@ abstract class Mage_CatalogIndex_Model_Indexer_Abstract extends Mage_Core_Model_
     }
 
     /**
-     * Return the conditions of loadAttributeCodesByCondition(): values by field, or an SQL condition
+     * Return the conditions of loadAttributeCodesByCondition()
      *
-     * @return array<string, int|string|list<int|string>>|string
+     * @return array<string, string>|string the values that the attributes must have, by column, or an SQL condition
      */
     protected function _getIndexableAttributeConditions(): array|string
     {

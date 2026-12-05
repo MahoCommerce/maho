@@ -126,7 +126,9 @@ class Mage_CatalogIndex_Model_Resource_Price extends Mage_CatalogIndex_Model_Res
     }
 
     /**
-     * @param list<int|string> $entityIdsFilter
+     * Return the IDs of the products in $entityIdsFilter that have a price in the range $index of the size $range
+     *
+     * @param list<int> $entityIdsFilter the product IDs
      * @return list<DbValue>
      */
     public function getFilteredEntities(int $range, int $index, Mage_Eav_Model_Entity_Attribute $attribute, array $entityIdsFilter, string $tableName = 'price_table'): array
@@ -187,8 +189,8 @@ class Mage_CatalogIndex_Model_Resource_Price extends Mage_CatalogIndex_Model_Res
     }
 
     /**
-     * @param list<int|string> $ids
-     * @return list<array<string, DbValue>>
+     * @param list<int> $ids the product IDs
+     * @return list<array<string, DbValue>> one row for each product, with the keys entity_id (the product ID), value (the lowest price) and tax_class_id
      */
     public function getMinimalPrices(array $ids): array
     {

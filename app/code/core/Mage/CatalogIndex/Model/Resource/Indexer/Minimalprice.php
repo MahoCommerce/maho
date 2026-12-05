@@ -22,7 +22,7 @@ class Mage_CatalogIndex_Model_Resource_Indexer_Minimalprice extends Mage_Catalog
     /**
      * Return the lowest price that matches $conditions, or null when no price matches
      *
-     * @param array<string, int|string|list<int|string>|null> $conditions
+     * @param array<string, int|list<int>|null> $conditions the IDs that the price row must have, by column
      */
     public function getMinimalValue(array $conditions): string|int|float|null
     {

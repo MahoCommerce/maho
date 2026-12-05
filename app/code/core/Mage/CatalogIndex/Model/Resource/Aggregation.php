@@ -10,7 +10,13 @@
 
 /**
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * One item of a layered navigation filter, with these keys.
+ * - label: the label of the item
+ * - value: the value that the item filters on
+ * - count: the number of products that have the value
  * @phpstan-type FilterItemData array{label: ?string, value: DbValue, count: DbValue}
+ * The data that the layered navigation keeps in the aggregation table: the attribute set IDs of the products,
+ * or the items of a filter.
  * @phpstan-type AggregatedData list<DbValue>|list<FilterItemData>
  */
 class Mage_CatalogIndex_Model_Resource_Aggregation extends Mage_Core_Model_Resource_Db_Abstract
@@ -42,7 +48,7 @@ class Mage_CatalogIndex_Model_Resource_Aggregation extends Mage_Core_Model_Resou
      *
      * @return AggregatedData
      */
-    public function getCacheData(string $key, int|string|null $storeId): array
+    public function getCacheData(string $key, ?int $storeId): array
     {
         $select = $this->_getReadAdapter()->select()
             ->from(['a' => $this->getMainTable()], 'data')
@@ -61,7 +67,7 @@ class Mage_CatalogIndex_Model_Resource_Aggregation extends Mage_Core_Model_Resou
      * @param AggregatedData $data
      * @param list<string>|string $tags
      */
-    public function saveCacheData(array $data, string $key, array|string $tags, int|string|null $storeId): static
+    public function saveCacheData(array $data, string $key, array|string $tags, ?int $storeId): static
     {
         $data = serialize($data);
         $tags = $this->_getTagIds($tags);
@@ -97,7 +103,7 @@ class Mage_CatalogIndex_Model_Resource_Aggregation extends Mage_Core_Model_Resou
             'data'      => $data,
         ], ['created_at', 'data']);
 
-        $id = $this->_getWriteAdapter()->lastInsertId($this->getMainTable());
+        $id = (int) $this->_getWriteAdapter()->lastInsertId($this->getMainTable());
 
         $this->_saveTagRelations($id, $tags);
         return $this;
@@ -108,7 +114,7 @@ class Mage_CatalogIndex_Model_Resource_Aggregation extends Mage_Core_Model_Resou
      *
      * @param list<string> $tags
      */
-    public function clearCacheData(array $tags, int|string|null $storeId): static
+    public function clearCacheData(array $tags, ?int $storeId): static
     {
         $conditions = [];
         if (!$write = $this->_getWriteAdapter()) {
@@ -135,7 +141,7 @@ class Mage_CatalogIndex_Model_Resource_Aggregation extends Mage_Core_Model_Resou
      *
      * @param array<int|string, DbValue> $tags the tag IDs
      */
-    protected function _saveTagRelations(int|string $aggregationId, array $tags): static
+    protected function _saveTagRelations(int $aggregationId, array $tags): static
     {
         $query = "REPLACE INTO `{$this->_toTagTable}` (aggregation_id, tag_id) VALUES ";
         $data = [];
@@ -205,8 +211,8 @@ class Mage_CatalogIndex_Model_Resource_Aggregation extends Mage_Core_Model_Resou
     /**
      * ProductCategoryPaths getter
      *
-     * @param list<int|string> $productIds
-     * @return list<string>
+     * @param list<int> $productIds
+     * @return list<string> the paths of the categories of the products
      */
     public function getProductCategoryPaths(array $productIds): array
     {

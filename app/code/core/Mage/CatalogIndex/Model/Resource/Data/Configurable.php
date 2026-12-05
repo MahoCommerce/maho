@@ -13,11 +13,11 @@ class Mage_CatalogIndex_Model_Resource_Data_Configurable extends Mage_CatalogInd
     /**
      * Prepare select statement before 'fetchLinkInformation' function result fetch
      *
-     * @param int|list<int|string> $id
-     * @param array<string, int|string> $additionalWheres
+     * @param list<int> $id the product IDs to find the links of
+     * @param array<string, int> $additionalWheres more column values that a link row must have, by column
      */
     #[\Override]
-    protected function _prepareLinkFetchSelect(int $store, string $table, string $idField, string $whereField, int|array $id, array $additionalWheres = []): void
+    protected function _prepareLinkFetchSelect(int $store, string $table, string $idField, string $whereField, array $id, array $additionalWheres = []): void
     {
         $this->_addAttributeFilter($this->_getLinkSelect(), 'required_options', 'l', $idField, $store, 0);
     }
