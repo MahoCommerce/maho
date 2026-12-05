@@ -111,6 +111,10 @@
                         <th class="label"><?= ($track['title'] ? $this->escapeHtml($track['title']) : $this->__('N/A')) ?>:</th>
                         <td class="value"><?= (isset($track['number']) ? $this->escapeHtml($track['number']) : '') ?></td>
                     </tr>
+                <?php elseif (is_string($track)): ?>
+                    <tr>
+                        <td class="value" colspan="2"><?= $this->escapeHtml($track) ?></td>
+                    </tr>
                 <?php endif ?>
                 </tbody>
             </table>
