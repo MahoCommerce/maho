@@ -24,12 +24,10 @@ class Mage_Catalog_Model_Resource_Product_Action extends Mage_Catalog_Model_Reso
     /**
      * Update attribute values for entity list per store
      *
-     * @param array $entityIds
-     * @param array $attrData
-     * @param int $storeId
-     * @return $this
+     * @param list<int> $entityIds
+     * @param array<string, mixed> $attrData The value of each attribute, by attribute code
      */
-    public function updateAttributes($entityIds, $attrData, $storeId)
+    public function updateAttributes(array $entityIds, array $attrData, int $storeId): static
     {
         $this->_attributeValuesToSave   = [];
         $this->_attributeValuesToDelete = [];
@@ -73,6 +71,7 @@ class Mage_Catalog_Model_Resource_Product_Action extends Mage_Catalog_Model_Reso
     /**
      * Update the "updated_at" field for all entity_ids passed
      *
+     * @param list<int> $entityIds
      * @throws Doctrine\DBAL\Exception
      */
     protected function _updateUpdatedAt(array $entityIds): void
