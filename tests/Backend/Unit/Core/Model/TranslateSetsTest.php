@@ -28,7 +28,7 @@ function translatorWithFixtureFiles(): Mage_Core_Model_Translate
         ];
 
         #[\Override]
-        public function getModulesConfig()
+        public function getModulesConfig(): array
         {
             return [
                 'Mage_First' => new \Maho\Simplexml\Element('<Mage_First><files><default>first.csv</default></files></Mage_First>'),
@@ -43,7 +43,7 @@ function translatorWithFixtureFiles(): Mage_Core_Model_Translate
         }
 
         #[\Override]
-        protected function _getFileData($file)
+        protected function _getFileData(string|false $file): array
         {
             return $this->files[$this->getConfig(self::CONFIG_KEY_AREA)][$file] ?? [];
         }
@@ -100,13 +100,13 @@ describe('Translator sets', function () {
             public int $fileReads = 0;
 
             #[\Override]
-            public function getModulesConfig()
+            public function getModulesConfig(): array
             {
                 return ['Mage_First' => new \Maho\Simplexml\Element('<Mage_First><files><default>first.csv</default></files></Mage_First>')];
             }
 
             #[\Override]
-            protected function _getFileData($file)
+            protected function _getFileData(string|false $file): array
             {
                 $this->fileReads++;
                 return [];

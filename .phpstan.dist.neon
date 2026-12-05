@@ -164,7 +164,6 @@ parameters:
                 - app/code/core/Mage/Core/Model/Store/Group.php
                 - app/code/core/Mage/Core/Model/System/Config/Source/Security/Referrer/Policy.php
                 - app/code/core/Mage/Core/Model/Template.php
-                - app/code/core/Mage/Core/Model/Translate.php
                 - app/code/core/Mage/Core/Model/Translate/String.php
                 - app/code/core/Mage/Core/Model/Url.php
                 - app/code/core/Mage/Core/Model/Url/Rewrite.php
