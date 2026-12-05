@@ -12,6 +12,11 @@
  * @phpstan-import-type TrackingData from Mage_Usa_Model_Shipping_Carrier_Abstract
  * @phpstan-import-type ShipmentLabel from Mage_Usa_Model_Shipping_Carrier_Abstract
  * @phpstan-import-type ContainerFilter from Mage_Usa_Model_Shipping_Carrier_Abstract
+ * @phpstan-import-type FedexRequest from Mage_Usa_Model_Shipping_Carrier_Fedex_RestClient
+ * @phpstan-import-type FedexResponse from Mage_Usa_Model_Shipping_Carrier_Fedex_RestClient
+ * @phpstan-import-type FedexRateReply from Mage_Usa_Model_Shipping_Carrier_Fedex_RestClient
+ * @phpstan-import-type FedexTrackResult from Mage_Usa_Model_Shipping_Carrier_Fedex_RestClient
+ * @phpstan-import-type FedexAddress from Mage_Usa_Model_Shipping_Carrier_Fedex_RestClient
  */
 class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carrier_Abstract implements Mage_Shipping_Model_Carrier_Interface
 {
@@ -247,7 +252,7 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
     /**
      * Forming request for rate estimation depending to the purpose
      *
-     * @return array<string, mixed> The JSON body of the rate request
+     * @return FedexRequest
      */
     protected function _formRateRequest(string $purpose): array
     {
@@ -324,7 +329,7 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
     /**
      * Makes remote request to the carrier and returns a response
      *
-     * @return array<string, mixed> The decoded JSON response
+     * @return FedexResponse
      */
     protected function _doRatesRequest(string $purpose): array
     {
@@ -403,7 +408,7 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
     /**
      * Prepare shipping rate result based on response
      *
-     * @param array<string, mixed> $response The decoded JSON response
+     * @param FedexResponse $response
      */
     protected function _prepareRateResponse(array $response): Mage_Shipping_Model_Rate_Result
     {
@@ -456,7 +461,7 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
     /**
      * Get origin based amount form response of rate estimation
      *
-     * @param array<string, mixed> $rate One entry of rateReplyDetails in the decoded JSON response
+     * @param FedexRateReply $rate
      */
     protected function _getRateAmountOriginBased(array $rate): ?float
     {
@@ -741,7 +746,7 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
     /**
      * Parse tracking response
      *
-     * @param array<string, mixed> $response The decoded JSON response
+     * @param FedexResponse $response
      */
     protected function _parseTrackingResponse(string $trackingValue, array $response): void
     {
@@ -781,7 +786,7 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
     /**
      * Flatten a REST trackResults entry into the shipping/tracking_result_status shape
      *
-     * @param array<string, mixed> $trackInfo One entry of trackResults in the decoded JSON response
+     * @param FedexTrackResult $trackInfo
      * @return TrackingData
      */
     protected function _extractTrackingData(array $trackInfo): array
@@ -858,7 +863,7 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
     /**
      * Render a REST address object as "City, State, Country"
      *
-     * @param array<string, mixed> $address An address object of the decoded JSON response
+     * @param FedexAddress $address
      */
     protected function _formatTrackingAddress(array $address): string
     {
@@ -918,7 +923,7 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
     /**
      * Form array with appropriate structure for shipment request
      *
-     * @return array<string, mixed> The JSON body of the shipment request
+     * @return FedexRequest
      */
     protected function _formShipmentRequest(\Maho\DataObject $request): array
     {

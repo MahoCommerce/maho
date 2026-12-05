@@ -8,6 +8,29 @@
 
 declare(strict_types=1);
 
+/**
+ * The response aliases name only the keys that the carrier reads. Their types are the types of the USPS API.
+ * The other keys of a response go unread to the cache and the debug log.
+ * A request body holds values of the shipping request object of any type. The client gives it unread to json_encode().
+ *
+ * @phpstan-type UspsRequest array<string, mixed>
+ * @phpstan-type UspsError array{errors?: list<array{message?: string, detail?: string}>, message?: string}
+ * @phpstan-type UspsRateOption array{totalBasePrice?: float|int, totalPrice?: float|int, rates?: list<array{description?: string}>}
+ * @phpstan-type UspsTrackingEvent array{eventType?: string, eventTimestamp?: string, eventCity?: string, eventState?: string, eventZIP?: string, eventCountry?: string}
+ * @phpstan-type UspsResponse array{
+ *     error?: UspsError,
+ *     pricingOptions?: list<array{shippingOptions?: list<array{rateOptions?: list<UspsRateOption>}>}>,
+ *     trackingEvents?: list<UspsTrackingEvent>,
+ *     statusSummary?: string,
+ *     paymentAuthorizationToken?: string,
+ *     labelImage?: string,
+ *     trackingNumber?: string,
+ *     internationalTrackingNumber?: string,
+ *     content?: string,
+ *     contentType?: string,
+ *     ...<string, mixed>,
+ * }
+ */
 class Mage_Usa_Model_Shipping_Carrier_Usps_RestClient
 {
     private const string BASE_URL_PRODUCTION = 'https://apis.usps.com';
@@ -32,8 +55,8 @@ class Mage_Usa_Model_Shipping_Carrier_Usps_RestClient
     /**
      * Get shipping options (all available rates including flat-rate containers)
      *
-     * @param array<string, mixed> $requestData The JSON body of the request
-     * @return array<string, mixed> The decoded JSON response
+     * @param UspsRequest $requestData
+     * @return UspsResponse
      */
     public function getShippingOptions(array $requestData): array
     {
@@ -47,7 +70,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps_RestClient
     /**
      * Get tracking information with detailed events
      *
-     * @return array<string, mixed> The decoded JSON response
+     * @return UspsResponse
      */
     public function getTracking(string $trackingNumber): array
     {
@@ -61,7 +84,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps_RestClient
     /**
      * Create payment authorization token
      *
-     * @param array<string, mixed> $paymentData The JSON body of the request
+     * @param UspsRequest $paymentData
      */
     public function createPaymentAuthorization(array $paymentData): string
     {
@@ -91,8 +114,8 @@ class Mage_Usa_Model_Shipping_Carrier_Usps_RestClient
     /**
      * Create domestic label
      *
-     * @param array<string, mixed> $labelData The JSON body of the request
-     * @return array<string, mixed> The decoded JSON response
+     * @param UspsRequest $labelData
+     * @return UspsResponse
      */
     public function createDomesticLabel(array $labelData): array
     {
@@ -111,8 +134,8 @@ class Mage_Usa_Model_Shipping_Carrier_Usps_RestClient
     /**
      * Create international label
      *
-     * @param array<string, mixed> $labelData The JSON body of the request
-     * @return array<string, mixed> The decoded JSON response
+     * @param UspsRequest $labelData
+     * @return UspsResponse
      */
     public function createInternationalLabel(array $labelData): array
     {
@@ -131,7 +154,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps_RestClient
     /**
      * Extract error message from USPS API error response
      *
-     * @param array<string, mixed> $errorData The decoded JSON response
+     * @param UspsResponse $errorData
      */
     private function extractErrorMessage(array $errorData): string
     {
@@ -162,9 +185,9 @@ class Mage_Usa_Model_Shipping_Carrier_Usps_RestClient
     /**
      * Make HTTP request to USPS REST API
      *
-     * @param array<string, mixed>|null $data The JSON body of the request
+     * @param UspsRequest|null $data
      * @param array<string, string> $additionalHeaders
-     * @return array<string, mixed> The decoded JSON response
+     * @return UspsResponse
      */
     private function makeRequest(string $method, string $endpoint, ?array $data, array $additionalHeaders = []): array
     {

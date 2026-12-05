@@ -11,6 +11,30 @@
 /**
  * @phpstan-import-type TrackingData from Mage_Usa_Model_Shipping_Carrier_Abstract
  * @phpstan-import-type ContainerFilter from Mage_Usa_Model_Shipping_Carrier_Abstract
+ * @phpstan-type UpsCharge array{CurrencyCode?: string, MonetaryValue?: string}
+ * @phpstan-type UpsRatedShipment array{
+ *     Service?: array{Code?: string},
+ *     NegotiatedRateCharges?: array{TotalChargesWithTaxes?: UpsCharge, TotalCharge?: UpsCharge},
+ *     TotalChargesWithTaxes?: UpsCharge,
+ *     TotalCharges?: UpsCharge,
+ * }
+ * @phpstan-type RateRequestData array{
+ *     '10_action': string,
+ *     '13_product': string,
+ *     '14_origCountry': ?string,
+ *     '15_origPostal': ?string,
+ *     origCity: ?string,
+ *     origRegionCode: ?string,
+ *     '19_destPostal': ?string,
+ *     '22_destCountry': ?string,
+ *     destRegionCode: ?string,
+ *     '23_weight': float,
+ *     '47_rate_chart': array{label: string, code: string}|null,
+ *     '48_container': ?string,
+ *     '49_residential': ?string,
+ *     serviceCode: ?string,
+ *     serviceDescription: string,
+ * }
  */
 class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrier_Abstract implements Mage_Shipping_Model_Carrier_Interface
 {
@@ -1170,7 +1194,7 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
     }
 
     /**
-     * @param array<array<string, mixed>> $items The data of the order items in the package
+     * @param array<array-key, array<string, string|int|float>> $items The data of each order item in the package
      */
     private function generateShipmentDescription(array $items): string
     {
@@ -1580,7 +1604,7 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
     /**
      * Processing rate for ship element
      *
-     * @param array<string, mixed> $shipElement One RatedShipment entry of the decoded JSON response
+     * @param UpsRatedShipment $shipElement One RatedShipment entry of the decoded JSON response
      * @param list<string> $allowedMethods
      * @param array<int, string> $allowedCurrencies
      * @param array<int|string, float> $costArr
@@ -1677,7 +1701,7 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
     /**
      * Setting common request params for Rate Request
      *
-     * @return array<string, mixed> The values of the rate request, by the name of the request parameter
+     * @return RateRequestData The values of the rate request, by the name of the request parameter
      */
     private function setQuoteRequestData(\Maho\DataObject $rowRequest): array
     {

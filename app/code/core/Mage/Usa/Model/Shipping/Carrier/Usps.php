@@ -10,6 +10,9 @@
 
 /**
  * @phpstan-import-type ContainerFilter from Mage_Usa_Model_Shipping_Carrier_Abstract
+ * @phpstan-import-type UspsRequest from Mage_Usa_Model_Shipping_Carrier_Usps_RestClient
+ * @phpstan-import-type UspsResponse from Mage_Usa_Model_Shipping_Carrier_Usps_RestClient
+ * @phpstan-import-type UspsTrackingEvent from Mage_Usa_Model_Shipping_Carrier_Usps_RestClient
  */
 class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carrier_Abstract implements Mage_Shipping_Model_Carrier_Interface
 {
@@ -469,7 +472,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
      * Build Shipping Options API request (for both domestic and international)
      * Uses mailClass: 'ALL' to get all available services in a single API call
      *
-     * @return array<string, mixed> The JSON body of the request
+     * @return UspsRequest
      */
     protected function buildShippingOptionsRequest(Maho\DataObject $r): array
     {
@@ -582,7 +585,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
     /**
      * Parse REST API response
      *
-     * @param array<string, mixed> $response The decoded JSON response
+     * @param UspsResponse $response
      */
     protected function _parseRestResponse(array $response): Mage_Shipping_Model_Rate_Result
     {
@@ -1096,7 +1099,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
     /**
      * Parse REST tracking response with detailed events
      *
-     * @param array<string, mixed> $response The decoded JSON response
+     * @param UspsResponse $response
      */
     protected function _parseRestTrackingResponse(string $trackingValue, array $response): void
     {
@@ -1144,9 +1147,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
                 ];
             }
 
-            if (!empty($progressDetail)) {
-                $tracking->setProgressdetail($progressDetail);
-            }
+            $tracking->setProgressdetail($progressDetail);
 
             $this->_result->append($tracking);
         } else {
@@ -1162,7 +1163,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
     /**
      * Format tracking event location
      *
-     * @param array<string, mixed> $event One entry of trackingEvents in the decoded JSON response
+     * @param UspsTrackingEvent $event
      */
     protected function formatTrackingLocation(array $event): string
     {
@@ -1577,7 +1578,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
     /**
      * Build domestic label request data
      *
-     * @return array<string, mixed> The JSON body of the request
+     * @return UspsRequest
      */
     protected function buildDomesticLabelRequest(\Maho\DataObject $request): array
     {
@@ -1664,7 +1665,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
     /**
      * Build international label request data
      *
-     * @return array<string, mixed> The JSON body of the request
+     * @return UspsRequest
      */
     protected function buildInternationalLabelRequest(\Maho\DataObject $request): array
     {
@@ -1797,7 +1798,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
     /**
      * Process label response from API
      *
-     * @param array<string, mixed> $response The decoded JSON response
+     * @param UspsResponse $response
      */
     protected function processLabelResponse(\Maho\DataObject $result, array $response): void
     {
