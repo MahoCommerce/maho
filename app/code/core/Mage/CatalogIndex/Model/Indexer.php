@@ -527,7 +527,7 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
      * Build Entity price filter
      *
      * @param iterable<Mage_Eav_Model_Entity_Attribute_Abstract> $attributes
-     * @param array<string, mixed> $values
+     * @param array<string, string|array<int|string, string>> $values
      * @param list<string|null> $filteredAttributes the codes of the attributes that the filter uses
      * @return array<string, Maho\Db\Select>
      */
@@ -610,7 +610,7 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
      * Build Entity filter
      *
      * @param iterable<Mage_Eav_Model_Entity_Attribute_Abstract> $attributes
-     * @param array<string, mixed> $values
+     * @param array<string, string|array<int|string, string>> $values
      * @param list<string|null> $filteredAttributes the codes of the attributes that the filter uses
      * @return array<string, Maho\Db\Select>
      */

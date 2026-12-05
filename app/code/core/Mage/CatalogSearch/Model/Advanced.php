@@ -17,13 +17,16 @@ declare(strict_types=1);
  *
  * @method Mage_CatalogSearch_Model_Resource_Advanced getResource()
  * @method Mage_CatalogSearch_Model_Resource_Advanced_Collection getCollection()
+ *
+ * @phpstan-type SearchValue string|array<int|string, string>
+ * @phpstan-type SearchCriteria array{name: ?string, value: string|false|array<int|string, string>}
  */
 class Mage_CatalogSearch_Model_Advanced extends Mage_Core_Model_Abstract
 {
     /**
      * User friendly search criteria list
      *
-     * @var list<array{name: ?string, value: mixed}>
+     * @var list<SearchCriteria>
      */
     protected array $_searchCriterias = [];
 
@@ -98,7 +101,7 @@ class Mage_CatalogSearch_Model_Advanced extends Mage_Core_Model_Abstract
     /**
      * Add advanced search filters to product collection
      *
-     * @param array<string, mixed> $values
+     * @param array<int|string, SearchValue> $values
      */
     public function addFilters(array $values): static
     {
@@ -193,11 +196,9 @@ class Mage_CatalogSearch_Model_Advanced extends Mage_Core_Model_Abstract
     /**
      * Add data about search criteria to object state
      *
-     * @param   Mage_Eav_Model_Entity_Attribute $attribute
-     * @param   mixed $value
-     * @return  $this
+     * @param SearchValue $value
      */
-    protected function _addSearchCriteria($attribute, $value)
+    protected function _addSearchCriteria(Mage_Eav_Model_Entity_Attribute $attribute, string|array $value): static
     {
         $name = $attribute->getStoreLabel();
 
@@ -206,8 +207,8 @@ class Mage_CatalogSearch_Model_Advanced extends Mage_Core_Model_Abstract
                 if (!empty($value['from']) || !empty($value['to'])) {
                     if (isset($value['currency'])) {
                         $currencyModel = Mage::getModel('directory/currency')->load($value['currency']);
-                        $from = $currencyModel->format($value['from'], [], false);
-                        $to = $currencyModel->format($value['to'], [], false);
+                        $from = $currencyModel->format((float) $value['from'], [], false);
+                        $to = $currencyModel->format((float) $value['to'], [], false);
                     } else {
                         $currencyModel = null;
                     }
@@ -260,7 +261,7 @@ class Mage_CatalogSearch_Model_Advanced extends Mage_Core_Model_Abstract
     /**
      * Returns prepared search criteria in text
      *
-     * @return list<array{name: ?string, value: mixed}>
+     * @return list<SearchCriteria>
      */
     public function getSearchCriterias(): array
     {

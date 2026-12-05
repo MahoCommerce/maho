@@ -10,6 +10,8 @@
 
 /**
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * @phpstan-type FilterItemData array{label: ?string, value: DbValue, count: DbValue}
+ * @phpstan-type AggregatedData list<DbValue>|list<FilterItemData>
  */
 class Mage_CatalogIndex_Model_Resource_Aggregation extends Mage_Core_Model_Resource_Db_Abstract
 {
@@ -38,7 +40,7 @@ class Mage_CatalogIndex_Model_Resource_Aggregation extends Mage_Core_Model_Resou
     /**
      * Get aggregated cache data by data key and store
      *
-     * @return array<int|string, mixed>
+     * @return AggregatedData
      */
     public function getCacheData(string $key, int|string|null $storeId): array
     {
@@ -56,7 +58,7 @@ class Mage_CatalogIndex_Model_Resource_Aggregation extends Mage_Core_Model_Resou
     /**
      * Save data to aggreagation table with tags relations
      *
-     * @param array<int|string, mixed> $data
+     * @param AggregatedData $data
      * @param list<string>|string $tags
      */
     public function saveCacheData(array $data, string $key, array|string $tags, int|string|null $storeId): static

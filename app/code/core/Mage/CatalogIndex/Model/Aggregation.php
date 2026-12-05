@@ -19,6 +19,8 @@ declare(strict_types=1);
  *
  * @method Mage_CatalogIndex_Model_Resource_Aggregation _getResource()
  * @method Mage_CatalogIndex_Model_Resource_Aggregation getResource()
+ *
+ * @phpstan-import-type AggregatedData from Mage_CatalogIndex_Model_Resource_Aggregation
  */
 class Mage_CatalogIndex_Model_Aggregation extends Mage_Core_Model_Abstract
 {
@@ -38,7 +40,7 @@ class Mage_CatalogIndex_Model_Aggregation extends Mage_Core_Model_Abstract
     /**
      * Get aggregated data by data key and store
      *
-     * @return array<int|string, mixed>|null
+     * @return AggregatedData|null
      */
     public function getCacheData(string $key, Mage_Core_Model_Store|int|string|null $store = null): ?array
     {
@@ -58,7 +60,7 @@ class Mage_CatalogIndex_Model_Aggregation extends Mage_Core_Model_Abstract
     /**
      * Save aggregation data to cache
      *
-     * @param array<int|string, mixed> $data
+     * @param AggregatedData $data
      * @param list<string> $tags
      */
     public function saveCacheData(array $data, string $key, array $tags, Mage_Core_Model_Store|int|string|null $store = null): static

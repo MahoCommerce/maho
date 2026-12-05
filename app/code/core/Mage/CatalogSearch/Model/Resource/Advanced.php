@@ -8,6 +8,10 @@
  * @package Mage_CatalogSearch
  */
 
+/**
+ * @phpstan-import-type SearchValue from Mage_CatalogSearch_Model_Advanced
+ * @phpstan-type SearchCondition string|array<int|string, string>|array{in_set: array<int|string, string>}|array{in: array<int|string, string>}|array{like: string}
+ */
 class Mage_CatalogSearch_Model_Resource_Advanced extends Mage_Core_Model_Resource_Db_Abstract
 {
     #[\Override]
@@ -45,8 +49,8 @@ class Mage_CatalogSearch_Model_Resource_Advanced extends Mage_Core_Model_Resourc
     /**
      * Prepare search condition for attribute
      *
-     * @param string|array<mixed> $value
-     * @return array<mixed>|string|false
+     * @param SearchValue $value
+     * @return SearchCondition|false
      */
     public function prepareCondition(
         Mage_Catalog_Model_Resource_Eav_Attribute $attribute,
@@ -79,7 +83,7 @@ class Mage_CatalogSearch_Model_Resource_Advanced extends Mage_Core_Model_Resourc
     /**
      * Add filter by attribute rated price
      *
-     * @param array{from: string, to: string, ...<array-key, mixed>} $value
+     * @param array{from: string, to: string, ...<int|string, string>} $value
      */
     public function addRatedPriceFilter(
         Mage_Catalog_Model_Resource_Product_Collection $collection,
@@ -112,7 +116,7 @@ class Mage_CatalogSearch_Model_Resource_Advanced extends Mage_Core_Model_Resourc
     /**
      * Add filter by indexable attribute
      *
-     * @param string|array<mixed> $value
+     * @param SearchValue $value
      */
     public function addIndexableAttributeModifiedFilter(
         Mage_Catalog_Model_Resource_Product_Collection $collection,
