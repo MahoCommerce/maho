@@ -110,11 +110,17 @@ class Mage_Admin_Model_Rules extends Mage_Core_Model_Abstract
         return $this->setData('resource_id', $value);
     }
 
+    /**
+     * @return list<string>|null
+     */
     public function getResources(): ?array
     {
         return $this->getData('resources');
     }
 
+    /**
+     * @param list<string>|null $value
+     */
     public function setResources(?array $value): static
     {
         return $this->setData('resources', $value);

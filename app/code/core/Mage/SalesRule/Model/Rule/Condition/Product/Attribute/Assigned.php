@@ -27,15 +27,15 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Attribute_Assigned extends Mag
 
     /**
      * Operator select options hash
-     * @var array
+     * @var array<string, string>
      */
-    protected $_operatorSelectOptionsHash = null;
+    protected array $_operatorSelectOptionsHash = [];
 
     /**
      * A cached options list
-     * @var array|null
+     * @var list<SelectOption>|null
      */
-    protected $_cachedOperatorSelectOptionsCache = null;
+    protected ?array $_cachedOperatorSelectOptionsCache = null;
 
     /**
      * Initialize and retrieve a helper instance

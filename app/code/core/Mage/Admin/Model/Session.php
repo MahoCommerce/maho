@@ -41,9 +41,10 @@ class Mage_Admin_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Class constructor
-     * @param array $parameters
+     *
+     * @param array{redirectPolicy?: Mage_Admin_Model_Redirectpolicy, response?: Mage_Core_Controller_Response_Http, factory?: Mage_Core_Model_Factory} $parameters
      */
-    public function __construct($parameters = [])
+    public function __construct(array $parameters = [])
     {
         parent::__construct();
         $this->_urlPolicy = (empty($parameters['redirectPolicy']))
@@ -376,6 +377,9 @@ class Mage_Admin_Model_Session extends Mage_Core_Model_Session_Abstract
         return $this->setData('active_tab_id', $value);
     }
 
+    /**
+     * @param array<string, mixed>|false|null $value
+     */
     public function setAttributeData(array|false|null $value): static
     {
         return $this->setData('attribute_data', $value);
