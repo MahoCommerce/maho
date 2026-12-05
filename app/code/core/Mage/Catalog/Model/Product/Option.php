@@ -21,13 +21,15 @@ declare(strict_types=1);
  * One value of a select option: its columns, its title and its price, by column name.
  * - option_type_id: the value ID, empty for a new value
  * - is_delete: '1' when the save deletes the value
- * @phpstan-type OptionValueRow array<string, string|int|float|bool|null>
+ * - scope: the fields that use the value of the default scope, by field name (admin form only)
+ * @phpstan-type OptionValueRow array{scope?: array<string, string>, ...<string, string|int|float|bool|null>}
  * One custom option: its columns, its title and its price, by column name.
  * - option_id: the option ID, empty for a new option
  * - is_delete: '1' when the save deletes the option
  * - previous_type: the type of the option before the change, which tells the save which value rows to delete
+ * - scope: the fields that use the value of the default scope, by field name (admin form only)
  * - values: the value rows of a select option
- * @phpstan-type OptionRow array{values?: array<array-key, OptionValueRow>, ...<string, string|int|float|bool|null>}
+ * @phpstan-type OptionRow array{scope?: array<string, string>, values?: array<array-key, OptionValueRow>, ...<string, string|int|float|bool|null>}
  *
  * @method Mage_Catalog_Model_Resource_Product_Option _getResource()
  * @method Mage_Catalog_Model_Resource_Product_Option getResource()
