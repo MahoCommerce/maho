@@ -87,23 +87,9 @@ class Mage_CatalogSearch_Model_Resource_Advanced extends Mage_Core_Model_Resourc
         array $value,
         int|float $rate = 1,
     ): bool {
-        $adapter = $this->_getReadAdapter();
-
-        $conditions = [];
-        if ((string) $value['from'] !== '') {
-            $conditions[] = $adapter->quoteInto(
-                'price_index.min_price %s * %s >= ?',
-                $value['from'],
-            );
-        }
-        if ((string) $value['to'] !== '') {
-            $conditions[] = $adapter->quoteInto(
-                'price_index.min_price %s * %s <= ?',
-                $value['to'],
-            );
-        }
-
-        if (!$conditions) {
+        $from = $value['from'];
+        $to = $value['to'];
+        if ($from === '' && $to === '') {
             return false;
         }
 
@@ -111,9 +97,13 @@ class Mage_CatalogSearch_Model_Resource_Advanced extends Mage_Core_Model_Resourc
         $select     = $collection->getSelect();
         $response = $this->_dispatchPreparePriceEvent($select);
         $additional = implode('', $response->getAdditionalCalculations());
+        $price = sprintf('price_index.min_price %s * %s', $additional, $rate);
 
-        foreach ($conditions as $condition) {
-            $select->where(sprintf($condition, $additional, $rate));
+        if ($from !== '') {
+            $select->where($price . ' >= ?', $from);
+        }
+        if ($to !== '') {
+            $select->where($price . ' <= ?', $to);
         }
 
         return true;
