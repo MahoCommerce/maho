@@ -101,10 +101,11 @@ class Db extends Collection
     /**
      * Add variable to bind list
      *
+     * @param string $name
      * @param mixed $value
      * @return $this
      */
-    public function addBindParam(string $name, $value): static
+    public function addBindParam($name, $value): static
     {
         $this->_bindParams[$name] = $value;
         return $this;
@@ -279,10 +280,11 @@ class Db extends Collection
     /**
      * Add select order to the beginning
      *
+     * @param string $field
      * @param string $direction
      * @return $this
      */
-    public function unshiftOrder(string $field, $direction = self::SORT_ORDER_DESC): static
+    public function unshiftOrder($field, $direction = self::SORT_ORDER_DESC): static
     {
         return $this->_setOrder($field, $direction, true);
     }
@@ -689,7 +691,7 @@ class Db extends Collection
      *
      * @return  $this
      */
-    public function printLogQuery($printQuery = false, $logQuery = false, ?string $sql = null): static
+    public function printLogQuery($printQuery = false, $logQuery = false, $sql = null): static
     {
         if ($printQuery) {
             echo $sql ?? $this->getSelect()->__toString();
@@ -819,11 +821,12 @@ class Db extends Collection
      * Add filter to Map
      *
      * @param string $filter
+     * @param string $alias
      * @param string $group default 'fields'
      *
      * @return $this
      */
-    public function addFilterToMap($filter, string $alias, string $group = 'fields'): static
+    public function addFilterToMap($filter, $alias, $group = 'fields'): static
     {
         if (is_null($this->_map)) {
             $this->_map = [$group => []];

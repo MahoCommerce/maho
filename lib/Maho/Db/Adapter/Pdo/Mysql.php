@@ -1792,10 +1792,11 @@ class Mysql extends AbstractPdoAdapter
     /**
      * Change table storage engine
      *
+     * @param string $tableName
      * @param string $engine
      * @param string $schemaName
      */
-    public function changeTableEngine(string $tableName, $engine, ?string $schemaName = null): \Maho\Db\Statement\Pdo\Mysql
+    public function changeTableEngine($tableName, $engine, $schemaName = null): \Maho\Db\Statement\Pdo\Mysql
     {
         $table = $this->quoteIdentifier($this->_getTableName($tableName, $schemaName));
         $sql   = sprintf('ALTER TABLE %s ENGINE=%s', $table, $engine);
@@ -2337,8 +2338,9 @@ class Mysql extends AbstractPdoAdapter
      * Get column definition from description
      *
      * @param  ColumnDescription $options
+     * @param  null|string $ddlType
      */
-    public function getColumnDefinitionFromDescribe($options, ?string $ddlType = null): string
+    public function getColumnDefinitionFromDescribe($options, $ddlType = null): string
     {
         $columnInfo = $this->getColumnCreateByDescribe($options);
         foreach ($columnInfo['options'] as $key => $value) {
@@ -2906,9 +2908,10 @@ class Mysql extends AbstractPdoAdapter
      * - 'null' / 'notnull' for empty strings
      * - 'eq' / 'neq' for non-empty strings
      *
+     * @param string $conditionKey
      * @param mixed $value
      */
-    protected function _transformStringSqlCondition(string $conditionKey, $value): string
+    protected function _transformStringSqlCondition($conditionKey, $value): string
     {
         $value = str_replace("\0", '', (string) $value);
         if ($value == '') {

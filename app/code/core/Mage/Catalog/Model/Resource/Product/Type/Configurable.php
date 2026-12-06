@@ -84,9 +84,10 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable extends Mage_Core_Mo
      * Return the IDs of the child products of $parentId that have no required options, in group 0 and by product ID
      *
      * @param int $parentId
+     * @param bool $required
      * @return array{0: array<int, int>}
      */
-    public function getChildrenIds($parentId, bool $required = true): array
+    public function getChildrenIds($parentId, $required = true): array
     {
         $select = $this->_getReadAdapter()->select()
             ->from(['l' => $this->getMainTable()], ['product_id', 'parent_id'])

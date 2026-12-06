@@ -1162,7 +1162,6 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
     /**
      * Retrieve temporary decimal index table name
      *
-     * @param string $table
      * @return string
      */
     #[\Override]

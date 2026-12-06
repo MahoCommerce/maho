@@ -268,7 +268,7 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
      * @param int $maxLength Maximum filename
      * @return string Truncated filename
      */
-    public function getShortFilename($filename, int $maxLength = 20)
+    public function getShortFilename($filename, $maxLength = 20)
     {
         if (strlen($filename) <= $maxLength) {
             return $filename;

@@ -81,7 +81,7 @@ class Mage_Reports_Model_Resource_Product_Lowstock_Collection extends Mage_Repor
      * @param string $alias
      * @return $this
      */
-    protected function _addInventoryItemFieldToSelect($field, ?string $alias = null): static
+    protected function _addInventoryItemFieldToSelect($field, $alias = null): static
     {
         if (empty($alias)) {
             $alias = $field;

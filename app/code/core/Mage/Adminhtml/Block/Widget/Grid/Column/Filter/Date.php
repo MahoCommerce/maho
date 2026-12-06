@@ -144,9 +144,10 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Date extends Mage_Adminhtml
      * Convert given date to default (UTC) timezone
      *
      * @param string $date
+     * @param string $locale
      * @return string|null
      */
-    protected function _convertDate($date, string $locale)
+    protected function _convertDate($date, $locale)
     {
         if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
             // Validate that the date is actually valid (not just format)

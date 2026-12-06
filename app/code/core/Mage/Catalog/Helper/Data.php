@@ -493,9 +493,10 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @param int|Mage_Catalog_Model_Product $product
      * @param int|string|null $visibility Check displaying price in concrete place (by default generally)
+     * @param bool $checkAssociatedItems
      * @return bool
      */
-    public function canApplyMsrp($product, int|string|null $visibility = null, bool $checkAssociatedItems = true)
+    public function canApplyMsrp($product, $visibility = null, $checkAssociatedItems = true)
     {
         if (!$this->isMsrpEnabled()) {
             return false;

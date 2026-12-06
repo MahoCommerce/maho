@@ -255,7 +255,6 @@ class Mage_Catalog_Helper_Image extends Mage_Core_Helper_Abstract implements \St
     }
 
     /**
-     * @param int $alphaOpacity
      * @return $this
      */
     #[\Deprecated(message: 'the output format decides whether transparency stays', since: '26.11')]

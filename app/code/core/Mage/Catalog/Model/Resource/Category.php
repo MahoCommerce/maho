@@ -608,10 +608,11 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      * Return entities where attribute value is
      *
      * @param array<int> $entityIdsFilter the category IDs to check
+     * @param Mage_Eav_Model_Entity_Attribute $attribute
      * @param BindValue $expectedValue
      * @return list<int> the IDs of $entityIdsFilter whose attribute has the value $expectedValue
      */
-    public function findWhereAttributeIs(array $entityIdsFilter, Mage_Eav_Model_Entity_Attribute $attribute, $expectedValue): array
+    public function findWhereAttributeIs(array $entityIdsFilter, $attribute, $expectedValue): array
     {
         $bind = [
             'attribute_id' => $attribute->getId(),
@@ -1054,10 +1055,12 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      * Process positions of old parent category children and new parent category children.
      * Get position for moved category
      *
+     * @param Mage_Catalog_Model_Category $category
+     * @param Mage_Catalog_Model_Category $newParent
      * @param null|int $afterCategoryId
      * @return int
      */
-    protected function _processPositions(Mage_Catalog_Model_Category $category, Mage_Catalog_Model_Category $newParent, $afterCategoryId): int|float
+    protected function _processPositions($category, $newParent, $afterCategoryId): int|float
     {
         $table          = $this->getEntityTable();
         $adapter        = $this->_getWriteAdapter();

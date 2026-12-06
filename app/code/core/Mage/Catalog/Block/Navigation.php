@@ -170,8 +170,10 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
 
     /**
      * Return item position representation in menu tree
+     *
+     * @param int $level
      */
-    protected function _getItemPosition(int $level): string
+    protected function _getItemPosition($level): string
     {
         if ($level == 0) {
             $zeroLevelPosition = isset($this->_itemLevelPositions[$level]) ? $this->_itemLevelPositions[$level] + 1 : 1;
@@ -206,13 +208,13 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
      */
     protected function _renderCategoryMenuItemHtml(
         $category,
-        int $level = 0,
-        bool $isLast = false,
-        bool $isFirst = false,
-        bool $isOutermost = false,
-        string $outermostItemClass = '',
-        string $childrenWrapClass = '',
-        bool $noEventAttributes = false,
+        $level = 0,
+        $isLast = false,
+        $isFirst = false,
+        $isOutermost = false,
+        $outermostItemClass = '',
+        $childrenWrapClass = '',
+        $noEventAttributes = false,
     ): string {
         if (!$category->getIsActive()) {
             return '';

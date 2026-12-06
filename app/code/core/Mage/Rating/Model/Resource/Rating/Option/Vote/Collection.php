@@ -71,7 +71,6 @@ class Mage_Rating_Model_Resource_Rating_Option_Vote_Collection extends Mage_Core
     /**
      * Add rating info to select
      *
-     * @param int $storeId
      * @return $this
      */
     public function addRatingInfo(?int $storeId = null): static

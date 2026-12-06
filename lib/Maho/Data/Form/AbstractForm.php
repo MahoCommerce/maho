@@ -48,10 +48,11 @@ abstract class AbstractForm extends \Maho\DataObject
     }
 
     /**
+     * @param string $type
      * @param string $className
      * @return $this
      */
-    public function addType(string $type, $className): static
+    public function addType($type, $className): static
     {
         $this->_types[$type] = $className;
         return $this;
@@ -145,9 +146,11 @@ abstract class AbstractForm extends \Maho\DataObject
     }
 
     /**
+     * @param string $elementId
      * @param ElementConfig $config
+     * @param bool|string|null $after
      */
-    public function addFieldset(string $elementId, $config, bool|string|null $after = false): Element\Fieldset
+    public function addFieldset($elementId, $config, $after = false): Element\Fieldset
     {
         $element = new Element\Fieldset($config);
         $element->setId($elementId);
@@ -156,9 +159,10 @@ abstract class AbstractForm extends \Maho\DataObject
     }
 
     /**
+     * @param string $elementId
      * @param ElementConfig $config
      */
-    public function addColumn(string $elementId, $config): Element\Column
+    public function addColumn($elementId, $config): Element\Column
     {
         $element = new Element\Column($config);
         $element->setForm($this)

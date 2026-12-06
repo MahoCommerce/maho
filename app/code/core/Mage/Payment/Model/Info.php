@@ -138,7 +138,6 @@ class Mage_Payment_Model_Info extends Mage_Core_Model_Abstract
     /**
      * Unsetter for entire additional_information value or one of its element by key
      *
-     * @param string $key
      * @return $this
      */
     public function unsAdditionalInformation(?string $key = null)
@@ -153,8 +152,6 @@ class Mage_Payment_Model_Info extends Mage_Core_Model_Abstract
 
     /**
      * Check whether there is additional information by specified key
-     *
-     * @param string $key
      */
     public function hasAdditionalInformation(?string $key = null): bool
     {

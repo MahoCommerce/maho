@@ -607,8 +607,10 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
      * Find first menu item that user is able to access
      *
      * @param Mage_Core_Model_Config_Element|\Maho\Simplexml\Element $parent
+     * @param string $path
+     * @param int $level
      */
-    public function findFirstAvailableMenu($parent = null, string $path = '', int $level = 0): string
+    public function findFirstAvailableMenu($parent = null, $path = '', $level = 0): string
     {
         if ($parent == null) {
             $parent = Mage::getSingleton('admin/config')->getAdminhtmlConfig()->getNode('menu');

@@ -133,10 +133,12 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
     /**
      * Public wrapper for protected _updateButton method
      *
+     * @param string $id
+     * @param string $key
      * @param mixed $data
      * @return $this
      */
-    public function updateButton(string $id, string $key, $data): static
+    public function updateButton($id, $key, $data): static
     {
         return $this->_updateButton($id, $key, $data);
     }

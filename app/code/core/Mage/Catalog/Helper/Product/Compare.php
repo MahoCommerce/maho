@@ -289,8 +289,9 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
      * Retrieve url for adding product to conpare list with or without Form Key
      *
      * @param Mage_Catalog_Model_Product $product
+     * @param bool $addFormKey
      */
-    public function getAddUrlCustom($product, bool $addFormKey = true): string
+    public function getAddUrlCustom($product, $addFormKey = true): string
     {
         if (!$this->isEnabled()) {
             return '';
@@ -317,8 +318,9 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
      * Retrieve add to cart url with or without Form Key
      *
      * @param Mage_Catalog_Model_Product $product
+     * @param bool $addFormKey
      */
-    public function getAddToCartUrlCustom($product, bool $addFormKey = true): string
+    public function getAddToCartUrlCustom($product, $addFormKey = true): string
     {
         $beforeCompareUrl = $this->_catalogSession->getBeforeCompareUrl();
         $params = [

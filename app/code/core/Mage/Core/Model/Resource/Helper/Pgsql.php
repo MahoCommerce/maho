@@ -26,10 +26,11 @@ class Mage_Core_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Hel
     /**
      * Returns analytic expression for database column
      *
+     * @param string $column
      * @param string|array<string|Maho\Db\Expr>|null $groupAliasName
      * @param string $orderBy
      */
-    public function prepareColumn(string $column, $groupAliasName = null, ?string $orderBy = null): \Maho\Db\Expr
+    public function prepareColumn($column, $groupAliasName = null, $orderBy = null): \Maho\Db\Expr
     {
         return new Maho\Db\Expr((string) $column);
     }
@@ -48,7 +49,7 @@ class Mage_Core_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Hel
      * @param string $table
      * @param list<string> $fields the columns of $table that the select fills, in the order of the select
      */
-    public function getInsertFromSelectUsingAnalytic(\Maho\Db\Select $select, $table, array $fields): string
+    public function getInsertFromSelectUsingAnalytic(\Maho\Db\Select $select, $table, $fields): string
     {
         return $select->insertFromSelect($table, $fields);
     }
@@ -179,7 +180,6 @@ class Mage_Core_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Hel
     /**
      * Prepare select column list
      *
-     * @param string $groupByCondition
      * @return array<int|string, array{0: string|null, 1: string|\Maho\Db\Expr, 2: string|null}> the columns of $select
      *         as [table alias, column or expression, column alias]: by upper-case column alias, or by position
      *         when the select has no FROM part

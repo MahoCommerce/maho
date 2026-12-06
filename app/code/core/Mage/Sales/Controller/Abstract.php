@@ -39,8 +39,6 @@ abstract class Mage_Sales_Controller_Abstract extends Mage_Core_Controller_Front
 
     /**
      * Try to load valid order by order_id and register it
-     *
-     * @param int $orderId
      */
     protected function _loadValidOrder(?int $orderId = null): bool
     {

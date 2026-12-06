@@ -527,7 +527,6 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
     /**
      * Process void notification
      *
-     * @param float $amount
      * @return $this
      * @see self::_void()
      */
@@ -1021,7 +1020,6 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      *       the amount void amount, for informational purposes.
      * Updates payment totals, updates order status and adds proper comments
      *
-     * @param float $amount
      * @return $this
      */
     protected function _void(bool $isOnline, ?float $amount = null, string $gatewayCallback = 'void'): static
@@ -1159,7 +1157,6 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
     /**
      * Public access to _addTransaction method
      *
-     * @param Mage_Sales_Model_Abstract $salesDocument
      * @return null|Mage_Sales_Model_Order_Payment_Transaction
      */
     public function addTransaction(string $type, ?Mage_Sales_Model_Abstract $salesDocument = null, bool $failsafe = false, ?string $message = null)
@@ -1219,8 +1216,6 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
 
     /**
      * Check transaction existence by specified transaction id
-     *
-     * @param string $txnId
      */
     protected function _isTransactionExists(?string $txnId = null): bool
     {
@@ -1232,9 +1227,10 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * Append transaction ID (if any) message to the specified message
      *
      * @param Mage_Sales_Model_Order_Payment_Transaction|string|null $transaction
+     * @param string $message
      * @return string
      */
-    protected function _appendTransactionToMessage($transaction, string $message)
+    protected function _appendTransactionToMessage($transaction, $message)
     {
         if ($transaction) {
             $txnId = is_object($transaction) ? $transaction->getHtmlTxnId() : $transaction;
@@ -1265,9 +1261,10 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * Round up and cast specified amount to float or string
      *
      * @param string|float $amount
+     * @param bool $asFloat
      * @return string|float
      */
-    protected function _formatAmount($amount, bool $asFloat = false)
+    protected function _formatAmount($amount, $asFloat = false)
     {
         $amount = Mage::app()->getStore()->roundPrice($amount);
         return $asFloat ? $amount : (string) $amount;
@@ -1276,9 +1273,10 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
     /**
      * Format price with currency sign
      * @param float $amount
+     * @param null|string $currency
      * @return string
      */
-    protected function _formatPrice($amount, ?string $currency = null)
+    protected function _formatPrice($amount, $currency = null)
     {
         return $this->getOrder()->getBaseCurrency()->formatTxt(
             $amount,
@@ -1289,9 +1287,10 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
     /**
      * Find one transaction by ID or type
      * @param string|false|null $txnId
+     * @param string|false $txnType
      * @return Mage_Sales_Model_Order_Payment_Transaction|false
      */
-    protected function _lookupTransaction($txnId, false|string $txnType = false)
+    protected function _lookupTransaction($txnId, $txnType = false)
     {
         if (!$txnId) {
             if ($txnType && $this->getId()) {
@@ -1365,9 +1364,10 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * Update transaction ids for further processing
      * If no transactions were set before invoking, may generate an "offline" transaction id
      *
+     * @param string $type
      * @param Mage_Sales_Model_Order_Payment_Transaction|false $transactionBasedOn
      */
-    protected function _generateTransactionId(string $type, $transactionBasedOn = false): void
+    protected function _generateTransactionId($type, $transactionBasedOn = false): void
     {
         if (!$this->getParentTransactionId() && !$this->getTransactionId() && $transactionBasedOn) {
             $this->setParentTransactionId($transactionBasedOn->getTxnId());

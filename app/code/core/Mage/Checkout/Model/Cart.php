@@ -242,10 +242,11 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
      * Add the product that the shopper names to the cart of the session, with the checks of
      * Mage_Checkout_Service_Cart::getRequestedProduct(). A variant goes to the cart as its configurable parent.
      *
+     * @param int|Mage_Catalog_Model_Product $productInfo
      * @param mixed $requestInfo
      * @throws Mage_Core_Exception
      */
-    public function addRequestedProduct(Mage_Catalog_Model_Product|int $productInfo, $requestInfo = null): static
+    public function addRequestedProduct($productInfo, $requestInfo = null): static
     {
         $request = $this->_getProductRequest($requestInfo);
         $product = $this->_getService()->getRequestedProduct($this->getQuote(), $this->_getProduct($productInfo), $request);

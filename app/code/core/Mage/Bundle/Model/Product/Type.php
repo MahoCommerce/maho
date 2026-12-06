@@ -100,10 +100,11 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
      * ]
      *
      * @param int $parentId
+     * @param bool $required
      * @return array<int, array<int, int>>
      */
     #[\Override]
-    public function getChildrenIds($parentId, bool $required = true): array
+    public function getChildrenIds($parentId, $required = true): array
     {
         return Mage::getResourceSingleton('bundle/selection')
             ->getChildrenIds($parentId, $required);
@@ -123,7 +124,6 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     /**
      * Return product sku based on sku_type attribute
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return string
      */
     #[\Override]
@@ -151,7 +151,6 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     /**
      * Return product weight based on weight_type attribute
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return float
      */
     #[\Override]
@@ -565,9 +564,10 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
      * Prepare Quote Item Quantity
      *
      * @param mixed $qty
+     * @param Mage_Catalog_Model_Product|null $product
      */
     #[\Override]
-    public function prepareQuoteItemQty($qty, ?Mage_Catalog_Model_Product $product = null): float
+    public function prepareQuoteItemQty($qty, $product = null): float
     {
         return (int) $qty;
     }
@@ -1017,7 +1017,6 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
      * Retrieve additional searchable data from type instance
      * Using based on product id and store_id data
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return list<string>
      */
     #[\Override]
@@ -1038,7 +1037,6 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     /**
      * Check if product can be bought
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return $this
      * @throws Mage_Core_Exception
      */
@@ -1094,7 +1092,6 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
      * Retrieve products divided into groups required to purchase
      * At least one product in each group has to be purchased
      *
-     * @param  Mage_Catalog_Model_Product $product
      * @return list<list<Mage_Catalog_Model_Product>>
      */
     #[\Override]
@@ -1158,10 +1155,11 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     /**
      * Check if Minimum Advertise Price is enabled at least in one option
      *
+     * @param Mage_Catalog_Model_Product $product
      * @param int $visibility
      */
     #[\Override]
-    public function isMapEnabledInOptions(Mage_Catalog_Model_Product $product, $visibility = null): null
+    public function isMapEnabledInOptions($product, $visibility = null): null
     {
         return null;
     }

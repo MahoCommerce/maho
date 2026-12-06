@@ -617,8 +617,6 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Load config section cached data
-     *
-     * @return false|SimpleXMLElement
      */
     protected function _loadSectionCache(string $sectionName): false|\SimpleXMLElement
     {
@@ -1157,9 +1155,6 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Get temporary data directory name
-     *
-     * @param   string $path
-     * @return  false|string
      */
     public function getVarDir(?string $path = null, string $type = 'var'): false|string
     {
@@ -1178,9 +1173,10 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Get module directory by directory type
      *
+     * @param   string $type
      * @param   string $moduleName
      */
-    public function getModuleDir(string $type, $moduleName): string
+    public function getModuleDir($type, $moduleName): string
     {
         $codePool = (string) $this->getModuleConfig($moduleName)->codePool;
         $dir = $this->getOptions()->getCodeDir() . DS . $codePool . DS . uc_words($moduleName, DS);
@@ -1382,7 +1378,6 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Retrieve resource helper instance
      *
-     * @return Mage_Core_Model_Resource_Helper_Abstract|false
      * @see Mage_Core_Model_Config::getResourceHelperInstance()
      */
     #[\Deprecated(message: 'Use getResourceHelperInstance() method instead')]
@@ -1484,8 +1479,6 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Get connection configuration
-     *
-     * @return false|Mage_Core_Model_Config_Element
      */
     public function getResourceConnectionConfig(string $name): false|Mage_Core_Model_Config_Element
     {
@@ -1622,11 +1615,13 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Save config value to DB
      *
+     * @param string $path
      * @param string $value
+     * @param string $scope
      * @param int $scopeId
      * @return $this
      */
-    public function saveConfig(string $path, $value, string $scope = 'default', $scopeId = 0): static
+    public function saveConfig($path, $value, $scope = 'default', $scopeId = 0): static
     {
         $resource = $this->getResourceModel();
         $resource->saveConfig(rtrim($path, '/'), $value, $scope, $scopeId);
@@ -1707,8 +1702,6 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Get factory class name for a resource
-     *
-     * @return string|false
      */
     protected function _getResourceModelFactoryClassName(string $modelClass): false|string
     {

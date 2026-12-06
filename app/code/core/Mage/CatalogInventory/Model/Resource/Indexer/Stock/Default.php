@@ -240,7 +240,6 @@ class Mage_CatalogInventory_Model_Resource_Indexer_Stock_Default extends Mage_Ca
     /**
      * Retrieve temporary index table name
      *
-     * @param string $table
      * @return string
      */
     #[\Override]

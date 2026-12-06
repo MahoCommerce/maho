@@ -111,10 +111,13 @@ abstract class Mage_Sitemap_Model_Resource_Catalog_Abstract extends Mage_Core_Mo
     /**
      * Add attribute to filter
      *
+     * @param int $storeId
+     * @param string $attributeCode
      * @param mixed $value
+     * @param string $type
      * @return Maho\Db\Select|false
      */
-    protected function _addFilter(int $storeId, string $attributeCode, $value, string $type = '='): Maho\Db\Select|false
+    protected function _addFilter($storeId, $attributeCode, $value, $type = '='): Maho\Db\Select|false
     {
         if (!isset($this->_attributesCache[$attributeCode])) {
             $this->_loadAttribute($attributeCode);
@@ -218,6 +221,8 @@ abstract class Mage_Sitemap_Model_Resource_Catalog_Abstract extends Mage_Core_Mo
 
     /**
      * Loads attribute by given attribute_code
+     *
+     * @param string $attributeCode
      */
-    abstract protected function _loadAttribute(string $attributeCode): Mage_Sitemap_Model_Resource_Catalog_Abstract;
+    abstract protected function _loadAttribute($attributeCode): Mage_Sitemap_Model_Resource_Catalog_Abstract;
 }

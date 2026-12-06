@@ -594,7 +594,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
      * @param   string $moveTo
      * @param   int|float|null $qty null moves the full quantity of the item
      */
-    public function moveQuoteItem($item, $moveTo, float|int|null $qty = null): static
+    public function moveQuoteItem($item, $moveTo, $qty = null): static
     {
         $item = $this->_getQuoteItem($item);
         if ($item) {

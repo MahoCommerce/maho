@@ -130,10 +130,11 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
     /**
      * Add entity filter
      *
+     * @param int|string $entity
      * @param int $pkValue
      * @return $this
      */
-    public function addEntityFilter(int|string $entity, $pkValue): static
+    public function addEntityFilter($entity, $pkValue): static
     {
         if (is_numeric($entity)) {
             $this->addFilter(

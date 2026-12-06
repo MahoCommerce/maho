@@ -61,9 +61,10 @@ abstract class Mage_Core_Helper_Abstract
      * Saving cache
      *
      * @param mixed $data
+     * @param string $id
      * @param list<string> $tags
      */
-    protected function _saveCache($data, string $id, array $tags = [], ?int $lifeTime = null): Mage_Core_Helper_Abstract
+    protected function _saveCache($data, $id, array $tags = [], ?int $lifeTime = null): Mage_Core_Helper_Abstract
     {
         Mage::app()->saveCache($data, $id, $tags, $lifeTime);
         return $this;
@@ -320,9 +321,10 @@ abstract class Mage_Core_Helper_Abstract
      * Use $addSlashes = false for escaping js that inside html attribute (onClick, onSubmit etc)
      *
      * @param string $data
+     * @param bool $addSlashes
      * @return string
      */
-    public function quoteEscape($data, bool $addSlashes = false)
+    public function quoteEscape($data, $addSlashes = false)
     {
         if (!$data) {
             return $data;

@@ -43,7 +43,7 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
      * @param string $storeCode
      * @return \Maho\Simplexml\Element
      */
-    public function getSections($sectionCode = null, ?string $websiteCode = null, ?string $storeCode = null)
+    public function getSections($sectionCode = null, $websiteCode = null, $storeCode = null)
     {
         if (empty($this->_sections)) {
             $this->_initSectionsAndTabs();
@@ -217,8 +217,6 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
     /**
      * System configuration section, fieldset or field label getter
      *
-     * @param string $groupName
-     * @param string $fieldName
      * @return string
      */
     public function getSystemConfigNodeLabel(string $sectionName, ?string $groupName = null, ?string $fieldName = null)

@@ -141,9 +141,10 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
      * Formats price
      *
      * @param float $price
+     * @param bool $includeContainer
      * @return string
      */
-    public function formatPrice($price, bool $includeContainer = true)
+    public function formatPrice($price, $includeContainer = true)
     {
         return Mage::app()->getStore()->formatPrice($price, $includeContainer);
     }
@@ -174,7 +175,7 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
      * @param   string                      $format   See Mage_Core_Model_Locale::FORMAT_TYPE_* constants
      * @param   bool                        $withTime Whether to include time
      */
-    public function formatDate($date = null, $format = Mage_Core_Model_Locale::FORMAT_TYPE_SHORT, bool $withTime = false): string
+    public function formatDate($date = null, $format = Mage_Core_Model_Locale::FORMAT_TYPE_SHORT, $withTime = false): string
     {
         return $this->formatTimezoneDate($date, $format, $withTime);
     }
@@ -795,8 +796,9 @@ XML;
      * Check whether specified country is in EU countries list
      *
      * @param string $countryCode
+     * @param null|int $storeId
      */
-    public function isCountryInEU($countryCode, ?int $storeId = null): bool
+    public function isCountryInEU($countryCode, $storeId = null): bool
     {
         $euCountries = explode(',', Mage::getStoreConfig(self::XML_PATH_EU_COUNTRIES_LIST, $storeId));
         return in_array($countryCode, $euCountries);

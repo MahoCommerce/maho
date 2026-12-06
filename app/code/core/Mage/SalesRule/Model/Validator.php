@@ -799,9 +799,11 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
     /**
      * Round the amount with deltas collected
      *
+     * @param string $key
+     * @param float $amount
      * @param Mage_Core_Model_Store $store
      */
-    protected function _roundWithDeltas(string $key, float $amount, $store): float
+    protected function _roundWithDeltas($key, $amount, $store): float
     {
         return $this->roundDiscountWithDelta((float) $amount, (string) $key, $store, $this->_roundingDeltas);
     }
@@ -809,9 +811,11 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
     /**
      * Round the amount with deltas collected
      *
+     * @param string $key
+     * @param float $amount
      * @param Mage_Core_Model_Store $store
      */
-    protected function _roundWithDeltasForBase(string $key, float $amount, $store): float
+    protected function _roundWithDeltasForBase($key, $amount, $store): float
     {
         return $this->roundDiscountWithDelta((float) $amount, (string) $key, $store, $this->_baseRoundingDeltas);
     }

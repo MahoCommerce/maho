@@ -257,9 +257,11 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
      *
      * @param float $basePrice
      * @param float $price
+     * @param bool $strong
+     * @param string $separator
      * @return string
      */
-    public function displayPrices($basePrice, $price, bool $strong = false, string $separator = '<br>')
+    public function displayPrices($basePrice, $price, $strong = false, $separator = '<br>')
     {
         return $this->displayRoundedPrices($basePrice, $price, 2, $strong, $separator);
     }
@@ -270,9 +272,11 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
      * @param   float $basePrice
      * @param   float $price
      * @param   int $precision
+     * @param   bool $strong
+     * @param   string $separator
      * @return  string
      */
-    public function displayRoundedPrices($basePrice, $price, $precision = 2, bool $strong = false, string $separator = '<br>')
+    public function displayRoundedPrices($basePrice, $price, $precision = 2, $strong = false, $separator = '<br>')
     {
         if ($this->getOrder()->isCurrencyDifferent()) {
             $res = '';

@@ -74,7 +74,6 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
     /**
      * Sets website Id
      *
-     * @param  int $websiteId
      * @return $this
      */
     public function setWebsiteId(?int $websiteId = null): static
@@ -224,9 +223,6 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
 
     /**
      * Returns custom currency symbol by currency code and locale
-     *
-     * @param  string $localeCode
-     * @return false|string
      */
     public function getCurrencySymbol(string $currencyCode, ?string $localeCode = null): string|false
     {

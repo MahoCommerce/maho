@@ -67,9 +67,7 @@ class Mage_Core_Model_Date
     /**
      * Forms GMT date
      *
-     * @param  string $format
      * @param  int|string $input date in current timezone
-     * @return false|string
      */
     #[\Deprecated(message: <<<'TXT'
     since 26.5 For DB-bound strings use Mage::app()->getLocale()->formatDateForDb('now')
@@ -112,7 +110,6 @@ class Mage_Core_Model_Date
      * Forms GMT timestamp
      *
      * @param  int|string $input date in current timezone
-     * @return string|false|int
      */
     #[\Deprecated(message: <<<'TXT'
     since 26.5 For "now" use the native time() — Unix epochs are timezone-agnostic.

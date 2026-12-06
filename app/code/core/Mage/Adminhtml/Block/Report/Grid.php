@@ -391,11 +391,12 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
     /**
      * Add new export type to grid
      *
+     * @param   string $url
      * @param   string $label
      * @return $this
      */
     #[\Override]
-    public function addExportType(string $url, $label): static
+    public function addExportType($url, $label): static
     {
         $this->_exportTypes[] = new \Maho\DataObject(
             [

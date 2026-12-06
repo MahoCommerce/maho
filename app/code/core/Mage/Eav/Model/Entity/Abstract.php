@@ -439,7 +439,6 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
     /**
      * Retrieve partial load flag
      *
-     * @param bool $flag
      * @return bool
      */
     public function isPartialLoad(?bool $flag = null)
@@ -454,7 +453,6 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
     /**
      * Retrieve partial save flag
      *
-     * @param bool $flag
      * @return bool
      */
     public function isPartialSave(?bool $flag = null)

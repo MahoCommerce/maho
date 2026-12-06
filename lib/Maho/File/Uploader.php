@@ -290,8 +290,9 @@ class Uploader
      * Move files from TMP folder into destination folder
      *
      * @param string $tmpPath
+     * @param string $destPath
      */
-    protected function _moveFile($tmpPath, string $destPath): bool
+    protected function _moveFile($tmpPath, $destPath): bool
     {
         return move_uploaded_file($tmpPath, $destPath);
     }

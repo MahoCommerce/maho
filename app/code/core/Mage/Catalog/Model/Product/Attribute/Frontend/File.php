@@ -31,8 +31,6 @@ class Mage_Catalog_Model_Product_Attribute_Frontend_File extends Mage_Eav_Model_
 
     /**
      * Get file name without path
-     *
-     * @return string|false
      */
     public function getFileName(Maho\DataObject $object): string|false
     {

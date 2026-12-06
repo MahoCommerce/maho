@@ -19,7 +19,6 @@ class Mage_Core_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Load configuration values into xml config object
      *
-     * @param string $condition
      * @return $this
      */
     public function loadToXml(Mage_Core_Model_Config $xmlConfig, ?string $condition = null): static
@@ -146,11 +145,13 @@ class Mage_Core_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Save config value
      *
+     * @param string $path
      * @param string $value
+     * @param string $scope
      * @param int $scopeId
      * @return $this
      */
-    public function saveConfig(string $path, $value, string $scope, $scopeId): static
+    public function saveConfig($path, $value, $scope, $scopeId): static
     {
         $writeAdapter = $this->_getWriteAdapter();
         $select = $writeAdapter->select()

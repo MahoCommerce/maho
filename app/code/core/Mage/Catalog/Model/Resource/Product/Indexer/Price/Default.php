@@ -637,7 +637,6 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Default extends Mage_Cat
     /**
      * Retrieve temporary index table name
      *
-     * @param string $table
      * @return string
      */
     #[\Override]

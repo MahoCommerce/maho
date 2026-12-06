@@ -232,7 +232,6 @@ class Mage_Adminhtml_Block_Urlrewrite_Edit extends Mage_Adminhtml_Block_Widget_C
     /**
      * Update layout by specified mode code
      *
-     * @param string $mode
      * @return $this
      * @see Mage_Adminhtml_Block_Urlrewrite_Selector
      */

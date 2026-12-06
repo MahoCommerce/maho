@@ -169,7 +169,6 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav extends Mage_Catalog_Model
     /**
      * Retrieve temporary source index table name
      *
-     * @param string $table
      * @return string
      */
     #[\Override]

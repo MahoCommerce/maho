@@ -21,9 +21,10 @@ class Mage_Index_Model_Resource_Process extends Mage_Core_Model_Resource_Db_Abst
      *
      * @param int $processId
      * @param int $eventId
+     * @param string $status
      * @return $this
      */
-    public function updateEventStatus($processId, $eventId, string $status): static
+    public function updateEventStatus($processId, $eventId, $status): static
     {
         $adapter = $this->_getWriteAdapter();
         $condition = [

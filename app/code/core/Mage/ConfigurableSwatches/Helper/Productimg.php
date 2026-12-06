@@ -67,7 +67,7 @@ class Mage_ConfigurableSwatches_Helper_Productimg extends Mage_Core_Helper_Abstr
      * @param string $type
      * @return \Maho\DataObject|null
      */
-    public function getProductImgByLabel($text, $product, ?string $type = null)
+    public function getProductImgByLabel($text, $product, $type = null)
     {
         $this->indexProductImages($product);
 
@@ -180,7 +180,7 @@ class Mage_ConfigurableSwatches_Helper_Productimg extends Mage_Core_Helper_Abstr
         $width,
         $height,
         &$swatchType,
-        ?string $fallbackFileExt = null,
+        $fallbackFileExt = null,
     ) {
         $url = '';
         $swatchType = 'none';
@@ -389,8 +389,6 @@ class Mage_ConfigurableSwatches_Helper_Productimg extends Mage_Core_Helper_Abstr
     /**
      * Performs the resize operation on the given swatch image file and returns a
      * relative path to the resulting image file
-     *
-     * @return false|string
      */
     #[\Deprecated(message: 'a swatch image has the resized files of its image entity, product or swatch', since: '26.11')]
     protected function _resizeSwatchImage(string $filename, string $tag, int $width, int $height): false|string

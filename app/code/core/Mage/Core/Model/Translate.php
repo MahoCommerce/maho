@@ -71,9 +71,10 @@ class Mage_Core_Model_Translate
      * Initialization translation data
      *
      * @param string $area
+     * @param bool $forceReload
      * @return $this
      */
-    public function init($area, bool $forceReload = false): static
+    public function init($area, $forceReload = false): static
     {
         $this->setConfig([self::CONFIG_KEY_AREA => $area]);
 
@@ -238,10 +239,11 @@ class Mage_Core_Model_Translate
     /**
      * Retrieve translation file for module
      *
+     * @param string $module
      * @param string $fileName
      * @return string
      */
-    protected function _getModuleFilePath(string $module, $fileName): string|false
+    protected function _getModuleFilePath($module, $fileName): string|false
     {
         return Maho::findFile("app/locale/{$this->getLocale()}/{$fileName}");
     }
@@ -383,9 +385,11 @@ class Mage_Core_Model_Translate
     /**
      * Retrieve translated template file
      *
+     * @param string $file
+     * @param string $type
      * @param string $localeCode
      */
-    public function getTemplateFile(string $file, string $type, $localeCode = null): string
+    public function getTemplateFile($file, $type, $localeCode = null): string
     {
         if (is_null($localeCode) || preg_match('/[^a-zA-Z_]/', $localeCode)) {
             $localeCode = $this->getLocale();
@@ -483,9 +487,10 @@ class Mage_Core_Model_Translate
      * Return translated string from text.
      *
      * @param string $text
+     * @param string $code
      * @return string
      */
-    protected function _getTranslatedString($text, string $code)
+    protected function _getTranslatedString($text, $code)
     {
         if (array_key_exists($code, $this->getData())) {
             $translated = $this->_data[$code];

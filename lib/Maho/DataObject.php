@@ -135,7 +135,6 @@ class DataObject implements ArrayAccess, JsonSerializable
     /**
      * Set _isDeleted flag value (if $isDeleted param is defined) and return current flag value
      *
-     * @param boolean $isDeleted
      * @return boolean
      */
     public function isDeleted(?bool $isDeleted = null)
@@ -279,7 +278,6 @@ class DataObject implements ArrayAccess, JsonSerializable
      *
      * $key can be a string only. Array will be ignored.
      *
-     * @param string $key
      * @return $this
      */
     public function unsetOldData(?string $key = null): static
@@ -419,10 +417,11 @@ class DataObject implements ArrayAccess, JsonSerializable
     /**
      * Fast get data or set default if value is not available
      *
+     * @param string $key
      * @param mixed $default
      * @return mixed
      */
-    public function getDataSetDefault(string $key, $default)
+    public function getDataSetDefault($key, $default)
     {
         $this->_data[$key] ??= $default;
         return $this->_data[$key];
@@ -845,9 +844,6 @@ class DataObject implements ArrayAccess, JsonSerializable
         return $this->_data[$offset] ?? null;
     }
 
-    /**
-     * @param string $field
-     */
     public function isDirty(?string $field = null): bool
     {
         if (empty($this->_dirty)) {

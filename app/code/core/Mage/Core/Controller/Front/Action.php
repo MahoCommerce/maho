@@ -165,6 +165,7 @@ class Mage_Core_Controller_Front_Action extends Mage_Core_Controller_Varien_Acti
     /**
      * Declare headers and content file in response for file download
      *
+     * @param string $fileName
      * @param string|DownloadContent $content
      * @param string $contentType
      * @param int $contentLength    explicit content length, if strlen($content) isn't applicable
@@ -172,7 +173,7 @@ class Mage_Core_Controller_Front_Action extends Mage_Core_Controller_Varien_Acti
      */
     #[\Override]
     protected function _prepareDownloadResponse(
-        string $fileName,
+        $fileName,
         $content,
         $contentType = 'application/octet-stream',
         $contentLength = null,

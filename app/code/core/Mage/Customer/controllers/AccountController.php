@@ -1091,8 +1091,6 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
 
     /**
      * Check whether VAT ID validation is enabled
-     *
-     * @param Mage_Core_Model_Store|string|int $store
      */
     protected function _isVatValidationEnabled(Mage_Core_Model_Store|int|string|null $store = null): bool
     {

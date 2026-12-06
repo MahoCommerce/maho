@@ -147,7 +147,7 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
      * @param string $href URI for linked resource
      * @return $this
      */
-    public function addLinkRel(string $rel, $href): static
+    public function addLinkRel($rel, $href): static
     {
         $this->addItem('link_rel', $href, 'rel="' . $rel . '"');
         return $this;

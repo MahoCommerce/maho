@@ -119,10 +119,11 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      * ]
      *
      * @param  int $parentId
+     * @param  bool $required
      * @return array<int, array<int, int|string>>
      */
     #[\Override]
-    public function getChildrenIds($parentId, bool $required = true): array
+    public function getChildrenIds($parentId, $required = true): array
     {
         return Mage::getResourceSingleton('catalog/product_type_configurable')
             ->getChildrenIds($parentId, $required);
@@ -142,7 +143,6 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
     /**
      * Retrieve product type attributes
      *
-     * @param  Mage_Catalog_Model_Product $product
      * @return array<string, Mage_Catalog_Model_Resource_Eav_Attribute>
      */
     #[\Override]
@@ -289,7 +289,6 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
     /**
      * Retrieve configurable attribute collection
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
      */
     public function getConfigurableAttributeCollection(?Mage_Catalog_Model_Product $product = null)
@@ -705,7 +704,6 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
     /**
      * Check if product can be bought
      *
-     * @param  Mage_Catalog_Model_Product $product
      * @return $this
      * @throws Mage_Core_Exception
      */
@@ -816,7 +814,6 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      * Return product weight based on simple product
      * weight or configurable product weight
      *
-     * @param  Mage_Catalog_Model_Product $product
      * @return float
      */
     #[\Override]
@@ -858,7 +855,6 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      * Retrieve products divided into groups required to purchase
      * At least one product in each group has to be purchased
      *
-     * @param  Mage_Catalog_Model_Product $product
      * @return list<list<Mage_Catalog_Model_Product>>
      */
     #[\Override]
@@ -871,7 +867,6 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
     /**
      * Get sku of product
      *
-     * @param  Mage_Catalog_Model_Product $product
      * @return string
      */
     #[\Override]
@@ -911,10 +906,11 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
     /**
      * Check if Minimum Advertise Price is enabled at least in one option
      *
+     * @param Mage_Catalog_Model_Product $product
      * @param int $visibility
      */
     #[\Override]
-    public function isMapEnabledInOptions(Mage_Catalog_Model_Product $product, $visibility = null): null
+    public function isMapEnabledInOptions($product, $visibility = null): null
     {
         return null;
     }

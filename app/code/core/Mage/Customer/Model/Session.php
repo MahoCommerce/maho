@@ -356,10 +356,11 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
     /**
      * Set auth url
      *
+     * @param string $key
      * @param string $url
      * @return $this
      */
-    protected function _setAuthUrl(string $key, $url)
+    protected function _setAuthUrl($key, $url)
     {
         return $this->setData($key, Mage::getModel('core/url')->getRebuiltUrl($url));
     }

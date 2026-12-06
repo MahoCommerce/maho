@@ -991,10 +991,11 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     /**
      * Add new export type to grid
      *
+     * @param   string $url
      * @param   string $label
      * @return  $this
      */
-    public function addExportType(string $url, $label): static
+    public function addExportType($url, $label): static
     {
         $this->_exportTypes[] = new \Maho\DataObject(
             [
@@ -1019,9 +1020,10 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
      * Returns url for RSS
      * Can be overloaded in descendant classes to perform custom changes to url passed to addRssList()
      *
+     * @param string $url
      * @throws Mage_Core_Model_Store_Exception
      */
-    protected function _getRssUrl(string $url): string
+    protected function _getRssUrl($url): string
     {
         $urlModel = Mage::getModel('core/url');
         if (Mage::app()->getStore()->getStoreInUrl()) {
@@ -1034,11 +1036,12 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     /**
      * Add new rss list to grid
      *
+     * @param string $url
      * @param string $label
      * @return  $this
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function addRssList(string $url, $label): static
+    public function addRssList($url, $label): static
     {
         $this->_rssLists[] = new \Maho\DataObject(
             [
@@ -1798,7 +1801,7 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
      * @param string|bool $value
      * @return bool|$this
      */
-    public function isColumnGrouped($column, bool|string|null $value = null): bool|static
+    public function isColumnGrouped($column, $value = null): bool|static
     {
         if ($value === null) {
             if (is_object($column)) {

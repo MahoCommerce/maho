@@ -928,7 +928,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      * @param   bool $includeContainer   Enclose into <span class="price"><span>
      * @return  float|string The formatted string when $format is true
      */
-    public function convertPrice($price, bool $format = false, bool $includeContainer = true)
+    public function convertPrice($price, $format = false, $includeContainer = true)
     {
         if ($this->getCurrentCurrency() && $this->getBaseCurrency()) {
             $value = (float) $price * $this->getCurrentCurrencyRate();
@@ -956,9 +956,10 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      * Format price with currency filter (taking rate into consideration)
      *
      * @param   float $price
+     * @param   bool $includeContainer
      * @return  string|float
      */
-    public function formatPrice($price, bool $includeContainer = true)
+    public function formatPrice($price, $includeContainer = true)
     {
         if ($this->getCurrentCurrency()) {
             return $this->getCurrentCurrency()->format($price, [], $includeContainer);

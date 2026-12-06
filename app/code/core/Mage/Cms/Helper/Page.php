@@ -33,8 +33,9 @@ class Mage_Cms_Helper_Page extends Mage_Core_Helper_Abstract
      * Renders CMS page
      *
      * @param string $pageId
+     * @param bool $renderLayout
      */
-    protected function _renderPage(Mage_Core_Controller_Varien_Action  $action, $pageId = null, bool $renderLayout = true): bool
+    protected function _renderPage(Mage_Core_Controller_Varien_Action  $action, $pageId = null, $renderLayout = true): bool
     {
         $page = Mage::getSingleton('cms/page');
         if (!is_null($pageId) && $pageId !== $page->getId()) {
@@ -127,8 +128,6 @@ class Mage_Cms_Helper_Page extends Mage_Core_Helper_Abstract
      * Renders CMS Page with more flexibility then original renderPage function.
      * Allows to use also backend action as first parameter.
      * Also takes third parameter which allows not run renderLayout method.
-     *
-     * @param string $pageId
      */
     public function renderPageExtended(Mage_Core_Controller_Varien_Action $action, ?string $pageId = null, bool $renderLayout = true): bool
     {

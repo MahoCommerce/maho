@@ -107,7 +107,6 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Decimal extends Mage_Catal
     /**
      * Retrieve temporary decimal index table name
      *
-     * @param string $table
      * @return string
      */
     #[\Override]

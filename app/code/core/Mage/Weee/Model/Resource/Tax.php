@@ -147,9 +147,11 @@ class Mage_Weee_Model_Resource_Tax extends Mage_Core_Model_Resource_Db_Abstract
      * Retrieve product discount percent
      *
      * @param int $productId
+     * @param int $websiteId
+     * @param int $customerGroupId
      * @return string
      */
-    public function getProductDiscountPercent($productId, int $websiteId, int $customerGroupId)
+    public function getProductDiscountPercent($productId, $websiteId, $customerGroupId)
     {
         $select = $this->_getReadAdapter()->select();
         $select->from($this->getTable('weee/discount'), 'value')

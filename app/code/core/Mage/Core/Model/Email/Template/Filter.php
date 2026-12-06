@@ -399,9 +399,10 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      * Modifier syntax: modifier1[:param1:param2:...][|modifier2:...]
      *
      * @param string $value
+     * @param string $modifiers
      * @return string
      */
-    protected function _amplifyModifiers($value, string $modifiers)
+    protected function _amplifyModifiers($value, $modifiers)
     {
         foreach (explode('|', $modifiers) as $part) {
             if (empty($part)) {
@@ -571,7 +572,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      * @return string
      */
     #[\Override]
-    protected function _getVariable($value, ?string $default = '{no_value_defined}')
+    protected function _getVariable($value, $default = '{no_value_defined}')
     {
         try {
             return parent::_getVariable($value, $default);

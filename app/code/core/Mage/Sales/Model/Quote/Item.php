@@ -748,7 +748,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      * @param \Maho\DataObject|null $additionalData Any additional data, that caller would like to store
      * @return $this
      */
-    public function addErrorInfo(?string $origin = null, ?int $code = null, $message = null, ?Maho\DataObject $additionalData = null): static
+    public function addErrorInfo($origin = null, $code = null, $message = null, $additionalData = null): static
     {
         $this->_errorInfos->addItem($origin, $code, $message, $additionalData);
         if ($message !== null) {

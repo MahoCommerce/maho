@@ -347,7 +347,6 @@ class Mage_Eav_Model_Config
      * Create model instance from array
      *
      * @param array<string, DbValue|AttributeSetInfo> $attributeData The row of the attribute and of its additional table, with the attribute_set_info that the collection adds
-     * @return Mage_Eav_Model_Entity_Attribute_Abstract|false
      * @throws Mage_Core_Exception
      */
     protected function _hydrateAttribute(array $attributeData): Mage_Eav_Model_Entity_Attribute_Abstract|false
@@ -383,11 +382,12 @@ class Mage_Eav_Model_Config
      * Get entity type object by entity type code/identifier
      *
      * @param mixed $code
+     * @param string|null $field
      * @throws Mage_Core_Exception
      * @throws Exception
      * @return Mage_Eav_Model_Entity_Type
      */
-    public function getEntityType($code, ?string $field = null)
+    public function getEntityType($code, $field = null)
     {
         if ($code instanceof Mage_Eav_Model_Entity_Type) {
             return $code;

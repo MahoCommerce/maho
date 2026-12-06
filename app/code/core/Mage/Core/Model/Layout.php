@@ -384,9 +384,10 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
      * Save block in blocks registry
      *
      * @param string $name
+     * @param Mage_Core_Block_Abstract $block
      * @return $this
      */
-    public function setBlock($name, Mage_Core_Block_Abstract $block): static
+    public function setBlock($name, $block): static
     {
         $this->_blocks[$name] = $block;
         return $this;
@@ -494,9 +495,10 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
      * Add a block to output
      *
      * @param string $blockName
+     * @param string $method
      * @return $this
      */
-    public function addOutputBlock($blockName, string $method = 'toHtml'): static
+    public function addOutputBlock($blockName, $method = 'toHtml'): static
     {
         //$this->_output[] = array($blockName, $method);
         $this->_output[$blockName] = [$blockName, $method];

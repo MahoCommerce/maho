@@ -43,10 +43,11 @@ class Mage_Eav_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Help
     /**
      * Prepares value fields for unions depend on type
      *
+     * @param string $value
      * @param string $eavType
      * @return string
      */
-    public function prepareEavAttributeValue(string $value, $eavType)
+    public function prepareEavAttributeValue($value, $eavType)
     {
         return $value;
     }

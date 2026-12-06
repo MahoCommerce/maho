@@ -64,10 +64,12 @@ class Mage_Checkout_Block_Cart_Totals extends Mage_Checkout_Block_Cart_Abstract
     }
 
     /**
+     * @param Mage_Sales_Model_Quote_Address_Total $total
+     * @param string|null $area
      * @param int $colspan
      * @return string
      */
-    public function renderTotal(Mage_Sales_Model_Quote_Address_Total $total, ?string $area = null, $colspan = 1)
+    public function renderTotal($total, $area = null, $colspan = 1)
     {
         $code = $total->getCode();
         if ($total->getAs()) {
@@ -83,9 +85,10 @@ class Mage_Checkout_Block_Cart_Totals extends Mage_Checkout_Block_Cart_Abstract
     /**
      * Render totals html for specific totals area (footer, body)
      *
+     * @param   null|string $area
      * @param   int $colspan
      */
-    public function renderTotals(?string $area = null, $colspan = 1): string
+    public function renderTotals($area = null, $colspan = 1): string
     {
         $html = '';
         foreach ($this->getTotals() as $total) {

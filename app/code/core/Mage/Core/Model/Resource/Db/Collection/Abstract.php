@@ -278,9 +278,10 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
      * Add field to select
      *
      * @param string|array<int|string, string> $field a field, or the fields by alias or by position
+     * @param string|null $alias
      * @return $this
      */
-    public function addFieldToSelect($field, ?string $alias = null): static
+    public function addFieldToSelect($field, $alias = null): static
     {
         if ($field === '*') { // If we will select all fields
             $this->_fieldsToSelect = null;
@@ -318,11 +319,12 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
      * Example: ('sub_total', 'SUM({{revenue}})', 'revenue')
      * For some functions like SUM use groupByAttribute.
      *
+     * @param string $alias
      * @param string $expression
      * @param string|array<string, string> $fields the field of each placeholder of $expression, by placeholder name
      * @return $this
      */
-    public function addExpressionFieldToSelect(string $alias, $expression, array|string $fields): static
+    public function addExpressionFieldToSelect($alias, $expression, $fields): static
     {
         // validate alias
         if (!is_array($fields)) {

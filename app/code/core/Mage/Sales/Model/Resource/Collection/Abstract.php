@@ -125,8 +125,6 @@ abstract class Mage_Sales_Model_Resource_Collection_Abstract extends Mage_Core_M
     /**
      * Backward compatibility with EAV collection
      *
-     * @param string $filter
-     * @param int $storeId
      * @return $this
      */
     public function joinAttribute(string $alias, string $attribute, string $bind, ?string $filter = null, string $joinType = 'inner', ?int $storeId = null): static

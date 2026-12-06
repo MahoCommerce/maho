@@ -405,7 +405,7 @@ class Mage_Oauth_Model_Server
      * @param string $message Exception message
      * @param int $code Exception code
      */
-    protected function _throwException($message = '', int $code = 0): never
+    protected function _throwException($message = '', $code = 0): never
     {
         throw Mage::exception('Mage_Oauth', $message, $code);
     }
@@ -800,7 +800,7 @@ class Mage_Oauth_Model_Server
      * @param string $userType Authorization user type
      * @return Mage_Oauth_Model_Token
      */
-    public function authorizeToken($userId, string $userType)
+    public function authorizeToken($userId, $userType)
     {
         $token = $this->checkAuthorizeRequest();
 

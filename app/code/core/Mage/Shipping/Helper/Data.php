@@ -77,9 +77,6 @@ class Mage_Shipping_Helper_Data extends Mage_Core_Helper_Abstract
         return $this->_getUrl('shipping/tracking/ajax');
     }
 
-    /**
-     * @param int $storeId
-     */
     public function isFreeMethod(string $method, ?int $storeId = null): bool
     {
         $arr = explode('_', $method, 2);

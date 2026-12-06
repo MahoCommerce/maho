@@ -38,9 +38,10 @@ class Mage_Catalog_Model_Product_Type_Price
     /**
      * Get base price with apply Group, Tier, Special prises
      *
+     * @param Mage_Catalog_Model_Product $product
      * @param float|null $qty
      */
-    public function getBasePrice(Mage_Catalog_Model_Product $product, $qty = null): float
+    public function getBasePrice($product, $qty = null): float
     {
         $price = (float) $product->getPrice();
         return min(
@@ -54,9 +55,10 @@ class Mage_Catalog_Model_Product_Type_Price
      * Retrieve product final price
      *
      * @param float|null $qty
+     * @param Mage_Catalog_Model_Product $product
      * @return float
      */
-    public function getFinalPrice($qty, Mage_Catalog_Model_Product $product)
+    public function getFinalPrice($qty, $product)
     {
         if (is_null($qty) && !is_null($product->getCalculatedFinalPrice())) {
             return $product->getCalculatedFinalPrice();
@@ -87,9 +89,11 @@ class Mage_Catalog_Model_Product_Type_Price
     /**
      * Apply group price for product
      *
+     * @param Mage_Catalog_Model_Product $product
+     * @param float $finalPrice
      * @return float
      */
-    protected function _applyGroupPrice(Mage_Catalog_Model_Product $product, float $finalPrice)
+    protected function _applyGroupPrice($product, $finalPrice)
     {
         $groupPrice = $product->getGroupPrice();
         if (is_numeric($groupPrice)) {
@@ -246,9 +250,11 @@ class Mage_Catalog_Model_Product_Type_Price
     /**
      * Apply special price for product if not return price that was before
      *
+     * @param   Mage_Catalog_Model_Product $product
+     * @param   float $finalPrice
      * @return  float
      */
-    protected function _applySpecialPrice(Mage_Catalog_Model_Product $product, float $finalPrice)
+    protected function _applySpecialPrice($product, $finalPrice)
     {
         return static::calculateSpecialPrice(
             $finalPrice,
@@ -306,11 +312,12 @@ class Mage_Catalog_Model_Product_Type_Price
     /**
      * Apply options price
      *
+     * @param Mage_Catalog_Model_Product $product
      * @param float $qty
      * @param float $finalPrice
      * @return float
      */
-    protected function _applyOptionsPrice(Mage_Catalog_Model_Product $product, $qty, $finalPrice)
+    protected function _applyOptionsPrice($product, $qty, $finalPrice)
     {
         if ($optionIds = $product->getCustomOption('option_ids')) {
             $basePrice = $finalPrice;
@@ -336,6 +343,7 @@ class Mage_Catalog_Model_Product_Type_Price
      * @param   float $specialPrice
      * @param   string $specialPriceFrom
      * @param   string $specialPriceTo
+     * @param   float|null|false $rulePrice
      * @param   mixed $wId
      * @param   mixed $gId
      * @param   null|int $productId
@@ -346,7 +354,7 @@ class Mage_Catalog_Model_Product_Type_Price
         $specialPrice,
         $specialPriceFrom,
         $specialPriceTo,
-        false|float|null $rulePrice = false,
+        $rulePrice = false,
         $wId = null,
         $gId = null,
         $productId = null,

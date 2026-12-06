@@ -152,7 +152,6 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
     /**
      * Return extracted data
      *
-     * @param string $index
      * @return mixed
      */
     public function getExtractedData(?string $index = null)

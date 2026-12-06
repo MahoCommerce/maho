@@ -269,7 +269,6 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
     /**
      * Add Product Tags
      *
-     * @param int $storeId
      * @return $this
      */
     public function addProductTags(?int $storeId = null): static

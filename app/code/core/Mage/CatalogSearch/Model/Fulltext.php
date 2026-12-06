@@ -69,7 +69,7 @@ class Mage_CatalogSearch_Model_Fulltext extends Mage_Core_Model_Abstract
      * @param list<int>|null $productId the product IDs, or null for all products
      * @return $this
      */
-    public function cleanIndex($storeId = null, ?array $productId = null): static
+    public function cleanIndex($storeId = null, $productId = null): static
     {
         $this->getResource()->cleanIndex($storeId, $productId);
         return $this;
@@ -89,7 +89,6 @@ class Mage_CatalogSearch_Model_Fulltext extends Mage_Core_Model_Abstract
     /**
      * Prepare results for query
      *
-     * @param Mage_CatalogSearch_Model_Query $query
      * @return $this
      */
     public function prepareResult(?Mage_CatalogSearch_Model_Query $query = null): static

@@ -111,7 +111,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Option_Collection extends Mage_Co
      * @param bool $sortAlpha sort alphabetically by values in admin
      * @return $this
      */
-    public function setPositionOrder($dir = self::SORT_ORDER_ASC, bool $sortAlpha = false): static
+    public function setPositionOrder($dir = self::SORT_ORDER_ASC, $sortAlpha = false): static
     {
         $this->setOrder('main_table.sort_order', $dir);
         // sort alphabetically by values in admin

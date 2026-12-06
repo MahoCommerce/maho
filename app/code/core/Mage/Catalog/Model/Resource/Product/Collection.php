@@ -353,9 +353,10 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * Add collection filters by identifiers
      *
      * @param mixed $productId
+     * @param bool $exclude
      * @return $this
      */
-    public function addIdFilter($productId, bool $exclude = false): static
+    public function addIdFilter($productId, $exclude = false): static
     {
         if (empty($productId)) {
             $this->_setIsLoaded(true);
@@ -657,9 +658,10 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * Get SQL for get record count
      *
      * @param Maho\Db\Select|null $select
+     * @param bool $resetLeftJoins
      * @return Maho\Db\Select
      */
-    protected function _getSelectCountSql($select = null, bool $resetLeftJoins = true)
+    protected function _getSelectCountSql($select = null, $resetLeftJoins = true)
     {
         $this->_renderFilters();
         $countSelect = (is_null($select))

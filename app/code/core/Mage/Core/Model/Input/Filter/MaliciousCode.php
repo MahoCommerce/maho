@@ -191,6 +191,7 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
      * authored and resolved on output; constraining what content directives may do is a separate,
      * platform-wide concern.
      *
+     * @param string|null $content
      * @param bool $applyLinkFilter also run linkFilter(), forcing target="_blank" on every link —
      *                              appropriate for article-style content, not for content whose
      *                              links are internal navigation
@@ -198,7 +199,7 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
      * @return string
      * @throws Mage_Core_Exception
      */
-    public function filterPreservingDirectives(?string $content, bool $applyLinkFilter = false, $renderer = null)
+    public function filterPreservingDirectives($content, $applyLinkFilter = false, $renderer = null)
     {
         $directives = [];
         $masked = (string) $content;
@@ -402,7 +403,7 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
      * @return string
      * @throws Mage_Core_Exception
      */
-    public function linkFilter($html, bool $removeWrapper = true)
+    public function linkFilter($html, $removeWrapper = true)
     {
         if (stristr($html, '<a ') === false) {
             return $html;

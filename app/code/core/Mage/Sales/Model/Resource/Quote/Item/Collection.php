@@ -65,7 +65,6 @@ class Mage_Sales_Model_Resource_Quote_Item_Collection extends Mage_Core_Model_Re
      * Reset the collection and inner join it to quotes table
      * Optionally can select items with specified product id only
      *
-     * @param int $productId
      * @return $this
      */
     public function resetJoinQuotes(string $quotesTableName, ?int $productId = null): static

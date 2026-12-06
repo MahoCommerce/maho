@@ -404,9 +404,11 @@ class Mage_Cron_Model_Observer
     /**
      * Process cron task
      *
+     * @param Mage_Cron_Model_Schedule $schedule
      * @param SimpleXMLElement $jobConfig
+     * @param bool $isAlways
      */
-    protected function _processJob(Mage_Cron_Model_Schedule $schedule, $jobConfig, bool $isAlways = false): self
+    protected function _processJob($schedule, $jobConfig, $isAlways = false): self
     {
         $runConfig = $jobConfig->run;
         if (!$runConfig->model) {

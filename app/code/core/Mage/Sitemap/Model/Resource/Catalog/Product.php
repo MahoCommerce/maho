@@ -78,9 +78,11 @@ class Mage_Sitemap_Model_Resource_Catalog_Product extends Mage_Sitemap_Model_Res
 
     /**
      * Loads product attribute by given attribute code
+     *
+     * @param string $attributeCode
      */
     #[\Override]
-    protected function _loadAttribute(string $attributeCode): static
+    protected function _loadAttribute($attributeCode): static
     {
         $attribute = Mage::getSingleton('catalog/product')->getResource()->getAttribute($attributeCode);
 

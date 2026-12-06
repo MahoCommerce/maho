@@ -187,7 +187,6 @@ class Mage_Core_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_Hel
     /**
      * Prepare select column list
      *
-     * @param string $groupByCondition
      * @return array<int|string, array{0: string|null, 1: string|\Maho\Db\Expr, 2: string|null}> the columns of $select
      *         as [table alias, column or expression, column alias]: by upper-case column alias, or by position
      *         when the select has no FROM part

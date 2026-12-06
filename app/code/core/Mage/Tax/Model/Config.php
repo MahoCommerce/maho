@@ -114,10 +114,11 @@ class Mage_Tax_Model_Config
     /**
      * Retrieve config value for store by path
      *
+     * @param string $path
      * @param null|string|bool|int|Mage_Core_Model_Store $store
      * @return mixed
      */
-    protected function _getStoreConfig(string $path, $store)
+    protected function _getStoreConfig($path, $store)
     {
         return Mage::getStoreConfig($path, $store);
     }

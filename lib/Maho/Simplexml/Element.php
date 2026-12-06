@@ -304,9 +304,10 @@ class Element extends SimpleXMLElement
     /**
      * Extends one node
      *
+     * @param Element $source
      * @param boolean $overwrite
      */
-    public function extendChild(\Maho\Simplexml\Element $source, $overwrite = false): static
+    public function extendChild($source, $overwrite = false): static
     {
         // this will be our new target node
         $targetChild = null;

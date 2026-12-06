@@ -173,10 +173,11 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
      * Calculate item price and row total with configured rounding level
      *
      * @param Mage_Sales_Model_Quote_Item_Abstract $item
+     * @param \Maho\DataObject $taxRequest
      *
      * @return $this
      */
-    protected function _processItem($item, Maho\DataObject $taxRequest): static
+    protected function _processItem($item, $taxRequest): static
     {
         switch ($this->_config->getAlgorithm($this->_store)) {
             case Mage_Tax_Model_Calculation::CALC_UNIT_BASE:

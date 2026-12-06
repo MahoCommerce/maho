@@ -277,7 +277,6 @@ class Mage_ConfigurableSwatches_Helper_Mediafallback extends Mage_Core_Helper_Ab
      *
      * @param string $type MEDIA_IMAGE_TYPE_SMALL, or image
      * @param bool $keepFrame not used since 26.11, the theme sets the fit
-     * @param string $image
      */
     protected function _resizeProductImage(Mage_Catalog_Model_Product $product, string $type, bool $keepFrame, ?string $image = null, bool $placeholder = false): string|false
     {

@@ -368,7 +368,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
      * @param list<int>|null $productId the product IDs, or null for all products
      * @return $this
      */
-    public function cleanIndex($storeId = null, ?array $productId = null): static
+    public function cleanIndex($storeId = null, $productId = null): static
     {
         if ($this->_engine) {
             $this->_engine->cleanIndex($storeId, $productId);
@@ -380,10 +380,12 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
     /**
      * Prepare results for query
      *
+     * @param Mage_CatalogSearch_Model_Fulltext $object
      * @param string $queryText
+     * @param Mage_CatalogSearch_Model_Query $query
      * @return $this
      */
-    public function prepareResult(Mage_CatalogSearch_Model_Fulltext $object, $queryText, Mage_CatalogSearch_Model_Query $query): static
+    public function prepareResult($object, $queryText, $query): static
     {
         $searchHelper = Mage::getResourceHelper('catalogsearch');
 
@@ -572,8 +574,9 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
      * Returns expression for field unification
      *
      * @param string $field
+     * @param string $backendType
      */
-    protected function _unifyField($field, string $backendType = 'varchar'): Maho\Db\Expr
+    protected function _unifyField($field, $backendType = 'varchar'): Maho\Db\Expr
     {
         $helper = Mage::getResourceHelper('catalogsearch');
 
@@ -855,9 +858,10 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
      *
      * @param int $attributeId
      * @param mixed $value
+     * @param int $storeId
      * @return mixed
      */
-    protected function _getAttributeValue($attributeId, $value, int $storeId)
+    protected function _getAttributeValue($attributeId, $value, $storeId)
     {
         $attribute = $this->_getSearchableAttribute($attributeId);
         if (!$attribute->getIsSearchable()) {

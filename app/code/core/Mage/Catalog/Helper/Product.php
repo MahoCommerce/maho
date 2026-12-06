@@ -65,8 +65,6 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
 
     /**
      * Retrieve product view page url including provided category Id
-     *
-     * @param   int $categoryId
      */
     public function getFullProductUrl(int $productId, ?int $categoryId = null): string
     {
@@ -274,7 +272,7 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
      *
      * @return false|Mage_Catalog_Model_Product
      */
-    public function initProduct($productId, $controller, ?Maho\DataObject $params = null): false|Mage_Catalog_Model_Product
+    public function initProduct($productId, $controller, $params = null): false|Mage_Catalog_Model_Product
     {
         // Prepare data for routine
         if (!$params) {
@@ -506,10 +504,11 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
     /**
      * Get default product value by field name
      *
+     * @param string $fieldName
      * @param string $productType
      * @return int
      */
-    public function getDefaultProductValue(string $fieldName, $productType)
+    public function getDefaultProductValue($fieldName, $productType)
     {
         $fieldData = $this->getFieldset($fieldName) ? (array) $this->getFieldset($fieldName) : null;
         if (!empty($fieldData)

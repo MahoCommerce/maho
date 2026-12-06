@@ -275,10 +275,11 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     /**
      * Load order by custom attribute value. Attribute value should be unique
      *
+     * @param string $attribute
      * @param string $value
      * @return $this
      */
-    public function loadByAttribute(string $attribute, $value): static
+    public function loadByAttribute($attribute, $value): static
     {
         $this->load($value, $attribute);
         return $this;
@@ -717,6 +718,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * @param string|bool $status
      * @param string $comment
      * @param bool $isCustomerNotified
+     * @param bool $shouldProtectState
      * @return $this
      */
     protected function _setState(
@@ -724,7 +726,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
         $status = false,
         $comment = '',
         $isCustomerNotified = null,
-        bool $shouldProtectState = false,
+        $shouldProtectState = false,
     ): static {
         // attempt to set the specified state
         if ($shouldProtectState) {
@@ -1110,7 +1112,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      *
      * @return $this
      */
-    public function queueOrderUpdateEmail($notifyCustomer = true, $comment = '', bool $forceMode = false): static
+    public function queueOrderUpdateEmail($notifyCustomer = true, $comment = '', $forceMode = false): static
     {
         $storeId = $this->getStore()->getId();
 
@@ -1304,9 +1306,10 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * Get random items collection with or without related children
      *
      * @param int $limit
+     * @param bool $nonChildrenOnly
      * @return Mage_Sales_Model_Resource_Order_Item_Collection
      */
-    protected function _getItemsRandomCollection($limit, bool $nonChildrenOnly = false)
+    protected function _getItemsRandomCollection($limit, $nonChildrenOnly = false)
     {
         $collection = Mage::getModel('sales/order_item')->getCollection()
             ->setOrderFilter($this)
@@ -1584,8 +1587,9 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * Get formatted price value including order currency rate to order website currency
      *
      * @param   float $price
+     * @param   bool  $addBrackets
      */
-    public function formatPrice($price, bool $addBrackets = false): string
+    public function formatPrice($price, $addBrackets = false): string
     {
         return $this->formatPricePrecision($price, 2, $addBrackets);
     }
@@ -1593,8 +1597,9 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     /**
      * @param float $price
      * @param int $precision
+     * @param bool $addBrackets
      */
-    public function formatPricePrecision($price, $precision, bool $addBrackets = false): string
+    public function formatPricePrecision($price, $precision, $addBrackets = false): string
     {
         return $this->getOrderCurrency()->formatPrecision($price, $precision, [], true, $addBrackets);
     }

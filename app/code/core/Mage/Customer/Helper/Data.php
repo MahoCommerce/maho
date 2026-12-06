@@ -226,8 +226,6 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve full customer name from provided object
-     *
-     * @param Mage_Newsletter_Model_Subscriber|Mage_Sales_Model_Order|Mage_Sales_Model_Quote $object
      */
     public function getFullCustomerName(Mage_Newsletter_Model_Subscriber|Mage_Sales_Model_Order|Mage_Sales_Model_Quote|null $object = null): string
     {
@@ -718,9 +716,10 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
      * Retrieve customer group ID based on his VAT number
      *
      * @param string $customerCountryCode
+     * @param \Maho\DataObject $vatValidationResult
      * @param Mage_Core_Model_Store|string|int $store
      */
-    public function getCustomerGroupIdBasedOnVatNumber($customerCountryCode, Maho\DataObject $vatValidationResult, $store = null): ?int
+    public function getCustomerGroupIdBasedOnVatNumber($customerCountryCode, $vatValidationResult, $store = null): ?int
     {
         $groupId = null;
 
@@ -745,8 +744,10 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @param string $countryCode
      * @param string $vatNumber
+     * @param string $requesterCountryCode
+     * @param string $requesterVatNumber
      */
-    public function checkVatNumber($countryCode, $vatNumber, string $requesterCountryCode = '', string $requesterVatNumber = ''): \Maho\DataObject
+    public function checkVatNumber($countryCode, $vatNumber, $requesterCountryCode = '', $requesterVatNumber = ''): \Maho\DataObject
     {
         $vatCountryCode = $this->_getCountryCodeForVatNumber($countryCode);
         $normalizedVat = $this->normalizeVatNumber($vatNumber);

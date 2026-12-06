@@ -24,9 +24,10 @@ class Mage_Core_Model_Resource_Config_Data_Collection extends Mage_Core_Model_Re
      *
      * @param string $scope
      * @param int $scopeId
+     * @param string $section
      * @return $this
      */
-    public function addScopeFilter($scope, $scopeId, string $section): static
+    public function addScopeFilter($scope, $scopeId, $section): static
     {
         $this->addFieldToFilter('scope', $scope);
         $this->addFieldToFilter('scope_id', $scopeId);

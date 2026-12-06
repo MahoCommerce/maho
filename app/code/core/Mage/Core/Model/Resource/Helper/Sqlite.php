@@ -24,7 +24,6 @@ class Mage_Core_Model_Resource_Helper_Sqlite extends Mage_Core_Model_Resource_He
      * Returns analytic expression for database column
      *
      * @param string|array<string|Maho\Db\Expr>|null $groupAliasName
-     * @param string $orderBy
      */
     public function prepareColumn(string $column, array|string|null $groupAliasName = null, ?string $orderBy = null): \Maho\Db\Expr
     {
@@ -175,7 +174,6 @@ class Mage_Core_Model_Resource_Helper_Sqlite extends Mage_Core_Model_Resource_He
     /**
      * Prepare select column list
      *
-     * @param string $groupByCondition
      * @return array<int|string, array{0: string|null, 1: string|\Maho\Db\Expr, 2: string|null}> the columns of $select
      *         as [table alias, column or expression, column alias]: by upper-case column alias, or by position
      *         when the select has no FROM part

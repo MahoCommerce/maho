@@ -205,8 +205,6 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
 
     /**
      * Check if current review available on passed store
-     *
-     * @param int|Mage_Core_Model_Store $store
      */
     public function isAvailableOnStore(Mage_Core_Model_Store|int|null $store = null): bool
     {

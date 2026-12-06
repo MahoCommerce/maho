@@ -120,11 +120,12 @@ class Mage_Catalog_Helper_Category extends Mage_Core_Helper_Abstract
      * Retrieve clear url for category as parent
      *
      * @param string $urlPath
+     * @param bool $slash
      * @param int $storeId
      *
      * @return string
      */
-    public function getCategoryUrlPath($urlPath, bool $slash = false, $storeId = null)
+    public function getCategoryUrlPath($urlPath, $slash = false, $storeId = null)
     {
         if (!$this->getCategoryUrlSuffix($storeId)) {
             return $urlPath;

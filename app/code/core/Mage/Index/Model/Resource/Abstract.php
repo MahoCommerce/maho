@@ -83,7 +83,6 @@ abstract class Mage_Index_Model_Resource_Abstract extends Mage_Core_Model_Resour
     /**
      * Get index table name with additional suffix
      *
-     * @param string $table
      * @return string
      */
     public function getIdxTable(?string $table = null)
@@ -191,7 +190,7 @@ abstract class Mage_Index_Model_Resource_Abstract extends Mage_Core_Model_Resour
      * @param string $destTable
      * @param bool $readToIndex data migration direction (true - read=>index, false - index=>read)
      */
-    public function insertFromTable($sourceTable, $destTable, bool $readToIndex = true): Mage_Index_Model_Resource_Abstract
+    public function insertFromTable($sourceTable, $destTable, $readToIndex = true): Mage_Index_Model_Resource_Abstract
     {
         if ($readToIndex) {
             $sourceColumns = array_keys($this->_getReadAdapter()->describeTable($sourceTable));
@@ -252,7 +251,6 @@ abstract class Mage_Index_Model_Resource_Abstract extends Mage_Core_Model_Resour
     /**
      * Set or get what either "_idx" or "_tmp" suffixed temporary index table need to use
      *
-     * @param bool $value
      * @return bool
      */
     public function useIdxTable(?bool $value = null)
@@ -266,7 +264,6 @@ abstract class Mage_Index_Model_Resource_Abstract extends Mage_Core_Model_Resour
     /**
      * Set or get flag that defines if need to disable keys during data inserting
      *
-     * @param bool $value
      * @return bool
      */
     public function useDisableKeys(?bool $value = null)

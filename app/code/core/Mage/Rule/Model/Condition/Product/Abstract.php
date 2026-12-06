@@ -531,9 +531,10 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
      * Categories can't be equal because product is included categories selected by administrator and in their parents
      *
      * @param string $operator
+     * @param string $inputType
      * @return string
      */
-    public function correctOperator($operator, string $inputType)
+    public function correctOperator($operator, $inputType)
     {
         if ($inputType == 'category') {
             if ($operator == '==') {

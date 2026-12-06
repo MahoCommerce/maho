@@ -475,9 +475,11 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      * Gets the tax rates by type
      *
      * @param \Maho\DataObject $request
+     * @param string $fieldName
+     * @param string $type
      * @return array<int, ?float>
      */
-    protected function _getRates($request, string $fieldName, string $type): array
+    protected function _getRates($request, $fieldName, $type): array
     {
         $result = [];
         $classes = Mage::getModel('tax/class')->getCollection()
@@ -583,9 +585,10 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      * @param   float $price
      * @param   float $taxRate
      * @param   bool $priceIncludeTax
+     * @param   bool $round
      * @return  float
      */
-    public function calcTaxAmount($price, $taxRate, $priceIncludeTax = false, bool $round = true)
+    public function calcTaxAmount($price, $taxRate, $priceIncludeTax = false, $round = true)
     {
         $taxRate = $taxRate / 100;
 

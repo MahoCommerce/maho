@@ -424,9 +424,10 @@ abstract class AbstractElement extends AbstractForm
      * Add specified values to element values
      *
      * @param string|int|array<array-key, string> $values
+     * @param bool $overwrite
      * @return $this
      */
-    public function addElementValues($values, bool $overwrite = false): static
+    public function addElementValues($values, $overwrite = false): static
     {
         if (empty($values) || (is_string($values) && trim($values) == '')) {
             return $this;

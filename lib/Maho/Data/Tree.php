@@ -51,7 +51,7 @@ class Tree
      * @param Node $prevNode
      * @return Node
      */
-    public function appendChild(array|Node $data, $parentNode, ?\Maho\Data\Tree\Node $prevNode = null)
+    public function appendChild(array|Node $data, $parentNode, $prevNode = null)
     {
         if (is_array($data)) {
             return $this->addNode(
@@ -77,14 +77,8 @@ class Tree
         return $node;
     }
 
-    /**
-     * @param Node $prevNode
-     */
     public function moveNodeTo(\Maho\Data\Tree\Node $node, \Maho\Data\Tree\Node $parentNode, ?\Maho\Data\Tree\Node $prevNode = null): void {}
 
-    /**
-     * @param Node $prevNode
-     */
     public function copyNodeTo(\Maho\Data\Tree\Node $node, \Maho\Data\Tree\Node $parentNode, ?\Maho\Data\Tree\Node $prevNode = null): void {}
 
     /**
@@ -100,9 +94,6 @@ class Tree
         return $this;
     }
 
-    /**
-     * @param Node $prevNode
-     */
     public function createNode(\Maho\Data\Tree\Node $parentNode, ?\Maho\Data\Tree\Node $prevNode = null): void {}
 
     public function getChild(\Maho\Data\Tree\Node $node): void {}

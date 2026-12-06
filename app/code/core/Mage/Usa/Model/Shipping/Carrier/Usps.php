@@ -1229,8 +1229,6 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
     /**
      * Return USPS county name by country ISO 3166-1-alpha-2 code
      * Return false for unknown countries
-     *
-     * @return string|false
      */
     protected function _getCountryName(string $countryId): string|false
     {

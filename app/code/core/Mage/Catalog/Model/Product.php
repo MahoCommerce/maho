@@ -757,8 +757,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Check/set if options can be affected when saving product
      * If value specified, it will be set.
-     *
-     * @param   bool $value
      */
     public function canAffectOptions(?bool $value = null): bool
     {
@@ -1640,7 +1638,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      * @param mixed  $value New attribute value
      * @param int    $store Store ID
      */
-    public function addAttributeUpdate(string $code, $value, int $store): void
+    public function addAttributeUpdate($code, $value, $store): void
     {
         $oldValue = $this->getData($code);
         $oldStore = $this->getStoreId();

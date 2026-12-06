@@ -97,10 +97,11 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
      * ]
      *
      * @param int $parentId
+     * @param bool $required
      * @return array<int, array<int, int|string>>
      */
     #[\Override]
-    public function getChildrenIds($parentId, bool $required = true): array
+    public function getChildrenIds($parentId, $required = true): array
     {
         return Mage::getResourceSingleton('catalog/product_link')
             ->getChildrenIds(
@@ -168,7 +169,6 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
     /**
      * Set only saleable filter
      *
-     * @param  Mage_Catalog_Model_Product $product
      * @return $this
      */
     public function setSaleableStatus(?Mage_Catalog_Model_Product $product = null): static
@@ -240,7 +240,6 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
     /**
      * Retrieve collection of associated products
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return Mage_Catalog_Model_Resource_Product_Link_Product_Collection
      */
     public function getAssociatedProductCollection(?Mage_Catalog_Model_Product $product = null)
@@ -362,7 +361,6 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
      * Retrieve products divided into groups required to purchase
      * At least one product in each group has to be purchased
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return list<list<Mage_Catalog_Model_Product>>
      */
     #[\Override]

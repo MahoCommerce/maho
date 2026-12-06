@@ -22,18 +22,20 @@ class Mage_CatalogInventory_Model_Resource_Stock_Status extends Mage_Core_Model_
     /**
      * Save Product Status per website
      *
+     * @param int $productId
      * @param int $status
      * @param int|float $qty
+     * @param int $stockId
      * @param int|null $websiteId
      * @return $this
      * @throws Doctrine\DBAL\Exception
      */
     public function saveProductStatus(
         Mage_CatalogInventory_Model_Stock_Status $object,
-        int $productId,
+        $productId,
         $status,
         $qty = 0,
-        int $stockId = 1,
+        $stockId = 1,
         $websiteId = null,
     ): static {
         $websites = array_keys($object->getWebsites($websiteId));

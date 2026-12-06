@@ -425,6 +425,7 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      * @param null|int $ctc customer tax class
      * @param null|Mage_Core_Model_Store $store
      * @param bool $priceIncludesTax flag what price parameter contain tax
+     * @param bool $roundPrice
      * @throws Mage_Core_Model_Store_Exception
      * @return  float
      */
@@ -437,7 +438,7 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
         $ctc = null,
         $store = null,
         $priceIncludesTax = null,
-        bool $roundPrice = true,
+        $roundPrice = true,
     ) {
         if (!$price) {
             return $price;
@@ -604,8 +605,9 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      * @param   float $price
      * @param   float $percent
      * @param   bool $type true - to calculate the price including tax and false if calculating price to exclude tax
+     * @param   bool $roundTaxFirst
      */
-    protected function _calculatePrice($price, $percent, bool $type, bool $roundTaxFirst = false): float
+    protected function _calculatePrice($price, $percent, $type, $roundTaxFirst = false): float
     {
         $calculator = $this->getCalculator();
         if ($type) {

@@ -58,7 +58,6 @@ class Mage_Tax_Model_Resource_Calculation_Rate_Collection extends Mage_Core_Mode
     /**
      * Join rate title for specified store
      *
-     * @param Mage_Core_Model_Store|string|int $store
      * @return $this
      */
     public function joinTitle(Mage_Core_Model_Store|int|string|null $store = null): static

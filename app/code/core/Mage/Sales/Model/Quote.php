@@ -1449,7 +1449,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      * @param \Maho\DataObject|null $additionalData Any additional data, that caller would like to store
      * @return $this
      */
-    public function addErrorInfo($type = 'error', ?string $origin = null, ?int $code = null, $message = null, ?Maho\DataObject $additionalData = null): static
+    public function addErrorInfo($type = 'error', $origin = null, $code = null, $message = null, $additionalData = null): static
     {
         $this->_errorInfoGroups[$type] ??= Mage::getModel('sales/status_list');
 
@@ -1498,10 +1498,11 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     /**
      * Removes message by text
      *
+     * @param string $type
      * @param string $text
      * @return $this
      */
-    public function removeMessageByText(string $type, $text): static
+    public function removeMessageByText($type, $text): static
     {
         $messages = $this->getData('messages');
         $messages ??= [];

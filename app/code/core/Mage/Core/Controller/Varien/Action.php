@@ -821,9 +821,10 @@ abstract class Mage_Core_Controller_Varien_Action
      *
      * @see self::_renderTitles()
      * @param string|false|int|null $text
+     * @param bool $resetIfExists
      * @return $this
      */
-    protected function _title($text = null, bool $resetIfExists = true): static
+    protected function _title($text = null, $resetIfExists = true): static
     {
         if (is_string($text)) {
             $this->_titles[] = $text;
@@ -911,13 +912,14 @@ abstract class Mage_Core_Controller_Varien_Action
     /**
      * Declare headers and content file in response for file download
      *
+     * @param string $fileName
      * @param string|DownloadContent $content
      * @param string $contentType
      * @param int $contentLength    explicit content length, if strlen($content) isn't applicable
      * @return $this
      */
     protected function _prepareDownloadResponse(
-        string $fileName,
+        $fileName,
         $content,
         $contentType = 'application/octet-stream',
         $contentLength = null,

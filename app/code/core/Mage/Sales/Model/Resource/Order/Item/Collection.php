@@ -102,7 +102,6 @@ class Mage_Sales_Model_Resource_Order_Item_Collection extends Mage_Sales_Model_R
     /**
      * Filter collection by parent_item_id
      *
-     * @param int $parentId
      * @return $this
      */
     public function filterByParent(?int $parentId = null): static

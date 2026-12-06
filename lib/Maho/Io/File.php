@@ -347,8 +347,9 @@ class File extends \Maho\Io
     /**
      * Delete a directory recursively
      * @param string $dir
+     * @param bool $recursive
      */
-    public static function rmdirRecursive($dir, bool $recursive = true): bool
+    public static function rmdirRecursive($dir, $recursive = true): bool
     {
         $result = true;
         if ($recursive) {
@@ -535,11 +536,12 @@ class File extends \Maho\Io
     /**
      * File put content wrapper
      *
+     * @param string $filename
      * @param string|resource $src
      *
      * @return int
      */
-    public function filePutContent(string $filename, $src): int|false
+    public function filePutContent($filename, $src): int|false
     {
         if ($this->_cwd) {
             @chdir($this->_cwd);
@@ -602,9 +604,10 @@ class File extends \Maho\Io
      * Check and create if not exists folder
      *
      * @param string $folder
+     * @param int $mode
      * @throws \Exception
      */
-    public function checkAndCreateFolder($folder, int $mode = 0777): bool
+    public function checkAndCreateFolder($folder, $mode = 0777): bool
     {
         if (is_dir($folder)) {
             return true;

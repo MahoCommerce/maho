@@ -55,7 +55,6 @@ class Mage_Core_Controller_Varien_Exception extends Exception
     /**
      * Prepare data for running a custom action
      *
-     * @param string $actionName
      * @return $this
      */
     public function prepareFork(?string $actionName = null): static

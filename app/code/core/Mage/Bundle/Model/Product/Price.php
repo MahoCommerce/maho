@@ -61,10 +61,11 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
     /**
      * Get Total price  for Bundle items
      *
+     * @param Mage_Catalog_Model_Product $product
      * @param null|float $qty
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getTotalBundleItemsPrice(Mage_Catalog_Model_Product $product, $qty = null): float
+    public function getTotalBundleItemsPrice($product, $qty = null): float
     {
         $price = 0.0;
         if ($product->hasCustomOptions()) {
@@ -106,11 +107,12 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
      * Get product final price
      *
      * @param float|null $qty
+     * @param Mage_Catalog_Model_Product $product
      * @return float
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    public function getFinalPrice($qty, Mage_Catalog_Model_Product $product)
+    public function getFinalPrice($qty, $product)
     {
         if (is_null($qty) && !is_null($product->getCalculatedFinalPrice())) {
             return $product->getCalculatedFinalPrice();
@@ -467,11 +469,13 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
     /**
      * Apply group price for bundle product
      *
+     * @param Mage_Catalog_Model_Product $product
+     * @param float $finalPrice
      * @throws Mage_Core_Model_Store_Exception
      * @return float
      */
     #[\Override]
-    protected function _applyGroupPrice(Mage_Catalog_Model_Product $product, float $finalPrice)
+    protected function _applyGroupPrice($product, $finalPrice)
     {
         $result = $finalPrice;
         $groupPrice = $product->getGroupPrice();
@@ -642,6 +646,7 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
      * @param float $specialPrice
      * @param string $specialPriceFrom
      * @param string $specialPriceTo
+     * @param float|null|false $rulePrice
      * @param mixed $wId
      * @param mixed $gId
      * @param null|int $productId
@@ -654,7 +659,7 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
         $specialPrice,
         $specialPriceFrom,
         $specialPriceTo,
-        false|float|null $rulePrice = false,
+        $rulePrice = false,
         $wId = null,
         $gId = null,
         $productId = null,

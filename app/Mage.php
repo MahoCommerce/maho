@@ -322,9 +322,10 @@ final class Mage
     /**
      * Retrieve config flag for store by path
      *
+     * @param string $path
      * @param null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public static function getStoreConfigFlag(string $path, $store = null): bool
+    public static function getStoreConfigFlag($path, $store = null): bool
     {
         $flag = self::getStoreConfig($path, $store);
         $flag = is_string($flag) ? strtolower($flag) : $flag;
@@ -376,13 +377,14 @@ final class Mage
     /**
      * Add observer to events object
      *
+     * @param string $eventName
      * @param callable $callback
      * @param array<string, mixed> $data
      * @param string $observerName
      * @param class-string|'' $observerClass
      * @throws Mage_Core_Exception
      */
-    public static function addObserver(string $eventName, $callback, array $data = [], $observerName = '', $observerClass = ''): \Maho\Event\Collection
+    public static function addObserver($eventName, $callback, $data = [], $observerName = '', $observerClass = ''): \Maho\Event\Collection
     {
         if ($observerClass == '') {
             $observerClass = \Maho\Event\Observer::class;
@@ -615,7 +617,7 @@ final class Mage
      * @return never
      * @throws Mage_Core_Exception
      */
-    public static function throwException($message, ?string $messageStorage = null): void
+    public static function throwException($message, $messageStorage = null): void
     {
         if ($messageStorage && ($storage = self::getSingleton($messageStorage)) instanceof Mage_Core_Model_Session_Abstract) {
             $storage->addError($message);
@@ -660,7 +662,7 @@ final class Mage
      * @param array<string, mixed> $options
      * @param string|list<string> $modules
      */
-    public static function init($code = '', $type = 'store', array $options = [], array|string $modules = []): void
+    public static function init($code = '', $type = 'store', $options = [], $modules = []): void
     {
         try {
             self::setRoot();

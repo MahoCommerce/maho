@@ -289,7 +289,6 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Convert currency
      *
-     * @param string $to
      * @throws Mage_Core_Exception
      * @throws Mage_Core_Model_Store_Exception
      */

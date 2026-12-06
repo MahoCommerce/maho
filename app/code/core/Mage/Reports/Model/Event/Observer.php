@@ -25,11 +25,13 @@ class Mage_Reports_Model_Event_Observer
      *
      * Save event
      *
+     * @param int $eventTypeId
      * @param int $objectId
      * @param int $subjectId
+     * @param int $subtype
      * @return $this
      */
-    protected function _event(int $eventTypeId, $objectId, ?int $subjectId = null, int $subtype = 0): static
+    protected function _event($eventTypeId, $objectId, $subjectId = null, $subtype = 0): static
     {
         if (is_null($subjectId)) {
             if (Mage::getSingleton('customer/session')->isLoggedIn()) {

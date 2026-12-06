@@ -201,8 +201,9 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
      * Retrieve range expression adapted for attribute
      *
      * @param string $range
+     * @param string $attribute
      */
-    protected function _getRangeExpressionForAttribute($range, string $attribute): string
+    protected function _getRangeExpressionForAttribute($range, $attribute): string
     {
         $expression = $this->_getRangeExpression($range);
         return str_replace('{{attribute}}', $this->getConnection()->quoteIdentifier($attribute), $expression);
@@ -212,10 +213,11 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
      * Retrieve query for attribute with timezone conversion
      *
      * @param string $range
+     * @param string $attribute
      * @param mixed $from
      * @param mixed $to
      */
-    protected function _getTZRangeOffsetExpression($range, string $attribute, $from = null, $to = null): string
+    protected function _getTZRangeOffsetExpression($range, $attribute, $from = null, $to = null): string
     {
         return str_replace(
             '{{attribute}}',
@@ -228,8 +230,6 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
 
     /**
      * Retrieve range expression with timezone conversion adapted for attribute
-     *
-     * @param string $tzTo
      */
     protected function _getTZRangeExpressionForAttribute(string $range, string $attribute, string $tzFrom = '+00:00', ?string $tzTo = null): string
     {

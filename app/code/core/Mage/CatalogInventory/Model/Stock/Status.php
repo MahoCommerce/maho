@@ -179,7 +179,6 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
     /**
      * Rebuild stock status for all products
      *
-     * @param int $websiteId
      * @return $this
      */
     public function rebuild(?int $websiteId = null): static
@@ -225,20 +224,22 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
     /**
      * Process children stock status
      *
+     * @param int $productId
      * @param string $productType
      * @param int|float $qty
      * @param int $status
+     * @param int $stockId
      * @param int $websiteId
      *
      * @return $this
      */
     protected function _processChildren(
-        int $productId,
+        $productId,
         $productType,
         $qty = 0,
         $status = self::STATUS_IN_STOCK,
-        int $stockId = 1,
-        ?int $websiteId = null,
+        $stockId = 1,
+        $websiteId = null,
     ): static {
         if ($status == self::STATUS_OUT_OF_STOCK) {
             $this->saveProductStatus($productId, $status, $qty, $stockId, $websiteId);
@@ -337,12 +338,14 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
      * Save product status per website
      * if website is null, saved for all websites
      *
+     * @param int $productId
      * @param int $status
      * @param int|float $qty
+     * @param int $stockId
      * @param int|null $websiteId
      * @return $this
      */
-    public function saveProductStatus(int $productId, $status, $qty = 0, int $stockId = 1, $websiteId = null): static
+    public function saveProductStatus($productId, $status, $qty = 0, $stockId = 1, $websiteId = null): static
     {
         $this->getResource()->saveProductStatus($this, $productId, $status, $qty, $stockId, $websiteId);
         return $this;

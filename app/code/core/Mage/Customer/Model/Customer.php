@@ -649,7 +649,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * Send email with new account related information
      *
-     * @param string $password
      * @throws Mage_Core_Exception
      * @return $this
      */
@@ -786,9 +785,10 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @param string $sender configuration path of email identity
      * @param array{customer?: Mage_Customer_Model_Customer, back_url?: string, new_email?: string, link_url?: string, link_hours?: int, token?: string} $templateParams
      * @param int|null $storeId
+     * @param string|null $customerEmail
      * @return $this
      */
-    protected function _sendEmailTemplate(string $template, string $sender, array $templateParams = [], $storeId = null, ?string $customerEmail = null): static
+    protected function _sendEmailTemplate($template, $sender, array $templateParams = [], $storeId = null, $customerEmail = null): static
     {
         $customerEmail = $customerEmail ?: $this->getEmail();
         /** @var Mage_Core_Model_Email_Template_Mailer $mailer */

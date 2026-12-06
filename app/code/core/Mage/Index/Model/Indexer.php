@@ -359,8 +359,9 @@ class Mage_Index_Model_Indexer
      * Check if the event will be processed and disable/enable keys in index tables
      *
      * @param mixed|Mage_Index_Model_Process $process
+     * @param bool $enable
      */
-    protected function _changeProcessKeyStatus($process, bool $enable = true): bool
+    protected function _changeProcessKeyStatus($process, $enable = true): bool
     {
         $event = $this->_currentEvent;
         if ($process instanceof Mage_Index_Model_Process

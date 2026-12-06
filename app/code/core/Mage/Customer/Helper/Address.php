@@ -86,7 +86,6 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
     /**
      * Return Number of Lines in a Street Address for store
      *
-     * @param Mage_Core_Model_Store|int|string $store
      * @return int
      */
     public function getStreetLines(Mage_Core_Model_Store|int|string|null $store = null)

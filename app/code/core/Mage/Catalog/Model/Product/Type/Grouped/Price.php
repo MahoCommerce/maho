@@ -14,10 +14,11 @@ class Mage_Catalog_Model_Product_Type_Grouped_Price extends Mage_Catalog_Model_P
      * Returns product final price depending on options chosen
      *
      * @param float|null $qty
+     * @param Mage_Catalog_Model_Product $product
      * @return  double
      */
     #[\Override]
-    public function getFinalPrice($qty, Mage_Catalog_Model_Product $product)
+    public function getFinalPrice($qty, $product)
     {
         if (is_null($qty) && !is_null($product->getCalculatedFinalPrice())) {
             return $product->getCalculatedFinalPrice();

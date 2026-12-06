@@ -233,7 +233,6 @@ class Mage_Core_Model_Resource
      * Retrieve connection adapter class name by connection type
      *
      * @param string $type  the connection type
-     * @return string|false
      */
     protected function _getConnectionAdapterClassName(string $type): string|false
     {

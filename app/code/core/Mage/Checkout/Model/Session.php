@@ -345,9 +345,12 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
      * Adds new message in this session to a list of additional messages for some item
      * itemKey is a unique hash (e.g 'quote_item17') to distinguish item messages among message collections
      *
+     * @param string $itemKey
+     * @param Mage_Core_Model_Message_Abstract $message
+     *
      * @return $this
      */
-    public function addItemAdditionalMessage(string $itemKey, Mage_Core_Model_Message_Abstract $message): static
+    public function addItemAdditionalMessage($itemKey, $message): static
     {
         $allMessages = $this->getAdditionalMessages();
         $allMessages[$itemKey] ??= Mage::getModel('core/message_collection');
@@ -371,10 +374,11 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
      * Adds new message to a list of quote item messages, saved in this session
      *
      * @param int $itemId
+     * @param Mage_Core_Model_Message_Abstract $message
      *
      * @return $this
      */
-    public function addQuoteItemMessage($itemId, Mage_Core_Model_Message_Abstract $message): static
+    public function addQuoteItemMessage($itemId, $message): static
     {
         return $this->addItemAdditionalMessage('quote_item' . $itemId, $message);
     }

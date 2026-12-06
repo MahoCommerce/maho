@@ -632,11 +632,12 @@ class Collection implements IteratorAggregate, Countable
      *      )
      * )
      *
+     * @param string $valueField
      * @param string $labelField
      * @param array<string, string> $additional
      * @return ($additional is array{} ? list<array{value: mixed, label: mixed}> : list<array{value: mixed, label: mixed, ...<string, mixed>}>)
      */
-    protected function _toOptionArray(string $valueField = 'id', $labelField = 'name', array $additional = []): array
+    protected function _toOptionArray($valueField = 'id', $labelField = 'name', $additional = []): array
     {
         $res = [];
         foreach ($this as $item) {
@@ -772,10 +773,11 @@ class Collection implements IteratorAggregate, Countable
     /**
      * Set Flag
      *
+     * @param string $flag
      * @param mixed $value
      * @return $this
      */
-    public function setFlag(string $flag, $value = null): static
+    public function setFlag($flag, $value = null): static
     {
         $this->_flags[$flag] = $value;
         return $this;

@@ -75,7 +75,6 @@ class Mage_GoogleAnalytics_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Get GA account id
      *
-     * @param string $store
      * @return string
      */
     public function getAccountId(?string $store = null)
@@ -86,7 +85,6 @@ class Mage_GoogleAnalytics_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Get GTM account id
      *
-     * @param string $store
      * @return string
      */
     public function getGoogleTagManagerContainerId(?string $store = null)
@@ -96,8 +94,6 @@ class Mage_GoogleAnalytics_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Returns true if should use Google Tag Manager
-     *
-     * @param string $store
      */
     public function isUseGoogleTagManager(?string $store = null): bool
     {
@@ -106,8 +102,6 @@ class Mage_GoogleAnalytics_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Returns true if should use Google Universal Analytics 4
-     *
-     * @param string $store
      */
     public function isUseAnalytics4(?string $store = null): bool
     {

@@ -77,8 +77,9 @@ class Mage_Directory_Model_Resource_Currency extends Mage_Core_Model_Resource_Db
      * Null means there is no rate to convert with, never a rate of one.
      *
      * @param Mage_Directory_Model_Currency|string $currencyFrom
+     * @param Mage_Directory_Model_Currency|string $currencyTo
      */
-    public function getAnyRate($currencyFrom, Mage_Directory_Model_Currency|string $currencyTo): ?float
+    public function getAnyRate($currencyFrom, $currencyTo): ?float
     {
         $rate = $this->getRate($currencyFrom, $currencyTo);
         if ($rate !== null) {

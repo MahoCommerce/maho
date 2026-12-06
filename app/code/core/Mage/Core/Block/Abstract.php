@@ -1055,8 +1055,9 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      *
      * @param string|int|DateTimeInterface|null $date
      * @param string $format
+     * @param bool $withTime
      */
-    public function formatDate($date = null, $format = Mage_Core_Model_Locale::FORMAT_TYPE_SHORT, bool $withTime = false): string
+    public function formatDate($date = null, $format = Mage_Core_Model_Locale::FORMAT_TYPE_SHORT, $withTime = false): string
     {
         /** @var Mage_Core_Helper_Data $helper */
         $helper = $this->helper('core');
@@ -1084,9 +1085,10 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      *
      * @param   string|DateTimeInterface|null $time
      * @param   string $format
+     * @param   bool $showDate
      * @return  string
      */
-    public function formatTime($time = null, $format = Mage_Core_Model_Locale::FORMAT_TYPE_SHORT, bool $showDate = false)
+    public function formatTime($time = null, $format = Mage_Core_Model_Locale::FORMAT_TYPE_SHORT, $showDate = false)
     {
         /** @var Mage_Core_Helper_Data $helper */
         $helper = $this->helper('core');
@@ -1246,9 +1248,10 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * Use $addSlashes = false for escaping js that inside html attribute (onClick, onSubmit etc)
      *
      * @param  string $data
+     * @param  bool $addSlashes
      * @return string
      */
-    public function quoteEscape($data, bool $addSlashes = false)
+    public function quoteEscape($data, $addSlashes = false)
     {
         return $this->helper('core')->quoteEscape($data, $addSlashes);
     }

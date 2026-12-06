@@ -36,9 +36,10 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
     /**
      * Saves flag
      *
+     * @param string $code
      * @param mixed $value
      */
-    protected function _setFlagData(string $code, $value = null): Mage_Reports_Model_Resource_Report_Abstract
+    protected function _setFlagData($code, $value = null): Mage_Reports_Model_Resource_Report_Abstract
     {
         $this->_getFlag()
             ->setReportFlagCode($code)
@@ -96,13 +97,15 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
      * @param string $table
      * @param string|null $from
      * @param string|null $to
+     * @param Maho\Db\Select|string|null $subSelect
+     * @param bool $doNotUseTruncate
      */
     protected function _clearTableByDateRange(
         $table,
         $from = null,
         $to = null,
-        Maho\Db\Select|string|null $subSelect = null,
-        bool $doNotUseTruncate = false,
+        $subSelect = null,
+        $doNotUseTruncate = false,
     ): Mage_Reports_Model_Resource_Report_Abstract {
         if ($from === null && $to === null && !$doNotUseTruncate) {
             $this->_truncateTable($table);
@@ -178,10 +181,11 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
      * Make condition for using in where section
      * from select statement with single date column
      *
+     * @param Maho\Db\Select|string $select
      * @param string $periodColumn
      * @return string|false
      */
-    protected function _makeConditionFromDateRangeSelect(Maho\Db\Select|string $select, $periodColumn)
+    protected function _makeConditionFromDateRangeSelect($select, $periodColumn)
     {
         static $selectResultCache = [];
         $cacheKey = (string) $select;
@@ -312,10 +316,11 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
      * @param string|array<string, string> $table The table name, or the table name keyed by its alias
      * @param mixed $from
      * @param mixed $to
+     * @param int|string|Mage_Core_Model_Store|null $store
      * @param bool $keepTime keep the time of the shifted value, for a report by hour; SQLite and PostgreSQL drop it otherwise
      * @return string
      */
-    public function getStoreTZOffsetQuery(string|array $table, string $column, $from = null, $to = null, Mage_Core_Model_Store|int|string|null $store = null, bool $keepTime = false)
+    public function getStoreTZOffsetQuery(string|array $table, string $column, $from = null, $to = null, $store = null, bool $keepTime = false)
     {
         $column = $this->_getWriteAdapter()->quoteIdentifier($column);
 

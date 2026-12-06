@@ -147,9 +147,10 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * ]
      *
      * @param int $parentId
+     * @param bool $required
      * @return array<int, array<int, int|string>>
      */
-    public function getChildrenIds($parentId, bool $required = true): array
+    public function getChildrenIds($parentId, $required = true): array
     {
         return [];
     }
@@ -171,7 +172,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * @param Mage_Catalog_Model_Product $product
      * @return array<string, Mage_Eav_Model_Entity_Attribute_Abstract>
      */
-    public function getSetAttributes(?Mage_Catalog_Model_Product $product = null): array
+    public function getSetAttributes($product = null): array
     {
         return $this->getProduct($product)->getResource()
             ->loadAllAttributes($this->getProduct($product))
@@ -199,7 +200,6 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
     /**
      * Retrieve product type attributes
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return array<string, Mage_Catalog_Model_Resource_Eav_Attribute>
      */
     public function getEditableAttributes(?Mage_Catalog_Model_Product $product = null): array
@@ -225,7 +225,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * @param int|string $attributeId
      * @param Mage_Catalog_Model_Product $product
      */
-    public function getAttributeById($attributeId, ?Mage_Catalog_Model_Product $product = null): ?Mage_Eav_Model_Entity_Attribute_Abstract
+    public function getAttributeById($attributeId, $product = null): ?Mage_Eav_Model_Entity_Attribute_Abstract
     {
         foreach ($this->getSetAttributes($product) as $attribute) {
             if ($attribute->getId() == $attributeId) {
@@ -340,7 +340,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      */
     public function processConfiguration(
         \Maho\DataObject $buyRequest,
-        ?Mage_Catalog_Model_Product $product = null,
+        $product = null,
         $processMode = self::PROCESS_MODE_LITE,
     ): array|string {
         $_products = $this->_prepareProduct($buyRequest, $product, $processMode);
@@ -492,7 +492,6 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
     /**
      * Check if product can be bought
      *
-     * @param  Mage_Catalog_Model_Product $product
      * @throws Mage_Core_Exception
      */
     public function checkProductBuyState(?Mage_Catalog_Model_Product $product = null): Mage_Catalog_Model_Product_Type_Abstract
@@ -701,7 +700,6 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
     /**
      * Default action to get sku of product
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return string
      */
     public function getSku(?Mage_Catalog_Model_Product $product = null)
@@ -720,7 +718,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * @param string $sku Product SKU without option
      * @return string
      */
-    public function getOptionSku(?Mage_Catalog_Model_Product $product = null, $sku = '')
+    public function getOptionSku($product = null, $sku = '')
     {
         $skuDelimiter = '-';
         if (empty($sku)) {
@@ -753,7 +751,6 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
     /**
      * Default action to get weight of product
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return float
      */
     public function getWeight(?Mage_Catalog_Model_Product $product = null)
@@ -836,8 +833,9 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * Prepare Quote Item Quantity
      *
      * @param mixed $qty
+     * @param Mage_Catalog_Model_Product|null $product
      */
-    public function prepareQuoteItemQty($qty, ?Mage_Catalog_Model_Product $product = null): float
+    public function prepareQuoteItemQty($qty, $product = null): float
     {
         return (float) $qty;
     }
@@ -878,7 +876,6 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * Retrieve additional searchable data from type instance
      * Using based on product id and store_id data
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return list<string>
      */
     public function getSearchableData(?Mage_Catalog_Model_Product $product = null): array
@@ -897,7 +894,6 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * Retrieve products divided into groups required to purchase
      * At least one product in each group has to be purchased
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return list<list<Mage_Catalog_Model_Product>>
      */
     public function getProductsToPurchaseByReqGroups(?Mage_Catalog_Model_Product $product = null): array
@@ -952,9 +948,10 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
     /**
      * Check if Minimum advertise price is enabled at least in one option
      *
+     * @param Mage_Catalog_Model_Product $product
      * @param int $visibility
      */
-    public function isMapEnabledInOptions(Mage_Catalog_Model_Product $product, $visibility = null): ?bool
+    public function isMapEnabledInOptions($product, $visibility = null): ?bool
     {
         return false;
     }

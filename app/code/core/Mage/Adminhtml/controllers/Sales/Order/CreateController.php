@@ -128,7 +128,6 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
     /**
      * Process request data with additional logic for saving quote and creating order
      *
-     * @param string $action
      * @return $this
      */
     protected function _processActionData(?string $action = null): static

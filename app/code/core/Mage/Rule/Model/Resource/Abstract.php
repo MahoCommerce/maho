@@ -58,10 +58,12 @@ abstract class Mage_Rule_Model_Resource_Abstract extends Mage_Core_Model_Resourc
      *
      * @param array<int|string>|int|string $ruleIds
      * @param array<int|string>|int|string $entityIds
+     * @param string $entityType
+     * @param bool $deleteOldResults
      *
      * @throws Exception
      */
-    public function bindRuleToEntity($ruleIds, array|int|string $entityIds, string $entityType, bool $deleteOldResults = true): Mage_Rule_Model_Resource_Abstract
+    public function bindRuleToEntity($ruleIds, $entityIds, $entityType, $deleteOldResults = true): Mage_Rule_Model_Resource_Abstract
     {
         if (empty($ruleIds) || empty($entityIds)) {
             return $this;
@@ -159,10 +161,11 @@ abstract class Mage_Rule_Model_Resource_Abstract extends Mage_Core_Model_Resourc
      * Retrieve rule's associated entity Ids by entity type
      *
      * @param int $ruleId
+     * @param string $entityType
      *
      * @return list<int|string>
      */
-    public function getAssociatedEntityIds($ruleId, string $entityType)
+    public function getAssociatedEntityIds($ruleId, $entityType)
     {
         // A rule that is not saved has no associations, and PostgreSQL refuses to compare rule_id with ''
         if (!$ruleId) {
@@ -204,9 +207,11 @@ abstract class Mage_Rule_Model_Resource_Abstract extends Mage_Core_Model_Resourc
      * Retrieve correspondent entity information (associations table name, columns names)
      * of rule's associated entity by specified entity type
      *
+     * @param string $entityType
+     *
      * @return AssociatedEntityInfo
      */
-    protected function _getAssociatedEntityInfo(string $entityType)
+    protected function _getAssociatedEntityInfo($entityType)
     {
         if (isset($this->_associatedEntitiesMap[$entityType])) {
             return $this->_associatedEntitiesMap[$entityType];

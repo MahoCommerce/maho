@@ -219,11 +219,6 @@ class Mage_Core_Model_Cookie
      *
      * @param string $name The cookie name
      * @param int $period Lifetime period
-     * @param string $path
-     * @param string $domain
-     * @param int|bool $secure
-     * @param bool $httponly
-     * @param string $sameSite
      * @return $this
      */
     public function renew(string $name, ?int $period = null, ?string $path = null, ?string $domain = null, bool|int|null $secure = null, ?bool $httponly = null, ?string $sameSite = null): static

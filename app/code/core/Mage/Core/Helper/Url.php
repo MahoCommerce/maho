@@ -164,7 +164,7 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
      * @param string $url
      * @param array<string, string> $param the value of each query parameter, by name
      */
-    public function addRequestParam($url, array $param): string
+    public function addRequestParam($url, $param): string
     {
         $startDelimiter = (str_contains($url, '?')) ? '&' : '?';
 

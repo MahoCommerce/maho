@@ -78,8 +78,6 @@ class Mage_Paygate_Model_Authorizenet_Cards
 
     /**
      * Retrieve card by ID
-     *
-     * @return \Maho\DataObject|false
      */
     public function getCard(string $cardId): \Maho\DataObject|false
     {

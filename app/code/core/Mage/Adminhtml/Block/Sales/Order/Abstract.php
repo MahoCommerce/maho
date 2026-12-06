@@ -40,10 +40,12 @@ class Mage_Adminhtml_Block_Sales_Order_Abstract extends Mage_Adminhtml_Block_Wid
     }
 
     /**
+     * @param string $code
      * @param false $strong
+     * @param string $separator
      * @return string
      */
-    public function displayPriceAttribute(string $code, $strong = false, string $separator = '<br>')
+    public function displayPriceAttribute($code, $strong = false, $separator = '<br>')
     {
         /** @var Mage_Adminhtml_Helper_Sales $helper */
         $helper = $this->helper('adminhtml/sales');
@@ -54,9 +56,10 @@ class Mage_Adminhtml_Block_Sales_Order_Abstract extends Mage_Adminhtml_Block_Wid
      * @param float $basePrice
      * @param float $price
      * @param false $strong
+     * @param string $separator
      * @return string
      */
-    public function displayPrices($basePrice, $price, $strong = false, string $separator = '<br>')
+    public function displayPrices($basePrice, $price, $strong = false, $separator = '<br>')
     {
         /** @var Mage_Adminhtml_Helper_Sales $helper */
         $helper = $this->helper('adminhtml/sales');

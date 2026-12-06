@@ -27,7 +27,6 @@ class Mage_Adminhtml_Sales_Order_CreditmemoController extends Mage_Adminhtml_Con
 
     /**
      * Initialize requested invoice instance
-     * @return false|Mage_Sales_Model_Order_Invoice
      * @throws Mage_Core_Exception_NoSuchEntity when the order has no such invoice
      */
     protected function _initInvoice(Mage_Sales_Model_Order $order): false|Mage_Sales_Model_Order_Invoice

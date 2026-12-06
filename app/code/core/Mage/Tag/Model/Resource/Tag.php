@@ -38,10 +38,11 @@ class Mage_Tag_Model_Resource_Tag extends Mage_Core_Model_Resource_Db_Abstract
     /**
      * Loading tag by name
      *
+     * @param Mage_Tag_Model_Tag $model
      * @param string $name
      * @return false|void
      */
-    public function loadByName(Mage_Tag_Model_Tag $model, $name)
+    public function loadByName($model, $name)
     {
         if ($name) {
             $read = $this->_getReadAdapter();

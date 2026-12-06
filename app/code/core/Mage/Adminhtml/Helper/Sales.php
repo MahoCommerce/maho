@@ -17,10 +17,12 @@ class Mage_Adminhtml_Helper_Sales extends Mage_Core_Helper_Abstract
      * Display price attribute value in base order currency and in place order currency
      *
      * @param \Maho\DataObject $dataObject
+     * @param   string $code
      * @param   bool $strong
+     * @param   string $separator
      * @return  string
      */
-    public function displayPriceAttribute($dataObject, string $code, $strong = false, string $separator = '<br>')
+    public function displayPriceAttribute($dataObject, $code, $strong = false, $separator = '<br>')
     {
         return $this->displayPrices(
             $dataObject,
@@ -38,9 +40,10 @@ class Mage_Adminhtml_Helper_Sales extends Mage_Core_Helper_Abstract
      * @param   float $basePrice
      * @param   float $price
      * @param   bool $strong
+     * @param   string $separator
      * @return  string
      */
-    public function displayPrices($dataObject, $basePrice, $price, $strong = false, string $separator = '<br>')
+    public function displayPrices($dataObject, $basePrice, $price, $strong = false, $separator = '<br>')
     {
         if ($dataObject instanceof Mage_Sales_Model_Order) {
             $order = $dataObject;

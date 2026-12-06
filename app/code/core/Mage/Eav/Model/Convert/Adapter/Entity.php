@@ -67,8 +67,6 @@ class Mage_Eav_Model_Convert_Adapter_Entity extends Mage_Dataflow_Model_Convert_
     /**
      * @param array<string, string|array{type: string, bind?: string}> $attrFilterArray The filter type of each field
      * @param array<string, string>|null $attrToDb The attribute of each field
-     * @param string $bind
-     * @param string $joinType
      * @return $this
      * @throws Exception
      */

@@ -42,10 +42,11 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
     /**
      * Retrieve inline giftmessage edit form for specified entity
      *
+     * @param string $type
      * @param bool $dontDisplayContainer
      * @return string
      */
-    public function getInline(string $type, \Maho\DataObject $entity, $dontDisplayContainer = false)
+    public function getInline($type, \Maho\DataObject $entity, $dontDisplayContainer = false)
     {
         if ($type !== 'onepage_checkout'
             && !$this->isMessagesAvailable($type, $entity)
@@ -184,10 +185,11 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
     /**
      * Set internal cache data with specified key
      *
+     * @param string $key
      * @param mixed $value
      * @return $this
      */
-    public function setCached(string $key, $value): static
+    public function setCached($key, $value): static
     {
         $this->_innerCache[$key] = $value;
         return $this;
@@ -195,8 +197,6 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
 
     /**
      * Check availability for onepage checkout items
-     *
-     * @param Mage_Core_Model_Store|integer $store
      */
     public function getAvailableForQuoteItems(Mage_Sales_Model_Quote $quote, Mage_Core_Model_Store|int|null $store = null): bool
     {

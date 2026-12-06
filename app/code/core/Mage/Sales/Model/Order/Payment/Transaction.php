@@ -335,7 +335,6 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
 
     /**
      * Getter/Setter of whether current transaction has a child transaction
-     * @param bool $whetherHasChild
      * @return bool|$this
      */
     public function hasChildTransaction(?bool $whetherHasChild = null)
@@ -434,7 +433,6 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
 
     /**
      * Unsetter for entire additional_information value or one of its element by key
-     * @param string $key
      * @return $this
      */
     public function unsAdditionalInformation(?string $key = null)

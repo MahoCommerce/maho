@@ -51,7 +51,7 @@ class Mage_Admin_Model_Config extends \Maho\Simplexml\Config
      * @param string $parentName
      * @return $this
      */
-    public function loadAclResources(Mage_Admin_Model_Acl $acl, $resource = null, ?string $parentName = null): static
+    public function loadAclResources(Mage_Admin_Model_Acl $acl, $resource = null, $parentName = null): static
     {
         if (is_null($resource)) {
             $resource = $this->getAdminhtmlConfig()->getNode('acl/resources');
