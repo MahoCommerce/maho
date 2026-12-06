@@ -17,7 +17,7 @@ class Mage_Adminhtml_Report_SalesController extends Mage_Adminhtml_Controller_Re
      */
     #[\Override]
     #[Maho\Config\Route('/admin/report_sales/_init')]
-    public function _initAction()
+    public function _initAction(): static
     {
         parent::_initAction();
         $this->_addBreadcrumb(Mage::helper('reports')->__('Sales'), Mage::helper('reports')->__('Sales'));

@@ -22,7 +22,7 @@ class Mage_Catalog_Model_Product_Condition extends \Maho\DataObject implements M
      * @return $this
      */
     #[\Override]
-    public function applyToCollection($collection)
+    public function applyToCollection($collection): static
     {
         if ($this->getTable() && $this->getPkFieldName()) {
             $collection->joinTable(
@@ -36,10 +36,9 @@ class Mage_Catalog_Model_Product_Condition extends \Maho\DataObject implements M
 
     /**
      * @param Maho\Db\Adapter\AdapterInterface $dbAdapter
-     * @return string|Maho\Db\Select
      */
     #[\Override]
-    public function getIdsSelect($dbAdapter)
+    public function getIdsSelect($dbAdapter): \Maho\Db\Select|string
     {
         if ($this->getTable() && $this->getPkFieldName()) {
             return $dbAdapter->select()

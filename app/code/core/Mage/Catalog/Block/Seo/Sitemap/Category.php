@@ -24,7 +24,7 @@ class Mage_Catalog_Block_Seo_Sitemap_Category extends Mage_Catalog_Block_Seo_Sit
      * @return $this
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $helper = Mage::helper('catalog/category');
         /** @var Mage_Catalog_Helper_Category $helper */

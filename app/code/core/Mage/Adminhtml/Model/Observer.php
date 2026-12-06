@@ -62,7 +62,7 @@ class Mage_Adminhtml_Model_Observer
      * @return $this
      */
     #[Maho\Config\Observer('adminhtml_controller_action_predispatch_start', id: 'massaction')]
-    public function massactionPrepareKey()
+    public function massactionPrepareKey(): static
     {
         $request = Mage::app()->getFrontController()->getRequest();
         if ($key = $request->getPost('massaction_prepare_key')) {

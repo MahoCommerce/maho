@@ -57,22 +57,18 @@ class Mage_Sales_Block_Adminhtml_Billing_Agreement_View_Tab_Orders extends Mage_
 
     /**
      * Can show tab in tabs
-     *
-     * @return bool
      */
     #[\Override]
-    public function canShowTab()
+    public function canShowTab(): bool
     {
         return true;
     }
 
     /**
      * Tab is hidden
-     *
-     * @return bool
      */
     #[\Override]
-    public function isHidden()
+    public function isHidden(): bool
     {
         return false;
     }
@@ -103,7 +99,7 @@ class Mage_Sales_Block_Adminhtml_Billing_Agreement_View_Tab_Orders extends Mage_
      * @return $this
      */
     #[\Override]
-    protected function _prepareMassaction()
+    protected function _prepareMassaction(): static
     {
         return $this;
     }

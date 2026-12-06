@@ -38,11 +38,9 @@ class Mage_Catalog_Model_Layer_Filter_Category extends Mage_Catalog_Model_Layer_
 
     /**
      * Get filter value for reset current filter state
-     *
-     * @return mixed
      */
     #[\Override]
-    public function getResetValue()
+    public function getResetValue(): ?int
     {
         if ($this->_appliedCategory) {
             /**

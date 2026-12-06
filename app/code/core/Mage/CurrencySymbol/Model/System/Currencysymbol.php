@@ -63,7 +63,7 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
      * @param  int $storeId
      * @return $this
      */
-    public function setStoreId($storeId = null)
+    public function setStoreId($storeId = null): static
     {
         $this->_storeId = $storeId;
         $this->_symbolsData = [];
@@ -77,7 +77,7 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
      * @param  int $websiteId
      * @return $this
      */
-    public function setWebsiteId($websiteId = null)
+    public function setWebsiteId($websiteId = null): static
     {
         $this->_websiteId = $websiteId;
         $this->_symbolsData = [];
@@ -229,7 +229,7 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
      * @param  string $localeCode
      * @return false|string
      */
-    public function getCurrencySymbol($currencyCode, $localeCode = null)
+    public function getCurrencySymbol($currencyCode, $localeCode = null): string|false
     {
         $customSymbols = $this->_unserializeStoreConfig(self::XML_PATH_CUSTOM_CURRENCY_SYMBOL);
 
@@ -254,7 +254,7 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
      *
      * @return $this
      */
-    public function clearCache()
+    public function clearCache(): static
     {
         foreach ($this->_cacheTypes as $cacheType) {
             Mage::app()->getCache()->cleanType($cacheType);

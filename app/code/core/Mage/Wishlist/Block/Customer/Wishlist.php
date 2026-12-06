@@ -17,7 +17,7 @@ class Mage_Wishlist_Block_Customer_Wishlist extends Mage_Wishlist_Block_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _prepareCollection($collection)
+    protected function _prepareCollection($collection): static
     {
         $collection->setInStockFilter(true)->setOrder('added_at', 'ASC');
         return $this;
@@ -29,7 +29,7 @@ class Mage_Wishlist_Block_Customer_Wishlist extends Mage_Wishlist_Block_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         parent::_prepareLayout();
         $headBlock = $this->getLayout()->getBlock('head');

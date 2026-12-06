@@ -25,7 +25,7 @@ class Mage_Core_Model_Resource_Website extends Mage_Core_Model_Resource_Db_Abstr
      * @return $this
      */
     #[\Override]
-    protected function _initUniqueFields()
+    protected function _initUniqueFields(): static
     {
         $this->_uniqueFields = [[
             'field' => 'code',
@@ -70,7 +70,7 @@ class Mage_Core_Model_Resource_Website extends Mage_Core_Model_Resource_Db_Abstr
      * @param Mage_Core_Model_Website $model
      */
     #[\Override]
-    protected function _afterDelete(Mage_Core_Model_Abstract $model)
+    protected function _afterDelete(Mage_Core_Model_Abstract $model): static
     {
         $where = [
             'scope = ?'    => 'websites',

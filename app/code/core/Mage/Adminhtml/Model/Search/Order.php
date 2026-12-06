@@ -26,7 +26,7 @@ class Mage_Adminhtml_Model_Search_Order extends \Maho\DataObject
      *
      * @return $this
      */
-    public function load()
+    public function load(): static
     {
         $arr = [];
 

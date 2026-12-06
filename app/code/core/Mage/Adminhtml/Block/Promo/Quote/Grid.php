@@ -30,7 +30,7 @@ class Mage_Adminhtml_Block_Promo_Quote_Grid extends Mage_Adminhtml_Block_Widget_
      * @return $this
      */
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         /** @var Mage_SalesRule_Model_Resource_Rule_Collection $collection */
         $collection = Mage::getModel('salesrule/rule')
@@ -49,7 +49,7 @@ class Mage_Adminhtml_Block_Promo_Quote_Grid extends Mage_Adminhtml_Block_Widget_
      * @return $this
      */
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('rule_id', [
             'header'    => Mage::helper('salesrule')->__('ID'),

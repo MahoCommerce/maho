@@ -23,10 +23,9 @@ class Mage_Catalog_Model_Product_Attribute_Tierprice_Api extends Mage_Catalog_Mo
     /**
      * @param int $productId
      * @param string|null $identifierType
-     * @return array
      * @throws Mage_Core_Exception
      */
-    public function info($productId, $identifierType = null)
+    public function info($productId, $identifierType = null): array
     {
         $product = $this->_initProduct($productId, $identifierType);
         $tierPrices = $product->getData(self::ATTRIBUTE_CODE);
@@ -60,10 +59,9 @@ class Mage_Catalog_Model_Product_Attribute_Tierprice_Api extends Mage_Catalog_Mo
      * @param int|string $productId
      * @param array $tierPrices
      * @param string|null $identifierType
-     * @return bool
      * @throws Mage_Api_Exception
      */
-    public function update($productId, $tierPrices, $identifierType = null)
+    public function update($productId, $tierPrices, $identifierType = null): bool
     {
         $product = $this->_initProduct($productId, $identifierType);
 
@@ -95,9 +93,8 @@ class Mage_Catalog_Model_Product_Attribute_Tierprice_Api extends Mage_Catalog_Mo
      *
      *  @param      Mage_Catalog_Model_Product $product
      *  @param      array $tierPrices
-     *  @return     array|null
      */
-    public function prepareTierPrices($product, $tierPrices = null)
+    public function prepareTierPrices($product, $tierPrices = null): ?array
     {
         if (!is_array($tierPrices)) {
             return null;

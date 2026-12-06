@@ -136,7 +136,7 @@ class Mage_Tax_Model_Calculation_Rule extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         parent::_afterSave();
         if ($this->hasCalculationData()) {

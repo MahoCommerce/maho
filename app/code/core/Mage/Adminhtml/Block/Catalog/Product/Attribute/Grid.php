@@ -31,7 +31,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Attribute_Grid extends Mage_Eav_Block
      * @return $this
      */
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         parent::_prepareColumns();
 

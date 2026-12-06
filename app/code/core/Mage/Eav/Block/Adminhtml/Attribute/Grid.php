@@ -23,7 +23,7 @@ class Mage_Eav_Block_Adminhtml_Attribute_Grid extends Mage_Eav_Block_Adminhtml_A
      * The grid lists only the attributes that an admin added, so the System column is always No.
      */
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         parent::_prepareColumns();
         $this->removeColumn('is_user_defined');

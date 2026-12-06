@@ -99,7 +99,7 @@ class Config
      *
      * @return $this
      */
-    public function setXml(Element $node)
+    public function setXml(Element $node): static
     {
         $this->_xml = $node;
         return $this;
@@ -160,7 +160,7 @@ class Config
      * @param boolean $flag
      * @return $this
      */
-    public function setCacheSaved($flag)
+    public function setCacheSaved($flag): static
     {
         $this->_cacheSaved = $flag;
         return $this;
@@ -178,7 +178,7 @@ class Config
      * @param string $id
      * @return $this
      */
-    public function setCacheId($id)
+    public function setCacheId($id): static
     {
         $this->_cacheId = $id;
         return $this;
@@ -196,7 +196,7 @@ class Config
      * @param list<string> $tags
      * @return $this
      */
-    public function setCacheTags($tags)
+    public function setCacheTags($tags): static
     {
         $this->_cacheTags = $tags;
         return $this;
@@ -214,7 +214,7 @@ class Config
      * @param int|null $lifetime
      * @return $this
      */
-    public function setCacheLifetime($lifetime)
+    public function setCacheLifetime($lifetime): static
     {
         $this->_cacheLifetime = $lifetime;
         return $this;
@@ -232,7 +232,7 @@ class Config
      * @param string|null $data
      * @return $this
      */
-    public function setCacheChecksum($data)
+    public function setCacheChecksum($data): static
     {
         if (is_null($data)) {
             $this->_cacheChecksum = null;
@@ -248,7 +248,7 @@ class Config
      * @param string|false $data
      * @return $this
      */
-    public function updateCacheChecksum($data)
+    public function updateCacheChecksum($data): static
     {
         if (false === $this->getCacheChecksum()) {
             return $this;
@@ -269,26 +269,17 @@ class Config
         return $this->_cacheChecksum;
     }
 
-    /**
-     * @return string
-     */
-    public function getCacheChecksumId()
+    public function getCacheChecksumId(): string
     {
         return $this->getCacheId() . '__CHECKSUM';
     }
 
-    /**
-     * @return bool
-     */
-    public function fetchCacheChecksum()
+    public function fetchCacheChecksum(): bool
     {
         return false;
     }
 
-    /**
-     * @return bool
-     */
-    public function validateCacheChecksum()
+    public function validateCacheChecksum(): bool
     {
         $newChecksum = $this->getCacheChecksum();
         if (false === $newChecksum) {
@@ -328,7 +319,7 @@ class Config
      * @param list<string>|null $tags
      * @return $this
      */
-    public function saveCache($tags = null)
+    public function saveCache($tags = null): static
     {
         if ($this->getCacheSaved()) {
             return $this;
@@ -385,18 +376,16 @@ class Config
      * @param string $id
      * @param list<string> $tags
      * @param int|null $lifetime
-     * @return bool
      */
-    protected function _saveCache($data, $id, $tags = [], $lifetime = null)
+    protected function _saveCache($data, $id, $tags = [], $lifetime = null): bool
     {
         return $this->getCache()->save($data, $id, $tags, $lifetime);
     }
 
     /**
      * @param string $id
-     * @return mixed
      */
-    protected function _removeCache($id)
+    protected function _removeCache($id): bool
     {
         return $this->getCache()->remove($id);
     }
@@ -443,9 +432,8 @@ class Config
      * Imports XML string
      *
      * @param  string $string
-     * @return bool
      */
-    public function loadString($string)
+    public function loadString($string): bool
     {
         if (is_string($string)) {
             $xml = simplexml_load_string($string, $this->_elementClass);
@@ -464,9 +452,8 @@ class Config
      * Imports DOM node
      *
      * @param \DOMNode $dom
-     * @return bool
      */
-    public function loadDom($dom)
+    public function loadDom($dom): bool
     {
         /** @var Element|null $xml */
         $xml = simplexml_import_dom($dom, $this->_elementClass);
@@ -495,7 +482,7 @@ class Config
      *
      * @return $this
      */
-    public function applyExtends()
+    public function applyExtends(): static
     {
         $targets = $this->getXpath($this->_xpathExtends);
         if (!$targets) {
@@ -528,7 +515,7 @@ class Config
      * @param boolean $overwrite
      * @return $this
      */
-    public function extend(Config $config, $overwrite = true)
+    public function extend(Config $config, $overwrite = true): static
     {
         $this->getNode()->extend($config->getNode(), $overwrite);
         return $this;

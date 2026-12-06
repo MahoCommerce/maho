@@ -49,10 +49,8 @@ class Mage_Core_Helper_Js extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve JS translator initialization javascript
-     *
-     * @return string
      */
-    public function getTranslatorScript()
+    public function getTranslatorScript(): string
     {
         $script = 'var Translator = new Translate(' . $this->getTranslateJson() . ');';
         return $this->getScript($script);
@@ -64,7 +62,7 @@ class Mage_Core_Helper_Js extends Mage_Core_Helper_Abstract
      * @param   string $script
      * @return  string script
      */
-    public function getScript($script)
+    public function getScript($script): string
     {
         return '<script>' . $script . '</script>' . "\n";
     }
@@ -73,9 +71,8 @@ class Mage_Core_Helper_Js extends Mage_Core_Helper_Abstract
      * Retrieve javascript include code
      *
      * @param   string $file
-     * @return  string
      */
-    public function includeScript($file)
+    public function includeScript($file): string
     {
         return '<script src="' . $this->getJsUrl($file) . '"></script>' . "\n";
     }
@@ -84,9 +81,8 @@ class Mage_Core_Helper_Js extends Mage_Core_Helper_Abstract
      * Retrieve
      *
      * @param   string $file
-     * @return  string
      */
-    public function includeSkinScript($file)
+    public function includeSkinScript($file): string
     {
         return '<script src="' . $this->getJsSkinUrl($file) . '"></script>';
     }
@@ -95,9 +91,8 @@ class Mage_Core_Helper_Js extends Mage_Core_Helper_Abstract
      * Retrieve JS file url
      *
      * @param   string $file
-     * @return  string
      */
-    public function getJsUrl($file)
+    public function getJsUrl($file): string
     {
         return Mage::getBaseUrl('js') . $file;
     }
@@ -106,9 +101,8 @@ class Mage_Core_Helper_Js extends Mage_Core_Helper_Abstract
      * Retrieve skin JS file url
      *
      * @param   string $file
-     * @return  string
      */
-    public function getJsSkinUrl($file)
+    public function getJsSkinUrl($file): string
     {
         return Mage::getDesign()->getSkinUrl($file, []);
     }

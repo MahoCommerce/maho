@@ -14,7 +14,7 @@ declare(strict_types=1);
 class Mage_Adminhtml_Block_System_Config_Form_Field_Design_Package extends Mage_Adminhtml_Block_System_Config_Form_Field
 {
     #[\Override]
-    protected function _getElementHtml(\Maho\Data\Form\Element\AbstractElement $element)
+    protected function _getElementHtml(\Maho\Data\Form\Element\AbstractElement $element): string
     {
         $html = parent::_getElementHtml($element);
 

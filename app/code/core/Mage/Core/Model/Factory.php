@@ -102,18 +102,13 @@ class Mage_Core_Model_Factory
 
     /**
      * Retrieve alias for url_rewrite model
-     *
-     * @return string
      */
-    public function getUrlRewriteClassAlias()
+    public function getUrlRewriteClassAlias(): string
     {
         return (string) $this->_config->getNode(self::XML_PATH_URL_REWRITE_MODEL);
     }
 
-    /**
-     * @return string
-     */
-    public function getIndexClassAlias()
+    public function getIndexClassAlias(): string
     {
         return (string) $this->_config->getNode(self::XML_PATH_INDEX_INDEX_MODEL);
     }

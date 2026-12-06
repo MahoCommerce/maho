@@ -16,7 +16,7 @@ class Mage_Sales_Block_Order_Item_Renderer_Default extends Mage_Core_Block_Templ
     /**
      * @return $this
      */
-    public function setItem(\Maho\DataObject $item)
+    public function setItem(\Maho\DataObject $item): static
     {
         $this->setData('item', $item);
         return $this;
@@ -54,7 +54,7 @@ class Mage_Sales_Block_Order_Item_Renderer_Default extends Mage_Core_Block_Templ
     /**
      * @return list<ItemOption>
      */
-    public function getItemOptions()
+    public function getItemOptions(): array
     {
         $result = [];
         if ($options = $this->getOrderItem()->getProductOptions()) {
@@ -75,7 +75,7 @@ class Mage_Sales_Block_Order_Item_Renderer_Default extends Mage_Core_Block_Templ
      * @param string|list<string>|ItemOption $optionValue a value, a list of values, or an option with its value
      * @return array{value: string|list<string>, full_view?: string}
      */
-    public function getFormatedOptionValue($optionValue)
+    public function getFormatedOptionValue($optionValue): array
     {
         $optionInfo = [];
 

@@ -125,7 +125,7 @@ class Maho_CustomerSegmentation_Block_Adminhtml_Segment_Edit_Tab_EmailSequencesE
      * Add new sequence button
      */
     #[\Override]
-    protected function _prepareMassaction()
+    protected function _prepareMassaction(): static
     {
         $segment = Mage::registry('current_customer_segment');
         if ($segment->getId()) {

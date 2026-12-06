@@ -49,10 +49,8 @@ class Mage_Core_Model_Resource_Type_Db_Pdo_Sqlite extends Mage_Core_Model_Resour
 
     /**
      * Retrieve DB adapter class name
-     *
-     * @return string
      */
-    protected function _getDbAdapterClassName()
+    protected function _getDbAdapterClassName(): string
     {
         return \Maho\Db\Adapter\Pdo\Sqlite::class;
     }

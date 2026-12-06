@@ -93,16 +93,13 @@ class Mage_Newsletter_Model_Template extends Mage_Core_Model_Email_Template_Abst
      * @param string $templateCode
      * @return $this
      */
-    public function loadByCode($templateCode)
+    public function loadByCode($templateCode): static
     {
         $this->_getResource()->loadByCode($this, $templateCode);
         return $this;
     }
 
-    /**
-     * @return bool
-     */
-    public function isValidForSend()
+    public function isValidForSend(): bool
     {
         return !Mage::getStoreConfigFlag('system/smtp/disable')
             && $this->getTemplateSenderName()
@@ -123,20 +120,16 @@ class Mage_Newsletter_Model_Template extends Mage_Core_Model_Email_Template_Abst
 
     /**
      * Check is Preprocessed
-     *
-     * @return bool
      */
-    public function isPreprocessed()
+    public function isPreprocessed(): bool
     {
-        return (string) ($this->getTemplateTextPreprocessed() ?? '') !== '';
+        return $this->getTemplateTextPreprocessed() !== '';
     }
 
     /**
      * Check Template Text Preprocessed
-     *
-     * @return string
      */
-    public function getTemplateTextPreprocessed()
+    public function getTemplateTextPreprocessed(): string
     {
         if ($this->_preprocessFlag) {
             $this->setTemplateTextPreprocessed($this->getProcessedTemplate());

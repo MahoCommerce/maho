@@ -21,7 +21,7 @@ class Mage_Customer_AddressController extends Mage_Core_Controller_Front_Action
     }
 
     #[\Override]
-    public function preDispatch()
+    public function preDispatch(): static
     {
         parent::preDispatch();
         if (!Mage::getStoreConfigFlag('customer/account/enabled_in_frontend')) {
@@ -139,11 +139,8 @@ class Mage_Customer_AddressController extends Mage_Core_Controller_Front_Action
         return $this->_redirectError(Mage::getUrl('*/*/edit', ['id' => $address->getId()]));
     }
 
-    /**
-     * @return Mage_Core_Controller_Varien_Action|void
-     */
     #[Maho\Config\Route('/customer/address/delete', name: 'customer.address.delete', methods: ['POST'])]
-    public function deleteAction()
+    public function deleteAction(): void
     {
         $addressId = (int) $this->getRequest()->getParam('id');
         if ($addressId) {

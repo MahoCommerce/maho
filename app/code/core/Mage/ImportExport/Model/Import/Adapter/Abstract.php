@@ -160,7 +160,7 @@ abstract class Mage_ImportExport_Model_Import_Adapter_Abstract implements Seekab
      */
     #[\ReturnTypeWillChange]
     #[\Override]
-    public function seek($position)
+    public function seek($position): void
     {
         Mage::throwException(Mage::helper('importexport')->__('Not implemented yet'));
     }
@@ -172,7 +172,7 @@ abstract class Mage_ImportExport_Model_Import_Adapter_Abstract implements Seekab
      */
     #[\ReturnTypeWillChange]
     #[\Override]
-    public function valid()
+    public function valid(): bool
     {
         return !empty($this->_currentRow);
     }

@@ -17,7 +17,7 @@ class Mage_Widget_Block_Adminhtml_Widget_Form extends Mage_Adminhtml_Block_Widge
      * Form with widget to select
      */
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         $form = new \Maho\Data\Form();
 
@@ -58,10 +58,8 @@ class Mage_Widget_Block_Adminhtml_Widget_Form extends Mage_Adminhtml_Block_Widge
 
     /**
      * Prepare widgets select after element HTML
-     *
-     * @return string
      */
-    protected function _getWidgetSelectAfterHtml()
+    protected function _getWidgetSelectAfterHtml(): string
     {
         $html = '<p class="nm"><small></small></p>';
         $i = 0;

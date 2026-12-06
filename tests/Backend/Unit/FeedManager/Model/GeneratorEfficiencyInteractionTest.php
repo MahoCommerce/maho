@@ -27,7 +27,7 @@ class EfficiencyInteractionCollection extends Mage_Catalog_Model_Resource_Produc
     }
 
     #[\Override]
-    public function getAllIds($limit = null, $offset = null)
+    public function getAllIds($limit = null, $offset = null): array
     {
         $this->fullIdCalls++;
         return [5, 2, 9, 7, 99];

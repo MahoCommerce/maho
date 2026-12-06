@@ -16,7 +16,7 @@ class Maho_Giftcard_Block_Adminhtml_Sales_Order_Totals_Giftcard extends Mage_Cor
      *
      * @return $this
      */
-    public function initTotals()
+    public function initTotals(): static
     {
         /** @var Mage_Sales_Block_Order_Totals|null $parent */
         $parent = $this->getParentBlock();

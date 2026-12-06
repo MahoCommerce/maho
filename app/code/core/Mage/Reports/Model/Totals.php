@@ -1,6 +1,7 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2020-2025 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -15,9 +16,8 @@ class Mage_Reports_Model_Totals
      * @param Mage_Adminhtml_Block_Report_Grid $grid
      * @param string $from
      * @param string $to
-     * @return \Maho\DataObject
      */
-    public function countTotals($grid, $from, $to)
+    public function countTotals($grid, $from, $to): \Maho\DataObject
     {
         $columns = [];
         foreach ($grid->getColumns() as $col) {

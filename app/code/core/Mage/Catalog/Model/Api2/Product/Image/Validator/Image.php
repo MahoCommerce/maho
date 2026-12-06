@@ -16,10 +16,8 @@ class Mage_Catalog_Model_Api2_Product_Image_Validator_Image extends Mage_Api2_Mo
     /**
      * Validate data. In case of validation failure return false,
      * getErrors() could be used to retrieve list of validation error messages
-     *
-     * @return bool
      */
-    public function isValidData(array $data)
+    public function isValidData(array $data): bool
     {
         if (!isset($data['file_content']) || !isset($data['file_mime_type']) || empty($data['file_content'])
             || empty($data['file_mime_type'])

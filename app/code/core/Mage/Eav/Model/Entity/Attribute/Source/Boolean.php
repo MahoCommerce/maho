@@ -37,7 +37,7 @@ class Mage_Eav_Model_Entity_Attribute_Source_Boolean extends Mage_Eav_Model_Enti
      *
      * @return array<int, string>
      */
-    public function getOptionArray()
+    public function getOptionArray(): array
     {
         $_options = [];
         foreach ($this->getAllOptions() as $option) {

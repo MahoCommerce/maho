@@ -26,10 +26,8 @@ class Mage_ConfigurableSwatches_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Is the extension enabled?
-     *
-     * @return bool
      */
-    public function isEnabled()
+    public function isEnabled(): bool
     {
         $this->_enabled ??= Mage::getStoreConfigFlag(self::CONFIG_PATH_ENABLED)
         && Mage::helper('configurableswatches/productlist')->getSwatchAttributeId();
@@ -42,7 +40,7 @@ class Mage_ConfigurableSwatches_Helper_Data extends Mage_Core_Helper_Abstract
      * @param string $str
      * @return string
      */
-    public function getHyphenatedString($str)
+    public function getHyphenatedString($str): ?string
     {
         $result = @iconv('UTF-8', 'ASCII//TRANSLIT', $str); // will issue a notice on failure, we handle failure
 
@@ -58,9 +56,8 @@ class Mage_ConfigurableSwatches_Helper_Data extends Mage_Core_Helper_Abstract
      * multi-byte compatible way.
      *
      * @param string $key
-     * @return string
      */
-    public static function normalizeKey($key)
+    public static function normalizeKey($key): string
     {
         if ($key === null || $key === '') {
             return '';
@@ -86,9 +83,8 @@ class Mage_ConfigurableSwatches_Helper_Data extends Mage_Core_Helper_Abstract
      * Determine if an attribute should be a swatch
      *
      * @param int|Mage_Eav_Model_Entity_Attribute_Abstract|null $attr
-     * @return bool
      */
-    public function attrIsSwatchType($attr)
+    public function attrIsSwatchType($attr): bool
     {
         if ($attr instanceof \Maho\DataObject) {
             $attr = $attr->getId();
@@ -99,10 +95,8 @@ class Mage_ConfigurableSwatches_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Get swatches product javascript
-     *
-     * @return string|null
      */
-    public function getSwatchesProductJs()
+    public function getSwatchesProductJs(): ?string
     {
         /** @var Mage_Catalog_Model_Product $product */
         $product = Mage::registry('current_product');

@@ -21,10 +21,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Shipping_Method_Form extends Mage_
 
     /**
      * Retrieve quote shipping address model
-     *
-     * @return Mage_Sales_Model_Quote_Address
      */
-    public function getAddress()
+    public function getAddress(): \Mage_Sales_Model_Quote_Address
     {
         return $this->getQuote()->getShippingAddress();
     }
@@ -73,7 +71,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Shipping_Method_Form extends Mage_
      *
      * @return string
      */
-    public function getShippingMethod()
+    public function getShippingMethod(): ?string
     {
         return $this->getAddress()->getShippingMethod();
     }
@@ -82,9 +80,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Shipping_Method_Form extends Mage_
      * Check activity of method by code
      *
      * @param   string $code
-     * @return  bool
      */
-    public function isMethodActive($code)
+    public function isMethodActive($code): bool
     {
         return $code === $this->getShippingMethod();
     }

@@ -19,7 +19,7 @@ class Mage_Reports_Model_Resource_Accounts_Collection extends Mage_Reports_Model
      * @param string $to
      * @return $this
      */
-    protected function _joinFields($from = '', $to = '')
+    protected function _joinFields($from = '', $to = ''): static
     {
         $this->getSelect()->reset(Maho\Db\Select::COLUMNS);
         $this->addAttributeToFilter('created_at', ['from' => $from, 'to' => $to, 'datetime' => true])

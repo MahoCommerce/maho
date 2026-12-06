@@ -16,10 +16,9 @@ class Mage_Downloadable_Model_Observer
      * Prepare product to save
      *
      * @param \Maho\Event\Observer $observer
-     * @return  Mage_Downloadable_Model_Observer
      */
     #[Maho\Config\Observer('catalog_product_prepare_save', area: 'adminhtml')]
-    public function prepareProductSave($observer)
+    public function prepareProductSave($observer): static
     {
         $request = $observer->getEvent()->getRequest();
         /** @var Mage_Catalog_Model_Product $product */
@@ -38,7 +37,7 @@ class Mage_Downloadable_Model_Observer
      * @return $this
      */
     #[Maho\Config\Observer('sales_order_item_save_commit_after')]
-    public function saveDownloadableOrderItem(\Maho\Event\Observer $observer)
+    public function saveDownloadableOrderItem(\Maho\Event\Observer $observer): static
     {
         /** @var Mage_Sales_Model_Order_Item $orderItem */
         $orderItem = $observer->getEvent()->getItem();
@@ -119,7 +118,7 @@ class Mage_Downloadable_Model_Observer
      * @return $this
      */
     #[Maho\Config\Observer('checkout_type_onepage_save_order_after', area: 'frontend')]
-    public function setHasDownloadableProducts($observer)
+    public function setHasDownloadableProducts($observer): static
     {
         $session = Mage::getSingleton('checkout/session');
         if (!$session->getHasDownloadableProducts()) {
@@ -146,7 +145,7 @@ class Mage_Downloadable_Model_Observer
      * @return $this
      */
     #[Maho\Config\Observer('sales_order_save_commit_after')]
-    public function setLinkStatus($observer)
+    public function setLinkStatus($observer): static
     {
         /** @var Mage_Sales_Model_Order $order */
         $order = $observer->getEvent()->getOrder();
@@ -248,7 +247,7 @@ class Mage_Downloadable_Model_Observer
      * @return $this
      */
     #[Maho\Config\Observer('checkout_allow_guest')]
-    public function isAllowedGuestCheckout(\Maho\Event\Observer $observer)
+    public function isAllowedGuestCheckout(\Maho\Event\Observer $observer): static
     {
         $quote  = $observer->getEvent()->getQuote();
         /** @var Mage_Sales_Model_Quote $quote */
@@ -278,7 +277,7 @@ class Mage_Downloadable_Model_Observer
      * @return $this
      */
     #[Maho\Config\Observer('product_option_renderer_init', area: 'frontend')]
-    public function initOptionRenderer(\Maho\Event\Observer $observer)
+    public function initOptionRenderer(\Maho\Event\Observer $observer): static
     {
         $block = $observer->getBlock();
         $block->addOptionsRenderCfg('downloadable', 'downloadable/catalog_product_configuration');

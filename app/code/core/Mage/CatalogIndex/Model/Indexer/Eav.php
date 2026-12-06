@@ -54,11 +54,8 @@ class Mage_CatalogIndex_Model_Indexer_Eav extends Mage_CatalogIndex_Model_Indexe
         return $rows;
     }
 
-    /**
-     * @return bool
-     */
     #[\Override]
-    protected function _isAttributeIndexable(Mage_Eav_Model_Entity_Attribute_Abstract $attribute)
+    protected function _isAttributeIndexable(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): bool
     {
         if ($attribute->getIsFilterable() == 0 && $attribute->getIsVisibleInAdvancedSearch() == 0) {
             return false;

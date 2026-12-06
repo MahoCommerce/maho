@@ -31,7 +31,7 @@ class Mage_Api2_Model_Dispatcher
      * @return $this
      * @throws Mage_Api2_Exception
      */
-    public function dispatch(Mage_Api2_Model_Request $request, Mage_Api2_Model_Response $response)
+    public function dispatch(Mage_Api2_Model_Request $request, Mage_Api2_Model_Response $response): static
     {
         if (!$request->getModel() || !$request->getApiType()) {
             throw new Mage_Api2_Exception(
@@ -88,7 +88,7 @@ class Mage_Api2_Model_Dispatcher
      *
      * @return $this
      */
-    public function setApiUser(Mage_Api2_Model_Auth_User_Abstract $apiUser)
+    public function setApiUser(Mage_Api2_Model_Auth_User_Abstract $apiUser): static
     {
         $this->_apiUser = $apiUser;
 
@@ -114,10 +114,9 @@ class Mage_Api2_Model_Dispatcher
      *
      * @param string $resourceType
      * @param string|bool $requestedVersion
-     * @return int
      * @throws Mage_Api2_Exception
      */
-    public function getVersion($resourceType, $requestedVersion)
+    public function getVersion($resourceType, $requestedVersion): int
     {
         if ($requestedVersion !== false && !preg_match('/^[1-9]\d*$/', $requestedVersion)) {
             throw new Mage_Api2_Exception(

@@ -306,7 +306,7 @@ class Mage_Adminhtml_Block_Report_Grid_Abstract extends Mage_Adminhtml_Block_Wid
      * @param \Maho\DataObject $filterData
      * @return $this
      */
-    protected function _addOrderStatusFilter($collection, $filterData)
+    protected function _addOrderStatusFilter($collection, $filterData): static
     {
         $collection->addOrderStatusFilter($filterData->getData('order_statuses'));
         return $this;

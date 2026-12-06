@@ -28,7 +28,7 @@ class Mage_Sales_Block_Order_History extends Mage_Core_Block_Template
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         parent::_prepareLayout();
 

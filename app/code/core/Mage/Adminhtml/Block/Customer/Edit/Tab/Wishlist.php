@@ -237,7 +237,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Wishlist extends Mage_Adminhtml_Blo
      *
      * @return string
      */
-    public function getGridParentHtml()
+    public function getGridParentHtml(): string|false
     {
         $templateName = Mage::getDesign()->getTemplateFilename($this->_parentTemplate, ['_relative' => true]);
         return $this->fetchView((string) $templateName);
@@ -257,7 +257,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Wishlist extends Mage_Adminhtml_Blo
      *
      * @return $this
      */
-    public function addProductConfigurationHelper($productType, $helperName)
+    public function addProductConfigurationHelper($productType, $helperName): static
     {
         $this->_productHelpers[$productType] = $helperName;
         return $this;

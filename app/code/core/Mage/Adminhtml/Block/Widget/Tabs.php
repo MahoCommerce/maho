@@ -144,10 +144,7 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
         return $this;
     }
 
-    /**
-     * @return string
-     */
-    public function getActiveTabId()
+    public function getActiveTabId(): string
     {
         return $this->getTabId($this->_tabs[$this->_activeTab]);
     }
@@ -159,7 +156,7 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
      * @param string $tabId
      * @return $this
      */
-    public function setActiveTab($tabId)
+    public function setActiveTab($tabId): static
     {
         if (isset($this->_tabs[$tabId]) && $this->canShowTab($this->_tabs[$tabId])
             && !$this->getTabIsHidden($this->_tabs[$tabId])
@@ -175,7 +172,7 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
      * @param string $tabId
      * @return $this
      */
-    protected function _setActiveTab($tabId)
+    protected function _setActiveTab($tabId): static
     {
         foreach ($this->_tabs as $id => $tab) {
             if ($this->getTabId($tab) == $tabId) {
@@ -253,10 +250,7 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
         return $ordered;
     }
 
-    /**
-     * @return string
-     */
-    public function getJsObjectName()
+    public function getJsObjectName(): string
     {
         return $this->getId() . 'JsTabs';
     }
@@ -275,9 +269,8 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
     /**
      * @param \Maho\DataObject|(Mage_Core_Block_Abstract&Mage_Adminhtml_Block_Widget_Tab_Interface) $tab
      * @param bool $withPrefix
-     * @return string
      */
-    public function getTabId($tab, $withPrefix = true)
+    public function getTabId($tab, $withPrefix = true): string
     {
         if ($tab instanceof Mage_Adminhtml_Block_Widget_Tab_Interface) {
             return ($withPrefix ? $this->getId() . '_' : '') . $tab->getTabId();
@@ -331,9 +324,8 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
      * Return the tab title, escaped for an HTML attribute. Existing entities are not encoded again.
      *
      * @param \Maho\DataObject|Mage_Adminhtml_Block_Widget_Tab_Interface $tab
-     * @return string
      */
-    public function getTabTitle($tab)
+    public function getTabTitle($tab): string
     {
         $title = $tab instanceof Mage_Adminhtml_Block_Widget_Tab_Interface ? $tab->getTabTitle() : $tab->getTitle();
         return (string) $this->quoteEscape((string) $title);
@@ -450,7 +442,7 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
      * @param mixed $value
      * @return $this
      */
-    public function setTabData($tab, $key, $value)
+    public function setTabData($tab, $key, $value): static
     {
         if (isset($this->_tabs[$tab]) && $this->_tabs[$tab] instanceof \Maho\DataObject) {
             if ($key == 'url') {
@@ -468,7 +460,7 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
      * @param string $tabId
      * @return $this
      */
-    public function removeTab($tabId)
+    public function removeTab($tabId): static
     {
         if (isset($this->_tabs[$tabId])) {
             unset($this->_tabs[$tabId]);

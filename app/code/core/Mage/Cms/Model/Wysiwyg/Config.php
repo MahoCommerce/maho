@@ -88,10 +88,8 @@ class Mage_Cms_Model_Wysiwyg_Config extends \Maho\DataObject
 
     /**
      * Check whether Wysiwyg is enabled or not
-     *
-     * @return bool
      */
-    public function isEnabled()
+    public function isEnabled(): bool
     {
         $storeId = $this->getStoreId();
         if (!is_null($storeId)) {
@@ -104,10 +102,8 @@ class Mage_Cms_Model_Wysiwyg_Config extends \Maho\DataObject
 
     /**
      * Check whether Wysiwyg is loaded on demand or not
-     *
-     * @return bool
      */
-    public function isHidden()
+    public function isHidden(): bool
     {
         return Mage::getStoreConfig('cms/wysiwyg/enabled') == self::WYSIWYG_HIDDEN;
     }

@@ -41,11 +41,8 @@ class Time extends AbstractElement
         return $name;
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getElementHtml()
+    public function getElementHtml(): string
     {
         $this->addClass('select');
 

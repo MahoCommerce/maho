@@ -137,10 +137,9 @@ class Mage_Catalog_Block_Product_View extends Mage_Catalog_Block_Product_Abstrac
     /**
      * Return true if product has options
      *
-     * @return bool
      * @throws Mage_Core_Exception
      */
-    public function hasOptions()
+    public function hasOptions(): bool
     {
         if ($this->getProduct()->getTypeInstance(true)->hasOptions($this->getProduct())) {
             return true;
@@ -165,10 +164,9 @@ class Mage_Catalog_Block_Product_View extends Mage_Catalog_Block_Product_Abstrac
      * presses some button or link. In editing mode we better show these options
      * instantly.
      *
-     * @return bool
      * @throws Mage_Core_Exception
      */
-    public function isStartCustomization()
+    public function isStartCustomization(): bool
     {
         return $this->getProduct()->getConfigureMode() || Mage::app()->getRequest()->getParam('startcustomization');
     }

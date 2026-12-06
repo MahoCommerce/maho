@@ -25,7 +25,7 @@ class Mage_Core_Model_Email_Template_Mailer extends \Maho\DataObject
      *
      * @return $this
      */
-    public function addEmailInfo(Mage_Core_Model_Email_Info $emailInfo)
+    public function addEmailInfo(Mage_Core_Model_Email_Info $emailInfo): static
     {
         $this->_emailInfos[] = $emailInfo;
         return $this;
@@ -37,7 +37,7 @@ class Mage_Core_Model_Email_Template_Mailer extends \Maho\DataObject
      *
      * @return $this
      */
-    public function send()
+    public function send(): static
     {
         /** @var Mage_Core_Model_Email_Template $emailTemplate */
         $emailTemplate = Mage::getModel('core/email_template');

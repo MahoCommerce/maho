@@ -27,7 +27,7 @@ class Mage_Sales_Model_Api2_Order extends Mage_Api2_Model_Resource
      *
      * @return $this
      */
-    protected function _addGiftMessageInfo(Mage_Sales_Model_Resource_Order_Collection $collection)
+    protected function _addGiftMessageInfo(Mage_Sales_Model_Resource_Order_Collection $collection): static
     {
         $collection->getSelect()->joinLeft(
             ['gift_message' => $collection->getTable('giftmessage/message')],
@@ -47,7 +47,7 @@ class Mage_Sales_Model_Api2_Order extends Mage_Api2_Model_Resource
      *
      * @return $this
      */
-    protected function _addPaymentMethodInfo(Mage_Sales_Model_Resource_Order_Collection $collection)
+    protected function _addPaymentMethodInfo(Mage_Sales_Model_Resource_Order_Collection $collection): static
     {
         $collection->getSelect()->joinLeft(
             ['payment_method' => $collection->getTable('sales/order_payment')],
@@ -63,7 +63,7 @@ class Mage_Sales_Model_Api2_Order extends Mage_Api2_Model_Resource
      *
      * @return $this
      */
-    protected function _addTaxInfo(Mage_Sales_Model_Resource_Order_Collection $collection)
+    protected function _addTaxInfo(Mage_Sales_Model_Resource_Order_Collection $collection): static
     {
         $taxInfoFields = [];
 
@@ -96,9 +96,8 @@ class Mage_Sales_Model_Api2_Order extends Mage_Api2_Model_Resource
      * Retrieve a list or orders' addresses in a form of [order ID => array of addresses, ...]
      *
      * @param array $orderIds Orders identifiers
-     * @return array
      */
-    protected function _getAddresses(array $orderIds)
+    protected function _getAddresses(array $orderIds): array
     {
         $addresses = [];
 
@@ -152,9 +151,8 @@ class Mage_Sales_Model_Api2_Order extends Mage_Api2_Model_Resource
      * Retrieve a list or orders' comments in a form of [order ID => array of comments, ...]
      *
      * @param array $orderIds Orders' identifiers
-     * @return array
      */
-    protected function _getComments(array $orderIds)
+    protected function _getComments(array $orderIds): array
     {
         $comments = [];
 
@@ -189,9 +187,8 @@ class Mage_Sales_Model_Api2_Order extends Mage_Api2_Model_Resource
      * Retrieve a list or orders' items in a form of [order ID => array of items, ...]
      *
      * @param array $orderIds Orders identifiers
-     * @return array
      */
-    protected function _getItems(array $orderIds)
+    protected function _getItems(array $orderIds): array
     {
         $items = [];
 
@@ -214,60 +211,48 @@ class Mage_Sales_Model_Api2_Order extends Mage_Api2_Model_Resource
 
     /**
      * Check gift messages information is allowed
-     *
-     * @return bool
      */
-    public function _isGiftMessageAllowed()
+    public function _isGiftMessageAllowed(): bool
     {
         return in_array(self::PARAM_GIFT_MESSAGE, $this->getFilter()->getAllowedAttributes());
     }
 
     /**
      * Check order comments information is allowed
-     *
-     * @return bool
      */
-    public function _isOrderCommentsAllowed()
+    public function _isOrderCommentsAllowed(): bool
     {
         return in_array(self::PARAM_ORDER_COMMENTS, $this->getFilter()->getAllowedAttributes());
     }
 
     /**
      * Check payment method information is allowed
-     *
-     * @return bool
      */
-    public function _isPaymentMethodAllowed()
+    public function _isPaymentMethodAllowed(): bool
     {
         return in_array(self::PARAM_PAYMENT_METHOD, $this->getFilter()->getAllowedAttributes());
     }
 
     /**
      * Check tax name information is allowed
-     *
-     * @return bool
      */
-    public function _isTaxNameAllowed()
+    public function _isTaxNameAllowed(): bool
     {
         return in_array(self::PARAM_TAX_NAME, $this->getFilter()->getAllowedAttributes());
     }
 
     /**
      * Check tax rate information is allowed
-     *
-     * @return bool
      */
-    public function _isTaxRateAllowed()
+    public function _isTaxRateAllowed(): bool
     {
         return in_array(self::PARAM_TAX_RATE, $this->getFilter()->getAllowedAttributes());
     }
 
     /**
      * Get orders list
-     *
-     * @return array
      */
-    protected function _retrieveCollection()
+    protected function _retrieveCollection(): array
     {
         $collection = $this->_getCollectionForRetrieve();
 

@@ -32,10 +32,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Composite_Fieldset_Qty extends Mage_C
 
     /**
      * Return selected qty
-     *
-     * @return int
      */
-    public function getQtyValue()
+    public function getQtyValue(): int
     {
         $qty = (int) $this->getProduct()->getPreconfiguredValues()->getQty();
         return $qty ?: 1;

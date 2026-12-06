@@ -147,7 +147,7 @@ class Mage_Customer_Model_Convert_Adapter_Customer extends Mage_Eav_Model_Conver
      * @param string $code
      * @return Mage_Eav_Model_Entity_Attribute_Abstract|false
      */
-    public function getAttribute($code)
+    public function getAttribute($code): \Mage_Eav_Model_Entity_Attribute_Abstract|false
     {
         $this->_attributes[$code] ??= $this->getCustomerModel()->getResource()->getAttribute($code);
         return $this->_attributes[$code];
@@ -709,10 +709,7 @@ class Mage_Customer_Model_Convert_Adapter_Customer extends Mage_Eav_Model_Conver
         return $this;
     }
 
-    /**
-     * @return string
-     */
-    public function getCustomerId()
+    public function getCustomerId(): string
     {
         return $this->_customerId;
     }

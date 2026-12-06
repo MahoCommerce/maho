@@ -1,6 +1,7 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2022-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -15,10 +16,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Coupons extends Mage_Adminhtml_Blo
         $this->setId('sales_order_create_coupons_form');
     }
 
-    /**
-     * @return string
-     */
-    public function getCouponCode()
+    public function getCouponCode(): string
     {
         return $this->getQuote()->getCouponCode();
     }
@@ -31,10 +29,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Coupons extends Mage_Adminhtml_Blo
         return Mage::helper('sales')->__('Coupons');
     }
 
-    /**
-     * @return string
-     */
-    public function getHeaderCssClass()
+    public function getHeaderCssClass(): string
     {
         return 'head-promo-quote';
     }

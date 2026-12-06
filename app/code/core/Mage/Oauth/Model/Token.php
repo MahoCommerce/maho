@@ -53,7 +53,7 @@ class Mage_Oauth_Model_Token extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         parent::_afterSave();
 
@@ -73,7 +73,7 @@ class Mage_Oauth_Model_Token extends Mage_Core_Model_Abstract
      * @param string $userType Authorization user type
      * @return $this
      */
-    public function authorize($userId, $userType)
+    public function authorize($userId, $userType): static
     {
         if (!$this->getId() || !$this->getConsumerId()) {
             Mage::throwException('Token is not ready to be authorized');
@@ -105,7 +105,7 @@ class Mage_Oauth_Model_Token extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function convertToAccess()
+    public function convertToAccess(): static
     {
         if (self::TYPE_REQUEST != $this->getType()) {
             Mage::throwException('Can not convert due to token is not request type');
@@ -128,7 +128,7 @@ class Mage_Oauth_Model_Token extends Mage_Core_Model_Abstract
      * @param string $callbackUrl Callback URL
      * @return $this
      */
-    public function createRequestToken($consumerId, $callbackUrl)
+    public function createRequestToken($consumerId, $callbackUrl): static
     {
         /** @var Mage_Oauth_Helper_Data $helper */
         $helper = Mage::helper('oauth');
@@ -166,21 +166,18 @@ class Mage_Oauth_Model_Token extends Mage_Core_Model_Abstract
      * Get string representation of token
      *
      * @param string $format
-     * @return string
      */
     #[\Override]
-    public function toString($format = '')
+    public function toString($format = ''): string
     {
         return http_build_query(['oauth_token' => $this->getToken(), 'oauth_token_secret' => $this->getSecret()]);
     }
 
     /**
      * Before save actions
-     *
-     * @return Mage_Oauth_Model_Token
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $this->validate();
 
@@ -194,10 +191,9 @@ class Mage_Oauth_Model_Token extends Mage_Core_Model_Abstract
     /**
      * Validate data
      *
-     * @return bool
      * @throw Mage_Core_Exception|Exception   Throw exception on fail validation
      */
-    public function validate()
+    public function validate(): bool
     {
         /** @var Mage_Oauth_Model_Consumer_Validator_KeyLength $validatorLength */
         $validatorLength = Mage::getModel(

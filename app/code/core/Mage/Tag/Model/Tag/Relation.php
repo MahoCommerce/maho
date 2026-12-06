@@ -41,7 +41,7 @@ class Mage_Tag_Model_Tag_Relation extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    public function afterCommitCallback()
+    public function afterCommitCallback(): static
     {
         parent::afterCommitCallback();
         Mage::getSingleton('index/indexer')->processEntityAction(
@@ -61,7 +61,7 @@ class Mage_Tag_Model_Tag_Relation extends Mage_Core_Model_Abstract
      * @param int|null $storeId
      * @return $this
      */
-    public function loadByTagCustomer($productId, $tagId, $customerId, $storeId = null)
+    public function loadByTagCustomer($productId, $tagId, $customerId, $storeId = null): static
     {
         $this->setProductId($productId);
         $this->setTagId($tagId);
@@ -106,7 +106,7 @@ class Mage_Tag_Model_Tag_Relation extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function deactivate()
+    public function deactivate(): static
     {
         $this->_getResource()->deactivate($this->getTagId(), $this->getCustomerId());
         return $this;

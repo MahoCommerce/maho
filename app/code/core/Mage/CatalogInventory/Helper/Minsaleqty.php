@@ -20,9 +20,8 @@ class Mage_CatalogInventory_Helper_Minsaleqty extends Mage_Core_Helper_Abstract
      * Retrieve fixed qty value
      *
      * @param mixed $qty
-     * @return float|null
      */
-    protected function _fixQty($qty)
+    protected function _fixQty($qty): ?float
     {
         return (empty($qty) ? null : (float) $qty);
     }
@@ -87,9 +86,8 @@ class Mage_CatalogInventory_Helper_Minsaleqty extends Mage_Core_Helper_Abstract
      * Check whether value is in form retrieved by _encodeArrayFieldValue()
      *
      * @param mixed $value
-     * @return bool
      */
-    protected function _isEncodedArrayFieldValue($value)
+    protected function _isEncodedArrayFieldValue($value): bool
     {
         if (!is_array($value)) {
             return false;
@@ -142,9 +140,8 @@ class Mage_CatalogInventory_Helper_Minsaleqty extends Mage_Core_Helper_Abstract
      *
      * @param int $customerGroupId
      * @param mixed $store
-     * @return float|null
      */
-    public function getConfigValue($customerGroupId, $store = null)
+    public function getConfigValue($customerGroupId, $store = null): ?float
     {
         $value = $this->_unserializeValue((string) Mage::getStoreConfig(Mage_CatalogInventory_Model_Stock_Item::XML_PATH_MIN_SALE_QTY, $store));
         $groupId = array_key_exists($customerGroupId, $value) ? $customerGroupId : Mage_Customer_Model_Group::CUST_GROUP_ALL;

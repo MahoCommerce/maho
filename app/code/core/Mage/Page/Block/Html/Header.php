@@ -20,10 +20,8 @@ class Mage_Page_Block_Html_Header extends Mage_Core_Block_Template
 
     /**
      * Check if current url is url for home page
-     *
-     * @return bool
      */
-    public function getIsHomePage()
+    public function getIsHomePage(): bool
     {
         return $this->getUrl('') == $this->getUrl('*/*/*', ['_current' => true, '_use_rewrite' => true]);
     }
@@ -33,7 +31,7 @@ class Mage_Page_Block_Html_Header extends Mage_Core_Block_Template
      * @param string $logoAlt
      * @return $this
      */
-    public function setLogo($logoSrc, $logoAlt)
+    public function setLogo($logoSrc, $logoAlt): static
     {
         $this->setLogoSrc($logoSrc);
         $this->setLogoAlt($logoAlt);
@@ -44,10 +42,8 @@ class Mage_Page_Block_Html_Header extends Mage_Core_Block_Template
      * The configured logo is a skin path by default. A full URL is used as is, and a
      * path under media/ resolves against the media base URL, so a logo uploaded through
      * the admin file manager works without a skin file.
-     *
-     * @return string
      */
-    public function getLogoSrc()
+    public function getLogoSrc(): string
     {
         if (empty($this->_data['logo_src'])) {
             $this->_data['logo_src'] = $this->escapeHtmlAsObject((string) Mage::getStoreConfig('design/header/logo_src'));

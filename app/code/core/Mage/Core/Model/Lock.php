@@ -63,9 +63,8 @@ class Mage_Core_Model_Lock
 
         if (!$machineLocal && $this->_useDbBackend()) {
             $connection = $this->_getConnection();
-            $dbLockName = $this->_prepareDbLockName($name);
             if (!$blocking) {
-                if (!$connection->getLock($dbLockName, 0)) {
+                if (!$connection->getLock($name, 0)) {
                     return false;
                 }
                 self::$_locks[$name] = true;
@@ -77,7 +76,7 @@ class Mage_Core_Model_Lock
             // failure as an error and abort, otherwise we would spin tightly forever.
             do {
                 $startedAt = microtime(true);
-                $acquired = $connection->getLock($dbLockName, self::DB_LOCK_TIMEOUT);
+                $acquired = $connection->getLock($name, self::DB_LOCK_TIMEOUT);
                 if (!$acquired && microtime(true) - $startedAt < self::DB_LOCK_TIMEOUT - 1) {
                     return false;
                 }
@@ -129,7 +128,7 @@ class Mage_Core_Model_Lock
         if ($lock instanceof SplFileObject) {
             $lock->flock(LOCK_UN);
         } else {
-            $this->_getConnection()->releaseLock($this->_prepareDbLockName($name));
+            $this->_getConnection()->releaseLock($name);
         }
         return true;
     }
@@ -144,7 +143,7 @@ class Mage_Core_Model_Lock
         }
 
         if (!$machineLocal && $this->_useDbBackend()) {
-            return $this->_getConnection()->isLocked($this->_prepareDbLockName($name));
+            return $this->_getConnection()->isLocked($name);
         }
 
         // No file means nobody has ever taken this lock; don't create one just to probe
@@ -239,16 +238,5 @@ class Mage_Core_Model_Lock
     protected function _getConnection(): \Maho\Db\Adapter\AdapterInterface
     {
         return Mage::getSingleton('core/resource')->getConnection('core_write');
-    }
-
-    /**
-     * Prefix with the DB name: advisory locks are server-global on MySQL
-     */
-    protected function _prepareDbLockName(string $name): string
-    {
-        $config = $this->_getConnection()->getConfig();
-        $lockName = ($config['dbname'] ?? '') . '.' . $name;
-        // MySQL rejects user-level lock names longer than 64 characters
-        return strlen($lockName) > 64 ? md5($lockName) : $lockName;
     }
 }

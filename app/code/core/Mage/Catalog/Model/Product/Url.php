@@ -105,9 +105,8 @@ class Mage_Catalog_Model_Product_Url extends \Maho\DataObject
      * Retrieve Product URL
      *
      * @param  Mage_Catalog_Model_Product $product
-     * @return string
      */
-    public function getProductUrl($product)
+    public function getProductUrl($product): string
     {
         return $this->getUrl($product, []);
     }
@@ -117,9 +116,8 @@ class Mage_Catalog_Model_Product_Url extends \Maho\DataObject
      *
      * @param string $str
      * @param null|string $locale
-     * @return string
      */
-    public function formatUrlKey($str, $locale = null)
+    public function formatUrlKey($str, $locale = null): string
     {
         $urlKey = preg_replace('#[^0-9a-z]+#i', '-', Mage::helper('catalog/product_url')->format($str, $locale));
         return trim($urlKey, '-');

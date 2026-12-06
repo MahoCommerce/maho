@@ -53,11 +53,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Cart extends Mage_Adminhtm
         return $collection;
     }
 
-    /**
-     * @return bool
-     */
     #[\Override]
-    public function canDisplayItemQty()
+    public function canDisplayItemQty(): bool
     {
         return true;
     }

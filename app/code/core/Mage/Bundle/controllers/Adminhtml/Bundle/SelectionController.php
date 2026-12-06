@@ -18,11 +18,8 @@ class Mage_Bundle_Adminhtml_Bundle_SelectionController extends Mage_Adminhtml_Co
         $this->setUsedModuleName('Mage_Bundle');
     }
 
-    /**
-     * @return Mage_Core_Controller_Response_Http
-     */
     #[Maho\Config\Route('/admin/bundle_selection/search')]
-    public function searchAction()
+    public function searchAction(): \Mage_Core_Controller_Response_Http
     {
         return $this->getResponse()->setBody(
             $this->getLayout()
@@ -33,11 +30,8 @@ class Mage_Bundle_Adminhtml_Bundle_SelectionController extends Mage_Adminhtml_Co
         );
     }
 
-    /**
-     * @return Mage_Core_Controller_Response_Http
-     */
     #[Maho\Config\Route('/admin/bundle_selection/grid')]
-    public function gridAction()
+    public function gridAction(): \Mage_Core_Controller_Response_Http
     {
         return $this->getResponse()->setBody(
             $this->getLayout()

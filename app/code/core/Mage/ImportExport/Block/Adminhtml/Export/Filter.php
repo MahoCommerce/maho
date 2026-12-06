@@ -46,9 +46,8 @@ class Mage_ImportExport_Block_Adminhtml_Export_Filter extends Mage_Adminhtml_Blo
      * Date 'from-to' filter HTML with values
      *
      * @param mixed $value
-     * @return string
      */
-    protected function _getDateFromToHtmlWithValue(Mage_Eav_Model_Entity_Attribute $attribute, $value)
+    protected function _getDateFromToHtmlWithValue(Mage_Eav_Model_Entity_Attribute $attribute, $value): string
     {
         $dateBlock = new Mage_Core_Block_Html_Date([
             'name'         => $this->getFilterElementName($attribute->getAttributeCode()) . '[]',
@@ -73,9 +72,8 @@ class Mage_ImportExport_Block_Adminhtml_Export_Filter extends Mage_Adminhtml_Blo
      * Input text filter HTML with value
      *
      * @param mixed $value
-     * @return string
      */
-    protected function _getInputHtmlWithValue(Mage_Eav_Model_Entity_Attribute $attribute, $value)
+    protected function _getInputHtmlWithValue(Mage_Eav_Model_Entity_Attribute $attribute, $value): string
     {
         $html = '<input type="text" name="' . $this->getFilterElementName($attribute->getAttributeCode())
              . '" class="input-text input-text-export-filter"';
@@ -124,9 +122,8 @@ class Mage_ImportExport_Block_Adminhtml_Export_Filter extends Mage_Adminhtml_Blo
      * Number 'from-to' field filter HTML with selected value.
      *
      * @param mixed $value
-     * @return string
      */
-    protected function _getNumberFromToHtmlWithValue(Mage_Eav_Model_Entity_Attribute $attribute, $value)
+    protected function _getNumberFromToHtmlWithValue(Mage_Eav_Model_Entity_Attribute $attribute, $value): string
     {
         $fromValue = null;
         $toValue = null;
@@ -188,7 +185,7 @@ class Mage_ImportExport_Block_Adminhtml_Export_Filter extends Mage_Adminhtml_Blo
      * @return $this
      */
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         parent::_prepareColumns();
 
@@ -262,9 +259,8 @@ class Mage_ImportExport_Block_Adminhtml_Export_Filter extends Mage_Adminhtml_Blo
      * Element filter ID getter.
      *
      * @param string $attributeCode
-     * @return string
      */
-    public function getFilterElementId($attributeCode)
+    public function getFilterElementId($attributeCode): string
     {
         return Mage_ImportExport_Model_Export::FILTER_ELEMENT_GROUP . "_{$attributeCode}";
     }
@@ -273,9 +269,8 @@ class Mage_ImportExport_Block_Adminhtml_Export_Filter extends Mage_Adminhtml_Blo
      * Element filter full name getter.
      *
      * @param string $attributeCode
-     * @return string
      */
-    public function getFilterElementName($attributeCode)
+    public function getFilterElementName($attributeCode): string
     {
         return Mage_ImportExport_Model_Export::FILTER_ELEMENT_GROUP . "[{$attributeCode}]";
     }

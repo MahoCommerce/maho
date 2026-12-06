@@ -18,10 +18,9 @@ class Mage_Tag_Model_Api_V2 extends Mage_Tag_Model_Api
      *
      * @param int $productId
      * @param string|int $store
-     * @return array
      */
     #[\Override]
-    public function items($productId, $store = null)
+    public function items($productId, $store = null): array
     {
         $result = parent::items($productId, $store);
         foreach ($result as $key => $tag) {
@@ -35,10 +34,9 @@ class Mage_Tag_Model_Api_V2 extends Mage_Tag_Model_Api
      * Return array of objects
      *
      * @param array $data
-     * @return array
      */
     #[\Override]
-    public function add($data)
+    public function add($data): array
     {
         $result = [];
         foreach (parent::add($data) as $key => $value) {

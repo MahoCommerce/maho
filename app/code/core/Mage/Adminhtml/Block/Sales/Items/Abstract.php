@@ -50,7 +50,7 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
      * @param string $template
      * @return $this
      */
-    public function addItemRender($type, $block, $template)
+    public function addItemRender($type, $block, $template): static
     {
         $this->_itemRenders[$type] = [
             'block'     => $block,
@@ -339,10 +339,8 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
 
     /**
      * Retrieve tax calculation html content
-     *
-     * @return string
      */
-    public function displayTaxCalculation(\Maho\DataObject $item)
+    public function displayTaxCalculation(\Maho\DataObject $item): string
     {
         if ($item->getTaxPercent() && $item->getTaxString() == '') {
             $percents = [$item->getTaxPercent()];
@@ -360,10 +358,8 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
 
     /**
      * Retrieve tax with persent html content
-     *
-     * @return string
      */
-    public function displayTaxPercent(\Maho\DataObject $item)
+    public function displayTaxPercent(\Maho\DataObject $item): string
     {
         if ($item->getTaxPercent()) {
             return sprintf('%s%%', $item->getTaxPercent() + 0);
@@ -374,13 +370,10 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
     /**
      *  INVOICES
      */
-
     /**
      * Check shipment availability for current invoice
-     *
-     * @return bool
      */
-    public function canCreateShipment()
+    public function canCreateShipment(): bool
     {
         foreach ($this->getInvoice()->getAllItems() as $item) {
             if ($item->getOrderItem()->getQtyToShip()) {
@@ -523,9 +516,8 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
      * Return true if can ship partially
      *
      * @param Mage_Sales_Model_Order|null $order
-     * @return bool
      */
-    public function canShipPartially($order = null)
+    public function canShipPartially($order = null): bool
     {
         if (is_null($order) || !$order instanceof Mage_Sales_Model_Order) {
             $order = Mage::registry('current_shipment')->getOrder();
@@ -541,9 +533,8 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
      * Return true if can ship items partially
      *
      * @param Mage_Sales_Model_Order|null $order
-     * @return bool
      */
-    public function canShipPartiallyItem($order = null)
+    public function canShipPartiallyItem($order = null): bool
     {
         if (is_null($order) || !$order instanceof Mage_Sales_Model_Order) {
             $order = Mage::registry('current_shipment')->getOrder();

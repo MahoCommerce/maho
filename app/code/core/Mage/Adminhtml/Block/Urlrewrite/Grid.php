@@ -36,7 +36,7 @@ class Mage_Adminhtml_Block_Urlrewrite_Grid extends Mage_Adminhtml_Block_Widget_G
     }
 
     #[\Override]
-    protected function _prepareMassaction()
+    protected function _prepareMassaction(): static
     {
         $this->setMassactionIdField('url_rewrite_id');
         $this->getMassactionBlock()->setFormFieldName('url_rewrite');

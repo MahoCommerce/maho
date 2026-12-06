@@ -51,7 +51,7 @@ class Mage_Adminhtml_Block_Api_OrphanedResource_Grid extends Mage_Adminhtml_Bloc
     }
 
     #[\Override]
-    protected function _prepareMassaction()
+    protected function _prepareMassaction(): static
     {
         $this->setMassactionIdField('resource_id');
         $this->getMassactionBlock()->setFormFieldName('resource_id');

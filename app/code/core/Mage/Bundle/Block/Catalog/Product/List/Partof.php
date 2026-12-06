@@ -19,7 +19,7 @@ class Mage_Bundle_Block_Catalog_Product_List_Partof extends Mage_Catalog_Block_P
     /**
      * @return $this
      */
-    protected function _prepareData()
+    protected function _prepareData(): static
     {
         $collection = Mage::getModel('catalog/product')->getResourceCollection()
             ->addAttributeToSelect(Mage::getSingleton('catalog/config')->getProductAttributes())
@@ -57,10 +57,7 @@ class Mage_Bundle_Block_Catalog_Product_List_Partof extends Mage_Catalog_Block_P
         return parent::_beforeToHtml();
     }
 
-    /**
-     * @return mixed
-     */
-    public function getItemCollection()
+    public function getItemCollection(): ?\Mage_Catalog_Model_Resource_Product_Collection
     {
         return $this->_itemCollection;
     }
@@ -74,10 +71,7 @@ class Mage_Bundle_Block_Catalog_Product_List_Partof extends Mage_Catalog_Block_P
         return $this->_items;
     }
 
-    /**
-     * @return float
-     */
-    public function getRowCount()
+    public function getRowCount(): float
     {
         return ceil($this->getItemCollection()->getSize() / $this->getColumnCount());
     }
@@ -90,11 +84,8 @@ class Mage_Bundle_Block_Catalog_Product_List_Partof extends Mage_Catalog_Block_P
         return $this;
     }
 
-    /**
-     * @return int
-     */
     #[\Override]
-    public function getColumnCount()
+    public function getColumnCount(): int
     {
         return $this->_columnCount;
     }

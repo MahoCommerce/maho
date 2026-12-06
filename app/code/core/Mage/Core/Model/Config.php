@@ -302,7 +302,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      *
      * @return $this
      */
-    public function loadBase()
+    public function loadBase(): static
     {
         // Prevent double loading of base config
         if ($this->getNode() !== false) {
@@ -392,10 +392,8 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Load cached modules configuration
-     *
-     * @return bool
      */
-    public function loadModulesCache()
+    public function loadModulesCache(): bool
     {
         if ($this->_canUseCacheForInit()) {
             \Maho\Profiler::start('mage::app::init::config::load_cache');
@@ -414,7 +412,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      *
      * @return $this
      */
-    public function loadModules()
+    public function loadModules(): static
     {
         \Maho\Profiler::start('config/load-modules');
         $this->_loadDeclaredModules();
@@ -447,7 +445,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      *
      * @return $this
      */
-    public function loadDb()
+    public function loadDb(): static
     {
         if ($this->_isLocalConfigLoaded && Mage::isInstalled()) {
             \Maho\Profiler::start('config/load-db');
@@ -490,21 +488,16 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Check if cache can be used for config initialization
-     *
-     * @return bool
      */
-    protected function _canUseCacheForInit()
+    protected function _canUseCacheForInit(): bool
     {
         return $this->_allowCacheForInit
             && Mage::isInstalled(['etc_dir' => $this->getOptions()->getEtcDir()])
             && Mage::app()->useCache('config');
     }
 
-    /**
-     * @return Mage_Core_Model_Cache
-     */
     #[\Override]
-    public function getCache()
+    public function getCache(): \Mage_Core_Model_Cache
     {
         return Mage::app()->getCache();
     }
@@ -543,10 +536,8 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Release the cache saving lock after it is saved or no longer needed
-     *
-     * @return void
      */
-    public function releaseCacheSaveLock()
+    public function releaseCacheSaveLock(): void
     {
         if (!Mage::app()->useCache('config')) {
             return;
@@ -565,7 +556,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * @return $this
      */
     #[\Override]
-    public function saveCache($tags = [])
+    public function saveCache($tags = []): static
     {
         if (!Mage::app()->useCache('config')) {
             return $this;
@@ -630,7 +621,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * @param string $sectionName
      * @return false|SimpleXMLElement
      */
-    protected function _loadSectionCache($sectionName)
+    protected function _loadSectionCache($sectionName): false|\SimpleXMLElement
     {
         $cacheId = $this->getCacheId() . '_' . $sectionName;
         $xmlString = $this->_loadCache($cacheId);
@@ -670,10 +661,9 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * @param   string $id
      * @param   list<string> $tags
      * @param   int|null $lifetime
-     * @return  bool
      */
     #[\Override]
-    protected function _saveCache($data, $id, $tags = [], $lifetime = null)
+    protected function _saveCache($data, $id, $tags = [], $lifetime = null): bool
     {
         Mage::app()->saveCache($data, $id, $tags, $lifetime);
         return true;
@@ -683,12 +673,12 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * Clear cache data by id
      *
      * @param   string $id
-     * @return  Mage_Core_Model_App
      */
     #[\Override]
-    protected function _removeCache($id)
+    protected function _removeCache($id): bool
     {
-        return Mage::app()->removeCache($id);
+        Mage::app()->removeCache($id);
+        return true;
     }
 
     #[\Override]
@@ -865,9 +855,8 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * Define if module is allowed
      *
      * @param  string $moduleName
-     * @return bool
      */
-    protected function _isAllowedModule($moduleName)
+    protected function _isAllowedModule($moduleName): bool
     {
         if (empty($this->_allowedModules)) {
             return true;
@@ -1177,7 +1166,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * @param   string $type
      * @return  false|string
      */
-    public function getVarDir($path = null, $type = 'var')
+    public function getVarDir($path = null, $type = 'var'): false|string
     {
         $dir = Mage::getBaseDir($type) . ($path !== null ? DS . $path : '');
         if (!$this->createDirIfNotExists($dir)) {
@@ -1188,9 +1177,8 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
     /**
      * @param string $dir
-     * @return bool
      */
-    public function createDirIfNotExists($dir)
+    public function createDirIfNotExists($dir): bool
     {
         return $this->getOptions()->createDirIfNotExists($dir);
     }
@@ -1237,9 +1225,8 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * Load event observers for an area (front, admin)
      *
      * @param   string $area
-     * @return bool
      */
-    public function loadEventObservers($area)
+    public function loadEventObservers($area): bool
     {
         $events = $this->getNode("$area/events");
         if ($events) {
@@ -1414,7 +1401,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * @see Mage_Core_Model_Config::getResourceHelperInstance()
      */
     #[\Deprecated(message: 'Use getResourceHelperInstance() method instead')]
-    public function getResourceHelper($moduleAlias)
+    public function getResourceHelper($moduleAlias): \Mage_Core_Model_Resource_Helper_Abstract|false
     {
         return $this->getResourceHelperInstance($moduleAlias);
     }
@@ -1661,7 +1648,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * @param int $scopeId
      * @return $this
      */
-    public function saveConfig($path, $value, $scope = 'default', $scopeId = 0)
+    public function saveConfig($path, $value, $scope = 'default', $scopeId = 0): static
     {
         $resource = $this->getResourceModel();
         $resource->saveConfig(rtrim($path, '/'), $value, $scope, $scopeId);
@@ -1675,9 +1662,8 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * @param   string $path
      * @param   string $scope
      * @param   int $scopeId
-     * @return  Mage_Core_Model_Config
      */
-    public function deleteConfig($path, $scope = 'default', $scopeId = 0)
+    public function deleteConfig($path, $scope = 'default', $scopeId = 0): static
     {
         $resource = $this->getResourceModel();
         $resource->deleteConfig(rtrim($path, '/'), $scope, $scopeId);
@@ -1751,7 +1737,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * @param string $modelClass
      * @return string|false
      */
-    protected function _getResourceModelFactoryClassName($modelClass)
+    protected function _getResourceModelFactoryClassName($modelClass): false|string
     {
         $classArray = explode('/', $modelClass);
         if (count($classArray) != 2) {
@@ -1836,10 +1822,8 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Checks is event name has upper-case letters
-     *
-     * @return bool
      */
-    protected function _isNodeNameHasUpperCase(Mage_Core_Model_Config_Element $event)
+    protected function _isNodeNameHasUpperCase(Mage_Core_Model_Config_Element $event): bool
     {
         return (strtolower($event->getName()) !== (string) $event->getName());
     }

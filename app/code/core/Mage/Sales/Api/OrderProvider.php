@@ -329,7 +329,7 @@ final class OrderProvider extends \Maho\ApiPlatform\Provider
                     'unhold' => $order->canUnhold(),
                     'cancel' => $order->canCancel(),
                     'comment' => $order->canComment(),
-                ]));
+                ], static fn(bool $allowed): bool => $allowed));
 
                 // The carriers of the admin shipment tracking form (Mage_Adminhtml_Block_Sales_Order_Shipment_Create_Tracking)
                 foreach (\Mage::getSingleton('shipping/config')->getAllCarriers($order->getStoreId()) as $code => $carrier) {

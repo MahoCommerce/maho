@@ -57,9 +57,8 @@ class Mage_Widget_Model_Widget extends \Maho\DataObject
      * The type is compared as a string and never goes into an XPath expression.
      *
      * @param string $type Widget type
-     * @return null|\Maho\Simplexml\Element
      */
-    public function getXmlElementByType($type)
+    public function getXmlElementByType($type): ?\Maho\Simplexml\Element
     {
         if (!is_string($type) || $type === '') {
             return null;
@@ -106,9 +105,8 @@ class Mage_Widget_Model_Widget extends \Maho\DataObject
      * Wrapper for getXmlElementByType method
      *
      * @param string $type Widget type
-     * @return null|\Maho\Simplexml\Element
      */
-    public function getConfigAsXml($type)
+    public function getConfigAsXml($type): ?\Maho\Simplexml\Element
     {
         return $this->getXmlElementByType($type);
     }
@@ -117,9 +115,8 @@ class Mage_Widget_Model_Widget extends \Maho\DataObject
      * Return widget XML configuration as \Maho\DataObject and makes some data preparations
      *
      * @param string $type Widget type
-     * @return \Maho\DataObject
      */
-    public function getConfigAsObject($type)
+    public function getConfigAsObject($type): \Maho\DataObject
     {
         $xml = $this->getConfigAsXml($type);
 
@@ -301,9 +298,8 @@ class Mage_Widget_Model_Widget extends \Maho\DataObject
      * Encode string to valid HTML id element, based on base64 encoding
      *
      * @param string $string
-     * @return string
      */
-    protected function _idEncode($string)
+    protected function _idEncode($string): string
     {
         return strtr(base64_encode($string), '+/=', ':_-');
     }
@@ -324,9 +320,8 @@ class Mage_Widget_Model_Widget extends \Maho\DataObject
      *
      * @param \Maho\DataObject $a
      * @param \Maho\DataObject $b
-     * @return int
      */
-    protected function _sortParameters($a, $b)
+    protected function _sortParameters($a, $b): int
     {
         $aOrder = (int) $a->getData('sort_order');
         $bOrder = (int) $b->getData('sort_order');

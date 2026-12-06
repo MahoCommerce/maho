@@ -97,7 +97,6 @@ class Mage_Api2_Model_Acl_Global_Rule_Tree extends Mage_Core_Helper_Abstract
      * In the constructor should be set tree type: attributes or privileges.
      * Attributes for tree with resources, operations and attributes.
      * Privileges for tree with resources and privileges.
-     *
      * @param array $options
      */
     public function __construct($options)
@@ -128,7 +127,7 @@ class Mage_Api2_Model_Acl_Global_Rule_Tree extends Mage_Core_Helper_Abstract
      * @return $this
      * @throws Exception
      */
-    protected function _init()
+    protected function _init(): static
     {
         if ($this->_initialized) {
             return $this;
@@ -220,10 +219,8 @@ class Mage_Api2_Model_Acl_Global_Rule_Tree extends Mage_Core_Helper_Abstract
 
     /**
      * Check if everything is allowed
-     *
-     * @return bool
      */
-    public function getEverythingAllowed()
+    public function getEverythingAllowed(): bool
     {
         $this->_init();
 
@@ -339,9 +336,8 @@ class Mage_Api2_Model_Acl_Global_Rule_Tree extends Mage_Core_Helper_Abstract
      * @param array $item                       Tree node
      * @param \Maho\Simplexml\Element $node XML node
      * @param string $name                      Resource name
-     * @return bool
      */
-    protected function _addPrivileges(&$item, \Maho\Simplexml\Element $node, $name)
+    protected function _addPrivileges(&$item, \Maho\Simplexml\Element $node, $name): bool
     {
         $roleConfigNodeName = $this->getRole()->getConfigNodeName();
         $possibleList = [];
@@ -380,9 +376,8 @@ class Mage_Api2_Model_Acl_Global_Rule_Tree extends Mage_Core_Helper_Abstract
      * @param array $item                       Tree node
      * @param \Maho\Simplexml\Element $node XML node
      * @param string $name                      Resource name
-     * @return bool
      */
-    protected function _addOperations(&$item, \Maho\Simplexml\Element $node, $name)
+    protected function _addOperations(&$item, \Maho\Simplexml\Element $node, $name): bool
     {
         $cnt = 0;
         foreach ($this->_existOperations as $key => $title) {
@@ -420,9 +415,8 @@ class Mage_Api2_Model_Acl_Global_Rule_Tree extends Mage_Core_Helper_Abstract
      * @param \Maho\Simplexml\Element $node XML node
      * @param string $name Node name
      * @param string $privilege Privilege name
-     * @return bool
      */
-    protected function _addAttribute(&$item, \Maho\Simplexml\Element $node, $name, $privilege)
+    protected function _addAttribute(&$item, \Maho\Simplexml\Element $node, $name, $privilege): bool
     {
         $cnt = 0;
         foreach ($this->_resourcesPermissions[$name]['operations'][$privilege]['attributes'] as $key => $attribute) {
@@ -445,12 +439,10 @@ class Mage_Api2_Model_Acl_Global_Rule_Tree extends Mage_Core_Helper_Abstract
 
     /**
      * Compare two nodes of the Resource Tree
-     *
      * @param array $a
      * @param array $b
-     * @return int
      */
-    protected function _sortTree($a, $b)
+    protected function _sortTree($a, $b): int
     {
         return $a['sort_order'] <=> $b['sort_order'];
     }
@@ -461,7 +453,7 @@ class Mage_Api2_Model_Acl_Global_Rule_Tree extends Mage_Core_Helper_Abstract
      * @param Mage_Api2_Model_Acl_Global_Role $role
      * @return $this
      */
-    public function setRole($role)
+    public function setRole($role): static
     {
         $this->_role = $role;
         return $this;
@@ -483,7 +475,7 @@ class Mage_Api2_Model_Acl_Global_Rule_Tree extends Mage_Core_Helper_Abstract
      * @param array $resourcesPermissions
      * @return $this
      */
-    public function setResourcesPermissions($resourcesPermissions)
+    public function setResourcesPermissions($resourcesPermissions): static
     {
         $this->_resourcesPermissions = $resourcesPermissions;
         return $this;
@@ -505,7 +497,7 @@ class Mage_Api2_Model_Acl_Global_Rule_Tree extends Mage_Core_Helper_Abstract
      * @param bool $hasEntityOnlyAttributes
      * @return $this
      */
-    public function setHasEntityOnlyAttributes($hasEntityOnlyAttributes)
+    public function setHasEntityOnlyAttributes($hasEntityOnlyAttributes): static
     {
         $this->_hasEntityOnlyAttributes = $hasEntityOnlyAttributes;
         return $this;

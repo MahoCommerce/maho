@@ -66,10 +66,8 @@ class Mage_Adminhtml_Block_Dashboard_Graph extends Mage_Adminhtml_Block_Dashboar
 
     /**
      * Get tab template
-     *
-     * @return string
      */
-    protected function _getTabTemplate()
+    protected function _getTabTemplate(): string
     {
         return 'dashboard/graph.phtml';
     }

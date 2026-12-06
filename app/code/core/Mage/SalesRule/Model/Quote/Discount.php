@@ -32,7 +32,7 @@ class Mage_SalesRule_Model_Quote_Discount extends Mage_Sales_Model_Quote_Address
      * @return $this
      */
     #[\Override]
-    public function collect(Mage_Sales_Model_Quote_Address $address)
+    public function collect(Mage_Sales_Model_Quote_Address $address): static
     {
         parent::collect($address);
         $quote = $address->getQuote();
@@ -87,7 +87,7 @@ class Mage_SalesRule_Model_Quote_Discount extends Mage_Sales_Model_Quote_Address
      * @param   Mage_Sales_Model_Quote_Item_Abstract $item
      * @return  $this
      */
-    protected function _aggregateItemDiscount($item)
+    protected function _aggregateItemDiscount($item): static
     {
         $this->_addAmount(-$item->getDiscountAmount());
         $this->_addBaseAmount(-$item->getBaseDiscountAmount());

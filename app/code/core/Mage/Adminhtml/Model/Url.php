@@ -177,10 +177,8 @@ class Mage_Adminhtml_Model_Url extends Mage_Core_Model_Url
     /**
      * Whether the secret key is added to the url being built. Always on except for urls that
      * opt out via _nosecret (login-flow links, RSS feeds).
-     *
-     * @return bool
      */
-    public function useSecretKey()
+    public function useSecretKey(): bool
     {
         return !$this->getNoSecret();
     }

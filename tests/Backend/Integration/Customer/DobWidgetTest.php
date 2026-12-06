@@ -19,7 +19,7 @@ function dobWidgetWithFormat(string $format): Mage_Customer_Block_Widget_Dob
         public string $format = '';
 
         #[\Override]
-        public function getDateFormat()
+        public function getDateFormat(): string
         {
             return $this->format;
         }

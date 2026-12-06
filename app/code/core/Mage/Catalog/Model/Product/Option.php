@@ -124,7 +124,7 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function addValue(Mage_Catalog_Model_Product_Option_Value $value)
+    public function addValue(Mage_Catalog_Model_Product_Option_Value $value): static
     {
         $this->_values[(int) $value->getId()] = $value;
         return $this;
@@ -146,7 +146,7 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
      *
      * @return Mage_Catalog_Model_Product_Option_Value[]
      */
-    public function getValues()
+    public function getValues(): array
     {
         return $this->_values;
     }
@@ -201,7 +201,7 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function unsetOptions()
+    public function unsetOptions(): static
     {
         $this->_options = [];
         return $this;
@@ -222,7 +222,7 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function setProduct(?Mage_Catalog_Model_Product $product = null)
+    public function setProduct(?Mage_Catalog_Model_Product $product = null): static
     {
         $this->_product = $product;
         return $this;
@@ -232,9 +232,8 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
      * Get group name of option by given option type
      *
      * @param string $type
-     * @return string
      */
-    public function getGroupByType($type = null)
+    public function getGroupByType($type = null): string
     {
         $type ??= $this->getType();
         $optionGroupsToTypes = [
@@ -275,7 +274,7 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function saveOptions()
+    public function saveOptions(): static
     {
         // This model is a singleton, so a list that stays would go into the next product save of the process
         $options = $this->getOptions();
@@ -468,7 +467,7 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
      * @param int|string $optionId
      * @return $this
      */
-    public function deletePrices($optionId)
+    public function deletePrices($optionId): static
     {
         $this->getResource()->deletePrices($optionId);
         return $this;
@@ -480,7 +479,7 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
      * @param int|string $optionId
      * @return $this
      */
-    public function deleteTitles($optionId)
+    public function deleteTitles($optionId): static
     {
         $this->getResource()->deleteTitles($optionId);
         return $this;
@@ -561,7 +560,7 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
      * @param int $newProductId
      * @return $this
      */
-    public function duplicate($oldProductId, $newProductId)
+    public function duplicate($oldProductId, $newProductId): static
     {
         $this->getResource()->duplicate($this, $oldProductId, $newProductId);
 
@@ -584,7 +583,7 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _clearData()
+    protected function _clearData(): static
     {
         $this->_data = [];
         $this->_values = [];
@@ -597,7 +596,7 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _clearReferences()
+    protected function _clearReferences(): static
     {
         if (!empty($this->_values)) {
             foreach ($this->_values as $value) {

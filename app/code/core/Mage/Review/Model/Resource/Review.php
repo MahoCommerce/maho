@@ -88,7 +88,7 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $object)
+    protected function _beforeSave(Mage_Core_Model_Abstract $object): static
     {
         if (!$object->getId()) {
             $object->setCreatedAt(Mage::app()->getLocale()->formatDateForDb('now'));
@@ -108,7 +108,7 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
      * @throws Doctrine\DBAL\Exception
      */
     #[\Override]
-    protected function _afterSave(Mage_Core_Model_Abstract $object)
+    protected function _afterSave(Mage_Core_Model_Abstract $object): static
     {
         $adapter = $this->_getWriteAdapter();
         /**
@@ -173,7 +173,7 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    protected function _afterLoad(Mage_Core_Model_Abstract $object)
+    protected function _afterLoad(Mage_Core_Model_Abstract $object): static
     {
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()
@@ -194,7 +194,7 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
      * @return $this
      */
     #[\Override]
-    protected function _beforeDelete(Mage_Core_Model_Abstract $object)
+    protected function _beforeDelete(Mage_Core_Model_Abstract $object): static
     {
         // prepare rating ids, that depend on review
         $this->_deleteCache = [
@@ -209,7 +209,7 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
      *
      * @return $this
      */
-    public function afterDeleteCommit(Mage_Core_Model_Abstract $object)
+    public function afterDeleteCommit(Mage_Core_Model_Abstract $object): static
     {
         $readAdapter = $this->_getReadAdapter();
         $select = $readAdapter->select()
@@ -406,9 +406,8 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
      * Get review entity type id by code
      *
      * @param string $entityCode
-     * @return int|bool
      */
-    public function getEntityIdByCode($entityCode)
+    public function getEntityIdByCode($entityCode): int|false
     {
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()
@@ -425,7 +424,7 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
      * @param int $productId
      * @return $this
      */
-    public function deleteReviewsByProductId($productId)
+    public function deleteReviewsByProductId($productId): static
     {
         $this->_getWriteAdapter()->delete($this->_reviewTable, [
             'entity_pk_value=?' => $productId,

@@ -70,13 +70,13 @@ class Mage_Payment_Model_Method_Unavailable extends Mage_Payment_Model_Method_Ab
     }
 
     #[\Override]
-    public function canEdit()
+    public function canEdit(): bool
     {
         return false;
     }
 
     #[\Override]
-    public function isAvailable($quote = null)
+    public function isAvailable($quote = null): bool
     {
         return false;
     }

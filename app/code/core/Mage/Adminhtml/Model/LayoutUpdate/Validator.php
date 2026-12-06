@@ -84,9 +84,8 @@ class Mage_Adminhtml_Model_LayoutUpdate_Validator
      * @throws Exception            Throw exception when xml object is not
      *                              instance of \Maho\Simplexml\Element
      * @param \Maho\Simplexml\Element|string $value
-     * @return bool
      */
-    public function isValid($value)
+    public function isValid($value): bool
     {
         return $this->_validator->isValid($value);
     }
@@ -105,10 +104,8 @@ class Mage_Adminhtml_Model_LayoutUpdate_Validator
 
     /**
      * Initialize messages templates with translating
-     *
-     * @return Mage_Adminhtml_Model_LayoutUpdate_Validator
      */
-    protected function _initMessageTemplates()
+    protected function _initMessageTemplates(): static
     {
         if (!$this->_messageTemplates) {
             $this->_messageTemplates = [
@@ -131,7 +128,7 @@ class Mage_Adminhtml_Model_LayoutUpdate_Validator
      *
      * @return string xPath for validate incorrect path to template
      */
-    protected function _getXpathValidationExpression()
+    protected function _getXpathValidationExpression(): string
     {
         return $this->_validator->getXpathValidationExpression();
     }
@@ -141,7 +138,7 @@ class Mage_Adminhtml_Model_LayoutUpdate_Validator
      * @return string xPath for validate incorrect block name
      */
     #[\Deprecated(message: 'isValid() checks the blocks with _hasDisallowedBlock()', since: '26.11')]
-    protected function _getXpathBlockValidationExpression()
+    protected function _getXpathBlockValidationExpression(): string
     {
         return $this->_validator->getXpathBlockValidationExpression();
     }

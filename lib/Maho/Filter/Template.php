@@ -97,10 +97,8 @@ class Template
 
     /**
      * Sets the proccessor of templates.
-     *
-     * @return callable|null
      */
-    public function getTemplateProcessor()
+    public function getTemplateProcessor(): ?callable
     {
         return is_callable($this->_templateProcessor) ? $this->_templateProcessor : null;
     }
@@ -118,10 +116,8 @@ class Template
 
     /**
      * Sets the proccessor of includes.
-     *
-     * @return callable|null
      */
-    public function getIncludeProcessor()
+    public function getIncludeProcessor(): ?callable
     {
         return is_callable($this->_includeProcessor) ? $this->_includeProcessor : null;
     }
@@ -274,7 +270,7 @@ class Template
      * @param string $value raw parameters
      * @return array<string, mixed>
      */
-    protected function _getIncludeParameters($value)
+    protected function _getIncludeParameters($value): array
     {
         $tokenizer = new Parameter();
         $tokenizer->setString($value);

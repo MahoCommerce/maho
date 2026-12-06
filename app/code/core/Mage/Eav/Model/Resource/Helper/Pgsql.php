@@ -34,9 +34,8 @@ class Mage_Eav_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Help
      *
      * @param string $tableAlias
      * @param string $eavType
-     * @return string
      */
-    public function attributeSelectFields($tableAlias, $eavType)
+    public function attributeSelectFields($tableAlias, $eavType): string
     {
         return '*';
     }
@@ -62,19 +61,16 @@ class Mage_Eav_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Help
      * to satisfy PostgreSQL's strict GROUP BY requirements.
      *
      * @param string|Maho\Db\Expr $value
-     * @return Maho\Db\Expr
      */
-    public function wrapForGroupBy($value)
+    public function wrapForGroupBy($value): \Maho\Db\Expr
     {
         return new Maho\Db\Expr("MAX($value)");
     }
 
     /**
      * Check if database requires strict GROUP BY (all SELECT columns in GROUP BY)
-     *
-     * @return bool
      */
-    public function requiresStrictGroupBy()
+    public function requiresStrictGroupBy(): bool
     {
         return true;
     }
@@ -85,7 +81,7 @@ class Mage_Eav_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Help
      * @param array<string, list<Maho\Db\Select>> $selects The selects by backend type
      * @return list<Maho\Db\Select>
      */
-    public function getLoadAttributesSelectGroups($selects)
+    public function getLoadAttributesSelectGroups($selects): array
     {
         $mainGroup = [];
         foreach ($selects as $selectGroup) {
@@ -102,9 +98,8 @@ class Mage_Eav_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Help
      * and COALESCE to return 0 for NULL/empty values.
      *
      * @param string|Maho\Db\Expr $expression
-     * @return Maho\Db\Expr
      */
-    public function getCastToIntExpression($expression)
+    public function getCastToIntExpression($expression): \Maho\Db\Expr
     {
         // NULLIF converts empty strings to NULL, then COALESCE returns 0 for NULL
         // The TRIM ensures we also handle whitespace-only strings

@@ -22,7 +22,7 @@ class Mage_CatalogSearch_Block_Term extends Mage_Core_Block_Template
      *
      * @return $this
      */
-    protected function _loadTerms()
+    protected function _loadTerms(): static
     {
         if (empty($this->_terms)) {
             $this->_terms = [];
@@ -87,7 +87,7 @@ class Mage_CatalogSearch_Block_Term extends Mage_Core_Block_Template
     /**
      * @return int
      */
-    public function getMaxPopularity()
+    public function getMaxPopularity(): ?int
     {
         return $this->_maxPopularity;
     }
@@ -95,7 +95,7 @@ class Mage_CatalogSearch_Block_Term extends Mage_Core_Block_Template
     /**
      * @return int
      */
-    public function getMinPopularity()
+    public function getMinPopularity(): ?int
     {
         return $this->_minPopularity;
     }

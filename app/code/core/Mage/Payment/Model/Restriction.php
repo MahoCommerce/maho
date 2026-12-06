@@ -20,7 +20,7 @@ class Mage_Payment_Model_Restriction extends Mage_Core_Model_Abstract
     }
 
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         parent::_beforeSave();
         $now = Mage::app()->getLocale()->formatDateForDb('now');

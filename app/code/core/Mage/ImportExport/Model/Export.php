@@ -273,10 +273,8 @@ class Mage_ImportExport_Model_Export extends Mage_ImportExport_Model_Abstract
 
     /**
      * Return file name for downloading.
-     *
-     * @return string
      */
-    public function getFileName()
+    public function getFileName(): string
     {
         return $this->getEntity() . '_' . date('Ymd_His') . '.' . $this->_getWriter()->getFileExtension();
     }

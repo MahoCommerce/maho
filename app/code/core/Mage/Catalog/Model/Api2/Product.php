@@ -51,9 +51,8 @@ class Mage_Catalog_Model_Api2_Product extends Mage_Api2_Model_Resource
      * Define if attribute should be visible for passed user type
      *
      * @param string $userType
-     * @return bool
      */
-    protected function _isAttributeVisible(Mage_Catalog_Model_Resource_Eav_Attribute $attribute, $userType)
+    protected function _isAttributeVisible(Mage_Catalog_Model_Resource_Eav_Attribute $attribute, $userType): bool
     {
         $isAttributeVisible = false;
         if ($userType == Mage_Api2_Model_Auth_User_Admin::USER_TYPE) {

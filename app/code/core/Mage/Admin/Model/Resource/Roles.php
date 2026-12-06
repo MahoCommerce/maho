@@ -39,7 +39,7 @@ class Mage_Admin_Model_Resource_Roles extends Mage_Core_Model_Resource_Db_Abstra
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $role)
+    protected function _beforeSave(Mage_Core_Model_Abstract $role): static
     {
         if ($role->getId() == '') {
             if ($role->getIdFieldName()) {
@@ -75,7 +75,7 @@ class Mage_Admin_Model_Resource_Roles extends Mage_Core_Model_Resource_Db_Abstra
      * @return $this
      */
     #[\Override]
-    protected function _afterSave(Mage_Core_Model_Abstract $role)
+    protected function _afterSave(Mage_Core_Model_Abstract $role): static
     {
         if ($role instanceof Mage_Admin_Model_Roles) {
             $this->reloadRoleUsersAcl($role);
@@ -90,7 +90,7 @@ class Mage_Admin_Model_Resource_Roles extends Mage_Core_Model_Resource_Db_Abstra
      * @return $this
      */
     #[\Override]
-    protected function _afterDelete(Mage_Core_Model_Abstract $role)
+    protected function _afterDelete(Mage_Core_Model_Abstract $role): static
     {
         // Read the members before their rows are deleted, so that their sessions lose the role
         $users = $role instanceof Mage_Admin_Model_Roles ? $this->getRoleUsers($role) : [];

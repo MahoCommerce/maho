@@ -222,10 +222,10 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
      * Prepare option value for info buy request
      *
      * @param string $optionValue
-     * @return mixed
+     * @return array<string, mixed>
      */
     #[\Override]
-    public function prepareOptionValueForRequest($optionValue)
+    public function prepareOptionValueForRequest($optionValue): array
     {
         $confItem = $this->getConfigurationItem();
         $infoBuyRequest = $confItem->getOptionByCode('info_buyRequest');
@@ -243,11 +243,9 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
     /**
      * Use Calendar on frontend or not
      * Always returns true as we only use native inputs now
-     *
-     * @return bool
      */
     #[\Deprecated(message: 'since 25.9.0')]
-    public function useCalendar()
+    public function useCalendar(): bool
     {
         return true;
     }
@@ -255,11 +253,9 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
     /**
      * Time Format
      * Always returns true for 24h format as native inputs handle this
-     *
-     * @return bool
      */
     #[\Deprecated(message: 'since 25.9.0')]
-    public function is24hTimeFormat()
+    public function is24hTimeFormat(): bool
     {
         return true;
     }
@@ -302,10 +298,8 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
 
     /**
      * Does option have date?
-     *
-     * @return bool
      */
-    protected function _dateExists()
+    protected function _dateExists(): bool
     {
         return in_array($this->getOption()->getType(), [
             Mage_Catalog_Model_Product_Option::OPTION_TYPE_DATE,
@@ -315,10 +309,8 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
 
     /**
      * Does option have time?
-     *
-     * @return bool
      */
-    protected function _timeExists()
+    protected function _timeExists(): bool
     {
         return in_array($this->getOption()->getType(), [
             Mage_Catalog_Model_Product_Option::OPTION_TYPE_DATE_TIME,

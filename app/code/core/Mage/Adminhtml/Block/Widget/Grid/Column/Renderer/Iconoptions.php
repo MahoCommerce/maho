@@ -50,7 +50,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Iconoptions extends Mage_
      * Always export the readable label, never the icon markup.
      */
     #[\Override]
-    public function renderExport(\Maho\DataObject $row)
+    public function renderExport(\Maho\DataObject $row): string
     {
         return parent::render($row);
     }

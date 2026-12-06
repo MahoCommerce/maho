@@ -426,7 +426,7 @@ class Mage_Adminhtml_IndexController extends Mage_Adminhtml_Controller_Action
      * @return true
      */
     #[\Override]
-    protected function _isAllowed()
+    protected function _isAllowed(): bool
     {
         return true;
     }

@@ -31,11 +31,9 @@ class Label extends AbstractElement
 
     /**
      * Retrieve Element HTML
-     *
-     * @return string
      */
     #[\Override]
-    public function getElementHtml()
+    public function getElementHtml(): string
     {
         $html = $this->getBold() ? '<strong>' : '';
         $html .= $this->getEscapedValue();

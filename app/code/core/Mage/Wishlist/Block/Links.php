@@ -40,7 +40,7 @@ class Mage_Wishlist_Block_Links extends Mage_Page_Block_Template_Links_Block
      *
      * @return int
      */
-    protected function _getItemCount()
+    protected function _getItemCount(): ?int
     {
         /** @var Mage_Wishlist_Helper_Data $helper */
         $helper = $this->helper('wishlist');

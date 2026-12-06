@@ -59,7 +59,7 @@ class Mage_Core_Model_Design_Fallback
      * @param string|int|Mage_Core_Model_Store $store
      * @return $this
      */
-    public function setStore($store)
+    public function setStore($store): static
     {
         if (!$store instanceof Mage_Core_Model_Store) {
             $store = Mage::app()->getStore($store);
@@ -97,9 +97,8 @@ class Mage_Core_Model_Design_Fallback
      * @param string $area
      * @param string $package
      * @param string $theme
-     * @return bool
      */
-    protected function _isInheritanceDefined($area, $package, $theme)
+    protected function _isInheritanceDefined($area, $package, $theme): bool
     {
         $path = $area . '/' . $package . '/' . $theme . '/parent';
         return $this->_config->getNode($path) !== false;

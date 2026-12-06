@@ -23,7 +23,7 @@ class Mage_Adminhtml_Block_Uploader_Single extends Mage_Adminhtml_Block_Uploader
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         parent::_prepareLayout();
         $this->getChild('browse_button')->setLabel(Mage::helper('adminhtml')->__('...'));

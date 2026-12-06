@@ -210,11 +210,9 @@ class Mage_Catalog_Model_Api2_Product_Rest_Admin_V1 extends Mage_Catalog_Model_A
 
     /**
      * Determine if stock management is enabled
-     *
      * @param array $stockData
-     * @return bool
      */
-    protected function _isManageStockEnabled($stockData)
+    protected function _isManageStockEnabled($stockData): bool
     {
         if (!(isset($stockData['use_config_manage_stock']) && $stockData['use_config_manage_stock'])) {
             $manageStock = isset($stockData['manage_stock']) && $stockData['manage_stock'];
@@ -231,9 +229,8 @@ class Mage_Catalog_Model_Api2_Product_Rest_Admin_V1 extends Mage_Catalog_Model_A
      *
      * @param array $data
      * @param string $field
-     * @return bool
      */
-    protected function _isConfigValueUsed($data, $field)
+    protected function _isConfigValueUsed($data, $field): bool
     {
         return isset($data["use_config_$field"]) && $data["use_config_$field"];
     }
@@ -310,7 +307,6 @@ class Mage_Catalog_Model_Api2_Product_Rest_Admin_V1 extends Mage_Catalog_Model_A
 
     /**
      * Filter stock data values
-     *
      * @param array $stockData
      */
     protected function _filterStockData(&$stockData)

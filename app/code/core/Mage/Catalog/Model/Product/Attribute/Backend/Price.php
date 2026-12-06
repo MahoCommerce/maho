@@ -22,7 +22,7 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Price extends Mage_Eav_Model_
      * @return $this
      */
     #[\Override]
-    public function setAttribute($attribute)
+    public function setAttribute($attribute): static
     {
         parent::setAttribute($attribute);
         $this->setScope($attribute);
@@ -35,7 +35,7 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Price extends Mage_Eav_Model_
      * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
      * @return $this
      */
-    public function setScope($attribute)
+    public function setScope($attribute): static
     {
         if (Mage::helper('catalog')->isPriceGlobal()) {
             $attribute->setIsGlobal(Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_GLOBAL);

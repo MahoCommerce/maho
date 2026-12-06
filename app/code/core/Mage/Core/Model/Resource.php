@@ -236,7 +236,7 @@ class Mage_Core_Model_Resource
      * @param string $type  the connection type
      * @return string|false
      */
-    protected function _getConnectionAdapterClassName($type)
+    protected function _getConnectionAdapterClassName($type): string|false
     {
         $config = Mage::getConfig()->getResourceTypeConfig($type);
         if (!empty($config->adapter)) {
@@ -400,7 +400,7 @@ class Mage_Core_Model_Resource
      * @param string $mappedName
      * @return $this
      */
-    public function setMappedTableName($tableName, $mappedName)
+    public function setMappedTableName($tableName, $mappedName): static
     {
         $this->_mappedTableNames[$tableName] = $mappedName;
         return $this;
@@ -440,10 +440,7 @@ class Mage_Core_Model_Resource
         }
     }
 
-    /**
-     * @return int
-     */
-    public function getAutoUpdate()
+    public function getAutoUpdate(): int
     {
         return self::AUTO_UPDATE_ALWAYS;
         #return Mage::app()->loadCache(self::AUTO_UPDATE_CACHE_KEY);
@@ -453,7 +450,7 @@ class Mage_Core_Model_Resource
      * @param mixed $value
      * @return $this
      */
-    public function setAutoUpdate($value)
+    public function setAutoUpdate($value): static
     {
         #Mage::app()->saveCache($value, self::AUTO_UPDATE_CACHE_KEY);
         return $this;

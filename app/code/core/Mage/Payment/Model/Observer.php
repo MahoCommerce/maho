@@ -17,7 +17,7 @@ class Mage_Payment_Model_Observer
      * @return $this
      */
     #[Maho\Config\Observer('sales_order_save_before')]
-    public function salesOrderBeforeSave($observer)
+    public function salesOrderBeforeSave($observer): static
     {
         /** @var Mage_Sales_Model_Order $order */
         $order = $observer->getEvent()->getOrder();

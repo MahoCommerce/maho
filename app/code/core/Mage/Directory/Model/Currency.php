@@ -84,7 +84,7 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
      * @param array<string, mixed> $rates Currency Rates
      * @return $this
      */
-    public function setRates(array $rates)
+    public function setRates(array $rates): static
     {
         $this->_rates = [];
         foreach ($rates as $code => $rate) {
@@ -224,9 +224,8 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
      * @param array{precision?: int, currency?: string} $options
      * @param bool $includeContainer
      * @param bool $addBrackets
-     * @return string
      */
-    public function format($price, $options = [], $includeContainer = true, $addBrackets = false)
+    public function format($price, $options = [], $includeContainer = true, $addBrackets = false): string
     {
         return $this->formatPrecision($price, 2, $options, $includeContainer, $addBrackets);
     }
@@ -239,7 +238,6 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
      * @param   array{precision?: int, currency?: string} $options
      * @param   bool $includeContainer
      * @param   bool $addBrackets
-     * @return  string
      */
     public function formatPrecision(
         $price,
@@ -247,7 +245,7 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
         $options = [],
         $includeContainer = true,
         $addBrackets = false,
-    ) {
+    ): string {
         $options['precision'] ??= $precision;
         if ($includeContainer) {
             return '<span class="price">' . ($addBrackets ? '[' : '') . $this->formatTxt($price, $options)
@@ -261,9 +259,8 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
      *
      * @param float $price
      * @param null|array{precision?: int, currency?: string} $options
-     * @return string
      */
-    public function formatTxt($price, $options = [])
+    public function formatTxt($price, $options = []): string
     {
         if (!is_numeric($price)) {
             $price = Mage::app()->getLocale()->getNumber($price);
@@ -274,10 +271,8 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
 
     /**
      * Returns the formatting template for numbers
-     *
-     * @return string
      */
-    public function getOutputFormat()
+    public function getOutputFormat(): string
     {
         return Mage::app()->getLocale()->getCurrencyOutputFormat($this->getCode());
     }
@@ -317,7 +312,7 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
      *
      * @return array<int, string>
      */
-    public function getConfigDefaultCurrencies()
+    public function getConfigDefaultCurrencies(): array
     {
         return $this->_getResource()->getConfigCurrencies($this, self::XML_PATH_CURRENCY_DEFAULT);
     }
@@ -327,7 +322,7 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
      *
      * @return array<int, string>
      */
-    public function getConfigBaseCurrencies()
+    public function getConfigBaseCurrencies(): array
     {
         return $this->_getResource()->getConfigCurrencies($this, self::XML_PATH_CURRENCY_BASE);
     }
@@ -339,7 +334,7 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
      * @param array<string>|string $toCurrencies
      * @return ($currency is array ? array<string, array<string, float>> : array<string, float>)
      */
-    public function getCurrencyRates($currency, array|string $toCurrencies)
+    public function getCurrencyRates($currency, array|string $toCurrencies): array
     {
         if ($currency instanceof Mage_Directory_Model_Currency) {
             $currency = $currency->getCode();
@@ -351,9 +346,8 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
      * Save currency rates
      *
      * @param array<string, array<string, float|int|string|null>> $rates
-     * @return object
      */
-    public function saveRates($rates)
+    public function saveRates($rates): static
     {
         // Dispatched only when something was stored: every listener drops caches on it
         if ($this->_getResource()->saveRates($rates) > 0) {

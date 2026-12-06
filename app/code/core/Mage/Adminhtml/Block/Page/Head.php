@@ -10,11 +10,8 @@
 
 class Mage_Adminhtml_Block_Page_Head extends Mage_Page_Block_Html_Head
 {
-    /**
-     * @return string
-     */
     #[\Override]
-    protected function _getUrlModelClass()
+    protected function _getUrlModelClass(): string
     {
         return 'adminhtml/url';
     }
@@ -26,10 +23,9 @@ class Mage_Adminhtml_Block_Page_Head extends Mage_Page_Block_Html_Head
     /**
      * Retrieve Timeout Delay from Config
      *
-     * @return int
      * @since 19.4.18 / 20.0.16
      */
-    public function getLoadingTimeout()
+    public function getLoadingTimeout(): int
     {
         return Mage::getStoreConfigAsInt('admin/design/loading_timeout');
     }

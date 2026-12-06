@@ -25,7 +25,7 @@ class Mage_Api2_Model_Router
      *
      * @return $this
      */
-    public function setRoutes(array $routes)
+    public function setRoutes(array $routes): static
     {
         $this->_routes = $routes;
 
@@ -46,10 +46,9 @@ class Mage_Api2_Model_Router
      * Route the Request, the only responsibility of the class
      * Find route that match current URL, set parameters of the route to Request object
      *
-     * @return Mage_Api2_Model_Request
      * @throws Mage_Api2_Exception
      */
-    public function route(Mage_Api2_Model_Request $request)
+    public function route(Mage_Api2_Model_Request $request): Mage_Api2_Model_Request
     {
         $isMatched = false;
 
@@ -80,7 +79,7 @@ class Mage_Api2_Model_Router
      * @return $this
      * @throws Mage_Api2_Exception
      */
-    public function routeApiType(Mage_Api2_Model_Request $request, $trimApiTypePath = true)
+    public function routeApiType(Mage_Api2_Model_Request $request, $trimApiTypePath = true): static
     {
         /** @var Mage_Api2_Model_Route_ApiType $apiTypeRoute */
         $apiTypeRoute = Mage::getModel('api2/route_apiType');

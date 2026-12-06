@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Block_Report_Sales_Sales_Grid extends Mage_Adminhtml_Block_Report_Grid_Abstract
 {
     #[\Override]
@@ -20,7 +22,7 @@ class Mage_Adminhtml_Block_Report_Sales_Sales_Grid extends Mage_Adminhtml_Block_
     }
 
     #[\Override]
-    public function getResourceCollectionName()
+    public function getResourceCollectionName(): string
     {
         return ($this->getFilterData()->getData('report_type') == 'updated_at_order')
             ? 'sales/report_order_updatedat_collection'

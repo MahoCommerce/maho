@@ -42,7 +42,7 @@ class Mage_Reports_Model_Resource_Quote_Collection extends Mage_Sales_Model_Reso
      * @param int $type
      * @return $this
      */
-    public function setSelectCountSqlType($type)
+    public function setSelectCountSqlType($type): static
     {
         $this->_selectCountSqlType = $type;
         return $this;
@@ -83,7 +83,7 @@ class Mage_Reports_Model_Resource_Quote_Collection extends Mage_Sales_Model_Reso
      *
      * @return $this
      */
-    public function prepareForProductsInCarts()
+    public function prepareForProductsInCarts(): static
     {
         $productEntity          = Mage::getResourceSingleton('catalog/product_collection');
         $productAttrName        = $productEntity->getAttribute('name');

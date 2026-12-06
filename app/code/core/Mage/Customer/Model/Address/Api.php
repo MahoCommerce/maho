@@ -26,9 +26,8 @@ class Mage_Customer_Model_Address_Api extends Mage_Customer_Model_Api_Resource
      * Retrieve customer addresses list
      *
      * @param int $customerId
-     * @return array
      */
-    public function items($customerId)
+    public function items($customerId): array
     {
         $customer = Mage::getModel('customer/customer')
             ->load($customerId);
@@ -116,9 +115,8 @@ class Mage_Customer_Model_Address_Api extends Mage_Customer_Model_Api_Resource
      * Retrieve address data
      *
      * @param int $addressId
-     * @return array
      */
-    public function info($addressId)
+    public function info($addressId): array
     {
         $address = Mage::getModel('customer/address')
             ->load($addressId);
@@ -150,9 +148,8 @@ class Mage_Customer_Model_Address_Api extends Mage_Customer_Model_Api_Resource
      *
      * @param int $addressId
      * @param array $addressData
-     * @return bool
      */
-    public function update($addressId, $addressData)
+    public function update($addressId, $addressData): bool
     {
         $address = Mage::getModel('customer/address')
             ->load($addressId);
@@ -193,9 +190,8 @@ class Mage_Customer_Model_Address_Api extends Mage_Customer_Model_Api_Resource
      * Delete address
      *
      * @param int $addressId
-     * @return bool
      */
-    public function delete($addressId)
+    public function delete($addressId): bool
     {
         $address = Mage::getModel('customer/address')
             ->load($addressId);

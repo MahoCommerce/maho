@@ -20,7 +20,7 @@ class Mage_Customer_Model_Attribute_Backend_Data_Boolean extends Mage_Eav_Model_
      * @return $this
      */
     #[\Override]
-    public function beforeSave($customer)
+    public function beforeSave($customer): static
     {
         $attributeName = $this->getAttribute()->getName();
         $inputValue = $customer->getData($attributeName);

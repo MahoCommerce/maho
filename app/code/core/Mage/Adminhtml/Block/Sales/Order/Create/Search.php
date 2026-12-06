@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type ButtonData from Mage_Adminhtml_Block_Widget_Button
  */
@@ -55,10 +57,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Search extends Mage_Adminhtml_Bloc
 
     /**
      * Render buttons and return HTML code
-     *
-     * @return string
      */
-    public function getButtonsHtml()
+    public function getButtonsHtml(): string
     {
         $html = '';
         // Make buttons to be rendered in opposite order of addition. This makes "Add products" the last one.
@@ -70,10 +70,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Search extends Mage_Adminhtml_Bloc
         return $html;
     }
 
-    /**
-     * @return string
-     */
-    public function getHeaderCssClass()
+    public function getHeaderCssClass(): string
     {
         return 'head-catalog-product';
     }

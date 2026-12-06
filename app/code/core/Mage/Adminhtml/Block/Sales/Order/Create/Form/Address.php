@@ -81,7 +81,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Form_Address extends Mage_Adminhtm
      * @return $this
      */
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         $fieldset = $this->_form->addFieldset('main', [
             'no_container' => true,
@@ -176,11 +176,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Form_Address extends Mage_Adminhtm
 
     /**
      * Add additional data to form element
-     *
-     * @return Mage_Adminhtml_Block_Sales_Order_Create_Form_Abstract
      */
     #[\Override]
-    protected function _addAdditionalFormElementData(\Maho\Data\Form\Element\AbstractElement $element)
+    protected function _addAdditionalFormElementData(\Maho\Data\Form\Element\AbstractElement $element): static
     {
         if ($element->getId() === 'region_id') {
             $element->setNoDisplay(true);

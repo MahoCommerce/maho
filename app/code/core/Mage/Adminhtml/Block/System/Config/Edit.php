@@ -67,7 +67,7 @@ class Mage_Adminhtml_Block_System_Config_Edit extends Mage_Adminhtml_Block_Widge
      * @return $this
      * @throws \RuntimeException
      */
-    public function initForm()
+    public function initForm(): static
     {
         $blockName = (string) $this->_section->frontend_model;
         if (empty($blockName)) {

@@ -20,10 +20,8 @@ class Mage_Catalog_Model_Category_Attribute_Api extends Mage_Catalog_Model_Api_R
 
     /**
      * Retrieve category attributes
-     *
-     * @return array
      */
-    public function items()
+    public function items(): array
     {
         $attributes = Mage::getModel('catalog/category')->getAttributes();
         $result = [];
@@ -57,9 +55,8 @@ class Mage_Catalog_Model_Category_Attribute_Api extends Mage_Catalog_Model_Api_R
      *
      * @param int|string $attributeId
      * @param string|int $store
-     * @return array
      */
-    public function options($attributeId, $store = null)
+    public function options($attributeId, $store = null): array
     {
         $attribute = Mage::getModel('catalog/category')
             ->setStoreId($this->_getStoreId($store))

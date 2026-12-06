@@ -26,7 +26,7 @@ class Mage_Sales_Block_Order_Email_Items_Default extends Mage_Core_Block_Templat
     /**
      * @return list<ItemOption>
      */
-    public function getItemOptions()
+    public function getItemOptions(): array
     {
         $result = [];
         if ($options = $this->getItem()->getOrderItem()->getProductOptions()) {

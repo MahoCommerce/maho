@@ -59,7 +59,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      * @param bool $flag
      * @return $this
      */
-    public function setUseAbsoluteLinks($flag)
+    public function setUseAbsoluteLinks($flag): static
     {
         $this->_useAbsoluteLinks = $flag;
         return $this;
@@ -71,7 +71,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      * @param bool $plainTemplateMode
      * @return $this
      */
-    public function setPlainTemplateMode($plainTemplateMode)
+    public function setPlainTemplateMode($plainTemplateMode): static
     {
         $this->_plainTemplateMode = (bool) $plainTemplateMode;
         return $this;
@@ -79,10 +79,8 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
 
     /**
      * Getter
-     *
-     * @return bool
      */
-    public function getPlainTemplateMode()
+    public function getPlainTemplateMode(): bool
     {
         return $this->_plainTemplateMode;
     }
@@ -535,7 +533,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      * @param string $filename
      * @return $this
      */
-    protected function _setInlineCssFile($filename)
+    protected function _setInlineCssFile($filename): static
     {
         $this->_inlineCssFile = $filename;
         return $this;

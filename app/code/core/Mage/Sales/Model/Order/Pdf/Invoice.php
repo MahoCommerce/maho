@@ -17,22 +17,18 @@ class Mage_Sales_Model_Order_Pdf_Invoice extends Mage_Sales_Model_Order_Pdf_Abst
 {
     /**
      * Get layout handle for invoice PDF
-     *
-     * @return string
      */
     #[\Override]
-    protected function _getLayoutHandle()
+    protected function _getLayoutHandle(): string
     {
         return 'sales_pdf_invoice';
     }
 
     /**
      * Get block name in layout
-     *
-     * @return string
      */
     #[\Override]
-    protected function _getBlockName()
+    protected function _getBlockName(): string
     {
         return 'sales.pdf.invoice';
     }

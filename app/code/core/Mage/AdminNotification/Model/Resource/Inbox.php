@@ -24,7 +24,7 @@ class Mage_AdminNotification_Model_Resource_Inbox extends Mage_Core_Model_Resour
      *
      * @return $this
      */
-    public function loadLatestNotice(Mage_AdminNotification_Model_Inbox $object)
+    public function loadLatestNotice(Mage_AdminNotification_Model_Inbox $object): static
     {
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()

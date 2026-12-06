@@ -45,7 +45,7 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Combine extends Mage
      * @return $this
      */
     #[\Override]
-    public function collectValidatedAttributes($productCollection)
+    public function collectValidatedAttributes($productCollection): static
     {
         foreach ($this->getConditions() as $condition) {
             $condition->collectValidatedAttributes($productCollection);

@@ -65,7 +65,7 @@ class Mage_Reports_Model_Event extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function clean()
+    public function clean(): static
     {
         $this->getResource()->clean($this);
         return $this;

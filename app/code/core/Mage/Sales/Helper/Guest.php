@@ -21,10 +21,8 @@ class Mage_Sales_Helper_Guest extends Mage_Core_Helper_Data
 
     /**
      * Try to load valid order by $_POST or $_COOKIE
-     *
-     * @return bool|null
      */
-    public function loadValidOrder()
+    public function loadValidOrder(): bool
     {
         if (Mage::getSingleton('customer/session')->isLoggedIn()) {
             Mage::app()->getResponse()->setRedirect(Mage::getUrl('sales/order/history'));
@@ -111,10 +109,8 @@ class Mage_Sales_Helper_Guest extends Mage_Core_Helper_Data
 
     /**
      * Getter for $this->_cookieName
-     *
-     * @return string
      */
-    public function getCookieName()
+    public function getCookieName(): string
     {
         return $this->_cookieName;
     }

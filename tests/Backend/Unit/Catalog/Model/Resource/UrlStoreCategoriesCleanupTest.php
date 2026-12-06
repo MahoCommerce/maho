@@ -23,7 +23,7 @@ final class CatalogUrlCleanupTestResource extends Mage_Catalog_Model_Resource_Ur
     }
 
     #[\Override]
-    public function getStores($storeId = null)
+    public function getStores($storeId = null): Mage_Core_Model_Store|array
     {
         return $this->store;
     }

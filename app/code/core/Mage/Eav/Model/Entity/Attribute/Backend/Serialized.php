@@ -17,7 +17,7 @@ class Mage_Eav_Model_Entity_Attribute_Backend_Serialized extends Mage_Eav_Model_
      * @return $this
      */
     #[\Override]
-    public function beforeSave($object)
+    public function beforeSave($object): static
     {
         // parent::beforeSave() is not called intentionally
         $attrCode = $this->getAttribute()->getAttributeCode();
@@ -35,7 +35,7 @@ class Mage_Eav_Model_Entity_Attribute_Backend_Serialized extends Mage_Eav_Model_
      * @return $this
      */
     #[\Override]
-    public function afterSave($object)
+    public function afterSave($object): static
     {
         parent::afterSave($object);
         $this->_unserialize($object);
@@ -49,7 +49,7 @@ class Mage_Eav_Model_Entity_Attribute_Backend_Serialized extends Mage_Eav_Model_
      * @return $this
      */
     #[\Override]
-    public function afterLoad($object)
+    public function afterLoad($object): static
     {
         parent::afterLoad($object);
         $this->_unserialize($object);
@@ -61,7 +61,7 @@ class Mage_Eav_Model_Entity_Attribute_Backend_Serialized extends Mage_Eav_Model_
      *
      * @return $this
      */
-    protected function _unserialize(\Maho\DataObject $object)
+    protected function _unserialize(\Maho\DataObject $object): static
     {
         $attrCode = $this->getAttribute()->getAttributeCode();
         if ($object->getData($attrCode)) {

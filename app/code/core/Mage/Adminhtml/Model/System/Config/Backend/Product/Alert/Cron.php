@@ -13,7 +13,7 @@ class Mage_Adminhtml_Model_System_Config_Backend_Product_Alert_Cron extends Mage
     public const string CRON_STRING_PATH  = 'crontab/jobs/catalog_product_alert/schedule/cron_expr';
 
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         $frequency    = $this->getData('groups/productalert_cron/fields/frequency/value');
         $time        = $this->getData('groups/productalert_cron/fields/time/value');

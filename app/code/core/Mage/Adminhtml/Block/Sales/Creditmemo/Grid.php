@@ -21,10 +21,8 @@ class Mage_Adminhtml_Block_Sales_Creditmemo_Grid extends Mage_Adminhtml_Block_Wi
 
     /**
      * Retrieve collection class
-     *
-     * @return string
      */
-    protected function _getCollectionClass()
+    protected function _getCollectionClass(): string
     {
         return 'sales/order_creditmemo_grid_collection';
     }
@@ -117,7 +115,7 @@ class Mage_Adminhtml_Block_Sales_Creditmemo_Grid extends Mage_Adminhtml_Block_Wi
      * @return $this
      */
     #[\Override]
-    protected function _prepareMassaction()
+    protected function _prepareMassaction(): static
     {
         $this->setMassactionIdField('entity_id');
         $this->getMassactionBlock()->setFormFieldName('creditmemo_ids');

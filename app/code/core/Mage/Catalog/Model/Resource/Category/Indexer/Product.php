@@ -75,7 +75,7 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
      *
      * @return $this
      */
-    public function catalogProductSave(Mage_Index_Model_Event $event)
+    public function catalogProductSave(Mage_Index_Model_Event $event): static
     {
         $data = $event->getNewData();
 
@@ -95,7 +95,7 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
      *
      * @return $this
      */
-    public function catalogProductMassAction(Mage_Index_Model_Event $event)
+    public function catalogProductMassAction(Mage_Index_Model_Event $event): static
     {
         $data = $event->getNewData();
 
@@ -765,7 +765,7 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
      * @return $this
      */
     #[\Override]
-    public function reindexAll()
+    public function reindexAll(): static
     {
         // Process all dynamic categories BEFORE regular indexing
         $this->_processDynamicCategories();

@@ -30,7 +30,7 @@ class Mage_Core_Block_Store_Switcher extends Mage_Core_Block_Template
      * @return $this
      * @throws Mage_Core_Model_Store_Exception
      */
-    protected function _loadData()
+    protected function _loadData(): static
     {
         if ($this->_loaded) {
             return $this;
@@ -61,10 +61,7 @@ class Mage_Core_Block_Store_Switcher extends Mage_Core_Block_Template
         return $this;
     }
 
-    /**
-     * @return int
-     */
-    public function getStoreCount()
+    public function getStoreCount(): int
     {
         $stores = [];
         $localeCode = Mage::getStoreConfig('general/locale/code');
@@ -90,10 +87,9 @@ class Mage_Core_Block_Store_Switcher extends Mage_Core_Block_Template
     }
 
     /**
-     * @return int
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getLanguageCount()
+    public function getLanguageCount(): int
     {
         $groupId = Mage::app()->getStore()->getGroupId();
         if (!isset($this->_stores[$groupId])) {

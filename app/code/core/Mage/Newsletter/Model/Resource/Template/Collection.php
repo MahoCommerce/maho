@@ -8,6 +8,8 @@
  * @package Mage_Newsletter
  */
 
+declare(strict_types=1);
+
 class Mage_Newsletter_Model_Resource_Template_Collection extends Mage_Core_Model_Resource_Db_Collection_Abstract
 {
     /**
@@ -24,7 +26,7 @@ class Mage_Newsletter_Model_Resource_Template_Collection extends Mage_Core_Model
      *
      * @return $this
      */
-    public function useOnlyActual()
+    public function useOnlyActual(): static
     {
         $this->addFieldToFilter('template_actual', 1);
 

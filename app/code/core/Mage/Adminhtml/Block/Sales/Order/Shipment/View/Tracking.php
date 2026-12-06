@@ -16,7 +16,7 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_View_Tracking extends Mage_Admin
      * @return $this
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $onclick = "submitAndReloadArea(document.getElementById('shipment_tracking_info').parentNode, '" . $this->getSubmitUrl() . "')";
         $this->setChild(

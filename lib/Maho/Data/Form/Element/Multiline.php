@@ -35,7 +35,7 @@ class Multiline extends AbstractElement
      * @return list<string>
      */
     #[\Override]
-    public function getHtmlAttributes()
+    public function getHtmlAttributes(): array
     {
         return ['type', 'title', 'class', 'style', 'onclick', 'onchange', 'disabled', 'maxlength'];
     }
@@ -48,11 +48,9 @@ class Multiline extends AbstractElement
 
     /**
      * Get element HTML
-     *
-     * @return string
      */
     #[\Override]
-    public function getElementHtml()
+    public function getElementHtml(): string
     {
         $html = '';
         $lineCount = $this->getLineCount();
@@ -74,11 +72,8 @@ class Multiline extends AbstractElement
         return $html;
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getDefaultHtml()
+    public function getDefaultHtml(): string
     {
         $html = '';
         $lineCount = $this->getLineCount();

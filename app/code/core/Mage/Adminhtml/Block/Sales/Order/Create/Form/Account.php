@@ -12,10 +12,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Form_Account extends Mage_Adminhtm
 {
     /**
      * Return Header CSS Class
-     *
-     * @return string
      */
-    public function getHeaderCssClass()
+    public function getHeaderCssClass(): string
     {
         return 'head-account';
     }
@@ -36,7 +34,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Form_Account extends Mage_Adminhtm
      * @return $this
      */
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         /** @var Mage_Customer_Model_Customer $customerModel */
         $customerModel = Mage::getModel('customer/customer');
@@ -85,7 +83,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Form_Account extends Mage_Adminhtm
      * @return $this
      */
     #[\Override]
-    protected function _addAdditionalFormElementData(\Maho\Data\Form\Element\AbstractElement $element)
+    protected function _addAdditionalFormElementData(\Maho\Data\Form\Element\AbstractElement $element): static
     {
         switch ($element->getId()) {
             case 'email':

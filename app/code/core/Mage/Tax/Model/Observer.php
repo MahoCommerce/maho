@@ -144,11 +144,9 @@ class Mage_Tax_Model_Observer
 
     /**
      * Prepare select which is using to select index data for layered navigation
-     *
-     * @return  Mage_Tax_Model_Observer
      */
     #[Maho\Config\Observer('catalog_prepare_price_select')]
-    public function prepareCatalogIndexPriceSelect(\Maho\Event\Observer $observer)
+    public function prepareCatalogIndexPriceSelect(\Maho\Event\Observer $observer): static
     {
         $table = $observer->getEvent()->getTable();
         $response = $observer->getEvent()->getResponseObject();
@@ -171,10 +169,9 @@ class Mage_Tax_Model_Observer
      * Add tax percent values to product collection items
      *
      * @param \Maho\Event\Observer $observer
-     * @return  Mage_Tax_Model_Observer
      */
     #[Maho\Config\Observer('catalog_product_collection_load_after')]
-    public function addTaxPercentToProductCollection($observer)
+    public function addTaxPercentToProductCollection($observer): static
     {
         $helper = Mage::helper('tax');
         /** @var Mage_Catalog_Model_Resource_Product_Collection $collection */
@@ -208,7 +205,7 @@ class Mage_Tax_Model_Observer
      * @return $this
      */
     #[Maho\Config\CronJob('aggregate_sales_report_tax_data', configPath: 'reports/crontab/tax_expr')]
-    public function aggregateSalesReportTaxData($schedule)
+    public function aggregateSalesReportTaxData($schedule): static
     {
         $currentDate = Mage::app()->getLocale()->utcToStore();
         $date = $currentDate->modify('-25 hours');
@@ -222,7 +219,7 @@ class Mage_Tax_Model_Observer
      * @return $this
      */
     #[Maho\Config\Observer('sales_quote_collect_totals_before')]
-    public function quoteCollectTotalsBefore(\Maho\Event\Observer $observer)
+    public function quoteCollectTotalsBefore(\Maho\Event\Observer $observer): static
     {
         /** @var Mage_Sales_Model_Quote $quote */
         $quote = $observer->getEvent()->getQuote();

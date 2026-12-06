@@ -63,9 +63,8 @@ class Mage_Api2_Model_Config extends \Maho\Simplexml\Config
      *
      * @param string $apiType
      * @throws Mage_Api2_Exception
-     * @return array
      */
-    public function getRoutes($apiType)
+    public function getRoutes($apiType): array
     {
         /** @var Mage_Api2_Helper_Data $helper */
         $helper = Mage::helper('api2');
@@ -111,10 +110,8 @@ class Mage_Api2_Model_Config extends \Maho\Simplexml\Config
 
     /**
      * Retrieve all resources types
-     *
-     * @return array
      */
-    public function getResourcesTypes()
+    public function getResourcesTypes(): array
     {
         $list = [];
 
@@ -210,9 +207,8 @@ class Mage_Api2_Model_Config extends \Maho\Simplexml\Config
      * @param string $resource
      * @param string $userType
      * @param string $operation
-     * @return array
      */
-    public function getResourceExcludedAttributes($resource, $userType, $operation)
+    public function getResourceExcludedAttributes($resource, $userType, $operation): array
     {
         $node = $this->getNode('resources/' . $resource . '/exclude_attributes/' . $userType . '/' . $operation);
         $exclAttributes = [];
@@ -232,9 +228,8 @@ class Mage_Api2_Model_Config extends \Maho\Simplexml\Config
      *
      * @param string $resource
      * @param string $userType
-     * @return array
      */
-    public function getResourceForcedAttributes($resource, $userType)
+    public function getResourceForcedAttributes($resource, $userType): array
     {
         $node = $this->getNode('resources/' . $resource . '/force_attributes/' . $userType);
         $forcedAttributes = [];
@@ -255,9 +250,8 @@ class Mage_Api2_Model_Config extends \Maho\Simplexml\Config
      * @param string $resource API resource ID
      * @param string $userType API user type
      * @param Mage_Api2_Model_Resource::OPERATION_ATTRIBUTE_* $operationType
-     * @return array
      */
-    public function getResourceIncludedAttributes($resource, $userType, $operationType)
+    public function getResourceIncludedAttributes($resource, $userType, $operationType): array
     {
         $node = $this->getNode('resources/' . $resource . '/include_attributes/' . $userType . '/' . $operationType);
         $inclAttributes = [];
@@ -278,9 +272,8 @@ class Mage_Api2_Model_Config extends \Maho\Simplexml\Config
      * @param string $resource API resource ID
      * @param string $userType API user type
      * @param Mage_Api2_Model_Resource::OPERATION_ATTRIBUTE_* $operationType
-     * @return array
      */
-    public function getResourceEntityOnlyAttributes($resource, $userType, $operationType)
+    public function getResourceEntityOnlyAttributes($resource, $userType, $operationType): array
     {
         $node = $this->getNode('resources/' . $resource . '/entity_only_attributes/' . $userType . '/'
             . $operationType);
@@ -300,9 +293,8 @@ class Mage_Api2_Model_Config extends \Maho\Simplexml\Config
      * Retrieve resource working model
      *
      * @param string $node
-     * @return string
      */
-    public function getResourceWorkingModel($node)
+    public function getResourceWorkingModel($node): string
     {
         return (string) $this->getNode('resources/' . $node . '/working_model');
     }
@@ -311,10 +303,9 @@ class Mage_Api2_Model_Config extends \Maho\Simplexml\Config
      * Get resource allowed versions sorted in reverse order
      *
      * @param string $node
-     * @return array
      * @throws Exception
      */
-    public function getVersions($node)
+    public function getVersions($node): array
     {
         $element = $this->getNode('resources/' . $node . '/versions');
         if (!$element) {
@@ -337,9 +328,8 @@ class Mage_Api2_Model_Config extends \Maho\Simplexml\Config
      * Retrieve resource model
      *
      * @param string $node
-     * @return string
      */
-    public function getResourceModel($node)
+    public function getResourceModel($node): string
     {
         return (string) $this->getNode('resources/' . $node . '/model');
     }
@@ -387,9 +377,8 @@ class Mage_Api2_Model_Config extends \Maho\Simplexml\Config
      *
      * @param string $resourceType Resource type
      * @param int $lowerOrEqualsTo OPTIONAL If specified - return version equal or lower to
-     * @return int
      */
-    public function getResourceLastVersion($resourceType, $lowerOrEqualsTo = null)
+    public function getResourceLastVersion($resourceType, $lowerOrEqualsTo = null): int
     {
         $availVersions = $this->getVersions($resourceType); // already ordered in reverse order
         $useVersion    = reset($availVersions);
@@ -409,9 +398,8 @@ class Mage_Api2_Model_Config extends \Maho\Simplexml\Config
      * Get route with Mage_Api2_Model_Resource::ACTION_TYPE_ENTITY type
      *
      * @param string $node
-     * @return string
      */
-    public function getRouteWithEntityTypeAction($node)
+    public function getRouteWithEntityTypeAction($node): string
     {
         return (string) $this->getNode('resources/' . $node . '/routes/route_entity/route');
     }

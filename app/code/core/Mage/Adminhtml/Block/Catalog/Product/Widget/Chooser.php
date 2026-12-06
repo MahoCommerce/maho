@@ -75,10 +75,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Widget_Chooser extends Mage_Adminhtml
 
     /**
      * Checkbox Check JS Callback
-     *
-     * @return string
      */
-    public function getCheckboxCheckCallback()
+    public function getCheckboxCheckCallback(): string
     {
         if ($this->getUseMassaction()) {
             return "function (grid, element) {
@@ -90,10 +88,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Widget_Chooser extends Mage_Adminhtml
 
     /**
      * Grid Row JS Callback
-     *
-     * @return string
      */
-    public function getRowClickCallback()
+    public function getRowClickCallback(): string
     {
         if (!$this->getUseMassaction()) {
             $chooserJsObject = $this->getId();
@@ -121,10 +117,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Widget_Chooser extends Mage_Adminhtml
 
     /**
      * Category Tree node onClick listener js function
-     *
-     * @return string
      */
-    public function getCategoryClickListenerJs()
+    public function getCategoryClickListenerJs(): string
     {
         $jsObject = $this->getJsObjectName();
         return <<<JS

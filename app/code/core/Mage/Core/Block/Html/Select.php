@@ -60,7 +60,7 @@ class Mage_Core_Block_Html_Select extends Mage_Core_Block_Abstract
      * @return $this
      */
     #[\Override]
-    public function setId($id)
+    public function setId($id): static
     {
         $this->setData('id', $id);
         return $this;
@@ -72,7 +72,7 @@ class Mage_Core_Block_Html_Select extends Mage_Core_Block_Abstract
      * @param string $title Title
      * @return $this
      */
-    public function setTitle($title)
+    public function setTitle($title): static
     {
         $this->setData('title', $title);
         return $this;
@@ -225,9 +225,8 @@ class Mage_Core_Block_Html_Select extends Mage_Core_Block_Abstract
      * Calculate CRC32 hash for option value
      *
      * @param string $optionValue Value of the option
-     * @return string
      */
-    public function calcOptionHash($optionValue)
+    public function calcOptionHash($optionValue): string
     {
         return sprintf('%u', crc32($this->getName() . $this->getId() . $optionValue));
     }

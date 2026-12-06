@@ -95,7 +95,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Addresses extends Mage_Adminhtml_Bl
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function initForm()
+    public function initForm(): static
     {
         /** @var Mage_Customer_Model_Customer $customer */
         $customer = Mage::registry('current_customer');
@@ -289,10 +289,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Addresses extends Mage_Adminhtml_Bl
         return $this->getChildHtml('add_address_button');
     }
 
-    /**
-     * @return string
-     */
-    public function getTemplatePrefix()
+    public function getTemplatePrefix(): string
     {
         return '_template_';
     }

@@ -65,10 +65,8 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve search query parameter name
-     *
-     * @return string
      */
-    public function getQueryParamName()
+    public function getQueryParamName(): string
     {
         return self::QUERY_VAR_NAME;
     }
@@ -110,10 +108,8 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Is a minimum query length
-     *
-     * @return bool
      */
-    public function isMinQueryLength()
+    public function isMinQueryLength(): bool
     {
         $minQueryLength = $this->getMinQueryLength();
         $thisQueryLength = Mage::helper('core/string')->strlen($this->getQueryText());
@@ -196,9 +192,8 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
      * message when we submit form from secure page to unsecure
      *
      * @param   string $query
-     * @return  string
      */
-    public function getResultUrl($query = null)
+    public function getResultUrl($query = null): string
     {
         return $this->_getUrl('catalogsearch/result', [
             '_query' => [self::QUERY_VAR_NAME => $query],
@@ -208,10 +203,8 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve suggest url
-     *
-     * @return string
      */
-    public function getSuggestUrl()
+    public function getSuggestUrl(): string
     {
         return $this->_getUrl('catalogsearch/ajax/suggest', [
             '_secure' => Mage::app()->isCurrentlySecure(),
@@ -220,20 +213,16 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Get App
-     *
-     * @return Mage_Core_Model_App
      */
-    protected function _getApp()
+    protected function _getApp(): \Mage_Core_Model_App
     {
         return Mage::app();
     }
 
     /**
      * Retrieve advanced search URL
-     *
-     * @return string
      */
-    public function getAdvancedSearchUrl()
+    public function getAdvancedSearchUrl(): string
     {
         return $this->_getUrl('catalogsearch/advanced');
     }
@@ -277,7 +266,7 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
      * @param string $message
      * @return $this
      */
-    public function addNoteMessage($message)
+    public function addNoteMessage($message): static
     {
         $this->_messages[] = $message;
         return $this;

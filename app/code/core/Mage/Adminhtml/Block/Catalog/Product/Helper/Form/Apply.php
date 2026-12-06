@@ -11,7 +11,7 @@
 class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Apply extends \Maho\Data\Form\Element\Multiselect
 {
     #[\Override]
-    public function getElementHtml()
+    public function getElementHtml(): string
     {
         $elementAttributeHtml = '';
 
@@ -40,7 +40,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Apply extends \Maho\Data\
      * @return $this
      */
     #[\Override]
-    public function setReadonly($readonly, $useDisabled = false)
+    public function setReadonly($readonly, $useDisabled = false): static
     {
         $this->setData('readonly', $readonly);
         $this->setData('disabled', $useDisabled);

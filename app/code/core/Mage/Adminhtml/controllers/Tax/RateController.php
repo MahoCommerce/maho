@@ -182,10 +182,8 @@ class Mage_Adminhtml_Tax_RateController extends Mage_Adminhtml_Controller_Action
 
     /**
      * Initialize action
-     *
-     * @return Mage_Adminhtml_Controller_Action
      */
-    protected function _initAction()
+    protected function _initAction(): static
     {
         $this->loadLayout()
             ->_setActiveMenu('sales/tax/rates')

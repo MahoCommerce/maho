@@ -123,10 +123,8 @@ class Mage_Adminhtml_Block_Catalog_Category_Edit_Form extends Mage_Adminhtml_Blo
 
     /**
      * Retrieve additional buttons html
-     *
-     * @return string
      */
-    public function getAdditionalButtonsHtml()
+    public function getAdditionalButtonsHtml(): string
     {
         $html = '';
         foreach ($this->_additionalButtons as $childName) {
@@ -159,7 +157,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Edit_Form extends Mage_Adminhtml_Blo
      * @param string $alias
      * @return $this
      */
-    public function removeAdditionalButton($alias)
+    public function removeAdditionalButton($alias): static
     {
         if (isset($this->_additionalButtons[$alias])) {
             $this->unsetChild($this->_additionalButtons[$alias]);
@@ -280,10 +278,8 @@ class Mage_Adminhtml_Block_Catalog_Category_Edit_Form extends Mage_Adminhtml_Blo
 
     /**
      * Check is Request from AJAX
-     *
-     * @return bool
      */
-    public function isAjax()
+    public function isAjax(): bool
     {
         return Mage::app()->getRequest()->isAjax();
     }

@@ -107,9 +107,8 @@ class Mage_Bundle_Block_Catalog_Product_View_Type_Bundle_Option extends Mage_Bun
      * Define if selection is selected
      *
      * @param  Mage_Catalog_Model_Product $selection
-     * @return bool
      */
-    protected function _isSelected($selection)
+    protected function _isSelected($selection): bool
     {
         $selectedOptions = $this->_getSelectedOptions();
         if ($selectedOptions === null) {
@@ -123,7 +122,7 @@ class Mage_Bundle_Block_Catalog_Product_View_Type_Bundle_Option extends Mage_Bun
      *
      * @return int
      */
-    protected function _getSelectedQty()
+    protected function _getSelectedQty(): float|int
     {
         if ($this->getProduct()->hasPreconfiguredValues()) {
             $selectedQty = (float) $this->getProduct()->getPreconfiguredValues()
@@ -206,9 +205,8 @@ class Mage_Bundle_Block_Catalog_Product_View_Type_Bundle_Option extends Mage_Bun
      *
      * @param string $elementId
      * @param string $containerId
-     * @return string
      */
-    public function setValidationContainer($elementId, $containerId)
+    public function setValidationContainer($elementId, $containerId): string
     {
         return '<script>
             document.getElementById(\'' . $elementId . '\').advaiceContainer = \'' . $containerId . '\';

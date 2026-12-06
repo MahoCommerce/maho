@@ -16,7 +16,7 @@ class Mage_Widget_Model_Observer
      * @return $this
      */
     #[Maho\Config\Observer('cms_wysiwyg_config_prepare', area: 'adminhtml')]
-    public function prepareWidgetsPluginConfig(\Maho\Event\Observer $observer)
+    public function prepareWidgetsPluginConfig(\Maho\Event\Observer $observer): static
     {
         $config = $observer->getEvent()->getConfig();
 

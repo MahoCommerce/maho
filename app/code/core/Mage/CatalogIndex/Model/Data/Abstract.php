@@ -257,10 +257,8 @@ class Mage_CatalogIndex_Model_Data_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve product type code
-     *
-     * @return string
      */
-    public function getTypeCode()
+    public function getTypeCode(): string
     {
         Mage::throwException('Define custom data retreiver with getTypeCode function');
     }
@@ -279,9 +277,8 @@ class Mage_CatalogIndex_Model_Data_Abstract extends Mage_Core_Model_Abstract
      * Returns if type supports children of the specified type
      *
      * @param int $type
-     * @return bool
      */
-    public function areChildrenIndexable($type)
+    public function areChildrenIndexable($type): bool
     {
         if (!$this->_haveChildren || !isset($this->_haveChildren[$type]) || !$this->_haveChildren[$type]) {
             return false;

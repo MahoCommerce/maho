@@ -76,7 +76,7 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
     /**
      * @return $this
      */
-    protected function _initObjects()
+    protected function _initObjects(): static
     {
         $this->_configDataObject = Mage::getSingleton('adminhtml/config_data');
         $this->_configRoot = $this->_configDataObject->getConfigRoot();
@@ -92,7 +92,7 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
     /**
      * @return $this
      */
-    public function initForm()
+    public function initForm(): static
     {
         $this->_initObjects();
 
@@ -557,9 +557,8 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
     /**
      * @param \Maho\Simplexml\Element $a
      * @param \Maho\Simplexml\Element $b
-     * @return int
      */
-    protected function _sortForm($a, $b)
+    protected function _sortForm($a, $b): int
     {
         return (int) $a->sort_order <=> (int) $b->sort_order;
     }

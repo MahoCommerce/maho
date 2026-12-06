@@ -18,7 +18,7 @@ class Mage_Adminhtml_Block_Dashboard_Sales extends Mage_Adminhtml_Block_Dashboar
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         if (!$this->isModuleEnabled('Mage_Reports')) {
             return $this;

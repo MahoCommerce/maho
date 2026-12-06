@@ -46,7 +46,7 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
      * @return list<string>
      */
     #[\Override]
-    protected function _getDefaultAttributes()
+    protected function _getDefaultAttributes(): array
     {
         return ['entity_id', 'entity_type_id', 'attribute_set_id', 'type_id', 'created_at', 'updated_at'];
     }
@@ -212,7 +212,7 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
      * @param Mage_Catalog_Model_Product $product
      * @return $this
      */
-    protected function _saveWebsiteIds($product)
+    protected function _saveWebsiteIds($product): static
     {
         $websiteIds = $product->getWebsiteIds();
 
@@ -259,7 +259,7 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
      *
      * @return $this
      */
-    protected function _saveCategories(\Maho\DataObject $object)
+    protected function _saveCategories(\Maho\DataObject $object): static
     {
         /**
          * If category ids data is not declared we haven't do manipulations
@@ -462,11 +462,9 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
 
     /**
      * Get default attribute source model
-     *
-     * @return string
      */
     #[\Override]
-    public function getDefaultAttributeSourceModel()
+    public function getDefaultAttributeSourceModel(): string
     {
         return 'eav/entity_attribute_source_table';
     }
@@ -579,7 +577,7 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
      * @param int $newId
      * @return $this
      */
-    public function duplicate($oldId, $newId)
+    public function duplicate($oldId, $newId): static
     {
         $eavTables = ['datetime', 'decimal', 'int', 'text', 'varchar'];
 

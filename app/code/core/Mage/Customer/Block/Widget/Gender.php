@@ -22,20 +22,16 @@ class Mage_Customer_Block_Widget_Gender extends Mage_Customer_Block_Widget_Abstr
 
     /**
      * Check if gender attribute enabled in system
-     *
-     * @return bool
      */
-    public function isEnabled()
+    public function isEnabled(): bool
     {
         return (bool) $this->_getAttribute('gender')->getIsVisible();
     }
 
     /**
      * Check if gender attribute marked as required
-     *
-     * @return bool
      */
-    public function isRequired()
+    public function isRequired(): bool
     {
         return (bool) $this->_getAttribute('gender')->getIsRequired();
     }

@@ -23,7 +23,7 @@ class Mage_Wishlist_IndexController extends Mage_Wishlist_Controller_Abstract
      * @return $this
      */
     #[\Override]
-    public function preDispatch()
+    public function preDispatch(): static
     {
         parent::preDispatch();
 
@@ -56,7 +56,7 @@ class Mage_Wishlist_IndexController extends Mage_Wishlist_Controller_Abstract
      *
      * @return $this
      */
-    public function skipAuthentication()
+    public function skipAuthentication(): static
     {
         $this->_skipAuthentication = true;
         return $this;
@@ -138,11 +138,9 @@ class Mage_Wishlist_IndexController extends Mage_Wishlist_Controller_Abstract
 
     /**
      * Adding new item
-     *
-     * @return Mage_Core_Controller_Varien_Action|void
      */
     #[Maho\Config\Route('/wishlist/index/add', name: 'wishlist.index.add', methods: ['POST'])]
-    public function addAction()
+    public function addAction(): void
     {
         $this->_addItemToWishList();
     }
@@ -300,11 +298,9 @@ class Mage_Wishlist_IndexController extends Mage_Wishlist_Controller_Abstract
 
     /**
      * Update wishlist item comments
-     *
-     * @return Mage_Core_Controller_Varien_Action|void
      */
     #[Maho\Config\Route('/wishlist/index/update', name: 'wishlist.index.update', methods: ['POST'])]
-    public function updateAction()
+    public function updateAction(): void
     {
         $wishlist = $this->_getWishlist();
         if (!$wishlist) {
@@ -357,11 +353,9 @@ class Mage_Wishlist_IndexController extends Mage_Wishlist_Controller_Abstract
 
     /**
      * Remove item
-     *
-     *  @return Mage_Core_Controller_Varien_Action|void
      */
     #[Maho\Config\Route('/wishlist/index/remove', name: 'wishlist.index.remove', methods: ['POST'])]
-    public function removeAction()
+    public function removeAction(): void
     {
         $wishlist = $this->_getWishlist();
         if (!$wishlist) {
@@ -509,11 +503,9 @@ class Mage_Wishlist_IndexController extends Mage_Wishlist_Controller_Abstract
 
     /**
      * Share wishlist
-     *
-     * @return Mage_Core_Controller_Varien_Action|void
      */
     #[Maho\Config\Route('/wishlist/index/send', name: 'wishlist.index.send', methods: ['POST'])]
-    public function sendAction()
+    public function sendAction(): void
     {
         $wishlist = $this->_getWishlist();
         if (!$wishlist) {

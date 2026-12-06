@@ -17,7 +17,7 @@ class Mage_Adminhtml_System_VariableController extends Mage_Adminhtml_Controller
      *
      * @return $this
      */
-    protected function _initLayout()
+    protected function _initLayout(): static
     {
         $this->loadLayout()
             ->_setActiveMenu('system/variable')

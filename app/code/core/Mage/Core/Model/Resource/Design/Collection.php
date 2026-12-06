@@ -39,7 +39,7 @@ class Mage_Core_Model_Resource_Design_Collection extends Mage_Core_Model_Resourc
      * @param null|int|string|DateTime $date
      * @return $this
      */
-    public function addDateFilter($date = null)
+    public function addDateFilter($date = null): static
     {
         if (is_null($date)) {
             // date_from/date_to are admin-entered as store-local — compare in store TZ

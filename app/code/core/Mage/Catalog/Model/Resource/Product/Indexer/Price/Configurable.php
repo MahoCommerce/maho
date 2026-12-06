@@ -78,7 +78,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Configurable extends Mag
      *
      * @return $this
      */
-    protected function _prepareConfigurableOptionAggregateTable()
+    protected function _prepareConfigurableOptionAggregateTable(): static
     {
         $this->_getWriteAdapter()->delete($this->_getConfigurableOptionAggregateTable());
         return $this;
@@ -89,7 +89,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Configurable extends Mag
      *
      * @return $this
      */
-    protected function _prepareConfigurableOptionPriceTable()
+    protected function _prepareConfigurableOptionPriceTable(): static
     {
         $this->_getWriteAdapter()->delete($this->_getConfigurableOptionPriceTable());
         return $this;
@@ -101,7 +101,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Configurable extends Mag
      *
      * @return $this
      */
-    protected function _applyConfigurableOption()
+    protected function _applyConfigurableOption(): static
     {
         $write      = $this->_getWriteAdapter();
         $coaTable   = $this->_getConfigurableOptionAggregateTable();

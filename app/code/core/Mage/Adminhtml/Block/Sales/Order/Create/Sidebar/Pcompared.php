@@ -75,11 +75,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Pcompared extends Mage_Adm
 
     /**
      * Retrieve availability removing items in block
-     *
-     * @return bool
      */
     #[\Override]
-    public function canRemoveItems()
+    public function canRemoveItems(): bool
     {
         return false;
     }

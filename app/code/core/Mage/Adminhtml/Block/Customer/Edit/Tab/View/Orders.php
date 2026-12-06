@@ -97,11 +97,8 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View_Orders extends Mage_Adminhtml_
         return $this->getUrl('*/sales_order/view', ['order_id' => $row->getId()]);
     }
 
-    /**
-     * @return bool
-     */
     #[\Override]
-    public function getHeadersVisibility()
+    public function getHeadersVisibility(): bool
     {
         return ($this->getCollection()->getSize() > 0);
     }

@@ -28,7 +28,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Massaction_Item extends Mage_Adminhtml_Bl
      * @param  Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract $massaction
      * @return $this
      */
-    public function setMassaction($massaction)
+    public function setMassaction($massaction): static
     {
         $this->_massaction = $massaction;
         return $this;
@@ -39,7 +39,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Massaction_Item extends Mage_Adminhtml_Bl
      *
      * @return Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract
      */
-    public function getMassaction()
+    public function getMassaction(): ?\Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract
     {
         return $this->_massaction;
     }
@@ -51,7 +51,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Massaction_Item extends Mage_Adminhtml_Bl
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function setAdditionalActionBlock($block)
+    public function setAdditionalActionBlock($block): static
     {
         if (is_string($block)) {
             $block = $this->getLayout()->createBlock($block);

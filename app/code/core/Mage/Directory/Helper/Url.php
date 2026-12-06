@@ -17,9 +17,8 @@ class Mage_Directory_Helper_Url extends Mage_Core_Helper_Url
      * Retrieve switch currency url
      *
      * @param array<string, string> $params Additional url params
-     * @return string
      */
-    public function getSwitchCurrencyUrl($params = [])
+    public function getSwitchCurrencyUrl($params = []): string
     {
         $params = is_array($params) ? $params : [];
 

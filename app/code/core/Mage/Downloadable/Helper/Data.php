@@ -37,10 +37,8 @@ class Mage_Downloadable_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Return true if price in website scope
-     *
-     * @return bool
      */
-    public function getIsPriceWebsiteScope()
+    public function getIsPriceWebsiteScope(): bool
     {
         $scope =  (int) Mage::app()->getStore()->getConfig(Mage_Core_Model_Store::XML_PATH_PRICE_SCOPE);
         if ($scope == Mage_Core_Model_Store::PRICE_SCOPE_WEBSITE) {

@@ -50,7 +50,7 @@ class Maho_Blog_Block_Widget_Posts extends Mage_Core_Block_Template implements M
      * @return array<int|string, int|string|null>
      */
     #[\Override]
-    public function getCacheKeyInfo()
+    public function getCacheKeyInfo(): array
     {
         return [
             'BLOG_WIDGET_POSTS',

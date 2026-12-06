@@ -108,7 +108,7 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         parent::_beforeSave();
         if (!$this->getOrderId() && $this->getOrder()) {
@@ -126,7 +126,7 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
      * @param   Mage_Sales_Model_Order_Item $item
      * @return  $this
      */
-    public function setParentItem($item)
+    public function setParentItem($item): static
     {
         if ($item) {
             $this->_parentItem = $item;
@@ -146,40 +146,32 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
 
     /**
      * Check item invoice availability
-     *
-     * @return bool
      */
-    public function canInvoice()
+    public function canInvoice(): bool
     {
         return $this->getQtyToInvoice() > 0;
     }
 
     /**
      * Check item ship availability
-     *
-     * @return bool
      */
-    public function canShip()
+    public function canShip(): bool
     {
         return $this->getQtyToShip() > 0;
     }
 
     /**
      * Check item refund availability
-     *
-     * @return bool
      */
-    public function canRefund()
+    public function canRefund(): bool
     {
         return $this->getQtyToRefund() > 0;
     }
 
     /**
      * Retrieve item qty available for ship
-     *
-     * @return float|integer
      */
-    public function getQtyToShip()
+    public function getQtyToShip(): int|float
     {
         if ($this->isDummy(true)) {
             return 0;
@@ -190,10 +182,8 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve item qty available for ship
-     *
-     * @return float|integer
      */
-    public function getSimpleQtyToShip()
+    public function getSimpleQtyToShip(): float|int
     {
         $qty = $this->getQtyOrdered()
             - $this->getQtyShipped()
@@ -204,10 +194,8 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve item qty available for invoice
-     *
-     * @return float|integer
      */
-    public function getQtyToInvoice()
+    public function getQtyToInvoice(): int|float
     {
         if ($this->isDummy()) {
             return 0;
@@ -221,10 +209,8 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve item qty available for refund
-     *
-     * @return float|integer
      */
-    public function getQtyToRefund()
+    public function getQtyToRefund(): int|float
     {
         if ($this->isDummy()) {
             return 0;
@@ -234,10 +220,8 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve item qty available for cancel
-     *
-     * @return float|integer
      */
-    public function getQtyToCancel()
+    public function getQtyToCancel(): int|float
     {
         if ($this->getProductType() == Mage_Catalog_Model_Product_Type::TYPE_BUNDLE) {
             $qtyToCancel = $this->getQtyToCancelBundle();
@@ -254,10 +238,8 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
     /**
      * Retrieve Bundle item qty available for cancel
      * getQtyToInvoice() will always deliver 0 for Bundle
-     *
-     * @return float|integer
      */
-    public function getQtyToCancelBundle()
+    public function getQtyToCancelBundle(): int|float
     {
         if ($this->isDummy()) {
             $qty = $this->getQtyOrdered()
@@ -271,10 +253,8 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
     /**
      * Retrieve Bundle child item qty available for cancel
      * getQtyToShip() always returns 0 for BundleItems that ship together
-     *
-     * @return float|integer
      */
-    public function getQtyToCancelBundleItem()
+    public function getQtyToCancelBundleItem(): float|int
     {
         if ($this->isDummy(true)) {
             return min($this->getQtyToInvoice(), $this->getSimpleQtyToShip());
@@ -287,7 +267,7 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
      *
      * @return  $this
      */
-    public function setOrder(Mage_Sales_Model_Order $order)
+    public function setOrder(Mage_Sales_Model_Order $order): static
     {
         $this->_order = $order;
         if ($this->getOrderId() != $order->getId()) {
@@ -313,10 +293,8 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve item status identifier
-     *
-     * @return int
      */
-    public function getStatusId()
+    public function getStatusId(): int
     {
         $backordered = (float) $this->getQtyBackordered();
         if (!$backordered && $this->getHasChildren()) {
@@ -362,10 +340,8 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve backordered qty of children items
-     *
-     * @return float|null
      */
-    protected function _getQtyChildrenBackordered()
+    protected function _getQtyChildrenBackordered(): ?float
     {
         $backordered = null;
         foreach ($this->_children as $childItem) {
@@ -404,7 +380,7 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function cancel()
+    public function cancel(): static
     {
         if ($this->getStatusId() !== self::STATUS_CANCELED) {
             Mage::dispatchEvent('sales_order_item_cancel', ['item' => $this]);
@@ -528,10 +504,8 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
     /**
      * Return checking of what calculation
      * type was for this product
-     *
-     * @return bool
      */
-    public function isChildrenCalculated()
+    public function isChildrenCalculated(): bool
     {
         if ($parentItem = $this->getParentItem()) {
             $options = $parentItem->getProductOptions();
@@ -550,10 +524,8 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
     /**
      * Return checking of what shipment
      * type was for this product
-     *
-     * @return bool
      */
-    public function isShipSeparately()
+    public function isShipSeparately(): bool
     {
         if ($parentItem = $this->getParentItem()) {
             $options = $parentItem->getProductOptions();
@@ -575,9 +547,8 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
      * then we checking this for calculation
      *
      * @param bool $shipment
-     * @return bool
      */
-    public function isDummy($shipment = false)
+    public function isDummy($shipment = false): bool
     {
         if ($shipment) {
             if ($this->getHasChildren() && $this->isShipSeparately()) {
@@ -618,10 +589,8 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
     /**
      * Returns formatted buy request - object, holding request received from
      * product view page with keys and options for configured product
-     *
-     * @return \Maho\DataObject
      */
-    public function getBuyRequest()
+    public function getBuyRequest(): \Maho\DataObject
     {
         $option = $this->getProductOptionByCode('info_buyRequest');
         if (!$option) {

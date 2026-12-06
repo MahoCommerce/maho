@@ -31,7 +31,7 @@ class Mage_Log_Model_Visitor_Online extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function prepare()
+    public function prepare(): static
     {
         $this->_getResource()->prepare($this);
         return $this;
@@ -53,7 +53,7 @@ class Mage_Log_Model_Visitor_Online extends Mage_Core_Model_Abstract
      * @param int $time
      * @return $this
      */
-    public function setPrepareAt($time = null)
+    public function setPrepareAt($time = null): static
     {
         $time ??= time();
         Mage::app()->saveCache($time, 'log_visitor_online_prepare_at');
@@ -72,10 +72,8 @@ class Mage_Log_Model_Visitor_Online extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve Online Interval (in minutes)
-     *
-     * @return int
      */
-    public function getOnlineInterval()
+    public function getOnlineInterval(): int
     {
         $value = Mage::getStoreConfigAsInt(self::XML_PATH_ONLINE_INTERVAL);
         if (!$value) {

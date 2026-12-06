@@ -27,7 +27,7 @@ class Mage_Sales_Model_Observer
      * @throws Mage_Core_Exception
      */
     #[Maho\Config\CronJob('sales_clean_quotes', schedule: '0 0 * * *')]
-    public function cleanExpiredQuotes()
+    public function cleanExpiredQuotes(): static
     {
         Mage::dispatchEvent('clear_expired_quotes_before', ['sales_observer' => $this]);
         $lifetimes = Mage::getConfig()->getStoresConfigByPath('checkout/cart/delete_quote_after');
@@ -94,7 +94,7 @@ class Mage_Sales_Model_Observer
      * @return $this
      */
     #[Maho\Config\Observer('catalog_product_delete_before', area: 'adminhtml', id: 'sales_quote_observer')]
-    public function substractQtyFromQuotes(\Maho\Event\Observer $observer)
+    public function substractQtyFromQuotes(\Maho\Event\Observer $observer): static
     {
         /** @var Mage_Catalog_Model_Product $product */
         $product = $observer->getEvent()->getProduct();
@@ -108,7 +108,7 @@ class Mage_Sales_Model_Observer
      * @return $this
      */
     #[Maho\Config\Observer('catalogrule_after_apply', area: 'adminhtml', id: 'sales_quote_observer')]
-    public function markQuotesRecollectOnCatalogRules(\Maho\Event\Observer $observer)
+    public function markQuotesRecollectOnCatalogRules(\Maho\Event\Observer $observer): static
     {
         /** @var Mage_Catalog_Model_Product $product */
         $product = $observer->getEvent()->getProduct();
@@ -138,7 +138,7 @@ class Mage_Sales_Model_Observer
      * @return $this
      */
     #[Maho\Config\Observer('catalog_product_save_after', area: 'adminhtml', id: 'sales_quote')]
-    public function catalogProductSaveAfter(\Maho\Event\Observer $observer)
+    public function catalogProductSaveAfter(\Maho\Event\Observer $observer): static
     {
         /** @var Mage_Catalog_Model_Product $product */
         $product = $observer->getEvent()->getProduct();
@@ -157,7 +157,7 @@ class Mage_Sales_Model_Observer
      * @return $this
      */
     #[Maho\Config\Observer('catalog_product_status_update', area: 'adminhtml', id: 'sales_quote')]
-    public function catalogProductStatusUpdate(\Maho\Event\Observer $observer)
+    public function catalogProductStatusUpdate(\Maho\Event\Observer $observer): static
     {
         $status     = $observer->getEvent()->getStatus();
         if ($status == Mage_Catalog_Model_Product_Status::STATUS_ENABLED) {
@@ -175,7 +175,7 @@ class Mage_Sales_Model_Observer
      * @return $this
      */
     #[Maho\Config\CronJob('aggregate_sales_report_order_data', configPath: 'reports/crontab/sales_expr')]
-    public function aggregateSalesReportOrderData()
+    public function aggregateSalesReportOrderData(): static
     {
         $currentDate = Mage::app()->getLocale()->utcToStore();
         $date = $currentDate->modify('-25 hours');
@@ -189,7 +189,7 @@ class Mage_Sales_Model_Observer
      * @return $this
      */
     #[Maho\Config\CronJob('aggregate_sales_report_shipment_data', configPath: 'reports/crontab/shipping_expr')]
-    public function aggregateSalesReportShipmentData()
+    public function aggregateSalesReportShipmentData(): static
     {
         $currentDate = Mage::app()->getLocale()->utcToStore();
         $date = $currentDate->modify('-25 hours');
@@ -203,7 +203,7 @@ class Mage_Sales_Model_Observer
      * @return $this
      */
     #[Maho\Config\CronJob('aggregate_sales_report_invoiced_data', configPath: 'reports/crontab/invoiced_expr')]
-    public function aggregateSalesReportInvoicedData()
+    public function aggregateSalesReportInvoicedData(): static
     {
         $currentDate = Mage::app()->getLocale()->utcToStore();
         $date = $currentDate->modify('-25 hours');
@@ -217,7 +217,7 @@ class Mage_Sales_Model_Observer
      * @return $this
      */
     #[Maho\Config\CronJob('aggregate_sales_report_refunded_data', configPath: 'reports/crontab/refunded_expr')]
-    public function aggregateSalesReportRefundedData()
+    public function aggregateSalesReportRefundedData(): static
     {
         $currentDate = Mage::app()->getLocale()->utcToStore();
         $date = $currentDate->modify('-25 hours');
@@ -231,7 +231,7 @@ class Mage_Sales_Model_Observer
      * @return $this
      */
     #[Maho\Config\CronJob('aggregate_sales_report_bestsellers_data', configPath: 'reports/crontab/bestsellers_expr')]
-    public function aggregateSalesReportBestsellersData()
+    public function aggregateSalesReportBestsellersData(): static
     {
         $currentDate = Mage::app()->getLocale()->utcToStore();
         $date = $currentDate->modify('-25 hours');
@@ -262,7 +262,7 @@ class Mage_Sales_Model_Observer
      * @return $this
      */
     #[Maho\Config\Observer('customer_save_after', area: 'adminhtml', id: 'customer')]
-    public function customerSaveAfter(\Maho\Event\Observer $observer)
+    public function customerSaveAfter(\Maho\Event\Observer $observer): static
     {
         /** @var Mage_Customer_Model_Customer $customer */
         $customer = $observer->getEvent()->getCustomer();
@@ -362,9 +362,8 @@ class Mage_Sales_Model_Observer
      * Retrieve customer address (default billing or default shipping) ID on which tax calculation must be based
      *
      * @param Mage_Core_Model_Store|string|int|null $store
-     * @return int|string
      */
-    protected function _getVatRequiredCustomerAddress(Mage_Customer_Model_Customer $customer, $store = null)
+    protected function _getVatRequiredCustomerAddress(Mage_Customer_Model_Customer $customer, $store = null): ?int
     {
         $configAddressType = Mage::helper('customer/address')->getTaxCalculationAddressType($store);
         return match ($configAddressType) {

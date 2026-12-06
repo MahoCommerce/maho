@@ -18,7 +18,7 @@ class Mage_Adminhtml_Block_System_Config_Form_Field_Design_Import extends Mage_A
      * Renders no input of its own, so nothing is posted and nothing is stored.
      */
     #[\Override]
-    protected function _getElementHtml(\Maho\Data\Form\Element\AbstractElement $element)
+    protected function _getElementHtml(\Maho\Data\Form\Element\AbstractElement $element): string
     {
         /** @var Mage_Core_Helper_Data $helper */
         $helper = Mage::helper('core');

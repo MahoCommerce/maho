@@ -205,7 +205,7 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_View extends Mage_Adminhtml_Block
      * @param string $flag
      * @return $this
      */
-    public function updateBackButtonUrl($flag)
+    public function updateBackButtonUrl($flag): static
     {
         if ($flag) {
             if ($this->getInvoice()->getBackUrl()) {

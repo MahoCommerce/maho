@@ -20,7 +20,7 @@ class Mage_Adminhtml_Block_Report_Review_Detail_Grid extends Mage_Adminhtml_Bloc
     }
 
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         $collection = Mage::getResourceModel('reports/review_collection')
             ->addProductFilter((int) $this->getRequest()->getParam('id'));

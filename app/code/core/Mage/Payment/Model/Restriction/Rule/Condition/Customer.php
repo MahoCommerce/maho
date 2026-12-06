@@ -25,7 +25,7 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Customer extends Mage_Rule_M
      * @return $this
      */
     #[\Override]
-    public function loadAttributeOptions()
+    public function loadAttributeOptions(): static
     {
         $attributes = [
             'group_id' => Mage::helper('payment')->__('Customer Group'),

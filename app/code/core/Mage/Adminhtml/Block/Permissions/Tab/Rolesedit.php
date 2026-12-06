@@ -44,22 +44,18 @@ class Mage_Adminhtml_Block_Permissions_Tab_Rolesedit extends Mage_Adminhtml_Bloc
 
     /**
      * Whether tab is available
-     *
-     * @return bool
      */
     #[\Override]
-    public function canShowTab()
+    public function canShowTab(): bool
     {
         return true;
     }
 
     /**
      * Whether tab is visible
-     *
-     * @return bool
      */
     #[\Override]
-    public function isHidden()
+    public function isHidden(): bool
     {
         return false;
     }
@@ -97,10 +93,8 @@ class Mage_Adminhtml_Block_Permissions_Tab_Rolesedit extends Mage_Adminhtml_Bloc
 
     /**
      * Check if everything is allowed
-     *
-     * @return bool
      */
-    public function getEverythingAllowed()
+    public function getEverythingAllowed(): bool
     {
         return in_array('all', $this->getSelectedResources());
     }

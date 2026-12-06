@@ -69,10 +69,8 @@ class Mage_Adminhtml_Block_Widget_Form extends Mage_Adminhtml_Block_Widget
 
     /**
      * Get form HTML
-     *
-     * @return string
      */
-    public function getFormHtml()
+    public function getFormHtml(): string
     {
         if (is_object($this->getForm())) {
             return $this->getForm()->getHtml();
@@ -85,7 +83,7 @@ class Mage_Adminhtml_Block_Widget_Form extends Mage_Adminhtml_Block_Widget
      *
      * @return $this
      */
-    public function setForm(\Maho\Data\Form $form)
+    public function setForm(\Maho\Data\Form $form): static
     {
         $this->_form = $form;
         $this->_form->setParent($this);
@@ -293,9 +291,8 @@ class Mage_Adminhtml_Block_Widget_Form extends Mage_Adminhtml_Block_Widget
 
     /**
      * @param \Maho\Data\Form\Element\AbstractElement $element
-     * @return string
      */
-    protected function _getAdditionalElementHtml($element)
+    protected function _getAdditionalElementHtml($element): string
     {
         return '';
     }

@@ -91,7 +91,7 @@ class Mage_CatalogInventory_Model_Resource_Indexer_Stock_Default extends Mage_Ca
      * @return $this
      */
     #[\Override]
-    public function setIsComposite($flag)
+    public function setIsComposite($flag): static
     {
         $this->_isComposite = (bool) $flag;
         return $this;
@@ -109,10 +109,8 @@ class Mage_CatalogInventory_Model_Resource_Indexer_Stock_Default extends Mage_Ca
 
     /**
      * Retrieve is Global Manage Stock enabled
-     *
-     * @return bool
      */
-    protected function _isManageStock()
+    protected function _isManageStock(): bool
     {
         return Mage::getStoreConfigFlag(Mage_CatalogInventory_Model_Stock_Item::XML_PATH_MANAGE_STOCK);
     }

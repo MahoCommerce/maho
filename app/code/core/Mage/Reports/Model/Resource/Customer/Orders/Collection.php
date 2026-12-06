@@ -25,7 +25,7 @@ class Mage_Reports_Model_Resource_Customer_Orders_Collection extends Mage_Report
      * @param string $to
      * @return $this
      */
-    protected function _joinFields($from = '', $to = '')
+    protected function _joinFields($from = '', $to = ''): static
     {
         $this->joinCustomerName()
             ->groupByCustomer()

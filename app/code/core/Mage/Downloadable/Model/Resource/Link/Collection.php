@@ -41,7 +41,7 @@ class Mage_Downloadable_Model_Resource_Link_Collection extends Mage_Core_Model_R
      * @param int $storeId
      * @return $this
      */
-    public function addTitleToResult($storeId = 0)
+    public function addTitleToResult($storeId = 0): static
     {
         $ifNullDefaultTitle = $this->getConnection()
             ->getIfNullSql('st.title', 'd.title');
@@ -68,7 +68,7 @@ class Mage_Downloadable_Model_Resource_Link_Collection extends Mage_Core_Model_R
      * @param int $websiteId
      * @return $this
      */
-    public function addPriceToResult($websiteId)
+    public function addPriceToResult($websiteId): static
     {
         $ifNullDefaultPrice = $this->getConnection()
             ->getIfNullSql('stp.price', 'dp.price');

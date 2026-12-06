@@ -53,7 +53,7 @@ class Mage_Core_Model_Layout_Element extends \Maho\Simplexml\Element
     /**
      * @return false|string
      */
-    public function getBlockName()
+    public function getBlockName(): false|string
     {
         $tagName = (string) $this->getName();
         if ($tagName !== 'block' && $tagName !== 'reference' || empty($this['name'])) {

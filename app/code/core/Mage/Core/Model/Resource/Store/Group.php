@@ -25,7 +25,7 @@ class Mage_Core_Model_Resource_Store_Group extends Mage_Core_Model_Resource_Db_A
      * @param Mage_Core_Model_Store_Group $model
      */
     #[\Override]
-    protected function _afterSave(Mage_Core_Model_Abstract $model)
+    protected function _afterSave(Mage_Core_Model_Abstract $model): static
     {
         $this->_updateStoreWebsite($model->getId(), $model->getWebsiteId());
         $this->_updateWebsiteDefaultGroup($model->getWebsiteId(), $model->getId());
@@ -41,7 +41,7 @@ class Mage_Core_Model_Resource_Store_Group extends Mage_Core_Model_Resource_Db_A
      * @param int $groupId
      * @return $this
      */
-    protected function _updateWebsiteDefaultGroup($websiteId, $groupId)
+    protected function _updateWebsiteDefaultGroup($websiteId, $groupId): static
     {
         $select = $this->_getWriteAdapter()->select()
             ->from($this->getMainTable(), 'COUNT(*)')
@@ -61,7 +61,7 @@ class Mage_Core_Model_Resource_Store_Group extends Mage_Core_Model_Resource_Db_A
      *
      * @return $this
      */
-    protected function _changeWebsite(Mage_Core_Model_Abstract $model)
+    protected function _changeWebsite(Mage_Core_Model_Abstract $model): static
     {
         if ($model->getOriginalWebsiteId() && $model->getWebsiteId() != $model->getOriginalWebsiteId()) {
             $select = $this->_getWriteAdapter()->select()
@@ -85,7 +85,7 @@ class Mage_Core_Model_Resource_Store_Group extends Mage_Core_Model_Resource_Db_A
      * @param int $websiteId
      * @return $this
      */
-    protected function _updateStoreWebsite($groupId, $websiteId)
+    protected function _updateStoreWebsite($groupId, $websiteId): static
     {
         $bind  = ['website_id' => $websiteId];
         $where = ['group_id = ?' => $groupId];
@@ -100,7 +100,7 @@ class Mage_Core_Model_Resource_Store_Group extends Mage_Core_Model_Resource_Db_A
      * @param int $storeId
      * @return $this
      */
-    protected function _saveDefaultStore($groupId, $storeId)
+    protected function _saveDefaultStore($groupId, $storeId): static
     {
         $bind  = ['default_store_id' => $storeId];
         $where = ['group_id = ?' => $groupId];

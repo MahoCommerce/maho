@@ -90,9 +90,8 @@ class Mage_Usa_Helper_Data extends Mage_Core_Helper_Abstract
      * Define if we need girth parameter in the package window
      *
      * @param string $shippingMethod
-     * @return bool
      */
-    public function displayGirthValue($shippingMethod)
+    public function displayGirthValue($shippingMethod): bool
     {
         if (in_array($shippingMethod, [
             'usps_0_FCLE', // First-Class Mail Large Envelope

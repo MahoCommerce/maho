@@ -44,9 +44,8 @@ class Mage_Catalog_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
      *
      * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
      * @param array $attributes
-     * @return bool
      */
-    protected function _isAllowedAttribute($attribute, $attributes = null)
+    protected function _isAllowedAttribute($attribute, $attributes = null): bool
     {
         if (Mage::getSingleton('api/server')->getApiName() == 'rest') {
             if (!$this->_checkAttributeAcl($attribute)) {

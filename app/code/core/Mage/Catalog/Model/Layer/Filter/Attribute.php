@@ -234,7 +234,7 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
      * @param Mage_Catalog_Model_Resource_Eav_Attribute $attribute
      * @return int
      */
-    protected function _getIsFilterableAttribute($attribute)
+    protected function _getIsFilterableAttribute($attribute): ?int
     {
         return $attribute->getIsFilterable();
     }

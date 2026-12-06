@@ -16,11 +16,8 @@ class Mage_Catalog_Block_Layer_Filter_Attribute extends Mage_Catalog_Block_Layer
         $this->_filterModelName = 'catalog/layer_filter_attribute';
     }
 
-    /**
-     * @return $this|Mage_Catalog_Block_Layer_Filter_Abstract
-     */
     #[\Override]
-    protected function _prepareFilter()
+    protected function _prepareFilter(): static
     {
         $this->_filter->setAttributeModel($this->getAttributeModel());
         return $this;

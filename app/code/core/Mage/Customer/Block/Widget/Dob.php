@@ -29,18 +29,12 @@ class Mage_Customer_Block_Widget_Dob extends Mage_Customer_Block_Widget_Abstract
         $this->setTemplate('customer/widget/dob.phtml');
     }
 
-    /**
-     * @return bool
-     */
-    public function isEnabled()
+    public function isEnabled(): bool
     {
         return (bool) $this->_getAttribute('dob')->getIsVisible();
     }
 
-    /**
-     * @return bool
-     */
-    public function isRequired()
+    public function isRequired(): bool
     {
         return (bool) $this->_getAttribute('dob')->getIsRequired();
     }
@@ -49,7 +43,7 @@ class Mage_Customer_Block_Widget_Dob extends Mage_Customer_Block_Widget_Abstract
      * @param string $date
      * @return $this
      */
-    public function setDate($date)
+    public function setDate($date): static
     {
         if ($date) {
             try {
@@ -65,44 +59,30 @@ class Mage_Customer_Block_Widget_Dob extends Mage_Customer_Block_Widget_Abstract
         return $this;
     }
 
-    /**
-     * @return bool
-     */
-    public function hasTime()
+    public function hasTime(): bool
     {
         return ($this->getTime() instanceof DateTime);
     }
 
-    /**
-     * @return string
-     */
-    public function getDay()
+    public function getDay(): string
     {
         return ($this->hasTime()) ? $this->getTime()->format('d') : '';
     }
 
-    /**
-     * @return string
-     */
-    public function getMonth()
+    public function getMonth(): string
     {
         return ($this->hasTime()) ? $this->getTime()->format('m') : '';
     }
 
-    /**
-     * @return string
-     */
-    public function getYear()
+    public function getYear(): string
     {
         return ($this->hasTime()) ? $this->getTime()->format('Y') : '';
     }
 
     /**
      * Returns format which will be applied for DOB in javascript
-     *
-     * @return string
      */
-    public function getDateFormat()
+    public function getDateFormat(): string
     {
         return Mage::app()->getLocale()->getDateFormat(Mage_Core_Model_Locale::FORMAT_TYPE_SHORT);
     }
@@ -121,10 +101,8 @@ class Mage_Customer_Block_Widget_Dob extends Mage_Customer_Block_Widget_Abstract
     /**
      * Return the day, month and year inputs in the order of the short date format of the locale, which is an ICU
      * pattern such as M/d/yy or dd.MM.y.
-     *
-     * @return string
      */
-    public function getSortedDateInputs()
+    public function getSortedDateInputs(): string
     {
         $format = (string) $this->getDateFormat();
         $positions = [];

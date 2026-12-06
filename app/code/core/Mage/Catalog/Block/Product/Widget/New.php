@@ -145,10 +145,8 @@ class Mage_Catalog_Block_Product_Widget_New extends Mage_Catalog_Block_Product_N
 
     /**
      * Return flag whether pager need to be shown or not
-     *
-     * @return bool
      */
-    public function showPager()
+    public function showPager(): bool
     {
         if (!$this->hasData('show_pager')) {
             $this->setData('show_pager', self::DEFAULT_SHOW_PAGER);

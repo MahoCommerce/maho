@@ -13,7 +13,7 @@ declare(strict_types=1);
 class Mage_Customer_ReviewController extends Mage_Core_Controller_Front_Action
 {
     #[\Override]
-    public function preDispatch()
+    public function preDispatch(): static
     {
         parent::preDispatch();
         if (!Mage::getStoreConfigFlag('customer/account/enabled_in_frontend')) {

@@ -42,7 +42,7 @@ class Mage_Api_Model_Resource_Roles extends Mage_Core_Model_Resource_Db_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $role)
+    protected function _beforeSave(Mage_Core_Model_Abstract $role): static
     {
         if ($role->getId() == '') {
             if ($role->getIdFieldName()) {
@@ -78,7 +78,7 @@ class Mage_Api_Model_Resource_Roles extends Mage_Core_Model_Resource_Db_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _afterSave(Mage_Core_Model_Abstract $role)
+    protected function _afterSave(Mage_Core_Model_Abstract $role): static
     {
         $this->_updateRoleUsersAcl($role);
         Mage::app()->getCache()->clean();
@@ -91,7 +91,7 @@ class Mage_Api_Model_Resource_Roles extends Mage_Core_Model_Resource_Db_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _afterDelete(Mage_Core_Model_Abstract $role)
+    protected function _afterDelete(Mage_Core_Model_Abstract $role): static
     {
         $adapter = $this->_getWriteAdapter();
         $adapter->delete($this->getMainTable(), ['parent_id = ?' => (int) $role->getId()]);
@@ -117,10 +117,8 @@ class Mage_Api_Model_Resource_Roles extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Update role users
-     *
-     * @return bool
      */
-    private function _updateRoleUsersAcl(Mage_Api_Model_Roles $role)
+    private function _updateRoleUsersAcl(Mage_Api_Model_Roles $role): bool
     {
         $users = $this->getRoleUsers($role);
         $rowsCount = 0;

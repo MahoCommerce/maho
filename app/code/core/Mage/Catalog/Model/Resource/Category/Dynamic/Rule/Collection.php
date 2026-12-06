@@ -23,7 +23,7 @@ class Mage_Catalog_Model_Resource_Category_Dynamic_Rule_Collection extends Mage_
      * @param int $categoryId
      * @return $this
      */
-    public function addCategoryFilter($categoryId)
+    public function addCategoryFilter($categoryId): static
     {
         $this->addFieldToFilter('category_id', $categoryId);
         return $this;
@@ -35,7 +35,7 @@ class Mage_Catalog_Model_Resource_Category_Dynamic_Rule_Collection extends Mage_
      * @param bool $isActive
      * @return $this
      */
-    public function addActiveFilter($isActive = true)
+    public function addActiveFilter($isActive = true): static
     {
         $this->addFieldToFilter('is_active', $isActive ? 1 : 0);
         return $this;
@@ -46,7 +46,7 @@ class Mage_Catalog_Model_Resource_Category_Dynamic_Rule_Collection extends Mage_
      *
      * @return $this
      */
-    public function joinCategory()
+    public function joinCategory(): static
     {
         if (!$this->getFlag('category_joined')) {
             $this->getSelect()->join(

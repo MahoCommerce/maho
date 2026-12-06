@@ -332,7 +332,7 @@ class Mage_Api2_Adminhtml_Api2_RoleController extends Mage_Adminhtml_Controller_
      * @param int $roleId
      * @return $this
      */
-    protected function _deleteUserFromRole($adminId, $roleId)
+    protected function _deleteUserFromRole($adminId, $roleId): static
     {
         /** @var Mage_Api2_Model_Resource_Acl_Global_Role $resourceModel */
         $resourceModel = Mage::getResourceModel('api2/acl_global_role');
@@ -347,7 +347,7 @@ class Mage_Api2_Adminhtml_Api2_RoleController extends Mage_Adminhtml_Controller_
      * @param int $roleId
      * @return $this
      */
-    protected function _addUserToRole($adminId, $roleId)
+    protected function _addUserToRole($adminId, $roleId): static
     {
         /** @var Mage_Api2_Model_Resource_Acl_Global_Role $resourceModel */
         $resourceModel = Mage::getResourceModel('api2/acl_global_role');

@@ -17,7 +17,7 @@ class Mage_Eav_Model_Entity_Attribute_Backend_Time_Updated extends Mage_Eav_Mode
      * @return $this
      */
     #[\Override]
-    public function beforeSave($object)
+    public function beforeSave($object): static
     {
         $object->setData($this->getAttribute()->getAttributeCode(), Mage::app()->getLocale()->formatDateForDb('now'));
         return $this;
@@ -30,7 +30,7 @@ class Mage_Eav_Model_Entity_Attribute_Backend_Time_Updated extends Mage_Eav_Mode
      * @return $this
      */
     #[\Override]
-    public function afterLoad($object)
+    public function afterLoad($object): static
     {
         $attributeCode = $this->getAttribute()->getAttributeCode();
         $date = $object->getData($attributeCode);

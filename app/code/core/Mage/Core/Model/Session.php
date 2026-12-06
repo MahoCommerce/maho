@@ -65,9 +65,8 @@ class Mage_Core_Model_Session extends Mage_Core_Model_Session_Abstract
      * Validates Form key
      *
      * @param string|null $formKey
-     * @return bool
      */
-    public function validateFormKey($formKey)
+    public function validateFormKey($formKey): bool
     {
         return is_string($formKey) && hash_equals($this->getFormKey(), $formKey);
     }

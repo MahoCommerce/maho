@@ -29,11 +29,10 @@ class Mage_Review_Block_Product_View extends Mage_Catalog_Block_Product_View
      *
      * @param string|false $templateType
      * @param bool $displayIfNoReviews
-     * @return string
      * @throws Mage_Core_Model_Store_Exception|Mage_Core_Exception
      */
     #[\Override]
-    public function getReviewsSummaryHtml(Mage_Catalog_Model_Product $product, $templateType = false, $displayIfNoReviews = false)
+    public function getReviewsSummaryHtml(Mage_Catalog_Model_Product $product, $templateType = false, $displayIfNoReviews = false): string
     {
         /** @var Mage_Core_Block_Template $reviewContBlock */
         $reviewContBlock = $this->getLayout()->getBlock('product_review_list.count');
@@ -54,7 +53,7 @@ class Mage_Review_Block_Product_View extends Mage_Catalog_Block_Product_View
      * @return Mage_Review_Model_Resource_Review_Collection
      * @throws Mage_Core_Model_Store_Exception|Mage_Core_Exception
      */
-    public function getReviewsCollection()
+    public function getReviewsCollection(): ?\Mage_Review_Model_Resource_Review_Collection
     {
         $this->_reviewsCollection ??= Mage::getModel('review/review')->getCollection()
             ->addStoreFilter(Mage::app()->getStore()->getId())
@@ -70,7 +69,7 @@ class Mage_Review_Block_Product_View extends Mage_Catalog_Block_Product_View
      * @return false
      */
     #[\Override]
-    public function hasOptions()
+    public function hasOptions(): bool
     {
         return false;
     }

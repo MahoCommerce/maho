@@ -39,7 +39,7 @@ class Mage_Eav_Model_Entity_Attribute_Set extends Mage_Core_Model_Abstract
      * @param int $skeletonId
      * @return $this
      */
-    public function initFromSkeleton($skeletonId)
+    public function initFromSkeleton($skeletonId): static
     {
         $groups = Mage::getModel('eav/entity_attribute_group')
             ->getResourceCollection()
@@ -87,7 +87,7 @@ class Mage_Eav_Model_Entity_Attribute_Set extends Mage_Core_Model_Abstract
      * @param SetTree $data
      * @return $this
      */
-    public function organizeData($data)
+    public function organizeData($data): static
     {
         $modelGroupArray = [];
         $modelAttributeArray = [];
@@ -162,10 +162,9 @@ class Mage_Eav_Model_Entity_Attribute_Set extends Mage_Core_Model_Abstract
     /**
      * Refuse the name of another set of the entity type. Each save checks it.
      *
-     * @return bool
      * @throws Mage_Core_Exception_Conflict
      */
-    public function validate()
+    public function validate(): bool
     {
         if (!$this->_getResource()->validate($this, (string) $this->getAttributeSetName())) {
             throw new Mage_Core_Exception_Conflict(
@@ -184,7 +183,7 @@ class Mage_Eav_Model_Entity_Attribute_Set extends Mage_Core_Model_Abstract
      * @param int $setId
      * @return $this
      */
-    public function addSetInfo($entityType, array $attributes, $setId = null)
+    public function addSetInfo($entityType, array $attributes, $setId = null): static
     {
         $attributeIds   = [];
         $config         = Mage::getSingleton('eav/config');

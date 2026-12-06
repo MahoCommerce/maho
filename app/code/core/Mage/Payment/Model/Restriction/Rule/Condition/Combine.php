@@ -22,7 +22,7 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Combine extends Mage_Rule_Mo
     }
 
     #[\Override]
-    public function loadValueOptions()
+    public function loadValueOptions(): static
     {
         $this->setValueOption([
             1 => Mage::helper('payment')->__('TRUE'),
@@ -90,7 +90,7 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Combine extends Mage_Rule_Mo
      * Override to ensure rule is properly set on conditions
      */
     #[\Override]
-    public function loadArray($arr, $key = 'conditions')
+    public function loadArray($arr, $key = 'conditions'): static
     {
         parent::loadArray($arr, $key);
 

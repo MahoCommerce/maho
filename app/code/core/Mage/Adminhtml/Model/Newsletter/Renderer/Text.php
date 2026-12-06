@@ -13,7 +13,7 @@ declare(strict_types=1);
 class Mage_Adminhtml_Model_Newsletter_Renderer_Text implements \Maho\Data\Form\Element\Renderer\RendererInterface
 {
     #[\Override]
-    public function render(\Maho\Data\Form\Element\AbstractElement $element)
+    public function render(\Maho\Data\Form\Element\AbstractElement $element): string
     {
         $html = '<tr><td class="label">' . "\n";
         if ($element->getLabel()) {

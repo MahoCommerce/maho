@@ -68,10 +68,8 @@ class Mage_Adminhtml_Block_Catalog_Helper_Form_Wysiwyg extends \Maho\Data\Form\E
 
     /**
      * Check whether wysiwyg enabled or not
-     *
-     * @return bool
      */
-    public function getIsWysiwygEnabled()
+    public function getIsWysiwygEnabled(): bool
     {
         if (Mage::helper('catalog')->isModuleEnabled('Mage_Cms')) {
             return (bool) (Mage::getSingleton('cms/wysiwyg_config')->isEnabled()

@@ -70,7 +70,7 @@ class Mage_Eav_Model_Resource_Form_Element_Collection extends Mage_Core_Model_Re
      *
      * @return $this
      */
-    public function setSortOrder()
+    public function setSortOrder(): static
     {
         $this->setOrder('sort_order', self::SORT_ORDER_ASC);
 
@@ -82,7 +82,7 @@ class Mage_Eav_Model_Resource_Form_Element_Collection extends Mage_Core_Model_Re
      *
      * @return $this
      */
-    protected function _joinAttributeData()
+    protected function _joinAttributeData(): static
     {
         $this->getSelect()->join(
             ['eav_attribute' => $this->getTable('eav/attribute')],

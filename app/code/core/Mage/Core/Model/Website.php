@@ -118,10 +118,7 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
      */
     protected $_isCanDelete;
 
-    /**
-     * @var bool
-     */
-    private $_isReadOnly = false;
+    private bool $_isReadOnly = false;
 
     /**
      * init model
@@ -146,9 +143,8 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
      * Load website configuration
      *
      * @param   string $code
-     * @return  Mage_Core_Model_Website
      */
-    public function loadConfig($code)
+    public function loadConfig($code): static
     {
         if (!Mage::getConfig()->getNode('websites')) {
             return $this;
@@ -254,7 +250,7 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
      *
      * @return Mage_Core_Model_Store_Group[]
      */
-    public function getGroups()
+    public function getGroups(): ?array
     {
         if (is_null($this->_groups)) {
             $this->_loadGroups();
@@ -361,7 +357,7 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
      *
      * @return Mage_Core_Model_Store[]
      */
-    public function getStores()
+    public function getStores(): ?array
     {
         if (is_null($this->_stores)) {
             $this->_loadStores();
@@ -425,10 +421,8 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve unique website-group-store key for collection with groups and stores
-     *
-     * @return string
      */
-    public function getWebsiteGroupStore()
+    public function getWebsiteGroupStore(): string
     {
         return implode('-', [$this->getWebsiteId(), $this->getGroupId(), $this->getStoreId()]);
     }
@@ -462,7 +456,7 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _afterDelete()
+    protected function _afterDelete(): static
     {
         Mage::app()->clearWebsiteCache($this->getId());
 
@@ -533,9 +527,8 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
      * Get/Set isReadOnly flag
      *
      * @param bool $value
-     * @return bool
      */
-    public function isReadOnly($value = null)
+    public function isReadOnly($value = null): bool
     {
         if ($value !== null) {
             $this->_isReadOnly = (bool) $value;

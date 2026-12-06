@@ -106,7 +106,7 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
     /**
      * @return $this
      */
-    protected function _addContent(Mage_Core_Block_Abstract $block)
+    protected function _addContent(Mage_Core_Block_Abstract $block): static
     {
         $this->getLayout()->getBlock('content')->append($block);
         return $this;
@@ -130,7 +130,7 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
      * @return $this
      */
     #[\Override]
-    public function preDispatch()
+    public function preDispatch(): static
     {
         $this->getResponse()
             ->setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0', true)
@@ -211,7 +211,7 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
      * @return $this
      */
     #[\Override]
-    public function loadLayout($ids = null, $generateBlocks = true, $generateXml = true)
+    public function loadLayout($ids = null, $generateBlocks = true, $generateXml = true): static
     {
         parent::loadLayout($ids, $generateBlocks, $generateXml);
         $this->_initLayoutMessages('adminhtml/session');
@@ -228,10 +228,8 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
 
     /**
      * Retrieve currently used module name
-     *
-     * @return string
      */
-    public function getUsedModuleName()
+    public function getUsedModuleName(): string
     {
         return $this->_usedModuleName;
     }
@@ -242,7 +240,7 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
      * @param string $moduleName
      * @return $this
      */
-    public function setUsedModuleName($moduleName)
+    public function setUsedModuleName($moduleName): static
     {
         $this->_usedModuleName = $moduleName;
         return $this;
@@ -250,10 +248,8 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
 
     /**
      * Translate a phrase
-     *
-     * @return string
      */
-    public function __()
+    public function __(): string
     {
         $args = func_get_args();
         $expr = new Mage_Core_Model_Translate_Expr((string) array_shift($args), $this->getUsedModuleName());
@@ -270,7 +266,7 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
      * @return $this
      */
     #[\Override]
-    protected function _redirectReferer($defaultUrl = null)
+    protected function _redirectReferer($defaultUrl = null): static
     {
         $defaultUrl = empty($defaultUrl) ? $this->getUrl('*') : $defaultUrl;
         parent::_redirectReferer($defaultUrl);
@@ -285,7 +281,7 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
      * @return $this
      */
     #[\Override]
-    protected function _redirect($path, $arguments = [])
+    protected function _redirect($path, $arguments = []): static
     {
         $this->_getSession()->setIsUrlNotice($this->getFlag('', self::FLAG_IS_URLS_CHECKED));
         $this->getResponse()->setRedirect($this->getUrl($path, $arguments));

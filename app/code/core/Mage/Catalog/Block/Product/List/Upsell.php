@@ -35,7 +35,7 @@ class Mage_Catalog_Block_Product_List_Upsell extends Mage_Catalog_Block_Product_
     /**
      * @return $this
      */
-    protected function _prepareData()
+    protected function _prepareData(): static
     {
         $product = Mage::registry('product');
         /** @var Mage_Catalog_Model_Product $product */
@@ -87,7 +87,7 @@ class Mage_Catalog_Block_Product_List_Upsell extends Mage_Catalog_Block_Product_
     /**
      * @return Mage_Catalog_Model_Resource_Product_Link_Product_Collection
      */
-    public function getItemCollection()
+    public function getItemCollection(): ?\Mage_Catalog_Model_Resource_Product_Link_Product_Collection
     {
         return $this->_itemCollection;
     }
@@ -95,7 +95,7 @@ class Mage_Catalog_Block_Product_List_Upsell extends Mage_Catalog_Block_Product_
     /**
      * @return Mage_Catalog_Model_Product[]
      */
-    public function getItems()
+    public function getItems(): ?array
     {
         if (is_null($this->_items) && $this->getItemCollection()) {
             $this->_items = $this->getItemCollection()->getItems();
@@ -103,10 +103,7 @@ class Mage_Catalog_Block_Product_List_Upsell extends Mage_Catalog_Block_Product_
         return $this->_items;
     }
 
-    /**
-     * @return float
-     */
-    public function getRowCount()
+    public function getRowCount(): float
     {
         return ceil(count($this->getItemCollection()->getItems()) / $this->getColumnCount());
     }
@@ -122,11 +119,8 @@ class Mage_Catalog_Block_Product_List_Upsell extends Mage_Catalog_Block_Product_
         return $this;
     }
 
-    /**
-     * @return int
-     */
     #[\Override]
-    public function getColumnCount()
+    public function getColumnCount(): int
     {
         return $this->_columnCount;
     }
@@ -155,7 +149,7 @@ class Mage_Catalog_Block_Product_List_Upsell extends Mage_Catalog_Block_Product_
      * @param int $limit
      * @return $this
      */
-    public function setItemLimit($type, $limit)
+    public function setItemLimit($type, $limit): static
     {
         if ((int) $limit > 0) {
             $this->_itemLimits[$type] = (int) $limit;

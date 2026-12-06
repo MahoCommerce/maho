@@ -64,7 +64,7 @@ class Mage_Tax_Model_Config_Notification extends Mage_Core_Model_Config_Data
      * @param string $path
      * @return $this
      */
-    protected function _resetNotificationFlag($path)
+    protected function _resetNotificationFlag($path): static
     {
         Mage::helper('tax')->setIsIgnored($path, false);
         return $this;

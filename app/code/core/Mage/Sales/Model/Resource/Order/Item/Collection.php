@@ -45,7 +45,7 @@ class Mage_Sales_Model_Resource_Order_Item_Collection extends Mage_Sales_Model_R
      * @return $this
      */
     #[\Override]
-    protected function _afterLoad()
+    protected function _afterLoad(): static
     {
         parent::_afterLoad();
         /**
@@ -64,7 +64,7 @@ class Mage_Sales_Model_Resource_Order_Item_Collection extends Mage_Sales_Model_R
      *
      * @return $this
      */
-    public function setRandomOrder()
+    public function setRandomOrder(): static
     {
         $this->getConnection()->orderRand($this->getSelect());
         return $this;
@@ -76,7 +76,7 @@ class Mage_Sales_Model_Resource_Order_Item_Collection extends Mage_Sales_Model_R
      * @param mixed $item
      * @return $this
      */
-    public function addIdFilter($item)
+    public function addIdFilter($item): static
     {
         if (is_array($item)) {
             $this->addFieldToFilter('item_id', ['in' => $item]);
@@ -105,7 +105,7 @@ class Mage_Sales_Model_Resource_Order_Item_Collection extends Mage_Sales_Model_R
      * @param int $parentId
      * @return $this
      */
-    public function filterByParent($parentId = null)
+    public function filterByParent($parentId = null): static
     {
         if (empty($parentId)) {
             $this->addFieldToFilter('parent_item_id', ['null' => true]);
@@ -120,7 +120,7 @@ class Mage_Sales_Model_Resource_Order_Item_Collection extends Mage_Sales_Model_R
      *
      * @return $this
      */
-    public function addAvailableFilter()
+    public function addAvailableFilter(): static
     {
         $fieldExpression = '(qty_shipped - qty_returned)';
         $resultCondition = $this->_getConditionSql($fieldExpression, ['gt' => 0]);

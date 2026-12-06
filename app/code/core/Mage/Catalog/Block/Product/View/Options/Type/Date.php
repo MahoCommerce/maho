@@ -23,11 +23,9 @@ class Mage_Catalog_Block_Product_View_Options_Type_Date extends Mage_Catalog_Blo
 
     /**
      * Use JS calendar settings
-     *
-     * @return bool
      */
     #[\Deprecated(message: 'since 25.9.0')]
-    public function useCalendar()
+    public function useCalendar(): bool
     {
         return true; // Always use native date inputs
     }
@@ -37,7 +35,7 @@ class Mage_Catalog_Block_Product_View_Options_Type_Date extends Mage_Catalog_Blo
      *
      * @return string Formatted Html
      */
-    public function getDateHtml()
+    public function getDateHtml(): string
     {
         $option = $this->getOption();
 
@@ -54,7 +52,7 @@ class Mage_Catalog_Block_Product_View_Options_Type_Date extends Mage_Catalog_Blo
      *
      * @return string Formatted Html
      */
-    public function getCalendarDateHtml()
+    public function getCalendarDateHtml(): string
     {
         $option = $this->getOption();
         $preconfiguredValues = $this->getProduct()->getPreconfiguredValues();
@@ -111,7 +109,7 @@ class Mage_Catalog_Block_Product_View_Options_Type_Date extends Mage_Catalog_Blo
      *
      * @return string Formatted Html
      */
-    public function getTimeHtml()
+    public function getTimeHtml(): string
     {
         $option = $this->getOption();
         $preconfiguredValues = $this->getProduct()->getPreconfiguredValues();
@@ -171,7 +169,7 @@ class Mage_Catalog_Block_Product_View_Options_Type_Date extends Mage_Catalog_Blo
      *
      * @return string Formatted Html
      */
-    public function getDateTimeLocalHtml()
+    public function getDateTimeLocalHtml(): string
     {
         $option = $this->getOption();
         $preconfiguredValues = $this->getProduct()->getPreconfiguredValues();

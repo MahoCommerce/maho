@@ -27,7 +27,7 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_Totals extends Mage_Adminhtml_Blo
     }
 
     #[\Override]
-    public function getSource()
+    public function getSource(): ?\Mage_Sales_Model_Order_Invoice
     {
         return $this->getInvoice();
     }
@@ -38,7 +38,7 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_Totals extends Mage_Adminhtml_Blo
      * @return $this
      */
     #[\Override]
-    protected function _initTotals()
+    protected function _initTotals(): static
     {
         parent::_initTotals();
         return $this;

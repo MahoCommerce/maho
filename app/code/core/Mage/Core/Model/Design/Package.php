@@ -120,7 +120,7 @@ class Mage_Core_Model_Design_Package
      * @param  string|int|Mage_Core_Model_Store $store
      * @return $this
      */
-    public function setStore($store)
+    public function setStore($store): static
     {
         if ($this->_fallback) {
             $this->_fallback->setStore($store);
@@ -145,7 +145,7 @@ class Mage_Core_Model_Design_Package
      * @param  string $area
      * @return $this
      */
-    public function setArea($area)
+    public function setArea($area): static
     {
         $this->_area = $area;
         return $this;
@@ -169,7 +169,7 @@ class Mage_Core_Model_Design_Package
      * @param  string $name
      * @return $this
      */
-    public function setPackageName($name = '')
+    public function setPackageName($name = ''): static
     {
         if (empty($name)) {
             // see, if exceptions for user-agents defined in config
@@ -274,9 +274,8 @@ class Mage_Core_Model_Design_Package
     /**
      * @param string $packageName
      * @param string $area
-     * @return bool
      */
-    public function designPackageExists($packageName, $area = self::DEFAULT_AREA)
+    public function designPackageExists($packageName, $area = self::DEFAULT_AREA): bool
     {
         return true;
     }
@@ -289,7 +288,7 @@ class Mage_Core_Model_Design_Package
      *
      * @return $this
      */
-    public function setTheme()
+    public function setTheme(): static
     {
         switch (func_num_args()) {
             case 1:
@@ -365,10 +364,7 @@ class Mage_Core_Model_Design_Package
             || is_dir(Mage::getBaseDir('skin') . DS . $area . DS . $name);
     }
 
-    /**
-     * @return string
-     */
-    public function getDefaultTheme()
+    public function getDefaultTheme(): string
     {
         return self::DEFAULT_THEME;
     }
@@ -730,9 +726,8 @@ class Mage_Core_Model_Design_Package
      * Prepare url for css replacement
      *
      * @param string $uri
-     * @return string
      */
-    protected function _prepareUrl($uri)
+    protected function _prepareUrl($uri): string
     {
         // check absolute or relative url
         if (!preg_match('/^https?:/i', $uri) && !preg_match('/^\//i', $uri)) {

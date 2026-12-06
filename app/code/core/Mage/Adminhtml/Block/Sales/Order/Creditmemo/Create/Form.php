@@ -14,11 +14,9 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_Create_Form extends Mage_Admin
 {
     /**
      * Retrieve invoice order
-     *
-     * @return Mage_Sales_Model_Order
      */
     #[\Override]
-    public function getOrder()
+    public function getOrder(): \Mage_Sales_Model_Order
     {
         return $this->getCreditmemo()->getOrder();
     }

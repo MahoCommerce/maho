@@ -36,7 +36,7 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Layout extends Ma
      * @param string $pattern
      * @return $this
      */
-    public function addLayoutHandlePattern($pattern)
+    public function addLayoutHandlePattern($pattern): static
     {
         $this->_layoutHandlePatterns[] = $pattern;
         return $this;
@@ -94,11 +94,9 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Layout extends Ma
 
     /**
      * Prepare html output
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         $selectBlock = $this->getLayout()->createBlock('core/html_select')
             ->setName($this->getSelectName())
@@ -155,9 +153,8 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Layout extends Ma
      * Check if given layout handle allowed (do not match not allowed patterns)
      *
      * @param string $layoutHandle
-     * @return bool
      */
-    protected function _filterLayoutHandle($layoutHandle)
+    protected function _filterLayoutHandle($layoutHandle): bool
     {
         $wildCard = '/(' . implode(')|(', $this->getLayoutHandlePatterns()) . ')/';
         if (preg_match($wildCard, $layoutHandle)) {

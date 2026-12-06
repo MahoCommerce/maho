@@ -18,7 +18,7 @@ class Maho_Ai_Model_System_Config_Backend_FetchTrigger extends Mage_Core_Model_C
     private bool $shouldFetchModels = false;
 
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         if ((string) $this->getValue() !== '' && $this->isValueChanged()) {
             $this->shouldFetchModels = true;
@@ -28,7 +28,7 @@ class Maho_Ai_Model_System_Config_Backend_FetchTrigger extends Mage_Core_Model_C
     }
 
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         parent::_afterSave();
 

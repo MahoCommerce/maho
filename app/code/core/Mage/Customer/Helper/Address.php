@@ -119,9 +119,8 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
      * Determine if specified address config value can be shown
      *
      * @param string $key
-     * @return bool
      */
-    public function canShowConfig($key)
+    public function canShowConfig($key): bool
     {
         return (bool) $this->getConfig($key);
     }
@@ -168,9 +167,8 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
      * Get string with frontend validation classes for attribute
      *
      * @param string $attributeCode
-     * @return string
      */
-    public function getAttributeValidationClass($attributeCode)
+    public function getAttributeValidationClass($attributeCode): string
     {
         $classes = [];
 
@@ -233,19 +231,16 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
      * Check whether VAT ID validation is enabled
      *
      * @param Mage_Core_Model_Store|string|int $store
-     * @return bool
      */
-    public function isVatValidationEnabled($store = null)
+    public function isVatValidationEnabled($store = null): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_VAT_VALIDATION_ENABLED, $store);
     }
 
     /**
      * Retrieve disable auto group assign default value
-     *
-     * @return bool
      */
-    public function getDisableAutoGroupAssignDefaultValue()
+    public function getDisableAutoGroupAssignDefaultValue(): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_VIV_DISABLE_AUTO_ASSIGN_DEFAULT);
     }
@@ -254,9 +249,8 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
      * Retrieve 'validate on each transaction' value
      *
      * @param Mage_Core_Model_Store|string|int $store
-     * @return bool
      */
-    public function getValidateOnEachTransaction($store = null)
+    public function getValidateOnEachTransaction($store = null): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_VIV_ON_EACH_TRANSACTION, $store);
     }
@@ -265,19 +259,16 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
      * Retrieve customer address type on which tax calculation must be based
      *
      * @param Mage_Core_Model_Store|string|int|null $store
-     * @return string
      */
-    public function getTaxCalculationAddressType($store = null)
+    public function getTaxCalculationAddressType($store = null): string
     {
         return (string) Mage::getStoreConfig(self::XML_PATH_VIV_TAX_CALCULATION_ADDRESS_TYPE, $store);
     }
 
     /**
      * Check if VAT ID address attribute has to be shown on frontend (on Customer Address management forms)
-     *
-     * @return bool
      */
-    public function isVatAttributeVisible()
+    public function isVatAttributeVisible(): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_VAT_FRONTEND_VISIBILITY);
     }

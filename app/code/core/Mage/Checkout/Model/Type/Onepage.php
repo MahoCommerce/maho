@@ -87,7 +87,7 @@ class Mage_Checkout_Model_Type_Onepage
      *
      * @return $this
      */
-    public function setQuote(Mage_Sales_Model_Quote $quote)
+    public function setQuote(Mage_Sales_Model_Quote $quote): static
     {
         $this->_quote = $quote;
         return $this;
@@ -108,7 +108,7 @@ class Mage_Checkout_Model_Type_Onepage
      *
      * @return $this
      */
-    public function initCheckout()
+    public function initCheckout(): static
     {
         $checkout = $this->getCheckout();
         $customerSession = $this->getCustomerSession();
@@ -469,7 +469,7 @@ class Mage_Checkout_Model_Type_Onepage
      *
      * @return $this
      */
-    protected function _prepareGuestQuote()
+    protected function _prepareGuestQuote(): static
     {
         $quote = $this->getQuote();
         $quote->setCustomerId(null)
@@ -515,7 +515,7 @@ class Mage_Checkout_Model_Type_Onepage
      *
      * @return $this
      */
-    protected function _involveNewCustomer()
+    protected function _involveNewCustomer(): static
     {
         $customer = $this->getQuote()->getCustomer();
         if ($customer->isConfirmationRequired() && $customer->getConfirmation()) {
@@ -540,7 +540,7 @@ class Mage_Checkout_Model_Type_Onepage
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function saveOrder(?array $agreementIds = null)
+    public function saveOrder(?array $agreementIds = null): static
     {
         $this->validate();
         $isNewCustomer = false;
@@ -639,7 +639,7 @@ class Mage_Checkout_Model_Type_Onepage
      *
      * @return $this
      */
-    protected function _setCartCouponCode()
+    protected function _setCartCouponCode(): static
     {
         if ($couponCode = $this->getCheckout()->getCartCouponCode()) {
             $this->getQuote()->setCouponCode($couponCode);

@@ -25,7 +25,7 @@ class Mage_Tax_Model_Resource_Calculation_Rate extends Mage_Core_Model_Resource_
      * @return $this
      */
     #[\Override]
-    protected function _initUniqueFields()
+    protected function _initUniqueFields(): static
     {
         $this->_uniqueFields = [[
             'field' => ['code'],
@@ -39,7 +39,7 @@ class Mage_Tax_Model_Resource_Calculation_Rate extends Mage_Core_Model_Resource_
      *
      * @return $this
      */
-    public function deleteAllRates()
+    public function deleteAllRates(): static
     {
         $this->_getWriteAdapter()->delete($this->getMainTable());
         return $this;

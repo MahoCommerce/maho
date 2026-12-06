@@ -64,10 +64,8 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
 
     /**
      * Retrieve current category's ID, or Mage_Catalog_Model_Category::TREE_ROOT_ID
-     *
-     * @return ?int
      */
-    public function getCategoryId()
+    public function getCategoryId(): ?int
     {
         if ($this->getCategory()) {
             return $this->getCategory()->getId()
@@ -102,10 +100,8 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
 
     /**
      * Return default store ID
-     *
-     * @return int
      */
-    protected function _getDefaultStoreId()
+    protected function _getDefaultStoreId(): int
     {
         return Mage_Catalog_Model_Abstract::DEFAULT_STORE_ID;
     }
@@ -124,10 +120,8 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
 
     /**
      * Check if store has a root category
-     *
-     * @return bool
      */
-    public function hasStoreRootCategory()
+    public function hasStoreRootCategory(): bool
     {
         $root = $this->getRoot();
         if ($root && $root->getId()) {
@@ -407,7 +401,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
      * @param \Maho\DataObject $node
      * @return list<array{key: string, value: string, title: string, visible: bool}>
      */
-    public function buildNodeMeta($node)
+    public function buildNodeMeta($node): array
     {
         $helper = Mage::helper('catalog');
         $meta = [
@@ -433,9 +427,8 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
      * Check if the node contains children categories that are selected
      *
      * @param \Maho\DataObject $node
-     * @return bool
      */
-    protected function _isParentSelectedCategory($node)
+    protected function _isParentSelectedCategory($node): bool
     {
         if ($node && $this->getCategory()) {
             $pathIds = $this->getCategory()->getPathIds();

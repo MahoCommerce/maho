@@ -160,9 +160,8 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
      *
      * @param Mage_Catalog_Model_Product|int $product
      * @param string $where
-     * @return bool
      */
-    public function canShow($product, $where = 'catalog')
+    public function canShow($product, $where = 'catalog'): bool
     {
         if (is_int($product)) {
             $product = Mage::getModel('catalog/product')->load($product);
@@ -190,9 +189,8 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
      * Retrieve product rewrite sufix for store
      *
      * @param int $storeId
-     * @return string
      */
-    public function getProductUrlSuffix($storeId = null)
+    public function getProductUrlSuffix($storeId = null): string
     {
         $storeId ??= Mage::app()->getStore()->getId();
 
@@ -204,9 +202,8 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
      * Check if <link rel="canonical"> can be used for product
      *
      * @param null|string|bool|int|Mage_Core_Model_Store $store
-     * @return bool
      */
-    public function canUseCanonicalTag($store = null)
+    public function canUseCanonicalTag($store = null): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_USE_PRODUCT_CANONICAL_TAG, $store);
     }
@@ -376,7 +373,7 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
      * @param \Maho\DataObject $buyRequest
      * @return $this
      */
-    public function prepareProductOptions($product, $buyRequest)
+    public function prepareProductOptions($product, $buyRequest): static
     {
         $optionValues = $product->processBuyRequest($buyRequest);
         $optionValues->setQty($buyRequest->getQty());
@@ -476,7 +473,7 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
      * @param bool $skipSaleableCheck
      * @return $this
      */
-    public function setSkipSaleableCheck($skipSaleableCheck = false)
+    public function setSkipSaleableCheck($skipSaleableCheck = false): static
     {
         $this->_skipSaleableCheck = $skipSaleableCheck;
         return $this;
@@ -498,7 +495,7 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
      * @param Mage_Catalog_Model_Product $product
      * @return float|null
      */
-    public function getMinimalQty($product)
+    public function getMinimalQty($product): int|float|null
     {
         $stockItem = $product->getStockItem();
         if ($stockItem && $stockItem->getMinSaleQty()) {

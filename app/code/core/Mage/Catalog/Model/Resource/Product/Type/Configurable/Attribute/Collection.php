@@ -70,7 +70,7 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
      * @param string $dir
      * @return $this
      */
-    public function orderByPosition($dir = self::SORT_ORDER_ASC)
+    public function orderByPosition($dir = self::SORT_ORDER_ASC): static
     {
         $this->setOrder('position ', $dir);
         return $this;
@@ -78,10 +78,8 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
 
     /**
      * Retrieve Store Id
-     *
-     * @return int
      */
-    public function getStoreId()
+    public function getStoreId(): int
     {
         return (int) $this->_product->getStoreId();
     }
@@ -92,7 +90,7 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
      * @return $this
      */
     #[\Override]
-    protected function _afterLoad()
+    protected function _afterLoad(): static
     {
         parent::_afterLoad();
         \Maho\Profiler::start('TTT1:' . __METHOD__);
@@ -115,7 +113,7 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
      *
      * @return $this
      */
-    protected function _addProductAttributes()
+    protected function _addProductAttributes(): static
     {
         foreach ($this->_items as $item) {
             $productAttribute = $this->getProduct()->getTypeInstance(true)
@@ -130,7 +128,7 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
      *
      * @return $this
      */
-    public function _addAssociatedProductFilters()
+    public function _addAssociatedProductFilters(): static
     {
         /** @var Mage_Catalog_Model_Product_Type_Configurable $productType */
         $productType = $this->getProduct()->getTypeInstance(true);
@@ -143,7 +141,7 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
      *
      * @return $this
      */
-    protected function _loadLabels()
+    protected function _loadLabels(): static
     {
         if ($this->count()) {
             $useDefaultCheck = $this->getConnection()->getCheckSql(
@@ -188,7 +186,7 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
      *
      * @return $this
      */
-    protected function _loadPrices()
+    protected function _loadPrices(): static
     {
         if ($this->count()) {
             $pricings = [

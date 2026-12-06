@@ -115,10 +115,7 @@ class Mage_Tag_Block_Product_Result extends Mage_Catalog_Block_Product_Abstract
         return false;
     }
 
-    /**
-     * @return bool
-     */
-    public function getSubheaderText()
+    public function getSubheaderText(): bool
     {
         return false;
     }

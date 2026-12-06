@@ -84,7 +84,7 @@ class Maho_Blog_Block_Adminhtml_Post_Edit_Tab_Categories extends Mage_Adminhtml_
     }
 
     #[\Override]
-    public function isHidden()
+    public function isHidden(): bool
     {
         return !Mage::helper('blog')->areCategoriesEnabled();
     }

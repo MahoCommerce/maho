@@ -27,7 +27,7 @@ class Mage_Reports_Model_Resource_Entity_Summary_Collection_Abstract extends \Ma
      * @param string|int|null $customEnd
      * @return $this
      */
-    public function setSelectPeriod($periodType, $customStart = null, $customEnd = null)
+    public function setSelectPeriod($periodType, $customStart = null, $customEnd = null): static
     {
         return $this;
     }
@@ -38,7 +38,7 @@ class Mage_Reports_Model_Resource_Entity_Summary_Collection_Abstract extends \Ma
      * @param int $period
      * @return $this
      */
-    public function setDatePeriod($period)
+    public function setDatePeriod($period): static
     {
         return $this;
     }
@@ -49,7 +49,7 @@ class Mage_Reports_Model_Resource_Entity_Summary_Collection_Abstract extends \Ma
      * @param int $storeId
      * @return $this
      */
-    public function setStoreFilter($storeId)
+    public function setStoreFilter($storeId): static
     {
         return $this;
     }
@@ -72,7 +72,7 @@ class Mage_Reports_Model_Resource_Entity_Summary_Collection_Abstract extends \Ma
      *
      * @return $this
      */
-    protected function _initCollection()
+    protected function _initCollection(): static
     {
         return $this;
     }

@@ -66,7 +66,7 @@ class Form extends AbstractForm
     /**
      * @return RendererInterface
      */
-    public static function getElementRenderer()
+    public static function getElementRenderer(): ?\Maho\Data\Form\Element\Renderer\RendererInterface
     {
         return self::$_defaultElementRenderer;
     }
@@ -74,7 +74,7 @@ class Form extends AbstractForm
     /**
      * @return RendererInterface
      */
-    public static function getFieldsetRenderer()
+    public static function getFieldsetRenderer(): ?\Maho\Data\Form\Element\Renderer\RendererInterface
     {
         return self::$_defaultFieldsetRenderer;
     }
@@ -82,7 +82,7 @@ class Form extends AbstractForm
     /**
      * @return RendererInterface
      */
-    public static function getFieldsetElementRenderer()
+    public static function getFieldsetElementRenderer(): ?\Maho\Data\Form\Element\Renderer\RendererInterface
     {
         return self::$_defaultFieldsetElementRenderer;
     }
@@ -91,7 +91,7 @@ class Form extends AbstractForm
      * Return allowed HTML form attributes
      * @return list<string>
      */
-    public function getHtmlAttributes()
+    public function getHtmlAttributes(): array
     {
         return ['id', 'name', 'method', 'action', 'enctype', 'class', 'onsubmit'];
     }
@@ -104,7 +104,7 @@ class Form extends AbstractForm
      * @throws \Exception
      */
     #[\Override]
-    public function addElement(Form\Element\AbstractElement $element, $after = false)
+    public function addElement(Form\Element\AbstractElement $element, $after = false): static
     {
         $this->checkElementId((string) $element->getId());
         parent::addElement($element, $after);
@@ -149,7 +149,7 @@ class Form extends AbstractForm
     /**
      * @return $this
      */
-    public function getForm()
+    public function getForm(): static
     {
         return $this;
     }
@@ -163,7 +163,7 @@ class Form extends AbstractForm
      * @param array<string, mixed> $values
      * @return $this
      */
-    public function setValues($values)
+    public function setValues($values): static
     {
         foreach ($this->_allElements as $element) {
             if (isset($values[$element->getId()])) {
@@ -179,7 +179,7 @@ class Form extends AbstractForm
      * @param array<string, mixed> $values
      * @return $this
      */
-    public function addValues($values)
+    public function addValues($values): static
     {
         if (!is_array($values)) {
             return $this;
@@ -196,9 +196,8 @@ class Form extends AbstractForm
      * Add suffix to name of all elements
      *
      * @param string $suffix
-     * @return Form
      */
-    public function addFieldNameSuffix($suffix)
+    public function addFieldNameSuffix($suffix): static
     {
         foreach ($this->_allElements as $element) {
             $name = $element->getName();
@@ -244,7 +243,7 @@ class Form extends AbstractForm
      * @param string $prefix
      * @return $this
      */
-    public function setFieldContainerIdPrefix($prefix)
+    public function setFieldContainerIdPrefix($prefix): static
     {
         $this->setData('field_container_id_prefix', $prefix);
         return $this;
@@ -258,10 +257,7 @@ class Form extends AbstractForm
         return $this->getData('field_container_id_prefix');
     }
 
-    /**
-     * @return string
-     */
-    public function toHtml()
+    public function toHtml(): string
     {
         Profiler::start('form/toHtml');
         $html = '';
@@ -285,10 +281,7 @@ class Form extends AbstractForm
         return $html;
     }
 
-    /**
-     * @return string
-     */
-    public function getHtml()
+    public function getHtml(): string
     {
         return $this->toHtml();
     }

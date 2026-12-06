@@ -45,7 +45,7 @@ class Mage_Newsletter_Model_Resource_Problem_Collection extends Mage_Core_Model_
      *
      * @return $this
      */
-    public function addSubscriberInfo()
+    public function addSubscriberInfo(): static
     {
         $this->getSelect()->joinLeft(
             ['subscriber' => $this->getTable('newsletter/subscriber')],
@@ -63,7 +63,7 @@ class Mage_Newsletter_Model_Resource_Problem_Collection extends Mage_Core_Model_
      *
      * @return $this
      */
-    public function addQueueInfo()
+    public function addQueueInfo(): static
     {
         $this->getSelect()->joinLeft(
             ['queue' => $this->getTable('newsletter/queue')],
@@ -119,7 +119,7 @@ class Mage_Newsletter_Model_Resource_Problem_Collection extends Mage_Core_Model_
      * @return $this
      */
     #[\Override]
-    public function load($printQuery = false, $logQuery = false)
+    public function load($printQuery = false, $logQuery = false): static
     {
         parent::load($printQuery, $logQuery);
         if ($this->_subscribersInfoJoinedFlag && !$this->isLoaded()) {

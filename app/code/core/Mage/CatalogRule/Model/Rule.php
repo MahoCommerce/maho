@@ -397,7 +397,7 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
      * @param  int|Mage_Catalog_Model_Product $product
      * @return $this
      */
-    public function applyAllRulesToProduct($product)
+    public function applyAllRulesToProduct($product): static
     {
         if (is_numeric($product)) {
             /** @var Mage_Catalog_Model_Product $product */
@@ -510,7 +510,7 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
      *
      * @return $this
      */
-    protected function _cleanCache()
+    protected function _cleanCache(): static
     {
         $types = $this->_config->getNode(self::XML_NODE_RELATED_CACHE);
         if ($types) {
@@ -526,7 +526,7 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
      *
      * @return $this
      */
-    protected function _cleanProductCache(Mage_Catalog_Model_Product $product)
+    protected function _cleanProductCache(Mage_Catalog_Model_Product $product): static
     {
         $this->_app->cleanCache([Mage_Catalog_Model_Product::CACHE_TAG . '_' . $product->getId()]);
         return $this;

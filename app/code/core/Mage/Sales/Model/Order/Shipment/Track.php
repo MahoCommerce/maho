@@ -62,7 +62,7 @@ class Mage_Sales_Model_Order_Shipment_Track extends Mage_Sales_Model_Abstract
      *
      * @return $this
      */
-    public function setShipment(Mage_Sales_Model_Order_Shipment $shipment)
+    public function setShipment(Mage_Sales_Model_Order_Shipment $shipment): static
     {
         $this->_shipment = $shipment;
         return $this;
@@ -73,7 +73,7 @@ class Mage_Sales_Model_Order_Shipment_Track extends Mage_Sales_Model_Abstract
      *
      * @return Mage_Sales_Model_Order_Shipment
      */
-    public function getShipment()
+    public function getShipment(): ?\Mage_Sales_Model_Order_Shipment
     {
         if (!($this->_shipment instanceof Mage_Sales_Model_Order_Shipment)) {
             $this->_shipment = Mage::getModel('sales/order_shipment')->load($this->getParentId());
@@ -82,20 +82,15 @@ class Mage_Sales_Model_Order_Shipment_Track extends Mage_Sales_Model_Abstract
         return $this->_shipment;
     }
 
-    /**
-     * @return bool
-     */
-    public function isCustom()
+    public function isCustom(): bool
     {
         return $this->getCarrierCode() == self::CUSTOM_CARRIER_CODE;
     }
 
     /**
      * Retrieve hash code of current order
-     *
-     * @return string
      */
-    public function getProtectCode()
+    public function getProtectCode(): string
     {
         return (string) $this->getShipment()->getProtectCode();
     }
@@ -172,7 +167,7 @@ class Mage_Sales_Model_Order_Shipment_Track extends Mage_Sales_Model_Abstract
      *
      * @return int
      */
-    public function getStoreId()
+    public function getStoreId(): ?int
     {
         return $this->getStore()->getId();
     }
@@ -182,7 +177,7 @@ class Mage_Sales_Model_Order_Shipment_Track extends Mage_Sales_Model_Abstract
      * @throws Mage_Core_Exception_Input when the number or the carrier is empty
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         parent::_beforeSave();
 

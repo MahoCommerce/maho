@@ -43,7 +43,7 @@ class Mage_Catalog_Helper_Category_Url_Rewrite extends Mage_Core_Helper_Abstract
      * @return $this
      */
     #[\Override]
-    public function joinTableToEavCollection(Mage_Eav_Model_Entity_Collection_Abstract $collection, $storeId)
+    public function joinTableToEavCollection(Mage_Eav_Model_Entity_Collection_Abstract $collection, $storeId): static
     {
         $idPathExpr = $this->_connection->getConcatSql(["'category/'", 'e.entity_id']);
         $collection->joinTable(
@@ -66,7 +66,7 @@ class Mage_Catalog_Helper_Category_Url_Rewrite extends Mage_Core_Helper_Abstract
      * @return $this
      */
     #[\Override]
-    public function joinTableToSelect(\Maho\Db\Select $select, $storeId)
+    public function joinTableToSelect(\Maho\Db\Select $select, $storeId): static
     {
         $idPathExpr = $this->_connection->getConcatSql(["'category/'", 'main_table.entity_id']);
         $select->joinLeft(

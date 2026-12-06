@@ -29,7 +29,7 @@ class Mage_Shipping_Model_Rate_Result
      *
      * @return $this
      */
-    public function reset()
+    public function reset(): static
     {
         $this->_rates = [];
         return $this;
@@ -61,7 +61,7 @@ class Mage_Shipping_Model_Rate_Result
      * @param Mage_Shipping_Model_Rate_Result_Error|Mage_Shipping_Model_Rate_Result_Abstract|Mage_Shipping_Model_Rate_Result $result
      * @return $this
      */
-    public function append($result)
+    public function append($result): static
     {
         if ($result instanceof Mage_Shipping_Model_Rate_Result_Error) {
             $this->setError(true);
@@ -134,10 +134,8 @@ class Mage_Shipping_Model_Rate_Result
 
     /**
      * Get cheapest rate
-     *
-     * @return null|Mage_Shipping_Model_Rate_Result_Method
      */
-    public function getCheapestRate()
+    public function getCheapestRate(): ?\Mage_Shipping_Model_Rate_Result_Method
     {
         $cheapest = null;
         $minPrice = 100000;
@@ -155,7 +153,7 @@ class Mage_Shipping_Model_Rate_Result
      *
      * @return $this
      */
-    public function sortRatesByPrice()
+    public function sortRatesByPrice(): static
     {
         if (!count($this->_rates)) {
             return $this;
@@ -184,7 +182,7 @@ class Mage_Shipping_Model_Rate_Result
      * @param int $packageCount
      * @return $this
      */
-    public function updateRatePrice($packageCount)
+    public function updateRatePrice($packageCount): static
     {
         if ($packageCount > 1) {
             foreach ($this->_rates as $rate) {

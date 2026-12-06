@@ -237,9 +237,8 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
      * Validate IP address
      *
      * @param string $address
-     * @return bool
      */
-    public function validateIpAddr($address)
+    public function validateIpAddr($address): int|false
     {
         return preg_match('#^(1?\d{1,2}|2([0-4]\d|5[0-5]))(\.(1?\d{1,2}|2([0-4]\d|5[0-5]))){3}$#', $address);
     }

@@ -25,7 +25,7 @@ class Mage_Admin_Model_Resource_Role_Collection extends Mage_Core_Model_Resource
      * @param int $userId
      * @return $this
      */
-    public function setUserFilter($userId)
+    public function setUserFilter($userId): static
     {
         $this->addFieldToFilter('user_id', $userId);
         $this->addFieldToFilter('role_type', 'G');
@@ -37,7 +37,7 @@ class Mage_Admin_Model_Resource_Role_Collection extends Mage_Core_Model_Resource
      *
      * @return $this
      */
-    public function setRolesFilter()
+    public function setRolesFilter(): static
     {
         $this->addFieldToFilter('role_type', 'G');
         return $this;

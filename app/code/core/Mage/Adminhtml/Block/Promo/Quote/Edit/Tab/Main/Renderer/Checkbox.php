@@ -12,11 +12,9 @@ class Mage_Adminhtml_Block_Promo_Quote_Edit_Tab_Main_Renderer_Checkbox extends M
 {
     /**
      * Checkbox render function
-     *
-     * @return string
      */
     #[\Override]
-    public function render(\Maho\Data\Form\Element\AbstractElement $element)
+    public function render(\Maho\Data\Form\Element\AbstractElement $element): string
     {
         $checkbox = new \Maho\Data\Form\Element\Checkbox($element->getData());
         $checkbox->setForm($element->getForm());

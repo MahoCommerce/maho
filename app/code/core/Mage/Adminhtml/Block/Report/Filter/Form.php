@@ -86,7 +86,7 @@ class Mage_Adminhtml_Block_Report_Filter_Form extends Mage_Adminhtml_Block_Widge
      * @param string $value
      * @return $this
      */
-    public function addReportTypeOption($key, $value)
+    public function addReportTypeOption($key, $value): static
     {
         $this->_reportTypeOptions[$key] = $this->__($value);
         return $this;

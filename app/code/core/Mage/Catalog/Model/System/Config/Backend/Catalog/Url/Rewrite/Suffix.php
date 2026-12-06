@@ -16,7 +16,7 @@ class Mage_Catalog_Model_System_Config_Backend_Catalog_Url_Rewrite_Suffix extend
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         Mage::helper('core/url_rewrite')->validateSuffix($this->getValue());
         return $this;

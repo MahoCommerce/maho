@@ -54,7 +54,7 @@ class Mage_Shipping_Model_Shipping
      *
      * @return $this
      */
-    public function resetResult()
+    public function resetResult(): static
     {
         $this->getResult()->reset();
         return $this;
@@ -75,7 +75,7 @@ class Mage_Shipping_Model_Shipping
      *
      * @return $this
      */
-    public function collectRates(Mage_Shipping_Model_Rate_Request $request)
+    public function collectRates(Mage_Shipping_Model_Rate_Request $request): static
     {
         $storeId = $request->getStoreId();
         if (!$request->getOrig()) {
@@ -116,7 +116,7 @@ class Mage_Shipping_Model_Shipping
      * @param Mage_Shipping_Model_Rate_Request $request
      * @return $this
      */
-    public function collectCarrierRates($carrierCode, $request)
+    public function collectCarrierRates($carrierCode, $request): static
     {
         $carrier = $this->getCarrierByCode($carrierCode, $request->getStoreId());
         if (!$carrier) {
@@ -356,7 +356,7 @@ class Mage_Shipping_Model_Shipping
      * @param string $code
      * @return $this
      */
-    public function setCarrierAvailabilityConfigField($code = 'active')
+    public function setCarrierAvailabilityConfigField($code = 'active'): static
     {
         $this->_availabilityConfigField = $code;
         return $this;
@@ -369,7 +369,7 @@ class Mage_Shipping_Model_Shipping
      * @param null|int $storeId
      * @return Mage_Shipping_Model_Carrier_Abstract|false
      */
-    public function getCarrierByCode($carrierCode, $storeId = null)
+    public function getCarrierByCode($carrierCode, $storeId = null): false|\Mage_Shipping_Model_Carrier_Abstract
     {
         if (!Mage::getStoreConfigFlag('carriers/' . $carrierCode . '/' . $this->_availabilityConfigField, $storeId)) {
             return false;

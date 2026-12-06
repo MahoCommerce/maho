@@ -220,7 +220,7 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         $couponCode = trim((string) $this->getCouponCode());
         if (strlen($couponCode)
@@ -247,7 +247,7 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
      * @return $this
      */
     #[\Override]
-    public function loadPost(array $data)
+    public function loadPost(array $data): static
     {
         parent::loadPost($data);
 
@@ -330,10 +330,8 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
      * Get Rule label by specified store
      *
      * @param Mage_Core_Model_Store|int|bool|null $store
-     *
-     * @return string|bool
      */
-    public function getStoreLabel($store = null)
+    public function getStoreLabel($store = null): string|false
     {
         $storeId = Mage::app()->getStore($store)->getId();
         $labels = $this->getStoreLabels();
@@ -461,9 +459,8 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
      * Check cached validation result for specific address
      *
      * @param   Mage_Sales_Model_Quote_Address $address
-     * @return  bool
      */
-    public function hasIsValidForAddress($address)
+    public function hasIsValidForAddress($address): bool
     {
         $addressId = $this->_getAddressId($address);
         if ($addressId === null) {
@@ -479,7 +476,7 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
      * @param   bool $validationResult
      * @return  $this
      */
-    public function setIsValidForAddress($address, $validationResult)
+    public function setIsValidForAddress($address, $validationResult): static
     {
         $addressId = $this->_getAddressId($address);
         if ($addressId === null) {

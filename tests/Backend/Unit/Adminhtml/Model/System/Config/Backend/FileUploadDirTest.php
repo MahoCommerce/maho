@@ -25,7 +25,7 @@ describe('the upload directory of a config file field on the media mount', funct
                 public string $uploadDir = '';
 
                 #[\Override]
-                protected function _getUploadDir()
+                protected function _getUploadDir(): string
                 {
                     return $this->uploadDir;
                 }
@@ -37,7 +37,7 @@ describe('the upload directory of a config file field on the media mount', funct
                 }
 
                 #[\Override]
-                protected function _addWhetherScopeInfo()
+                protected function _addWhetherScopeInfo(): bool
                 {
                     return false;
                 }

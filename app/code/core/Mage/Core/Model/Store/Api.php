@@ -15,10 +15,8 @@ class Mage_Core_Model_Store_Api extends Mage_Api_Model_Resource_Abstract
 {
     /**
      * Retrieve stores list
-     *
-     * @return array
      */
-    public function items()
+    public function items(): array
     {
         // Retrieve stores
         $stores = Mage::app()->getStores();
@@ -44,9 +42,8 @@ class Mage_Core_Model_Store_Api extends Mage_Api_Model_Resource_Abstract
      * Retrieve store data
      *
      * @param string|int $storeId
-     * @return array
      */
-    public function info($storeId)
+    public function info($storeId): array
     {
         // Retrieve store info
         try {

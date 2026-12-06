@@ -26,7 +26,7 @@ class Mage_Dataflow_Model_Resource_Profile_History_Collection extends Mage_Core_
      *
      * @return $this
      */
-    public function joinAdminUser()
+    public function joinAdminUser(): static
     {
         $this->getSelect()->join(
             ['u' => $this->getTable('admin/user')],

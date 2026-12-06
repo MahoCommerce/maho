@@ -18,10 +18,8 @@ class Observer extends \Maho\DataObject
 {
     /**
      * Checks the observer's event_regex against event's name
-     *
-     * @return boolean
      */
-    public function isValidFor(Event $event)
+    public function isValidFor(Event $event): bool
     {
         return $this->getEventName() === $event->getName();
     }
@@ -31,7 +29,7 @@ class Observer extends \Maho\DataObject
      *
      * @return $this
      */
-    public function dispatch(Event $event)
+    public function dispatch(Event $event): static
     {
         if (!$this->isValidFor($event)) {
             return $this;

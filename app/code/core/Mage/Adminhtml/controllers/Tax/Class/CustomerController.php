@@ -112,10 +112,8 @@ class Mage_Adminhtml_Tax_Class_CustomerController extends Mage_Adminhtml_Control
 
     /**
      * Initialize action
-     *
-     * @return Mage_Adminhtml_Controller_Action
      */
-    protected function _initAction()
+    protected function _initAction(): static
     {
         $this->loadLayout()
             ->_setActiveMenu('sales/tax/classes_customer')

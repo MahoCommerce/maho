@@ -58,9 +58,8 @@ class Mage_Sales_Model_Resource_Setup extends Mage_Eav_Model_Entity_Setup
      * Check if table exist for flat entity
      *
      * @param string $table
-     * @return bool
      */
-    protected function _flatTableExist($table)
+    protected function _flatTableExist($table): bool
     {
         $tablesList = $this->getConnection()->listTables();
         return in_array(strtoupper($this->getTable($table)), array_map(strtoupper(...), $tablesList));
@@ -74,7 +73,7 @@ class Mage_Sales_Model_Resource_Setup extends Mage_Eav_Model_Entity_Setup
      * @return $this
      */
     #[\Override]
-    public function addAttribute($entityTypeId, $code, array $attr)
+    public function addAttribute($entityTypeId, $code, array $attr): static
     {
         if (isset($this->_flatEntityTables[$entityTypeId])
             && $this->_flatTableExist($this->_flatEntityTables[$entityTypeId])

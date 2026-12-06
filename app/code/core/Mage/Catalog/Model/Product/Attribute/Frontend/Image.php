@@ -19,7 +19,7 @@ class Mage_Catalog_Model_Product_Attribute_Frontend_Image extends Mage_Eav_Model
      * @throws Mage_Core_Exception
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getUrl($object, $size = null)
+    public function getUrl($object, $size = null): string|false
     {
         $attributeCode = $this->getAttribute()->getAttributeCode();
         if ($size !== null && $object instanceof Mage_Catalog_Model_Product) {

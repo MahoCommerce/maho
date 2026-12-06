@@ -137,9 +137,8 @@ class Mage_Catalog_Model_Product_Status extends Mage_Core_Model_Abstract
      * @param   int $productId
      * @param   int $storeId
      * @param   int $value
-     * @return  Mage_Catalog_Model_Product_Status
      */
-    public function updateProductStatus($productId, $storeId, $value)
+    public function updateProductStatus($productId, $storeId, $value): static
     {
         Mage::getSingleton('catalog/product_action')
             ->updateAttributes([$productId], ['status' => $value], $storeId);
@@ -183,9 +182,8 @@ class Mage_Catalog_Model_Product_Status extends Mage_Core_Model_Abstract
      * Set attribute instance
      *
      * @param Mage_Catalog_Model_Resource_Eav_Attribute $attribute
-     * @return Mage_Catalog_Model_Product_Status
      */
-    public function setAttribute($attribute)
+    public function setAttribute($attribute): static
     {
         $this->_attribute = $attribute;
         return $this;
@@ -206,10 +204,9 @@ class Mage_Catalog_Model_Product_Status extends Mage_Core_Model_Abstract
      *
      * @param Mage_Catalog_Model_Resource_Product_Collection $collection
      * @param string $dir direction
-     * @return Mage_Catalog_Model_Product_Status
      * @throws Mage_Core_Exception
      */
-    public function addValueSortToCollection($collection, $dir = 'asc')
+    public function addValueSortToCollection($collection, $dir = 'asc'): static
     {
         $attributeCode  = $this->getAttribute()->getAttributeCode();
         $attributeId    = $this->getAttribute()->getId();

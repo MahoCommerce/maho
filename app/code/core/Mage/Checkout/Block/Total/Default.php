@@ -46,7 +46,7 @@ class Mage_Checkout_Block_Total_Default extends Mage_Checkout_Block_Cart_Totals
      * @param Mage_Sales_Model_Quote_Address_Total $total
      * @return $this
      */
-    public function setTotal($total)
+    public function setTotal($total): static
     {
         $this->setData('total', $total);
         if ($total->getAddress()) {

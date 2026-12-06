@@ -21,7 +21,7 @@ class Mage_Log_Model_Resource_Log extends Mage_Core_Model_Resource_Db_Abstract
      *
      * @return $this
      */
-    public function clean(Mage_Log_Model_Log $object)
+    public function clean(Mage_Log_Model_Log $object): static
     {
         $cleanTime = $object->getLogCleanTime();
 
@@ -46,7 +46,7 @@ class Mage_Log_Model_Resource_Log extends Mage_Core_Model_Resource_Db_Abstract
      * @param int $time
      * @return $this
      */
-    protected function _cleanVisitors($time)
+    protected function _cleanVisitors($time): static
     {
         $readAdapter    = $this->_getReadAdapter();
         $writeAdapter   = $this->_getWriteAdapter();
@@ -97,7 +97,7 @@ class Mage_Log_Model_Resource_Log extends Mage_Core_Model_Resource_Db_Abstract
      * @param int $time
      * @return $this
      */
-    protected function _cleanCustomers($time)
+    protected function _cleanCustomers($time): static
     {
         $readAdapter    = $this->_getReadAdapter();
         $writeAdapter   = $this->_getWriteAdapter();
@@ -197,7 +197,7 @@ class Mage_Log_Model_Resource_Log extends Mage_Core_Model_Resource_Db_Abstract
      *
      * @return $this
      */
-    protected function _cleanUrls()
+    protected function _cleanUrls(): static
     {
         $readAdapter    = $this->_getReadAdapter();
         $writeAdapter   = $this->_getWriteAdapter();

@@ -13,7 +13,7 @@ declare(strict_types=1);
 class Mage_Adminhtml_Block_Catalog_Form extends Mage_Adminhtml_Block_Widget_Form
 {
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $renderer = $this->getLayout()->createBlock('adminhtml/widget_form_renderer_element');
         if ($renderer instanceof \Maho\Data\Form\Element\Renderer\RendererInterface) {

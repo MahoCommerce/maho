@@ -22,7 +22,7 @@ class Mage_Index_Adminhtml_ProcessController extends Mage_Adminhtml_Controller_A
      *
      * @return Mage_Index_Model_Process|false
      */
-    protected function _initProcess()
+    protected function _initProcess(): \Mage_Index_Model_Process|false
     {
         try {
             return $this->processService()->getById((int) $this->getRequest()->getParam('process'));

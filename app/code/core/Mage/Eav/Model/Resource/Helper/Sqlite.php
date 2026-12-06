@@ -35,9 +35,8 @@ class Mage_Eav_Model_Resource_Helper_Sqlite extends Mage_Core_Model_Resource_Hel
      *
      * @param string $tableAlias
      * @param string $eavType
-     * @return string
      */
-    public function attributeSelectFields($tableAlias, $eavType)
+    public function attributeSelectFields($tableAlias, $eavType): string
     {
         return '*';
     }
@@ -69,10 +68,8 @@ class Mage_Eav_Model_Resource_Helper_Sqlite extends Mage_Core_Model_Resource_Hel
 
     /**
      * Check if database requires strict GROUP BY (all SELECT columns in GROUP BY)
-     *
-     * @return bool
      */
-    public function requiresStrictGroupBy()
+    public function requiresStrictGroupBy(): bool
     {
         return false;
     }
@@ -83,7 +80,7 @@ class Mage_Eav_Model_Resource_Helper_Sqlite extends Mage_Core_Model_Resource_Hel
      * @param array<string, list<Maho\Db\Select>> $selects The selects by backend type
      * @return list<Maho\Db\Select>
      */
-    public function getLoadAttributesSelectGroups($selects)
+    public function getLoadAttributesSelectGroups($selects): array
     {
         $mainGroup = [];
         foreach ($selects as $selectGroup) {
@@ -96,9 +93,8 @@ class Mage_Eav_Model_Resource_Helper_Sqlite extends Mage_Core_Model_Resource_Hel
      * Retrieve 'cast to int' expression
      *
      * @param string|Maho\Db\Expr $expression
-     * @return Maho\Db\Expr
      */
-    public function getCastToIntExpression($expression)
+    public function getCastToIntExpression($expression): \Maho\Db\Expr
     {
         return new Maho\Db\Expr("CAST($expression AS INTEGER)");
     }

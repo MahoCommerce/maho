@@ -19,11 +19,9 @@ class Mage_SalesRule_Model_Coupon_Codegenerator extends \Maho\DataObject impleme
 {
     /**
      * Retrieve generated code
-     *
-     * @return string
      */
     #[\Override]
-    public function generateCode()
+    public function generateCode(): string
     {
         $alphabet = ($this->getAlphabet() ?: 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789');
         $lengthMin = ($this->getLengthMin() ?: 16);

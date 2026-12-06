@@ -99,11 +99,9 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View_Wishlist extends Mage_Adminhtm
 
     /**
      * Get headers visibility
-     *
-     * @return bool
      */
     #[\Override]
-    public function getHeadersVisibility()
+    public function getHeadersVisibility(): bool
     {
         return ($this->getCollection()->getSize() > 0);
     }

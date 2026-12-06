@@ -23,7 +23,7 @@ class Mage_Customer_Model_Customer_Attribute_Backend_Password extends Mage_Eav_M
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function beforeSave($object)
+    public function beforeSave($object): static
     {
         $password = trim($object->getPassword());
         $len = Mage::helper('core/string')->strlen($password);

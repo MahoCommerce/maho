@@ -13,10 +13,8 @@ class Mage_Directory_Block_Currency extends Mage_Core_Block_Template
     /**
      * Retrieve count of currencies
      * Return 0 if only one currency
-     *
-     * @return int
      */
-    public function getCurrencyCount()
+    public function getCurrencyCount(): int
     {
         return count($this->getCurrencies());
     }

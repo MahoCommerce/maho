@@ -14,9 +14,8 @@ class Mage_Catalog_Model_Layer_State extends \Maho\DataObject
      * Add filter item to layer state
      *
      * @param   Mage_Catalog_Model_Layer_Filter_Item $filter
-     * @return  Mage_Catalog_Model_Layer_State
      */
-    public function addFilter($filter)
+    public function addFilter($filter): static
     {
         $filters = $this->getFilters();
         $filters[] = $filter;

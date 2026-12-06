@@ -66,9 +66,8 @@ class Mage_Core_Model_App_Area
      * Load area data
      *
      * @param   string|null $part
-     * @return  Mage_Core_Model_App_Area
      */
-    public function load($part = null)
+    public function load($part = null): static
     {
         if (is_null($part)) {
             $this->_loadPart(self::PART_CONFIG)
@@ -85,9 +84,8 @@ class Mage_Core_Model_App_Area
      * Loading part of area
      *
      * @param   string $part
-     * @return  Mage_Core_Model_App_Area
      */
-    protected function _loadPart($part)
+    protected function _loadPart($part): static
     {
         if (isset($this->_loadedParts[$part])) {
             return $this;
@@ -121,7 +119,7 @@ class Mage_Core_Model_App_Area
     /**
      * @return $this
      */
-    protected function _initEvents()
+    protected function _initEvents(): static
     {
         Mage::app()->addEventArea($this->_code);
         #Mage::app()->getConfig()->loadEventObservers($this->_code);
@@ -131,7 +129,7 @@ class Mage_Core_Model_App_Area
     /**
      * @return $this
      */
-    protected function _initTranslate()
+    protected function _initTranslate(): static
     {
         Mage::app()->getTranslator()->init($this->_code);
         return $this;

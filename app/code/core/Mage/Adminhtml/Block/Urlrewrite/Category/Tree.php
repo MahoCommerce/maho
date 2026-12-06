@@ -90,7 +90,7 @@ class Mage_Adminhtml_Block_Urlrewrite_Category_Tree extends Mage_Adminhtml_Block
     }
 
     #[\Override]
-    protected function _isParentSelectedCategory($node)
+    protected function _isParentSelectedCategory($node): bool
     {
         if ($this->getCategoryIds() !== null) {
             $children = array_keys($node->getAllChildNodes());

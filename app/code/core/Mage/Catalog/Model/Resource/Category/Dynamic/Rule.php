@@ -60,7 +60,7 @@ class Mage_Catalog_Model_Resource_Category_Dynamic_Rule extends Mage_Core_Model_
      * @param int $categoryId
      * @return $this
      */
-    public function deleteRulesForCategory($categoryId)
+    public function deleteRulesForCategory($categoryId): static
     {
         $adapter = $this->_getWriteAdapter();
         $adapter->delete(

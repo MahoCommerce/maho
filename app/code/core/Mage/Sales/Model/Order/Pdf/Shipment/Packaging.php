@@ -19,22 +19,18 @@ class Mage_Sales_Model_Order_Pdf_Shipment_Packaging extends Mage_Sales_Model_Ord
 
     /**
      * Get layout handle for this PDF type
-     *
-     * @return string
      */
     #[\Override]
-    protected function _getLayoutHandle()
+    protected function _getLayoutHandle(): string
     {
         return 'sales_pdf_shipment_packaging';
     }
 
     /**
      * Get block name in layout
-     *
-     * @return string
      */
     #[\Override]
-    protected function _getBlockName()
+    protected function _getBlockName(): string
     {
         return 'sales.pdf.shipment.packaging';
     }

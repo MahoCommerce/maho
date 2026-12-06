@@ -27,7 +27,7 @@ class Mage_Sales_Model_Resource_Report_Bestsellers extends Mage_Sales_Model_Reso
      * @param mixed $to
      * @return $this
      */
-    public function aggregate($from = null, $to = null)
+    public function aggregate($from = null, $to = null): static
     {
         // convert input dates to UTC to be comparable with DATETIME fields in DB
         $from    = $this->_dateToUtc($from);
@@ -248,7 +248,7 @@ class Mage_Sales_Model_Resource_Report_Bestsellers extends Mage_Sales_Model_Reso
      * @param Maho\Db\Select|null $subSelect
      * @return $this
      */
-    protected function _aggregateDefault($subSelect = null)
+    protected function _aggregateDefault($subSelect = null): static
     {
         $adapter    = $this->_getWriteAdapter();
         $select     = $adapter->select();
@@ -318,7 +318,7 @@ class Mage_Sales_Model_Resource_Report_Bestsellers extends Mage_Sales_Model_Reso
      * @param string $aggregation One of Mage_Sales_Model_Resource_Report_Bestsellers::AGGREGATION_XXX constants
      * @return $this
      */
-    protected function _updateRatingPos($aggregation)
+    protected function _updateRatingPos($aggregation): static
     {
         $aggregationTable   = $this->getTable('sales/bestsellers_aggregated_' . $aggregation);
 

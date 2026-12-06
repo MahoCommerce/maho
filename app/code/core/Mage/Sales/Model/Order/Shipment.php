@@ -95,7 +95,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
      * @param string $incrementId
      * @return $this
      */
-    public function loadByIncrementId($incrementId)
+    public function loadByIncrementId($incrementId): static
     {
         $ids = $this->getCollection()
             ->addAttributeToFilter('increment_id', $incrementId)
@@ -113,7 +113,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
      *
      * @return  $this
      */
-    public function setOrder(Mage_Sales_Model_Order $order)
+    public function setOrder(Mage_Sales_Model_Order $order): static
     {
         $this->_order = $order;
         $this->setOrderId($order->getId())
@@ -123,20 +123,16 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve hash code of current order
-     *
-     * @return string
      */
-    public function getProtectCode()
+    public function getProtectCode(): string
     {
         return (string) $this->getOrder()->getProtectCode();
     }
 
     /**
      * Retrieve the order the shipment for created for
-     *
-     * @return Mage_Sales_Model_Order
      */
-    public function getOrder()
+    public function getOrder(): \Mage_Sales_Model_Order
     {
         if (!$this->_order instanceof Mage_Sales_Model_Order) {
             $this->_order = Mage::getModel('sales/order')->load($this->getOrderId());
@@ -170,7 +166,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function register()
+    public function register(): static
     {
         if ($this->getId()) {
             Mage::throwException(
@@ -257,7 +253,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
     /**
      * @return Mage_Sales_Model_Order_Shipment_Item[]
      */
-    public function getAllItems()
+    public function getAllItems(): array
     {
         $items = [];
         foreach ($this->getItemsCollection() as $item) {
@@ -282,7 +278,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
      * @return $this
      * @throws Exception
      */
-    public function addItem(Mage_Sales_Model_Order_Shipment_Item $item)
+    public function addItem(Mage_Sales_Model_Order_Shipment_Item $item): static
     {
         $item->setShipment($this)
             ->setParentId($this->getId())
@@ -314,7 +310,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
     /**
      * @return Mage_Sales_Model_Order_Shipment_Track[]
      */
-    public function getAllTracks()
+    public function getAllTracks(): array
     {
         $tracks = [];
         foreach ($this->getTracksCollection() as $track) {
@@ -343,7 +339,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
      * @return $this
      * @throws Exception
      */
-    public function addTrack(Mage_Sales_Model_Order_Shipment_Track $track)
+    public function addTrack(Mage_Sales_Model_Order_Shipment_Track $track): static
     {
         $track->setShipment($this)
             ->setParentId($this->getId())
@@ -373,7 +369,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
      * @return $this
      * @throws Exception
      */
-    public function addComment($comment, $notify = false, $visibleOnFront = false)
+    public function addComment($comment, $notify = false, $visibleOnFront = false): static
     {
         if (!($comment instanceof Mage_Sales_Model_Order_Shipment_Comment)) {
             $comment = Mage::getModel('sales/order_shipment_comment')
@@ -424,7 +420,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
      * @param string $comment
      * @return $this
      */
-    public function sendEmail($notifyCustomer = true, $comment = '')
+    public function sendEmail($notifyCustomer = true, $comment = ''): static
     {
         $order = $this->getOrder();
         $storeId = $order->getStore()->getId();
@@ -514,7 +510,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
      * @param string $comment
      * @return $this
      */
-    public function sendUpdateEmail($notifyCustomer = true, $comment = '')
+    public function sendUpdateEmail($notifyCustomer = true, $comment = ''): static
     {
         $order = $this->getOrder();
         $storeId = $order->getStore()->getId();
@@ -597,7 +593,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
             );
         }
 
-        if (!$this->getOrderId() && $this->getOrder()) {
+        if (!$this->getOrderId()) {
             $this->setOrderId($this->getOrder()->getId());
             $this->setShippingAddressId($this->getOrder()->getShippingAddress()->getId());
         }
@@ -656,7 +652,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
      * @param string $label   label representation (image or pdf file)
      * @return $this
      */
-    public function setShippingLabel($label)
+    public function setShippingLabel($label): static
     {
         $this->setData('shipping_label', $label);
         return $this;

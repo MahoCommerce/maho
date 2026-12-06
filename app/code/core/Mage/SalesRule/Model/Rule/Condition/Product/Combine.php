@@ -47,9 +47,8 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Combine extends Mage_Rule_Mode
     /**
      * Check whether the attribute is a quote item attribute
      * @param string $attributeCode
-     * @return bool
      */
-    protected function _getIsQuoteItemAttribute($attributeCode)
+    protected function _getIsQuoteItemAttribute($attributeCode): bool
     {
         return str_starts_with($attributeCode, 'quote_item_');
     }
@@ -63,7 +62,7 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Combine extends Mage_Rule_Mode
      *
      * @return $this
      */
-    protected function _addAttributeToConditionGroup($conditionType, $conditionModel, $attributeCode, $attributeLabel)
+    protected function _addAttributeToConditionGroup($conditionType, $conditionModel, $attributeCode, $attributeLabel): static
     {
         if (!array_key_exists($conditionType, $this->_productAttributesInfo)) {
             $this->_productAttributesInfo[$conditionType] = [];
@@ -96,7 +95,7 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Combine extends Mage_Rule_Mode
      * CHeck whether the product attribute information exists and initialize it if missing
      * @return $this
      */
-    protected function _initializeProductAttributesInfo()
+    protected function _initializeProductAttributesInfo(): static
     {
         if (is_null($this->_productAttributesInfo)) {
             $this->_productAttributesInfo = [];
@@ -177,7 +176,7 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Combine extends Mage_Rule_Mode
      * @return $this
      */
     #[\Override]
-    public function collectValidatedAttributes($productCollection)
+    public function collectValidatedAttributes($productCollection): static
     {
         foreach ($this->getConditions() as $condition) {
             $condition->collectValidatedAttributes($productCollection);

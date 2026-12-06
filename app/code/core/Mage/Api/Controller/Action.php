@@ -19,7 +19,7 @@ class Mage_Api_Controller_Action extends Mage_Core_Controller_Front_Action
      * @return $this
      */
     #[\Override]
-    public function preDispatch()
+    public function preDispatch(): static
     {
         $this->getLayout()->setArea('adminhtml');
         Mage::app()->setCurrentStore('admin');

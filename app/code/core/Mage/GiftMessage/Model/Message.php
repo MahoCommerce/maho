@@ -59,10 +59,8 @@ class Mage_GiftMessage_Model_Message extends Mage_Core_Model_Abstract
 
     /**
      * Checks that gift message is empty
-     *
-     * @return bool
      */
-    public function isMessageEmpty()
+    public function isMessageEmpty(): bool
     {
         return trim($this->getMessage() ?? '') == '';
     }

@@ -30,7 +30,7 @@ class Mage_Adminhtml_Block_Promo_Catalog_Grid extends Mage_Adminhtml_Block_Widge
      * @return $this
      */
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         /** @var Mage_CatalogRule_Model_Resource_Rule_Collection $collection */
         $collection = Mage::getModel('catalogrule/rule')
@@ -48,7 +48,7 @@ class Mage_Adminhtml_Block_Promo_Catalog_Grid extends Mage_Adminhtml_Block_Widge
      * @return $this
      */
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('rule_id', [
             'header'    => Mage::helper('catalogrule')->__('ID'),

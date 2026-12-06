@@ -31,9 +31,8 @@ class Mage_Core_Model_File_Validator_StreamWrapper
      * Validation callback for checking is stream wrapper allowed
      *
      * @param  string $filePath Path to file
-     * @return bool
      */
-    public function validate($filePath)
+    public function validate($filePath): bool
     {
         if (($pos = strpos($filePath, '://')) > 0) {
             $wrapper = substr($filePath, 0, $pos);

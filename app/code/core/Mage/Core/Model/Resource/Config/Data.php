@@ -45,7 +45,7 @@ class Mage_Core_Model_Resource_Config_Data extends Mage_Core_Model_Resource_Db_A
      * @param Mage_Core_Model_Config_Data $object
      */
     #[\Override]
-    protected function _checkUnique(Mage_Core_Model_Abstract $object)
+    protected function _checkUnique(Mage_Core_Model_Abstract $object): static
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getMainTable(), [$this->getIdFieldName()])

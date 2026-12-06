@@ -17,9 +17,8 @@ class Mage_Checkout_Model_Cart_Payment_Api extends Mage_Checkout_Model_Api_Resou
      * Normalize payment data from SOAP (stdClass) or REST (array) into a plain array.
      *
      * @param array|object $data
-     * @return array
      */
-    protected function _preparePaymentData($data)
+    protected function _preparePaymentData($data): array
     {
         if (is_object($data)) {
             $data = get_object_vars($data);
@@ -40,9 +39,8 @@ class Mage_Checkout_Model_Cart_Payment_Api extends Mage_Checkout_Model_Api_Resou
     /**
      * @param  Mage_Payment_Model_Method_Abstract $method
      * @param  Mage_Sales_Model_Quote $quote
-     * @return bool
      */
-    protected function _canUsePaymentMethod($method, $quote)
+    protected function _canUsePaymentMethod($method, $quote): bool
     {
         if (!($method->isGateway() || $method->canUseInternal())) {
             return false;
@@ -96,9 +94,8 @@ class Mage_Checkout_Model_Cart_Payment_Api extends Mage_Checkout_Model_Api_Resou
      *
      * @param int $quoteId
      * @param int $store
-     * @return array
      */
-    public function getPaymentMethodsList($quoteId, $store = null)
+    public function getPaymentMethodsList($quoteId, $store = null): array
     {
         $quote = $this->_getQuote($quoteId, $store);
         $store = $quote->getStoreId();
@@ -128,9 +125,8 @@ class Mage_Checkout_Model_Cart_Payment_Api extends Mage_Checkout_Model_Api_Resou
      * @param  int $quoteId
      * @param  array $paymentData
      * @param  string|int $store
-     * @return bool
      */
-    public function setPaymentMethod($quoteId, $paymentData, $store = null)
+    public function setPaymentMethod($quoteId, $paymentData, $store = null): bool
     {
         $quote = $this->_getQuote($quoteId, $store);
         $store = $quote->getStoreId();

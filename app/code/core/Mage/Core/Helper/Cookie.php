@@ -77,10 +77,8 @@ class Mage_Core_Helper_Cookie extends Mage_Core_Helper_Abstract
 
     /**
      * Check if cookie restriction notice should be displayed
-     *
-     * @return bool
      */
-    public function isUserNotAllowSaveCookie()
+    public function isUserNotAllowSaveCookie(): bool
     {
         $acceptedSaveCookiesWebsites = $this->_getAcceptedSaveCookiesWebsites();
         return $this->_currentStore->getConfig(self::XML_PATH_COOKIE_RESTRICTION)
@@ -92,7 +90,7 @@ class Mage_Core_Helper_Cookie extends Mage_Core_Helper_Abstract
      *
      * @return string
      */
-    public function getAcceptedSaveCookiesWebsiteIds()
+    public function getAcceptedSaveCookiesWebsiteIds(): string|false
     {
         $acceptedSaveCookiesWebsites = $this->_getAcceptedSaveCookiesWebsites();
         $acceptedSaveCookiesWebsites[$this->_website->getId()] = 1;
@@ -123,20 +121,16 @@ class Mage_Core_Helper_Cookie extends Mage_Core_Helper_Abstract
 
     /**
      * Get cookie restriction lifetime (in seconds)
-     *
-     * @return int
      */
-    public function getCookieRestrictionLifetime()
+    public function getCookieRestrictionLifetime(): int
     {
         return (int) $this->_currentStore->getConfig(self::XML_PATH_COOKIE_RESTRICTION_LIFETIME);
     }
 
     /**
      * Get cookie restriction notice cms block identifier
-     *
-     * @return string
      */
-    public function getCookieRestrictionNoticeCmsBlockIdentifier()
+    public function getCookieRestrictionNoticeCmsBlockIdentifier(): string
     {
         return self::COOKIE_RESTRICTION_NOTICE_CMS_BLOCK_IDENTIFIER;
     }

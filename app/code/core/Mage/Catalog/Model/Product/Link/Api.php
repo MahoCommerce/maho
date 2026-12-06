@@ -36,9 +36,8 @@ class Mage_Catalog_Model_Product_Link_Api extends Mage_Catalog_Model_Api_Resourc
      * @param string $type
      * @param int|string $productId
      * @param  string $identifierType
-     * @return array
      */
-    public function items($type, $productId, $identifierType = null)
+    public function items($type, $productId, $identifierType = null): array
     {
         $typeId = $this->_getTypeId($type);
 
@@ -77,9 +76,8 @@ class Mage_Catalog_Model_Product_Link_Api extends Mage_Catalog_Model_Api_Resourc
      * @param int|string $linkedProductId
      * @param array $data
      * @param  string $identifierType
-     * @return bool
      */
-    public function assign($type, $productId, $linkedProductId, $data = [], $identifierType = null)
+    public function assign($type, $productId, $linkedProductId, $data = [], $identifierType = null): bool
     {
         $typeId = $this->_getTypeId($type);
 
@@ -134,9 +132,8 @@ class Mage_Catalog_Model_Product_Link_Api extends Mage_Catalog_Model_Api_Resourc
      * @param int|string $linkedProductId
      * @param array $data
      * @param  string $identifierType
-     * @return bool
      */
-    public function update($type, $productId, $linkedProductId, $data = [], $identifierType = null)
+    public function update($type, $productId, $linkedProductId, $data = [], $identifierType = null): bool
     {
         $typeId = $this->_getTypeId($type);
 
@@ -189,9 +186,8 @@ class Mage_Catalog_Model_Product_Link_Api extends Mage_Catalog_Model_Api_Resourc
      * @param int|string $productId
      * @param int|string $linkedProductId
      * @param  string $identifierType
-     * @return bool
      */
-    public function remove($type, $productId, $linkedProductId, $identifierType = null)
+    public function remove($type, $productId, $linkedProductId, $identifierType = null): bool
     {
         $typeId = $this->_getTypeId($type);
 
@@ -226,9 +222,8 @@ class Mage_Catalog_Model_Product_Link_Api extends Mage_Catalog_Model_Api_Resourc
      * Retrieve attribute list for specified type
      *
      * @param string $type
-     * @return array
      */
-    public function attributes($type)
+    public function attributes($type): array
     {
         $typeId = $this->_getTypeId($type);
 
@@ -249,10 +244,8 @@ class Mage_Catalog_Model_Product_Link_Api extends Mage_Catalog_Model_Api_Resourc
 
     /**
      * Retrieve link types
-     *
-     * @return array
      */
-    public function types()
+    public function types(): array
     {
         return array_keys($this->_typeMap);
     }
@@ -294,9 +287,8 @@ class Mage_Catalog_Model_Product_Link_Api extends Mage_Catalog_Model_Api_Resourc
      *
      * @param Mage_Catalog_Model_Product_Link $link
      * @param Mage_Catalog_Model_Product $product
-     * @return Mage_Catalog_Model_Resource_Product_Link_Product_Collection
      */
-    protected function _initCollection($link, $product)
+    protected function _initCollection($link, $product): \Mage_Catalog_Model_Resource_Product_Link_Product_Collection
     {
         return $link
             ->getProductCollection()
@@ -308,9 +300,8 @@ class Mage_Catalog_Model_Product_Link_Api extends Mage_Catalog_Model_Api_Resourc
      * Export collection to editable array
      *
      * @param Mage_Catalog_Model_Resource_Product_Link_Product_Collection $collection
-     * @return array
      */
-    protected function _collectionToEditableArray($collection)
+    protected function _collectionToEditableArray($collection): array
     {
         $result = [];
 

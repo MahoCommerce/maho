@@ -12,11 +12,9 @@ class Mage_Index_Block_Adminhtml_Process_Grid_Massaction extends Mage_Adminhtml_
 {
     /**
      * Get ids for only visible indexers
-     *
-     * @return string
      */
     #[\Override]
-    public function getGridIdsJson()
+    public function getGridIdsJson(): string
     {
         if (!$this->getUseSelectAll()) {
             return '';

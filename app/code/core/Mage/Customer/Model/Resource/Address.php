@@ -26,7 +26,7 @@ class Mage_Customer_Model_Resource_Address extends Mage_Eav_Model_Entity_Abstrac
      * @return $this
      */
     #[\Override]
-    protected function _afterSave(\Maho\DataObject $address)
+    protected function _afterSave(\Maho\DataObject $address): static
     {
         if ($address->getIsCustomerSaveTransaction()) {
             return $this;
@@ -52,7 +52,7 @@ class Mage_Customer_Model_Resource_Address extends Mage_Eav_Model_Entity_Abstrac
      * @return $this
      */
     #[\Override]
-    protected function _afterDelete(\Maho\DataObject $address)
+    protected function _afterDelete(\Maho\DataObject $address): static
     {
         parent::_afterDelete($address);
         if (!$address->getCustomerId()) {

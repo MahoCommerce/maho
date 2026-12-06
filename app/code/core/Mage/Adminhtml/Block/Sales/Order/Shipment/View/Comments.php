@@ -1,6 +1,7 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2022-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -23,10 +24,8 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_View_Comments extends Mage_Admin
 
     /**
      * Retrieve invoice order
-     *
-     * @return Mage_Sales_Model_Order
      */
-    public function getOrder()
+    public function getOrder(): \Mage_Sales_Model_Order
     {
         return $this->getShipment()->getOrder();
     }

@@ -44,7 +44,7 @@ class Mage_Sales_Model_Resource_Order_Collection extends Mage_Sales_Model_Resour
      *
      * @return $this
      */
-    public function addItemCountExpr()
+    public function addItemCountExpr(): static
     {
         if (is_null($this->_fieldsToSelect)) {
             // If we select all fields from table, we need to add column alias
@@ -88,7 +88,7 @@ class Mage_Sales_Model_Resource_Order_Collection extends Mage_Sales_Model_Resour
      *
      * @return $this
      */
-    protected function _addAddressFields()
+    protected function _addAddressFields(): static
     {
         $billingAliasName = 'billing_o_a';
         $shippingAliasName = 'shipping_o_a';
@@ -141,10 +141,8 @@ class Mage_Sales_Model_Resource_Order_Collection extends Mage_Sales_Model_Resour
 
     /**
      * Add addresses information to select
-     *
-     * @return Mage_Sales_Model_Resource_Collection_Abstract
      */
-    public function addAddressFields()
+    public function addAddressFields(): static
     {
         return $this->_addAddressFields();
     }

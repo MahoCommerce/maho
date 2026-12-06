@@ -198,9 +198,8 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
      * Default import behavior getter.
      *
      * @static
-     * @return string
      */
-    public static function getDefaultBehavior()
+    public static function getDefaultBehavior(): string
     {
         return self::BEHAVIOR_APPEND;
     }
@@ -291,10 +290,8 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
 
     /**
      * Import/Export working directory (source files, result files, lock files etc.).
-     *
-     * @return string
      */
-    public static function getWorkingDir()
+    public static function getWorkingDir(): string
     {
         return Mage::getBaseDir('var') . DS . 'importexport' . DS;
     }
@@ -393,7 +390,7 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
      * @throws Mage_Core_Exception
      * @return string Source file path
      */
-    public function uploadSource()
+    public function uploadSource(): string
     {
         $entity    = $this->getEntity();
         if (!array_key_exists($entity, Mage_ImportExport_Model_Config::getModels(self::CONFIG_KEY_ENTITIES))) {
@@ -493,7 +490,7 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
      *
      * @return $this
      */
-    public function invalidateIndex()
+    public function invalidateIndex(): static
     {
         if (!isset(self::$_entityInvalidatedIndexes[$this->getEntity()])) {
             return $this;

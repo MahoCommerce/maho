@@ -17,7 +17,7 @@ class Mage_Adminhtml_Model_System_Config_Backend_Gatewayurl extends Mage_Core_Mo
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         if ($this->getValue()) {
             $parsed = parse_url($this->getValue());

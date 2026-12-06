@@ -32,7 +32,7 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
      * @return $this
      */
     #[\Override]
-    public function preDispatch()
+    public function preDispatch(): static
     {
         parent::preDispatch();
         $this->_preDispatchValidateCustomer();
@@ -52,7 +52,7 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
      *
      * @return $this
      */
-    protected function _ajaxRedirectResponse()
+    protected function _ajaxRedirectResponse(): static
     {
         $this->getResponse()
             ->setHttpResponseCode(403)
@@ -63,10 +63,8 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
 
     /**
      * Validate ajax request and redirect on failure
-     *
-     * @return bool
      */
-    protected function _expireAjax()
+    protected function _expireAjax(): bool
     {
         if (!$this->getOnepage()->getQuote()->hasItems()
             || $this->getOnepage()->getQuote()->getHasError()
@@ -86,10 +84,8 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
 
     /**
      * Get shipping method step html
-     *
-     * @return string
      */
-    protected function _getShippingMethodsHtml()
+    protected function _getShippingMethodsHtml(): string
     {
         $layout = $this->getLayout();
         $update = $layout->getUpdate();
@@ -101,10 +97,8 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
 
     /**
      * Get payment method step html
-     *
-     * @return string
      */
-    protected function _getPaymentMethodsHtml()
+    protected function _getPaymentMethodsHtml(): string
     {
         $layout = $this->getLayout();
         $update = $layout->getUpdate();
@@ -704,10 +698,8 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
 
     /**
      * Check can page show for unregistered users
-     *
-     * @return bool
      */
-    protected function _canShowForUnregisteredUsers()
+    protected function _canShowForUnregisteredUsers(): bool
     {
         return Mage::getSingleton('customer/session')->isLoggedIn()
             || $this->getRequest()->getActionName() == 'index'
@@ -718,9 +710,8 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
      * Prepare JSON formatted data for response to client
      *
      * @param mixed $response
-     * @return Mage_Core_Controller_Response_Http
      */
-    protected function _prepareDataJSON($response)
+    protected function _prepareDataJSON($response): \Mage_Core_Controller_Response_Http
     {
         return $this->getResponse()->setBodyJson($response);
     }

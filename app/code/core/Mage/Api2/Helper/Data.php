@@ -34,12 +34,10 @@ class Mage_Api2_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Compare order to be used in adapters list sort
-     *
      * @param array $a
      * @param array $b
-     * @return int
      */
-    protected static function _compareOrder($a, $b)
+    protected static function _compareOrder($a, $b): int
     {
         return ($a['order'] ?? 0) <=> ($b['order'] ?? 0);
     }
@@ -73,10 +71,8 @@ class Mage_Api2_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve enabled user types in form of user type => user model pairs
-     *
-     * @return array
      */
-    public function getUserTypes()
+    public function getUserTypes(): array
     {
         $userModels = [];
         $types = Mage::getConfig()->getNode(self::XML_PATH_USER_TYPES);
@@ -93,20 +89,16 @@ class Mage_Api2_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Get interpreter type for Request body according to Content-type HTTP header
-     *
-     * @return array
      */
-    public function getRequestInterpreterAdapters()
+    public function getRequestInterpreterAdapters(): array
     {
         return (array) Mage::app()->getConfig()->getNode(self::XML_PATH_API2_REQUEST_INTERPRETERS);
     }
 
     /**
      * Get interpreter type for Request body according to Content-type HTTP header
-     *
-     * @return array
      */
-    public function getResponseRenderAdapters()
+    public function getResponseRenderAdapters(): array
     {
         return (array) Mage::app()->getConfig()->getNode(self::XML_PATH_API2_RESPONSE_RENDERS);
     }
@@ -115,9 +107,8 @@ class Mage_Api2_Helper_Data extends Mage_Core_Helper_Abstract
      * Check API type support
      *
      * @param string $type
-     * @return bool
      */
-    public function isApiTypeSupported($type)
+    public function isApiTypeSupported($type): bool
     {
         return in_array($type, Mage_Api2_Model_Server::getApiTypes());
     }
@@ -128,9 +119,8 @@ class Mage_Api2_Helper_Data extends Mage_Core_Helper_Abstract
      * @param string $userType
      * @param string $resourceId
      * @param Mage_Api2_Model_Resource::OPERATION_ATTRIBUTE_* $operation
-     * @return array
      */
-    public function getAllowedAttributes($userType, $resourceId, $operation)
+    public function getAllowedAttributes($userType, $resourceId, $operation): array
     {
         /** @var Mage_Api2_Model_Resource_Acl_Filter_Attribute $resource */
         $resource = Mage::getResourceModel('api2/acl_filter_attribute');
@@ -144,9 +134,8 @@ class Mage_Api2_Helper_Data extends Mage_Core_Helper_Abstract
      * Check if ALL attributes are allowed
      *
      * @param string $userType
-     * @return bool
      */
-    public function isAllAttributesAllowed($userType)
+    public function isAllAttributesAllowed($userType): bool
     {
         /** @var Mage_Api2_Model_Resource_Acl_Filter_Attribute $resource */
         $resource = Mage::getResourceModel('api2/acl_filter_attribute');
@@ -161,7 +150,7 @@ class Mage_Api2_Helper_Data extends Mage_Core_Helper_Abstract
      * @return Mage_Api2_Model_Resource::OPERATION_ATTRIBUTE_*
      * @throws Exception
      */
-    public function getTypeOfOperation($operation)
+    public function getTypeOfOperation($operation): string
     {
         if (Mage_Api2_Model_Resource::OPERATION_RETRIEVE === $operation) {
             return Mage_Api2_Model_Resource::OPERATION_ATTRIBUTE_READ;

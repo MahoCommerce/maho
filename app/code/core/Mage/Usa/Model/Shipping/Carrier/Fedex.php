@@ -129,7 +129,7 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
      *
      * @return $this
      */
-    public function setRequest(Mage_Shipping_Model_Rate_Request $request)
+    public function setRequest(Mage_Shipping_Model_Rate_Request $request): static
     {
         $this->_request = $request;
 
@@ -1118,11 +1118,9 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
 
     /**
      * Do shipment request to carrier web service, obtain Print Shipping Labels and process errors in response
-     *
-     * @return \Maho\DataObject
      */
     #[\Override]
-    protected function _doShipmentRequest(\Maho\DataObject $request)
+    protected function _doShipmentRequest(\Maho\DataObject $request): \Maho\DataObject
     {
         $this->_prepareShipmentRequest($request);
         $result = new \Maho\DataObject();

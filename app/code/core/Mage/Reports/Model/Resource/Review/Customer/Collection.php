@@ -15,7 +15,7 @@ class Mage_Reports_Model_Resource_Review_Customer_Collection extends Mage_Review
      *
      * @return $this
      */
-    public function joinCustomers()
+    public function joinCustomers(): static
     {
         /**
          * Allow to use analytic function to result select

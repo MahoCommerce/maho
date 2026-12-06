@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type SourceOption from Mage_Eav_Model_Entity_Attribute_Source_Interface
  * @phpstan-import-type ButtonData from Mage_Adminhtml_Block_Widget_Button
@@ -77,10 +79,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items extends Mage_Adminhtml_Block
 
     /**
      * Render buttons and return HTML code
-     *
-     * @return string
      */
-    public function getButtonsHtml()
+    public function getButtonsHtml(): string
     {
         $html = '';
         // Make buttons to be rendered in opposite order of addition. This makes "Add products" the last one.

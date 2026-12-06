@@ -31,7 +31,7 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
      * @return $this
      * @throws Throwable
      */
-    public function saveAllInQuote()
+    public function saveAllInQuote(): static
     {
         foreach ($this->_getGiftmessagesOfTypes(['main', 'item']) as $entityId => $giftmessage) {
             $this->_saveOne($entityId, $giftmessage);
@@ -40,10 +40,7 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
         return $this;
     }
 
-    /**
-     * @return bool
-     */
-    public function getSaved()
+    public function getSaved(): bool
     {
         return $this->_saved;
     }
@@ -54,7 +51,7 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
      * @return $this
      * @throws Throwable
      */
-    public function saveAllInOrder()
+    public function saveAllInOrder(): static
     {
         foreach ($this->_getGiftmessagesOfTypes(['order', 'order_item']) as $entityId => $giftmessage) {
             $this->_saveOne($entityId, $giftmessage);
@@ -156,7 +153,7 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
      * @return $this
      * @throws Throwable
      */
-    protected function _deleteOne(Mage_Core_Model_Abstract $entityModel, ?Mage_GiftMessage_Model_Message $giftmessageModel = null)
+    protected function _deleteOne(Mage_Core_Model_Abstract $entityModel, ?Mage_GiftMessage_Model_Message $giftmessageModel = null): static
     {
         $giftmessageModel ??= Mage::getModel('giftmessage/message')
             ->load($entityModel->getGiftMessageId());
@@ -183,7 +180,7 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
      * @param int $item
      * @return $this
      */
-    public function addAllowQuoteItem($item)
+    public function addAllowQuoteItem($item): static
     {
         $items = $this->getAllowQuoteItems();
         if (!in_array($item, $items)) {
@@ -226,9 +223,8 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
      * Checks allowed quote item for gift messages
      *
      * @param \Maho\DataObject $item
-     * @return bool
      */
-    public function getIsAllowedQuoteItem($item)
+    public function getIsAllowedQuoteItem($item): bool
     {
         if (!in_array($item->getId(), $this->getAllowQuoteItems())) {
             if ($item->getGiftMessageId() && $this->isGiftMessagesAvailable($item)) {
@@ -294,7 +290,7 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
      * @param string $type
      * @return string
      */
-    protected function _getMappedType($type)
+    protected function _getMappedType($type): ?string
     {
         $map = [
             'main'          =>  'quote',

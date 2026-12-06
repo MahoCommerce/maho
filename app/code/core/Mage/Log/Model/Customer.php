@@ -40,7 +40,7 @@ class Mage_Log_Model_Customer extends Mage_Core_Model_Abstract
      *
      * @return int|null
      */
-    public function getLoginAtTimestamp()
+    public function getLoginAtTimestamp(): int|false|null
     {
         $loginAt = $this->getLoginAt();
         if ($loginAt) {

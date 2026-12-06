@@ -123,9 +123,8 @@ class Mage_Downloadable_Model_Link_Api extends Mage_Catalog_Model_Api_Resource
      * @param int|string $productId
      * @param string|int $store
      * @param string $identifierType ('sku'|'id')
-     * @return array
      */
-    public function items($productId, $store = null, $identifierType = null)
+    public function items($productId, $store = null, $identifierType = null): array
     {
         $product = $this->_getProduct($productId, $store, $identifierType);
 
@@ -198,9 +197,8 @@ class Mage_Downloadable_Model_Link_Api extends Mage_Catalog_Model_Api_Resource
      * Remove downloadable product link
      * @param string $linkId
      * @param string $resourceType
-     * @return bool
      */
-    public function remove($linkId, $resourceType)
+    public function remove($linkId, $resourceType): bool
     {
         try {
             $this->_getValidator()->validateType($resourceType);

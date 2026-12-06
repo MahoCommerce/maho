@@ -12,11 +12,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_File extends \Maho\Data\F
 {
     /**
      * Get element HTML
-     *
-     * @return string
      */
     #[\Override]
-    public function getElementHtml()
+    public function getElementHtml(): string
     {
         $html = '';
 
@@ -40,10 +38,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_File extends \Maho\Data\F
 
     /**
      * Get file URL
-     *
-     * @return string
      */
-    protected function _getUrl()
+    protected function _getUrl(): string
     {
         if ($this->getValue()) {
             return Mage::getBaseUrl('media') . 'catalog/files/' . $this->getValue();
@@ -53,10 +49,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_File extends \Maho\Data\F
 
     /**
      * Get delete checkbox HTML
-     *
-     * @return string
      */
-    protected function _getDeleteCheckbox()
+    protected function _getDeleteCheckbox(): string
     {
         $html = '';
         if ($attribute = $this->getEntityAttribute()) {

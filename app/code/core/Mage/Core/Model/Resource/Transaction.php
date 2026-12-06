@@ -35,7 +35,7 @@ class Mage_Core_Model_Resource_Transaction
      *
      * @return $this
      */
-    protected function _startTransaction()
+    protected function _startTransaction(): static
     {
         foreach ($this->_objects as $object) {
             $object->getResource()->beginTransaction();
@@ -48,7 +48,7 @@ class Mage_Core_Model_Resource_Transaction
      *
      * @return $this
      */
-    protected function _commitTransaction()
+    protected function _commitTransaction(): static
     {
         foreach ($this->_objects as $object) {
             $object->getResource()->commit();
@@ -61,7 +61,7 @@ class Mage_Core_Model_Resource_Transaction
      *
      * @return $this
      */
-    protected function _rollbackTransaction()
+    protected function _rollbackTransaction(): static
     {
         foreach ($this->_objects as $object) {
             $object->getResource()->rollBack();
@@ -74,7 +74,7 @@ class Mage_Core_Model_Resource_Transaction
      *
      * @return $this
      */
-    protected function _runCallbacks()
+    protected function _runCallbacks(): static
     {
         foreach ($this->_beforeCommitCallbacks as $callback) {
             call_user_func($callback);
@@ -88,7 +88,7 @@ class Mage_Core_Model_Resource_Transaction
      * @param string $alias
      * @return $this
      */
-    public function addObject(Mage_Core_Model_Abstract $object, $alias = '')
+    public function addObject(Mage_Core_Model_Abstract $object, $alias = ''): static
     {
         $this->_objects[] = $object;
         if (!empty($alias)) {
@@ -103,7 +103,7 @@ class Mage_Core_Model_Resource_Transaction
      * @param callable $callback
      * @return $this
      */
-    public function addCommitCallback($callback)
+    public function addCommitCallback($callback): static
     {
         $this->_beforeCommitCallbacks[] = $callback;
         return $this;
@@ -115,7 +115,7 @@ class Mage_Core_Model_Resource_Transaction
      * @return $this
      * @throws Exception
      */
-    public function save()
+    public function save(): static
     {
         $this->_startTransaction();
         $error     = false;
@@ -151,7 +151,7 @@ class Mage_Core_Model_Resource_Transaction
      * @return $this
      * @throws Exception
      */
-    public function delete()
+    public function delete(): static
     {
         $this->_startTransaction();
         $error = false;

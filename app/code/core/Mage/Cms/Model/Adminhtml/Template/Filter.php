@@ -64,11 +64,10 @@ class Mage_Cms_Model_Adminhtml_Template_Filter extends Mage_Cms_Model_Template_F
      * bad path reaches the caller as an exception.
      *
      * @param string $value
-     * @return string
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function filter($value)
+    public function filter($value): string
     {
         $value = trim((string) $value);
         if (!preg_match_all(self::CONSTRUCTION_PATTERN, $value, $constructions, PREG_SET_ORDER)

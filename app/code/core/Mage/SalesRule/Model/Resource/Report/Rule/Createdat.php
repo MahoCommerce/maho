@@ -23,7 +23,7 @@ class Mage_SalesRule_Model_Resource_Report_Rule_Createdat extends Mage_Reports_M
      * @param mixed $to
      * @return $this
      */
-    public function aggregate($from = null, $to = null)
+    public function aggregate($from = null, $to = null): static
     {
         return $this->_aggregateByOrder('created_at', $from, $to);
     }
@@ -37,7 +37,7 @@ class Mage_SalesRule_Model_Resource_Report_Rule_Createdat extends Mage_Reports_M
      * @param mixed $to
      * @return $this
      */
-    protected function _aggregateByOrder($aggregationField, $from, $to)
+    protected function _aggregateByOrder($aggregationField, $from, $to): static
     {
         $from = $this->_dateToUtc($from);
         $to   = $this->_dateToUtc($to);

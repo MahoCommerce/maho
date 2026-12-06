@@ -105,7 +105,7 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
      * @return $this
      */
     #[\Override]
-    protected function _afterLoad()
+    protected function _afterLoad(): static
     {
         parent::_afterLoad();
 
@@ -125,7 +125,7 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
      *
      * @return $this
      */
-    protected function _assignOptions()
+    protected function _assignOptions(): static
     {
         $itemIds = array_keys($this->_items);
         /** @var Mage_Wishlist_Model_Resource_Item_Option_Collection $optionCollection */
@@ -147,7 +147,7 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
      *
      * @return $this
      */
-    protected function _assignProducts()
+    protected function _assignProducts(): static
     {
         \Maho\Profiler::start('WISHLIST:' . __METHOD__);
 
@@ -235,7 +235,7 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
      * @param int $customerId
      * @return $this
      */
-    public function addCustomerIdFilter($customerId)
+    public function addCustomerIdFilter($customerId): static
     {
         $this->getSelect()
             ->join(
@@ -268,7 +268,7 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
      *
      * @return $this
      */
-    public function addStoreData()
+    public function addStoreData(): static
     {
         $storeTable = Mage::getSingleton('core/resource')->getTableName('core/store');
         $this->getSelect()->join(['store' => $storeTable], 'main_table.store_id=store.store_id', [
@@ -283,7 +283,7 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
      *
      * @return $this
      */
-    public function resetSortOrder()
+    public function resetSortOrder(): static
     {
         $this->getSelect()->reset(Maho\Db\Select::ORDER);
         return $this;
@@ -295,7 +295,7 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
      * @param bool $flag
      * @return $this
      */
-    public function setVisibilityFilter($flag = true)
+    public function setVisibilityFilter($flag = true): static
     {
         $this->_productVisible = (bool) $flag;
         return $this;
@@ -308,7 +308,7 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
      * @param bool $flag
      * @return $this
      */
-    public function setSalableFilter($flag = true)
+    public function setSalableFilter($flag = true): static
     {
         $this->_productSalable = (bool) $flag;
         return $this;
@@ -321,7 +321,7 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
      * @param bool $flag
      * @return $this
      */
-    public function setInStockFilter($flag = true)
+    public function setInStockFilter($flag = true): static
     {
         $this->_productInStock = (bool) $flag;
         return $this;
@@ -388,7 +388,7 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
      *
      * @return $this
      */
-    protected function _joinProductNameTable()
+    protected function _joinProductNameTable(): static
     {
         if (!$this->_isProductNameJoined) {
             $entityTypeId = Mage::getResourceModel('catalog/config')
@@ -419,7 +419,7 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
      * @param string $productName
      * @return $this
      */
-    public function addProductNameFilter($productName)
+    public function addProductNameFilter($productName): static
     {
         $this->_joinProductNameTable();
         $this->getSelect()
@@ -434,7 +434,7 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
      * @param string $dir
      * @return $this
      */
-    public function setOrderByProductName($dir)
+    public function setOrderByProductName($dir): static
     {
         $this->_joinProductNameTable();
         $this->getSelect()->order('product_name_table.value ' . $dir);
@@ -462,7 +462,7 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
      * @param int $websiteId
      * @return $this
      */
-    public function setWebsiteId($websiteId)
+    public function setWebsiteId($websiteId): static
     {
         $this->_websiteId = $websiteId;
         return $this;
@@ -474,7 +474,7 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
      * @param int $customerGroupId
      * @return $this
      */
-    public function setCustomerGroupId($customerGroupId)
+    public function setCustomerGroupId($customerGroupId): static
     {
         $this->_customerGroupId = $customerGroupId;
         return $this;

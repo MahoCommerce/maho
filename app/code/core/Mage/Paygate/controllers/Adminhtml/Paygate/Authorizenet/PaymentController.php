@@ -36,10 +36,8 @@ class Mage_Paygate_Adminhtml_Paygate_Authorizenet_PaymentController extends Mage
 
     /**
      * Get payment method step html
-     *
-     * @return string
      */
-    protected function _getPaymentMethodsHtml()
+    protected function _getPaymentMethodsHtml(): string
     {
         $layout = $this->getLayout();
         $update = $layout->getUpdate();

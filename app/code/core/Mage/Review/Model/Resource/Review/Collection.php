@@ -74,7 +74,7 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
      * @return $this
      */
     #[\Override]
-    protected function _initSelect()
+    protected function _initSelect(): static
     {
         parent::_initSelect();
         $this->getSelect()
@@ -90,7 +90,7 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
      * @param int $customerId
      * @return $this
      */
-    public function addCustomerFilter($customerId)
+    public function addCustomerFilter($customerId): static
     {
         $this->addFilter(
             'customer',
@@ -122,7 +122,7 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
      *
      * @return $this
      */
-    public function addStoreData()
+    public function addStoreData(): static
     {
         $this->_addStoreDataFlag = true;
         return $this;
@@ -135,7 +135,7 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
      * @param int $pkValue
      * @return $this
      */
-    public function addEntityFilter($entity, $pkValue)
+    public function addEntityFilter($entity, $pkValue): static
     {
         if (is_numeric($entity)) {
             $this->addFilter(
@@ -172,7 +172,7 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
      * @param int|string $status
      * @return $this
      */
-    public function addStatusFilter($status)
+    public function addStatusFilter($status): static
     {
         if (is_string($status)) {
             $statuses = array_flip(Mage::helper('review')->getReviewStatuses());
@@ -194,7 +194,7 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
      * @param string $dir
      * @return $this
      */
-    public function setDateOrder($dir = 'DESC')
+    public function setDateOrder($dir = 'DESC'): static
     {
         $this->setOrder('main_table.created_at', $dir);
         return $this;
@@ -205,7 +205,7 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
      *
      * @return $this
      */
-    public function addRateVotes()
+    public function addRateVotes(): static
     {
         if (!Mage::helper('review')->isModuleEnabled('Mage_Rating')) {
             return $this;
@@ -228,7 +228,7 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
      *
      * @return $this
      */
-    public function addReviewsTotalCount()
+    public function addReviewsTotalCount(): static
     {
         $reviewTable = $this->_reviewTable;
         $this->_select->columns([
@@ -248,7 +248,7 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
      * @return $this
      */
     #[\Override]
-    public function load($printQuery = false, $logQuery = false)
+    public function load($printQuery = false, $logQuery = false): static
     {
         if ($this->isLoaded()) {
             return $this;

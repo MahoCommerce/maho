@@ -117,7 +117,7 @@ class Mage_Sales_Model_Quote_Address_Total_Collector extends Mage_Sales_Model_Co
      * @return $this
      */
     #[\Override]
-    protected function _initModels()
+    protected function _initModels(): static
     {
         $totalsConfig = Mage::getConfig()->getNode($this->_totalsConfigNode);
 
@@ -135,7 +135,7 @@ class Mage_Sales_Model_Quote_Address_Total_Collector extends Mage_Sales_Model_Co
      *
      * @return $this
      */
-    protected function _initRetrievers()
+    protected function _initRetrievers(): static
     {
         $sorts = Mage::getStoreConfig(self::XML_PATH_SALES_TOTALS_SORT, $this->_store);
         foreach ($sorts as $code => $sortOrder) {

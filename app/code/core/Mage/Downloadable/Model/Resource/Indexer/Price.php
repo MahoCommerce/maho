@@ -67,7 +67,7 @@ class Mage_Downloadable_Model_Resource_Indexer_Price extends Mage_Catalog_Model_
      *
      * @return $this
      */
-    protected function _prepareDownloadableLinkPriceTable()
+    protected function _prepareDownloadableLinkPriceTable(): static
     {
         $this->_getWriteAdapter()->delete($this->_getDownloadableLinkPriceTable());
         return $this;
@@ -78,7 +78,7 @@ class Mage_Downloadable_Model_Resource_Indexer_Price extends Mage_Catalog_Model_
      *
      * @return $this
      */
-    protected function _applyDownloadableLink()
+    protected function _applyDownloadableLink(): static
     {
         $write  = $this->_getWriteAdapter();
         $table  = $this->_getDownloadableLinkPriceTable();

@@ -109,7 +109,7 @@ class Mage_Sales_Model_Resource_Order_Status extends Mage_Core_Model_Resource_Db
      * @param bool $isDefault
      * @return $this
      */
-    public function assignState($status, $state, $isDefault)
+    public function assignState($status, $state, $isDefault): static
     {
         if ($isDefault) {
             $this->_getWriteAdapter()->update(
@@ -136,7 +136,7 @@ class Mage_Sales_Model_Resource_Order_Status extends Mage_Core_Model_Resource_Db
      * @param string $state
      * @return $this
      */
-    public function unassignState($status, $state)
+    public function unassignState($status, $state): static
     {
         $select = $this->_getWriteAdapter()->select()
             ->from($this->_stateTable, ['qty' => new Maho\Db\Expr('COUNT(*)')])

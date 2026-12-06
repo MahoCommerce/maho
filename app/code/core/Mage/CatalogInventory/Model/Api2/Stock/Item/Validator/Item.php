@@ -18,10 +18,8 @@ class Mage_CatalogInventory_Model_Api2_Stock_Item_Validator_Item extends Mage_Ap
      * If fails validation, then this method returns false, and
      * getErrors() will return an array of errors that explain why the
      * validation failed.
-     *
-     * @return bool
      */
-    public function isValidSingleItemDataForMultiUpdate(array $data)
+    public function isValidSingleItemDataForMultiUpdate(array $data): bool
     {
         // Validate item id
         if (!isset($data['item_id']) || !is_numeric($data['item_id'])) {

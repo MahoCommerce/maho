@@ -18,7 +18,7 @@ class Mage_Adminhtml_Block_Newsletter_Queue_Edit_Form extends Mage_Adminhtml_Blo
      * @return $this
      */
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         /** @var Mage_Newsletter_Model_Queue $queue */
         $queue = Mage::getSingleton('newsletter/queue');

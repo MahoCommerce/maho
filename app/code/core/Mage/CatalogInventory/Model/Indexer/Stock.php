@@ -215,7 +215,7 @@ class Mage_CatalogInventory_Model_Indexer_Stock extends Mage_Index_Model_Indexer
      *
      * @return $this
      */
-    protected function _registerStockItemSaveEvent(Mage_Index_Model_Event $event)
+    protected function _registerStockItemSaveEvent(Mage_Index_Model_Event $event): static
     {
         /** @var Mage_CatalogInventory_Model_Stock_Item $object */
         $object      = $event->getDataObject();
@@ -244,7 +244,7 @@ class Mage_CatalogInventory_Model_Indexer_Stock extends Mage_Index_Model_Indexer
      *
      * @return $this
      */
-    protected function _registerCatalogProductDeleteEvent(Mage_Index_Model_Event $event)
+    protected function _registerCatalogProductDeleteEvent(Mage_Index_Model_Event $event): static
     {
         /** @var Mage_Catalog_Model_Product $product */
         $product = $event->getDataObject();
@@ -262,7 +262,7 @@ class Mage_CatalogInventory_Model_Indexer_Stock extends Mage_Index_Model_Indexer
      *
      * @return $this
      */
-    protected function _registerCatalogProductMassActionEvent(Mage_Index_Model_Event $event)
+    protected function _registerCatalogProductMassActionEvent(Mage_Index_Model_Event $event): static
     {
         $actionObject = $event->getDataObject();
         $attributes   = [

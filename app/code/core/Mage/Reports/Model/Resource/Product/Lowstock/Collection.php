@@ -81,7 +81,7 @@ class Mage_Reports_Model_Resource_Product_Lowstock_Collection extends Mage_Repor
      * @param string $alias
      * @return $this
      */
-    protected function _addInventoryItemFieldToSelect($field, $alias = null)
+    protected function _addInventoryItemFieldToSelect($field, $alias = null): static
     {
         if (empty($alias)) {
             $alias = $field;
@@ -104,9 +104,8 @@ class Mage_Reports_Model_Resource_Product_Lowstock_Collection extends Mage_Repor
      * Retrieve catalog inventory stock item field correlation name
      *
      * @param string $field
-     * @return string
      */
-    protected function _getInventoryItemField($field)
+    protected function _getInventoryItemField($field): string
     {
         return sprintf('%s.%s', $this->_getInventoryItemTableAlias(), $field);
     }
@@ -168,7 +167,7 @@ class Mage_Reports_Model_Resource_Product_Lowstock_Collection extends Mage_Repor
      *
      * @return $this
      */
-    public function filterByIsQtyProductTypes()
+    public function filterByIsQtyProductTypes(): static
     {
         $this->filterByProductType(
             array_keys(array_filter(Mage::helper('cataloginventory')->getIsQtyTypeIds(), boolval(...))),
@@ -182,7 +181,7 @@ class Mage_Reports_Model_Resource_Product_Lowstock_Collection extends Mage_Repor
      * @param int|null $storeId
      * @return $this
      */
-    public function useManageStockFilter($storeId = null)
+    public function useManageStockFilter($storeId = null): static
     {
         $this->joinInventoryItem();
         $manageStockExpr = $this->getConnection()->getCheckSql(
@@ -200,7 +199,7 @@ class Mage_Reports_Model_Resource_Product_Lowstock_Collection extends Mage_Repor
      * @param int $storeId
      * @return $this
      */
-    public function useNotifyStockQtyFilter($storeId = null)
+    public function useNotifyStockQtyFilter($storeId = null): static
     {
         $this->joinInventoryItem(['qty']);
         $notifyStockExpr = $this->getConnection()->getCheckSql(

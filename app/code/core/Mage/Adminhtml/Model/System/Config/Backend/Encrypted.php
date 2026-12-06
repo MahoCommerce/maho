@@ -14,7 +14,7 @@ class Mage_Adminhtml_Model_System_Config_Backend_Encrypted extends Mage_Core_Mod
      * Decrypt value after loading
      */
     #[\Override]
-    protected function _afterLoad()
+    protected function _afterLoad(): static
     {
         $value = (string) $this->getValue();
         if (!empty($value) && ($decrypted = Mage::helper('core')->decrypt($value))) {
@@ -27,7 +27,7 @@ class Mage_Adminhtml_Model_System_Config_Backend_Encrypted extends Mage_Core_Mod
      * Encrypt value before saving
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $value = (string) $this->getValue();
         // don't change value, if an obscured value came

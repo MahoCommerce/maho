@@ -142,10 +142,8 @@ class Mage_Sales_Model_Order_Pdf_Total_Default extends \Maho\DataObject
 
     /**
      * Check if we can display total information in PDF
-     *
-     * @return bool
      */
-    public function canDisplay()
+    public function canDisplay(): bool
     {
         $amount = $this->getAmount();
         return $this->getDisplayZero() || ($amount != 0);

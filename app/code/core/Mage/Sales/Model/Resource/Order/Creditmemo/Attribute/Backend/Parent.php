@@ -17,7 +17,7 @@ class Mage_Sales_Model_Resource_Order_Creditmemo_Attribute_Backend_Parent extend
      * @return $this
      */
     #[\Override]
-    public function afterSave($object)
+    public function afterSave($object): static
     {
         parent::afterSave($object);
 

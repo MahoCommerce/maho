@@ -92,7 +92,7 @@ class Mage_Dataflow_Model_Batch extends Mage_Core_Model_Abstract
     }
 
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         if (is_null($this->getData('created_at'))) {
             $this->setData('created_at', Mage::app()->getLocale()->formatDateForDb('now'));
@@ -101,7 +101,7 @@ class Mage_Dataflow_Model_Batch extends Mage_Core_Model_Abstract
     }
 
     #[\Override]
-    protected function _afterDelete()
+    protected function _afterDelete(): static
     {
         $this->getIoAdapter()->clear();
         return $this;
@@ -194,7 +194,7 @@ class Mage_Dataflow_Model_Batch extends Mage_Core_Model_Abstract
      * @param mixed $data
      * @return $this
      */
-    public function setParams($data)
+    public function setParams($data): static
     {
         $this->setData('params', serialize($data));
         return $this;

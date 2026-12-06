@@ -52,7 +52,7 @@ class Mage_Sales_Model_Resource_Order_Creditmemo extends Mage_Sales_Model_Resour
      * @return $this
      */
     #[\Override]
-    protected function _initVirtualGridColumns()
+    protected function _initVirtualGridColumns(): static
     {
         parent::_initVirtualGridColumns();
         $adapter           = $this->getReadConnection();

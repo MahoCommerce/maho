@@ -377,7 +377,7 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
      * @param string $expression
      * @return $this
      */
-    public function addExpression($expression)
+    public function addExpression($expression): static
     {
         if (!in_array($expression, $this->_expressions)) {
             $this->_expressions[] = $expression;
@@ -456,10 +456,8 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
 
     /**
      * Initialize built-in DOM parser instance
-     *
-     * @return DOMDocument
      */
-    protected function _initDOMDocument()
+    protected function _initDOMDocument(): \DOMDocument
     {
         $dom = new DOMDocument();
         $dom->strictErrorChecking = false;

@@ -16,7 +16,7 @@ class Mage_Reports_Model_Observer
      * @return $this
      */
     #[Maho\Config\CronJob('aggregate_reports_report_product_viewed_data', configPath: 'reports/crontab/viewed_expr')]
-    public function aggregateReportsReportProductViewedData($schedule)
+    public function aggregateReportsReportProductViewedData($schedule): static
     {
         $currentDate = Mage::app()->getLocale()->utcToStore();
         $date = $currentDate->modify('-25 hours');

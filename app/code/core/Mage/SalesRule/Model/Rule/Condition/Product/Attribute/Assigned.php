@@ -76,7 +76,7 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Attribute_Assigned extends Mag
      * @return list<SelectOption>
      */
     #[\Override]
-    public function getOperatorSelectOptions()
+    public function getOperatorSelectOptions(): array
     {
         if (is_null($this->_cachedOperatorSelectOptionsCache)) {
             $this->_cachedOperatorSelectOptionsCache = [];
@@ -101,11 +101,9 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Attribute_Assigned extends Mag
 
     /**
      * Validate a product, check whether the attribute is assigned to the product
-     *
-     * @return bool
      */
     #[\Override]
-    public function validate(\Maho\DataObject $object)
+    public function validate(\Maho\DataObject $object): bool
     {
         $product    = $this->_getProduct($object);
         $attributes = $product->getAttributes();

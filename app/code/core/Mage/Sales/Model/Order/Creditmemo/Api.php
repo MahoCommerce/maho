@@ -29,9 +29,8 @@ class Mage_Sales_Model_Order_Creditmemo_Api extends Mage_Sales_Model_Api_Resourc
      * Retrieve credit memos list. Filtration could be applied
      *
      * @param null|object|array $filters
-     * @return array
      */
-    public function items($filters = null)
+    public function items($filters = null): array
     {
         $creditmemos = [];
         /** @var Mage_Api_Helper_Data $apiHelper */
@@ -54,9 +53,8 @@ class Mage_Sales_Model_Order_Creditmemo_Api extends Mage_Sales_Model_Api_Resourc
      * Retrieve credit memo information
      *
      * @param string $creditmemoIncrementId
-     * @return array
      */
-    public function info($creditmemoIncrementId)
+    public function info($creditmemoIncrementId): array
     {
         $creditmemo = $this->_getCreditmemo($creditmemoIncrementId);
         // get credit memo attributes with entity_id' => 'creditmemo_id' mapping
@@ -131,9 +129,8 @@ class Mage_Sales_Model_Order_Creditmemo_Api extends Mage_Sales_Model_Api_Resourc
      * @param string $comment
      * @param bool $notifyCustomer
      * @param bool $includeComment
-     * @return bool
      */
-    public function addComment($creditmemoIncrementId, $comment, $notifyCustomer = false, $includeComment = false)
+    public function addComment($creditmemoIncrementId, $comment, $notifyCustomer = false, $includeComment = false): bool
     {
         $creditmemo = $this->_getCreditmemo($creditmemoIncrementId);
         try {
@@ -151,9 +148,8 @@ class Mage_Sales_Model_Order_Creditmemo_Api extends Mage_Sales_Model_Api_Resourc
      * Cancel credit memo
      *
      * @param string $creditmemoIncrementId
-     * @return bool
      */
-    public function cancel($creditmemoIncrementId)
+    public function cancel($creditmemoIncrementId): bool
     {
         $creditmemo = $this->_getCreditmemo($creditmemoIncrementId);
 

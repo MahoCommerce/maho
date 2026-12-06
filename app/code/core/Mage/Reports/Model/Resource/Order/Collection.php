@@ -30,7 +30,7 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
      * @param mixed $range
      * @return $this
      */
-    public function checkIsLive($range)
+    public function checkIsLive($range): static
     {
         $this->_isLive = (bool) !Mage::getStoreConfig('sales/dashboard/use_aggregated_data');
         return $this;
@@ -202,9 +202,8 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
      *
      * @param string $range
      * @param string $attribute
-     * @return string
      */
-    protected function _getRangeExpressionForAttribute($range, $attribute)
+    protected function _getRangeExpressionForAttribute($range, $attribute): string
     {
         $expression = $this->_getRangeExpression($range);
         return str_replace('{{attribute}}', $this->getConnection()->quoteIdentifier($attribute), $expression);
@@ -217,9 +216,8 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
      * @param string $attribute
      * @param mixed $from
      * @param mixed $to
-     * @return string
      */
-    protected function _getTZRangeOffsetExpression($range, $attribute, $from = null, $to = null)
+    protected function _getTZRangeOffsetExpression($range, $attribute, $from = null, $to = null): string
     {
         return str_replace(
             '{{attribute}}',
@@ -237,9 +235,8 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
      * @param string $attribute
      * @param string $tzFrom
      * @param string $tzTo
-     * @return string
      */
-    protected function _getTZRangeExpressionForAttribute($range, $attribute, $tzFrom = '+00:00', $tzTo = null)
+    protected function _getTZRangeExpressionForAttribute($range, $attribute, $tzFrom = '+00:00', $tzTo = null): string
     {
         if ($tzTo == null) {
             $tzTo = Mage::app()->getLocale()->utcToStore()->format('P');
@@ -321,7 +318,7 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
      * @return $this
      */
     #[\Override]
-    public function addItemCountExpr()
+    public function addItemCountExpr(): static
     {
         $this->getSelect()->columns(['items_count' => 'total_item_count'], 'main_table');
         return $this;
@@ -333,7 +330,7 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
      * @param int|bool $isFilter
      * @return $this
      */
-    public function calculateTotals($isFilter = 0)
+    public function calculateTotals($isFilter = 0): static
     {
         if ($this->isLive()) {
             $this->_calculateTotalsLive($isFilter);
@@ -350,7 +347,7 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
      * @param int $isFilter
      * @return $this
      */
-    protected function _calculateTotalsLive($isFilter = 0)
+    protected function _calculateTotalsLive($isFilter = 0): static
     {
         $this->setMainTable('sales/order');
         $this->removeAllFieldsFromSelect();
@@ -401,7 +398,7 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
      * @param int $isFilter
      * @return $this
      */
-    protected function _calculateTotalsAggregated($isFilter = 0)
+    protected function _calculateTotalsAggregated($isFilter = 0): static
     {
         $this->setMainTable('sales/order_aggregated_created');
         $this->removeAllFieldsFromSelect();
@@ -431,7 +428,7 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
      * @param bool|int $isFilter
      * @return $this
      */
-    public function calculateSales($isFilter = 0)
+    public function calculateSales($isFilter = 0): static
     {
         $statuses = Mage::getSingleton('sales/config')
             ->getOrderStatusesForState(Mage_Sales_Model_Order::STATE_CANCELED);
@@ -555,7 +552,7 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
      *
      * @return $this
      */
-    public function groupByCustomer()
+    public function groupByCustomer(): static
     {
         $select = $this->getSelect();
 
@@ -613,7 +610,7 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
      * @param string $alias
      * @return $this
      */
-    public function joinCustomerName($alias = 'name')
+    public function joinCustomerName($alias = 'name'): static
     {
         $groupPart = $this->getSelect()->getPart(Maho\Db\Select::GROUP);
         if (!empty($groupPart)) {
@@ -640,7 +637,7 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
      *
      * @return $this
      */
-    public function addOrdersCount()
+    public function addOrdersCount(): static
     {
         $this->addFieldToFilter('state', ['neq' => Mage_Sales_Model_Order::STATE_CANCELED]);
         $this->getSelect()
@@ -655,7 +652,7 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
      * @param bool $convertCurrency
      * @return $this
      */
-    public function addRevenueToSelect($convertCurrency = false)
+    public function addRevenueToSelect($convertCurrency = false): static
     {
         if ($convertCurrency) {
             $this->getSelect()->columns([
@@ -676,7 +673,7 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
      * @param int $storeId
      * @return $this
      */
-    public function addSumAvgTotals($storeId = 0)
+    public function addSumAvgTotals($storeId = 0): static
     {
         $adapter = $this->getConnection();
         $baseSubtotalRefunded = $adapter->getIfNullSql('main_table.base_subtotal_refunded', 0);
@@ -706,7 +703,7 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
      * @param string $dir
      * @return $this
      */
-    public function orderByTotalAmount($dir = self::SORT_ORDER_DESC)
+    public function orderByTotalAmount($dir = self::SORT_ORDER_DESC): static
     {
         $this->getSelect()->order('orders_sum_amount ' . $dir);
         return $this;
@@ -718,7 +715,7 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
      * @param string $dir
      * @return $this
      */
-    public function orderByOrdersCount($dir = self::SORT_ORDER_DESC)
+    public function orderByOrdersCount($dir = self::SORT_ORDER_DESC): static
     {
         $this->getSelect()->order('orders_count ' . $dir);
         return $this;
@@ -730,7 +727,7 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
      * @param string $dir
      * @return $this
      */
-    public function orderByCustomerRegistration($dir = self::SORT_ORDER_DESC)
+    public function orderByCustomerRegistration($dir = self::SORT_ORDER_DESC): static
     {
         $this->setOrder('customer_id', $dir);
         return $this;
@@ -742,7 +739,7 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
      * @param string $dir
      * @return $this
      */
-    public function orderByCreatedAt($dir = self::SORT_ORDER_DESC)
+    public function orderByCreatedAt($dir = self::SORT_ORDER_DESC): static
     {
         $this->setOrder('created_at', $dir);
         return $this;
@@ -772,7 +769,7 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
      * @return $this
      */
     #[\Override]
-    protected function _initInitialFieldsToSelect()
+    protected function _initInitialFieldsToSelect(): static
     {
         // No fields should be initialized
         return $this;

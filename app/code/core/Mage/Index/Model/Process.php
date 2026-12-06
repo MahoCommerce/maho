@@ -62,7 +62,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
      *
      * @return  $this
      */
-    protected function _setEventNamespace(Mage_Index_Model_Event $event)
+    protected function _setEventNamespace(Mage_Index_Model_Event $event): static
     {
         $namespace = $this->getIndexer()::class;
         $event->setDataNamespace($namespace);
@@ -76,7 +76,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
      * @param Mage_Index_Model_Event $event
      * @return $this
      */
-    protected function _resetEventNamespace($event)
+    protected function _resetEventNamespace($event): static
     {
         $event->setDataNamespace(null);
         $event->setProcess(null);
@@ -88,7 +88,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function register(Mage_Index_Model_Event $event)
+    public function register(Mage_Index_Model_Event $event): static
     {
         if ($this->matchEvent($event)) {
             $this->_setEventNamespace($event);
@@ -198,7 +198,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
      * @return $this
      * @throws Exception
      */
-    public function reindexEverything()
+    public function reindexEverything(): static
     {
         if ($this->getData('runed_reindexall')) {
             return $this;
@@ -228,7 +228,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function processEvent(Mage_Index_Model_Event $event)
+    public function processEvent(Mage_Index_Model_Event $event): static
     {
         if (!$this->matchEvent($event)) {
             return $this;
@@ -290,7 +290,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
      * @param   null|string $type
      * @return  $this
      */
-    public function indexEvents($entity = null, $type = null)
+    public function indexEvents($entity = null, $type = null): static
     {
         /**
          * Check if process indexer can match entity code and action type
@@ -340,7 +340,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
     protected function _processEventsCollection(
         Mage_Index_Model_Resource_Event_Collection $eventsCollection,
         $skipUnmatched = true,
-    ) {
+    ): static {
         $indexer = $this->getIndexer();
         $batchSize = $indexer->supportsBatchEvents() && $this->getMode() != self::MODE_MANUAL
             ? $indexer->getBatchSize()
@@ -456,7 +456,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
      * @param   string $status
      * @return  $this
      */
-    public function updateEventStatus(Mage_Index_Model_Event $event, $status)
+    public function updateEventStatus(Mage_Index_Model_Event $event, $status): static
     {
         $this->_getResource()->updateEventStatus($this->getId(), $event->getId(), $status);
         return $this;
@@ -464,10 +464,8 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
 
     /**
      * Returns Process lock name
-     *
-     * @return string
      */
-    public function getProcessLockName()
+    public function getProcessLockName(): string
     {
         return 'index_process_' . $this->getId();
     }
@@ -488,7 +486,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function lock()
+    public function lock(): static
     {
         $this->_getLockInstance()->acquire($this->getProcessLockName());
         return $this;
@@ -501,7 +499,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function lockAndBlock()
+    public function lockAndBlock(): static
     {
         $this->_getLockInstance()->acquire($this->getProcessLockName(), true);
         return $this;
@@ -512,7 +510,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function unlock()
+    public function unlock(): static
     {
         $this->_getLockInstance()->release($this->getProcessLockName());
         return $this;
@@ -520,10 +518,8 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
 
     /**
      * Check if process is locked
-     *
-     * @return bool
      */
-    public function isLocked()
+    public function isLocked(): bool
     {
         return $this->_getLockInstance()->isHeld($this->getProcessLockName());
     }
@@ -534,7 +530,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
      * @param string $status
      * @return $this
      */
-    public function changeStatus($status)
+    public function changeStatus($status): static
     {
         Mage::dispatchEvent('index_process_change_status', [
             'process' => $this,
@@ -615,7 +611,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function disableIndexerKeys()
+    public function disableIndexerKeys(): static
     {
         $indexer = $this->getIndexer();
         if ($indexer) {
@@ -630,7 +626,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function enableIndexerKeys()
+    public function enableIndexerKeys(): static
     {
         $indexer = $this->getIndexer();
         if ($indexer) {
@@ -644,7 +640,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function safeProcessEvent(Mage_Index_Model_Event $event)
+    public function safeProcessEvent(Mage_Index_Model_Event $event): static
     {
         if ($this->isLocked()) {
             return $this;

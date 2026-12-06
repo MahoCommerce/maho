@@ -132,7 +132,7 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_View extends Mage_Adminhtml_Bloc
      * @param string $flag
      * @return $this
      */
-    public function updateBackButtonUrl($flag)
+    public function updateBackButtonUrl($flag): static
     {
         if ($flag) {
             if ($this->getShipment()->getBackUrl()) {

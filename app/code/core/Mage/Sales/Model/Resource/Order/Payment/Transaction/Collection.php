@@ -109,7 +109,7 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction_Collection extends Mag
      * @param int $orderId
      * @return $this
      */
-    public function addOrderIdFilter($orderId)
+    public function addOrderIdFilter($orderId): static
     {
         $this->_orderId = (int) $orderId;
         return $this;
@@ -122,7 +122,7 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction_Collection extends Mag
      * @param Mage_Sales_Model_Order_Payment|int $payment
      * @return $this
      */
-    public function addPaymentIdFilter($payment)
+    public function addPaymentIdFilter($payment): static
     {
         $id = $payment;
         if (is_object($payment)) {
@@ -138,7 +138,7 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction_Collection extends Mag
      * @param int $parentId
      * @return $this
      */
-    public function addParentIdFilter($parentId)
+    public function addParentIdFilter($parentId): static
     {
         $this->_parentId = (int) $parentId;
         return $this;
@@ -171,7 +171,7 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction_Collection extends Mag
      * @return $this
      */
     #[\Override]
-    protected function _beforeLoad()
+    protected function _beforeLoad(): static
     {
         parent::_beforeLoad();
 

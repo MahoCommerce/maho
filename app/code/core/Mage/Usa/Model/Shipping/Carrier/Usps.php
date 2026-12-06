@@ -130,7 +130,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
      *
      * @return $this
      */
-    public function setRequest(Mage_Shipping_Model_Rate_Request $request)
+    public function setRequest(Mage_Shipping_Model_Rate_Request $request): static
     {
         $this->_request = $request;
 
@@ -261,11 +261,9 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
 
     /**
      * Get quotes
-     *
-     * @return Mage_Shipping_Model_Rate_Result
      */
     #[\Override]
-    protected function _getQuotes()
+    protected function _getQuotes(): \Mage_Shipping_Model_Rate_Result
     {
         return $this->_getRestQuotes();
     }
@@ -1235,7 +1233,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
      * @param string $countryId
      * @return string|false
      */
-    protected function _getCountryName($countryId)
+    protected function _getCountryName($countryId): string|false
     {
         $countries = [
             'AD' => 'Andorra',
@@ -1486,11 +1484,10 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
     /**
      * Do shipment request via REST API v3
      *
-     * @return \Maho\DataObject
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    protected function _doShipmentRequest(\Maho\DataObject $request)
+    protected function _doShipmentRequest(\Maho\DataObject $request): \Maho\DataObject
     {
         $result = new \Maho\DataObject();
 
@@ -1884,10 +1881,9 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
      * Check whether girth is allowed for the USPS
      *
      * @param null|string $countyDest
-     * @return bool
      */
     #[\Override]
-    public function isGirthAllowed($countyDest = null)
+    public function isGirthAllowed($countyDest = null): bool
     {
         return $this->_isUSCountry($countyDest) ? false : true;
     }

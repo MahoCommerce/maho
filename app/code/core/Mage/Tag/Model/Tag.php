@@ -64,7 +64,7 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    public function afterCommitCallback()
+    public function afterCommitCallback(): static
     {
         parent::afterCommitCallback();
         Mage::getSingleton('index/indexer')->processEntityAction(
@@ -81,7 +81,7 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
      * @param bool $flag
      * @return $this
      */
-    public function setAddBasePopularity($flag = true)
+    public function setAddBasePopularity($flag = true): static
     {
         $this->_addBasePopularity = $flag;
         return $this;
@@ -99,10 +99,8 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
 
     /**
      * Product event tags collection getter
-     *
-     * @return Mage_Tag_Model_Resource_Tag_Collection
      */
-    protected function _getProductEventTagsCollection(\Maho\Event\Observer $observer)
+    protected function _getProductEventTagsCollection(\Maho\Event\Observer $observer): \Mage_Tag_Model_Resource_Tag_Collection
     {
         return $this->getResourceCollection()
             ->joinRel()
@@ -147,7 +145,7 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
      * @param int $ratio
      * @return $this
      */
-    public function setRatio($ratio)
+    public function setRatio($ratio): static
     {
         $this->setData('ratio', $ratio);
         return $this;
@@ -157,7 +155,7 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
      * @param string $name
      * @return $this
      */
-    public function loadByName($name)
+    public function loadByName($name): static
     {
         $this->_getResource()->loadByName($this, $name);
         return $this;
@@ -166,7 +164,7 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
     /**
      * @return $this
      */
-    public function aggregate()
+    public function aggregate(): static
     {
         $this->_getResource()->aggregate($this);
         return $this;
@@ -178,7 +176,7 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
      */
     #[Maho\Config\Observer('catalog_controller_product_save_visibility_changed', area: 'adminhtml')]
     #[Maho\Config\Observer('catalog_controller_product_delete', area: 'adminhtml')]
-    public function productEventAggregate($observer)
+    public function productEventAggregate($observer): static
     {
         $this->_getProductEventTagsCollection($observer)->walk('aggregate');
         return $this;
@@ -191,7 +189,7 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[Maho\Config\Observer('catalog_product_delete_before', area: 'adminhtml')]
-    public function productDeleteEventAction($observer)
+    public function productDeleteEventAction($observer): static
     {
         $this->_getResource()->decrementProducts($this->_getProductEventTagsCollection($observer)->getAllIds());
         return $this;
@@ -320,7 +318,7 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
      * @param int $storeId
      * @return string - relation add status
      */
-    public function saveRelation($productId, $customerId, $storeId)
+    public function saveRelation($productId, $customerId, $storeId): string
     {
         /** @var Mage_Tag_Model_Tag_Relation $relationModel */
         $relationModel = Mage::getModel('tag/tag_relation');
@@ -400,9 +398,8 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
      * Check whether product is already marked in store with tag by customer
      *
      * @param Mage_Tag_Model_Tag_Relation $relationModel
-     * @return bool
      */
-    protected function _checkLinkBetweenTagCustomerProduct($relationModel)
+    protected function _checkLinkBetweenTagCustomerProduct($relationModel): bool
     {
         return (count($this->_getLinkBetweenTagCustomerProduct($relationModel)->getProductIds()) > 0);
     }

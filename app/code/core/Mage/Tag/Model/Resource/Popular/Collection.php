@@ -25,7 +25,7 @@ class Mage_Tag_Model_Resource_Popular_Collection extends Mage_Core_Model_Resourc
      * @param int $storeId
      * @return $this
      */
-    public function joinFields($storeId = 0)
+    public function joinFields($storeId = 0): static
     {
         $this->getSelect()
             ->reset()
@@ -58,7 +58,7 @@ class Mage_Tag_Model_Resource_Popular_Collection extends Mage_Core_Model_Resourc
      * @return $this
      */
     #[\Override]
-    public function load($printQuery = false, $logQuery = false)
+    public function load($printQuery = false, $logQuery = false): static
     {
         if ($this->isLoaded()) {
             return $this;
@@ -73,7 +73,7 @@ class Mage_Tag_Model_Resource_Popular_Collection extends Mage_Core_Model_Resourc
      * @param int $limit
      * @return $this
      */
-    public function limit($limit)
+    public function limit($limit): static
     {
         $this->getSelect()->limit($limit);
         return $this;

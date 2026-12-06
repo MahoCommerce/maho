@@ -21,7 +21,7 @@ class Mage_CatalogSearch_Model_Resource_Helper_Pgsql extends Mage_Eav_Model_Reso
      * @param Maho\Db\Select $select
      * @return Maho\Db\Expr $select
      */
-    public function chooseFulltext($table, $alias, $select)
+    public function chooseFulltext($table, $alias, $select): \Maho\Db\Expr
     {
         // PostgreSQL full-text search using ts_rank
         // Note: This requires the data_index column to be searchable text

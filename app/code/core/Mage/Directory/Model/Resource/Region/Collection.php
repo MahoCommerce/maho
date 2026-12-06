@@ -45,7 +45,7 @@ class Mage_Directory_Model_Resource_Region_Collection extends Mage_Core_Model_Re
      * @return $this
      */
     #[\Override]
-    protected function _initSelect()
+    protected function _initSelect(): static
     {
         parent::_initSelect();
         $locale = Mage::app()->getLocale()->getLocaleCode();
@@ -67,7 +67,7 @@ class Mage_Directory_Model_Resource_Region_Collection extends Mage_Core_Model_Re
      * @param string|array<string>|null $countryId
      * @return $this
      */
-    public function addCountryFilter($countryId)
+    public function addCountryFilter($countryId): static
     {
         if (!empty($countryId)) {
             if (is_array($countryId)) {
@@ -85,7 +85,7 @@ class Mage_Directory_Model_Resource_Region_Collection extends Mage_Core_Model_Re
      * @param string $countryCode
      * @return $this
      */
-    public function addCountryCodeFilter($countryCode)
+    public function addCountryCodeFilter($countryCode): static
     {
         $this->getSelect()
             ->joinLeft(
@@ -103,7 +103,7 @@ class Mage_Directory_Model_Resource_Region_Collection extends Mage_Core_Model_Re
      * @param string|array<string> $regionCode
      * @return $this
      */
-    public function addRegionCodeFilter($regionCode)
+    public function addRegionCodeFilter($regionCode): static
     {
         if (!empty($regionCode)) {
             if (is_array($regionCode)) {
@@ -121,7 +121,7 @@ class Mage_Directory_Model_Resource_Region_Collection extends Mage_Core_Model_Re
      * @param string|array<string> $regionName
      * @return $this
      */
-    public function addRegionNameFilter($regionName)
+    public function addRegionNameFilter($regionName): static
     {
         if (!empty($regionName)) {
             if (is_array($regionName)) {
@@ -139,7 +139,7 @@ class Mage_Directory_Model_Resource_Region_Collection extends Mage_Core_Model_Re
      * @param string|array<string> $region
      * @return $this
      */
-    public function addRegionCodeOrNameFilter($region)
+    public function addRegionCodeOrNameFilter($region): static
     {
         if (!empty($region)) {
             $condition = is_array($region) ? ['in' => $region] : $region;

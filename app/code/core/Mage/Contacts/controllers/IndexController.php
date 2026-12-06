@@ -23,7 +23,7 @@ class Mage_Contacts_IndexController extends Mage_Core_Controller_Front_Action
      * @return $this
      */
     #[\Override]
-    public function preDispatch()
+    public function preDispatch(): static
     {
         parent::preDispatch();
 

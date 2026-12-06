@@ -50,10 +50,9 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
      * Return product base price
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return float|null
      */
     #[\Override]
-    public function getPrice($product)
+    public function getPrice($product): ?float
     {
         if ($product->getPriceType() == self::PRICE_TYPE_FIXED) {
             return $product->getPriceAttributeValue('price');
@@ -66,10 +65,9 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
      *
      * @param Mage_Catalog_Model_Product $product
      * @param null|float $qty
-     * @return float
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getTotalBundleItemsPrice($product, $qty = null)
+    public function getTotalBundleItemsPrice($product, $qty = null): float
     {
         $price = 0.0;
         if ($product->hasCustomOptions()) {
@@ -293,7 +291,7 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
      * @return float
      * @throws Mage_Core_Model_Store_Exception
      */
-    protected function _getMaximalBundleOptionsPrice($product, $includeTax, $takeTierPrice)
+    protected function _getMaximalBundleOptionsPrice($product, $includeTax, $takeTierPrice): int|float
     {
         $maximalPrice = 0;
         $options = $this->getOptions($product);
@@ -400,7 +398,7 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
      * @param Mage_Catalog_Model_Product $product
      * @return Mage_Bundle_Model_Option[]
      */
-    public function getOptions($product)
+    public function getOptions($product): array
     {
         /** @var Mage_Bundle_Model_Product_Type $productType */
         $productType = $product->getTypeInstance(true);
@@ -856,7 +854,7 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
      * @return false
      */
     #[\Override]
-    public function isGroupPriceFixed()
+    public function isGroupPriceFixed(): bool
     {
         return false;
     }
@@ -880,10 +878,8 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
 
     /**
      * Get Maho App instance
-     *
-     * @return Mage_Core_Model_App
      */
-    protected function _getApp()
+    protected function _getApp(): \Mage_Core_Model_App
     {
         return Mage::app();
     }
@@ -892,9 +888,8 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
      * Check if product has required options
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return bool
      */
-    protected function _hasRequiredOptions($product)
+    protected function _hasRequiredOptions($product): bool
     {
         $options = $this->getOptions($product);
         if ($options) {

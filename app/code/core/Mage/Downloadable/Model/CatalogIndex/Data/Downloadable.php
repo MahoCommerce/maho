@@ -14,11 +14,9 @@ class Mage_Downloadable_Model_CatalogIndex_Data_Downloadable extends Mage_Catalo
 {
     /**
      * Retrieve product type code
-     *
-     * @return string
      */
     #[\Override]
-    public function getTypeCode()
+    public function getTypeCode(): string
     {
         return Mage_Downloadable_Model_Product_Type::TYPE_DOWNLOADABLE;
     }

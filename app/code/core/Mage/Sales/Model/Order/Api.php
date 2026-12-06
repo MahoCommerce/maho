@@ -50,9 +50,8 @@ class Mage_Sales_Model_Order_Api extends Mage_Sales_Model_Api_Resource
      * Retrieve list of orders. Filtration could be applied
      *
      * @param null|object|array $filters
-     * @return array
      */
-    public function items($filters = null)
+    public function items($filters = null): array
     {
         $orders = [];
 
@@ -117,9 +116,8 @@ class Mage_Sales_Model_Order_Api extends Mage_Sales_Model_Api_Resource
      * Retrieve full order information
      *
      * @param string $orderIncrementId
-     * @return array
      */
-    public function info($orderIncrementId)
+    public function info($orderIncrementId): array
     {
         $order = $this->_initOrder($orderIncrementId);
 
@@ -163,9 +161,8 @@ class Mage_Sales_Model_Order_Api extends Mage_Sales_Model_Api_Resource
      * @param string $status
      * @param string $comment
      * @param bool $notify
-     * @return bool
      */
-    public function addComment($orderIncrementId, $status, $comment = '', $notify = false)
+    public function addComment($orderIncrementId, $status, $comment = '', $notify = false): bool
     {
         $order = $this->_initOrder($orderIncrementId);
 
@@ -197,9 +194,8 @@ class Mage_Sales_Model_Order_Api extends Mage_Sales_Model_Api_Resource
      * Hold order
      *
      * @param string $orderIncrementId
-     * @return bool
      */
-    public function hold($orderIncrementId)
+    public function hold($orderIncrementId): bool
     {
         $order = $this->_initOrder($orderIncrementId);
 
@@ -217,9 +213,8 @@ class Mage_Sales_Model_Order_Api extends Mage_Sales_Model_Api_Resource
      * Unhold order
      *
      * @param string $orderIncrementId
-     * @return bool
      */
-    public function unhold($orderIncrementId)
+    public function unhold($orderIncrementId): bool
     {
         $order = $this->_initOrder($orderIncrementId);
 
@@ -237,9 +232,8 @@ class Mage_Sales_Model_Order_Api extends Mage_Sales_Model_Api_Resource
      * Cancel order
      *
      * @param string $orderIncrementId
-     * @return bool
      */
-    public function cancel($orderIncrementId)
+    public function cancel($orderIncrementId): bool
     {
         $order = $this->_initOrder($orderIncrementId);
 

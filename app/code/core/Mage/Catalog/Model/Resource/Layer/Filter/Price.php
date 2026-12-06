@@ -26,10 +26,8 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Price extends Mage_Core_Model_Res
 
     /**
      * Retrieve joined price index table alias
-     *
-     * @return string
      */
-    protected function _getIndexTableAlias()
+    protected function _getIndexTableAlias(): string
     {
         return 'price_index';
     }
@@ -38,9 +36,8 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Price extends Mage_Core_Model_Res
      * Replace table alias in condition string
      *
      * @param string|null $conditionString
-     * @return string|null
      */
-    protected function _replaceTableAlias($conditionString)
+    protected function _replaceTableAlias($conditionString): ?string
     {
         if (is_null($conditionString)) {
             return null;
@@ -163,9 +160,8 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Price extends Mage_Core_Model_Res
      * @param float $price
      * @param Mage_Catalog_Model_Layer_Filter_Price $filter
      * @param bool $decrease
-     * @return string
      */
-    protected function _getComparingValue($price, $filter, $decrease = true)
+    protected function _getComparingValue($price, $filter, $decrease = true): string
     {
         $currencyRate = $filter->getLayer()->getProductCollection()->getCurrencyRate();
         if ($decrease) {
@@ -304,7 +300,7 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Price extends Mage_Core_Model_Res
      * @param Mage_Catalog_Model_Layer_Filter_Price $filter
      * @return $this
      */
-    public function applyPriceRange($filter)
+    public function applyPriceRange($filter): static
     {
         $interval = $filter->getInterval();
         if (!$interval) {

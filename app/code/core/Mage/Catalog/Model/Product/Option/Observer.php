@@ -17,7 +17,7 @@ class Mage_Catalog_Model_Product_Option_Observer
      * @return $this
      */
     #[Maho\Config\Observer('sales_convert_quote_item_to_order_item')]
-    public function copyQuoteFilesToOrderFiles($observer)
+    public function copyQuoteFilesToOrderFiles($observer): static
     {
         /** @var Mage_Sales_Model_Quote_Item $quoteItem */
         $quoteItem = $observer->getEvent()->getItem();

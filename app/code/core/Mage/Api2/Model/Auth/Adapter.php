@@ -26,7 +26,7 @@ class Mage_Api2_Model_Auth_Adapter
      * @return $this
      * @throws Exception
      */
-    protected function _initAdapters()
+    protected function _initAdapters(): static
     {
         /** @var Mage_Api2_Helper_Data $helper */
         $helper = Mage::helper('api2');

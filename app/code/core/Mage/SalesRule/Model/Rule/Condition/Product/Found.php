@@ -27,7 +27,7 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Found extends Mage_SalesRule_M
      * @return $this
      */
     #[\Override]
-    public function loadValueOptions()
+    public function loadValueOptions(): static
     {
         $this->setValueOption([
             1 => static::$translate ? Mage::helper('salesrule')->__('FOUND') : 'FOUND',
@@ -36,11 +36,8 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Found extends Mage_SalesRule_M
         return $this;
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function asHtml()
+    public function asHtml(): string
     {
         $html = $this->getTypeElement()->getHtml() . Mage::helper('salesrule')->__('If an item is %s in the cart with %s of these conditions true:', $this->getValueElement()->getHtml(), $this->getAggregatorElement()->getHtml());
         if ($this->getId() != '1') {
@@ -53,10 +50,9 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Found extends Mage_SalesRule_M
      * validate
      *
      * @param \Maho\DataObject $object Quote
-     * @return bool
      */
     #[\Override]
-    public function validate(\Maho\DataObject $object)
+    public function validate(\Maho\DataObject $object): bool
     {
         $all = $this->getAggregator() === 'all';
         $true = (bool) $this->getValue();

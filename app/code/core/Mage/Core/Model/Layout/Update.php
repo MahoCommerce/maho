@@ -90,7 +90,7 @@ class Mage_Core_Model_Layout_Update
     /**
      * @return $this
      */
-    public function resetUpdates()
+    public function resetUpdates(): static
     {
         $this->_updates = [];
         return $this;
@@ -100,7 +100,7 @@ class Mage_Core_Model_Layout_Update
      * @param string $update
      * @return $this
      */
-    public function addUpdate($update)
+    public function addUpdate($update): static
     {
         $this->_updates[] = $update;
         return $this;
@@ -114,10 +114,7 @@ class Mage_Core_Model_Layout_Update
         return $this->_updates;
     }
 
-    /**
-     * @return string
-     */
-    public function asString()
+    public function asString(): string
     {
         return implode('', $this->_updates);
     }
@@ -125,7 +122,7 @@ class Mage_Core_Model_Layout_Update
     /**
      * @return $this
      */
-    public function resetHandles()
+    public function resetHandles(): static
     {
         $this->_handles = [];
         return $this;
@@ -150,7 +147,7 @@ class Mage_Core_Model_Layout_Update
      * @param string $handle
      * @return $this
      */
-    public function removeHandle($handle)
+    public function removeHandle($handle): static
     {
         unset($this->_handles[$handle]);
         return $this;
@@ -183,16 +180,13 @@ class Mage_Core_Model_Layout_Update
      * @param string $cacheId
      * @return $this
      */
-    public function setCacheId($cacheId)
+    public function setCacheId($cacheId): static
     {
         $this->_cacheId = $cacheId;
         return $this;
     }
 
-    /**
-     * @return bool
-     */
-    public function loadCache()
+    public function loadCache(): bool
     {
         if (!Mage::app()->useCache('layout')) {
             return false;
@@ -217,7 +211,7 @@ class Mage_Core_Model_Layout_Update
     /**
      * @return Mage_Core_Model_App|false
      */
-    public function saveCache()
+    public function saveCache(): false|\Mage_Core_Model_App
     {
         if (!Mage::app()->useCache('layout')) {
             return false;
@@ -268,7 +262,7 @@ class Mage_Core_Model_Layout_Update
     /**
      * @return SimpleXMLElement
      */
-    public function asSimplexml()
+    public function asSimplexml(): \SimpleXMLElement|false
     {
         $updates = trim($this->asString());
         $updates = '<' . '?xml version="1.0"?' . '><layout>' . $updates . '</layout>';
@@ -281,7 +275,7 @@ class Mage_Core_Model_Layout_Update
      * @param string $handle
      * @return $this
      */
-    public function merge($handle)
+    public function merge($handle): static
     {
         $this->fetchPackageLayoutUpdates($handle);
         if (Mage::isInstalled()) {
@@ -294,7 +288,7 @@ class Mage_Core_Model_Layout_Update
      * @return $this
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function fetchFileLayoutUpdates()
+    public function fetchFileLayoutUpdates(): static
     {
         $storeId = Mage::app()->getStore()->getId();
         $elementClass = $this->getElementClass();
@@ -323,10 +317,9 @@ class Mage_Core_Model_Layout_Update
 
     /**
      * @param string $handle
-     * @return bool
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function fetchPackageLayoutUpdates($handle)
+    public function fetchPackageLayoutUpdates($handle): bool
     {
         $profilerKey = 'layout/package_update: ' . $handle;
         \Maho\Profiler::start($profilerKey);
@@ -345,9 +338,8 @@ class Mage_Core_Model_Layout_Update
 
     /**
      * @param string $handle
-     * @return bool
      */
-    public function fetchDbLayoutUpdates($handle)
+    public function fetchDbLayoutUpdates($handle): bool
     {
         $profilerKey = 'layout/db_update: ' . $handle;
         \Maho\Profiler::start($profilerKey);
@@ -382,7 +374,7 @@ class Mage_Core_Model_Layout_Update
      * @param SimpleXMLElement $updateXml
      * @return $this
      */
-    public function fetchRecursiveUpdates($updateXml)
+    public function fetchRecursiveUpdates($updateXml): static
     {
         foreach ($updateXml->children() as $child) {
             if ((strtolower($child->getName()) == 'update') && isset($child['handle'])) {
@@ -409,7 +401,7 @@ class Mage_Core_Model_Layout_Update
      * @param int|null $storeId
      * @return SimpleXMLElement
      */
-    public function getFileLayoutUpdatesXml($area, $package, $theme, $storeId = null)
+    public function getFileLayoutUpdatesXml($area, $package, $theme, $storeId = null): \SimpleXMLElement|false
     {
         $storeId ??= Mage::app()->getStore()->getId();
         /** @var Mage_Core_Model_Design_Package $design */

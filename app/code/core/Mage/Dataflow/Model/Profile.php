@@ -72,7 +72,7 @@ class Mage_Dataflow_Model_Profile extends Mage_Core_Model_Abstract
     }
 
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         parent::_beforeSave();
         $actionsXML = $this->getData('actions_xml');
@@ -118,7 +118,7 @@ class Mage_Dataflow_Model_Profile extends Mage_Core_Model_Abstract
     }
 
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         if ($this->getGuiData() && is_string($this->getGuiData())) {
             try {
@@ -237,7 +237,7 @@ class Mage_Dataflow_Model_Profile extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function run()
+    public function run(): static
     {
         /**
          * Save history

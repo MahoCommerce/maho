@@ -47,10 +47,8 @@ class Mage_GiftMessage_Block_Adminhtml_Sales_Order_View_Items extends Mage_Admin
 
     /**
      * Retrieve default value for giftmessage recipient
-     *
-     * @return string
      */
-    public function getDefaultRecipient()
+    public function getDefaultRecipient(): string
     {
         if (!$this->getItem()) {
             return '';
@@ -79,9 +77,8 @@ class Mage_GiftMessage_Block_Adminhtml_Sales_Order_View_Items extends Mage_Admin
      * Retrieve real name for field
      *
      * @param string $name
-     * @return string
      */
-    public function getFieldName($name)
+    public function getFieldName($name): string
     {
         return 'giftmessage[' . $this->getItem()->getId() . '][' . $name . ']';
     }
@@ -90,29 +87,24 @@ class Mage_GiftMessage_Block_Adminhtml_Sales_Order_View_Items extends Mage_Admin
      * Retrieve real html id for field
      *
      * @param string $id
-     * @return string
      */
-    public function getFieldId($id)
+    public function getFieldId($id): string
     {
         return $this->getFieldIdPrefix() . $id;
     }
 
     /**
      * Retrieve field html id prefix
-     *
-     * @return string
      */
-    public function getFieldIdPrefix()
+    public function getFieldIdPrefix(): string
     {
         return 'giftmessage_' . $this->getItem()->getId() . '_';
     }
 
     /**
      * Initialize gift message for entity
-     *
-     * @return Mage_GiftMessage_Block_Adminhtml_Sales_Order_View_Items
      */
-    protected function _initMessage()
+    protected function _initMessage(): static
     {
         /** @var Mage_GiftMessage_Helper_Message $helper */
         $helper = $this->helper('giftmessage/message');
@@ -159,20 +151,16 @@ class Mage_GiftMessage_Block_Adminhtml_Sales_Order_View_Items extends Mage_Admin
 
     /**
      * Retrieve block html id
-     *
-     * @return string
      */
-    public function getHtmlId()
+    public function getHtmlId(): string
     {
         return substr($this->getFieldIdPrefix(), 0, -1);
     }
 
     /**
      * Indicates that block can display giftmessages form
-     *
-     * @return bool
      */
-    public function canDisplayGiftmessage()
+    public function canDisplayGiftmessage(): bool
     {
         return (bool) $this->getItem()->getGiftMessageId();
     }
