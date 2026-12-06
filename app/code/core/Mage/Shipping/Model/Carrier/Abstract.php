@@ -491,11 +491,85 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
         $this->_numBoxes = 1;
         $weight = $this->convertWeightToLbs($weight);
         $maxPackageWeight = (float) $this->getConfigData('max_package_weight');
+<<<<<<< HEAD
         if ($weight > $maxPackageWeight && $maxPackageWeight != 0) {
             $this->_numBoxes = ceil($weight / $maxPackageWeight);
             $weight = $weight / $this->_numBoxes;
+=======
+        if ($maxPackageWeight > 0.0 && $weight > $maxPackageWeight) {
+            $boxes = $weight / $maxPackageWeight;
+            $this->_numBoxes = (int) ceil($boxes - 2 * PHP_FLOAT_EPSILON * $boxes);
+            $weight = min($weight / $this->_numBoxes, $maxPackageWeight);
+>>>>>>> a3474408 (Fixed checkout shipping estimates for fractional quantities and split shipments (#2005))
         }
         return $weight;
+    }
+
+    /**
+     * Return the quantity increment that the item ships in, or null when the item does not ship in whole increments.
+     */
+    public function getShippingQtyIncrement(Mage_Sales_Model_Quote_Item_Abstract $item): ?float
+    {
+        $qtyIncrement = (float) $item->getProduct()->getStockItem()->getQtyIncrements();
+        if ($qtyIncrement <= 0.0) {
+            return null;
+        }
+        $incrementCount = $item->getTotalQty() / $qtyIncrement;
+        // Bundle selections can be ordered outside the product's quantity increments.
+        if ($item->getParentItem()
+            && abs($incrementCount - round($incrementCount)) > 2 * PHP_FLOAT_EPSILON * abs($incrementCount)
+        ) {
+            return null;
+        }
+        return $qtyIncrement;
+    }
+
+    /**
+     * Put the item weights into packages, so that each package is as heavy as possible.
+     *
+     * @param list<float|int|null> $items The weight of each item, in ascending order
+     * @return list<float> The weight of each package, in packing order
+     */
+    public static function packItemWeights(array $items, float $maxWeight): array
+    {
+        $pieces = [];
+        $sumWeight = 0;
+        $roundingTolerance = 2 * PHP_FLOAT_EPSILON * abs($maxWeight);
+
+        $reverseOrderItems = $items;
+        arsort($reverseOrderItems);
+
+        foreach ($reverseOrderItems as $key => $weight) {
+            if (!isset($items[$key])) {
+                continue;
+            }
+            unset($items[$key]);
+            $sumWeight = $weight;
+            $weightCorrection = 0.0;
+            foreach ($items as $keyItem => $weightItem) {
+                $weightToAdd = $weightItem - $weightCorrection;
+                $weightWithItem = $sumWeight + $weightToAdd;
+                if ($weightWithItem < $maxWeight - $roundingTolerance) {
+                    unset($items[$keyItem]);
+                    // Keep the float error of the last sum, and subtract it from the next item.
+                    $weightCorrection = ($weightWithItem - $sumWeight) - $weightToAdd;
+                    $sumWeight = $weightWithItem;
+                } elseif ($weightWithItem > $maxWeight + $roundingTolerance) {
+                    $pieces[] = (float) $sumWeight;
+                    break;
+                } else {
+                    unset($items[$keyItem]);
+                    $pieces[] = $maxWeight;
+                    $sumWeight = 0;
+                    break;
+                }
+            }
+        }
+        if ($sumWeight > 0) {
+            $pieces[] = (float) $sumWeight;
+        }
+
+        return $pieces;
     }
 
     /**
