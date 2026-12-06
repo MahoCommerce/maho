@@ -141,10 +141,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      */
     protected static $_urlModel;
 
-    /**
-     * @var \Maho\DataObject
-     */
-    private static $_transportObject;
+    private static ?\Maho\DataObject $_transportObject = null;
 
     /**
      * The sort instructions that insert() writes for a child that it puts next to a sibling, by child name.
@@ -907,9 +904,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
             /**
              * Use single transport object instance for all blocks
              */
-            if (self::$_transportObject === null) {
-                self::$_transportObject = new \Maho\DataObject();
-            }
+            self::$_transportObject ??= new \Maho\DataObject();
             self::$_transportObject->setHtml($html);
             Mage::dispatchEvent(
                 'core_block_abstract_to_html_after',

@@ -43,7 +43,7 @@ class Mage_Core_Model_Variable extends Mage_Core_Model_Abstract
      * @param int $storeId
      * @return $this
      */
-    public function setStoreId($storeId)
+    public function setStoreId($storeId): static
     {
         $this->_storeId = $storeId;
         return $this;
@@ -54,7 +54,7 @@ class Mage_Core_Model_Variable extends Mage_Core_Model_Abstract
      *
      * @return int
      */
-    public function getStoreId()
+    public function getStoreId(): ?int
     {
         return $this->_storeId;
     }
@@ -65,7 +65,7 @@ class Mage_Core_Model_Variable extends Mage_Core_Model_Abstract
      * @param string $code
      * @return $this
      */
-    public function loadByCode($code)
+    public function loadByCode($code): static
     {
         $this->getResource()->loadByCode($this, $code);
         // isCodeAllowed() compares the code with the original data, as after load()

@@ -242,10 +242,7 @@ class Mage_Adminhtml_Block_Widget_Form_Container extends Mage_Adminhtml_Block_Wi
         return $this->getChildHtml('form');
     }
 
-    /**
-     * @return string
-     */
-    public function getFormInitScripts()
+    public function getFormInitScripts(): string
     {
         if ($this->_formInitScripts !== []) {
             return '<script>' . implode("\n", $this->_formInitScripts) . '</script>';
@@ -253,10 +250,7 @@ class Mage_Adminhtml_Block_Widget_Form_Container extends Mage_Adminhtml_Block_Wi
         return '';
     }
 
-    /**
-     * @return string
-     */
-    public function getFormScripts()
+    public function getFormScripts(): string
     {
         if ($this->_formScripts !== []) {
             return '<script>' . implode("\n", $this->_formScripts) . '</script>';
@@ -264,21 +258,9 @@ class Mage_Adminhtml_Block_Widget_Form_Container extends Mage_Adminhtml_Block_Wi
         return '';
     }
 
-    /**
-     * @return string
-     */
-    public function getHeaderWidth()
+    public function getHeaderWidth(): string
     {
         return '';
-    }
-
-    /**
-     * @return string
-     */
-    #[\Override]
-    public function getHeaderHtml()
-    {
-        return '<h3 class="' . $this->getHeaderCssClass() . '">' . $this->getHeaderText() . '</h3>';
     }
 
     /**

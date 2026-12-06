@@ -12,10 +12,7 @@ class Mage_Sales_Block_Order_Creditmemo_Totals extends Mage_Sales_Block_Order_To
 {
     protected ?Mage_Sales_Model_Order_Creditmemo $_creditmemo = null;
 
-    /**
-     * @return mixed|null
-     */
-    public function getCreditmemo()
+    public function getCreditmemo(): ?\Mage_Sales_Model_Order_Creditmemo
     {
         if ($this->_creditmemo === null) {
             if ($this->hasData('creditmemo')) {
@@ -33,7 +30,7 @@ class Mage_Sales_Block_Order_Creditmemo_Totals extends Mage_Sales_Block_Order_To
      * @param Mage_Sales_Model_Order_Creditmemo $creditmemo
      * @return $this
      */
-    public function setCreditmemo($creditmemo)
+    public function setCreditmemo($creditmemo): static
     {
         $this->_creditmemo = $creditmemo;
         return $this;
@@ -41,11 +38,9 @@ class Mage_Sales_Block_Order_Creditmemo_Totals extends Mage_Sales_Block_Order_To
 
     /**
      * Get totals source object
-     *
-     * @return Mage_Sales_Model_Order
      */
     #[\Override]
-    public function getSource()
+    public function getSource(): ?\Mage_Sales_Model_Order_Creditmemo
     {
         return $this->getCreditmemo();
     }
@@ -56,7 +51,7 @@ class Mage_Sales_Block_Order_Creditmemo_Totals extends Mage_Sales_Block_Order_To
      * @return $this
      */
     #[\Override]
-    protected function _initTotals()
+    protected function _initTotals(): static
     {
         parent::_initTotals();
         $this->removeTotal('base_grandtotal');

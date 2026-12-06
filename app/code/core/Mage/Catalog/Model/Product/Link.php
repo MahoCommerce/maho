@@ -42,7 +42,7 @@ class Mage_Catalog_Model_Product_Link extends Mage_Core_Model_Abstract
     /**
      * @return $this
      */
-    public function useRelatedLinks()
+    public function useRelatedLinks(): static
     {
         $this->setLinkTypeId(self::LINK_TYPE_RELATED);
         return $this;
@@ -51,7 +51,7 @@ class Mage_Catalog_Model_Product_Link extends Mage_Core_Model_Abstract
     /**
      * @return $this
      */
-    public function useGroupedLinks()
+    public function useGroupedLinks(): static
     {
         $this->setLinkTypeId(self::LINK_TYPE_GROUPED);
         return $this;
@@ -60,7 +60,7 @@ class Mage_Catalog_Model_Product_Link extends Mage_Core_Model_Abstract
     /**
      * @return $this
      */
-    public function useUpSellLinks()
+    public function useUpSellLinks(): static
     {
         $this->setLinkTypeId(self::LINK_TYPE_UPSELL);
         return $this;
@@ -69,7 +69,7 @@ class Mage_Catalog_Model_Product_Link extends Mage_Core_Model_Abstract
     /**
      * @return $this
      */
-    public function useCrossSellLinks()
+    public function useCrossSellLinks(): static
     {
         $this->setLinkTypeId(self::LINK_TYPE_CROSSSELL);
         return $this;
@@ -119,9 +119,8 @@ class Mage_Catalog_Model_Product_Link extends Mage_Core_Model_Abstract
      * Save data for product relations
      *
      * @param   Mage_Catalog_Model_Product $product
-     * @return  Mage_Catalog_Model_Product_Link
      */
-    public function saveProductRelations($product)
+    public function saveProductRelations($product): static
     {
         $data = $product->getRelatedLinkData();
         if (!is_null($data)) {
@@ -144,7 +143,7 @@ class Mage_Catalog_Model_Product_Link extends Mage_Core_Model_Abstract
      * @param Mage_Catalog_Model_Product $product
      * @return $this
      */
-    public function saveGroupedLinks($product)
+    public function saveGroupedLinks($product): static
     {
         $data = $product->getGroupedLinkData();
         if (!is_null($data)) {

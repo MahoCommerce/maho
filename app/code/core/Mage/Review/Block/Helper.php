@@ -62,10 +62,7 @@ class Mage_Review_Block_Helper extends Mage_Core_Block_Template
         return $this->getProduct()->getRatingSummary()->getReviewsCount();
     }
 
-    /**
-     * @return string
-     */
-    public function getReviewsUrl()
+    public function getReviewsUrl(): string
     {
         return $this->getProduct()->getProductUrl() . '#customer-reviews';
     }

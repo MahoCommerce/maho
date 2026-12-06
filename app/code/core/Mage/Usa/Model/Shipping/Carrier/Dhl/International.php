@@ -266,7 +266,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
      *
      * @return $this
      */
-    public function setRequest(\Maho\DataObject $request)
+    public function setRequest(\Maho\DataObject $request): static
     {
         $this->_request = $request;
         $this->setStore($request->getStoreId());
@@ -524,9 +524,8 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
      * @param float $weight
      * @param bool $maxWeight
      * @param string|bool $configWeightUnit
-     * @return float
      */
-    protected function _getWeight($weight, $maxWeight = false, $configWeightUnit = false)
+    protected function _getWeight($weight, $maxWeight = false, $configWeightUnit = false): float
     {
         if ($maxWeight) {
             $configWeightUnit = Mage_Core_Model_Locale::WEIGHT_KILOGRAM;
@@ -690,9 +689,8 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
      *
      * @param float $dimension
      * @param string|bool $configWeightUnit
-     * @return float
      */
-    protected function _getDimension($dimension, $configWeightUnit = false)
+    protected function _getDimension($dimension, $configWeightUnit = false): float
     {
         if (!$configWeightUnit) {
             $configWeightUnit = $this->getCodeValue('dimensions_variables', (string) $this->getConfigData('unit_of_measure'));
@@ -800,9 +798,8 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
      * Get shipping quotes from DHL service
      *
      * @param string $request
-     * @return string
      */
-    protected function _getQuotesFromServer($request)
+    protected function _getQuotesFromServer($request): string
     {
         $client = \Maho\Http\Client::create([
             'max_redirects' => 0,
@@ -819,10 +816,8 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Build quotes request XML object
-     *
-     * @return SimpleXMLElement
      */
-    protected function _buildQuotesRequestXml()
+    protected function _buildQuotesRequestXml(): \SimpleXMLElement
     {
         $rawRequest = $this->_rawRequest;
         $xmlStr = '<?xml version = "1.0" encoding = "UTF-8"?>'
@@ -877,9 +872,8 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
      * Set pick-up date in request XML object
      *
      * @param string $date
-     * @return SimpleXMLElement
      */
-    protected function _setQuotesRequestXmlDate(SimpleXMLElement $requestXml, $date)
+    protected function _setQuotesRequestXmlDate(SimpleXMLElement $requestXml, $date): SimpleXMLElement
     {
         $requestXml->GetQuote->BkgDetails->Date = $date;
         return $requestXml;
@@ -977,7 +971,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
      *
      * @return $this
      */
-    protected function _addRate(SimpleXMLElement $shipmentDetails)
+    protected function _addRate(SimpleXMLElement $shipmentDetails): static
     {
         if (isset($shipmentDetails->ProductShortName)
             && isset($shipmentDetails->ShippingCharge)
@@ -1198,9 +1192,8 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
      * Retrieve minimum allowed value for dimensions in given dimension unit
      *
      * @param string $dimensionUnit
-     * @return int
      */
-    protected function _getMinDimension($dimensionUnit)
+    protected function _getMinDimension($dimensionUnit): int
     {
         return $dimensionUnit == 'CENTIMETER' ? self::DIMENSION_MIN_CM : self::DIMENSION_MIN_IN;
     }
@@ -1694,11 +1687,9 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Do request to shipment
-     *
-     * @return \Maho\DataObject
      */
     #[\Override]
-    public function requestToShipment(Mage_Shipping_Model_Shipment_Request $request)
+    public function requestToShipment(Mage_Shipping_Model_Shipment_Request $request): \Maho\DataObject
     {
         $packages = $request->getPackages();
         if (!is_array($packages) || !$packages) {

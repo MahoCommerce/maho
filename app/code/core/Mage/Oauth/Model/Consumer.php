@@ -41,7 +41,7 @@ class Mage_Oauth_Model_Consumer extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $this->setUpdatedAt(Mage::app()->getLocale()->formatDateForDb('now'));
         $this->setCallbackUrl(trim((string) $this->getCallbackUrl()));
@@ -54,10 +54,9 @@ class Mage_Oauth_Model_Consumer extends Mage_Core_Model_Abstract
     /**
      * Validate data
      *
-     * @return bool
      * @throw Mage_Core_Exception|Exception   Throw exception on fail validation
      */
-    public function validate()
+    public function validate(): bool
     {
         /** @var Mage_Oauth_Model_Consumer_Validator_KeyLength $validatorLength */
         $validatorLength = Mage::getModel('oauth/consumer_validator_keyLength', ['length' => self::KEY_LENGTH]);

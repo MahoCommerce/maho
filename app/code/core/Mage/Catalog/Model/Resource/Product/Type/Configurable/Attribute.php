@@ -48,7 +48,7 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute extends Ma
      * @param Mage_Catalog_Model_Product_Type_Configurable_Attribute $attribute
      * @return $this
      */
-    public function saveLabel($attribute)
+    public function saveLabel($attribute): static
     {
         $adapter = $this->_getWriteAdapter();
 
@@ -90,7 +90,7 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute extends Ma
      * @param Mage_Catalog_Model_Product_Type_Configurable_Attribute $attribute
      * @return $this
      */
-    public function savePrices($attribute)
+    public function savePrices($attribute): static
     {
         $write      = $this->_getWriteAdapter();
         // define website id scope

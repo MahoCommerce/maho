@@ -104,9 +104,8 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
      * Check for permissions
      *
      * @param int $customerIdSession
-     * @return bool
      */
-    public function canPerformAction($customerIdSession)
+    public function canPerformAction($customerIdSession): bool
     {
         // Get the customer id from billing agreement and compare to logged in customer id
         return (int) $this->getCustomerId() === (int) $customerIdSession;
@@ -156,10 +155,8 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
 
     /**
      * Check whether can cancel billing agreement
-     *
-     * @return bool
      */
-    public function canCancel()
+    public function canCancel(): bool
     {
         return ($this->getStatus() != self::STATUS_CANCELED);
     }
@@ -179,11 +176,9 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
 
     /**
      * Validate data
-     *
-     * @return bool
      */
     #[\Override]
-    public function isValid()
+    public function isValid(): bool
     {
         $result = parent::isValid();
         if (!$this->getCustomerId()) {
@@ -204,7 +199,7 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
      *
      * @return $this
      */
-    public function importOrderPayment(Mage_Sales_Model_Order_Payment $payment)
+    public function importOrderPayment(Mage_Sales_Model_Order_Payment $payment): static
     {
         $baData = $payment->getBillingAgreementData();
 
@@ -240,9 +235,8 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
      * Check whether need to create billing agreement for customer
      *
      * @param int $customerId
-     * @return bool
      */
-    public function needToCreateForCustomer($customerId)
+    public function needToCreateForCustomer($customerId): bool
     {
         return $customerId ? count($this->getAvailableCustomerBillingAgreements($customerId)) == 0 : false;
     }
@@ -253,7 +247,7 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
      * @param int|Mage_Sales_Model_Order $orderId
      * @return $this
      */
-    public function addOrderRelation($orderId)
+    public function addOrderRelation($orderId): static
     {
         $this->_relatedOrders[] = $orderId;
         return $this;

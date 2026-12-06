@@ -82,10 +82,8 @@ class Mage_Payment_Block_Form_Cc extends Mage_Payment_Block_Form
 
     /**
      * Retrieve has verification configuration
-     *
-     * @return bool
      */
-    public function hasVerification()
+    public function hasVerification(): bool
     {
         if ($this->getMethod()) {
             $configData = $this->getMethod()->getConfigData('useccv');
@@ -98,12 +96,9 @@ class Mage_Payment_Block_Form_Cc extends Mage_Payment_Block_Form
     }
 
     /*
-    * Whether switch/solo card type available
-    */
-    /**
-     * @return bool
+     * Whether switch/solo card type available
      */
-    public function hasSsCardType()
+    public function hasSsCardType(): bool
     {
         $availableTypes = explode(',', $this->getMethod()->getConfigData('cctypes'));
         $ssPresenations = array_intersect(['SS', 'SM', 'SO'], $availableTypes);

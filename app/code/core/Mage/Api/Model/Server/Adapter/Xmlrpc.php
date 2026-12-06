@@ -27,7 +27,7 @@ class Mage_Api_Model_Server_Adapter_Xmlrpc extends \Maho\DataObject implements M
      * @return $this
      */
     #[\Override]
-    public function setHandler($handler)
+    public function setHandler($handler): static
     {
         $this->setData('handler', $handler);
         return $this;
@@ -50,7 +50,7 @@ class Mage_Api_Model_Server_Adapter_Xmlrpc extends \Maho\DataObject implements M
      * @return $this
      */
     #[\Override]
-    public function setController(Mage_Api_Controller_Action $controller)
+    public function setController(Mage_Api_Controller_Action $controller): static
     {
         $this->setData('controller', $controller);
         return $this;
@@ -82,7 +82,7 @@ class Mage_Api_Model_Server_Adapter_Xmlrpc extends \Maho\DataObject implements M
      * @return $this
      */
     #[\Override]
-    public function run()
+    public function run(): static
     {
         $apiConfigCharset = Mage::getStoreConfig('api/config/charset');
 

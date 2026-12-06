@@ -16,7 +16,7 @@ class Mage_Sales_Block_Adminhtml_Report_Filter_Form extends Mage_Adminhtml_Block
      * @return $this
      */
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         parent::_prepareForm();
         $form = $this->getForm();

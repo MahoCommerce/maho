@@ -55,11 +55,9 @@ class Mage_Sales_Block_Adminhtml_Customer_Edit_Tab_Agreement extends Mage_Sales_
 
     /**
      * Can show tab in tabs
-     *
-     * @return bool
      */
     #[\Override]
-    public function canShowTab()
+    public function canShowTab(): bool
     {
         $customer = Mage::registry('current_customer');
         return (bool) $customer->getId();
@@ -67,11 +65,9 @@ class Mage_Sales_Block_Adminhtml_Customer_Edit_Tab_Agreement extends Mage_Sales_
 
     /**
      * Tab is hidden
-     *
-     * @return bool
      */
     #[\Override]
-    public function isHidden()
+    public function isHidden(): bool
     {
         return false;
     }
@@ -87,10 +83,8 @@ class Mage_Sales_Block_Adminhtml_Customer_Edit_Tab_Agreement extends Mage_Sales_
 
     /**
      * Defines after which tab, this tab should be rendered
-     *
-     * @return string
      */
-    public function getAfter()
+    public function getAfter(): string
     {
         return 'orders';
     }

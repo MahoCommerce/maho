@@ -205,7 +205,7 @@ class Maho_PrivacyCenter_Block_Adminhtml_Request_Grid extends Mage_Adminhtml_Blo
     }
 
     #[\Override]
-    protected function _prepareMassaction()
+    protected function _prepareMassaction(): static
     {
         if (!Mage::getSingleton('admin/session')->isAllowed('customer/privacy/process')) {
             return $this;

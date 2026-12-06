@@ -37,11 +37,9 @@ class Mage_CatalogIndex_Model_Data_Grouped extends Mage_CatalogIndex_Model_Data_
 
     /**
      * Retrieve product type code
-     *
-     * @return string
      */
     #[\Override]
-    public function getTypeCode()
+    public function getTypeCode(): string
     {
         return Mage_Catalog_Model_Product_Type::TYPE_GROUPED;
     }

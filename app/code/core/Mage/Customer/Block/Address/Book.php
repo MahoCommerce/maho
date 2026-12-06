@@ -81,10 +81,7 @@ class Mage_Customer_Block_Address_Book extends Mage_Core_Block_Template
         return $this->getCustomer()->getPrimaryShippingAddress();
     }
 
-    /**
-     * @return bool
-     */
-    public function hasPrimaryAddress()
+    public function hasPrimaryAddress(): bool
     {
         return $this->getPrimaryBillingAddress() || $this->getPrimaryShippingAddress();
     }

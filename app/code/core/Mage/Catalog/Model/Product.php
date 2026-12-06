@@ -330,7 +330,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      * @throws Mage_Eav_Model_Entity_Attribute_Exception when the backend of an attribute refuses its value
      * @throws Mage_Core_Exception_Input when a date range starts after it ends
      */
-    public function validate()
+    public function validate(): static
     {
         Mage::dispatchEvent($this->_eventPrefix . '_validate_before', [$this->_eventObject => $this]);
         $this->_getResource()->validate($this);
@@ -433,7 +433,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      * @param bool $calculate
      * @return $this
      */
-    public function setPriceCalculation($calculate = true)
+    public function setPriceCalculation($calculate = true): static
     {
         $this->_calculatePrice = $calculate;
         return $this;
@@ -490,7 +490,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      * @param bool                                     $singleton Whether instance is singleton
      * @return $this
      */
-    public function setTypeInstance($instance, $singleton = false)
+    public function setTypeInstance($instance, $singleton = false): static
     {
         if ($singleton === true) {
             $this->_typeInstanceSingleton = $instance;
@@ -654,10 +654,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $attributes;
     }
 
-    /**
-     * @return string
-     */
-    public function getLinksTitle()
+    public function getLinksTitle(): string
     {
         return (string) $this->_getData('links_title');
     }
@@ -670,10 +667,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $this->_stockItem;
     }
 
-    /**
-     * @return bool
-     */
-    public function hasStockItem()
+    public function hasStockItem(): bool
     {
         return (bool) $this->_stockItem;
     }
@@ -682,7 +676,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      * @param Mage_CatalogInventory_Model_Stock_Item $stockItem
      * @return $this
      */
-    public function setStockItem($stockItem)
+    public function setStockItem($stockItem): static
     {
         $this->_stockItem = $stockItem;
         return $this;
@@ -767,9 +761,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      * If value specified, it will be set.
      *
      * @param   bool $value
-     * @return  bool
      */
-    public function canAffectOptions($value = null)
+    public function canAffectOptions($value = null): bool
     {
         if ($value !== null) {
             $this->_canAffectOptions = (bool) $value;
@@ -812,7 +805,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      * Init indexing process after product delete commit
      */
     #[\Override]
-    protected function _afterDeleteCommit()
+    protected function _afterDeleteCommit(): static
     {
         parent::_afterDeleteCommit();
 
@@ -829,7 +822,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _afterLoad()
+    protected function _afterLoad(): static
     {
         parent::_afterLoad();
         /**
@@ -886,10 +879,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Count how many tier prices we have for the product
-     *
-     * @return  int
      */
-    public function getTierPriceCount()
+    public function getTierPriceCount(): int
     {
         return $this->getPriceModel()->getTierPriceCount($this);
     }
@@ -922,7 +913,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      * @param float|null $price Price amount
      * @return $this
      */
-    public function setFinalPrice($price)
+    public function setFinalPrice($price): static
     {
         $this->_data['final_price'] = $price;
         return $this;
@@ -1391,49 +1382,39 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Is product grouped
-     *
-     * @return bool
      */
-    public function isSuperGroup()
+    public function isSuperGroup(): bool
     {
         return $this->getTypeId() == Mage_Catalog_Model_Product_Type::TYPE_GROUPED;
     }
 
     /**
      * Alias for isConfigurable()
-     *
-     * @return bool
      */
-    public function isSuperConfig()
+    public function isSuperConfig(): bool
     {
         return $this->isConfigurable();
     }
     /**
      * Check is product grouped
-     *
-     * @return bool
      */
-    public function isGrouped()
+    public function isGrouped(): bool
     {
         return $this->getTypeId() == Mage_Catalog_Model_Product_Type::TYPE_GROUPED;
     }
 
     /**
      * Check is product configurable
-     *
-     * @return bool
      */
-    public function isConfigurable()
+    public function isConfigurable(): bool
     {
         return $this->getTypeId() == Mage_Catalog_Model_Product_Type::TYPE_CONFIGURABLE;
     }
 
     /**
      * Whether product configurable or grouped
-     *
-     * @return bool
      */
-    public function isSuper()
+    public function isSuper(): bool
     {
         return $this->isConfigurable() || $this->isGrouped();
     }
@@ -1460,10 +1441,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Check Product visilbe in catalog
-     *
-     * @return bool
      */
-    public function isVisibleInCatalog()
+    public function isVisibleInCatalog(): bool
     {
         return in_array($this->getStatus(), $this->getVisibleInCatalogStatuses());
     }
@@ -1480,10 +1459,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Check Product visible in site
-     *
-     * @return bool
      */
-    public function isVisibleInSiteVisibility()
+    public function isVisibleInSiteVisibility(): bool
     {
         return in_array($this->getVisibility(), $this->getVisibleInSiteVisibilities());
     }
@@ -1504,7 +1481,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      * @param bool $value
      * @return $this
      */
-    public function setIsDuplicable($value)
+    public function setIsDuplicable($value): static
     {
         $this->_isDuplicable = (bool) $value;
         return $this;
@@ -1540,10 +1517,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Check whether the product type or stock allows to purchase the product
-     *
-     * @return bool
      */
-    public function isAvailable()
+    public function isAvailable(): bool
     {
         return $this->getTypeInstance(true)->isSalable($this)
             || Mage::helper('catalog/product')->getSkipSaleableCheck();
@@ -1590,10 +1565,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Whether product available in stock
-     *
-     * @return bool
      */
-    public function isInStock()
+    public function isInStock(): bool
     {
         return $this->getStatus() == Mage_Catalog_Model_Product_Status::STATUS_ENABLED;
     }
@@ -1628,10 +1601,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve Product URL
-     *
-     * @return string
      */
-    public function getProductUrl()
+    public function getProductUrl(): string
     {
         return $this->getUrlModel()->getProductUrl($this);
     }
@@ -1651,9 +1622,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      *
      * @param string $str
      * @param null|string $locale
-     * @return string
      */
-    public function formatUrlKey($str, $locale = null)
+    public function formatUrlKey($str, $locale = null): string
     {
         return $this->getUrlModel()->formatUrlKey($str, $locale);
     }
@@ -1732,7 +1702,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      * @return $this
      */
     #[\Override]
-    public function delete()
+    public function delete(): static
     {
         parent::delete();
         Mage::dispatchEvent($this->_eventPrefix . '_delete_after_done', [$this->_eventObject => $this]);
@@ -1784,10 +1754,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Check if product can be configured
-     *
-     * @return bool
      */
-    public function canConfigure()
+    public function canConfigure(): bool
     {
         $options = $this->getOptions();
         return !empty($options) || $this->getTypeInstance(true)->canConfigure($this);
@@ -1811,10 +1779,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve option instance
-     *
-     * @return Mage_Catalog_Model_Product_Option
      */
-    public function getOptionInstance()
+    public function getOptionInstance(): \Mage_Catalog_Model_Product_Option
     {
         if (!$this->_optionInstance) {
             $this->_optionInstance = Mage::getSingleton('catalog/product_option');
@@ -1838,7 +1804,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      *
      * @return $this
      */
-    public function addOption(Mage_Catalog_Model_Product_Option $option)
+    public function addOption(Mage_Catalog_Model_Product_Option $option): static
     {
         $this->_options[$option->getId()] = $option;
         return $this;
@@ -1924,10 +1890,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Checks if there custom option for this product
-     *
-     * @return bool
      */
-    public function hasCustomOptions()
+    public function hasCustomOptions(): bool
     {
         if (count($this->_customOptions)) {
             return true;
@@ -1983,7 +1947,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      *
      * @return int
      */
-    public function getDefaultAttributeSetId()
+    public function getDefaultAttributeSetId(): ?int
     {
         return $this->getResource()->getEntityType()->getDefaultAttributeSetId();
     }
@@ -2033,9 +1997,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      *  Check whether attribute reserved or not
      *
      *  @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute Attribute model object
-     *  @return bool
      */
-    public function isReservedAttribute($attribute)
+    public function isReservedAttribute($attribute): bool
     {
         return $attribute->getIsUserDefined()
             && in_array($attribute->getAttributeCode(), $this->getReservedAttributes());
@@ -2046,7 +2009,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      *
      * @return $this
      */
-    public function reset()
+    public function reset(): static
     {
         $this->unlockAttributes();
         $this->_clearData();
@@ -2074,7 +2037,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      * @return $this
      */
     #[\Override]
-    public function cleanModelCache()
+    public function cleanModelCache(): static
     {
         Mage::app()->cleanCache($this->getCacheIdTagsWithCategories());
         return $this;
@@ -2096,10 +2059,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Parse buyRequest into options values used by product
-     *
-     * @return \Maho\DataObject
      */
-    public function processBuyRequest(\Maho\DataObject $buyRequest)
+    public function processBuyRequest(\Maho\DataObject $buyRequest): \Maho\DataObject
     {
         $options = new \Maho\DataObject();
 
@@ -2146,7 +2107,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      *
      * @return $this
      */
-    public function prepareCustomOptions()
+    public function prepareCustomOptions(): static
     {
         foreach ($this->getCustomOptions() as $option) {
             if (!is_object($option->getProduct()) || $option->getId()) {
@@ -2163,7 +2124,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _clearReferences()
+    protected function _clearReferences(): static
     {
         $this->_clearOptionReferences();
         return $this;
@@ -2175,7 +2136,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _clearData()
+    protected function _clearData(): static
     {
         foreach ($this->_data as $data) {
             if (is_object($data) && method_exists($data, 'reset')) {
@@ -2209,7 +2170,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      *
      * @return $this
      */
-    protected function _clearOptionReferences()
+    protected function _clearOptionReferences(): static
     {
         /**
          * unload product options
@@ -2237,10 +2198,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Checks whether product has disabled status
-     *
-     * @return bool
      */
-    public function isDisabled()
+    public function isDisabled(): bool
     {
         return $this->getStatus() == Mage_Catalog_Model_Product_Status::STATUS_DISABLED;
     }
@@ -2251,7 +2210,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      * @return $this
      */
     #[\Override]
-    public function afterCommitCallback()
+    public function afterCommitCallback(): static
     {
         parent::afterCommitCallback();
 

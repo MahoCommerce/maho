@@ -55,12 +55,9 @@ class Element extends SimpleXMLElement
         return $parent;
     }
 
-    /**
-     * @return boolean
-     */
     #[\ReturnTypeWillChange]
     #[\Override]
-    public function hasChildren()
+    public function hasChildren(): bool
     {
         // children() of a node with only attributes is truthy, so count the child elements
         return ($this->children()?->count() ?? 0) > 0;
@@ -192,9 +189,8 @@ class Element extends SimpleXMLElement
      *
      * @param string $filename
      * @param int|boolean $level if false
-     * @return string
      */
-    public function asNiceXml($filename = '', $level = 0)
+    public function asNiceXml($filename = '', $level = 0): string
     {
         if (is_numeric($level)) {
             $pad = str_pad('', $level * 3, ' ', STR_PAD_LEFT);
@@ -236,9 +232,8 @@ class Element extends SimpleXMLElement
 
     /**
      * @param int $level
-     * @return string
      */
-    public function innerXml($level = 0)
+    public function innerXml($level = 0): string
     {
         $out = '';
         foreach ($this->children() as $child) {
@@ -272,9 +267,8 @@ class Element extends SimpleXMLElement
      * Appends $source to current node
      *
      * @param Element $source
-     * @return Element
      */
-    public function appendChild($source)
+    public function appendChild($source): static
     {
         if ($source->children()) {
             $child = $this->addChild($source->getName());
@@ -302,9 +296,8 @@ class Element extends SimpleXMLElement
      *
      * @param Element $source
      * @param boolean $overwrite
-     * @return Element
      */
-    public function extend($source, $overwrite = false)
+    public function extend($source, $overwrite = false): static
     {
         if (!$source instanceof Element) {
             return $this;
@@ -322,9 +315,8 @@ class Element extends SimpleXMLElement
      *
      * @param Element $source
      * @param boolean $overwrite
-     * @return Element
      */
-    public function extendChild($source, $overwrite = false)
+    public function extendChild($source, $overwrite = false): static
     {
         // this will be our new target node
         $targetChild = null;

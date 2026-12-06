@@ -23,7 +23,7 @@ class Mage_Payment_Model_Method_Cc extends Mage_Payment_Model_Method_Abstract
      * @return $this
      */
     #[\Override]
-    public function assignData($data)
+    public function assignData($data): static
     {
         if (!($data instanceof \Maho\DataObject)) {
             $data = new \Maho\DataObject($data);
@@ -49,7 +49,7 @@ class Mage_Payment_Model_Method_Cc extends Mage_Payment_Model_Method_Abstract
      * @return $this
      */
     #[\Override]
-    public function prepareSave()
+    public function prepareSave(): static
     {
         $info = $this->getInfoInstance();
         if ($this->_canSaveCc) {
@@ -68,7 +68,7 @@ class Mage_Payment_Model_Method_Cc extends Mage_Payment_Model_Method_Abstract
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function validate()
+    public function validate(): static
     {
         /*
         * calling parent validate function
@@ -153,10 +153,7 @@ class Mage_Payment_Model_Method_Cc extends Mage_Payment_Model_Method_Abstract
         return $this;
     }
 
-    /**
-     * @return bool
-     */
-    public function hasVerification()
+    public function hasVerification(): bool
     {
         $configData = $this->getConfigData('useccv');
         if (is_null($configData)) {
@@ -186,9 +183,8 @@ class Mage_Payment_Model_Method_Cc extends Mage_Payment_Model_Method_Abstract
     /**
      * @param string $expYear
      * @param string $expMonth
-     * @return bool
      */
-    protected function _validateExpDate($expYear, $expMonth)
+    protected function _validateExpDate($expYear, $expMonth): bool
     {
         $date = Mage::app()->getLocale()->utcToStore();
         if (!$expYear || !$expMonth || ((int) $date->format('Y') > $expYear)
@@ -201,9 +197,8 @@ class Mage_Payment_Model_Method_Cc extends Mage_Payment_Model_Method_Abstract
 
     /**
      * @param string $type
-     * @return bool
      */
-    public function otherCcType($type)
+    public function otherCcType($type): bool
     {
         return $type == 'OT';
     }
@@ -212,9 +207,8 @@ class Mage_Payment_Model_Method_Cc extends Mage_Payment_Model_Method_Abstract
      * Validate credit card number
      *
      * @param string $ccNumber
-     * @return  bool
      */
-    public function validateCcNum($ccNumber)
+    public function validateCcNum($ccNumber): bool
     {
         $cardNumber = strrev($ccNumber);
         $numSum = 0;
@@ -251,9 +245,8 @@ class Mage_Payment_Model_Method_Cc extends Mage_Payment_Model_Method_Abstract
      * Other credit cart type number validation
      *
      * @param string $ccNumber
-     * @return bool
      */
-    public function validateCcNumOther($ccNumber)
+    public function validateCcNumOther($ccNumber): int|false
     {
         return preg_match('/^\\d+$/', $ccNumber);
     }
@@ -262,10 +255,9 @@ class Mage_Payment_Model_Method_Cc extends Mage_Payment_Model_Method_Abstract
      * Check whether there are CC types set in configuration
      *
      * @param Mage_Sales_Model_Quote|null $quote
-     * @return bool
      */
     #[\Override]
-    public function isAvailable($quote = null)
+    public function isAvailable($quote = null): bool
     {
         return $this->getConfigData('cctypes', ($quote ? $quote->getStoreId() : null))
             && parent::isAvailable($quote);

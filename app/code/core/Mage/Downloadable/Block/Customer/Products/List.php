@@ -55,7 +55,7 @@ class Mage_Downloadable_Block_Customer_Products_List extends Mage_Core_Block_Tem
      * @return $this
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         parent::_prepareLayout();
 
@@ -119,10 +119,8 @@ class Mage_Downloadable_Block_Customer_Products_List extends Mage_Core_Block_Tem
 
     /**
      * Return true if target of link new window
-     *
-     * @return bool
      */
-    public function getIsOpenInNewWindow()
+    public function getIsOpenInNewWindow(): bool
     {
         return Mage::getStoreConfigFlag(Mage_Downloadable_Model_Link::XML_PATH_TARGET_NEW_WINDOW);
     }

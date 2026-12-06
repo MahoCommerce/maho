@@ -52,10 +52,8 @@ class Mage_Core_Model_Resource_Type_Db_Pdo_Pgsql extends Mage_Core_Model_Resourc
 
     /**
      * Retrieve DB adapter class name
-     *
-     * @return string
      */
-    protected function _getDbAdapterClassName()
+    protected function _getDbAdapterClassName(): string
     {
         return \Maho\Db\Adapter\Pdo\Pgsql::class;
     }

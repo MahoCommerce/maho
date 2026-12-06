@@ -14,9 +14,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Search_Grid_Renderer_Qty extends M
      * Returns whether this qty field must be inactive
      *
      * @param \Maho\DataObject $row
-     * @return  bool
      */
-    protected function _isInactive($row)
+    protected function _isInactive($row): bool
     {
         return $row->getTypeId() == Mage_Catalog_Model_Product_Type_Grouped::TYPE_CODE;
     }

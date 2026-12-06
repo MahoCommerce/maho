@@ -41,9 +41,8 @@ class Mage_Catalog_Model_Product_Type_Price
      *
      * @param Mage_Catalog_Model_Product $product
      * @param float|null $qty
-     * @return float
      */
-    public function getBasePrice($product, $qty = null)
+    public function getBasePrice($product, $qty = null): float
     {
         $price = (float) $product->getPrice();
         return min(
@@ -275,9 +274,8 @@ class Mage_Catalog_Model_Product_Type_Price
      * Count how many tier prices we have for the product
      *
      * @param   Mage_Catalog_Model_Product $product
-     * @return  int
      */
-    public function getTierPriceCount($product)
+    public function getTierPriceCount($product): int
     {
         $price = $product->getTierPrice();
         return count($price);
@@ -428,20 +426,16 @@ class Mage_Catalog_Model_Product_Type_Price
 
     /**
      * Check is tier price value fixed or percent of original price
-     *
-     * @return bool
      */
-    public function isTierPriceFixed()
+    public function isTierPriceFixed(): bool
     {
         return $this->isGroupPriceFixed();
     }
 
     /**
      * Check is group price value fixed or percent of original price
-     *
-     * @return bool
      */
-    public function isGroupPriceFixed()
+    public function isGroupPriceFixed(): bool
     {
         return true;
     }

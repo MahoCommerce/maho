@@ -102,7 +102,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Grid extends Ma
      * @return $this
      */
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         $allowProductTypes = [];
         foreach (Mage::helper('catalog/product_configuration')->getConfigurableAllowedTypes() as $type) {
@@ -283,10 +283,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Grid extends Ma
 
     /**
      * Retrieve Required attributes Ids (comma separated)
-     *
-     * @return string
      */
-    protected function _getRequiredAttributesIds()
+    protected function _getRequiredAttributesIds(): string
     {
         $attributesIds = [];
         /** @var Mage_Catalog_Model_Product_Type_Configurable $productType */
@@ -364,7 +362,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Grid extends Ma
      * @return $this
      */
     #[\Override]
-    protected function _afterLoadCollection()
+    protected function _afterLoadCollection(): static
     {
         parent::_afterLoadCollection();
 

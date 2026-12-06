@@ -62,11 +62,9 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_Transactions extends Mage_Adminh
 
     /**
      * Check whether tab is hidden
-     *
-     * @return bool
      */
     #[\Override]
-    public function isHidden()
+    public function isHidden(): bool
     {
         return !Mage::getSingleton('admin/session')->isAllowed('sales/transactions/fetch');
     }

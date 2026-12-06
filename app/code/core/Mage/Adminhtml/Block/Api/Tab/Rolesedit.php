@@ -41,7 +41,7 @@ class Mage_Adminhtml_Block_Api_Tab_Rolesedit extends Mage_Adminhtml_Block_Widget
         //->assign('checkedResources', join(',', $selrids));
     }
 
-    public function getEverythingAllowed()
+    public function getEverythingAllowed(): bool
     {
         return in_array('all', $this->getSelectedResources());
     }
@@ -56,7 +56,7 @@ class Mage_Adminhtml_Block_Api_Tab_Rolesedit extends Mage_Adminhtml_Block_Widget
         return Mage::helper('core')->jsonEncode($rootArray['children'] ?? []);
     }
 
-    protected function _sortTree($a, $b)
+    protected function _sortTree($a, $b): int
     {
         return $a['sort_order'] <=> $b['sort_order'];
     }

@@ -35,9 +35,8 @@ class Simple extends DataObject
      *
      * @param string $start
      * @param string $end
-     * @return Simple
      */
-    public function setTags($start, $end)
+    public function setTags($start, $end): static
     {
         $this->_startTag = $start;
         $this->_endTag = $end;
@@ -61,7 +60,7 @@ class Simple extends DataObject
      * @param string $value
      * @return string
      */
-    public function filter($value)
+    public function filter($value): ?string
     {
         return preg_replace_callback(
             '#' . $this->_startTag . '(.*?)' . $this->_endTag . '#',

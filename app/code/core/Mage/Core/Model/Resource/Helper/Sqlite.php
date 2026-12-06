@@ -15,10 +15,9 @@ class Mage_Core_Model_Resource_Helper_Sqlite extends Mage_Core_Model_Resource_He
      * Returns expression for field unification.
      *
      * @param Maho\Db\Expr|string $field
-     * @return Maho\Db\Expr
      */
     #[\Override]
-    public function castField($field)
+    public function castField($field): \Maho\Db\Expr
     {
         return $field instanceof Maho\Db\Expr ? $field : new Maho\Db\Expr($field);
     }
@@ -29,19 +28,16 @@ class Mage_Core_Model_Resource_Helper_Sqlite extends Mage_Core_Model_Resource_He
      * @param string $column
      * @param string|array<string|Maho\Db\Expr>|null $groupAliasName
      * @param string $orderBy
-     * @return Maho\Db\Expr
      */
-    public function prepareColumn($column, $groupAliasName = null, $orderBy = null)
+    public function prepareColumn($column, $groupAliasName = null, $orderBy = null): \Maho\Db\Expr
     {
         return new Maho\Db\Expr((string) $column);
     }
 
     /**
      * Returns select query with analytic functions
-     *
-     * @return string
      */
-    public function getQueryUsingAnalyticFunction(\Maho\Db\Select $select)
+    public function getQueryUsingAnalyticFunction(\Maho\Db\Select $select): string
     {
         return $select->assemble();
     }
@@ -51,9 +47,8 @@ class Mage_Core_Model_Resource_Helper_Sqlite extends Mage_Core_Model_Resource_He
      *
      * @param string $table
      * @param list<string> $fields the columns of $table that the select fills, in the order of the select
-     * @return string
      */
-    public function getInsertFromSelectUsingAnalytic(\Maho\Db\Select $select, $table, $fields)
+    public function getInsertFromSelectUsingAnalytic(\Maho\Db\Select $select, $table, $fields): string
     {
         return $select->insertFromSelect($table, $fields);
     }
@@ -75,7 +70,7 @@ class Mage_Core_Model_Resource_Helper_Sqlite extends Mage_Core_Model_Resource_He
      * @param bool $autoReset
      * @return list<string> the quoted ORDER BY terms of $select, each with its direction
      */
-    protected function _prepareOrder(\Maho\Db\Select $select, $autoReset = false)
+    protected function _prepareOrder(\Maho\Db\Select $select, $autoReset = false): array
     {
         $selectOrders = $select->getPart(Maho\Db\Select::ORDER);
         if (!$selectOrders) {
@@ -130,7 +125,7 @@ class Mage_Core_Model_Resource_Helper_Sqlite extends Mage_Core_Model_Resource_He
      * @param bool $autoReset
      * @return list<string> the quoted GROUP BY fields of $select
      */
-    protected function _prepareGroup(\Maho\Db\Select $select, $autoReset = false)
+    protected function _prepareGroup(\Maho\Db\Select $select, $autoReset = false): array
     {
         $selectGroups = $select->getPart(Maho\Db\Select::GROUP);
         if (!$selectGroups) {
@@ -156,7 +151,7 @@ class Mage_Core_Model_Resource_Helper_Sqlite extends Mage_Core_Model_Resource_He
      * @return list<string> the HAVING conditions of $select, with each column expression replaced by its alias
      * @throws Mage_Core_Exception
      */
-    protected function _prepareHaving(\Maho\Db\Select $select, $autoReset = false)
+    protected function _prepareHaving(\Maho\Db\Select $select, $autoReset = false): array
     {
         $selectHavings = $select->getPart(Maho\Db\Select::HAVING);
         if (!$selectHavings) {
@@ -270,9 +265,8 @@ class Mage_Core_Model_Resource_Helper_Sqlite extends Mage_Core_Model_Resource_He
      *
      * @param  string|Maho\Db\Expr $startDate
      * @param  string|Maho\Db\Expr $endDate
-     * @return Maho\Db\Expr
      */
-    public function getDateDiff($startDate, $endDate)
+    public function getDateDiff($startDate, $endDate): \Maho\Db\Expr
     {
         $dateDiff = "(CAST(julianday($endDate) - julianday($startDate) AS INTEGER))";
         return new Maho\Db\Expr($dateDiff);

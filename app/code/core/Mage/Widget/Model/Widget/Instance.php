@@ -196,10 +196,8 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
 
     /**
      * Check if widget instance has required data (other data depends on it)
-     *
-     * @return bool
      */
-    public function isCompleteToCreate()
+    public function isCompleteToCreate(): bool
     {
         return (bool) ($this->getType() && $this->getPackageTheme());
     }
@@ -211,7 +209,7 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
      * @param string $type
      * @return $this
      */
-    public function setType($type)
+    public function setType($type): static
     {
         $this->setData('type', $type);
         $this->_prepareType();
@@ -235,7 +233,7 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    protected function _prepareType()
+    protected function _prepareType(): static
     {
         if (str_contains((string) $this->_getData('type'), '-')) {
             $this->setData('type', str_replace('-', '/', $this->_getData('type')));
@@ -250,7 +248,7 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
      * @param string $packageTheme
      * @return $this
      */
-    public function setPackageTheme($packageTheme)
+    public function setPackageTheme($packageTheme): static
     {
         $this->setData('package_theme', $packageTheme);
         return $this;
@@ -312,7 +310,7 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    protected function _parsePackageTheme()
+    protected function _parsePackageTheme(): static
     {
         if ($this->getPackageTheme() && strpos($this->getPackageTheme(), '/')) {
             [$package, $theme] = explode('/', $this->getPackageTheme());
@@ -485,9 +483,8 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
      *
      * @param string $blockReference
      * @param string $templatePath
-     * @return string
      */
-    public function generateLayoutUpdateXml($blockReference, $templatePath = '')
+    public function generateLayoutUpdateXml($blockReference, $templatePath = ''): string
     {
         $templatePath = (string) $templatePath;
         if (!$this->isValidTemplatePath($templatePath) || !$this->isValidBlockReference($blockReference)) {
@@ -828,7 +825,7 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    protected function _cleanCache()
+    protected function _cleanCache(): static
     {
         $types = Mage::getConfig()->getNode(self::XML_NODE_RELATED_CACHE);
         if ($types) {

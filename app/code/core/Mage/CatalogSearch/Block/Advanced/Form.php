@@ -45,7 +45,7 @@ class Mage_CatalogSearch_Block_Advanced_Form extends Mage_Core_Block_Template
      * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
      * @return string
      */
-    public function getAttributeLabel($attribute)
+    public function getAttributeLabel($attribute): ?string
     {
         return $attribute->getStoreLabel();
     }
@@ -56,7 +56,7 @@ class Mage_CatalogSearch_Block_Advanced_Form extends Mage_Core_Block_Template
      * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
      * @return string
      */
-    public function getAttributeValidationClass($attribute)
+    public function getAttributeValidationClass($attribute): ?string
     {
         return $attribute->getFrontendClass();
     }
@@ -97,10 +97,8 @@ class Mage_CatalogSearch_Block_Advanced_Form extends Mage_Core_Block_Template
 
     /**
      * Count available currencies
-     *
-     * @return int
      */
-    public function getCurrencyCount()
+    public function getCurrencyCount(): int
     {
         return count($this->getAvailableCurrencies());
     }
@@ -120,9 +118,8 @@ class Mage_CatalogSearch_Block_Advanced_Form extends Mage_Core_Block_Template
      * Retrieve attribute input type
      *
      * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
-     * @return  string
      */
-    public function getAttributeInputType($attribute)
+    public function getAttributeInputType($attribute): string
     {
         $dataType   = $attribute->getBackend()->getType();
         $imputType  = $attribute->getFrontend()->getInputType();

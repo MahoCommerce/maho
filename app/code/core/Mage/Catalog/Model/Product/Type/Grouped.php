@@ -68,7 +68,7 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
      * @param string|string[] $attribute
      * @return $this
      */
-    public function setAttributesUsedInAssociatedProducts($attribute)
+    public function setAttributesUsedInAssociatedProducts($attribute): static
     {
         $this->_attributesUsedInAssociatedProducts = $attribute;
         return $this;
@@ -80,7 +80,7 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
      * @return \Maho\DataObject Object with information data
      */
     #[\Override]
-    public function getRelationInfo()
+    public function getRelationInfo(): \Maho\DataObject
     {
         $info = new \Maho\DataObject();
         $info->setTable('catalog/product_link')
@@ -172,7 +172,7 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
      * @param  Mage_Catalog_Model_Product $product
      * @return $this
      */
-    public function setSaleableStatus($product = null)
+    public function setSaleableStatus($product = null): static
     {
         $this->getProduct($product)->setData(
             $this->_keyStatusFilters,
@@ -205,7 +205,7 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
      * @throws Mage_Core_Exception_Input
      */
     #[\Override]
-    public function beforeSave($product = null)
+    public function beforeSave($product = null): static
     {
         parent::beforeSave($product);
         $product = $this->getProduct($product);
@@ -283,7 +283,7 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
      * @return $this
      */
     #[\Override]
-    public function save($product = null)
+    public function save($product = null): static
     {
         parent::save($product);
         $this->getProduct($product)->getLinkInstance()->saveGroupedLinks($this->getProduct($product));

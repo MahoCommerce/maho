@@ -31,7 +31,7 @@ class Mage_Reports_Model_Event_Observer
      * @param int $subtype
      * @return $this
      */
-    protected function _event($eventTypeId, $objectId, $subjectId = null, $subtype = 0)
+    protected function _event($eventTypeId, $objectId, $subjectId = null, $subtype = 0): static
     {
         if (is_null($subjectId)) {
             if (Mage::getSingleton('customer/session')->isLoggedIn()) {
@@ -62,7 +62,7 @@ class Mage_Reports_Model_Event_Observer
      * @return $this
      */
     #[Maho\Config\Observer('customer_login', area: 'frontend')]
-    public function customerLogin(\Maho\Event\Observer $observer)
+    public function customerLogin(\Maho\Event\Observer $observer): static
     {
         if (!Mage::getSingleton('customer/session')->isLoggedIn() || !$this->_enabledReports) {
             return $this;
@@ -89,7 +89,7 @@ class Mage_Reports_Model_Event_Observer
      * @return $this
      */
     #[Maho\Config\Observer('customer_logout', area: 'frontend')]
-    public function customerLogout(\Maho\Event\Observer $observer)
+    public function customerLogout(\Maho\Event\Observer $observer): static
     {
         if ($this->_enabledReports) {
             Mage::getModel('reports/product_index_compared')
@@ -109,7 +109,7 @@ class Mage_Reports_Model_Event_Observer
      * @return $this
      */
     #[Maho\Config\Observer('catalog_controller_product_view', area: 'frontend')]
-    public function catalogProductView(\Maho\Event\Observer $observer)
+    public function catalogProductView(\Maho\Event\Observer $observer): static
     {
         if (!$this->_enabledReports || !Mage::helper('reports')->isRecentlyViewedEnabled()) {
             return $this;
@@ -133,7 +133,7 @@ class Mage_Reports_Model_Event_Observer
      * @return $this
      */
     #[Maho\Config\Observer('catalog_product_compare_remove_product', area: 'frontend')]
-    public function catalogProductCompareRemoveProduct(\Maho\Event\Observer $observer)
+    public function catalogProductCompareRemoveProduct(\Maho\Event\Observer $observer): static
     {
         if ($this->_enabledReports) {
             Mage::getModel('reports/product_index_compared')->calculate();
@@ -150,7 +150,7 @@ class Mage_Reports_Model_Event_Observer
      * @return $this
      */
     #[Maho\Config\Observer('catalog_product_compare_item_collection_clear', area: 'frontend')]
-    public function catalogProductCompareClear(\Maho\Event\Observer $observer)
+    public function catalogProductCompareClear(\Maho\Event\Observer $observer): static
     {
         if ($this->_enabledReports) {
             Mage::getModel('reports/product_index_compared')->calculate();
@@ -167,7 +167,7 @@ class Mage_Reports_Model_Event_Observer
      * @return $this
      */
     #[Maho\Config\Observer('catalog_product_compare_add_product', area: 'frontend')]
-    public function catalogProductCompareAddProduct(\Maho\Event\Observer $observer)
+    public function catalogProductCompareAddProduct(\Maho\Event\Observer $observer): static
     {
         if (!$this->_enabledReports || !Mage::helper('reports')->isProductCompareEnabled()) {
             return $this;
@@ -189,7 +189,7 @@ class Mage_Reports_Model_Event_Observer
      * @return $this
      */
     #[Maho\Config\Observer('sales_quote_item_save_before', area: 'frontend')]
-    public function checkoutCartAddProduct(\Maho\Event\Observer $observer)
+    public function checkoutCartAddProduct(\Maho\Event\Observer $observer): static
     {
         if ($this->_enabledReports) {
             /** @var Mage_Sales_Model_Quote_Item $quoteItem */
@@ -209,7 +209,7 @@ class Mage_Reports_Model_Event_Observer
      * @return $this
      */
     #[Maho\Config\Observer('wishlist_add_product', area: 'frontend')]
-    public function wishlistAddProduct(\Maho\Event\Observer $observer)
+    public function wishlistAddProduct(\Maho\Event\Observer $observer): static
     {
         if (!$this->_enabledReports) {
             return $this;
@@ -227,7 +227,7 @@ class Mage_Reports_Model_Event_Observer
      * @return $this
      */
     #[Maho\Config\Observer('wishlist_share', area: 'frontend')]
-    public function wishlistShare(\Maho\Event\Observer $observer)
+    public function wishlistShare(\Maho\Event\Observer $observer): static
     {
         if (!$this->_enabledReports) {
             return $this;
@@ -247,7 +247,7 @@ class Mage_Reports_Model_Event_Observer
      * @return $this
      */
     #[Maho\Config\Observer('log_log_clean_after')]
-    public function eventClean(\Maho\Event\Observer $observer)
+    public function eventClean(\Maho\Event\Observer $observer): static
     {
         /** @var Mage_Reports_Model_Event $event */
         $event = Mage::getModel('reports/event');

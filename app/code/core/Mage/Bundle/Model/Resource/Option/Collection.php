@@ -46,7 +46,7 @@ class Mage_Bundle_Model_Resource_Option_Collection extends Mage_Core_Model_Resou
      * @param int $storeId
      * @return $this
      */
-    public function joinValues($storeId)
+    public function joinValues($storeId): static
     {
         $this->getSelect()
             ->joinLeft(
@@ -82,7 +82,7 @@ class Mage_Bundle_Model_Resource_Option_Collection extends Mage_Core_Model_Resou
      * @param int $productId
      * @return $this
      */
-    public function setProductIdFilter($productId)
+    public function setProductIdFilter($productId): static
     {
         $this->addFieldToFilter('main_table.parent_id', $productId);
         return $this;
@@ -93,7 +93,7 @@ class Mage_Bundle_Model_Resource_Option_Collection extends Mage_Core_Model_Resou
      *
      * @return $this
      */
-    public function setPositionOrder()
+    public function setPositionOrder(): static
     {
         $this->getSelect()->order('main_table.position asc')
             ->order('main_table.option_id asc');
@@ -135,7 +135,7 @@ class Mage_Bundle_Model_Resource_Option_Collection extends Mage_Core_Model_Resou
      *
      * @return $this
      */
-    protected function _stripSelections()
+    protected function _stripSelections(): static
     {
         foreach ($this->getItems() as $option) {
             $option->setSelections([]);
@@ -160,7 +160,7 @@ class Mage_Bundle_Model_Resource_Option_Collection extends Mage_Core_Model_Resou
      *
      * @return $this
      */
-    public function resetAllIds()
+    public function resetAllIds(): static
     {
         $this->_itemIds = null;
         return $this;

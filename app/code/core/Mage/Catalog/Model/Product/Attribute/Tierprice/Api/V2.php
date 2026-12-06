@@ -18,10 +18,9 @@ class Mage_Catalog_Model_Product_Attribute_Tierprice_Api_V2 extends Mage_Catalog
      *
      *  @param      Mage_Catalog_Model_Product $product
      *  @param      array $tierPrices
-     *  @return     array|null
      */
     #[\Override]
-    public function prepareTierPrices($product, $tierPrices = null)
+    public function prepareTierPrices($product, $tierPrices = null): ?array
     {
         if (!is_array($tierPrices)) {
             return null;

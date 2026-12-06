@@ -3,6 +3,7 @@ includes:
     - vendor/phpstan/phpstan/conf/bleedingEdge.neon
     - vendor/phpstan/phpstan-deprecation-rules/rules.neon
     - vendor/phpstan/phpstan-strict-rules/rules.neon
+    - vendor/tomasvotruba/type-coverage/config/extension.neon
 
 parameters:
     strictRules:
@@ -20,6 +21,12 @@ parameters:
         switchConditionsMatchingType: true
 
     level: 6
+    # The minimum share of typed declarations. Raise each value when a change adds types.
+    type_coverage:
+        return: 79.2
+        param: 72.6
+        property: 72.5
+        constant: 100
     tmpDir: .phpstan.cache
     reportUnmatchedIgnoredErrors: true
     checkMissingOverrideMethodAttribute: true

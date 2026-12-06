@@ -280,7 +280,7 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
      * @param string $target File path to be deleted
      * @return $this
      */
-    public function deleteFile($target)
+    public function deleteFile($target): static
     {
         $mount = $this->getMount();
         $target = $this->pathInRoot((string) $target);
@@ -351,7 +351,7 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
      * @param bool $checkFile OPTIONAL is it necessary to check file availability
      * @return string | false
      */
-    public function getThumbnailPath($filePath, $checkFile = false)
+    public function getThumbnailPath($filePath, $checkFile = false): string|false
     {
         $root = $this->getHelper()->getStorageRootPath();
         $filePath = trim(str_replace('\\', '/', (string) $filePath), '/');
@@ -374,7 +374,7 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
      * @param bool $checkFile OPTIONAL is it necessary to check file availability
      * @return string|false
      */
-    public function getThumbnailUrl($filePath, $checkFile = false)
+    public function getThumbnailUrl($filePath, $checkFile = false): false|string
     {
         $thumbPath = $this->getThumbnailPath($filePath, $checkFile);
         if ($thumbPath === false) {
@@ -389,9 +389,9 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
      *
      * @param string $source Image path to be resized
      * @param bool $keepRation Keep aspect ratio or not
-     * @return bool|string Resized filepath or false if errors were occurred
+     * @return string|false Resized filepath or false if errors were occurred
      */
-    public function resizeFile($source, $keepRation = true)
+    public function resizeFile($source, $keepRation = true): false|string
     {
         $mount = $this->getMount();
         $source = $this->pathInRoot((string) $source);
@@ -422,9 +422,9 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
      * Resize images on the fly in controller action
      *
      * @param string $filename File basename
-     * @return bool|string Thumbnail path or false for errors
+     * @return string|false Thumbnail path or false for errors
      */
-    public function resizeOnTheFly($filename)
+    public function resizeOnTheFly($filename): false|string
     {
         $filename = (string) $filename;
         if ($filename === '' || basename(str_replace('\\', '/', $filename)) !== $filename) {
@@ -441,9 +441,8 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
      * The thumbnail directory of a file, or the thumbnail root
      *
      * @param false|string $filePath Path of the file on the media mount
-     * @return string
      */
-    public function getThumbsPath($filePath = false)
+    public function getThumbsPath($filePath = false): string
     {
         if (!$filePath) {
             return $this->getThumbnailRoot();
@@ -544,9 +543,8 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
      * Simple way to check whether file is image or not based on extension
      *
      * @param string $filename
-     * @return bool
      */
-    public function isImage($filename)
+    public function isImage($filename): bool
     {
         if (!$this->hasData('_image_extensions')) {
             $this->setData('_image_extensions', $this->getAllowedExtensions('image'));

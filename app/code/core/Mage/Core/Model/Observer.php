@@ -27,7 +27,7 @@ class Mage_Core_Model_Observer
      */
     #[Maho\Config\Observer('clean_cache_by_tags', area: 'adminhtml')]
     #[Maho\Config\Observer('admin_system_config_changed_section_catalog', area: 'adminhtml')]
-    public function cleanCacheByTags(\Maho\Event\Observer $observer)
+    public function cleanCacheByTags(\Maho\Event\Observer $observer): static
     {
         $tags = $observer->getEvent()->getTags();
         if (empty($tags)) {
@@ -61,11 +61,10 @@ class Mage_Core_Model_Observer
      * Refuse to save or delete a model while a template filter evaluates an expression
      *
      * @throws Mage_Core_Exception
-     * @return Mage_Core_Model_Observer
      */
     #[Maho\Config\Observer('model_save_before')]
     #[Maho\Config\Observer('model_delete_before')]
-    public function secureVarProcessing(\Maho\Event\Observer $observer)
+    public function secureVarProcessing(\Maho\Event\Observer $observer): static
     {
         if (\Maho\Filter\Template::isProcessingVariable()) {
             Mage::throwException(Mage::helper('core')->__('Disallowed template variable method.'));

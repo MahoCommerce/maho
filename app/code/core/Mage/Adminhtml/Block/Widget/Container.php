@@ -80,7 +80,7 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
      * @param string $id
      * @return $this
      */
-    protected function _removeButton($id)
+    protected function _removeButton($id): static
     {
         foreach ($this->_buttons as $level => $buttons) {
             if (isset($buttons[$id])) {
@@ -96,7 +96,7 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
      * @param string $id
      * @return $this
      */
-    public function removeButton($id)
+    public function removeButton($id): static
     {
         return $this->_removeButton($id);
     }
@@ -109,7 +109,7 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
      * @param mixed $data
      * @return $this
      */
-    protected function _updateButton($id, $key, $data)
+    protected function _updateButton($id, $key, $data): static
     {
         foreach ($this->_buttons as $level => $buttons) {
             if (isset($buttons[$id])) {
@@ -140,7 +140,7 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
      * @param mixed $data
      * @return $this
      */
-    public function updateButton($id, $key, $data)
+    public function updateButton($id, $key, $data): static
     {
         return $this->_updateButton($id, $key, $data);
     }
@@ -161,9 +161,8 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
      * Prepare block id for button's id
      *
      * @param string $id
-     * @return string
      */
-    protected function _prepareButtonBlockId($id)
+    protected function _prepareButtonBlockId($id): string
     {
         return $id . '_button';
     }
@@ -232,30 +231,24 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
 
     /**
      * Get header CSS class
-     *
-     * @return string
      */
-    public function getHeaderCssClass()
+    public function getHeaderCssClass(): string
     {
         return 'head-' . strtr($this->_controller, '_', '-');
     }
 
     /**
      * Get header HTML
-     *
-     * @return string
      */
-    public function getHeaderHtml()
+    public function getHeaderHtml(): string
     {
         return '<h3 class="' . $this->getHeaderCssClass() . '">' . $this->getHeaderText() . '</h3>';
     }
 
     /**
      * Check if there's anything to display in footer
-     *
-     * @return bool
      */
-    public function hasFooterButtons()
+    public function hasFooterButtons(): bool
     {
         foreach ($this->_buttons as $buttons) {
             foreach ($buttons as $data) {

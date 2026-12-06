@@ -21,11 +21,10 @@ class Mage_Catalog_Model_Product_Link_Api_V2 extends Mage_Catalog_Model_Product_
      * @param int|string $linkedProductId
      * @param array $data
      * @param string|null $identifierType
-     * @return bool
      * @throws Mage_Api_Exception
      */
     #[\Override]
-    public function assign($type, $productId, $linkedProductId, $data = [], $identifierType = null)
+    public function assign($type, $productId, $linkedProductId, $data = [], $identifierType = null): bool
     {
         $typeId = $this->_getTypeId($type);
 
@@ -80,11 +79,10 @@ class Mage_Catalog_Model_Product_Link_Api_V2 extends Mage_Catalog_Model_Product_
      * @param int|string $linkedProductId
      * @param array $data
      * @param string|null $identifierType
-     * @return bool
      * @throws Mage_Api_Exception
      */
     #[\Override]
-    public function update($type, $productId, $linkedProductId, $data = [], $identifierType = null)
+    public function update($type, $productId, $linkedProductId, $data = [], $identifierType = null): bool
     {
         $typeId = $this->_getTypeId($type);
 

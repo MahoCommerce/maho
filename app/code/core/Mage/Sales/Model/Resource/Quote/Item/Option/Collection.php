@@ -44,7 +44,7 @@ class Mage_Sales_Model_Resource_Quote_Item_Option_Collection extends Mage_Core_M
      * @return $this
      */
     #[\Override]
-    protected function _afterLoad()
+    protected function _afterLoad(): static
     {
         parent::_afterLoad();
 

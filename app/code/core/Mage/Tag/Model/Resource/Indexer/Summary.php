@@ -21,7 +21,7 @@ class Mage_Tag_Model_Resource_Indexer_Summary extends Mage_Catalog_Model_Resourc
      *
      * @return $this
      */
-    public function tagSave(Mage_Index_Model_Event $event)
+    public function tagSave(Mage_Index_Model_Event $event): static
     {
         $data = $event->getNewData();
         if (empty($data['tag_reindex_tag_id'])) {
@@ -35,7 +35,7 @@ class Mage_Tag_Model_Resource_Indexer_Summary extends Mage_Catalog_Model_Resourc
      *
      * @return $this
      */
-    public function tagRelationSave(Mage_Index_Model_Event $event)
+    public function tagRelationSave(Mage_Index_Model_Event $event): static
     {
         $data = $event->getNewData();
         if (empty($data['tag_reindex_tag_id'])) {
@@ -50,7 +50,7 @@ class Mage_Tag_Model_Resource_Indexer_Summary extends Mage_Catalog_Model_Resourc
      *
      * @return $this
      */
-    public function catalogProductSave(Mage_Index_Model_Event $event)
+    public function catalogProductSave(Mage_Index_Model_Event $event): static
     {
         $data = $event->getNewData();
         if (empty($data['tag_reindex_required'])) {
@@ -70,7 +70,7 @@ class Mage_Tag_Model_Resource_Indexer_Summary extends Mage_Catalog_Model_Resourc
      *
      * @return $this
      */
-    public function catalogProductDelete(Mage_Index_Model_Event $event)
+    public function catalogProductDelete(Mage_Index_Model_Event $event): static
     {
         $data = $event->getNewData();
         if (empty($data['tag_reindex_tag_ids'])) {
@@ -84,7 +84,7 @@ class Mage_Tag_Model_Resource_Indexer_Summary extends Mage_Catalog_Model_Resourc
      *
      * @return $this
      */
-    public function catalogProductMassAction(Mage_Index_Model_Event $event)
+    public function catalogProductMassAction(Mage_Index_Model_Event $event): static
     {
         $data = $event->getNewData();
         if (empty($data['tag_reindex_tag_ids'])) {
@@ -99,7 +99,7 @@ class Mage_Tag_Model_Resource_Indexer_Summary extends Mage_Catalog_Model_Resourc
      * @return $this
      */
     #[\Override]
-    public function reindexAll()
+    public function reindexAll(): static
     {
         return $this->aggregate();
     }

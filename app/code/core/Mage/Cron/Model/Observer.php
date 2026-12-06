@@ -170,7 +170,7 @@ class Mage_Cron_Model_Observer
     /**
      * @return Mage_Cron_Model_Resource_Schedule_Collection
      */
-    public function getPendingSchedules()
+    public function getPendingSchedules(): ?\Mage_Cron_Model_Resource_Schedule_Collection
     {
         if (!$this->_pendingSchedules) {
             $this->_pendingSchedules = Mage::getModel('cron/schedule')->getCollection()
@@ -186,7 +186,7 @@ class Mage_Cron_Model_Observer
      *
      * @return $this
      */
-    public function generate()
+    public function generate(): static
     {
         /**
          * check if schedule generation is needed
@@ -273,7 +273,7 @@ class Mage_Cron_Model_Observer
      *
      * @return $this
      */
-    public function cleanup()
+    public function cleanup(): static
     {
         // check if history cleanup is needed
         $lastCleanup = Mage::app()->loadCache(self::CACHE_KEY_LAST_HISTORY_CLEANUP_AT);

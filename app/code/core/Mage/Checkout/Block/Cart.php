@@ -30,7 +30,7 @@ class Mage_Checkout_Block_Cart extends Mage_Checkout_Block_Cart_Abstract
     /**
      * @return bool
      */
-    public function hasError()
+    public function hasError(): ?bool
     {
         return $this->getQuote()->getHasError();
     }
@@ -91,10 +91,7 @@ class Mage_Checkout_Block_Cart extends Mage_Checkout_Block_Cart_Abstract
         return $url;
     }
 
-    /**
-     * @return bool
-     */
-    public function getIsVirtual()
+    public function getIsVirtual(): bool
     {
         /** @var Mage_Checkout_Helper_Cart $helper */
         $helper = $this->helper('checkout/cart');

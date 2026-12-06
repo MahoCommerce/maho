@@ -22,7 +22,7 @@ class Mage_Downloadable_Model_Resource_Sample extends Mage_Core_Model_Resource_D
      * @param Mage_Downloadable_Model_Sample $sampleObject
      * @return $this
      */
-    public function saveItemTitle($sampleObject)
+    public function saveItemTitle($sampleObject): static
     {
         $writeAdapter   = $this->_getWriteAdapter();
         $sampleTitleTable = $this->getTable('downloadable/sample_title');

@@ -119,7 +119,7 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
      * @param bool $before
      * @return $this
      */
-    public function addCss($name, $params = '', $referenceName = '*', $before = null)
+    public function addCss($name, $params = '', $referenceName = '*', $before = null): static
     {
         $this->addItem('skin_css', $name, $params, null, $referenceName, $before);
         return $this;
@@ -134,7 +134,7 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
      * @param bool $before
      * @return $this
      */
-    public function addJs($name, $params = '', $referenceName = '*', $before = null)
+    public function addJs($name, $params = '', $referenceName = '*', $before = null): static
     {
         $this->addItem('js', $name, $params, null, $referenceName, $before);
         return $this;
@@ -147,7 +147,7 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
      * @param string $href URI for linked resource
      * @return $this
      */
-    public function addLinkRel($rel, $href)
+    public function addLinkRel($rel, $href): static
     {
         $this->addItem('link_rel', $href, 'rel="' . $rel . '"');
         return $this;
@@ -171,7 +171,7 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
      * @param string|bool $before If true insert before the $referenceName instead of after
      * @return $this
      */
-    public function addItem($type, $name, $params = null, $cond = null, $referenceName = '*', $before = false)
+    public function addItem($type, $name, $params = null, $cond = null, $referenceName = '*', $before = false): static
     {
         // An empty element in layout XML skips a parameter. It arrives as an object, not as ''
         $params = (string) $params ?: null;
@@ -210,7 +210,7 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
      * @param string $name
      * @return $this
      */
-    public function removeItem($type, $name)
+    public function removeItem($type, $name): static
     {
         unset($this->_data['items'][$type . '/' . $name]);
         return $this;
@@ -218,10 +218,8 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
 
     /**
      * Get the HTML of the head items: CSS, JS, RSS links and the other elements
-     *
-     * @return string
      */
-    public function getCssJsHtml()
+    public function getCssJsHtml(): string
     {
         $items = $this->_groupItems();
 
@@ -493,7 +491,7 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
      * @param string $title
      * @return $this
      */
-    public function setTitle($title)
+    public function setTitle($title): static
     {
         $this->_data['title'] = Mage::getStoreConfig('design/head/title_prefix') . ' ' . $title
             . ' ' . Mage::getStoreConfig('design/head/title_suffix');
@@ -502,10 +500,8 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
 
     /**
      * Retrieve title element text (encoded)
-     *
-     * @return string
      */
-    public function getTitle()
+    public function getTitle(): string
     {
         if (empty($this->_data['title'])) {
             $this->_data['title'] = $this->getDefaultTitle();
@@ -649,9 +645,8 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
      * If DB file storage is on - find there, otherwise - just file_exists
      *
      * @param string $filename
-     * @return bool
      */
-    protected function _isFile($filename)
+    protected function _isFile($filename): bool
     {
         return is_file($filename);
     }

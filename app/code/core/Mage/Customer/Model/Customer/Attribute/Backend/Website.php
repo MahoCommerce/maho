@@ -11,7 +11,7 @@
 class Mage_Customer_Model_Customer_Attribute_Backend_Website extends Mage_Eav_Model_Entity_Attribute_Backend_Abstract
 {
     #[\Override]
-    public function beforeSave($object)
+    public function beforeSave($object): static
     {
         if ($object->getId()) {
             return $this;

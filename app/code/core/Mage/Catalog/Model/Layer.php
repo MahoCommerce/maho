@@ -97,7 +97,7 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
      * @param TCollection $collection
      * @return $this
      */
-    public function prepareProductCollection($collection)
+    public function prepareProductCollection($collection): static
     {
         $collection
             ->addAttributeToSelect(Mage::getSingleton('catalog/config')->getProductAttributes())
@@ -117,7 +117,7 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
      *
      * @return $this
      */
-    public function apply()
+    public function apply(): static
     {
         $stateSuffix = '';
         foreach ($this->getState()->getFilters() as $filterItem) {
@@ -158,7 +158,7 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
      * @param mixed $category
      * @return $this
      */
-    public function setCurrentCategory($category)
+    public function setCurrentCategory($category): static
     {
         if (is_numeric($category)) {
             $category = Mage::getModel('catalog/category')->load($category);

@@ -16,7 +16,7 @@ class Maho_SocialLogin_AccountController extends Mage_Core_Controller_Front_Acti
      * Force-login, same as every other customer/account/* action.
      */
     #[\Override]
-    public function preDispatch()
+    public function preDispatch(): static
     {
         parent::preDispatch();
 

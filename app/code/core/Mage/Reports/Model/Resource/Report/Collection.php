@@ -62,7 +62,7 @@ class Mage_Reports_Model_Resource_Report_Collection extends \Maho\Data\Collectio
      * @param DateTime $to
      * @return $this
      */
-    public function setInterval($from, $to)
+    public function setInterval($from, $to): static
     {
         $this->_from = $from;
         $this->_to   = $to;
@@ -187,7 +187,7 @@ class Mage_Reports_Model_Resource_Report_Collection extends \Maho\Data\Collectio
      * @param string $modelClass
      * @return $this
      */
-    public function initReport($modelClass)
+    public function initReport($modelClass): static
     {
         $this->_model = Mage::getModel('reports/report')
             ->setPageSize($this->getPageSize())
@@ -202,9 +202,8 @@ class Mage_Reports_Model_Resource_Report_Collection extends \Maho\Data\Collectio
      *
      * @param string $from
      * @param string $to
-     * @return Maho\Data\Collection
      */
-    public function getReportFull($from, $to)
+    public function getReportFull($from, $to): \Maho\Data\Collection
     {
         return $this->_model->getReportFull($this->timeShift($from), $this->timeShift($to));
     }
@@ -214,9 +213,8 @@ class Mage_Reports_Model_Resource_Report_Collection extends \Maho\Data\Collectio
      *
      * @param string $from
      * @param string $to
-     * @return Maho\Data\Collection
      */
-    public function getReport($from, $to)
+    public function getReport($from, $to): \Maho\Data\Collection
     {
         return $this->_model->getReport($this->timeShift($from), $this->timeShift($to));
     }
@@ -225,9 +223,8 @@ class Mage_Reports_Model_Resource_Report_Collection extends \Maho\Data\Collectio
      * Retrieve time shift
      *
      * @param string $datetime
-     * @return string
      */
-    public function timeShift($datetime)
+    public function timeShift($datetime): string
     {
         return Mage::app()->getLocale()
             ->storeToUtc(null, $datetime)

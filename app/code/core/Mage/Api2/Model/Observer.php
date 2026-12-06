@@ -17,7 +17,7 @@ class Mage_Api2_Model_Observer
      * Save relation of admin user to API2 role
      */
     #[Maho\Config\Observer('admin_user_save_after')]
-    public function saveAdminToRoleRelation(\Maho\Event\Observer $observer)
+    public function saveAdminToRoleRelation(\Maho\Event\Observer $observer): void
     {
         /** @var Mage_Admin_Model_User $user Object */
         $user = $observer->getObject();
@@ -41,7 +41,7 @@ class Mage_Api2_Model_Observer
      * @return $this
      */
     #[Maho\Config\Observer('catalog_entity_attribute_save_after', area: 'adminhtml')]
-    public function catalogAttributeSaveAfter(\Maho\Event\Observer $observer)
+    public function catalogAttributeSaveAfter(\Maho\Event\Observer $observer): static
     {
         /** @var Mage_Catalog_Model_Resource_Eav_Attribute $attribute */
         $attribute = $observer->getEvent()->getAttribute();
@@ -69,7 +69,7 @@ class Mage_Api2_Model_Observer
      * @param \Maho\Event\Observer $observer
      */
     #[Maho\Config\Observer('api_user_authenticated', id: 'api2_upgrade_key')]
-    public function upgradeApiKey($observer)
+    public function upgradeApiKey($observer): void
     {
         $apiKey = $observer->getEvent()->getApiKey();
         $model = $observer->getEvent()->getModel();

@@ -71,7 +71,7 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    protected function _loadIndexers()
+    protected function _loadIndexers(): static
     {
         foreach ($this->_getRegisteredIndexers() as $name => $class) {
             $this->_indexers[$name] = Mage::getSingleton($class);
@@ -146,9 +146,8 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
      * Remove index data for specifuc product
      *
      * @param   mixed $product
-     * @return  Mage_CatalogIndex_Model_Indexer
      */
-    public function cleanup($product)
+    public function cleanup($product): static
     {
         $store = $product->getNeedStoreForReindex() === true ? $this->_getStores() : null;
         $this->_getResource()->clear(true, true, true, true, true, $product, $store);
@@ -162,9 +161,8 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
      * @param   mixed $products
      * @param   mixed $attributes
      * @param   mixed $stores
-     * @return  Mage_CatalogIndex_Model_Indexer
      */
-    public function plainReindex($products = null, $attributes = null, $stores = null)
+    public function plainReindex($products = null, $attributes = null, $stores = null): static
     {
         /**
          * Check indexer flag
@@ -465,7 +463,7 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function queueIndexing()
+    public function queueIndexing(): static
     {
         Mage::getModel('catalogindex/catalog_index_flag')
             ->loadSelf()
@@ -680,10 +678,8 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve SELECT object
-     *
-     * @return Maho\Db\Select
      */
-    protected function _getSelect()
+    protected function _getSelect(): \Maho\Db\Select
     {
         return $this->_getResource()->getReadConnection()->select();
     }

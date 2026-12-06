@@ -55,7 +55,7 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
      * @param   Mage_Core_Model_Abstract|Mage_Log_Model_Visitor $visitor
      * @return  $this
      */
-    protected function _saveUrlInfo($visitor)
+    protected function _saveUrlInfo($visitor): static
     {
         $adapter    = $this->_getWriteAdapter();
         $data       = new \Maho\DataObject([
@@ -77,7 +77,7 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $visitor)
+    protected function _beforeSave(Mage_Core_Model_Abstract $visitor): static
     {
         if (!$this->_urlLoggingCondition->isAllVisitorLoggingEnabled()) {
             return $this;
@@ -94,7 +94,7 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
      * @return $this
      */
     #[\Override]
-    protected function _afterSave(Mage_Core_Model_Abstract $visitor)
+    protected function _afterSave(Mage_Core_Model_Abstract $visitor): static
     {
         if ($this->_urlLoggingCondition->isVisitorLoggingDisabled()) {
             return $this;
@@ -127,7 +127,7 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
      * @return $this
      */
     #[\Override]
-    protected function _afterLoad(Mage_Core_Model_Abstract $object)
+    protected function _afterLoad(Mage_Core_Model_Abstract $object): static
     {
         parent::_afterLoad($object);
         if ($this->_urlLoggingCondition->isVisitorLoggingDisabled()) {
@@ -150,7 +150,7 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
      * @param   Mage_Core_Model_Abstract|Mage_Log_Model_Visitor $visitor
      * @return  $this
      */
-    protected function _saveVisitorInfo($visitor)
+    protected function _saveVisitorInfo($visitor): static
     {
         /** @var Mage_Core_Helper_String $stringHelper */
         $stringHelper = Mage::helper('core/string');
@@ -186,7 +186,7 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
      * @param   Mage_Core_Model_Abstract|Mage_Log_Model_Visitor $visitor
      * @return  $this
      */
-    protected function _saveVisitorUrl($visitor)
+    protected function _saveVisitorUrl($visitor): static
     {
         $data = new \Maho\DataObject([
             'url_id'        => $visitor->getLastUrlId(),
@@ -205,7 +205,7 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
      * @param   Mage_Core_Model_Abstract|Mage_Log_Model_Visitor $visitor
      * @return  $this
      */
-    protected function _saveCustomerInfo($visitor)
+    protected function _saveCustomerInfo($visitor): static
     {
         $adapter = $this->_getWriteAdapter();
 
@@ -251,7 +251,7 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
      * @param   Mage_Core_Model_Abstract|Mage_Log_Model_Visitor $visitor
      * @return  $this
      */
-    protected function _saveQuoteInfo($visitor)
+    protected function _saveQuoteInfo($visitor): static
     {
         $adapter = $this->_getWriteAdapter();
         if ($visitor->getDoQuoteCreate()) {

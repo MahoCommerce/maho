@@ -121,9 +121,8 @@ class Mage_Customer_Model_Customer_Api extends Mage_Customer_Model_Api_Resource
      *
      * @param int $customerId
      * @param array $attributes
-     * @return array
      */
-    public function info($customerId, $attributes = null)
+    public function info($customerId, $attributes = null): array
     {
         $customer = Mage::getModel('customer/customer')->load($customerId);
 
@@ -152,9 +151,8 @@ class Mage_Customer_Model_Customer_Api extends Mage_Customer_Model_Api_Resource
      * Retrieve customers data
      *
      * @param  object|array $filters
-     * @return array
      */
-    public function items($filters)
+    public function items($filters): array
     {
         $collection = Mage::getModel('customer/customer')->getCollection()->addAttributeToSelect('*');
         /** @var Mage_Api_Helper_Data $apiHelper */
@@ -250,9 +248,8 @@ class Mage_Customer_Model_Customer_Api extends Mage_Customer_Model_Api_Resource
      *
      * @param int $customerId
      * @param array $customerData
-     * @return bool
      */
-    public function update($customerId, $customerData)
+    public function update($customerId, $customerData): bool
     {
         $customerData = $this->_prepareData($customerData);
 
@@ -280,9 +277,8 @@ class Mage_Customer_Model_Customer_Api extends Mage_Customer_Model_Api_Resource
      * Delete customer
      *
      * @param int $customerId
-     * @return bool
      */
-    public function delete($customerId)
+    public function delete($customerId): bool
     {
         $customer = Mage::getModel('customer/customer')->load($customerId);
 

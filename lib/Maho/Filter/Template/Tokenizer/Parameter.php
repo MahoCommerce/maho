@@ -39,10 +39,8 @@ class Parameter extends AbstractTokenizer
 
     /**
      * Get string value in parameters through tokenize
-     *
-     * @return string
      */
-    public function getValue()
+    public function getValue(): string
     {
         $this->next();
         $value = '';

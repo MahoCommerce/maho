@@ -17,7 +17,7 @@ class Mage_Adminhtml_Block_Uploader_Multiple extends Mage_Adminhtml_Block_Upload
     public const string DEFAULT_UPLOAD_BUTTON_ID_SUFFIX = 'upload';
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         parent::_prepareLayout();
 

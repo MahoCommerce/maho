@@ -38,7 +38,7 @@ class Mage_Sales_Model_Resource_Quote_Address_Collection extends Mage_Core_Model
      * @param int $quoteId
      * @return $this
      */
-    public function setQuoteFilter($quoteId)
+    public function setQuoteFilter($quoteId): static
     {
         $this->addFieldToFilter('quote_id', $quoteId ?: ['null' => 1]);
         return $this;
@@ -50,7 +50,7 @@ class Mage_Sales_Model_Resource_Quote_Address_Collection extends Mage_Core_Model
      * @return $this
      */
     #[\Override]
-    protected function _afterLoad()
+    protected function _afterLoad(): static
     {
         parent::_afterLoad();
 

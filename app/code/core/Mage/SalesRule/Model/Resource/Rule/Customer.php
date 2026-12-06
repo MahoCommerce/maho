@@ -24,7 +24,7 @@ class Mage_SalesRule_Model_Resource_Rule_Customer extends Mage_Core_Model_Resour
      * @param int $ruleId
      * @return $this
      */
-    public function loadByCustomerRule($rule, $customerId, $ruleId)
+    public function loadByCustomerRule($rule, $customerId, $ruleId): static
     {
         $read = $this->_getReadAdapter();
         $select = $read->select()->from($this->getMainTable())

@@ -26,7 +26,7 @@ class Mage_Core_Model_Resource_Url_Rewrite_Collection extends Mage_Core_Model_Re
      * @param bool $withAdmin
      * @return $this
      */
-    public function addStoreFilter($store, $withAdmin = true)
+    public function addStoreFilter($store, $withAdmin = true): static
     {
         if (!is_array($store)) {
             $store = [Mage::app()->getStore($store)->getId()];
@@ -46,7 +46,7 @@ class Mage_Core_Model_Resource_Url_Rewrite_Collection extends Mage_Core_Model_Re
      * @param int $productId
      * @return $this
      */
-    public function filterAllByProductId($productId)
+    public function filterAllByProductId($productId): static
     {
         $this->getSelect()
             ->where('id_path = ?', "product/{$productId}")
@@ -60,7 +60,7 @@ class Mage_Core_Model_Resource_Url_Rewrite_Collection extends Mage_Core_Model_Re
      *
      * @return $this
      */
-    public function filterAllByCategory()
+    public function filterAllByCategory(): static
     {
         $idPathExpr = $this->getConnection()->getConcatSql(["'category/'", 'category_id']);
         $this->getSelect()

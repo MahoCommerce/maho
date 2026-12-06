@@ -205,7 +205,7 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit extends Mage_Adminhtml_Blo
      *
      * @return int|string
      */
-    public function getEditMode()
+    public function getEditMode(): int|string|null
     {
         return $this->getEmailTemplate()->getId();
     }
@@ -410,7 +410,7 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit extends Mage_Adminhtml_Blo
      *
      * @return string
      */
-    public function getOrigTemplateCode()
+    public function getOrigTemplateCode(): ?string
     {
         return $this->getEmailTemplate()->getOrigTemplateCode();
     }

@@ -44,7 +44,7 @@ class Mage_Weee_Model_Total_Quote_Weee extends Mage_Tax_Model_Sales_Total_Quote_
      * @return  $this
      */
     #[\Override]
-    public function collect(Mage_Sales_Model_Quote_Address $address)
+    public function collect(Mage_Sales_Model_Quote_Address $address): static
     {
         Mage_Sales_Model_Quote_Address_Total_Abstract::collect($address);
         $items = $this->_getAddressItems($address);
@@ -267,7 +267,7 @@ class Mage_Weee_Model_Total_Quote_Weee extends Mage_Tax_Model_Sales_Total_Quote_
      * @return $this
      */
     #[\Override]
-    protected function _recalculateParent(Mage_Sales_Model_Quote_Item_Abstract $item)
+    protected function _recalculateParent(Mage_Sales_Model_Quote_Item_Abstract $item): static
     {
         return $this;
     }
@@ -303,7 +303,7 @@ class Mage_Weee_Model_Total_Quote_Weee extends Mage_Tax_Model_Sales_Total_Quote_
      * @return  $this
      */
     #[\Override]
-    public function fetch(Mage_Sales_Model_Quote_Address $address)
+    public function fetch(Mage_Sales_Model_Quote_Address $address): static
     {
         return $this;
     }
@@ -353,7 +353,7 @@ class Mage_Weee_Model_Total_Quote_Weee extends Mage_Tax_Model_Sales_Total_Quote_
      * No aggregated label for fixed product tax
      */
     #[\Override]
-    public function getLabel()
+    public function getLabel(): string
     {
         return '';
     }

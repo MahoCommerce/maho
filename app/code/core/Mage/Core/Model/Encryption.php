@@ -38,7 +38,7 @@ class Mage_Core_Model_Encryption
      * @param Mage_Core_Helper_Data $helper
      * @return $this
      */
-    public function setHelper($helper)
+    public function setHelper($helper): static
     {
         $this->_helper = $helper;
         return $this;
@@ -54,9 +54,8 @@ class Mage_Core_Model_Encryption
      *
      * @param string $password
      * @param mixed $salt
-     * @return string
      */
-    public function getHash(#[\SensitiveParameter] $password, $salt = false)
+    public function getHash(#[\SensitiveParameter] $password, $salt = false): string
     {
         if (is_int($salt)) {
             $salt = $this->_helper->getRandomString($salt);
@@ -79,9 +78,8 @@ class Mage_Core_Model_Encryption
      *
      * @param string $data
      * @param int $version
-     * @return bool|string
      */
-    public function hash(#[\SensitiveParameter] $data, $version = self::HASH_VERSION_MD5)
+    public function hash(#[\SensitiveParameter] $data, $version = self::HASH_VERSION_MD5): string
     {
         if (self::HASH_VERSION_LATEST === $version) {
             return password_hash($data, PASSWORD_DEFAULT);
@@ -100,10 +98,9 @@ class Mage_Core_Model_Encryption
      *
      * @param string $password
      * @param string $hash
-     * @return bool
      * @throws Exception
      */
-    public function validateHash(#[\SensitiveParameter] $password, #[\SensitiveParameter] $hash)
+    public function validateHash(#[\SensitiveParameter] $password, #[\SensitiveParameter] $hash): bool
     {
         if (strlen($password) > self::MAXIMUM_PASSWORD_LENGTH) {
             return false;
@@ -121,9 +118,8 @@ class Mage_Core_Model_Encryption
      * @param string $password
      * @param string $hash
      * @param int $version
-     * @return bool
      */
-    public function validateHashByVersion(#[\SensitiveParameter] $password, #[\SensitiveParameter] $hash, $version = self::HASH_VERSION_MD5)
+    public function validateHashByVersion(#[\SensitiveParameter] $password, #[\SensitiveParameter] $hash, $version = self::HASH_VERSION_MD5): bool
     {
         if ($version == self::HASH_VERSION_LATEST) {
             return password_verify($password, $hash);

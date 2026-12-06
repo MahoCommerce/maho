@@ -56,7 +56,7 @@ class Mage_Index_Model_Resource_Event_Collection extends Mage_Core_Model_Resourc
      *
      * @return $this
      */
-    protected function _joinProcessEventTable()
+    protected function _joinProcessEventTable(): static
     {
         if (!$this->getFlag('process_event_table_joined')) {
             $this->getSelect()->join(
@@ -74,7 +74,7 @@ class Mage_Index_Model_Resource_Event_Collection extends Mage_Core_Model_Resourc
      *
      * @return $this
      */
-    public function reset()
+    public function reset(): static
     {
         $this->_totalRecords = null;
         $this->_data = null;

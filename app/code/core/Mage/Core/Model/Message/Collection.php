@@ -20,20 +20,16 @@ class Mage_Core_Model_Message_Collection
 
     /**
      * Adding new message to collection
-     *
-     * @return Mage_Core_Model_Message_Collection
      */
-    public function add(Mage_Core_Model_Message_Abstract $message)
+    public function add(Mage_Core_Model_Message_Abstract $message): static
     {
         return $this->addMessage($message);
     }
 
     /**
      * Adding new message to collection
-     *
-     * @return  Mage_Core_Model_Message_Collection
      */
-    public function addMessage(Mage_Core_Model_Message_Abstract $message)
+    public function addMessage(Mage_Core_Model_Message_Abstract $message): static
     {
         $this->_messages[$message->getType()] ??= [];
         $this->_messages[$message->getType()][] = $message;
@@ -46,7 +42,7 @@ class Mage_Core_Model_Message_Collection
      *
      * @return $this
      */
-    public function clear()
+    public function clear(): static
     {
         foreach ($this->_messages as $type => $messages) {
             foreach ($messages as $id => $message) {
@@ -63,10 +59,8 @@ class Mage_Core_Model_Message_Collection
 
     /**
      * Get last added message if any
-     *
-     * @return Mage_Core_Model_Message_Abstract|null
      */
-    public function getLastAddedMessage()
+    public function getLastAddedMessage(): ?\Mage_Core_Model_Message_Abstract
     {
         return $this->_lastAddedMessage;
     }
@@ -162,10 +156,7 @@ class Mage_Core_Model_Message_Collection
         return $this->getItemsByType(Mage_Core_Model_Message::ERROR);
     }
 
-    /**
-     * @return string
-     */
-    public function toString()
+    public function toString(): string
     {
         $out = '';
         $arrItems = $this->getItems();
@@ -180,9 +171,8 @@ class Mage_Core_Model_Message_Collection
      * Retrieve messages count
      *
      * @param string|null $type
-     * @return int
      */
-    public function count($type = null)
+    public function count($type = null): int
     {
         if ($type) {
             if (isset($this->_messages[$type])) {

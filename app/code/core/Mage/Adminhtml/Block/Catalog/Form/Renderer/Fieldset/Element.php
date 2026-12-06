@@ -47,10 +47,8 @@ class Mage_Adminhtml_Block_Catalog_Form_Renderer_Fieldset_Element extends Mage_A
 
     /**
      * Check "Use default" checkbox display availability
-     *
-     * @return bool
      */
-    public function canDisplayUseDefault()
+    public function canDisplayUseDefault(): bool
     {
         if (!$attribute = $this->getAttribute()) {
             return false;
@@ -69,10 +67,8 @@ class Mage_Adminhtml_Block_Catalog_Form_Renderer_Fieldset_Element extends Mage_A
 
     /**
      * Check default value usage fact
-     *
-     * @return bool
      */
-    public function usedDefault()
+    public function usedDefault(): bool
     {
         $attributeCode = $this->getAttribute()->getAttributeCode();
         $defaultValue = $this->getDataObject()->getAttributeDefaultValue($attributeCode);
@@ -110,7 +106,7 @@ class Mage_Adminhtml_Block_Catalog_Form_Renderer_Fieldset_Element extends Mage_A
      *
      * @return $this
      */
-    public function checkFieldDisable()
+    public function checkFieldDisable(): static
     {
         if ($this->canDisplayUseDefault() && $this->usedDefault()) {
             $this->getElement()->setDisabled(true);
@@ -125,10 +121,8 @@ class Mage_Adminhtml_Block_Catalog_Form_Renderer_Fieldset_Element extends Mage_A
      * Retrieve label of attribute scope
      *
      * GLOBAL | WEBSITE | STORE
-     *
-     * @return string
      */
-    public function getScopeLabel()
+    public function getScopeLabel(): string
     {
         $html = '';
         $attribute = $this->getElement()->getEntityAttribute();
@@ -161,10 +155,8 @@ class Mage_Adminhtml_Block_Catalog_Form_Renderer_Fieldset_Element extends Mage_A
 
     /**
      * Retrieve element label html
-     *
-     * @return string
      */
-    public function getElementLabelHtml()
+    public function getElementLabelHtml(): string
     {
         $element = $this->getElement();
         $label = $element->getLabel();
@@ -186,10 +178,8 @@ class Mage_Adminhtml_Block_Catalog_Form_Renderer_Fieldset_Element extends Mage_A
 
     /**
      * Default sore ID getter
-     *
-     * @return int
      */
-    protected function _getDefaultStoreId()
+    protected function _getDefaultStoreId(): int
     {
         return Mage_Catalog_Model_Abstract::DEFAULT_STORE_ID;
     }

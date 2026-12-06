@@ -179,7 +179,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @throws Mage_Core_Exception
      * @return true
      */
-    public function authenticate($login, #[\SensitiveParameter] $password, #[\SensitiveParameter] ?string $twofaVerificationCode = null)
+    public function authenticate($login, #[\SensitiveParameter] $password, #[\SensitiveParameter] ?string $twofaVerificationCode = null): bool
     {
         $this->loadByEmail($login);
         if ($this->getConfirmation() && $this->isConfirmationRequired()) {
@@ -258,7 +258,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function loadByEmail($customerEmail)
+    public function loadByEmail($customerEmail): static
     {
         $this->_getResource()->loadByEmail($this, $customerEmail);
         return $this;
@@ -271,7 +271,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         parent::_beforeSave();
 
@@ -291,7 +291,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @return  $this
      */
     public function changePassword(#[\SensitiveParameter]
-        $newPassword)
+        $newPassword): static
     {
         $this->_getResource()->changePassword($this, $newPassword);
         return $this;
@@ -303,7 +303,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @param int $time
      * @return $this
      */
-    public function setPasswordCreatedAt($time)
+    public function setPasswordCreatedAt($time): static
     {
         $this->setData('password_created_at', $time);
         if (session_status() === PHP_SESSION_ACTIVE) {
@@ -314,10 +314,8 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
 
     /**
      * Get full customer name
-     *
-     * @return string
      */
-    public function getName()
+    public function getName(): string
     {
         $name = '';
         $config = Mage::getSingleton('eav/config');
@@ -341,7 +339,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function addAddress(Mage_Customer_Model_Address $address)
+    public function addAddress(Mage_Customer_Model_Address $address): static
     {
         $this->getAddressesCollection()->addItem($address);
         $this->getAddresses();
@@ -371,7 +369,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @return Mage_Customer_Model_Address
      * @throws Mage_Core_Exception
      */
-    public function getAddressItemById($addressId)
+    public function getAddressItemById($addressId): ?\Maho\DataObject
     {
         return $this->getAddressesCollection()->getItemById($addressId);
     }
@@ -458,7 +456,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @param string $password
      * @return $this
      */
-    public function setPassword(#[\SensitiveParameter] $password)
+    public function setPassword(#[\SensitiveParameter] $password): static
     {
         $this->setData('password', $password);
         $this->setPasswordHash($this->hashPassword($password));
@@ -611,7 +609,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @return Mage_Customer_Model_Address[]
      * @throws Mage_Core_Exception
      */
-    public function getPrimaryAddresses()
+    public function getPrimaryAddresses(): array
     {
         $addresses = [];
         $primaryBilling = $this->getPrimaryBillingAddress();
@@ -638,7 +636,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @return Mage_Customer_Model_Address[]
      * @throws Mage_Core_Exception
      */
-    public function getAdditionalAddresses()
+    public function getAdditionalAddresses(): array
     {
         $addresses = [];
         $primatyIds = $this->getPrimaryAddressIds();
@@ -652,10 +650,8 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
 
     /**
      * Check if address is primary
-     *
-     * @return bool
      */
-    public function isAddressPrimary(Mage_Customer_Model_Address $address)
+    public function isAddressPrimary(Mage_Customer_Model_Address $address): bool
     {
         if (!$address->getId()) {
             return false;
@@ -673,7 +669,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @throws Mage_Core_Exception
      * @return $this
      */
-    public function sendNewAccountEmail($type = 'registered', $backUrl = '', $storeId = '0', #[\SensitiveParameter] $password = null)
+    public function sendNewAccountEmail($type = 'registered', $backUrl = '', $storeId = '0', #[\SensitiveParameter] $password = null): static
     {
         $types = [
             'registered'   => self::XML_PATH_REGISTER_EMAIL_TEMPLATE, // welcome email, when confirmation is disabled
@@ -705,10 +701,8 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
 
     /**
      * Check if accounts confirmation is required in config
-     *
-     * @return bool
      */
-    public function isConfirmationRequired()
+    public function isConfirmationRequired(): bool
     {
         if ($this->canSkipConfirmation()) {
             return false;
@@ -732,7 +726,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function sendPasswordReminderEmail()
+    public function sendPasswordReminderEmail(): static
     {
         $storeId = $this->getStoreId();
         if (!$storeId) {
@@ -755,7 +749,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function sendChangedPasswordOrEmail()
+    public function sendChangedPasswordOrEmail(): static
     {
         $storeId = $this->getStoreId();
         if (!$storeId) {
@@ -813,7 +807,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @param string|null $customerEmail
      * @return $this
      */
-    protected function _sendEmailTemplate($template, $sender, array $templateParams = [], $storeId = null, $customerEmail = null)
+    protected function _sendEmailTemplate($template, $sender, array $templateParams = [], $storeId = null, $customerEmail = null): static
     {
         $customerEmail = $customerEmail ?: $this->getEmail();
         /** @var Mage_Core_Model_Email_Template_Mailer $mailer */
@@ -841,7 +835,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @throws Mage_Core_Exception
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function sendPasswordResetConfirmationEmail()
+    public function sendPasswordResetConfirmationEmail(): static
     {
         $storeId = Mage::app()->getStore()->getId();
         if (!$storeId) {
@@ -880,7 +874,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function sendPasswordLinkEmail(bool $isNew = false, ?int $storeId = null)
+    public function sendPasswordLinkEmail(bool $isNew = false, ?int $storeId = null): static
     {
         $storeId ??= (int) Mage::app()->getStore()->getId();
         if (!$storeId) {
@@ -1043,10 +1037,9 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * Check store availability for customer
      *
      * @param Mage_Core_Model_Store|int $store
-     * @return bool
      * @throws Mage_Core_Exception
      */
-    public function isInStore($store)
+    public function isInStore($store): bool
     {
         if ($store instanceof Mage_Core_Model_Store) {
             $storeId = $store->getId();
@@ -1120,7 +1113,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function setStore(Mage_Core_Model_Store $store)
+    public function setStore(Mage_Core_Model_Store $store): static
     {
         $this->setStoreId($store->getId());
         $this->setWebsiteId($store->getWebsite()->getId());
@@ -1307,7 +1300,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @throws Mage_Core_Exception
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function importFromTextArray(array $row)
+    public function importFromTextArray(array $row): ?static
     {
         $this->resetErrors();
         $line = $row['i'];
@@ -1486,7 +1479,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function unsetSubscription()
+    public function unsetSubscription(): static
     {
         $this->_isSubscribed = null;
         return $this;
@@ -1507,7 +1500,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @param string $error
      * @return $this
      */
-    public function addError($error)
+    public function addError($error): static
     {
         $this->_errors[] = $error;
         return $this;
@@ -1528,7 +1521,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function resetErrors()
+    public function resetErrors(): static
     {
         $this->_errors = [];
         return $this;
@@ -1562,9 +1555,8 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      *
      * @param array<string, int|string|null> $data
      * @param string $type
-     * @return bool
      */
-    public function validateAddress(array $data, $type = 'billing')
+    public function validateAddress(array $data, $type = 'billing'): bool
     {
         $fields = ['city', 'country', 'postcode', 'telephone', 'street1'];
         $usca   = ['US', 'CA'];
@@ -1612,7 +1604,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      *
      * @return int|null
      */
-    public function getCreatedAtTimestamp()
+    public function getCreatedAtTimestamp(): int|false|null
     {
         $date = $this->getCreatedAt();
         if ($date) {
@@ -1626,7 +1618,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function reset()
+    public function reset(): static
     {
         $this->setData([]);
         $this->setOrigData();
@@ -1651,7 +1643,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @param bool $value
      * @return $this
      */
-    public function setIsDeleteable($value)
+    public function setIsDeleteable($value): static
     {
         $this->_isDeleteable = (bool) $value;
         return $this;
@@ -1673,7 +1665,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @param bool $value
      * @return $this
      */
-    public function setIsReadonly($value)
+    public function setIsReadonly($value): static
     {
         $this->_isReadonly = (bool) $value;
         return $this;
@@ -1681,10 +1673,8 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
 
     /**
      * Check whether confirmation may be skipped when registering using certain email address
-     *
-     * @return bool
      */
-    public function canSkipConfirmation()
+    public function canSkipConfirmation(): bool
     {
         return $this->getId() && $this->hasSkipConfirmationIfEmail()
             && strtolower($this->getSkipConfirmationIfEmail()) === strtolower($this->getEmail());
@@ -1758,7 +1748,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function changeResetPasswordLinkToken($newResetPasswordLinkToken)
+    public function changeResetPasswordLinkToken($newResetPasswordLinkToken): static
     {
         if (!is_string($newResetPasswordLinkToken) || empty($newResetPasswordLinkToken)) {
             throw Mage::exception(
@@ -1781,7 +1771,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function changeResetPasswordLinkCustomerId($newResetPasswordLinkCustomerId)
+    public function changeResetPasswordLinkCustomerId($newResetPasswordLinkCustomerId): static
     {
         if (!is_string($newResetPasswordLinkCustomerId) || empty($newResetPasswordLinkCustomerId)) {
             throw Mage::exception(
@@ -1805,10 +1795,8 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
 
     /**
      * Check if current reset password link token is expired
-     *
-     * @return bool
      */
-    public function isResetPasswordLinkTokenExpired()
+    public function isResetPasswordLinkTokenExpired(): bool
     {
         $resetPasswordLinkToken = $this->getRpToken();
         $resetPasswordLinkTokenCreatedAt = $this->getRpTokenCreatedAt();
@@ -1836,7 +1824,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function cleanPasswordsValidationData()
+    public function cleanPasswordsValidationData(): static
     {
         $this->setData('password');
         $this->setData('password_confirmation');
@@ -1860,10 +1848,8 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve minimum length of password
-     *
-     * @return int
      */
-    public function getMinPasswordLength()
+    public function getMinPasswordLength(): int
     {
         $minLength = Mage::getStoreConfigAsInt(self::XML_PATH_MIN_PASSWORD_LENGTH);
         $absoluteMinLength = Mage_Core_Model_App::ABSOLUTE_MIN_PASSWORD_LENGTH;

@@ -133,11 +133,9 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
 
     /**
      * Import data rows.
-     *
-     * @return bool
      */
     #[\Override]
-    protected function _importData()
+    protected function _importData(): bool
     {
         /** @var Mage_Customer_Model_Customer $customer */
         $customer       = Mage::getModel('customer/customer');
@@ -272,7 +270,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
      *
      * @return $this
      */
-    protected function _initAttributes()
+    protected function _initAttributes(): static
     {
         $addrCollection = Mage::getResourceModel('customer/address_attribute_collection')
             ->addSystemHiddenFilter()
@@ -298,7 +296,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
      *
      * @return $this
      */
-    protected function _initCountryRegions()
+    protected function _initCountryRegions(): static
     {
         foreach (Mage::getResourceModel('directory/region_collection') as $regionRow) {
             $countryNormalized = strtolower($regionRow['country_id']);
@@ -401,9 +399,8 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
      *
      * @static
      * @param string $attrCode
-     * @return string
      */
-    public static function getColNameForAttrCode($attrCode)
+    public static function getColNameForAttrCode($attrCode): string
     {
         return self::COL_NAME_PREFIX . $attrCode;
     }
@@ -421,11 +418,9 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
 
     /**
      * EAV entity type code getter.
-     *
-     * @return string
      */
     #[\Override]
-    public function getEntityTypeCode()
+    public function getEntityTypeCode(): string
     {
         return 'customer_address';
     }
@@ -434,10 +429,9 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
      * Is attribute contains particular data (not plain entity attribute).
      *
      * @param string $attrCode
-     * @return bool
      */
     #[\Override]
-    public function isAttributeParticular($attrCode)
+    public function isAttributeParticular($attrCode): bool
     {
         return isset($this->_attributes[$attrCode]) || in_array($attrCode, $this->_particularAttributes);
     }

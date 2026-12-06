@@ -25,7 +25,7 @@ class Mage_SalesRule_Model_Observer
      */
     // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps
     #[Maho\Config\Observer('sales_order_place_before')]
-    public function sales_order_beforePlace($observer)
+    public function sales_order_beforePlace($observer): static
     {
         /** @var Mage_Sales_Model_Order $order */
         $order = $observer->getEvent()->getOrder();
@@ -45,7 +45,7 @@ class Mage_SalesRule_Model_Observer
      */
     // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps
     #[Maho\Config\Observer('sales_order_place_after')]
-    public function sales_order_afterPlace($observer)
+    public function sales_order_afterPlace($observer): static
     {
         /** @var Mage_Sales_Model_Order $order */
         $order = $observer->getEvent()->getOrder();
@@ -176,7 +176,7 @@ class Mage_SalesRule_Model_Observer
      * @return $this
      */
     #[Maho\Config\CronJob('aggregate_sales_report_coupons_data', configPath: 'reports/crontab/coupons_expr')]
-    public function aggregateSalesReportCouponsData($schedule)
+    public function aggregateSalesReportCouponsData($schedule): static
     {
         $date = Mage::app()->getLocale()->utcToStore()->modify('-25 hours');
         Mage::getResourceModel('salesrule/report_rule')->aggregate($date);
@@ -190,7 +190,7 @@ class Mage_SalesRule_Model_Observer
      * @param string $attributeCode
      * @return $this
      */
-    protected function _checkSalesRulesAvailability($attributeCode)
+    protected function _checkSalesRulesAvailability($attributeCode): static
     {
         /** @var Mage_SalesRule_Model_Resource_Rule_Collection $collection */
         $collection = Mage::getResourceModel('salesrule/rule_collection')
@@ -245,7 +245,7 @@ class Mage_SalesRule_Model_Observer
      * @return $this
      */
     #[Maho\Config\Observer('catalog_entity_attribute_save_after', area: 'adminhtml')]
-    public function catalogAttributeSaveAfter(\Maho\Event\Observer $observer)
+    public function catalogAttributeSaveAfter(\Maho\Event\Observer $observer): static
     {
         /** @var Mage_Catalog_Model_Entity_Attribute $attribute */
         $attribute = $observer->getEvent()->getAttribute();
@@ -263,7 +263,7 @@ class Mage_SalesRule_Model_Observer
      * @return $this
      */
     #[Maho\Config\Observer('catalog_entity_attribute_delete_after', area: 'adminhtml')]
-    public function catalogAttributeDeleteAfter(\Maho\Event\Observer $observer)
+    public function catalogAttributeDeleteAfter(\Maho\Event\Observer $observer): static
     {
         /** @var Mage_Catalog_Model_Entity_Attribute $attribute */
         $attribute = $observer->getEvent()->getAttribute();
@@ -280,7 +280,7 @@ class Mage_SalesRule_Model_Observer
      * @return $this
      */
     #[Maho\Config\Observer('sales_quote_config_get_product_attributes')]
-    public function addProductAttributes(\Maho\Event\Observer $observer)
+    public function addProductAttributes(\Maho\Event\Observer $observer): static
     {
         /** @var \Maho\DataObject $attributesTransfer */
         $attributesTransfer = $observer->getEvent()->getAttributes();
@@ -305,7 +305,7 @@ class Mage_SalesRule_Model_Observer
      * @return $this
      */
     #[Maho\Config\Observer('sales_convert_quote_to_order')]
-    public function addSalesRuleNameToOrder($observer)
+    public function addSalesRuleNameToOrder($observer): static
     {
         /** @var Mage_Sales_Model_Order $order */
         $order = $observer->getOrder();

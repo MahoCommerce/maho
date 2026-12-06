@@ -81,7 +81,7 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
      * @param int $storeId
      * @return $this
      */
-    public function setStoreId($storeId)
+    public function setStoreId($storeId): static
     {
         $this->_storeId = $storeId;
         return $this;
@@ -100,7 +100,7 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
     /**
      * @return $this
      */
-    public function loadAttributeSets()
+    public function loadAttributeSets(): static
     {
         if ($this->_attributeSetsById) {
             return $this;
@@ -160,7 +160,7 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
     /**
      * @return $this
      */
-    public function loadAttributeGroups()
+    public function loadAttributeGroups(): static
     {
         if ($this->_attributeGroupsById) {
             return $this;
@@ -222,7 +222,7 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
     /**
      * @return $this
      */
-    public function loadProductTypes()
+    public function loadProductTypes(): static
     {
         if ($this->_productTypesById) {
             return $this;

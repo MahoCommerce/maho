@@ -12,10 +12,8 @@ class Mage_Catalog_Model_Observer
 {
     /**
      * Process catalog ata related with store data changes
-     *
-     * @return  Mage_Catalog_Model_Observer
      */
-    public function storeEdit(\Maho\Event\Observer $observer)
+    public function storeEdit(\Maho\Event\Observer $observer): static
     {
         /** @var Mage_Core_Model_Store $store */
         $store = $observer->getEvent()->getStore();
@@ -28,10 +26,8 @@ class Mage_Catalog_Model_Observer
 
     /**
      * Process catalog data related with new store
-     *
-     * @return  Mage_Catalog_Model_Observer
      */
-    public function storeAdd(\Maho\Event\Observer $observer)
+    public function storeAdd(\Maho\Event\Observer $observer): static
     {
         /** @var Mage_Core_Model_Store $store */
         $store = $observer->getEvent()->getStore();
@@ -103,7 +99,7 @@ class Mage_Catalog_Model_Observer
      * @return $this
      */
     #[Maho\Config\Observer('log_log_clean_after')]
-    public function catalogProductCompareClean(\Maho\Event\Observer $observer)
+    public function catalogProductCompareClean(\Maho\Event\Observer $observer): static
     {
         Mage::getModel('catalog/product_compare_item')->clean();
         return $this;
@@ -214,9 +210,8 @@ class Mage_Catalog_Model_Observer
      * Checks whether category belongs to active category's path
      *
      * @param \Maho\Data\Tree\Node $category
-     * @return bool
      */
-    protected function _isActiveMenuCategory($category)
+    protected function _isActiveMenuCategory($category): bool
     {
         $catalogLayer = Mage::getSingleton('catalog/layer');
         if (!$catalogLayer) {
@@ -238,7 +233,7 @@ class Mage_Catalog_Model_Observer
      * @return $this
      */
     #[Maho\Config\Observer('adminhtml_product_attribute_types', area: 'adminhtml')]
-    public function addFileAttributeType(\Maho\Event\Observer $observer)
+    public function addFileAttributeType(\Maho\Event\Observer $observer): static
     {
         $response = $observer->getEvent()->getResponse();
         $types = $response->getTypes();
@@ -270,7 +265,7 @@ class Mage_Catalog_Model_Observer
      * @return $this
      */
     #[Maho\Config\Observer('adminhtml_catalog_product_edit_element_types', area: 'adminhtml')]
-    public function addFileElementType(\Maho\Event\Observer $observer)
+    public function addFileElementType(\Maho\Event\Observer $observer): static
     {
         $response = $observer->getEvent()->getResponse();
         $types = $response->getTypes();

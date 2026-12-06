@@ -47,9 +47,8 @@ class Mage_Bundle_Block_Adminhtml_Sales_Order_Items_Renderer extends Mage_Adminh
 
     /**
      * @param Mage_Sales_Model_Order_Item|Mage_Sales_Model_Order_DocumentItemInterface|null $item
-     * @return bool
      */
-    public function isShipmentSeparately($item = null)
+    public function isShipmentSeparately($item = null): bool
     {
         if ($item) {
             if ($item->getOrderItem()) {
@@ -88,9 +87,8 @@ class Mage_Bundle_Block_Adminhtml_Sales_Order_Items_Renderer extends Mage_Adminh
 
     /**
      * @param Mage_Sales_Model_Order_Item|Mage_Sales_Model_Order_DocumentItemInterface|null $item
-     * @return bool
      */
-    public function isChildCalculated($item = null)
+    public function isChildCalculated($item = null): bool
     {
         if ($item) {
             if ($item->getOrderItem()) {
@@ -197,9 +195,8 @@ class Mage_Bundle_Block_Adminhtml_Sales_Order_Items_Renderer extends Mage_Adminh
 
     /**
      * @param Mage_Sales_Model_Order_Invoice_Item $item
-     * @return bool
      */
-    public function canShowPriceInfo($item)
+    public function canShowPriceInfo($item): bool
     {
         if (($item->getOrderItem()->getParentItem() && $this->isChildCalculated())
                 || (!$item->getOrderItem()->getParentItem() && !$this->isChildCalculated())

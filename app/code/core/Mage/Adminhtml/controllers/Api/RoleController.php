@@ -15,7 +15,7 @@ class Mage_Adminhtml_Api_RoleController extends Mage_Adminhtml_Controller_Action
 {
     public const string ADMIN_RESOURCE = 'system/api/roles';
 
-    protected function _initAction()
+    protected function _initAction(): static
     {
         $this->loadLayout();
         $this->_setActiveMenu('system/api/soap/roles');
@@ -186,7 +186,7 @@ class Mage_Adminhtml_Api_RoleController extends Mage_Adminhtml_Controller_Action
         $this->getResponse()->setBody($this->getLayout()->createBlock('adminhtml/api_role_grid_user')->toHtml());
     }
 
-    protected function _deleteUserFromRole($userId, $roleId)
+    protected function _deleteUserFromRole($userId, $roleId): bool
     {
         try {
             Mage::getModel('api/user')
@@ -199,7 +199,7 @@ class Mage_Adminhtml_Api_RoleController extends Mage_Adminhtml_Controller_Action
         return true;
     }
 
-    protected function _addUserToRole($userId, $roleId)
+    protected function _addUserToRole($userId, $roleId): bool
     {
         $user = Mage::getModel('api/user')->load($userId);
         $user->setRoleId($roleId)->setUserId($userId);

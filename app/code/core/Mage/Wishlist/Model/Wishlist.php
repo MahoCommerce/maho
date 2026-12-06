@@ -73,7 +73,7 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
      * Save related items
      */
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         parent::_afterSave();
         if ($this->_itemCollection !== null) {
@@ -96,7 +96,7 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
      * @param bool $create Create wishlist if don't exists
      * @return $this
      */
-    public function loadByCustomer($customer, $create = false)
+    public function loadByCustomer($customer, $create = false): static
     {
         if ($customer instanceof Mage_Customer_Model_Customer) {
             $customerId = $customer->getId();
@@ -155,7 +155,7 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
      *
      * @return  $this
      */
-    public function setStore(Mage_Core_Model_Store $store)
+    public function setStore(Mage_Core_Model_Store $store): static
     {
         if ($this->getStoreId() != $store->getId()) {
             $this->setStoreId($store->getId());
@@ -199,7 +199,7 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function generateSharingCode()
+    public function generateSharingCode(): static
     {
         $this->setSharingCode($this->_getSharingRandomCode());
         return $this;
@@ -217,10 +217,8 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve wishlist has salable item(s)
-     *
-     * @return bool
      */
-    public function isSalable()
+    public function isSalable(): bool
     {
         foreach ($this->getItemsCollection() as $item) {
             if ($item->getProduct()->getIsSalable()) {
@@ -234,9 +232,8 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
      * Check customer is owner this wishlist
      *
      * @param int $customerId
-     * @return bool
      */
-    public function isOwner($customerId)
+    public function isOwner($customerId): bool
     {
         return $customerId == $this->getCustomerId();
     }
@@ -391,7 +388,7 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function removeAllItems()
+    public function removeAllItems(): static
     {
         foreach ($this->getItemsCollection() as $itemId => $item) {
             if (is_null($item->getId())) {
@@ -408,7 +405,7 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
      *
      * @return  $this
      */
-    public function addItem(Mage_Wishlist_Model_Item $item)
+    public function addItem(Mage_Wishlist_Model_Item $item): static
     {
         $item->setWishlist($this);
         if (!$item->getId()) {

@@ -24,7 +24,7 @@ final class CouponProvider extends \Maho\ApiPlatform\Provider
     protected array $defaultSort = ['coupon_id' => 'DESC'];
 
     #[\Override]
-    protected function provideItem(int|string $id): Resource
+    protected function provideItem(int|string $id): \Mage\SalesRule\Api\Coupon
     {
         /** @var \Mage_SalesRule_Service_Rule $service */
         $service = \Mage::getService('salesrule/rule');

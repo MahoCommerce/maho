@@ -31,7 +31,7 @@ class Maho_Blog_Model_Resource_Category extends Maho_Blog_Model_Resource_Abstrac
      * @return list<string>
      */
     #[\Override]
-    protected function _getDefaultAttributes()
+    protected function _getDefaultAttributes(): array
     {
         return [
             'entity_type_id',

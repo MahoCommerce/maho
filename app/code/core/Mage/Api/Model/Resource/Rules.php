@@ -22,7 +22,7 @@ class Mage_Api_Model_Resource_Rules extends Mage_Core_Model_Resource_Db_Abstract
     /**
      * Save rule
      */
-    public function saveRel(Mage_Api_Model_Rules $rule)
+    public function saveRel(Mage_Api_Model_Rules $rule): void
     {
         $permission = '';
         $adapter = $this->_getWriteAdapter();
@@ -67,7 +67,7 @@ class Mage_Api_Model_Resource_Rules extends Mage_Core_Model_Resource_Db_Abstract
      *
      * @return $this
      */
-    public function setResourceIdAsIdFieldName()
+    public function setResourceIdAsIdFieldName(): static
     {
         $this->_idFieldName = 'resource_id';
         return $this;

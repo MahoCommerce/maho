@@ -33,7 +33,7 @@ class Mage_Core_Model_Cookie
      * @param bool|int|Mage_Core_Model_Store|null|string $store
      * @return $this
      */
-    public function setStore($store)
+    public function setStore($store): static
     {
         $this->_store = Mage::app()->getStore($store);
         return $this;
@@ -86,10 +86,8 @@ class Mage_Core_Model_Cookie
 
     /**
      * Retrieve Config Domain for cookie
-     *
-     * @return string
      */
-    public function getConfigDomain()
+    public function getConfigDomain(): string
     {
         return (string) Mage::getStoreConfig(self::XML_PATH_COOKIE_DOMAIN, $this->getStore());
     }
@@ -110,10 +108,8 @@ class Mage_Core_Model_Cookie
 
     /**
      * Retrieve cookie lifetime
-     *
-     * @return int
      */
-    public function getLifetime()
+    public function getLifetime(): int
     {
         return $this->_lifetime ?? self::DEFAULT_COOKIE_LIFETIME;
     }
@@ -124,7 +120,7 @@ class Mage_Core_Model_Cookie
      * @param int $lifetime
      * @return $this
      */
-    public function setLifetime($lifetime)
+    public function setLifetime($lifetime): static
     {
         $this->_lifetime = (int) $lifetime;
         return $this;
@@ -132,10 +128,8 @@ class Mage_Core_Model_Cookie
 
     /**
      * Retrieve use HTTP only flag
-     *
-     * @return bool|null
      */
-    public function getHttponly()
+    public function getHttponly(): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_COOKIE_HTTPONLY, $this->getStore());
     }
@@ -187,7 +181,7 @@ class Mage_Core_Model_Cookie
      * @param string $sameSite
      * @return $this
      */
-    public function set($name, $value, $period = null, $path = null, $domain = null, $secure = null, $httponly = null, $sameSite = null)
+    public function set($name, $value, $period = null, $path = null, $domain = null, $secure = null, $httponly = null, $sameSite = null): static
     {
         /**
          * Check headers sent
@@ -234,7 +228,7 @@ class Mage_Core_Model_Cookie
      * @param string $sameSite
      * @return $this
      */
-    public function renew($name, $period = null, $path = null, $domain = null, $secure = null, $httponly = null, $sameSite = null)
+    public function renew($name, $period = null, $path = null, $domain = null, $secure = null, $httponly = null, $sameSite = null): static
     {
         $value = $this->_getRequest()->getCookie($name, false);
         if ($value !== false) {
@@ -265,7 +259,7 @@ class Mage_Core_Model_Cookie
      * @param string $sameSite
      * @return $this
      */
-    public function delete($name, $path = null, $domain = null, $secure = null, $httponly = null, $sameSite = null)
+    public function delete($name, $path = null, $domain = null, $secure = null, $httponly = null, $sameSite = null): static
     {
         return $this->set($name, '', null, $path, $domain, $secure, $httponly, $sameSite);
     }

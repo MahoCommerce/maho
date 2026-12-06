@@ -87,9 +87,8 @@ class Mage_Checkout_Block_Cart_Totals extends Mage_Checkout_Block_Cart_Abstract
      *
      * @param   null|string $area
      * @param   int $colspan
-     * @return  string
      */
-    public function renderTotals($area = null, $colspan = 1)
+    public function renderTotals($area = null, $colspan = 1): string
     {
         $html = '';
         foreach ($this->getTotals() as $total) {
@@ -103,10 +102,8 @@ class Mage_Checkout_Block_Cart_Totals extends Mage_Checkout_Block_Cart_Abstract
 
     /**
      * Check if we have display grand total in base currency
-     *
-     * @return bool
      */
-    public function needDisplayBaseGrandtotal()
+    public function needDisplayBaseGrandtotal(): bool
     {
         $quote  = $this->getQuote();
         if ($quote->getBaseCurrencyCode() != $quote->getQuoteCurrencyCode()) {
@@ -117,10 +114,8 @@ class Mage_Checkout_Block_Cart_Totals extends Mage_Checkout_Block_Cart_Abstract
 
     /**
      * Get formatted in base currency base grand total value
-     *
-     * @return string
      */
-    public function displayBaseGrandtotal()
+    public function displayBaseGrandtotal(): string
     {
         $firstTotal = reset($this->_totals);
         if ($firstTotal) {

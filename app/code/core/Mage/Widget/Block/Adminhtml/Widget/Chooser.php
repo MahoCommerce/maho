@@ -111,21 +111,17 @@ class Mage_Widget_Block_Adminhtml_Widget_Chooser extends Mage_Adminhtml_Block_Te
 
     /**
      * Flag to indicate include hidden field before chooser or not
-     *
-     * @return bool
      */
-    public function getHiddenEnabled()
+    public function getHiddenEnabled(): bool
     {
         return $this->hasData('hidden_enabled') ? (bool) $this->_getData('hidden_enabled') : true;
     }
 
     /**
      * Return chooser HTML and init scripts
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         $element   = $this->getElement();
         /** @var \Maho\Data\Form\Element\Fieldset $fieldset */

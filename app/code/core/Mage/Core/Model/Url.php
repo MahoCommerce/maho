@@ -137,9 +137,8 @@ class Mage_Core_Model_Url extends \Maho\DataObject
      * Initialize object data from retrieved url
      *
      * @param   string $url
-     * @return  Mage_Core_Model_Url
      */
-    public function parseUrl($url)
+    public function parseUrl($url): static
     {
         $data = parse_url($url);
         $parts = [
@@ -162,10 +161,8 @@ class Mage_Core_Model_Url extends \Maho\DataObject
 
     /**
      * Retrieve default controller name
-     *
-     * @return string
      */
-    public function getDefaultControllerName()
+    public function getDefaultControllerName(): string
     {
         return self::DEFAULT_CONTROLLER_NAME;
     }
@@ -176,7 +173,7 @@ class Mage_Core_Model_Url extends \Maho\DataObject
      * @param bool $flag
      * @return $this
      */
-    public function setUseUrlCache($flag)
+    public function setUseUrlCache($flag): static
     {
         $this->setData('use_url_cache', $flag);
         return $this;
@@ -188,7 +185,7 @@ class Mage_Core_Model_Url extends \Maho\DataObject
      * @param string $name
      * @return $this
      */
-    public function setRouteFrontName($name)
+    public function setRouteFrontName($name): static
     {
         $this->setData('route_front_name', $name);
         return $this;
@@ -196,10 +193,8 @@ class Mage_Core_Model_Url extends \Maho\DataObject
 
     /**
      * Retrieve default action name
-     *
-     * @return string
      */
-    public function getDefaultActionName()
+    public function getDefaultActionName(): string
     {
         return self::DEFAULT_ACTION_NAME;
     }
@@ -226,7 +221,7 @@ class Mage_Core_Model_Url extends \Maho\DataObject
      *
      * @return $this
      */
-    public function setRequest(Mage_Core_Controller_Request_Http $request)
+    public function setRequest(Mage_Core_Controller_Request_Http $request): static
     {
         $this->_request = $request;
         return $this;
@@ -295,7 +290,7 @@ class Mage_Core_Model_Url extends \Maho\DataObject
      * @param mixed $data
      * @return $this
      */
-    public function setStore($data)
+    public function setStore($data): static
     {
         $this->setData('store', Mage::app()->getStore($data));
         return $this;
@@ -393,10 +388,8 @@ class Mage_Core_Model_Url extends \Maho\DataObject
 
     /**
      * Retrieve action path
-     *
-     * @return string
      */
-    public function getActionPath()
+    public function getActionPath(): string
     {
         if (!$this->getRouteName()) {
             return '';
@@ -828,7 +821,7 @@ class Mage_Core_Model_Url extends \Maho\DataObject
      *
      * @return $this
      */
-    public function purgeQueryParams()
+    public function purgeQueryParams(): static
     {
         $this->unsetData('query');
         $this->unsetData('query_params');
@@ -1029,10 +1022,8 @@ class Mage_Core_Model_Url extends \Maho\DataObject
 
     /**
      * Check if users originated URL is one of the domain URLs assigned to stores
-     *
-     * @return bool
      */
-    public function isOwnOriginUrl()
+    public function isOwnOriginUrl(): bool
     {
         $storeDomains = [];
         $httpReferer = Mage::app()->getFrontController()->getRequest()->getServer('HTTP_REFERER');

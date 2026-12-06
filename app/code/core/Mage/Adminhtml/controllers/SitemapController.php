@@ -23,7 +23,7 @@ class Mage_Adminhtml_SitemapController extends Mage_Adminhtml_Controller_Action
      *
      * @return $this
      */
-    protected function _initAction()
+    protected function _initAction(): static
     {
         // load layout, set active menu and breadcrumbs
         $this->loadLayout()

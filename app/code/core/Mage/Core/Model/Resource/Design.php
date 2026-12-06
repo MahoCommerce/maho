@@ -85,9 +85,8 @@ class Mage_Core_Model_Resource_Design extends Mage_Core_Model_Resource_Db_Abstra
      * @param string|null $dateFrom
      * @param string|null $dateTo
      * @param int $currentId
-     * @return bool
      */
-    protected function _checkIntersection($storeId, $dateFrom, $dateTo, $currentId)
+    protected function _checkIntersection($storeId, $dateFrom, $dateTo, $currentId): bool
     {
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()

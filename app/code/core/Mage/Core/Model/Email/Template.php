@@ -64,7 +64,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
      *
      * @return  $this
      */
-    public function setTemplateFilter(Mage_Core_Model_Email_Template_Filter $filter)
+    public function setTemplateFilter(Mage_Core_Model_Email_Template_Filter $filter): static
     {
         $this->_templateFilter = $filter;
         return $this;
@@ -72,10 +72,8 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
 
     /**
      * Get filter object for template processing logi
-     *
-     * @return Mage_Core_Model_Email_Template_Filter
      */
-    public function getTemplateFilter()
+    public function getTemplateFilter(): \Mage_Core_Model_Email_Template_Filter
     {
         if (empty($this->_templateFilter)) {
             $this->_templateFilter = Mage::getModel('core/email_template_filter');
@@ -91,7 +89,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
      * @param   string $templateCode
      * @return   $this
      */
-    public function loadByCode($templateCode)
+    public function loadByCode($templateCode): static
     {
         $this->addData($this->getResource()->loadByCode($templateCode));
         return $this;
@@ -104,7 +102,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
      * @param string $locale
      * @return $this
      */
-    public function loadDefault($templateId, $locale = null)
+    public function loadDefault($templateId, $locale = null): static
     {
         $defaultTemplates = self::getDefaultTemplates();
         if (!isset($defaultTemplates[$templateId])) {
@@ -151,7 +149,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
      *
      * @return array<string, DefaultTemplate>
      */
-    public static function getDefaultTemplates()
+    public static function getDefaultTemplates(): array
     {
         if (self::$_defaultTemplates === null) {
             self::$_defaultTemplates = [];
@@ -173,7 +171,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
      *
      * @return list<array{value: string, label: string}>
      */
-    public static function getDefaultTemplatesAsOptionsArray()
+    public static function getDefaultTemplatesAsOptionsArray(): array
     {
         $options = [
             ['value' => '', 'label' => ''],
@@ -196,7 +194,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
      * return int|null
      */
     #[\Override]
-    public function getId()
+    public function getId(): int|string|null
     {
         return $this->getTemplateId();
     }
@@ -214,10 +212,8 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
 
     /**
      * Return true if this template can be used for sending queue as main template
-     *
-     * @return bool
      */
-    public function isValidForSend()
+    public function isValidForSend(): bool
     {
         return $this->getSenderName()
             && $this->getSenderEmail()
@@ -455,7 +451,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
      *
      * @return  $this
      */
-    public function sendTransactional($templateId, $sender, #[\SensitiveParameter] $email, $name, $vars = [], $storeId = null)
+    public function sendTransactional($templateId, $sender, #[\SensitiveParameter] $email, $name, $vars = [], $storeId = null): static
     {
         $this->setSentSuccess(false);
         if (($storeId === null) && $this->getDesignConfig()->getStore()) {
@@ -511,7 +507,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
      * @param string|list<string> $bcc
      * @return $this
      */
-    public function addBcc($bcc)
+    public function addBcc($bcc): static
     {
         if (is_array($bcc)) {
             foreach ($bcc as $email) {
@@ -529,7 +525,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
      * @param Mage_Core_Model_Email_Attachment[] $attachments
      * @return $this
      */
-    public function setAttachments(array $attachments)
+    public function setAttachments(array $attachments): static
     {
         $this->_attachments = $attachments;
         return $this;
@@ -538,7 +534,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
     /**
      * @return Mage_Core_Model_Email_Attachment[]
      */
-    public function getAttachments()
+    public function getAttachments(): array
     {
         return $this->_attachments;
     }
@@ -549,7 +545,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
      * @param string $email
      * @return $this
      */
-    public function setReturnPath(#[\SensitiveParameter] $email)
+    public function setReturnPath(#[\SensitiveParameter] $email): static
     {
         $this->_returnPathEmail = $email;
         return $this;
@@ -561,7 +557,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
      * @param string $email
      * @return $this
      */
-    public function setReplyTo(#[\SensitiveParameter] $email)
+    public function setReplyTo(#[\SensitiveParameter] $email): static
     {
         $this->_replyToEmail = $email;
         return $this;
@@ -573,7 +569,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
      * @param string $variablesString
      * @return array<array-key, mixed> the decoded JSON object: the label of each variable, by variable directive
      */
-    protected function _parseVariablesString($variablesString)
+    protected function _parseVariablesString($variablesString): array
     {
         $variables = [];
         if ($variablesString && is_string($variablesString)) {
@@ -589,7 +585,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
      * @param bool $withGroup if true wrap variable options in group
      * @return list<array{value: string, label: string}>|array{label: string, value: list<array{value: string, label: string}>}
      */
-    public function getVariablesOptionArray($withGroup = false)
+    public function getVariablesOptionArray($withGroup = false): array
     {
         $optionArray = [];
         $variables = $this->_parseVariablesString($this->getData('orig_template_variables'));

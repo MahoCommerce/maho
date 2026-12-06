@@ -29,7 +29,7 @@ class Mage_Oauth_Model_Nonce extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         parent::_afterSave();
 

@@ -110,9 +110,8 @@ class Mage_Catalog_Helper_Category extends Mage_Core_Helper_Abstract
      * Retrieve category rewrite sufix for store
      *
      * @param int $storeId
-     * @return string
      */
-    public function getCategoryUrlSuffix($storeId = null)
+    public function getCategoryUrlSuffix($storeId = null): string
     {
         $storeId ??= Mage::app()->getStore()->getId();
 
@@ -150,9 +149,8 @@ class Mage_Catalog_Helper_Category extends Mage_Core_Helper_Abstract
      * Check if <link rel="canonical"> can be used for category
      *
      * @param null|string|bool|int|Mage_Core_Model_Store $store
-     * @return bool
      */
-    public function canUseCanonicalTag($store = null)
+    public function canUseCanonicalTag($store = null): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_USE_CATEGORY_CANONICAL_TAG, $store);
     }

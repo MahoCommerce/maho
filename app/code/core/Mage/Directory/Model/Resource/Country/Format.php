@@ -22,7 +22,7 @@ class Mage_Directory_Model_Resource_Country_Format extends Mage_Core_Model_Resou
      * @return $this
      */
     #[\Override]
-    protected function _initUniqueFields()
+    protected function _initUniqueFields(): static
     {
         $this->_uniqueFields = [[
             'field' => ['country_id', 'type'],

@@ -281,11 +281,9 @@ class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_M
 
     /**
      * Clean up already loaded attribute collection.
-     *
-     * @return Mage_Eav_Model_Resource_Entity_Attribute_Collection
      */
     #[\Override]
-    public function filterAttributeCollection(Mage_Eav_Model_Resource_Entity_Attribute_Collection $collection)
+    public function filterAttributeCollection(Mage_Eav_Model_Resource_Entity_Attribute_Collection $collection): Mage_Eav_Model_Resource_Entity_Attribute_Collection
     {
         foreach (parent::filterAttributeCollection($collection) as $attribute) {
             if (!empty($this->_attributeOverrides[$attribute->getAttributeCode()])) {
@@ -313,11 +311,9 @@ class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_M
 
     /**
      * EAV entity type code getter.
-     *
-     * @return string
      */
     #[\Override]
-    public function getEntityTypeCode()
+    public function getEntityTypeCode(): string
     {
         return 'customer';
     }

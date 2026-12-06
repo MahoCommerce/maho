@@ -15,11 +15,9 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Massaction extends Mage_A
 
     /**
      * Render header of the row
-     *
-     * @return string
      */
     #[\Override]
-    public function renderHeader()
+    public function renderHeader(): string
     {
         return '&nbsp;';
     }

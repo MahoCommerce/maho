@@ -23,9 +23,8 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Group extends Mage_Core_Model_Res
      * Checks if attribute group exists
      *
      * @param Mage_Eav_Model_Entity_Attribute_Group $object
-     * @return bool
      */
-    public function itemExists($object)
+    public function itemExists($object): bool
     {
         $adapter   = $this->_getReadAdapter();
         $bind      = [
@@ -172,7 +171,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Group extends Mage_Core_Model_Res
      * @param int $attributeSetId
      * @return $this
      */
-    public function updateDefaultGroup($attributeSetId)
+    public function updateDefaultGroup($attributeSetId): static
     {
         $adapter = $this->_getWriteAdapter();
         $bind    = [':attribute_set_id' => $attributeSetId];

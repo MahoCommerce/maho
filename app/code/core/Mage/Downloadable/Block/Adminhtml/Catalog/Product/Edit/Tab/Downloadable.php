@@ -33,7 +33,7 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable ex
      *
      * @return bool
      */
-    public function isReadonly()
+    public function isReadonly(): ?bool
     {
         return $this->getProduct()->getDownloadableReadonly();
     }
@@ -76,7 +76,7 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable ex
      * @return true
      */
     #[\Override]
-    public function canShowTab()
+    public function canShowTab(): bool
     {
         return true;
     }
@@ -87,7 +87,7 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable ex
      * @return false
      */
     #[\Override]
-    public function isHidden()
+    public function isHidden(): bool
     {
         return false;
     }

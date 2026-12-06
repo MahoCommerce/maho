@@ -37,7 +37,7 @@ function translatorWithFixtureFiles(): Mage_Core_Model_Translate
         }
 
         #[\Override]
-        protected function _getModuleFilePath($module, $fileName)
+        protected function _getModuleFilePath($module, $fileName): string|false
         {
             return $fileName;
         }
@@ -55,7 +55,7 @@ function translatorWithFixtureFiles(): Mage_Core_Model_Translate
         }
 
         #[\Override]
-        protected function _loadDbTranslation()
+        protected function _loadDbTranslation(): static
         {
             return $this;
         }
@@ -119,7 +119,7 @@ describe('Translator sets', function () {
             }
 
             #[\Override]
-            protected function _loadDbTranslation()
+            protected function _loadDbTranslation(): static
             {
                 return $this;
             }

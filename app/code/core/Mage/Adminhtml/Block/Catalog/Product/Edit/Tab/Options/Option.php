@@ -39,10 +39,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Options_Option extends Mage_
 
     /**
      * Get Product
-     *
-     * @return Mage_Catalog_Model_Product
      */
-    public function getProduct()
+    public function getProduct(): \Mage_Catalog_Model_Product
     {
         if (!$this->_productInstance) {
             if ($product = Mage::registry('product')) {
@@ -64,20 +62,16 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Options_Option extends Mage_
 
     /**
      * Retrieve options field name prefix
-     *
-     * @return string
      */
-    public function getFieldName()
+    public function getFieldName(): string
     {
         return 'product[options]';
     }
 
     /**
      * Retrieve options field id prefix
-     *
-     * @return string
      */
-    public function getFieldId()
+    public function getFieldId(): string
     {
         return 'product_option';
     }
@@ -87,7 +81,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Options_Option extends Mage_
      *
      * @return bool
      */
-    public function isReadonly()
+    public function isReadonly(): ?bool
     {
         return $this->getProduct()->getOptionsReadonly();
     }
@@ -158,10 +152,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Options_Option extends Mage_
 
     /**
      * Retrieve html templates for different types of product custom options
-     *
-     * @return string
      */
-    public function getTemplatesHtml()
+    public function getTemplatesHtml(): string
     {
         $canEditPrice = $this->getCanEditPrice();
         $canReadPrice = $this->getCanReadPrice();

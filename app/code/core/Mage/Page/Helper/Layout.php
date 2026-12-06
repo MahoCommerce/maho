@@ -19,7 +19,7 @@ class Mage_Page_Helper_Layout extends Mage_Core_Helper_Abstract
      * @param string $pageLayout
      * @return $this
      */
-    public function applyHandle($pageLayout)
+    public function applyHandle($pageLayout): static
     {
         $pageLayout = $this->_getConfig()->getPageLayout($pageLayout);
 
@@ -41,7 +41,7 @@ class Mage_Page_Helper_Layout extends Mage_Core_Helper_Abstract
      * @param string $pageLayout
      * @return $this
      */
-    public function applyTemplate($pageLayout = null)
+    public function applyTemplate($pageLayout = null): static
     {
         if ($pageLayout === null) {
             $pageLayout = $this->getCurrentPageLayout();

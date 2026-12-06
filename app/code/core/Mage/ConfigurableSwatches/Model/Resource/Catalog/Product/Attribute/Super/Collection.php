@@ -29,7 +29,7 @@ class Mage_ConfigurableSwatches_Model_Resource_Catalog_Product_Attribute_Super_C
      *
      * @return $this
      */
-    public function attachEavAttributes()
+    public function attachEavAttributes(): static
     {
         if ($this->_eavAttributesJoined) {
             return $this;
@@ -50,7 +50,7 @@ class Mage_ConfigurableSwatches_Model_Resource_Catalog_Product_Attribute_Super_C
      * @param int $storeId
      * @return $this
      */
-    public function setStoreId($storeId)
+    public function setStoreId($storeId): static
     {
         $this->_storeId = $storeId;
         return $this;
@@ -58,11 +58,9 @@ class Mage_ConfigurableSwatches_Model_Resource_Catalog_Product_Attribute_Super_C
 
     /**
      * Retrieve Store Id
-     *
-     * @return int
      */
     #[\Override]
-    public function getStoreId()
+    public function getStoreId(): int
     {
         return (int) $this->_storeId;
     }
@@ -73,7 +71,7 @@ class Mage_ConfigurableSwatches_Model_Resource_Catalog_Product_Attribute_Super_C
      * @return $this
      */
     #[\Override]
-    protected function _afterLoad()
+    protected function _afterLoad(): static
     {
         Mage_Core_Model_Resource_Db_Collection_Abstract::_afterLoad();
         $this->_loadOptionLabels();
@@ -85,7 +83,7 @@ class Mage_ConfigurableSwatches_Model_Resource_Catalog_Product_Attribute_Super_C
      *
      * @return $this
      */
-    protected function _loadOptionLabels()
+    protected function _loadOptionLabels(): static
     {
         $labels = $this->_getOptionLabels();
         foreach ($this->getItems() as $item) {

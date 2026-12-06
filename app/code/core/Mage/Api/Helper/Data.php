@@ -20,10 +20,8 @@ class Mage_Api_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Method to find adapter code depending on WS-I compatibility setting
-     *
-     * @return string
      */
-    public function getV2AdapterCode()
+    public function getV2AdapterCode(): string
     {
         return $this->isComplianceWSI() ? 'soap_wsi' : 'soap_v2';
     }
@@ -41,7 +39,7 @@ class Mage_Api_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @param Object $obj - Link to Object
      */
-    public function wsiArrayUnpacker(&$obj)
+    public function wsiArrayUnpacker(&$obj): void
     {
         if (is_object($obj)) {
             $modifiedKeys = $this->clearWsiFootprints($obj);
@@ -71,9 +69,8 @@ class Mage_Api_Helper_Data extends Mage_Core_Helper_Abstract
      * Go through an object parameters and unpack associative object to array.
      *
      * @param Object|array $obj - Link to Object
-     * @return bool
      */
-    public function v2AssociativeArrayUnpacker(&$obj)
+    public function v2AssociativeArrayUnpacker(&$obj): bool
     {
         if (is_object($obj)
             && property_exists($obj, 'key')
@@ -114,7 +111,7 @@ class Mage_Api_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @param Mixed $mixed A link to variable that may contain associative array.
      */
-    public function associativeArrayUnpack(&$mixed)
+    public function associativeArrayUnpack(&$mixed): void
     {
         if (is_array($mixed)) {
             $tmpArr = [];
@@ -148,9 +145,8 @@ class Mage_Api_Helper_Data extends Mage_Core_Helper_Abstract
      * Corrects data representation.
      *
      * @param Object $obj - Link to Object
-     * @return array
      */
-    public function clearWsiFootprints(&$obj)
+    public function clearWsiFootprints(&$obj): array
     {
         $modifiedKeys = [];
 
@@ -198,9 +194,8 @@ class Mage_Api_Helper_Data extends Mage_Core_Helper_Abstract
      * For response to the WSI, generates an object from array.
      *
      * @param array $arr - Link to Object
-     * @return stdClass
      */
-    public function packArrayToObject(array $arr)
+    public function packArrayToObject(array $arr): \stdClass
     {
         $obj = new stdClass();
         $obj->complexObjectArray = $arr;
@@ -213,7 +208,7 @@ class Mage_Api_Helper_Data extends Mage_Core_Helper_Abstract
      * @param array|object $data
      * @param-out array $data
      */
-    public function toArray(&$data)
+    public function toArray(&$data): void
     {
         if (is_object($data)) {
             $data = get_object_vars($data);
@@ -278,9 +273,8 @@ class Mage_Api_Helper_Data extends Mage_Core_Helper_Abstract
      * between two dates.
      *
      * @param array $complexFilter
-     * @return array
      */
-    protected function _parseComplexFilter($complexFilter)
+    protected function _parseComplexFilter($complexFilter): array
     {
         $parsedFilters = [];
 
@@ -313,7 +307,7 @@ class Mage_Api_Helper_Data extends Mage_Core_Helper_Abstract
      * @param string $conditionValue
      * @param-out string|array $conditionValue
      */
-    public function formatFilterConditionValue($conditionOperator, &$conditionValue)
+    public function formatFilterConditionValue($conditionOperator, &$conditionValue): void
     {
         if (is_string($conditionOperator) && in_array($conditionOperator, ['in', 'nin', 'finset'])
             && is_string($conditionValue)
@@ -325,10 +319,8 @@ class Mage_Api_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Get wsdl cache id
-     *
-     * @return string
      */
-    public function getCacheId()
+    public function getCacheId(): string
     {
         return 'wsdl_config_global_' . md5($this->getServiceUrl('*/*/*'));
     }

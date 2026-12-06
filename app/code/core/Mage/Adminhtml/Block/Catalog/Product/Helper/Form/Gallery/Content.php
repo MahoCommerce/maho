@@ -74,10 +74,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery_Content extends M
         return $this->getChildHtml('uploader');
     }
 
-    /**
-     * @return string
-     */
-    public function getJsObjectName()
+    public function getJsObjectName(): string
     {
         return $this->getHtmlId() . 'JsObject';
     }
@@ -152,10 +149,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery_Content extends M
         return $imageTypes;
     }
 
-    /**
-     * @return bool
-     */
-    public function hasUseDefault()
+    public function hasUseDefault(): bool
     {
         return array_any($this->getMediaAttributes(), fn($attribute) => $this->getElement()->canDisplayUseDefault($attribute));
     }

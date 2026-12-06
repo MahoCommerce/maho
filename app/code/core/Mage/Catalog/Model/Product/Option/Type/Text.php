@@ -49,7 +49,7 @@ class Mage_Catalog_Model_Product_Option_Type_Text extends Mage_Catalog_Model_Pro
      * @return string|null Prepared option value
      */
     #[\Override]
-    public function prepareForCart()
+    public function prepareForCart(): ?string
     {
         if ($this->getIsValid() && $this->getUserValue() !== '') {
             return $this->getUserValue();

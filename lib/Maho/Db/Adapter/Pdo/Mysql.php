@@ -439,7 +439,7 @@ class Mysql extends AbstractPdoAdapter
      * @param-out string $sql
      * @return $this
      */
-    protected function _prepareQuery(&$sql, &$bind = [])
+    protected function _prepareQuery(&$sql, &$bind = []): static
     {
         $sql = (string) $sql;
         if (!is_array($bind)) {
@@ -521,9 +521,8 @@ class Mysql extends AbstractPdoAdapter
      * Unquote raw string (use for auto-bind)
      *
      * @param string $string
-     * @return string
      */
-    protected function _unQuote($string)
+    protected function _unQuote($string): string
     {
         $translate = [
             '\\000' => "\000",
@@ -545,7 +544,7 @@ class Mysql extends AbstractPdoAdapter
      * @param array<int|string, BindValue> $bind
      * @return $this
      */
-    protected function _convertMixedBind(&$sql, &$bind)
+    protected function _convertMixedBind(&$sql, &$bind): static
     {
         $positions  = [];
         $offset     = 0;
@@ -598,9 +597,9 @@ class Mysql extends AbstractPdoAdapter
      * Previous hook is returned.
      *
      * @param array{object: object, method: string}|null $hook
-     * @return mixed
+     * @return array{object: object, method: string}|null
      */
-    public function setQueryHook($hook)
+    public function setQueryHook($hook): ?array
     {
         $prev = $this->_queryHook;
         $this->_queryHook = $hook;
@@ -653,7 +652,7 @@ class Mysql extends AbstractPdoAdapter
      * @param string $sql
      * @return list<string>
      */
-    protected function _splitMultiQuery($sql)
+    protected function _splitMultiQuery($sql): array
     {
         return \Maho\Db\Sql\StatementSplitter::split($sql, 'mysql', $this->getSessionSqlMode());
     }
@@ -1303,7 +1302,7 @@ class Mysql extends AbstractPdoAdapter
      * @param string|float $value   Raw string
      * @return string|float         Quoted string
      */
-    protected function _quote($value)
+    protected function _quote($value): float|string
     {
         if (is_float($value)) {
             $value = $this->_convertFloat($value);
@@ -1321,9 +1320,8 @@ class Mysql extends AbstractPdoAdapter
      *
      * @param string $tableKey
      * @param int $ddlType
-     * @return string
      */
-    protected function _getCacheId($tableKey, $ddlType)
+    protected function _getCacheId($tableKey, $ddlType): string
     {
         return sprintf('%s_%s_%s', self::DDL_CACHE_PREFIX, $tableKey, $ddlType);
     }
@@ -1801,9 +1799,8 @@ class Mysql extends AbstractPdoAdapter
      * @param string $tableName
      * @param string $engine
      * @param string $schemaName
-     * @return mixed
      */
-    public function changeTableEngine($tableName, $engine, $schemaName = null)
+    public function changeTableEngine($tableName, $engine, $schemaName = null): \Maho\Db\Statement\Pdo\Mysql
     {
         $table = $this->quoteIdentifier($this->_getTableName($tableName, $schemaName));
         $sql   = sprintf('ALTER TABLE %s ENGINE=%s', $table, $engine);
@@ -2019,7 +2016,7 @@ class Mysql extends AbstractPdoAdapter
     public function getLock(string $lockName, int $timeout = 0): bool
     {
         $this->_connect();
-        return (bool) $this->fetchOne('SELECT GET_LOCK(?, ?)', [$lockName, $timeout]);
+        return (bool) $this->fetchOne('SELECT GET_LOCK(?, ?)', [$this->_serverLockName($lockName), $timeout]);
     }
 
     /**
@@ -2029,7 +2026,7 @@ class Mysql extends AbstractPdoAdapter
     public function releaseLock(string $lockName): bool
     {
         $this->_connect();
-        return (bool) $this->fetchOne('SELECT RELEASE_LOCK(?)', [$lockName]);
+        return (bool) $this->fetchOne('SELECT RELEASE_LOCK(?)', [$this->_serverLockName($lockName)]);
     }
 
     /**
@@ -2039,7 +2036,17 @@ class Mysql extends AbstractPdoAdapter
     public function isLocked(string $lockName): bool
     {
         $this->_connect();
-        return (bool) $this->fetchOne('SELECT IS_USED_LOCK(?)', [$lockName]);
+        return (bool) $this->fetchOne('SELECT IS_USED_LOCK(?)', [$this->_serverLockName($lockName)]);
+    }
+
+    /**
+     * Put the name of the database before $lockName. A GET_LOCK() name is global to the server,
+     * and two stores on one server must not share a lock. MySQL refuses a name longer than 64 characters.
+     */
+    protected function _serverLockName(string $lockName): string
+    {
+        $name = ($this->_config['dbname'] ?? '') . '.' . $lockName;
+        return strlen($name) > 64 ? md5($name) : $name;
     }
 
     /**
@@ -2049,7 +2056,6 @@ class Mysql extends AbstractPdoAdapter
      * @param array<int|string, string|\Maho\Db\Expr> $fields
      * @param bool $mode
      * @param int $step
-     * @return int
      */
     public function insertBatchFromSelect(
         \Maho\Db\Select $select,
@@ -2057,7 +2063,7 @@ class Mysql extends AbstractPdoAdapter
         array $fields = [],
         $mode = false,
         $step = 10000,
-    ) {
+    ): int {
         $limitOffset = 0;
         $totalAffectedRows = 0;
 
@@ -2082,7 +2088,7 @@ class Mysql extends AbstractPdoAdapter
      * @param int $step
      * @return list<\Maho\Db\Select>
      */
-    public function splitSelect(\Maho\Db\Select $select, $entityIdField = '*', $step = 10000)
+    public function splitSelect(\Maho\Db\Select $select, $entityIdField = '*', $step = 10000): array
     {
         $countSelect = clone $select;
 
@@ -2181,7 +2187,7 @@ class Mysql extends AbstractPdoAdapter
      * @return list<string>
      * @throws \Maho\Db\Exception
      */
-    protected function _getColumnsDefinition(\Maho\Db\Ddl\Table $table)
+    protected function _getColumnsDefinition(\Maho\Db\Ddl\Table $table): array
     {
         $definition = [];
         $primary    = [];
@@ -2218,7 +2224,7 @@ class Mysql extends AbstractPdoAdapter
      *
      * @return list<string>
      */
-    protected function _getIndexesDefinition(\Maho\Db\Ddl\Table $table)
+    protected function _getIndexesDefinition(\Maho\Db\Ddl\Table $table): array
     {
         $definition = [];
         $indexes    = $table->getIndexes();
@@ -2264,7 +2270,7 @@ class Mysql extends AbstractPdoAdapter
      *
      * @return list<string>
      */
-    protected function _getForeignKeysDefinition(\Maho\Db\Ddl\Table $table)
+    protected function _getForeignKeysDefinition(\Maho\Db\Ddl\Table $table): array
     {
         $definition = [];
         $relations  = $table->getForeignKeys();
@@ -2295,7 +2301,7 @@ class Mysql extends AbstractPdoAdapter
      * @return list<string>
      * @throws \Maho\Db\Exception
      */
-    protected function _getOptionsDefinition(\Maho\Db\Ddl\Table $table)
+    protected function _getOptionsDefinition(\Maho\Db\Ddl\Table $table): array
     {
         $definition = [];
         $comment    = $table->getComment();
@@ -2342,9 +2348,8 @@ class Mysql extends AbstractPdoAdapter
      *
      * @param  ColumnDescription $options
      * @param  null|string $ddlType
-     * @return string
      */
-    public function getColumnDefinitionFromDescribe($options, $ddlType = null)
+    public function getColumnDefinitionFromDescribe($options, $ddlType = null): string
     {
         $columnInfo = $this->getColumnCreateByDescribe($options);
         foreach ($columnInfo['options'] as $key => $value) {
@@ -2358,11 +2363,10 @@ class Mysql extends AbstractPdoAdapter
      *
      * @param array<string, scalar|\Maho\Db\Expr|array<string, bool|int|string>|null> $options
      * @param string $ddlType Table DDL Column type constant
-     * @return string
      * @throws \Maho\Exception
      * @throws \Maho\Db\Exception
      */
-    protected function _getColumnDefinition($options, $ddlType = null)
+    protected function _getColumnDefinition($options, $ddlType = null): string
     {
         // convert keys to uppercase
         $options    = array_change_key_case($options, CASE_UPPER);
@@ -2915,9 +2919,8 @@ class Mysql extends AbstractPdoAdapter
      *
      * @param string $conditionKey
      * @param mixed $value
-     * @return string
      */
-    protected function _transformStringSqlCondition($conditionKey, $value)
+    protected function _transformStringSqlCondition($conditionKey, $value): string
     {
         $value = str_replace("\0", '', (string) $value);
         if ($value == '') {

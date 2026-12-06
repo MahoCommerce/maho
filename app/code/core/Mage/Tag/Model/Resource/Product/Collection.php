@@ -30,7 +30,7 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
      * @return $this
      */
     #[\Override]
-    protected function _initSelect()
+    protected function _initSelect(): static
     {
         parent::_initSelect();
 
@@ -50,7 +50,7 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
      *
      * @return $this
      */
-    public function addStoresVisibility()
+    public function addStoresVisibility(): static
     {
         $this->setFlag('add_stores_after', true);
         return $this;
@@ -61,7 +61,7 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
      *
      * @return $this
      */
-    protected function _addStoresVisibility()
+    protected function _addStoresVisibility(): static
     {
         $tagIds = [];
         foreach ($this as $item) {
@@ -97,7 +97,7 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
      *
      * @return $this
      */
-    public function addGroupByTag()
+    public function addGroupByTag(): static
     {
         $this->getSelect()->group('relation.tag_relation_id');
         return $this;
@@ -150,7 +150,7 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
      * @param int $tagId
      * @return $this
      */
-    public function addTagFilter($tagId)
+    public function addTagFilter($tagId): static
     {
         $this->getSelect()->where('relation.tag_id = ?', $tagId);
         $this->setFlag('distinct', true);
@@ -163,7 +163,7 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
      * @param int $status
      * @return $this
      */
-    public function addStatusFilter($status)
+    public function addStatusFilter($status): static
     {
         $this->getSelect()->where('t.status = ?', $status);
         return $this;
@@ -175,7 +175,7 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
      * @param string $dir
      * @return $this
      */
-    public function setDescOrder($dir = 'DESC')
+    public function setDescOrder($dir = 'DESC'): static
     {
         // Aggregate keeps the ORDER BY legal under strict GROUP BY (collection groups
         // by e.entity_id); MAX() orders products by their most recent tag relation
@@ -190,7 +190,7 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
      * @param int $storeId
      * @return $this
      */
-    public function addPopularity($tagId, $storeId = null)
+    public function addPopularity($tagId, $storeId = null): static
     {
         $tagRelationTable = $this->getTable('tag/relation');
 
@@ -228,7 +228,7 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
      * @param mixed $condition
      * @return $this
      */
-    public function addPopularityFilter($condition)
+    public function addPopularityFilter($condition): static
     {
         $tagRelationTable = Mage::getSingleton('core/resource')
             ->getTableName('tag/relation');
@@ -258,7 +258,7 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
      *
      * @return $this
      */
-    public function setActiveFilter()
+    public function setActiveFilter(): static
     {
         $active = Mage_Tag_Model_Tag_Relation::STATUS_ACTIVE;
         $this->getSelect()->where('relation.active = ?', $active);
@@ -274,7 +274,7 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
      * @param int $storeId
      * @return $this
      */
-    public function addProductTags($storeId = null)
+    public function addProductTags($storeId = null): static
     {
         foreach ($this->getItems() as $item) {
             $tagsCollection = Mage::getModel('tag/tag')->getResourceCollection();
@@ -300,7 +300,7 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
      *
      * @return $this
      */
-    protected function _joinFields()
+    protected function _joinFields(): static
     {
         $tagTable           = $this->getTable('tag/tag');
         $tagRelationTable   = $this->getTable('tag/relation');
@@ -340,7 +340,7 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
      * @return $this
      */
     #[\Override]
-    protected function _afterLoad()
+    protected function _afterLoad(): static
     {
         parent::_afterLoad();
 
@@ -391,7 +391,7 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
      * @return $this
      */
     #[\Override]
-    protected function _renderOrders()
+    protected function _renderOrders(): static
     {
         if (!$this->_isOrdersRendered) {
             parent::_renderOrders();
@@ -418,7 +418,7 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
      *
      * @return $this
      */
-    public function setRelationId()
+    public function setRelationId(): static
     {
         $this->_setIdFieldName('tag_relation_id');
         return $this;

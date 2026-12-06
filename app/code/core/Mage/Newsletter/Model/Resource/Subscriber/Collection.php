@@ -62,7 +62,7 @@ class Mage_Newsletter_Model_Resource_Subscriber_Collection extends Mage_Core_Mod
      *
      * @return $this
      */
-    public function useQueue(Mage_Newsletter_Model_Queue $queue)
+    public function useQueue(Mage_Newsletter_Model_Queue $queue): static
     {
         $this->getSelect()
             ->join(['link' => $this->_queueLinkTable], 'link.subscriber_id = main_table.subscriber_id', [])
@@ -76,7 +76,7 @@ class Mage_Newsletter_Model_Resource_Subscriber_Collection extends Mage_Core_Mod
      *
      * @return $this
      */
-    public function useOnlyUnsent()
+    public function useOnlyUnsent(): static
     {
         if ($this->_queueJoinedFlag) {
             $this->addFieldToFilter('link.letter_sent_at', ['null' => 1]);
@@ -90,7 +90,7 @@ class Mage_Newsletter_Model_Resource_Subscriber_Collection extends Mage_Core_Mod
      *
      * @return $this
      */
-    public function showCustomerInfo()
+    public function showCustomerInfo(): static
     {
         $adapter    = $this->getConnection();
         $customer   = Mage::getModel('customer/customer');
@@ -126,7 +126,7 @@ class Mage_Newsletter_Model_Resource_Subscriber_Collection extends Mage_Core_Mod
      *
      * @return $this
      */
-    public function addSubscriberTypeField()
+    public function addSubscriberTypeField(): static
     {
         $this->getSelect()
             ->columns(['type' => new Maho\Db\Expr($this->_getMappedField('type'))]);
@@ -138,7 +138,7 @@ class Mage_Newsletter_Model_Resource_Subscriber_Collection extends Mage_Core_Mod
      *
      * @return $this
      */
-    public function showStoreInfo()
+    public function showStoreInfo(): static
     {
         $this->getSelect()->join(
             ['store' => $this->_storeTable],
@@ -166,7 +166,7 @@ class Mage_Newsletter_Model_Resource_Subscriber_Collection extends Mage_Core_Mod
      *
      * @return $this
      */
-    public function useOnlyCustomers()
+    public function useOnlyCustomers(): static
     {
         $this->addFieldToFilter('main_table.customer_id', ['gt' => 0]);
 
@@ -178,7 +178,7 @@ class Mage_Newsletter_Model_Resource_Subscriber_Collection extends Mage_Core_Mod
      *
      * @return $this
      */
-    public function useOnlySubscribed()
+    public function useOnlySubscribed(): static
     {
         $this->addFieldToFilter('main_table.subscriber_status', Mage_Newsletter_Model_Subscriber::STATUS_SUBSCRIBED);
 

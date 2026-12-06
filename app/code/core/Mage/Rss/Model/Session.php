@@ -18,10 +18,7 @@ class Mage_Rss_Model_Session extends Mage_Core_Model_Session_Abstract
         $this->init('rss');
     }
 
-    /**
-     * @return bool
-     */
-    public function isAdminLoggedIn()
+    public function isAdminLoggedIn(): bool
     {
         return $this->getAdmin() && $this->getAdmin()->getId();
     }

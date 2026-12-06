@@ -1,6 +1,7 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -17,18 +18,12 @@ class Mage_Checkout_Block_Onepage_Link extends Mage_Core_Block_Template
         return $this->getUrl('checkout/onepage', ['_secure' => true]);
     }
 
-    /**
-     * @return bool
-     */
-    public function isDisabled()
+    public function isDisabled(): bool
     {
         return !Mage::getSingleton('checkout/session')->getQuote()->validateMinimumAmount();
     }
 
-    /**
-     * @return bool
-     */
-    public function isPossibleOnepageCheckout()
+    public function isPossibleOnepageCheckout(): bool
     {
         /** @var Mage_Checkout_Helper_Data $helper */
         $helper = $this->helper('checkout');

@@ -51,11 +51,9 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Found extends Mage_P
 
     /**
      * Get XML string
-     *
-     * @return string
      */
     #[\Override]
-    public function asXml($containerKey = 'conditions', $itemKey = 'condition')
+    public function asXml($containerKey = 'conditions', $itemKey = 'condition'): string
     {
         $xml = '<attribute>' . $this->getAttribute() . '</attribute>'
             . '<operator>' . $this->getOperator() . '</operator>'
@@ -69,7 +67,7 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Found extends Mage_P
      * @return $this
      */
     #[\Override]
-    public function loadAttributeOptions()
+    public function loadAttributeOptions(): static
     {
         $this->setAttributeOption([
             '' => Mage::helper('payment')->__('Please choose a condition to add.'),
@@ -83,7 +81,7 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Found extends Mage_P
      * @return $this
      */
     #[\Override]
-    public function loadValueOptions()
+    public function loadValueOptions(): static
     {
         $this->setValueOption([
             1 => Mage::helper('payment')->__('FOUND'),
@@ -98,7 +96,7 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Found extends Mage_P
      * @return $this
      */
     #[\Override]
-    public function loadOperatorOptions()
+    public function loadOperatorOptions(): static
     {
         $this->setOperatorOption([
             '==' => Mage::helper('payment')->__('is'),
@@ -108,23 +106,10 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Found extends Mage_P
     }
 
     /**
-     * Get value element type
-     *
-     * @return string
-     */
-    #[\Override]
-    public function getValueElementType()
-    {
-        return 'select';
-    }
-
-    /**
      * Return as html
-     *
-     * @return string
      */
     #[\Override]
-    public function asHtml()
+    public function asHtml(): string
     {
         $html = $this->getTypeElement()->getHtml()
             . Mage::helper('payment')->__(
@@ -140,11 +125,9 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Found extends Mage_P
 
     /**
      * Validate
-     *
-     * @return bool
      */
     #[\Override]
-    public function validate(\Maho\DataObject $object)
+    public function validate(\Maho\DataObject $object): bool
     {
         // Get quote from object, handling different object types
         if ($object instanceof Mage_Sales_Model_Quote) {

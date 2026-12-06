@@ -48,10 +48,8 @@ class Mage_Adminhtml_Tax_ClassController extends Mage_Adminhtml_Controller_Actio
 
     /**
      * Initialize action
-     *
-     * @return Mage_Adminhtml_Controller_Action
      */
-    protected function _initAction()
+    protected function _initAction(): static
     {
         $classType = strtolower($this->getRequest()->getParam('classType'));
         $this->loadLayout()
@@ -64,7 +62,7 @@ class Mage_Adminhtml_Tax_ClassController extends Mage_Adminhtml_Controller_Actio
     }
 
     #[\Override]
-    protected function _isAllowed()
+    protected function _isAllowed(): bool
     {
         $allowedTypes = $this->_getAllowedClassTypes();
         if ($allowedTypes === []) {

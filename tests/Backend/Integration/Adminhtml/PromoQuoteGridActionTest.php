@@ -25,7 +25,7 @@ it('renders the grid of the shopping cart price rules after it loads the rule', 
         public bool $rendered = false;
 
         #[\Override]
-        public function loadLayout($ids = null, $generateBlocks = true, $generateXml = true)
+        public function loadLayout($ids = null, $generateBlocks = true, $generateXml = true): static
         {
             return $this;
         }

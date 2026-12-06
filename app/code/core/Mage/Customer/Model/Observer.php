@@ -24,9 +24,8 @@ class Mage_Customer_Model_Observer
      * Check whether specified billing address is default for its customer
      *
      * @param Mage_Customer_Model_Address $address
-     * @return bool
      */
-    protected function _isDefaultBilling($address)
+    protected function _isDefaultBilling($address): bool
     {
         return ($address->getId() && $address->getId() == $address->getCustomer()->getDefaultBilling())
             || $address->getIsPrimaryBilling() || $address->getIsDefaultBilling();
@@ -36,9 +35,8 @@ class Mage_Customer_Model_Observer
      * Check whether specified shipping address is default for its customer
      *
      * @param Mage_Customer_Model_Address $address
-     * @return bool
      */
-    protected function _isDefaultShipping($address)
+    protected function _isDefaultShipping($address): bool
     {
         return ($address->getId() && $address->getId() == $address->getCustomer()->getDefaultShipping())
             || $address->getIsPrimaryShipping() || $address->getIsDefaultShipping();
@@ -48,9 +46,8 @@ class Mage_Customer_Model_Observer
      * Check whether specified address should be processed in after_save event handler
      *
      * @param Mage_Customer_Model_Address $address
-     * @return bool
      */
-    protected function _canProcessAddress($address)
+    protected function _canProcessAddress($address): bool
     {
         if ($address->getForceProcess()) {
             return true;

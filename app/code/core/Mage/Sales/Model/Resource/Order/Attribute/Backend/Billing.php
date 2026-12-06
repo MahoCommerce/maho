@@ -17,7 +17,7 @@ class Mage_Sales_Model_Resource_Order_Attribute_Backend_Billing extends Mage_Eav
      * @return $this
      */
     #[\Override]
-    public function beforeSave($object)
+    public function beforeSave($object): static
     {
         $billingAddressId = $object->getBillingAddressId();
         if (is_null($billingAddressId)) {
@@ -33,7 +33,7 @@ class Mage_Sales_Model_Resource_Order_Attribute_Backend_Billing extends Mage_Eav
      * @return $this
      */
     #[\Override]
-    public function afterSave($object)
+    public function afterSave($object): static
     {
         $billingAddressId = false;
         foreach ($object->getAddressesCollection() as $address) {

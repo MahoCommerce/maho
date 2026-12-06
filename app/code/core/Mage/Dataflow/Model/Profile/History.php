@@ -27,7 +27,7 @@ class Mage_Dataflow_Model_Profile_History extends Mage_Core_Model_Abstract
     }
 
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         if (!$this->getProfileId()) {
             $profile = Mage::registry('current_convert_profile');

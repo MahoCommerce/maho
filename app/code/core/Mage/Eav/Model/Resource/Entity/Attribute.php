@@ -34,7 +34,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
      * @return $this
      */
     #[\Override]
-    protected function _initUniqueFields()
+    protected function _initUniqueFields(): static
     {
         $this->_uniqueFields = [[
             'field' => ['attribute_code', 'entity_type_id'],
@@ -49,7 +49,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
      * @param int $entityTypeId
      * @return $this
      */
-    protected function _loadTypeAttributes($entityTypeId)
+    protected function _loadTypeAttributes($entityTypeId): static
     {
         if (!isset(self::$_entityAttributes[$entityTypeId])) {
             $adapter = $this->_getReadAdapter();
@@ -92,10 +92,8 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
 
     /**
      * Retrieve Max Sort order for attribute in group
-     *
-     * @return int
      */
-    private function _getMaxSortOrder(Mage_Core_Model_Abstract $object)
+    private function _getMaxSortOrder(Mage_Core_Model_Abstract $object): int
     {
         if ((int) $object->getAttributeGroupId() > 0) {
             $adapter = $this->_getReadAdapter();
@@ -119,7 +117,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
      *
      * @return $this
      */
-    public function deleteEntity(Mage_Core_Model_Abstract $object)
+    public function deleteEntity(Mage_Core_Model_Abstract $object): static
     {
         if (!$object->getEntityAttributeId()) {
             return $this;
@@ -198,7 +196,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
      *
      * @return $this
      */
-    protected function _saveStoreLabels(Mage_Core_Model_Abstract $object)
+    protected function _saveStoreLabels(Mage_Core_Model_Abstract $object): static
     {
         $storeLabels = $object->getStoreLabels();
         if (is_array($storeLabels)) {
@@ -228,7 +226,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
      *
      * @return $this
      */
-    protected function _saveAdditionalAttributeData(Mage_Core_Model_Abstract $object)
+    protected function _saveAdditionalAttributeData(Mage_Core_Model_Abstract $object): static
     {
         $additionalTable = $this->getAdditionalAttributeTable($object->getEntityTypeId());
         if ($additionalTable) {
@@ -255,7 +253,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
      *
      * @return $this
      */
-    public function saveInSetIncluding(Mage_Core_Model_Abstract $object)
+    public function saveInSetIncluding(Mage_Core_Model_Abstract $object): static
     {
         $attributeId = (int) $object->getId();
         $setId       = (int) $object->getAttributeSetId();
@@ -291,7 +289,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
      *
      * @return $this
      */
-    protected function _saveOption(Mage_Core_Model_Abstract $object)
+    protected function _saveOption(Mage_Core_Model_Abstract $object): static
     {
         $option = $object->getOption();
         if (is_array($option)) {
@@ -477,7 +475,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
      * @return $this
      */
     #[\Override]
-    protected function _afterLoad(Mage_Core_Model_Abstract $object)
+    protected function _afterLoad(Mage_Core_Model_Abstract $object): static
     {
         /** @var Mage_Eav_Model_Entity_Type $entityType */
         $entityType = $object->getData('entity_type');

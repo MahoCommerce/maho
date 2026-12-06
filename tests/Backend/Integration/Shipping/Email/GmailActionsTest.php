@@ -22,7 +22,7 @@ describe('Gmail actions', function () {
             public array $fakeTracks = [];
 
             #[\Override]
-            public function getAllTracks($reload = false)
+            public function getAllTracks($reload = false): array
             {
                 return $this->fakeTracks;
             }

@@ -39,7 +39,7 @@ class Obscure extends Password
      * @return list<string>
      */
     #[\Override]
-    public function getHtmlAttributes()
+    public function getHtmlAttributes(): array
     {
         return ['type', 'title', 'class', 'style', 'onclick', 'onchange', 'onkeyup', 'disabled', 'readonly', 'maxlength', 'tabindex'];
     }

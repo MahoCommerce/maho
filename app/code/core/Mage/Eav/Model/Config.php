@@ -97,7 +97,7 @@ class Mage_Eav_Model_Config
      *
      * @return $this
      */
-    public function clear()
+    public function clear(): static
     {
         $this->_storeInitialized = [];
         $this->_entityTypes = null;
@@ -114,9 +114,8 @@ class Mage_Eav_Model_Config
 
     /**
      * @param int|false|null $storeId
-     * @return void
      */
-    public function setCurrentStoreId($storeId)
+    public function setCurrentStoreId($storeId): void
     {
         $this->_currentStoreId = $storeId;
     }
@@ -270,7 +269,7 @@ class Mage_Eav_Model_Config
      * @return bool true if successfully loaded from cache, false otherwise
      * @throws Exception
      */
-    protected function _loadFromCache($storeId)
+    protected function _loadFromCache($storeId): bool
     {
         \Maho\Profiler::start('EAV: ' . __METHOD__);
 
@@ -517,7 +516,7 @@ class Mage_Eav_Model_Config
      * @return Mage_Eav_Model_Entity_Attribute_Abstract[]
      * @throws Mage_Core_Exception
      */
-    public function getAttributes($entityType)
+    public function getAttributes($entityType): array
     {
         \Maho\Profiler::start('EAV: ' . __METHOD__);
 
@@ -579,7 +578,7 @@ class Mage_Eav_Model_Config
      * @param int|int[] $attributeSetId
      * @return int[]
      */
-    public function getAttributeSetAttributeIds($attributeSetId)
+    public function getAttributeSetAttributeIds($attributeSetId): array
     {
         if (!is_array($attributeSetId)) {
             $attributeSetId = [$attributeSetId];

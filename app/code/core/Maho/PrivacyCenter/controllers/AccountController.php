@@ -15,7 +15,7 @@ use Maho_PrivacyCenter_Model_Request as Request;
 class Maho_PrivacyCenter_AccountController extends Mage_Core_Controller_Front_Action
 {
     #[\Override]
-    public function preDispatch()
+    public function preDispatch(): static
     {
         parent::preDispatch();
         if (!$this->getRequest()->isDispatched()) {

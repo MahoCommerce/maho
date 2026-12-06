@@ -29,7 +29,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage_Form extends Mage_Admi
      *
      * @return $this
      */
-    public function setEntity(\Maho\DataObject $entity)
+    public function setEntity(\Maho\DataObject $entity): static
     {
         $this->_entity  = $entity;
         return $this;
@@ -114,7 +114,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage_Form extends Mage_Admi
      * @throws Exception
      */
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         $form = new \Maho\Data\Form();
         $fieldset = $form->addFieldset('main', ['no_container' => true]);
@@ -161,7 +161,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage_Form extends Mage_Admi
      *
      * @return $this
      */
-    protected function _prepareHiddenFields(\Maho\Data\Form\Element\Fieldset $fieldset)
+    protected function _prepareHiddenFields(\Maho\Data\Form\Element\Fieldset $fieldset): static
     {
         $fieldset->addField(
             'sender',
@@ -194,7 +194,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage_Form extends Mage_Admi
      *
      * @return $this
      */
-    protected function _prepareVisibleFields(\Maho\Data\Form\Element\Fieldset $fieldset)
+    protected function _prepareVisibleFields(\Maho\Data\Form\Element\Fieldset $fieldset): static
     {
         $fieldset->addField(
             'sender',
@@ -233,7 +233,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage_Form extends Mage_Admi
      *
      * @return $this
      */
-    protected function _initMessage()
+    protected function _initMessage(): static
     {
         /** @var Mage_GiftMessage_Helper_Message $helper */
         $helper = $this->helper('giftmessage/message');
@@ -259,9 +259,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage_Form extends Mage_Admi
      * Retrieve real name for field
      *
      * @param string $name
-     * @return string
      */
-    protected function _getFieldName($name)
+    protected function _getFieldName($name): string
     {
         return 'giftmessage[' . $this->getEntity()->getId() . '][' . $name . ']';
     }
@@ -270,19 +269,16 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage_Form extends Mage_Admi
      * Retrieve real html id for field
      *
      * @param string $id
-     * @return string
      */
-    protected function _getFieldId($id)
+    protected function _getFieldId($id): string
     {
         return $this->_getFieldIdPrefix() . $id;
     }
 
     /**
      * Retrieve field html id prefix
-     *
-     * @return string
      */
-    protected function _getFieldIdPrefix()
+    protected function _getFieldIdPrefix(): string
     {
         return 'giftmessage_' . $this->getEntity()->getId() . '_';
     }
@@ -293,7 +289,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage_Form extends Mage_Admi
      * @return $this
      * @throws Exception
      */
-    protected function _applyPostData()
+    protected function _applyPostData(): static
     {
         if (is_array($giftmessages = $this->getRequest()->getParam('giftmessage'))
             && isset($giftmessages[$this->getEntity()->getId()])

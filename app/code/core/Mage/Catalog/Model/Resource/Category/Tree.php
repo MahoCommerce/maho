@@ -83,7 +83,7 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
      * @param int $storeId
      * @return $this
      */
-    public function setStoreId($storeId)
+    public function setStoreId($storeId): static
     {
         $this->_storeId = $storeId;
         return $this;
@@ -178,7 +178,7 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
      *
      * @return $this
      */
-    protected function _initInactiveCategoryIds()
+    protected function _initInactiveCategoryIds(): static
     {
         $this->_inactiveCategoryIds = [];
         Mage::dispatchEvent('catalog_category_tree_init_inactive_category_ids', ['tree' => $this]);
@@ -292,9 +292,8 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
      * Check is category items active
      *
      * @param int $id
-     * @return bool
      */
-    protected function _getItemIsActive($id)
+    protected function _getItemIsActive($id): bool
     {
         if (!in_array($id, $this->_inactiveItems)) {
             return true;
@@ -317,7 +316,7 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
      * @param Mage_Catalog_Model_Resource_Category_Collection $collection
      * @return $this
      */
-    public function setCollection($collection)
+    public function setCollection($collection): static
     {
         if (!is_null($this->_collection)) {
             destruct($this->_collection);
@@ -362,7 +361,7 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
      * @param \Maho\Data\Tree\Node $prevNode
      * @return $this
      */
-    protected function _beforeMove($category, $newParent, $prevNode)
+    protected function _beforeMove($category, $newParent, $prevNode): static
     {
         Mage::dispatchEvent('catalog_category_tree_move_before', [
             'category'      => $category,
@@ -402,7 +401,7 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
      * @param \Maho\Data\Tree\Node $prevNode
      * @return $this
      */
-    protected function _afterMove($category, $newParent, $prevNode)
+    protected function _afterMove($category, $newParent, $prevNode): static
     {
         Mage::app()->cleanCache([Mage_Catalog_Model_Category::CACHE_TAG]);
 

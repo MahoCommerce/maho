@@ -68,10 +68,7 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option_Search 
         return $this->getLayout()->createBlock('adminhtml/widget_button')->setData($addButtonData)->toHtml();
     }
 
-    /**
-     * @return string
-     */
-    public function getHeaderCssClass()
+    public function getHeaderCssClass(): string
     {
         return 'head-catalog-product';
     }

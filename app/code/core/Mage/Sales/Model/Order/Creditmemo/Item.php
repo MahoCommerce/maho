@@ -38,7 +38,7 @@ class Mage_Sales_Model_Order_Creditmemo_Item extends Mage_Core_Model_Abstract im
      *
      * @return  $this
      */
-    public function setCreditmemo(Mage_Sales_Model_Order_Creditmemo $creditmemo)
+    public function setCreditmemo(Mage_Sales_Model_Order_Creditmemo $creditmemo): static
     {
         $this->_creditmemo = $creditmemo;
         return $this;
@@ -62,7 +62,7 @@ class Mage_Sales_Model_Order_Creditmemo_Item extends Mage_Core_Model_Abstract im
      *
      * @return Mage_Sales_Model_Order_Creditmemo
      */
-    public function getCreditmemo()
+    public function getCreditmemo(): ?\Mage_Sales_Model_Order_Creditmemo
     {
         return $this->_creditmemo;
     }
@@ -72,7 +72,7 @@ class Mage_Sales_Model_Order_Creditmemo_Item extends Mage_Core_Model_Abstract im
      *
      * @return  $this
      */
-    public function setOrderItem(Mage_Sales_Model_Order_Item $item)
+    public function setOrderItem(Mage_Sales_Model_Order_Item $item): static
     {
         $this->_orderItem = $item;
         if ($this->getOrderItemId() != $item->getId()) {
@@ -106,7 +106,7 @@ class Mage_Sales_Model_Order_Creditmemo_Item extends Mage_Core_Model_Abstract im
      * @param   float $qty
      * @return  $this
      */
-    public function setQty($qty)
+    public function setQty($qty): static
     {
         if ($this->getOrderItem()->getIsQtyDecimal()) {
             $qty = (float) $qty;
@@ -132,7 +132,7 @@ class Mage_Sales_Model_Order_Creditmemo_Item extends Mage_Core_Model_Abstract im
      *
      * @return $this
      */
-    public function register()
+    public function register(): static
     {
         $orderItem = $this->getOrderItem();
 
@@ -152,7 +152,7 @@ class Mage_Sales_Model_Order_Creditmemo_Item extends Mage_Core_Model_Abstract im
     /**
      * @return $this
      */
-    public function cancel()
+    public function cancel(): static
     {
         $this->getOrderItem()->setQtyRefunded(
             $this->getOrderItem()->getQtyRefunded() - $this->getQty(),
@@ -173,7 +173,7 @@ class Mage_Sales_Model_Order_Creditmemo_Item extends Mage_Core_Model_Abstract im
      *
      * @return $this
      */
-    public function calcRowTotal()
+    public function calcRowTotal(): static
     {
         $creditmemo           = $this->getCreditmemo();
         $orderItem            = $this->getOrderItem();
@@ -206,10 +206,8 @@ class Mage_Sales_Model_Order_Creditmemo_Item extends Mage_Core_Model_Abstract im
 
     /**
      * Checking if the item is last
-     *
-     * @return bool
      */
-    public function isLast()
+    public function isLast(): bool
     {
         $orderItem = $this->getOrderItem();
         if ((string) (float) $this->getQty() == (string) (float) $orderItem->getQtyToRefund()
@@ -226,7 +224,7 @@ class Mage_Sales_Model_Order_Creditmemo_Item extends Mage_Core_Model_Abstract im
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         parent::_beforeSave();
 

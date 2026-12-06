@@ -101,7 +101,7 @@ class Mage_SalesRule_Model_Resource_Report_Collection extends Mage_Sales_Model_R
      * @return $this
      */
     #[\Override]
-    protected function _initSelect()
+    protected function _initSelect(): static
     {
         // The parent constructor calls this method before the caller sets the period and the filters
         if (!$this->isConstructed) {
@@ -137,7 +137,7 @@ class Mage_SalesRule_Model_Resource_Report_Collection extends Mage_Sales_Model_R
      *
      * @return $this
      */
-    protected function _applyRulesFilter()
+    protected function _applyRulesFilter(): static
     {
         if (empty($this->_rulesIdsFilter)) {
             return $this;

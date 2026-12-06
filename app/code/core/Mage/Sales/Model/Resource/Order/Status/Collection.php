@@ -8,6 +8,8 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Core_Model_Resource_Db_Collection_Abstract<Mage_Sales_Model_Order_Status>
  */
@@ -62,7 +64,7 @@ class Mage_Sales_Model_Resource_Order_Status_Collection extends Mage_Core_Model_
      * @param string $state
      * @return $this
      */
-    public function addStateFilter($state)
+    public function addStateFilter($state): static
     {
         $this->joinStates();
         $this->getSelect()->where('state_table.state=?', $state);
@@ -75,7 +77,7 @@ class Mage_Sales_Model_Resource_Order_Status_Collection extends Mage_Core_Model_
      * @param string $status
      * @return $this
      */
-    public function addStatusFilter($status)
+    public function addStatusFilter($status): static
     {
         $this->joinStates();
         $this->getSelect()->where('state_table.status=?', $status);
@@ -88,7 +90,7 @@ class Mage_Sales_Model_Resource_Order_Status_Collection extends Mage_Core_Model_
      * @param string $dir
      * @return $this
      */
-    public function orderByLabel($dir = 'ASC')
+    public function orderByLabel($dir = 'ASC'): static
     {
         $this->getSelect()->order('main_table.label ' . $dir);
         return $this;

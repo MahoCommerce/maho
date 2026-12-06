@@ -29,7 +29,7 @@ class Mage_ConfigurableSwatches_Model_Resource_Catalog_Product_Type_Configurable
      * @return $this
      */
     #[\Override]
-    public function _loadEntities($printQuery = false, $logQuery = false)
+    public function _loadEntities($printQuery = false, $logQuery = false): static
     {
         if ($this->_pageSize) {
             $this->getSelect()->limitPage($this->getCurPage(), $this->_pageSize);

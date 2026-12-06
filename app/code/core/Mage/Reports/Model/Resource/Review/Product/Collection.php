@@ -21,7 +21,7 @@ class Mage_Reports_Model_Resource_Review_Product_Collection extends Mage_Catalog
      *
      * @return $this
      */
-    public function joinReview()
+    public function joinReview(): static
     {
         $subSelect = clone $this->getSelect();
         $subSelect->reset()

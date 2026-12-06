@@ -46,10 +46,8 @@ class Mage_Api2_Block_Adminhtml_Attribute_Tab_Resource extends Mage_Adminhtml_Bl
 
     /**
      * Get Json Representation of Resource Tree
-     *
-     * @return string
      */
-    public function getResTreeJson()
+    public function getResTreeJson(): string
     {
         /** @var Mage_Core_Helper_Data $helper */
         $helper = Mage::helper('core');
@@ -100,22 +98,18 @@ class Mage_Api2_Block_Adminhtml_Attribute_Tab_Resource extends Mage_Adminhtml_Bl
 
     /**
      * Whether tab is available
-     *
-     * @return bool
      */
     #[\Override]
-    public function canShowTab()
+    public function canShowTab(): bool
     {
         return true;
     }
 
     /**
      * Whether tab is hidden
-     *
-     * @return bool
      */
     #[\Override]
-    public function isHidden()
+    public function isHidden(): bool
     {
         return false;
     }

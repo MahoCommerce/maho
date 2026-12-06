@@ -42,7 +42,7 @@ class Mage_Sales_Model_Resource_Billing_Agreement_Collection extends Mage_Core_M
      *
      * @return $this
      */
-    public function addCustomerDetails()
+    public function addCustomerDetails(): static
     {
         $select = $this->getSelect()->joinInner(
             ['ce' => $this->getTable('customer/entity')],

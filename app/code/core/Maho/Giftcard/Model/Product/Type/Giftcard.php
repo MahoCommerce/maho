@@ -19,7 +19,7 @@ class Maho_Giftcard_Model_Product_Type_Giftcard extends Mage_Catalog_Model_Produ
      * Check if product can be configured
      */
     #[\Override]
-    public function canConfigure($product = null)
+    public function canConfigure($product = null): bool
     {
         return true;
     }
@@ -29,7 +29,7 @@ class Maho_Giftcard_Model_Product_Type_Giftcard extends Mage_Catalog_Model_Produ
      * Gift cards are always available (no stock management)
      */
     #[\Override]
-    public function isSalable($product = null)
+    public function isSalable($product = null): bool
     {
         return true;
     }
@@ -267,7 +267,7 @@ class Maho_Giftcard_Model_Product_Type_Giftcard extends Mage_Catalog_Model_Produ
      * Check if product has required options
      */
     #[\Override]
-    public function hasRequiredOptions($product = null)
+    public function hasRequiredOptions($product = null): bool
     {
         // Gift cards always have required options (amount, recipient info)
         return true;
@@ -278,7 +278,7 @@ class Maho_Giftcard_Model_Product_Type_Giftcard extends Mage_Catalog_Model_Produ
      * Gift cards always have options (amount selection, recipient info)
      */
     #[\Override]
-    public function hasOptions($product = null)
+    public function hasOptions($product = null): bool
     {
         return true;
     }
@@ -293,7 +293,7 @@ class Maho_Giftcard_Model_Product_Type_Giftcard extends Mage_Catalog_Model_Produ
      * @return array<string, mixed>
      */
     #[\Override]
-    public function processBuyRequest($product, $buyRequest)
+    public function processBuyRequest($product, $buyRequest): array
     {
         return [
             'giftcard_amount' => $buyRequest->getGiftcardAmount(),

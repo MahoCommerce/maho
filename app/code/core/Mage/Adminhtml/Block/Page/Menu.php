@@ -51,11 +51,9 @@ class Mage_Adminhtml_Block_Page_Menu extends Mage_Adminhtml_Block_Template
 
     /**
      * Retrieve cache lifetime
-     *
-     * @return int
      */
     #[\Override]
-    public function getCacheLifetime()
+    public function getCacheLifetime(): int
     {
         return 86400;
     }
@@ -200,10 +198,8 @@ class Mage_Adminhtml_Block_Page_Menu extends Mage_Adminhtml_Block_Template
 
     /**
      * Check Depends
-     *
-     * @return bool
      */
-    protected function _checkDepends(\Maho\Simplexml\Element $depends)
+    protected function _checkDepends(\Maho\Simplexml\Element $depends): bool
     {
         if ($depends->module) {
             $modulesConfig = Mage::getConfig()->getNode('modules');

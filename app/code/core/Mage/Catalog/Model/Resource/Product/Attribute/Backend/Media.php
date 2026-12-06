@@ -157,7 +157,7 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Media extends Mage_C
      * @param int $storeId
      * @return $this
      */
-    public function deleteGalleryValueInStore($valueId, $storeId)
+    public function deleteGalleryValueInStore($valueId, $storeId): static
     {
         $adapter = $this->_getWriteAdapter();
 
@@ -258,7 +258,7 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Media extends Mage_C
      *
      * @return int
      */
-    protected function _getAttributeId()
+    protected function _getAttributeId(): ?int
     {
         if (is_null($this->_attributeId)) {
             $attribute = Mage::getModel('eav/entity_attribute')

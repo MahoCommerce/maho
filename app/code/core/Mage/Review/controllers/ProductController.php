@@ -14,7 +14,7 @@ class Mage_Review_ProductController extends Mage_Core_Controller_Front_Action
      * @return $this
      */
     #[\Override]
-    public function preDispatch()
+    public function preDispatch(): static
     {
         parent::preDispatch();
 
@@ -43,7 +43,7 @@ class Mage_Review_ProductController extends Mage_Core_Controller_Front_Action
      *
      * @return Mage_Catalog_Model_Product|false
      */
-    protected function _initProduct()
+    protected function _initProduct(): false|\Mage_Catalog_Model_Product
     {
         Mage::dispatchEvent('review_controller_product_init_before', ['controller_action' => $this]);
         $categoryId = (int) $this->getRequest()->getParam('category', false);
@@ -78,9 +78,8 @@ class Mage_Review_ProductController extends Mage_Core_Controller_Front_Action
      * Return false if product was not loaded or has incorrect status.
      *
      * @param int $productId
-     * @return bool|Mage_Catalog_Model_Product
      */
-    protected function _loadProduct($productId)
+    protected function _loadProduct($productId): false|\Mage_Catalog_Model_Product
     {
         try {
             $product = $this->reviewService()->getProduct((int) $productId, (int) Mage::app()->getStore()->getId());

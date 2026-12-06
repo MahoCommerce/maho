@@ -96,7 +96,7 @@ class Mage_Adminhtml_Model_Session_Quote extends Mage_Core_Model_Session_Abstrac
      * To enable quick switch of preconfigured customer
      * @return $this
      */
-    public function setCustomer(Mage_Customer_Model_Customer $customer)
+    public function setCustomer(Mage_Customer_Model_Customer $customer): static
     {
         $this->_customer = $customer;
         return $this;

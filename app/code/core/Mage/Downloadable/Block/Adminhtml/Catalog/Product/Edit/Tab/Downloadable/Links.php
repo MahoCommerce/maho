@@ -111,10 +111,8 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Li
 
     /**
      * Check exists defined links title
-     *
-     * @return bool
      */
-    public function getUsedDefault()
+    public function getUsedDefault(): bool
     {
         return $this->getProduct()->getAttributeDefaultValue('links_title') === false;
     }
@@ -206,19 +204,16 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Li
      * Return formatted price with two digits after decimal point
      *
      * @param float $value
-     * @return string
      */
-    public function getPriceValue($value)
+    public function getPriceValue($value): string
     {
         return number_format($value ?? 0, 2, null, '');
     }
 
     /**
      * Retrieve max downloads value from config
-     *
-     * @return int
      */
-    public function getConfigMaxDownloads()
+    public function getConfigMaxDownloads(): int
     {
         return Mage::getStoreConfigAsInt(Mage_Downloadable_Model_Link::XML_PATH_DEFAULT_DOWNLOADS_NUMBER);
     }
@@ -227,7 +222,7 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Li
      * Prepare block Layout
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         parent::_prepareLayout();
         $this->setChild(

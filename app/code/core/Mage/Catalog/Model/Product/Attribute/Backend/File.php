@@ -55,7 +55,7 @@ class Mage_Catalog_Model_Product_Attribute_Backend_File extends Mage_Eav_Model_E
      * @return $this
      */
     #[\Override]
-    public function afterSave($object)
+    public function afterSave($object): static
     {
         $name  = $this->getAttribute()->getName();
         $value = $object->getData($name);
@@ -135,7 +135,7 @@ class Mage_Catalog_Model_Product_Attribute_Backend_File extends Mage_Eav_Model_E
      * @return $this
      */
     #[\Override]
-    public function afterLoad($object)
+    public function afterLoad($object): static
     {
         return $this;
     }
@@ -147,7 +147,7 @@ class Mage_Catalog_Model_Product_Attribute_Backend_File extends Mage_Eav_Model_E
      * @return $this
      */
     #[\Override]
-    public function beforeDelete($object)
+    public function beforeDelete($object): static
     {
         $fileName = $object->getData($this->getAttribute()->getName());
         if ($fileName) {

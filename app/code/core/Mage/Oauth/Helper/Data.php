@@ -59,9 +59,8 @@ class Mage_Oauth_Helper_Data extends Mage_Core_Helper_Abstract
      * Generate random string for token or secret or verifier
      *
      * @param int $length String length
-     * @return string
      */
-    protected function _generateRandomString($length)
+    protected function _generateRandomString($length): string
     {
         $hex = bin2hex(random_bytes((int) ceil($length / 2))); // hex() doubles the length of the string
         return substr($hex, 0, $length); // we truncate at most 1 char if length parameter is an odd number
@@ -69,50 +68,40 @@ class Mage_Oauth_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Generate random string for token
-     *
-     * @return string
      */
-    public function generateToken()
+    public function generateToken(): string
     {
         return $this->_generateRandomString(Mage_Oauth_Model_Token::LENGTH_TOKEN);
     }
 
     /**
      * Generate random string for token secret
-     *
-     * @return string
      */
-    public function generateTokenSecret()
+    public function generateTokenSecret(): string
     {
         return $this->_generateRandomString(Mage_Oauth_Model_Token::LENGTH_SECRET);
     }
 
     /**
      * Generate random string for verifier
-     *
-     * @return string
      */
-    public function generateVerifier()
+    public function generateVerifier(): string
     {
         return $this->_generateRandomString(Mage_Oauth_Model_Token::LENGTH_VERIFIER);
     }
 
     /**
      * Generate random string for consumer key
-     *
-     * @return string
      */
-    public function generateConsumerKey()
+    public function generateConsumerKey(): string
     {
         return $this->_generateRandomString(Mage_Oauth_Model_Consumer::KEY_LENGTH);
     }
 
     /**
      * Generate random string for consumer secret
-     *
-     * @return string
      */
-    public function generateConsumerSecret()
+    public function generateConsumerSecret(): string
     {
         return $this->_generateRandomString(Mage_Oauth_Model_Consumer::SECRET_LENGTH);
     }
@@ -181,10 +170,9 @@ class Mage_Oauth_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @param Mage_Oauth_Model_Token $token Token object
      * @param bool $rejected OPTIONAL Add user reject sign
-     * @return bool|string
      */
     public function getFullCallbackUrl(#[\SensitiveParameter]
-        Mage_Oauth_Model_Token $token, $rejected = false)
+        Mage_Oauth_Model_Token $token, $rejected = false): false|string
     {
         $callbackUrl = $token->getCallbackUrl();
 
@@ -212,10 +200,9 @@ class Mage_Oauth_Helper_Data extends Mage_Core_Helper_Abstract
      * Retrieve URL of specified endpoint.
      *
      * @param string $type Endpoint type (one of ENDPOINT_ constants)
-     * @return string
      * @throws Exception    Exception when endpoint not found
      */
-    public function getProtocolEndpointUrl($type)
+    public function getProtocolEndpointUrl($type): string
     {
         if (!in_array($type, $this->_endpoints)) {
             throw new Exception('Invalid endpoint type passed.');
@@ -225,10 +212,8 @@ class Mage_Oauth_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Calculate cleanup possibility for data with lifetime property
-     *
-     * @return bool
      */
-    public function isCleanupProbability()
+    public function isCleanupProbability(): bool
     {
         // Safe get cleanup probability value from system configuration
         $configValue = Mage::getStoreConfigAsInt(self::XML_PATH_CLEANUP_PROBABILITY);
@@ -237,10 +222,8 @@ class Mage_Oauth_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Get cleanup expiration period value from system configuration in minutes
-     *
-     * @return int
      */
-    public function getCleanupExpirationPeriod()
+    public function getCleanupExpirationPeriod(): int
     {
         $minutes = Mage::getStoreConfigAsInt(self::XML_PATH_CLEANUP_EXPIRATION_PERIOD);
         return $minutes > 0 ? $minutes : self::CLEANUP_EXPIRATION_PERIOD_DEFAULT;
@@ -254,7 +237,7 @@ class Mage_Oauth_Helper_Data extends Mage_Core_Helper_Abstract
      * @param string $applicationName
      * @param string $status
      */
-    public function sendNotificationOnTokenStatusChange(#[\SensitiveParameter] $userEmail, #[\SensitiveParameter] $userName, $applicationName, $status)
+    public function sendNotificationOnTokenStatusChange(#[\SensitiveParameter] $userEmail, #[\SensitiveParameter] $userName, $applicationName, $status): void
     {
         /** @var Mage_Core_Model_Email_Template $mailTemplate */
         $mailTemplate = Mage::getModel('core/email_template');
@@ -293,10 +276,8 @@ class Mage_Oauth_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Get authorize endpoint url for admin
-     *
-     * @return string
      */
-    public function getAuthorizeUrl()
+    public function getAuthorizeUrl(): string
     {
         $simple = $this->_getIsSimple();
         $route = $simple ? self::ENDPOINT_AUTHORIZE_ADMIN_SIMPLE : self::ENDPOINT_AUTHORIZE_ADMIN;

@@ -15,11 +15,9 @@ class Maho_Giftcard_Model_Observer
      *
      * Gift cards are only created after payment is confirmed to prevent
      * generating gift card codes for unpaid orders.
-     *
-     * @return void
      */
     #[Maho\Config\Observer('sales_order_invoice_pay', id: 'giftcard_create_on_payment')]
-    public function createGiftcardsOnInvoicePaid(Maho\Event\Observer $observer)
+    public function createGiftcardsOnInvoicePaid(Maho\Event\Observer $observer): void
     {
         /** @var Mage_Sales_Model_Order_Invoice $invoice */
         $invoice = $observer->getEvent()->getInvoice();
@@ -142,11 +140,9 @@ class Maho_Giftcard_Model_Observer
 
     /**
      * Set custom price on quote item for gift cards
-     *
-     * @return void
      */
     #[Maho\Config\Observer('sales_quote_add_item', id: 'giftcard_set_price')]
-    public function setGiftcardPrice(Maho\Event\Observer $observer)
+    public function setGiftcardPrice(Maho\Event\Observer $observer): void
     {
         /** @var Mage_Sales_Model_Quote_Item $quoteItem */
         $quoteItem = $observer->getEvent()->getQuoteItem();
@@ -205,11 +201,9 @@ class Maho_Giftcard_Model_Observer
      *
      * This event fires AFTER fieldsets are copied from address to order,
      * so we can reduce the grand_total that was copied from address.
-     *
-     * @return void
      */
     #[Maho\Config\Observer('sales_convert_quote_address_to_order', id: 'giftcard_apply_to_order')]
-    public function applyGiftcardToOrder(Maho\Event\Observer $observer)
+    public function applyGiftcardToOrder(Maho\Event\Observer $observer): void
     {
         /** @var Mage_Sales_Model_Order $order */
         $order = $observer->getEvent()->getOrder();
@@ -247,11 +241,9 @@ class Maho_Giftcard_Model_Observer
 
     /**
      * Deduct gift card balance when order is placed
-     *
-     * @return void
      */
     #[Maho\Config\Observer('sales_order_place_after', id: 'giftcard_deduct_balance')]
-    public function deductGiftcardBalance(Maho\Event\Observer $observer)
+    public function deductGiftcardBalance(Maho\Event\Observer $observer): void
     {
         /** @var Mage_Sales_Model_Order $order */
         $order = $observer->getEvent()->getOrder();
@@ -369,11 +361,9 @@ class Maho_Giftcard_Model_Observer
 
     /**
      * Refund gift card balance when credit memo is created
-     *
-     * @return void
      */
     #[Maho\Config\Observer('sales_order_creditmemo_refund', id: 'giftcard_refund_balance')]
-    public function refundGiftcardBalance(Maho\Event\Observer $observer)
+    public function refundGiftcardBalance(Maho\Event\Observer $observer): void
     {
         /** @var Mage_Sales_Model_Order_Creditmemo $creditmemo */
         $creditmemo = $observer->getEvent()->getCreditmemo();
@@ -509,11 +499,9 @@ class Maho_Giftcard_Model_Observer
      *
      * When an order is canceled without creating a credit memo, we need to
      * restore the full gift card balance that was used in the order.
-     *
-     * @return void
      */
     #[Maho\Config\Observer('order_cancel_after', id: 'giftcard_refund_on_cancel')]
-    public function refundGiftcardOnOrderCancel(Maho\Event\Observer $observer)
+    public function refundGiftcardOnOrderCancel(Maho\Event\Observer $observer): void
     {
         /** @var Mage_Sales_Model_Order $order */
         $order = $observer->getEvent()->getOrder();

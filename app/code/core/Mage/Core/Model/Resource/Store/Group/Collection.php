@@ -30,7 +30,7 @@ class Mage_Core_Model_Resource_Store_Group_Collection extends Mage_Core_Model_Re
      *
      * @return $this
      */
-    public function setLoadDefault($loadDefault)
+    public function setLoadDefault($loadDefault): \Maho\Data\Collection
     {
         return $this->setFlag('load_default_store_group', (bool) $loadDefault);
     }

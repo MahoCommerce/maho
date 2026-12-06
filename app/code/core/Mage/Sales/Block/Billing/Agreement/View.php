@@ -91,7 +91,7 @@ class Mage_Sales_Block_Billing_Agreement_View extends Mage_Core_Block_Template
      * @return $this
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->_billingAgreementInstance ??= Mage::registry('current_billing_agreement');
         parent::_prepareLayout();

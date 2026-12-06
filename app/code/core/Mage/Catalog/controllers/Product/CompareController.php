@@ -23,7 +23,7 @@ class Mage_Catalog_Product_CompareController extends Mage_Core_Controller_Front_
      * @return $this
      */
     #[\Override]
-    public function preDispatch()
+    public function preDispatch(): static
     {
         parent::preDispatch();
 
@@ -164,7 +164,7 @@ class Mage_Catalog_Product_CompareController extends Mage_Core_Controller_Front_
      * @param int $id
      * @return $this
      */
-    public function setCustomerId($id)
+    public function setCustomerId($id): static
     {
         $this->_customerId = $id;
         return $this;

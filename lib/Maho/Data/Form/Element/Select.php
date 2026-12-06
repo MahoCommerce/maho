@@ -74,9 +74,8 @@ class Select extends AbstractElement
     /**
      * @param array<string, mixed> $option
      * @param string|array<mixed> $selected
-     * @return string
      */
-    protected function _optionToHtml($option, $selected)
+    protected function _optionToHtml($option, $selected): string
     {
         if (is_array($option['value'])) {
             $html = '<optgroup label="' . $this->_escapeAttribute($option['label']) . '">' . "\n";
@@ -117,7 +116,7 @@ class Select extends AbstractElement
      * @return list<string>
      */
     #[\Override]
-    public function getHtmlAttributes()
+    public function getHtmlAttributes(): array
     {
         return ['title', 'class', 'style', 'onclick', 'onchange', 'disabled', 'readonly', 'tabindex'];
     }

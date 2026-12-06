@@ -140,11 +140,10 @@ class Mage_Index_Model_Observer
     /**
      * Clean old index events for indexers in manual mode
      *
-     * @return void
      * @throws Exception
      */
     #[Maho\Config\CronJob('index_clean_events', schedule: '30 */4 * * *')]
-    public function cleanOutdatedEvents()
+    public function cleanOutdatedEvents(): void
     {
         $manualIndexProcessCollection = Mage::getSingleton('index/indexer')
             ->getProcessesCollection()

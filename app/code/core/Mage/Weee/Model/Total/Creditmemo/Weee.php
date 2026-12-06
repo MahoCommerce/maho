@@ -10,11 +10,8 @@
 
 class Mage_Weee_Model_Total_Creditmemo_Weee extends Mage_Sales_Model_Order_Creditmemo_Total_Abstract
 {
-    /**
-     * @return $this|Mage_Sales_Model_Order_Creditmemo_Total_Abstract
-     */
     #[\Override]
-    public function collect(Mage_Sales_Model_Order_Creditmemo $creditmemo)
+    public function collect(Mage_Sales_Model_Order_Creditmemo $creditmemo): static
     {
         $store = $creditmemo->getStore();
         $order = $creditmemo->getOrder();

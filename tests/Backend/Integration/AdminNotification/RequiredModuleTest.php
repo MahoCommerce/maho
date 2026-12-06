@@ -63,7 +63,7 @@ it('does not read the news feed when the frequency is Never', function () {
         public bool $fetched = false;
 
         #[\Override]
-        public function getFeedData()
+        public function getFeedData(): SimpleXMLElement|false
         {
             $this->fetched = true;
             return false;

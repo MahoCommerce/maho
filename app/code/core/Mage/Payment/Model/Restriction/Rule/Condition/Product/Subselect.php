@@ -54,11 +54,9 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Subselect extends Ma
 
     /**
      * Get XML string
-     *
-     * @return string
      */
     #[\Override]
-    public function asXml($containerKey = 'conditions', $itemKey = 'condition')
+    public function asXml($containerKey = 'conditions', $itemKey = 'condition'): string
     {
         $xml = '<attribute>' . $this->getAttribute() . '</attribute>'
             . '<operator>' . $this->getOperator() . '</operator>'
@@ -73,7 +71,7 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Subselect extends Ma
      * @return $this
      */
     #[\Override]
-    public function loadAttributeOptions()
+    public function loadAttributeOptions(): static
     {
         $this->setAttributeOption([
             'qty' => Mage::helper('payment')->__('total quantity'),
@@ -88,7 +86,7 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Subselect extends Ma
      * @return $this
      */
     #[\Override]
-    public function loadOperatorOptions()
+    public function loadOperatorOptions(): static
     {
         $this->setOperatorOption([
             '==' => Mage::helper('payment')->__('is'),
@@ -103,22 +101,18 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Subselect extends Ma
 
     /**
      * Get value element type
-     *
-     * @return string
      */
     #[\Override]
-    public function getValueElementType()
+    public function getValueElementType(): string
     {
         return 'text';
     }
 
     /**
      * Return as html
-     *
-     * @return string
      */
     #[\Override]
-    public function asHtml()
+    public function asHtml(): string
     {
         $html = $this->getTypeElement()->getHtml()
             . Mage::helper('payment')->__(

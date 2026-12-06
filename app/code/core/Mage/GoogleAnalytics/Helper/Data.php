@@ -54,9 +54,8 @@ class Mage_GoogleAnalytics_Helper_Data extends Mage_Core_Helper_Abstract
      * Whether GTM is ready to use
      *
      * @param mixed $store
-     * @return bool
      */
-    public function isGoogleTagManagerAvailable($store = null)
+    public function isGoogleTagManagerAvailable($store = null): bool
     {
         $containerId = Mage::getStoreConfig(self::XML_PATH_GTM_CONTAINER_ID, $store);
         return $containerId && Mage::getStoreConfigFlag(self::XML_PATH_GTM_ACTIVE, $store);
@@ -66,9 +65,8 @@ class Mage_GoogleAnalytics_Helper_Data extends Mage_Core_Helper_Abstract
      * Whether GA is ready to use
      *
      * @param mixed $store
-     * @return bool
      */
-    public function isGoogleAnalyticsAvailable($store = null)
+    public function isGoogleAnalyticsAvailable($store = null): bool
     {
         $accountId = Mage::getStoreConfig(self::XML_PATH_ACCOUNT, $store);
         return $accountId && Mage::getStoreConfigFlag(self::XML_PATH_ACTIVE, $store);
@@ -100,9 +98,8 @@ class Mage_GoogleAnalytics_Helper_Data extends Mage_Core_Helper_Abstract
      * Returns true if should use Google Tag Manager
      *
      * @param string $store
-     * @return bool
      */
-    public function isUseGoogleTagManager($store = null)
+    public function isUseGoogleTagManager($store = null): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_GTM_ACTIVE, $store);
     }
@@ -111,19 +108,16 @@ class Mage_GoogleAnalytics_Helper_Data extends Mage_Core_Helper_Abstract
      * Returns true if should use Google Universal Analytics 4
      *
      * @param string $store
-     * @return bool
      */
-    public function isUseAnalytics4($store = null)
+    public function isUseAnalytics4($store = null): bool
     {
         return Mage::getStoreConfig(self::XML_PATH_TYPE, $store) == self::TYPE_ANALYTICS4;
     }
 
     /**
      * Whether GA Debug Mode is enabled (only for development IP)
-     *
-     * @return bool
      */
-    public function isDebugModeEnabled(Mage_Core_Model_Store|int|null $store = null)
+    public function isDebugModeEnabled(Mage_Core_Model_Store|int|null $store = null): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_DEBUG, $store) && Mage::helper('core')->isDevAllowed();
     }
@@ -141,10 +135,8 @@ class Mage_GoogleAnalytics_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Whether GA IP Anonymization is enabled
-     *
-     * @return bool
      */
-    public function isUserIdEnabled(Mage_Core_Model_Store|int|null $store = null)
+    public function isUserIdEnabled(Mage_Core_Model_Store|int|null $store = null): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_USERID, $store);
     }

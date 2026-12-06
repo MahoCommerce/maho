@@ -51,7 +51,7 @@ class Mage_Eav_Model_Convert_Adapter_Entity extends Mage_Dataflow_Model_Convert_
     /**
      * @return array<string, string> The values of the profile variables filter/*, by the rest of their name
      */
-    protected function _parseVars()
+    protected function _parseVars(): array
     {
         $varFilters = $this->getVars();
         $filters = [];
@@ -72,7 +72,7 @@ class Mage_Eav_Model_Convert_Adapter_Entity extends Mage_Dataflow_Model_Convert_
      * @return $this
      * @throws Exception
      */
-    public function setFilter($attrFilterArray, $attrToDb = null, $bind = null, $joinType = null)
+    public function setFilter($attrFilterArray, $attrToDb = null, $bind = null, $joinType = null): static
     {
         $defBind = $bind ?? 'entity_id';
         $joinType ??= 'LEFT';
@@ -172,7 +172,7 @@ class Mage_Eav_Model_Convert_Adapter_Entity extends Mage_Dataflow_Model_Convert_
     /**
      * @return list<SqlCondition>
      */
-    public function getFilter()
+    public function getFilter(): array
     {
         return $this->_filter;
     }
@@ -182,7 +182,7 @@ class Mage_Eav_Model_Convert_Adapter_Entity extends Mage_Dataflow_Model_Convert_
      * @param string $name
      * @return array<string, string>|false
      */
-    protected function getFieldValue($fields = [], $name = '')
+    protected function getFieldValue($fields = [], $name = ''): array|false
     {
         $result = [];
         if ($fields && $name) {
@@ -269,11 +269,8 @@ class Mage_Eav_Model_Convert_Adapter_Entity extends Mage_Dataflow_Model_Convert_
                 );
             }
 
-            $filterQuery = $this->getFilter();
-            if (is_array($filterQuery)) {
-                foreach ($filterQuery as $val) {
-                    $collection->addAttributeToFilter([$val]);
-                }
+            foreach ($this->getFilter() as $val) {
+                $collection->addAttributeToFilter([$val]);
             }
 
             foreach ($this->_joinField as $field) {

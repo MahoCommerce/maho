@@ -24,9 +24,8 @@ class Mage_Admin_Helper_Variable extends Mage_Core_Helper_Abstract
 
     /**
      * @param string $path
-     * @return bool
      */
-    public function isPathAllowed($path)
+    public function isPathAllowed($path): bool
     {
         return isset($this->_allowedPaths[$path])
             && !Mage::getModel('adminhtml/email_pathValidator')->isValid($path);

@@ -90,7 +90,7 @@ class Mage_Checkout_Model_Api_Resource_Customer extends Mage_Checkout_Model_Api_
      *
      * @return $this
      */
-    protected function _prepareGuestQuote(Mage_Sales_Model_Quote $quote)
+    protected function _prepareGuestQuote(Mage_Sales_Model_Quote $quote): static
     {
         $quote->setCustomerId(null)
             ->setCustomerEmail($quote->getBillingAddress()->getEmail())
@@ -105,7 +105,7 @@ class Mage_Checkout_Model_Api_Resource_Customer extends Mage_Checkout_Model_Api_
      * @return $this
      * @throws Mage_Api_Exception
      */
-    protected function _prepareNewCustomerQuote(Mage_Sales_Model_Quote $quote)
+    protected function _prepareNewCustomerQuote(Mage_Sales_Model_Quote $quote): static
     {
         $customer = $quote->getCustomer();
         if ($customer->getId() !== null) {
@@ -145,7 +145,7 @@ class Mage_Checkout_Model_Api_Resource_Customer extends Mage_Checkout_Model_Api_
      *
      * @return $this
      */
-    protected function _prepareCustomerQuote(Mage_Sales_Model_Quote $quote)
+    protected function _prepareCustomerQuote(Mage_Sales_Model_Quote $quote): static
     {
         $billing    = $quote->getBillingAddress();
         $shipping   = $quote->isVirtual() ? null : $quote->getShippingAddress();
@@ -182,7 +182,7 @@ class Mage_Checkout_Model_Api_Resource_Customer extends Mage_Checkout_Model_Api_
      *
      * @return $this
      */
-    public function involveNewCustomer(Mage_Sales_Model_Quote $quote)
+    public function involveNewCustomer(Mage_Sales_Model_Quote $quote): static
     {
         $customer = $quote->getCustomer();
         if ($customer->isConfirmationRequired()) {

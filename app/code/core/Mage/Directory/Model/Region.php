@@ -45,7 +45,7 @@ class Mage_Directory_Model_Region extends Mage_Core_Model_Abstract
      * @param string $countryId
      * @return $this
      */
-    public function loadByCode($code, $countryId)
+    public function loadByCode($code, $countryId): static
     {
         if ($code) {
             $this->_getResource()->loadByCode($this, $code, $countryId);
@@ -58,7 +58,7 @@ class Mage_Directory_Model_Region extends Mage_Core_Model_Abstract
      * @param string $countryId
      * @return $this
      */
-    public function loadByName($name, $countryId)
+    public function loadByName($name, $countryId): static
     {
         $this->_getResource()->loadByName($this, $name, $countryId);
         return $this;

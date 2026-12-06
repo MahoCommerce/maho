@@ -16,7 +16,7 @@ class Mage_Cms_Model_Observer
      * @return $this
      */
     #[Maho\Config\Observer('controller_action_noroute', area: 'frontend')]
-    public function noRoute(\Maho\Event\Observer $observer)
+    public function noRoute(\Maho\Event\Observer $observer): static
     {
         $observer->getEvent()->getStatus()
             ->setLoaded(true)

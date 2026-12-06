@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * Adminhtml report grid block
  *
@@ -98,7 +100,7 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
      * @return $this
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->setChild(
             'store_switcher',
@@ -135,7 +137,7 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
      * @return $this
      */
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         $filter = $this->getParam($this->getVarNameFilter());
 
@@ -394,7 +396,7 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
      * @return $this
      */
     #[\Override]
-    public function addExportType($url, $label)
+    public function addExportType($url, $label): static
     {
         $this->_exportTypes[] = new \Maho\DataObject(
             [
@@ -438,7 +440,7 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
          * recalculate totals if we have average
          */
         foreach ($this->getColumns() as $key => $_column) {
-            if ($_column->hasTotal() && str_contains($_column->getTotal(), '/')) {
+            if ($_column->hasTotal() && str_contains((string) $_column->getTotal(), '/')) {
                 [$t1, $t2] = explode('/', $_column->getTotal());
                 if ($this->getGrandTotals()->getData($t2) != 0) {
                     $this->getGrandTotals()->setData(
@@ -621,11 +623,8 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
         return $this->__('No records found for this period.');
     }
 
-    /**
-     * @return bool
-     */
     #[\Override]
-    public function getCountTotals()
+    public function getCountTotals(): bool
     {
         $totals = $this->getGrandTotals()->getData();
         if (parent::getCountTotals() && count($totals)) {
@@ -636,10 +635,8 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
 
     /**
      * onlick event for refresh button to show alert if fields are empty
-     *
-     * @return string
      */
-    public function getRefreshButtonCallback()
+    public function getRefreshButtonCallback(): string
     {
         return "{$this->getJsObjectName()}.doFilter();";
     }

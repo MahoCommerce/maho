@@ -75,7 +75,7 @@ class Mage_Eav_Model_Resource_Form_Attribute_Collection extends Mage_Core_Model_
      * @param Mage_Core_Model_Store|string|int $store
      * @return $this
      */
-    public function setStore($store)
+    public function setStore($store): static
     {
         $this->_store = Mage::app()->getStore($store);
         return $this;
@@ -100,7 +100,7 @@ class Mage_Eav_Model_Resource_Form_Attribute_Collection extends Mage_Core_Model_
      * @param Mage_Eav_Model_Entity_Type|string|int $entityType
      * @return $this
      */
-    public function setEntityType($entityType)
+    public function setEntityType($entityType): static
     {
         $this->_entityType = Mage::getSingleton('eav/config')->getEntityType($entityType);
         return $this;

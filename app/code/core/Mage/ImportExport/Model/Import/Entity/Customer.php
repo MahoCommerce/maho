@@ -218,7 +218,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
      *
      * @return $this
      */
-    protected function _deleteCustomers()
+    protected function _deleteCustomers(): static
     {
         while (($bunch = $this->_dataSourceModel->getNextBunch()) !== null && $bunch !== []) {
             $idToDelete = [];
@@ -247,7 +247,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
      * @return bool Result of operation.
      */
     #[\Override]
-    protected function _importData()
+    protected function _importData(): bool
     {
         if (Mage_ImportExport_Model_Import::BEHAVIOR_DELETE == $this->getBehavior()) {
             $this->_deleteCustomers();
@@ -263,7 +263,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
      *
      * @return $this
      */
-    protected function _initAttributes()
+    protected function _initAttributes(): static
     {
         $collection = Mage::getResourceModel('customer/attribute_collection')->addSystemHiddenFilterWithPasswordHash();
         /** @var Mage_Eav_Model_Attribute $attribute */
@@ -289,7 +289,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
      *
      * @return $this
      */
-    protected function _initCustomerGroups()
+    protected function _initCustomerGroups(): static
     {
         foreach (Mage::getResourceModel('customer/group_collection') as $customerGroup) {
             $this->_customerGroups[$customerGroup->getId()] = true;
@@ -302,7 +302,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
      *
      * @return $this
      */
-    protected function _initCustomers()
+    protected function _initCustomers(): static
     {
         foreach (Mage::getResourceModel('customer/customer_collection') as $customer) {
             $email = $customer->getEmail();
@@ -320,7 +320,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
      *
      * @return $this
      */
-    protected function _initStores()
+    protected function _initStores(): static
     {
         foreach (Mage::app()->getStores(true) as $store) {
             $this->_storeCodeToId[$store->getCode()] = $store->getId();
@@ -333,7 +333,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
      *
      * @return $this
      */
-    protected function _initWebsites()
+    protected function _initWebsites(): static
     {
         foreach (Mage::app()->getWebsites(true) as $website) {
             $this->_websiteCodeToId[$website->getCode()] = (int) $website->getId();
@@ -347,7 +347,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
      *
      * @return $this
      */
-    protected function _saveCustomers()
+    protected function _saveCustomers(): static
     {
         /** @var Mage_Customer_Model_Customer $resource */
         $resource       = Mage::getModel('customer/customer');
@@ -518,10 +518,9 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
      * EAV entity type code getter.
      *
      * @abstract
-     * @return string
      */
     #[\Override]
-    public function getEntityTypeCode()
+    public function getEntityTypeCode(): string
     {
         return 'customer';
     }
@@ -553,10 +552,9 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
      * Is attribute contains particular data (not plain entity attribute).
      *
      * @param string $attrCode
-     * @return bool
      */
     #[\Override]
-    public function isAttributeParticular($attrCode)
+    public function isAttributeParticular($attrCode): bool
     {
         return parent::isAttributeParticular($attrCode) || $this->_addressEntity->isAttributeParticular($attrCode);
     }

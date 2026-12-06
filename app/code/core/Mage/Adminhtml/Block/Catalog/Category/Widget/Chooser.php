@@ -47,9 +47,8 @@ class Mage_Adminhtml_Block_Catalog_Category_Widget_Chooser extends Mage_Adminhtm
      * Prepare chooser element HTML
      *
      * @param \Maho\Data\Form\Element\AbstractElement $element Form Element
-     * @return \Maho\Data\Form\Element\AbstractElement
      */
-    public function prepareElementHtml(\Maho\Data\Form\Element\AbstractElement $element)
+    public function prepareElementHtml(\Maho\Data\Form\Element\AbstractElement $element): \Maho\Data\Form\Element\AbstractElement
     {
         $uniqId = Mage::helper('core')->uniqHash($element->getId());
         $sourceUrl = $this->getUrl(
@@ -161,7 +160,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Widget_Chooser extends Mage_Adminhtm
     }
 
     #[\Override]
-    protected function _isParentSelectedCategory($node)
+    protected function _isParentSelectedCategory($node): bool
     {
         $allChildrenIds = array_keys($node->getAllChildNodes());
         $selectedChildren = array_intersect($this->getSelectedCategories(), $allChildrenIds);

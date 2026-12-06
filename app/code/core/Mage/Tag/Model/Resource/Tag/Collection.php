@@ -49,7 +49,7 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
      * @return $this
      */
     #[\Override]
-    public function load($printQuery = false, $logQuery = false)
+    public function load($printQuery = false, $logQuery = false): static
     {
         if ($this->isLoaded()) {
             return $this;
@@ -67,7 +67,7 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
      * @param int $limit
      * @return $this
      */
-    public function limit($limit)
+    public function limit($limit): static
     {
         $this->getSelect()->limit($limit);
         return $this;
@@ -79,7 +79,7 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
      * @param int $limit
      * @return $this
      */
-    public function addPopularity($limit = null)
+    public function addPopularity($limit = null): static
     {
         if (!$this->getFlag('popularity')) {
             $this->getSelect()
@@ -115,7 +115,7 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
      * @param int $storeId
      * @return $this
      */
-    public function addSummary($storeId)
+    public function addSummary($storeId): static
     {
         if (!$this->getFlag('summary')) {
             $tableAlias = 'summary';
@@ -156,7 +156,7 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
      *
      * @return $this
      */
-    public function addStoresVisibility()
+    public function addStoresVisibility(): static
     {
         $this->setFlag('add_stores_after', true);
         return $this;
@@ -167,7 +167,7 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
      *
      * @return $this
      */
-    protected function _addStoresVisibility()
+    protected function _addStoresVisibility(): static
     {
         $tagIds = $this->getColumnValues('tag_id');
 
@@ -320,7 +320,7 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
      *
      * @return $this
      */
-    public function setActiveFilter()
+    public function setActiveFilter(): static
     {
         $statusActive = Mage_Tag_Model_Tag_Relation::STATUS_ACTIVE;
         $this->getSelect()->where('relation.active = ?', $statusActive);
@@ -336,7 +336,7 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
      * @param int $status
      * @return $this
      */
-    public function addStatusFilter($status)
+    public function addStatusFilter($status): static
     {
         $this->getSelect()->where('main_table.status = ?', $status);
         return $this;
@@ -348,7 +348,7 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
      * @param int $productId
      * @return $this
      */
-    public function addProductFilter($productId)
+    public function addProductFilter($productId): static
     {
         $this->addFieldToFilter('relation.product_id', ['eq' => $productId]);
         if ($this->getFlag('prelation')) {
@@ -363,7 +363,7 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
      * @param int $customerId
      * @return $this
      */
-    public function addCustomerFilter($customerId)
+    public function addCustomerFilter($customerId): static
     {
         $this->getSelect()
             ->where('relation.customer_id = ?', $customerId);
@@ -379,7 +379,7 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
      *
      * @return $this
      */
-    public function addTagGroup()
+    public function addTagGroup(): static
     {
         $this->getSelect()->group('main_table.tag_id');
         $this->_useAnalyticFunction = true;
@@ -391,7 +391,7 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
      *
      * @return $this
      */
-    public function joinRel()
+    public function joinRel(): static
     {
         $this->setFlag('relation', true);
         // Join without selecting columns to avoid GROUP BY issues

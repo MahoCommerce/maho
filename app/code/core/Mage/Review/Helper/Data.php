@@ -17,9 +17,8 @@ class Mage_Review_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * @param string $origDetail
-     * @return string
      */
-    public function getDetail($origDetail)
+    public function getDetail($origDetail): string
     {
         return nl2br(Mage::helper('core/string')->truncate($origDetail, 50));
     }
@@ -27,9 +26,8 @@ class Mage_Review_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * getDetailHtml return short detail info in HTML
      * @param string $origDetail Full detail info
-     * @return string
      */
-    public function getDetailHtml($origDetail)
+    public function getDetailHtml($origDetail): string
     {
         return nl2br(Mage::helper('core/string')->truncate($this->escapeHtml($origDetail), 50));
     }

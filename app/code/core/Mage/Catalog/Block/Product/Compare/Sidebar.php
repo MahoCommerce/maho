@@ -45,7 +45,7 @@ class Mage_Catalog_Block_Product_Compare_Sidebar extends Mage_Catalog_Block_Prod
      * @param Mage_Catalog_Model_Resource_Product_Compare_Item_Collection $collection
      * @return $this
      */
-    public function setItems($collection)
+    public function setItems($collection): static
     {
         $this->_itemsCollection = $collection;
         return $this;
@@ -63,20 +63,16 @@ class Mage_Catalog_Block_Product_Compare_Sidebar extends Mage_Catalog_Block_Prod
 
     /**
      * Retrieve Clean Compared Items URL
-     *
-     * @return string
      */
-    public function getClearUrl()
+    public function getClearUrl(): string
     {
         return $this->_getHelper()->getClearListUrl();
     }
 
     /**
      * Retrieve Full Compare page URL
-     *
-     * @return string
      */
-    public function getCompareUrl()
+    public function getCompareUrl(): string
     {
         return $this->_getHelper()->getListUrl();
     }

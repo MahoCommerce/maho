@@ -87,11 +87,9 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View_Cart extends Mage_Adminhtml_Bl
 
     /**
      * Check weather header should be shown
-     *
-     * @return bool
      */
     #[\Override]
-    public function getHeadersVisibility()
+    public function getHeadersVisibility(): bool
     {
         return ($this->getCollection()->getSize() > 0);
     }

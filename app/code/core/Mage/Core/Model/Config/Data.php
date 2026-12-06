@@ -54,7 +54,7 @@ class Mage_Core_Model_Config_Data extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    public function afterLoad()
+    public function afterLoad(): static
     {
         $this->_afterLoad();
         return $this;
@@ -62,10 +62,8 @@ class Mage_Core_Model_Config_Data extends Mage_Core_Model_Abstract
 
     /**
      * Check if config data value was changed
-     *
-     * @return bool
      */
-    public function isValueChanged()
+    public function isValueChanged(): bool
     {
         return $this->getValue() != $this->getOldValue();
     }

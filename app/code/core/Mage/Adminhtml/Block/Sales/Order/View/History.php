@@ -61,10 +61,8 @@ class Mage_Adminhtml_Block_Sales_Order_View_History extends Mage_Adminhtml_Block
 
     /**
      * Customer Notification Applicable check method
-     *
-     * @return bool
      */
-    public function isCustomerNotificationNotApplicable(Mage_Sales_Model_Order_Status_History $history)
+    public function isCustomerNotificationNotApplicable(Mage_Sales_Model_Order_Status_History $history): bool
     {
         return $history->isCustomerNotificationNotApplicable();
     }

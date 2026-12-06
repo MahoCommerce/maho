@@ -27,7 +27,7 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Decimal extends Mage_Core_Model_R
      * @param int $index
      * @return $this
      */
-    public function applyFilterToCollection($filter, $range, $index)
+    public function applyFilterToCollection($filter, $range, $index): static
     {
         $collection = $filter->getLayer()->getProductCollection();
         $attribute  = $filter->getAttributeModel();

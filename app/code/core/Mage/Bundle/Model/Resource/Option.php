@@ -20,7 +20,7 @@ class Mage_Bundle_Model_Resource_Option extends Mage_Core_Model_Resource_Db_Abst
      * @return $this
      */
     #[\Override]
-    protected function _afterSave(Mage_Core_Model_Abstract $object)
+    protected function _afterSave(Mage_Core_Model_Abstract $object): static
     {
         parent::_afterSave($object);
 
@@ -62,7 +62,7 @@ class Mage_Bundle_Model_Resource_Option extends Mage_Core_Model_Resource_Db_Abst
      * @return $this
      */
     #[\Override]
-    protected function _afterDelete(Mage_Core_Model_Abstract $object)
+    protected function _afterDelete(Mage_Core_Model_Abstract $object): static
     {
         parent::_afterDelete($object);
 

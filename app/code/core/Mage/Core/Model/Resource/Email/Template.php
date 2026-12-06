@@ -40,10 +40,8 @@ class Mage_Core_Model_Resource_Email_Template extends Mage_Core_Model_Resource_D
 
     /**
      * Check usage of template code in other templates
-     *
-     * @return bool
      */
-    public function checkCodeUsage(Mage_Core_Model_Email_Template $template)
+    public function checkCodeUsage(Mage_Core_Model_Email_Template $template): bool
     {
         if ($template->getTemplateActual() != 0 || is_null($template->getTemplateActual())) {
             $select = $this->_getReadAdapter()->select()

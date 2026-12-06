@@ -90,7 +90,7 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
      * @param float $qty
      * @return $this
      */
-    public function setQty($qty)
+    public function setQty($qty): static
     {
         $this->setData('qty', ($qty >= 0) ? $qty : 1);
         return $this;
@@ -133,7 +133,7 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
      * @param   Mage_Wishlist_Model_Item_Option $option
      * @return  $this
      */
-    protected function _addOptionCode($option)
+    protected function _addOptionCode($option): static
     {
         if (!isset($this->_optionsByCode[$option->getCode()])) {
             $this->_optionsByCode[$option->getCode()] = $option;
@@ -164,7 +164,7 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
      *
      * @return $this
      */
-    protected function _saveItemOptions()
+    protected function _saveItemOptions(): static
     {
         foreach ($this->_options as $index => $option) {
             if ($option->isDeleted()) {
@@ -186,7 +186,7 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
      * Ensures saving options in case when resource model was not changed
      */
     #[\Override]
-    public function save()
+    public function save(): static
     {
         $hasDataChanges = $this->hasDataChanges();
         $this->_flagOptionsSaved = false;
@@ -214,9 +214,8 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
      * Validate wish list item data
      *
      * @throws Mage_Core_Exception
-     * @return bool
      */
-    public function validate()
+    public function validate(): bool
     {
         if (!$this->getWishlistId()) {
             Mage::throwException(Mage::helper('wishlist')->__('Cannot specify wishlist.'));
@@ -234,7 +233,7 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         parent::_beforeSave();
 
@@ -309,7 +308,7 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
      * @throws Mage_Core_Exception see Mage_Checkout_Service_Cart::addProduct()
      */
     #[\Deprecated(message: 'use Mage_Wishlist_Service_Wishlist::moveToCart()', since: '27.1')]
-    public function addToCart(Mage_Checkout_Model_Cart $cart, $delete = false)
+    public function addToCart(Mage_Checkout_Model_Cart $cart, $delete = false): bool
     {
         $wishlist = Mage::getModel('wishlist/wishlist')->load($this->getWishlistId());
         Mage::getService('wishlist/wishlist')->moveToCart($wishlist, $this, $cart->getQuote(), keepItem: !$delete);
@@ -320,10 +319,8 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
      * Retrieve Product View Page URL
      *
      * If product has required options add special key to URL
-     *
-     * @return string
      */
-    public function getProductUrl()
+    public function getProductUrl(): string
     {
         $product = $this->getProduct();
         $query   = [];
@@ -338,10 +335,8 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
     /**
      * Returns formatted buy request - object, holding request received from
      * product view page with keys and options for configured product
-     *
-     * @return \Maho\DataObject
      */
-    public function getBuyRequest()
+    public function getBuyRequest(): \Maho\DataObject
     {
         $option = $this->getOptionByCode('info_buyRequest');
         $initialData = $option
@@ -393,7 +388,7 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
      * @param \Maho\DataObject $buyRequest
      * @return $this
      */
-    public function setBuyRequest($buyRequest)
+    public function setBuyRequest($buyRequest): static
     {
         $buyRequest->setId($this->getId());
         $request = Mage::helper('core')->jsonEncode($buyRequest->getData());
@@ -406,9 +401,8 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
      *
      * @param   Mage_Catalog_Model_Product $product
      * @param \Maho\DataObject $buyRequest
-     * @return  bool
      */
-    public function isRepresent($product, $buyRequest)
+    public function isRepresent($product, $buyRequest): bool
     {
         if ($this->getProductId() != $product->getId()) {
             return false;
@@ -441,9 +435,8 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
      * Check product representation in item
      *
      * @param   Mage_Catalog_Model_Product $product
-     * @return  bool
      */
-    public function representProduct($product)
+    public function representProduct($product): bool
     {
         $itemProduct = $this->getProduct();
         if ($itemProduct->getId() != $product->getId()) {
@@ -554,7 +547,7 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
      * @param string $code
      * @return $this
      */
-    public function removeOption($code)
+    public function removeOption($code): static
     {
         $option = $this->getOptionByCode($code);
         if ($option) {
@@ -580,10 +573,8 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
 
     /**
      * Returns whether Qty field is valid for this item
-     *
-     * @return bool
      */
-    public function canHaveQty()
+    public function canHaveQty(): bool
     {
         $product = $this->getProduct();
         return $product->getTypeId() != Mage_Catalog_Model_Product_Type_Grouped::TYPE_CODE;
@@ -608,11 +599,9 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
      * Needed to implement Mage_Catalog_Model_Product_Configuration_Item_Interface.
      *
      * We have to customize only controller url, so return it.
-     *
-     * @return \Maho\DataObject
      */
     #[\Override]
-    public function getFileDownloadParams()
+    public function getFileDownloadParams(): \Maho\DataObject
     {
         $params = new \Maho\DataObject();
         $params->setUrl($this->_customOptionDownloadUrl);

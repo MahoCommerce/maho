@@ -35,7 +35,7 @@ class Mage_Directory_Model_Country extends Mage_Core_Model_Abstract
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function loadByCode($code)
+    public function loadByCode($code): static
     {
         $this->_getResource()->loadByCode($this, $code);
         return $this;

@@ -44,10 +44,8 @@ class Mage_Adminhtml_Block_Catalog_Product extends Mage_Adminhtml_Block_Widget_C
 
     /**
      * Check whether it is single store mode
-     *
-     * @return bool
      */
-    public function isSingleStoreMode()
+    public function isSingleStoreMode(): bool
     {
         if (!Mage::app()->isSingleStoreMode()) {
             return false;

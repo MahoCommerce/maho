@@ -36,7 +36,7 @@ class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract impl
      *
      * @return  $this
      */
-    public function setShipment(Mage_Sales_Model_Order_Shipment $shipment)
+    public function setShipment(Mage_Sales_Model_Order_Shipment $shipment): static
     {
         $this->_shipment = $shipment;
         return $this;
@@ -47,7 +47,7 @@ class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract impl
      *
      * @return Mage_Sales_Model_Order_Shipment
      */
-    public function getShipment()
+    public function getShipment(): ?\Mage_Sales_Model_Order_Shipment
     {
         return $this->_shipment;
     }
@@ -57,7 +57,7 @@ class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract impl
      *
      * @return  $this
      */
-    public function setOrderItem(Mage_Sales_Model_Order_Item $item)
+    public function setOrderItem(Mage_Sales_Model_Order_Item $item): static
     {
         $this->_orderItem = $item;
         if ($this->getOrderItemId() != $item->getId()) {
@@ -92,7 +92,7 @@ class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract impl
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function setQty($qty)
+    public function setQty($qty): static
     {
         if ($this->getOrderItem()->getIsQtyDecimal()) {
             $qty = (float) $qty;
@@ -118,7 +118,7 @@ class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract impl
      *
      * @return $this
      */
-    public function register()
+    public function register(): static
     {
         $this->getOrderItem()->setQtyShipped(
             $this->getOrderItem()->getQtyShipped() + $this->getQty(),
@@ -145,7 +145,7 @@ class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract impl
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         parent::_beforeSave();
 

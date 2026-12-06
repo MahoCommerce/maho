@@ -19,7 +19,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View_Grid_Renderer_Item extends Mag
      * @return $this
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): static
     {
         parent::_construct();
         $this->setTemplate('customer/edit/tab/view/grid/item.phtml');

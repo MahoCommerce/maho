@@ -108,22 +108,18 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
 
     /**
      * Retrieve default attribute source model
-     *
-     * @return string
      */
     #[\Override]
     #[\Deprecated(message: 'since 26.1 use getDefaultSourceModel() instead')]
-    protected function _getDefaultSourceModel()
+    protected function _getDefaultSourceModel(): string
     {
         return $this->getDefaultSourceModel();
     }
 
     /**
      * Delete entity
-     *
-     * @return Mage_Eav_Model_Resource_Entity_Attribute
      */
-    public function deleteEntity()
+    public function deleteEntity(): \Mage_Eav_Model_Resource_Entity_Attribute
     {
         return $this->_getResource()->deleteEntity($this);
     }
@@ -133,7 +129,7 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
      *
      * @return $this
      */
-    public function loadEntityAttributeIdBySet()
+    public function loadEntityAttributeIdBySet(): static
     {
         // load attributes collection filtered by attribute_id and attribute_set_id
         $filteredAttributes = $this->getResourceCollection()
@@ -743,7 +739,7 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
      * @return string backend_type field value
      * @param string $type frontend_input field value
      */
-    public function getBackendTypeByInput($type)
+    public function getBackendTypeByInput($type): ?string
     {
         $field = null;
         $field = match ($type) {
@@ -764,7 +760,7 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
      * @return string default_value field value
      * @param string $type frontend_input field name
      */
-    public function getDefaultValueByInput($type)
+    public function getDefaultValueByInput($type): ?string
     {
         $field = '';
         switch ($type) {

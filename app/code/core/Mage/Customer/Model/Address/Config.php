@@ -40,7 +40,7 @@ class Mage_Customer_Model_Address_Config extends Mage_Core_Model_Config_Base
      * @return $this
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function setStore($store)
+    public function setStore($store): static
     {
         $this->_store = Mage::app()->getStore($store);
         return $this;

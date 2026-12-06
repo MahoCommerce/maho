@@ -45,7 +45,7 @@ class Mage_Adminhtml_Helper_Catalog extends Mage_Core_Helper_Abstract
      * @param string $attributeTabBlock
      * @return $this
      */
-    public function setAttributeTabBlock($attributeTabBlock)
+    public function setAttributeTabBlock($attributeTabBlock): static
     {
         $this->_attributeTabBlock = $attributeTabBlock;
         return $this;
@@ -67,7 +67,7 @@ class Mage_Adminhtml_Helper_Catalog extends Mage_Core_Helper_Abstract
      * @param string $attributeTabBlock
      * @return $this
      */
-    public function setCategoryAttributeTabBlock($attributeTabBlock)
+    public function setCategoryAttributeTabBlock($attributeTabBlock): static
     {
         $this->_categoryAttributeTabBlock = $attributeTabBlock;
         return $this;

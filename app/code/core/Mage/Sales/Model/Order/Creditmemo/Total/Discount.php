@@ -18,7 +18,7 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Discount extends Mage_Sales_Model_
      * @return $this
      */
     #[\Override]
-    public function collect(Mage_Sales_Model_Order_Creditmemo $creditmemo)
+    public function collect(Mage_Sales_Model_Order_Creditmemo $creditmemo): static
     {
         $creditmemo->setDiscountAmount(0);
         $creditmemo->setBaseDiscountAmount(0);

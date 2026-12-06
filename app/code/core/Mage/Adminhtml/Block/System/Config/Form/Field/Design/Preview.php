@@ -16,7 +16,7 @@ class Mage_Adminhtml_Block_System_Config_Form_Field_Design_Preview extends Mage_
      * Renders no input of its own, so nothing is posted and nothing is stored.
      */
     #[\Override]
-    protected function _getElementHtml(\Maho\Data\Form\Element\AbstractElement $element)
+    protected function _getElementHtml(\Maho\Data\Form\Element\AbstractElement $element): string
     {
         $store = $this->_previewStore();
         if ($store === null) {

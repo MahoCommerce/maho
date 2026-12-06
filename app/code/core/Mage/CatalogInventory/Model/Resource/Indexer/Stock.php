@@ -39,7 +39,7 @@ class Mage_CatalogInventory_Model_Resource_Indexer_Stock extends Mage_Catalog_Mo
      *
      * @return $this
      */
-    public function cataloginventoryStockItemSave(Mage_Index_Model_Event $event)
+    public function cataloginventoryStockItemSave(Mage_Index_Model_Event $event): static
     {
         $data = $event->getNewData();
         if (empty($data['product_id'])) {
@@ -99,7 +99,7 @@ class Mage_CatalogInventory_Model_Resource_Indexer_Stock extends Mage_Catalog_Mo
      *
      * @return $this
      */
-    public function catalogProductDelete(Mage_Index_Model_Event $event)
+    public function catalogProductDelete(Mage_Index_Model_Event $event): static
     {
         $data = $event->getNewData();
         if (empty($data['reindex_stock_parent_ids'])) {
@@ -132,7 +132,7 @@ class Mage_CatalogInventory_Model_Resource_Indexer_Stock extends Mage_Catalog_Mo
      *
      * @return $this
      */
-    public function catalogProductMassAction(Mage_Index_Model_Event $event)
+    public function catalogProductMassAction(Mage_Index_Model_Event $event): static
     {
         $data = $event->getNewData();
         if (empty($data['reindex_stock_product_ids'])) {
@@ -205,7 +205,7 @@ class Mage_CatalogInventory_Model_Resource_Indexer_Stock extends Mage_Catalog_Mo
      * @return $this
      */
     #[\Override]
-    public function reindexAll()
+    public function reindexAll(): static
     {
         $this->useIdxTable(true);
         $this->beginTransaction();

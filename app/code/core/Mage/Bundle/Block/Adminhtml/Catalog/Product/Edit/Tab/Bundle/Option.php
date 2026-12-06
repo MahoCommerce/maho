@@ -46,18 +46,12 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option extends
         $this->setCanEditPrice();
     }
 
-    /**
-     * @return string
-     */
-    public function getFieldId()
+    public function getFieldId(): string
     {
         return 'bundle_option';
     }
 
-    /**
-     * @return string
-     */
-    public function getFieldName()
+    public function getFieldName(): string
     {
         return 'bundle_options';
     }
@@ -87,7 +81,7 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option extends
     /**
      * @return $this
      */
-    public function setElement(\Maho\Data\Form\Element\AbstractElement $element)
+    public function setElement(\Maho\Data\Form\Element\AbstractElement $element): static
     {
         $this->_element = $element;
         return $this;
@@ -101,10 +95,7 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option extends
         return $this->_element;
     }
 
-    /**
-     * @return bool
-     */
-    public function isMultiWebsites()
+    public function isMultiWebsites(): bool
     {
         return !Mage::app()->isSingleStoreMode();
     }
@@ -279,10 +270,7 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option extends
         return $select->getHtml();
     }
 
-    /**
-     * @return bool
-     */
-    public function isDefaultStore()
+    public function isDefaultStore(): bool
     {
         return ($this->getProduct()->getStoreId() == '0');
     }

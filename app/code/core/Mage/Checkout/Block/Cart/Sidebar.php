@@ -112,9 +112,8 @@ class Mage_Checkout_Block_Cart_Sidebar extends Mage_Checkout_Block_Cart_Minicart
      * Get incl/excl tax label
      *
      * @param bool $flag
-     * @return string
      */
-    public function getIncExcTax($flag)
+    public function getIncExcTax($flag): string
     {
         $text = Mage::helper('tax')->getIncExcText($flag);
         return $text ? ' (' . $text . ')' : '';
@@ -122,10 +121,8 @@ class Mage_Checkout_Block_Cart_Sidebar extends Mage_Checkout_Block_Cart_Minicart
 
     /**
      * Check if one page checkout is available
-     *
-     * @return bool
      */
-    public function isPossibleOnepageCheckout()
+    public function isPossibleOnepageCheckout(): bool
     {
         /** @var Mage_Checkout_Helper_Data $helper */
         $helper = $this->helper('checkout');
@@ -134,10 +131,8 @@ class Mage_Checkout_Block_Cart_Sidebar extends Mage_Checkout_Block_Cart_Minicart
 
     /**
      * Get one page checkout page url
-     *
-     * @return string
      */
-    public function getCheckoutUrl()
+    public function getCheckoutUrl(): string
     {
         /** @var Mage_Checkout_Helper_Url $helper */
         $helper = $this->helper('checkout/url');
@@ -147,10 +142,9 @@ class Mage_Checkout_Block_Cart_Sidebar extends Mage_Checkout_Block_Cart_Minicart
     /**
      * Define if Shopping Cart Sidebar enabled
      *
-     * @return bool
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getIsNeedToDisplaySideBar()
+    public function getIsNeedToDisplaySideBar(): bool
     {
         return (bool) Mage::app()->getStore()->getConfig('checkout/sidebar/display');
     }
@@ -200,10 +194,8 @@ class Mage_Checkout_Block_Cart_Sidebar extends Mage_Checkout_Block_Cart_Minicart
 
     /**
      * Serialize renders
-     *
-     * @return string
      */
-    protected function _serializeRenders()
+    protected function _serializeRenders(): string
     {
         $result = [];
         foreach ($this->_itemRenders as $type => $renderer) {
@@ -218,7 +210,7 @@ class Mage_Checkout_Block_Cart_Sidebar extends Mage_Checkout_Block_Cart_Minicart
      * @param string $renders
      * @return $this
      */
-    public function deserializeRenders($renders)
+    public function deserializeRenders($renders): static
     {
         if (!is_string($renders)) {
             return $this;

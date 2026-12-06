@@ -24,10 +24,9 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Composite_Fieldset_Options_Typ
     /**
      * @param  string $elementId
      * @param  string $containerId
-     * @return string
      */
     #[\Override]
-    public function setValidationContainer($elementId, $containerId)
+    public function setValidationContainer($elementId, $containerId): string
     {
         return '<script>
             document.getElementById(\'' . $elementId . '\').advaiceContainer = \'' . $containerId . '\';

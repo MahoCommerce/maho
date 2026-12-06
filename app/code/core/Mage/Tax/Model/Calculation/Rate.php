@@ -45,7 +45,7 @@ class Mage_Tax_Model_Calculation_Rate extends Mage_Core_Model_Abstract
      * @throws Mage_Core_Exception_Input with one error for each invalid field
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $helper = Mage::helper('tax');
         $this->validateRecord()->throwIfErrors();
@@ -206,7 +206,7 @@ class Mage_Tax_Model_Calculation_Rate extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function deleteAllRates()
+    public function deleteAllRates(): static
     {
         $this->_getResource()->deleteAllRates();
         Mage::dispatchEvent('tax_settings_change_after');
@@ -219,7 +219,7 @@ class Mage_Tax_Model_Calculation_Rate extends Mage_Core_Model_Abstract
      * @param  string $code
      * @return $this
      */
-    public function loadByCode($code)
+    public function loadByCode($code): static
     {
         $this->load($code, 'code');
         return $this;

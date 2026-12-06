@@ -33,7 +33,7 @@ class Mage_Adminhtml_Block_Widget_Button extends Mage_Adminhtml_Block_Widget
     }
 
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         $helper = Mage::helper('core');
 

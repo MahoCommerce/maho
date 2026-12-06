@@ -46,20 +46,16 @@ class Mage_Customer_Model_Api2_Customer_Address_Validator extends Mage_Api2_Mode
 
     /**
      * Validate data for create association with the country
-     *
-     * @return bool
      */
-    public function isValidDataForCreateAssociationWithCountry(array $data)
+    public function isValidDataForCreateAssociationWithCountry(array $data): bool
     {
         return $this->_checkRegion($data, Mage::getModel('directory/country')->loadByCode($data['country_id']));
     }
 
     /**
      * Validate data for change association with the country
-     *
-     * @return bool
      */
-    public function isValidDataForChangeAssociationWithCountry(Mage_Customer_Model_Address $address, array $data)
+    public function isValidDataForChangeAssociationWithCountry(Mage_Customer_Model_Address $address, array $data): bool
     {
         if (!isset($data['country_id']) && !isset($data['region'])) {
             return true;
@@ -75,11 +71,9 @@ class Mage_Customer_Model_Api2_Customer_Address_Validator extends Mage_Api2_Mode
 
     /**
      * Check region
-     *
      * @param array $data
-     * @return bool
      */
-    protected function _checkRegion($data, Mage_Directory_Model_Country $country)
+    protected function _checkRegion($data, Mage_Directory_Model_Country $country): bool
     {
         $regions = $country->getRegions();
         // Is it the country with predefined regions?

@@ -23,7 +23,7 @@ class Mage_Sales_Model_Resource_Billing_Agreement extends Mage_Core_Model_Resour
      * @param int $orderId
      * @return $this
      */
-    public function addOrderRelation($agreementId, $orderId)
+    public function addOrderRelation($agreementId, $orderId): static
     {
         $this->_getWriteAdapter()->insert(
             $this->getTable('sales/billing_agreement_order'),

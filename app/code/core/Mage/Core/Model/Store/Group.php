@@ -80,10 +80,7 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
      */
     protected $_website;
 
-    /**
-     * @var bool
-     */
-    private $_isReadOnly = false;
+    private bool $_isReadOnly = false;
 
     /**
      * init model
@@ -152,7 +149,7 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
      *
      * @return Mage_Core_Model_Store[]
      */
-    public function getStores()
+    public function getStores(): ?array
     {
         if (is_null($this->_stores)) {
             $this->_loadStores();
@@ -273,10 +270,8 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
 
     /**
      * Is can delete group
-     *
-     * @return bool
      */
-    public function isCanDelete()
+    public function isCanDelete(): bool
     {
         if (!$this->getId()) {
             return false;
@@ -293,10 +288,7 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
         return $this->_getData('default_store_id');
     }
 
-    /**
-     * @return int
-     */
-    public function getRootCategoryId()
+    public function getRootCategoryId(): int
     {
         return (int) $this->_getData('root_category_id');
     }
@@ -320,9 +312,8 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
      * Get/Set isReadOnly flag
      *
      * @param bool $value
-     * @return bool
      */
-    public function isReadOnly($value = null)
+    public function isReadOnly($value = null): bool
     {
         if ($value !== null) {
             $this->_isReadOnly = (bool) $value;

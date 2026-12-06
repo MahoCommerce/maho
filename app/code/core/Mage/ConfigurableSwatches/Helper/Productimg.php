@@ -364,7 +364,7 @@ class Mage_ConfigurableSwatches_Helper_Productimg extends Mage_Core_Helper_Abstr
      * @throws Mage_Core_Exception
      */
     #[\Deprecated(message: 'a color swatch is an SVG data URL, see getGlobalSwatchUrl()', since: '26.11')]
-    public function createSwatchImage($value, $width, $height)
+    public function createSwatchImage($value, $width, $height): false|string
     {
         $filename = Mage::helper('configurableswatches')->getHyphenatedString($value) . self::getSwatchFileExt();
         $mount = Mage::getStorage('media');
@@ -400,7 +400,7 @@ class Mage_ConfigurableSwatches_Helper_Productimg extends Mage_Core_Helper_Abstr
      * @return false|string
      */
     #[\Deprecated(message: 'a swatch image has the resized files of its image entity, product or swatch', since: '26.11')]
-    protected function _resizeSwatchImage($filename, $tag, $width, $height)
+    protected function _resizeSwatchImage($filename, $tag, $width, $height): false|string
     {
         $mount = Mage::getStorage('media');
         $destPath = $this->getSwatchCachePath($mount, $tag, (string) $filename, (int) $width, (int) $height);
@@ -489,9 +489,8 @@ class Mage_ConfigurableSwatches_Helper_Productimg extends Mage_Core_Helper_Abstr
      *
      * @param Mage_Catalog_Model_Product $product
      * @param \Maho\DataObject $image
-     * @return bool
      */
-    public function filterImageInGallery($product, $image)
+    public function filterImageInGallery($product, $image): bool
     {
         if (!Mage::helper('configurableswatches')->isEnabled()) {
             return true;

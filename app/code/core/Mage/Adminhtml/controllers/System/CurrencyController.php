@@ -14,10 +14,8 @@ class Mage_Adminhtml_System_CurrencyController extends Mage_Adminhtml_Controller
 
     /**
      * Init currency by currency code from request
-     *
-     * @return Mage_Adminhtml_Controller_Action
      */
-    protected function _initCurrency()
+    protected function _initCurrency(): static
     {
         $code = $this->getRequest()->getParam('currency');
         $currency = Mage::getModel('directory/currency')

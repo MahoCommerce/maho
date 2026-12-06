@@ -53,7 +53,7 @@ class Mage_Eav_Model_Form_Type extends Mage_Core_Model_Abstract
      * @param list<int|string> $entityTypes The entity type IDs
      * @return $this
      */
-    public function setEntityTypes(array $entityTypes)
+    public function setEntityTypes(array $entityTypes): static
     {
         $this->setData('entity_types', $entityTypes);
         return $this;
@@ -65,7 +65,7 @@ class Mage_Eav_Model_Form_Type extends Mage_Core_Model_Abstract
      * @param int $entityTypeId
      * @return $this
      */
-    public function addEntityType($entityTypeId)
+    public function addEntityType($entityTypeId): static
     {
         $entityTypes = $this->getEntityTypes();
         if (!empty($entityTypeId) && !in_array($entityTypeId, $entityTypes)) {
@@ -80,7 +80,7 @@ class Mage_Eav_Model_Form_Type extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function createFromSkeleton(Mage_Eav_Model_Form_Type $skeleton)
+    public function createFromSkeleton(Mage_Eav_Model_Form_Type $skeleton): static
     {
         $fieldsetCollection = Mage::getModel('eav/form_fieldset')->getCollection()
             ->addTypeFilter($skeleton)

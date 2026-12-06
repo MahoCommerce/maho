@@ -84,7 +84,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
      * @return \Maho\DataObject Object with information data
      */
     #[\Override]
-    public function getRelationInfo()
+    public function getRelationInfo(): \Maho\DataObject
     {
         $info = new \Maho\DataObject();
         $info->setTable('bundle/selection')
@@ -183,10 +183,9 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
      * Check is virtual product
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return bool
      */
     #[\Override]
-    public function isVirtual($product = null)
+    public function isVirtual($product = null): bool
     {
         if ($this->getProduct($product)->hasCustomOptions()) {
             $customOption = $this->getProduct($product)->getCustomOption('bundle_selection_ids');
@@ -260,7 +259,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
      * @return $this
      */
     #[\Override]
-    public function beforeSave($product = null)
+    public function beforeSave($product = null): static
     {
         parent::beforeSave($product);
         $product = $this->getProduct($product);
@@ -314,7 +313,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
      * @return $this
      */
     #[\Override]
-    public function save($product = null)
+    public function save($product = null): static
     {
         parent::save($product);
 
@@ -969,9 +968,8 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
      *
      * @param  Mage_Catalog_Model_Product $a
      * @param  Mage_Catalog_Model_Product $b
-     * @return int
      */
-    public function shakeSelections($a, $b)
+    public function shakeSelections($a, $b): int
     {
         $aPosition = [
             $a->getOption()->getPosition(),
@@ -992,10 +990,9 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
      * Return true if product has options
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return bool
      */
     #[\Override]
-    public function hasOptions($product = null)
+    public function hasOptions($product = null): bool
     {
         $product    = $this->getProduct($product);
         $this->setStoreFilter($product->getStoreId(), $product);
@@ -1015,7 +1012,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
      * @return true
      */
     #[\Override]
-    public function getForceChildItemQtyChanges($product = null)
+    public function getForceChildItemQtyChanges($product = null): bool
     {
         return true;
     }
@@ -1050,7 +1047,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function checkProductBuyState($product = null)
+    public function checkProductBuyState($product = null): static
     {
         parent::checkProductBuyState($product);
         $product            = $this->getProduct($product);
@@ -1155,10 +1152,9 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
      * Check if product can be configured
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return bool
      */
     #[\Override]
-    public function canConfigure($product = null)
+    public function canConfigure($product = null): bool
     {
         return $product instanceof Mage_Catalog_Model_Product
             && $product->isAvailable()
@@ -1170,10 +1166,9 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
      *
      * @param Mage_Catalog_Model_Product $product
      * @param int $visibility
-     * @return bool|null
      */
     #[\Override]
-    public function isMapEnabledInOptions($product, $visibility = null)
+    public function isMapEnabledInOptions($product, $visibility = null): null
     {
         return null;
     }

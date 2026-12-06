@@ -21,9 +21,10 @@ beforeEach(function (): void {
     $type->method('getLinks')->willReturn([
         Mage::getModel('downloadable/link')->setData(['link_id' => 9, 'title' => 'Link', 'link_url' => $url, 'sample_url' => $url]),
     ]);
-    $type->method('getSamples')->willReturn([
-        Mage::getModel('downloadable/sample')->setData(['sample_id' => 3, 'title' => 'Sample', 'sample_url' => $url]),
-    ]);
+    $samples = Mage::getResourceModel('downloadable/sample_collection');
+    $samples->addItem(Mage::getModel('downloadable/sample')->setData(['sample_id' => 3, 'title' => 'Sample', 'sample_url' => $url]));
+    (fn() => $this->_setIsLoaded())->call($samples);
+    $type->method('getSamples')->willReturn($samples);
     $product = Mage::getModel('catalog/product')->setStoreId(0);
     $product->setTypeInstance($type, true);
     Mage::register('product', $product);

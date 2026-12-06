@@ -168,7 +168,7 @@ describe('Methods that a template expression can call', function () {
             public bool $changed = false;
 
             #[\Override]
-            public function changePassword(#[\SensitiveParameter] $newPassword)
+            public function changePassword(#[\SensitiveParameter] $newPassword): static
             {
                 $this->changed = true;
                 return $this;

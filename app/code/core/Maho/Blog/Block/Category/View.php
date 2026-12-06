@@ -18,7 +18,7 @@ class Maho_Blog_Block_Category_View extends Mage_Core_Block_Template
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         parent::_prepareLayout();
 

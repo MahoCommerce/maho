@@ -38,7 +38,7 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Startdate extends Mage_Eav_Mo
      * @return $this
      */
     #[\Override]
-    public function beforeSave($object)
+    public function beforeSave($object): static
     {
         $startDate = $this->_getValueForSave($object);
         if ($startDate === false) {
@@ -54,10 +54,9 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Startdate extends Mage_Eav_Mo
      *
      * @param Mage_Catalog_Model_Product $object
      * @throws Mage_Eav_Model_Entity_Attribute_Exception
-     * @return bool
      */
     #[\Override]
-    public function validate($object)
+    public function validate($object): bool
     {
         $attr      = $this->getAttribute();
         $maxDate   = $attr->getMaxValue();

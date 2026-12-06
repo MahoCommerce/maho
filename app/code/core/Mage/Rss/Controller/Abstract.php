@@ -14,9 +14,8 @@ class Mage_Rss_Controller_Abstract extends Mage_Core_Controller_Front_Action
      * Check feed enabled in config
      *
      * @param string $code
-     * @return bool
      */
-    protected function isFeedEnable($code)
+    protected function isFeedEnable($code): bool
     {
         /** @var Mage_Rss_Helper_Data $helper */
         $helper = Mage::helper('rss');
@@ -27,9 +26,8 @@ class Mage_Rss_Controller_Abstract extends Mage_Core_Controller_Front_Action
      * Do check feed enabled and prepare response
      *
      * @param string $code
-     * @return bool
      */
-    protected function checkFeedEnable($code)
+    protected function checkFeedEnable($code): bool
     {
         if ($this->isFeedEnable($code)) {
             $this->getResponse()->setHeader('Content-type', 'text/xml; charset=UTF-8');

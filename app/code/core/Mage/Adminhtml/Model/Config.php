@@ -98,11 +98,8 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
         return $this;
     }
 
-    /**
-     * @return bool
-     */
     #[\Override]
-    public function loadCache()
+    public function loadCache(): bool
     {
         $xmlString = $this->_loadCache($this->getCacheId());
         $class = Mage::getConfig()->getModelClassName('core/config_base');
@@ -150,9 +147,8 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
      * @param string $websiteCode
      * @param string $storeCode
      * @param bool $isField
-     * @return bool
      */
-    public function hasChildren($node, $websiteCode = null, $storeCode = null, $isField = false)
+    public function hasChildren($node, $websiteCode = null, $storeCode = null, $isField = false): bool
     {
         $showTab = false;
         if ($storeCode) {
@@ -198,9 +194,8 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
      * @param \Maho\Simplexml\Element|false|null $sectionNode
      * @param \Maho\Simplexml\Element|false|null $groupNode
      * @param \Maho\Simplexml\Element|false|null $fieldNode
-     * @return string
      */
-    public function getAttributeModule($sectionNode = null, $groupNode = null, $fieldNode = null)
+    public function getAttributeModule($sectionNode = null, $groupNode = null, $fieldNode = null): string
     {
         $moduleName = 'adminhtml';
         if (is_object($sectionNode) && method_exists($sectionNode, 'attributes')) {

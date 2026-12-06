@@ -37,7 +37,7 @@ class Mage_Adminhtml_Block_Report_Tag_Popular extends Mage_Adminhtml_Block_Widge
     }
 
     #[\Override]
-    public function getGridHtml()
+    public function getGridHtml(): string
     {
         return $this->getStoreSwitcherHtml() . parent::getGridHtml();
     }

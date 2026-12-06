@@ -102,7 +102,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
      * @param Mage_Adminhtml_Block_Widget_Grid $grid
      * @return $this
      */
-    public function setGrid($grid)
+    public function setGrid($grid): static
     {
         $this->_grid = $grid;
         $this->getFilter();
@@ -112,15 +112,12 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
     /**
      * @return Mage_Adminhtml_Block_Widget_Grid
      */
-    public function getGrid()
+    public function getGrid(): ?\Mage_Adminhtml_Block_Widget_Grid
     {
         return $this->_grid;
     }
 
-    /**
-     * @return bool
-     */
-    public function isLast()
+    public function isLast(): bool
     {
         return $this->getId() == $this->getGrid()->getLastColumnId();
     }
@@ -141,10 +138,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
         return $this->getRenderer()->renderHeader();
     }
 
-    /**
-     * @return string|null
-     */
-    public function getCssClass()
+    public function getCssClass(): ?string
     {
         if (is_null($this->_cssClass)) {
             if ($this->getAlign()) {
@@ -192,10 +186,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
         return $class;
     }
 
-    /**
-     * @return string
-     */
-    public function getHeaderHtmlProperty()
+    public function getHeaderHtmlProperty(): string
     {
         $str = '';
         if ($class = $this->getHeaderCssClass()) {
@@ -359,9 +350,8 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
 
     /**
      * @param string $filterClass
-     * @return void
      */
-    public function setFilter($filterClass)
+    public function setFilter($filterClass): void
     {
         /** @var Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Abstract|false $filter */
         $filter = $this->getLayout()->createBlock($filterClass);
@@ -402,7 +392,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
     /**
      * @return Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Abstract|false
      */
-    public function getFilter()
+    public function getFilter(): false|\Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Abstract
     {
         if (!$this->_filter) {
             $filterClass = $this->getData('filter');
@@ -421,10 +411,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
         return $this->_filter ?? false;
     }
 
-    /**
-     * @return string
-     */
-    public function getFilterHtml()
+    public function getFilterHtml(): string
     {
         if ($this->getFilter()) {
             return $this->getFilter()->getHtml();

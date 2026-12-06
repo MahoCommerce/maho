@@ -101,9 +101,8 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
      * @param int $length
      * @param string $needle
      * @param string $insert
-     * @return string
      */
-    public function splitInjection($str, $length = 50, $needle = '-', $insert = ' ')
+    public function splitInjection($str, $length = 50, $needle = '-', $insert = ' '): string
     {
         $str = $this->str_split($str, $length);
         $newStr = '';
@@ -124,9 +123,8 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
      * Binary-safe strrev()
      *
      * @param string $str
-     * @return string
      */
-    public function strrev($str)
+    public function strrev($str): string
     {
         $result = '';
         $strlen = $this->strlen($str);
@@ -293,7 +291,7 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
      * @param int $offset
      * @return int|false
      */
-    public function strpos($haystack, $needle, $offset = 0)
+    public function strpos($haystack, $needle, $offset = 0): int|false
     {
         return iconv_strpos((string) $haystack, (string) $needle, $offset, self::ICONV_CHARSET);
     }
@@ -387,9 +385,8 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
      * Validate query pair string
      *
      * @param string $str
-     * @return bool
      */
-    protected function _validateQueryStr($str)
+    protected function _validateQueryStr($str): bool
     {
         if (!$str || !str_contains($str, '=')) {
             return false;
@@ -467,9 +464,8 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
      *
      * @param string $key
      * @param string $subKeyBrackets
-     * @return string
      */
-    protected function _removeSubkeyPartFromKey($key, $subKeyBrackets)
+    protected function _removeSubkeyPartFromKey($key, $subKeyBrackets): string
     {
         return substr($key, 0, strrpos($key, $subKeyBrackets));
     }
@@ -479,9 +475,8 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
      *
      * @param string $key
      * @param bool $withBrackets
-     * @return string
      */
-    protected function _getLastSubkey($key, $withBrackets = true)
+    protected function _getLastSubkey($key, $withBrackets = true): string
     {
         $subKey = '';
         $leftBracketSymbol  = '[';
@@ -509,7 +504,7 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
      * @param Mage_Core_Helper_Array $helper
      * @return $this
      */
-    public function setArrayHelper(Mage_Core_Helper_Abstract $helper)
+    public function setArrayHelper(Mage_Core_Helper_Abstract $helper): static
     {
         $this->_arrayHelper = $helper;
         return $this;
@@ -532,9 +527,8 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
      * Unicode compatible ord() method
      *
      * @param  string $c char to get value from
-     * @return int
      */
-    public function uniOrd($c)
+    public function uniOrd($c): int
     {
         $h = ord($c[0]);
 
@@ -585,9 +579,8 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
      * Detect serialization of data Array or Object
      *
      * @param mixed $data
-     * @return bool
      */
-    public function isSerializedArrayOrObject($data)
+    public function isSerializedArrayOrObject($data): bool
     {
         if (is_string($data) && json_validate($data)) {
             return $data[0] === '{' || $data[0] === '[';
@@ -601,9 +594,8 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
      * Validate is Serialized Data Object in string
      *
      * @param string $str
-     * @return bool
      */
-    public function validateSerializedObject($str)
+    public function validateSerializedObject($str): bool
     {
         if (!$this->isSerializedArrayOrObject($str)) {
             return true;

@@ -50,7 +50,7 @@ class Mage_Rule_Model_Action_Collection extends Mage_Rule_Model_Action_Abstract
      * @return $this
      */
     #[\Override]
-    public function loadArray(array $arr)
+    public function loadArray(array $arr): static
     {
         if (!empty($arr['actions']) && is_array($arr['actions'])) {
             foreach ($arr['actions'] as $actArr) {
@@ -71,7 +71,7 @@ class Mage_Rule_Model_Action_Collection extends Mage_Rule_Model_Action_Abstract
     /**
      * @return $this
      */
-    public function addAction(Mage_Rule_Model_Action_Abstract $action)
+    public function addAction(Mage_Rule_Model_Action_Abstract $action): static
     {
         $actions = $this->getActions();
 
@@ -86,11 +86,8 @@ class Mage_Rule_Model_Action_Collection extends Mage_Rule_Model_Action_Abstract
         return $this;
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function asHtml()
+    public function asHtml(): string
     {
         $html = $this->getTypeElement()->toHtml() . 'Perform following actions: ';
         if ($this->getId() != '1') {
@@ -118,11 +115,8 @@ class Mage_Rule_Model_Action_Collection extends Mage_Rule_Model_Action_Abstract
         return $element;
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function asHtmlRecursive()
+    public function asHtmlRecursive(): string
     {
         $html = $this->asHtml() . '<ul id="action:' . $this->getId() . ':children">';
         foreach ($this->getActions() as $cond) {
@@ -160,7 +154,7 @@ class Mage_Rule_Model_Action_Collection extends Mage_Rule_Model_Action_Abstract
      * @return $this
      */
     #[\Override]
-    public function process()
+    public function process(): static
     {
         foreach ($this->getActions() as $action) {
             $action->process();

@@ -14,7 +14,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Checkboxes_Tree extends Mage_Adminht
     protected $_selectedIds = [];
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->setTemplate('catalog/category/checkboxes/tree.phtml');
         return $this;
@@ -63,7 +63,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Checkboxes_Tree extends Mage_Adminht
     }
 
     #[\Override]
-    protected function _isParentSelectedCategory($node)
+    protected function _isParentSelectedCategory($node): bool
     {
         $allChildrenIds = array_keys($node->getAllChildNodes());
         $selectedChildren = array_intersect($this->getCategoryIds(), $allChildrenIds);

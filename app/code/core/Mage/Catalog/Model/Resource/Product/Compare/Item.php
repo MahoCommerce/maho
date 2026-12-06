@@ -20,9 +20,8 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item extends Mage_Core_Model_R
      * Load object by product
      *
      * @param mixed $product
-     * @return bool
      */
-    public function loadByProduct(Mage_Catalog_Model_Product_Compare_Item $object, $product)
+    public function loadByProduct(Mage_Catalog_Model_Product_Compare_Item $object, $product): bool
     {
         $read = $this->_getReadAdapter();
         if ($product instanceof Mage_Catalog_Model_Product) {
@@ -76,7 +75,7 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item extends Mage_Core_Model_R
      *
      * @return $this
      */
-    public function clean()
+    public function clean(): static
     {
         while (true) {
             $select = $this->_getReadAdapter()->select()
@@ -110,7 +109,7 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item extends Mage_Core_Model_R
      * @param Mage_Catalog_Model_Product_Compare_Item $object
      * @return $this
      */
-    public function purgeVisitorByCustomer($object)
+    public function purgeVisitorByCustomer($object): static
     {
         if (!$object->getCustomerId()) {
             return $this;
@@ -133,7 +132,7 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item extends Mage_Core_Model_R
      * @param Mage_Catalog_Model_Product_Compare_Item $object
      * @return $this
      */
-    public function updateCustomerFromVisitor($object)
+    public function updateCustomerFromVisitor($object): static
     {
         if (!$object->getCustomerId()) {
             return $this;
@@ -205,7 +204,7 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item extends Mage_Core_Model_R
      * @param int $customerId
      * @return $this
      */
-    public function clearItems($visitorId = null, $customerId = null)
+    public function clearItems($visitorId = null, $customerId = null): static
     {
         $where = [];
         if ($customerId) {

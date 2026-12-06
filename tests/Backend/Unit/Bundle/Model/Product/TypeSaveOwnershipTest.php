@@ -45,7 +45,7 @@ class BundleSaveOwnershipSelection extends Mage_Bundle_Model_Selection
 class BundleSaveOwnershipOptionCollection extends Mage_Bundle_Model_Resource_Option_Collection
 {
     #[\Override]
-    public function setProductIdFilter($productId)
+    public function setProductIdFilter($productId): static
     {
         return $this;
     }

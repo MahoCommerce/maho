@@ -59,7 +59,7 @@ class Mage_Bundle_Helper_Catalog_Product_Configuration extends Mage_Core_Helper_
      *
      * @return list<array{label: string, value: list<string>}>
      */
-    public function getBundleOptions(Mage_Catalog_Model_Product_Configuration_Item_Interface $item)
+    public function getBundleOptions(Mage_Catalog_Model_Product_Configuration_Item_Interface $item): array
     {
         $options = [];
         $product = $item->getProduct();
@@ -124,7 +124,7 @@ class Mage_Bundle_Helper_Catalog_Product_Configuration extends Mage_Core_Helper_
      * @return list<ItemOption>
      */
     #[\Override]
-    public function getOptions(Mage_Catalog_Model_Product_Configuration_Item_Interface $item)
+    public function getOptions(Mage_Catalog_Model_Product_Configuration_Item_Interface $item): array
     {
         return array_merge(
             $this->getBundleOptions($item),

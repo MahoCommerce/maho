@@ -35,11 +35,9 @@ class Mage_Page_Block_Html_Wrapper extends Mage_Core_Block_Abstract
      * - element_other_attributes
      *
      * Renders all children inside the element.
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         $html = empty($this->_children) ? '' : trim($this->getChildHtml('', true, true));
         if ($this->_dependsOnChildren && empty($html)) {
@@ -69,7 +67,7 @@ class Mage_Page_Block_Html_Wrapper extends Mage_Core_Block_Abstract
      * @param string $depends
      * @return $this
      */
-    public function dependsOnChildren($depends = '0')
+    public function dependsOnChildren($depends = '0'): static
     {
         $this->_dependsOnChildren = (bool) (int) $depends;
         return $this;
@@ -78,10 +76,8 @@ class Mage_Page_Block_Html_Wrapper extends Mage_Core_Block_Abstract
     /**
      * Whether the wrapper element should be eventually rendered
      * If it becomes "invisible", the behaviour will be somewhat similar to core/text_list
-     *
-     * @return bool
      */
-    protected function _isInvisible()
+    protected function _isInvisible(): bool
     {
         if (!$this->hasMayBeInvisible()) {
             return false;

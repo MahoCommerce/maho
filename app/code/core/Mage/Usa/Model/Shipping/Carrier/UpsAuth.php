@@ -69,13 +69,13 @@ class Mage_Usa_Model_Shipping_Carrier_UpsAuth extends Mage_Usa_Model_Shipping_Ca
     }
 
     #[\Override]
-    public function collectRates(Mage_Shipping_Model_Rate_Request $request)
+    public function collectRates(Mage_Shipping_Model_Rate_Request $request): bool
     {
         return false;
     }
 
     #[\Override]
-    protected function _doShipmentRequest(\Maho\DataObject $request)
+    protected function _doShipmentRequest(\Maho\DataObject $request): \Maho\DataObject
     {
         return new \Maho\DataObject();
     }

@@ -23,7 +23,7 @@ class Mage_Payment_Block_Info_Checkmo extends Mage_Payment_Block_Info
     /**
      * @return string
      */
-    public function getPayableTo()
+    public function getPayableTo(): ?string
     {
         if (is_null($this->_payableTo)) {
             $this->_convertAdditionalData();
@@ -34,7 +34,7 @@ class Mage_Payment_Block_Info_Checkmo extends Mage_Payment_Block_Info
     /**
      * @return string
      */
-    public function getMailingAddress()
+    public function getMailingAddress(): ?string
     {
         if (is_null($this->_mailingAddress)) {
             $this->_convertAdditionalData();
@@ -45,7 +45,7 @@ class Mage_Payment_Block_Info_Checkmo extends Mage_Payment_Block_Info
     /**
      * @return $this
      */
-    protected function _convertAdditionalData()
+    protected function _convertAdditionalData(): static
     {
         $details = false;
         try {

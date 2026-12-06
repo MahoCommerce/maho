@@ -25,7 +25,7 @@ class Mage_CatalogRule_Model_Observer
      * @return  $this
      */
     #[Maho\Config\Observer('catalog_product_save_commit_after', area: 'adminhtml', type: 'singleton')]
-    public function applyAllRulesOnProduct($observer)
+    public function applyAllRulesOnProduct($observer): static
     {
         /** @var Mage_Catalog_Model_Product $product */
         $product = $observer->getEvent()->getProduct();
@@ -47,7 +47,7 @@ class Mage_CatalogRule_Model_Observer
      * @return  $this
      */
     #[Maho\Config\Observer('catalog_product_import_after', area: 'adminhtml', type: 'singleton')]
-    public function applyAllRules($observer)
+    public function applyAllRules($observer): static
     {
         /** @var Mage_CatalogRule_Model_Resource_Rule $resource */
         $resource = Mage::getResourceSingleton('catalogrule/rule');
@@ -92,7 +92,7 @@ class Mage_CatalogRule_Model_Observer
      */
     #[Maho\Config\Observer('sales_quote_collect_totals_before', area: 'frontend', type: 'singleton', id: 'preload_price_rules')]
     #[Maho\Config\Observer('sales_quote_collect_totals_before', area: 'api', type: 'singleton', id: 'preload_price_rules')]
-    public function preloadPriceRules(\Maho\Event\Observer $observer)
+    public function preloadPriceRules(\Maho\Event\Observer $observer): static
     {
         /** @var Mage_Sales_Model_Quote $quote */
         $quote = $observer->getQuote();
@@ -142,7 +142,7 @@ class Mage_CatalogRule_Model_Observer
      */
     #[Maho\Config\Observer('catalog_product_get_final_price', area: 'frontend', type: 'singleton')]
     #[Maho\Config\Observer('catalog_product_get_final_price', area: 'api', type: 'singleton')]
-    public function processFrontFinalPrice($observer)
+    public function processFrontFinalPrice($observer): static
     {
         /** @var Mage_Catalog_Model_Product $product */
         $product    = $observer->getEvent()->getProduct();
@@ -191,7 +191,7 @@ class Mage_CatalogRule_Model_Observer
      */
     #[Maho\Config\Observer('catalog_product_get_final_price', area: 'adminhtml', type: 'singleton')]
     #[Maho\Config\Observer('catalog_product_get_final_price', area: 'crontab', type: 'singleton')]
-    public function processAdminFinalPrice($observer)
+    public function processAdminFinalPrice($observer): static
     {
         /** @var Mage_Catalog_Model_Product $product */
         $product = $observer->getEvent()->getProduct();
@@ -237,7 +237,7 @@ class Mage_CatalogRule_Model_Observer
      * @return $this
      */
     #[Maho\Config\Observer('catalog_product_type_configurable_price', type: 'singleton')]
-    public function catalogProductTypeConfigurablePrice(\Maho\Event\Observer $observer)
+    public function catalogProductTypeConfigurablePrice(\Maho\Event\Observer $observer): static
     {
         /** @var Mage_Catalog_Model_Product $product */
         $product = $observer->getEvent()->getProduct();
@@ -276,7 +276,7 @@ class Mage_CatalogRule_Model_Observer
      * @return  $this
      */
     #[Maho\Config\CronJob('catalogrule_apply_all', schedule: '0 1 * * *')]
-    public function dailyCatalogUpdate($observer)
+    public function dailyCatalogUpdate($observer): static
     {
         /** @var Mage_CatalogRule_Model_Rule $model */
         $model = Mage::getSingleton('catalogrule/rule');
@@ -301,7 +301,7 @@ class Mage_CatalogRule_Model_Observer
      * @return $this
      */
     #[Maho\Config\Observer('prepare_catalog_product_price_index_table', type: 'singleton')]
-    public function prepareCatalogProductPriceIndexTable(\Maho\Event\Observer $observer)
+    public function prepareCatalogProductPriceIndexTable(\Maho\Event\Observer $observer): static
     {
         $select             = $observer->getEvent()->getSelect();
 
@@ -381,7 +381,7 @@ class Mage_CatalogRule_Model_Observer
      * @return $this
      */
     #[Maho\Config\Observer('catalog_entity_attribute_save_after', area: 'adminhtml', type: 'singleton')]
-    public function catalogAttributeSaveAfter(\Maho\Event\Observer $observer)
+    public function catalogAttributeSaveAfter(\Maho\Event\Observer $observer): static
     {
         /** @var Mage_Catalog_Model_Entity_Attribute $attribute */
         $attribute = $observer->getEvent()->getAttribute();
@@ -398,7 +398,7 @@ class Mage_CatalogRule_Model_Observer
      * @return $this
      */
     #[Maho\Config\Observer('catalog_entity_attribute_delete_after', area: 'adminhtml', type: 'singleton')]
-    public function catalogAttributeDeleteAfter(\Maho\Event\Observer $observer)
+    public function catalogAttributeDeleteAfter(\Maho\Event\Observer $observer): static
     {
         /** @var Mage_Catalog_Model_Entity_Attribute $attribute */
         $attribute = $observer->getEvent()->getAttribute();
@@ -414,7 +414,7 @@ class Mage_CatalogRule_Model_Observer
      * @throws Mage_Core_Model_Store_Exception
      */
     #[Maho\Config\Observer('prepare_catalog_product_collection_prices', area: 'frontend', type: 'singleton')]
-    public function prepareCatalogProductCollectionPrices(\Maho\Event\Observer $observer)
+    public function prepareCatalogProductCollectionPrices(\Maho\Event\Observer $observer): static
     {
         /** @var Mage_Catalog_Model_Resource_Product_Collection $collection */
         $collection = $observer->getEvent()->getCollection();

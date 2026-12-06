@@ -30,7 +30,7 @@ class Mage_Payment_Block_Info_Container extends Mage_Core_Block_Template
      *
      * @return false|string
      */
-    protected function _getInfoBlockName()
+    protected function _getInfoBlockName(): string|false
     {
         if ($info = $this->getPaymentInfo()) {
             return 'payment.info.' . $info->getMethodInstance()->getCode();
@@ -53,9 +53,8 @@ class Mage_Payment_Block_Info_Container extends Mage_Core_Block_Template
      *
      * @param   string $method
      * @param   string $template
-     * @return  Mage_Payment_Block_Info_Container
      */
-    public function setInfoTemplate($method = '', $template = '')
+    public function setInfoTemplate($method = '', $template = ''): static
     {
         if ($info = $this->getPaymentInfo()) {
             if ($info->getMethodInstance()->getCode() == $method) {

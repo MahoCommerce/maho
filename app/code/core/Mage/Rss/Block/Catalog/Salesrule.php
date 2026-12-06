@@ -22,11 +22,9 @@ class Mage_Rss_Block_Catalog_Salesrule extends Mage_Rss_Block_Abstract
 
     /**
      * Generate RSS XML with sales rules data
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         $storeId       = $this->_getStoreId();
         $websiteId     = Mage::app()->getStore($storeId)->getWebsiteId();

@@ -54,11 +54,8 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
      */
     protected $_customOptionDownloadUrl = 'sales/download/downloadCustomOption';
 
-    /**
-     * @return bool
-     */
     #[\Override]
-    public function isCustomizedView()
+    public function isCustomizedView(): bool
     {
         return true;
     }
@@ -184,7 +181,7 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
      * @return $this
      * @throws Mage_Core_Exception
      */
-    protected function _validateUploadedFile()
+    protected function _validateUploadedFile(): static
     {
         $option = $this->getOption();
         $processingParams = $this->_getProcessingParams();
@@ -550,10 +547,9 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
      * Return printable option value
      *
      * @param string $optionValue Prepared for cart option value
-     * @return string
      */
     #[\Override]
-    public function getPrintableOptionValue($optionValue)
+    public function getPrintableOptionValue($optionValue): string
     {
         $value = $this->getFormattedOptionValue($optionValue);
         return $value === null ? '' : strip_tags($value);
@@ -623,7 +619,7 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
      *
      * @return $this
      */
-    public function copyQuoteToOrder()
+    public function copyQuoteToOrder(): static
     {
         $quoteOption = $this->getConfigurationItemOption();
         try {
@@ -772,9 +768,8 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
      * Quote items destination directory
      *
      * @param bool $relative If true - returns relative path to the webroot
-     * @return string
      */
-    public function getQuoteTargetDir($relative = false)
+    public function getQuoteTargetDir($relative = false): string
     {
         return $this->getTargetDir($relative) . DS . 'quote';
     }
@@ -783,9 +778,8 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
      * Order items destination directory
      *
      * @param bool $relative If true - returns relative path to the webroot
-     * @return string
      */
-    public function getOrderTargetDir($relative = false)
+    public function getOrderTargetDir($relative = false): string
     {
         return $this->getTargetDir($relative) . DS . 'order';
     }
@@ -796,7 +790,7 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
      * @param string $url
      * @return $this
      */
-    public function setCustomOptionDownloadUrl($url)
+    public function setCustomOptionDownloadUrl($url): static
     {
         $this->_customOptionDownloadUrl = $url;
         return $this;
@@ -841,7 +835,7 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
      * @param string|null $extensions String to parse
      * @return list<string>|null
      */
-    protected function _parseExtensionsString($extensions)
+    protected function _parseExtensionsString($extensions): ?array
     {
         preg_match_all('/[a-z0-9]+/si', strtolower((string) $extensions), $matches);
         if (count($matches[0]) > 0) {
@@ -871,10 +865,8 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
 
     /**
      * Max upload filesize in bytes
-     *
-     * @return int
      */
-    protected function _getUploadMaxFilesize()
+    protected function _getUploadMaxFilesize(): int
     {
         return min($this->_getBytesIniValue('upload_max_filesize'), $this->_getBytesIniValue('post_max_size'));
     }
@@ -885,7 +877,7 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
      * @param string $option php.ini Var name
      * @return int Setting value
      */
-    protected function _getBytesIniValue($option)
+    protected function _getBytesIniValue($option): int
     {
         $_bytes = @ini_get($option);
 

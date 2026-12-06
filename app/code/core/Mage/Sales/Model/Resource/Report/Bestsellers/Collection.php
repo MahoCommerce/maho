@@ -107,7 +107,7 @@ class Mage_Sales_Model_Resource_Report_Bestsellers_Collection extends Mage_Sales
      * @return $this
      */
     #[\Override]
-    protected function _initSelect()
+    protected function _initSelect(): static
     {
         // The parent constructor calls this method before the caller sets the period and the filters
         if (!$this->isConstructed) {
@@ -165,7 +165,7 @@ class Mage_Sales_Model_Resource_Report_Bestsellers_Collection extends Mage_Sales
      * @return $this
      */
     #[\Override]
-    protected function _beforeLoad()
+    protected function _beforeLoad(): static
     {
         parent::_beforeLoad();
 
@@ -328,10 +328,8 @@ class Mage_Sales_Model_Resource_Report_Bestsellers_Collection extends Mage_Sales
 
     /**
      * Apply filter to exclude certain product types from the collection
-     *
-     * @return Mage_Sales_Model_Resource_Report_Collection_Abstract
      */
-    protected function _applyProductTypeFilter(\Maho\Db\Select $select)
+    protected function _applyProductTypeFilter(\Maho\Db\Select $select): static
     {
         $select->where('product_type_id NOT IN (?)', Mage_Catalog_Model_Product_Type::getCompositeTypes());
         return $this;

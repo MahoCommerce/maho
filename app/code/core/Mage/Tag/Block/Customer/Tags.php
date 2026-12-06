@@ -62,7 +62,7 @@ class Mage_Tag_Block_Customer_Tags extends Mage_Customer_Block_Account_Dashboard
     /**
      * @return int
      */
-    public function getMaxPopularity()
+    public function getMaxPopularity(): ?int
     {
         return $this->_maxPopularity;
     }
@@ -70,7 +70,7 @@ class Mage_Tag_Block_Customer_Tags extends Mage_Customer_Block_Account_Dashboard
     /**
      * @return int
      */
-    public function getMinPopularity()
+    public function getMinPopularity(): ?int
     {
         return $this->_minPopularity;
     }

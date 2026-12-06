@@ -86,7 +86,7 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
      * @param Mage_Customer_Model_Customer|null $customer
      * @return $this
      */
-    public function setCustomer($customer)
+    public function setCustomer($customer): static
     {
         $this->_customer = $customer;
         return $this;
@@ -94,10 +94,8 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Check whether current session has quote
-     *
-     * @return bool
      */
-    public function hasQuote()
+    public function hasQuote(): bool
     {
         return isset($this->_quote);
     }
@@ -108,7 +106,7 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
      * @param bool $load
      * @return $this
      */
-    public function setLoadInactive($load = true)
+    public function setLoadInactive($load = true): static
     {
         $this->_loadInactive = $load;
         return $this;
@@ -187,10 +185,9 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
     }
 
     /**
-     * @return string
      * @throws Mage_Core_Model_Store_Exception
      */
-    protected function _getQuoteIdKey()
+    protected function _getQuoteIdKey(): string
     {
         return 'quote_id_' . Mage::app()->getStore()->getWebsiteId();
     }
@@ -216,7 +213,7 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
      *
      * @return $this
      */
-    public function loadCustomerQuote()
+    public function loadCustomerQuote(): static
     {
         if (!Mage::getSingleton('customer/session')->getCustomerId()) {
             return $this;
@@ -355,7 +352,7 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
      *
      * @return $this
      */
-    public function addItemAdditionalMessage($itemKey, $message)
+    public function addItemAdditionalMessage($itemKey, $message): static
     {
         $allMessages = $this->getAdditionalMessages();
         $allMessages[$itemKey] ??= Mage::getModel('core/message_collection');
@@ -385,7 +382,7 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
      *
      * @return $this
      */
-    public function addQuoteItemMessage($itemId, $message)
+    public function addQuoteItemMessage($itemId, $message): static
     {
         return $this->addItemAdditionalMessage('quote_item' . $itemId, $message);
     }
@@ -416,7 +413,7 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
     /**
      * @return $this
      */
-    public function resetCheckout()
+    public function resetCheckout(): static
     {
         $this->setCheckoutState(self::CHECKOUT_STATE_BEGIN);
         return $this;
@@ -426,7 +423,7 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
      * @param Mage_Sales_Model_Quote $quote
      * @return $this
      */
-    public function replaceQuote($quote)
+    public function replaceQuote($quote): static
     {
         $this->_quote = $quote;
         $this->setQuoteId($quote->getId());

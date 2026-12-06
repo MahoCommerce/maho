@@ -17,7 +17,7 @@ class Mage_Adminhtml_UrlrewriteController extends Mage_Adminhtml_Controller_Acti
      *
      * @return $this
      */
-    protected function _initRegistry()
+    protected function _initRegistry(): static
     {
         $this->_title($this->__('Rewrite Rules'));
 

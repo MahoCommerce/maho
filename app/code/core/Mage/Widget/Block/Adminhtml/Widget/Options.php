@@ -32,7 +32,7 @@ class Mage_Widget_Block_Adminhtml_Widget_Options extends Mage_Adminhtml_Block_Wi
      * @return $this
      */
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         $this->getForm()->setUseContainer(false);
         $this->addFields();
@@ -82,10 +82,8 @@ class Mage_Widget_Block_Adminhtml_Widget_Options extends Mage_Adminhtml_Block_Wi
 
     /**
      * Add fields to main fieldset based on specified widget type
-     *
-     * @return Mage_Adminhtml_Block_Widget_Form
      */
-    public function addFields()
+    public function addFields(): static
     {
         // get configuration node and translation helper
         if (!$this->getWidgetType()) {

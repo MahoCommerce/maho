@@ -142,7 +142,7 @@ class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
      * @param string $varName
      * @return $this
      */
-    public function setStoreVarName($varName)
+    public function setStoreVarName($varName): static
     {
         $this->_storeVarName = $varName;
         return $this;
@@ -174,10 +174,7 @@ class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
         return $this->_storeIds;
     }
 
-    /**
-     * @return bool
-     */
-    public function isShow()
+    public function isShow(): bool
     {
         return !Mage::app()->isSingleStoreMode();
     }

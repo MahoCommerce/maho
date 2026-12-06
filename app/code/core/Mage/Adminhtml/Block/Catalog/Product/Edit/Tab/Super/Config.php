@@ -25,40 +25,32 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config extends Mage_Ad
 
     /**
      * Retrieve Tab class (for loading)
-     *
-     * @return string
      */
-    public function getTabClass()
+    public function getTabClass(): string
     {
         return 'ajax';
     }
 
     /**
      * Check block is readonly
-     *
-     * @return bool
      */
-    public function isReadonly()
+    public function isReadonly(): bool
     {
         return (bool) $this->_getProduct()->getCompositeReadonly();
     }
 
     /**
      * Check whether attributes of configurable products can be editable
-     *
-     * @return bool
      */
-    public function isAttributesConfigurationReadonly()
+    public function isAttributesConfigurationReadonly(): bool
     {
         return (bool) $this->_getProduct()->getAttributesConfigurationReadonly();
     }
 
     /**
      * Check whether prices of configurable products can be editable
-     *
-     * @return bool
      */
-    public function isAttributesPricesReadonly()
+    public function isAttributesPricesReadonly(): bool
     {
         return $this->_getProduct()->getAttributesConfigurationReadonly()
             || (Mage::helper('catalog')->isPriceGlobal() && $this->isReadonly());
@@ -271,10 +263,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config extends Mage_Ad
 
     /**
      * Retrieve Required attributes Ids (comma separated)
-     *
-     * @return string
      */
-    protected function _getRequiredAttributesIds()
+    protected function _getRequiredAttributesIds(): string
     {
         $attributesIds = [];
         /** @var Mage_Catalog_Model_Product_Type_Configurable $productType */
@@ -291,9 +281,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config extends Mage_Ad
      * Escape JavaScript string
      *
      * @param string $string
-     * @return string
      */
-    public function escapeJs($string)
+    public function escapeJs($string): string
     {
         return addcslashes($string, "'\r\n\\");
     }
@@ -322,32 +311,26 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config extends Mage_Ad
 
     /**
      * Can show tab flag
-     *
-     * @return bool
      */
     #[\Override]
-    public function canShowTab()
+    public function canShowTab(): bool
     {
         return true;
     }
 
     /**
      * Check is a hidden tab
-     *
-     * @return bool
      */
     #[\Override]
-    public function isHidden()
+    public function isHidden(): bool
     {
         return false;
     }
 
     /**
      * Show "Use default price" checkbox
-     *
-     * @return bool
      */
-    public function getShowUseDefaultPrice()
+    public function getShowUseDefaultPrice(): bool
     {
         return !Mage::helper('catalog')->isPriceGlobal()
             && $this->_getProduct()->getStoreId();

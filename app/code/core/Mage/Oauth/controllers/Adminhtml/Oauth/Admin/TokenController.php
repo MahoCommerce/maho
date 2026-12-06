@@ -25,7 +25,7 @@ class Mage_Oauth_Adminhtml_Oauth_Admin_TokenController extends Mage_Adminhtml_Co
      * @return $this
      */
     #[\Override]
-    public function preDispatch()
+    public function preDispatch(): static
     {
         $this->_title($this->__('System'))
                 ->_title($this->__('Permissions'))

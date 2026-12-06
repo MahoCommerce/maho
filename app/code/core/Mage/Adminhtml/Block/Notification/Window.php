@@ -99,10 +99,8 @@ class Mage_Adminhtml_Block_Notification_Window extends Mage_Adminhtml_Block_Noti
 
     /**
      * Retrieve severity text
-     *
-     * @return string
      */
-    public function getSeverityText()
+    public function getSeverityText(): string
     {
         return strtolower(str_replace('SEVERITY_', '', $this->getNoticeSeverity()));
     }

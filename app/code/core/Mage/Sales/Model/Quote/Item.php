@@ -87,7 +87,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         parent::_beforeSave();
         $this->setIsVirtual($this->getProduct()->getIsVirtual());
@@ -102,7 +102,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      *
      * @return  $this
      */
-    public function setQuote(Mage_Sales_Model_Quote $quote)
+    public function setQuote(Mage_Sales_Model_Quote $quote): static
     {
         $this->_quote = $quote;
         if ($this->getQuoteId() != $quote->getId()) {
@@ -138,10 +138,8 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
 
     /**
      * Get Maho App instance
-     *
-     * @return Mage_Core_Model_App
      */
-    protected function _getApp()
+    protected function _getApp(): \Mage_Core_Model_App
     {
         return Mage::app();
     }
@@ -152,7 +150,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      * @param float $qty
      * @return $this
      */
-    public function addQty($qty)
+    public function addQty($qty): static
     {
         $oldQty = $this->getQty();
         $qty = $this->_prepareQty($qty);
@@ -316,9 +314,8 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      * Check product representation in item
      *
      * @param   Mage_Catalog_Model_Product $product
-     * @return  bool
      */
-    public function representProduct($product)
+    public function representProduct($product): bool
     {
         $itemProduct = $this->getProduct();
         if (!$product || $itemProduct->getId() != $product->getId()) {
@@ -378,9 +375,8 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      * Compare item
      *
      * @param   Mage_Sales_Model_Quote_Item $item
-     * @return  bool
      */
-    public function compare($item)
+    public function compare($item): bool
     {
         if ($this->getProductId() != $item->getProductId()) {
             return false;
@@ -561,7 +557,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      * @param string $code
      * @return $this
      */
-    public function removeOption($code)
+    public function removeOption($code): static
     {
         $option = $this->getOptionByCode($code);
         if ($option) {
@@ -576,7 +572,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      * @param   Mage_Sales_Model_Quote_Item_Option $option
      * @return  $this
      */
-    protected function _addOptionCode($option)
+    protected function _addOptionCode($option): static
     {
         if (!isset($this->_optionsByCode[$option->getCode()])) {
             $this->_optionsByCode[$option->getCode()] = $option;
@@ -622,7 +618,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      *
      * @return $this
      */
-    protected function _saveItemOptions()
+    protected function _saveItemOptions(): static
     {
         foreach ($this->_options as $index => $option) {
             if ($option->isDeleted()) {
@@ -644,7 +640,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      * Ensures saving options in case when resource model was not changed
      */
     #[\Override]
-    public function save()
+    public function save(): static
     {
         $hasDataChanges = $this->hasDataChanges();
         $this->_flagOptionsSaved = false;
@@ -687,10 +683,8 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
     /**
      * Returns formatted buy request - object, holding request received from
      * product view page with keys and options for configured product
-     *
-     * @return \Maho\DataObject
      */
-    public function getBuyRequest()
+    public function getBuyRequest(): \Maho\DataObject
     {
         $option = $this->getOptionByCode('info_buyRequest');
         $buyRequest = new \Maho\DataObject($option
@@ -740,7 +734,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      *
      * @return $this
      */
-    protected function _clearErrorInfo()
+    protected function _clearErrorInfo(): static
     {
         $this->_errorInfos->clear();
         $this->_setHasError(false);
@@ -757,7 +751,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      * @param \Maho\DataObject|null $additionalData Any additional data, that caller would like to store
      * @return $this
      */
-    public function addErrorInfo($origin = null, $code = null, $message = null, $additionalData = null)
+    public function addErrorInfo($origin = null, $code = null, $message = null, $additionalData = null): static
     {
         $this->_errorInfos->addItem($origin, $code, $message, $additionalData);
         if ($message !== null) {

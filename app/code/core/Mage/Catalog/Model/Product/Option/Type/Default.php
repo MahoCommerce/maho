@@ -57,7 +57,7 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
      * @param Mage_Catalog_Model_Product_Option $option
      * @return $this
      */
-    public function setOption($option)
+    public function setOption($option): static
     {
         $this->_option = $option;
         return $this;
@@ -83,7 +83,7 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
      * @param Mage_Catalog_Model_Product $product
      * @return $this
      */
-    public function setProduct($product)
+    public function setProduct($product): static
     {
         $this->_product = $product;
         return $this;
@@ -189,10 +189,8 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
 
     /**
      * Check skip required option validation
-     *
-     * @return bool
      */
-    public function getSkipCheckRequiredOption()
+    public function getSkipCheckRequiredOption(): bool
     {
         return $this->getProduct()->getSkipCheckRequiredOption()
             || $this->getProcessMode() == Mage_Catalog_Model_Product_Type_Abstract::PROCESS_MODE_LITE;
@@ -214,10 +212,8 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
 
     /**
      * Flag to indicate that custom option has own customized output (blocks, native html etc.)
-     *
-     * @return bool
      */
-    public function isCustomizedView()
+    public function isCustomizedView(): bool
     {
         return false;
     }

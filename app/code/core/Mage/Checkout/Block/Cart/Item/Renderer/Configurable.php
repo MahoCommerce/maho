@@ -44,11 +44,9 @@ class Mage_Checkout_Block_Cart_Item_Renderer_Configurable extends Mage_Checkout_
 
     /**
      * Get product thumbnail image
-     *
-     * @return Mage_Catalog_Helper_Image
      */
     #[\Override]
-    public function getProductThumbnail()
+    public function getProductThumbnail(): \Mage_Catalog_Helper_Image
     {
         $product = $this->getChildProduct();
         if (!$product || !$product->getImage()
@@ -92,7 +90,7 @@ class Mage_Checkout_Block_Cart_Item_Renderer_Configurable extends Mage_Checkout_
      * @return list<ItemOption>
      */
     #[\Override]
-    public function getOptionList()
+    public function getOptionList(): array
     {
         /** @var Mage_Catalog_Helper_Product_Configuration $helper */
         $helper = Mage::helper('catalog/product_configuration');

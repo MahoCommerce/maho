@@ -44,7 +44,7 @@ class Mage_Oauth_Model_Observer
      * Redirect admin to authorize controller after login success
      */
     #[Maho\Config\Observer('admin_session_user_login_success')]
-    public function afterAdminLogin(\Maho\Event\Observer $observer)
+    public function afterAdminLogin(\Maho\Event\Observer $observer): void
     {
         if ($this->_getOauthToken() !== null) {
             $url = Mage::helper('oauth')->getAuthorizeUrl();
@@ -59,7 +59,7 @@ class Mage_Oauth_Model_Observer
      * Redirect admin to authorize controller after login fail
      */
     #[Maho\Config\Observer('admin_session_user_login_failed')]
-    public function afterAdminLoginFailed(\Maho\Event\Observer $observer)
+    public function afterAdminLoginFailed(\Maho\Event\Observer $observer): void
     {
         if ($this->_getOauthToken() !== null) {
             /** @var Mage_Admin_Model_Session $session */

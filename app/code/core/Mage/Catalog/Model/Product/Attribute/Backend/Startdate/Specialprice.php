@@ -40,7 +40,7 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Startdate_Specialprice extend
      * @return $this
      */
     #[\Override]
-    public function beforeSave($object)
+    public function beforeSave($object): static
     {
         $startDate = $this->_getValueForSave($object);
         if ($startDate === false) {

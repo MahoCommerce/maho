@@ -11,7 +11,7 @@
 class Mage_Adminhtml_Model_System_Config_Backend_Locale_Timezone extends Mage_Core_Model_Config_Data
 {
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $allWithBc = DateTimeZone::ALL_WITH_BC;
         if (!in_array($this->getValue(), DateTimeZone::listIdentifiers($allWithBc))) {

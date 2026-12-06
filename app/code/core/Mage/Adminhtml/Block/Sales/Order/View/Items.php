@@ -28,7 +28,7 @@ class Mage_Adminhtml_Block_Sales_Order_View_Items extends Mage_Adminhtml_Block_S
      *
      * @return Mage_Sales_Model_Order_Item[]|Mage_Sales_Model_Resource_Order_Item_Collection
      */
-    public function getItemsCollection()
+    public function getItemsCollection(): \Mage_Sales_Model_Resource_Order_Item_Collection
     {
         return $this->getOrder()->getItemsCollection();
     }

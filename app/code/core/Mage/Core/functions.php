@@ -29,9 +29,8 @@ function destruct(mixed $object): void
  * @param string $str
  * @param string $destSep
  * @param string $srcSep
- * @return string
  */
-function uc_words($str, $destSep = '_', $srcSep = '_')
+function uc_words($str, $destSep = '_', $srcSep = '_'): string
 {
     return str_replace(' ', $destSep, ucwords(str_replace($srcSep, ' ', $str)));
 }
@@ -40,9 +39,8 @@ function uc_words($str, $destSep = '_', $srcSep = '_')
  * Check whether sql date is empty
  *
  * @param string $date
- * @return bool
  */
-function is_empty_date($date)
+function is_empty_date($date): bool
 {
     return $date === null || preg_replace('#[ 0:-]#', '', $date) === '';
 }
@@ -54,9 +52,8 @@ function is_empty_date($date)
  * @param string $errstr
  * @param string $errfile
  * @param int $errline
- * @return bool|null
  */
-function mageCoreErrorHandler($errno, $errstr, $errfile, $errline)
+function mageCoreErrorHandler($errno, $errstr, $errfile, $errline): ?bool
 {
     if (str_contains($errstr, 'DateTimeZone::__construct')) {
         // there's no way to distinguish between caught system exceptions and warnings
@@ -151,9 +148,8 @@ function mageCoreErrorHandler($errno, $errstr, $errfile, $errline)
  * @param bool $return
  * @param bool $html
  * @param bool $showFirst
- * @return string|null
  */
-function mageDebugBacktrace($return = false, $html = true, $showFirst = false)
+function mageDebugBacktrace($return = false, $html = true, $showFirst = false): ?string
 {
     $d = debug_backtrace();
     $out = '';

@@ -96,7 +96,7 @@ class Mage_Adminhtml_Block_Report_Product_Viewed_Grid extends Mage_Adminhtml_Blo
      * @return $this
      */
     #[\Override]
-    protected function _addOrderStatusFilter($collection, $filterData)
+    protected function _addOrderStatusFilter($collection, $filterData): static
     {
         return $this;
     }

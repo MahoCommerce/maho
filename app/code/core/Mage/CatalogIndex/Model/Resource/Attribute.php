@@ -75,7 +75,7 @@ class Mage_CatalogIndex_Model_Resource_Attribute extends Mage_CatalogIndex_Model
      * @param string $value
      * @return $this
      */
-    public function applyFilterToCollection($collection, $attribute, $value)
+    public function applyFilterToCollection($collection, $attribute, $value): static
     {
         /**
          * Will be used after SQL review

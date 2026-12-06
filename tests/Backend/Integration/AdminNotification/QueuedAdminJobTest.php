@@ -172,7 +172,7 @@ describe('runAndNotify()', function () {
 class Qaj_Test_RuleSavedDuringRun extends Mage_CatalogRule_Model_Rule
 {
     #[\Override]
-    protected function _cleanCache()
+    protected function _cleanCache(): static
     {
         Mage::getModel('catalogrule/flag')->loadSelf()->setState(1)->save();
         return parent::_cleanCache();

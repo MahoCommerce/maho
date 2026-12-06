@@ -52,13 +52,13 @@ class ShippingTitleProgressStub extends Mage_Checkout_Block_Onepage_Progress
     }
 
     #[\Override]
-    public function getShippingMethod()
+    public function getShippingMethod(): ?string
     {
         return 'flatrate_flatrate';
     }
 
     #[\Override]
-    public function getShippingDescription()
+    public function getShippingDescription(): ?string
     {
         return SHIPPING_TITLE_PAYLOAD;
     }

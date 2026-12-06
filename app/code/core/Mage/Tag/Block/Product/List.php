@@ -20,10 +20,9 @@ class Mage_Tag_Block_Product_List extends Mage_Core_Block_Template
     protected $_uniqueHtmlId = null;
 
     /**
-     * @return int
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getCount()
+    public function getCount(): int
     {
         return count($this->getTags());
     }
@@ -49,10 +48,9 @@ class Mage_Tag_Block_Product_List extends Mage_Core_Block_Template
     }
 
     /**
-     * @return mixed
      * @throws Mage_Core_Model_Store_Exception
      */
-    protected function _getCollection()
+    protected function _getCollection(): ?\Mage_Tag_Model_Resource_Tag_Collection
     {
         if (!$this->_collection && $this->getProductId()) {
             $model = Mage::getModel('tag/tag');
@@ -95,10 +93,9 @@ class Mage_Tag_Block_Product_List extends Mage_Core_Block_Template
      *
      * @param string $pattern
      * @param string $glue
-     * @return string
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function renderTags($pattern, $glue = ' ')
+    public function renderTags($pattern, $glue = ' '): string
     {
         $out = [];
         foreach ($this->getTags() as $tag) {

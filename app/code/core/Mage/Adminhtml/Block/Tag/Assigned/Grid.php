@@ -84,7 +84,7 @@ class Mage_Adminhtml_Block_Tag_Assigned_Grid extends Mage_Adminhtml_Block_Widget
      * @return $this
      */
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         $store = $this->_getStore();
         $collection = Mage::getModel('catalog/product')->getCollection()

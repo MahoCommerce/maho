@@ -42,7 +42,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Set_Collection extends Mage_Core_
      * @return array<int|string, string> The set names by set ID
      */
     #[\Override]
-    public function toOptionHash()
+    public function toOptionHash(): array
     {
         return parent::_toOptionHash('attribute_set_id', 'attribute_set_name');
     }

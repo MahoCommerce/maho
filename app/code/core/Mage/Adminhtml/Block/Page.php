@@ -1,6 +1,7 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2019-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -38,7 +39,7 @@ class Mage_Adminhtml_Block_Page extends Mage_Adminhtml_Block_Template
      * @param string $className
      * @return $this
      */
-    public function addBodyClass($className)
+    public function addBodyClass($className): static
     {
         $className = preg_replace('#[^a-z0-9]+#', '-', strtolower($className));
         $this->setBodyClass($this->getBodyClass() . ' ' . $className);

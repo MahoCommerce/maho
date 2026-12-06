@@ -88,7 +88,7 @@ class Mage_Cms_Model_Attribute extends Mage_Eav_Model_Entity_Attribute
     }
 
     #[\Override]
-    public function getBackendTypeByInput($type)
+    public function getBackendTypeByInput($type): string
     {
         return 'static';
     }
@@ -145,7 +145,7 @@ class Mage_Cms_Model_Attribute extends Mage_Eav_Model_Entity_Attribute
      * Add the column after the commit, since DDL cannot run in a transaction.
      */
     #[\Override]
-    public function afterCommitCallback()
+    public function afterCommitCallback(): static
     {
         parent::afterCommitCallback();
         if ($this->getIsUserDefined()) {
@@ -164,7 +164,7 @@ class Mage_Cms_Model_Attribute extends Mage_Eav_Model_Entity_Attribute
      * Drop the column after the commit, since DDL cannot run in a transaction.
      */
     #[\Override]
-    protected function _afterDeleteCommit()
+    protected function _afterDeleteCommit(): static
     {
         parent::_afterDeleteCommit();
         if ($this->getIsUserDefined()) {

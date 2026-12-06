@@ -176,9 +176,8 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
      * @param   string|int|DateTimeInterface|null   $date If empty, return current datetime.
      * @param   string                      $format   See Mage_Core_Model_Locale::FORMAT_TYPE_* constants
      * @param   bool                        $withTime Whether to include time
-     * @return  string
      */
-    public function formatDate($date = null, $format = Mage_Core_Model_Locale::FORMAT_TYPE_SHORT, $withTime = false)
+    public function formatDate($date = null, $format = Mage_Core_Model_Locale::FORMAT_TYPE_SHORT, $withTime = false): string
     {
         return $this->formatTimezoneDate($date, $format, $withTime);
     }
@@ -393,9 +392,8 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * @param int $len
      * @param string|null $chars
-     * @return string
      */
-    public function getRandomString($len, $chars = null)
+    public function getRandomString($len, $chars = null): string
     {
         $chars ??= self::CHARS_LOWERS . self::CHARS_UPPERS . self::CHARS_DIGITS;
         $str = '';
@@ -410,9 +408,8 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @param string $password
      * @param string|int|bool $salt
-     * @return string
      */
-    public function getHash(#[\SensitiveParameter] $password, $salt = false)
+    public function getHash(#[\SensitiveParameter] $password, $salt = false): string
     {
         return $this->getEncryptor()->getHash($password, $salt);
     }
@@ -449,20 +446,17 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * @param string $password
      * @param string $hash
-     * @return bool
      * @throws Exception
      */
-    public function validateHash(#[\SensitiveParameter] $password, $hash)
+    public function validateHash(#[\SensitiveParameter] $password, $hash): bool
     {
         return $this->getEncryptor()->validateHash($password, $hash);
     }
 
     /**
      * Get the hash version used for newly generated hashes.
-     *
-     * @return int
      */
-    public function getVersionHash(Mage_Core_Model_Encryption $encryptionModel)
+    public function getVersionHash(Mage_Core_Model_Encryption $encryptionModel): int
     {
         return $encryptionModel::HASH_VERSION_LATEST;
     }
@@ -481,9 +475,8 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * @param string $string
      * @param bool $german
-     * @return false|string
      */
-    public function removeAccents($string, $german = false)
+    public function removeAccents($string, $german = false): string
     {
         static $replacements;
         $setKey = (int) $german;
@@ -565,7 +558,7 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @return array<string, string> the label of each cache type, by code
      */
-    public function getCacheTypes()
+    public function getCacheTypes(): array
     {
         $types = [];
         $config = Mage::getConfig()->getNode(Mage_Core_Model_Cache::XML_PATH_TYPES);
@@ -580,7 +573,7 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @return array<string, string> the label of each cache type, by code
      */
-    public function getCacheBetaTypes()
+    public function getCacheBetaTypes(): array
     {
         $types = [];
         $config = Mage::getConfig()->getNode(self::XML_PATH_CACHE_BETA_TYPES);
@@ -644,10 +637,9 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @param array<string, mixed> $array
      * @param string $rootName
-     * @return SimpleXMLElement
      * @throws Exception
      */
-    public function assocToXml(array $array, $rootName = '_')
+    public function assocToXml(array $array, $rootName = '_'): \SimpleXMLElement
     {
         if (empty($rootName) || is_numeric($rootName)) {
             throw new Exception('Root element must not be empty or numeric');
@@ -671,10 +663,9 @@ XML;
      *
      * @param array<array-key, mixed> $array
      * @param string $rootName
-     * @return SimpleXMLElement
      * @throws Exception
      */
-    private function _assocToXml(array $array, $rootName, SimpleXMLElement &$xml)
+    private function _assocToXml(array $array, $rootName, SimpleXMLElement &$xml): SimpleXMLElement
     {
         $hasNumericKey = false;
         $hasStringKey  = false;
@@ -706,7 +697,7 @@ XML;
      *
      * @return array<string, string|list<string>|array<string, mixed>>
      */
-    public function xmlToAssoc(SimpleXMLElement $xml)
+    public function xmlToAssoc(SimpleXMLElement $xml): array
     {
         $array = [];
         foreach ($xml as $key => $value) {
@@ -732,10 +723,9 @@ XML;
      * Encode the mixed $valueToEncode into the JSON format
      *
      * @param mixed $valueToEncode
-     * @return string
      * @throws JsonException
      */
-    public function jsonEncode($valueToEncode)
+    public function jsonEncode($valueToEncode): string
     {
         return json_encode($valueToEncode, JSON_THROW_ON_ERROR);
     }
@@ -767,9 +757,8 @@ XML;
     /**
      * Generate a hash from unique ID
      * @param string $prefix
-     * @return string
      */
-    public function uniqHash($prefix = '')
+    public function uniqHash($prefix = ''): string
     {
         return $prefix . bin2hex(random_bytes(16));
     }
@@ -814,9 +803,8 @@ XML;
      * Retrieve merchant country code
      *
      * @param Mage_Core_Model_Store|string|int|null $store
-     * @return string
      */
-    public function getMerchantCountryCode($store = null)
+    public function getMerchantCountryCode($store = null): string
     {
         return (string) Mage::getStoreConfig(self::XML_PATH_MERCHANT_COUNTRY_CODE, $store);
     }
@@ -825,9 +813,8 @@ XML;
      * Retrieve merchant VAT number
      *
      * @param Mage_Core_Model_Store|string|int|null $store
-     * @return string
      */
-    public function getMerchantVatNumber($store = null)
+    public function getMerchantVatNumber($store = null): string
     {
         return (string) Mage::getStoreConfig(self::XML_PATH_MERCHANT_VAT_NUMBER, $store);
     }
@@ -837,9 +824,8 @@ XML;
      *
      * @param string $countryCode
      * @param null|int $storeId
-     * @return bool
      */
-    public function isCountryInEU($countryCode, $storeId = null)
+    public function isCountryInEU($countryCode, $storeId = null): bool
     {
         $euCountries = explode(',', Mage::getStoreConfig(self::XML_PATH_EU_COUNTRIES_LIST, $storeId));
         return in_array($countryCode, $euCountries);
@@ -850,9 +836,8 @@ XML;
      *
      * @param float|int $dividend
      * @param float|int $divisor
-     * @return float|int
      */
-    public function getExactDivision($dividend, $divisor)
+    public function getExactDivision($dividend, $divisor): float|int
     {
         $epsilon = $divisor / self::DIVIDE_EPSILON;
 

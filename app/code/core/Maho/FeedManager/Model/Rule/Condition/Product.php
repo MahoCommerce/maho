@@ -204,7 +204,7 @@ class Maho_FeedManager_Model_Rule_Condition_Product extends Mage_Rule_Model_Cond
      * Expose is_empty / is_not_empty on every input type — parent map otherwise hides them on select/boolean.
      */
     #[\Override]
-    public function loadOperatorOptions()
+    public function loadOperatorOptions(): static
     {
         parent::loadOperatorOptions();
         $map = $this->getOperatorByInputType();

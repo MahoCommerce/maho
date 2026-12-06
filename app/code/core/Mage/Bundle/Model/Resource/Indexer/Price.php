@@ -87,7 +87,7 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
      *
      * @return $this
      */
-    protected function _prepareBundlePriceTable()
+    protected function _prepareBundlePriceTable(): static
     {
         $this->_getWriteAdapter()->delete($this->_getBundlePriceTable());
         return $this;
@@ -98,7 +98,7 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
      *
      * @return $this
      */
-    protected function _prepareBundleSelectionTable()
+    protected function _prepareBundleSelectionTable(): static
     {
         $this->_getWriteAdapter()->delete($this->_getBundleSelectionTable());
         return $this;
@@ -109,7 +109,7 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
      *
      * @return $this
      */
-    protected function _prepareBundleOptionTable()
+    protected function _prepareBundleOptionTable(): static
     {
         $this->_getWriteAdapter()->delete($this->_getBundleOptionTable());
         return $this;
@@ -279,7 +279,7 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
      *
      * @return $this
      */
-    protected function _calculateBundleOptionPrice()
+    protected function _calculateBundleOptionPrice(): static
     {
         $write = $this->_getWriteAdapter();
 
@@ -371,7 +371,7 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
      * @param int $priceType
      * @return $this
      */
-    protected function _calculateBundleSelectionPrice($priceType)
+    protected function _calculateBundleSelectionPrice($priceType): static
     {
         $write = $this->_getWriteAdapter();
 

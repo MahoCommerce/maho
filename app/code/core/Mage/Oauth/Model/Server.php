@@ -187,7 +187,7 @@ class Mage_Oauth_Model_Server
      * @link http://tools.ietf.org/html/rfc5849#section-3.5
      * @return $this
      */
-    protected function _fetchParams()
+    protected function _fetchParams(): static
     {
         $authHeaderValue = $this->_request->getHeader('Authorization');
 
@@ -244,7 +244,7 @@ class Mage_Oauth_Model_Server
      *
      * @return $this
      */
-    protected function _fetchProtocolParamsFromQuery()
+    protected function _fetchProtocolParamsFromQuery(): static
     {
         foreach ($this->_request->getQuery() as $queryParamName => $queryParamValue) {
             if ($this->_isProtocolParameter($queryParamName)) {
@@ -286,7 +286,7 @@ class Mage_Oauth_Model_Server
      *
      * @return $this
      */
-    protected function _initToken()
+    protected function _initToken(): static
     {
         $this->_token = Mage::getModel('oauth/token');
 
@@ -335,9 +335,8 @@ class Mage_Oauth_Model_Server
      * Is attribute is referred to oAuth protocol?
      *
      * @param string $attrName
-     * @return bool
      */
-    protected function _isProtocolParameter($attrName)
+    protected function _isProtocolParameter($attrName): bool
     {
         return (bool) preg_match('/oauth_[a-z_-]+/', $attrName);
     }
@@ -349,7 +348,7 @@ class Mage_Oauth_Model_Server
      * @return $this
      * @throws Mage_Core_Exception
      */
-    protected function _processRequest($requestType)
+    protected function _processRequest($requestType): static
     {
         // validate request type to process (AUTHORIZE request is not allowed for method)
         if (self::REQUEST_INITIATE != $requestType
@@ -782,7 +781,7 @@ class Mage_Oauth_Model_Server
     /**
      * Process request for permanent access token
      */
-    public function accessToken()
+    public function accessToken(): void
     {
         try {
             $this->_processRequest(self::REQUEST_TOKEN);
@@ -842,10 +841,8 @@ class Mage_Oauth_Model_Server
 
     /**
      * Retrieve array of supported signature methods
-     *
-     * @return array
      */
-    public static function getSupportedSignatureMethods()
+    public static function getSupportedSignatureMethods(): array
     {
         return [self::SIGNATURE_RSA, self::SIGNATURE_HMAC, self::SIGNATURE_PLAIN];
     }
@@ -853,7 +850,7 @@ class Mage_Oauth_Model_Server
     /**
      * Process request for temporary (initiative) token
      */
-    public function initiateToken()
+    public function initiateToken(): void
     {
         try {
             $this->_processRequest(self::REQUEST_INITIATE);
@@ -869,10 +866,9 @@ class Mage_Oauth_Model_Server
      * Create response string for problem during request and set HTTP error code
      *
      * @param Mage_Core_Controller_Response_Http|null $response OPTIONAL If NULL - will use internal getter
-     * @return string
      * @throws Exception
      */
-    public function reportProblem(Exception $e, ?Mage_Core_Controller_Response_Http $response = null)
+    public function reportProblem(Exception $e, ?Mage_Core_Controller_Response_Http $response = null): string
     {
         $eMsg = $e->getMessage();
 
@@ -908,7 +904,7 @@ class Mage_Oauth_Model_Server
      *
      * @return $this
      */
-    public function setResponse(Mage_Core_Controller_Response_Http $response)
+    public function setResponse(Mage_Core_Controller_Response_Http $response): static
     {
         $this->_response = $response;
 

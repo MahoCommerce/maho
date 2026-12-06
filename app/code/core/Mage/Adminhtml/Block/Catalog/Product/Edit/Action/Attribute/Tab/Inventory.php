@@ -22,20 +22,16 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Action_Attribute_Tab_Inventory e
 
     /**
      * Retrieve field suffix
-     *
-     * @return string
      */
-    public function getFieldSuffix()
+    public function getFieldSuffix(): string
     {
         return 'inventory';
     }
 
     /**
      * Retrieve current store id
-     *
-     * @return int
      */
-    public function getStoreId()
+    public function getStoreId(): int
     {
         $storeId = $this->getRequest()->getParam('store');
         return (int) $storeId;
@@ -65,13 +61,13 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Action_Attribute_Tab_Inventory e
     }
 
     #[\Override]
-    public function canShowTab()
+    public function canShowTab(): bool
     {
         return true;
     }
 
     #[\Override]
-    public function isHidden()
+    public function isHidden(): bool
     {
         return false;
     }

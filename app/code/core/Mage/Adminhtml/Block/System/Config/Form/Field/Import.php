@@ -24,11 +24,8 @@ class Mage_Adminhtml_Block_System_Config_Form_Field_Import extends \Maho\Data\Fo
         $this->setType('file');
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getElementHtml()
+    public function getElementHtml(): string
     {
         $html = '';
 

@@ -13,9 +13,8 @@ class Mage_Catalog_Model_Resource_Helper_Pgsql extends Mage_Eav_Model_Resource_H
      *
      * @param string $field1
      * @param string $field2
-     * @return string
      */
-    public function getIsNullNotNullCondition($field1, $field2)
+    public function getIsNullNotNullCondition($field1, $field2): string
     {
         return sprintf('%s IS NOT NULL', $this->_getReadAdapter()->getIfNullSql($field1, $field2));
     }

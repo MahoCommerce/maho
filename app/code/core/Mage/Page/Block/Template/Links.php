@@ -69,7 +69,7 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
         $aParams = null,
         $beforeText = '',
         $afterText = '',
-    ) {
+    ): static {
         if (is_null($label) || $label === false) {
             return $this;
         }
@@ -95,7 +95,7 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
      * @param int $position
      * @return $this
      */
-    protected function _addIntoPosition($link, $position)
+    protected function _addIntoPosition($link, $position): static
     {
         $this->_links[$this->_getNewPosition($position)] = $link;
 
@@ -112,7 +112,7 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
      * @param string $blockName
      * @return $this
      */
-    public function addLinkBlock($blockName)
+    public function addLinkBlock($blockName): static
     {
         $block = $this->getLayout()->getBlock($blockName);
         if ($block) {
@@ -128,7 +128,7 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
      * @param string $blockName
      * @return $this
      */
-    public function removeLinkBlock($blockName)
+    public function removeLinkBlock($blockName): static
     {
         foreach ($this->_links as $key => $link) {
             if ($link instanceof Mage_Core_Block_Abstract && $link->getNameInLayout() == $blockName) {
@@ -144,7 +144,7 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
      * @param string $url
      * @return $this
      */
-    public function removeLinkByUrl($url)
+    public function removeLinkByUrl($url): static
     {
         foreach ($this->_links as $k => $v) {
             if ($v->getUrl() == $url) {

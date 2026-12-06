@@ -155,9 +155,8 @@ class Mage_Payment_Model_Info extends Mage_Core_Model_Abstract
      * Check whether there is additional information by specified key
      *
      * @param string $key
-     * @return bool
      */
-    public function hasAdditionalInformation($key = null)
+    public function hasAdditionalInformation($key = null): bool
     {
         $this->_initAdditionalInformation();
         return $key === null

@@ -16,7 +16,7 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Grand extends Mage_Sales_Model_Ord
      * @return $this
      */
     #[\Override]
-    public function collect(Mage_Sales_Model_Order_Creditmemo $creditmemo)
+    public function collect(Mage_Sales_Model_Order_Creditmemo $creditmemo): static
     {
         $grandTotal     = $creditmemo->getGrandTotal();
         $baseGrandTotal = $creditmemo->getBaseGrandTotal();

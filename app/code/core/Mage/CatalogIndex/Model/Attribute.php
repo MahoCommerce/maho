@@ -55,7 +55,7 @@ class Mage_CatalogIndex_Model_Attribute extends Mage_Core_Model_Abstract
      * @param string $value
      * @return $this
      */
-    public function applyFilterToCollection($collection, $attribute, $value)
+    public function applyFilterToCollection($collection, $attribute, $value): static
     {
         $this->_getResource()->applyFilterToCollection($collection, $attribute, $value);
         return $this;

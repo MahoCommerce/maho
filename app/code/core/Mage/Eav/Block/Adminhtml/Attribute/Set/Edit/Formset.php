@@ -13,7 +13,7 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Edit_Formset extends Mage_Adminhtml
     use Mage_Eav_Block_Adminhtml_EntityTypeUrlTrait;
 
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         $data = Mage::getModel('eav/entity_attribute_set')
             ->load($this->getRequest()->getParam('id'));
@@ -61,7 +61,7 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Edit_Formset extends Mage_Adminhtml
     }
 
     #[\Override]
-    protected function _initFormValues()
+    protected function _initFormValues(): static
     {
         if ($this->getIsReadOnly()) {
             $fieldset = $this->getForm()->getElement('set_name');

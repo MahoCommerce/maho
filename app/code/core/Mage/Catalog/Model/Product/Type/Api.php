@@ -17,10 +17,8 @@ class Mage_Catalog_Model_Product_Type_Api extends Mage_Api_Model_Resource_Abstra
 {
     /**
      * Retrieve product type list
-     *
-     * @return array
      */
-    public function items()
+    public function items(): array
     {
         $result = [];
 

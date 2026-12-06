@@ -95,30 +95,24 @@ class Maho_Blog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_Attri
 
     /**
      * Retrieve attribute is global scope flag
-     *
-     * @return bool
      */
-    public function isScopeGlobal()
+    public function isScopeGlobal(): bool
     {
         return $this->getIsGlobal() == self::SCOPE_GLOBAL;
     }
 
     /**
      * Retrieve attribute is website scope website
-     *
-     * @return bool
      */
-    public function isScopeWebsite()
+    public function isScopeWebsite(): bool
     {
         return $this->getIsGlobal() == self::SCOPE_WEBSITE;
     }
 
     /**
      * Retrieve attribute is store scope flag
-     *
-     * @return bool
      */
-    public function isScopeStore()
+    public function isScopeStore(): bool
     {
         return !$this->isScopeGlobal() && !$this->isScopeWebsite();
     }

@@ -90,10 +90,8 @@ class Mage_ConfigurableSwatches_Helper_List_Price extends Mage_Core_Helper_Abstr
 
     /**
      * Check if option for swatches price change is enabled
-     *
-     * @return bool
      */
-    public function isEnabled()
+    public function isEnabled(): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_SWATCH_PRICE);
     }

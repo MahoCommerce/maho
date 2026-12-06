@@ -95,7 +95,7 @@ class Mage_Api_Model_Resource_Abstract
      *
      * @return $this
      */
-    public function setResourceConfig(\Maho\Simplexml\Element $xml)
+    public function setResourceConfig(\Maho\Simplexml\Element $xml): static
     {
         $this->_resourceConfig = $xml;
         return $this;

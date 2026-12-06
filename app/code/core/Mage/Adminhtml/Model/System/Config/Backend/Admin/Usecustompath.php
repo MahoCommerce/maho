@@ -18,7 +18,7 @@ class Mage_Adminhtml_Model_System_Config_Backend_Admin_Usecustompath extends Mag
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         if ((bool) $this->getOldValue() !== (bool) $this->getValue()) {
             Mage::register('custom_admin_path_redirect', true, true);

@@ -93,10 +93,8 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
 
     /**
      * Return: is this queue newly created or not.
-     *
-     * @return bool
      */
-    public function isNew()
+    public function isNew(): bool
     {
         return (is_null($this->getQueueStatus()));
     }
@@ -120,7 +118,7 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
      * @param string|null $startAt start date of the mailing queue
      * @return $this
      */
-    public function setQueueStartAtByString($startAt)
+    public function setQueueStartAtByString($startAt): static
     {
         if (is_null($startAt) || $startAt == '') {
             $this->setQueueStartAt(null);
@@ -289,7 +287,7 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
      *
      * @return $this
      */
-    protected function _finishQueue()
+    protected function _finishQueue(): static
     {
         $this->setQueueFinishAt(Mage::app()->getLocale()->formatDateForDb('now'));
         $this->setQueueStatus(self::STATUS_SENT);
@@ -330,7 +328,7 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
      * @param bool|int|string $value
      * @return $this
      */
-    public function setSaveStoresFlag($value)
+    public function setSaveStoresFlag($value): static
     {
         $this->_saveStoresFlag = (bool) $value;
         return $this;

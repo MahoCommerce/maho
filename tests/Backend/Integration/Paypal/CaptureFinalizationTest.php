@@ -46,7 +46,7 @@ function makeCaptureFixture(float $grandTotal, bool $canInvoice): array
         public array $stubInvoices = [];
 
         #[\Override]
-        public function canInvoice()
+        public function canInvoice(): bool
         {
             return $this->stubCanInvoice;
         }

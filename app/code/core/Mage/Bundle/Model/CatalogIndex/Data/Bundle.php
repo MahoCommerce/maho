@@ -32,11 +32,9 @@ class Mage_Bundle_Model_CatalogIndex_Data_Bundle extends Mage_CatalogIndex_Model
 
     /**
      * Retrieve product type code
-     *
-     * @return string
      */
     #[\Override]
-    public function getTypeCode()
+    public function getTypeCode(): string
     {
         return Mage_Catalog_Model_Product_Type::TYPE_BUNDLE;
     }

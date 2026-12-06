@@ -53,7 +53,7 @@ class Mage_Dataflow_Model_Batch_Io
      *
      * @return $this
      */
-    public function init(Mage_Dataflow_Model_Batch $object)
+    public function init(Mage_Dataflow_Model_Batch $object): static
     {
         $this->_batchModel = $object;
         return $this;
@@ -118,9 +118,8 @@ class Mage_Dataflow_Model_Batch_Io
      * Write string
      *
      * @param string $string
-     * @return bool
      */
-    public function write($string)
+    public function write($string): int|false
     {
         $this->_fileSize += strlen($string);
         return $this->getIoAdapter()->streamWrite($string);
@@ -151,10 +150,8 @@ class Mage_Dataflow_Model_Batch_Io
 
     /**
      * Close file
-     *
-     * @return bool
      */
-    public function close()
+    public function close(): bool
     {
         return $this->getIoAdapter()->streamClose();
     }

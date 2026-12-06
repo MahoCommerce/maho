@@ -159,7 +159,7 @@ class Mage_Core_Model_Resource_Setup
      * @param string $realTableName
      * @return $this
      */
-    public function setTable($tableName, $realTableName)
+    public function setTable($tableName, $realTableName): static
     {
         $this->_tables[$tableName] = $realTableName;
         return $this;
@@ -250,10 +250,7 @@ class Mage_Core_Model_Resource_Setup
         return $resources;
     }
 
-    /**
-     * @return bool
-     */
-    public static function applyAllUpdates()
+    public static function applyAllUpdates(): bool
     {
         Mage::app()->setUpdateMode(true);
         self::$_hadUpdates = false;
@@ -294,7 +291,7 @@ class Mage_Core_Model_Resource_Setup
      *
      * @return $this
      */
-    public function applyDataUpdates()
+    public function applyDataUpdates(): static
     {
         $dataVer = $this->_getResource()->getDataVersion($this->_resourceName);
         $configVer = (string) $this->_moduleConfig->version;
@@ -403,7 +400,7 @@ class Mage_Core_Model_Resource_Setup
      *
      * @return $this|true
      */
-    public function applyUpdates()
+    public function applyUpdates(): true|static
     {
         $dbVer = $this->_getResource()->getDbVersion($this->_resourceName);
         $configVer = (string) $this->_moduleConfig->version;
@@ -437,7 +434,7 @@ class Mage_Core_Model_Resource_Setup
      *
      * @return $this
      */
-    protected function _hookQueries()
+    protected function _hookQueries(): static
     {
         $this->_queriesHooked = true;
         /** @var Maho\Db\Adapter\Pdo\Mysql $adapter */
@@ -451,7 +448,7 @@ class Mage_Core_Model_Resource_Setup
      *
      * @return $this
      */
-    protected function _unhookQueries()
+    protected function _unhookQueries(): static
     {
         if (!$this->_queriesHooked) {
             return $this;
@@ -482,7 +479,7 @@ class Mage_Core_Model_Resource_Setup
      * @param string $newVersion
      * @return $this
      */
-    protected function _installData($newVersion)
+    protected function _installData($newVersion): static
     {
         $oldVersion = $this->_modifyResourceDb(self::TYPE_DATA_INSTALL, '', $newVersion);
         $this->_modifyResourceDb(self::TYPE_DATA_UPGRADE, $oldVersion, $newVersion);
@@ -498,7 +495,7 @@ class Mage_Core_Model_Resource_Setup
      * @param string $newVersion
      * @return $this
      */
-    protected function _upgradeData($oldVersion, $newVersion)
+    protected function _upgradeData($oldVersion, $newVersion): static
     {
         $this->_modifyResourceDb('data-upgrade', $oldVersion, $newVersion);
         $this->_getResource()->setDataVersion($this->_resourceName, $newVersion);
@@ -512,7 +509,7 @@ class Mage_Core_Model_Resource_Setup
      * @param string $newVersion
      * @return $this
      */
-    protected function _installResourceDb($newVersion)
+    protected function _installResourceDb($newVersion): static
     {
         $oldVersion = $this->_modifyResourceDb(self::TYPE_DB_INSTALL, '', $newVersion);
         $this->_modifyResourceDb(self::TYPE_DB_UPGRADE, $oldVersion, $newVersion);
@@ -528,7 +525,7 @@ class Mage_Core_Model_Resource_Setup
      * @param string $newVersion
      * @return $this
      */
-    protected function _upgradeResourceDb($oldVersion, $newVersion)
+    protected function _upgradeResourceDb($oldVersion, $newVersion): static
     {
         $this->_modifyResourceDb(self::TYPE_DB_UPGRADE, $oldVersion, $newVersion);
         $this->_getResource()->setDbVersion($this->_resourceName, $newVersion);
@@ -543,7 +540,7 @@ class Mage_Core_Model_Resource_Setup
      * @param string $oldVersion
      * @return $this
      */
-    protected function _rollbackResourceDb($newVersion, $oldVersion)
+    protected function _rollbackResourceDb($newVersion, $oldVersion): static
     {
         $this->_modifyResourceDb(self::TYPE_DB_ROLLBACK, $newVersion, $oldVersion);
         return $this;
@@ -555,7 +552,7 @@ class Mage_Core_Model_Resource_Setup
      * @param string $version existing resource version
      * @return $this
      */
-    protected function _uninstallResourceDb($version)
+    protected function _uninstallResourceDb($version): static
     {
         $this->_modifyResourceDb(self::TYPE_DB_UNINSTALL, $version, '');
         return $this;
@@ -834,7 +831,7 @@ class Mage_Core_Model_Resource_Setup
      * @param int|string $parentId
      * @return $this
      */
-    public function deleteTableRow($table, $idField, $id, $parentField = null, $parentId = 0)
+    public function deleteTableRow($table, $idField, $id, $parentField = null, $parentId = 0): static
     {
         if (str_contains($table, '/')) {
             $table = $this->getTable($table);
@@ -895,9 +892,8 @@ class Mage_Core_Model_Resource_Setup
      * Check is table exists
      *
      * @param string $table
-     * @return bool
      */
-    public function tableExists($table)
+    public function tableExists($table): bool
     {
         if (str_contains($table, '/')) {
             $table = $this->getTable($table);
@@ -929,7 +925,7 @@ class Mage_Core_Model_Resource_Setup
      * @param string $scope (default|stores|websites|config)
      * @return $this
      */
-    public function deleteConfigData($path, $scope = null)
+    public function deleteConfigData($path, $scope = null): static
     {
         $where = ['path = ?' => $path];
         if (!is_null($scope)) {
@@ -945,7 +941,7 @@ class Mage_Core_Model_Resource_Setup
      * @param string $sql
      * @return $this
      */
-    public function run($sql)
+    public function run($sql): static
     {
         $this->getConnection()->multiQuery($sql);
         return $this;
@@ -956,7 +952,7 @@ class Mage_Core_Model_Resource_Setup
      *
      * @return $this
      */
-    public function startSetup()
+    public function startSetup(): static
     {
         $this->getConnection()->startSetup();
         return $this;
@@ -967,7 +963,7 @@ class Mage_Core_Model_Resource_Setup
      *
      * @return $this
      */
-    public function endSetup()
+    public function endSetup(): static
     {
         $this->getConnection()->endSetup();
         return $this;
@@ -1014,7 +1010,7 @@ class Mage_Core_Model_Resource_Setup
      *
      * @return $this
      */
-    public function afterApplyAllUpdates()
+    public function afterApplyAllUpdates(): static
     {
         return $this;
     }

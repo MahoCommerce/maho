@@ -15,7 +15,7 @@ class Mage_Wishlist_Block_Customer_Wishlist_Item_Column extends Mage_Wishlist_Bl
      *
      * @return true
      */
-    public function isEnabled()
+    public function isEnabled(): bool
     {
         return true;
     }
@@ -48,10 +48,8 @@ class Mage_Wishlist_Block_Customer_Wishlist_Item_Column extends Mage_Wishlist_Bl
 
     /**
      * Retrieve column related javascript code
-     *
-     * @return string
      */
-    public function getJs()
+    public function getJs(): string
     {
         $js = '';
         foreach ($this->getSortedChildBlocks() as $child) {

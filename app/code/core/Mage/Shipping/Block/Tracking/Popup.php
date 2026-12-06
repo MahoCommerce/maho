@@ -36,9 +36,8 @@ class Mage_Shipping_Block_Tracking_Popup extends Mage_Core_Block_Template
      *
      * @param string $date
      * @param string $time
-     * @return string
      */
-    public function formatDeliveryDateTime($date, $time)
+    public function formatDeliveryDateTime($date, $time): string
     {
         return $this->formatDeliveryDate($date) . ' ' . $this->formatDeliveryTime($time);
     }
@@ -47,9 +46,8 @@ class Mage_Shipping_Block_Tracking_Popup extends Mage_Core_Block_Template
      * Format given date in current locale without changing timezone
      *
      * @param string $date
-     * @return string
      */
-    public function formatDeliveryDate($date)
+    public function formatDeliveryDate($date): string
     {
         $locale = Mage::app()->getLocale();
         $format = $locale->getDateFormat(Mage_Core_Model_Locale::FORMAT_TYPE_MEDIUM);
@@ -61,9 +59,8 @@ class Mage_Shipping_Block_Tracking_Popup extends Mage_Core_Block_Template
      *
      * @param string $time
      * @param string $date
-     * @return string
      */
-    public function formatDeliveryTime($time, $date = null)
+    public function formatDeliveryTime($time, $date = null): string
     {
         if (!empty($date)) {
             $time = $date . ' ' . $time;

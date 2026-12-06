@@ -135,7 +135,7 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
      *
      * @return $this
      */
-    public function setRequest(Mage_Shipping_Model_Rate_Request $request)
+    public function setRequest(Mage_Shipping_Model_Rate_Request $request): static
     {
         $this->_request = $request;
 
@@ -273,9 +273,8 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
      * Then strictly rounds the weight up until the first significant digit after the decimal point.
      *
      * @param float|int $weight
-     * @return float
      */
-    protected function _getCorrectWeight($weight)
+    protected function _getCorrectWeight($weight): float
     {
         $minWeight = $this->getConfigData('min_package_weight');
 
@@ -301,11 +300,9 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
 
     /**
      * Do remote request for  and handle errors
-     *
-     * @return Mage_Shipping_Model_Rate_Result
      */
     #[\Override]
-    protected function _getQuotes()
+    protected function _getQuotes(): \Mage_Shipping_Model_Rate_Result
     {
         return $this->_getRestQuotes();
     }
@@ -1348,9 +1345,8 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
      * Return null if delivery confirmation is not acceptable
      *
      * @param string $countyDest
-     * @return int|null
      */
-    protected function _getDeliveryConfirmationLevel($countyDest = null)
+    protected function _getDeliveryConfirmationLevel($countyDest = null): ?int
     {
         if (is_null($countyDest)) {
             return null;
@@ -1516,9 +1512,8 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
 
     /**
      * Prepare shipping rate result based on response
-     * @return Mage_Shipping_Model_Rate_Result
      */
-    protected function _parseRestResponse(string $rateResponse)
+    protected function _parseRestResponse(string $rateResponse): \Mage_Shipping_Model_Rate_Result
     {
         $costArr = [];
         $priceArr = [];

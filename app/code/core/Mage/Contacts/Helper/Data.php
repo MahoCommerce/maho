@@ -16,10 +16,7 @@ class Mage_Contacts_Helper_Data extends Mage_Core_Helper_Abstract
     #[\Override]
     protected $_moduleName = 'Mage_Contacts';
 
-    /**
-     * @return bool
-     */
-    public function isEnabled()
+    public function isEnabled(): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_ENABLED);
     }
@@ -32,10 +29,7 @@ class Mage_Contacts_Helper_Data extends Mage_Core_Helper_Abstract
         return Mage::getStoreConfigFlag(self::XML_PATH_API_ENABLED, $storeId);
     }
 
-    /**
-     * @return string
-     */
-    public function getUserName()
+    public function getUserName(): string
     {
         if (!Mage::getSingleton('customer/session')->isLoggedIn()) {
             return '';

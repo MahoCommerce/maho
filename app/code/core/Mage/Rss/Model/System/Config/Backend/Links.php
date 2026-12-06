@@ -16,7 +16,7 @@ class Mage_Rss_Model_System_Config_Backend_Links extends Mage_Core_Model_Config_
      * Clean the block html holding the old RSS links, when value was changed
      */
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         if ($this->isValueChanged()) {
             Mage::app()->getCache()->cleanType(Mage_Core_Block_Abstract::CACHE_GROUP);

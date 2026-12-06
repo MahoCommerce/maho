@@ -35,7 +35,7 @@ class Mage_Sales_Block_Billing_Agreements extends Mage_Core_Block_Template
      * @return $this
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         parent::_prepareLayout();
         $pager = $this->getLayout()->createBlock('page/html_pager')

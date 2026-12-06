@@ -13,7 +13,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Frontend_Product_Watermark extends Ma
     public const string XML_PATH_IMAGE_TYPES = 'global/catalog/product/media/image_types';
 
     #[\Override]
-    public function render(\Maho\Data\Form\Element\AbstractElement $element)
+    public function render(\Maho\Data\Form\Element\AbstractElement $element): string
     {
         $html = $this->_getHeaderHtml($element);
         $renderer = Mage::getBlockSingleton('adminhtml/system_config_form_field');

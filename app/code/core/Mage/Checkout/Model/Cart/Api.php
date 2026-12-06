@@ -26,9 +26,8 @@ class Mage_Checkout_Model_Cart_Api extends Mage_Checkout_Model_Api_Resource
      * Create new quote for shopping cart
      *
      * @param int|string $store
-     * @return int
      */
-    public function create($store = null)
+    public function create($store = null): int
     {
         $storeId = $this->_getStoreId($store);
 
@@ -49,9 +48,8 @@ class Mage_Checkout_Model_Cart_Api extends Mage_Checkout_Model_Api_Resource
      *
      * @param  int $quoteId
      * @param  int $store
-     * @return array
      */
-    public function info($quoteId, $store = null)
+    public function info($quoteId, $store = null): array
     {
         $quote = $this->_getQuote($quoteId, $store);
 
@@ -84,9 +82,8 @@ class Mage_Checkout_Model_Cart_Api extends Mage_Checkout_Model_Api_Resource
     /**
      * @param int $quoteId
      * @param string|int $store
-     * @return array
      */
-    public function totals($quoteId, $store = null)
+    public function totals($quoteId, $store = null): array
     {
         $quote = $this->_getQuote($quoteId, $store);
 
@@ -173,9 +170,8 @@ class Mage_Checkout_Model_Cart_Api extends Mage_Checkout_Model_Api_Resource
     /**
      * @param  int $quoteId
      * @param  int|string $store
-     * @return array
      */
-    public function licenseAgreement($quoteId, $store = null)
+    public function licenseAgreement($quoteId, $store = null): array
     {
         $quote = $this->_getQuote($quoteId, $store);
         $storeId = $quote->getStoreId();

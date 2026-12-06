@@ -65,10 +65,8 @@ class Mage_Catalog_Model_Api2_Product_Validator_Product extends Mage_Api2_Model_
 
     /**
      * Is update mode
-     *
-     * @return bool
      */
-    protected function _isUpdate()
+    protected function _isUpdate(): bool
     {
         return $this->_operation == Mage_Api2_Model_Resource::OPERATION_UPDATE;
     }
@@ -276,7 +274,6 @@ class Mage_Catalog_Model_Api2_Product_Validator_Product extends Mage_Api2_Model_
 
     /**
      * Validate product gift options data
-     *
      * @param array $data
      */
     protected function _validateGiftOptions($data)
@@ -290,7 +287,6 @@ class Mage_Catalog_Model_Api2_Product_Validator_Product extends Mage_Api2_Model_
 
     /**
      * Validate Group Price complex attribute
-     *
      * @param array $data
      */
     protected function _validateGroupPrice($data)
@@ -308,7 +304,6 @@ class Mage_Catalog_Model_Api2_Product_Validator_Product extends Mage_Api2_Model_
 
     /**
      * Validate Tier Price complex attribute
-     *
      * @param array $data
      */
     protected function _validateTierPrice($data)
@@ -349,7 +344,6 @@ class Mage_Catalog_Model_Api2_Product_Validator_Product extends Mage_Api2_Model_
 
     /**
      * Validate product inventory data
-     *
      * @param array $data
      */
     protected function _validateStockData($data)
@@ -391,11 +385,9 @@ class Mage_Catalog_Model_Api2_Product_Validator_Product extends Mage_Api2_Model_
 
     /**
      * Determine if stock management is enabled
-     *
      * @param array $stockData
-     * @return bool
      */
-    protected function _isManageStockEnabled($stockData)
+    protected function _isManageStockEnabled($stockData): bool
     {
         if (!(isset($stockData['use_config_manage_stock']) && $stockData['use_config_manage_stock'])) {
             $manageStock = isset($stockData['manage_stock']) && $stockData['manage_stock'];
@@ -573,10 +565,8 @@ class Mage_Catalog_Model_Api2_Product_Validator_Product extends Mage_Api2_Model_
 
     /**
      * Retrieve all attribute allowed values from source model in plain array format
-     *
-     * @return array
      */
-    protected function _getAttributeAllowedValues(array $options)
+    protected function _getAttributeAllowedValues(array $options): array
     {
         $values = [];
         foreach ($options as $option) {
@@ -598,9 +588,8 @@ class Mage_Catalog_Model_Api2_Product_Validator_Product extends Mage_Api2_Model_
      *
      * @param array $data
      * @param string $field
-     * @return bool
      */
-    protected function _isConfigValueUsed($data, $field)
+    protected function _isConfigValueUsed($data, $field): bool
     {
         return isset($data["use_config_$field"]) && $data["use_config_$field"];
     }

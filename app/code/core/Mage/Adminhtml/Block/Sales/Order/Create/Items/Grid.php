@@ -63,7 +63,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
      * @param Mage_Sales_Model_Quote_Item $item
      * @return float
      */
-    public function getItemEditablePrice($item)
+    public function getItemEditablePrice($item): int|float
     {
         return $item->getCalculationPrice() * 1;
     }
@@ -74,7 +74,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
      * @param Mage_Sales_Model_Quote_Item $item
      * @return float
      */
-    public function getOriginalEditablePrice($item)
+    public function getOriginalEditablePrice($item): int|float
     {
         if ($item->hasOriginalCustomPrice()) {
             $result = $item->getOriginalCustomPrice() * 1;
@@ -94,7 +94,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
      * @param Mage_Sales_Model_Quote_Item $item
      * @return double
      */
-    public function getItemOrigPrice($item)
+    public function getItemOrigPrice($item): float|string
     {
         return $this->convertPrice($item->getPrice());
     }
@@ -136,10 +136,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
 
     /**
      * Check if we need display grid totals include tax
-     *
-     * @return bool
      */
-    public function displayTotalsIncludeTax()
+    public function displayTotalsIncludeTax(): bool
     {
         return Mage::getSingleton('tax/config')->displayCartSubtotalInclTax($this->getStore())
             || Mage::getSingleton('tax/config')->displayCartSubtotalBoth($this->getStore());
@@ -150,7 +148,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
      *
      * @return float
      */
-    public function getSubtotal()
+    public function getSubtotal(): float|int|null
     {
         $address = $this->getQuoteAddress();
         if ($this->displayTotalsIncludeTax()) {
@@ -194,17 +192,15 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
      *
      * @return float
      */
-    public function getDiscountAmount()
+    public function getDiscountAmount(): ?float
     {
         return $this->getQuote()->getShippingAddress()->getDiscountAmount();
     }
 
     /**
      * Retrieve quote address
-     *
-     * @return Mage_Sales_Model_Quote_Address
      */
-    public function getQuoteAddress()
+    public function getQuoteAddress(): \Mage_Sales_Model_Quote_Address
     {
         if ($this->getQuote()->isVirtual()) {
             return $this->getQuote()->getBillingAddress();
@@ -217,9 +213,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
      * Define if specified item has already applied custom price
      *
      * @param Mage_Sales_Model_Quote_Item $item
-     * @return bool
      */
-    public function usedCustomPriceForItem($item)
+    public function usedCustomPriceForItem($item): bool
     {
         // The custom price of a custom line is its own price, not an override
         return $item->hasCustomPrice() && !$item->isCustomItem();
@@ -229,9 +224,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
      * Define if custom price can be applied for specified item
      *
      * @param Mage_Sales_Model_Quote_Item $item
-     * @return bool
      */
-    public function canApplyCustomPrice($item)
+    public function canApplyCustomPrice($item): bool
     {
         return !$item->isChildrenCalculated();
     }
@@ -262,9 +256,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
      * Returns the HTML string for the tiered pricing
      *
      * @param Mage_Sales_Model_Quote_Item $item
-     * @return string
      */
-    public function getTierHtml($item)
+    public function getTierHtml($item): string
     {
         $html = '';
         $prices = $item->getProduct()->getTierPrice();
@@ -282,10 +275,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
 
     /**
      * Get Custom Options of item
-     *
-     * @return string
      */
-    public function getCustomOptions(Mage_Sales_Model_Quote_Item $item)
+    public function getCustomOptions(Mage_Sales_Model_Quote_Item $item): string
     {
         $optionStr = '';
         $this->_moveToCustomerStorage = true;
@@ -341,7 +332,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
      * @param Mage_Sales_Model_Quote_Item $item
      * @return double
      */
-    public function displayOriginalPriceInclTax($item)
+    public function displayOriginalPriceInclTax($item): float|string
     {
         $tax = 0;
         if ($item->getTaxPercent()) {
@@ -427,9 +418,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
      * Returns whether moving to wishlist is allowed for this item
      *
      * @param Mage_Sales_Model_Quote_Item $item
-     * @return bool
      */
-    public function isMoveToWishlistAllowed($item)
+    public function isMoveToWishlistAllowed($item): bool
     {
         return Mage::helper('wishlist')->isAllow() && $item->getProduct()->isVisibleInSiteVisibility();
     }

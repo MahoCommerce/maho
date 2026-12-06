@@ -381,7 +381,7 @@ class Sqlite extends AbstractPdoAdapter
      * @param-out string $sql
      * @return $this
      */
-    protected function _prepareQuery(&$sql, &$bind = [])
+    protected function _prepareQuery(&$sql, &$bind = []): static
     {
         $sql = (string) $sql;
         if (!is_array($bind)) {
@@ -436,7 +436,7 @@ class Sqlite extends AbstractPdoAdapter
      * @param array<int|string, BindValue> $bind
      * @return $this
      */
-    protected function _convertMixedBind(&$sql, &$bind)
+    protected function _convertMixedBind(&$sql, &$bind): static
     {
         $positions = [];
         $offset = 0;
@@ -484,9 +484,9 @@ class Sqlite extends AbstractPdoAdapter
      * Sets (removes) query hook.
      *
      * @param array{object: object, method: string}|null $hook
-     * @return mixed
+     * @return array{object: object, method: string}|null
      */
-    public function setQueryHook($hook)
+    public function setQueryHook($hook): ?array
     {
         $prev = $this->_queryHook;
         $this->_queryHook = $hook;

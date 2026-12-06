@@ -117,7 +117,7 @@ class Mage_Reports_Model_Resource_Event extends Mage_Core_Model_Resource_Db_Abst
      *
      * @return $this
      */
-    public function clean(Mage_Reports_Model_Event $object)
+    public function clean(Mage_Reports_Model_Event $object): static
     {
         while (true) {
             $select = $this->_getReadAdapter()->select()

@@ -60,10 +60,8 @@ class Mage_Tag_Block_Customer_View extends Mage_Catalog_Block_Product_Abstract
 
     /**
      * Retrieve count of Tagged Product(s)
-     *
-     * @return int
      */
-    public function getCount()
+    public function getCount(): int
     {
         return count($this->getMyProducts());
     }
@@ -72,9 +70,8 @@ class Mage_Tag_Block_Customer_View extends Mage_Catalog_Block_Product_Abstract
      * Retrieve Product Info URL
      *
      * @param int $productId
-     * @return string
      */
-    public function getReviewUrl($productId)
+    public function getReviewUrl($productId): string
     {
         return Mage::getUrl('catalog/product/view', ['id' => $productId]) . '#customer-reviews';
     }

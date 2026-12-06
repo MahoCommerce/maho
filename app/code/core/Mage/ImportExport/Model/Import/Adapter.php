@@ -44,9 +44,8 @@ class Mage_ImportExport_Model_Import_Adapter
      * Create adapter instance for specified source file.
      *
      * @param string $source Source file path.
-     * @return Mage_ImportExport_Model_Import_Adapter_Abstract
      */
-    public static function findAdapterFor($source)
+    public static function findAdapterFor($source): \Mage_ImportExport_Model_Import_Adapter_Abstract
     {
         return self::factory(pathinfo($source, PATHINFO_EXTENSION), $source);
     }

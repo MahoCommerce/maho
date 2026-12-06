@@ -51,7 +51,7 @@ class Mage_Rating_Model_Resource_Rating_Option_Collection extends Mage_Core_Mode
      * @param   string $dir
      * @return  $this
      */
-    public function setPositionOrder($dir = 'ASC')
+    public function setPositionOrder($dir = 'ASC'): static
     {
         $this->setOrder('main_table.position', $dir);
         return $this;

@@ -74,7 +74,7 @@ class Mage_Core_Model_Translate
      * @param bool $forceReload
      * @return $this
      */
-    public function init($area, $forceReload = false)
+    public function init($area, $forceReload = false): static
     {
         $this->setConfig([self::CONFIG_KEY_AREA => $area]);
 
@@ -208,9 +208,8 @@ class Mage_Core_Model_Translate
 
     /**
      * @param string $string
-     * @return string
      */
-    protected function _prepareDataString($string)
+    protected function _prepareDataString($string): string
     {
         return str_replace('""', '"', $string);
     }
@@ -230,7 +229,7 @@ class Mage_Core_Model_Translate
      *
      * @return $this
      */
-    protected function _loadDbTranslation()
+    protected function _loadDbTranslation(): static
     {
         $arr = $this->getResource()->getTranslationArray(null, $this->getLocale());
         $this->_addData($arr, (string) $this->getConfig(self::CONFIG_KEY_STORE));
@@ -244,7 +243,7 @@ class Mage_Core_Model_Translate
      * @param string $fileName
      * @return string
      */
-    protected function _getModuleFilePath($module, $fileName)
+    protected function _getModuleFilePath($module, $fileName): string|false
     {
         return Maho::findFile("app/locale/{$this->getLocale()}/{$fileName}");
     }
@@ -291,7 +290,7 @@ class Mage_Core_Model_Translate
      * @param string $locale
      * @return $this
      */
-    public function setLocale($locale)
+    public function setLocale($locale): static
     {
         $this->_locale = $locale;
         return $this;
@@ -391,9 +390,8 @@ class Mage_Core_Model_Translate
      * @param string $file
      * @param string $type
      * @param string $localeCode
-     * @return string
      */
-    public function getTemplateFile($file, $type, $localeCode = null)
+    public function getTemplateFile($file, $type, $localeCode = null): string
     {
         if (is_null($localeCode) || preg_match('/[^a-zA-Z_]/', $localeCode)) {
             $localeCode = $this->getLocale();
@@ -470,7 +468,7 @@ class Mage_Core_Model_Translate
      *
      * @return $this
      */
-    protected function _saveCache()
+    protected function _saveCache(): static
     {
         if (!$this->_canUseCache()) {
             return $this;

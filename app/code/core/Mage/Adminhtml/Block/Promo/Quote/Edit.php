@@ -46,10 +46,8 @@ class Mage_Adminhtml_Block_Promo_Quote_Edit extends Mage_Adminhtml_Block_Widget_
 
     /**
      * Retrieve products JSON
-     *
-     * @return string
      */
-    public function getProductsJson()
+    public function getProductsJson(): string
     {
         return '{}';
     }

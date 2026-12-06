@@ -57,7 +57,7 @@ class Mage_Api_Model_Resource_Acl extends Mage_Core_Model_Resource_Db_Abstract
      * @param array[] $rolesArr
      * @return $this
      */
-    public function loadRoles(Mage_Api_Model_Acl $acl, array $rolesArr)
+    public function loadRoles(Mage_Api_Model_Acl $acl, array $rolesArr): static
     {
         foreach ($rolesArr as $role) {
             $parent = $role['parent_id'] > 0 ? Mage_Api_Model_Acl::ROLE_TYPE_GROUP . $role['parent_id'] : null;
@@ -86,7 +86,7 @@ class Mage_Api_Model_Resource_Acl extends Mage_Core_Model_Resource_Db_Abstract
      *
      * @return $this
      */
-    public function loadRules(Mage_Api_Model_Acl $acl, array $rulesArr)
+    public function loadRules(Mage_Api_Model_Acl $acl, array $rulesArr): static
     {
         $orphanedResources = [];
         foreach ($rulesArr as $rule) {

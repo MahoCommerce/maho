@@ -26,7 +26,7 @@ class Mage_Core_Model_Resource_Store_Collection extends Mage_Core_Model_Resource
      * @param bool $loadDefault
      * @return $this
      */
-    public function setLoadDefault($loadDefault)
+    public function setLoadDefault($loadDefault): static
     {
         $this->setFlag('load_default_store', (bool) $loadDefault);
         return $this;
@@ -47,7 +47,7 @@ class Mage_Core_Model_Resource_Store_Collection extends Mage_Core_Model_Resource
      *
      * @return $this
      */
-    public function setWithoutDefaultFilter()
+    public function setWithoutDefaultFilter(): static
     {
         $this->addFieldToFilter('main_table.store_id', ['gt' => 0]);
         return $this;
@@ -147,7 +147,7 @@ class Mage_Core_Model_Resource_Store_Collection extends Mage_Core_Model_Resource
      *
      * @return $this
      */
-    public function addRootCategoryIdAttribute()
+    public function addRootCategoryIdAttribute(): static
     {
         if (!$this->getFlag('core_store_group_table_joined')) {
             $this->getSelect()->join(
@@ -165,7 +165,7 @@ class Mage_Core_Model_Resource_Store_Collection extends Mage_Core_Model_Resource
      * Initializes the config cache for each store
      * @return $this
      */
-    public function initConfigCache()
+    public function initConfigCache(): static
     {
         if (!Mage::app()->useCache('config')) {
             return $this;

@@ -52,7 +52,7 @@ class Mage_Sales_Model_Resource_Order_Invoice extends Mage_Sales_Model_Resource_
      * @return $this
      */
     #[\Override]
-    protected function _initVirtualGridColumns()
+    protected function _initVirtualGridColumns(): static
     {
         parent::_initVirtualGridColumns();
         $adapter           = $this->_getReadAdapter();

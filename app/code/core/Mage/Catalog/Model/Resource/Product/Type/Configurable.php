@@ -87,7 +87,7 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable extends Mage_Core_Mo
      * @param bool $required
      * @return array{0: array<int, int>}
      */
-    public function getChildrenIds($parentId, $required = true)
+    public function getChildrenIds($parentId, $required = true): array
     {
         $select = $this->_getReadAdapter()->select()
             ->from(['l' => $this->getMainTable()], ['product_id', 'parent_id'])

@@ -155,9 +155,8 @@ class Mage_Log_Model_Aggregation extends Mage_Core_Model_Abstract
 
     /**
      * @param  string|int $in
-     * @return string
      */
-    private function _round($in)
+    private function _round($in): string
     {
         return date('Y-m-d H:00:00', $this->_timestamp($in));
     }

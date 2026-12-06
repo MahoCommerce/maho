@@ -83,7 +83,7 @@ class Mage_Eav_Model_Attribute_Data_File extends Mage_Eav_Model_Attribute_Data_A
      * @param array<int|string, bool|int|string> $value An upload of $_FILES
      * @return list<string>
      */
-    protected function _validateByRules($value)
+    protected function _validateByRules($value): array
     {
         $label  = $this->getAttribute()->getStoreLabel();
         $rules  = $this->getAttribute()->getValidateRules();
@@ -134,7 +134,7 @@ class Mage_Eav_Model_Attribute_Data_File extends Mage_Eav_Model_Attribute_Data_A
      * @return true|list<string>
      */
     #[\Override]
-    public function validateValue($value)
+    public function validateValue($value): true|array
     {
         if ($this->getIsAjaxRequest()) {
             return true;
@@ -243,7 +243,7 @@ class Mage_Eav_Model_Attribute_Data_File extends Mage_Eav_Model_Attribute_Data_A
      * @return $this
      */
     #[\Override]
-    public function restoreValue($value)
+    public function restoreValue($value): static
     {
         return $this;
     }

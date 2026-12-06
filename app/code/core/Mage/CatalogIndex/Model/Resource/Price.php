@@ -67,9 +67,8 @@ class Mage_CatalogIndex_Model_Resource_Price extends Mage_CatalogIndex_Model_Res
     /**
      * @param Mage_Eav_Model_Entity_Attribute $attribute
      * @param Maho\Db\Select $entitySelect
-     * @return float|int
      */
-    public function getMaxValue($attribute, $entitySelect)
+    public function getMaxValue($attribute, $entitySelect): float
     {
         $select = clone $entitySelect;
         $select->reset(Maho\Db\Select::COLUMNS);
@@ -160,7 +159,7 @@ class Mage_CatalogIndex_Model_Resource_Price extends Mage_CatalogIndex_Model_Res
      * @param string $tableName
      * @return $this
      */
-    public function applyFilterToCollection($collection, $attribute, $range, $index, $tableName = 'price_table')
+    public function applyFilterToCollection($collection, $attribute, $range, $index, $tableName = 'price_table'): static
     {
         /**
          * Distinct required for removing duplicates in case when we have grouped products

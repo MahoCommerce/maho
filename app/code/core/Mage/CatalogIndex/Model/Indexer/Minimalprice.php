@@ -126,20 +126,14 @@ class Mage_CatalogIndex_Model_Indexer_Minimalprice extends Mage_CatalogIndex_Mod
         return $result;
     }
 
-    /**
-     * @return bool
-     */
     #[\Override]
-    public function isAttributeIdUsed()
+    public function isAttributeIdUsed(): bool
     {
         return false;
     }
 
-    /**
-     * @return bool
-     */
     #[\Override]
-    protected function _isAttributeIndexable(Mage_Eav_Model_Entity_Attribute_Abstract $attribute)
+    protected function _isAttributeIndexable(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): bool
     {
         if ($attribute->getAttributeCode() != 'minimal_price') {
             return false;

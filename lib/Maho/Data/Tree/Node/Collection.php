@@ -25,7 +25,7 @@ class Collection implements ArrayAccess, IteratorAggregate, Countable
     /**
      * @var Node[]
      */
-    private $_nodes;
+    private array $_nodes;
 
     private Tree|Node $_container;
 
@@ -38,7 +38,7 @@ class Collection implements ArrayAccess, IteratorAggregate, Countable
     /**
      * @return Node[]
      */
-    public function getNodes()
+    public function getNodes(): array
     {
         return $this->_nodes;
     }
@@ -117,7 +117,7 @@ class Collection implements ArrayAccess, IteratorAggregate, Countable
      * @param Node $node
      * @return $this
      */
-    public function delete($node)
+    public function delete($node): static
     {
         $id = $node->getId();
         if (isset($this->_nodes[$id])) {

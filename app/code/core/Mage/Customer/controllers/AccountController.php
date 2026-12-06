@@ -29,7 +29,7 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
      * Check customer authentication for some actions
      */
     #[\Override]
-    public function preDispatch()
+    public function preDispatch(): static
     {
         parent::preDispatch();
 
@@ -381,7 +381,7 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
      * @return $this
      * @throws Mage_Core_Exception
      */
-    protected function _successProcessRegistration(Mage_Customer_Model_Customer $customer)
+    protected function _successProcessRegistration(Mage_Customer_Model_Customer $customer): static
     {
         $session = $this->_getSession();
         $magicLinkMode = Mage::helper('customer')->getMagicLinkRegistrationMode();
@@ -1101,9 +1101,8 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
      * Check whether VAT ID validation is enabled
      *
      * @param Mage_Core_Model_Store|string|int $store
-     * @return bool
      */
-    protected function _isVatValidationEnabled($store = null)
+    protected function _isVatValidationEnabled($store = null): bool
     {
         /** @var Mage_Customer_Helper_Address $helper */
         $helper = Mage::helper('customer/address');
@@ -1130,7 +1129,7 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
      * @param  string $resetPasswordLinkToken
      * @return $this
      */
-    protected function _saveRestorePasswordParameters($customerId, $resetPasswordLinkToken)
+    protected function _saveRestorePasswordParameters($customerId, $resetPasswordLinkToken): static
     {
         $this->_getSession()
             ->setData(self::CUSTOMER_ID_SESSION_NAME, $customerId)

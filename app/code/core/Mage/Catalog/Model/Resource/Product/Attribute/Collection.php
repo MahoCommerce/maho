@@ -28,7 +28,7 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Collection extends Mage_Eav_
      * @return $this
      */
     #[\Override]
-    protected function _initSelect()
+    protected function _initSelect(): static
     {
         $entityTypeId = (int) Mage::getModel('eav/entity')->setType(Mage_Catalog_Model_Product::ENTITY)->getTypeId();
         $columns = $this->getConnection()->describeTable($this->getResource()->getMainTable());
@@ -59,7 +59,7 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Collection extends Mage_Eav_
      * @return $this
      */
     #[\Override]
-    public function setEntityTypeFilter($typeId)
+    public function setEntityTypeFilter($typeId): static
     {
         return $this;
     }
@@ -70,7 +70,7 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Collection extends Mage_Eav_
      * @return list<string>
      */
     #[\Override]
-    protected function _getLoadDataFields()
+    protected function _getLoadDataFields(): array
     {
         return array_merge(
             parent::_getLoadDataFields(),
@@ -148,7 +148,7 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Collection extends Mage_Eav_
      * @param bool $addRequiredCodes
      * @return $this
      */
-    public function addToIndexFilter($addRequiredCodes = false)
+    public function addToIndexFilter($addRequiredCodes = false): static
     {
         $conditions = [
             'additional_table.is_searchable = 1',
@@ -175,7 +175,7 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Collection extends Mage_Eav_
      *
      * @return $this
      */
-    public function addSearchableAttributeFilter()
+    public function addSearchableAttributeFilter(): static
     {
         $this->getSelect()->where(
             'additional_table.is_searchable = 1 OR '

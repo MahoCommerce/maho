@@ -181,7 +181,7 @@ class Collection implements IteratorAggregate, Countable
      * @param bool $flag
      * @return $this
      */
-    protected function _setIsLoaded($flag = true)
+    protected function _setIsLoaded($flag = true): static
     {
         $this->_isCollectionLoaded = $flag;
         return $this;
@@ -206,10 +206,8 @@ class Collection implements IteratorAggregate, Countable
 
     /**
      * Retrieve collection last page number
-     *
-     * @return int
      */
-    public function getLastPageNumber()
+    public function getLastPageNumber(): int
     {
         $collectionSize = (int) $this->getSize();
         if (0 === $collectionSize) {
@@ -284,7 +282,7 @@ class Collection implements IteratorAggregate, Countable
      * @param   string $colName
      * @return  list<mixed>
      */
-    public function getColumnValues($colName)
+    public function getColumnValues($colName): array
     {
         $this->load();
 
@@ -394,7 +392,7 @@ class Collection implements IteratorAggregate, Countable
      * @param   mixed $key
      * @return  $this
      */
-    public function removeItemByKey($key)
+    public function removeItemByKey($key): static
     {
         if (isset($this->_items[$key])) {
             unset($this->_items[$key]);
@@ -424,7 +422,7 @@ class Collection implements IteratorAggregate, Countable
      * @param list<mixed> $args
      * @return array<array-key, mixed>
      */
-    public function walk($callback, array $args = [])
+    public function walk($callback, array $args = []): array
     {
         $results = [];
         $useItemCallback = is_string($callback) && !str_contains($callback, '::');
@@ -453,7 +451,7 @@ class Collection implements IteratorAggregate, Countable
      * @param   mixed $value
      * @return  $this
      */
-    public function setDataToAll($key, $value = null)
+    public function setDataToAll($key, $value = null): static
     {
         if (is_array($key)) {
             foreach ($key as $k => $v) {
@@ -473,7 +471,7 @@ class Collection implements IteratorAggregate, Countable
      * @param   int|null $page
      * @return  $this
      */
-    public function setCurPage($page)
+    public function setCurPage($page): static
     {
         $this->_curPage = $page;
         return $this;
@@ -485,7 +483,7 @@ class Collection implements IteratorAggregate, Countable
      * @param   int|null $size
      * @return  $this
      */
-    public function setPageSize($size)
+    public function setPageSize($size): static
     {
         $this->_pageSize = $size;
         return $this;
@@ -510,7 +508,7 @@ class Collection implements IteratorAggregate, Countable
      * @param   string $className
      * @return  $this
      */
-    public function setItemObjectClass($className)
+    public function setItemObjectClass($className): static
     {
         $className = Mage::getConfig()->getModelClassName($className);
         /**
@@ -535,10 +533,8 @@ class Collection implements IteratorAggregate, Countable
 
     /**
      * Render sql select conditions
-     *
-     * @return  Collection
      */
-    protected function _renderFilters()
+    protected function _renderFilters(): static
     {
         return $this;
     }
@@ -555,10 +551,8 @@ class Collection implements IteratorAggregate, Countable
 
     /**
      * Render sql select limit
-     *
-     * @return  Collection
      */
-    protected function _renderLimit()
+    protected function _renderLimit(): static
     {
         return $this;
     }
@@ -569,7 +563,7 @@ class Collection implements IteratorAggregate, Countable
      * @param bool $flag
      * @return $this
      */
-    public function distinct($flag)
+    public function distinct($flag): static
     {
         return $this;
     }
@@ -600,10 +594,8 @@ class Collection implements IteratorAggregate, Countable
 
     /**
      * Convert collection to XML
-     *
-     * @return string
      */
-    public function toXml()
+    public function toXml(): string
     {
         $xml = '<?xml version="1.0" encoding="UTF-8"?>
         <collection>
@@ -652,7 +644,7 @@ class Collection implements IteratorAggregate, Countable
      * @param array<string, string> $additional
      * @return ($additional is array{} ? list<array{value: mixed, label: mixed}> : list<array{value: mixed, label: mixed, ...<string, mixed>}>)
      */
-    protected function _toOptionArray($valueField = 'id', $labelField = 'name', $additional = [])
+    protected function _toOptionArray($valueField = 'id', $labelField = 'name', $additional = []): array
     {
         $res = [];
         foreach ($this as $item) {
@@ -670,7 +662,7 @@ class Collection implements IteratorAggregate, Countable
     /**
      * @return list<array{value: mixed, label: mixed, ...<string, mixed>}>
      */
-    public function toOptionArray()
+    public function toOptionArray(): array
     {
         return $this->_toOptionArray();
     }
@@ -678,7 +670,7 @@ class Collection implements IteratorAggregate, Countable
     /**
      * @return array<array-key, mixed>
      */
-    public function toOptionHash()
+    public function toOptionHash(): array
     {
         return $this->_toOptionHash();
     }
@@ -693,7 +685,7 @@ class Collection implements IteratorAggregate, Countable
      * @param   string $labelField
      * @return  array<array-key, mixed>
      */
-    protected function _toOptionHash($valueField = 'id', $labelField = 'name')
+    protected function _toOptionHash($valueField = 'id', $labelField = 'name'): array
     {
         $res = [];
         foreach ($this as $item) {
@@ -731,7 +723,7 @@ class Collection implements IteratorAggregate, Countable
      */
     #[\ReturnTypeWillChange]
     #[\Override]
-    public function count()
+    public function count(): int
     {
         $this->load();
         return count($this->_items);
@@ -741,7 +733,7 @@ class Collection implements IteratorAggregate, Countable
      * @param string $key
      * @return $this
      */
-    public function setCacheKey($key)
+    public function setCacheKey($key): static
     {
         $this->_cacheKey = $key;
         return $this;
@@ -750,7 +742,7 @@ class Collection implements IteratorAggregate, Countable
     /**
      * @return string
      */
-    public function getCacheKey()
+    public function getCacheKey(): ?string
     {
         return $this->_cacheKey;
     }
@@ -759,7 +751,7 @@ class Collection implements IteratorAggregate, Countable
      * @param list<string> $tags
      * @return $this
      */
-    public function setCacheTags($tags)
+    public function setCacheTags($tags): static
     {
         $this->_cacheTags = $tags;
         return $this;
@@ -768,15 +760,12 @@ class Collection implements IteratorAggregate, Countable
     /**
      * @return list<string>
      */
-    public function getCacheTags()
+    public function getCacheTags(): array
     {
         return $this->_cacheTags;
     }
 
-    /**
-     * @return int
-     */
-    public function getCacheLifetime()
+    public function getCacheLifetime(): int
     {
         return $this->_cacheLifetime;
     }
@@ -799,7 +788,7 @@ class Collection implements IteratorAggregate, Countable
      * @param mixed $value
      * @return $this
      */
-    public function setFlag($flag, $value = null)
+    public function setFlag($flag, $value = null): static
     {
         $this->_flags[$flag] = $value;
         return $this;
@@ -809,9 +798,8 @@ class Collection implements IteratorAggregate, Countable
      * Has Flag
      *
      * @param string $flag
-     * @return bool
      */
-    public function hasFlag($flag)
+    public function hasFlag($flag): bool
     {
         return array_key_exists($flag, $this->_flags);
     }

@@ -37,7 +37,7 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    public function save()
+    public function save(): static
     {
         $this->_beforeSave();
         $data = [
@@ -87,7 +87,7 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function delete()
+    public function delete(): static
     {
         $this->_beforeDelete();
         $this->_getResource()->delete($this);
@@ -101,7 +101,7 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function saveRelations()
+    public function saveRelations(): static
     {
         $this->_getResource()->_saveRelations($this);
         return $this;
@@ -122,7 +122,7 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function deleteFromRole()
+    public function deleteFromRole(): static
     {
         $this->_getResource()->deleteFromRole($this);
         return $this;
@@ -130,10 +130,8 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Check is user role exists
-     *
-     * @return bool
      */
-    public function roleUserExists()
+    public function roleUserExists(): bool
     {
         $result = $this->_getResource()->roleUserExists($this);
         return is_array($result) && count($result) > 0;
@@ -144,7 +142,7 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function add()
+    public function add(): static
     {
         $this->_getResource()->add($this);
         return $this;
@@ -152,10 +150,8 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Check if user exists
-     *
-     * @return bool
      */
-    public function userExists()
+    public function userExists(): bool
     {
         $result = $this->_getResource()->userExists($this);
         return is_array($result) && count($result) > 0;
@@ -171,9 +167,8 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
      * Get user's name
      *
      * @param string $separator
-     * @return string
      */
-    public function getName($separator = ' ')
+    public function getName($separator = ' '): string
     {
         return $this->getFirstname() . $separator . $this->getLastname();
     }
@@ -184,17 +179,15 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
      * @return string
      */
     #[\Override]
-    public function getId()
+    public function getId(): ?int
     {
         return $this->getUserId();
     }
 
     /**
      * Get user ACL role
-     *
-     * @return string
      */
-    public function getAclRole()
+    public function getAclRole(): string
     {
         return 'U' . $this->getUserId();
     }
@@ -204,10 +197,9 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
      *
      * @param string $username
      * @param string $apiKey
-     * @return bool
      * @throws Exception
      */
-    public function authenticate(#[\SensitiveParameter] $username, #[\SensitiveParameter] $apiKey)
+    public function authenticate(#[\SensitiveParameter] $username, #[\SensitiveParameter] $apiKey): bool
     {
         $this->loadByUsername($username);
         if (!$this->getId()) {
@@ -227,10 +219,9 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
      *
      * @param string $username
      * @param string $apiKey
-     * @return Mage_Api_Model_User
      * @throws Exception
      */
-    public function login(#[\SensitiveParameter] $username, #[\SensitiveParameter] $apiKey)
+    public function login(#[\SensitiveParameter] $username, #[\SensitiveParameter] $apiKey): static
     {
         $sessId = $this->getSessid();
         if ($this->authenticate($username, $apiKey)) {
@@ -252,7 +243,7 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function reload()
+    public function reload(): static
     {
         $this->load($this->getId());
         return $this;
@@ -274,7 +265,7 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
      * @param string $sessId
      * @return $this
      */
-    public function loadBySessId($sessId)
+    public function loadBySessId($sessId): static
     {
         $session = $this->getResource()->loadBySessId($sessId);
         if ($session) {
@@ -289,7 +280,7 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
      * @param string $sessid
      * @return $this
      */
-    public function logoutBySessId($sessid)
+    public function logoutBySessId($sessid): static
     {
         $this->getResource()->clearBySessId($sessid);
         return $this;
@@ -322,7 +313,7 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
      *
      * @return array|true
      */
-    public function validate()
+    public function validate(): true|array
     {
         $errors = new ArrayObject();
 

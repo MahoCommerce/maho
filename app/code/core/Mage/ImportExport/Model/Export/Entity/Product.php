@@ -116,7 +116,7 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
      *
      * @return $this
      */
-    protected function _initAttributeSets()
+    protected function _initAttributeSets(): static
     {
         $productTypeId = Mage::getModel('catalog/product')->getResource()->getTypeId();
         foreach (Mage::getResourceModel('eav/entity_attribute_set_collection')
@@ -132,7 +132,7 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
      *
      * @return $this
      */
-    protected function _initCategories()
+    protected function _initCategories(): static
     {
         $collection = Mage::getResourceModel('catalog/category_collection')->addNameToResult();
         /** @var Mage_Catalog_Model_Resource_Category_Collection $collection */
@@ -159,7 +159,7 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
      * @throws Exception
      * @return $this
      */
-    protected function _initTypeModels()
+    protected function _initTypeModels(): static
     {
         $config = Mage::getConfig()->getNode(self::CONFIG_KEY_PRODUCT_TYPES)->asCanonicalArray();
         foreach ($config as $type => $typeModel) {
@@ -194,7 +194,7 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
      * @return $this
      */
     #[\Override]
-    protected function _initWebsites()
+    protected function _initWebsites(): static
     {
         foreach (Mage::app()->getWebsites() as $website) {
             $this->_websiteIdToCode[$website->getId()] = $website->getCode();
@@ -945,11 +945,9 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
 
     /**
      * Clean up already loaded attribute collection.
-     *
-     * @return Mage_Eav_Model_Resource_Entity_Attribute_Collection
      */
     #[\Override]
-    public function filterAttributeCollection(Mage_Eav_Model_Resource_Entity_Attribute_Collection $collection)
+    public function filterAttributeCollection(Mage_Eav_Model_Resource_Entity_Attribute_Collection $collection): Mage_Eav_Model_Resource_Entity_Attribute_Collection
     {
         $validTypes = array_keys($this->_productTypeModels);
 
@@ -983,11 +981,9 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
 
     /**
      * EAV entity type code getter.
-     *
-     * @return string
      */
     #[\Override]
-    public function getEntityTypeCode()
+    public function getEntityTypeCode(): string
     {
         return 'catalog_product';
     }
@@ -997,7 +993,7 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
      *
      * @return $this
      */
-    protected function _initAttributes()
+    protected function _initAttributes(): static
     {
         foreach ($this->getAttributeCollection() as $attribute) {
             $this->_attributeValues[$attribute->getAttributeCode()] = $this->getAttributeOptions($attribute);

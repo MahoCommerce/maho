@@ -45,7 +45,7 @@ class Mage_Weee_Model_Resource_Tax extends Mage_Core_Model_Resource_Db_Abstract
      *
      * @return $this
      */
-    public function updateDiscountPercents()
+    public function updateDiscountPercents(): static
     {
         return $this->_updateDiscountPercents();
     }
@@ -56,7 +56,7 @@ class Mage_Weee_Model_Resource_Tax extends Mage_Core_Model_Resource_Db_Abstract
      * @param mixed $condition
      * @return $this
      */
-    public function updateProductsDiscountPercent($condition)
+    public function updateProductsDiscountPercent($condition): static
     {
         return $this->_updateDiscountPercents($condition);
     }
@@ -67,7 +67,7 @@ class Mage_Weee_Model_Resource_Tax extends Mage_Core_Model_Resource_Db_Abstract
      * @param mixed $productCondition
      * @return $this
      */
-    protected function _updateDiscountPercents($productCondition = null)
+    protected function _updateDiscountPercents($productCondition = null): static
     {
         $now     = strtotime(Mage::app()->getLocale()->nowUtc());
         $adapter = $this->_getWriteAdapter();

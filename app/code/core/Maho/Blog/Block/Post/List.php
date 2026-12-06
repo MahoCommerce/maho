@@ -11,7 +11,7 @@ class Maho_Blog_Block_Post_List extends Mage_Core_Block_Template
     protected ?Maho_Blog_Model_Resource_Post_Collection $_posts = null;
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         parent::_prepareLayout();
 

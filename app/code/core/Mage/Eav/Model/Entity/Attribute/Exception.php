@@ -33,7 +33,7 @@ class Mage_Eav_Model_Entity_Attribute_Exception extends Mage_Core_Exception
      * @param string $attribute
      * @return $this
      */
-    public function setAttributeCode($attribute)
+    public function setAttributeCode($attribute): static
     {
         $this->_attributeCode = $attribute;
         return $this;
@@ -45,7 +45,7 @@ class Mage_Eav_Model_Entity_Attribute_Exception extends Mage_Core_Exception
      * @param string $part
      * @return $this
      */
-    public function setPart($part)
+    public function setPart($part): static
     {
         $this->_part = $part;
         return $this;

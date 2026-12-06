@@ -30,11 +30,8 @@ class Info extends AbstractElement
             ->unsCanUseWebsiteValue();
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getHtml()
+    public function getHtml(): string
     {
         $id = $this->getHtmlId();
         $label = $this->getLabel();

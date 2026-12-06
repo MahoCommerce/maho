@@ -832,7 +832,7 @@ it('puts in the all-documents PDF only the document types that the admin can see
                 }
 
                 #[\Override]
-                protected function _redirect($path, $arguments = [])
+                protected function _redirect($path, $arguments = []): static
                 {
                     return $this;
                 }
@@ -868,7 +868,7 @@ it('saves the tag that the check reads, not a tag_id of the POST body', function
         ]);
         $controller = new class ($request, new Mage_Core_Controller_Response_Http()) extends Mage_Adminhtml_TagController {
             #[\Override]
-            protected function _redirect($path, $arguments = [])
+            protected function _redirect($path, $arguments = []): static
             {
                 return $this;
             }

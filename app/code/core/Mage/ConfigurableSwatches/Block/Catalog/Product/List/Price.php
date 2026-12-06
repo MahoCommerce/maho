@@ -29,17 +29,15 @@ class Mage_ConfigurableSwatches_Block_Catalog_Product_List_Price extends Mage_Co
      *
      * @return Mage_Eav_Model_Entity_Collection_Abstract
      */
-    protected function getProducts()
+    protected function getProducts(): ?\Mage_Eav_Model_Entity_Collection_Abstract
     {
         return $this->getProductCollection();
     }
 
     /**
      * Get configuration for configurable swatches price change
-     *
-     * @return string
      */
-    public function getJsonConfig()
+    public function getJsonConfig(): string
     {
         /** @var Mage_Catalog_Helper_Product_Type_Composite $compositeProductHelper */
         $compositeProductHelper = $this->helper('catalog/product_type_composite');

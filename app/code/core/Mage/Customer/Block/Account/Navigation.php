@@ -40,7 +40,7 @@ class Mage_Customer_Block_Account_Navigation extends Mage_Core_Block_Template
      * @param string $name Name of the link
      * @return $this
      */
-    public function removeLink($name)
+    public function removeLink($name): static
     {
         if (isset($this->_links[$name])) {
             unset($this->_links[$name]);
@@ -52,7 +52,7 @@ class Mage_Customer_Block_Account_Navigation extends Mage_Core_Block_Template
      * @param string $path
      * @return $this
      */
-    public function setActive($path)
+    public function setActive($path): static
     {
         $this->_activeLink = $this->_completePath($path);
         return $this;
@@ -68,9 +68,8 @@ class Mage_Customer_Block_Account_Navigation extends Mage_Core_Block_Template
 
     /**
      * @param \Maho\DataObject $link
-     * @return bool
      */
-    public function isActive($link)
+    public function isActive($link): bool
     {
         if (empty($this->_activeLink)) {
             $this->_activeLink = $this->getAction()->getFullActionName('/');
@@ -83,9 +82,8 @@ class Mage_Customer_Block_Account_Navigation extends Mage_Core_Block_Template
 
     /**
      * @param string $path
-     * @return string
      */
-    protected function _completePath($path)
+    protected function _completePath($path): string
     {
         $path = rtrim($path, '/');
         switch (count(explode('/', $path))) {

@@ -28,10 +28,7 @@ class Mage_Log_Model_Log extends Mage_Core_Model_Abstract
         $this->_init('log/log');
     }
 
-    /**
-     * @return int
-     */
-    public function getLogCleanTime()
+    public function getLogCleanTime(): int
     {
         return Mage::getStoreConfigAsInt(self::XML_LOG_CLEAN_DAYS) * 60 * 60 * 24;
     }
@@ -41,7 +38,7 @@ class Mage_Log_Model_Log extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function clean()
+    public function clean(): static
     {
         $this->getResource()->clean($this);
         return $this;

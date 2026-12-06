@@ -29,10 +29,8 @@ class Mage_Api2_Model_Acl_Filter_Attribute_Operation
 
     /**
      * Get options in "key-value" format
-     *
-     * @return array
      */
-    public static function toArray()
+    public static function toArray(): array
     {
         return [
             Mage_Api2_Model_Resource::OPERATION_ATTRIBUTE_READ  => Mage::helper('api2')->__('Read'),

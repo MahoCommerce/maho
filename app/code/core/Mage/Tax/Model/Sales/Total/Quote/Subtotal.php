@@ -107,7 +107,7 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
      * @return $this
      */
     #[\Override]
-    public function collect(Mage_Sales_Model_Quote_Address $address)
+    public function collect(Mage_Sales_Model_Quote_Address $address): static
     {
         $this->_store = $address->getQuote()->getStore();
         $this->_address = $address;
@@ -177,7 +177,7 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
      *
      * @return $this
      */
-    protected function _processItem($item, $taxRequest)
+    protected function _processItem($item, $taxRequest): static
     {
         switch ($this->_config->getAlgorithm($this->_store)) {
             case Mage_Tax_Model_Calculation::CALC_UNIT_BASE:
@@ -203,7 +203,7 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
      *
      * @return $this
      */
-    protected function _unitBaseCalculation($item, $request)
+    protected function _unitBaseCalculation($item, $request): static
     {
         $request->setProductClassId($item->getProduct()->getTaxClassId());
         $rate = $this->_calculator->getRate($request);
@@ -339,7 +339,7 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
      *
      * @return $this
      */
-    protected function _rowBaseCalculation($item, $request)
+    protected function _rowBaseCalculation($item, $request): static
     {
         $request->setProductClassId($item->getProduct()->getTaxClassId());
         $rate = $this->_calculator->getRate($request);
@@ -484,7 +484,7 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
      *
      * @return $this
      */
-    protected function _totalBaseCalculation($item, $request)
+    protected function _totalBaseCalculation($item, $request): static
     {
         $calc = $this->_calculator;
         $request->setProductClassId($item->getProduct()->getTaxClassId());
@@ -663,10 +663,8 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
      * Used only in case of prices including tax
      *
      * @param \Maho\DataObject $request
-     *
-     * @return bool
      */
-    protected function _sameRateAsStore($request)
+    protected function _sameRateAsStore($request): bool
     {
         // Maybe we know that all requests for currently collected items have same rates
         if ($this->_areTaxRequestsSimilar) {
@@ -699,10 +697,8 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
 
     /**
      * Recalculate row information for item based on children calculation
-     *
-     * @return  Mage_Tax_Model_Sales_Total_Quote_Subtotal
      */
-    protected function _recalculateParent(Mage_Sales_Model_Quote_Item_Abstract $item)
+    protected function _recalculateParent(Mage_Sales_Model_Quote_Item_Abstract $item): static
     {
         $rowTotal = 0;
         $baseRowTotal = 0;
@@ -752,10 +748,8 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
      * Get request for fetching address tax rate
      *
      * @param   Mage_Sales_Model_Quote_Address $address
-     *
-     * @return \Maho\DataObject
      */
-    protected function _getAddressTaxRequest($address)
+    protected function _getAddressTaxRequest($address): \Maho\DataObject
     {
         return $this->_calculator->getRateRequest(
             $address,
@@ -769,9 +763,8 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
      * Add row total item amount to subtotal
      *
      * @param   Mage_Sales_Model_Quote_Item_Abstract $item
-     * @return  Mage_Tax_Model_Sales_Total_Quote_Subtotal
      */
-    protected function _addSubtotalAmount(Mage_Sales_Model_Quote_Address $address, $item)
+    protected function _addSubtotalAmount(Mage_Sales_Model_Quote_Address $address, $item): static
     {
         if ($this->_config->priceIncludesTax($this->_store)) {
             $subTotal = $item->getRowTotalInclTax() - $item->getRowTax();

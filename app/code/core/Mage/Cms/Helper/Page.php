@@ -23,9 +23,8 @@ class Mage_Cms_Helper_Page extends Mage_Core_Helper_Abstract
      * Call from controller action
      *
      * @param string $pageId
-     * @return bool
      */
-    public function renderPage(Mage_Core_Controller_Front_Action $action, $pageId = null)
+    public function renderPage(Mage_Core_Controller_Front_Action $action, $pageId = null): bool
     {
         return $this->_renderPage($action, $pageId);
     }
@@ -35,9 +34,8 @@ class Mage_Cms_Helper_Page extends Mage_Core_Helper_Abstract
      *
      * @param string $pageId
      * @param bool $renderLayout
-     * @return bool
      */
-    protected function _renderPage(Mage_Core_Controller_Varien_Action  $action, $pageId = null, $renderLayout = true)
+    protected function _renderPage(Mage_Core_Controller_Varien_Action  $action, $pageId = null, $renderLayout = true): bool
     {
         $page = Mage::getSingleton('cms/page');
         if (!is_null($pageId) && $pageId !== $page->getId()) {
@@ -133,9 +131,8 @@ class Mage_Cms_Helper_Page extends Mage_Core_Helper_Abstract
      *
      * @param string $pageId
      * @param bool $renderLayout
-     * @return bool
      */
-    public function renderPageExtended(Mage_Core_Controller_Varien_Action $action, $pageId = null, $renderLayout = true)
+    public function renderPageExtended(Mage_Core_Controller_Varien_Action $action, $pageId = null, $renderLayout = true): bool
     {
         return $this->_renderPage($action, $pageId, $renderLayout);
     }

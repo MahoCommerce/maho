@@ -32,7 +32,7 @@ class Mage_Catalog_Block_Product_View_Type_Configurable extends Mage_Catalog_Blo
      *
      * @return Mage_Catalog_Model_Product_Type_Configurable_Attribute[]
      */
-    public function getAllowAttributes()
+    public function getAllowAttributes(): \Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection|array
     {
         /** @var Mage_Catalog_Model_Product_Type_Configurable $productType */
         $productType = $this->getProduct()->getTypeInstance(true);
@@ -41,10 +41,8 @@ class Mage_Catalog_Block_Product_View_Type_Configurable extends Mage_Catalog_Blo
 
     /**
      * Check if allowed attributes have options
-     *
-     * @return bool
      */
-    public function hasOptions()
+    public function hasOptions(): bool
     {
         $attributes = $this->getAllowAttributes();
         if (count($attributes)) {

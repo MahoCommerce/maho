@@ -50,7 +50,7 @@ class Mage_Eav_Model_Entity_Type extends Mage_Core_Model_Abstract
      * @param string $code
      * @return $this
      */
-    public function loadByCode($code)
+    public function loadByCode($code): static
     {
         $this->_getResource()->loadByCode($this, $code);
         $this->_afterLoad();
@@ -269,20 +269,16 @@ class Mage_Eav_Model_Entity_Type extends Mage_Core_Model_Abstract
 
     /**
      * Get default attribute set identifier for entity type
-     *
-     * @return int|null
      */
-    public function getDefaultAttributeSetId()
+    public function getDefaultAttributeSetId(): ?int
     {
         return isset($this->_data['default_attribute_set_id']) ? (int) $this->_data['default_attribute_set_id'] : null;
     }
 
     /**
      * Retrieve entity type id
-     *
-     * @return int|null
      */
-    public function getEntityTypeId()
+    public function getEntityTypeId(): ?int
     {
         return isset($this->_data['entity_type_id']) ? (int) $this->_data['entity_type_id'] : null;
     }

@@ -56,7 +56,7 @@ class Mage_Adminhtml_Block_Widget_Accordion_Item extends Mage_Adminhtml_Block_Wi
     }
 
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         $content = $this->getContent();
         $html = '<dt id="dt-' . $this->getHtmlId() . '" class="' . $this->getClass() . '">';

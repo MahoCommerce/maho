@@ -33,7 +33,7 @@ class Maho_CatalogLinkRule_Model_Rule_Target_SourceMatch extends Mage_Rule_Model
      * @return $this
      */
     #[\Override]
-    public function loadAttributeOptions()
+    public function loadAttributeOptions(): static
     {
         $attributes = [
             'category_ids' => Mage::helper('cataloglinkrule')->__('Category'),
@@ -56,22 +56,18 @@ class Maho_CatalogLinkRule_Model_Rule_Target_SourceMatch extends Mage_Rule_Model
 
     /**
      * Get input type
-     *
-     * @return string
      */
     #[\Override]
-    public function getInputType()
+    public function getInputType(): string
     {
         return 'select';
     }
 
     /**
      * Get value element type
-     *
-     * @return string
      */
     #[\Override]
-    public function getValueElementType()
+    public function getValueElementType(): string
     {
         return 'select';
     }
@@ -82,7 +78,7 @@ class Maho_CatalogLinkRule_Model_Rule_Target_SourceMatch extends Mage_Rule_Model
      * @return $this
      */
     #[\Override]
-    public function loadOperatorOptions()
+    public function loadOperatorOptions(): static
     {
         $this->setOperatorOption([
             '==' => Mage::helper('cataloglinkrule')->__('matches source'),
@@ -97,7 +93,7 @@ class Maho_CatalogLinkRule_Model_Rule_Target_SourceMatch extends Mage_Rule_Model
      * @return list<array{value: int|string, label: string}>
      */
     #[\Override]
-    public function getValueSelectOptions()
+    public function getValueSelectOptions(): array
     {
         return [];
     }
@@ -109,7 +105,7 @@ class Maho_CatalogLinkRule_Model_Rule_Target_SourceMatch extends Mage_Rule_Model
      * @return $this
      */
     #[\Override]
-    public function collectValidatedAttributes($productCollection)
+    public function collectValidatedAttributes($productCollection): static
     {
         $attribute = $this->getAttribute();
         if ($attribute === 'category_ids') {

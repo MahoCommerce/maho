@@ -74,7 +74,7 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
      * @param Mage_Index_Model_Process|null $process
      * @return $this
      */
-    public function setProcess($process)
+    public function setProcess($process): static
     {
         $this->_process = $process;
         return $this;
@@ -82,10 +82,8 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
 
     /**
      * Get related process object
-     *
-     * @return Mage_Index_Model_Process|null
      */
-    public function getProcess()
+    public function getProcess(): ?\Mage_Index_Model_Process
     {
         return $this->_process;
     }
@@ -95,7 +93,7 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
      * @param string|null $namespace
      * @return $this
      */
-    public function setDataNamespace($namespace)
+    public function setDataNamespace($namespace): static
     {
         $this->_dataNamespace = $namespace;
         return $this;
@@ -106,7 +104,7 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function resetData()
+    public function resetData(): static
     {
         if ($this->_dataNamespace) {
             $data = $this->getNewData(false);
@@ -125,7 +123,7 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
      * @param Mage_Index_Model_Process::EVENT_STATUS_* $status
      * @return $this
      */
-    public function addProcessId($processId, $status = Mage_Index_Model_Process::EVENT_STATUS_NEW)
+    public function addProcessId($processId, $status = Mage_Index_Model_Process::EVENT_STATUS_NEW): static
     {
         $this->_processIds[$processId] = $status;
         return $this;
@@ -199,7 +197,7 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function cleanNewData()
+    public function cleanNewData(): static
     {
         $processIds = $this->getProcessIds();
         if (!is_array($processIds) || empty($processIds)) {

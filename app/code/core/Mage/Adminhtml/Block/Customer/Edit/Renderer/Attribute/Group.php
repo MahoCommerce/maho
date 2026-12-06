@@ -42,10 +42,8 @@ class Mage_Adminhtml_Block_Customer_Edit_Renderer_Attribute_Group extends Mage_A
 
     /**
      * Retrieve disable auto group change checkbox state
-     *
-     * @return string
      */
-    public function getDisableAutoGroupChangeCheckboxState()
+    public function getDisableAutoGroupChangeCheckboxState(): string
     {
         $customer = Mage::registry('current_customer');
         $checkedByDefault = ($customer && $customer->getId())
@@ -61,10 +59,8 @@ class Mage_Adminhtml_Block_Customer_Edit_Renderer_Attribute_Group extends Mage_A
 
     /**
      * Retrieve disable auto group change checkbox element HTML NAME
-     *
-     * @return string
      */
-    public function getDisableAutoGroupChangeCheckboxElementName()
+    public function getDisableAutoGroupChangeCheckboxElementName(): string
     {
         return $this->getElement()->getForm()->getFieldNameSuffix()
             . '[' . $this->_getDisableAutoGroupChangeElementHtmlId() . ']';

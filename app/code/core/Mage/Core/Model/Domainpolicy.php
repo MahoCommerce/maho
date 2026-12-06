@@ -63,7 +63,7 @@ class Mage_Core_Model_Domainpolicy
      * @return $this
      */
     #[Maho\Config\Observer('controller_action_predispatch')]
-    public function addDomainPolicyHeader(\Maho\Event\Observer $observer)
+    public function addDomainPolicyHeader(\Maho\Event\Observer $observer): static
     {
         $action = $observer->getControllerAction();
         $response = $action->getResponse();
@@ -109,20 +109,16 @@ class Mage_Core_Model_Domainpolicy
 
     /**
      * Get backend policy
-     *
-     * @return string|null
      */
-    public function getBackendPolicy()
+    public function getBackendPolicy(): ?string
     {
         return $this->_getDomainPolicyByCode((int) (string) $this->_store->getConfig(self::XML_DOMAIN_POLICY_BACKEND));
     }
 
     /**
      * Get frontend policy
-     *
-     * @return string|null
      */
-    public function getFrontendPolicy()
+    public function getFrontendPolicy(): ?string
     {
         return $this->_getDomainPolicyByCode((int) (string) $this->_store->getConfig(self::XML_DOMAIN_POLICY_FRONTEND));
     }

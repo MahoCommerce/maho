@@ -16,7 +16,7 @@ class Mage_Core_Exception extends Exception
     /**
      * @return $this
      */
-    public function addMessage(Mage_Core_Model_Message_Abstract $message)
+    public function addMessage(Mage_Core_Model_Message_Abstract $message): static
     {
         $this->_messages[$message->getType()] ??= [];
         $this->_messages[$message->getType()][] = $message;
@@ -45,7 +45,7 @@ class Mage_Core_Exception extends Exception
      * @param bool $append
      * @return $this
      */
-    public function setMessage($message, $append = false)
+    public function setMessage($message, $append = false): static
     {
         if ($append) {
             $this->message .= $message;

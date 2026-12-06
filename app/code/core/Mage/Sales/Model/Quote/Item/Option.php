@@ -47,7 +47,7 @@ class Mage_Sales_Model_Quote_Item_Option extends Mage_Core_Model_Abstract implem
      * @param   Mage_Sales_Model_Quote_Item $item
      * @return  $this
      */
-    public function setItem($item)
+    public function setItem($item): static
     {
         $this->_item = $item;
         if ($this->getItemId() != $item->getId()) {
@@ -61,7 +61,7 @@ class Mage_Sales_Model_Quote_Item_Option extends Mage_Core_Model_Abstract implem
      *
      * @return Mage_Sales_Model_Quote_Item
      */
-    public function getItem()
+    public function getItem(): ?\Mage_Sales_Model_Quote_Item
     {
         return $this->_item;
     }
@@ -72,7 +72,7 @@ class Mage_Sales_Model_Quote_Item_Option extends Mage_Core_Model_Abstract implem
      * @param   Mage_Catalog_Model_Product $product
      * @return  $this
      */
-    public function setProduct($product)
+    public function setProduct($product): static
     {
         $this->_product = $product;
         if ($this->getProductId() != $product->getId()) {
@@ -86,7 +86,7 @@ class Mage_Sales_Model_Quote_Item_Option extends Mage_Core_Model_Abstract implem
      *
      * @return Mage_Catalog_Model_Product
      */
-    public function getProduct()
+    public function getProduct(): ?\Mage_Catalog_Model_Product
     {
         return $this->_product;
     }

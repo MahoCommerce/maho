@@ -12,11 +12,9 @@ class Mage_Adminhtml_Block_Urlrewrite_Link extends Mage_Core_Block_Abstract
 {
     /**
      * Render output
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         if ($this->getItem()) {
             return '<p>' . $this->getLabel() . ' <a href="' . $this->getItemUrl() . '">'

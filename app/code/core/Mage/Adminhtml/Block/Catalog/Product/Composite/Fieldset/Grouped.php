@@ -77,7 +77,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Composite_Fieldset_Grouped extends Ma
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    public function setPreconfiguredValue()
+    public function setPreconfiguredValue(): static
     {
         $configValues = $this->getProduct()->getPreconfiguredValues()->getSuperGroup();
         if (is_array($configValues)) {
@@ -95,10 +95,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Composite_Fieldset_Grouped extends Ma
      * Check whether the price can be shown for the specified product
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return bool
      */
     #[\Override]
-    public function getCanShowProductPrice($product)
+    public function getCanShowProductPrice($product): bool
     {
         return true;
     }

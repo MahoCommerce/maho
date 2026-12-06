@@ -1,6 +1,7 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -9,10 +10,7 @@
 
 class Mage_Downloadable_Block_Catalog_Product_Samples extends Mage_Catalog_Block_Product_Abstract
 {
-    /**
-     * @return bool
-     */
-    public function hasSamples()
+    public function hasSamples(): bool
     {
         /** @var Mage_Downloadable_Model_Product_Type $productType */
         $productType = $this->getProduct()->getTypeInstance(true);
@@ -24,7 +22,7 @@ class Mage_Downloadable_Block_Catalog_Product_Samples extends Mage_Catalog_Block
      *
      * @return Mage_Downloadable_Model_Resource_Sample_Collection
      */
-    public function getSamples()
+    public function getSamples(): ?\Mage_Downloadable_Model_Resource_Sample_Collection
     {
         /** @var Mage_Downloadable_Model_Product_Type $productType */
         $productType = $this->getProduct()->getTypeInstance(true);
@@ -55,10 +53,8 @@ class Mage_Downloadable_Block_Catalog_Product_Samples extends Mage_Catalog_Block
 
     /**
      * Return true if target of link new window
-     *
-     * @return bool
      */
-    public function getIsOpenInNewWindow()
+    public function getIsOpenInNewWindow(): bool
     {
         return Mage::getStoreConfigFlag(Mage_Downloadable_Model_Link::XML_PATH_TARGET_NEW_WINDOW);
     }

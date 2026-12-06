@@ -46,9 +46,8 @@ class Mage_Catalog_Model_Product_Type_Configurable_Price extends Mage_Catalog_Mo
      *
      * @param Mage_Catalog_Model_Product $product
      * @param float $finalPrice
-     * @return float
      */
-    public function getTotalConfigurableItemsPrice($product, $finalPrice)
+    public function getTotalConfigurableItemsPrice($product, $finalPrice): float
     {
         $price = 0.0;
 

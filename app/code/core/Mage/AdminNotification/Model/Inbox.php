@@ -62,7 +62,7 @@ class Mage_AdminNotification_Model_Inbox extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function loadLatestNotice()
+    public function loadLatestNotice(): static
     {
         $this->setData([]);
         $this->getResource()->loadLatestNotice($this);
