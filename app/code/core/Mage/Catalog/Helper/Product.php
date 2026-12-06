@@ -265,14 +265,8 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
      *   'category_id' - id of category to check and append to product as current.
      *     If empty, the store uses the last visited category, then the primary category of the product.
      *     If not valid, the store uses the primary category. FALSE gives no category.
-     *
-     * @param int $productId
-     * @param Mage_Core_Controller_Front_Action $controller
-     * @param \Maho\DataObject $params
-     *
-     * @return false|Mage_Catalog_Model_Product
      */
-    public function initProduct($productId, $controller, $params = null): false|Mage_Catalog_Model_Product
+    public function initProduct(int $productId, ?Mage_Core_Controller_Front_Action $controller, ?Maho\DataObject $params = null): false|Mage_Catalog_Model_Product
     {
         // Prepare data for routine
         if (!$params) {
