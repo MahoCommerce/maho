@@ -235,3 +235,34 @@ it('adds no option in a store view when the title write fails', function (): voi
 
     expect(optionStoreTitleOptionIds($this->productId))->toBe($before);
 });
+
+it('accepts in a store view the prices that the store view shows, as GET returns them', function (): void {
+    $option = optionStoreTitleNew('Size', Mage_Catalog_Model_Product_Option::OPTION_TYPE_DROP_DOWN)->setData('values', [
+        ['title' => 'Small', 'price' => 10.0, 'price_type' => 'fixed', 'sku' => '', 'sort_order' => 0],
+    ]);
+    $selectId = (int) $this->service->save(optionStoreTitleProduct($this->productId, 0), $option)->getId();
+    $fieldId = (int) $this->service->save(optionStoreTitleProduct($this->productId, 0), optionStoreTitleNew('Engraving')->setData('price', 10.0))->getId();
+    $product = optionStoreTitleProduct($this->productId, $this->storeId);
+    $small = (int) $this->service->getById($product, $selectId)->getValuesCollection()->getFirstItem()->getId();
+    // With the website price scope, a save writes the default price in the currency of each store view: 10 at a rate of 0.9
+    $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
+    $adapter->insert(Mage::getSingleton('core/resource')->getTableName('catalog/product_option_price'), [
+        'option_id' => $fieldId, 'store_id' => $this->storeId, 'price' => 9.0, 'price_type' => 'fixed',
+    ]);
+    $adapter->insert(Mage::getSingleton('core/resource')->getTableName('catalog/product_option_type_price'), [
+        'option_type_id' => $small, 'store_id' => $this->storeId, 'price' => 9.0, 'price_type' => 'fixed',
+    ]);
+    $provider = new Mage\Catalog\Api\ProductCustomOptionProvider();
+    $field = $provider->mapOption($this->service->getById($product, $fieldId));
+    $select = $provider->mapOption($this->service->getById($product, $selectId));
+
+    $savedField = $this->service->save($product, $this->service->getById($product, $fieldId)
+        ->setTitle('Gravur')->setData('price', $field->price));
+    $savedSelect = $this->service->save($product, $this->service->getById($product, $selectId)
+        ->setTitle('Größe')->setData('values', [['option_type_id' => $small, 'title' => 'Klein', 'price' => $select->values[0]['price']]]));
+
+    expect($field->price)->toBe(9.0)
+        ->and($select->values[0]['price'])->toBe(9.0)
+        ->and($savedField->getTitle())->toBe('Gravur')
+        ->and($savedSelect->getValuesCollection()->getFirstItem()->getTitle())->toBe('Klein');
+});
