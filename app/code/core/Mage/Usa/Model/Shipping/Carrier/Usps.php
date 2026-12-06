@@ -1230,10 +1230,9 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
      * Return USPS county name by country ISO 3166-1-alpha-2 code
      * Return false for unknown countries
      *
-     * @param string $countryId
      * @return string|false
      */
-    protected function _getCountryName($countryId): string|false
+    protected function _getCountryName(string $countryId): string|false
     {
         $countries = [
             'AD' => 'Andorra',
@@ -1465,10 +1464,8 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
 
     /**
      * Clean service name from unsupported strings and characters
-     *
-     * @param  string $name
      */
-    protected function _filterServiceName($name): string
+    protected function _filterServiceName(string $name): string
     {
         $name = (string) preg_replace(
             ['~<[^/!][^>]+>.*</[^>]+>~sU', '~\<!--.*--\>~isU', '~<[^>]+>~is'],

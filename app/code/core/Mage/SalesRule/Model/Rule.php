@@ -450,10 +450,8 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
 
     /**
      * Check cached validation result for specific address
-     *
-     * @param   Mage_Sales_Model_Quote_Address $address
      */
-    public function hasIsValidForAddress($address): bool
+    public function hasIsValidForAddress(Mage_Sales_Model_Quote_Address $address): bool
     {
         $addressId = $this->_getAddressId($address);
         if ($addressId === null) {

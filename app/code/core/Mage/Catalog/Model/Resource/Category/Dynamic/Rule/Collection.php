@@ -32,10 +32,9 @@ class Mage_Catalog_Model_Resource_Category_Dynamic_Rule_Collection extends Mage_
     /**
      * Filter by active status
      *
-     * @param bool $isActive
      * @return $this
      */
-    public function addActiveFilter($isActive = true): static
+    public function addActiveFilter(bool $isActive = true): static
     {
         $this->addFieldToFilter('is_active', $isActive ? 1 : 0);
         return $this;

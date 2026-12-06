@@ -44,12 +44,8 @@ class Mage_Install_Model_Installer_Filesystem extends Mage_Install_Model_Install
 
     /**
      * Check file system full path
-     *
-     * @param  string $fullPath
-     * @param  bool $recursive
-     * @param  bool $existence
      */
-    protected function _checkFullPath($fullPath, $recursive, $existence): bool
+    protected function _checkFullPath(string $fullPath, bool $recursive, bool $existence): bool
     {
         $res = true;
         $setError = $existence && (is_dir($fullPath) && !isDirWriteable($fullPath) || !is_writable($fullPath))

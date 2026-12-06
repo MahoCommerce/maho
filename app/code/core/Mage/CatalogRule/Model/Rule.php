@@ -428,10 +428,9 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
     /**
      * Calculate price using catalog price rule of product
      *
-     * @param float $price
      * @return float|null
      */
-    public function calcProductPriceRule(Mage_Catalog_Model_Product $product, $price)
+    public function calcProductPriceRule(Mage_Catalog_Model_Product $product, float $price)
     {
         $productId  = $product->getId();
         $storeId    = $product->getStoreId();

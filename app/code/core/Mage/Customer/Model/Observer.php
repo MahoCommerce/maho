@@ -22,10 +22,8 @@ class Mage_Customer_Model_Observer
 
     /**
      * Check whether specified billing address is default for its customer
-     *
-     * @param Mage_Customer_Model_Address $address
      */
-    protected function _isDefaultBilling($address): bool
+    protected function _isDefaultBilling(Mage_Customer_Model_Address $address): bool
     {
         return ($address->getId() && $address->getId() == $address->getCustomer()->getDefaultBilling())
             || $address->getIsPrimaryBilling() || $address->getIsDefaultBilling();
@@ -33,10 +31,8 @@ class Mage_Customer_Model_Observer
 
     /**
      * Check whether specified shipping address is default for its customer
-     *
-     * @param Mage_Customer_Model_Address $address
      */
-    protected function _isDefaultShipping($address): bool
+    protected function _isDefaultShipping(Mage_Customer_Model_Address $address): bool
     {
         return ($address->getId() && $address->getId() == $address->getCustomer()->getDefaultShipping())
             || $address->getIsPrimaryShipping() || $address->getIsDefaultShipping();
@@ -44,10 +40,8 @@ class Mage_Customer_Model_Observer
 
     /**
      * Check whether specified address should be processed in after_save event handler
-     *
-     * @param Mage_Customer_Model_Address $address
      */
-    protected function _canProcessAddress($address): bool
+    protected function _canProcessAddress(Mage_Customer_Model_Address $address): bool
     {
         if ($address->getForceProcess()) {
             return true;
@@ -112,11 +106,9 @@ class Mage_Customer_Model_Observer
 
     /**
      * Before load layout event handler
-     *
-     * @param \Maho\Event\Observer $observer
      */
     #[Maho\Config\Observer('controller_action_layout_load_before', area: 'frontend')]
-    public function beforeLoadLayout($observer): void
+    public function beforeLoadLayout(Maho\Event\Observer $observer): void
     {
         $loggedIn = Mage::getSingleton('customer/session')->isLoggedIn();
 
@@ -126,11 +118,9 @@ class Mage_Customer_Model_Observer
 
     /**
      * Address before save event handler
-     *
-     * @param \Maho\Event\Observer $observer
      */
     #[Maho\Config\Observer('customer_address_save_before')]
-    public function beforeAddressSave($observer): void
+    public function beforeAddressSave(Maho\Event\Observer $observer): void
     {
         if (Mage::registry(self::VIV_CURRENTLY_SAVED_ADDRESS)) {
             Mage::unregister(self::VIV_CURRENTLY_SAVED_ADDRESS);
@@ -156,11 +146,9 @@ class Mage_Customer_Model_Observer
 
     /**
      * Address after save event handler
-     *
-     * @param \Maho\Event\Observer $observer
      */
     #[Maho\Config\Observer('customer_address_save_after')]
-    public function afterAddressSave($observer): void
+    public function afterAddressSave(Maho\Event\Observer $observer): void
     {
         /** @var Mage_Customer_Model_Address $customerAddress */
         $customerAddress = $observer->getCustomerAddress();
@@ -227,11 +215,9 @@ class Mage_Customer_Model_Observer
 
     /**
      * Revert emulated customer group_id
-     *
-     * @param \Maho\Event\Observer $observer
      */
     #[Maho\Config\Observer('sales_model_service_quote_submit_after', area: 'frontend')]
-    public function quoteSubmitAfter($observer): void
+    public function quoteSubmitAfter(Maho\Event\Observer $observer): void
     {
         /** @var Mage_Customer_Model_Customer $customer */
         $customer = $observer->getQuote()->getCustomer();
@@ -265,11 +251,9 @@ class Mage_Customer_Model_Observer
 
     /**
      * Upgrade customer password hash when customer has logged in
-     *
-     * @param \Maho\Event\Observer $observer
      */
     #[Maho\Config\Observer('customer_customer_authenticated')]
-    public function actionUpgradeCustomerPassword($observer): void
+    public function actionUpgradeCustomerPassword(Maho\Event\Observer $observer): void
     {
         $password = $observer->getEvent()->getPassword();
         $model = $observer->getEvent()->getModel();

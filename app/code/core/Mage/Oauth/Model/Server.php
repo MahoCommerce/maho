@@ -348,7 +348,7 @@ class Mage_Oauth_Model_Server
      * @return $this
      * @throws Mage_Core_Exception
      */
-    protected function _processRequest($requestType): static
+    protected function _processRequest(string $requestType): static
     {
         // validate request type to process (AUTHORIZE request is not allowed for method)
         if (self::REQUEST_INITIATE != $requestType
@@ -405,7 +405,7 @@ class Mage_Oauth_Model_Server
      * @param string $message Exception message
      * @param int $code Exception code
      */
-    protected function _throwException($message = '', $code = 0): never
+    protected function _throwException($message = '', int $code = 0): never
     {
         throw Mage::exception('Mage_Oauth', $message, $code);
     }
@@ -800,7 +800,7 @@ class Mage_Oauth_Model_Server
      * @param string $userType Authorization user type
      * @return Mage_Oauth_Model_Token
      */
-    public function authorizeToken($userId, $userType)
+    public function authorizeToken($userId, string $userType)
     {
         $token = $this->checkAuthorizeRequest();
 

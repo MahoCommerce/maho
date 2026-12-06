@@ -134,11 +134,8 @@ class File extends \Maho\Io
 
     /**
      * Lock file
-     *
-     * @param bool $exclusive
-     * @param bool $blocking
      */
-    public function streamLock($exclusive = true, $blocking = true): bool
+    public function streamLock(bool $exclusive = true, bool $blocking = true): bool
     {
         if (!$this->_streamHandler) {
             return false;
@@ -212,10 +209,8 @@ class File extends \Maho\Io
      * Format line as CSV and write to file pointer
      *
      * @param array<int|string, string|int|float|bool|null> $row
-     * @param string $delimiter
-     * @param string $enclosure
      */
-    public function streamWriteCsv(array $row, $delimiter = ',', $enclosure = '"'): false|int
+    public function streamWriteCsv(array $row, string $delimiter = ',', string $enclosure = '"'): false|int
     {
         if (!$this->_streamHandler) {
             return false;
@@ -252,7 +247,7 @@ class File extends \Maho\Io
      * @param int|null $default default value for part
      * @return array<int|string, int>|int|false|null
      */
-    public function streamStat($part = null, $default = null)
+    public function streamStat(int|string|null $part = null, ?int $default = null)
     {
         if (!$this->_streamHandler) {
             return false;
@@ -297,12 +292,11 @@ class File extends \Maho\Io
     /**
      * Used to set {@link _allowCreateFolders} value
      *
-     * @param bool $flag
      * @access public
      * @return $this
      */
     #[\Override]
-    public function setAllowCreateFolders($flag): static
+    public function setAllowCreateFolders(bool $flag): static
     {
         $this->_allowCreateFolders = $flag;
         return $this;
@@ -353,9 +347,8 @@ class File extends \Maho\Io
     /**
      * Delete a directory recursively
      * @param string $dir
-     * @param bool $recursive
      */
-    public static function rmdirRecursive($dir, $recursive = true): bool
+    public static function rmdirRecursive($dir, bool $recursive = true): bool
     {
         $result = true;
         if ($recursive) {
@@ -496,10 +489,9 @@ class File extends \Maho\Io
      * Check filename is writeable
      * If filename not exist check dirname writeable
      *
-     * @param string $filename
      * @throws Exception
      */
-    protected function _isFilenameWriteable($filename): bool
+    protected function _isFilenameWriteable(string $filename): bool
     {
         $error = false;
         if ($this->_cwd) {
@@ -543,12 +535,11 @@ class File extends \Maho\Io
     /**
      * File put content wrapper
      *
-     * @param string $filename
      * @param string|resource $src
      *
      * @return int
      */
-    public function filePutContent($filename, $src): int|false
+    public function filePutContent(string $filename, $src): int|false
     {
         if ($this->_cwd) {
             @chdir($this->_cwd);
@@ -611,10 +602,9 @@ class File extends \Maho\Io
      * Check and create if not exists folder
      *
      * @param string $folder
-     * @param int $mode
      * @throws \Exception
      */
-    public function checkAndCreateFolder($folder, $mode = 0777): bool
+    public function checkAndCreateFolder($folder, int $mode = 0777): bool
     {
         if (is_dir($folder)) {
             return true;
@@ -844,10 +834,9 @@ class File extends \Maho\Io
     /**
      * Get file owner
      *
-     * @param string $filename
      * @access protected
      */
-    protected function _getFileOwner($filename): string
+    protected function _getFileOwner(string $filename): string
     {
         if (!function_exists('posix_getpwuid')) {
             return 'n/a';

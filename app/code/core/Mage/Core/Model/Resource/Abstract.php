@@ -56,10 +56,9 @@ abstract class Mage_Core_Model_Resource_Abstract
     /**
      * Subscribe some callback to transaction commit
      *
-     * @param callable $callback
      * @return $this
      */
-    public function addCommitCallback($callback): static
+    public function addCommitCallback(callable $callback): static
     {
         $adapterKey = spl_object_id($this->_getWriteAdapter());
         self::$_commitCallbacks[$adapterKey][] = $callback;
@@ -112,12 +111,10 @@ abstract class Mage_Core_Model_Resource_Abstract
      *
      * @see Mage_Core_Model_Locale::formatDateForDb()
      *
-     * @param int|string|DateTime|bool|null $date
-     * @param bool $withTime
      * @return string|null
      */
     #[\Deprecated(message: 'since 26.5 Use Mage::app()->getLocale()->formatDateForDb() instead')]
-    public function formatDate($date, $withTime = true)
+    public function formatDate(DateTime|bool|int|string|null $date, bool $withTime = true)
     {
         if ($date === true) {
             return Mage::app()->getLocale()->formatDateForDb('now', $withTime);
@@ -128,10 +125,9 @@ abstract class Mage_Core_Model_Resource_Abstract
     /**
      * Convert internal date to UNIX timestamp
      *
-     * @param string $str
      * @return int
      */
-    public function mktime($str)
+    public function mktime(string $str)
     {
         return strtotime($str);
     }
@@ -167,9 +163,8 @@ abstract class Mage_Core_Model_Resource_Abstract
      * Unserialize \Maho\DataObject field in an object
      *
      * @param string $field
-     * @param mixed $defaultValue
      */
-    protected function _unserializeField(\Maho\DataObject $object, $field, $defaultValue = null): void
+    protected function _unserializeField(\Maho\DataObject $object, $field, mixed $defaultValue = null): void
     {
         $value = $object->getData($field);
         if (empty($value)) {
@@ -231,11 +226,10 @@ abstract class Mage_Core_Model_Resource_Abstract
     /**
      * Prepare value for save
      *
-     * @param mixed $value
      * @param string $type
      * @return mixed
      */
-    protected function _prepareTableValueForSave($value, $type)
+    protected function _prepareTableValueForSave(mixed $value, $type)
     {
         if ($type == 'decimal' || $type == 'numeric' || $type == 'float') {
             return Mage::app()->getLocale()->getNumber($value);

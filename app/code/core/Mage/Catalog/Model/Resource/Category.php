@@ -516,10 +516,9 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Check if category id exist
      *
-     * @param int $entityId
      * @return string
      */
-    public function checkId($entityId)
+    public function checkId(int $entityId)
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getEntityTable(), 'entity_id')
@@ -551,11 +550,9 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Get count of active/not active children categories
      *
-     * @param Mage_Catalog_Model_Category $category
-     * @param bool $isActiveFlag
      * @return string
      */
-    public function getChildrenAmount($category, $isActiveFlag = true)
+    public function getChildrenAmount(Mage_Catalog_Model_Category $category, bool $isActiveFlag = true)
     {
         $storeId = Mage::app()->getStore()->getId();
         $attributeId = $this->_getIsActiveAttributeId();
@@ -610,11 +607,10 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      * Return entities where attribute value is
      *
      * @param array<int> $entityIdsFilter the category IDs to check
-     * @param Mage_Eav_Model_Entity_Attribute $attribute
      * @param BindValue $expectedValue
      * @return list<int> the IDs of $entityIdsFilter whose attribute has the value $expectedValue
      */
-    public function findWhereAttributeIs(array $entityIdsFilter, $attribute, $expectedValue): array
+    public function findWhereAttributeIs(array $entityIdsFilter, Mage_Eav_Model_Entity_Attribute $attribute, $expectedValue): array
     {
         $bind = [
             'attribute_id' => $attribute->getId(),
@@ -631,10 +627,8 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Get products count in category
-     *
-     * @param Mage_Catalog_Model_Category $category
      */
-    public function getProductCount($category): int
+    public function getProductCount(Mage_Catalog_Model_Category $category): int
     {
         $productTable = Mage::getSingleton('core/resource')->getTableName('catalog/category_product');
 
@@ -677,10 +671,9 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Return parent categories of category
      *
-     * @param Mage_Catalog_Model_Category $category
      * @return Mage_Catalog_Model_Category[]
      */
-    public function getParentCategories($category)
+    public function getParentCategories(Mage_Catalog_Model_Category $category)
     {
         $pathIds = array_reverse(explode(',', $category->getPathInStore()));
         return Mage::getResourceModel('catalog/category_collection')
@@ -696,10 +689,9 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Return parent category of current category with own custom design settings
      *
-     * @param Mage_Catalog_Model_Category $category
      * @return Mage_Catalog_Model_Category
      */
-    public function getParentDesignCategory($category): \Maho\DataObject
+    public function getParentDesignCategory(Mage_Catalog_Model_Category $category): \Maho\DataObject
     {
         $pathIds = array_reverse($category->getPathIds());
         $collection = $category->getCollection()
@@ -721,10 +713,9 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Prepare base collection setup for get categories list
      *
-     * @param Mage_Catalog_Model_Category $category
      * @return Mage_Catalog_Model_Resource_Category_Collection
      */
-    protected function _getChildrenCategoriesBase($category)
+    protected function _getChildrenCategoriesBase(Mage_Catalog_Model_Category $category)
     {
         $collection = $category->getCollection();
         $collection->addAttributeToSelect('url_key')
@@ -740,10 +731,9 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Return child categories
      *
-     * @param Mage_Catalog_Model_Category $category
      * @return Mage_Catalog_Model_Resource_Category_Collection
      */
-    public function getChildrenCategories($category)
+    public function getChildrenCategories(Mage_Catalog_Model_Category $category)
     {
         $collection = $this->_getChildrenCategoriesBase($category);
         $collection->addAttributeToFilter('is_active', 1)
@@ -756,10 +746,9 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Return children categories lists with inactive
      *
-     * @param Mage_Catalog_Model_Category $category
      * @return Mage_Catalog_Model_Resource_Category_Collection
      */
-    public function getChildrenCategoriesWithInactive($category)
+    public function getChildrenCategoriesWithInactive(Mage_Catalog_Model_Category $category)
     {
         $collection = $this->_getChildrenCategoriesBase($category);
         $collection->addFieldToFilter('parent_id', $category->getId());
@@ -919,21 +908,16 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Check if category is a child of current store root category
-     *
-     * @param Mage_Catalog_Model_Category $category
      */
-    public function isInRootCategoryList($category): bool
+    public function isInRootCategoryList(Mage_Catalog_Model_Category $category): bool
     {
         return $this->isInStoreRootCategory($category);
     }
 
     /**
      * Check if category is a child of specific store root category
-     *
-     * @param Mage_Catalog_Model_Category $category
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function isInStoreRootCategory($category, $store = null): bool
+    public function isInStoreRootCategory(Mage_Catalog_Model_Category $category, Mage_Core_Model_Store|bool|int|string|null $store = null): bool
     {
         $rootCategoryId = Mage::app()->getStore($store)->getRootCategoryId();
         return in_array($rootCategoryId, $category->getParentIds());
@@ -941,11 +925,8 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Check if category is a child of specific store root category, or the root category itself
-     *
-     * @param Mage_Catalog_Model_Category $category
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function isInStore($category, $store = null): bool
+    public function isInStore(Mage_Catalog_Model_Category $category, Mage_Core_Model_Store|bool|int|string|null $store = null): bool
     {
         $rootCategoryId = Mage::app()->getStore($store)->getRootCategoryId();
         return in_array($rootCategoryId, $category->getPathIds());
@@ -986,10 +967,9 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Get category path value by its id
      *
-     * @param int $categoryId
      * @return string
      */
-    public function getCategoryPathById($categoryId)
+    public function getCategoryPathById(int $categoryId)
     {
         $select = $this->getReadConnection()->select()
             ->from($this->getEntityTable(), ['path'])
@@ -1002,13 +982,12 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Move category to another parent node
      *
-     * @param null|int $afterCategoryId
      * @return $this
      */
     public function changeParent(
         Mage_Catalog_Model_Category $category,
         Mage_Catalog_Model_Category $newParent,
-        $afterCategoryId = null,
+        ?int $afterCategoryId = null,
     ): static {
         $childrenCount  = (int) $this->getChildrenCount($category->getId()) + 1;
         $table          = $this->getEntityTable();
@@ -1073,12 +1052,9 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      * Process positions of old parent category children and new parent category children.
      * Get position for moved category
      *
-     * @param Mage_Catalog_Model_Category $category
-     * @param Mage_Catalog_Model_Category $newParent
-     * @param null|int $afterCategoryId
      * @return int
      */
-    protected function _processPositions($category, $newParent, $afterCategoryId): int|float
+    protected function _processPositions(Mage_Catalog_Model_Category $category, Mage_Catalog_Model_Category $newParent, ?int $afterCategoryId): int|float
     {
         $table          = $this->getEntityTable();
         $adapter        = $this->_getWriteAdapter();

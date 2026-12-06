@@ -324,7 +324,7 @@ abstract class Mage_Eav_Model_Form
      * @param bool $scopeOnly search value only in scope or search value in global too
      * @return array<string, InputValue>
      */
-    public function extractData(Mage_Core_Controller_Request_Http $request, $scope = null, $scopeOnly = true): array
+    public function extractData(Mage_Core_Controller_Request_Http $request, ?string $scope = null, bool $scopeOnly = true): array
     {
         $data = [];
         foreach ($this->getAttributes() as $attribute) {
@@ -489,10 +489,9 @@ abstract class Mage_Eav_Model_Form
     /**
      * Combined getter/setter whether to omit invisible attributes during rendering/validation
      *
-     * @param mixed $setValue
      * @return bool|$this
      */
-    public function ignoreInvisible($setValue = null)
+    public function ignoreInvisible(mixed $setValue = null)
     {
         if ($setValue !== null) {
             $this->_ignoreInvisible = (bool) $setValue;

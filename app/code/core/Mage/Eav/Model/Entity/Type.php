@@ -47,10 +47,9 @@ class Mage_Eav_Model_Entity_Type extends Mage_Core_Model_Abstract
     /**
      * Load type by code
      *
-     * @param string $code
      * @return $this
      */
-    public function loadByCode($code): static
+    public function loadByCode(string $code): static
     {
         $this->_getResource()->loadByCode($this, $code);
         $this->_afterLoad();

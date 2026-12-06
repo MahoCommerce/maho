@@ -193,10 +193,8 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve URL for removing item from wishlist
-     *
-     * @param Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item
      */
-    public function getConfigureUrl($item): string
+    public function getConfigureUrl(Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item): string
     {
         return $this->_getUrl('wishlist/index/configure', [
             'item' => $item->getWishlistItemId(),
@@ -462,9 +460,8 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
      * Retrieve URL for removing item from wishlist with params with or without Form Key
      *
      * @param Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item
-     * @param bool $addFormKey
      */
-    public function getRemoveUrlCustom($item, $addFormKey = true): string
+    public function getRemoveUrlCustom($item, bool $addFormKey = true): string
     {
         $params = [
             'item' => $item->getWishlistItemId(),
@@ -480,9 +477,8 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
      * Retrieve URL for adding item to shopping cart with or without Form Key
      *
      * @param string|Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item
-     * @param bool $addFormKey
      */
-    public function getAddToCartUrlCustom($item, $addFormKey = true): string
+    public function getAddToCartUrlCustom($item, bool $addFormKey = true): string
     {
         $continueUrl  = Mage::helper('core')->urlEncode(
             $this->_getUrl('*/*/*', [

@@ -26,10 +26,8 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
 
     /**
      * Add entity filter
-     *
-     * @param   int|string $entity
      */
-    public function addEntityFilter($entity): static
+    public function addEntityFilter(int|string $entity): static
     {
         $adapter = $this->getConnection();
 
@@ -58,10 +56,8 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
 
     /**
      * set order by position field
-     *
-     * @param   string $dir
      */
-    public function setPositionOrder($dir = 'ASC'): static
+    public function setPositionOrder(string $dir = 'ASC'): static
     {
         $this->setOrder('main_table.position', $dir);
         return $this;
@@ -126,11 +122,10 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
     /**
      * Add entity summary to item
      *
-     * @param int $entityPkValue
      * @param int $storeId
      * @return $this
      */
-    public function addEntitySummaryToItem($entityPkValue, $storeId): static
+    public function addEntitySummaryToItem(int $entityPkValue, $storeId): static
     {
         $arrRatingId = $this->getColumnValues('rating_id');
         if (count($arrRatingId) == 0) {

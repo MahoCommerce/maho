@@ -64,9 +64,8 @@ class Mage_Directory_Model_Currency_Import_Fixerio extends Mage_Directory_Model_
      * Validate response from external service
      *
      * @param array<mixed> $response
-     * @param string $baseCurrency
      */
-    protected function _validateResponse(array $response, $baseCurrency): bool
+    protected function _validateResponse(array $response, string $baseCurrency): bool
     {
         if (!isset($response['success']) || !$response['success']) {
             $errorCodes = [

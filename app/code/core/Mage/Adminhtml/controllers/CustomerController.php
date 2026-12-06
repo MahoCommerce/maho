@@ -33,11 +33,10 @@ class Mage_Adminhtml_CustomerController extends Mage_Adminhtml_Controller_Action
     }
 
     /**
-     * @param string $idFieldName
      * @return $this
      * @throws Mage_Core_Exception
      */
-    protected function _initCustomer($idFieldName = 'id'): static
+    protected function _initCustomer(string $idFieldName = 'id'): static
     {
         $this->_title($this->__('Customers'))->_title($this->__('Manage Customers'));
 

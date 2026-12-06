@@ -21,10 +21,8 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Group extends Mage_Core_Model_Res
 
     /**
      * Checks if attribute group exists
-     *
-     * @param Mage_Eav_Model_Entity_Attribute_Group $object
      */
-    public function itemExists($object): bool
+    public function itemExists(Mage_Eav_Model_Entity_Attribute_Group $object): bool
     {
         $adapter   = $this->_getReadAdapter();
         $bind      = [
@@ -151,10 +149,9 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Group extends Mage_Core_Model_Res
     /**
      * Retrieve max sort order
      *
-     * @param Mage_Core_Model_Abstract|Mage_Eav_Model_Entity_Attribute_Group $object
      * @return false|string|null
      */
-    protected function _getMaxSortOrder($object)
+    protected function _getMaxSortOrder(Mage_Core_Model_Abstract $object)
     {
         $adapter = $this->_getReadAdapter();
         $bind    = [':attribute_set_id' => $object->getAttributeSetId()];

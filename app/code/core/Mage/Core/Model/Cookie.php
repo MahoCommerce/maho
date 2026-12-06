@@ -30,10 +30,9 @@ class Mage_Core_Model_Cookie
     /**
      * Set Store object
      *
-     * @param bool|int|Mage_Core_Model_Store|null|string $store
      * @return $this
      */
-    public function setStore($store): static
+    public function setStore(Mage_Core_Model_Store|bool|int|string|null $store): static
     {
         $this->_store = Mage::app()->getStore($store);
         return $this;
@@ -117,10 +116,9 @@ class Mage_Core_Model_Cookie
     /**
      * Set cookie lifetime
      *
-     * @param int $lifetime
      * @return $this
      */
-    public function setLifetime($lifetime): static
+    public function setLifetime(int $lifetime): static
     {
         $this->_lifetime = (int) $lifetime;
         return $this;
@@ -228,7 +226,7 @@ class Mage_Core_Model_Cookie
      * @param string $sameSite
      * @return $this
      */
-    public function renew($name, $period = null, $path = null, $domain = null, $secure = null, $httponly = null, $sameSite = null): static
+    public function renew(string $name, ?int $period = null, ?string $path = null, ?string $domain = null, bool|int|null $secure = null, ?bool $httponly = null, ?string $sameSite = null): static
     {
         $value = $this->_getRequest()->getCookie($name, false);
         if ($value !== false) {

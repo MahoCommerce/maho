@@ -40,10 +40,7 @@ class Tree
         return $this;
     }
 
-    /**
-     * @param int $nodeId
-     */
-    public function loadNode($nodeId): ?Node
+    public function loadNode(int $nodeId): ?Node
     {
         return null;
     }
@@ -54,7 +51,7 @@ class Tree
      * @param Node $prevNode
      * @return Node
      */
-    public function appendChild(array|Node $data, $parentNode, $prevNode = null)
+    public function appendChild(array|Node $data, $parentNode, ?\Maho\Data\Tree\Node $prevNode = null)
     {
         if (is_array($data)) {
             return $this->addNode(
@@ -81,18 +78,14 @@ class Tree
     }
 
     /**
-     * @param Node $node
-     * @param Node $parentNode
      * @param Node $prevNode
      */
-    public function moveNodeTo($node, $parentNode, $prevNode = null): void {}
+    public function moveNodeTo(\Maho\Data\Tree\Node $node, \Maho\Data\Tree\Node $parentNode, ?\Maho\Data\Tree\Node $prevNode = null): void {}
 
     /**
-     * @param Node $node
-     * @param Node $parentNode
      * @param Node $prevNode
      */
-    public function copyNodeTo($node, $parentNode, $prevNode = null): void {}
+    public function copyNodeTo(\Maho\Data\Tree\Node $node, \Maho\Data\Tree\Node $parentNode, ?\Maho\Data\Tree\Node $prevNode = null): void {}
 
     /**
      * @param Node $node
@@ -108,21 +101,16 @@ class Tree
     }
 
     /**
-     * @param Node $parentNode
      * @param Node $prevNode
      */
-    public function createNode($parentNode, $prevNode = null): void {}
+    public function createNode(\Maho\Data\Tree\Node $parentNode, ?\Maho\Data\Tree\Node $prevNode = null): void {}
+
+    public function getChild(\Maho\Data\Tree\Node $node): void {}
 
     /**
-     * @param Node $node
-     */
-    public function getChild($node): void {}
-
-    /**
-     * @param Node $node
      * @return list<mixed>
      */
-    public function getChildren($node): array
+    public function getChildren(\Maho\Data\Tree\Node $node): array
     {
         return [];
     }

@@ -64,11 +64,9 @@ abstract class Mage_Sales_Model_Resource_Collection_Abstract extends Mage_Core_M
      * Specify collection select order by attribute value
      * Backward compatibility with EAV collection
      *
-     * @param string $attribute
-     * @param string $dir
      * @return $this
      */
-    public function addAttributeToSort($attribute, $dir = 'asc'): static
+    public function addAttributeToSort(string $attribute, string $dir = 'asc'): static
     {
         $this->addOrder($this->_attributeToField($attribute), $dir);
         return $this;
@@ -78,11 +76,9 @@ abstract class Mage_Sales_Model_Resource_Collection_Abstract extends Mage_Core_M
      * Set collection page start and records to show
      * Backward compatibility with EAV collection
      *
-     * @param int $pageNum
-     * @param int $pageSize
      * @return $this
      */
-    public function setPage($pageNum, $pageSize): static
+    public function setPage(int $pageNum, int $pageSize): static
     {
         $this->setCurPage($pageNum)
             ->setPageSize($pageSize);
@@ -129,15 +125,11 @@ abstract class Mage_Sales_Model_Resource_Collection_Abstract extends Mage_Core_M
     /**
      * Backward compatibility with EAV collection
      *
-     * @param string $alias
-     * @param string $attribute
-     * @param string $bind
      * @param string $filter
-     * @param string $joinType
      * @param int $storeId
      * @return $this
      */
-    public function joinAttribute($alias, $attribute, $bind, $filter = null, $joinType = 'inner', $storeId = null): static
+    public function joinAttribute(string $alias, string $attribute, string $bind, ?string $filter = null, string $joinType = 'inner', ?int $storeId = null): static
     {
         return $this;
     }

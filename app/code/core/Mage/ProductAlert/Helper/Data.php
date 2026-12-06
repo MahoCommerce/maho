@@ -36,10 +36,9 @@ class Mage_ProductAlert_Helper_Data extends Mage_Core_Helper_Url
     /**
      * Set current product instance
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return $this
      */
-    public function setProduct($product): static
+    public function setProduct(Mage_Catalog_Model_Product $product): static
     {
         $this->_product = $product;
         return $this;
@@ -59,10 +58,7 @@ class Mage_ProductAlert_Helper_Data extends Mage_Core_Helper_Url
         return Mage::app()->getStore();
     }
 
-    /**
-     * @param string $type
-     */
-    public function getSaveUrl($type): string
+    public function getSaveUrl(string $type): string
     {
         return $this->_getUrl('productalert/add/' . $type, [
             'product_id'    => $this->getProduct()->getId(),

@@ -57,12 +57,11 @@ abstract class Mage_ProductAlert_Block_Email_Abstract extends Mage_Core_Block_Te
     /**
      * Convert price from default currency to current currency
      *
-     * @param double $price
      * @param bool $format             Format price to currency format
      * @param bool $includeContainer   Enclose into <span class="price"><span>
      * @return double
      */
-    public function formatPrice($price, $format = true, $includeContainer = true)
+    public function formatPrice(float $price, bool $format = true, bool $includeContainer = true)
     {
         return $this->getStore()->convertPrice($price, $format, $includeContainer);
     }

@@ -50,12 +50,9 @@ class Mage_CatalogIndex_Model_Attribute extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param Mage_Eav_Model_Resource_Entity_Attribute_Collection $collection
-     * @param Mage_Eav_Model_Entity_Attribute $attribute
-     * @param string $value
      * @return $this
      */
-    public function applyFilterToCollection($collection, $attribute, $value): static
+    public function applyFilterToCollection(Mage_Eav_Model_Resource_Entity_Attribute_Collection $collection, Mage_Eav_Model_Entity_Attribute $attribute, string $value): static
     {
         $this->_getResource()->applyFilterToCollection($collection, $attribute, $value);
         return $this;

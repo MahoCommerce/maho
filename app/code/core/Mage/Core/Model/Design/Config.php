@@ -127,7 +127,7 @@ class Mage_Core_Model_Design_Config extends \Maho\Simplexml\Config
      * @return $this
      */
     #[\Override]
-    public function saveCache($tags = null): static
+    public function saveCache(?array $tags = null): static
     {
         if ($this->_canUseCache()) {
             $tags = is_array($tags) ? $tags : [];

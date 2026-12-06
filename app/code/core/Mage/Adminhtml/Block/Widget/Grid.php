@@ -409,10 +409,9 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     /**
      * Remove existing column
      *
-     * @param string $columnId
      * @return $this
      */
-    public function removeColumn($columnId): static
+    public function removeColumn(string $columnId): static
     {
         if (isset($this->_columns[$columnId])) {
             unset($this->_columns[$columnId]);
@@ -992,11 +991,10 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     /**
      * Add new export type to grid
      *
-     * @param   string $url
      * @param   string $label
      * @return  $this
      */
-    public function addExportType($url, $label): static
+    public function addExportType(string $url, $label): static
     {
         $this->_exportTypes[] = new \Maho\DataObject(
             [
@@ -1021,10 +1019,9 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
      * Returns url for RSS
      * Can be overloaded in descendant classes to perform custom changes to url passed to addRssList()
      *
-     * @param string $url
      * @throws Mage_Core_Model_Store_Exception
      */
-    protected function _getRssUrl($url): string
+    protected function _getRssUrl(string $url): string
     {
         $urlModel = Mage::getModel('core/url');
         if (Mage::app()->getStore()->getStoreInUrl()) {
@@ -1037,12 +1034,11 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     /**
      * Add new rss list to grid
      *
-     * @param string $url
      * @param string $label
      * @return  $this
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function addRssList($url, $label): static
+    public function addRssList(string $url, $label): static
     {
         $this->_rssLists[] = new \Maho\DataObject(
             [
@@ -1767,10 +1763,8 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Check whether subtotal should be rendered
-     *
-     * @param \Maho\DataObject $item
      */
-    public function shouldRenderSubTotal($item): bool
+    public function shouldRenderSubTotal(Maho\DataObject $item): bool
     {
         return ($this->_countSubTotals && count($this->_subtotals) > 0 && count($this->getMultipleRows($item)) > 0);
     }
@@ -1804,7 +1798,7 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
      * @param string|bool $value
      * @return bool|$this
      */
-    public function isColumnGrouped($column, $value = null): bool|static
+    public function isColumnGrouped($column, bool|string|null $value = null): bool|static
     {
         if ($value === null) {
             if (is_object($column)) {
@@ -1843,11 +1837,8 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Check whether should render cell
-     *
-     * @param \Maho\DataObject $item
-     * @param Mage_Adminhtml_Block_Widget_Grid_Column $column
      */
-    public function shouldRenderCell($item, $column): bool
+    public function shouldRenderCell(Maho\DataObject $item, Mage_Adminhtml_Block_Widget_Grid_Column $column): bool
     {
         if ($this->isColumnGrouped($column) && $item->getIsEmpty()) {
             return true;
@@ -1860,11 +1851,8 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Check whether should render empty cell
-     *
-     * @param \Maho\DataObject $item
-     * @param Mage_Adminhtml_Block_Widget_Grid_Column $column
      */
-    public function shouldRenderEmptyCell($item, $column): bool
+    public function shouldRenderEmptyCell(Maho\DataObject $item, Mage_Adminhtml_Block_Widget_Grid_Column $column): bool
     {
         return ($item->getIsEmpty() && in_array($column['index'], $this->_groupedColumn));
     }

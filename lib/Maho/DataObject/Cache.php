@@ -243,10 +243,8 @@ class Cache
 
     /**
      * Cleanup by class name for objects of subclasses too
-     *
-     * @param string $class
      */
-    public function deleteByClass($class): void
+    public function deleteByClass(string $class): void
     {
         foreach ($this->_objects as $idx => $object) {
             if ($object instanceof $class) {
@@ -324,7 +322,7 @@ class Cache
      * @param array<string>|string $tags
      * @return array<string, object>
      */
-    public function findByTags($tags): array
+    public function findByTags(array|string $tags): array
     {
         if (is_string($tags)) {
             $tags = [$tags];
@@ -377,7 +375,7 @@ class Cache
      * @param array<string>|string $ids
      * @return array<string, list<array{file: string|null, line: int|null, function: string}>>
      */
-    public function debugByIds($ids): array
+    public function debugByIds(array|string $ids): array
     {
         if (is_string($ids)) {
             $ids = [$ids];

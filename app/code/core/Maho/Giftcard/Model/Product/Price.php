@@ -17,6 +17,7 @@ class Maho_Giftcard_Model_Product_Price extends Mage_Catalog_Model_Product_Type_
      * Get product price
      * Returns minimum possible gift card amount for display
      *
+     * @param Mage_Catalog_Model_Product $product
      * @return float|null
      */
     #[\Override]
@@ -84,6 +85,8 @@ class Maho_Giftcard_Model_Product_Price extends Mage_Catalog_Model_Product_Type_
 
     /**
      * Get final price
+     *
+     * @param Mage_Catalog_Model_Product $product
      */
     #[\Override]
     public function getFinalPrice($qty, $product)

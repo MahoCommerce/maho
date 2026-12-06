@@ -240,12 +240,10 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
     /**
      * Round price considering delta
      *
-     * @param float $price
-     * @param string $type
      * @param bool $negative Indicates if we perform addition (true) or subtraction (false) of rounded value
      * @return float
      */
-    public function roundPrice($price, $type = 'regular', $negative = false)
+    public function roundPrice(float $price, string $type = 'regular', bool $negative = false)
     {
         if ($price) {
             $this->_calculators[$type] ??= Mage::getModel('core/calculator', $this->getStore());

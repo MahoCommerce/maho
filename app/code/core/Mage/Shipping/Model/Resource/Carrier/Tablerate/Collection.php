@@ -93,10 +93,9 @@ class Mage_Shipping_Model_Resource_Carrier_Tablerate_Collection extends Mage_Cor
     /**
      * Add country filter to collection
      *
-     * @param string $countryId
      * @return $this
      */
-    public function setCountryFilter($countryId)
+    public function setCountryFilter(string $countryId)
     {
         return $this->addFieldToFilter('dest_country_id', $countryId);
     }

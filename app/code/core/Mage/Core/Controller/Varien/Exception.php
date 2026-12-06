@@ -58,7 +58,7 @@ class Mage_Core_Controller_Varien_Exception extends Exception
      * @param string $actionName
      * @return $this
      */
-    public function prepareFork($actionName = null): static
+    public function prepareFork(?string $actionName = null): static
     {
         $actionName ??= $this->_defaultActionName;
         $this->_resultCallback = $actionName;

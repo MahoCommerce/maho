@@ -606,10 +606,9 @@ class Mage_Core_Model_App
     /**
      * Check get store
      *
-     * @param string $type
      * @return $this
      */
-    protected function _checkGetStore($type): static
+    protected function _checkGetStore(string $type): static
     {
         if (empty($_GET)) {
             return $this;
@@ -656,10 +655,9 @@ class Mage_Core_Model_App
     /**
      * Check cookie store
      *
-     * @param string $type
      * @return $this
      */
-    protected function _checkCookieStore($type): static
+    protected function _checkCookieStore(string $type): static
     {
         if (!$this->getCookie()->get()) {
             return $this;
@@ -887,10 +885,9 @@ class Mage_Core_Model_App
     /**
      * Redeclare custom error handler
      *
-     * @param   callable|null $handler
      * @return  $this
      */
-    public function setErrorHandler($handler): static
+    public function setErrorHandler(?callable $handler): static
     {
         set_error_handler($handler);
         return $this;
@@ -911,11 +908,9 @@ class Mage_Core_Model_App
     /**
      * Loading part of area data
      *
-     * @param   string $area
-     * @param   string $part
      * @return  $this
      */
-    public function loadAreaPart($area, $part): static
+    public function loadAreaPart(string $area, string $part): static
     {
         $this->getArea($area)->load($part);
         return $this;
@@ -983,11 +978,9 @@ class Mage_Core_Model_App
     /**
      * Retrieve stores array
      *
-     * @param bool $withDefault
-     * @param bool $codeKey
      * @return Mage_Core_Model_Store[]
      */
-    public function getStores($withDefault = false, $codeKey = false): array
+    public function getStores(bool $withDefault = false, bool $codeKey = false): array
     {
         $stores = [];
         foreach ($this->_stores as $store) {
@@ -1173,10 +1166,9 @@ class Mage_Core_Model_App
     /**
      * Retrieve helper object
      *
-     * @param string $name
      * @return Mage_Core_Helper_Abstract
      */
-    public function getHelper($name)
+    public function getHelper(string $name)
     {
         return Mage::helper($name);
     }
@@ -1565,10 +1557,7 @@ class Mage_Core_Model_App
         }
     }
 
-    /**
-     * @param bool $value
-     */
-    public function setUpdateMode($value): void
+    public function setUpdateMode(bool $value): void
     {
         $this->_updateMode = $value;
     }
@@ -1609,10 +1598,9 @@ class Mage_Core_Model_App
     /**
      * Allow or disallow single store mode
      *
-     * @param bool $value
      * @return $this
      */
-    public function setIsSingleStoreModeAllowed($value): static
+    public function setIsSingleStoreModeAllowed(bool $value): static
     {
         $this->_isSingleStoreAllowed = (bool) $value;
         return $this;
@@ -1623,11 +1611,9 @@ class Mage_Core_Model_App
      * can be filtered to contain default store group or not by $withDefault flag
      * depending on flag $codeKey array keys can be group id or group code
      *
-     * @param bool $withDefault
-     * @param bool $codeKey
      * @return Mage_Core_Model_Store_Group[]
      */
-    public function getGroups($withDefault = false, $codeKey = false): array
+    public function getGroups(bool $withDefault = false, bool $codeKey = false): array
     {
         $groups = [];
         if (is_array($this->_groups)) {

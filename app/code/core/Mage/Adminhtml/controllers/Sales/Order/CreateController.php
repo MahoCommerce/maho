@@ -131,7 +131,7 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
      * @param string $action
      * @return $this
      */
-    protected function _processActionData($action = null): static
+    protected function _processActionData(?string $action = null): static
     {
         $eventData = [
             'order_create_model' => $this->_getOrderCreateModel(),

@@ -41,11 +41,8 @@ class Mage_Directory_Model_Resource_Currency extends Mage_Core_Model_Resource_Db
      * Retrieve currency rate (only base=>allowed)
      *
      * Null means there is no rate to convert with, never a rate of one.
-     *
-     * @param Mage_Directory_Model_Currency|string $currencyFrom
-     * @param Mage_Directory_Model_Currency|string $currencyTo
      */
-    public function getRate($currencyFrom, $currencyTo): ?float
+    public function getRate(Mage_Directory_Model_Currency|string $currencyFrom, Mage_Directory_Model_Currency|string $currencyTo): ?float
     {
         $currencyFrom = $this->_currencyCode($currencyFrom);
         $currencyTo   = $this->_currencyCode($currencyTo);
@@ -75,11 +72,8 @@ class Mage_Directory_Model_Resource_Currency extends Mage_Core_Model_Resource_Db
      * Retrieve currency rate (base=>allowed or allowed=>base)
      *
      * Null means there is no rate to convert with, never a rate of one.
-     *
-     * @param Mage_Directory_Model_Currency|string $currencyFrom
-     * @param Mage_Directory_Model_Currency|string $currencyTo
      */
-    public function getAnyRate($currencyFrom, $currencyTo): ?float
+    public function getAnyRate(Mage_Directory_Model_Currency|string $currencyFrom, Mage_Directory_Model_Currency|string $currencyTo): ?float
     {
         $rate = $this->getRate($currencyFrom, $currencyTo);
         if ($rate !== null) {
@@ -197,12 +191,9 @@ class Mage_Directory_Model_Resource_Currency extends Mage_Core_Model_Resource_Db
     /**
      * Retrieve config currency data by config path
      *
-     * @param Mage_Directory_Model_Currency $model
-     * @param string $path
-     *
      * @return array<int, string>
      */
-    public function getConfigCurrencies($model, $path): array
+    public function getConfigCurrencies(Mage_Directory_Model_Currency $model, string $path): array
     {
         $result  = [];
         $config = Mage::app()->getConfig();
@@ -245,7 +236,7 @@ class Mage_Directory_Model_Resource_Currency extends Mage_Core_Model_Resource_Db
      *
      * @return ($currency is array ? array<string, array<string, float>> : array<string, float>)
      */
-    public function getCurrencyRates($currency, array|string $toCurrencies): array
+    public function getCurrencyRates(array|string $currency, array|string $toCurrencies): array
     {
         $rates = [];
         if (is_array($currency)) {

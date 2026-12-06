@@ -155,11 +155,9 @@ class Mage_Core_Model_Resource_Setup
     /**
      * Add table placeholder/table name relation
      *
-     * @param string $tableName
-     * @param string $realTableName
      * @return $this
      */
-    public function setTable($tableName, $realTableName): static
+    public function setTable(string $tableName, string $realTableName): static
     {
         $this->_tables[$tableName] = $realTableName;
         return $this;
@@ -474,10 +472,9 @@ class Mage_Core_Model_Resource_Setup
     /**
      * Run data install scripts
      *
-     * @param string $newVersion
      * @return $this
      */
-    protected function _installData($newVersion): static
+    protected function _installData(string $newVersion): static
     {
         $oldVersion = $this->_modifyResourceDb(self::TYPE_DATA_INSTALL, '', $newVersion);
         $this->_modifyResourceDb(self::TYPE_DATA_UPGRADE, $oldVersion, $newVersion);
@@ -490,10 +487,9 @@ class Mage_Core_Model_Resource_Setup
      * Run data upgrade scripts
      *
      * @param string $oldVersion
-     * @param string $newVersion
      * @return $this
      */
-    protected function _upgradeData($oldVersion, $newVersion): static
+    protected function _upgradeData($oldVersion, string $newVersion): static
     {
         $this->_modifyResourceDb('data-upgrade', $oldVersion, $newVersion);
         $this->_getResource()->setDataVersion($this->_resourceName, $newVersion);
@@ -504,10 +500,9 @@ class Mage_Core_Model_Resource_Setup
     /**
      * Run resource installation file
      *
-     * @param string $newVersion
      * @return $this
      */
-    protected function _installResourceDb($newVersion): static
+    protected function _installResourceDb(string $newVersion): static
     {
         $oldVersion = $this->_modifyResourceDb(self::TYPE_DB_INSTALL, '', $newVersion);
         $this->_modifyResourceDb(self::TYPE_DB_UPGRADE, $oldVersion, $newVersion);
@@ -520,10 +515,9 @@ class Mage_Core_Model_Resource_Setup
      * Run resource upgrade files from $oldVersion to $newVersion
      *
      * @param string $oldVersion
-     * @param string $newVersion
      * @return $this
      */
-    protected function _upgradeResourceDb($oldVersion, $newVersion): static
+    protected function _upgradeResourceDb($oldVersion, string $newVersion): static
     {
         $this->_modifyResourceDb(self::TYPE_DB_UPGRADE, $oldVersion, $newVersion);
         $this->_getResource()->setDbVersion($this->_resourceName, $newVersion);
@@ -534,11 +528,10 @@ class Mage_Core_Model_Resource_Setup
     /**
      * Roll back resource
      *
-     * @param string $newVersion
      * @param string $oldVersion
      * @return $this
      */
-    protected function _rollbackResourceDb($newVersion, $oldVersion): static
+    protected function _rollbackResourceDb(string $newVersion, $oldVersion): static
     {
         $this->_modifyResourceDb(self::TYPE_DB_ROLLBACK, $newVersion, $oldVersion);
         return $this;
@@ -550,7 +543,7 @@ class Mage_Core_Model_Resource_Setup
      * @param string $version existing resource version
      * @return $this
      */
-    protected function _uninstallResourceDb($version): static
+    protected function _uninstallResourceDb(string $version): static
     {
         $this->_modifyResourceDb(self::TYPE_DB_UNINSTALL, $version, '');
         return $this;
@@ -681,7 +674,7 @@ class Mage_Core_Model_Resource_Setup
      * @throws Mage_Core_Exception
      */
 
-    protected function _modifyResourceDb($actionType, $fromVersion, $toVersion): string|false
+    protected function _modifyResourceDb(string $actionType, $fromVersion, $toVersion): string|false
     {
         $files = match ($actionType) {
             self::TYPE_DB_INSTALL, self::TYPE_DB_UPGRADE => $this->_getAvailableDbFiles($actionType, $fromVersion, $toVersion),
@@ -786,15 +779,13 @@ class Mage_Core_Model_Resource_Setup
     /**
      * Retrieve row or field from table by id or string and parent id
      *
-     * @param string $table
-     * @param string $idField
      * @param string|int $id
      * @param string $field
      * @param string $parentField
      * @param string|int $parentId
      * @return mixed|boolean
      */
-    public function getTableRow($table, $idField, $id, $field = null, $parentField = null, $parentId = 0)
+    public function getTableRow(string $table, string $idField, $id, $field = null, ?string $parentField = null, $parentId = 0)
     {
         if (str_contains($table, '/')) {
             $table = $this->getTable($table);
@@ -822,14 +813,10 @@ class Mage_Core_Model_Resource_Setup
     /**
      * Delete table row
      *
-     * @param string $table
-     * @param string $idField
      * @param int|string $id
-     * @param null|string $parentField
-     * @param int|string $parentId
      * @return $this
      */
-    public function deleteTableRow($table, $idField, $id, $parentField = null, $parentId = 0): static
+    public function deleteTableRow(string $table, string $idField, $id, ?string $parentField = null, int|string $parentId = 0): static
     {
         if (str_contains($table, '/')) {
             $table = $this->getTable($table);
@@ -888,10 +875,8 @@ class Mage_Core_Model_Resource_Setup
 
     /**
      * Check is table exists
-     *
-     * @param string $table
      */
-    public function tableExists($table): bool
+    public function tableExists(string $table): bool
     {
         if (str_contains($table, '/')) {
             $table = $this->getTable($table);
@@ -919,11 +904,10 @@ class Mage_Core_Model_Resource_Setup
     /**
      * Delete config field values
      *
-     * @param string $path
      * @param string $scope (default|stores|websites|config)
      * @return $this
      */
-    public function deleteConfigData($path, $scope = null): static
+    public function deleteConfigData(string $path, ?string $scope = null): static
     {
         $where = ['path = ?' => $path];
         if (!is_null($scope)) {

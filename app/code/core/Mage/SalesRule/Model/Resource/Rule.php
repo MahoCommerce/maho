@@ -153,12 +153,9 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
     /**
      * Retrieve coupon/rule uses for specified customer
      *
-     * @param Mage_SalesRule_Model_Rule $rule
-     * @param int $customerId
-     *
      * @return string
      */
-    public function getCustomerUses($rule, $customerId)
+    public function getCustomerUses(Mage_SalesRule_Model_Rule $rule, int $customerId)
     {
         $read = $this->_getReadAdapter();
         $select = $read->select()->from($this->getTable('rule_customer'), ['cnt' => 'count(*)'])
@@ -229,11 +226,9 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
     /**
      * Get rule label by specific store id
      *
-     * @param int $ruleId
-     * @param int $storeId
      * @return string
      */
-    public function getStoreLabel($ruleId, $storeId)
+    public function getStoreLabel(int $ruleId, int $storeId)
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getTable('salesrule/label'), 'label')
@@ -266,10 +261,9 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
      * Save product attributes currently used in conditions and actions of rule
      *
      * @param Mage_SalesRule_Model_Rule $rule
-     * @param mixed $attributes
      * @return $this
      */
-    public function setActualProductAttributes($rule, $attributes): static
+    public function setActualProductAttributes($rule, mixed $attributes): static
     {
         $write = $this->_getWriteAdapter();
         $write->delete($this->getTable('salesrule/product_attribute'), ['rule_id=?' => $rule->getId()]);

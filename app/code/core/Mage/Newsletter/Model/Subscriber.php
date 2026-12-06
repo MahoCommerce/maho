@@ -355,10 +355,9 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
     /**
      * Saving customer subscription status
      *
-     * @param   Mage_Customer_Model_Customer $customer
      * @return  $this
      */
-    public function subscribeCustomer($customer): static
+    public function subscribeCustomer(Mage_Customer_Model_Customer $customer): static
     {
         $this->loadByCustomer($customer);
 

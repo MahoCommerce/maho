@@ -39,90 +39,72 @@ class Mage_Sales_Helper_Data extends Mage_Core_Helper_Data
 
     /**
      * Check allow to send new order confirmation email
-     *
-     * @param mixed $store
      */
-    public function canSendNewOrderConfirmationEmail($store = null): bool
+    public function canSendNewOrderConfirmationEmail(mixed $store = null): bool
     {
         return Mage::getStoreConfigFlag(Mage_Sales_Model_Order::XML_PATH_EMAIL_ENABLED, $store);
     }
 
     /**
      * Check allow to send new order email
-     *
-     * @param mixed $store
      */
-    public function canSendNewOrderEmail($store = null): bool
+    public function canSendNewOrderEmail(mixed $store = null): bool
     {
         return $this->canSendNewOrderConfirmationEmail($store);
     }
 
     /**
      * Check allow to send order comment email
-     *
-     * @param mixed $store
      */
-    public function canSendOrderCommentEmail($store = null): bool
+    public function canSendOrderCommentEmail(mixed $store = null): bool
     {
         return Mage::getStoreConfigFlag(Mage_Sales_Model_Order::XML_PATH_UPDATE_EMAIL_ENABLED, $store);
     }
 
     /**
      * Check allow to send new shipment email
-     *
-     * @param mixed $store
      */
-    public function canSendNewShipmentEmail($store = null): bool
+    public function canSendNewShipmentEmail(mixed $store = null): bool
     {
         return Mage::getStoreConfigFlag(Mage_Sales_Model_Order_Shipment::XML_PATH_EMAIL_ENABLED, $store);
     }
 
     /**
      * Check allow to send shipment comment email
-     *
-     * @param mixed $store
      */
-    public function canSendShipmentCommentEmail($store = null): bool
+    public function canSendShipmentCommentEmail(mixed $store = null): bool
     {
         return Mage::getStoreConfigFlag(Mage_Sales_Model_Order_Shipment::XML_PATH_UPDATE_EMAIL_ENABLED, $store);
     }
 
     /**
      * Check allow to send new invoice email
-     *
-     * @param mixed $store
      */
-    public function canSendNewInvoiceEmail($store = null): bool
+    public function canSendNewInvoiceEmail(mixed $store = null): bool
     {
         return Mage::getStoreConfigFlag(Mage_Sales_Model_Order_Invoice::XML_PATH_EMAIL_ENABLED, $store);
     }
 
     /**
      * Check allow to send invoice comment email
-     *
-     * @param mixed $store
      */
-    public function canSendInvoiceCommentEmail($store = null): bool
+    public function canSendInvoiceCommentEmail(mixed $store = null): bool
     {
         return Mage::getStoreConfigFlag(Mage_Sales_Model_Order_Invoice::XML_PATH_UPDATE_EMAIL_ENABLED, $store);
     }
 
     /**
      * Check allow to send new creditmemo email
-     *
-     * @param mixed $store
      */
-    public function canSendNewCreditmemoEmail($store = null): bool
+    public function canSendNewCreditmemoEmail(mixed $store = null): bool
     {
         return Mage::getStoreConfigFlag(Mage_Sales_Model_Order_Creditmemo::XML_PATH_EMAIL_ENABLED, $store);
     }
 
     /**
      * Check allow to send creditmemo comment email
-     *
-     * @param mixed $store
      */
-    public function canSendCreditmemoCommentEmail($store = null): bool
+    public function canSendCreditmemoCommentEmail(mixed $store = null): bool
     {
         return Mage::getStoreConfigFlag(Mage_Sales_Model_Order_Creditmemo::XML_PATH_UPDATE_EMAIL_ENABLED, $store);
     }

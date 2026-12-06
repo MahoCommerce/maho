@@ -138,7 +138,7 @@ class DataObject implements ArrayAccess, JsonSerializable
      * @param boolean $isDeleted
      * @return boolean
      */
-    public function isDeleted($isDeleted = null)
+    public function isDeleted(?bool $isDeleted = null)
     {
         $result = $this->_isDeleted;
         if (!is_null($isDeleted)) {
@@ -282,7 +282,7 @@ class DataObject implements ArrayAccess, JsonSerializable
      * @param string $key
      * @return $this
      */
-    public function unsetOldData($key = null): static
+    public function unsetOldData(?string $key = null): static
     {
         if (is_null($key)) {
             foreach (array_keys($this->_oldFieldsMap) as $key) {
@@ -364,10 +364,9 @@ class DataObject implements ArrayAccess, JsonSerializable
     /**
      * Get object data by particular key
      *
-     * @param string $key
      * @return mixed
      */
-    public function getDataByKey($key)
+    public function getDataByKey(string $key)
     {
         return $this->_getData($key);
     }
@@ -420,11 +419,9 @@ class DataObject implements ArrayAccess, JsonSerializable
     /**
      * Fast get data or set default if value is not available
      *
-     * @param string $key
-     * @param mixed $default
      * @return mixed
      */
-    public function getDataSetDefault($key, $default)
+    public function getDataSetDefault(string $key, mixed $default)
     {
         $this->_data[$key] ??= $default;
         return $this->_data[$key];
@@ -530,11 +527,8 @@ class DataObject implements ArrayAccess, JsonSerializable
      * Public wrapper for __toXml
      *
      * @param list<string> $arrAttributes
-     * @param string $rootName
-     * @param bool $addOpenTag
-     * @param bool $addCdata
      */
-    public function toXml(array $arrAttributes = [], $rootName = 'item', $addOpenTag = false, $addCdata = true): string
+    public function toXml(array $arrAttributes = [], string $rootName = 'item', bool $addOpenTag = false, bool $addCdata = true): string
     {
         return $this->__toXml($arrAttributes, $rootName, $addOpenTag, $addCdata);
     }
@@ -609,10 +603,9 @@ class DataObject implements ArrayAccess, JsonSerializable
      *
      * Will use $format as an template and substitute {{key}} for attributes
      *
-     * @param string $format
      * @return string
      */
-    public function toString($format = '')
+    public function toString(string $format = '')
     {
         if (empty($format)) {
             $str = implode(', ', $this->getData());
@@ -763,10 +756,9 @@ class DataObject implements ArrayAccess, JsonSerializable
     /**
      * Clears data changes status
      *
-     * @param boolean $value
      * @return $this
      */
-    public function setDataChanges($value): static
+    public function setDataChanges(bool $value): static
     {
         $this->_hasDataChanges = (bool) $value;
         return $this;
@@ -855,7 +847,7 @@ class DataObject implements ArrayAccess, JsonSerializable
     /**
      * @param string $field
      */
-    public function isDirty($field = null): bool
+    public function isDirty(?string $field = null): bool
     {
         if (empty($this->_dirty)) {
             return false;

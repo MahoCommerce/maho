@@ -141,10 +141,8 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * Load website configuration
-     *
-     * @param   string $code
      */
-    public function loadConfig($code): static
+    public function loadConfig(string $code): static
     {
         if (!Mage::getConfig()->getNode('websites')) {
             return $this;

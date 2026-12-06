@@ -245,10 +245,9 @@ class Mage_Sales_Model_Resource_Report_Bestsellers extends Mage_Sales_Model_Reso
     /**
      * Aggregate Orders data for default store
      *
-     * @param Maho\Db\Select|null $subSelect
      * @return $this
      */
-    protected function _aggregateDefault($subSelect = null): static
+    protected function _aggregateDefault(?Maho\Db\Select $subSelect = null): static
     {
         $adapter    = $this->_getWriteAdapter();
         $select     = $adapter->select();

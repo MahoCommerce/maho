@@ -35,6 +35,9 @@ class LocalFileUploader extends \Mage_Core_Model_File_Uploader
         $this->_fileExists = true;
     }
 
+    /**
+     * @param string $destPath
+     */
     #[\Override]
     protected function _moveFile($tmpPath, $destPath): bool
     {

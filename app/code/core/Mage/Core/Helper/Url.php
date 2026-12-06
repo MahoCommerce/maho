@@ -164,7 +164,7 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
      * @param string $url
      * @param array<string, string> $param the value of each query parameter, by name
      */
-    public function addRequestParam($url, $param): string
+    public function addRequestParam($url, array $param): string
     {
         $startDelimiter = (str_contains($url, '?')) ? '&' : '?';
 
@@ -190,12 +190,9 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
     /**
      * Remove query parameter from url
      *
-     * @param string $url
-     * @param string $paramKey
-     * @param bool $caseSensitive
      * @return string
      */
-    public function removeRequestParam($url, $paramKey, $caseSensitive = false)
+    public function removeRequestParam(string $url, string $paramKey, bool $caseSensitive = false)
     {
         if (!str_contains($url, '?')) {
             return $url;

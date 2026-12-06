@@ -57,7 +57,7 @@ class Mage_Rating_Model_Rating extends Mage_Core_Model_Abstract
      * @param int $customerId
      * @return $this
      */
-    public function addOptionVote($optionId, $entityPkValue, $customerId = null): static
+    public function addOptionVote($optionId, $entityPkValue, ?int $customerId = null): static
     {
         Mage::getModel('rating/rating_option')->setOptionId((int) $optionId)
             ->setRatingId($this->getId())
@@ -69,10 +69,9 @@ class Mage_Rating_Model_Rating extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param int $optionId
      * @return $this
      */
-    public function updateOptionVote($optionId): static
+    public function updateOptionVote(int $optionId): static
     {
         Mage::getModel('rating/rating_option')->setOptionId((int) $optionId)
             ->setVoteId($this->getVoteId())

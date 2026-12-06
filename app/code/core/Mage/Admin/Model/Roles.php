@@ -78,20 +78,15 @@ class Mage_Admin_Model_Roles extends Mage_Core_Model_Abstract
     /**
      * Build resources array process
      *
-     * @param  null|string $parentName
-     * @param  null|int $level
-     * @param  null|bool $represent2Darray
-     * @param  bool $rawNodes
-     * @param  string $module
      * @return ($rawNodes is true ? \Maho\Simplexml\Element : ($represent2Darray is null ? array<string, array{name: string, level: int}> : list<string>))
      */
     protected function _buildResourcesArray(
         ?\Maho\Simplexml\Element $resource = null,
-        $parentName = null,
-        $level = 0,
-        $represent2Darray = null,
-        $rawNodes = false,
-        $module = 'adminhtml',
+        ?string $parentName = null,
+        ?int $level = 0,
+        ?bool $represent2Darray = null,
+        bool $rawNodes = false,
+        string $module = 'adminhtml',
     ) {
         static $result;
         if (is_null($resource)) {

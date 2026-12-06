@@ -365,10 +365,9 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
     /**
      * Use Content-Disposition: attachment
      *
-     * @param mixed $store
      * @return bool
      */
-    public function getContentDisposition($store = null)
+    public function getContentDisposition(mixed $store = null)
     {
         return Mage::getStoreConfig(self::XML_PATH_CONTENT_DISPOSITION, $store);
     }

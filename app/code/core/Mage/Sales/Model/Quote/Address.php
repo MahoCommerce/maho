@@ -961,11 +961,9 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
     /**
      * Add amount total amount value
      *
-     * @param   string $code
-     * @param   float $amount
      * @return  $this
      */
-    public function addTotalAmount($code, $amount): static
+    public function addTotalAmount(string $code, float $amount): static
     {
         $amount = $this->getTotalAmount($code) + $amount;
         $this->setTotalAmount($code, $amount);
@@ -975,11 +973,9 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
     /**
      * Add amount total amount value in base store currency
      *
-     * @param   string $code
-     * @param   float $amount
      * @return  $this
      */
-    public function addBaseTotalAmount($code, $amount): static
+    public function addBaseTotalAmount(string $code, float $amount): static
     {
         $amount = $this->getBaseTotalAmount($code) + $amount;
         $this->setBaseTotalAmount($code, $amount);

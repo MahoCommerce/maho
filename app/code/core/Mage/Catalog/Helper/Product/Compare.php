@@ -134,20 +134,16 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
 
     /**
      * Retrieve add to wishlist url
-     *
-     * @param Mage_Catalog_Model_Product $product
      */
-    public function getAddToWishlistUrl($product): string
+    public function getAddToWishlistUrl(Mage_Catalog_Model_Product $product): string
     {
         return $this->getAddToWishlistUrlCustom($product);
     }
 
     /**
      * Retrieve add to cart url
-     *
-     * @param Mage_Catalog_Model_Product $product
      */
-    public function getAddToCartUrl($product): string
+    public function getAddToCartUrl(Mage_Catalog_Model_Product $product): string
     {
         return $this->getAddToCartUrlCustom($product);
     }
@@ -216,10 +212,9 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
     /**
      * Calculate cache product compare collection
      *
-     * @param  bool $logout
      * @return $this
      */
-    public function calculate($logout = false): static
+    public function calculate(bool $logout = false): static
     {
         // first visit
         if (!$this->_catalogSession->hasCatalogCompareItemsCount() && !$this->_customerId) {
@@ -294,9 +289,8 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
      * Retrieve url for adding product to conpare list with or without Form Key
      *
      * @param Mage_Catalog_Model_Product $product
-     * @param bool $addFormKey
      */
-    public function getAddUrlCustom($product, $addFormKey = true): string
+    public function getAddUrlCustom($product, bool $addFormKey = true): string
     {
         if (!$this->isEnabled()) {
             return '';
@@ -310,11 +304,8 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
 
     /**
      * Retrieve add to wishlist url with or without Form Key
-     *
-     * @param Mage_Catalog_Model_Product $product
-     * @param bool $addFormKey
      */
-    public function getAddToWishlistUrlCustom($product, $addFormKey = true): string
+    public function getAddToWishlistUrlCustom(Mage_Catalog_Model_Product $product, bool $addFormKey = true): string
     {
         $beforeCompareUrl = $this->_catalogSession->getBeforeCompareUrl();
         $params = $this->_getUrlCustomParams($product, $addFormKey, $beforeCompareUrl);
@@ -326,9 +317,8 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
      * Retrieve add to cart url with or without Form Key
      *
      * @param Mage_Catalog_Model_Product $product
-     * @param bool $addFormKey
      */
-    public function getAddToCartUrlCustom($product, $addFormKey = true): string
+    public function getAddToCartUrlCustom($product, bool $addFormKey = true): string
     {
         $beforeCompareUrl = $this->_catalogSession->getBeforeCompareUrl();
         $params = [

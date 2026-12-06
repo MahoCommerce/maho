@@ -460,10 +460,8 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve quote address by type
-     *
-     * @param   string $type
      */
-    protected function _getAddressByType($type): Mage_Sales_Model_Quote_Address
+    protected function _getAddressByType(string $type): Mage_Sales_Model_Quote_Address
     {
         foreach ($this->getAddressesCollection() as $address) {
             if ($address->getAddressType() == $type && !$address->isDeleted()) {
@@ -569,10 +567,9 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param int $addressId
      * @return $this
      */
-    public function removeAddress($addressId): static
+    public function removeAddress(int $addressId): static
     {
         foreach ($this->getAddressesCollection() as $address) {
             if ($address->getId() == $addressId) {
@@ -1401,10 +1398,9 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     /**
      * Sets flag, whether this quote has some error associated with it.
      *
-     * @param bool $flag
      * @return $this
      */
-    protected function _setHasError($flag)
+    protected function _setHasError(bool $flag)
     {
         return $this->setData('has_error', $flag);
     }
@@ -1453,7 +1449,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      * @param \Maho\DataObject|null $additionalData Any additional data, that caller would like to store
      * @return $this
      */
-    public function addErrorInfo($type = 'error', $origin = null, $code = null, $message = null, $additionalData = null): static
+    public function addErrorInfo(string $type = 'error', ?string $origin = null, ?int $code = null, ?string $message = null, ?Maho\DataObject $additionalData = null): static
     {
         $this->_errorInfoGroups[$type] ??= Mage::getModel('sales/status_list');
 
@@ -1502,11 +1498,10 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     /**
      * Removes message by text
      *
-     * @param string $type
      * @param string $text
      * @return $this
      */
-    public function removeMessageByText($type, $text): static
+    public function removeMessageByText(string $type, $text): static
     {
         $messages = $this->getData('messages');
         $messages ??= [];

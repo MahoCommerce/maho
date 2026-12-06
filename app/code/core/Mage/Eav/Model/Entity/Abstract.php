@@ -249,10 +249,9 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      *
      * Accepts config node or name of entity type
      *
-     * @param string|Mage_Eav_Model_Entity_Type $type
      * @return $this
      */
-    public function setType($type): static
+    public function setType(Mage_Eav_Model_Entity_Type|string $type): static
     {
         $this->_type = Mage::getSingleton('eav/config')->getEntityType($type);
         return $this;
@@ -443,7 +442,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * @param bool $flag
      * @return bool
      */
-    public function isPartialLoad($flag = null)
+    public function isPartialLoad(?bool $flag = null)
     {
         $result = $this->_isPartialLoad;
         if ($flag !== null) {
@@ -458,7 +457,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * @param bool $flag
      * @return bool
      */
-    public function isPartialSave($flag = null)
+    public function isPartialSave(?bool $flag = null)
     {
         $result = $this->_isPartialSave;
         if ($flag !== null) {
@@ -570,12 +569,11 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * if $method is in format "part/method" will run method on specified part
      * for example: $this->walkAttributes('backend/validate');
      *
-     * @param string $partMethod
      * @param list<TModel> $args
      * @return ($partMethod is 'backend/validate' ? array<string, Mage_Eav_Model_Entity_Attribute_Backend_Abstract|bool|string> : array<string, mixed>) The result of the method of each attribute, by attribute code
      * @throws Mage_Eav_Model_Entity_Attribute_Exception
      */
-    public function walkAttributes($partMethod, array $args = [])
+    public function walkAttributes(string $partMethod, array $args = [])
     {
         $methodArr = explode('/', $partMethod);
         $part = '';
@@ -821,10 +819,8 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
 
     /**
      * Check attribute unique value
-     *
-     * @param \Maho\DataObject $object
      */
-    public function checkAttributeUniqueValue(Mage_Eav_Model_Entity_Attribute_Abstract $attribute, $object): bool
+    public function checkAttributeUniqueValue(Mage_Eav_Model_Entity_Attribute_Abstract $attribute, Maho\DataObject $object): bool
     {
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select();
@@ -992,10 +988,9 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * Retrieve select object for loading base entity row
      *
      * @param TModel $object
-     * @param   mixed $rowId
      * @return  Maho\Db\Select
      */
-    protected function _getLoadRowSelect($object, $rowId)
+    protected function _getLoadRowSelect($object, mixed $rowId)
     {
         return $this->_getReadAdapter()->select()
             ->from($this->getEntityTable())
@@ -1201,7 +1196,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * @param mixed $v  New value of the attribute. Can be used in subclasses.
      * @param array<string, mixed> $origData
      */
-    protected function _canUpdateAttribute(Mage_Eav_Model_Entity_Attribute_Abstract $attribute, $v, array &$origData): bool
+    protected function _canUpdateAttribute(Mage_Eav_Model_Entity_Attribute_Abstract $attribute, mixed $v, array &$origData): bool
     {
         return array_key_exists((string) $attribute->getAttributeCode(), $origData);
     }
@@ -1226,10 +1221,9 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * Prepare static value for save
      *
      * @param string $key
-     * @param mixed $value
      * @return mixed
      */
-    protected function _prepareStaticValue($key, $value)
+    protected function _prepareStaticValue($key, mixed $value)
     {
         $fieldProp = $this->_getStaticFieldProperties($key);
 
@@ -1341,10 +1335,9 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      *
      * @param \Maho\DataObject $object
      * @param   Mage_Eav_Model_Entity_Attribute_Abstract $attribute
-     * @param   mixed $value
      * @return  $this
      */
-    protected function _insertAttribute($object, $attribute, $value)
+    protected function _insertAttribute($object, $attribute, mixed $value)
     {
         return $this->_saveAttribute($object, $attribute, $value);
     }
@@ -1354,11 +1347,9 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      *
      * @param \Maho\DataObject $object
      * @param   Mage_Eav_Model_Entity_Attribute_Abstract $attribute
-     * @param   mixed $valueId
-     * @param   mixed $value
      * @return  $this
      */
-    protected function _updateAttribute($object, $attribute, $valueId, $value)
+    protected function _updateAttribute($object, $attribute, mixed $valueId, mixed $value)
     {
         return $this->_saveAttribute($object, $attribute, $value);
     }
@@ -1370,10 +1361,9 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      *
      * @param Mage_Core_Model_Abstract|\Maho\DataObject $object
      * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
-     * @param mixed $value
      * @return $this
      */
-    protected function _saveAttribute($object, $attribute, $value)
+    protected function _saveAttribute($object, $attribute, mixed $value)
     {
         $table = $attribute->getBackend()->getTable();
         $this->_attributeValuesToSave[$table] ??= [];
@@ -1424,10 +1414,9 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
     /**
      * Prepare value for save
      *
-     * @param mixed $value
      * @return mixed
      */
-    protected function _prepareValueForSave($value, Mage_Eav_Model_Entity_Attribute_Abstract $attribute)
+    protected function _prepareValueForSave(mixed $value, Mage_Eav_Model_Entity_Attribute_Abstract $attribute)
     {
         if ($attribute->getBackendType() === 'decimal') {
             return Mage::app()->getLocale()->getNumber($value);
@@ -1671,10 +1660,8 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
 
     /**
      * Check is attribute value empty
-     *
-     * @param mixed $value
      */
-    protected function _isAttributeValueEmpty(Mage_Eav_Model_Entity_Attribute_Abstract $attribute, $value): bool
+    protected function _isAttributeValueEmpty(Mage_Eav_Model_Entity_Attribute_Abstract $attribute, mixed $value): bool
     {
         return $attribute->isValueEmpty($value);
     }

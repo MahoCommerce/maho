@@ -82,10 +82,9 @@ class Mage_Directory_Model_Resource_Region_Collection extends Mage_Core_Model_Re
     /**
      * Filter by country code (ISO 3)
      *
-     * @param string $countryCode
      * @return $this
      */
-    public function addCountryCodeFilter($countryCode): static
+    public function addCountryCodeFilter(string $countryCode): static
     {
         $this->getSelect()
             ->joinLeft(
@@ -103,7 +102,7 @@ class Mage_Directory_Model_Resource_Region_Collection extends Mage_Core_Model_Re
      * @param string|array<string> $regionCode
      * @return $this
      */
-    public function addRegionCodeFilter($regionCode): static
+    public function addRegionCodeFilter(array|string $regionCode): static
     {
         if (!empty($regionCode)) {
             if (is_array($regionCode)) {
@@ -139,7 +138,7 @@ class Mage_Directory_Model_Resource_Region_Collection extends Mage_Core_Model_Re
      * @param string|array<string> $region
      * @return $this
      */
-    public function addRegionCodeOrNameFilter($region): static
+    public function addRegionCodeOrNameFilter(array|string $region): static
     {
         if (!empty($region)) {
             $condition = is_array($region) ? ['in' => $region] : $region;

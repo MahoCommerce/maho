@@ -105,10 +105,9 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
      * Set scope visibility
      * Search value only in scope or search value in scope and global
      *
-     * @param bool $flag
      * @return $this
      */
-    public function setRequestScopeOnly($flag): static
+    public function setRequestScopeOnly(bool $flag): static
     {
         $this->_requestScopeOnly = (bool) $flag;
         return $this;
@@ -156,7 +155,7 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
      * @param string $index
      * @return mixed
      */
-    public function getExtractedData($index = null)
+    public function getExtractedData(?string $index = null)
     {
         if (!is_null($index)) {
             return $this->_extractedData[$index] ?? null;
@@ -249,10 +248,9 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
     /**
      * Get/Set/Reset date filter format
      *
-     * @param string|null|false $format
      * @return $this|string
      */
-    protected function _dateFilterFormat($format = null)
+    protected function _dateFilterFormat(false|string|null $format = null)
     {
         if (is_null($format)) {
             $this->_dateFilterFormat ??= Mage_Core_Model_Locale::FORMAT_TYPE_SHORT;

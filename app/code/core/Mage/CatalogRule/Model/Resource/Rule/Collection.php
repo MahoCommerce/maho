@@ -42,10 +42,9 @@ class Mage_CatalogRule_Model_Resource_Rule_Collection extends Mage_Rule_Model_Re
     /**
      * Find product attribute in conditions or actions
      *
-     * @param string $attributeCode
      * @return $this
      */
-    public function addAttributeInConditionFilter($attributeCode): static
+    public function addAttributeInConditionFilter(string $attributeCode): static
     {
         $adapter = $this->getConnection();
         $field = (string) $this->_getMappedField('conditions_serialized');

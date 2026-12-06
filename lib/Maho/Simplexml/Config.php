@@ -126,10 +126,9 @@ class Config
     /**
      * Returns nodes found by xpath expression
      *
-     * @param string $xpath
      * @return Element[]|false
      */
-    public function getXpath($xpath)
+    public function getXpath(string $xpath)
     {
         if (empty($this->_xml)) {
             return false;
@@ -157,10 +156,9 @@ class Config
     }
 
     /**
-     * @param boolean $flag
      * @return $this
      */
-    public function setCacheSaved($flag): static
+    public function setCacheSaved(bool $flag): static
     {
         $this->_cacheSaved = $flag;
         return $this;
@@ -175,10 +173,9 @@ class Config
     }
 
     /**
-     * @param string $id
      * @return $this
      */
-    public function setCacheId($id): static
+    public function setCacheId(string $id): static
     {
         $this->_cacheId = $id;
         return $this;
@@ -196,7 +193,7 @@ class Config
      * @param list<string> $tags
      * @return $this
      */
-    public function setCacheTags($tags): static
+    public function setCacheTags(array $tags): static
     {
         $this->_cacheTags = $tags;
         return $this;
@@ -211,10 +208,9 @@ class Config
     }
 
     /**
-     * @param int|null $lifetime
      * @return $this
      */
-    public function setCacheLifetime($lifetime): static
+    public function setCacheLifetime(?int $lifetime): static
     {
         $this->_cacheLifetime = $lifetime;
         return $this;
@@ -316,7 +312,7 @@ class Config
      * @param list<string>|null $tags
      * @return $this
      */
-    public function saveCache($tags = null): static
+    public function saveCache(?array $tags = null): static
     {
         if ($this->getCacheSaved()) {
             return $this;
@@ -447,10 +443,8 @@ class Config
 
     /**
      * Imports DOM node
-     *
-     * @param \DOMNode $dom
      */
-    public function loadDom($dom): bool
+    public function loadDom(\DOMNode $dom): bool
     {
         /** @var Element|null $xml */
         $xml = simplexml_import_dom($dom, $this->_elementClass);
@@ -509,10 +503,9 @@ class Config
     }
 
     /**
-     * @param boolean $overwrite
      * @return $this
      */
-    public function extend(Config $config, $overwrite = true): static
+    public function extend(Config $config, bool $overwrite = true): static
     {
         $this->getNode()->extend($config->getNode(), $overwrite);
         return $this;

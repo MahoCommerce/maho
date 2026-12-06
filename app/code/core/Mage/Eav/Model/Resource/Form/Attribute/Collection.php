@@ -72,10 +72,9 @@ class Mage_Eav_Model_Resource_Form_Attribute_Collection extends Mage_Core_Model_
     /**
      * Set current store to collection
      *
-     * @param Mage_Core_Model_Store|string|int $store
      * @return $this
      */
-    public function setStore($store): static
+    public function setStore(Mage_Core_Model_Store|int|string $store): static
     {
         $this->_store = Mage::app()->getStore($store);
         return $this;
@@ -122,10 +121,9 @@ class Mage_Eav_Model_Resource_Form_Attribute_Collection extends Mage_Core_Model_
     /**
      * Add Form Code filter to collection
      *
-     * @param string $code
      * @return $this
      */
-    public function addFormCodeFilter($code)
+    public function addFormCodeFilter(string $code)
     {
         return $this->addFieldToFilter('main_table.form_code', $code);
     }

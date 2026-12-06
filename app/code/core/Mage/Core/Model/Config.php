@@ -556,7 +556,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * @return $this
      */
     #[\Override]
-    public function saveCache($tags = []): static
+    public function saveCache(?array $tags = []): static
     {
         if (!Mage::app()->useCache('config')) {
             return $this;
@@ -618,10 +618,9 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Load config section cached data
      *
-     * @param string $sectionName
      * @return false|SimpleXMLElement
      */
-    protected function _loadSectionCache($sectionName): false|\SimpleXMLElement
+    protected function _loadSectionCache(string $sectionName): false|\SimpleXMLElement
     {
         $cacheId = $this->getCacheId() . '_' . $sectionName;
         $xmlString = $this->_loadCache($cacheId);
@@ -988,11 +987,9 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * Determine whether provided name begins from any available modules, according to namespaces priority
      * If matched, returns as the matched module "factory" name or a fully qualified module name
      *
-     * @param string $name
-     * @param bool $asFullModuleName
      * @return string
      */
-    public function determineOmittedNamespace($name, $asFullModuleName = false)
+    public function determineOmittedNamespace(string $name, bool $asFullModuleName = false)
     {
         if ($this->_moduleNamespaces === null) {
             $this->_moduleNamespaces = [];
@@ -1149,12 +1146,11 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      *
      * If $moduleName is specified retrieves specific value for the module.
      *
-     * @param string $type
      * @return string
      * @throws Mage_Core_Exception
      */
     #[\Deprecated(message: 'in favor of Mage_Core_Model_Config_Options')]
-    public function getBaseDir($type = 'base')
+    public function getBaseDir(string $type = 'base')
     {
         return $this->getOptions()->getDir($type);
     }
@@ -1163,10 +1159,9 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * Get temporary data directory name
      *
      * @param   string $path
-     * @param   string $type
      * @return  false|string
      */
-    public function getVarDir($path = null, $type = 'var'): false|string
+    public function getVarDir(?string $path = null, string $type = 'var'): false|string
     {
         $dir = Mage::getBaseDir($type) . ($path !== null ? DS . $path : '');
         if (!$this->createDirIfNotExists($dir)) {
@@ -1175,10 +1170,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
         return $dir;
     }
 
-    /**
-     * @param string $dir
-     */
-    public function createDirIfNotExists($dir): bool
+    public function createDirIfNotExists(string $dir): bool
     {
         return $this->getOptions()->createDirIfNotExists($dir);
     }
@@ -1186,10 +1178,9 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Get module directory by directory type
      *
-     * @param   string $type
      * @param   string $moduleName
      */
-    public function getModuleDir($type, $moduleName): string
+    public function getModuleDir(string $type, $moduleName): string
     {
         $codePool = (string) $this->getModuleConfig($moduleName)->codePool;
         $dir = $this->getOptions()->getCodeDir() . DS . $codePool . DS . uc_words($moduleName, DS);
@@ -1222,10 +1213,8 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Load event observers for an area (front, admin)
-     *
-     * @param   string $area
      */
-    public function loadEventObservers($area): bool
+    public function loadEventObservers(string $area): bool
     {
         $events = $this->getNode("$area/events");
         if ($events) {
@@ -1282,7 +1271,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * @param   string $groupRootNode optional config path for group config
      * @return  string
      */
-    public function getGroupedClassName($groupType, $classAlias, $groupRootNode = null)
+    public function getGroupedClassName(string $groupType, string $classAlias, ?string $groupRootNode = null)
     {
         if (empty($groupRootNode)) {
             $groupRootNode = 'global/' . $groupType . 's';
@@ -1327,10 +1316,9 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Retrieve block class name
      *
-     * @param string $blockType
      * @return string
      */
-    public function getBlockClassName($blockType)
+    public function getBlockClassName(string $blockType)
     {
         if (!str_contains($blockType, '/')) {
             return $blockType;
@@ -1341,10 +1329,9 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Retrieve helper class name
      *
-     * @param string $helperAlias
      * @return string
      */
-    public function getHelperClassName($helperAlias)
+    public function getHelperClassName(string $helperAlias)
     {
         if (!str_contains($helperAlias, '/')) {
             $helperAlias .= '/data';
@@ -1395,12 +1382,11 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Retrieve resource helper instance
      *
-     * @param string $moduleAlias
      * @return Mage_Core_Model_Resource_Helper_Abstract|false
      * @see Mage_Core_Model_Config::getResourceHelperInstance()
      */
     #[\Deprecated(message: 'Use getResourceHelperInstance() method instead')]
-    public function getResourceHelper($moduleAlias): \Mage_Core_Model_Resource_Helper_Abstract|false
+    public function getResourceHelper(string $moduleAlias): \Mage_Core_Model_Resource_Helper_Abstract|false
     {
         return $this->getResourceHelperInstance($moduleAlias);
     }
@@ -1419,10 +1405,9 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Retrieve model class name
      *
-     * @param string $modelAlias
      * @return string
      */
-    public function getModelClassName($modelAlias)
+    public function getModelClassName(string $modelAlias)
     {
         $modelAlias = trim($modelAlias);
         if (!str_contains($modelAlias, '/')) {
@@ -1452,10 +1437,9 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Retrieve class instance from config.xml node
      *
-     * @param string $path
      * @return Mage_Core_Model_Abstract|false
      */
-    public function getNodeClassInstance($path)
+    public function getNodeClassInstance(string $path)
     {
         $className = $this->getNodeClassName($path);
         if ($className === false || !class_exists($className)) {
@@ -1501,10 +1485,9 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Get connection configuration
      *
-     * @param string $name
      * @return false|Mage_Core_Model_Config_Element
      */
-    public function getResourceConnectionConfig($name): false|Mage_Core_Model_Config_Element
+    public function getResourceConnectionConfig(string $name): false|Mage_Core_Model_Config_Element
     {
         $config = $this->getResourceConfig($name);
         if ($config) {
@@ -1523,10 +1506,9 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Retrieve resource type configuration for resource name
      *
-     * @param string $type
      * @return Mage_Core_Model_Config_Element
      */
-    public function getResourceTypeConfig($type)
+    public function getResourceTypeConfig(string $type)
     {
         return $this->_xml->global->resource->connection->types->{$type};
     }
@@ -1583,10 +1565,9 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * Check whether given path should be secure according to configuration security requirements for URL
      * "Secure" should not be confused with https protocol, it is about web/secure/*_url settings usage only
      *
-     * @param string $url
      * @return bool
      */
-    public function shouldUrlBeSecure($url)
+    public function shouldUrlBeSecure(string $url)
     {
         if (!Mage::getStoreConfigFlag(Mage_Core_Model_Store::XML_PATH_SECURE_IN_FRONTEND)) {
             return false;
@@ -1629,7 +1610,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * @param   string $eventName event name
      * @return  Mage_Core_Model_Config_Element|null
      */
-    public function getEventConfig($area, $eventName)
+    public function getEventConfig(string $area, string $eventName)
     {
         if (!array_key_exists($area, $this->_eventAreas)) {
             $areaNode = $this->getNode($area);
@@ -1641,13 +1622,11 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Save config value to DB
      *
-     * @param string $path
      * @param string $value
-     * @param string $scope
      * @param int $scopeId
      * @return $this
      */
-    public function saveConfig($path, $value, $scope = 'default', $scopeId = 0): static
+    public function saveConfig(string $path, $value, string $scope = 'default', $scopeId = 0): static
     {
         $resource = $this->getResourceModel();
         $resource->saveConfig(rtrim($path, '/'), $value, $scope, $scopeId);
@@ -1657,12 +1636,8 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Delete config value from DB
-     *
-     * @param   string $path
-     * @param   string $scope
-     * @param   int $scopeId
      */
-    public function deleteConfig($path, $scope = 'default', $scopeId = 0): static
+    public function deleteConfig(string $path, string $scope = 'default', int $scopeId = 0): static
     {
         $resource = $this->getResourceModel();
         $resource->deleteConfig(rtrim($path, '/'), $scope, $scopeId);
@@ -1689,7 +1664,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * @param string $root fieldset area, could be 'adminhtml'
      * @return null|Mage_Core_Model_Config_Element[]|SimpleXMLElement
      */
-    public function getFieldset($name, $root = 'global')
+    public function getFieldset(string $name, string $root = 'global')
     {
         $rootNode = $this->getNode($root . '/fieldsets');
         if (!$rootNode) {
@@ -1733,10 +1708,9 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Get factory class name for a resource
      *
-     * @param string $modelClass
      * @return string|false
      */
-    protected function _getResourceModelFactoryClassName($modelClass): false|string
+    protected function _getResourceModelFactoryClassName(string $modelClass): false|string
     {
         $classArray = explode('/', $modelClass);
         if (count($classArray) != 2) {
@@ -1761,10 +1735,9 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Retrieve resource model class name
      *
-     * @param string $modelAlias
      * @return string|false
      */
-    public function getResourceModelClassName($modelAlias)
+    public function getResourceModelClassName(string $modelAlias)
     {
         $factoryName = $this->_getResourceModelFactoryClassName($modelAlias);
         if ($factoryName) {
@@ -1775,10 +1748,8 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Makes all events to lower-case
-     *
-     * @param string $area
      */
-    protected function _makeEventsLowerCase($area, \Maho\Simplexml\Config $mergeModel): void
+    protected function _makeEventsLowerCase(string $area, \Maho\Simplexml\Config $mergeModel): void
     {
         $events = $mergeModel->getNode($area . '/' . Mage_Core_Model_App_Area::PART_EVENTS);
         if ($events !== false) {

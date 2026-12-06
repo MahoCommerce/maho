@@ -54,10 +54,8 @@ class Mage_Newsletter_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve subsription confirmation url
-     *
-     * @param Mage_Newsletter_Model_Subscriber $subscriber
      */
-    public function getConfirmationUrl($subscriber): string
+    public function getConfirmationUrl(Mage_Newsletter_Model_Subscriber $subscriber): string
     {
         return Mage::getModel('core/url')
             ->setStore($subscriber->getStoreId())
@@ -69,10 +67,8 @@ class Mage_Newsletter_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve unsubsription url
-     *
-     * @param Mage_Newsletter_Model_Subscriber $subscriber
      */
-    public function getUnsubscribeUrl($subscriber): string
+    public function getUnsubscribeUrl(Mage_Newsletter_Model_Subscriber $subscriber): string
     {
         return Mage::getModel('core/url')
             ->setStore($subscriber->getStoreId())

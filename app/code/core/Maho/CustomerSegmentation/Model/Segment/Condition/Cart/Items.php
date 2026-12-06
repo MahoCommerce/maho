@@ -213,6 +213,9 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Cart_Items extends Maho_
         return Mage::helper('customersegmentation')->__('Cart Items') . ':' . ' ' . $attributeName;
     }
 
+    /**
+     * @param string $format
+     */
     #[\Override]
     public function asString($format = ''): string
     {

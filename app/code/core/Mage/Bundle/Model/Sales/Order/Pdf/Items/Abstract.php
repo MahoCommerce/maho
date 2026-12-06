@@ -55,10 +55,8 @@ abstract class Mage_Bundle_Model_Sales_Order_Pdf_Items_Abstract extends Mage_Sal
 
     /**
      * Retrieve is Shipment Separately flag for Item
-     *
-     * @param Mage_Sales_Model_Order_Item|Mage_Sales_Model_Order_DocumentItemInterface|null $item
      */
-    public function isShipmentSeparately($item = null): bool
+    public function isShipmentSeparately(Mage_Sales_Model_Order_DocumentItemInterface|Mage_Sales_Model_Order_Item|null $item = null): bool
     {
         if ($item) {
             if ($item->getOrderItem()) {
@@ -102,10 +100,8 @@ abstract class Mage_Bundle_Model_Sales_Order_Pdf_Items_Abstract extends Mage_Sal
 
     /**
      * Retrieve is Child Calculated
-     *
-     * @param Mage_Sales_Model_Order_Item|Mage_Sales_Model_Order_DocumentItemInterface|null $item
      */
-    public function isChildCalculated($item = null): bool
+    public function isChildCalculated(Mage_Sales_Model_Order_DocumentItemInterface|Mage_Sales_Model_Order_Item|null $item = null): bool
     {
         if ($item) {
             if ($item->getOrderItem()) {

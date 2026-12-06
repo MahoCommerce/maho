@@ -86,7 +86,7 @@ abstract class Mage_Index_Model_Resource_Abstract extends Mage_Core_Model_Resour
      * @param string $table
      * @return string
      */
-    public function getIdxTable($table = null)
+    public function getIdxTable(?string $table = null)
     {
         $suffix = self::TMP_SUFFIX;
         if ($this->_isNeedUseIdxTable) {
@@ -191,7 +191,7 @@ abstract class Mage_Index_Model_Resource_Abstract extends Mage_Core_Model_Resour
      * @param string $destTable
      * @param bool $readToIndex data migration direction (true - read=>index, false - index=>read)
      */
-    public function insertFromTable($sourceTable, $destTable, $readToIndex = true): Mage_Index_Model_Resource_Abstract
+    public function insertFromTable($sourceTable, $destTable, bool $readToIndex = true): Mage_Index_Model_Resource_Abstract
     {
         if ($readToIndex) {
             $sourceColumns = array_keys($this->_getReadAdapter()->describeTable($sourceTable));
@@ -255,7 +255,7 @@ abstract class Mage_Index_Model_Resource_Abstract extends Mage_Core_Model_Resour
      * @param bool $value
      * @return bool
      */
-    public function useIdxTable($value = null)
+    public function useIdxTable(?bool $value = null)
     {
         if (!is_null($value)) {
             $this->_isNeedUseIdxTable = (bool) $value;
@@ -269,7 +269,7 @@ abstract class Mage_Index_Model_Resource_Abstract extends Mage_Core_Model_Resour
      * @param bool $value
      * @return bool
      */
-    public function useDisableKeys($value = null)
+    public function useDisableKeys(?bool $value = null)
     {
         if (!is_null($value)) {
             $this->_isDisableKeys = (bool) $value;

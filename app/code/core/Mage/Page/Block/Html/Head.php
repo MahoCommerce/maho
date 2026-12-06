@@ -147,7 +147,7 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
      * @param string $href URI for linked resource
      * @return $this
      */
-    public function addLinkRel($rel, $href): static
+    public function addLinkRel(string $rel, $href): static
     {
         $this->addItem('link_rel', $href, 'rel="' . $rel . '"');
         return $this;
@@ -643,10 +643,8 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
 
     /**
      * If DB file storage is on - find there, otherwise - just file_exists
-     *
-     * @param string $filename
      */
-    protected function _isFile($filename): bool
+    protected function _isFile(string $filename): bool
     {
         return is_file($filename);
     }

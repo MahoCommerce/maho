@@ -95,11 +95,9 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Retrieve rewrite by idPath
      *
-     * @param string $idPath
-     * @param int $storeId
      * @return \Maho\DataObject|false
      */
-    public function getRewriteByIdPath($idPath, $storeId): false|\Maho\DataObject
+    public function getRewriteByIdPath(string $idPath, int $storeId): false|\Maho\DataObject
     {
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()
@@ -152,12 +150,8 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
 
     /**
      * Get last used increment part of rewrite request path
-     *
-     * @param string $prefix
-     * @param string $suffix
-     * @param int $storeId
      */
-    public function getLastUsedRewriteRequestIncrement($prefix, $suffix, $storeId): int
+    public function getLastUsedRewriteRequestIncrement(string $prefix, string $suffix, int $storeId): int
     {
         $adapter = $this->_getWriteAdapter();
         $requestPathField = new Maho\Db\Expr($adapter->quoteIdentifier('request_path'));
@@ -344,11 +338,9 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Save category attribute
      *
-     * @param string $attributeCode
-     * @param bool $ignoreDefault
      * @return $this
      */
-    public function saveCategoryAttribute(\Maho\DataObject $category, $attributeCode, $ignoreDefault = false): static
+    public function saveCategoryAttribute(\Maho\DataObject $category, string $attributeCode, bool $ignoreDefault = false): static
     {
         $adapter = $this->_getWriteAdapter();
         if (!isset($this->_categoryAttributes[$attributeCode])) {
@@ -465,11 +457,9 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Save product attribute
      *
-     * @param string $attributeCode
-     * @param bool $ignoreDefault
      * @return $this
      */
-    public function saveProductAttribute(\Maho\DataObject $product, $attributeCode, $ignoreDefault = false): static
+    public function saveProductAttribute(\Maho\DataObject $product, string $attributeCode, bool $ignoreDefault = false): static
     {
         $adapter = $this->_getWriteAdapter();
         if (!isset($this->_productAttributes[$attributeCode])) {
@@ -943,10 +933,9 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
      * Find and remove unused products rewrites - a case when products were moved away from the category
      * (either to other category or deleted), so rewrite "category_id-product_id" is invalid
      *
-     * @param int $storeId
      * @return $this
      */
-    public function clearCategoryProduct($storeId): static
+    public function clearCategoryProduct(int $storeId): static
     {
         $adapter = $this->_getWriteAdapter();
         $select = $adapter->select()
@@ -1062,10 +1051,9 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
      * A plain SELECT finds the rewrites first, and the DELETE uses their IDs, so that it locks only the rows that it
      * deletes.
      *
-     * @param int $storeId
      * @return $this
      */
-    public function clearStoreCategoriesInvalidRewrites($storeId): static
+    public function clearStoreCategoriesInvalidRewrites(int $storeId): static
     {
         $store = $this->getStores($storeId);
         if (!$store instanceof Mage_Core_Model_Store) {
@@ -1146,10 +1134,9 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
      * a) category rewrites left from the times when store had some other root category
      * b) product rewrites left from products that once belonged to this site, but then deleted or just removed from website
      *
-     * @param int $storeId
      * @return $this
      */
-    public function clearStoreInvalidRewrites($storeId): static
+    public function clearStoreInvalidRewrites(int $storeId): static
     {
         $this->clearStoreCategoriesInvalidRewrites($storeId);
         $this->clearStoreProductsInvalidRewrites($storeId);
@@ -1285,11 +1272,8 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
 
     /**
      * Delete rewrite path record from the database.
-     *
-     * @param string $requestPath
-     * @param int $storeId
      */
-    public function deleteRewrite($requestPath, $storeId): void
+    public function deleteRewrite(string $requestPath, int $storeId): void
     {
         $this->deleteRewriteRecord($requestPath, $storeId);
     }
@@ -1324,11 +1308,9 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Delete rewrite path record from the database with RP checking.
      *
-     * @param string $requestPath
-     * @param int $storeId
      * @param bool $rp whether check rewrite option to be "Redirect = Permanent"
      */
-    public function deleteRewriteRecord($requestPath, $storeId, $rp = false): void
+    public function deleteRewriteRecord(string $requestPath, int $storeId, bool $rp = false): void
     {
         $conditions =  [
             'store_id = ?' => $storeId,

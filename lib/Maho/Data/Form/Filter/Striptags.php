@@ -17,11 +17,9 @@ class Striptags implements FilterInterface
 {
     /**
      * Returns the result of filtering $value
-     *
-     * @param string $value
      */
     #[\Override]
-    public function inputFilter($value): string
+    public function inputFilter(string $value): string
     {
         return strip_tags((string) $value);
     }
@@ -29,11 +27,10 @@ class Striptags implements FilterInterface
     /**
      * Returns the result of filtering $value
      *
-     * @param string $value
      * @return string
      */
     #[\Override]
-    public function outputFilter($value)
+    public function outputFilter(string $value)
     {
         return $value;
     }

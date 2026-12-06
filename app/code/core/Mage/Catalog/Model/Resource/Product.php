@@ -133,10 +133,9 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
     /**
      * Retrieve product category identifiers
      *
-     * @param Mage_Catalog_Model_Product|\Maho\DataObject $product
      * @return list<int> the IDs of the categories that the product is assigned to
      */
-    public function getCategoryIds($product): array
+    public function getCategoryIds(Maho\DataObject $product): array
     {
         $adapter = $this->_getReadAdapter();
 
@@ -428,10 +427,9 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
     /**
      * Get collection of product categories
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return Mage_Catalog_Model_Resource_Category_Collection
      */
-    public function getCategoryCollection($product)
+    public function getCategoryCollection(Mage_Catalog_Model_Product $product)
     {
         return Mage::getResourceModel('catalog/category_collection')
             ->joinField(
@@ -472,11 +470,9 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
     /**
      * Check availability display product in category
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param int $categoryId
      * @return string
      */
-    public function canBeShowInCategory($product, $categoryId)
+    public function canBeShowInCategory(Mage_Catalog_Model_Product $product, int $categoryId)
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getTable('catalog/category_product_index'), 'product_id')

@@ -70,10 +70,9 @@ class Mage_Core_Model_Factory
     /**
      * Retrieve helper instance
      *
-     * @param string $helperClass
      * @return Mage_Core_Helper_Abstract
      */
-    public function getHelper($helperClass)
+    public function getHelper(string $helperClass)
     {
         return Mage::helper($helperClass);
     }

@@ -42,10 +42,9 @@ class Mage_Eav_Model_Entity_Attribute_Exception extends Mage_Core_Exception
     /**
      * Set Eav entity attribute type
      *
-     * @param string $part
      * @return $this
      */
-    public function setPart($part): static
+    public function setPart(string $part): static
     {
         $this->_part = $part;
         return $this;

@@ -99,10 +99,9 @@ class Mage_Checkout_Model_Resource_Agreement_Collection extends Mage_Core_Model_
     /**
      * Make store filter using admin website or not
      *
-     * @param bool $value
      * @return $this
      */
-    public function setIsStoreFilterWithAdmin($value): static
+    public function setIsStoreFilterWithAdmin(bool $value): static
     {
         $this->_isStoreFilterWithAdmin = (bool) $value;
         return $this;

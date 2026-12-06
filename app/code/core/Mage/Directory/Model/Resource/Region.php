@@ -60,14 +60,9 @@ class Mage_Directory_Model_Resource_Region extends Mage_Core_Model_Resource_Db_A
     /**
      * Load object by country id and code or default name
      *
-     * @param Mage_Core_Model_Abstract $object
-     * @param string $countryId
-     * @param string $value
-     * @param string $field
-     *
      * @return $this
      */
-    protected function _loadByCountry($object, $countryId, $value, $field): static
+    protected function _loadByCountry(Mage_Core_Model_Abstract $object, string $countryId, string $value, string $field): static
     {
         $adapter        = $this->_getReadAdapter();
         $locale         = Mage::app()->getLocale()->getLocaleCode();
@@ -95,11 +90,9 @@ class Mage_Directory_Model_Resource_Region extends Mage_Core_Model_Resource_Db_A
     /**
      * Loads region by region code and country id
      *
-     * @param string $regionCode
-     * @param string $countryId
      * @return $this
      */
-    public function loadByCode(Mage_Directory_Model_Region $region, $regionCode, $countryId): static
+    public function loadByCode(Mage_Directory_Model_Region $region, string $regionCode, string $countryId): static
     {
         return $this->_loadByCountry($region, $countryId, (string) $regionCode, 'code');
     }
@@ -107,11 +100,9 @@ class Mage_Directory_Model_Resource_Region extends Mage_Core_Model_Resource_Db_A
     /**
      * Load data by country id and default region name
      *
-     * @param string $regionName
-     * @param string $countryId
      * @return $this
      */
-    public function loadByName(Mage_Directory_Model_Region $region, $regionName, $countryId): static
+    public function loadByName(Mage_Directory_Model_Region $region, string $regionName, string $countryId): static
     {
         return $this->_loadByCountry($region, $countryId, (string) $regionName, 'default_name');
     }

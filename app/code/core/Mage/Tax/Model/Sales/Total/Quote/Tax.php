@@ -252,10 +252,9 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
      * We are using price include tax just in case when catalog prices are including tax
      * and customer tax request is same as store tax request
      *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      * @return bool
      */
-    protected function _usePriceIncludeTax($store)
+    protected function _usePriceIncludeTax(Mage_Core_Model_Store|bool|int|string|null $store)
     {
         if ($this->_config->priceIncludesTax($store) || $this->_config->getNeedUsePriceExcludeTax()) {
             return $this->_areTaxRequestsSimilar;
@@ -511,7 +510,6 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
      * @param   float $rate
      * @param array<int|string, RateTaxGroup>|null $taxGroups
      * @param   string $taxId
-     * @param   bool $recalculateRowTotalInclTax
      * @return  $this
      */
     protected function _calcUnitTaxAmount(
@@ -519,7 +517,7 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
         $rate,
         ?array &$taxGroups = null,
         $taxId = null,
-        $recalculateRowTotalInclTax = false,
+        bool $recalculateRowTotalInclTax = false,
     ): static {
         $qty = $item->getTotalQty();
         $inclTax = $item->getIsPriceInclTax();
@@ -776,7 +774,6 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
      * @param   float $rate
      * @param array<int|string, RateTaxGroup>|null $taxGroups
      * @param   string $taxId
-     * @param   bool $recalculateRowTotalInclTax
      * @return  $this
      */
     protected function _calcRowTaxAmount(
@@ -784,7 +781,7 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
         $rate,
         ?array &$taxGroups = null,
         $taxId = null,
-        $recalculateRowTotalInclTax = false,
+        bool $recalculateRowTotalInclTax = false,
     ): static {
         $inclTax = $item->getIsPriceInclTax();
         $subtotal = $item->getTaxableAmount();
@@ -1049,19 +1046,17 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
     /**
      * Aggregate row totals per tax rate in array
      *
-     * @param   Mage_Sales_Model_Quote_Item_Abstract $item
      * @param   float $rate
      * @param array<int|string, TotalTaxGroup> $taxGroups
      * @param null|string $taxId
-     * @param bool $recalculateRowTotalInclTax
      * @return  $this
      */
     protected function _aggregateTaxPerRate(
-        $item,
+        Mage_Sales_Model_Quote_Item_Abstract $item,
         $rate,
         array &$taxGroups,
         $taxId = null,
-        $recalculateRowTotalInclTax = false,
+        bool $recalculateRowTotalInclTax = false,
     ): static {
         $inclTax = $item->getIsPriceInclTax();
         $rateKey = ($taxId == null) ? (string) $rate : $taxId;
@@ -1299,13 +1294,11 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
     /**
      * Calculates the weee tax based on the customer tax rate and discount
      *
-     * @param float $discountAmount
      * @param Mage_Sales_Model_Quote_Item_Abstract $item
      * @param float $rate
-     * @param bool $base
      * @return float
      */
-    protected function _calculateWeeeTax($discountAmount, $item, $rate, $base = true)
+    protected function _calculateWeeeTax(float $discountAmount, $item, $rate, bool $base = true)
     {
         $totalWeeeAmountInclTax = 0;
         $totalWeeeAmountExclTax = 0;
@@ -1351,10 +1344,9 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
      * @param float $discountAmount
      * @param Mage_Sales_Model_Quote_Item_Abstract $item
      * @param float $rate
-     * @param bool $base
      * @return int
      */
-    protected function _calculateRowWeeeTax($discountAmount, $item, $rate, $base = true)
+    protected function _calculateRowWeeeTax($discountAmount, $item, $rate, bool $base = true)
     {
         //We want to update the weee tax for the unit too. discount amount set on the item is by row
         $discountAmountByUnit = $discountAmount / ($item->getTotalQty() ?: 1);
@@ -1433,10 +1425,9 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
      * @param float $price
      * @param string $rate
      * @param bool $direction price including or excluding tax
-     * @param string $type
      * @return float
      */
-    protected function _deltaRound($price, $rate, $direction, $type = 'regular')
+    protected function _deltaRound($price, $rate, $direction, string $type = 'regular')
     {
         if ($price) {
             $rate = (string) $rate;

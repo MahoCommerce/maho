@@ -50,10 +50,9 @@ abstract class Mage_Core_Helper_Abstract
     /**
      * Loading cache data
      *
-     * @param   string $id
      * @return  mixed
      */
-    protected function _loadCache($id)
+    protected function _loadCache(string $id)
     {
         return Mage::app()->loadCache($id);
     }
@@ -61,11 +60,9 @@ abstract class Mage_Core_Helper_Abstract
     /**
      * Saving cache
      *
-     * @param mixed $data
-     * @param string $id
      * @param list<string> $tags
      */
-    protected function _saveCache($data, $id, array $tags = [], ?int $lifeTime = null): Mage_Core_Helper_Abstract
+    protected function _saveCache(mixed $data, string $id, array $tags = [], ?int $lifeTime = null): Mage_Core_Helper_Abstract
     {
         Mage::app()->saveCache($data, $id, $tags, $lifeTime);
         return $this;
@@ -73,10 +70,8 @@ abstract class Mage_Core_Helper_Abstract
 
     /**
      * Removing cache
-     *
-     * @param   string $id
      */
-    protected function _removeCache($id): Mage_Core_Helper_Abstract
+    protected function _removeCache(string $id): Mage_Core_Helper_Abstract
     {
         Mage::app()->removeCache($id);
         return $this;
@@ -112,7 +107,7 @@ abstract class Mage_Core_Helper_Abstract
      *
      * @param string $moduleName Full module name
      */
-    public function isModuleOutputEnabled($moduleName = null): bool
+    public function isModuleOutputEnabled(?string $moduleName = null): bool
     {
         $moduleName ??= $this->_getModuleName();
 
@@ -262,10 +257,8 @@ abstract class Mage_Core_Helper_Abstract
 
     /**
      * Remove `\t`,`\n`,`\r`,`\0`,`\x0B:` symbols from the string.
-     *
-     * @param string $data
      */
-    public function escapeSpecial($data): string
+    public function escapeSpecial(string $data): string
     {
         $specialSymbolsFiltrationPattern = '/[\t\n\r\0\x0B]+/';
 
@@ -274,10 +267,8 @@ abstract class Mage_Core_Helper_Abstract
 
     /**
      * Remove `javascript:`, `vbscript:`, `data:` words from the string.
-     *
-     * @param string $data
      */
-    public function escapeScriptIdentifiers($data): string
+    public function escapeScriptIdentifiers(string $data): string
     {
         $scripIdentifiersFiltrationPattern = '/((javascript(\\\\x3a|:|%3A))|(data(\\\\x3a|:|%3A))|(vbscript:))|'
             . '((\\\\x6A\\\\x61\\\\x76\\\\x61\\\\x73\\\\x63\\\\x72\\\\x69\\\\x70\\\\x74(\\\\x3a|:|%3A))|'
@@ -328,10 +319,9 @@ abstract class Mage_Core_Helper_Abstract
      * Use $addSlashes = false for escaping js that inside html attribute (onClick, onSubmit etc)
      *
      * @param string $data
-     * @param bool $addSlashes
      * @return string
      */
-    public function quoteEscape($data, $addSlashes = false)
+    public function quoteEscape($data, bool $addSlashes = false)
     {
         if (!$data) {
             return $data;
@@ -354,10 +344,8 @@ abstract class Mage_Core_Helper_Abstract
 
     /**
      * Declare layout
-     *
-     * @param   Mage_Core_Model_Layout $layout
      */
-    public function setLayout($layout): Mage_Core_Helper_Abstract
+    public function setLayout(Mage_Core_Model_Layout $layout): Mage_Core_Helper_Abstract
     {
         $this->_layout = $layout;
         return $this;
@@ -413,7 +401,7 @@ abstract class Mage_Core_Helper_Abstract
      * @param array<array-key, mixed> $arr
      * @return array<array-key, mixed>
      */
-    public function translateArray($arr = [])
+    public function translateArray(array $arr = [])
     {
         foreach ($arr as $k => $v) {
             if (is_array($v)) {

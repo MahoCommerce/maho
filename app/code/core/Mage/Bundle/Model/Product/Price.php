@@ -48,11 +48,9 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
 
     /**
      * Return product base price
-     *
-     * @param Mage_Catalog_Model_Product $product
      */
     #[\Override]
-    public function getPrice($product): ?float
+    public function getPrice(Mage_Catalog_Model_Product $product): ?float
     {
         if ($product->getPriceType() == self::PRICE_TYPE_FIXED) {
             return $product->getPriceAttributeValue('price');
@@ -63,11 +61,10 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
     /**
      * Get Total price  for Bundle items
      *
-     * @param Mage_Catalog_Model_Product $product
      * @param null|float $qty
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getTotalBundleItemsPrice($product, $qty = null): float
+    public function getTotalBundleItemsPrice(Mage_Catalog_Model_Product $product, $qty = null): float
     {
         $price = 0.0;
         if ($product->hasCustomOptions()) {
@@ -109,12 +106,11 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
      * Get product final price
      *
      * @param float|null $qty
-     * @param Mage_Catalog_Model_Product $product
      * @return float
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    public function getFinalPrice($qty, $product)
+    public function getFinalPrice($qty, Mage_Catalog_Model_Product $product)
     {
         if (is_null($qty) && !is_null($product->getCalculatedFinalPrice())) {
             return $product->getCalculatedFinalPrice();
@@ -222,13 +218,10 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
     /**
      * Get minimal possible price for bundle option
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param bool|null $includeTax
-     * @param bool $takeTierPrice
      * @return int|mixed
      * @throws Mage_Core_Model_Store_Exception
      */
-    protected function _getMinimalBundleOptionsPrice($product, $includeTax, $takeTierPrice)
+    protected function _getMinimalBundleOptionsPrice(Mage_Catalog_Model_Product $product, ?bool $includeTax, bool $takeTierPrice)
     {
         $options = $this->getOptions($product);
         $minimalPrice = 0;
@@ -285,13 +278,10 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
     /**
      * Get maximal possible price for bundle option
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param bool|null $includeTax
-     * @param bool $takeTierPrice
      * @return float
      * @throws Mage_Core_Model_Store_Exception
      */
-    protected function _getMaximalBundleOptionsPrice($product, $includeTax, $takeTierPrice): int|float
+    protected function _getMaximalBundleOptionsPrice(Mage_Catalog_Model_Product $product, ?bool $includeTax, bool $takeTierPrice): int|float
     {
         $maximalPrice = 0;
         $options = $this->getOptions($product);
@@ -372,20 +362,16 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
 
     /**
      * Calculate Minimal price of bundle (counting all required options)
-     *
-     * @param  Mage_Catalog_Model_Product $product
      */
-    public function getMinimalPrice($product): float
+    public function getMinimalPrice(Mage_Catalog_Model_Product $product): float
     {
         return $this->getTotalPrices($product, 'min');
     }
 
     /**
      * Calculate maximal price of bundle
-     *
-     * @param Mage_Catalog_Model_Product $product
      */
-    public function getMaximalPrice($product): float
+    public function getMaximalPrice(Mage_Catalog_Model_Product $product): float
     {
         return $this->getTotalPrices($product, 'max');
     }
@@ -481,13 +467,11 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
     /**
      * Apply group price for bundle product
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param float $finalPrice
      * @throws Mage_Core_Model_Store_Exception
      * @return float
      */
     #[\Override]
-    protected function _applyGroupPrice($product, $finalPrice)
+    protected function _applyGroupPrice(Mage_Catalog_Model_Product $product, float $finalPrice)
     {
         $result = $finalPrice;
         $groupPrice = $product->getGroupPrice();
@@ -504,12 +488,11 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
     /**
      * Get product group price
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return float|null
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function getGroupPrice($product)
+    public function getGroupPrice(Mage_Catalog_Model_Product $product)
     {
         $groupPrices = $product->getData('group_price');
 
@@ -569,13 +552,11 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
     /**
      * Get product tier price by qty
      *
-     * @param float|null $qty
-     * @param Mage_Catalog_Model_Product $product
      * @return float|array<int, BundleTierPrice> the discount for $qty, or the tiers of the customer group by index when $qty is empty
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function getTierPrice($qty, $product): float|array
+    public function getTierPrice(?float $qty, Mage_Catalog_Model_Product $product): float|array
     {
         $allGroups = Mage_Customer_Model_Group::CUST_GROUP_ALL;
         $prices = $product->getData('tier_price');
@@ -661,9 +642,6 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
      * @param float $specialPrice
      * @param string $specialPriceFrom
      * @param string $specialPriceTo
-     * @param float|null|false $rulePrice
-     * @param mixed $wId
-     * @param mixed $gId
      * @param null|int $productId
      * @return float
      * @throws Mage_Core_Model_Store_Exception
@@ -674,9 +652,9 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
         $specialPrice,
         $specialPriceFrom,
         $specialPriceTo,
-        $rulePrice = false,
-        $wId = null,
-        $gId = null,
+        false|float|null $rulePrice = false,
+        mixed $wId = null,
+        mixed $gId = null,
         $productId = null,
     ) {
         $resource = Mage::getResourceSingleton('bundle/bundle');
@@ -866,10 +844,9 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
     /**
      * Get data helper
      *
-     * @param string $name
      * @return Mage_Core_Helper_Abstract
      */
-    protected function _getHelperData($name)
+    protected function _getHelperData(string $name)
     {
         return Mage::helper($name);
     }
@@ -884,10 +861,8 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
 
     /**
      * Check if product has required options
-     *
-     * @param Mage_Catalog_Model_Product $product
      */
-    protected function _hasRequiredOptions($product): bool
+    protected function _hasRequiredOptions(Mage_Catalog_Model_Product $product): bool
     {
         $options = $this->getOptions($product);
         if ($options) {
@@ -902,10 +877,8 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
 
     /**
      * Get minimum possible price of custom options
-     *
-     * @param Mage_Catalog_Model_Product_Option $option
      */
-    protected function _getMinimalCustomOptionPrice($option): float
+    protected function _getMinimalCustomOptionPrice(Mage_Catalog_Model_Product_Option $option): float
     {
         $prices = $this->_getCustomOptionValuesPrices($option);
         $minimalOptionPrice = ($prices) ? min($prices) : (float) $option->getPrice(true);
@@ -914,10 +887,8 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
 
     /**
      * Get maximum possible price of custom options
-     *
-     * @param Mage_Catalog_Model_Product_Option $option
      */
-    protected function _getMaximalCustomOptionPrice($option): float
+    protected function _getMaximalCustomOptionPrice(Mage_Catalog_Model_Product_Option $option): float
     {
         $prices = $this->_getCustomOptionValuesPrices($option);
         if ($prices) {

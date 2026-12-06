@@ -203,10 +203,9 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
     }
 
     /**
-     * @param SimpleXMLElement|string $xml
      * @return $this
      */
-    public function loadXml($xml): static
+    public function loadXml(SimpleXMLElement|string $xml): static
     {
         if (is_string($xml)) {
             $xml = simplexml_load_string($xml);
@@ -682,18 +681,14 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
     }
 
     /**
-     * @param string $format
      * @return string
      */
-    public function asString($format = '')
+    public function asString(string $format = '')
     {
         return $this->getAttributeName() . ' ' . $this->getOperatorName() . ' ' . $this->getValueName();
     }
 
-    /**
-     * @param int $level
-     */
-    public function asStringRecursive($level = 0): string
+    public function asStringRecursive(int $level = 0): string
     {
         return str_pad('', $level * 3, ' ', STR_PAD_LEFT) . $this->asString();
     }
@@ -704,7 +699,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
      * @param   mixed $validatedValue product attribute value
      * @return  bool
      */
-    public function validateAttribute($validatedValue)
+    public function validateAttribute(mixed $validatedValue)
     {
         if (is_object($validatedValue)) {
             return false;

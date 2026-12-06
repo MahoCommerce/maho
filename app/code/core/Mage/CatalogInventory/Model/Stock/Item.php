@@ -166,10 +166,9 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
     /**
      * Add quantity process
      *
-     * @param float $qty
      * @return $this
      */
-    public function addQty($qty): static
+    public function addQty(float $qty): static
     {
         if (!$this->getManageStock()) {
             return $this;
@@ -386,10 +385,9 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      * Returns suggested qty that satisfies qty increments and minQty/maxQty/minSaleQty/maxSaleQty conditions
      * or original qty if such value does not exist
      *
-     * @param int|float $qty
      * @return int|float
      */
-    public function suggestQty($qty)
+    public function suggestQty(float|int $qty)
     {
         // We do not manage stock
         if ($qty <= 0 || !$this->getManageStock()) {
@@ -430,7 +428,7 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      * @param mixed $summaryQty quantity of this product
      * @param mixed $origQty original qty of item (not multiplied on parent item qty)
      */
-    public function checkQuoteItemQty($qty, $summaryQty, $origQty = 0): \Maho\DataObject
+    public function checkQuoteItemQty(mixed $qty, mixed $summaryQty, mixed $origQty = 0): \Maho\DataObject
     {
         $result = new \Maho\DataObject();
         $result->setHasError(false);
@@ -621,16 +619,13 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
     /**
      * Add error to Quote Item
      *
-     * @param string $itemError
-     * @param string $quoteError
-     * @param string $errorIndex
      * @return $this
      */
     protected function _addQuoteItemError(
         Mage_Sales_Model_Quote_Item $item,
-        $itemError,
-        $quoteError,
-        $errorIndex = 'error',
+        string $itemError,
+        string $quoteError,
+        string $errorIndex = 'error',
     ): static {
         $item->setHasError();
         $item->setMessage($itemError);
@@ -692,10 +687,9 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
     /**
      * Chceck if item should be in stock or out of stock based on $qty param of existing item qty
      *
-     * @param float|null $qty
      * @return bool true - item in stock | false - item out of stock
      */
-    public function verifyStock($qty = null): bool
+    public function verifyStock(?float $qty = null): bool
     {
         $qty ??= $this->getQty();
         if ($this->getBackorders() == Mage_CatalogInventory_Model_Stock::BACKORDERS_NO && $qty <= $this->getMinQty()) {
@@ -707,10 +701,9 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
     /**
      * Check if item qty require stock status notification
      *
-     * @param float | null $qty
      * @return bool (true - if require, false - if not require)
      */
-    public function verifyNotification($qty = null): bool
+    public function verifyNotification(?float $qty = null): bool
     {
         $qty ??= $this->getQty();
         return (float) $qty < $this->getNotifyStockQty();

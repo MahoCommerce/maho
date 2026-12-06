@@ -80,7 +80,7 @@ class Mage_Sales_Block_Order_Info extends Mage_Core_Block_Template
      * @param string $name of the link
      * @return $this
      */
-    public function removeLink($name): static
+    public function removeLink(string $name): static
     {
         if (isset($this->_links[$name])) {
             unset($this->_links[$name]);

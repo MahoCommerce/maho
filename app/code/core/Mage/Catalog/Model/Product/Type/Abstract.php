@@ -100,10 +100,8 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
 
     /**
      * Specify type instance product, if not used as a singleton
-     *
-     * @param   Mage_Catalog_Model_Product $product
      */
-    public function setProduct($product): Mage_Catalog_Model_Product_Type_Abstract
+    public function setProduct(Mage_Catalog_Model_Product $product): Mage_Catalog_Model_Product_Type_Abstract
     {
         $this->_product = $product;
         return $this;
@@ -111,10 +109,8 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
 
     /**
      * Specify type identifier
-     *
-     * @param   string $typeId
      */
-    public function setTypeId($typeId): Mage_Catalog_Model_Product_Type_Abstract
+    public function setTypeId(string $typeId): Mage_Catalog_Model_Product_Type_Abstract
     {
         $this->_typeId = $typeId;
         return $this;
@@ -151,10 +147,9 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * ]
      *
      * @param int $parentId
-     * @param bool $required
      * @return array<int, array<int, int|string>>
      */
-    public function getChildrenIds($parentId, $required = true): array
+    public function getChildrenIds($parentId, bool $required = true): array
     {
         return [];
     }
@@ -176,7 +171,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * @param Mage_Catalog_Model_Product $product
      * @return array<string, Mage_Eav_Model_Entity_Attribute_Abstract>
      */
-    public function getSetAttributes($product = null): array
+    public function getSetAttributes(?Mage_Catalog_Model_Product $product = null): array
     {
         return $this->getProduct($product)->getResource()
             ->loadAllAttributes($this->getProduct($product))
@@ -185,11 +180,8 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
 
     /**
      * Compare attributes sorting
-     *
-     * @param Mage_Catalog_Model_Entity_Attribute $attribute1
-     * @param Mage_Catalog_Model_Entity_Attribute $attribute2
      */
-    public function attributesCompare($attribute1, $attribute2): int
+    public function attributesCompare(Mage_Catalog_Model_Entity_Attribute $attribute1, Mage_Catalog_Model_Entity_Attribute $attribute2): int
     {
         $sort1 =  ($attribute1->getGroupSortPath() * 1000) + ($attribute1->getSortPath() * 0.0001);
         $sort2 =  ($attribute2->getGroupSortPath() * 1000) + ($attribute2->getSortPath() * 0.0001);
@@ -210,7 +202,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * @param Mage_Catalog_Model_Product $product
      * @return array<string, Mage_Catalog_Model_Resource_Eav_Attribute>
      */
-    public function getEditableAttributes($product = null): array
+    public function getEditableAttributes(?Mage_Catalog_Model_Product $product = null): array
     {
         if (!$this->getProduct($product)->hasData($this->cacheKeyEditableAttributes)) {
             $editableAttributes = [];
@@ -233,7 +225,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * @param int|string $attributeId
      * @param Mage_Catalog_Model_Product $product
      */
-    public function getAttributeById($attributeId, $product = null): ?Mage_Eav_Model_Entity_Attribute_Abstract
+    public function getAttributeById($attributeId, ?Mage_Catalog_Model_Product $product = null): ?Mage_Eav_Model_Entity_Attribute_Abstract
     {
         foreach ($this->getSetAttributes($product) as $attribute) {
             if ($attribute->getId() == $attributeId) {
@@ -348,7 +340,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      */
     public function processConfiguration(
         \Maho\DataObject $buyRequest,
-        $product = null,
+        ?Mage_Catalog_Model_Product $product = null,
         $processMode = self::PROCESS_MODE_LITE,
     ): array|string {
         $_products = $this->_prepareProduct($buyRequest, $product, $processMode);
@@ -446,10 +438,8 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
 
     /**
      * Check if current process mode is strict
-     *
-     * @param string $processMode
      */
-    protected function _isStrictProcessMode($processMode): bool
+    protected function _isStrictProcessMode(string $processMode): bool
     {
         return $processMode == self::PROCESS_MODE_FULL;
     }
@@ -505,7 +495,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * @param  Mage_Catalog_Model_Product $product
      * @throws Mage_Core_Exception
      */
-    public function checkProductBuyState($product = null): Mage_Catalog_Model_Product_Type_Abstract
+    public function checkProductBuyState(?Mage_Catalog_Model_Product $product = null): Mage_Catalog_Model_Product_Type_Abstract
     {
         if (!$this->getProduct($product)->getSkipCheckRequiredOption()) {
             foreach ($this->getProduct($product)->getOptions() as $option) {
@@ -670,10 +660,8 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
 
     /**
      * Return true when $product can have custom options.
-     *
-     * @param Mage_Catalog_Model_Product|null $product
      */
-    public function allowsCustomOptions($product = null): bool
+    public function allowsCustomOptions(?Mage_Catalog_Model_Product $product = null): bool
     {
         return true;
     }
@@ -716,7 +704,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * @param Mage_Catalog_Model_Product $product
      * @return string
      */
-    public function getSku($product = null)
+    public function getSku(?Mage_Catalog_Model_Product $product = null)
     {
         $sku = $this->getProduct($product)->getData('sku');
         if ($this->getProduct($product)->getCustomOption('option_ids')) {
@@ -732,7 +720,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * @param string $sku Product SKU without option
      * @return string
      */
-    public function getOptionSku($product = null, $sku = '')
+    public function getOptionSku(?Mage_Catalog_Model_Product $product = null, $sku = '')
     {
         $skuDelimiter = '-';
         if (empty($sku)) {
@@ -768,7 +756,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * @param Mage_Catalog_Model_Product $product
      * @return float
      */
-    public function getWeight($product = null)
+    public function getWeight(?Mage_Catalog_Model_Product $product = null)
     {
         return $this->getProduct($product)->getData('weight');
     }
@@ -838,21 +826,16 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
     /**
      * Allow for updates of children quantities
      * (applicable for complicated product types. As default returns false)
-     *
-     * @param Mage_Catalog_Model_Product|null $product
      */
-    public function getForceChildItemQtyChanges($product = null): bool
+    public function getForceChildItemQtyChanges(?Mage_Catalog_Model_Product $product = null): bool
     {
         return false;
     }
 
     /**
      * Prepare Quote Item Quantity
-     *
-     * @param mixed $qty
-     * @param Mage_Catalog_Model_Product|null $product
      */
-    public function prepareQuoteItemQty($qty, $product = null): float
+    public function prepareQuoteItemQty(mixed $qty, ?Mage_Catalog_Model_Product $product = null): float
     {
         return (float) $qty;
     }
@@ -876,7 +859,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      *
      * @param array<string, mixed> $config the node of the product type in global/catalog/product/type
      */
-    public function setConfig($config): Mage_Catalog_Model_Product_Type_Abstract
+    public function setConfig(array $config): Mage_Catalog_Model_Product_Type_Abstract
     {
         if (isset($config['composite'])) {
             $this->_isComposite = (bool) $config['composite'];
@@ -896,7 +879,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * @param Mage_Catalog_Model_Product $product
      * @return list<string>
      */
-    public function getSearchableData($product = null): array
+    public function getSearchableData(?Mage_Catalog_Model_Product $product = null): array
     {
         $product    = $this->getProduct($product);
         $searchData = [];
@@ -915,7 +898,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * @param Mage_Catalog_Model_Product $product
      * @return list<list<Mage_Catalog_Model_Product>>
      */
-    public function getProductsToPurchaseByReqGroups($product = null): array
+    public function getProductsToPurchaseByReqGroups(?Mage_Catalog_Model_Product $product = null): array
     {
         $product = $this->getProduct($product);
         if ($this->isComposite($product)) {
@@ -927,11 +910,9 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
     /**
      * Prepare selected options for product
      *
-     * @param  Mage_Catalog_Model_Product $product
-     * @param \Maho\DataObject $buyRequest
      * @return array<string, mixed> the values of the buy request that the type uses, by field
      */
-    public function processBuyRequest($product, $buyRequest): array
+    public function processBuyRequest(Mage_Catalog_Model_Product $product, Maho\DataObject $buyRequest): array
     {
         return [];
     }
@@ -939,11 +920,9 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
     /**
      * Check product's options configuration
      *
-     * @param  Mage_Catalog_Model_Product $product
-     * @param \Maho\DataObject $buyRequest
      * @return list<string> the error messages
      */
-    public function checkProductConfiguration($product, $buyRequest): array
+    public function checkProductConfiguration(Mage_Catalog_Model_Product $product, Maho\DataObject $buyRequest): array
     {
         $errors = [];
 
@@ -971,10 +950,9 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
     /**
      * Check if Minimum advertise price is enabled at least in one option
      *
-     * @param Mage_Catalog_Model_Product $product
      * @param int $visibility
      */
-    public function isMapEnabledInOptions($product, $visibility = null): ?bool
+    public function isMapEnabledInOptions(Mage_Catalog_Model_Product $product, $visibility = null): ?bool
     {
         return false;
     }

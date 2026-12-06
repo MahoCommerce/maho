@@ -39,11 +39,10 @@ class Mage_CatalogInventory_Model_Observer
     /**
      * Add stock information to product
      *
-     * @param \Maho\Event\Observer $observer
      * @return  $this
      */
     #[Maho\Config\Observer('catalog_product_load_after', type: 'singleton')]
-    public function addInventoryData($observer): static
+    public function addInventoryData(Maho\Event\Observer $observer): static
     {
         $product = $observer->getEvent()->getProduct();
         if ($product instanceof Mage_Catalog_Model_Product) {
@@ -58,11 +57,10 @@ class Mage_CatalogInventory_Model_Observer
     /**
      * Remove stock information from static variable
      *
-     * @param \Maho\Event\Observer $observer
      * @return  $this
      */
     #[Maho\Config\Observer('catalog_product_clear', type: 'singleton')]
-    public function removeInventoryData($observer): static
+    public function removeInventoryData(Maho\Event\Observer $observer): static
     {
         $product = $observer->getEvent()->getProduct();
         if (($product instanceof Mage_Catalog_Model_Product)
@@ -78,11 +76,10 @@ class Mage_CatalogInventory_Model_Observer
      * Add information about producs stock status to collection
      * Used in for product collection after load
      *
-     * @param \Maho\Event\Observer $observer
      * @return  $this
      */
     #[Maho\Config\Observer('catalog_product_collection_load_after', type: 'singleton')]
-    public function addStockStatusToCollection($observer): static
+    public function addStockStatusToCollection(Maho\Event\Observer $observer): static
     {
         /** @var Mage_Catalog_Model_Resource_Product_Collection $productCollection */
         $productCollection = $observer->getEvent()->getCollection();
@@ -100,11 +97,10 @@ class Mage_CatalogInventory_Model_Observer
     /**
      * Add Stock items to product collection
      *
-     * @param \Maho\Event\Observer $observer
      * @return  $this
      */
     #[Maho\Config\Observer('sales_quote_item_collection_products_after_load', type: 'singleton')]
-    public function addInventoryDataToCollection($observer): static
+    public function addInventoryDataToCollection(Maho\Event\Observer $observer): static
     {
         $productCollection = $observer->getEvent()->getProductCollection();
         Mage::getModel('cataloginventory/stock')->addItemsToProducts($productCollection);
@@ -114,11 +110,10 @@ class Mage_CatalogInventory_Model_Observer
     /**
      * Saving product inventory data. Product qty calculated dynamically.
      *
-     * @param \Maho\Event\Observer $observer
      * @return  $this
      */
     #[Maho\Config\Observer('catalog_product_save_after', type: 'singleton')]
-    public function saveInventoryData($observer): static
+    public function saveInventoryData(Maho\Event\Observer $observer): static
     {
         /** @var Mage_Catalog_Model_Product $product */
         $product = $observer->getEvent()->getProduct();
@@ -143,11 +138,10 @@ class Mage_CatalogInventory_Model_Observer
     /**
      * Copy product inventory data (used for product duplicate functionality)
      *
-     * @param \Maho\Event\Observer $observer
      * @return  $this
      */
     #[Maho\Config\Observer('catalog_model_product_duplicate', type: 'singleton')]
-    public function copyInventoryData($observer): static
+    public function copyInventoryData(Maho\Event\Observer $observer): static
     {
         /** @var Mage_Catalog_Model_Product $currentProduct */
         $currentProduct = $observer->getEvent()->getCurrentProduct();
@@ -201,11 +195,9 @@ class Mage_CatalogInventory_Model_Observer
     /**
      * Removes error statuses from quote and item, set by this observer
      *
-     * @param Mage_Sales_Model_Quote_Item $item
-     * @param int $code
      * @return $this
      */
-    protected function _removeErrorsFromQuoteAndItem($item, $code): static
+    protected function _removeErrorsFromQuoteAndItem(Mage_Sales_Model_Quote_Item $item, int $code): static
     {
         if ($item->getHasError()) {
             $params = [
@@ -252,12 +244,11 @@ class Mage_CatalogInventory_Model_Observer
     /**
      * Check product inventory data when quote item quantity declaring
      *
-     * @param \Maho\Event\Observer $observer
      * @return $this
      * @throws Mage_Core_Exception
      */
     #[Maho\Config\Observer('sales_quote_item_qty_set_after', type: 'singleton')]
-    public function checkQuoteItemQty($observer): static
+    public function checkQuoteItemQty(Maho\Event\Observer $observer): static
     {
         /** @var Mage_Sales_Model_Quote_Item $quoteItem */
         $quoteItem = $observer->getEvent()->getItem();
@@ -585,10 +576,9 @@ class Mage_CatalogInventory_Model_Observer
 
     /**
      * Revert quote items inventory data (cover not success order place case)
-     * @param \Maho\Event\Observer $observer
      */
     #[Maho\Config\Observer('sales_model_service_quote_submit_failure', type: 'singleton')]
-    public function revertQuoteInventory($observer): void
+    public function revertQuoteInventory(Maho\Event\Observer $observer): void
     {
         /** @var Mage_Sales_Model_Quote $quote */
         $quote = $observer->getEvent()->getQuote();
@@ -666,11 +656,10 @@ class Mage_CatalogInventory_Model_Observer
     /**
      * Refresh stock index for specific stock items after successful order placement
      *
-     * @param \Maho\Event\Observer $observer
      * @return $this
      */
     #[Maho\Config\Observer('sales_model_service_quote_submit_success', type: 'singleton')]
-    public function reindexQuoteInventory($observer): static
+    public function reindexQuoteInventory(Maho\Event\Observer $observer): static
     {
         // Reindex quote ids
         /** @var Mage_Sales_Model_Quote $quote */
@@ -726,11 +715,9 @@ class Mage_CatalogInventory_Model_Observer
     /**
      * Return the items of a new credit memo to stock. A later save of the credit memo, such as a cancel, does not
      * return them again.
-     *
-     * @param \Maho\Event\Observer $observer
      */
     #[Maho\Config\Observer('sales_order_creditmemo_save_after', type: 'singleton')]
-    public function refundOrderInventory($observer): void
+    public function refundOrderInventory(Maho\Event\Observer $observer): void
     {
         /** @var Mage_Sales_Model_Order_Creditmemo $creditmemo */
         $creditmemo = $observer->getEvent()->getCreditmemo();
@@ -769,11 +756,10 @@ class Mage_CatalogInventory_Model_Observer
     /**
      * Cancel order item
      *
-     * @param \Maho\Event\Observer $observer
      * @return  $this
      */
     #[Maho\Config\Observer('sales_order_item_cancel', type: 'singleton')]
-    public function cancelOrderItem($observer): static
+    public function cancelOrderItem(Maho\Event\Observer $observer): static
     {
         /** @var Mage_Sales_Model_Order_Item $item */
         $item = $observer->getEvent()->getItem();
@@ -792,11 +778,10 @@ class Mage_CatalogInventory_Model_Observer
     /**
      * Update items stock status and low stock date.
      *
-     * @param \Maho\Event\Observer $observer
      * @return  $this
      */
     #[Maho\Config\Observer('admin_system_config_changed_section_cataloginventory', type: 'singleton')]
-    public function updateItemsStockUponConfigChange($observer): static
+    public function updateItemsStockUponConfigChange(Maho\Event\Observer $observer): static
     {
         Mage::getResourceSingleton('cataloginventory/stock')->updateSetOutOfStock();
         Mage::getResourceSingleton('cataloginventory/stock')->updateSetInStock();
@@ -904,13 +889,12 @@ class Mage_CatalogInventory_Model_Observer
     /**
      * Reindex all events of product-massAction type
      *
-     * @param \Maho\Event\Observer $observer
      * @throws Exception
      */
     #[Maho\Config\Observer('end_index_events_cataloginventory_stock_item_save', type: 'singleton')]
     #[Maho\Config\Observer('end_process_event_cataloginventory_stock_item_save', type: 'singleton')]
     #[Maho\Config\Observer('after_reindex_process_cataloginventory_stock', type: 'singleton')]
-    public function reindexProductsMassAction($observer): void
+    public function reindexProductsMassAction(Maho\Event\Observer $observer): void
     {
         Mage::getSingleton('index/indexer')->indexEvents(
             Mage_Catalog_Model_Product::ENTITY,
@@ -921,11 +905,10 @@ class Mage_CatalogInventory_Model_Observer
     /**
      * Detects whether product status should be shown
      *
-     * @param \Maho\Event\Observer $observer
      * @return $this
      */
     #[Maho\Config\Observer('catalog_block_product_status_display', type: 'singleton')]
-    public function displayProductStatusInfo($observer): static
+    public function displayProductStatusInfo(Maho\Event\Observer $observer): static
     {
         $info = $observer->getEvent()->getStatus();
         $info->setDisplayStatus(Mage::helper('cataloginventory')->isDisplayProductStockStatus());

@@ -134,7 +134,7 @@ class Maho_Paypal_Model_Method_Vault extends Maho_Paypal_Model_Method_Abstract
     }
 
     #[\Override]
-    public function assignData($data): self
+    public function assignData(mixed $data): self
     {
         if (!($data instanceof \Maho\DataObject)) {
             $data = new \Maho\DataObject($data);

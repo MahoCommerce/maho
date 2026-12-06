@@ -180,11 +180,10 @@ class Mage_Catalog_Model_Product_Visibility extends \Maho\DataObject
     /**
      * Add Value Sort To Collection Select
      *
-     * @param Mage_Catalog_Model_Resource_Product_Collection $collection
      * @param string $dir direction
      * @throws Mage_Core_Exception
      */
-    public function addValueSortToCollection($collection, $dir = 'asc'): static
+    public function addValueSortToCollection(Mage_Catalog_Model_Resource_Product_Collection $collection, string $dir = 'asc'): static
     {
         $attributeCode  = $this->getAttribute()->getAttributeCode();
         $attributeId    = $this->getAttribute()->getId();

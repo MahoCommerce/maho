@@ -81,12 +81,10 @@ class Mage_Core_Model_Resource_Setup_Query_Modifier
      * Replaces first occurrence of $needle in a $haystack
      *
      * @param string $haystack
-     * @param string $needle
      * @param string $replacement
-     * @param bool $caseInsensitive
      * @return string
      */
-    protected function _firstReplace($haystack, $needle, $replacement, $caseInsensitive = false)
+    protected function _firstReplace($haystack, string $needle, $replacement, bool $caseInsensitive = false)
     {
         $pos = $caseInsensitive ? stripos($haystack, $needle) : strpos($haystack, $needle);
         if ($pos === false) {
@@ -206,10 +204,8 @@ class Mage_Core_Model_Resource_Setup_Query_Modifier
 
     /**
      * Returns whether table exists
-     *
-     * @param string $table
      */
-    protected function _tableExists($table): bool
+    protected function _tableExists(string $table): bool
     {
         $rows = $this->_adapter->fetchAll('SHOW TABLES');
         foreach ($rows as $row) {

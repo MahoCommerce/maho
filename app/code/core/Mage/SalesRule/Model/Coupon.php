@@ -75,10 +75,9 @@ class Mage_SalesRule_Model_Coupon extends Mage_Core_Model_Abstract
     /**
      * Load Shopping Cart Price Rule by coupon code
      *
-     * @param string $couponCode
      * @return $this
      */
-    public function loadByCode($couponCode): static
+    public function loadByCode(string $couponCode): static
     {
         $this->load($couponCode, 'code');
         return $this;

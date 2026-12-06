@@ -79,7 +79,7 @@ abstract class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Groupprice_
      * @param int $priceId
      * @return int The number of affected rows
      */
-    public function deletePriceData($productId, $websiteId = null, $priceId = null)
+    public function deletePriceData($productId, ?int $websiteId = null, ?int $priceId = null)
     {
         $adapter = $this->_getWriteAdapter();
 

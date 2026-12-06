@@ -427,7 +427,7 @@ class Pgsql extends AbstractPdoAdapter
      * @param array{object: object, method: string}|null $hook
      * @return array{object: object, method: string}|null
      */
-    public function setQueryHook($hook): ?array
+    public function setQueryHook(?array $hook): ?array
     {
         $prev = $this->_queryHook;
         $this->_queryHook = $hook;

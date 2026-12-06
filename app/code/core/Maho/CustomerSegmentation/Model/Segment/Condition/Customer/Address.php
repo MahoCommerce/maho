@@ -198,6 +198,9 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Address extends
         return Mage::helper('customersegmentation')->__('Address') . ': ' . $attributeName;
     }
 
+    /**
+     * @param string $format
+     */
     #[\Override]
     public function asString($format = ''): string
     {

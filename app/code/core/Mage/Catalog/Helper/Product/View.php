@@ -20,14 +20,11 @@ class Mage_Catalog_Helper_Product_View extends Mage_Core_Helper_Abstract
     /**
      * Inits layout for viewing product page
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param Mage_Core_Controller_Front_Action $controller
-     *
      * @return $this
      * @throws Mage_Core_Model_Store_Exception
      * @throws Mage_Core_Exception
      */
-    public function initProductLayout($product, $controller): static
+    public function initProductLayout(Mage_Catalog_Model_Product $product, Mage_Core_Controller_Front_Action $controller): static
     {
         $design = Mage::getSingleton('catalog/design');
         $settings = $design->getDesignSettings($product);
@@ -89,12 +86,10 @@ class Mage_Catalog_Helper_Product_View extends Mage_Core_Helper_Abstract
      *   - 'configure_mode' - boolean, whether we're in Configure-mode to edit product configuration
      *
      * @param int $productId
-     * @param Mage_Core_Controller_Front_Action $controller
-     * @param null|\Maho\DataObject $params
      *
      * @return $this
      */
-    public function prepareAndRender($productId, $controller, $params = null): static
+    public function prepareAndRender($productId, Mage_Core_Controller_Front_Action $controller, ?Maho\DataObject $params = null): static
     {
         // Prepare data
         $productHelper = Mage::helper('catalog/product');

@@ -311,7 +311,7 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
      * @param int $errorRowNum Row number.
      * @param string $colName OPTIONAL Column name.
      */
-    public function addRowError($errorCode, $errorRowNum, $colName = null): Mage_ImportExport_Model_Import_Entity_Abstract
+    public function addRowError($errorCode, int $errorRowNum, ?string $colName = null): Mage_ImportExport_Model_Import_Entity_Abstract
     {
         $this->_errors[$errorCode][] = [$errorRowNum + 1, $colName]; // one added for human readability
         $this->_invalidRows[$errorRowNum] = true;

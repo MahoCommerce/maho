@@ -41,7 +41,7 @@ class Mage_Page_Model_Config
      * @param string $xmlPath XML path to layouts root
      * @return $this
      */
-    protected function _appendPageLayouts($xmlPath): static
+    protected function _appendPageLayouts(string $xmlPath): static
     {
         if (!Mage::getConfig()->getNode($xmlPath)) {
             return $this;

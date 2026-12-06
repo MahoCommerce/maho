@@ -40,7 +40,7 @@ class Mage_Core_Model_Resource_Resource extends Mage_Core_Model_Resource_Db_Abst
      * @param string $needType Can be 'db' or 'data'
      * @return $this
      */
-    protected function _loadVersionData($needType): static
+    protected function _loadVersionData(string $needType): static
     {
         if ((($needType == 'db') && is_null(self::$_versions))
             || (($needType == 'data') && is_null(self::$_dataVersions))
@@ -84,10 +84,9 @@ class Mage_Core_Model_Resource_Resource extends Mage_Core_Model_Resource_Db_Abst
      * Set module version into DB
      *
      * @param string $resName
-     * @param string $version
      * @return int
      */
-    public function setDbVersion($resName, $version)
+    public function setDbVersion($resName, string $version)
     {
         $dbModuleInfo = [
             'code'    => $resName,
@@ -127,10 +126,9 @@ class Mage_Core_Model_Resource_Resource extends Mage_Core_Model_Resource_Db_Abst
      * Specify resource data version
      *
      * @param string $resName
-     * @param string $version
      * @return $this
      */
-    public function setDataVersion($resName, $version): static
+    public function setDataVersion($resName, string $version): static
     {
         $data = [
             'code'          => $resName,

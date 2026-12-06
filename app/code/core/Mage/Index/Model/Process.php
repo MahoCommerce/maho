@@ -334,12 +334,11 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
     /**
      * Process all events of the collection
      *
-     * @param bool $skipUnmatched
      * @return $this
      */
     protected function _processEventsCollection(
         Mage_Index_Model_Resource_Event_Collection $eventsCollection,
-        $skipUnmatched = true,
+        bool $skipUnmatched = true,
     ): static {
         $indexer = $this->getIndexer();
         $batchSize = $indexer->supportsBatchEvents() && $this->getMode() != self::MODE_MANUAL
@@ -453,10 +452,9 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
     /**
      * Update status process/event association
      *
-     * @param   string $status
      * @return  $this
      */
-    public function updateEventStatus(Mage_Index_Model_Event $event, $status): static
+    public function updateEventStatus(Mage_Index_Model_Event $event, string $status): static
     {
         $this->_getResource()->updateEventStatus($this->getId(), $event->getId(), $status);
         return $this;
@@ -525,10 +523,9 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
     /**
      * Change process status
      *
-     * @param string $status
      * @return $this
      */
-    public function changeStatus($status): static
+    public function changeStatus(string $status): static
     {
         Mage::dispatchEvent('index_process_change_status', [
             'process' => $this,

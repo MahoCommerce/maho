@@ -88,7 +88,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Widget_Chooser extends Mage_Adminhtm
      * @param string $entityId Form Entity ID
      * @return string
      */
-    protected function _getModelAttributeByEntityId($modelType, $attributeName, $entityId)
+    protected function _getModelAttributeByEntityId(string $modelType, string $attributeName, string $entityId)
     {
         $result = '';
         $model = Mage::getModel($modelType);

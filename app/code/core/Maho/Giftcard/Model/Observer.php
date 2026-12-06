@@ -76,12 +76,8 @@ class Maho_Giftcard_Model_Observer
         }
     }
 
-    /**
-     * @param Maho_Giftcard_Model_Giftcard $giftcard
-     * @param Mage_Sales_Model_Order $order
-     */
     #[\Deprecated(message: "use Mage::getService('giftcard/giftcard')->sendToRecipient()", since: '27.1')]
-    protected function _sendGiftcardEmail($giftcard, $order): void
+    protected function _sendGiftcardEmail(Maho_Giftcard_Model_Giftcard $giftcard, Mage_Sales_Model_Order $order): void
     {
         Mage::getService('giftcard/giftcard')->sendToRecipient($giftcard, (int) $order->getStoreId());
     }

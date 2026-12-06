@@ -117,10 +117,8 @@ class Dbp extends Tree
 
     /**
      * Set Select object
-     *
-     * @param Select $select
      */
-    public function setDbSelect($select): void
+    public function setDbSelect(\Maho\Db\Select $select): void
     {
         $this->_select = $select;
     }
@@ -324,11 +322,7 @@ class Dbp extends Tree
         }
     }
 
-    /**
-     * @param \Mage_Catalog_Model_Category $category
-     * @param Node $rootNode
-     */
-    public function loadEnsuredNodes($category, $rootNode): void
+    public function loadEnsuredNodes(\Mage_Catalog_Model_Category $category, \Maho\Data\Tree\Node $rootNode): void
     {
         $pathIds = $category->getPathIds();
         $rootNodeId = $rootNode->getId();

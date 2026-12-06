@@ -155,11 +155,9 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     /**
      * Returns value of given variable
      *
-     * @param mixed $origValue
-     * @param string $pathToValue
      * @return mixed
      */
-    protected function _getDefaultValue($origValue, $pathToValue)
+    protected function _getDefaultValue(mixed $origValue, string $pathToValue)
     {
         if (!$origValue) {
             $origValue = Mage::getStoreConfig(
@@ -223,11 +221,9 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Set Free Method Request
-     *
-     * @param string $freeMethod
      */
     #[\Override]
-    protected function _setFreeMethodRequest($freeMethod): void
+    protected function _setFreeMethodRequest(string $freeMethod): void
     {
         $rawRequest = $this->_rawRequest;
 
@@ -719,10 +715,8 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Add dimension to piece
-     *
-     * @param SimpleXMLElement $nodePiece
      */
-    protected function _addDimension($nodePiece): void
+    protected function _addDimension(SimpleXMLElement $nodePiece): void
     {
         $sizeChecker = (string) $this->getConfigData('size');
 
@@ -870,10 +864,8 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Set pick-up date in request XML object
-     *
-     * @param string $date
      */
-    protected function _setQuotesRequestXmlDate(SimpleXMLElement $requestXml, $date): SimpleXMLElement
+    protected function _setQuotesRequestXmlDate(SimpleXMLElement $requestXml, string $date): SimpleXMLElement
     {
         $requestXml->GetQuote->BkgDetails->Date = $date;
         return $requestXml;
@@ -1671,10 +1663,9 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
      *
      * @param float $cost
      * @param string $handlingType
-     * @param float $handlingFee
      */
     #[\Override]
-    protected function _getPerpackagePrice($cost, $handlingType, $handlingFee): float
+    protected function _getPerpackagePrice($cost, $handlingType, float $handlingFee): float
     {
         if ($handlingType == Mage_Shipping_Model_Carrier_Abstract::HANDLING_TYPE_PERCENT) {
             return $cost + ($cost * $this->_numBoxes * $handlingFee / 100);

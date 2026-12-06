@@ -37,10 +37,8 @@ class Mage_Shipping_Model_Rate_Result
 
     /**
      * Set Error
-     *
-     * @param bool $error
      */
-    public function setError($error): void
+    public function setError(bool $error): void
     {
         $this->_error = $error;
     }
@@ -179,10 +177,9 @@ class Mage_Shipping_Model_Rate_Result
     /**
      * Set price for each rate according to count of packages
      *
-     * @param int $packageCount
      * @return $this
      */
-    public function updateRatePrice($packageCount): static
+    public function updateRatePrice(int $packageCount): static
     {
         if ($packageCount > 1) {
             foreach ($this->_rates as $rate) {

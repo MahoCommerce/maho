@@ -22,12 +22,9 @@ class Mage_Reports_Model_Resource_Entity_Summary_Collection_Abstract extends \Ma
     /**
      * Filters the summaries by some period
      *
-     * @param string $periodType
-     * @param string|int|null $customStart
-     * @param string|int|null $customEnd
      * @return $this
      */
-    public function setSelectPeriod($periodType, $customStart = null, $customEnd = null): static
+    public function setSelectPeriod(string $periodType, int|string|null $customStart = null, int|string|null $customEnd = null): static
     {
         return $this;
     }
@@ -35,10 +32,9 @@ class Mage_Reports_Model_Resource_Entity_Summary_Collection_Abstract extends \Ma
     /**
      * Set date period
      *
-     * @param int $period
      * @return $this
      */
-    public function setDatePeriod($period): static
+    public function setDatePeriod(int $period): static
     {
         return $this;
     }

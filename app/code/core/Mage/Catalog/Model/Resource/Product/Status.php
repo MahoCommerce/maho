@@ -26,10 +26,9 @@ class Mage_Catalog_Model_Resource_Product_Status extends Mage_Core_Model_Resourc
     /**
      * Retrieve product attribute (public method for status model)
      *
-     * @param string $attributeCode
      * @return Mage_Eav_Model_Entity_Attribute_Abstract
      */
-    public function getProductAttribute($attributeCode)
+    public function getProductAttribute(string $attributeCode)
     {
         return $this->_getProductAttribute($attributeCode);
     }
@@ -37,10 +36,9 @@ class Mage_Catalog_Model_Resource_Product_Status extends Mage_Core_Model_Resourc
     /**
      * Retrieve product attribute
      *
-     * @param string|int|Mage_Core_Model_Config_Element $attribute
      * @return Mage_Eav_Model_Entity_Attribute_Abstract
      */
-    protected function _getProductAttribute($attribute)
+    protected function _getProductAttribute(Mage_Core_Model_Config_Element|int|string $attribute)
     {
         if (empty($this->_productAttributes[$attribute])) {
             $this->_productAttributes[$attribute]
@@ -68,14 +66,11 @@ class Mage_Catalog_Model_Resource_Product_Status extends Mage_Core_Model_Resourc
     /**
      * Update product status for store
      *
-     * @param int $productId
-     * @param int $storeId
-     * @param int $value
      * @return $this
      * @throws Mage_Core_Exception
      * @throws Doctrine\DBAL\Exception
      */
-    public function updateProductStatus($productId, $storeId, $value): static
+    public function updateProductStatus(int $productId, int $storeId, int $value): static
     {
         $statusAttributeId  = $this->_getProductAttribute('status')->getId();
         $statusEntityTypeId = $this->_getProductAttribute('status')->getEntityTypeId();

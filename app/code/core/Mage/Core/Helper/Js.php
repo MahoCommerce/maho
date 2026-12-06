@@ -57,50 +57,41 @@ class Mage_Core_Helper_Js extends Mage_Core_Helper_Abstract
     /**
      * Retrieve framed javascript
      *
-     * @param   string $script
      * @return  string script
      */
-    public function getScript($script): string
+    public function getScript(string $script): string
     {
         return '<script>' . $script . '</script>' . "\n";
     }
 
     /**
      * Retrieve javascript include code
-     *
-     * @param   string $file
      */
-    public function includeScript($file): string
+    public function includeScript(string $file): string
     {
         return '<script src="' . $this->getJsUrl($file) . '"></script>' . "\n";
     }
 
     /**
      * Retrieve
-     *
-     * @param   string $file
      */
-    public function includeSkinScript($file): string
+    public function includeSkinScript(string $file): string
     {
         return '<script src="' . $this->getJsSkinUrl($file) . '"></script>';
     }
 
     /**
      * Retrieve JS file url
-     *
-     * @param   string $file
      */
-    public function getJsUrl($file): string
+    public function getJsUrl(string $file): string
     {
         return Mage::getBaseUrl('js') . $file;
     }
 
     /**
      * Retrieve skin JS file url
-     *
-     * @param   string $file
      */
-    public function getJsSkinUrl($file): string
+    public function getJsSkinUrl(string $file): string
     {
         return Mage::getDesign()->getSkinUrl($file, []);
     }

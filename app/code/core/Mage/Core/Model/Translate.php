@@ -70,11 +70,9 @@ class Mage_Core_Model_Translate
     /**
      * Initialization translation data
      *
-     * @param string $area
-     * @param bool $forceReload
      * @return $this
      */
-    public function init($area, $forceReload = false): static
+    public function init(string $area, bool $forceReload = false): static
     {
         $this->setConfig([self::CONFIG_KEY_AREA => $area]);
 
@@ -239,11 +237,10 @@ class Mage_Core_Model_Translate
     /**
      * Retrieve translation file for module
      *
-     * @param string $module
      * @param string $fileName
      * @return string
      */
-    protected function _getModuleFilePath($module, $fileName): string|false
+    protected function _getModuleFilePath(string $module, $fileName): string|false
     {
         return Maho::findFile("app/locale/{$this->getLocale()}/{$fileName}");
     }
@@ -287,10 +284,9 @@ class Mage_Core_Model_Translate
     }
 
     /**
-     * @param string $locale
      * @return $this
      */
-    public function setLocale($locale): static
+    public function setLocale(string $locale): static
     {
         $this->_locale = $locale;
         return $this;
@@ -385,11 +381,9 @@ class Mage_Core_Model_Translate
     /**
      * Retrieve translated template file
      *
-     * @param string $file
-     * @param string $type
      * @param string $localeCode
      */
-    public function getTemplateFile($file, $type, $localeCode = null): string
+    public function getTemplateFile(string $file, string $type, ?string $localeCode = null): string
     {
         if (is_null($localeCode) || preg_match('/[^a-zA-Z_]/', $localeCode)) {
             $localeCode = $this->getLocale();
@@ -487,10 +481,9 @@ class Mage_Core_Model_Translate
      * Return translated string from text.
      *
      * @param string $text
-     * @param string $code
      * @return string
      */
-    protected function _getTranslatedString($text, $code)
+    protected function _getTranslatedString($text, string $code)
     {
         if (array_key_exists($code, $this->getData())) {
             $translated = $this->_data[$code];

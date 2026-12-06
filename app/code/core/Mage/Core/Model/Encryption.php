@@ -35,10 +35,9 @@ class Mage_Core_Model_Encryption
     /**
      * Set helper instance
      *
-     * @param Mage_Core_Helper_Data $helper
      * @return $this
      */
-    public function setHelper($helper): static
+    public function setHelper(Mage_Core_Helper_Data $helper): static
     {
         $this->_helper = $helper;
         return $this;
@@ -51,11 +50,8 @@ class Mage_Core_Model_Encryption
      * false - a random will be generated
      * integer - a random with specified length will be generated
      * string
-     *
-     * @param string $password
-     * @param mixed $salt
      */
-    public function getHash(#[\SensitiveParameter] $password, $salt = false): string
+    public function getHash(#[\SensitiveParameter] string $password, mixed $salt = false): string
     {
         if (is_int($salt)) {
             $salt = $this->_helper->getRandomString($salt);
@@ -96,11 +92,9 @@ class Mage_Core_Model_Encryption
     /**
      * Validate hash against hashing method (with or without salt)
      *
-     * @param string $password
-     * @param string $hash
      * @throws Exception
      */
-    public function validateHash(#[\SensitiveParameter] $password, #[\SensitiveParameter] $hash): bool
+    public function validateHash(#[\SensitiveParameter] string $password, #[\SensitiveParameter] string $hash): bool
     {
         if (strlen($password) > self::MAXIMUM_PASSWORD_LENGTH) {
             return false;
@@ -115,11 +109,9 @@ class Mage_Core_Model_Encryption
     /**
      * Validate hash by specified version
      *
-     * @param string $password
-     * @param string $hash
      * @param int $version
      */
-    public function validateHashByVersion(#[\SensitiveParameter] $password, #[\SensitiveParameter] $hash, $version = self::HASH_VERSION_MD5): bool
+    public function validateHashByVersion(#[\SensitiveParameter] string $password, #[\SensitiveParameter] string $hash, $version = self::HASH_VERSION_MD5): bool
     {
         if ($version == self::HASH_VERSION_LATEST) {
             return password_verify($password, $hash);

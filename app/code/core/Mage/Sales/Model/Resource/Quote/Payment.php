@@ -23,11 +23,10 @@ class Mage_Sales_Model_Resource_Quote_Payment extends Mage_Sales_Model_Resource_
 
     /**
      * @param string $field
-     * @param mixed $defaultValue
      * @see Mage_Core_Model_Resource_Abstract::_unserializeField()
      */
     #[\Override]
-    protected function _unserializeField(\Maho\DataObject $object, $field, $defaultValue = null): void
+    protected function _unserializeField(\Maho\DataObject $object, $field, mixed $defaultValue = null): void
     {
         $value = $object->getData($field);
         if (empty($value)) {

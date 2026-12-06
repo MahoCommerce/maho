@@ -56,10 +56,9 @@ class Mage_Core_Model_Design_Fallback
     }
 
     /**
-     * @param string|int|Mage_Core_Model_Store $store
      * @return $this
      */
-    public function setStore($store): static
+    public function setStore(Mage_Core_Model_Store|int|string $store): static
     {
         if (!$store instanceof Mage_Core_Model_Store) {
             $store = Mage::app()->getStore($store);
@@ -93,12 +92,8 @@ class Mage_Core_Model_Design_Fallback
 
     /**
      * Check if inheritance defined in theme config
-     *
-     * @param string $area
-     * @param string $package
-     * @param string $theme
      */
-    protected function _isInheritanceDefined($area, $package, $theme): bool
+    protected function _isInheritanceDefined(string $area, string $package, string $theme): bool
     {
         $path = $area . '/' . $package . '/' . $theme . '/parent';
         return $this->_config->getNode($path) !== false;
@@ -131,12 +126,9 @@ class Mage_Core_Model_Design_Fallback
     /**
      * Prevent circular inheritance
      *
-     * @param string $area
-     * @param string $package
-     * @param string $theme
      * @throws Mage_Core_Exception
      */
-    protected function _checkVisited($area, $package, $theme): void
+    protected function _checkVisited(string $area, string $package, string $theme): void
     {
         $path = $area . '/' . $package . '/' . $theme;
         if (in_array($path, $this->_visited)) {

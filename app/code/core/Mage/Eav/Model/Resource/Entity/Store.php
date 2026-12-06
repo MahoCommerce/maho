@@ -18,11 +18,8 @@ class Mage_Eav_Model_Resource_Entity_Store extends Mage_Core_Model_Resource_Db_A
 
     /**
      * Load an object by entity type and store
-     *
-     * @param int $entityTypeId
-     * @param int $storeId
      */
-    public function loadByEntityStore(Mage_Core_Model_Abstract $object, $entityTypeId, $storeId): bool
+    public function loadByEntityStore(Mage_Core_Model_Abstract $object, int $entityTypeId, int $storeId): bool
     {
         $adapter = $this->_getWriteAdapter();
         $bind    = [

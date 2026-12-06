@@ -969,11 +969,9 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
     /**
      * Create temporary table with enabled products visibility info
      *
-     * @param int $websiteId
-     * @param int $storeId
      * @return string temporary table name
      */
-    protected function _prepareEnabledProductsVisibility($websiteId, $storeId)
+    protected function _prepareEnabledProductsVisibility(int $websiteId, int $storeId)
     {
         $statusAttribute = Mage::getSingleton('eav/config')->getAttribute(Mage_Catalog_Model_Product::ENTITY, 'status');
         $visibilityAttribute = Mage::getSingleton('eav/config')
@@ -1090,11 +1088,9 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
     }
 
     /**
-     * @param int $storeId
-     * @param string $rootPath
      * @return string temporary table name
      */
-    protected function _prepareAnchorCategories($storeId, $rootPath)
+    protected function _prepareAnchorCategories(int $storeId, string $rootPath)
     {
         $isAnchorAttribute = Mage::getSingleton('eav/config')
             ->getAttribute(Mage_Catalog_Model_Category::ENTITY, 'is_anchor');
@@ -1170,7 +1166,7 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
      * @return string
      */
     #[\Override]
-    public function getIdxTable($table = null)
+    public function getIdxTable(?string $table = null)
     {
         if ($this->useIdxTable()) {
             return $this->getTable('catalog/category_product_indexer_idx');

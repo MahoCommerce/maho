@@ -242,10 +242,9 @@ class Mage_Weee_Model_Tax extends Mage_Core_Model_Abstract
     /**
      * Get discount percentage for a product
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return int
      */
-    protected function _getDiscountPercentForProduct($product): int|float
+    protected function _getDiscountPercentForProduct(Mage_Catalog_Model_Product $product): int|float
     {
         $website = Mage::app()->getStore()->getWebsiteId();
         $group = $product->getCustomerGroupId() ?? Mage::helper('customer')->getCurrentGroupId();
@@ -273,10 +272,9 @@ class Mage_Weee_Model_Tax extends Mage_Core_Model_Abstract
     /**
      * Update discounts for FPT amounts base on products condiotion
      *
-     * @param  mixed $products
      * @return $this
      */
-    public function updateProductsDiscountPercent($products): static
+    public function updateProductsDiscountPercent(mixed $products): static
     {
         $this->getResource()->updateProductsDiscountPercent($products);
         return $this;

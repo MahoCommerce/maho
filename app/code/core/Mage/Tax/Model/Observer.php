@@ -167,11 +167,9 @@ class Mage_Tax_Model_Observer
 
     /**
      * Add tax percent values to product collection items
-     *
-     * @param \Maho\Event\Observer $observer
      */
     #[Maho\Config\Observer('catalog_product_collection_load_after')]
-    public function addTaxPercentToProductCollection($observer): static
+    public function addTaxPercentToProductCollection(Maho\Event\Observer $observer): static
     {
         $helper = Mage::helper('tax');
         /** @var Mage_Catalog_Model_Resource_Product_Collection $collection */
@@ -201,11 +199,10 @@ class Mage_Tax_Model_Observer
     /**
      * Refresh sales tax report statistics for last day
      *
-     * @param Mage_Cron_Model_Schedule $schedule
      * @return $this
      */
     #[Maho\Config\CronJob('aggregate_sales_report_tax_data', configPath: 'reports/crontab/tax_expr')]
-    public function aggregateSalesReportTaxData($schedule): static
+    public function aggregateSalesReportTaxData(Mage_Cron_Model_Schedule $schedule): static
     {
         $currentDate = Mage::app()->getLocale()->utcToStore();
         $date = $currentDate->modify('-25 hours');

@@ -124,11 +124,9 @@ class Mage_Cron_Model_Observer
 
     /**
      * Process cron queue for tasks marked as always
-     *
-     * @param \Maho\Event\Observer $observer
      */
     #[Maho\Config\Observer('always', area: 'crontab', id: 'cron_observer')]
-    public function dispatchAlways($observer): void
+    public function dispatchAlways(Maho\Event\Observer $observer): void
     {
         $jobsRoot = Mage::getConfig()->getNode('crontab/jobs');
         if ($jobsRoot instanceof \Maho\Simplexml\Element) {
@@ -381,11 +379,9 @@ class Mage_Cron_Model_Observer
     /**
      * Processing cron task which is marked as always
      *
-     * @param string $jobCode
-     * @param SimpleXMLElement $jobConfig
      * @return $this|void
      */
-    protected function _processAlwaysTask($jobCode, $jobConfig)
+    protected function _processAlwaysTask(string $jobCode, SimpleXMLElement $jobConfig)
     {
         if (!$jobConfig || !$jobConfig->run) {
             return;
@@ -408,11 +404,9 @@ class Mage_Cron_Model_Observer
     /**
      * Process cron task
      *
-     * @param Mage_Cron_Model_Schedule $schedule
      * @param SimpleXMLElement $jobConfig
-     * @param bool $isAlways
      */
-    protected function _processJob($schedule, $jobConfig, $isAlways = false): self
+    protected function _processJob(Mage_Cron_Model_Schedule $schedule, $jobConfig, bool $isAlways = false): self
     {
         $runConfig = $jobConfig->run;
         if (!$runConfig->model) {
@@ -546,10 +540,8 @@ class Mage_Cron_Model_Observer
 
     /**
      * Get job for task marked as always
-     *
-     * @param string $jobCode
      */
-    protected function _getAlwaysJobSchedule($jobCode): Mage_Cron_Model_Schedule
+    protected function _getAlwaysJobSchedule(string $jobCode): Mage_Cron_Model_Schedule
     {
         /** @var Mage_Cron_Model_Schedule $schedule */
         $schedule = Mage::getModel('cron/schedule')->load($jobCode, 'job_code');

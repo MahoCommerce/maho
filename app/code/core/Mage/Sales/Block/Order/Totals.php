@@ -225,9 +225,8 @@ class Mage_Sales_Block_Order_Totals extends Mage_Core_Block_Template
 
     /**
      * Delete total by specific
-     * @param   string $code
      */
-    public function removeTotal($code): static
+    public function removeTotal(string $code): static
     {
         unset($this->_totals[$code]);
         return $this;
@@ -269,10 +268,9 @@ class Mage_Sales_Block_Order_Totals extends Mage_Core_Block_Template
     /**
      * Format total value based on order currency
      *
-     * @param \Maho\DataObject $total
      * @return  string
      */
-    public function formatValue($total)
+    public function formatValue(Maho\DataObject $total)
     {
         if (!$total->getIsFormated()) {
             return $this->getOrder()->formatPrice($total->getValue());

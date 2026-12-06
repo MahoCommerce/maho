@@ -44,10 +44,9 @@ class Collection
     /**
      * Returns observer by its name
      *
-     * @param string $observerName
      * @return Observer
      */
-    public function getObserverByName($observerName)
+    public function getObserverByName(string $observerName)
     {
         return $this->_observers[$observerName];
     }
@@ -66,10 +65,9 @@ class Collection
     /**
      * Removes an observer from the collection by its name
      *
-     * @param string $observerName
      * @return $this
      */
-    public function removeObserverByName($observerName): static
+    public function removeObserverByName(string $observerName): static
     {
         unset($this->_observers[$observerName]);
         return $this;

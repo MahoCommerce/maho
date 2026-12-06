@@ -74,10 +74,9 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
     /**
      * Specify attribute entity type filter
      *
-     * @param  Mage_Eav_Model_Entity_Type | int $type
      * @return $this
      */
-    public function setEntityTypeFilter($type): static
+    public function setEntityTypeFilter(Mage_Eav_Model_Entity_Type|int $type): static
     {
         if ($type instanceof Mage_Eav_Model_Entity_Type) {
             $additionalTable = $type->getAdditionalAttributeTable();
@@ -179,10 +178,9 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
     /**
      * Add filter which exclude attributes assigned to attribute set
      *
-     * @param int $setId
      * @return $this
      */
-    public function setAttributeSetExcludeFilter($setId): static
+    public function setAttributeSetExcludeFilter(int $setId): static
     {
         $this->join(
             'entity_attribute',
@@ -280,10 +278,9 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
     /**
      * Apply filter by attribute frontend input type
      *
-     * @param string $frontendInputType
      * @return $this
      */
-    public function setFrontendInputTypeFilter($frontendInputType)
+    public function setFrontendInputTypeFilter(string $frontendInputType)
     {
         return $this->addFieldToFilter('frontend_input', $frontendInputType);
     }
@@ -291,10 +288,9 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
     /**
      * Flag for adding information about attributes sets to result
      *
-     * @param bool $flag
      * @return $this
      */
-    public function addSetInfo($flag = true): static
+    public function addSetInfo(bool $flag = true): static
     {
         $this->_addSetInfoFlag = (bool) $flag;
         return $this;
@@ -369,7 +365,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      * @param string|array<string> $code
      * @return $this
      */
-    public function setCodeFilter($code)
+    public function setCodeFilter(array|string $code)
     {
         if (empty($code)) {
             return $this;

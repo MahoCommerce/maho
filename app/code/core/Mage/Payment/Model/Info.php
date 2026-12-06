@@ -141,7 +141,7 @@ class Mage_Payment_Model_Info extends Mage_Core_Model_Abstract
      * @param string $key
      * @return $this
      */
-    public function unsAdditionalInformation($key = null)
+    public function unsAdditionalInformation(?string $key = null)
     {
         if ($key && isset($this->_additionalInformation[$key])) {
             unset($this->_additionalInformation[$key]);
@@ -156,7 +156,7 @@ class Mage_Payment_Model_Info extends Mage_Core_Model_Abstract
      *
      * @param string $key
      */
-    public function hasAdditionalInformation($key = null): bool
+    public function hasAdditionalInformation(?string $key = null): bool
     {
         $this->_initAdditionalInformation();
         return $key === null

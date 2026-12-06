@@ -158,11 +158,9 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
     /**
      * Assign Stock Status to Product
      *
-     * @param int $stockId
-     * @param bool|int|null $stockStatus
      * @return $this
      */
-    public function assignProduct(Mage_Catalog_Model_Product $product, $stockId = 1, $stockStatus = null): static
+    public function assignProduct(Mage_Catalog_Model_Product $product, int $stockId = 1, bool|int|null $stockStatus = null): static
     {
         if (is_null($stockStatus)) {
             $productId = $product->getId();
@@ -184,7 +182,7 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
      * @param int $websiteId
      * @return $this
      */
-    public function rebuild($websiteId = null): static
+    public function rebuild(?int $websiteId = null): static
     {
         $lastProductId = 0;
         while (true) {
@@ -227,22 +225,20 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
     /**
      * Process children stock status
      *
-     * @param int $productId
      * @param string $productType
      * @param int|float $qty
      * @param int $status
-     * @param int $stockId
      * @param int $websiteId
      *
      * @return $this
      */
     protected function _processChildren(
-        $productId,
+        int $productId,
         $productType,
         $qty = 0,
         $status = self::STATUS_IN_STOCK,
-        $stockId = 1,
-        $websiteId = null,
+        int $stockId = 1,
+        ?int $websiteId = null,
     ): static {
         if ($status == self::STATUS_OUT_OF_STOCK) {
             $this->saveProductStatus($productId, $status, $qty, $stockId, $websiteId);
@@ -341,14 +337,12 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
      * Save product status per website
      * if website is null, saved for all websites
      *
-     * @param int $productId
      * @param int $status
      * @param int|float $qty
-     * @param int $stockId
      * @param int|null $websiteId
      * @return $this
      */
-    public function saveProductStatus($productId, $status, $qty = 0, $stockId = 1, $websiteId = null): static
+    public function saveProductStatus(int $productId, $status, $qty = 0, int $stockId = 1, $websiteId = null): static
     {
         $this->getResource()->saveProductStatus($this, $productId, $status, $qty, $stockId, $websiteId);
         return $this;
@@ -476,10 +470,9 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
     /**
      * Add only is in stock products filter to product collection
      *
-     * @param Mage_Catalog_Model_Resource_Product_Collection $collection
      * @return $this
      */
-    public function addIsInStockFilterToCollection($collection): static
+    public function addIsInStockFilterToCollection(Mage_Catalog_Model_Resource_Product_Collection $collection): static
     {
         $this->_getResource()->addIsInStockFilterToCollection($collection);
         return $this;

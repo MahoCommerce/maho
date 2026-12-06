@@ -350,7 +350,7 @@ class Mage_Eav_Model_Config
      * @return Mage_Eav_Model_Entity_Attribute_Abstract|false
      * @throws Mage_Core_Exception
      */
-    protected function _hydrateAttribute($attributeData): Mage_Eav_Model_Entity_Attribute_Abstract|false
+    protected function _hydrateAttribute(array $attributeData): Mage_Eav_Model_Entity_Attribute_Abstract|false
     {
         $entityType = $this->getEntityType($attributeData['entity_type_id']);
         if (!empty($attributeData['attribute_model'])) {
@@ -382,13 +382,11 @@ class Mage_Eav_Model_Config
     /**
      * Get entity type object by entity type code/identifier
      *
-     * @param mixed $code
-     * @param string|null $field
      * @throws Mage_Core_Exception
      * @throws Exception
      * @return Mage_Eav_Model_Entity_Type
      */
-    public function getEntityType($code, $field = null)
+    public function getEntityType(mixed $code, ?string $field = null)
     {
         if ($code instanceof Mage_Eav_Model_Entity_Type) {
             return $code;
@@ -596,11 +594,10 @@ class Mage_Eav_Model_Config
 
     /**
      * Return first attribute sorting information found for a given list of attribute sets
-     * @param int $attributeId
      * @param int|int[] $attributeSetIds
      * @return false|array{group_id: DbValue, group_sort: DbValue, sort: DbValue}
      */
-    public function getAttributeSetGroupInfo($attributeId, $attributeSetIds)
+    public function getAttributeSetGroupInfo(int $attributeId, array|int $attributeSetIds)
     {
         if (!is_array($attributeSetIds)) {
             $attributeSetIds = [$attributeSetIds];

@@ -29,10 +29,9 @@ class Mage_Eav_Model_Resource_Form_Fieldset_Collection extends Mage_Core_Model_R
     /**
      * Add Form Type filter to collection
      *
-     * @param Mage_Eav_Model_Form_Type|int $type
      * @return $this
      */
-    public function addTypeFilter($type)
+    public function addTypeFilter(Mage_Eav_Model_Form_Type|int $type)
     {
         if ($type instanceof Mage_Eav_Model_Form_Type) {
             $type = $type->getId();

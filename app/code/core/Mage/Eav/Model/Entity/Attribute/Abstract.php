@@ -474,10 +474,9 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
     }
 
     /**
-     * @param mixed $value
      * @throws Mage_Core_Exception
      */
-    public function isValueEmpty($value): bool
+    public function isValueEmpty(mixed $value): bool
     {
         $attrType = $this->getBackend()->getType();
         return is_array($value)

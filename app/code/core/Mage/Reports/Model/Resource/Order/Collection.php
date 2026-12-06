@@ -27,10 +27,9 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
     /**
      * Check range for live mode
      *
-     * @param mixed $range
      * @return $this
      */
-    public function checkIsLive($range): static
+    public function checkIsLive(mixed $range): static
     {
         $this->_isLive = (bool) !Mage::getStoreConfig('sales/dashboard/use_aggregated_data');
         return $this;
@@ -201,9 +200,8 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
      * Retrieve range expression adapted for attribute
      *
      * @param string $range
-     * @param string $attribute
      */
-    protected function _getRangeExpressionForAttribute($range, $attribute): string
+    protected function _getRangeExpressionForAttribute($range, string $attribute): string
     {
         $expression = $this->_getRangeExpression($range);
         return str_replace('{{attribute}}', $this->getConnection()->quoteIdentifier($attribute), $expression);
@@ -213,11 +211,8 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
      * Retrieve query for attribute with timezone conversion
      *
      * @param string $range
-     * @param string $attribute
-     * @param mixed $from
-     * @param mixed $to
      */
-    protected function _getTZRangeOffsetExpression($range, $attribute, $from = null, $to = null): string
+    protected function _getTZRangeOffsetExpression($range, string $attribute, mixed $from = null, mixed $to = null): string
     {
         return str_replace(
             '{{attribute}}',
@@ -231,12 +226,9 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
     /**
      * Retrieve range expression with timezone conversion adapted for attribute
      *
-     * @param string $range
-     * @param string $attribute
-     * @param string $tzFrom
      * @param string $tzTo
      */
-    protected function _getTZRangeExpressionForAttribute($range, $attribute, $tzFrom = '+00:00', $tzTo = null): string
+    protected function _getTZRangeExpressionForAttribute(string $range, string $attribute, string $tzFrom = '+00:00', ?string $tzTo = null): string
     {
         if ($tzTo == null) {
             $tzTo = Mage::app()->getLocale()->utcToStore()->format('P');
@@ -327,10 +319,9 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
     /**
      * Calculate totals report
      *
-     * @param int|bool $isFilter
      * @return $this
      */
-    public function calculateTotals($isFilter = 0): static
+    public function calculateTotals(bool|int $isFilter = 0): static
     {
         if ($this->isLive()) {
             $this->_calculateTotalsLive($isFilter);
@@ -425,10 +416,9 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
     /**
      * Calculate lifitime sales
      *
-     * @param bool|int $isFilter
      * @return $this
      */
-    public function calculateSales($isFilter = 0): static
+    public function calculateSales(bool|int $isFilter = 0): static
     {
         $statuses = Mage::getSingleton('sales/config')
             ->getOrderStatusesForState(Mage_Sales_Model_Order::STATE_CANCELED);
@@ -607,10 +597,9 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
      * across orders for the same customer; using MAX() gives a deterministic
      * result without changing any visible behaviour.
      *
-     * @param string $alias
      * @return $this
      */
-    public function joinCustomerName($alias = 'name'): static
+    public function joinCustomerName(string $alias = 'name'): static
     {
         $groupPart = $this->getSelect()->getPart(Maho\Db\Select::GROUP);
         if (!empty($groupPart)) {
@@ -649,10 +638,9 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
     /**
      * Add revenue
      *
-     * @param bool $convertCurrency
      * @return $this
      */
-    public function addRevenueToSelect($convertCurrency = false): static
+    public function addRevenueToSelect(bool $convertCurrency = false): static
     {
         if ($convertCurrency) {
             $this->getSelect()->columns([
@@ -670,10 +658,9 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
     /**
      * Add summary average totals
      *
-     * @param int $storeId
      * @return $this
      */
-    public function addSumAvgTotals($storeId = 0): static
+    public function addSumAvgTotals(int $storeId = 0): static
     {
         $adapter = $this->getConnection();
         $baseSubtotalRefunded = $adapter->getIfNullSql('main_table.base_subtotal_refunded', 0);

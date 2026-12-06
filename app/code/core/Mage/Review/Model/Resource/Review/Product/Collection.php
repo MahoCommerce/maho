@@ -187,10 +187,9 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
     /**
      * Add status filter
      *
-     * @param mixed $status
      * @return $this
      */
-    public function addStatusFilter($status): static
+    public function addStatusFilter(mixed $status): static
     {
         $this->getSelect()
             ->where('rt.status_id = ?', $status);
@@ -200,10 +199,9 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
     /**
      * Set date order
      *
-     * @param string $dir
      * @return $this
      */
-    public function setDateOrder($dir = 'DESC'): static
+    public function setDateOrder(string $dir = 'DESC'): static
     {
         $this->setOrder('rt.created_at', $dir);
         return $this;

@@ -8,6 +8,8 @@
  * @package Mage_Rating
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Core_Model_Resource_Db_Collection_Abstract<Mage_Rating_Model_Rating_Option>
  */
@@ -48,10 +50,9 @@ class Mage_Rating_Model_Resource_Rating_Option_Collection extends Mage_Core_Mode
     /**
      * Set order by position field
      *
-     * @param   string $dir
      * @return  $this
      */
-    public function setPositionOrder($dir = 'ASC'): static
+    public function setPositionOrder(string $dir = 'ASC'): static
     {
         $this->setOrder('main_table.position', $dir);
         return $this;

@@ -119,10 +119,7 @@ abstract class Mage_Core_Controller_Varien_Action
      */
     protected function _construct() {}
 
-    /**
-     * @param string $action
-     */
-    public function hasAction($action): bool
+    public function hasAction(string $action): bool
     {
         return method_exists($this, $this->getActionMethodName($action));
     }
@@ -149,11 +146,8 @@ abstract class Mage_Core_Controller_Varien_Action
 
     /**
      * Retrieve flag value
-     *
-     * @param   string $action
-     * @param   string $flag
      */
-    public function getFlag($action, $flag = ''): bool
+    public function getFlag(string $action, string $flag = ''): bool
     {
         if ($action === '') {
             $action = $this->getRequest()->getActionName() ?? '';
@@ -164,11 +158,9 @@ abstract class Mage_Core_Controller_Varien_Action
     /**
      * Setting flag value
      *
-     * @param   string $action
-     * @param   string $flag
      * @return  $this
      */
-    public function setFlag($action, $flag, bool $value): static
+    public function setFlag(string $action, string $flag, bool $value): static
     {
         if ($action === '') {
             $action = $this->getRequest()->getActionName() ?? '';
@@ -180,10 +172,8 @@ abstract class Mage_Core_Controller_Varien_Action
     /**
      * Retrieve full bane of current action current controller and
      * current module
-     *
-     * @param   string $delimiter
      */
-    public function getFullActionName($delimiter = '_'): string
+    public function getFullActionName(string $delimiter = '_'): string
     {
         return $this->getRequest()->getRequestedRouteName() . $delimiter
             . $this->getRequest()->getRequestedControllerName() . $delimiter
@@ -206,7 +196,7 @@ abstract class Mage_Core_Controller_Varien_Action
      * @param   bool $generateXml
      * @return  $this
      */
-    public function loadLayout($handles = null, $generateBlocks = true, $generateXml = true)
+    public function loadLayout(array|bool|string|null $handles = null, $generateBlocks = true, $generateXml = true)
     {
         // if handles were specified in arguments load them first
         if ($handles !== false && $handles !== '') {
@@ -331,10 +321,9 @@ abstract class Mage_Core_Controller_Varien_Action
     /**
      * Rendering layout
      *
-     * @param   string $output
      * @return  $this|void
      */
-    public function renderLayout($output = '')
+    public function renderLayout(string $output = '')
     {
         $profilerKey = self::PROFILER_KEY . '.' . $this->getFullActionName();
 
@@ -367,10 +356,7 @@ abstract class Mage_Core_Controller_Varien_Action
         return $this;
     }
 
-    /**
-     * @param string $action
-     */
-    public function dispatch($action): void
+    public function dispatch(string $action): void
     {
         try {
             $actionMethodName = $this->getActionMethodName($action);
@@ -435,10 +421,8 @@ abstract class Mage_Core_Controller_Varien_Action
 
     /**
      * Retrieve action method name
-     *
-     * @param string $action
      */
-    public function getActionMethodName($action): string
+    public function getActionMethodName(string $action): string
     {
         return $action . 'Action';
     }
@@ -668,10 +652,9 @@ abstract class Mage_Core_Controller_Varien_Action
     /**
      * Redirect to error page
      *
-     * @param string $defaultUrl
      * @return  $this
      */
-    protected function _redirectError($defaultUrl): static
+    protected function _redirectError(string $defaultUrl): static
     {
         $errorUrl = $this->getRequest()->getParam(self::PARAM_NAME_ERROR_URL);
         if (empty($errorUrl)) {
@@ -838,10 +821,9 @@ abstract class Mage_Core_Controller_Varien_Action
      *
      * @see self::_renderTitles()
      * @param string|false|int|null $text
-     * @param bool $resetIfExists
      * @return $this
      */
-    protected function _title($text = null, $resetIfExists = true): static
+    protected function _title($text = null, bool $resetIfExists = true): static
     {
         if (is_string($text)) {
             $this->_titles[] = $text;
@@ -929,14 +911,13 @@ abstract class Mage_Core_Controller_Varien_Action
     /**
      * Declare headers and content file in response for file download
      *
-     * @param string $fileName
      * @param string|DownloadContent $content
      * @param string $contentType
      * @param int $contentLength    explicit content length, if strlen($content) isn't applicable
      * @return $this
      */
     protected function _prepareDownloadResponse(
-        $fileName,
+        string $fileName,
         $content,
         $contentType = 'application/octet-stream',
         $contentLength = null,

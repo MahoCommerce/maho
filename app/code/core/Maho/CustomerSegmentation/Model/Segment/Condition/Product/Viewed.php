@@ -224,6 +224,9 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Product_Viewed extends M
         return Mage::helper('customersegmentation')->__('Viewed') . ':' . ' ' . $attributeName;
     }
 
+    /**
+     * @param string $format
+     */
     #[\Override]
     public function asString($format = ''): string
     {

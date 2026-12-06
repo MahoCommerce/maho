@@ -178,11 +178,10 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
      * Retrieve select object for loading base entity row
      *
      * @param Mage_Customer_Model_Customer $object
-     * @param mixed $rowId
      * @return Maho\Db\Select
      */
     #[\Override]
-    protected function _getLoadRowSelect($object, $rowId)
+    protected function _getLoadRowSelect($object, mixed $rowId)
     {
         $select = parent::_getLoadRowSelect($object, $rowId);
         if ($object->getWebsiteId() && $object->getSharingConfig()->isWebsiteScope()) {
@@ -197,11 +196,9 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
      *
      * @throws Mage_Core_Exception
      *
-     * @param string $email
-     * @param bool $testOnly
      * @return $this
      */
-    public function loadByEmail(Mage_Customer_Model_Customer $customer, #[\SensitiveParameter] $email, $testOnly = false): static
+    public function loadByEmail(Mage_Customer_Model_Customer $customer, #[\SensitiveParameter] string $email, bool $testOnly = false): static
     {
         $adapter = $this->_getReadAdapter();
         $bind    = ['customer_email' => $email];
@@ -287,10 +284,9 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
     /**
      * Get customer website id
      *
-     * @param int $customerId
      * @return string
      */
-    public function getWebsiteId($customerId)
+    public function getWebsiteId(int $customerId)
     {
         $adapter = $this->_getReadAdapter();
         $bind    = ['entity_id' => (int) $customerId];
@@ -391,10 +387,9 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
     /**
      * Get email by customer ID.
      *
-     * @param int $customerId
      * @return string|false
      */
-    public function getEmail($customerId)
+    public function getEmail(int $customerId)
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getEntityTable(), 'email')

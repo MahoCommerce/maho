@@ -244,10 +244,9 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
     /**
      * Loading store configuration data
      *
-     * @param   string $code
      * @return  $this
      */
-    public function loadConfig($code): static
+    public function loadConfig(string $code): static
     {
         if (is_numeric($code)) {
             foreach (Mage::getConfig()->getNode()->stores->children() as $storeCode => $store) {
@@ -929,7 +928,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      * @param   bool $includeContainer   Enclose into <span class="price"><span>
      * @return  float|string The formatted string when $format is true
      */
-    public function convertPrice($price, $format = false, $includeContainer = true)
+    public function convertPrice($price, bool $format = false, bool $includeContainer = true)
     {
         if ($this->getCurrentCurrency() && $this->getBaseCurrency()) {
             $value = (float) $price * $this->getCurrentCurrencyRate();
@@ -945,10 +944,8 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Round price
-     *
-     * @param mixed $price
      */
-    public function roundPrice($price): float
+    public function roundPrice(mixed $price): float
     {
         return round((float) $price, 2);
     }
@@ -957,10 +954,9 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      * Format price with currency filter (taking rate into consideration)
      *
      * @param   float $price
-     * @param   bool $includeContainer
      * @return  string|float
      */
-    public function formatPrice($price, $includeContainer = true)
+    public function formatPrice($price, bool $includeContainer = true)
     {
         if ($this->getCurrentCurrency()) {
             return $this->getCurrentCurrency()->format($price, [], $includeContainer);

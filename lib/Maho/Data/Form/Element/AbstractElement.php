@@ -224,10 +224,9 @@ abstract class AbstractElement extends AbstractForm
     }
 
     /**
-     * @param string $class
      * @return $this
      */
-    public function addClass($class): static
+    public function addClass(string $class): static
     {
         $oldClass = $this->getClass();
         $this->setClass($oldClass . ' ' . $class);
@@ -237,10 +236,9 @@ abstract class AbstractElement extends AbstractForm
     /**
      * Remove CSS class
      *
-     * @param string $class
      * @return $this
      */
-    public function removeClass($class): static
+    public function removeClass(string $class): static
     {
         $classes = array_unique(explode(' ', (string) $this->getClass()));
         if (false !== ($key = array_search($class, $classes))) {
@@ -425,10 +423,9 @@ abstract class AbstractElement extends AbstractForm
      * Add specified values to element values
      *
      * @param string|int|array<array-key, string> $values
-     * @param bool $overwrite
      * @return $this
      */
-    public function addElementValues($values, $overwrite = false): static
+    public function addElementValues($values, bool $overwrite = false): static
     {
         if (empty($values) || (is_string($values) && trim($values) == '')) {
             return $this;

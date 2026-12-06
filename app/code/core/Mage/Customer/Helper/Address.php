@@ -55,10 +55,9 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
     public function getCreateUrl(): void {}
 
     /**
-     * @param mixed $renderer
      * @return mixed
      */
-    public function getRenderer($renderer)
+    public function getRenderer(mixed $renderer)
     {
         if (is_string($renderer) && $className = Mage::getConfig()->getBlockClassName($renderer)) {
             return new $className();
@@ -89,7 +88,7 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
      * @param Mage_Core_Model_Store|int|string $store
      * @return int
      */
-    public function getStreetLines($store = null)
+    public function getStreetLines(Mage_Core_Model_Store|int|string|null $store = null)
     {
         $websiteId = Mage::app()->getStore($store)->getWebsiteId();
         if (!isset($this->_streetLines[$websiteId])) {
@@ -106,10 +105,9 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * @param string $code
      * @return string
      */
-    public function getFormat($code)
+    public function getFormat(string $code)
     {
         $format = Mage::getSingleton('customer/address_config')->getFormatByCode($code);
         return $format->getRenderer() ? $format->getRenderer()->getFormat() : '';
@@ -117,10 +115,8 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
 
     /**
      * Determine if specified address config value can be shown
-     *
-     * @param string $key
      */
-    public function canShowConfig($key): bool
+    public function canShowConfig(string $key): bool
     {
         return (bool) $this->getConfig($key);
     }
@@ -165,10 +161,8 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
 
     /**
      * Get string with frontend validation classes for attribute
-     *
-     * @param string $attributeCode
      */
-    public function getAttributeValidationClass($attributeCode): string
+    public function getAttributeValidationClass(string $attributeCode): string
     {
         $classes = [];
 

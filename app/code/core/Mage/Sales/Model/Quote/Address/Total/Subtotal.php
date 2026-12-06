@@ -102,11 +102,10 @@ class Mage_Sales_Model_Quote_Address_Total_Subtotal extends Mage_Sales_Model_Quo
     /**
      * Remove item
      *
-     * @param  Mage_Sales_Model_Quote_Address $address
      * @param  Mage_Core_Model_Abstract $item
      * @return $this
      */
-    protected function _removeItem($address, $item): static
+    protected function _removeItem(Mage_Sales_Model_Quote_Address $address, $item): static
     {
         if ($item instanceof Mage_Sales_Model_Quote_Item && $address->getQuote()) {
             $address->getQuote()->removeItem($item->getId());

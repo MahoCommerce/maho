@@ -179,7 +179,7 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
      * @param mixed $value parameter value
      * @return $this
      */
-    protected function _memorizeParam($param, $value): static
+    protected function _memorizeParam(string $param, mixed $value): static
     {
         $session = Mage::getSingleton('catalog/session');
         if ($this->_paramsMemorizeAllowed && !$session->getParamsMemorizeDisabled()) {
@@ -410,11 +410,9 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
     /**
      * Add order to available orders
      *
-     * @param string $order
-     * @param string $value
      * @return $this
      */
-    public function addOrderToAvailableOrders($order, $value): static
+    public function addOrderToAvailableOrders(string $order, string $value): static
     {
         $this->_availableOrder[$order] = $value;
         return $this;
@@ -422,10 +420,8 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Remove order from available orders if exists
-     *
-     * @param string $order
      */
-    public function removeOrderFromAvailableOrders($order): static
+    public function removeOrderFromAvailableOrders(string $order): static
     {
         if (isset($this->_availableOrder[$order])) {
             unset($this->_availableOrder[$order]);
@@ -435,10 +431,8 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Compare defined order field vith current order field
-     *
-     * @param string $order
      */
-    public function isOrderCurrent($order): bool
+    public function isOrderCurrent(string $order): bool
     {
         return ($order == $this->getCurrentOrder());
     }
@@ -507,10 +501,8 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Compare defined view mode with current active mode
-     *
-     * @param string $mode
      */
-    public function isModeActive($mode): bool
+    public function isModeActive(string $mode): bool
     {
         return $this->getCurrentMode() == $mode;
     }

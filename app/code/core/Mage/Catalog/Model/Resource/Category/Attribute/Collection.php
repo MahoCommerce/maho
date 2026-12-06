@@ -31,11 +31,10 @@ class Mage_Catalog_Model_Resource_Category_Attribute_Collection extends Mage_Eav
     /**
      * Specify attribute entity type filter
      *
-     * @param Mage_Eav_Model_Entity_Type|int $typeId
      * @return $this
      */
     #[\Override]
-    public function setEntityTypeFilter($typeId): static
+    public function setEntityTypeFilter(Mage_Eav_Model_Entity_Type|int $typeId): static
     {
         return $this;
     }

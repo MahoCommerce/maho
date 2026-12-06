@@ -66,10 +66,9 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
     /**
      * Retrieve product view page url including provided category Id
      *
-     * @param   int $productId
      * @param   int $categoryId
      */
-    public function getFullProductUrl($productId, $categoryId = null): string
+    public function getFullProductUrl(int $productId, ?int $categoryId = null): string
     {
         $product = Mage::getModel('catalog/product')->load($productId);
         if ($categoryId && $product->canBeShowInCategory($categoryId)) {
@@ -82,10 +81,9 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
     /**
      * Retrieve product price
      *
-     * @param   Mage_Catalog_Model_Product $product
      * @return  float
      */
-    public function getPrice($product)
+    public function getPrice(Mage_Catalog_Model_Product $product)
     {
         return $product->getPrice();
     }
@@ -93,10 +91,9 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
     /**
      * Retrieve product final price
      *
-     * @param   Mage_Catalog_Model_Product $product
      * @return  float
      */
-    public function getFinalPrice($product)
+    public function getFinalPrice(Mage_Catalog_Model_Product $product)
     {
         return $product->getFinalPrice();
     }
@@ -123,21 +120,19 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
     }
 
     /**
-     * @param  Mage_Catalog_Model_Product $product
      * @return string
      */
     #[\Deprecated(message: 'a product has one image, use getImageUrl()', since: '26.11')]
-    public function getSmallImageUrl($product)
+    public function getSmallImageUrl(Mage_Catalog_Model_Product $product)
     {
         return $this->getImageUrl($product);
     }
 
     /**
-     * @param  Mage_Catalog_Model_Product $product
      * @return string
      */
     #[\Deprecated(message: 'a product has one image, use getImageUrl()', since: '26.11')]
-    public function getThumbnailUrl($product)
+    public function getThumbnailUrl(Mage_Catalog_Model_Product $product)
     {
         return $this->getImageUrl($product);
     }
@@ -156,11 +151,8 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
 
     /**
      * Check if a product can be shown
-     *
-     * @param Mage_Catalog_Model_Product|int $product
-     * @param string $where
      */
-    public function canShow($product, $where = 'catalog'): bool
+    public function canShow(Mage_Catalog_Model_Product|int $product, string $where = 'catalog'): bool
     {
         if (is_int($product)) {
             $product = Mage::getModel('catalog/product')->load($product);
@@ -199,10 +191,8 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
 
     /**
      * Check if <link rel="canonical"> can be used for product
-     *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function canUseCanonicalTag($store = null): bool
+    public function canUseCanonicalTag(Mage_Core_Model_Store|bool|int|string|null $store = null): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_USE_PRODUCT_CANONICAL_TAG, $store);
     }
@@ -237,10 +227,8 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
 
     /**
      * Return default attribute backend model by input type
-     *
-     * @param string $inputType
      */
-    public function getAttributeBackendModelByInputType($inputType): ?string
+    public function getAttributeBackendModelByInputType(string $inputType): ?string
     {
         $inputTypes = $this->getAttributeInputTypes();
         if (!empty($inputTypes[$inputType]['backend_model'])) {
@@ -251,10 +239,8 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
 
     /**
      * Return default attribute source model by input type
-     *
-     * @param string $inputType
      */
-    public function getAttributeSourceModelByInputType($inputType): ?string
+    public function getAttributeSourceModelByInputType(string $inputType): ?string
     {
         $inputTypes = $this->getAttributeInputTypes();
         if (!empty($inputTypes[$inputType]['source_model'])) {
@@ -265,10 +251,8 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
 
     /**
      * Return default attribute frontend model by input type
-     *
-     * @param string $inputType
      */
-    public function getAttributeFrontendModelByInputType($inputType): ?string
+    public function getAttributeFrontendModelByInputType(string $inputType): ?string
     {
         $inputTypes = $this->getAttributeInputTypes();
         if (!empty($inputTypes[$inputType]['frontend_model'])) {
@@ -290,7 +274,7 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
      *
      * @return false|Mage_Catalog_Model_Product
      */
-    public function initProduct($productId, $controller, $params = null): false|Mage_Catalog_Model_Product
+    public function initProduct($productId, $controller, ?Maho\DataObject $params = null): false|Mage_Catalog_Model_Product
     {
         // Prepare data for routine
         if (!$params) {
@@ -465,10 +449,9 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
      *
      * For instance, during order creation in the backend admin has ability to add any products to order
      *
-     * @param bool $skipSaleableCheck
      * @return $this
      */
-    public function setSkipSaleableCheck($skipSaleableCheck = false): static
+    public function setSkipSaleableCheck(bool $skipSaleableCheck = false): static
     {
         $this->_skipSaleableCheck = $skipSaleableCheck;
         return $this;
@@ -523,11 +506,10 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
     /**
      * Get default product value by field name
      *
-     * @param string $fieldName
      * @param string $productType
      * @return int
      */
-    public function getDefaultProductValue($fieldName, $productType)
+    public function getDefaultProductValue(string $fieldName, $productType)
     {
         $fieldData = $this->getFieldset($fieldName) ? (array) $this->getFieldset($fieldName) : null;
         if (!empty($fieldData)

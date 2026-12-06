@@ -148,7 +148,7 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
      * @param mixed $qtyFlag if is null set product qty like in order
      * @return $this
      */
-    public function addOrderItem($orderItem, $qtyFlag = null): static
+    public function addOrderItem($orderItem, mixed $qtyFlag = null): static
     {
         if (is_null($orderItem->getParentItem())) {
             $product = Mage::getModel('catalog/product')
@@ -186,10 +186,8 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
 
     /**
      * Get request for product add to cart procedure
-     *
-     * @param   mixed $requestInfo
      */
-    protected function _getProductRequest($requestInfo): \Maho\DataObject
+    protected function _getProductRequest(mixed $requestInfo): \Maho\DataObject
     {
         if ($requestInfo instanceof \Maho\DataObject) {
             $request = $requestInfo;
@@ -242,11 +240,9 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
      * Add the product that the shopper names to the cart of the session, with the checks of
      * Mage_Checkout_Service_Cart::getRequestedProduct(). A variant goes to the cart as its configurable parent.
      *
-     * @param int|Mage_Catalog_Model_Product $productInfo
-     * @param mixed $requestInfo
      * @throws Mage_Core_Exception
      */
-    public function addRequestedProduct($productInfo, $requestInfo = null): static
+    public function addRequestedProduct(Mage_Catalog_Model_Product|int $productInfo, mixed $requestInfo = null): static
     {
         $request = $this->_getProductRequest($requestInfo);
         $product = $this->_getService()->getRequestedProduct($this->getQuote(), $this->_getProduct($productInfo), $request);

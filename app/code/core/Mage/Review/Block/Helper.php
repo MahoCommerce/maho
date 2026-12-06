@@ -71,11 +71,8 @@ class Mage_Review_Block_Helper extends Mage_Core_Block_Template
      * Add an available template by type
      *
      * It should be called before getSummaryHtml()
-     *
-     * @param string $type
-     * @param string $template
      */
-    public function addTemplate($type, $template): void
+    public function addTemplate(string $type, string $template): void
     {
         $this->_availableTemplates[$type] = $template;
     }

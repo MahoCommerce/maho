@@ -313,20 +313,16 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
     }
 
     /**
-     * @param string $format
      * @return string
      */
     #[\Override]
-    public function asString($format = '')
+    public function asString(string $format = '')
     {
         return Mage::helper('rule')->__('If %s of these conditions are %s:', $this->getAggregatorName(), $this->getValueName());
     }
 
-    /**
-     * @param int $level
-     */
     #[\Override]
-    public function asStringRecursive($level = 0): string
+    public function asStringRecursive(int $level = 0): string
     {
         $str = parent::asStringRecursive($level);
         foreach ($this->getConditions() as $cond) {

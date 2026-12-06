@@ -43,11 +43,10 @@ class Mage_Eav_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Help
     /**
      * Prepares value fields for unions depend on type
      *
-     * @param string $value
      * @param string $eavType
      * @return string
      */
-    public function prepareEavAttributeValue($value, $eavType)
+    public function prepareEavAttributeValue(string $value, $eavType)
     {
         return $value;
     }
@@ -81,7 +80,7 @@ class Mage_Eav_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Help
      * @param array<string, list<Maho\Db\Select>> $selects The selects by backend type
      * @return list<Maho\Db\Select>
      */
-    public function getLoadAttributesSelectGroups($selects): array
+    public function getLoadAttributesSelectGroups(array $selects): array
     {
         $mainGroup = [];
         foreach ($selects as $selectGroup) {

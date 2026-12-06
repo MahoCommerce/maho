@@ -119,11 +119,10 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      * ]
      *
      * @param  int $parentId
-     * @param  bool $required
      * @return array<int, array<int, int|string>>
      */
     #[\Override]
-    public function getChildrenIds($parentId, $required = true): array
+    public function getChildrenIds($parentId, bool $required = true): array
     {
         return Mage::getResourceSingleton('catalog/product_type_configurable')
             ->getChildrenIds($parentId, $required);
@@ -147,7 +146,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      * @return array<string, Mage_Catalog_Model_Resource_Eav_Attribute>
      */
     #[\Override]
-    public function getEditableAttributes($product = null): array
+    public function getEditableAttributes(?Mage_Catalog_Model_Product $product = null): array
     {
         if (!$this->getProduct($product)->hasData($this->cacheKeyEditableAttributes)) {
             $editableAttributes = parent::getEditableAttributes($product);
@@ -293,7 +292,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      * @param Mage_Catalog_Model_Product $product
      * @return Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
      */
-    public function getConfigurableAttributeCollection($product = null)
+    public function getConfigurableAttributeCollection(?Mage_Catalog_Model_Product $product = null)
     {
         return Mage::getResourceModel('catalog/product_type_configurable_attribute_collection')
             ->setProductFilter($this->getProduct($product));
@@ -711,7 +710,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function checkProductBuyState($product = null): static
+    public function checkProductBuyState(?Mage_Catalog_Model_Product $product = null): static
     {
         parent::checkProductBuyState($product);
         $product = $this->getProduct($product);
@@ -821,7 +820,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      * @return float
      */
     #[\Override]
-    public function getWeight($product = null)
+    public function getWeight(?Mage_Catalog_Model_Product $product = null)
     {
         if ($this->getProduct($product)->hasCustomOptions()
             && ($simpleProductOption = $this->getProduct($product)->getCustomOption('simple_product'))
@@ -863,7 +862,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      * @return list<list<Mage_Catalog_Model_Product>>
      */
     #[\Override]
-    public function getProductsToPurchaseByReqGroups($product = null): array
+    public function getProductsToPurchaseByReqGroups(?Mage_Catalog_Model_Product $product = null): array
     {
         $product = $this->getProduct($product);
         return [$this->getUsedProducts(null, $product)];
@@ -876,7 +875,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      * @return string
      */
     #[\Override]
-    public function getSku($product = null)
+    public function getSku(?Mage_Catalog_Model_Product $product = null)
     {
         /** @var Mage_Sales_Model_Quote_Item_Option $simpleOption */
         $simpleOption = $this->getProduct($product)->getCustomOption('simple_product');
@@ -897,12 +896,10 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
     /**
      * Prepare selected options for configurable product
      *
-     * @param  Mage_Catalog_Model_Product $product
-     * @param \Maho\DataObject $buyRequest
      * @return array{super_attribute: array<int, mixed>} the option IDs of the buy request by attribute ID
      */
     #[\Override]
-    public function processBuyRequest($product, $buyRequest): array
+    public function processBuyRequest(Mage_Catalog_Model_Product $product, Maho\DataObject $buyRequest): array
     {
         $superAttribute = $buyRequest->getSuperAttribute();
         // Keep only values that are non-zero when cast to int
@@ -914,11 +911,10 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
     /**
      * Check if Minimum Advertise Price is enabled at least in one option
      *
-     * @param Mage_Catalog_Model_Product $product
      * @param int $visibility
      */
     #[\Override]
-    public function isMapEnabledInOptions($product, $visibility = null): null
+    public function isMapEnabledInOptions(Mage_Catalog_Model_Product $product, $visibility = null): null
     {
         return null;
     }

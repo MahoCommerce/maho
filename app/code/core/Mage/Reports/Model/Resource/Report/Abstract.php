@@ -35,11 +35,8 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
 
     /**
      * Saves flag
-     *
-     * @param string $code
-     * @param mixed $value
      */
-    protected function _setFlagData($code, $value = null): Mage_Reports_Model_Resource_Report_Abstract
+    protected function _setFlagData(string $code, mixed $value = null): Mage_Reports_Model_Resource_Report_Abstract
     {
         $this->_getFlag()
             ->setReportFlagCode($code)
@@ -62,10 +59,9 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
     /**
      * Retrieve flag data
      *
-     * @param string $code
      * @return mixed
      */
-    protected function _getFlagData($code)
+    protected function _getFlagData(string $code)
     {
         $this->_getFlag()
             ->setReportFlagCode($code)
@@ -98,15 +94,13 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
      * @param string $table
      * @param string|null $from
      * @param string|null $to
-     * @param Maho\Db\Select|string|null $subSelect
-     * @param bool $doNotUseTruncate
      */
     protected function _clearTableByDateRange(
         $table,
         $from = null,
         $to = null,
-        $subSelect = null,
-        $doNotUseTruncate = false,
+        Maho\Db\Select|string|null $subSelect = null,
+        bool $doNotUseTruncate = false,
     ): Mage_Reports_Model_Resource_Report_Abstract {
         if ($from === null && $to === null && !$doNotUseTruncate) {
             $this->_truncateTable($table);
@@ -182,11 +176,10 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
      * Make condition for using in where section
      * from select statement with single date column
      *
-     * @param Maho\Db\Select|string $select
      * @param string $periodColumn
      * @return string|false
      */
-    protected function _makeConditionFromDateRangeSelect($select, $periodColumn)
+    protected function _makeConditionFromDateRangeSelect(Maho\Db\Select|string $select, $periodColumn)
     {
         static $selectResultCache = [];
         $cacheKey = (string) $select;
@@ -315,13 +308,10 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
      * Retrieve query for attribute with timezone conversion
      *
      * @param string|array<string, string> $table The table name, or the table name keyed by its alias
-     * @param mixed $from
-     * @param mixed $to
-     * @param int|string|Mage_Core_Model_Store|null $store
      * @param bool $keepTime keep the time of the shifted value, for a report by hour; SQLite and PostgreSQL drop it otherwise
      * @return string
      */
-    public function getStoreTZOffsetQuery(string|array $table, string $column, $from = null, $to = null, $store = null, bool $keepTime = false)
+    public function getStoreTZOffsetQuery(string|array $table, string $column, mixed $from = null, mixed $to = null, Mage_Core_Model_Store|int|string|null $store = null, bool $keepTime = false)
     {
         $column = $this->_getWriteAdapter()->quoteIdentifier($column);
 
@@ -367,11 +357,9 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
     /**
      * Return the periods of each offset from UTC of $timezone between $from and $to, keyed by the offset in seconds
      *
-     * @param mixed $from
-     * @param mixed $to
      * @return array<int, list<array{from: \Maho\Db\Expr, to: \Maho\Db\Expr}>>
      */
-    protected function _getTZOffsetTransitions(string $timezone, $from = null, $to = null): array
+    protected function _getTZOffsetTransitions(string $timezone, mixed $from = null, mixed $to = null): array
     {
         $tzTransitions = [];
         try {
@@ -432,10 +420,8 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
 
     /**
      * Logs the exceptions
-     *
-     * @param Exception $exception
      */
-    protected function _logException($exception): void
+    protected function _logException(Exception $exception): void
     {
         Mage::logException($exception);
     }
@@ -464,10 +450,9 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
     /**
      * Retrieve store timezone offset from UTC in the form acceptable by SQL's CONVERT_TZ()
      *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      * @return string
      */
-    protected function _getStoreTimezoneUtcOffset($store = null)
+    protected function _getStoreTimezoneUtcOffset(Mage_Core_Model_Store|bool|int|string|null $store = null)
     {
         return Mage::app()->getLocale()->utcToStore($store)->format('P');
     }

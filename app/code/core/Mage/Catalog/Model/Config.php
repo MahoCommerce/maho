@@ -247,10 +247,9 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
     }
 
     /**
-     * @param string $name
      * @return bool|string
      */
-    public function getProductTypeId($name)
+    public function getProductTypeId(string $name)
     {
         if (is_numeric($name)) {
             return $name;
@@ -263,10 +262,9 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
     }
 
     /**
-     * @param int|string $id
      * @return string|false
      */
-    public function getProductTypeName($id)
+    public function getProductTypeName(int|string $id)
     {
         if (!is_numeric($id)) {
             return $id;
@@ -278,11 +276,9 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
     }
 
     /**
-     * @param Mage_Eav_Model_Entity_Attribute_Source_Interface $source
-     * @param string $value
      * @return string|null
      */
-    public function getSourceOptionId($source, $value)
+    public function getSourceOptionId(Mage_Eav_Model_Entity_Attribute_Source_Interface $source, string $value)
     {
         foreach ($source->getAllOptions() as $option) {
             if (strcasecmp($option['label'], $value) == 0 || $option['value'] == $value) {
@@ -422,10 +418,9 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
     /**
      * Retrieve Product List Default Sort By
      *
-     * @param mixed $store
      * @return string
      */
-    public function getProductListDefaultSortBy($store = null)
+    public function getProductListDefaultSortBy(mixed $store = null)
     {
         return Mage::getStoreConfig(self::XML_PATH_LIST_DEFAULT_SORT_BY, $store);
     }

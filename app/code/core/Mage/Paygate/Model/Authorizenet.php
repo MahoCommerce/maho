@@ -1032,12 +1032,9 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
 
     /**
      * Mock capture transaction id in invoice
-     *
-     * @param Mage_Sales_Model_Order_Invoice $invoice
-     * @param Mage_Sales_Model_Order_Payment $payment
      */
     #[\Override]
-    public function processInvoice($invoice, $payment): static
+    public function processInvoice(Mage_Sales_Model_Order_Invoice $invoice, Mage_Sales_Model_Order_Payment $payment): static
     {
         $invoice->setTransactionId('1');
         return $this;
@@ -1045,11 +1042,9 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
 
     /**
      * Set transaction ID into creditmemo for informational purposes
-     * @param Mage_Sales_Model_Order_Creditmemo $creditmemo
-     * @param Mage_Sales_Model_Order_Payment $payment
      */
     #[\Override]
-    public function processCreditmemo($creditmemo, $payment): static
+    public function processCreditmemo(Mage_Sales_Model_Order_Creditmemo $creditmemo, Mage_Sales_Model_Order_Payment $payment): static
     {
         $creditmemo->setTransactionId('1');
         return $this;
@@ -1488,10 +1483,9 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
     /**
      * If gateway actions are locked return true
      *
-     * @param  Mage_Payment_Model_Info $payment
      * @return bool
      */
-    protected function _isGatewayActionsLocked($payment)
+    protected function _isGatewayActionsLocked(Mage_Payment_Model_Info $payment)
     {
         return $payment->getAdditionalInformation($this->_isGatewayActionsLockedKey);
     }

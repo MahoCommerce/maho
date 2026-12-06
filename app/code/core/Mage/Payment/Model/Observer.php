@@ -13,11 +13,10 @@ class Mage_Payment_Model_Observer
     /**
      * Set forced canCreditmemo flag
      *
-     * @param \Maho\Event\Observer $observer
      * @return $this
      */
     #[Maho\Config\Observer('sales_order_save_before')]
-    public function salesOrderBeforeSave($observer): static
+    public function salesOrderBeforeSave(Maho\Event\Observer $observer): static
     {
         /** @var Mage_Sales_Model_Order $order */
         $order = $observer->getEvent()->getOrder();
@@ -62,11 +61,10 @@ class Mage_Payment_Model_Observer
      * Will veto the unassignment of the order status if it is currently configured in any of the payment method
      * configurations.
      *
-     * @param \Maho\Event\Observer $observer
      * @throws Mage_Core_Exception
      */
     #[Maho\Config\Observer('sales_order_status_unassign_before')]
-    public function beforeSalesOrderStatusUnassign($observer): void
+    public function beforeSalesOrderStatusUnassign(Maho\Event\Observer $observer): void
     {
         $state = $observer->getEvent()->getState();
         if ($state == Mage_Sales_Model_Order::STATE_NEW) {

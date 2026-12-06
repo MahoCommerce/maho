@@ -305,10 +305,8 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
 
     /**
      * Display formatted price
-     *
-     * @param float $price
      */
-    public function displayPrice($price): string
+    public function displayPrice(float $price): string
     {
         return $this->getShipment()->getOrder()->formatPriceTxt($price);
     }

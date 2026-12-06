@@ -554,10 +554,9 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
     /**
      *Remove option from item options
      *
-     * @param string $code
      * @return $this
      */
-    public function removeOption($code): static
+    public function removeOption(string $code): static
     {
         $option = $this->getOptionByCode($code);
         if ($option) {
@@ -569,10 +568,9 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
     /**
      * Register option code
      *
-     * @param   Mage_Sales_Model_Quote_Item_Option $option
      * @return  $this
      */
-    protected function _addOptionCode($option): static
+    protected function _addOptionCode(Mage_Sales_Model_Quote_Item_Option $option): static
     {
         if (!isset($this->_optionsByCode[$option->getCode()])) {
             $this->_optionsByCode[$option->getCode()] = $option;
@@ -701,10 +699,9 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
     /**
      * Sets flag, whether this quote item has some error associated with it.
      *
-     * @param bool $flag
      * @return $this
      */
-    protected function _setHasError($flag)
+    protected function _setHasError(bool $flag)
     {
         return $this->setData('has_error', $flag);
     }
@@ -751,7 +748,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      * @param \Maho\DataObject|null $additionalData Any additional data, that caller would like to store
      * @return $this
      */
-    public function addErrorInfo($origin = null, $code = null, $message = null, $additionalData = null): static
+    public function addErrorInfo(?string $origin = null, ?int $code = null, $message = null, ?Maho\DataObject $additionalData = null): static
     {
         $this->_errorInfos->addItem($origin, $code, $message, $additionalData);
         if ($message !== null) {

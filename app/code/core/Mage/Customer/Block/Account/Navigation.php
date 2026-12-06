@@ -40,7 +40,7 @@ class Mage_Customer_Block_Account_Navigation extends Mage_Core_Block_Template
      * @param string $name Name of the link
      * @return $this
      */
-    public function removeLink($name): static
+    public function removeLink(string $name): static
     {
         if (isset($this->_links[$name])) {
             unset($this->_links[$name]);

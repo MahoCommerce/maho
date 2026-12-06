@@ -421,11 +421,8 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      * Notice:
      * a) productClassId MUST be identical for both requests, because we intend to check selling SAME products to DIFFERENT locations
      * b) due to optimization productClassId can be array of ids, not only single id
-     *
-     * @param \Maho\DataObject $first
-     * @param \Maho\DataObject $second
      */
-    public function compareRequests($first, $second): bool
+    public function compareRequests(Maho\DataObject $first, Maho\DataObject $second): bool
     {
         $country = $first->getCountryId() == $second->getCountryId();
         // "0" support for admin dropdown with --please select--
@@ -478,11 +475,9 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      * Gets the tax rates by type
      *
      * @param \Maho\DataObject $request
-     * @param string $fieldName
-     * @param string $type
      * @return array<int, ?float>
      */
-    protected function _getRates($request, $fieldName, $type): array
+    protected function _getRates($request, string $fieldName, string $type): array
     {
         $result = [];
         $classes = Mage::getModel('tax/class')->getCollection()
@@ -588,10 +583,9 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      * @param   float $price
      * @param   float $taxRate
      * @param   bool $priceIncludeTax
-     * @param   bool $round
      * @return  float
      */
-    public function calcTaxAmount($price, $taxRate, $priceIncludeTax = false, $round = true)
+    public function calcTaxAmount($price, $taxRate, $priceIncludeTax = false, bool $round = true)
     {
         $taxRate = $taxRate / 100;
 
@@ -634,20 +628,16 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
 
     /**
      * Round price up
-     *
-     * @param   float $price
      */
-    public function roundUp($price): float
+    public function roundUp(float $price): float
     {
         return ceil($price * 100) / 100;
     }
 
     /**
      * Round price down
-     *
-     * @param   float $price
      */
-    public function roundDown($price): float
+    public function roundDown(float $price): float
     {
         return floor($price * 100) / 100;
     }

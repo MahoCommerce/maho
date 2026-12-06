@@ -316,7 +316,7 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
      * @param int $errorRowNum Row number.
      * @return $this
      */
-    public function addRowError($errorCode, $errorRowNum): static
+    public function addRowError(string $errorCode, int $errorRowNum): static
     {
         $this->_errors[$errorCode][] = $errorRowNum + 1; // one added for human readability
         $this->_invalidRows[$errorRowNum] = true;
@@ -332,7 +332,7 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
      * @param string $message Message template
      * @return $this
      */
-    public function addMessageTemplate($errorCode, $message): static
+    public function addMessageTemplate(string $errorCode, string $message): static
     {
         $this->_messageTemplates[$errorCode] = $message;
 

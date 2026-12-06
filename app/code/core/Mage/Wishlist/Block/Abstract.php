@@ -261,12 +261,8 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
 
     /**
      * Adds special block to render price for item with specific product type
-     *
-     * @param string $type
-     * @param string $block
-     * @param string $template
      */
-    public function addItemPriceBlockType($type, $block = '', $template = ''): void
+    public function addItemPriceBlockType(string $type, string $block = '', string $template = ''): void
     {
         if ($type) {
             $this->_itemPriceBlockTypes[$type] = [

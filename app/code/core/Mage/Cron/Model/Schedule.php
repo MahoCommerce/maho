@@ -88,11 +88,9 @@ class Mage_Cron_Model_Schedule extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param string $expr
-     * @param int $num
      * @throws Mage_Core_Exception
      */
-    public function matchCronExpression($expr, $num): bool
+    public function matchCronExpression(string $expr, int $num): bool
     {
         // handle ALL match
         if ($expr === '*') {

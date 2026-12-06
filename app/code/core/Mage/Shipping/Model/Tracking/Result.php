@@ -26,10 +26,7 @@ class Mage_Shipping_Model_Tracking_Result
         return $this;
     }
 
-    /**
-     * @param string $error
-     */
-    public function setError($error): void
+    public function setError(string $error): void
     {
         $this->_error = $error;
     }

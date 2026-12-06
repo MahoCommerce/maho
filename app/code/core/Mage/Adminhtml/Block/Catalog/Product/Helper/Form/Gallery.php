@@ -41,10 +41,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery extends \Maho\Dat
 
     /**
      * Check "Use default" checkbox display availability
-     *
-     * @param Mage_Catalog_Model_Resource_Eav_Attribute $attribute
      */
-    public function canDisplayUseDefault($attribute): bool
+    public function canDisplayUseDefault(Mage_Catalog_Model_Resource_Eav_Attribute $attribute): bool
     {
         if (!$attribute->isScopeGlobal() && $this->getDataObject()->getStoreId()) {
             return true;
@@ -56,10 +54,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery extends \Maho\Dat
     /**
      * Check default value usage fact
      *
-     * @param Mage_Catalog_Model_Resource_Eav_Attribute|string $attribute
      * @return bool
      */
-    public function usedDefault($attribute)
+    public function usedDefault(Mage_Catalog_Model_Resource_Eav_Attribute|string $attribute)
     {
         if (is_string($attribute)) {
             $attributeCode = $attribute;

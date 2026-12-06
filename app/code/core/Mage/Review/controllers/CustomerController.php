@@ -33,10 +33,8 @@ class Mage_Review_CustomerController extends Mage_Core_Controller_Front_Action
     /**
      * Load review model with data by passed id.
      * Return false if review was not loaded or was not created by customer
-     *
-     * @param int $reviewId
      */
-    protected function _loadReview($reviewId): bool|Mage_Review_Model_Review
+    protected function _loadReview(int $reviewId): bool|Mage_Review_Model_Review
     {
         if (!$reviewId) {
             return false;

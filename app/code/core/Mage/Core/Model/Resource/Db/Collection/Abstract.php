@@ -278,10 +278,9 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
      * Add field to select
      *
      * @param string|array<int|string, string> $field a field, or the fields by alias or by position
-     * @param string|null $alias
      * @return $this
      */
-    public function addFieldToSelect($field, $alias = null): static
+    public function addFieldToSelect($field, ?string $alias = null): static
     {
         if ($field === '*') { // If we will select all fields
             $this->_fieldsToSelect = null;
@@ -319,12 +318,11 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
      * Example: ('sub_total', 'SUM({{revenue}})', 'revenue')
      * For some functions like SUM use groupByAttribute.
      *
-     * @param string $alias
      * @param string $expression
      * @param string|array<string, string> $fields the field of each placeholder of $expression, by placeholder name
      * @return $this
      */
-    public function addExpressionFieldToSelect($alias, $expression, $fields): static
+    public function addExpressionFieldToSelect(string $alias, $expression, array|string $fields): static
     {
         // validate alias
         if (!is_array($fields)) {
@@ -344,11 +342,10 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
     /**
      * Removes field from select
      *
-     * @param string|null $field
      * @param bool $isAlias Alias identifier
      * @return $this
      */
-    public function removeFieldFromSelect($field, $isAlias = false): static
+    public function removeFieldFromSelect(?string $field, bool $isAlias = false): static
     {
         if ($isAlias) {
             if (isset($this->_fieldsToSelect[$field])) {
@@ -417,10 +414,8 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
 
     /**
      *  Set resource model name for collection items
-     *
-     * @param string $model
      */
-    public function setResourceModel($model): void
+    public function setResourceModel(string $model): void
     {
         $this->_resourceModel = $model;
     }
@@ -564,10 +559,9 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
     /**
      * Set reset items data changed flag
      *
-     * @param bool $flag
      * @return $this
      */
-    public function setResetItemsDataChanged($flag): static
+    public function setResetItemsDataChanged(bool $flag): static
     {
         $this->_resetItemsDataChanged = (bool) $flag;
         return $this;
@@ -676,12 +670,10 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
      *
      * @see Mage_Core_Model_Locale::formatDateForDb()
      *
-     * @param int|string|DateTime|bool $date
-     * @param bool $withTime
      * @return string|null
      */
     #[\Deprecated(message: 'since 26.5 Use Mage::app()->getLocale()->formatDateForDb() or now() instead')]
-    public function formatDate($date, $withTime = true)
+    public function formatDate(DateTime|bool|int|string $date, bool $withTime = true)
     {
         if ($date === true) {
             return Mage::app()->getLocale()->formatDateForDb('now', $withTime);

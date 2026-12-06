@@ -142,10 +142,9 @@ class Mage_Customer_Block_Form_Register extends Mage_Directory_Block_Data
      * Restore entity data from session
      * Entity and form code must be defined for the form
      *
-     * @param string|null $scope
      * @return $this
      */
-    public function restoreSessionData(Mage_Customer_Model_Form $form, $scope = null): static
+    public function restoreSessionData(Mage_Customer_Model_Form $form, ?string $scope = null): static
     {
         if ($this->getFormData()->getCustomerData()) {
             $request = $form->prepareRequest($this->getFormData()->getData());

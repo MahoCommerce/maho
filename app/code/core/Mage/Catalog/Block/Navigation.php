@@ -170,10 +170,8 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
 
     /**
      * Return item position representation in menu tree
-     *
-     * @param int $level
      */
-    protected function _getItemPosition($level): string
+    protected function _getItemPosition(int $level): string
     {
         if ($level == 0) {
             $zeroLevelPosition = isset($this->_itemLevelPositions[$level]) ? $this->_itemLevelPositions[$level] + 1 : 1;
@@ -208,13 +206,13 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
      */
     protected function _renderCategoryMenuItemHtml(
         $category,
-        $level = 0,
-        $isLast = false,
-        $isFirst = false,
-        $isOutermost = false,
-        $outermostItemClass = '',
-        $childrenWrapClass = '',
-        $noEventAttributes = false,
+        int $level = 0,
+        bool $isLast = false,
+        bool $isFirst = false,
+        bool $isOutermost = false,
+        string $outermostItemClass = '',
+        string $childrenWrapClass = '',
+        bool $noEventAttributes = false,
     ): string {
         if (!$category->getIsActive()) {
             return '';
@@ -380,7 +378,7 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
      * @param string $outermostItemClass Extra class of outermost list items
      * @param string $childrenWrapClass If specified wraps children list in div with this class
      */
-    public function renderCategoriesMenuHtml($level = 0, $outermostItemClass = '', $childrenWrapClass = ''): string
+    public function renderCategoriesMenuHtml(int $level = 0, string $outermostItemClass = '', string $childrenWrapClass = ''): string
     {
         $activeCategories = [];
         foreach ($this->getStoreCategories() as $child) {

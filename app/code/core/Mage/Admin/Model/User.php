@@ -588,20 +588,17 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
     /**
      * Check if user is assigned to any role
      *
-     * @param int|Mage_Admin_Model_User $user
      * @return list<array<string, DbValue>>|null
      */
-    public function hasAssigned2Role($user): ?array
+    public function hasAssigned2Role(Mage_Admin_Model_User|int $user): ?array
     {
         return $this->getResource()->hasAssigned2Role($user);
     }
 
     /**
      * Retrieve encoded password
-     *
-     * @param string $password
      */
-    protected function _getEncodedPassword(#[\SensitiveParameter] $password): string
+    protected function _getEncodedPassword(#[\SensitiveParameter] string $password): string
     {
         return Mage::helper('core')->getHashPassword($password);
     }
@@ -610,10 +607,8 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
      * Find first menu item that user is able to access
      *
      * @param Mage_Core_Model_Config_Element|\Maho\Simplexml\Element $parent
-     * @param string $path
-     * @param int $level
      */
-    public function findFirstAvailableMenu($parent = null, $path = '', $level = 0): string
+    public function findFirstAvailableMenu($parent = null, string $path = '', int $level = 0): string
     {
         if ($parent == null) {
             $parent = Mage::getSingleton('admin/config')->getAdminhtmlConfig()->getNode('menu');
@@ -831,10 +826,9 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
      * Send notification to general Contact and additional emails when new admin user created.
      * You can declare additional emails in Mage_Core general/additional_notification_emails/admin_user_create node.
      *
-     * @param Mage_Admin_Model_User $user
      * @return $this
      */
-    public function sendAdminNotification($user): static
+    public function sendAdminNotification(Mage_Admin_Model_User $user): static
     {
         // define general contact Name and Email
         $generalContactName = Mage::getStoreConfig('trans_email/ident_general/name');

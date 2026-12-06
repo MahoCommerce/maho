@@ -46,10 +46,9 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
     /**
      * Load all entity type attributes
      *
-     * @param int $entityTypeId
      * @return $this
      */
-    protected function _loadTypeAttributes($entityTypeId): static
+    protected function _loadTypeAttributes(int $entityTypeId): static
     {
         if (!isset(self::$_entityAttributes[$entityTypeId])) {
             $adapter = $this->_getReadAdapter();
@@ -405,10 +404,9 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
      * Retrieve attribute id by entity type code and attribute code
      *
      * @param string $entityType
-     * @param string $code
      * @return string
      */
-    public function getIdByCode($entityType, $code)
+    public function getIdByCode($entityType, string $code)
     {
         $adapter = $this->_getReadAdapter();
         $bind    = [
@@ -431,10 +429,9 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
     /**
      * Retrieve attribute codes by front-end type
      *
-     * @param string $frontendType
      * @return list<string>
      */
-    public function getAttributeCodesByFrontendType($frontendType)
+    public function getAttributeCodesByFrontendType(string $frontendType)
     {
         $adapter = $this->_getReadAdapter();
         $bind    = [':frontend_input' => $frontendType];
@@ -448,10 +445,9 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
     /**
      * Returns the column descriptions for a table
      *
-     * @param string $table
      * @return array<string, ColumnDescription>
      */
-    public function describeTable($table)
+    public function describeTable(string $table)
     {
         return $this->_getReadAdapter()->describeTable($table);
     }
@@ -524,7 +520,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
      * @param array<int|string> $attributeIds
      * @return list<int|string>
      */
-    public function getValidAttributeIds($attributeIds)
+    public function getValidAttributeIds(array $attributeIds)
     {
         $adapter   = $this->_getReadAdapter();
         $select    = $adapter->select()

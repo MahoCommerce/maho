@@ -94,12 +94,11 @@ class Mage_Reports_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * @param \Maho\Data\Collection $collection
      * @param string $from
      * @param string $to
      * @param string $periodType
      */
-    public function prepareIntervalsCollection($collection, $from, $to, $periodType = self::REPORT_PERIOD_TYPE_DAY): void
+    public function prepareIntervalsCollection(Maho\Data\Collection $collection, $from, $to, $periodType = self::REPORT_PERIOD_TYPE_DAY): void
     {
         $intervals = $this->getIntervals($from, $to, $periodType);
 

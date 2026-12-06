@@ -30,10 +30,9 @@ class Mage_Eav_Model_Resource_Form_Type_Collection extends Mage_Core_Model_Resou
     /**
      * Add Entity type filter to collection
      *
-     * @param Mage_Eav_Model_Entity_Type|int $entity
      * @return $this
      */
-    public function addEntityTypeFilter($entity): static
+    public function addEntityTypeFilter(Mage_Eav_Model_Entity_Type|int $entity): static
     {
         if ($entity instanceof Mage_Eav_Model_Entity_Type) {
             $entity = $entity->getId();

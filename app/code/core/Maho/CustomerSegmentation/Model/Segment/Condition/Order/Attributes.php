@@ -180,6 +180,9 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Order_Attributes extends
         return Mage::helper('customersegmentation')->__('Order') . ':' . ' ' . $attributeName;
     }
 
+    /**
+     * @param string $format
+     */
     #[\Override]
     public function asString($format = ''): string
     {

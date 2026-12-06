@@ -23,9 +23,8 @@ class Csv
 
     /**
      * Set max file line length
-     * @param   int $length
      */
-    public function setLineLength($length): static
+    public function setLineLength(int $length): static
     {
         $this->_lineLength = $length;
         return $this;
@@ -33,9 +32,8 @@ class Csv
 
     /**
      * Set CSV column delimiter
-     * @param   string $delimiter
      */
-    public function setDelimiter($delimiter): static
+    public function setDelimiter(string $delimiter): static
     {
         $this->_delimiter = $delimiter;
         return $this;
@@ -43,9 +41,8 @@ class Csv
 
     /**
      * Set CSV column value enclosure
-     * @param   string $enclosure
      */
-    public function setEnclosure($enclosure): static
+    public function setEnclosure(string $enclosure): static
     {
         $this->_enclosure = $enclosure;
         return $this;
@@ -95,10 +92,9 @@ class Csv
     /**
      * Saving data row array into file
      *
-     * @param   string $file
      * @param   array<array<int|string, string|int|float|null>> $data
      */
-    public function saveData($file, $data): static
+    public function saveData(string $file, array $data): static
     {
         $fh = fopen($file, 'w');
         foreach ($data as $dataRow) {

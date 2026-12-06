@@ -501,7 +501,7 @@ class Mysql extends AbstractPdoAdapter
      * @param array<int, string> $matches
      * @return string
      */
-    public function proccessBindCallback($matches)
+    public function proccessBindCallback(array $matches)
     {
         if (isset($matches[6])
             && (
@@ -599,7 +599,7 @@ class Mysql extends AbstractPdoAdapter
      * @param array{object: object, method: string}|null $hook
      * @return array{object: object, method: string}|null
      */
-    public function setQueryHook($hook): ?array
+    public function setQueryHook(?array $hook): ?array
     {
         $prev = $this->_queryHook;
         $this->_queryHook = $hook;
@@ -620,11 +620,10 @@ class Mysql extends AbstractPdoAdapter
     /**
      * Run Multi Query
      *
-     * @param string $sql
      * @return list<\Maho\Db\Statement\Pdo\Mysql>
      */
     // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps
-    public function multi_query($sql): array
+    public function multi_query(string $sql): array
     {
         ##$result = $this->raw_query($sql);
 
@@ -1317,11 +1316,8 @@ class Mysql extends AbstractPdoAdapter
 
     /**
      * Retrieve Id for cache
-     *
-     * @param string $tableKey
-     * @param int $ddlType
      */
-    protected function _getCacheId($tableKey, $ddlType): string
+    protected function _getCacheId(string $tableKey, int $ddlType): string
     {
         return sprintf('%s_%s_%s', self::DDL_CACHE_PREFIX, $tableKey, $ddlType);
     }
@@ -1796,11 +1792,10 @@ class Mysql extends AbstractPdoAdapter
     /**
      * Change table storage engine
      *
-     * @param string $tableName
      * @param string $engine
      * @param string $schemaName
      */
-    public function changeTableEngine($tableName, $engine, $schemaName = null): \Maho\Db\Statement\Pdo\Mysql
+    public function changeTableEngine(string $tableName, $engine, ?string $schemaName = null): \Maho\Db\Statement\Pdo\Mysql
     {
         $table = $this->quoteIdentifier($this->_getTableName($tableName, $schemaName));
         $sql   = sprintf('ALTER TABLE %s ENGINE=%s', $table, $engine);
@@ -2052,17 +2047,14 @@ class Mysql extends AbstractPdoAdapter
     /**
      * Batched insert of specified select
      *
-     * @param string $table
      * @param array<int|string, string|\Maho\Db\Expr> $fields
-     * @param bool $mode
-     * @param int $step
      */
     public function insertBatchFromSelect(
         \Maho\Db\Select $select,
-        $table,
+        string $table,
         array $fields = [],
-        $mode = false,
-        $step = 10000,
+        bool $mode = false,
+        int $step = 10000,
     ): int {
         $limitOffset = 0;
         $totalAffectedRows = 0;
@@ -2084,11 +2076,9 @@ class Mysql extends AbstractPdoAdapter
     /**
      * Retrieve bunch of queries for specified select split by specified step
      *
-     * @param string $entityIdField
-     * @param int $step
      * @return list<\Maho\Db\Select>
      */
-    public function splitSelect(\Maho\Db\Select $select, $entityIdField = '*', $step = 10000): array
+    public function splitSelect(\Maho\Db\Select $select, string $entityIdField = '*', int $step = 10000): array
     {
         $countSelect = clone $select;
 
@@ -2347,9 +2337,8 @@ class Mysql extends AbstractPdoAdapter
      * Get column definition from description
      *
      * @param  ColumnDescription $options
-     * @param  null|string $ddlType
      */
-    public function getColumnDefinitionFromDescribe($options, $ddlType = null): string
+    public function getColumnDefinitionFromDescribe($options, ?string $ddlType = null): string
     {
         $columnInfo = $this->getColumnCreateByDescribe($options);
         foreach ($columnInfo['options'] as $key => $value) {
@@ -2366,7 +2355,7 @@ class Mysql extends AbstractPdoAdapter
      * @throws \Maho\Exception
      * @throws \Maho\Db\Exception
      */
-    protected function _getColumnDefinition($options, $ddlType = null): string
+    protected function _getColumnDefinition($options, ?string $ddlType = null): string
     {
         // convert keys to uppercase
         $options    = array_change_key_case($options, CASE_UPPER);
@@ -2916,11 +2905,8 @@ class Mysql extends AbstractPdoAdapter
      * Transforms sql condition key 'seq' / 'sneq' that is used for comparing string values to its analog:
      * - 'null' / 'notnull' for empty strings
      * - 'eq' / 'neq' for non-empty strings
-     *
-     * @param string $conditionKey
-     * @param mixed $value
      */
-    protected function _transformStringSqlCondition($conditionKey, $value): string
+    protected function _transformStringSqlCondition(string $conditionKey, mixed $value): string
     {
         $value = str_replace("\0", '', (string) $value);
         if ($value == '') {

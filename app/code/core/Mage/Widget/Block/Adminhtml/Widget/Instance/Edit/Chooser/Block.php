@@ -50,10 +50,9 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Block extends Mag
     /**
      * Add allowed block
      *
-     * @param string $block
      * @return $this
      */
-    public function addAllowedBlock($block): static
+    public function addAllowedBlock(string $block): static
     {
         $this->_allowedBlocks[] = $block;
         return $this;
@@ -188,10 +187,8 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Block extends Mag
 
     /**
      * Adding layout handle that specified in node 'update' to general layout handles
-     *
-     * @param string $handle
      */
-    public function _mergeLayoutHandles($handle): void
+    public function _mergeLayoutHandles(string $handle): void
     {
         foreach ($this->_layoutHandlesXml->{$handle} as $updateXml) {
             foreach ($updateXml->children() as $child) {
@@ -222,10 +219,8 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Block extends Mag
 
     /**
      * Check whether given block match allowed block types
-     *
-     * @param Mage_Core_Model_Layout_Element $block
      */
-    protected function _filterBlock($block): bool
+    protected function _filterBlock(Mage_Core_Model_Layout_Element $block): bool
     {
         if (!$this->getAllowedBlocks()) {
             return true;

@@ -125,10 +125,9 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
     /**
      * Remove Link block by blockName
      *
-     * @param string $blockName
      * @return $this
      */
-    public function removeLinkBlock($blockName): static
+    public function removeLinkBlock(string $blockName): static
     {
         foreach ($this->_links as $key => $link) {
             if ($link instanceof Mage_Core_Block_Abstract && $link->getNameInLayout() == $blockName) {

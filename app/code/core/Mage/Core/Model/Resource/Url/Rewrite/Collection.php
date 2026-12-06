@@ -43,10 +43,9 @@ class Mage_Core_Model_Resource_Url_Rewrite_Collection extends Mage_Core_Model_Re
     /**
      *  Add filter by catalog product Id
      *
-     * @param int $productId
      * @return $this
      */
-    public function filterAllByProductId($productId): static
+    public function filterAllByProductId(int $productId): static
     {
         $this->getSelect()
             ->where('id_path = ?', "product/{$productId}")

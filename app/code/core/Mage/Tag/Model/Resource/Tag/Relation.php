@@ -19,10 +19,9 @@ class Mage_Tag_Model_Resource_Tag_Relation extends Mage_Core_Model_Resource_Db_A
     /**
      * Load by Tag and Customer
      *
-     * @param Mage_Tag_Model_Tag_Relation $model
      * @return $this
      */
-    public function loadByTagCustomer($model): static
+    public function loadByTagCustomer(Mage_Tag_Model_Tag_Relation $model): static
     {
         if ($model->getTagId() && $model->getCustomerId()) {
             $read = $this->_getReadAdapter();
@@ -129,10 +128,9 @@ class Mage_Tag_Model_Resource_Tag_Relation extends Mage_Core_Model_Resource_Db_A
     /**
      * Add TAG to PRODUCT relations
      *
-     * @param Mage_Tag_Model_Tag_Relation $model
      * @return $this
      */
-    public function addRelations($model): static
+    public function addRelations(Mage_Tag_Model_Tag_Relation $model): static
     {
         $addedIds = $model->getAddedProductIds();
 

@@ -275,11 +275,10 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     /**
      * Load order by custom attribute value. Attribute value should be unique
      *
-     * @param string $attribute
      * @param string $value
      * @return $this
      */
-    public function loadByAttribute($attribute, $value): static
+    public function loadByAttribute(string $attribute, $value): static
     {
         $this->load($value, $attribute);
         return $this;
@@ -542,10 +541,8 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve order reorder availability
-     *
-     * @param bool $ignoreSalable
      */
-    protected function _canReorder($ignoreSalable = false): bool
+    protected function _canReorder(bool $ignoreSalable = false): bool
     {
         if ($this->canUnhold() || $this->isPaymentReview()) {
             return false;
@@ -720,7 +717,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * @param string|bool $status
      * @param string $comment
      * @param bool $isCustomerNotified
-     * @param bool $shouldProtectState
      * @return $this
      */
     protected function _setState(
@@ -728,7 +724,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
         $status = false,
         $comment = '',
         $isCustomerNotified = null,
-        $shouldProtectState = false,
+        bool $shouldProtectState = false,
     ): static {
         // attempt to set the specified state
         if ($shouldProtectState) {
@@ -1024,7 +1020,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * @return $this
      * @throws Exception
      */
-    public function queueNewOrderEmail($forceMode = false): static
+    public function queueNewOrderEmail(bool $forceMode = false): static
     {
         $storeId = $this->getStore()->getId();
 
@@ -1114,7 +1110,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      *
      * @return $this
      */
-    public function queueOrderUpdateEmail($notifyCustomer = true, $comment = '', $forceMode = false): static
+    public function queueOrderUpdateEmail($notifyCustomer = true, $comment = '', bool $forceMode = false): static
     {
         $storeId = $this->getStore()->getId();
 
@@ -1308,10 +1304,9 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * Get random items collection with or without related children
      *
      * @param int $limit
-     * @param bool $nonChildrenOnly
      * @return Mage_Sales_Model_Resource_Order_Item_Collection
      */
-    protected function _getItemsRandomCollection($limit, $nonChildrenOnly = false)
+    protected function _getItemsRandomCollection($limit, bool $nonChildrenOnly = false)
     {
         $collection = Mage::getModel('sales/order_item')->getCollection()
             ->setOrderFilter($this)
@@ -1589,19 +1584,16 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * Get formatted price value including order currency rate to order website currency
      *
      * @param   float $price
-     * @param   bool  $addBrackets
      */
-    public function formatPrice($price, $addBrackets = false): string
+    public function formatPrice($price, bool $addBrackets = false): string
     {
         return $this->formatPricePrecision($price, 2, $addBrackets);
     }
 
     /**
      * @param float $price
-     * @param int $precision
-     * @param bool $addBrackets
      */
-    public function formatPricePrecision($price, $precision, $addBrackets = false): string
+    public function formatPricePrecision($price, int $precision, bool $addBrackets = false): string
     {
         return $this->getOrderCurrency()->formatPrecision($price, $precision, [], true, $addBrackets);
     }
@@ -1625,19 +1617,12 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
         return $this->_baseCurrency;
     }
 
-    /**
-     * @param float $price
-     */
-    public function formatBasePrice($price): string
+    public function formatBasePrice(float $price): string
     {
         return $this->formatBasePricePrecision($price, 2);
     }
 
-    /**
-     * @param float $price
-     * @param int $precision
-     */
-    public function formatBasePricePrecision($price, $precision): string
+    public function formatBasePricePrecision(float $price, int $precision): string
     {
         return $this->getBaseCurrency()->formatPrecision($price, $precision);
     }

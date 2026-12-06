@@ -302,11 +302,10 @@ class Mage_Adminhtml_Block_Report_Grid_Abstract extends Mage_Adminhtml_Block_Wid
     /**
      * Add order status filter
      *
-     * @param Mage_Sales_Model_Resource_Report_Collection_Abstract $collection
      * @param \Maho\DataObject $filterData
      * @return $this
      */
-    protected function _addOrderStatusFilter($collection, $filterData): static
+    protected function _addOrderStatusFilter(Mage_Sales_Model_Resource_Report_Collection_Abstract $collection, $filterData): static
     {
         $collection->addOrderStatusFilter($filterData->getData('order_statuses'));
         return $this;

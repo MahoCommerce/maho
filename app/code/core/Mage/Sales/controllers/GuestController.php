@@ -16,7 +16,7 @@ class Mage_Sales_GuestController extends Mage_Sales_Controller_Abstract
      * @param int $orderId
      */
     #[\Override]
-    protected function _loadValidOrder($orderId = null): bool
+    protected function _loadValidOrder(?int $orderId = null): bool
     {
         return Mage::helper('sales/guest')->loadValidOrder();
     }

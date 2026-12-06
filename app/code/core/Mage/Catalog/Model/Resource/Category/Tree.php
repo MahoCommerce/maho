@@ -313,10 +313,9 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
     }
 
     /**
-     * @param Mage_Catalog_Model_Resource_Category_Collection $collection
      * @return $this
      */
-    public function setCollection($collection): static
+    public function setCollection(Mage_Catalog_Model_Resource_Category_Collection $collection): static
     {
         if (!is_null($this->_collection)) {
             destruct($this->_collection);

@@ -121,7 +121,7 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
      * @param string $path Original path
      * @param bool $trim Trim slashes or not
      */
-    public function correctPath($path, $trim = true): string
+    public function correctPath(string $path, bool $trim = true): string
     {
         $path = strtr($path, "\\\/", DS . DS);
         if ($trim) {
@@ -151,10 +151,8 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
 
     /**
      * Return file system path as Url string
-     *
-     * @param string $path
      */
-    public function convertPathToUrl($path): string
+    public function convertPathToUrl(string $path): string
     {
         return str_replace(DS, '/', $path);
     }
@@ -246,10 +244,8 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
 
     /**
      * Encode string to valid HTML id element, based on base64 encoding
-     *
-     * @param string $string
      */
-    public function idEncode($string): string
+    public function idEncode(string $string): string
     {
         return strtr(base64_encode($string), '+/=', ':_-');
     }
@@ -272,7 +268,7 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
      * @param int $maxLength Maximum filename
      * @return string Truncated filename
      */
-    public function getShortFilename($filename, $maxLength = 20)
+    public function getShortFilename($filename, int $maxLength = 20)
     {
         if (strlen($filename) <= $maxLength) {
             return $filename;

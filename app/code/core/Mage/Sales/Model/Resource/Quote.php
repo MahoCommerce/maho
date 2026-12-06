@@ -104,10 +104,9 @@ class Mage_Sales_Model_Resource_Quote extends Mage_Sales_Model_Resource_Abstract
     /**
      * Get reserved order id
      *
-     * @param Mage_Sales_Model_Quote $quote
      * @return string
      */
-    public function getReservedOrderId($quote)
+    public function getReservedOrderId(Mage_Sales_Model_Quote $quote)
     {
         $storeId = (int) $quote->getStoreId();
         return Mage::getSingleton('eav/config')->getEntityType(Mage_Sales_Model_Order::ENTITY)
@@ -116,10 +115,8 @@ class Mage_Sales_Model_Resource_Quote extends Mage_Sales_Model_Resource_Abstract
 
     /**
      * Check is order increment id use in sales/order table
-     *
-     * @param string|int $orderIncrementId
      */
-    public function isOrderIncrementIdUsed($orderIncrementId): bool
+    public function isOrderIncrementIdUsed(int|string $orderIncrementId): bool
     {
         $adapter   = $this->_getReadAdapter();
         $bind      = [':increment_id' => (string) $orderIncrementId];
@@ -184,10 +181,9 @@ class Mage_Sales_Model_Resource_Quote extends Mage_Sales_Model_Resource_Abstract
     /**
      * Subtract product from all quotes quantities
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return $this
      */
-    public function substractProductFromQuotes($product): static
+    public function substractProductFromQuotes(Mage_Catalog_Model_Product $product): static
     {
         $productId = (int) $product->getId();
         if (!$productId) {

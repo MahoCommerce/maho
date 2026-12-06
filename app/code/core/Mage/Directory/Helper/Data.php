@@ -94,7 +94,7 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
      * @throws Mage_Core_Exception
      * @return Mage_Directory_Model_Resource_Region_Collection
      */
-    public function getRegionCollection($countryFilter = null)
+    public function getRegionCollection(array|string|null $countryFilter = null)
     {
         if (!$this->_regionCollection) {
             $this->_regionCollection = Mage::getModel('directory/region')->getResourceCollection()
@@ -289,14 +289,12 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Convert currency
      *
-     * @param float $amount
-     * @param string $from
      * @param string $to
      * @throws Mage_Core_Exception
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Deprecated(message: 'use convert(), which names both currencies and answers null instead of throwing')]
-    public function currencyConvert($amount, $from, $to = null): float
+    public function currencyConvert(float $amount, string $from, ?string $to = null): float
     {
         $to ??= Mage::app()->getStore()->getCurrentCurrencyCode();
 
@@ -306,10 +304,9 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Return ISO2 country codes, which have optional Zip/Postal pre-configured
      *
-     * @param bool $asJson
      * @return ($asJson is true ? string : list<string>)
      */
-    public function getCountriesWithOptionalZip($asJson = false)
+    public function getCountriesWithOptionalZip(bool $asJson = false)
     {
         $this->_optionalZipCountries ??= preg_split(
             '/\,/',
@@ -349,10 +346,8 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Check whether zip code is optional for specified country code
-     *
-     * @param string $countryCode
      */
-    public function isZipCodeOptional($countryCode): bool
+    public function isZipCodeOptional(string $countryCode): bool
     {
         $this->getCountriesWithOptionalZip();
         return in_array($countryCode, $this->_optionalZipCountries);
@@ -361,10 +356,9 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Returns the list of countries, for which region is required
      *
-     * @param bool $asJson
      * @return ($asJson is true ? string : list<string>)
      */
-    public function getCountriesWithStatesRequired($asJson = false)
+    public function getCountriesWithStatesRequired(bool $asJson = false)
     {
         $countryList = explode(',', Mage::getStoreConfig(self::XML_PATH_STATES_REQUIRED));
         if ($asJson) {

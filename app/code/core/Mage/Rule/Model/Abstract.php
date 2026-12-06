@@ -249,10 +249,8 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Reset rule actions
-     *
-     * @param null|Mage_Rule_Model_Action_Collection|Mage_Rule_Model_Condition_Combine $actions
      */
-    protected function _resetActions($actions = null): Mage_Rule_Model_Abstract
+    protected function _resetActions(Mage_Rule_Model_Action_Collection|Mage_Rule_Model_Condition_Combine|null $actions = null): Mage_Rule_Model_Abstract
     {
         $actions ??= $this->getActionsInstance();
         $actions->setRule($this)->setId('1')->setPrefix('actions');

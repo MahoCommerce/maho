@@ -79,7 +79,7 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
      * @param int $limit
      * @return $this
      */
-    public function addPopularity($limit = null): static
+    public function addPopularity(?int $limit = null): static
     {
         if (!$this->getFlag('popularity')) {
             $this->getSelect()
@@ -333,10 +333,9 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
     /**
      * Adds filter by status
      *
-     * @param int $status
      * @return $this
      */
-    public function addStatusFilter($status): static
+    public function addStatusFilter(int $status): static
     {
         $this->getSelect()->where('main_table.status = ?', $status);
         return $this;

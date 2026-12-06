@@ -283,10 +283,9 @@ class Mage_Payment_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Returns value of Zero Subtotal Checkout / Enabled
      *
-     * @param mixed $store
      * @return bool
      */
-    public function isZeroSubTotal($store = null)
+    public function isZeroSubTotal(mixed $store = null)
     {
         return Mage::getStoreConfig(Mage_Payment_Model_Method_Free::XML_PATH_PAYMENT_FREE_ACTIVE, $store);
     }
@@ -294,10 +293,9 @@ class Mage_Payment_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Returns value of Zero Subtotal Checkout / New Order Status
      *
-     * @param mixed $store
      * @return string
      */
-    public function getZeroSubTotalOrderStatus($store = null)
+    public function getZeroSubTotalOrderStatus(mixed $store = null)
     {
         return Mage::getStoreConfig(Mage_Payment_Model_Method_Free::XML_PATH_PAYMENT_FREE_ORDER_STATUS, $store);
     }
@@ -305,10 +303,9 @@ class Mage_Payment_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Returns value of Zero Subtotal Checkout / Automatically Invoice All Items
      *
-     * @param mixed $store
      * @return string
      */
-    public function getZeroSubTotalPaymentAutomaticInvoice($store = null)
+    public function getZeroSubTotalPaymentAutomaticInvoice(mixed $store = null)
     {
         return Mage::getStoreConfig(Mage_Payment_Model_Method_Free::XML_PATH_PAYMENT_FREE_PAYMENT_ACTION, $store);
     }

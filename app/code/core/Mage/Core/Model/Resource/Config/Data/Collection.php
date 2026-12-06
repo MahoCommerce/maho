@@ -24,10 +24,9 @@ class Mage_Core_Model_Resource_Config_Data_Collection extends Mage_Core_Model_Re
      *
      * @param string $scope
      * @param int $scopeId
-     * @param string $section
      * @return $this
      */
-    public function addScopeFilter($scope, $scopeId, $section): static
+    public function addScopeFilter($scope, $scopeId, string $section): static
     {
         $this->addFieldToFilter('scope', $scope);
         $this->addFieldToFilter('scope_id', $scopeId);
@@ -38,10 +37,9 @@ class Mage_Core_Model_Resource_Config_Data_Collection extends Mage_Core_Model_Re
     /**
      *  Add path filter
      *
-     * @param string $section
      * @return $this
      */
-    public function addPathFilter($section): static
+    public function addPathFilter(string $section): static
     {
         $this->addFieldToFilter('path', ['like' => $section . '/%']);
         return $this;
@@ -50,10 +48,9 @@ class Mage_Core_Model_Resource_Config_Data_Collection extends Mage_Core_Model_Re
     /**
      * Add value filter
      *
-     * @param int|string $value
      * @return $this
      */
-    public function addValueFilter($value): static
+    public function addValueFilter(int|string $value): static
     {
         $this->addFieldToFilter('value', ['like' => $value]);
         return $this;

@@ -167,13 +167,7 @@ class Maho_Revocation_Block_Adminhtml_Request_Grid extends Mage_Adminhtml_Block_
         return parent::_prepareColumns();
     }
 
-    /**
-     * @param string $value
-     * @param Maho_Revocation_Model_Request $row
-     * @param Mage_Adminhtml_Block_Widget_Grid_Column $column
-     * @param bool $isExport
-     */
-    public function decorateOrder($value, $row, $column, $isExport): string
+    public function decorateOrder(string $value, Maho_Revocation_Model_Request $row, Mage_Adminhtml_Block_Widget_Grid_Column $column, bool $isExport): string
     {
         if (!$row->getOrderId()) {
             return '';

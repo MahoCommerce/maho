@@ -82,11 +82,9 @@ class Mage_Reports_Model_Resource_Customer_Collection extends Mage_Customer_Mode
     /**
      * Order for each customer
      *
-     * @param string $from
-     * @param string $to
      * @return $this
      */
-    public function joinOrders($from = '', $to = ''): static
+    public function joinOrders(string $from = '', string $to = ''): static
     {
         if ($from != '' && $to != '') {
             $dateFilter = " AND orders.created_at BETWEEN '{$from}' AND '{$to}'";
@@ -123,10 +121,9 @@ class Mage_Reports_Model_Resource_Customer_Collection extends Mage_Customer_Mode
      * Order summary info for each customer
      * such as orders_count, orders_avg_amount, orders_total_amount
      *
-     * @param int $storeId
      * @return $this
      */
-    public function addSumAvgTotals($storeId = 0): static
+    public function addSumAvgTotals(int $storeId = 0): static
     {
         $adapter = $this->getConnection();
         $baseSubtotalRefunded   = $adapter->getIfNullSql('orders.base_subtotal_refunded', 0);
@@ -162,10 +159,9 @@ class Mage_Reports_Model_Resource_Customer_Collection extends Mage_Customer_Mode
     /**
      * Add order statistics
      *
-     * @param int|bool $isFilter
      * @return $this
      */
-    public function addOrdersStatistics($isFilter = false): static
+    public function addOrdersStatistics(bool|int $isFilter = false): static
     {
         $this->_addOrderStatistics          = true;
         $this->_addOrderStatisticsIsFilter  = (bool) $isFilter;

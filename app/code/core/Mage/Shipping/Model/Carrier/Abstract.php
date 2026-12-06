@@ -143,10 +143,8 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
     /**
      * Do return of shipment
      * Implementation must be in overridden method
-     *
-     * @param mixed $request
      */
-    public function returnOfShipment($request): \Maho\DataObject
+    public function returnOfShipment(mixed $request): \Maho\DataObject
     {
         return new \Maho\DataObject();
     }
@@ -452,9 +450,8 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
      *
      * @param float $cost
      * @param string $handlingType
-     * @param float $handlingFee
      */
-    protected function _getPerpackagePrice($cost, $handlingType, $handlingFee): float
+    protected function _getPerpackagePrice($cost, $handlingType, float $handlingFee): float
     {
         if ($handlingType == self::HANDLING_TYPE_PERCENT) {
             return ($cost + ($cost * $handlingFee / 100)) * $this->_numBoxes;
@@ -468,9 +465,8 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
      *
      * @param float $cost
      * @param string $handlingType
-     * @param float $handlingFee
      */
-    protected function _getPerorderPrice($cost, $handlingType, $handlingFee): float
+    protected function _getPerorderPrice($cost, $handlingType, float $handlingFee): float
     {
         if ($handlingType == self::HANDLING_TYPE_PERCENT) {
             return ($cost * $this->_numBoxes) + ($cost * $this->_numBoxes * $handlingFee / 100);
@@ -594,10 +590,8 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
 
     /**
      * Determine whether zip-code is required for the country of destination
-     *
-     * @param string|null $countryId
      */
-    public function isZipCodeRequired($countryId = null): bool
+    public function isZipCodeRequired(?string $countryId = null): bool
     {
         return false;
     }
@@ -626,10 +620,8 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
 
     /**
      * Used to call debug method from not Payment Method context
-     *
-     * @param mixed $debugData
      */
-    public function debugData($debugData): void
+    public function debugData(mixed $debugData): void
     {
         $this->_debug($debugData);
     }

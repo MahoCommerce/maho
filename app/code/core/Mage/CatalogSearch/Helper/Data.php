@@ -193,7 +193,7 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @param   string $query
      */
-    public function getResultUrl($query = null): string
+    public function getResultUrl(?string $query = null): string
     {
         return $this->_getUrl('catalogsearch/result', [
             '_query' => [self::QUERY_VAR_NAME => $query],
@@ -230,10 +230,9 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Retrieve minimum query length
      *
-     * @param mixed $store
      * @return int|string
      */
-    public function getMinQueryLength($store = null)
+    public function getMinQueryLength(mixed $store = null)
     {
         return Mage::getStoreConfig(Mage_CatalogSearch_Model_Query::XML_PATH_MIN_QUERY_LENGTH, $store);
     }
@@ -241,10 +240,9 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Retrieve maximum query length
      *
-     * @param mixed $store
      * @return int|string
      */
-    public function getMaxQueryLength($store = null)
+    public function getMaxQueryLength(mixed $store = null)
     {
         return Mage::getStoreConfig(Mage_CatalogSearch_Model_Query::XML_PATH_MAX_QUERY_LENGTH, $store);
     }
@@ -252,10 +250,9 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Retrieve maximum query words count for like search
      *
-     * @param mixed $store
      * @return int
      */
-    public function getMaxQueryWords($store = null)
+    public function getMaxQueryWords(mixed $store = null)
     {
         return Mage::getStoreConfig(Mage_CatalogSearch_Model_Query::XML_PATH_MAX_QUERY_WORDS, $store);
     }
@@ -295,10 +292,8 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Check query of a warnings
-     *
-     * @param mixed $store
      */
-    public function checkNotes($store = null): void
+    public function checkNotes(mixed $store = null): void
     {
         if ($this->_isMaxLength) {
             $this->addNoteMessage($this->__('Maximum Search query length is %s. Your query was cut.', $this->getMaxQueryLength()));

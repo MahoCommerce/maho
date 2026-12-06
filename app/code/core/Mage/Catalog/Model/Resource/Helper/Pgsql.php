@@ -10,11 +10,8 @@ class Mage_Catalog_Model_Resource_Helper_Pgsql extends Mage_Eav_Model_Resource_H
 {
     /**
      * Getting condition COALESCE(f1,f2) IS NOT Null
-     *
-     * @param string $field1
-     * @param string $field2
      */
-    public function getIsNullNotNullCondition($field1, $field2): string
+    public function getIsNullNotNullCondition(string $field1, string $field2): string
     {
         return sprintf('%s IS NOT NULL', $this->_getReadAdapter()->getIfNullSql($field1, $field2));
     }

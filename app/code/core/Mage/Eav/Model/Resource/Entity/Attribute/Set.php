@@ -120,10 +120,9 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Set extends Mage_Core_Model_Resou
      * Retrieve Set info by attributes
      *
      * @param array<int|string> $attributeIds
-     * @param int|null $setId
      * @return array<int|string, AttributeSetInfo> The set info by attribute ID
      */
-    public function getSetInfo(array $attributeIds = [], $setId = null): array
+    public function getSetInfo(array $attributeIds = [], ?int $setId = null): array
     {
         $adapter = $this->_getReadAdapter();
         $setInfo = [];

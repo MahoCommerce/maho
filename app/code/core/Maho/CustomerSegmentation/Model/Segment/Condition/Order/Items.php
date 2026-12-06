@@ -241,6 +241,9 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Order_Items extends Maho
         return Mage::helper('customersegmentation')->__('Order Items') . ':' . ' ' . $attributeName;
     }
 
+    /**
+     * @param string $format
+     */
     #[\Override]
     public function asString($format = ''): string
     {

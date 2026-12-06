@@ -21,11 +21,10 @@ class Mage_CatalogRule_Model_Observer
     /**
      * Apply all catalog price rules for specific product
      *
-     * @param \Maho\Event\Observer $observer
      * @return  $this
      */
     #[Maho\Config\Observer('catalog_product_save_commit_after', area: 'adminhtml', type: 'singleton')]
-    public function applyAllRulesOnProduct($observer): static
+    public function applyAllRulesOnProduct(Maho\Event\Observer $observer): static
     {
         /** @var Mage_Catalog_Model_Product $product */
         $product = $observer->getEvent()->getProduct();
@@ -42,12 +41,10 @@ class Mage_CatalogRule_Model_Observer
      * Apply all price rules for current date.
      * Handle catalog_product_import_after event
      *
-     * @param \Maho\Event\Observer $observer
-     *
      * @return  $this
      */
     #[Maho\Config\Observer('catalog_product_import_after', area: 'adminhtml', type: 'singleton')]
-    public function applyAllRules($observer): static
+    public function applyAllRules(Maho\Event\Observer $observer): static
     {
         /** @var Mage_CatalogRule_Model_Resource_Rule $resource */
         $resource = Mage::getResourceSingleton('catalogrule/rule');
@@ -136,13 +133,11 @@ class Mage_CatalogRule_Model_Observer
     /**
      * Apply catalog price rules to product on frontend
      *
-     * @param \Maho\Event\Observer $observer
-     *
      * @return  $this
      */
     #[Maho\Config\Observer('catalog_product_get_final_price', area: 'frontend', type: 'singleton')]
     #[Maho\Config\Observer('catalog_product_get_final_price', area: 'api', type: 'singleton')]
-    public function processFrontFinalPrice($observer): static
+    public function processFrontFinalPrice(Maho\Event\Observer $observer): static
     {
         /** @var Mage_Catalog_Model_Product $product */
         $product    = $observer->getEvent()->getProduct();
@@ -185,13 +180,11 @@ class Mage_CatalogRule_Model_Observer
     /**
      * Apply catalog price rules to product in admin
      *
-     * @param \Maho\Event\Observer $observer
-     *
      * @return  $this
      */
     #[Maho\Config\Observer('catalog_product_get_final_price', area: 'adminhtml', type: 'singleton')]
     #[Maho\Config\Observer('catalog_product_get_final_price', area: 'crontab', type: 'singleton')]
-    public function processAdminFinalPrice($observer): static
+    public function processAdminFinalPrice(Maho\Event\Observer $observer): static
     {
         /** @var Mage_Catalog_Model_Product $product */
         $product = $observer->getEvent()->getProduct();
@@ -271,12 +264,10 @@ class Mage_CatalogRule_Model_Observer
      * This method is called from cron process, cron is working in UTC time and
      * we should generate data for interval -1 day ... +1 day
      *
-     * @param \Maho\Event\Observer $observer
-     *
      * @return  $this
      */
     #[Maho\Config\CronJob('catalogrule_apply_all', schedule: '0 1 * * *')]
-    public function dailyCatalogUpdate($observer): static
+    public function dailyCatalogUpdate(Maho\Event\Observer $observer): static
     {
         /** @var Mage_CatalogRule_Model_Rule $model */
         $model = Mage::getSingleton('catalogrule/rule');

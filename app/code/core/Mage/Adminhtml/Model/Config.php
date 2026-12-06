@@ -43,7 +43,7 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
      * @param string $storeCode
      * @return \Maho\Simplexml\Element
      */
-    public function getSections($sectionCode = null, $websiteCode = null, $storeCode = null)
+    public function getSections($sectionCode = null, ?string $websiteCode = null, ?string $storeCode = null)
     {
         if (empty($this->_sections)) {
             $this->_initSectionsAndTabs();
@@ -86,7 +86,7 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
      * @param list<string>|null $tags
      */
     #[\Override]
-    public function saveCache($tags = null): static
+    public function saveCache(?array $tags = null): static
     {
         if ($this->getCacheSaved()) {
             return $this;
@@ -129,7 +129,7 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
      * @param string $storeCode
      * @return \Maho\Simplexml\Element|void
      */
-    public function getSection($sectionCode = null, $websiteCode = null, $storeCode = null)
+    public function getSection(?string $sectionCode = null, ?string $websiteCode = null, ?string $storeCode = null)
     {
         if ($sectionCode) {
             return  $this->getSections()->$sectionCode;
@@ -217,12 +217,11 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
     /**
      * System configuration section, fieldset or field label getter
      *
-     * @param string $sectionName
      * @param string $groupName
      * @param string $fieldName
      * @return string
      */
-    public function getSystemConfigNodeLabel($sectionName, $groupName = null, $fieldName = null)
+    public function getSystemConfigNodeLabel(string $sectionName, ?string $groupName = null, ?string $fieldName = null)
     {
         $sectionName = trim($sectionName, '/');
         $path = '//sections/' . $sectionName;

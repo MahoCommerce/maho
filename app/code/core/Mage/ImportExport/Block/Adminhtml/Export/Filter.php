@@ -44,10 +44,8 @@ class Mage_ImportExport_Block_Adminhtml_Export_Filter extends Mage_Adminhtml_Blo
 
     /**
      * Date 'from-to' filter HTML with values
-     *
-     * @param mixed $value
      */
-    protected function _getDateFromToHtmlWithValue(Mage_Eav_Model_Entity_Attribute $attribute, $value): string
+    protected function _getDateFromToHtmlWithValue(Mage_Eav_Model_Entity_Attribute $attribute, mixed $value): string
     {
         $dateBlock = new Mage_Core_Block_Html_Date([
             'name'         => $this->getFilterElementName($attribute->getAttributeCode()) . '[]',
@@ -70,10 +68,8 @@ class Mage_ImportExport_Block_Adminhtml_Export_Filter extends Mage_Adminhtml_Blo
 
     /**
      * Input text filter HTML with value
-     *
-     * @param mixed $value
      */
-    protected function _getInputHtmlWithValue(Mage_Eav_Model_Entity_Attribute $attribute, $value): string
+    protected function _getInputHtmlWithValue(Mage_Eav_Model_Entity_Attribute $attribute, mixed $value): string
     {
         $html = '<input type="text" name="' . $this->getFilterElementName($attribute->getAttributeCode())
              . '" class="input-text input-text-export-filter"';
@@ -87,10 +83,9 @@ class Mage_ImportExport_Block_Adminhtml_Export_Filter extends Mage_Adminhtml_Blo
     /**
      * Multiselect field filter HTML with selected values
      *
-     * @param mixed $value
      * @return string
      */
-    protected function _getMultiSelectHtmlWithValue(Mage_Eav_Model_Entity_Attribute $attribute, $value)
+    protected function _getMultiSelectHtmlWithValue(Mage_Eav_Model_Entity_Attribute $attribute, mixed $value)
     {
         if ($attribute->getFilterOptions()) {
             $options = $attribute->getFilterOptions();
@@ -120,10 +115,8 @@ class Mage_ImportExport_Block_Adminhtml_Export_Filter extends Mage_Adminhtml_Blo
 
     /**
      * Number 'from-to' field filter HTML with selected value.
-     *
-     * @param mixed $value
      */
-    protected function _getNumberFromToHtmlWithValue(Mage_Eav_Model_Entity_Attribute $attribute, $value): string
+    protected function _getNumberFromToHtmlWithValue(Mage_Eav_Model_Entity_Attribute $attribute, mixed $value): string
     {
         $fromValue = null;
         $toValue = null;
@@ -144,10 +137,9 @@ class Mage_ImportExport_Block_Adminhtml_Export_Filter extends Mage_Adminhtml_Blo
     /**
      * Select field filter HTML with selected value.
      *
-     * @param mixed $value
      * @return string
      */
-    protected function _getSelectHtmlWithValue(Mage_Eav_Model_Entity_Attribute $attribute, $value)
+    protected function _getSelectHtmlWithValue(Mage_Eav_Model_Entity_Attribute $attribute, mixed $value)
     {
         if ($attribute->getFilterOptions()) {
             $options = [];
@@ -234,11 +226,9 @@ class Mage_ImportExport_Block_Adminhtml_Export_Filter extends Mage_Adminhtml_Blo
     /**
      * Create filter fields for 'Filter' column.
      *
-     * @param mixed $value
-     * @param bool $isExport
      * @return string
      */
-    public function decorateFilter($value, Mage_Eav_Model_Entity_Attribute $row, \Maho\DataObject $column, $isExport)
+    public function decorateFilter(mixed $value, Mage_Eav_Model_Entity_Attribute $row, \Maho\DataObject $column, bool $isExport)
     {
         $value  = null;
         $values = $column->getValues();

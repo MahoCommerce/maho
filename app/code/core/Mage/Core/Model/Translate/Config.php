@@ -15,7 +15,7 @@ class Mage_Core_Model_Translate_Config extends \Maho\Simplexml\Config
      * @return $this
      */
     #[\Override]
-    public function extend(\Maho\Simplexml\Config $config, $overwrite = true): static
+    public function extend(\Maho\Simplexml\Config $config, bool $overwrite = true): static
     {
         foreach ($config->getNode()->children() as $child) {
             $this->getNode()->appendChild($child);

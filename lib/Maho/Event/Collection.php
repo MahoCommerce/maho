@@ -111,10 +111,9 @@ class Collection
      *
      * Will dispatch specific event and will try all global observers
      *
-     * @param string $eventName
      * @param array<string, mixed> $data
      */
-    public function dispatch($eventName, array $data = []): static
+    public function dispatch(string $eventName, array $data = []): static
     {
         $event = $this->getEventByName($eventName);
         $event->addData($data)->dispatch();

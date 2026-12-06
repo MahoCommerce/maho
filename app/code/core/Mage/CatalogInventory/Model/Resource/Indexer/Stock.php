@@ -254,10 +254,8 @@ class Mage_CatalogInventory_Model_Resource_Indexer_Stock extends Mage_Catalog_Mo
 
     /**
      * Retrieve Stock indexer by Product Type
-     *
-     * @param string $productTypeId
      */
-    protected function _getIndexer($productTypeId): Mage_CatalogInventory_Model_Resource_Indexer_Stock_Interface
+    protected function _getIndexer(string $productTypeId): Mage_CatalogInventory_Model_Resource_Indexer_Stock_Interface
     {
         $types = $this->_getTypeIndexers();
         if (!isset($types[$productTypeId])) {
@@ -293,7 +291,7 @@ class Mage_CatalogInventory_Model_Resource_Indexer_Stock extends Mage_Catalog_Mo
      * @return string
      */
     #[\Override]
-    public function getIdxTable($table = null)
+    public function getIdxTable(?string $table = null)
     {
         if ($this->useIdxTable()) {
             return $this->getTable('cataloginventory/stock_status_indexer_idx');

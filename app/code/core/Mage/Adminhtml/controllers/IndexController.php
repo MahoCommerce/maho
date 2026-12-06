@@ -371,11 +371,9 @@ class Mage_Adminhtml_IndexController extends Mage_Adminhtml_Controller_Action
     /**
      * Check if password reset token is valid
      *
-     * @param int $userId
-     * @param string $resetPasswordLinkToken
      * @throws Mage_Core_Exception
      */
-    protected function _validateResetPasswordLinkToken($userId, $resetPasswordLinkToken): void
+    protected function _validateResetPasswordLinkToken(int $userId, string $resetPasswordLinkToken): void
     {
         $limiter = Mage::helper('core')->rateLimiter(
             'admin_reset_token',

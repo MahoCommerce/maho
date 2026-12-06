@@ -128,7 +128,7 @@ class Mage_Oauth_Model_Token extends Mage_Core_Model_Abstract
      * @param string $callbackUrl Callback URL
      * @return $this
      */
-    public function createRequestToken($consumerId, $callbackUrl): static
+    public function createRequestToken($consumerId, string $callbackUrl): static
     {
         /** @var Mage_Oauth_Helper_Data $helper */
         $helper = Mage::helper('oauth');
@@ -163,11 +163,9 @@ class Mage_Oauth_Model_Token extends Mage_Core_Model_Abstract
 
     /**
      * Get string representation of token
-     *
-     * @param string $format
      */
     #[\Override]
-    public function toString($format = ''): string
+    public function toString(string $format = ''): string
     {
         return http_build_query(['oauth_token' => $this->getToken(), 'oauth_token_secret' => $this->getSecret()]);
     }

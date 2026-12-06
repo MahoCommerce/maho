@@ -32,9 +32,8 @@ class Mage_Core_Block_Text extends Mage_Core_Block_Abstract
 
     /**
      * @param string $text
-     * @param bool $before
      */
-    public function addText($text, $before = false): void
+    public function addText($text, bool $before = false): void
     {
         if ($before) {
             $this->setText($text . $this->getText());

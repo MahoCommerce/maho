@@ -68,10 +68,9 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
     /**
      * Setter
      *
-     * @param bool $plainTemplateMode
      * @return $this
      */
-    public function setPlainTemplateMode($plainTemplateMode): static
+    public function setPlainTemplateMode(bool $plainTemplateMode): static
     {
         $this->_plainTemplateMode = (bool) $plainTemplateMode;
         return $this;
@@ -400,10 +399,9 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      * Modifier syntax: modifier1[:param1:param2:...][|modifier2:...]
      *
      * @param string $value
-     * @param string $modifiers
      * @return string
      */
-    protected function _amplifyModifiers($value, $modifiers)
+    protected function _amplifyModifiers($value, string $modifiers)
     {
         foreach (explode('|', $modifiers) as $part) {
             if (empty($part)) {
@@ -426,11 +424,9 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
     /**
      * Escape specified string
      *
-     * @param string $value
-     * @param string $type
      * @return string
      */
-    public function modifierEscape($value, $type = 'html')
+    public function modifierEscape(string $value, string $type = 'html')
     {
         return match ($type) {
             'html' => htmlspecialchars($value, ENT_QUOTES),
@@ -575,7 +571,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      * @return string
      */
     #[\Override]
-    protected function _getVariable($value, $default = '{no_value_defined}')
+    protected function _getVariable($value, ?string $default = '{no_value_defined}')
     {
         try {
             return parent::_getVariable($value, $default);

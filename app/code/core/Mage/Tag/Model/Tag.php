@@ -152,10 +152,9 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param string $name
      * @return $this
      */
-    public function loadByName($name): static
+    public function loadByName(string $name): static
     {
         $this->_getResource()->loadByName($this, $name);
         return $this;
@@ -171,12 +170,11 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param \Maho\Event\Observer $observer
      * @return $this
      */
     #[Maho\Config\Observer('catalog_controller_product_save_visibility_changed', area: 'adminhtml')]
     #[Maho\Config\Observer('catalog_controller_product_delete', area: 'adminhtml')]
-    public function productEventAggregate($observer): static
+    public function productEventAggregate(Maho\Event\Observer $observer): static
     {
         $this->_getProductEventTagsCollection($observer)->walk('aggregate');
         return $this;
@@ -185,11 +183,10 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
     /**
      * Product delete event action
      *
-     * @param \Maho\Event\Observer $observer
      * @return $this
      */
     #[Maho\Config\Observer('catalog_product_delete_before', area: 'adminhtml')]
-    public function productDeleteEventAction($observer): static
+    public function productDeleteEventAction(Maho\Event\Observer $observer): static
     {
         $this->_getResource()->decrementProducts($this->_getProductEventTagsCollection($observer)->getAllIds());
         return $this;
@@ -360,10 +357,8 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
 
     /**
      * Check whether product is already marked in store with tag
-     *
-     * @param Mage_Tag_Model_Tag_Relation $relationModel
      */
-    protected function _checkLinkBetweenTagProduct($relationModel): bool
+    protected function _checkLinkBetweenTagProduct(Mage_Tag_Model_Tag_Relation $relationModel): bool
     {
         $customerId = $relationModel->getCustomerId();
         $relationModel->setCustomerId(null);
@@ -374,20 +369,16 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
 
     /**
      * Check whether product is already marked in store with tag by customer
-     *
-     * @param Mage_Tag_Model_Tag_Relation $relationModel
      */
-    protected function _checkLinkBetweenTagCustomerProduct($relationModel): bool
+    protected function _checkLinkBetweenTagCustomerProduct(Mage_Tag_Model_Tag_Relation $relationModel): bool
     {
         return (count($this->_getLinkBetweenTagCustomerProduct($relationModel)->getProductIds()) > 0);
     }
 
     /**
      * Get relation model for product marked in store with tag by customer
-     *
-     * @param Mage_Tag_Model_Tag_Relation $relationModel
      */
-    protected function _getLinkBetweenTagCustomerProduct($relationModel): Mage_Tag_Model_Tag_Relation
+    protected function _getLinkBetweenTagCustomerProduct(Mage_Tag_Model_Tag_Relation $relationModel): Mage_Tag_Model_Tag_Relation
     {
         return Mage::getModel('tag/tag_relation')->loadByTagCustomer(
             $relationModel->getProductId(),

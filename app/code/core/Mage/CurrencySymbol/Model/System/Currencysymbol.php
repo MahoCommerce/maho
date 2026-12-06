@@ -77,7 +77,7 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
      * @param  int $websiteId
      * @return $this
      */
-    public function setWebsiteId($websiteId = null): static
+    public function setWebsiteId(?int $websiteId = null): static
     {
         $this->_websiteId = $websiteId;
         $this->_symbolsData = [];
@@ -225,11 +225,10 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
     /**
      * Returns custom currency symbol by currency code and locale
      *
-     * @param  string $currencyCode
      * @param  string $localeCode
      * @return false|string
      */
-    public function getCurrencySymbol($currencyCode, $localeCode = null): string|false
+    public function getCurrencySymbol(string $currencyCode, ?string $localeCode = null): string|false
     {
         $customSymbols = $this->_unserializeStoreConfig(self::XML_PATH_CUSTOM_CURRENCY_SYMBOL);
 

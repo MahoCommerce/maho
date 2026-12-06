@@ -101,11 +101,9 @@ class Db extends Collection
     /**
      * Add variable to bind list
      *
-     * @param string $name
-     * @param mixed $value
      * @return $this
      */
-    public function addBindParam($name, $value): static
+    public function addBindParam(string $name, mixed $value): static
     {
         $this->_bindParams[$name] = $value;
         return $this;
@@ -242,10 +240,9 @@ class Db extends Collection
     /**
      * Get sql select string or object
      *
-     * @param   bool $stringMode
      * @return  string|Select
      */
-    public function getSelectSql($stringMode = false)
+    public function getSelectSql(bool $stringMode = false)
     {
         if ($stringMode) {
             return $this->_select->__toString();
@@ -281,11 +278,10 @@ class Db extends Collection
     /**
      * Add select order to the beginning
      *
-     * @param string $field
      * @param string $direction
      * @return $this
      */
-    public function unshiftOrder($field, $direction = self::SORT_ORDER_DESC): static
+    public function unshiftOrder(string $field, $direction = self::SORT_ORDER_DESC): static
     {
         return $this->_setOrder($field, $direction, true);
     }
@@ -475,10 +471,9 @@ class Db extends Collection
     }
 
     /**
-     * @param string $fieldName
      * @return string
      */
-    protected function _getConditionFieldName($fieldName)
+    protected function _getConditionFieldName(string $fieldName)
     {
         return $fieldName;
     }
@@ -616,11 +611,9 @@ class Db extends Collection
      *
      * @see     fetchItem()
      *
-     * @param   string $valueField
-     * @param   string $labelField
      * @return  array<array-key, mixed>
      */
-    protected function _toOptionHashOptimized($valueField = 'id', $labelField = 'name'): array
+    protected function _toOptionHashOptimized(string $valueField = 'id', string $labelField = 'name'): array
     {
         $result = [];
         while ($item = $this->fetchItem()) {
@@ -695,7 +688,7 @@ class Db extends Collection
      *
      * @return  $this
      */
-    public function printLogQuery($printQuery = false, $logQuery = false, $sql = null): static
+    public function printLogQuery($printQuery = false, $logQuery = false, ?string $sql = null): static
     {
         if ($printQuery) {
             echo $sql ?? $this->getSelect()->__toString();
@@ -825,12 +818,11 @@ class Db extends Collection
      * Add filter to Map
      *
      * @param string $filter
-     * @param string $alias
      * @param string $group default 'fields'
      *
      * @return $this
      */
-    public function addFilterToMap($filter, $alias, $group = 'fields'): static
+    public function addFilterToMap($filter, string $alias, string $group = 'fields'): static
     {
         if (is_null($this->_map)) {
             $this->_map = [$group => []];

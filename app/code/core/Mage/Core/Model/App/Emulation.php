@@ -66,11 +66,10 @@ class Mage_Core_Model_App_Emulation
      * Switch to the environment of the store $storeId. Pass the result to stopEnvironmentEmulation() to put back the
      * environment of the caller.
      *
-     * @param int|string|Mage_Core_Model_Store $storeId
      * @param string|null $area
      */
     #[\Deprecated(message: 'use Mage_Core_Model_App::emulate()', since: '27.1')]
-    public function startEnvironmentEmulation($storeId, $area = Mage_Core_Model_App_Area::AREA_FRONTEND): \Maho\DataObject
+    public function startEnvironmentEmulation(Mage_Core_Model_Store|int|string $storeId, $area = Mage_Core_Model_App_Area::AREA_FRONTEND): \Maho\DataObject
     {
         $storeId = (int) $this->_app->getStore($storeId)->getId();
         return new \Maho\DataObject(['environment' => $this->start($storeId, $area ?? Mage_Core_Model_App_Area::AREA_FRONTEND)]);
@@ -147,11 +146,9 @@ class Mage_Core_Model_App_Emulation
     /**
      * Retrieve config value for store by path
      *
-     * @param string $path
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      * @return mixed
      */
-    protected function _getStoreConfig($path, $store = null)
+    protected function _getStoreConfig(string $path, Mage_Core_Model_Store|bool|int|string|null $store = null)
     {
         return Mage::getStoreConfig($path, $store);
     }

@@ -74,10 +74,9 @@ class Mage_Wishlist_Model_Resource_Wishlist extends Mage_Core_Model_Resource_Db_
     /**
      * Setter for customer ID field name
      *
-     * @param string $fieldName
      * @return $this
      */
-    public function setCustomerIdFieldName($fieldName): static
+    public function setCustomerIdFieldName(string $fieldName): static
     {
         $this->_customerIdFieldName = $fieldName;
         return $this;

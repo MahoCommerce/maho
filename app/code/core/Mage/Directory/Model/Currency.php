@@ -234,14 +234,13 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
      * Apply currency format to number with specific rounding precision
      *
      * @param   float $price
-     * @param   int $precision
      * @param   array{precision?: int, currency?: string} $options
      * @param   bool $includeContainer
      * @param   bool $addBrackets
      */
     public function formatPrecision(
         $price,
-        $precision,
+        int $precision,
         $options = [],
         $includeContainer = true,
         $addBrackets = false,
@@ -347,7 +346,7 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
      *
      * @param array<string, array<string, float|int|string|null>> $rates
      */
-    public function saveRates($rates): static
+    public function saveRates(array $rates): static
     {
         // Dispatched only when something was stored: every listener drops caches on it
         if ($this->_getResource()->saveRates($rates) > 0) {

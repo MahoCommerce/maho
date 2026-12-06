@@ -14,15 +14,11 @@ interface Mage_Catalog_Helper_Category_Url_Rewrite_Interface
 {
     /**
      * Join url rewrite table to eav collection
-     *
-     * @param int $storeId
      */
-    public function joinTableToEavCollection(Mage_Eav_Model_Entity_Collection_Abstract $collection, $storeId): Mage_Catalog_Helper_Category_Url_Rewrite;
+    public function joinTableToEavCollection(Mage_Eav_Model_Entity_Collection_Abstract $collection, int $storeId): Mage_Catalog_Helper_Category_Url_Rewrite;
 
     /**
      * Join url rewrite to select
-     *
-     * @param int $storeId
      */
-    public function joinTableToSelect(\Maho\Db\Select $select, $storeId): Mage_Catalog_Helper_Category_Url_Rewrite;
+    public function joinTableToSelect(\Maho\Db\Select $select, int $storeId): Mage_Catalog_Helper_Category_Url_Rewrite;
 }

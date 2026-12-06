@@ -29,10 +29,7 @@ class Mage_CatalogIndex_Model_Resource_Price extends Mage_CatalogIndex_Model_Res
         $this->_init('catalogindex/price', 'index_id');
     }
 
-    /**
-     * @param float $rate
-     */
-    public function setRate($rate): void
+    public function setRate(float $rate): void
     {
         $this->_rate = $rate;
     }
@@ -48,10 +45,7 @@ class Mage_CatalogIndex_Model_Resource_Price extends Mage_CatalogIndex_Model_Res
         return $this->_rate;
     }
 
-    /**
-     * @param int $customerGroupId
-     */
-    public function setCustomerGroupId($customerGroupId): void
+    public function setCustomerGroupId(int $customerGroupId): void
     {
         $this->_customerGroupId = $customerGroupId;
     }
@@ -64,11 +58,7 @@ class Mage_CatalogIndex_Model_Resource_Price extends Mage_CatalogIndex_Model_Res
         return $this->_customerGroupId;
     }
 
-    /**
-     * @param Mage_Eav_Model_Entity_Attribute $attribute
-     * @param Maho\Db\Select $entitySelect
-     */
-    public function getMaxValue($attribute, $entitySelect): float
+    public function getMaxValue(Mage_Eav_Model_Entity_Attribute $attribute, Maho\Db\Select $entitySelect): float
     {
         $select = clone $entitySelect;
         $select->reset(Maho\Db\Select::COLUMNS);
@@ -152,14 +142,9 @@ class Mage_CatalogIndex_Model_Resource_Price extends Mage_CatalogIndex_Model_Res
     }
 
     /**
-     * @param Mage_Eav_Model_Resource_Entity_Attribute_Collection $collection
-     * @param Mage_Eav_Model_Entity_Attribute $attribute
-     * @param int $range
-     * @param int $index
-     * @param string $tableName
      * @return $this
      */
-    public function applyFilterToCollection($collection, $attribute, $range, $index, $tableName = 'price_table'): static
+    public function applyFilterToCollection(Mage_Eav_Model_Resource_Entity_Attribute_Collection $collection, Mage_Eav_Model_Entity_Attribute $attribute, int $range, int $index, string $tableName = 'price_table'): static
     {
         /**
          * Distinct required for removing duplicates in case when we have grouped products

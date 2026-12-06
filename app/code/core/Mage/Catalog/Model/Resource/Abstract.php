@@ -198,11 +198,10 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
      *
      * @param Mage_Catalog_Model_Abstract|\Maho\DataObject $object
      * @param Mage_Eav_Model_Entity_Attribute_Abstract|Mage_Catalog_Model_Resource_Eav_Attribute $attribute
-     * @param mixed $value
      * @return $this
      * @throws \InvalidArgumentException
      */
-    protected function _saveAttributeValue($object, $attribute, $value): static
+    protected function _saveAttributeValue($object, $attribute, mixed $value): static
     {
         if (!$attribute instanceof Mage_Catalog_Model_Resource_Eav_Attribute) {
             throw new \InvalidArgumentException('A catalog entity saves only attributes of the type Mage_Catalog_Model_Resource_Eav_Attribute.');
@@ -287,11 +286,10 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
      *
      * @param \Maho\DataObject $object
      * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
-     * @param mixed $value
      * @return $this
      */
     #[\Override]
-    protected function _insertAttribute($object, $attribute, $value): static
+    protected function _insertAttribute($object, $attribute, mixed $value): static
     {
         /**
          * save required attributes in global scope every time if store id different from default
@@ -333,12 +331,10 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
      *
      * @param \Maho\DataObject $object
      * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
-     * @param mixed $valueId
-     * @param mixed $value
      * @return $this
      */
     #[\Override]
-    protected function _updateAttribute($object, $attribute, $valueId, $value): static
+    protected function _updateAttribute($object, $attribute, mixed $valueId, mixed $value): static
     {
         return $this->_saveAttributeValue($object, $attribute, $value);
     }
@@ -540,7 +536,7 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
     #[\Override]
     protected function _canUpdateAttribute(
         Mage_Eav_Model_Entity_Attribute_Abstract $attribute,
-        $value,
+        mixed $value,
         array &$origData,
     ): bool {
         $result = parent::_canUpdateAttribute($attribute, $value, $origData);
@@ -559,11 +555,10 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
     /**
      * Prepare value for save
      *
-     * @param mixed $value
      * @return mixed
      */
     #[\Override]
-    protected function _prepareValueForSave($value, Mage_Eav_Model_Entity_Attribute_Abstract $attribute)
+    protected function _prepareValueForSave(mixed $value, Mage_Eav_Model_Entity_Attribute_Abstract $attribute)
     {
         $type = $attribute->getBackendType();
         if (($type === 'int' || $type === 'decimal' || $type === 'datetime') && $value === '') {

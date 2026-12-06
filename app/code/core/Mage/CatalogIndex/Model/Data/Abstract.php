@@ -275,10 +275,8 @@ class Mage_CatalogIndex_Model_Data_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Returns if type supports children of the specified type
-     *
-     * @param int $type
      */
-    public function areChildrenIndexable($type): bool
+    public function areChildrenIndexable(int $type): bool
     {
         if (!$this->_haveChildren || !isset($this->_haveChildren[$type]) || !$this->_haveChildren[$type]) {
             return false;

@@ -58,10 +58,9 @@ class Mage_Tag_Model_Tag_Relation extends Mage_Core_Model_Abstract
      * @param int|null $productId
      * @param int $tagId
      * @param int $customerId
-     * @param int|null $storeId
      * @return $this
      */
-    public function loadByTagCustomer($productId, $tagId, $customerId, $storeId = null): static
+    public function loadByTagCustomer($productId, $tagId, $customerId, ?int $storeId = null): static
     {
         $this->setProductId($productId);
         $this->setTagId($tagId);

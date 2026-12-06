@@ -53,10 +53,8 @@ class Mage_Newsletter_Model_Resource_Subscriber extends Mage_Core_Model_Resource
 
     /**
      * Set error messages scope
-     *
-     * @param string $scope
      */
-    public function setMessagesScope($scope): void
+    public function setMessagesScope(string $scope): void
     {
         $this->_messagesScope = $scope;
     }

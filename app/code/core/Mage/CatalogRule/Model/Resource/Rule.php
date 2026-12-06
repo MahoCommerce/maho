@@ -261,13 +261,9 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
     /**
      * Remove catalog rules product prices for specified date range and product
      *
-     * @param int|string $fromDate
-     * @param int|string $toDate
-     * @param int|null $productId
-     *
      * @return $this
      */
-    public function removeCatalogPricesForDateRange($fromDate, $toDate, $productId = null): static
+    public function removeCatalogPricesForDateRange(int|string $fromDate, int|string $toDate, ?int $productId = null): static
     {
         $write = $this->_getWriteAdapter();
         $conds = [];
@@ -301,12 +297,9 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
     /**
      * Delete old price rules data
      *
-     * @param string $date
-     * @param int|null $productId
-     *
      * @return $this
      */
-    public function deleteOldData($date, $productId = null): static
+    public function deleteOldData(string $date, ?int $productId = null): static
     {
         $write = $this->_getWriteAdapter();
         $conds = [];
@@ -321,14 +314,9 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
     /**
      * Get DB resource statement for processing query result
      *
-     * @param int $fromDate
-     * @param int $toDate
-     * @param int|null $productId
-     * @param int|null $websiteId
-     *
      * @return \Maho\Db\Statement\StatementInterface
      */
-    protected function _getRuleProductsStmt($fromDate, $toDate, $productId = null, $websiteId = null)
+    protected function _getRuleProductsStmt(int $fromDate, int $toDate, ?int $productId = null, ?int $websiteId = null)
     {
         $read = $this->_getReadAdapter();
         /**
@@ -424,7 +412,7 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
      * @throws Exception
      * @return $this
      */
-    public function applyAllRules($product = null): static
+    public function applyAllRules(Mage_Catalog_Model_Product|int|null $product = null): static
     {
         $this->_reindexCatalogRule($product);
         return $this;
@@ -435,7 +423,7 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
      *
      * @param int|Mage_Catalog_Model_Product $product
      */
-    protected function _reindexCatalogRule($product = null): void
+    protected function _reindexCatalogRule(Mage_Catalog_Model_Product|int|null $product = null): void
     {
         $indexerCode = 'catalogrule/action_index_refresh';
         $value = null;

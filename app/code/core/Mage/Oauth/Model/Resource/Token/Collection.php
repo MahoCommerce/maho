@@ -56,10 +56,9 @@ class Mage_Oauth_Model_Resource_Token_Collection extends Mage_Core_Model_Resourc
     /**
      * Add filter by customer ID
      *
-     * @param int $customerId
      * @return $this
      */
-    public function addFilterByCustomerId($customerId): static
+    public function addFilterByCustomerId(int $customerId): static
     {
         $this->addFilter('main_table.customer_id', $customerId);
         return $this;
@@ -68,10 +67,9 @@ class Mage_Oauth_Model_Resource_Token_Collection extends Mage_Core_Model_Resourc
     /**
      * Add filter by consumer ID
      *
-     * @param int $consumerId
      * @return $this
      */
-    public function addFilterByConsumerId($consumerId): static
+    public function addFilterByConsumerId(int $consumerId): static
     {
         $this->addFilter('main_table.consumer_id', $consumerId);
         return $this;
@@ -80,10 +78,9 @@ class Mage_Oauth_Model_Resource_Token_Collection extends Mage_Core_Model_Resourc
     /**
      * Add filter by type
      *
-     * @param string $type
      * @return $this
      */
-    public function addFilterByType($type): static
+    public function addFilterByType(string $type): static
     {
         $this->addFilter('main_table.type', $type);
         return $this;
@@ -92,10 +89,9 @@ class Mage_Oauth_Model_Resource_Token_Collection extends Mage_Core_Model_Resourc
     /**
      * Add filter by ID
      *
-     * @param array|int $id
      * @return $this
      */
-    public function addFilterById($id): static
+    public function addFilterById(array|int $id): static
     {
         $this->addFilter('main_table.entity_id', ['in' => $id], 'public');
         return $this;
@@ -104,10 +100,9 @@ class Mage_Oauth_Model_Resource_Token_Collection extends Mage_Core_Model_Resourc
     /**
      * Add filter by "Is Revoked" status
      *
-     * @param bool|int $flag
      * @return $this
      */
-    public function addFilterByRevoked($flag): static
+    public function addFilterByRevoked(bool|int $flag): static
     {
         $this->addFilter('main_table.revoked', (int) $flag, 'public');
         return $this;

@@ -288,12 +288,10 @@ class Maho_Giftcard_Model_Product_Type_Giftcard extends Mage_Catalog_Model_Produ
      *
      * This method is called when editing a cart item to restore form field values.
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param Maho\DataObject $buyRequest
      * @return array<string, mixed>
      */
     #[\Override]
-    public function processBuyRequest($product, $buyRequest): array
+    public function processBuyRequest(Mage_Catalog_Model_Product $product, Maho\DataObject $buyRequest): array
     {
         return [
             'giftcard_amount' => $buyRequest->getGiftcardAmount(),

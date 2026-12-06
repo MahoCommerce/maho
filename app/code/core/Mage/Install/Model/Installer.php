@@ -190,10 +190,8 @@ class Mage_Install_Model_Installer extends Maho\DataObject
      * Create admin user.
      * Parameter can be prepared user model or array of data.
      * Returns TRUE or throws exception.
-     *
-     * @param mixed $data
      */
-    public function createAdministrator($data): bool
+    public function createAdministrator(mixed $data): bool
     {
         $user = Mage::getModel('admin/user')
             ->load('admin', 'username');
@@ -224,10 +222,9 @@ class Mage_Install_Model_Installer extends Maho\DataObject
      * Validating encryption key.
      * Returns TRUE or array of error messages.
      *
-     * @param string $key
      * @return string[]|true
      */
-    public function validateEncryptionKey($key): true|array
+    public function validateEncryptionKey(string $key): true|array
     {
         if (!$key || Mage::helper('core')->validateKeyAsHex($key)) {
             return true;

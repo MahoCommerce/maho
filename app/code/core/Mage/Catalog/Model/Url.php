@@ -239,7 +239,7 @@ class Mage_Catalog_Model_Url
      * @param int $storeId
      * @return $this
      */
-    public function refreshRewrites($storeId = null): static
+    public function refreshRewrites(?int $storeId = null): static
     {
         if (is_null($storeId)) {
             foreach ($this->getStores() as $store) {
@@ -263,10 +263,9 @@ class Mage_Catalog_Model_Url
      * Refresh category rewrite
      *
      * @param string $parentPath
-     * @param bool $refreshProducts
      * @return $this
      */
-    protected function _refreshCategoryRewrites(\Maho\DataObject $category, $parentPath = null, $refreshProducts = true): static
+    protected function _refreshCategoryRewrites(\Maho\DataObject $category, ?string $parentPath = null, bool $refreshProducts = true): static
     {
         $idCategory = (int) $category->getId();
         if ($idCategory != $this->getStores($category->getStoreId())->getRootCategoryId()) {
@@ -462,10 +461,9 @@ class Mage_Catalog_Model_Url
      *
      * @param int $categoryId
      * @param int|null $storeId
-     * @param bool $refreshProducts
      * @return $this
      */
-    public function refreshCategoryRewrite($categoryId, $storeId = null, $refreshProducts = true): static
+    public function refreshCategoryRewrite($categoryId, $storeId = null, bool $refreshProducts = true): static
     {
         if (is_null($storeId)) {
             foreach ($this->getStores() as $store) {
@@ -648,7 +646,7 @@ class Mage_Catalog_Model_Url
      * @param int $storeId
      * @return $this
      */
-    public function clearStoreInvalidRewrites($storeId = null): static
+    public function clearStoreInvalidRewrites(?int $storeId = null): static
     {
         if (is_null($storeId)) {
             foreach ($this->getStores() as $store) {
@@ -667,12 +665,11 @@ class Mage_Catalog_Model_Url
      * Will try to get unique path by adding -1 -2 etc. between url_key and optional url_suffix
      *
      * @param int $storeId
-     * @param string $requestPath
      * @param string $idPath
      * @param string $urlKey
      * @return string
      */
-    public function getUnusedPathByUrlKey($storeId, $requestPath, $idPath, $urlKey)
+    public function getUnusedPathByUrlKey($storeId, string $requestPath, $idPath, $urlKey)
     {
         if (str_contains($idPath, 'product')) {
             $suffix = $this->getProductUrlSuffix($storeId);
@@ -804,11 +801,10 @@ class Mage_Catalog_Model_Url
     /**
      * Check if current generated request path is one of the old paths
      *
-     * @param string $requestPath
      * @param string $idPath
      * @param int $storeId
      */
-    protected function _deleteOldTargetPath($requestPath, $idPath, $storeId): bool
+    protected function _deleteOldTargetPath(string $requestPath, $idPath, $storeId): bool
     {
         $finalOldTargetPath = $this->getResource()->findFinalTargetPath($requestPath, $storeId);
         if ($finalOldTargetPath && $finalOldTargetPath == $idPath) {
@@ -822,11 +818,9 @@ class Mage_Catalog_Model_Url
     /**
      * Get unique product request path
      *
-     * @param \Maho\DataObject|Mage_Catalog_Model_Product $product
-     * @param \Maho\DataObject|Mage_Catalog_Model_Category $category
      * @return string
      */
-    public function getProductRequestPath($product, $category)
+    public function getProductRequestPath(Maho\DataObject $product, Maho\DataObject $category)
     {
         $locale = Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, $product->getStoreId());
         if ($product->getUrlKey() == '' || in_array($product->getId(), self::$_mustCreateProductUrlkey)) {
@@ -920,14 +914,13 @@ class Mage_Catalog_Model_Url
      * For generating request path - category is required
      * $parentPath used only for generating category path
      *
-     * @param string $type
      * @param \Maho\DataObject|Mage_Catalog_Model_Product $product
      * @param \Maho\DataObject|Mage_Catalog_Model_Category $category
      * @param string $parentPath
      * @throws Mage_Core_Exception
      * @return string
      */
-    public function generatePath($type = 'target', $product = null, $category = null, $parentPath = null)
+    public function generatePath(string $type = 'target', $product = null, $category = null, ?string $parentPath = null)
     {
         if (!$product && !$category) {
             Mage::throwException(Mage::helper('core')->__('Please specify either a category or a product, or both.'));

@@ -258,12 +258,10 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
      * Returns the authorization transaction on success. Otherwise false.
      * $dryRun = true prevents actual closing, it just allows to check whether this operation is possible
      *
-     * @param bool $shouldSave
-     * @param bool $dryRun
      * @return $this|false
      * @throws Exception
      */
-    public function closeAuthorization($shouldSave = true, $dryRun = false)
+    public function closeAuthorization(bool $shouldSave = true, bool $dryRun = false)
     {
         try {
             $this->_verifyThisTransactionExists();
@@ -296,11 +294,10 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
     /**
      * Close a capture transaction
      * Logic is similar to closeAuthorization(), but for a capture transaction
-     * @param bool $shouldSave
      * @return bool|false|$this
      * @see self::closeAuthorization()
      */
-    public function closeCapture($shouldSave = true)
+    public function closeCapture(bool $shouldSave = true)
     {
         $this->_verifyThisTransactionExists();
         $captureTransaction = false;
@@ -341,7 +338,7 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
      * @param bool $whetherHasChild
      * @return bool|$this
      */
-    public function hasChildTransaction($whetherHasChild = null)
+    public function hasChildTransaction(?bool $whetherHasChild = null)
     {
         if ($whetherHasChild !== null) {
             $this->_hasChild = (bool) $whetherHasChild;
@@ -440,7 +437,7 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
      * @param string $key
      * @return $this
      */
-    public function unsAdditionalInformation($key = null)
+    public function unsAdditionalInformation(?string $key = null)
     {
         if ($key) {
             $info = $this->_getData('additional_information');
@@ -563,10 +560,9 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
     /**
      * Setter/Getter whether transaction is supposed to prevent exceptions on saving
      *
-     * @param bool|null $setFailsafe
      * @return bool|$this
      */
-    public function isFailsafe($setFailsafe = null)
+    public function isFailsafe(?bool $setFailsafe = null)
     {
         if ($setFailsafe === null) {
             return $this->_isFailsafe;
@@ -718,11 +714,10 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
     /**
      * Check whether the payment object is set and it has order object or there is an order_id is set
      * $dryRun allows to not throw exception
-     * @param bool $dryRun
      * @return Mage_Sales_Model_Order_Payment|null|false
      * @throws Mage_Core_Exception
      */
-    protected function _verifyPaymentObject($dryRun = false)
+    protected function _verifyPaymentObject(bool $dryRun = false)
     {
         if (!$this->_paymentObject || !$this->getOrderId()) {
             if (!$dryRun) {

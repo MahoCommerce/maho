@@ -12,10 +12,8 @@ class Mage_Sales_Model_Convert_Order extends \Maho\DataObject
 {
     /**
      * Converting order object to quote object
-     *
-     * @param null|Mage_Sales_Model_Quote $quote
      */
-    public function toQuote(Mage_Sales_Model_Order $order, $quote = null): Mage_Sales_Model_Quote
+    public function toQuote(Mage_Sales_Model_Order $order, ?Mage_Sales_Model_Quote $quote = null): Mage_Sales_Model_Quote
     {
         if (!($quote instanceof Mage_Sales_Model_Quote)) {
             $quote = Mage::getModel('sales/quote');
@@ -58,10 +56,8 @@ class Mage_Sales_Model_Convert_Order extends \Maho\DataObject
 
     /**
      * Convert order payment to quote payment
-     *
-     * @param null|Mage_Sales_Model_Quote_Payment  $quotePayment
      */
-    public function paymentToQuotePayment(Mage_Sales_Model_Order_Payment $payment, $quotePayment = null): Mage_Sales_Model_Quote_Payment
+    public function paymentToQuotePayment(Mage_Sales_Model_Order_Payment $payment, ?Mage_Sales_Model_Quote_Payment $quotePayment = null): Mage_Sales_Model_Quote_Payment
     {
         if (!($quotePayment instanceof Mage_Sales_Model_Quote_Payment)) {
             $quotePayment = Mage::getModel('sales/quote_payment');

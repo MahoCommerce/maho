@@ -64,10 +64,9 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
     /**
      * Lock attribute
      *
-     * @param string $attributeCode
      * @return $this
      */
-    public function lockAttribute($attributeCode): static
+    public function lockAttribute(string $attributeCode): static
     {
         $this->_lockedAttributes[$attributeCode] = true;
         return $this;
@@ -76,10 +75,9 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
     /**
      * Unlock attribute
      *
-     * @param string $attributeCode
      * @return $this
      */
-    public function unlockAttribute($attributeCode): static
+    public function unlockAttribute(string $attributeCode): static
     {
         if ($this->isLockedAttribute($attributeCode)) {
             unset($this->_lockedAttributes[$attributeCode]);

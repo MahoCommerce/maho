@@ -365,10 +365,9 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
     /**
      * Gets group code by customer's groupId
      *
-     * @param Mage_Customer_Model_Customer $customer
      * @return string|null
      */
-    protected function _getCustomerGroupCode($customer)
+    protected function _getCustomerGroupCode(Mage_Customer_Model_Customer $customer)
     {
         if (is_null($this->_customerGroups)) {
             $groups = Mage::getResourceModel('customer/group_collection')

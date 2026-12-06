@@ -59,10 +59,7 @@ class Mage_Sales_Model_Service_Order
         return $this;
     }
 
-    /**
-     * @param mixed $value
-     */
-    protected function _getLocaleNumber($value): ?float
+    protected function _getLocaleNumber(mixed $value): ?float
     {
         return Mage::app()->getLocale()->getNumber($value);
     }

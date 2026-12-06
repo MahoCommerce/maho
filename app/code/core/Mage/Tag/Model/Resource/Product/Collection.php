@@ -160,10 +160,9 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
     /**
      * Add tag status filter
      *
-     * @param int $status
      * @return $this
      */
-    public function addStatusFilter($status): static
+    public function addStatusFilter(int $status): static
     {
         $this->getSelect()->where('t.status = ?', $status);
         return $this;
@@ -172,10 +171,9 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
     /**
      * Set DESC order to collection
      *
-     * @param string $dir
      * @return $this
      */
-    public function setDescOrder($dir = 'DESC'): static
+    public function setDescOrder(string $dir = 'DESC'): static
     {
         // Aggregate keeps the ORDER BY legal under strict GROUP BY (collection groups
         // by e.entity_id); MAX() orders products by their most recent tag relation
@@ -225,10 +223,9 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
     /**
      * Add Popularity Filter
      *
-     * @param mixed $condition
      * @return $this
      */
-    public function addPopularityFilter($condition): static
+    public function addPopularityFilter(mixed $condition): static
     {
         $tagRelationTable = Mage::getSingleton('core/resource')
             ->getTableName('tag/relation');
@@ -274,7 +271,7 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
      * @param int $storeId
      * @return $this
      */
-    public function addProductTags($storeId = null): static
+    public function addProductTags(?int $storeId = null): static
     {
         foreach ($this->getItems() as $item) {
             $tagsCollection = Mage::getModel('tag/tag')->getResourceCollection();

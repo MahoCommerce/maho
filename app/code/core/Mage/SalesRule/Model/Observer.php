@@ -19,13 +19,12 @@ class Mage_SalesRule_Model_Observer
      * limit refuses the order. The order placement transaction then rolls back
      * the order and the counters, before the payment runs.
      *
-     * @param \Maho\Event\Observer $observer
      * @return $this
      * @throws Mage_Core_Exception
      */
     // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps
     #[Maho\Config\Observer('sales_order_place_before')]
-    public function sales_order_beforePlace($observer): static
+    public function sales_order_beforePlace(Maho\Event\Observer $observer): static
     {
         /** @var Mage_Sales_Model_Order $order */
         $order = $observer->getEvent()->getOrder();
@@ -40,12 +39,11 @@ class Mage_SalesRule_Model_Observer
      * Count the uses of an order with no usage limit, after the payment, so the payment
      * does not hold the lock of a rule row that other checkouts share.
      *
-     * @param \Maho\Event\Observer $observer
      * @return $this
      */
     // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps
     #[Maho\Config\Observer('sales_order_place_after')]
-    public function sales_order_afterPlace($observer): static
+    public function sales_order_afterPlace(Maho\Event\Observer $observer): static
     {
         /** @var Mage_Sales_Model_Order $order */
         $order = $observer->getEvent()->getOrder();
@@ -135,12 +133,10 @@ class Mage_SalesRule_Model_Observer
 
     /**
      * Registered callback: called after an order payment is canceled
-     *
-     * @param \Maho\Event\Observer $observer
      */
     // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps
     #[Maho\Config\Observer('sales_order_payment_cancel')]
-    public function sales_order_paymentCancel($observer): void
+    public function sales_order_paymentCancel(Maho\Event\Observer $observer): void
     {
         $event = $observer->getEvent();
         /** @var Mage_Sales_Model_Order $order */
@@ -172,11 +168,10 @@ class Mage_SalesRule_Model_Observer
     /**
      * Refresh sales coupons report statistics for last day
      *
-     * @param Mage_Cron_Model_Schedule $schedule
      * @return $this
      */
     #[Maho\Config\CronJob('aggregate_sales_report_coupons_data', configPath: 'reports/crontab/coupons_expr')]
-    public function aggregateSalesReportCouponsData($schedule): static
+    public function aggregateSalesReportCouponsData(Mage_Cron_Model_Schedule $schedule): static
     {
         $date = Mage::app()->getLocale()->utcToStore()->modify('-25 hours');
         Mage::getResourceModel('salesrule/report_rule')->aggregate($date);
@@ -301,11 +296,10 @@ class Mage_SalesRule_Model_Observer
     /**
      * Add coupon's rule name to order data
      *
-     * @param \Maho\Event\Observer $observer
      * @return $this
      */
     #[Maho\Config\Observer('sales_convert_quote_to_order')]
-    public function addSalesRuleNameToOrder($observer): static
+    public function addSalesRuleNameToOrder(Maho\Event\Observer $observer): static
     {
         /** @var Mage_Sales_Model_Order $order */
         $order = $observer->getOrder();

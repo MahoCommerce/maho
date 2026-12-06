@@ -198,10 +198,9 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
     /**
      * Retrieve renamed image name
      *
-     * @param string $file
      * @return string
      */
-    public function getRenamedImage($file)
+    public function getRenamedImage(string $file)
     {
         return $this->_renamedImages[$file] ?? $file;
     }
@@ -592,11 +591,8 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
 
     /**
      * Check whether file to move exists. Getting unique name
-     *
-     * @param string $file
-     * @param string $dirsep
      */
-    protected function _getUniqueFileName($file, $dirsep): string
+    protected function _getUniqueFileName(string $file, string $dirsep): string
     {
         $destFile = dirname($file) . $dirsep
             . Mage_Core_Model_File_Uploader::getNewFileNameOnMount($this->_getMount(), $this->_getConfig()->getMediaStoragePath($file));
@@ -668,11 +664,8 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
 
     /**
      * Get filename which is not duplicated with other files in media temporary and media directories
-     *
-     * @param String $fileName
-     * @param String $dispretionPath
      */
-    protected function _getNotDuplicatedFilename($fileName, $dispretionPath): string
+    protected function _getNotDuplicatedFilename(string $fileName, string $dispretionPath): string
     {
         $mount = $this->_getMount();
         $fileMediaName = $dispretionPath . '/'

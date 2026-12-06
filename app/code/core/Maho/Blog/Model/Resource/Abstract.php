@@ -17,7 +17,7 @@ abstract class Maho_Blog_Model_Resource_Abstract extends Mage_Eav_Model_Entity_A
      * in the row, SQLite and PostgreSQL do not find that key, so the update of a value fails.
      */
     #[\Override]
-    protected function _saveAttribute($object, $attribute, $value)
+    protected function _saveAttribute($object, $attribute, mixed $value)
     {
         parent::_saveAttribute($object, $attribute, $value);
 

@@ -23,10 +23,9 @@ class Mage_Core_Model_Resource_Store_Collection extends Mage_Core_Model_Resource
     /**
      * Set flag for load default (admin) store
      *
-     * @param bool $loadDefault
      * @return $this
      */
-    public function setLoadDefault($loadDefault): static
+    public function setLoadDefault(bool $loadDefault): static
     {
         $this->setFlag('load_default_store', (bool) $loadDefault);
         return $this;

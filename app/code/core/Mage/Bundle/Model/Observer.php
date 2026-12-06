@@ -13,11 +13,10 @@ class Mage_Bundle_Model_Observer
     /**
      * Setting Bundle Items Data to product for father processing
      *
-     * @param \Maho\Event\Observer $observer
      * @return $this
      */
     #[Maho\Config\Observer('catalog_product_prepare_save', area: 'adminhtml')]
-    public function prepareProductSave($observer): static
+    public function prepareProductSave(Maho\Event\Observer $observer): static
     {
         /** @var Mage_Core_Controller_Request_Http $request */
         $request = $observer->getEvent()->getRequest();
@@ -42,11 +41,10 @@ class Mage_Bundle_Model_Observer
     /**
      * Append bundles in upsell list for current product
      *
-     * @param \Maho\Event\Observer $observer
      * @return $this
      */
     #[Maho\Config\Observer('catalog_product_upsell', area: 'frontend')]
-    public function appendUpsellProducts($observer): static
+    public function appendUpsellProducts(Maho\Event\Observer $observer): static
     {
         /** @var Mage_Catalog_Model_Product $product */
         $product = $observer->getEvent()->getProduct();
@@ -113,11 +111,10 @@ class Mage_Bundle_Model_Observer
     /**
      * Append selection attributes to selection's order item
      *
-     * @param \Maho\Event\Observer $observer
      * @return $this
      */
     #[Maho\Config\Observer('sales_convert_quote_item_to_order_item')]
-    public function appendBundleSelectionData($observer): static
+    public function appendBundleSelectionData(Maho\Event\Observer $observer): static
     {
         /** @var Mage_Sales_Model_Order_Item $orderItem */
         $orderItem = $observer->getEvent()->getOrderItem();
@@ -137,11 +134,10 @@ class Mage_Bundle_Model_Observer
      * Add price index data for catalog product collection
      * only for front end
      *
-     * @param \Maho\Event\Observer $observer
      * @return $this
      */
     #[Maho\Config\Observer('catalog_product_collection_load_after', area: 'frontend')]
-    public function loadProductOptions($observer): static
+    public function loadProductOptions(Maho\Event\Observer $observer): static
     {
         $collection = $observer->getEvent()->getCollection();
         /** @var Mage_Catalog_Model_Resource_Product_Collection $collection */
@@ -153,11 +149,10 @@ class Mage_Bundle_Model_Observer
     /**
      * duplicating bundle options and selections
      *
-     * @param \Maho\Event\Observer $observer
      * @return $this
      */
     #[Maho\Config\Observer('catalog_model_product_duplicate', area: 'adminhtml')]
-    public function duplicateProduct($observer): static
+    public function duplicateProduct(Maho\Event\Observer $observer): static
     {
         /** @var Mage_Catalog_Model_Product $product */
         $product = $observer->getEvent()->getCurrentProduct();
@@ -216,12 +211,11 @@ class Mage_Bundle_Model_Observer
     /**
      * Setting attribute tab block for bundle
      *
-     * @param \Maho\Event\Observer $observer
      * @return $this
      */
     #[Maho\Config\Observer('catalog_product_edit_action', area: 'adminhtml')]
     #[Maho\Config\Observer('catalog_product_new_action', area: 'adminhtml')]
-    public function setAttributeTabBlock($observer): static
+    public function setAttributeTabBlock(Maho\Event\Observer $observer): static
     {
         /** @var Mage_Catalog_Model_Product $product */
         $product = $observer->getEvent()->getProduct();

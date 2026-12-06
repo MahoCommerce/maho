@@ -52,10 +52,9 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Saving information about url
      *
-     * @param   Mage_Core_Model_Abstract|Mage_Log_Model_Visitor $visitor
      * @return  $this
      */
-    protected function _saveUrlInfo($visitor): static
+    protected function _saveUrlInfo(Mage_Core_Model_Abstract $visitor): static
     {
         $adapter    = $this->_getWriteAdapter();
         $data       = new \Maho\DataObject([
@@ -147,10 +146,9 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Saving visitor information
      *
-     * @param   Mage_Core_Model_Abstract|Mage_Log_Model_Visitor $visitor
      * @return  $this
      */
-    protected function _saveVisitorInfo($visitor): static
+    protected function _saveVisitorInfo(Mage_Core_Model_Abstract $visitor): static
     {
         /** @var Mage_Core_Helper_String $stringHelper */
         $stringHelper = Mage::helper('core/string');
@@ -183,10 +181,9 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Saving visitor and url relation
      *
-     * @param   Mage_Core_Model_Abstract|Mage_Log_Model_Visitor $visitor
      * @return  $this
      */
-    protected function _saveVisitorUrl($visitor): static
+    protected function _saveVisitorUrl(Mage_Core_Model_Abstract $visitor): static
     {
         $data = new \Maho\DataObject([
             'url_id'        => $visitor->getLastUrlId(),
@@ -202,10 +199,9 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Saving information about customer
      *
-     * @param   Mage_Core_Model_Abstract|Mage_Log_Model_Visitor $visitor
      * @return  $this
      */
-    protected function _saveCustomerInfo($visitor): static
+    protected function _saveCustomerInfo(Mage_Core_Model_Abstract $visitor): static
     {
         $adapter = $this->_getWriteAdapter();
 
@@ -248,10 +244,9 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Saving information about quote
      *
-     * @param   Mage_Core_Model_Abstract|Mage_Log_Model_Visitor $visitor
      * @return  $this
      */
-    protected function _saveQuoteInfo($visitor): static
+    protected function _saveQuoteInfo(Mage_Core_Model_Abstract $visitor): static
     {
         $adapter = $this->_getWriteAdapter();
         if ($visitor->getDoQuoteCreate()) {

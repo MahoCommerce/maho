@@ -95,11 +95,10 @@ abstract class Mage_Core_Model_Template extends Mage_Core_Model_Abstract
      * Save current design config and replace with design config from specified store
      * Event is not dispatched.
      *
-     * @param int|string $storeId
      * @param string $area
      */
     #[\Deprecated(message: 'call setDesignConfig() and render in Mage_Core_Model_App::emulate()', since: '27.1')]
-    public function emulateDesign($storeId, $area = self::DEFAULT_DESIGN_AREA): void
+    public function emulateDesign(int|string $storeId, $area = self::DEFAULT_DESIGN_AREA): void
     {
         if ($storeId) {
             // save current design settings

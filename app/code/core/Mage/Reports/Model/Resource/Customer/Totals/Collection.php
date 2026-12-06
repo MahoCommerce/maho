@@ -21,11 +21,9 @@ class Mage_Reports_Model_Resource_Customer_Totals_Collection extends Mage_Report
     /**
      * Join fields
      *
-     * @param string $from
-     * @param string $to
      * @return $this
      */
-    protected function _joinFields($from = '', $to = ''): static
+    protected function _joinFields(string $from = '', string $to = ''): static
     {
         $this->joinCustomerName()
             ->groupByCustomer()

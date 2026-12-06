@@ -223,10 +223,8 @@ class Mage_Adminhtml_Block_Urlrewrite_Edit extends Mage_Adminhtml_Block_Widget_C
 
     /**
      * Check whether specified selection mode is set in request
-     *
-     * @param string $mode
      */
-    public function isMode($mode): bool
+    public function isMode(string $mode): bool
     {
         return $this->getRequest()->has($mode);
     }
@@ -238,7 +236,7 @@ class Mage_Adminhtml_Block_Urlrewrite_Edit extends Mage_Adminhtml_Block_Widget_C
      * @return $this
      * @see Mage_Adminhtml_Block_Urlrewrite_Selector
      */
-    public function updateModeLayout($mode = null): static
+    public function updateModeLayout(?string $mode = null): static
     {
         if (!$mode) {
             $modes = array_keys(Mage::getBlockSingleton('adminhtml/urlrewrite_selector')->getModes());

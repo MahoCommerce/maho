@@ -74,10 +74,9 @@ class Mage_Sales_Model_Resource_Order_Status_Collection extends Mage_Core_Model_
     /**
      * add status code filter to collection
      *
-     * @param string $status
      * @return $this
      */
-    public function addStatusFilter($status): static
+    public function addStatusFilter(string $status): static
     {
         $this->joinStates();
         $this->getSelect()->where('state_table.status=?', $status);
@@ -87,10 +86,9 @@ class Mage_Sales_Model_Resource_Order_Status_Collection extends Mage_Core_Model_
     /**
      * Define label order
      *
-     * @param string $dir
      * @return $this
      */
-    public function orderByLabel($dir = 'ASC'): static
+    public function orderByLabel(string $dir = 'ASC'): static
     {
         $this->getSelect()->order('main_table.label ' . $dir);
         return $this;

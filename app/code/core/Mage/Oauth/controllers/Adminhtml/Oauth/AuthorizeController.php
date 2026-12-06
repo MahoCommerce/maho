@@ -86,10 +86,9 @@ class Mage_Oauth_Adminhtml_Oauth_AuthorizeController extends Mage_Adminhtml_Cont
     /**
      * Init authorize page
      *
-     * @param bool $simple
      * @return $this
      */
-    protected function _initForm($simple = false): static
+    protected function _initForm(bool $simple = false): static
     {
         $server = Mage::getModel('oauth/server');
         $session = Mage::getSingleton($this->_sessionName);
@@ -132,10 +131,9 @@ class Mage_Oauth_Adminhtml_Oauth_AuthorizeController extends Mage_Adminhtml_Cont
     /**
      * Init confirm page
      *
-     * @param bool $simple
      * @return $this
      */
-    protected function _initConfirmPage($simple = false): static
+    protected function _initConfirmPage(bool $simple = false): static
     {
         $helper = Mage::helper('oauth');
 
@@ -185,10 +183,8 @@ class Mage_Oauth_Adminhtml_Oauth_AuthorizeController extends Mage_Adminhtml_Cont
 
     /**
      * Init reject page
-     *
-     * @param bool $simple
      */
-    protected function _initRejectPage($simple = false): static
+    protected function _initRejectPage(bool $simple = false): static
     {
         $server = Mage::getModel('oauth/server');
 

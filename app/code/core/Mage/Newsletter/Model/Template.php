@@ -90,10 +90,9 @@ class Mage_Newsletter_Model_Template extends Mage_Core_Model_Email_Template_Abst
     /**
      * Load template by code
      *
-     * @param string $templateCode
      * @return $this
      */
-    public function loadByCode($templateCode): static
+    public function loadByCode(string $templateCode): static
     {
         $this->_getResource()->loadByCode($this, $templateCode);
         return $this;

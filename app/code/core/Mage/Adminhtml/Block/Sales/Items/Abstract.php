@@ -231,12 +231,9 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
     /**
      * Retrieve price attribute html content
      *
-     * @param string $code
-     * @param bool $strong
-     * @param string $separator
      * @return string
      */
-    public function displayPriceAttribute($code, $strong = false, $separator = '<br>')
+    public function displayPriceAttribute(string $code, bool $strong = false, string $separator = '<br>')
     {
         if ($code == 'tax_amount' && $this->getOrder()->getRowTaxDisplayPrecision()) {
             return $this->displayRoundedPrices(
@@ -260,11 +257,9 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
      *
      * @param float $basePrice
      * @param float $price
-     * @param bool $strong
-     * @param string $separator
      * @return string
      */
-    public function displayPrices($basePrice, $price, $strong = false, $separator = '<br>')
+    public function displayPrices($basePrice, $price, bool $strong = false, string $separator = '<br>')
     {
         return $this->displayRoundedPrices($basePrice, $price, 2, $strong, $separator);
     }
@@ -275,11 +270,9 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
      * @param   float $basePrice
      * @param   float $price
      * @param   int $precision
-     * @param   bool $strong
-     * @param   string $separator
      * @return  string
      */
-    public function displayRoundedPrices($basePrice, $price, $precision = 2, $strong = false, $separator = '<br>')
+    public function displayRoundedPrices($basePrice, $price, $precision = 2, bool $strong = false, string $separator = '<br>')
     {
         if ($this->getOrder()->isCurrencyDifferent()) {
             $res = '';
@@ -323,10 +316,9 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
     /**
      * Retrieve subtotal price include tax html formatted content
      *
-     * @param \Maho\DataObject $item
      * @return string
      */
-    public function displaySubtotalInclTax($item)
+    public function displaySubtotalInclTax(Maho\DataObject $item)
     {
         $baseTax = ($item->getBaseTaxBeforeDiscount() ?: (($item->getBaseTaxAmount() ?: 0)));
         $tax = ($item->getTaxBeforeDiscount() ?: (($item->getTaxAmount() ?: 0)));

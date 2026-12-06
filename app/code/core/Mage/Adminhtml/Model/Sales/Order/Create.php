@@ -594,7 +594,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
      * @param   string $moveTo
      * @param   int|float|null $qty null moves the full quantity of the item
      */
-    public function moveQuoteItem($item, $moveTo, $qty = null): static
+    public function moveQuoteItem($item, $moveTo, float|int|null $qty = null): static
     {
         $item = $this->_getQuoteItem($item);
         if ($item) {
@@ -1437,10 +1437,9 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
     /**
      * Check whether we need to create new customer (for another website) during order creation
      *
-     * @param   Mage_Core_Model_Store $store
      * @return bool
      */
-    protected function _customerIsInStore($store)
+    protected function _customerIsInStore(Mage_Core_Model_Store $store)
     {
         $customer = $this->getSession()->getCustomer();
         if ($customer->getWebsiteId() == $store->getWebsiteId()) {
@@ -1665,10 +1664,9 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
     /**
      * Retrieve new customer email
      *
-     * @param   Mage_Customer_Model_Customer $customer
      * @return  string
      */
-    protected function _getNewCustomerEmail($customer)
+    protected function _getNewCustomerEmail(Mage_Customer_Model_Customer $customer)
     {
         $email = $this->getData('account/email');
         if (empty($email)) {

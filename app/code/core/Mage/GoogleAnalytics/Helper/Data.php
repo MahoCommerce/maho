@@ -52,10 +52,8 @@ class Mage_GoogleAnalytics_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Whether GTM is ready to use
-     *
-     * @param mixed $store
      */
-    public function isGoogleTagManagerAvailable($store = null): bool
+    public function isGoogleTagManagerAvailable(mixed $store = null): bool
     {
         $containerId = Mage::getStoreConfig(self::XML_PATH_GTM_CONTAINER_ID, $store);
         return $containerId && Mage::getStoreConfigFlag(self::XML_PATH_GTM_ACTIVE, $store);
@@ -63,10 +61,8 @@ class Mage_GoogleAnalytics_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Whether GA is ready to use
-     *
-     * @param mixed $store
      */
-    public function isGoogleAnalyticsAvailable($store = null): bool
+    public function isGoogleAnalyticsAvailable(mixed $store = null): bool
     {
         $accountId = Mage::getStoreConfig(self::XML_PATH_ACCOUNT, $store);
         return $accountId && Mage::getStoreConfigFlag(self::XML_PATH_ACTIVE, $store);
@@ -78,7 +74,7 @@ class Mage_GoogleAnalytics_Helper_Data extends Mage_Core_Helper_Abstract
      * @param string $store
      * @return string
      */
-    public function getAccountId($store = null)
+    public function getAccountId(?string $store = null)
     {
         return Mage::getStoreConfig(self::XML_PATH_ACCOUNT, $store);
     }
@@ -89,7 +85,7 @@ class Mage_GoogleAnalytics_Helper_Data extends Mage_Core_Helper_Abstract
      * @param string $store
      * @return string
      */
-    public function getGoogleTagManagerContainerId($store = null)
+    public function getGoogleTagManagerContainerId(?string $store = null)
     {
         return Mage::getStoreConfig(self::XML_PATH_GTM_CONTAINER_ID, $store);
     }
@@ -99,7 +95,7 @@ class Mage_GoogleAnalytics_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @param string $store
      */
-    public function isUseGoogleTagManager($store = null): bool
+    public function isUseGoogleTagManager(?string $store = null): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_GTM_ACTIVE, $store);
     }
@@ -109,7 +105,7 @@ class Mage_GoogleAnalytics_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @param string $store
      */
-    public function isUseAnalytics4($store = null): bool
+    public function isUseAnalytics4(?string $store = null): bool
     {
         return Mage::getStoreConfig(self::XML_PATH_TYPE, $store) == self::TYPE_ANALYTICS4;
     }

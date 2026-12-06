@@ -409,10 +409,9 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
      * Common code to be called by product renders of gift registry to create a block, which is be used to
      * generate html for mrsp price
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return Mage_Catalog_Block_Product_Price
      */
-    protected function _preparePriceBlock($product)
+    protected function _preparePriceBlock(Mage_Catalog_Model_Product $product)
     {
         return $this->getLayout()
             ->createBlock('catalog/product_price')
@@ -424,10 +423,9 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
     /**
      *  Common code to be called by product renders of gift registry to  generate final html block
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return string
      */
-    protected function _getPriceContent($product)
+    protected function _getPriceContent(Mage_Catalog_Model_Product $product)
     {
         return $this->getLayout()->createBlock('catalog/product_price')
             ->setTemplate('catalog/product/price_msrp.phtml')

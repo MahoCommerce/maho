@@ -335,10 +335,8 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
      * Check if specified section allowed in ACL
      *
      * Taken from Mage_Adminhtml_System_ConfigController::_isSectionAllowed
-     *
-     * @param string $section
      */
-    protected function _isSectionAllowed($section): bool
+    protected function _isSectionAllowed(string $section): bool
     {
         try {
             $session = Mage::getSingleton('admin/session');

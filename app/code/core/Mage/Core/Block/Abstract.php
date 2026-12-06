@@ -707,7 +707,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * @param bool $force force re-sort all children
      * @return $this
      */
-    public function sortChildren($force = false): static
+    public function sortChildren(bool $force = false): static
     {
         foreach ($this->_sortInstructions as $name => $list) {
             [$siblingName, $after, $exists] = $list;
@@ -762,10 +762,8 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
 
     /**
      * Make sure specified block will be registered in the specified child groups
-     *
-     * @param string $groupName
      */
-    public function addToChildGroup($groupName, Mage_Core_Block_Abstract $child): void
+    public function addToChildGroup(string $groupName, Mage_Core_Block_Abstract $child): void
     {
         $this->_childGroups[$groupName] ??= [];
         if (!in_array($child->getBlockAlias(), $this->_childGroups[$groupName])) {
@@ -1057,9 +1055,8 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      *
      * @param string|int|DateTimeInterface|null $date
      * @param string $format
-     * @param bool $withTime
      */
-    public function formatDate($date = null, $format = Mage_Core_Model_Locale::FORMAT_TYPE_SHORT, $withTime = false): string
+    public function formatDate($date = null, $format = Mage_Core_Model_Locale::FORMAT_TYPE_SHORT, bool $withTime = false): string
     {
         /** @var Mage_Core_Helper_Data $helper */
         $helper = $this->helper('core');
@@ -1087,10 +1084,9 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      *
      * @param   string|DateTimeInterface|null $time
      * @param   string $format
-     * @param   bool $showDate
      * @return  string
      */
-    public function formatTime($time = null, $format = Mage_Core_Model_Locale::FORMAT_TYPE_SHORT, $showDate = false)
+    public function formatTime($time = null, $format = Mage_Core_Model_Locale::FORMAT_TYPE_SHORT, bool $showDate = false)
     {
         /** @var Mage_Core_Helper_Data $helper */
         $helper = $this->helper('core');
@@ -1250,10 +1246,9 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * Use $addSlashes = false for escaping js that inside html attribute (onClick, onSubmit etc)
      *
      * @param  string $data
-     * @param  bool $addSlashes
      * @return string
      */
-    public function quoteEscape($data, $addSlashes = false)
+    public function quoteEscape($data, bool $addSlashes = false)
     {
         return $this->helper('core')->quoteEscape($data, $addSlashes);
     }

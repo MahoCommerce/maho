@@ -72,7 +72,7 @@ class Mage_Eav_Model_Convert_Adapter_Entity extends Mage_Dataflow_Model_Convert_
      * @return $this
      * @throws Exception
      */
-    public function setFilter($attrFilterArray, $attrToDb = null, $bind = null, $joinType = null): static
+    public function setFilter(array $attrFilterArray, ?array $attrToDb = null, ?string $bind = null, ?string $joinType = null): static
     {
         $defBind = $bind ?? 'entity_id';
         $joinType ??= 'LEFT';
@@ -179,10 +179,9 @@ class Mage_Eav_Model_Convert_Adapter_Entity extends Mage_Dataflow_Model_Convert_
 
     /**
      * @param array<string, string> $fields
-     * @param string $name
      * @return array<string, string>|false
      */
-    protected function getFieldValue($fields = [], $name = ''): array|false
+    protected function getFieldValue(array $fields = [], string $name = ''): array|false
     {
         $result = [];
         if ($fields && $name) {

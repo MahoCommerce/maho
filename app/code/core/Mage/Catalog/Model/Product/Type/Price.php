@@ -28,10 +28,9 @@ class Mage_Catalog_Model_Product_Type_Price
     /**
      * Default action to get price of product
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return float|null
      */
-    public function getPrice($product)
+    public function getPrice(Mage_Catalog_Model_Product $product)
     {
         return $product->getPriceAttributeValue('price');
     }
@@ -39,10 +38,9 @@ class Mage_Catalog_Model_Product_Type_Price
     /**
      * Get base price with apply Group, Tier, Special prises
      *
-     * @param Mage_Catalog_Model_Product $product
      * @param float|null $qty
      */
-    public function getBasePrice($product, $qty = null): float
+    public function getBasePrice(Mage_Catalog_Model_Product $product, $qty = null): float
     {
         $price = (float) $product->getPrice();
         return min(
@@ -56,10 +54,9 @@ class Mage_Catalog_Model_Product_Type_Price
      * Retrieve product final price
      *
      * @param float|null $qty
-     * @param Mage_Catalog_Model_Product $product
      * @return float
      */
-    public function getFinalPrice($qty, $product)
+    public function getFinalPrice($qty, Mage_Catalog_Model_Product $product)
     {
         if (is_null($qty) && !is_null($product->getCalculatedFinalPrice())) {
             return $product->getCalculatedFinalPrice();
@@ -90,11 +87,9 @@ class Mage_Catalog_Model_Product_Type_Price
     /**
      * Apply group price for product
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param float $finalPrice
      * @return float
      */
-    protected function _applyGroupPrice($product, $finalPrice)
+    protected function _applyGroupPrice(Mage_Catalog_Model_Product $product, float $finalPrice)
     {
         $groupPrice = $product->getGroupPrice();
         if (is_numeric($groupPrice)) {
@@ -106,10 +101,9 @@ class Mage_Catalog_Model_Product_Type_Price
     /**
      * Get product group price
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return float|null
      */
-    public function getGroupPrice($product)
+    public function getGroupPrice(Mage_Catalog_Model_Product $product)
     {
         $groupPrices = $product->getData('group_price');
 
@@ -162,11 +156,9 @@ class Mage_Catalog_Model_Product_Type_Price
     /**
      * Get product tier price by qty
      *
-     * @param float|null $qty
-     * @param Mage_Catalog_Model_Product $product
      * @return DbValue|array<int, TierPrice> the tier price for $qty, or the tiers of the customer group when $qty is empty
      */
-    public function getTierPrice($qty, $product)
+    public function getTierPrice(?float $qty, Mage_Catalog_Model_Product $product)
     {
         $allGroups = Mage_Customer_Model_Group::CUST_GROUP_ALL;
         $prices = $product->getData('tier_price');
@@ -243,10 +235,9 @@ class Mage_Catalog_Model_Product_Type_Price
     }
 
     /**
-     * @param Mage_Catalog_Model_Product $product
      * @return int
      */
-    protected function _getCustomerGroupId($product)
+    protected function _getCustomerGroupId(Mage_Catalog_Model_Product $product)
     {
         // A guest cart sets group 0 on its products, which must not fall back to the caller
         return $product->getCustomerGroupId() ?? Mage::helper('customer')->getCurrentGroupId();
@@ -255,11 +246,9 @@ class Mage_Catalog_Model_Product_Type_Price
     /**
      * Apply special price for product if not return price that was before
      *
-     * @param   Mage_Catalog_Model_Product $product
-     * @param   float $finalPrice
      * @return  float
      */
-    protected function _applySpecialPrice($product, $finalPrice)
+    protected function _applySpecialPrice(Mage_Catalog_Model_Product $product, float $finalPrice)
     {
         return static::calculateSpecialPrice(
             $finalPrice,
@@ -284,11 +273,9 @@ class Mage_Catalog_Model_Product_Type_Price
     /**
      * Get formatted by currency tier price
      *
-     * @param float|null $qty
-     * @param Mage_Catalog_Model_Product $product
      * @return array<int, TierPriceFormatted>|string the formatted tier price for $qty, or the tiers of the customer group when $qty is empty
      */
-    public function getFormatedTierPrice($qty, $product)
+    public function getFormatedTierPrice(?float $qty, Mage_Catalog_Model_Product $product)
     {
         $price = $product->getTierPrice($qty);
         if (is_array($price)) {
@@ -308,11 +295,10 @@ class Mage_Catalog_Model_Product_Type_Price
     /**
      * Get formatted by currency product price
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return string|float
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getFormatedPrice($product)
+    public function getFormatedPrice(Mage_Catalog_Model_Product $product)
     {
         return Mage::app()->getStore()->formatPrice($product->getFinalPrice());
     }
@@ -320,12 +306,11 @@ class Mage_Catalog_Model_Product_Type_Price
     /**
      * Apply options price
      *
-     * @param Mage_Catalog_Model_Product $product
      * @param float $qty
      * @param float $finalPrice
      * @return float
      */
-    protected function _applyOptionsPrice($product, $qty, $finalPrice)
+    protected function _applyOptionsPrice(Mage_Catalog_Model_Product $product, $qty, $finalPrice)
     {
         if ($optionIds = $product->getCustomOption('option_ids')) {
             $basePrice = $finalPrice;
@@ -351,9 +336,6 @@ class Mage_Catalog_Model_Product_Type_Price
      * @param   float $specialPrice
      * @param   string $specialPriceFrom
      * @param   string $specialPriceTo
-     * @param   float|null|false $rulePrice
-     * @param   mixed $wId
-     * @param   mixed $gId
      * @param   null|int $productId
      * @return  float
      */
@@ -362,9 +344,9 @@ class Mage_Catalog_Model_Product_Type_Price
         $specialPrice,
         $specialPriceFrom,
         $specialPriceTo,
-        $rulePrice = false,
-        $wId = null,
-        $gId = null,
+        false|float|null $rulePrice = false,
+        mixed $wId = null,
+        mixed $gId = null,
         $productId = null,
     ) {
         \Maho\Profiler::start('__PRODUCT_CALCULATE_PRICE__');

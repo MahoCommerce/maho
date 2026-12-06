@@ -98,11 +98,8 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
      * Split string and appending $insert string after $needle
      *
      * @param string $str
-     * @param int $length
-     * @param string $needle
-     * @param string $insert
      */
-    public function splitInjection($str, $length = 50, $needle = '-', $insert = ' '): string
+    public function splitInjection($str, int $length = 50, string $needle = '-', string $insert = ' '): string
     {
         $str = $this->str_split($str, $length);
         $newStr = '';
@@ -121,10 +118,8 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
 
     /**
      * Binary-safe strrev()
-     *
-     * @param string $str
      */
-    public function strrev($str): string
+    public function strrev(string $str): string
     {
         $result = '';
         $strlen = $this->strlen($str);
@@ -286,12 +281,9 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
     /**
      * Find position of first occurrence of a string
      *
-     * @param string $haystack
-     * @param string $needle
-     * @param int $offset
      * @return int|false
      */
-    public function strpos($haystack, $needle, $offset = 0): int|false
+    public function strpos(string $haystack, string $needle, int $offset = 0): int|false
     {
         return iconv_strpos((string) $haystack, (string) $needle, $offset, self::ICONV_CHARSET);
     }
@@ -383,10 +375,8 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
 
     /**
      * Validate query pair string
-     *
-     * @param string $str
      */
-    protected function _validateQueryStr($str): bool
+    protected function _validateQueryStr(string $str): bool
     {
         if (!$str || !str_contains($str, '=')) {
             return false;
@@ -463,9 +453,8 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
      * Remove subkey part from key
      *
      * @param string $key
-     * @param string $subKeyBrackets
      */
-    protected function _removeSubkeyPartFromKey($key, $subKeyBrackets): string
+    protected function _removeSubkeyPartFromKey($key, string $subKeyBrackets): string
     {
         return substr($key, 0, strrpos($key, $subKeyBrackets));
     }
@@ -474,9 +463,8 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
      * Get last part key from query array
      *
      * @param string $key
-     * @param bool $withBrackets
      */
-    protected function _getLastSubkey($key, $withBrackets = true): string
+    protected function _getLastSubkey($key, bool $withBrackets = true): string
     {
         $subKey = '';
         $leftBracketSymbol  = '[';
@@ -528,7 +516,7 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
      *
      * @param  string $c char to get value from
      */
-    public function uniOrd($c): int
+    public function uniOrd(string $c): int
     {
         $h = ord($c[0]);
 
@@ -577,10 +565,8 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
 
     /**
      * Detect serialization of data Array or Object
-     *
-     * @param mixed $data
      */
-    public function isSerializedArrayOrObject($data): bool
+    public function isSerializedArrayOrObject(mixed $data): bool
     {
         if (is_string($data) && json_validate($data)) {
             return $data[0] === '{' || $data[0] === '[';

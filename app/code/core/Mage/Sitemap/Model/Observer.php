@@ -81,11 +81,9 @@ class Mage_Sitemap_Model_Observer
 
     /**
      * Generate sitemaps
-     *
-     * @param Mage_Cron_Model_Schedule $schedule
      */
     #[Maho\Config\CronJob('sitemap_generate', configPath: 'crontab/jobs/sitemap_generate/schedule/cron_expr')]
-    public function scheduledGenerateSitemaps($schedule): void
+    public function scheduledGenerateSitemaps(Mage_Cron_Model_Schedule $schedule): void
     {
         $errors = [];
 

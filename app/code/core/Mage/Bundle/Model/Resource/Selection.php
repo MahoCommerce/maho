@@ -149,10 +149,8 @@ class Mage_Bundle_Model_Resource_Selection extends Mage_Core_Model_Resource_Db_A
 
     /**
      * Save bundle item price per website
-     *
-     * @param Mage_Bundle_Model_Selection $item
      */
-    public function saveSelectionPrice($item): void
+    public function saveSelectionPrice(Mage_Bundle_Model_Selection $item): void
     {
         $write = $this->_getWriteAdapter();
         if ($item->getDefaultPriceScope()) {

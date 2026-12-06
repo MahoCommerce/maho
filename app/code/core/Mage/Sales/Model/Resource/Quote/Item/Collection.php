@@ -44,10 +44,9 @@ class Mage_Sales_Model_Resource_Quote_Item_Collection extends Mage_Core_Model_Re
     /**
      * Set Quote object to Collection
      *
-     * @param Mage_Sales_Model_Quote $quote
      * @return $this
      */
-    public function setQuote($quote): static
+    public function setQuote(Mage_Sales_Model_Quote $quote): static
     {
         $this->_quote = $quote;
         $quoteId      = $quote->getId();
@@ -66,11 +65,10 @@ class Mage_Sales_Model_Resource_Quote_Item_Collection extends Mage_Core_Model_Re
      * Reset the collection and inner join it to quotes table
      * Optionally can select items with specified product id only
      *
-     * @param string $quotesTableName
      * @param int $productId
      * @return $this
      */
-    public function resetJoinQuotes($quotesTableName, $productId = null): static
+    public function resetJoinQuotes(string $quotesTableName, ?int $productId = null): static
     {
         $this->getSelect()->reset()
             ->from(

@@ -290,9 +290,8 @@ class Uploader
      * Move files from TMP folder into destination folder
      *
      * @param string $tmpPath
-     * @param string $destPath
      */
-    protected function _moveFile($tmpPath, $destPath): bool
+    protected function _moveFile($tmpPath, string $destPath): bool
     {
         return move_uploaded_file($tmpPath, $destPath);
     }
@@ -356,12 +355,10 @@ class Uploader
     /**
      * Add validation callback model for us in self::_validateFile()
      *
-     * @param string $callbackName
-     * @param object $callbackObject
      * @param string $callbackMethod    Method name of $callbackObject. It must
      *                                  have interface (string $tmpFilePath)
      */
-    public function addValidateCallback($callbackName, $callbackObject, $callbackMethod): static
+    public function addValidateCallback(string $callbackName, object $callbackObject, string $callbackMethod): static
     {
         $this->_validateCallbacks[$callbackName] = [
             'object' => $callbackObject,
@@ -373,10 +370,9 @@ class Uploader
     /**
      * Delete validation callback model for us in self::_validateFile()
      *
-     * @param string $callbackName
      * @access public
      */
-    public function removeValidateCallback($callbackName): static
+    public function removeValidateCallback(string $callbackName): static
     {
         if (isset($this->_validateCallbacks[$callbackName])) {
             unset($this->_validateCallbacks[$callbackName]);
@@ -458,10 +454,9 @@ class Uploader
     /**
      * Used to set {@link _allowCreateFolders} value
      *
-     * @param mixed $flag
      * @access public
      */
-    public function setAllowCreateFolders($flag): static
+    public function setAllowCreateFolders(mixed $flag): static
     {
         $this->_allowCreateFolders = $flag;
         return $this;
@@ -470,10 +465,9 @@ class Uploader
     /**
      * Used to set {@link _allowRenameFiles} value
      *
-     * @param mixed $flag
      * @access public
      */
-    public function setAllowRenameFiles($flag): static
+    public function setAllowRenameFiles(mixed $flag): static
     {
         $this->_allowRenameFiles = $flag;
         return $this;
@@ -482,10 +476,9 @@ class Uploader
     /**
      * Used to set {@link _enableFilesDispersion} value
      *
-     * @param mixed $flag
      * @access public
      */
-    public function setFilesDispersion($flag): static
+    public function setFilesDispersion(mixed $flag): static
     {
         $this->_enableFilesDispersion = $flag;
         return $this;
@@ -493,10 +486,8 @@ class Uploader
 
     /**
      * Filenames Case-sensitivity  setter
-     *
-     * @param mixed $flag
      */
-    public function setFilenamesCaseSensitivity($flag): static
+    public function setFilenamesCaseSensitivity(mixed $flag): static
     {
         $this->_caseInsensitiveFilenames = $flag;
         return $this;
@@ -518,7 +509,7 @@ class Uploader
      *
      * @param array<string> $mimeTypes
      */
-    public function setValidMimeTypes($mimeTypes = []): static
+    public function setValidMimeTypes(array $mimeTypes = []): static
     {
         $this->_validMimeTypes = [];
         foreach ((array) $mimeTypes as $mimeType) {
@@ -529,10 +520,8 @@ class Uploader
 
     /**
      * Check if specified extension is allowed
-     *
-     * @param string $extension
      */
-    public function checkAllowedExtension($extension): bool
+    public function checkAllowedExtension(string $extension): bool
     {
         if (!is_array($this->_allowedExtensions) || empty($this->_allowedExtensions)) {
             return true;

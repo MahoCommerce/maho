@@ -46,10 +46,8 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_View_Form extends Mage_Adminhtml_
 
     /**
      * Retrieve formatted price
-     *
-     * @param float $price
      */
-    public function formatPrice($price): string
+    public function formatPrice(float $price): string
     {
         return $this->getInvoice()->getOrder()->formatPrice($price);
     }

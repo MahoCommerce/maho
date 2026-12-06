@@ -19,9 +19,8 @@ class Mage_Catalog_Helper_Product_Type_Composite extends Mage_Core_Helper_Abstra
      * @param Mage_Catalog_Model_Product $product
      * @param float $price
      * @param bool $isPercent
-     * @param null|int $storeId
      */
-    public function preparePrice($product, $price, $isPercent = false, $storeId = null): string
+    public function preparePrice($product, $price, $isPercent = false, ?int $storeId = null): string
     {
         if ($isPercent && !empty($price)) {
             $price = $product->getFinalPrice() * $price / 100;
@@ -36,9 +35,8 @@ class Mage_Catalog_Helper_Product_Type_Composite extends Mage_Core_Helper_Abstra
      * @param Mage_Catalog_Model_Product $product
      * @param float $price
      * @param bool $isPercent
-     * @param null|int $storeId
      */
-    public function prepareOldPrice($product, $price, $isPercent = false, $storeId = null): string
+    public function prepareOldPrice($product, $price, $isPercent = false, ?int $storeId = null): string
     {
         if ($isPercent && !empty($price)) {
             $price = $product->getPrice() * $price / 100;
@@ -61,11 +59,9 @@ class Mage_Catalog_Helper_Product_Type_Composite extends Mage_Core_Helper_Abstra
      * Convert price from default currency to current currency
      *
      * @param float $price
-     * @param bool $round
-     * @param null|int $storeId
      * @return int|float
      */
-    public function convertPrice($price, $round = false, $storeId = null)
+    public function convertPrice($price, bool $round = false, ?int $storeId = null)
     {
         if (empty($price)) {
             return 0;

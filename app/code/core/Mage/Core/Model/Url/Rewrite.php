@@ -111,10 +111,7 @@ class Mage_Core_Model_Url_Rewrite extends Mage_Core_Model_Abstract implements Ma
         );
     }
 
-    /**
-     * @param string $key
-     */
-    public function hasOption($key): bool
+    public function hasOption(string $key): bool
     {
         $optArr = explode(',', (string) $this->getOptions());
 

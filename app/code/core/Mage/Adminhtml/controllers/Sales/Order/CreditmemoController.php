@@ -27,11 +27,10 @@ class Mage_Adminhtml_Sales_Order_CreditmemoController extends Mage_Adminhtml_Con
 
     /**
      * Initialize requested invoice instance
-     * @param Mage_Sales_Model_Order $order
      * @return false|Mage_Sales_Model_Order_Invoice
      * @throws Mage_Core_Exception_NoSuchEntity when the order has no such invoice
      */
-    protected function _initInvoice($order): false|Mage_Sales_Model_Order_Invoice
+    protected function _initInvoice(Mage_Sales_Model_Order $order): false|Mage_Sales_Model_Order_Invoice
     {
         $invoiceId = (int) $this->getRequest()->getParam('invoice_id');
         return $invoiceId ? Mage::getService('sales/order_document')->requireInvoice($invoiceId, (int) $order->getId())->setOrder($order) : false;
@@ -100,12 +99,11 @@ class Mage_Adminhtml_Sales_Order_CreditmemoController extends Mage_Adminhtml_Con
 
     /**
      * Save creditmemo and related order, invoice in one transaction
-     * @param Mage_Sales_Model_Order_Creditmemo $creditmemo
      * @return $this
      * @throws Exception
      */
     #[\Deprecated('No core code calls it. Use Mage_Sales_Service_Order_Document::cancelCreditmemo().', since: '27.1')]
-    protected function _saveCreditmemo($creditmemo): static
+    protected function _saveCreditmemo(Mage_Sales_Model_Order_Creditmemo $creditmemo): static
     {
         $transactionSave = Mage::getModel('core/resource_transaction')
             ->addObject($creditmemo)

@@ -25,11 +25,9 @@ class Mage_Admin_Model_Observer
 
     /**
      * Handler for controller_action_predispatch event
-     *
-     * @param \Maho\Event\Observer $observer
      */
     #[Maho\Config\Observer('controller_action_predispatch', area: 'adminhtml', id: 'auth')]
-    public function actionPreDispatchAdmin($observer): void
+    public function actionPreDispatchAdmin(Maho\Event\Observer $observer): void
     {
         /** @var Mage_Admin_Model_Session $session */
         $session = Mage::getSingleton('admin/session');

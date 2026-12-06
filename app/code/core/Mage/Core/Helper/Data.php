@@ -130,11 +130,9 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Format and convert currency using current store option
      *
-     * @param   float $value
-     * @param   bool $includeContainer
      * @return  string
      */
-    public function formatCurrency($value, $includeContainer = true)
+    public function formatCurrency(float $value, bool $includeContainer = true)
     {
         return self::currency($value, true, $includeContainer);
     }
@@ -143,10 +141,9 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
      * Formats price
      *
      * @param float $price
-     * @param bool $includeContainer
      * @return string
      */
-    public function formatPrice($price, $includeContainer = true)
+    public function formatPrice($price, bool $includeContainer = true)
     {
         return Mage::app()->getStore()->formatPrice($price, $includeContainer);
     }
@@ -177,7 +174,7 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
      * @param   string                      $format   See Mage_Core_Model_Locale::FORMAT_TYPE_* constants
      * @param   bool                        $withTime Whether to include time
      */
-    public function formatDate($date = null, $format = Mage_Core_Model_Locale::FORMAT_TYPE_SHORT, $withTime = false): string
+    public function formatDate($date = null, $format = Mage_Core_Model_Locale::FORMAT_TYPE_SHORT, bool $withTime = false): string
     {
         return $this->formatTimezoneDate($date, $format, $withTime);
     }
@@ -259,10 +256,9 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @param   string|DateTimeInterface|null $time
      * @param   string                        $format
-     * @param   bool                          $showDate
      * @return  string
      */
-    public function formatTime($time = null, $format = Mage_Core_Model_Locale::FORMAT_TYPE_SHORT, $showDate = false)
+    public function formatTime($time = null, $format = Mage_Core_Model_Locale::FORMAT_TYPE_SHORT, bool $showDate = false)
     {
         if (!in_array($format, $this->_allowedFormats, true)) {
             return $time;
@@ -389,11 +385,7 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
         return !$this->isLegacyEncryptor() && $this->getEncryptor()->validateKeyAsHex($key);
     }
 
-    /**
-     * @param int $len
-     * @param string|null $chars
-     */
-    public function getRandomString($len, $chars = null): string
+    public function getRandomString(int $len, ?string $chars = null): string
     {
         $chars ??= self::CHARS_LOWERS . self::CHARS_UPPERS . self::CHARS_DIGITS;
         $str = '';
@@ -405,11 +397,8 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Generate salted hash from password
-     *
-     * @param string $password
-     * @param string|int|bool $salt
      */
-    public function getHash(#[\SensitiveParameter] $password, $salt = false): string
+    public function getHash(#[\SensitiveParameter] string $password, bool|int|string $salt = false): string
     {
         return $this->getEncryptor()->getHash($password, $salt);
     }
@@ -464,19 +453,14 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Retrieve store identifier
      *
-     * @param   bool|int|Mage_Core_Model_Store|null|string $store
      * @return  int
      */
-    public function getStoreId($store = null)
+    public function getStoreId(Mage_Core_Model_Store|bool|int|string|null $store = null)
     {
         return Mage::app()->getStore($store)->getId();
     }
 
-    /**
-     * @param string $string
-     * @param bool $german
-     */
-    public function removeAccents($string, $german = false): string
+    public function removeAccents(string $string, bool $german = false): string
     {
         static $replacements;
         $setKey = (int) $german;
@@ -531,10 +515,7 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
         return $string;
     }
 
-    /**
-     * @param null|string|bool|int|Mage_Core_Model_Store $storeId
-     */
-    public function isDevAllowed($storeId = null): bool
+    public function isDevAllowed(Mage_Core_Model_Store|bool|int|string|null $storeId = null): bool
     {
         $allow = true;
 
@@ -588,12 +569,8 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
      * Copy each field of $fieldset that has an $aspect node from $source to $target.
      * The $aspect node gives the name of the field in $target. The value '*' keeps the name of the field.
      * Return false when $source is null, such as the shipping address of a virtual order.
-     *
-     * @param string $fieldset
-     * @param string $aspect
-     * @param string $root
      */
-    public function copyFieldset($fieldset, $aspect, ?\Maho\DataObject $source, \Maho\DataObject $target, $root = 'global'): bool
+    public function copyFieldset(string $fieldset, string $aspect, ?\Maho\DataObject $source, \Maho\DataObject $target, string $root = 'global'): bool
     {
         if ($source === null) {
             return false;
@@ -634,10 +611,9 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
      * Array has some limitations. Appropriate exceptions will be thrown
      *
      * @param array<string, mixed> $array
-     * @param string $rootName
      * @throws Exception
      */
-    public function assocToXml(array $array, $rootName = '_'): \SimpleXMLElement
+    public function assocToXml(array $array, string $rootName = '_'): \SimpleXMLElement
     {
         if (empty($rootName) || is_numeric($rootName)) {
             throw new Exception('Root element must not be empty or numeric');
@@ -660,10 +636,9 @@ XML;
      * Function, that actually recursively transforms array to xml
      *
      * @param array<array-key, mixed> $array
-     * @param string $rootName
      * @throws Exception
      */
-    private function _assocToXml(array $array, $rootName, SimpleXMLElement &$xml): SimpleXMLElement
+    private function _assocToXml(array $array, string $rootName, SimpleXMLElement &$xml): SimpleXMLElement
     {
         $hasNumericKey = false;
         $hasStringKey  = false;
@@ -720,10 +695,9 @@ XML;
     /**
      * Encode the mixed $valueToEncode into the JSON format
      *
-     * @param mixed $valueToEncode
      * @throws JsonException
      */
-    public function jsonEncode($valueToEncode): string
+    public function jsonEncode(mixed $valueToEncode): string
     {
         return json_encode($valueToEncode, JSON_THROW_ON_ERROR);
     }
@@ -808,10 +782,8 @@ XML;
 
     /**
      * Retrieve merchant VAT number
-     *
-     * @param Mage_Core_Model_Store|string|int|null $store
      */
-    public function getMerchantVatNumber($store = null): string
+    public function getMerchantVatNumber(Mage_Core_Model_Store|int|string|null $store = null): string
     {
         return (string) Mage::getStoreConfig(self::XML_PATH_MERCHANT_VAT_NUMBER, $store);
     }
@@ -820,9 +792,8 @@ XML;
      * Check whether specified country is in EU countries list
      *
      * @param string $countryCode
-     * @param null|int $storeId
      */
-    public function isCountryInEU($countryCode, $storeId = null): bool
+    public function isCountryInEU($countryCode, ?int $storeId = null): bool
     {
         $euCountries = explode(',', Mage::getStoreConfig(self::XML_PATH_EU_COUNTRIES_LIST, $storeId));
         return in_array($countryCode, $euCountries);
@@ -870,10 +841,9 @@ XML;
     /**
      * UnEscapes CSV data
      *
-     * @param mixed $data
      * @return mixed array
      */
-    public function unEscapeCSVData($data)
+    public function unEscapeCSVData(mixed $data)
     {
         if (is_array($data) && Mage::getStoreConfigFlag(Mage_ImportExport_Model_Export_Adapter_Csv::CONFIG_ESCAPING_FLAG)) {
             foreach ($data as $key => $value) {

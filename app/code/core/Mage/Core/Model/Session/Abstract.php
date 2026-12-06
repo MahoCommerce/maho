@@ -855,7 +855,7 @@ class Mage_Core_Model_Session_Abstract extends \Maho\DataObject
      * @param   list<Mage_Core_Model_Message_Abstract>|Mage_Core_Model_Message_Abstract $messages
      * @return  $this
      */
-    public function addUniqueMessages($messages): static
+    public function addUniqueMessages(Mage_Core_Model_Message_Abstract|array $messages): static
     {
         if (!is_array($messages)) {
             $messages = [$messages];

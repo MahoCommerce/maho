@@ -15,22 +15,19 @@ class Mage_Core_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_Hel
 {
     /**
      * Returns expression for field unification
-     *
-     * @param Maho\Db\Expr|string $field
      */
     #[\Override]
-    public function castField($field): \Maho\Db\Expr
+    public function castField(Maho\Db\Expr|string $field): \Maho\Db\Expr
     {
         return $field instanceof Maho\Db\Expr ? $field : new Maho\Db\Expr($field);
     }
     /**
      * Returns analytic expression for database column
      *
-     * @param string $column
      * @param string|array<string|Maho\Db\Expr>|null $groupAliasName OPTIONAL
      * @param string $orderBy OPTIONAL
      */
-    public function prepareColumn($column, $groupAliasName = null, $orderBy = null): \Maho\Db\Expr
+    public function prepareColumn(string $column, array|string|null $groupAliasName = null, ?string $orderBy = null): \Maho\Db\Expr
     {
         return new Maho\Db\Expr((string) $column);
     }
@@ -46,10 +43,9 @@ class Mage_Core_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_Hel
     /**
      * Returns Insert From Select On Duplicate query with analytic functions
      *
-     * @param string $table
      * @param list<string> $fields the columns of $table that the select fills, in the order of the select
      */
-    public function getInsertFromSelectUsingAnalytic(\Maho\Db\Select $select, $table, $fields): string
+    public function getInsertFromSelectUsingAnalytic(\Maho\Db\Select $select, string $table, array $fields): string
     {
         return $select->insertFromSelect($table, $fields);
     }
@@ -58,10 +54,9 @@ class Mage_Core_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_Hel
      * Correct limitation of queries with UNION
      * No need to do additional actions on MySQL
      *
-     * @param Maho\Db\Select $select
      * @return Maho\Db\Select
      */
-    public function limitUnion($select)
+    public function limitUnion(Maho\Db\Select $select)
     {
         return $select;
     }
@@ -69,10 +64,9 @@ class Mage_Core_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_Hel
     /**
      * Returns array of quoted orders with direction
      *
-     * @param bool $autoReset
      * @return list<string> the quoted ORDER BY terms of $select, each with its direction
      */
-    protected function _prepareOrder(\Maho\Db\Select $select, $autoReset = false): array
+    protected function _prepareOrder(\Maho\Db\Select $select, bool $autoReset = false): array
     {
         $selectOrders = $select->getPart(Maho\Db\Select::ORDER);
         if (!$selectOrders) {
@@ -106,11 +100,10 @@ class Mage_Core_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_Hel
      * which can be true if you need the first part of the field.
      * Field can be with 'dot' delimiter.
      *
-     * @param string $field
      * @param bool   $reverse OPTIONAL
      * @return string
      */
-    protected function _truncateAliasName($field, $reverse = false)
+    protected function _truncateAliasName(string $field, bool $reverse = false)
     {
         $string = $field;
         if (!is_numeric($field) && (str_contains($field, '.'))) {
@@ -128,10 +121,9 @@ class Mage_Core_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_Hel
     /**
      * Returns quoted group by fields
      *
-     * @param bool $autoReset
      * @return list<string> the quoted GROUP BY fields of $select
      */
-    protected function _prepareGroup(\Maho\Db\Select $select, $autoReset = false): array
+    protected function _prepareGroup(\Maho\Db\Select $select, bool $autoReset = false): array
     {
         $selectGroups = $select->getPart(Maho\Db\Select::GROUP);
         if (!$selectGroups) {
@@ -153,11 +145,10 @@ class Mage_Core_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_Hel
     /**
      * Prepare and returns having array
      *
-     * @param bool $autoReset
      * @return list<string> the HAVING conditions of $select, with each column expression replaced by its alias
      * @throws Mage_Core_Exception
      */
-    protected function _prepareHaving(\Maho\Db\Select $select, $autoReset = false): array
+    protected function _prepareHaving(\Maho\Db\Select $select, bool $autoReset = false): array
     {
         $selectHavings = $select->getPart(Maho\Db\Select::HAVING);
         if (!$selectHavings) {
@@ -202,7 +193,7 @@ class Mage_Core_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_Hel
      *         when the select has no FROM part
      * @throws Mage_Core_Exception
      */
-    public function prepareColumnsList(\Maho\Db\Select $select, $groupByCondition = null)
+    public function prepareColumnsList(\Maho\Db\Select $select, ?string $groupByCondition = null)
     {
         if (!count($select->getPart(Maho\Db\Select::FROM))) {
             return $select->getPart(Maho\Db\Select::COLUMNS);
@@ -275,11 +266,8 @@ class Mage_Core_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_Hel
 
     /**
      * Returns expression of days passed from $startDate to $endDate
-     *
-     * @param  string|Maho\Db\Expr $startDate
-     * @param  string|Maho\Db\Expr $endDate
      */
-    public function getDateDiff($startDate, $endDate): \Maho\Db\Expr
+    public function getDateDiff(Maho\Db\Expr|string $startDate, Maho\Db\Expr|string $endDate): \Maho\Db\Expr
     {
         $dateDiff = '(TO_DAYS(' . $endDate . ') - TO_DAYS(' . $startDate . '))';
         return new Maho\Db\Expr($dateDiff);

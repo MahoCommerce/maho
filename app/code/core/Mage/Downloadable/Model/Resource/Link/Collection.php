@@ -65,10 +65,9 @@ class Mage_Downloadable_Model_Resource_Link_Collection extends Mage_Core_Model_R
     /**
      * Retrieve price for for current website
      *
-     * @param int $websiteId
      * @return $this
      */
-    public function addPriceToResult($websiteId): static
+    public function addPriceToResult(int $websiteId): static
     {
         $ifNullDefaultPrice = $this->getConnection()
             ->getIfNullSql('stp.price', 'dp.price');

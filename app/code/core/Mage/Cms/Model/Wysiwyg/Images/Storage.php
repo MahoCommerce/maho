@@ -251,7 +251,7 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
      *
      * @param string $path Target dir
      */
-    public function deleteDirectory($path): void
+    public function deleteDirectory(string $path): void
     {
         $root = $this->getHelper()->getStorageRootPath();
         if (trim(str_replace('\\', '/', (string) $path), '/') === $root) {
@@ -280,7 +280,7 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
      * @param string $target File path to be deleted
      * @return $this
      */
-    public function deleteFile($target): static
+    public function deleteFile(string $target): static
     {
         $mount = $this->getMount();
         $target = $this->pathInRoot((string) $target);
@@ -391,7 +391,7 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
      * @param bool $keepRation Keep aspect ratio or not
      * @return string|false Resized filepath or false if errors were occurred
      */
-    public function resizeFile($source, $keepRation = true): false|string
+    public function resizeFile(string $source, bool $keepRation = true): false|string
     {
         $mount = $this->getMount();
         $source = $this->pathInRoot((string) $source);
@@ -424,7 +424,7 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
      * @param string $filename File basename
      * @return string|false Thumbnail path or false for errors
      */
-    public function resizeOnTheFly($filename): false|string
+    public function resizeOnTheFly(string $filename): false|string
     {
         $filename = (string) $filename;
         if ($filename === '' || basename(str_replace('\\', '/', $filename)) !== $filename) {

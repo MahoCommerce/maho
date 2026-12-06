@@ -79,10 +79,9 @@ abstract class Mage_Core_Model_Resource_Helper_Abstract
     /**
      * Retrieves connection to the resource
      *
-     * @param string $name
      * @return Maho\Db\Adapter\AdapterInterface
      */
-    protected function _getConnection($name)
+    protected function _getConnection(string $name)
     {
         $connection = sprintf('%s_%s', $this->_modulePrefix, $name);
         /** @var Mage_Core_Model_Resource $resource */
@@ -155,10 +154,9 @@ abstract class Mage_Core_Model_Resource_Helper_Abstract
     /**
      * Cast a field or expression to text for comparison/concatenation
      *
-     * @param Maho\Db\Expr|string $field
      * @return Maho\Db\Expr
      */
-    abstract public function castField($field);
+    abstract public function castField(Maho\Db\Expr|string $field);
 
     /**
      * Returns case insensitive LIKE construction.

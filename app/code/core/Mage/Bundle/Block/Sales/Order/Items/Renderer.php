@@ -13,10 +13,7 @@
  */
 class Mage_Bundle_Block_Sales_Order_Items_Renderer extends Mage_Sales_Block_Order_Item_Renderer_Default
 {
-    /**
-     * @param \Maho\DataObject|null $item
-     */
-    public function isShipmentSeparately($item = null): bool
+    public function isShipmentSeparately(?Maho\DataObject $item = null): bool
     {
         if ($item) {
             if ($item->getOrderItem()) {
@@ -53,10 +50,7 @@ class Mage_Bundle_Block_Sales_Order_Items_Renderer extends Mage_Sales_Block_Orde
         return false;
     }
 
-    /**
-     * @param \Maho\DataObject|null $item
-     */
-    public function isChildCalculated($item = null): bool
+    public function isChildCalculated(?Maho\DataObject $item = null): bool
     {
         if ($item) {
             if ($item->getOrderItem()) {

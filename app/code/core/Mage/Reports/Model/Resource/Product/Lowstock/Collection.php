@@ -81,7 +81,7 @@ class Mage_Reports_Model_Resource_Product_Lowstock_Collection extends Mage_Repor
      * @param string $alias
      * @return $this
      */
-    protected function _addInventoryItemFieldToSelect($field, $alias = null): static
+    protected function _addInventoryItemFieldToSelect($field, ?string $alias = null): static
     {
         if (empty($alias)) {
             $alias = $field;
@@ -102,10 +102,8 @@ class Mage_Reports_Model_Resource_Product_Lowstock_Collection extends Mage_Repor
 
     /**
      * Retrieve catalog inventory stock item field correlation name
-     *
-     * @param string $field
      */
-    protected function _getInventoryItemField($field): string
+    protected function _getInventoryItemField(string $field): string
     {
         return sprintf('%s.%s', $this->_getInventoryItemTableAlias(), $field);
     }

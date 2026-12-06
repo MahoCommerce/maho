@@ -222,10 +222,9 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
     /**
      * Prepare attribute for use in layered navigation
      *
-     * @param   Mage_Eav_Model_Entity_Attribute $attribute
      * @return  Mage_Eav_Model_Entity_Attribute
      */
-    protected function _prepareAttribute($attribute)
+    protected function _prepareAttribute(Mage_Eav_Model_Entity_Attribute $attribute)
     {
         Mage::getResourceSingleton('catalog/product')->getAttribute($attribute);
         return $attribute;
@@ -234,10 +233,9 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
     /**
      * Add filters to attribute collection
      *
-     * @param   Mage_Catalog_Model_Resource_Product_Attribute_Collection $collection
      * @return  Mage_Catalog_Model_Resource_Product_Attribute_Collection
      */
-    protected function _prepareAttributeCollection($collection)
+    protected function _prepareAttributeCollection(Mage_Catalog_Model_Resource_Product_Attribute_Collection $collection)
     {
         $collection->addIsFilterableFilter();
         return $collection;

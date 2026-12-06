@@ -73,10 +73,9 @@ class Mage_Sales_Model_Resource_Order_Item_Collection extends Mage_Sales_Model_R
     /**
      * Set filter by item id
      *
-     * @param mixed $item
      * @return $this
      */
-    public function addIdFilter($item): static
+    public function addIdFilter(mixed $item): static
     {
         if (is_array($item)) {
             $this->addFieldToFilter('item_id', ['in' => $item]);
@@ -105,7 +104,7 @@ class Mage_Sales_Model_Resource_Order_Item_Collection extends Mage_Sales_Model_R
      * @param int $parentId
      * @return $this
      */
-    public function filterByParent($parentId = null): static
+    public function filterByParent(?int $parentId = null): static
     {
         if (empty($parentId)) {
             $this->addFieldToFilter('parent_item_id', ['null' => true]);

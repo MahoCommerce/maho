@@ -226,10 +226,9 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
     /**
      * Format price
      *
-     * @param float $price
      * @return string
      */
-    public function formatPrice($price)
+    public function formatPrice(float $price)
     {
         if ($this->getOrder()) {
             return $this->getOrder()->formatPriceTxt($price);

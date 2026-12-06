@@ -94,10 +94,8 @@ class Mage_Index_Block_Adminhtml_Process_Edit_Tab_Main extends Mage_Adminhtml_Bl
 
     /**
      * Check permission for passed action
-     *
-     * @param string $action
      */
-    protected function _isAllowedAction($action): bool
+    protected function _isAllowedAction(string $action): bool
     {
         return true;
     }

@@ -26,11 +26,9 @@ class Mage_Wishlist_Model_Observer extends Mage_Core_Model_Abstract
 
     /**
      * Check move quote item to wishlist request
-     *
-     * @param \Maho\Event\Observer $observer
      */
     #[Maho\Config\Observer('checkout_cart_update_items_before')]
-    public function processCartUpdateBefore($observer): static
+    public function processCartUpdateBefore(Maho\Event\Observer $observer): static
     {
         $cart = $observer->getEvent()->getCart();
         $data = $observer->getEvent()->getInfo();
@@ -68,11 +66,8 @@ class Mage_Wishlist_Model_Observer extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * @param \Maho\Event\Observer $observer
-     */
     #[Maho\Config\Observer('checkout_cart_add_product_complete')]
-    public function processAddToCart($observer): void
+    public function processAddToCart(Maho\Event\Observer $observer): void
     {
         /** @var Mage_Core_Controller_Request_Http $request */
         $request = $observer->getEvent()->getRequest();

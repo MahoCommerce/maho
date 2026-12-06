@@ -104,10 +104,8 @@ class Mage_Tax_Block_Adminhtml_Notifications extends Mage_Adminhtml_Block_Templa
 
     /**
      * Check if tax calculation type and price display settings are compatible
-     *
-     * @param mixed $store
      */
-    public function checkDisplaySettings($store = null): bool
+    public function checkDisplaySettings(mixed $store = null): bool
     {
         $model = $this->_factory->getSingleton('tax/config');
         if (!$model instanceof Mage_Tax_Model_Config) {

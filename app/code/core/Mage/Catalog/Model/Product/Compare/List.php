@@ -56,10 +56,9 @@ class Mage_Catalog_Model_Product_Compare_List extends \Maho\DataObject
     /**
      * Remove product from compare list
      *
-     * @param int|Mage_Catalog_Model_Product $product
      * @return $this
      */
-    public function removeProduct($product): static
+    public function removeProduct(Mage_Catalog_Model_Product|int $product): static
     {
         /** @var Mage_Catalog_Model_Product_Compare_Item $item */
         $item = Mage::getModel('catalog/product_compare_item');
@@ -92,11 +91,9 @@ class Mage_Catalog_Model_Product_Compare_List extends \Maho\DataObject
     /**
      * Check has compare items by visitor/customer
      *
-     * @param int $customerId
-     * @param int $visitorId
      * @return bool
      */
-    public function hasItems($customerId, $visitorId)
+    public function hasItems(int $customerId, int $visitorId)
     {
         return Mage::getResourceSingleton('catalog/product_compare_item')
             ->getCount($customerId, $visitorId);

@@ -288,19 +288,17 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
     }
 
     /**
-     * @param string $format
      * @return string
      */
-    public function asString($format = '')
+    public function asString(string $format = '')
     {
         return '';
     }
 
     /**
-     * @param int $level
      * @return string
      */
-    public function asStringRecursive($level = 0)
+    public function asStringRecursive(int $level = 0)
     {
         return str_pad('', $level * 3, ' ', STR_PAD_LEFT) . $this->asString();
     }

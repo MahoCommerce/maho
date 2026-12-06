@@ -292,10 +292,9 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
     /**
      * Set product Visibility Filter to product collection flag
      *
-     * @param bool $flag
      * @return $this
      */
-    public function setVisibilityFilter($flag = true): static
+    public function setVisibilityFilter(bool $flag = true): static
     {
         $this->_productVisible = (bool) $flag;
         return $this;
@@ -305,10 +304,9 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
      * Set Salable Filter.
      * This filter apply Salable Product Types Filter to product collection.
      *
-     * @param bool $flag
      * @return $this
      */
-    public function setSalableFilter($flag = true): static
+    public function setSalableFilter(bool $flag = true): static
     {
         $this->_productSalable = (bool) $flag;
         return $this;
@@ -318,10 +316,9 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
      * Set In Stock Filter.
      * This filter remove items with no salable product.
      *
-     * @param bool $flag
      * @return $this
      */
-    public function setInStockFilter($flag = true): static
+    public function setInStockFilter(bool $flag = true): static
     {
         $this->_productInStock = (bool) $flag;
         return $this;
@@ -416,10 +413,9 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
     /**
      * Adds filter on product name
      *
-     * @param string $productName
      * @return $this
      */
-    public function addProductNameFilter($productName): static
+    public function addProductNameFilter(string $productName): static
     {
         $this->_joinProductNameTable();
         $this->getSelect()

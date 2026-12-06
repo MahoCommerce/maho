@@ -52,11 +52,10 @@ class Mage_Directory_Model_Resource_Country_Collection extends Mage_Core_Model_R
     /**
      * Get Store Config
      *
-     * @param string $path
      * @param mixed|null $store
      * @return string
      */
-    protected function _getStoreConfig($path, $store = null)
+    protected function _getStoreConfig(string $path, $store = null)
     {
         return Mage::getStoreConfig($path, $store);
     }
@@ -68,11 +67,10 @@ class Mage_Directory_Model_Resource_Country_Collection extends Mage_Core_Model_R
      * falls back to general/country/allow if the shipping list is empty.
      * For any other $type (null, 'billing', etc.) the existing allow list is used.
      *
-     * @param mixed $store
      * @param string|null $type Address type — 'shipping' to use the dedicated shipping country list
      * @return $this
      */
-    public function loadByStore($store = null, ?string $type = null): static
+    public function loadByStore(mixed $store = null, ?string $type = null): static
     {
         $configPath = 'general/country/allow';
 
@@ -100,7 +98,7 @@ class Mage_Directory_Model_Resource_Country_Collection extends Mage_Core_Model_R
      * @param string|array<string> $iso
      * @return $this
      */
-    public function addCountryCodeFilter($countryCode, $iso = ['iso3', 'iso2']): static
+    public function addCountryCodeFilter(array|string $countryCode, array|string $iso = ['iso3', 'iso2']): static
     {
         if (!empty($countryCode)) {
             if (is_array($countryCode)) {
@@ -134,7 +132,7 @@ class Mage_Directory_Model_Resource_Country_Collection extends Mage_Core_Model_R
      * @param string|array<string> $countryId
      * @return $this
      */
-    public function addCountryIdFilter($countryId): static
+    public function addCountryIdFilter(array|string $countryId): static
     {
         if (!empty($countryId)) {
             if (is_array($countryId)) {

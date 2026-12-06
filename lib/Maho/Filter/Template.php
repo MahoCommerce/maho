@@ -289,7 +289,7 @@ class Template
      * @param string|null $default default value
      * @return string
      */
-    protected function _getVariable($value, $default = '{no_value_defined}')
+    protected function _getVariable($value, ?string $default = '{no_value_defined}')
     {
         \Maho\Profiler::start('email_template_proccessing_variables');
         $result = $default;

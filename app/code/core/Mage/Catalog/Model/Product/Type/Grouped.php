@@ -68,7 +68,7 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
      * @param string|string[] $attribute
      * @return $this
      */
-    public function setAttributesUsedInAssociatedProducts($attribute): static
+    public function setAttributesUsedInAssociatedProducts(array|string $attribute): static
     {
         $this->_attributesUsedInAssociatedProducts = $attribute;
         return $this;
@@ -97,11 +97,10 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
      * ]
      *
      * @param int $parentId
-     * @param bool $required
      * @return array<int, array<int, int|string>>
      */
     #[\Override]
-    public function getChildrenIds($parentId, $required = true): array
+    public function getChildrenIds($parentId, bool $required = true): array
     {
         return Mage::getResourceSingleton('catalog/product_link')
             ->getChildrenIds(
@@ -172,7 +171,7 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
      * @param  Mage_Catalog_Model_Product $product
      * @return $this
      */
-    public function setSaleableStatus($product = null): static
+    public function setSaleableStatus(?Mage_Catalog_Model_Product $product = null): static
     {
         $this->getProduct($product)->setData(
             $this->_keyStatusFilters,
@@ -244,7 +243,7 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
      * @param Mage_Catalog_Model_Product $product
      * @return Mage_Catalog_Model_Resource_Product_Link_Product_Collection
      */
-    public function getAssociatedProductCollection($product = null)
+    public function getAssociatedProductCollection(?Mage_Catalog_Model_Product $product = null)
     {
         $collection = $this->getProduct($product)->getLinkInstance()->useGroupedLinks()
             ->getProductCollection()
@@ -367,7 +366,7 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
      * @return list<list<Mage_Catalog_Model_Product>>
      */
     #[\Override]
-    public function getProductsToPurchaseByReqGroups($product = null): array
+    public function getProductsToPurchaseByReqGroups(?Mage_Catalog_Model_Product $product = null): array
     {
         $product = $this->getProduct($product);
         return [$this->getAssociatedProducts($product)];
@@ -376,12 +375,10 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
     /**
      * Prepare selected qty for grouped product's options
      *
-     * @param  Mage_Catalog_Model_Product $product
-     * @param \Maho\DataObject $buyRequest
      * @return array{super_group: array<int, mixed>} the quantities of the buy request by product ID
      */
     #[\Override]
-    public function processBuyRequest($product, $buyRequest): array
+    public function processBuyRequest(Mage_Catalog_Model_Product $product, Maho\DataObject $buyRequest): array
     {
         $superGroup = $buyRequest->getSuperGroup();
         // Keep only values that are non-zero when cast to int

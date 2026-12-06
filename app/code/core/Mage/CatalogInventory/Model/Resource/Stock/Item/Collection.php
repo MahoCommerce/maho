@@ -22,10 +22,9 @@ class Mage_CatalogInventory_Model_Resource_Stock_Item_Collection extends Mage_Co
     /**
      * Add stock filter to collection
      *
-     * @param mixed $stock
      * @return $this
      */
-    public function addStockFilter($stock): static
+    public function addStockFilter(mixed $stock): static
     {
         if ($stock instanceof Mage_CatalogInventory_Model_Stock) {
             $this->addFieldToFilter('main_table.stock_id', $stock->getId());
@@ -81,10 +80,9 @@ class Mage_CatalogInventory_Model_Resource_Stock_Item_Collection extends Mage_Co
     /**
      * Add Managed Stock products filter to collection
      *
-     * @param bool $isStockManagedInConfig
      * @return $this
      */
-    public function addManagedFilter($isStockManagedInConfig): static
+    public function addManagedFilter(bool $isStockManagedInConfig): static
     {
         if ($isStockManagedInConfig) {
             $this->getSelect()->where('(manage_stock = 1 OR use_config_manage_stock = 1)');
@@ -98,11 +96,9 @@ class Mage_CatalogInventory_Model_Resource_Stock_Item_Collection extends Mage_Co
     /**
      * Add filter by quantity to collection
      *
-     * @param string $comparsionMethod
-     * @param float $qty
      * @return $this
      */
-    public function addQtyFilter($comparsionMethod, $qty)
+    public function addQtyFilter(string $comparsionMethod, float $qty)
     {
         $methods = [
             '<'  => 'lt',

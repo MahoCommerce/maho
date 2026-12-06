@@ -57,10 +57,8 @@ class Mage_Core_Helper_Url_Rewrite extends Mage_Core_Helper_Abstract
     /**
      * Validates request path
      * Either returns TRUE (success) or throws error (validation failed)
-     *
-     * @param string $requestPath
      */
-    public function validateRequestPath($requestPath): bool
+    public function validateRequestPath(string $requestPath): bool
     {
         $this->_validateRequestPath($requestPath);
         return true;

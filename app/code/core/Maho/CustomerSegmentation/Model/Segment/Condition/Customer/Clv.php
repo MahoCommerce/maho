@@ -157,6 +157,9 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Clv extends Mah
         return Mage::helper('customersegmentation')->__('Customer Lifetime Value') . ':' . ' ' . $attributeName;
     }
 
+    /**
+     * @param string $format
+     */
     #[\Override]
     public function asString($format = ''): string
     {

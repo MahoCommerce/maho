@@ -760,7 +760,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      *
      * @param   bool $value
      */
-    public function canAffectOptions($value = null): bool
+    public function canAffectOptions(?bool $value = null): bool
     {
         if ($value !== null) {
             $this->_canAffectOptions = (bool) $value;
@@ -1640,7 +1640,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      * @param mixed  $value New attribute value
      * @param int    $store Store ID
      */
-    public function addAttributeUpdate($code, $value, $store): void
+    public function addAttributeUpdate(string $code, mixed $value, int $store): void
     {
         $oldValue = $this->getData($code);
         $oldStore = $this->getStoreId();

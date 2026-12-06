@@ -60,7 +60,7 @@ class Mage_Oauth_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @param int $length String length
      */
-    protected function _generateRandomString($length): string
+    protected function _generateRandomString(int $length): string
     {
         $hex = bin2hex(random_bytes((int) ceil($length / 2))); // hex() doubles the length of the string
         return substr($hex, 0, $length); // we truncate at most 1 char if length parameter is an odd number
@@ -172,7 +172,7 @@ class Mage_Oauth_Helper_Data extends Mage_Core_Helper_Abstract
      * @param bool $rejected OPTIONAL Add user reject sign
      */
     public function getFullCallbackUrl(#[\SensitiveParameter]
-        Mage_Oauth_Model_Token $token, $rejected = false): false|string
+        Mage_Oauth_Model_Token $token, bool $rejected = false): false|string
     {
         $callbackUrl = $token->getCallbackUrl();
 
@@ -202,7 +202,7 @@ class Mage_Oauth_Helper_Data extends Mage_Core_Helper_Abstract
      * @param string $type Endpoint type (one of ENDPOINT_ constants)
      * @throws Exception    Exception when endpoint not found
      */
-    public function getProtocolEndpointUrl($type): string
+    public function getProtocolEndpointUrl(string $type): string
     {
         if (!in_array($type, $this->_endpoints)) {
             throw new Exception('Invalid endpoint type passed.');
@@ -233,11 +233,9 @@ class Mage_Oauth_Helper_Data extends Mage_Core_Helper_Abstract
      * Send Email to Token owner
      *
      * @param string $userEmail
-     * @param string $userName
      * @param string $applicationName
-     * @param string $status
      */
-    public function sendNotificationOnTokenStatusChange(#[\SensitiveParameter] $userEmail, #[\SensitiveParameter] $userName, $applicationName, $status): void
+    public function sendNotificationOnTokenStatusChange(#[\SensitiveParameter] $userEmail, #[\SensitiveParameter] string $userName, $applicationName, string $status): void
     {
         /** @var Mage_Core_Model_Email_Template $mailTemplate */
         $mailTemplate = Mage::getModel('core/email_template');

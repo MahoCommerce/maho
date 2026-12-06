@@ -120,9 +120,8 @@ class Mage_Sales_Model_Order_Invoice_Total_Tax extends Mage_Sales_Model_Order_In
 
     /**
      * Check if shipping tax calculation can be included to current invoice
-     * @param Mage_Sales_Model_Order_Invoice $invoice
      */
-    protected function _canIncludeShipping($invoice): bool
+    protected function _canIncludeShipping(Mage_Sales_Model_Order_Invoice $invoice): bool
     {
         $includeShippingTax = true;
         /**

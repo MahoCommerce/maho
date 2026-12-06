@@ -29,12 +29,9 @@ class Mage_Reports_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_
      * Update rating position
      *
      * @param string $type day|month|year
-     * @param string $column
-     * @param string $mainTable
-     * @param string $aggregationTable
      */
     #[\Override]
-    public function updateReportRatingPos($type, $column, $mainTable, $aggregationTable): static
+    public function updateReportRatingPos(string $type, string $column, string $mainTable, string $aggregationTable): static
     {
         $adapter = $this->_getWriteAdapter();
 
