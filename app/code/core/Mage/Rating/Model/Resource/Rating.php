@@ -406,9 +406,10 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Get rating entity type id by code
      *
+     * @param string $entityCode
      * @return string
      */
-    public function getEntityIdByCode(string $entityCode)
+    public function getEntityIdByCode($entityCode)
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getTable('rating/rating_entity'), ['entity_id'])

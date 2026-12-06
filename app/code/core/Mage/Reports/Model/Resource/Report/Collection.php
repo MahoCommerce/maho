@@ -196,8 +196,11 @@ class Mage_Reports_Model_Resource_Report_Collection extends \Maho\Data\Collectio
 
     /**
      * get report full
+     *
+     * @param string $from
+     * @param string $to
      */
-    public function getReportFull(string $from, string $to): \Maho\Data\Collection
+    public function getReportFull($from, $to): \Maho\Data\Collection
     {
         return $this->_model->getReportFull($this->timeShift($from), $this->timeShift($to));
     }

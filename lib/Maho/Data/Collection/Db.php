@@ -770,7 +770,7 @@ class Db extends Collection
      * @param Select $select
      * @return $this
      */
-    protected function _saveCache($data, $select): static
+    protected function _saveCache(array $data, $select): static
     {
         $object = $this->getCache();
         $object->save(serialize($data), $this->_getSelectCacheId($select), $this->_getCacheTags());
@@ -787,10 +787,8 @@ class Db extends Collection
 
     /**
      * Get cache identifier base on select
-     *
-     * @param Select|string $select
      */
-    protected function _getSelectCacheId($select): string
+    protected function _getSelectCacheId(\Maho\Db\Select|string $select): string
     {
         $id = md5((string) $select);
         if (isset($this->_cacheConf['prefix'])) {
@@ -817,12 +815,11 @@ class Db extends Collection
     /**
      * Add filter to Map
      *
-     * @param string $filter
      * @param string $group default 'fields'
      *
      * @return $this
      */
-    public function addFilterToMap($filter, string $alias, string $group = 'fields'): static
+    public function addFilterToMap(string $filter, string $alias, string $group = 'fields'): static
     {
         if (is_null($this->_map)) {
             $this->_map = [$group => []];

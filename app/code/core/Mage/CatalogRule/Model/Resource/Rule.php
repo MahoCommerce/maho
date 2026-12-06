@@ -412,7 +412,7 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
      * @throws Exception
      * @return $this
      */
-    public function applyAllRules(Mage_Catalog_Model_Product|int|null $product = null): static
+    public function applyAllRules($product = null): static
     {
         $this->_reindexCatalogRule($product);
         return $this;
@@ -423,7 +423,7 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
      *
      * @param int|Mage_Catalog_Model_Product $product
      */
-    protected function _reindexCatalogRule(Mage_Catalog_Model_Product|int|null $product = null): void
+    protected function _reindexCatalogRule($product = null): void
     {
         $indexerCode = 'catalogrule/action_index_refresh';
         $value = null;

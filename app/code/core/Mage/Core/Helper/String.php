@@ -451,20 +451,16 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
 
     /**
      * Remove subkey part from key
-     *
-     * @param string $key
      */
-    protected function _removeSubkeyPartFromKey($key, string $subKeyBrackets): string
+    protected function _removeSubkeyPartFromKey(string $key, string $subKeyBrackets): string
     {
         return substr($key, 0, strrpos($key, $subKeyBrackets));
     }
 
     /**
      * Get last part key from query array
-     *
-     * @param string $key
      */
-    protected function _getLastSubkey($key, bool $withBrackets = true): string
+    protected function _getLastSubkey(string $key, bool $withBrackets = true): string
     {
         $subKey = '';
         $leftBracketSymbol  = '[';

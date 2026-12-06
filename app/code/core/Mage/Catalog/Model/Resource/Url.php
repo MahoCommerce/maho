@@ -150,8 +150,10 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
 
     /**
      * Get last used increment part of rewrite request path
+     *
+     * @param int $storeId
      */
-    public function getLastUsedRewriteRequestIncrement(string $prefix, string $suffix, int $storeId): int
+    public function getLastUsedRewriteRequestIncrement(string $prefix, string $suffix, $storeId): int
     {
         $adapter = $this->_getWriteAdapter();
         $requestPathField = new Maho\Db\Expr($adapter->quoteIdentifier('request_path'));
@@ -1308,9 +1310,10 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Delete rewrite path record from the database with RP checking.
      *
+     * @param int $storeId
      * @param bool $rp whether check rewrite option to be "Redirect = Permanent"
      */
-    public function deleteRewriteRecord(string $requestPath, int $storeId, bool $rp = false): void
+    public function deleteRewriteRecord(string $requestPath, $storeId, bool $rp = false): void
     {
         $conditions =  [
             'store_id = ?' => $storeId,

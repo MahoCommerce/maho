@@ -275,7 +275,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
      * @return float Weight in pounds
      */
     #[\Override]
-    public function convertWeightToLbs($weight)
+    public function convertWeightToLbs(?float $weight)
     {
         if (!$weight) {
             return 0;
@@ -1875,11 +1875,9 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
 
     /**
      * Check whether girth is allowed for the USPS
-     *
-     * @param null|string $countyDest
      */
     #[\Override]
-    public function isGirthAllowed($countyDest = null): bool
+    public function isGirthAllowed(?string $countyDest = null): bool
     {
         return $this->_isUSCountry($countyDest) ? false : true;
     }

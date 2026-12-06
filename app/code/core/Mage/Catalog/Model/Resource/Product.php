@@ -66,10 +66,9 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
     /**
      * Retrieve product website identifiers
      *
-     * @param Mage_Catalog_Model_Product|int $product
      * @return list<int> the website IDs of the product
      */
-    public function getWebsiteIds($product): array
+    public function getWebsiteIds(Mage_Catalog_Model_Product|int $product): array
     {
         $adapter = $this->_getReadAdapter();
 
@@ -208,10 +207,9 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
     /**
      * Save product website relations
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return $this
      */
-    protected function _saveWebsiteIds($product): static
+    protected function _saveWebsiteIds(Mage_Catalog_Model_Product $product): static
     {
         $websiteIds = $product->getWebsiteIds();
 
@@ -470,9 +468,10 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
     /**
      * Check availability display product in category
      *
+     * @param int $categoryId
      * @return string
      */
-    public function canBeShowInCategory(Mage_Catalog_Model_Product $product, int $categoryId)
+    public function canBeShowInCategory(Mage_Catalog_Model_Product $product, $categoryId)
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getTable('catalog/category_product_index'), 'product_id')

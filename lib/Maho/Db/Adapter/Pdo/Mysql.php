@@ -2355,7 +2355,7 @@ class Mysql extends AbstractPdoAdapter
      * @throws \Maho\Exception
      * @throws \Maho\Db\Exception
      */
-    protected function _getColumnDefinition($options, ?string $ddlType = null): string
+    protected function _getColumnDefinition($options, $ddlType = null): string
     {
         // convert keys to uppercase
         $options    = array_change_key_case($options, CASE_UPPER);

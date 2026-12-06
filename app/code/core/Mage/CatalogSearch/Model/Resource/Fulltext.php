@@ -380,9 +380,10 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
     /**
      * Prepare results for query
      *
+     * @param string $queryText
      * @return $this
      */
-    public function prepareResult(Mage_CatalogSearch_Model_Fulltext $object, string $queryText, Mage_CatalogSearch_Model_Query $query): static
+    public function prepareResult(Mage_CatalogSearch_Model_Fulltext $object, $queryText, Mage_CatalogSearch_Model_Query $query): static
     {
         $searchHelper = Mage::getResourceHelper('catalogsearch');
 
@@ -569,10 +570,8 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
 
     /**
      * Returns expression for field unification
-     *
-     * @param string $field
      */
-    protected function _unifyField($field, string $backendType = 'varchar'): Maho\Db\Expr
+    protected function _unifyField(string $field, string $backendType = 'varchar'): Maho\Db\Expr
     {
         $helper = Mage::getResourceHelper('catalogsearch');
 
@@ -649,10 +648,9 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
     /**
      * Retrieve Product Type Instance
      *
-     * @param string $typeId
      * @return Mage_Catalog_Model_Product_Type_Abstract
      */
-    protected function _getProductTypeInstance($typeId)
+    protected function _getProductTypeInstance(string $typeId)
     {
         if (!isset($this->_productTypes[$typeId])) {
             $productEmulator = $this->_getProductEmulator();

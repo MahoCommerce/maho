@@ -41,8 +41,11 @@ class Mage_Directory_Model_Resource_Currency extends Mage_Core_Model_Resource_Db
      * Retrieve currency rate (only base=>allowed)
      *
      * Null means there is no rate to convert with, never a rate of one.
+     *
+     * @param Mage_Directory_Model_Currency|string $currencyFrom
+     * @param Mage_Directory_Model_Currency|string $currencyTo
      */
-    public function getRate(Mage_Directory_Model_Currency|string $currencyFrom, Mage_Directory_Model_Currency|string $currencyTo): ?float
+    public function getRate($currencyFrom, $currencyTo): ?float
     {
         $currencyFrom = $this->_currencyCode($currencyFrom);
         $currencyTo   = $this->_currencyCode($currencyTo);
@@ -72,8 +75,10 @@ class Mage_Directory_Model_Resource_Currency extends Mage_Core_Model_Resource_Db
      * Retrieve currency rate (base=>allowed or allowed=>base)
      *
      * Null means there is no rate to convert with, never a rate of one.
+     *
+     * @param Mage_Directory_Model_Currency|string $currencyFrom
      */
-    public function getAnyRate(Mage_Directory_Model_Currency|string $currencyFrom, Mage_Directory_Model_Currency|string $currencyTo): ?float
+    public function getAnyRate($currencyFrom, Mage_Directory_Model_Currency|string $currencyTo): ?float
     {
         $rate = $this->getRate($currencyFrom, $currencyTo);
         if ($rate !== null) {
@@ -236,7 +241,7 @@ class Mage_Directory_Model_Resource_Currency extends Mage_Core_Model_Resource_Db
      *
      * @return ($currency is array ? array<string, array<string, float>> : array<string, float>)
      */
-    public function getCurrencyRates(array|string $currency, array|string $toCurrencies): array
+    public function getCurrencyRates($currency, array|string $toCurrencies): array
     {
         $rates = [];
         if (is_array($currency)) {

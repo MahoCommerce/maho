@@ -111,10 +111,12 @@ abstract class Mage_Core_Model_Resource_Abstract
      *
      * @see Mage_Core_Model_Locale::formatDateForDb()
      *
+     * @param int|string|DateTime|bool|null $date
+     * @param bool $withTime
      * @return string|null
      */
     #[\Deprecated(message: 'since 26.5 Use Mage::app()->getLocale()->formatDateForDb() instead')]
-    public function formatDate(DateTime|bool|int|string|null $date, bool $withTime = true)
+    public function formatDate($date, $withTime = true)
     {
         if ($date === true) {
             return Mage::app()->getLocale()->formatDateForDb('now', $withTime);
@@ -226,10 +228,9 @@ abstract class Mage_Core_Model_Resource_Abstract
     /**
      * Prepare value for save
      *
-     * @param string $type
      * @return mixed
      */
-    protected function _prepareTableValueForSave(mixed $value, $type)
+    protected function _prepareTableValueForSave(mixed $value, string $type)
     {
         if ($type == 'decimal' || $type == 'numeric' || $type == 'float') {
             return Mage::app()->getLocale()->getNumber($value);

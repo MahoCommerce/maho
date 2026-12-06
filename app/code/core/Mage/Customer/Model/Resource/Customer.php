@@ -196,9 +196,10 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
      *
      * @throws Mage_Core_Exception
      *
+     * @param string $email
      * @return $this
      */
-    public function loadByEmail(Mage_Customer_Model_Customer $customer, #[\SensitiveParameter] string $email, bool $testOnly = false): static
+    public function loadByEmail(Mage_Customer_Model_Customer $customer, #[\SensitiveParameter] $email, bool $testOnly = false): static
     {
         $adapter = $this->_getReadAdapter();
         $bind    = ['customer_email' => $email];

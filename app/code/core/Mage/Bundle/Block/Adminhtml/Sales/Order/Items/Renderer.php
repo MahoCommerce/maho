@@ -45,10 +45,7 @@ class Mage_Bundle_Block_Adminhtml_Sales_Order_Items_Renderer extends Mage_Adminh
         return $itemsArray[$item->getOrderItem()->getId()] ?? null;
     }
 
-    /**
-     * @param Mage_Sales_Model_Order_Item|Mage_Sales_Model_Order_DocumentItemInterface|null $item
-     */
-    public function isShipmentSeparately($item = null): bool
+    public function isShipmentSeparately(Mage_Sales_Model_Order_DocumentItemInterface|Mage_Sales_Model_Order_Item|null $item = null): bool
     {
         if ($item) {
             if ($item->getOrderItem()) {
@@ -85,10 +82,7 @@ class Mage_Bundle_Block_Adminhtml_Sales_Order_Items_Renderer extends Mage_Adminh
         return false;
     }
 
-    /**
-     * @param Mage_Sales_Model_Order_Item|Mage_Sales_Model_Order_DocumentItemInterface|null $item
-     */
-    public function isChildCalculated($item = null): bool
+    public function isChildCalculated(Mage_Sales_Model_Order_DocumentItemInterface|Mage_Sales_Model_Order_Item|null $item = null): bool
     {
         if ($item) {
             if ($item->getOrderItem()) {

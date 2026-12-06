@@ -479,9 +479,11 @@ class Mage_Cms_Model_Resource_Page extends Mage_Core_Model_Resource_Db_Abstract
      * Check if page identifier exist for specific store
      * return page id if page exists
      *
+     * @param string $identifier
+     * @param int $storeId
      * @return string
      */
-    public function checkIdentifier(string $identifier, int $storeId)
+    public function checkIdentifier($identifier, $storeId)
     {
         $stores = [Mage_Core_Model_App::ADMIN_STORE_ID, $storeId];
         $select = $this->_getLoadByIdentifierSelect($identifier, $stores, 1);

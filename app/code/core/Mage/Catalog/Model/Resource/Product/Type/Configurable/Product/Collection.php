@@ -46,10 +46,9 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Product_Collection e
     /**
      * Set Product filter to result
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return $this
      */
-    public function setProductFilter($product): static
+    public function setProductFilter(Mage_Catalog_Model_Product $product): static
     {
         $this->getSelect()->where('link_table.parent_id = ?', (int) $product->getId());
         return $this;

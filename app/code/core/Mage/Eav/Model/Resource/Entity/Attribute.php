@@ -404,9 +404,10 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
      * Retrieve attribute id by entity type code and attribute code
      *
      * @param string $entityType
+     * @param string $code
      * @return string
      */
-    public function getIdByCode($entityType, string $code)
+    public function getIdByCode($entityType, $code)
     {
         $adapter = $this->_getReadAdapter();
         $bind    = [
@@ -429,9 +430,10 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
     /**
      * Retrieve attribute codes by front-end type
      *
+     * @param string $frontendType
      * @return list<string>
      */
-    public function getAttributeCodesByFrontendType(string $frontendType)
+    public function getAttributeCodesByFrontendType($frontendType)
     {
         $adapter = $this->_getReadAdapter();
         $bind    = [':frontend_input' => $frontendType];

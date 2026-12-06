@@ -128,7 +128,7 @@ class Mage_Oauth_Model_Token extends Mage_Core_Model_Abstract
      * @param string $callbackUrl Callback URL
      * @return $this
      */
-    public function createRequestToken($consumerId, string $callbackUrl): static
+    public function createRequestToken($consumerId, $callbackUrl): static
     {
         /** @var Mage_Oauth_Helper_Data $helper */
         $helper = Mage::helper('oauth');

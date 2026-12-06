@@ -23,9 +23,10 @@ class Mage_Core_Model_Resource_Variable extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Load variable by code
      *
+     * @param string $code
      * @return $this
      */
-    public function loadByCode(Mage_Core_Model_Variable $object, string $code): static
+    public function loadByCode(Mage_Core_Model_Variable $object, $code): static
     {
         if ($result = $this->getVariableByCode($code, true, $object->getStoreId())) {
             $object->setData($result);

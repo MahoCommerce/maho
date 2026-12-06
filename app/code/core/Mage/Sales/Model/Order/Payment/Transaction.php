@@ -560,9 +560,10 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
     /**
      * Setter/Getter whether transaction is supposed to prevent exceptions on saving
      *
+     * @param bool|null $setFailsafe
      * @return bool|$this
      */
-    public function isFailsafe(?bool $setFailsafe = null)
+    public function isFailsafe($setFailsafe = null)
     {
         if ($setFailsafe === null) {
             return $this->_isFailsafe;

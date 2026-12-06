@@ -196,7 +196,7 @@ abstract class Mage_Core_Controller_Varien_Action
      * @param   bool $generateXml
      * @return  $this
      */
-    public function loadLayout(array|bool|string|null $handles = null, $generateBlocks = true, $generateXml = true)
+    public function loadLayout($handles = null, $generateBlocks = true, $generateXml = true)
     {
         // if handles were specified in arguments load them first
         if ($handles !== false && $handles !== '') {

@@ -87,12 +87,13 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction extends Mage_Sales_Mod
      *
      * @param int $orderId
      * @param int $paymentId
+     * @param string $txnId
      */
     public function loadObjectByTxnId(
         Mage_Sales_Model_Order_Payment_Transaction $transaction,
         $orderId,
         $paymentId,
-        string $txnId,
+        $txnId,
     ): void {
         $select = $this->_getLoadByUniqueKeySelect($orderId, $paymentId, $txnId);
         $data   = $this->_getWriteAdapter()->fetchRow($select);

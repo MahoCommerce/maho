@@ -43,10 +43,9 @@ class Mage_Catalog_Model_Product_Type_Configurable_Price extends Mage_Catalog_Mo
     /**
      * Get Total price for configurable items
      *
-     * @param Mage_Catalog_Model_Product $product
      * @param float $finalPrice
      */
-    public function getTotalConfigurableItemsPrice($product, $finalPrice): float
+    public function getTotalConfigurableItemsPrice(Mage_Catalog_Model_Product $product, $finalPrice): float
     {
         $price = 0.0;
 
@@ -142,6 +141,9 @@ class Mage_Catalog_Model_Product_Type_Configurable_Price extends Mage_Catalog_Mo
 
     /**
      * Apply tier price for configurable product based on total quantity in cart
+     *
+     * @param Mage_Catalog_Model_Product $product
+     * @param float $finalPrice
      */
     #[\Override]
     protected function _applyTierPrice($product, $qty, $finalPrice)

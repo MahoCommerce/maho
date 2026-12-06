@@ -16,14 +16,16 @@ interface FilterInterface
     /**
      * Returns the result of filtering $value
      *
+     * @param string $value
      * @return string|null
      */
-    public function inputFilter(string $value);
+    public function inputFilter($value);
 
     /**
      * Returns the result of filtering $value
      *
+     * @param string $value
      * @return string
      */
-    public function outputFilter(string $value);
+    public function outputFilter($value);
 }

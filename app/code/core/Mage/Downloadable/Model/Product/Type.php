@@ -60,7 +60,7 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
      * @param Mage_Catalog_Model_Product $product
      * @return bool
      */
-    public function hasLinks($product = null)
+    public function hasLinks(?Mage_Catalog_Model_Product $product = null)
     {
         if ($this->getProduct($product)->hasData('links_exist')) {
             return $this->getProduct($product)->getData('links_exist');
@@ -100,7 +100,7 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
      *
      * @param Mage_Catalog_Model_Product $product
      */
-    public function getLinkSelectionRequired($product = null): bool
+    public function getLinkSelectionRequired(?Mage_Catalog_Model_Product $product = null): bool
     {
         return (bool) $this->getProduct($product)->getLinksPurchasedSeparately();
     }
@@ -129,7 +129,7 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
      *
      * @param Mage_Catalog_Model_Product $product
      */
-    public function hasSamples($product = null): bool
+    public function hasSamples(?Mage_Catalog_Model_Product $product = null): bool
     {
         return count($this->getSamples($product)) > 0;
     }

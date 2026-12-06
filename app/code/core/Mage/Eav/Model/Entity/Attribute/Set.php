@@ -178,12 +178,11 @@ class Mage_Eav_Model_Entity_Attribute_Set extends Mage_Core_Model_Abstract
     /**
      * Add set info to attributes
      *
-     * @param string|Mage_Eav_Model_Entity_Type $entityType
      * @param array<Mage_Eav_Model_Entity_Attribute_Abstract|int|string> $attributes
      * @param int $setId
      * @return $this
      */
-    public function addSetInfo($entityType, array $attributes, $setId = null): static
+    public function addSetInfo(Mage_Eav_Model_Entity_Type|string $entityType, array $attributes, $setId = null): static
     {
         $attributeIds   = [];
         $config         = Mage::getSingleton('eav/config');

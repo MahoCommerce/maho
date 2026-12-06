@@ -224,9 +224,10 @@ abstract class AbstractElement extends AbstractForm
     }
 
     /**
+     * @param string $class
      * @return $this
      */
-    public function addClass(string $class): static
+    public function addClass($class): static
     {
         $oldClass = $this->getClass();
         $this->setClass($oldClass . ' ' . $class);

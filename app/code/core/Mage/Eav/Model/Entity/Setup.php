@@ -548,7 +548,7 @@ class Mage_Eav_Model_Entity_Setup extends Mage_Core_Model_Resource_Setup
      * @param array<string, scalar|AttributeOption|array<string, AttributeDefinition>|null> $array An attribute or an entity definition
      * @return string|int|float|AttributeOption|array<string, AttributeDefinition>|null The value of $key, with a boolean as 0 or 1
      */
-    protected function _getValue($array, string $key, int|string|null $default = null)
+    protected function _getValue(array $array, string $key, int|string|null $default = null)
     {
         if (isset($array[$key]) && is_bool($array[$key])) {
             $array[$key] = (int) $array[$key];

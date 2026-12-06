@@ -228,10 +228,9 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Update path field
      *
-     * @param Mage_Catalog_Model_Category $object
      * @return $this
      */
-    protected function _savePath($object): static
+    protected function _savePath(Mage_Catalog_Model_Category $object): static
     {
         if ($object->getId()) {
             $this->_getWriteAdapter()->update(
@@ -273,10 +272,9 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Save category products relation
      *
-     * @param Mage_Catalog_Model_Category $category
      * @return $this
      */
-    protected function _saveCategoryProducts($category): static
+    protected function _saveCategoryProducts(Mage_Catalog_Model_Category $category): static
     {
         $category->setIsChangedProductList(false);
         $id = $category->getId();
@@ -759,11 +757,10 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Returns select for category's children.
      *
-     * @param Mage_Catalog_Model_Category $category
      * @param bool $recursive
      * @return Maho\Db\Select
      */
-    protected function _getChildrenIdSelect($category, $recursive = true)
+    protected function _getChildrenIdSelect(Mage_Catalog_Model_Category $category, $recursive = true)
     {
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()
@@ -779,11 +776,10 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Return children ids of category
      *
-     * @param Mage_Catalog_Model_Category $category
      * @param bool $recursive
      * @return list<int>
      */
-    public function getChildren($category, $recursive = true): array
+    public function getChildren(Mage_Catalog_Model_Category $category, $recursive = true): array
     {
         $attributeId  = (int) $this->_getIsActiveAttributeId();
         $backendTable = $this->getTable([$this->getEntityTablePrefix(), 'int']);
@@ -982,12 +978,13 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Move category to another parent node
      *
+     * @param null|int $afterCategoryId
      * @return $this
      */
     public function changeParent(
         Mage_Catalog_Model_Category $category,
         Mage_Catalog_Model_Category $newParent,
-        ?int $afterCategoryId = null,
+        $afterCategoryId = null,
     ): static {
         $childrenCount  = (int) $this->getChildrenCount($category->getId()) + 1;
         $table          = $this->getEntityTable();
@@ -1052,9 +1049,10 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      * Process positions of old parent category children and new parent category children.
      * Get position for moved category
      *
+     * @param null|int $afterCategoryId
      * @return int
      */
-    protected function _processPositions(Mage_Catalog_Model_Category $category, Mage_Catalog_Model_Category $newParent, ?int $afterCategoryId): int|float
+    protected function _processPositions(Mage_Catalog_Model_Category $category, Mage_Catalog_Model_Category $newParent, $afterCategoryId): int|float
     {
         $table          = $this->getEntityTable();
         $adapter        = $this->_getWriteAdapter();

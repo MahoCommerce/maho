@@ -13,10 +13,9 @@ declare(strict_types=1);
 interface Mage_Catalog_Model_Product_Condition_Interface
 {
     /**
-     * @param Mage_Catalog_Model_Resource_Product_Collection $collection
      * @return $this
      */
-    public function applyToCollection($collection): static;
+    public function applyToCollection(Mage_Catalog_Model_Resource_Product_Collection $collection): static;
 
     /**
      * @param Maho\Db\Adapter\AdapterInterface $dbAdapter

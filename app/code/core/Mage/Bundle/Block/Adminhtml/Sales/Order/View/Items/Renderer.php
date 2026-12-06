@@ -16,7 +16,7 @@ class Mage_Bundle_Block_Adminhtml_Sales_Order_View_Items_Renderer extends Mage_A
     /**
      * @param Mage_Sales_Model_Order_Item $item
      */
-    public function isShipmentSeparately($item = null): bool
+    public function isShipmentSeparately(?Mage_Sales_Model_Order_Item $item = null): bool
     {
         if ($item) {
             if ($parentItem = $item->getParentItem()) {
@@ -53,7 +53,7 @@ class Mage_Bundle_Block_Adminhtml_Sales_Order_View_Items_Renderer extends Mage_A
     /**
      * @param Mage_Sales_Model_Order_Item $item
      */
-    public function isChildCalculated($item = null): bool
+    public function isChildCalculated(?Mage_Sales_Model_Order_Item $item = null): bool
     {
         if ($item) {
             if ($parentItem = $item->getParentItem()) {

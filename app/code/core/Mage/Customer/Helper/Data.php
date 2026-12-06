@@ -484,7 +484,7 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @param string $email
      */
-    public function getEmailConfirmationUrl(#[\SensitiveParameter] $email = null): string
+    public function getEmailConfirmationUrl(#[\SensitiveParameter] ?string $email = null): string
     {
         return $this->_getUrl('customer/account/confirmation', ['email' => $email]);
     }
@@ -504,10 +504,9 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Retrieve name prefix dropdown options
      *
-     * @param Mage_Core_Model_Store|int|string|null $store
      * @return array<string, string>|false
      */
-    public function getNamePrefixOptions($store = null): array|false
+    public function getNamePrefixOptions(Mage_Core_Model_Store|int|string|null $store = null): array|false
     {
         return $this->_prepareNamePrefixSuffixOptions(
             Mage::helper('customer/address')->getConfig('prefix_options', $store),
@@ -517,10 +516,9 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Retrieve name suffix dropdown options
      *
-     * @param Mage_Core_Model_Store|int|string|null $store
      * @return array<string, string>|false
      */
-    public function getNameSuffixOptions($store = null): array|false
+    public function getNameSuffixOptions(Mage_Core_Model_Store|int|string|null $store = null): array|false
     {
         return $this->_prepareNamePrefixSuffixOptions(
             Mage::helper('customer/address')->getConfig('suffix_options', $store),
@@ -663,7 +661,7 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @param Mage_Core_Model_Store|string|int $store
      */
-    public function getDefaultCustomerGroupId($store = null): int
+    public function getDefaultCustomerGroupId(Mage_Core_Model_Store|int|string|null $store = null): int
     {
         return Mage::getStoreConfigAsInt(Mage_Customer_Model_Group::XML_PATH_DEFAULT_ID, $store);
     }
@@ -720,7 +718,7 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
      * @param string $customerCountryCode
      * @param Mage_Core_Model_Store|string|int $store
      */
-    public function getCustomerGroupIdBasedOnVatNumber($customerCountryCode, Maho\DataObject $vatValidationResult, $store = null): ?int
+    public function getCustomerGroupIdBasedOnVatNumber($customerCountryCode, Maho\DataObject $vatValidationResult, Mage_Core_Model_Store|int|string|null $store = null): ?int
     {
         $groupId = null;
 

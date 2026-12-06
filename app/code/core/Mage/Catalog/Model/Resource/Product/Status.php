@@ -26,9 +26,10 @@ class Mage_Catalog_Model_Resource_Product_Status extends Mage_Core_Model_Resourc
     /**
      * Retrieve product attribute (public method for status model)
      *
+     * @param string $attributeCode
      * @return Mage_Eav_Model_Entity_Attribute_Abstract
      */
-    public function getProductAttribute(string $attributeCode)
+    public function getProductAttribute($attributeCode)
     {
         return $this->_getProductAttribute($attributeCode);
     }
@@ -36,9 +37,10 @@ class Mage_Catalog_Model_Resource_Product_Status extends Mage_Core_Model_Resourc
     /**
      * Retrieve product attribute
      *
+     * @param string|int|Mage_Core_Model_Config_Element $attribute
      * @return Mage_Eav_Model_Entity_Attribute_Abstract
      */
-    protected function _getProductAttribute(Mage_Core_Model_Config_Element|int|string $attribute)
+    protected function _getProductAttribute($attribute)
     {
         if (empty($this->_productAttributes[$attribute])) {
             $this->_productAttributes[$attribute]

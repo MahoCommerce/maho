@@ -70,9 +70,10 @@ class Mage_Core_Model_Translate
     /**
      * Initialization translation data
      *
+     * @param string $area
      * @return $this
      */
-    public function init(string $area, bool $forceReload = false): static
+    public function init($area, bool $forceReload = false): static
     {
         $this->setConfig([self::CONFIG_KEY_AREA => $area]);
 
@@ -284,9 +285,10 @@ class Mage_Core_Model_Translate
     }
 
     /**
+     * @param string $locale
      * @return $this
      */
-    public function setLocale(string $locale): static
+    public function setLocale($locale): static
     {
         $this->_locale = $locale;
         return $this;
@@ -383,7 +385,7 @@ class Mage_Core_Model_Translate
      *
      * @param string $localeCode
      */
-    public function getTemplateFile(string $file, string $type, ?string $localeCode = null): string
+    public function getTemplateFile(string $file, string $type, $localeCode = null): string
     {
         if (is_null($localeCode) || preg_match('/[^a-zA-Z_]/', $localeCode)) {
             $localeCode = $this->getLocale();

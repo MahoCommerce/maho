@@ -106,9 +106,10 @@ abstract class Mage_Eav_Model_Entity_Attribute_Source_Abstract implements Mage_E
     /**
      * Get a text for index option value
      *
+     * @param string|int $value
      * @return string|bool
      */
-    public function getIndexOptionText(int|string $value)
+    public function getIndexOptionText($value)
     {
         return $this->getOptionText($value);
     }

@@ -607,10 +607,9 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
     /**
      * Add join for catalog in stock field to product collection
      *
-     * @param Mage_Catalog_Model_Resource_Product_Collection $productCollection
      * @return $this
      */
-    public function addCatalogInventoryToProductCollection($productCollection): static
+    public function addCatalogInventoryToProductCollection(Mage_Catalog_Model_Resource_Product_Collection $productCollection): static
     {
         $this->_getResource()->addCatalogInventoryToProductCollection($productCollection);
         return $this;

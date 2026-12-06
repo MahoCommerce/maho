@@ -195,10 +195,8 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
 
     /**
      * Check Wishlist item has description
-     *
-     * @param Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item
      */
-    public function hasDescription($item): bool
+    public function hasDescription(Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item): bool
     {
         return trim($item->getDescription() ?? '') != '';
     }

@@ -289,10 +289,7 @@ class Mage_Adminhtml_Block_Widget_Form extends Mage_Adminhtml_Block_Widget
         return [];
     }
 
-    /**
-     * @param \Maho\Data\Form\Element\AbstractElement $element
-     */
-    protected function _getAdditionalElementHtml($element): string
+    protected function _getAdditionalElementHtml(Maho\Data\Form\Element\AbstractElement $element): string
     {
         return '';
     }

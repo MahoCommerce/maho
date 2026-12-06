@@ -44,10 +44,9 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
      * Check whether the attribute is Applicable to the object
      *
      * @param \Maho\DataObject $object
-     * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
      */
     #[\Override]
-    protected function _isApplicableAttribute($object, $attribute): bool
+    protected function _isApplicableAttribute($object, Mage_Eav_Model_Entity_Attribute_Abstract $attribute): bool
     {
         $applyTo = $attribute->getApplyTo();
         return count($applyTo) == 0 || in_array($object->getTypeId(), $applyTo);
@@ -79,12 +78,11 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
      * Retrieve select object for loading entity attributes values
      * Join attribute store value
      *
-     * @param \Maho\DataObject $object
      * @param string $table
      * @return Maho\Db\Select
      */
     #[\Override]
-    protected function _getLoadAttributesSelect($object, $table)
+    protected function _getLoadAttributesSelect(Maho\DataObject $object, $table)
     {
         /**
          * This condition is applicable for all cases when we was work in not single
@@ -124,13 +122,12 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
     /**
      * Adds Columns prepared for union
      *
-     * @param Maho\Db\Select $select
      * @param string $table
      * @param string $type
      * @return Maho\Db\Select
      */
     #[\Override]
-    protected function _addLoadAttributesSelectFields($select, $table, $type)
+    protected function _addLoadAttributesSelectFields(Maho\Db\Select $select, $table, $type)
     {
         $helper = Mage::getResourceHelper('catalog');
         $select->columns(
@@ -160,7 +157,7 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
      * @return $this
      */
     #[\Override]
-    protected function _setAttributeValue($object, $valueRow): static
+    protected function _setAttributeValue($object, array $valueRow): static
     {
         $attributeId = (int) $valueRow['attribute_id'];
         $attribute = $this->getAttribute($attributeId);
@@ -196,12 +193,11 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
     /**
      * Insert or Update attribute data
      *
-     * @param Mage_Catalog_Model_Abstract|\Maho\DataObject $object
      * @param Mage_Eav_Model_Entity_Attribute_Abstract|Mage_Catalog_Model_Resource_Eav_Attribute $attribute
      * @return $this
      * @throws \InvalidArgumentException
      */
-    protected function _saveAttributeValue($object, $attribute, mixed $value): static
+    protected function _saveAttributeValue(Maho\DataObject $object, $attribute, mixed $value): static
     {
         if (!$attribute instanceof Mage_Catalog_Model_Resource_Eav_Attribute) {
             throw new \InvalidArgumentException('A catalog entity saves only attributes of the type Mage_Catalog_Model_Resource_Eav_Attribute.');
@@ -284,12 +280,11 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
     /**
      * Insert entity attribute value
      *
-     * @param \Maho\DataObject $object
      * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
      * @return $this
      */
     #[\Override]
-    protected function _insertAttribute($object, $attribute, mixed $value): static
+    protected function _insertAttribute(Maho\DataObject $object, $attribute, mixed $value): static
     {
         /**
          * save required attributes in global scope every time if store id different from default
@@ -329,12 +324,11 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
     /**
      * Update entity attribute value
      *
-     * @param \Maho\DataObject $object
      * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
      * @return $this
      */
     #[\Override]
-    protected function _updateAttribute($object, $attribute, mixed $valueId, mixed $value): static
+    protected function _updateAttribute(Maho\DataObject $object, $attribute, mixed $valueId, mixed $value): static
     {
         return $this->_saveAttributeValue($object, $attribute, $value);
     }
@@ -391,13 +385,11 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
     /**
      * Delete entity attribute values
      *
-     * @param \Maho\DataObject $object
-     * @param string $table
      * @param list<array{attribute_id: int, value_id: ?int}> $info
      * @return $this
      */
     #[\Override]
-    protected function _deleteAttributes($object, $table, $info): static
+    protected function _deleteAttributes(Maho\DataObject $object, string $table, array $info): static
     {
         $adapter            = $this->_getWriteAdapter();
         $entityIdField      = $this->getEntityIdField();

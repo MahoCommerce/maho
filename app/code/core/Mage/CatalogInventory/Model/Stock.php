@@ -47,10 +47,8 @@ class Mage_CatalogInventory_Model_Stock extends Mage_Core_Model_Abstract
 
     /**
      * Add stock item objects to products
-     *
-     * @param Mage_Catalog_Model_Resource_Product_Collection $productCollection
      */
-    public function addItemsToProducts($productCollection): static
+    public function addItemsToProducts(Mage_Catalog_Model_Resource_Product_Collection $productCollection): static
     {
         $items = $this->getItemCollection()
             ->addProductsFilter($productCollection)

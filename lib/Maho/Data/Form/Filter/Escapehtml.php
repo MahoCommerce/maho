@@ -18,19 +18,22 @@ class Escapehtml implements FilterInterface
     /**
      * Returns the result of filtering $value
      *
+     * @param string $value
      * @return string
      */
     #[\Override]
-    public function inputFilter(string $value)
+    public function inputFilter($value)
     {
         return $value;
     }
 
     /**
      * Returns the result of filtering $value
+     *
+     * @param string $value
      */
     #[\Override]
-    public function outputFilter(string $value): string
+    public function outputFilter($value): string
     {
         return htmlspecialchars((string) $value);
     }

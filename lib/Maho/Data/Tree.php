@@ -87,10 +87,7 @@ class Tree
      */
     public function copyNodeTo(\Maho\Data\Tree\Node $node, \Maho\Data\Tree\Node $parentNode, ?\Maho\Data\Tree\Node $prevNode = null): void {}
 
-    /**
-     * @param Node $node
-     */
-    public function removeNode($node): static
+    public function removeNode(\Maho\Data\Tree\Node $node): static
     {
         $this->_nodes->delete($node);
         if ($node->getParent()) {

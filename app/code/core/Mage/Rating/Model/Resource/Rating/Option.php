@@ -85,10 +85,9 @@ class Mage_Rating_Model_Resource_Rating_Option extends Mage_Core_Model_Resource_
     /**
      * Add vote
      *
-     * @param Mage_Rating_Model_Rating_Option $option
      * @return $this
      */
-    public function addVote($option): static
+    public function addVote(Mage_Rating_Model_Rating_Option $option): static
     {
         $adapter = $this->_getWriteAdapter();
         $optionData = $this->loadDataById($option->getId());

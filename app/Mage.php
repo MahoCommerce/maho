@@ -378,11 +378,10 @@ final class Mage
      *
      * @param callable $callback
      * @param array<string, mixed> $data
-     * @param string $observerName
      * @param class-string|'' $observerClass
      * @throws Mage_Core_Exception
      */
-    public static function addObserver(string $eventName, $callback, array $data = [], $observerName = '', $observerClass = ''): \Maho\Event\Collection
+    public static function addObserver(string $eventName, $callback, array $data = [], string $observerName = '', $observerClass = ''): \Maho\Event\Collection
     {
         if ($observerClass == '') {
             $observerClass = \Maho\Event\Observer::class;

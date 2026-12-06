@@ -204,10 +204,9 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Prepare additional price expression sql part
      *
-     * @param Maho\Db\Select $select
      * @return $this
      */
-    protected function _preparePriceExpressionParameters($select): static
+    protected function _preparePriceExpressionParameters(Maho\Db\Select $select): static
     {
         // prepare response object for event
         $response = new \Maho\DataObject();
@@ -240,10 +239,9 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Get price expression sql part
      *
-     * @param Maho\Db\Select $select
      * @return string
      */
-    public function getPriceExpression($select)
+    public function getPriceExpression(Maho\Db\Select $select)
     {
         if (is_null($this->_priceExpression)) {
             $this->_preparePriceExpressionParameters($select);
@@ -254,10 +252,9 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Get additional price expression sql part
      *
-     * @param Maho\Db\Select $select
      * @return string
      */
-    public function getAdditionalPriceExpression($select)
+    public function getAdditionalPriceExpression(Maho\Db\Select $select)
     {
         if (is_null($this->_additionalPriceExpression)) {
             $this->_preparePriceExpressionParameters($select);
@@ -655,10 +652,9 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Get SQL for get record count
      *
-     * @param Maho\Db\Select|null $select
      * @return Maho\Db\Select
      */
-    protected function _getSelectCountSql($select = null, bool $resetLeftJoins = true)
+    protected function _getSelectCountSql(?Maho\Db\Select $select = null, bool $resetLeftJoins = true)
     {
         $this->_renderFilters();
         $countSelect = (is_null($select))
@@ -721,7 +717,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * @param Maho\Db\Select $select
      * @return Maho\Db\Select
      */
-    protected function _buildClearSelect($select = null)
+    protected function _buildClearSelect(?Maho\Db\Select $select = null)
     {
         $select ??= clone $this->getSelect();
         $select->reset(Maho\Db\Select::ORDER);
@@ -785,10 +781,9 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Adding product count to categories collection
      *
-     * @param Mage_Eav_Model_Entity_Collection_Abstract $categoryCollection
      * @return $this
      */
-    public function addCountToCategories($categoryCollection): static
+    public function addCountToCategories(Mage_Eav_Model_Entity_Collection_Abstract $categoryCollection): static
     {
         $isAnchor    = [];
         $isNotAnchor = [];

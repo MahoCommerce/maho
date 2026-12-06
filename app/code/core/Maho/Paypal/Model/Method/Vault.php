@@ -19,6 +19,9 @@ class Maho_Paypal_Model_Method_Vault extends Maho_Paypal_Model_Method_Abstract
     #[\Override]
     protected $_canUseInternal = true;
 
+    /**
+     * @param ?Mage_Sales_Model_Quote $quote
+     */
     #[\Override]
     public function isAvailable($quote = null): bool
     {

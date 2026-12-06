@@ -246,10 +246,11 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
      * Retrieves total reviews
      *
      * @param int $entityPkValue
+     * @param bool $approvedOnly
      * @param int $storeId
      * @return string
      */
-    public function getTotalReviews($entityPkValue, bool $approvedOnly = false, $storeId = 0)
+    public function getTotalReviews($entityPkValue, $approvedOnly = false, $storeId = 0)
     {
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()
@@ -400,8 +401,10 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
 
     /**
      * Get review entity type id by code
+     *
+     * @param string $entityCode
      */
-    public function getEntityIdByCode(string $entityCode): int|false
+    public function getEntityIdByCode($entityCode): int|false
     {
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()

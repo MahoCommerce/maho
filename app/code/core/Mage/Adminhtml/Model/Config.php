@@ -129,7 +129,7 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
      * @param string $storeCode
      * @return \Maho\Simplexml\Element|void
      */
-    public function getSection(?string $sectionCode = null, ?string $websiteCode = null, ?string $storeCode = null)
+    public function getSection($sectionCode = null, $websiteCode = null, $storeCode = null)
     {
         if ($sectionCode) {
             return  $this->getSections()->$sectionCode;

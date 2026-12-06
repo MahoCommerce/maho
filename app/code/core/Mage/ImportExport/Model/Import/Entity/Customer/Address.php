@@ -427,11 +427,9 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
 
     /**
      * Is attribute contains particular data (not plain entity attribute).
-     *
-     * @param string $attrCode
      */
     #[\Override]
-    public function isAttributeParticular($attrCode): bool
+    public function isAttributeParticular(string $attrCode): bool
     {
         return isset($this->_attributes[$attrCode]) || in_array($attrCode, $this->_particularAttributes);
     }

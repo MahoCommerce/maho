@@ -57,8 +57,10 @@ class Mage_Admin_Model_Variable extends Mage_Core_Model_Abstract
 
     /**
      * Check is config directive with given path can be parsed via configDirective method
+     *
+     * @param string $path
      */
-    public function isPathAllowed(string $path): bool
+    public function isPathAllowed($path): bool
     {
         return Mage::helper('admin/variable')->isPathAllowed($path);
     }

@@ -19,9 +19,10 @@ class Mage_Rating_Model_Resource_Rating_Entity extends Mage_Core_Model_Resource_
     /**
      * Return entity_id by entityCode
      *
+     * @param string $entityCode
      * @return string
      */
-    public function getIdByCode(string $entityCode)
+    public function getIdByCode($entityCode)
     {
         $adapter = $this->_getReadAdapter();
 

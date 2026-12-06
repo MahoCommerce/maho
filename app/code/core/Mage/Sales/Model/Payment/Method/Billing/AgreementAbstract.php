@@ -28,11 +28,10 @@ abstract class Mage_Sales_Model_Payment_Method_Billing_AgreementAbstract extends
     /**
      * Check whether method is available
      *
-     * @param Mage_Sales_Model_Quote|null $quote
      * @return bool
      */
     #[\Override]
-    public function isAvailable($quote = null)
+    public function isAvailable(?Mage_Sales_Model_Quote $quote = null)
     {
         if (is_null($this->_isAvailable)) {
             if (is_object($quote) && $quote->getCustomer()) {

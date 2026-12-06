@@ -38,9 +38,10 @@ class Mage_Rating_Model_Resource_Rating_Option_Vote_Collection extends Mage_Core
     /**
      * Set EntityPk filter
      *
+     * @param int $entityId
      * @return $this
      */
-    public function setEntityPkFilter(int $entityId): static
+    public function setEntityPkFilter($entityId): static
     {
         $this->getSelect()
             ->where('entity_pk_value = ?', $entityId);

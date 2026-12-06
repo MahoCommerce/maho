@@ -129,7 +129,7 @@ class Mage_Catalog_Model_Resource_Product_Option_Collection extends Mage_Core_Mo
      * @param int $storeId
      * @return $this
      */
-    public function addValuesToResult(?int $storeId = null): static
+    public function addValuesToResult($storeId = null): static
     {
         $storeId ??= Mage::app()->getStore()->getId();
         $optionIds = [];

@@ -318,11 +318,10 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
      * Example: ('sub_total', 'SUM({{revenue}})', 'revenue')
      * For some functions like SUM use groupByAttribute.
      *
-     * @param string $expression
      * @param string|array<string, string> $fields the field of each placeholder of $expression, by placeholder name
      * @return $this
      */
-    public function addExpressionFieldToSelect(string $alias, $expression, array|string $fields): static
+    public function addExpressionFieldToSelect(string $alias, string $expression, array|string $fields): static
     {
         // validate alias
         if (!is_array($fields)) {
@@ -646,7 +645,7 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
      * @return $this
      */
     #[\Override]
-    protected function _saveCache($data, $select): static
+    protected function _saveCache(array $data, $select): static
     {
         Mage::app()->saveCache(serialize($data), $this->_getSelectCacheId($select), $this->_getCacheTags());
         return $this;
@@ -670,10 +669,12 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
      *
      * @see Mage_Core_Model_Locale::formatDateForDb()
      *
+     * @param int|string|DateTime|bool $date
+     * @param bool $withTime
      * @return string|null
      */
     #[\Deprecated(message: 'since 26.5 Use Mage::app()->getLocale()->formatDateForDb() or now() instead')]
-    public function formatDate(DateTime|bool|int|string $date, bool $withTime = true)
+    public function formatDate($date, $withTime = true)
     {
         if ($date === true) {
             return Mage::app()->getLocale()->formatDateForDb('now', $withTime);

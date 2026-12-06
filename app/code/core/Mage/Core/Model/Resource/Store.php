@@ -90,11 +90,10 @@ class Mage_Core_Model_Resource_Store extends Mage_Core_Model_Resource_Db_Abstrac
     /**
      * Update Default store for Store Group
      *
-     * @param int $groupId
      * @param int $storeId
      * @return $this
      */
-    protected function _updateGroupDefaultStore($groupId, $storeId): static
+    protected function _updateGroupDefaultStore(int $groupId, $storeId): static
     {
         $adapter    = $this->_getWriteAdapter();
 

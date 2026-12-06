@@ -73,10 +73,9 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
     /**
      * Remove indexer namespace from event
      *
-     * @param Mage_Index_Model_Event $event
      * @return $this
      */
-    protected function _resetEventNamespace($event): static
+    protected function _resetEventNamespace(Mage_Index_Model_Event $event): static
     {
         $event->setDataNamespace(null);
         $event->setProcess(null);

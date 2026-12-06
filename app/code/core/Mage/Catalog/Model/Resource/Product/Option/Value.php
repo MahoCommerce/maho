@@ -192,9 +192,10 @@ class Mage_Catalog_Model_Resource_Product_Option_Value extends Mage_Core_Model_R
     /**
      * Delete values by option id
      *
+     * @param int|string $optionId
      * @return $this
      */
-    public function deleteValue(int|string $optionId): static
+    public function deleteValue($optionId): static
     {
         $statement = $this->_getReadAdapter()->select()
             ->from($this->getTable('catalog/product_option_type_value'))

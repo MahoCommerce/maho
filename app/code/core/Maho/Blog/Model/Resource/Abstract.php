@@ -15,6 +15,9 @@ abstract class Maho_Blog_Model_Resource_Abstract extends Mage_Eav_Model_Entity_A
     /**
      * The value tables have a unique key on (entity_id, attribute_id, store_id). Without store_id
      * in the row, SQLite and PostgreSQL do not find that key, so the update of a value fails.
+     *
+     * @param Maho\DataObject $object
+     * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
      */
     #[\Override]
     protected function _saveAttribute($object, $attribute, mixed $value)

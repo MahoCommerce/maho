@@ -1449,7 +1449,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      * @param \Maho\DataObject|null $additionalData Any additional data, that caller would like to store
      * @return $this
      */
-    public function addErrorInfo(string $type = 'error', ?string $origin = null, ?int $code = null, ?string $message = null, ?Maho\DataObject $additionalData = null): static
+    public function addErrorInfo($type = 'error', ?string $origin = null, ?int $code = null, $message = null, ?Maho\DataObject $additionalData = null): static
     {
         $this->_errorInfoGroups[$type] ??= Mage::getModel('sales/status_list');
 

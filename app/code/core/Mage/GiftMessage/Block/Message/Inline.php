@@ -237,10 +237,9 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
     /**
      * Check availability of giftmessages for specified entity item
      *
-     * @param Mage_Sales_Model_Quote_Item $item
      * @return bool|int
      */
-    public function isItemMessagesAvailable($item)
+    public function isItemMessagesAvailable(Mage_Sales_Model_Quote_Item $item)
     {
         return Mage::helper('giftmessage/message')->isMessagesAvailable('item', $item);
     }

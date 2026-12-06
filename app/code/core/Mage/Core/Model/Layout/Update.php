@@ -395,10 +395,9 @@ class Mage_Core_Model_Layout_Update
      * @param string $area
      * @param string $package
      * @param string $theme
-     * @param int|null $storeId
      * @return SimpleXMLElement
      */
-    public function getFileLayoutUpdatesXml($area, $package, $theme, $storeId = null): \SimpleXMLElement|false
+    public function getFileLayoutUpdatesXml($area, $package, $theme, ?int $storeId = null): \SimpleXMLElement|false
     {
         $storeId ??= Mage::app()->getStore()->getId();
         /** @var Mage_Core_Model_Design_Package $design */

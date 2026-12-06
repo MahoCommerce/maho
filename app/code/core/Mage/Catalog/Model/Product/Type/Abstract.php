@@ -457,11 +457,10 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
     /**
      * Process custom defined options for product
      *
-     * @param Mage_Catalog_Model_Product $product
      * @param string $processMode
      * @return array<int, int|string> the value of each custom option by option ID
      */
-    protected function _prepareOptions(\Maho\DataObject $buyRequest, $product, $processMode)
+    protected function _prepareOptions(\Maho\DataObject $buyRequest, Mage_Catalog_Model_Product $product, $processMode)
     {
         $transport = new stdClass();
         $transport->options = [];
@@ -588,7 +587,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      *
      * @param Mage_Catalog_Model_Product $product
      */
-    protected function _removeNotApplicableAttributes($product = null): void
+    protected function _removeNotApplicableAttributes(?Mage_Catalog_Model_Product $product = null): void
     {
         $product    = $this->getProduct($product);
         $eavConfig  = Mage::getSingleton('eav/config');
@@ -672,7 +671,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * @param Mage_Catalog_Model_Product $product
      * @return bool
      */
-    public function isComposite($product = null)
+    public function isComposite(?Mage_Catalog_Model_Product $product = null)
     {
         return $this->_isComposite;
     }
@@ -800,10 +799,9 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
     /**
      * Retrieve store filter for associated products
      *
-     * @param Mage_Catalog_Model_Product|null $product
      * @return Mage_Core_Model_Store|int|null
      */
-    public function getStoreFilter($product = null)
+    public function getStoreFilter(?Mage_Catalog_Model_Product $product = null)
     {
         $cacheKey = '_cache_instance_store_filter';
         return $this->getProduct($product)->getData($cacheKey);

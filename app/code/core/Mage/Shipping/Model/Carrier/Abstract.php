@@ -481,7 +481,7 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
      *  @param float|null $weight Weight in someone measure
      *  @return float Weight in pounds
      */
-    public function convertWeightToLbs($weight)
+    public function convertWeightToLbs(?float $weight)
     {
         return $weight;
     }

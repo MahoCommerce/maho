@@ -126,7 +126,13 @@ class Maho_PrivacyCenter_Block_Adminhtml_Request_Grid extends Mage_Adminhtml_Blo
         return parent::_prepareColumns();
     }
 
-    public function decorateCustomer(?string $value, Maho_PrivacyCenter_Model_Request $row, Mage_Adminhtml_Block_Widget_Grid_Column $column, bool $isExport): string
+    /**
+     * @param string|null $value
+     * @param Maho_PrivacyCenter_Model_Request $row
+     * @param Mage_Adminhtml_Block_Widget_Grid_Column $column
+     * @param bool $isExport
+     */
+    public function decorateCustomer($value, $row, $column, $isExport): string
     {
         if (!$row->getCustomerId()) {
             return $isExport ? '' : Mage::helper('privacycenter')->__('Guest');
@@ -151,7 +157,13 @@ class Maho_PrivacyCenter_Block_Adminhtml_Request_Grid extends Mage_Adminhtml_Blo
             ->modify(sprintf('+%d days', Maho_PrivacyCenter_Helper_Data::RESPONSE_DAYS));
     }
 
-    public function decorateReplyBy(?string $value, Maho_PrivacyCenter_Model_Request $row, Mage_Adminhtml_Block_Widget_Grid_Column $column, bool $isExport): string
+    /**
+     * @param string|null $value
+     * @param Request $row
+     * @param Mage_Adminhtml_Block_Widget_Grid_Column $column
+     * @param bool $isExport
+     */
+    public function decorateReplyBy($value, $row, $column, $isExport): string
     {
         $replyBy = $this->getReplyBy($row);
         if ($replyBy === null) {

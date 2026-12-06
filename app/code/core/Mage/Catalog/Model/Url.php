@@ -666,10 +666,9 @@ class Mage_Catalog_Model_Url
      *
      * @param int $storeId
      * @param string $idPath
-     * @param string $urlKey
      * @return string
      */
-    public function getUnusedPathByUrlKey($storeId, string $requestPath, $idPath, $urlKey)
+    public function getUnusedPathByUrlKey($storeId, string $requestPath, $idPath, string $urlKey)
     {
         if (str_contains($idPath, 'product')) {
             $suffix = $this->getProductUrlSuffix($storeId);
@@ -920,7 +919,7 @@ class Mage_Catalog_Model_Url
      * @throws Mage_Core_Exception
      * @return string
      */
-    public function generatePath(string $type = 'target', $product = null, $category = null, ?string $parentPath = null)
+    public function generatePath(string $type = 'target', ?Maho\DataObject $product = null, ?Maho\DataObject $category = null, ?string $parentPath = null)
     {
         if (!$product && !$category) {
             Mage::throwException(Mage::helper('core')->__('Please specify either a category or a product, or both.'));

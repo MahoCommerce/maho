@@ -106,9 +106,10 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction_Collection extends Mag
     /**
      * Order ID filter setter
      *
+     * @param int $orderId
      * @return $this
      */
-    public function addOrderIdFilter(int $orderId): static
+    public function addOrderIdFilter($orderId): static
     {
         $this->_orderId = (int) $orderId;
         return $this;

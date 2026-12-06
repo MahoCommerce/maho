@@ -264,9 +264,10 @@ class Mage_Catalog_Model_Resource_Product_Option extends Mage_Core_Model_Resourc
     /**
      * Delete prices
      *
+     * @param int|string $optionId
      * @return $this
      */
-    public function deletePrices(int|string $optionId): static
+    public function deletePrices($optionId): static
     {
         $this->_getWriteAdapter()->delete(
             $this->getTable('catalog/product_option_price'),
@@ -281,9 +282,10 @@ class Mage_Catalog_Model_Resource_Product_Option extends Mage_Core_Model_Resourc
     /**
      * Delete titles
      *
+     * @param int|string $optionId
      * @return $this
      */
-    public function deleteTitles(int|string $optionId): static
+    public function deleteTitles($optionId): static
     {
         $this->_getWriteAdapter()->delete(
             $this->getTable('catalog/product_option_title'),

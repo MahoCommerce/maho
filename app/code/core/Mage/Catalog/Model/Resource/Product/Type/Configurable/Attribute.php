@@ -84,10 +84,9 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute extends Ma
     /**
      * Save Options prices (Depends from price save scope)
      *
-     * @param Mage_Catalog_Model_Product_Type_Configurable_Attribute $attribute
      * @return $this
      */
-    public function savePrices($attribute): static
+    public function savePrices(Mage_Catalog_Model_Product_Type_Configurable_Attribute $attribute): static
     {
         $write      = $this->_getWriteAdapter();
         // define website id scope

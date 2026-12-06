@@ -85,7 +85,7 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
      *
      * @param \Maho\Filter\Template $renderer the processor that will render this content
      */
-    public static function getDirectivePattern($renderer): string
+    public static function getDirectivePattern(Maho\Filter\Template $renderer): string
     {
         $keywords = array_filter(
             self::DIRECTIVE_KEYWORDS,

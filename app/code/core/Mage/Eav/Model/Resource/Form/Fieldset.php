@@ -94,10 +94,9 @@ class Mage_Eav_Model_Resource_Form_Fieldset extends Mage_Core_Model_Resource_Db_
     /**
      * Retrieve fieldset labels for stores
      *
-     * @param Mage_Eav_Model_Form_Fieldset $object
      * @return array<int|string, string> The labels by store ID
      */
-    public function getLabels($object)
+    public function getLabels(Mage_Eav_Model_Form_Fieldset $object)
     {
         $objectId = $object->getId();
         if (!$objectId) {

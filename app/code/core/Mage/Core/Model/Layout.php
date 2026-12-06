@@ -383,9 +383,10 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
     /**
      * Save block in blocks registry
      *
+     * @param string $name
      * @return $this
      */
-    public function setBlock(string $name, Mage_Core_Block_Abstract $block): static
+    public function setBlock($name, Mage_Core_Block_Abstract $block): static
     {
         $this->_blocks[$name] = $block;
         return $this;
@@ -394,9 +395,10 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
     /**
      * Remove block from registry
      *
+     * @param string $name
      * @return $this
      */
-    public function unsetBlock(string $name): static
+    public function unsetBlock($name): static
     {
         unset($this->_blocks[$name]);
         return $this;
@@ -540,10 +542,11 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
     }
 
     /**
+     * @param string $type
      * @return Mage_Core_Block_Abstract|stdClass
      * @throws Mage_Core_Exception
      */
-    public function getBlockSingleton(string $type)
+    public function getBlockSingleton($type)
     {
         if (!isset($this->_helpers[$type])) {
             $className = Mage::getConfig()->getBlockClassName($type);

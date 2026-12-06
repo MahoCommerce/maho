@@ -54,11 +54,8 @@ class Mage_Sales_Model_Quote_Address_Total_Subtotal extends Mage_Sales_Model_Quo
 
     /**
      * Address item initialization
-     *
-     * @param Mage_Sales_Model_Quote_Address $address
-     * @param Mage_Sales_Model_Quote_Item $item
      */
-    protected function _initItem($address, $item): bool
+    protected function _initItem(Mage_Sales_Model_Quote_Address $address, Mage_Sales_Model_Quote_Item $item): bool
     {
         $product = $item->getProduct();
         $product->setCustomerGroupId($item->getQuote()->getCustomerGroupId());
@@ -102,10 +99,9 @@ class Mage_Sales_Model_Quote_Address_Total_Subtotal extends Mage_Sales_Model_Quo
     /**
      * Remove item
      *
-     * @param  Mage_Core_Model_Abstract $item
      * @return $this
      */
-    protected function _removeItem(Mage_Sales_Model_Quote_Address $address, $item): static
+    protected function _removeItem(Mage_Sales_Model_Quote_Address $address, Mage_Core_Model_Abstract $item): static
     {
         if ($item instanceof Mage_Sales_Model_Quote_Item && $address->getQuote()) {
             $address->getQuote()->removeItem($item->getId());

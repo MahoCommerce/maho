@@ -52,10 +52,9 @@ class Mage_Shipping_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Shipping tracking popup URL getter
      *
-     * @param Mage_Sales_Model_Abstract $model
      * @return string
      */
-    public function getTrackingPopupUrlBySalesModel($model)
+    public function getTrackingPopupUrlBySalesModel(Mage_Sales_Model_Abstract $model)
     {
         if ($model instanceof Mage_Sales_Model_Order) {
             return $this->_getTrackingUrl('order_id', $model);

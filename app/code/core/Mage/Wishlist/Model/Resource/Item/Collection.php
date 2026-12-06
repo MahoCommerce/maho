@@ -413,9 +413,10 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
     /**
      * Adds filter on product name
      *
+     * @param string $productName
      * @return $this
      */
-    public function addProductNameFilter(string $productName): static
+    public function addProductNameFilter($productName): static
     {
         $this->_joinProductNameTable();
         $this->getSelect()

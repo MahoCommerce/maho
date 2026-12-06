@@ -92,9 +92,11 @@ class Mage_Core_Model_Encryption
     /**
      * Validate hash against hashing method (with or without salt)
      *
+     * @param string $password
+     * @param string $hash
      * @throws Exception
      */
-    public function validateHash(#[\SensitiveParameter] string $password, #[\SensitiveParameter] string $hash): bool
+    public function validateHash(#[\SensitiveParameter] $password, #[\SensitiveParameter] $hash): bool
     {
         if (strlen($password) > self::MAXIMUM_PASSWORD_LENGTH) {
             return false;
@@ -109,9 +111,11 @@ class Mage_Core_Model_Encryption
     /**
      * Validate hash by specified version
      *
+     * @param string $password
+     * @param string $hash
      * @param int $version
      */
-    public function validateHashByVersion(#[\SensitiveParameter] string $password, #[\SensitiveParameter] string $hash, $version = self::HASH_VERSION_MD5): bool
+    public function validateHashByVersion(#[\SensitiveParameter] $password, #[\SensitiveParameter] $hash, $version = self::HASH_VERSION_MD5): bool
     {
         if ($version == self::HASH_VERSION_LATEST) {
             return password_verify($password, $hash);

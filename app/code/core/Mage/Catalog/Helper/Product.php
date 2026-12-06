@@ -349,11 +349,9 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
      * Prepares product options by buyRequest: retrieves values and assigns them as default.
      * Also parses and adds product management related values - e.g. qty
      *
-     * @param  Mage_Catalog_Model_Product $product
-     * @param \Maho\DataObject $buyRequest
      * @return $this
      */
-    public function prepareProductOptions($product, $buyRequest): static
+    public function prepareProductOptions(Mage_Catalog_Model_Product $product, Maho\DataObject $buyRequest): static
     {
         $optionValues = $product->processBuyRequest($buyRequest);
         $optionValues->setQty($buyRequest->getQty());
@@ -470,10 +468,9 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
     /**
      * Gets minimal sales quantity
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return float|null
      */
-    public function getMinimalQty($product): int|float|null
+    public function getMinimalQty(Mage_Catalog_Model_Product $product): int|float|null
     {
         $stockItem = $product->getStockItem();
         if ($stockItem && $stockItem->getMinSaleQty()) {
@@ -486,10 +483,9 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
      * Get default qty - either as preconfigured, or as 1.
      * Also restricts it by minimal qty.
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return int|float
      */
-    public function getDefaultQty($product)
+    public function getDefaultQty(Mage_Catalog_Model_Product $product)
     {
         $qty = $this->getMinimalQty($product);
         $configQty = $product->getPreconfiguredValues()->getQty();
