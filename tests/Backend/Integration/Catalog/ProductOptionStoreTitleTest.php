@@ -32,6 +32,10 @@ beforeEach(function (): void {
 });
 
 afterEach(function (): void {
+    // A test that beforeEach skips has nothing to clean up
+    if (!isset($this->flags)) {
+        return;
+    }
     foreach (array_diff(optionStoreTitleOptionIds($this->productId), $this->before) as $optionId) {
         Mage::getModel('catalog/product_option')->load($optionId)->delete();
     }
