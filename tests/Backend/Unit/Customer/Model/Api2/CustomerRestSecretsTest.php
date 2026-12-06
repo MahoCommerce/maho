@@ -16,7 +16,7 @@ function customerRestResource(mixed $filter = null): Mage_Customer_Model_Api2_Cu
         public mixed $testFilter = null;
 
         #[\Override]
-        public function getFilter(): mixed
+        public function getFilter()
         {
             return $this->testFilter;
         }

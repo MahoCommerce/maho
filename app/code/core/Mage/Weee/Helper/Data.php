@@ -751,8 +751,10 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
      * Calculate row weee amount for an order, invoice or credit memo item
      * The returned value may contain discount if the discount is not included in
      * the discount for subtotal
+     *
+     * @param mixed $item
      */
-    public function getRowWeeeAmountAfterDiscount(mixed $item): float
+    public function getRowWeeeAmountAfterDiscount($item): float
     {
         return $this->getDiscountedRowAmount($item, 'row_amount', 'weee_discount');
     }
@@ -761,8 +763,10 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
      * Calculate base row weee amount for an order, invoice or credit memo item
      * The returned value may contain discount if the discount is not included in
      * the discount for subtotal
+     *
+     * @param mixed $item
      */
-    public function getBaseRowWeeeAmountAfterDiscount(mixed $item): float
+    public function getBaseRowWeeeAmountAfterDiscount($item): float
     {
         return $this->getDiscountedRowAmount($item, 'base_row_amount', 'base_weee_discount');
     }

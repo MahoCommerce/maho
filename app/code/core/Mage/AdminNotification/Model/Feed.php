@@ -91,7 +91,7 @@ class Mage_AdminNotification_Model_Feed extends Mage_Core_Model_Abstract
      *
      * @return string|false
      */
-    public function getLastUpdate(): mixed
+    public function getLastUpdate()
     {
         return Mage::app()->loadCache('admin_notifications_lastcheck');
     }

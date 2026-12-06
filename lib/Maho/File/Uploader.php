@@ -454,9 +454,10 @@ class Uploader
     /**
      * Used to set {@link _allowCreateFolders} value
      *
+     * @param mixed $flag
      * @access public
      */
-    public function setAllowCreateFolders(mixed $flag): static
+    public function setAllowCreateFolders($flag): static
     {
         $this->_allowCreateFolders = $flag;
         return $this;
@@ -465,9 +466,10 @@ class Uploader
     /**
      * Used to set {@link _allowRenameFiles} value
      *
+     * @param mixed $flag
      * @access public
      */
-    public function setAllowRenameFiles(mixed $flag): static
+    public function setAllowRenameFiles($flag): static
     {
         $this->_allowRenameFiles = $flag;
         return $this;
@@ -476,9 +478,10 @@ class Uploader
     /**
      * Used to set {@link _enableFilesDispersion} value
      *
+     * @param mixed $flag
      * @access public
      */
-    public function setFilesDispersion(mixed $flag): static
+    public function setFilesDispersion($flag): static
     {
         $this->_enableFilesDispersion = $flag;
         return $this;
@@ -486,8 +489,10 @@ class Uploader
 
     /**
      * Filenames Case-sensitivity  setter
+     *
+     * @param mixed $flag
      */
-    public function setFilenamesCaseSensitivity(mixed $flag): static
+    public function setFilenamesCaseSensitivity($flag): static
     {
         $this->_caseInsensitiveFilenames = $flag;
         return $this;

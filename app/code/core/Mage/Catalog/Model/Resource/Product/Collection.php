@@ -352,9 +352,10 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Add collection filters by identifiers
      *
+     * @param mixed $productId
      * @return $this
      */
-    public function addIdFilter(mixed $productId, bool $exclude = false): static
+    public function addIdFilter($productId, bool $exclude = false): static
     {
         if (empty($productId)) {
             $this->_setIsLoaded(true);

@@ -93,9 +93,11 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
     /**
      * Set date range
      *
+     * @param mixed $from
+     * @param mixed $to
      * @return $this
      */
-    public function setDateRange(mixed $from = null, mixed $to = null): static
+    public function setDateRange($from = null, $to = null): static
     {
         $this->_from = $from;
         $this->_to   = $to;

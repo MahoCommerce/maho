@@ -143,8 +143,10 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
     /**
      * Do return of shipment
      * Implementation must be in overridden method
+     *
+     * @param mixed $request
      */
-    public function returnOfShipment(mixed $request): \Maho\DataObject
+    public function returnOfShipment($request): \Maho\DataObject
     {
         return new \Maho\DataObject();
     }
@@ -620,8 +622,10 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
 
     /**
      * Used to call debug method from not Payment Method context
+     *
+     * @param mixed $debugData
      */
-    public function debugData(mixed $debugData): void
+    public function debugData($debugData): void
     {
         $this->_debug($debugData);
     }

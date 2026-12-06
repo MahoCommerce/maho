@@ -187,9 +187,10 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
     /**
      * Add status filter
      *
+     * @param mixed $status
      * @return $this
      */
-    public function addStatusFilter(mixed $status): static
+    public function addStatusFilter($status): static
     {
         $this->getSelect()
             ->where('rt.status_id = ?', $status);

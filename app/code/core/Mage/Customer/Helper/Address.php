@@ -55,9 +55,10 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
     public function getCreateUrl(): void {}
 
     /**
+     * @param mixed $renderer
      * @return mixed
      */
-    public function getRenderer(mixed $renderer)
+    public function getRenderer($renderer)
     {
         if (is_string($renderer) && $className = Mage::getConfig()->getBlockClassName($renderer)) {
             return new $className();

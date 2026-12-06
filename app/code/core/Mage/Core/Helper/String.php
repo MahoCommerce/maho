@@ -565,8 +565,10 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
 
     /**
      * Detect serialization of data Array or Object
+     *
+     * @param mixed $data
      */
-    public function isSerializedArrayOrObject(mixed $data): bool
+    public function isSerializedArrayOrObject($data): bool
     {
         if (is_string($data) && json_validate($data)) {
             return $data[0] === '{' || $data[0] === '[';

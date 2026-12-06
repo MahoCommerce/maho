@@ -696,9 +696,10 @@ XML;
     /**
      * Encode the mixed $valueToEncode into the JSON format
      *
+     * @param mixed $valueToEncode
      * @throws JsonException
      */
-    public function jsonEncode(mixed $valueToEncode): string
+    public function jsonEncode($valueToEncode): string
     {
         return json_encode($valueToEncode, JSON_THROW_ON_ERROR);
     }
@@ -711,9 +712,10 @@ XML;
      *
      * @param string $encodedValue
      * @param bool $associative When true, JSON objects will be returned as associative arrays
+     * @return mixed
      * @throws JsonException
      */
-    public function jsonDecode($encodedValue, $associative = true): mixed
+    public function jsonDecode($encodedValue, $associative = true)
     {
         $encodedValue = match ($encodedValue) {
             null => 'null',
@@ -842,9 +844,10 @@ XML;
     /**
      * UnEscapes CSV data
      *
+     * @param mixed $data
      * @return mixed array
      */
-    public function unEscapeCSVData(mixed $data)
+    public function unEscapeCSVData($data)
     {
         if (is_array($data) && Mage::getStoreConfigFlag(Mage_ImportExport_Model_Export_Adapter_Csv::CONFIG_ESCAPING_FLAG)) {
             foreach ($data as $key => $value) {

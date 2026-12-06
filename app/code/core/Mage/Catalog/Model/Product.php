@@ -944,7 +944,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      *
      * @return float
      */
-    public function getMinimalPrice(): mixed
+    public function getMinimalPrice()
     {
         return max($this->_getData('minimal_price'), 0);
     }
@@ -1640,7 +1640,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      * @param mixed  $value New attribute value
      * @param int    $store Store ID
      */
-    public function addAttributeUpdate(string $code, mixed $value, int $store): void
+    public function addAttributeUpdate(string $code, $value, int $store): void
     {
         $oldValue = $this->getData($code);
         $oldStore = $this->getStoreId();

@@ -35,8 +35,10 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
 
     /**
      * Saves flag
+     *
+     * @param mixed $value
      */
-    protected function _setFlagData(string $code, mixed $value = null): Mage_Reports_Model_Resource_Report_Abstract
+    protected function _setFlagData(string $code, $value = null): Mage_Reports_Model_Resource_Report_Abstract
     {
         $this->_getFlag()
             ->setReportFlagCode($code)
@@ -308,10 +310,12 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
      * Retrieve query for attribute with timezone conversion
      *
      * @param string|array<string, string> $table The table name, or the table name keyed by its alias
+     * @param mixed $from
+     * @param mixed $to
      * @param bool $keepTime keep the time of the shifted value, for a report by hour; SQLite and PostgreSQL drop it otherwise
      * @return string
      */
-    public function getStoreTZOffsetQuery(string|array $table, string $column, mixed $from = null, mixed $to = null, Mage_Core_Model_Store|int|string|null $store = null, bool $keepTime = false)
+    public function getStoreTZOffsetQuery(string|array $table, string $column, $from = null, $to = null, Mage_Core_Model_Store|int|string|null $store = null, bool $keepTime = false)
     {
         $column = $this->_getWriteAdapter()->quoteIdentifier($column);
 
@@ -357,9 +361,11 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
     /**
      * Return the periods of each offset from UTC of $timezone between $from and $to, keyed by the offset in seconds
      *
+     * @param mixed $from
+     * @param mixed $to
      * @return array<int, list<array{from: \Maho\Db\Expr, to: \Maho\Db\Expr}>>
      */
-    protected function _getTZOffsetTransitions(string $timezone, mixed $from = null, mixed $to = null): array
+    protected function _getTZOffsetTransitions(string $timezone, $from = null, $to = null): array
     {
         $tzTransitions = [];
         try {

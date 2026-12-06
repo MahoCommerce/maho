@@ -60,9 +60,10 @@ abstract class Mage_Core_Helper_Abstract
     /**
      * Saving cache
      *
+     * @param mixed $data
      * @param list<string> $tags
      */
-    protected function _saveCache(mixed $data, string $id, array $tags = [], ?int $lifeTime = null): Mage_Core_Helper_Abstract
+    protected function _saveCache($data, string $id, array $tags = [], ?int $lifeTime = null): Mage_Core_Helper_Abstract
     {
         Mage::app()->saveCache($data, $id, $tags, $lifeTime);
         return $this;

@@ -40,9 +40,11 @@ class Mage_Sales_Model_Resource_Report_Refunded extends Mage_Sales_Model_Resourc
     /**
      * Aggregate refunded data by order created at as period
      *
+     * @param mixed $from
+     * @param mixed $to
      * @return $this
      */
-    protected function _aggregateByOrderCreatedAt(mixed $from, mixed $to): static
+    protected function _aggregateByOrderCreatedAt($from, $to): static
     {
         $table       = $this->getTable('sales/refunded_aggregated_order');
         $sourceTable = $this->getTable('sales/order');
@@ -132,9 +134,11 @@ class Mage_Sales_Model_Resource_Report_Refunded extends Mage_Sales_Model_Resourc
     /**
      * Aggregate refunded data by creditmemo created at as period
      *
+     * @param mixed $from
+     * @param mixed $to
      * @return $this
      */
-    protected function _aggregateByRefundCreatedAt(mixed $from, mixed $to): static
+    protected function _aggregateByRefundCreatedAt($from, $to): static
     {
         $table       = $this->getTable('sales/refunded_aggregated');
         $sourceTable = $this->getTable('sales/creditmemo');

@@ -59,7 +59,7 @@ class Mage_Api_Model_Wsdl_Config extends Mage_Api_Model_Wsdl_Config_Base
      * @return bool|mixed
      */
     #[\Override]
-    protected function _loadCache($id): mixed
+    protected function _loadCache($id)
     {
         return Mage::app()->loadCache($id);
     }

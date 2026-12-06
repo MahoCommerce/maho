@@ -55,7 +55,10 @@ abstract class Io implements IoInterface
         return '/';
     }
 
-    public function getCleanPath(mixed $path): string
+    /**
+     * @param mixed $path
+     */
+    public function getCleanPath($path): string
     {
         if (empty($path)) {
             return './';

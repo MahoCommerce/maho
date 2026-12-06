@@ -286,7 +286,7 @@ class Mage_Oauth_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @return string|null
      */
-    public function getOauthToken(): mixed
+    public function getOauthToken()
     {
         return $this->_getRequest()->getParam('oauth_token');
     }

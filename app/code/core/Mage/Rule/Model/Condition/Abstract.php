@@ -699,7 +699,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
      * @param   mixed $validatedValue product attribute value
      * @return  bool
      */
-    public function validateAttribute(mixed $validatedValue)
+    public function validateAttribute($validatedValue)
     {
         if (is_object($validatedValue)) {
             return false;

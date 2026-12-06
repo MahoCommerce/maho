@@ -67,10 +67,11 @@ class Mage_Directory_Model_Resource_Country_Collection extends Mage_Core_Model_R
      * falls back to general/country/allow if the shipping list is empty.
      * For any other $type (null, 'billing', etc.) the existing allow list is used.
      *
+     * @param mixed $store
      * @param string|null $type Address type — 'shipping' to use the dedicated shipping country list
      * @return $this
      */
-    public function loadByStore(mixed $store = null, ?string $type = null): static
+    public function loadByStore($store = null, ?string $type = null): static
     {
         $configPath = 'general/country/allow';
 

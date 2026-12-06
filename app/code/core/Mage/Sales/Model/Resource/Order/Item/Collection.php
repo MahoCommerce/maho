@@ -73,9 +73,10 @@ class Mage_Sales_Model_Resource_Order_Item_Collection extends Mage_Sales_Model_R
     /**
      * Set filter by item id
      *
+     * @param mixed $item
      * @return $this
      */
-    public function addIdFilter(mixed $item): static
+    public function addIdFilter($item): static
     {
         if (is_array($item)) {
             $this->addFieldToFilter('item_id', ['in' => $item]);

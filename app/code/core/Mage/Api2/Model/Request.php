@@ -157,8 +157,10 @@ class Mage_Api2_Model_Request extends Mage_Core_Controller_Request_Http
 
     /**
      * Get filter settings passed by API user
+     *
+     * @return mixed
      */
-    public function getFilter(): mixed
+    public function getFilter()
     {
         return $this->getQuery(self::QUERY_PARAM_FILTER);
     }
@@ -197,32 +199,40 @@ class Mage_Api2_Model_Request extends Mage_Core_Controller_Request_Http
 
     /**
      * Get sort order direction requested by API user
+     *
+     * @return mixed
      */
-    public function getOrderDirection(): mixed
+    public function getOrderDirection()
     {
         return $this->getQuery(self::QUERY_PARAM_ORDER_DIR);
     }
 
     /**
      * Get sort order field requested by API user
+     *
+     * @return mixed
      */
-    public function getOrderField(): mixed
+    public function getOrderField()
     {
         return $this->getQuery(self::QUERY_PARAM_ORDER_FIELD);
     }
 
     /**
      * Retrieve page number requested by API user
+     *
+     * @return mixed
      */
-    public function getPageNumber(): mixed
+    public function getPageNumber()
     {
         return $this->getQuery(self::QUERY_PARAM_PAGE_NUM);
     }
 
     /**
      * Retrieve page size requested by API user
+     *
+     * @return mixed
      */
-    public function getPageSize(): mixed
+    public function getPageSize()
     {
         return $this->getQuery(self::QUERY_PARAM_PAGE_SIZE);
     }

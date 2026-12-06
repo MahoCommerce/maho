@@ -854,9 +854,10 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
      * Retrieve attribute source value for search
      *
      * @param int $attributeId
+     * @param mixed $value
      * @return mixed
      */
-    protected function _getAttributeValue($attributeId, mixed $value, int $storeId)
+    protected function _getAttributeValue($attributeId, $value, int $storeId)
     {
         $attribute = $this->_getSearchableAttribute($attributeId);
         if (!$attribute->getIsSearchable()) {

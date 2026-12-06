@@ -108,9 +108,10 @@ class Mage_Catalog_Model_Resource_Product_Link extends Mage_Core_Model_Resource_
     /**
      * Prepare link attribute value by attribute type
      *
+     * @param mixed $value
      * @return mixed
      */
-    protected function _prepareAttributeValue(string $type, mixed $value)
+    protected function _prepareAttributeValue(string $type, $value)
     {
         if ($type == 'int') {
             $value = (int) $value;

@@ -120,9 +120,10 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
     /**
      * Load compare item by product
      *
+     * @param mixed $product
      * @return $this
      */
-    public function loadByProduct(mixed $product): static
+    public function loadByProduct($product): static
     {
         $this->_getResource()->loadByProduct($this, $product);
         return $this;
@@ -131,9 +132,10 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
     /**
      * Set product data
      *
+     * @param mixed $product
      * @return $this
      */
-    public function addProductData(mixed $product): static
+    public function addProductData($product): static
     {
         if ($product instanceof Mage_Catalog_Model_Product) {
             $this->setProductId($product->getId());

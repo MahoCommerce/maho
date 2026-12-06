@@ -31,10 +31,12 @@ class Mage_Tax_Model_Resource_Report_Tax_Createdat extends Mage_Reports_Model_Re
     /**
      * Aggregate Tax data by orders
      *
+     * @param mixed $from
+     * @param mixed $to
      * @throws Exception
      * @return $this
      */
-    protected function _aggregateByOrder(string $aggregationField, mixed $from, mixed $to): static
+    protected function _aggregateByOrder(string $aggregationField, $from, $to): static
     {
         // convert input dates to UTC to be comparable with DATETIME fields in DB
         $from = $this->_dateToUtc($from);

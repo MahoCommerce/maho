@@ -193,9 +193,10 @@ class Mage_Catalog_Model_Resource_Product_Option_Collection extends Mage_Core_Mo
     /**
      * Add filtering by option ids
      *
+     * @param mixed $optionIds
      * @return $this
      */
-    public function addIdsToFilter(mixed $optionIds): static
+    public function addIdsToFilter($optionIds): static
     {
         $this->addFieldToFilter('main_table.option_id', $optionIds);
         return $this;

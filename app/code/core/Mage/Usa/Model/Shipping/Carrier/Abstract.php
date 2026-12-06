@@ -336,9 +336,11 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
 
     /**
      * Do request to RMA shipment
+     *
+     * @param $request
      */
     #[\Override]
-    public function returnOfShipment(mixed $request): \Maho\DataObject
+    public function returnOfShipment($request): \Maho\DataObject
     {
         $request->setIsReturn(true);
         $packages = $request->getPackages();

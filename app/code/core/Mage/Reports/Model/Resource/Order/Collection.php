@@ -27,9 +27,10 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
     /**
      * Check range for live mode
      *
+     * @param mixed $range
      * @return $this
      */
-    public function checkIsLive(mixed $range): static
+    public function checkIsLive($range): static
     {
         $this->_isLive = (bool) !Mage::getStoreConfig('sales/dashboard/use_aggregated_data');
         return $this;
@@ -211,8 +212,10 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
      * Retrieve query for attribute with timezone conversion
      *
      * @param string $range
+     * @param mixed $from
+     * @param mixed $to
      */
-    protected function _getTZRangeOffsetExpression($range, string $attribute, mixed $from = null, mixed $to = null): string
+    protected function _getTZRangeOffsetExpression($range, string $attribute, $from = null, $to = null): string
     {
         return str_replace(
             '{{attribute}}',

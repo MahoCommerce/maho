@@ -19,10 +19,11 @@ class Mage_Usa_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Convert weight in different measure types
      *
+     * @param  mixed $value
      * @param  string $sourceWeightMeasure
      * @param  string $toWeightMeasure
      */
-    public function convertMeasureWeight(mixed $value, $sourceWeightMeasure, $toWeightMeasure): ?float
+    public function convertMeasureWeight($value, $sourceWeightMeasure, $toWeightMeasure): ?float
     {
         if ($value) {
             $mass = new Mass($value, $sourceWeightMeasure);
@@ -34,10 +35,11 @@ class Mage_Usa_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Convert dimensions in different measure types
      *
+     * @param  mixed $value
      * @param  string $sourceDimensionMeasure
      * @param  string $toDimensionMeasure
      */
-    public function convertMeasureDimension(mixed $value, $sourceDimensionMeasure, $toDimensionMeasure): ?float
+    public function convertMeasureDimension($value, $sourceDimensionMeasure, $toDimensionMeasure): ?float
     {
         if ($value) {
             $length = new Length($value, $sourceDimensionMeasure);

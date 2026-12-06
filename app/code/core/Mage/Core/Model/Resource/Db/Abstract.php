@@ -535,9 +535,10 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
     /**
      * Prepare value for save
      *
+     * @param mixed $value
      * @return mixed
      */
-    protected function _prepareValueForSave(mixed $value, string $type)
+    protected function _prepareValueForSave($value, string $type)
     {
         return $this->_prepareTableValueForSave($value, $type);
     }

@@ -165,8 +165,9 @@ abstract class Mage_Core_Model_Resource_Abstract
      * Unserialize \Maho\DataObject field in an object
      *
      * @param string $field
+     * @param mixed $defaultValue
      */
-    protected function _unserializeField(\Maho\DataObject $object, $field, mixed $defaultValue = null): void
+    protected function _unserializeField(\Maho\DataObject $object, $field, $defaultValue = null): void
     {
         $value = $object->getData($field);
         if (empty($value)) {
@@ -228,10 +229,11 @@ abstract class Mage_Core_Model_Resource_Abstract
     /**
      * Prepare value for save
      *
+     * @param mixed $value
      * @param string $type
      * @return mixed
      */
-    protected function _prepareTableValueForSave(mixed $value, $type)
+    protected function _prepareTableValueForSave($value, $type)
     {
         if ($type == 'decimal' || $type == 'numeric' || $type == 'float') {
             return Mage::app()->getLocale()->getNumber($value);

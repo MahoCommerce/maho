@@ -721,7 +721,7 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
     /**
      * @return string
      */
-    public function getSectionCode(): mixed
+    public function getSectionCode()
     {
         return $this->getRequest()->getParam('section', '');
     }
@@ -729,7 +729,7 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
     /**
      * @return string
      */
-    public function getWebsiteCode(): mixed
+    public function getWebsiteCode()
     {
         return $this->getRequest()->getParam('website', '');
     }
@@ -737,7 +737,7 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
     /**
      * @return string
      */
-    public function getStoreCode(): mixed
+    public function getStoreCode()
     {
         return $this->getRequest()->getParam('store', '');
     }

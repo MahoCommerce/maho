@@ -91,9 +91,10 @@ class Mage_Core_Model_Log_Adapter
     /**
      * Recursive filter data by private conventions
      *
+     * @param mixed $debugData
      * @return mixed
      */
-    protected function _filterDebugData(mixed $debugData)
+    protected function _filterDebugData($debugData)
     {
         if (is_array($debugData)) {
             foreach (array_keys($debugData) as $key) {

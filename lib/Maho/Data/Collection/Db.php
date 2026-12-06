@@ -101,9 +101,10 @@ class Db extends Collection
     /**
      * Add variable to bind list
      *
+     * @param mixed $value
      * @return $this
      */
-    public function addBindParam(string $name, mixed $value): static
+    public function addBindParam(string $name, $value): static
     {
         $this->_bindParams[$name] = $value;
         return $this;

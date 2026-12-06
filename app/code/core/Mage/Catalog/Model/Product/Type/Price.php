@@ -336,6 +336,8 @@ class Mage_Catalog_Model_Product_Type_Price
      * @param   float $specialPrice
      * @param   string $specialPriceFrom
      * @param   string $specialPriceTo
+     * @param   mixed $wId
+     * @param   mixed $gId
      * @param   null|int $productId
      * @return  float
      */
@@ -345,8 +347,8 @@ class Mage_Catalog_Model_Product_Type_Price
         $specialPriceFrom,
         $specialPriceTo,
         false|float|null $rulePrice = false,
-        mixed $wId = null,
-        mixed $gId = null,
+        $wId = null,
+        $gId = null,
         $productId = null,
     ) {
         \Maho\Profiler::start('__PRODUCT_CALCULATE_PRICE__');

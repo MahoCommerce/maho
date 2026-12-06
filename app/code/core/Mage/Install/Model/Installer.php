@@ -190,8 +190,10 @@ class Mage_Install_Model_Installer extends Maho\DataObject
      * Create admin user.
      * Parameter can be prepared user model or array of data.
      * Returns TRUE or throws exception.
+     *
+     * @param mixed $data
      */
-    public function createAdministrator(mixed $data): bool
+    public function createAdministrator($data): bool
     {
         $user = Mage::getModel('admin/user')
             ->load('admin', 'username');

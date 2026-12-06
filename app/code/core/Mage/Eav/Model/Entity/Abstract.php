@@ -988,9 +988,10 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * Retrieve select object for loading base entity row
      *
      * @param TModel $object
+     * @param   mixed $rowId
      * @return  Maho\Db\Select
      */
-    protected function _getLoadRowSelect($object, mixed $rowId)
+    protected function _getLoadRowSelect($object, $rowId)
     {
         return $this->_getReadAdapter()->select()
             ->from($this->getEntityTable())
@@ -1196,7 +1197,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * @param mixed $v  New value of the attribute. Can be used in subclasses.
      * @param array<string, mixed> $origData
      */
-    protected function _canUpdateAttribute(Mage_Eav_Model_Entity_Attribute_Abstract $attribute, mixed $v, array &$origData): bool
+    protected function _canUpdateAttribute(Mage_Eav_Model_Entity_Attribute_Abstract $attribute, $v, array &$origData): bool
     {
         return array_key_exists((string) $attribute->getAttributeCode(), $origData);
     }
@@ -1221,9 +1222,10 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * Prepare static value for save
      *
      * @param string $key
+     * @param mixed $value
      * @return mixed
      */
-    protected function _prepareStaticValue($key, mixed $value)
+    protected function _prepareStaticValue($key, $value)
     {
         $fieldProp = $this->_getStaticFieldProperties($key);
 
@@ -1335,9 +1337,10 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      *
      * @param \Maho\DataObject $object
      * @param   Mage_Eav_Model_Entity_Attribute_Abstract $attribute
+     * @param   mixed $value
      * @return  $this
      */
-    protected function _insertAttribute($object, $attribute, mixed $value)
+    protected function _insertAttribute($object, $attribute, $value)
     {
         return $this->_saveAttribute($object, $attribute, $value);
     }
@@ -1347,9 +1350,11 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      *
      * @param \Maho\DataObject $object
      * @param   Mage_Eav_Model_Entity_Attribute_Abstract $attribute
+     * @param   mixed $valueId
+     * @param   mixed $value
      * @return  $this
      */
-    protected function _updateAttribute($object, $attribute, mixed $valueId, mixed $value)
+    protected function _updateAttribute($object, $attribute, $valueId, $value)
     {
         return $this->_saveAttribute($object, $attribute, $value);
     }
@@ -1361,9 +1366,10 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      *
      * @param Mage_Core_Model_Abstract|\Maho\DataObject $object
      * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
+     * @param mixed $value
      * @return $this
      */
-    protected function _saveAttribute($object, $attribute, mixed $value)
+    protected function _saveAttribute($object, $attribute, $value)
     {
         $table = $attribute->getBackend()->getTable();
         $this->_attributeValuesToSave[$table] ??= [];
@@ -1414,9 +1420,10 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
     /**
      * Prepare value for save
      *
+     * @param mixed $value
      * @return mixed
      */
-    protected function _prepareValueForSave(mixed $value, Mage_Eav_Model_Entity_Attribute_Abstract $attribute)
+    protected function _prepareValueForSave($value, Mage_Eav_Model_Entity_Attribute_Abstract $attribute)
     {
         if ($attribute->getBackendType() === 'decimal') {
             return Mage::app()->getLocale()->getNumber($value);
@@ -1660,8 +1667,10 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
 
     /**
      * Check is attribute value empty
+     *
+     * @param mixed $value
      */
-    protected function _isAttributeValueEmpty(Mage_Eav_Model_Entity_Attribute_Abstract $attribute, mixed $value): bool
+    protected function _isAttributeValueEmpty(Mage_Eav_Model_Entity_Attribute_Abstract $attribute, $value): bool
     {
         return $attribute->isValueEmpty($value);
     }

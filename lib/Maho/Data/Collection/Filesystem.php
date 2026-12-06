@@ -405,10 +405,11 @@ class Filesystem extends Collection
      *     mixed  $filterValue - value to filter by,
      *     array  $row         - a generated row (before generaring varien objects)
      *
+     * @param mixed $value
      * @param string $type 'and'|'or'
      * @return $this
      */
-    public function addCallbackFilter(string $field, mixed $value, string $type, callable $callback, bool $isInverted = false): static
+    public function addCallbackFilter(string $field, $value, string $type, callable $callback, bool $isInverted = false): static
     {
         $this->_filters[$this->_filterIncrement] = [
             'field'       => $field,
@@ -472,11 +473,12 @@ class Filesystem extends Collection
     /**
      * Fancy field filter
      *
+     * @param mixed $cond
      * @param string $type 'and' | 'or'
      * @see \Maho\Data\Collection\Db::addFieldToFilter()
      * @return $this
      */
-    public function addFieldToFilter(string $field, mixed $cond, string $type = 'and'): static
+    public function addFieldToFilter(string $field, $cond, string $type = 'and'): static
     {
         $inverted = true;
 
@@ -610,11 +612,12 @@ class Filesystem extends Collection
     /**
      * Callback method for 'like' fancy filter
      *
+     * @param mixed $filterValue
      * @param FileRow $row
      * @see addFieldToFilter()
      * @see addCallbackFilter()
      */
-    public function filterCallbackLike(string $field, mixed $filterValue, $row): bool
+    public function filterCallbackLike(string $field, $filterValue, $row): bool
     {
         $filterValueRegex = str_replace('%', '(.*?)', preg_quote($filterValue, '/'));
         return (bool) preg_match("/^{$filterValueRegex}$/i", $row[$field]);
@@ -623,11 +626,12 @@ class Filesystem extends Collection
     /**
      * Callback method for 'eq' fancy filter
      *
+     * @param mixed $filterValue
      * @param FileRow $row
      * @see addFieldToFilter()
      * @see addCallbackFilter()
      */
-    public function filterCallbackEq(string $field, mixed $filterValue, $row): bool
+    public function filterCallbackEq(string $field, $filterValue, $row): bool
     {
         return $filterValue == $row[$field];
     }
@@ -635,11 +639,12 @@ class Filesystem extends Collection
     /**
      * Callback method for 'in' fancy filter
      *
+     * @param mixed $filterValue
      * @param FileRow $row
      * @see addFieldToFilter()
      * @see addCallbackFilter()
      */
-    public function filterCallbackInArray(string $field, mixed $filterValue, $row): bool
+    public function filterCallbackInArray(string $field, $filterValue, $row): bool
     {
         return in_array($row[$field], $filterValue);
     }
@@ -647,11 +652,12 @@ class Filesystem extends Collection
     /**
      * Callback method for 'isnull' fancy filter
      *
+     * @param mixed $filterValue
      * @param FileRow $row
      * @see addFieldToFilter()
      * @see addCallbackFilter()
      */
-    public function filterCallbackIsNull(string $field, mixed $filterValue, $row): bool
+    public function filterCallbackIsNull(string $field, $filterValue, $row): bool
     {
         return null === $row[$field];
     }
@@ -659,11 +665,12 @@ class Filesystem extends Collection
     /**
      * Callback method for 'moreq' fancy filter
      *
+     * @param mixed $filterValue
      * @param FileRow $row
      * @see addFieldToFilter()
      * @see addCallbackFilter()
      */
-    public function filterCallbackIsMoreThan(string $field, mixed $filterValue, $row): bool
+    public function filterCallbackIsMoreThan(string $field, $filterValue, $row): bool
     {
         return $row[$field] > $filterValue;
     }
@@ -671,11 +678,12 @@ class Filesystem extends Collection
     /**
      * Callback method for 'lteq' fancy filter
      *
+     * @param mixed $filterValue
      * @param FileRow $row
      * @see addFieldToFilter()
      * @see addCallbackFilter()
      */
-    public function filterCallbackIsLessThan(string $field, mixed $filterValue, $row): bool
+    public function filterCallbackIsLessThan(string $field, $filterValue, $row): bool
     {
         return $row[$field] < $filterValue;
     }

@@ -71,7 +71,7 @@ class Mage_CurrencySymbol_Block_Adminhtml_System_Currencysymbol extends Mage_Adm
      *
      * @return int
      */
-    public function getWebsiteId(): mixed
+    public function getWebsiteId()
     {
         return $this->getRequest()->getParam('website');
     }
@@ -81,7 +81,7 @@ class Mage_CurrencySymbol_Block_Adminhtml_System_Currencysymbol extends Mage_Adm
      *
      * @return int
      */
-    public function getStoreId(): mixed
+    public function getStoreId()
     {
         return $this->getRequest()->getParam('store');
     }

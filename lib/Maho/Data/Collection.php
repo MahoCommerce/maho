@@ -384,9 +384,10 @@ class Collection implements IteratorAggregate, Countable
     /**
      * Remove item from collection by item key
      *
+     * @param   mixed $key
      * @return  $this
      */
-    public function removeItemByKey(mixed $key): static
+    public function removeItemByKey($key): static
     {
         if (isset($this->_items[$key])) {
             unset($this->_items[$key]);
@@ -441,9 +442,11 @@ class Collection implements IteratorAggregate, Countable
     /**
      * Setting data for all collection items
      *
+     * @param   mixed $key
+     * @param   mixed $value
      * @return  $this
      */
-    public function setDataToAll(mixed $key, mixed $value = null): static
+    public function setDataToAll($key, $value = null): static
     {
         if (is_array($key)) {
             foreach ($key as $k => $v) {
@@ -769,9 +772,10 @@ class Collection implements IteratorAggregate, Countable
     /**
      * Set Flag
      *
+     * @param mixed $value
      * @return $this
      */
-    public function setFlag(string $flag, mixed $value = null): static
+    public function setFlag(string $flag, $value = null): static
     {
         $this->_flags[$flag] = $value;
         return $this;

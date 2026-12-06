@@ -36,9 +36,10 @@ class Mage_Sales_Model_Resource_Order_Status_History_Collection extends Mage_Sal
      * Parameter instance may be one of the following types: Mage_Sales_Model_Order,
      * Mage_Sales_Model_Order_Creditmemo, Mage_Sales_Model_Order_Invoice, Mage_Sales_Model_Order_Shipment
      *
+     * @param mixed $instance
      * @param string $historyEntityName
      */
-    public function getUnnotifiedForInstance(mixed $instance, $historyEntityName = Mage_Sales_Model_Order::HISTORY_ENTITY_NAME): ?\Mage_Sales_Model_Order_Status_History
+    public function getUnnotifiedForInstance($instance, $historyEntityName = Mage_Sales_Model_Order::HISTORY_ENTITY_NAME): ?\Mage_Sales_Model_Order_Status_History
     {
         if (!$instance instanceof Mage_Sales_Model_Order) {
             $instance = $instance->getOrder();

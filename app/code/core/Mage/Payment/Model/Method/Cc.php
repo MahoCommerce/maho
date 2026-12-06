@@ -19,10 +19,11 @@ class Mage_Payment_Model_Method_Cc extends Mage_Payment_Model_Method_Abstract
     /**
      * Assign data to info model instance
      *
+     * @param mixed $data
      * @return $this
      */
     #[\Override]
-    public function assignData(mixed $data): static
+    public function assignData($data): static
     {
         if (!($data instanceof \Maho\DataObject)) {
             $data = new \Maho\DataObject($data);

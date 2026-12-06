@@ -589,9 +589,10 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
     /**
      * Assign data to info model instance
      *
+     * @param   mixed $data
      * @return  $this
      */
-    public function assignData(mixed $data)
+    public function assignData($data)
     {
         if (is_array($data)) {
             $this->getInfoInstance()->addData($data);
@@ -751,8 +752,10 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
 
     /**
      * Used to call debug method from not Payment Method context
+     *
+     * @param mixed $debugData
      */
-    public function debugData(mixed $debugData): void
+    public function debugData($debugData): void
     {
         $this->_debug($debugData);
     }

@@ -111,9 +111,10 @@ abstract class Mage_Sitemap_Model_Resource_Catalog_Abstract extends Mage_Core_Mo
     /**
      * Add attribute to filter
      *
+     * @param mixed $value
      * @return Maho\Db\Select|false
      */
-    protected function _addFilter(int $storeId, string $attributeCode, mixed $value, string $type = '='): Maho\Db\Select|false
+    protected function _addFilter(int $storeId, string $attributeCode, $value, string $type = '='): Maho\Db\Select|false
     {
         if (!isset($this->_attributesCache[$attributeCode])) {
             $this->_loadAttribute($attributeCode);

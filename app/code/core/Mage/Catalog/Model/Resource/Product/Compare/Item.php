@@ -18,8 +18,10 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item extends Mage_Core_Model_R
 
     /**
      * Load object by product
+     *
+     * @param mixed $product
      */
-    public function loadByProduct(Mage_Catalog_Model_Product_Compare_Item $object, mixed $product): bool
+    public function loadByProduct(Mage_Catalog_Model_Product_Compare_Item $object, $product): bool
     {
         $read = $this->_getReadAdapter();
         if ($product instanceof Mage_Catalog_Model_Product) {

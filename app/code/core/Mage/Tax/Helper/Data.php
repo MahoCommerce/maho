@@ -193,9 +193,10 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      * Output
      *
      * @param bool $flag
+     * @param mixed $store
      * @return string
      */
-    public function getIncExcText($flag, mixed $store = null)
+    public function getIncExcText($flag, $store = null)
     {
         if ($flag) {
             $s = $this->__('Incl. Tax');

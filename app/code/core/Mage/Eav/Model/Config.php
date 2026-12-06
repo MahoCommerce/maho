@@ -382,11 +382,12 @@ class Mage_Eav_Model_Config
     /**
      * Get entity type object by entity type code/identifier
      *
+     * @param mixed $code
      * @throws Mage_Core_Exception
      * @throws Exception
      * @return Mage_Eav_Model_Entity_Type
      */
-    public function getEntityType(mixed $code, ?string $field = null)
+    public function getEntityType($code, ?string $field = null)
     {
         if ($code instanceof Mage_Eav_Model_Entity_Type) {
             return $code;

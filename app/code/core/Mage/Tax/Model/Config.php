@@ -426,8 +426,10 @@ class Mage_Tax_Model_Config
 
     /**
      * Get display cart zero tax
+     *
+     * @param mixed $store
      */
-    public function displayCartZeroTax(mixed $store = null): bool
+    public function displayCartZeroTax($store = null): bool
     {
         return (bool) $this->_getStoreConfig(self::XML_PATH_DISPLAY_CART_ZERO_TAX, $store);
     }

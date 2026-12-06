@@ -419,9 +419,10 @@ class DataObject implements ArrayAccess, JsonSerializable
     /**
      * Fast get data or set default if value is not available
      *
+     * @param mixed $default
      * @return mixed
      */
-    public function getDataSetDefault(string $key, mixed $default)
+    public function getDataSetDefault(string $key, $default)
     {
         $this->_data[$key] ??= $default;
         return $this->_data[$key];

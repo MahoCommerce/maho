@@ -223,9 +223,10 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
     /**
      * Add Popularity Filter
      *
+     * @param mixed $condition
      * @return $this
      */
-    public function addPopularityFilter(mixed $condition): static
+    public function addPopularityFilter($condition): static
     {
         $tagRelationTable = Mage::getSingleton('core/resource')
             ->getTableName('tag/relation');

@@ -642,6 +642,8 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
      * @param float $specialPrice
      * @param string $specialPriceFrom
      * @param string $specialPriceTo
+     * @param mixed $wId
+     * @param mixed $gId
      * @param null|int $productId
      * @return float
      * @throws Mage_Core_Model_Store_Exception
@@ -653,8 +655,8 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
         $specialPriceFrom,
         $specialPriceTo,
         false|float|null $rulePrice = false,
-        mixed $wId = null,
-        mixed $gId = null,
+        $wId = null,
+        $gId = null,
         $productId = null,
     ) {
         $resource = Mage::getResourceSingleton('bundle/bundle');

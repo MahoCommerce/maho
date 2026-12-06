@@ -428,7 +428,7 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      * @param mixed $summaryQty quantity of this product
      * @param mixed $origQty original qty of item (not multiplied on parent item qty)
      */
-    public function checkQuoteItemQty(mixed $qty, mixed $summaryQty, mixed $origQty = 0): \Maho\DataObject
+    public function checkQuoteItemQty($qty, $summaryQty, $origQty = 0): \Maho\DataObject
     {
         $result = new \Maho\DataObject();
         $result->setHasError(false);

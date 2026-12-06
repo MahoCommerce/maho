@@ -2905,8 +2905,10 @@ class Mysql extends AbstractPdoAdapter
      * Transforms sql condition key 'seq' / 'sneq' that is used for comparing string values to its analog:
      * - 'null' / 'notnull' for empty strings
      * - 'eq' / 'neq' for non-empty strings
+     *
+     * @param mixed $value
      */
-    protected function _transformStringSqlCondition(string $conditionKey, mixed $value): string
+    protected function _transformStringSqlCondition(string $conditionKey, $value): string
     {
         $value = str_replace("\0", '', (string) $value);
         if ($value == '') {

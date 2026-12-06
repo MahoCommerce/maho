@@ -563,9 +563,11 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
 
     /**
      * Prepare Quote Item Quantity
+     *
+     * @param mixed $qty
      */
     #[\Override]
-    public function prepareQuoteItemQty(mixed $qty, ?Mage_Catalog_Model_Product $product = null): float
+    public function prepareQuoteItemQty($qty, ?Mage_Catalog_Model_Product $product = null): float
     {
         return (int) $qty;
     }

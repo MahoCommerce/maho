@@ -42,7 +42,7 @@ class Mage_Log_Model_Visitor_Online extends Mage_Core_Model_Abstract
      *
      * @return string|false
      */
-    public function getPrepareAt(): mixed
+    public function getPrepareAt()
     {
         return Mage::app()->loadCache('log_visitor_online_prepare_at');
     }

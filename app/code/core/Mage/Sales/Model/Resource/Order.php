@@ -127,7 +127,7 @@ class Mage_Sales_Model_Resource_Order extends Mage_Sales_Model_Resource_Order_Ab
      * @param int $orderId
      * @return string
      */
-    public function getIncrementId($orderId): mixed
+    public function getIncrementId($orderId)
     {
         $adapter = $this->getReadConnection();
         $bind    = [':entity_id' => $orderId];

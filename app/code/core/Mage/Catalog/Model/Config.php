@@ -418,9 +418,10 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
     /**
      * Retrieve Product List Default Sort By
      *
+     * @param mixed $store
      * @return string
      */
-    public function getProductListDefaultSortBy(mixed $store = null)
+    public function getProductListDefaultSortBy($store = null)
     {
         return Mage::getStoreConfig(self::XML_PATH_LIST_DEFAULT_SORT_BY, $store);
     }

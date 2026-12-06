@@ -944,8 +944,10 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Round price
+     *
+     * @param mixed $price
      */
-    public function roundPrice(mixed $price): float
+    public function roundPrice($price): float
     {
         return round((float) $price, 2);
     }

@@ -145,8 +145,10 @@ class Collection implements ArrayAccess, IteratorAggregate, Countable
 
     /**
      * Sort elements by values using a user-defined comparison function
+     *
+     * @param mixed $callback
      */
-    public function usort(mixed $callback): static
+    public function usort($callback): static
     {
         usort($this->_elements, $callback);
         return $this;
@@ -181,9 +183,10 @@ class Collection implements ArrayAccess, IteratorAggregate, Countable
     /**
      * Find element by ID
      *
+     * @param mixed $elementId
      * @return AbstractElement|null
      */
-    public function searchById(mixed $elementId)
+    public function searchById($elementId)
     {
         foreach ($this->_elements as $element) {
             if ($element->getId() == $elementId) {

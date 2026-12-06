@@ -155,9 +155,10 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     /**
      * Returns value of given variable
      *
+     * @param mixed $origValue
      * @return mixed
      */
-    protected function _getDefaultValue(mixed $origValue, string $pathToValue)
+    protected function _getDefaultValue($origValue, string $pathToValue)
     {
         if (!$origValue) {
             $origValue = Mage::getStoreConfig(

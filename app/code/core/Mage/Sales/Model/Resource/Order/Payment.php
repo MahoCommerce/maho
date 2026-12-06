@@ -31,9 +31,10 @@ class Mage_Sales_Model_Resource_Order_Payment extends Mage_Sales_Model_Resource_
      * Unserialize \Maho\DataObject field in an object
      *
      * @param string $field
+     * @param mixed $defaultValue
      */
     #[\Override]
-    protected function _unserializeField(\Maho\DataObject $object, $field, mixed $defaultValue = null): void
+    protected function _unserializeField(\Maho\DataObject $object, $field, $defaultValue = null): void
     {
         $value = $object->getData($field);
         if (empty($value)) {

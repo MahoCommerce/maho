@@ -237,7 +237,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
      * @param   array<string, mixed> $variables
      * @return  string
      */
-    public function getProcessedTemplate(array $variables = []): mixed
+    public function getProcessedTemplate(array $variables = [])
     {
         $processor = $this->getTemplateFilter();
         $processor->setPlainTemplateMode($this->isPlain());
@@ -490,7 +490,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
      * @param   array<string, mixed> $variables
      * @return  string
      */
-    public function getProcessedTemplateSubject(array $variables): mixed
+    public function getProcessedTemplateSubject(array $variables)
     {
         $processor = $this->getTemplateFilter();
 

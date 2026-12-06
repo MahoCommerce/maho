@@ -52,11 +52,12 @@ abstract class Mage_Sales_Model_Payment_Method_Billing_AgreementAbstract extends
     /**
      * Assign data to info model instance
      *
+     * @param mixed $data
      * @return $this
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function assignData(mixed $data)
+    public function assignData($data)
     {
         $result = parent::assignData($data);
 

@@ -489,9 +489,10 @@ abstract class Mage_Eav_Model_Form
     /**
      * Combined getter/setter whether to omit invisible attributes during rendering/validation
      *
+     * @param mixed $setValue
      * @return bool|$this
      */
-    public function ignoreInvisible(mixed $setValue = null)
+    public function ignoreInvisible($setValue = null)
     {
         if ($setValue !== null) {
             $this->_ignoreInvisible = (bool) $setValue;

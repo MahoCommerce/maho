@@ -701,8 +701,10 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
 
     /**
      * Prepare JSON formatted data for response to client
+     *
+     * @param mixed $response
      */
-    protected function _prepareDataJSON(mixed $response): \Mage_Core_Controller_Response_Http
+    protected function _prepareDataJSON($response): \Mage_Core_Controller_Response_Http
     {
         return $this->getResponse()->setBodyJson($response);
     }
