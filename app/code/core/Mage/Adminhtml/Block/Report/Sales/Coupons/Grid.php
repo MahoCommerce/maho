@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Adminhtml_Block_Report_Grid_Abstract<Mage_SalesRule_Model_Resource_Report_Collection>
  */

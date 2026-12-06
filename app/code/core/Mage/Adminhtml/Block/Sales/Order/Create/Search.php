@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type ButtonData from Mage_Adminhtml_Block_Widget_Button
  */
