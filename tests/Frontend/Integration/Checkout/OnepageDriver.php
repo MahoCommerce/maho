@@ -36,13 +36,13 @@ function checkoutOnepagePost(Mage_Sales_Model_Quote $quote, string $action, arra
         }
 
         #[\Override]
-        protected function _getShippingMethodsHtml()
+        protected function _getShippingMethodsHtml(): string
         {
             return '';
         }
 
         #[\Override]
-        protected function _getPaymentMethodsHtml()
+        protected function _getPaymentMethodsHtml(): string
         {
             return '';
         }

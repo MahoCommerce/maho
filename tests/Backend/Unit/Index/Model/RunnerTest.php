@@ -24,13 +24,13 @@ class RunnerFakeProcess extends Mage_Index_Model_Process
     public ?Throwable $failWith = null;
 
     #[\Override]
-    public function isLocked()
+    public function isLocked(): bool
     {
         return $this->locked;
     }
 
     #[\Override]
-    public function reindexEverything()
+    public function reindexEverything(): static
     {
         $this->ran = true;
         if ($this->failWith) {

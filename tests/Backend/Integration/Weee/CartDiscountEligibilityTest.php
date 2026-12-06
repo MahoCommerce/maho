@@ -355,7 +355,7 @@ it('discounts fixed product taxes for only the current rule ids recorded by a re
         }
 
         #[\Override]
-        protected function _getItemQty($item, $rule)
+        protected function _getItemQty($item, $rule): float
         {
             if (!$this->callParent) {
                 throw new RuntimeException('The fixed tax calculation must not call the rewrite again.');

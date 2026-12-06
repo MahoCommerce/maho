@@ -27,7 +27,7 @@ class ParentPreloadPageCollection extends Mage_Catalog_Model_Resource_Product_Co
     }
 
     #[\Override]
-    public function getAllIds($limit = null, $offset = null)
+    public function getAllIds($limit = null, $offset = null): array
     {
         $this->fullIdCalls++;
         return $this->fullIds;

@@ -22,7 +22,7 @@ class ServiceQuoteAdapterTestKeepsCart extends Mage_Sales_Model_Service_Quote
 class ServiceQuoteAdapterTestRefuses extends Mage_Sales_Model_Service_Quote
 {
     #[\Override]
-    protected function _validate()
+    protected function _validate(): static
     {
         throw new Mage_Core_Exception('The extension refuses this cart.');
     }

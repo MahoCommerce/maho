@@ -125,7 +125,7 @@ it('preserves store overrides and callbacks across backend tables', function () 
         public array $seen = [];
 
         #[\Override]
-        protected function _setItemAttributeValue($valueInfo)
+        protected function _setItemAttributeValue($valueInfo): static
         {
             $this->seen[] = $valueInfo;
             return parent::_setItemAttributeValue($valueInfo);

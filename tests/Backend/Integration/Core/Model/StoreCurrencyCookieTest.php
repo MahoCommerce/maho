@@ -23,14 +23,14 @@ function spyOnCookies(): object
         public array $names = [];
 
         #[\Override]
-        public function set($name, $value, $period = null, $path = null, $domain = null, $secure = null, $httponly = null, $sameSite = null)
+        public function set($name, $value, $period = null, $path = null, $domain = null, $secure = null, $httponly = null, $sameSite = null): static
         {
             $this->names[] = $name;
             return $this;
         }
 
         #[\Override]
-        public function delete($name, $path = null, $domain = null, $secure = null, $httponly = null, $sameSite = null)
+        public function delete($name, $path = null, $domain = null, $secure = null, $httponly = null, $sameSite = null): static
         {
             $this->names[] = $name;
             return $this;

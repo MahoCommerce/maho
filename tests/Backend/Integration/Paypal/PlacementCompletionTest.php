@@ -60,7 +60,7 @@ function makePlacementFixture(array $paypalOrder): array
 {
     $order = new class extends Mage_Sales_Model_Order {
         #[\Override]
-        public function canInvoice()
+        public function canInvoice(): bool
         {
             return false;
         }

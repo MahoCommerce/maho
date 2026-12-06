@@ -36,7 +36,7 @@ function giftcardDeliveryInvoice(array $buyRequest): Maho_Giftcard_Model_Giftcar
         public array $items = [];
 
         #[\Override]
-        public function getAllItems()
+        public function getAllItems(): array
         {
             return $this->items;
         }
