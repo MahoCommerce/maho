@@ -28,7 +28,10 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Totals extends Mage_Adminhtml_Bloc
         return $this->getQuote()->getTotals();
     }
 
-    public function getHeaderText(): string
+    /**
+     * @return string
+     */
+    public function getHeaderText()
     {
         return Mage::helper('sales')->__('Order Totals');
     }

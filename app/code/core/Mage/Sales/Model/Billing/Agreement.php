@@ -57,7 +57,7 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
      * @return $this
      */
     #[\Override]
-    protected function _afterSave(): static
+    protected function _afterSave()
     {
         if (!empty($this->_relatedOrders)) {
             $this->_saveOrderRelations();
@@ -67,8 +67,10 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
 
     /**
      * Retrieve billing agreement status label
+     *
+     * @return string
      */
-    public function getStatusLabel(): string
+    public function getStatusLabel()
     {
         return match ($this->getStatus()) {
             self::STATUS_ACTIVE => Mage::helper('sales')->__('Active'),

@@ -52,16 +52,20 @@ class Mage_Core_Model_Cookie
 
     /**
      * Retrieve Request object
+     *
+     * @return Mage_Core_Controller_Request_Http
      */
-    protected function _getRequest(): Mage_Core_Controller_Request_Http
+    protected function _getRequest()
     {
         return Mage::app()->getRequest();
     }
 
     /**
      * Retrieve Response object
+     *
+     * @return Mage_Core_Controller_Response_Http
      */
-    protected function _getResponse(): Mage_Core_Controller_Response_Http
+    protected function _getResponse()
     {
         return Mage::app()->getResponse();
     }
@@ -149,8 +153,10 @@ class Mage_Core_Model_Cookie
 
     /**
      * Retrieve use secure cookie
+     *
+     * @return bool
      */
-    public function isSecure(): bool
+    public function isSecure()
     {
         if ($this->getStore()->isAdmin()) {
             return $this->_getRequest()->isSecure();

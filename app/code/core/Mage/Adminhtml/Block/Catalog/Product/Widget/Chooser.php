@@ -156,7 +156,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Widget_Chooser extends Mage_Adminhtml
      * @return $this
      */
     #[\Override]
-    protected function _prepareCollection(): static
+    protected function _prepareCollection()
     {
         /** @var Mage_Catalog_Model_Resource_Product_Collection $collection */
         $collection = Mage::getResourceModel('catalog/product_collection')
@@ -190,7 +190,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Widget_Chooser extends Mage_Adminhtml
      * @return $this
      */
     #[\Override]
-    protected function _prepareColumns(): static
+    protected function _prepareColumns()
     {
         if ($this->getUseMassaction()) {
             $this->addColumn('in_products', [

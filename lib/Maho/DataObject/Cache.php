@@ -95,8 +95,10 @@ class Cache
 
     /**
      * Singleton factory
+     *
+     * @return Cache
      */
-    public static function singleton(): Cache
+    public static function singleton()
     {
         if (!self::$_instance) {
             self::$_instance = new self();
@@ -127,7 +129,7 @@ class Cache
      * @param array<string>|string $tags
      * @return string|false
      */
-    public function save($object, $idx = null, $tags = null): string|false
+    public function save($object, $idx = null, $tags = null)
     {
         //Maho\Profiler::start('OBJECT_SAVE');
         if (!is_object($object)) {
@@ -284,8 +286,9 @@ class Cache
      * Find an object id
      *
      * @param object $object
+     * @return string|boolean
      */
-    public function find($object): string|bool
+    public function find($object)
     {
         foreach ($this->_objects as $idx => $obj) {
             if ($object === $obj) {
@@ -391,7 +394,7 @@ class Cache
      *
      * @return array<string, object>
      */
-    public function getAllObjects(): array
+    public function getAllObjects()
     {
         return $this->_objects;
     }
@@ -401,7 +404,7 @@ class Cache
      *
      * @return array<string, array<string, true>>
      */
-    public function getAllTags(): array
+    public function getAllTags()
     {
         return $this->_tags;
     }
@@ -411,7 +414,7 @@ class Cache
      *
      * @return array<string, array<string, true>>
      */
-    public function getAllTagsByObject(): array
+    public function getAllTagsByObject()
     {
         return $this->_objectTags;
     }
@@ -421,7 +424,7 @@ class Cache
      *
      * @return array<string, string>
      */
-    public function getAllReferences(): array
+    public function getAllReferences()
     {
         return $this->_references;
     }
@@ -431,7 +434,7 @@ class Cache
      *
      * @return array<string, array<string, true>>
      */
-    public function getAllReferencesByObject(): array
+    public function getAllReferencesByObject()
     {
         return $this->_referencesByObject;
     }

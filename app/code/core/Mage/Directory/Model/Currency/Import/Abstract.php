@@ -104,8 +104,9 @@ abstract class Mage_Directory_Model_Currency_Import_Abstract
 
     /**
      * @param float $number
+     * @return float
      */
-    protected function _numberFormat($number): float
+    protected function _numberFormat($number)
     {
         return $number;
     }
@@ -113,7 +114,7 @@ abstract class Mage_Directory_Model_Currency_Import_Abstract
     /**
      * @return list<string>
      */
-    public function getMessages(): array
+    public function getMessages()
     {
         return $this->_messages;
     }

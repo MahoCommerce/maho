@@ -26,7 +26,7 @@ class Mage_Adminhtml_Block_Report_Search_Grid extends Mage_Adminhtml_Block_Widge
      * @return $this
      */
     #[\Override]
-    protected function _prepareCollection(): static
+    protected function _prepareCollection()
     {
         $collection = Mage::getResourceModel('catalogsearch/query_collection');
         $this->setCollection($collection);
@@ -40,7 +40,7 @@ class Mage_Adminhtml_Block_Report_Search_Grid extends Mage_Adminhtml_Block_Widge
      * @return $this
      */
     #[\Override]
-    protected function _prepareColumns(): static
+    protected function _prepareColumns()
     {
         $this->addColumn('query_id', [
             'header'    => Mage::helper('reports')->__('ID'),

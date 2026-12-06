@@ -96,8 +96,10 @@ class Mage_CatalogRule_Model_Action_Index_Refresh
 
     /**
      * Return temporary table name
+     *
+     * @return string
      */
-    protected function _getTemporaryTable(): string
+    protected function _getTemporaryTable()
     {
         return $this->_resource->getTable('catalogrule/rule_product_price_tmp');
     }
@@ -226,8 +228,10 @@ class Mage_CatalogRule_Model_Action_Index_Refresh
 
     /**
      * Prepare temporary data
+     *
+     * @return Maho\Db\Select
      */
-    protected function _prepareTemporarySelect(Mage_Core_Model_Website $website): Maho\Db\Select
+    protected function _prepareTemporarySelect(Mage_Core_Model_Website $website)
     {
         $eavConfig = $this->_factory->getSingleton('eav/config');
         if (!$eavConfig instanceof Mage_Eav_Model_Config) {

@@ -66,8 +66,9 @@ class Mage_Customer_Model_Address_Api extends Mage_Customer_Model_Api_Resource
      *
      * @param int $customerId
      * @param array $addressData
+     * @return int
      */
-    public function create($customerId, $addressData): int
+    public function create($customerId, $addressData)
     {
         $customer = Mage::getModel('customer/customer')
             ->load($customerId);

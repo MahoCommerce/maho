@@ -46,8 +46,9 @@ class Mage_Api2_Helper_Data extends Mage_Core_Helper_Abstract
      * Retrieve Auth adapters info from configuration file as array
      *
      * @param bool $enabledOnly
+     * @return array
      */
-    public function getAuthAdapters($enabledOnly = false): array
+    public function getAuthAdapters($enabledOnly = false)
     {
         $adapters = Mage::getConfig()->getNode(self::XML_PATH_AUTH_ADAPTERS);
 

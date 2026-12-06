@@ -130,9 +130,11 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Subselect extends Ma
 
     /**
      * Validate
+     *
+     * @return bool
      */
     #[\Override]
-    public function validate(\Maho\DataObject $object): bool
+    public function validate(\Maho\DataObject $object)
     {
         if (!$this->getConditions()) {
             return false;

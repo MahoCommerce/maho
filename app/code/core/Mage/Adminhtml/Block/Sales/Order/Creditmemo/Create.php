@@ -32,8 +32,11 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_Create extends Mage_Adminhtml_
         return Mage::registry('current_creditmemo');
     }
 
+    /**
+     * @return string
+     */
     #[\Override]
-    public function getHeaderText(): string
+    public function getHeaderText()
     {
         if ($this->getCreditmemo()->getInvoice()) {
             $header = Mage::helper('sales')->__(

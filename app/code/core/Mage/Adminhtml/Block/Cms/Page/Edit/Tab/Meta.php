@@ -63,18 +63,22 @@ class Mage_Adminhtml_Block_Cms_Page_Edit_Tab_Meta extends Mage_Adminhtml_Block_W
 
     /**
      * Prepare label for tab
+     *
+     * @return string
      */
     #[\Override]
-    public function getTabLabel(): string
+    public function getTabLabel()
     {
         return Mage::helper('cms')->__('Meta Data');
     }
 
     /**
      * Prepare title for tab
+     *
+     * @return string
      */
     #[\Override]
-    public function getTabTitle(): string
+    public function getTabTitle()
     {
         return Mage::helper('cms')->__('Meta Data');
     }

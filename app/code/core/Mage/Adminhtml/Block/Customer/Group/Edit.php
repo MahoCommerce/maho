@@ -22,8 +22,11 @@ class Mage_Adminhtml_Block_Customer_Group_Edit extends Mage_Adminhtml_Block_Widg
         }
     }
 
+    /**
+     * @return string
+     */
     #[\Override]
-    public function getHeaderText(): string
+    public function getHeaderText()
     {
         if (!is_null(Mage::registry('current_group')->getId())) {
             return Mage::helper('customer')->__('Edit Customer Group "%s"', $this->escapeHtml(Mage::registry('current_group')->getCustomerGroupCode()));

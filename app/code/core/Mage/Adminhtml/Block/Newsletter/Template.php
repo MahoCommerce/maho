@@ -28,7 +28,10 @@ class Mage_Adminhtml_Block_Newsletter_Template extends Mage_Adminhtml_Block_Temp
         return $this->getUrl('*/*/new');
     }
 
-    public function getHeaderText(): string
+    /**
+     * @return string
+     */
+    public function getHeaderText()
     {
         return Mage::helper('newsletter')->__('Newsletter Templates');
     }

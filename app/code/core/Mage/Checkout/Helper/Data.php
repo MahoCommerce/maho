@@ -30,8 +30,10 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve checkout quote model object
+     *
+     * @return Mage_Sales_Model_Quote
      */
-    public function getQuote(): Mage_Sales_Model_Quote
+    public function getQuote()
     {
         return $this->getCheckout()->getQuote();
     }

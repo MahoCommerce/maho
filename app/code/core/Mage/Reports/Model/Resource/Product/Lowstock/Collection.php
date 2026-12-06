@@ -33,8 +33,10 @@ class Mage_Reports_Model_Resource_Product_Lowstock_Collection extends Mage_Repor
 
     /**
      * Retrieve CatalogInventory Stock Item Resource instance
+     *
+     * @return Mage_CatalogInventory_Model_Resource_Stock_Item
      */
-    protected function _getInventoryItemResource(): Mage_CatalogInventory_Model_Resource_Stock_Item
+    protected function _getInventoryItemResource()
     {
         if ($this->_inventoryItemResource === null) {
             $this->_inventoryItemResource = Mage::getResourceSingleton('cataloginventory/stock_item');
@@ -44,24 +46,30 @@ class Mage_Reports_Model_Resource_Product_Lowstock_Collection extends Mage_Repor
 
     /**
      * Retrieve CatalogInventory Stock Item Table
+     *
+     * @return string
      */
-    protected function _getInventoryItemTable(): string
+    protected function _getInventoryItemTable()
     {
         return $this->_getInventoryItemResource()->getMainTable();
     }
 
     /**
      * Retrieve CatalogInventory Stock Item Table Id field name
+     *
+     * @return string
      */
-    protected function _getInventoryItemIdField(): string
+    protected function _getInventoryItemIdField()
     {
         return $this->_getInventoryItemResource()->getIdFieldName();
     }
 
     /**
      * Retrieve alias for CatalogInventory Stock Item Table
+     *
+     * @return string
      */
-    protected function _getInventoryItemTableAlias(): string
+    protected function _getInventoryItemTableAlias()
     {
         return $this->_inventoryItemTableAlias;
     }

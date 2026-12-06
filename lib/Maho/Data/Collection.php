@@ -570,7 +570,7 @@ class Collection implements IteratorAggregate, Countable
      * @param bool $logQuery
      * @return $this
      */
-    public function loadData($printQuery = false, $logQuery = false): static
+    public function loadData($printQuery = false, $logQuery = false)
     {
         return $this;
     }

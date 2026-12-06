@@ -89,7 +89,7 @@ class Mage_Adminhtml_Block_Shipping_Carrier_Tablerate_Grid extends Mage_Adminhtm
      * @return $this
      */
     #[\Override]
-    protected function _prepareCollection(): static
+    protected function _prepareCollection()
     {
         /** @var Mage_Shipping_Model_Resource_Carrier_Tablerate_Collection $collection */
         $collection = Mage::getResourceModel('shipping/carrier_tablerate_collection');
@@ -107,7 +107,7 @@ class Mage_Adminhtml_Block_Shipping_Carrier_Tablerate_Grid extends Mage_Adminhtm
      * @return $this
      */
     #[\Override]
-    protected function _prepareColumns(): static
+    protected function _prepareColumns()
     {
         $this->addColumn('dest_country', [
             'header'    => Mage::helper('adminhtml')->__('Country'),

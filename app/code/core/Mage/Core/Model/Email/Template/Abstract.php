@@ -127,7 +127,7 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
      * @param int $storeId
      * @return array<string, mixed>
      */
-    protected function _addEmailVariables($variables, $storeId): array
+    protected function _addEmailVariables($variables, $storeId)
     {
         $variables['store'] ??= Mage::app()->getStore($storeId);
         $variables['logo_url'] ??= $this->_getLogoUrl($storeId);
@@ -157,8 +157,9 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
      * in order to support all email clients.
      *
      * @param string $html
+     * @return string
      */
-    protected function _applyInlineCss($html): string
+    protected function _applyInlineCss($html)
     {
         try {
             // Check to see if the {{inlinecss file=""}} directive set a CSS file to inline
@@ -221,8 +222,9 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
      * files and then returns the concatenated content.
      *
      * @param string $configPath
+     * @return string
      */
-    protected function _getCssByConfig($configPath): string
+    protected function _getCssByConfig($configPath)
     {
         if (!isset($this->_cssFileCache[$configPath])) {
             $filesToLoad = Mage::getStoreConfig($configPath);

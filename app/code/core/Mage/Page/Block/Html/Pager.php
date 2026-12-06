@@ -66,8 +66,10 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
 
     /**
      * Return current page
+     *
+     * @return int
      */
-    public function getCurrentPage(): int
+    public function getCurrentPage()
     {
         if (is_object($this->_collection)) {
             return $this->_collection->getCurPage();
@@ -214,7 +216,10 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
         return $collection->getPageSize() * ($collection->getCurPage() - 1) + $collection->count();
     }
 
-    public function getTotalNum(): int
+    /**
+     * @return int
+     */
+    public function getTotalNum()
     {
         return $this->getCollection()->getSize();
     }
@@ -224,7 +229,10 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
         return $this->getCollection()->getCurPage() == 1;
     }
 
-    public function getLastPageNum(): int
+    /**
+     * @return int
+     */
+    public function getLastPageNum()
     {
         return $this->getCollection()->getLastPageNumber();
     }
@@ -419,16 +427,20 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
 
     /**
      * Getter for $_frameLength
+     *
+     * @return int
      */
-    public function getFrameLength(): int
+    public function getFrameLength()
     {
         return $this->_frameLength;
     }
 
     /**
      * Getter for $_jump
+     *
+     * @return int
      */
-    public function getJump(): int
+    public function getJump()
     {
         return $this->_jump;
     }
@@ -555,8 +567,10 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
 
     /**
      * Check if frame data was initialized
+     *
+     * @return bool
      */
-    public function isFrameInitialized(): bool
+    public function isFrameInitialized()
     {
         return $this->_frameInitialized;
     }

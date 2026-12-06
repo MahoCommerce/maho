@@ -236,7 +236,7 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
     /**
      * @return $this|false|Mage_Shipping_Model_Rate_Result_Error
      */
-    public function checkAvailableShipCountries(Mage_Shipping_Model_Rate_Request $request): static|false|Mage_Shipping_Model_Rate_Result_Error
+    public function checkAvailableShipCountries(Mage_Shipping_Model_Rate_Request $request)
     {
         $speCountriesAllow = $this->getConfigData('sallowspecific');
         /*
@@ -272,7 +272,7 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
      *
      * @return $this|Mage_Shipping_Model_Rate_Result_Error|false
      */
-    public function proccessAdditionalValidation(Mage_Shipping_Model_Rate_Request $request): static|Mage_Shipping_Model_Rate_Result_Error|false
+    public function proccessAdditionalValidation(Mage_Shipping_Model_Rate_Request $request)
     {
         return $this;
     }
@@ -288,8 +288,10 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
 
     /**
      * Whether this carrier has fixed rates calculation
+     *
+     * @return bool
      */
-    public function isFixed(): bool
+    public function isFixed()
     {
         return $this->_isFixed;
     }

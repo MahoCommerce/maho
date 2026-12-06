@@ -56,16 +56,20 @@ class Mage_Core_Controller_Varien_Front extends \Maho\DataObject
 
     /**
      * Retrieve request object
+     *
+     * @return Mage_Core_Controller_Request_Http
      */
-    public function getRequest(): Mage_Core_Controller_Request_Http
+    public function getRequest()
     {
         return Mage::app()->getRequest();
     }
 
     /**
      * Retrieve response object
+     *
+     * @return Mage_Core_Controller_Response_Http
      */
-    public function getResponse(): Mage_Core_Controller_Response_Http
+    public function getResponse()
     {
         return Mage::app()->getResponse();
     }
@@ -86,7 +90,7 @@ class Mage_Core_Controller_Varien_Front extends \Maho\DataObject
      * @param   string $name
      * @return  Mage_Core_Controller_Varien_Router_Abstract|false
      */
-    public function getRouter($name): Mage_Core_Controller_Varien_Router_Abstract|false
+    public function getRouter($name)
     {
         return $this->_routers[$name] ?? false;
     }

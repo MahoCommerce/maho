@@ -263,8 +263,10 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Rule form getter
+     *
+     * @return \Maho\Data\Form
      */
-    public function getForm(): \Maho\Data\Form
+    public function getForm()
     {
         if (!$this->_form) {
             $this->_form = new \Maho\Data\Form();
@@ -484,8 +486,10 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Check availability to delete rule
+     *
+     * @return bool
      */
-    public function isDeleteable(): bool
+    public function isDeleteable()
     {
         return $this->_isDeleteable;
     }
@@ -503,8 +507,10 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Check if rule is readonly
+     *
+     * @return bool
      */
-    public function isReadonly(): bool
+    public function isReadonly()
     {
         return $this->_isReadonly;
     }

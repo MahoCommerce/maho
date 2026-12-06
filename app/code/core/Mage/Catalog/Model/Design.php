@@ -47,8 +47,9 @@ class Mage_Catalog_Model_Design extends Mage_Core_Model_Abstract
      * Get custom layout settings
      *
      * @param Mage_Catalog_Model_Category|Mage_Catalog_Model_Product $object
+     * @return \Maho\DataObject
      */
-    public function getDesignSettings($object): \Maho\DataObject
+    public function getDesignSettings($object)
     {
         if ($object instanceof Mage_Catalog_Model_Product) {
             $currentCategory = $object->getCategory();
@@ -101,8 +102,9 @@ class Mage_Catalog_Model_Design extends Mage_Core_Model_Abstract
      *
      * @param \Maho\DataObject $categorySettings
      * @param \Maho\DataObject $productSettings
+     * @return \Maho\DataObject
      */
-    protected function _mergeSettings($categorySettings, $productSettings): \Maho\DataObject
+    protected function _mergeSettings($categorySettings, $productSettings)
     {
         if ($productSettings->getCustomDesign()) {
             $categorySettings->setCustomDesign($productSettings->getCustomDesign());

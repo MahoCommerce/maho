@@ -22,7 +22,7 @@ class Mage_Checkout_Model_Resource_Agreement extends Mage_Core_Model_Resource_Db
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $object): static
+    protected function _beforeSave(Mage_Core_Model_Abstract $object)
     {
         // format height
         $height = $object->getContentHeight();
@@ -55,7 +55,7 @@ class Mage_Checkout_Model_Resource_Agreement extends Mage_Core_Model_Resource_Db
      * @return $this
      */
     #[\Override]
-    protected function _afterSave(Mage_Core_Model_Abstract $object): static
+    protected function _afterSave(Mage_Core_Model_Abstract $object)
     {
         $this->saveVersion($object);
 
@@ -172,7 +172,7 @@ class Mage_Checkout_Model_Resource_Agreement extends Mage_Core_Model_Resource_Db
      * @return $this
      */
     #[\Override]
-    protected function _afterLoad(Mage_Core_Model_Abstract $object): static
+    protected function _afterLoad(Mage_Core_Model_Abstract $object)
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getTable('checkout/agreement_store'), ['store_id'])

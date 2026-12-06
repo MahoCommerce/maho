@@ -21,9 +21,11 @@ class Mage_Customer_Model_Resource_Attribute_Collection extends Mage_Eav_Model_R
 
     /**
      * Default attribute entity type code
+     *
+     * @return string
      */
     #[\Override]
-    protected function _getEntityTypeCode(): string
+    protected function _getEntityTypeCode()
     {
         return $this->_entityTypeCode;
     }
@@ -33,9 +35,11 @@ class Mage_Customer_Model_Resource_Attribute_Collection extends Mage_Eav_Model_R
      *
      * Get table, where website-dependent attribute parameters are stored
      * If realization doesn't demand this functionality, let this function just return null
+     *
+     * @return string|null
      */
     #[\Override]
-    protected function _getEavWebsiteTable(): ?string
+    protected function _getEavWebsiteTable()
     {
         return $this->getTable('customer/eav_attribute_website');
     }

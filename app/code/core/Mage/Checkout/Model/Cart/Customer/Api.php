@@ -193,8 +193,9 @@ class Mage_Checkout_Model_Cart_Customer_Api extends Mage_Checkout_Model_Api_Reso
      * Prepare customer entered data for implementing
      *
      * @param array $data
+     * @return array
      */
-    protected function _prepareCustomerData($data): array
+    protected function _prepareCustomerData($data)
     {
         foreach ($this->_attributesMap['quote_customer'] as $attributeAlias => $attributeCode) {
             if (isset($data[$attributeAlias])) {

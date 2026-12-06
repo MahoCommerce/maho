@@ -45,8 +45,10 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
 
     /**
      * Retrieve temporary price index table name for fixed bundle products
+     *
+     * @return string
      */
-    protected function _getBundlePriceTable(): string
+    protected function _getBundlePriceTable()
     {
         if ($this->useIdxTable()) {
             return $this->getTable('bundle/price_indexer_idx');
@@ -56,8 +58,10 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
 
     /**
      * Retrieve table name for temporary bundle selection prices index
+     *
+     * @return string
      */
-    protected function _getBundleSelectionTable(): string
+    protected function _getBundleSelectionTable()
     {
         if ($this->useIdxTable()) {
             return $this->getTable('bundle/selection_indexer_idx');
@@ -67,8 +71,10 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
 
     /**
      * Retrieve table name for temporary bundle option prices index
+     *
+     * @return string
      */
-    protected function _getBundleOptionTable(): string
+    protected function _getBundleOptionTable()
     {
         if ($this->useIdxTable()) {
             return $this->getTable('bundle/option_indexer_idx');

@@ -16,7 +16,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Carts extends Mage_Adminhtml_Block_
      * @return $this
      */
     #[\Override]
-    protected function _prepareLayout(): static
+    protected function _prepareLayout()
     {
         $sharedWebsiteIds = Mage::registry('current_customer')->getSharedWebsiteIds();
         $isShared = count($sharedWebsiteIds) > 1;

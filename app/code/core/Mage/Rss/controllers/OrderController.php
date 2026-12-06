@@ -25,7 +25,7 @@ class Mage_Rss_OrderController extends Mage_Rss_Controller_Abstract
      * @return $this
      */
     #[\Override]
-    public function preDispatch(): static
+    public function preDispatch()
     {
         $action = strtolower($this->getRequest()->getActionName());
         if ($action == 'new' && $this->isFeedEnable('order/new')) {

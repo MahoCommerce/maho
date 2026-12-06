@@ -139,64 +139,80 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
 
     /**
      * Check order availability
+     *
+     * @return bool
      */
-    public function canOrder(): bool
+    public function canOrder()
     {
         return $this->_canOrder;
     }
 
     /**
      * Check authorise availability
+     *
+     * @return bool
      */
-    public function canAuthorize(): bool
+    public function canAuthorize()
     {
         return $this->_canAuthorize;
     }
 
     /**
      * Check capture availability
+     *
+     * @return bool
      */
-    public function canCapture(): bool
+    public function canCapture()
     {
         return $this->_canCapture;
     }
 
     /**
      * Check partial capture availability
+     *
+     * @return bool
      */
-    public function canCapturePartial(): bool
+    public function canCapturePartial()
     {
         return $this->_canCapturePartial;
     }
 
     /**
      * Check whether capture can be performed once and no further capture possible
+     *
+     * @return bool
      */
-    public function canCaptureOnce(): bool
+    public function canCaptureOnce()
     {
         return $this->_canCaptureOnce;
     }
 
     /**
      * Check refund availability
+     *
+     * @return bool
      */
-    public function canRefund(): bool
+    public function canRefund()
     {
         return $this->_canRefund;
     }
 
     /**
      * Check partial refund availability for invoice
+     *
+     * @return bool
      */
-    public function canRefundPartialPerInvoice(): bool
+    public function canRefundPartialPerInvoice()
     {
         return $this->_canRefundInvoicePartial;
     }
 
     /**
      * Check void availability
+     *
+     * @return  bool
      */
-    public function canVoid(\Maho\DataObject $payment): bool
+    public function canVoid(\Maho\DataObject $payment)
     {
         return $this->_canVoid;
     }
@@ -204,16 +220,20 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
     /**
      * Using internal pages for input payment data
      * Can be used in admin
+     *
+     * @return bool
      */
-    public function canUseInternal(): bool
+    public function canUseInternal()
     {
         return $this->_canUseInternal;
     }
 
     /**
      * Can be used in regular checkout
+     *
+     * @return bool
      */
-    public function canUseCheckout(): bool
+    public function canUseCheckout()
     {
         return $this->_canUseCheckout;
     }
@@ -228,16 +248,20 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
 
     /**
      * Check fetch transaction info availability
+     *
+     * @return bool
      */
-    public function canFetchTransactionInfo(): bool
+    public function canFetchTransactionInfo()
     {
         return $this->_canFetchTransactionInfo;
     }
 
     /**
      * Check whether payment method instance can create billing agreements
+     *
+     * @return bool
      */
-    public function canCreateBillingAgreement(): bool
+    public function canCreateBillingAgreement()
     {
         return $this->_canCreateBillingAgreement;
     }
@@ -254,16 +278,20 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
 
     /**
      * Retrieve payment system relation flag
+     *
+     * @return bool
      */
-    public function isGateway(): bool
+    public function isGateway()
     {
         return $this->_isGateway;
     }
 
     /**
      * flag if we need to run payment initialize while order place
+     *
+     * @return bool
      */
-    public function isInitializeNeeded(): bool
+    public function isInitializeNeeded()
     {
         return $this->_isInitializeNeeded;
     }
@@ -328,16 +356,20 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
 
     /**
      * Retrieve block type for method form generation
+     *
+     * @return string
      */
-    public function getFormBlockType(): string
+    public function getFormBlockType()
     {
         return $this->_formBlockType;
     }
 
     /**
      * Retrieve block type for display method information
+     *
+     * @return string
      */
-    public function getInfoBlockType(): string
+    public function getInfoBlockType()
     {
         return $this->_infoBlockType;
     }
@@ -499,8 +531,10 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
 
     /**
      * Whether this method can accept or deny payment
+     *
+     * @return bool
      */
-    public function canReviewPayment(Mage_Payment_Model_Info $payment): bool
+    public function canReviewPayment(Mage_Payment_Model_Info $payment)
     {
         return $this->_canReviewPayment;
     }
@@ -586,8 +620,9 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
      * Check whether payment method can be used
      *
      * @param Mage_Sales_Model_Quote|null $quote
+     * @return bool
      */
-    public function isAvailable($quote = null): bool
+    public function isAvailable($quote = null)
     {
         $checkResult = new stdClass();
         $isActive = (bool) (int) $this->getConfigData('active', $quote ? $quote->getStoreId() : null);

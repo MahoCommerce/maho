@@ -29,7 +29,10 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Cart extends Mage_Adminhtm
         $this->setDataId('cart');
     }
 
-    public function getHeaderText(): string
+    /**
+     * @return string
+     */
+    public function getHeaderText()
     {
         return Mage::helper('sales')->__('Shopping Cart');
     }

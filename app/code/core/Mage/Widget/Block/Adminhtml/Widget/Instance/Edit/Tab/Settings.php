@@ -22,18 +22,22 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Settings extends Mage
 
     /**
      * Prepare label for tab
+     *
+     * @return string
      */
     #[\Override]
-    public function getTabLabel(): string
+    public function getTabLabel()
     {
         return Mage::helper('widget')->__('Settings');
     }
 
     /**
      * Prepare title for tab
+     *
+     * @return string
      */
     #[\Override]
-    public function getTabTitle(): string
+    public function getTabTitle()
     {
         return Mage::helper('widget')->__('Settings');
     }

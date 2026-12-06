@@ -148,9 +148,10 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
      * @param Maho\Db\Select $select
      * @param string $table
      * @param string $type
+     * @return Maho\Db\Select
      */
     #[\Override]
-    protected function _addLoadAttributesSelectValues($select, $table, $type): Maho\Db\Select
+    protected function _addLoadAttributesSelectValues($select, $table, $type)
     {
         $storeId = $this->getStoreId();
         if ($storeId) {

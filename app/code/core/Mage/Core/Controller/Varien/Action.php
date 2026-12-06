@@ -736,8 +736,10 @@ abstract class Mage_Core_Controller_Varien_Action
 
     /**
      * Get real module name (like 'Mage_Module')
+     *
+     * @return  string
      */
-    protected function _getRealModuleName(): string
+    protected function _getRealModuleName()
     {
         if (empty($this->_realModuleName)) {
             $class = static::class;
@@ -892,7 +894,7 @@ abstract class Mage_Core_Controller_Varien_Action
      * @param   list<string> $dateFields
      * @return  array<string, mixed>
      */
-    protected function _filterDates($array, $dateFields): array
+    protected function _filterDates($array, $dateFields)
     {
         if (empty($dateFields)) {
             return $array;
@@ -908,7 +910,7 @@ abstract class Mage_Core_Controller_Varien_Action
      * @param   list<string> $dateFields
      * @return  array<string, mixed>
      */
-    protected function _filterDateTime($array, $dateFields): array
+    protected function _filterDateTime($array, $dateFields)
     {
         if (empty($dateFields)) {
             return $array;

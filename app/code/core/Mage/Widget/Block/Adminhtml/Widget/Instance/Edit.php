@@ -53,9 +53,11 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit extends Mage_Adminhtml_Bl
 
     /**
      * Return translated header text depending on creating/editing action
+     *
+     * @return string
      */
     #[\Override]
-    public function getHeaderText(): string
+    public function getHeaderText()
     {
         if ($this->getWidgetInstance()->getId()) {
             return Mage::helper('widget')->__('Widget "%s"', $this->escapeHtml($this->getWidgetInstance()->getTitle()));

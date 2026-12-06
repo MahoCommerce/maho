@@ -426,8 +426,10 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Checks model is deletable
+     *
+     * @return bool
      */
-    public function isDeleteable(): bool
+    public function isDeleteable()
     {
         return $this->_isDeleteable;
     }
@@ -446,8 +448,10 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Checks model is deletable
+     *
+     * @return bool
      */
-    public function isReadonly(): bool
+    public function isReadonly()
     {
         return $this->_isReadonly;
     }

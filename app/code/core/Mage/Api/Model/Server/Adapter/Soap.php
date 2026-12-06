@@ -71,9 +71,11 @@ class Mage_Api_Model_Server_Adapter_Soap extends \Maho\DataObject implements Mag
 
     /**
      * Retrieve handler class name for webservice
+     *
+     * @return string
      */
     #[\Override]
-    public function getHandler(): string
+    public function getHandler()
     {
         return $this->getData('handler');
     }
@@ -92,9 +94,11 @@ class Mage_Api_Model_Server_Adapter_Soap extends \Maho\DataObject implements Mag
 
     /**
      * Retrieve webservice api controller. If no controller have been set - emulate it by the use of \Maho\DataObject
+     *
+     * @return \Maho\DataObject
      */
     #[\Override]
-    public function getController(): \Maho\DataObject
+    public function getController()
     {
         $controller = $this->getData('controller');
 

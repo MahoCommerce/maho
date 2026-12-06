@@ -64,8 +64,10 @@ abstract class Mage_Core_Model_Template extends Mage_Core_Model_Abstract
 
     /**
      * Get design configuration data
+     *
+     * @return \Maho\DataObject
      */
-    protected function getDesignConfig(): \Maho\DataObject
+    protected function getDesignConfig()
     {
         if (is_null($this->_designConfig)) {
             $store = Mage::getDesign()->getStore();

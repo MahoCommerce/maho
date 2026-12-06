@@ -347,8 +347,9 @@ class Mage_Sales_Model_Observer
      *
      * @param Mage_Core_Model_Abstract $salesModel
      * @param Mage_Core_Model_Store|string|int|null $store
+     * @return Mage_Customer_Model_Address_Abstract|null
      */
-    protected function _getVatRequiredSalesAddress($salesModel, $store = null): ?Mage_Customer_Model_Address_Abstract
+    protected function _getVatRequiredSalesAddress($salesModel, $store = null)
     {
         $configAddressType = Mage::helper('customer/address')->getTaxCalculationAddressType($store);
         return match ($configAddressType) {

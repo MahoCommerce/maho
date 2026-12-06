@@ -61,7 +61,7 @@ abstract class Mage_Directory_Model_Currency_Import_Eurbased extends Mage_Direct
      * @return array<string, array<string, float|null>>
      */
     #[\Override]
-    public function fetchRates(): array
+    public function fetchRates()
     {
         $data = [];
         $currencies = $this->_getCurrencyCodes();
@@ -97,7 +97,7 @@ abstract class Mage_Directory_Model_Currency_Import_Eurbased extends Mage_Direct
      * @param array<int, string> $currencies
      * @return array<string, float>|null Returns rates array or null on error
      */
-    protected function _fetchEurRates(array $currencies): ?array
+    protected function _fetchEurRates(array $currencies)
     {
         if ($this->_eurRates !== null) {
             return $this->_eurRates;
@@ -199,7 +199,7 @@ abstract class Mage_Directory_Model_Currency_Import_Eurbased extends Mage_Direct
      * @param array<int, string> $currenciesTo
      * @return array<string, null>
      */
-    protected function _makeEmptyResponse(array $currenciesTo): array
+    protected function _makeEmptyResponse(array $currenciesTo)
     {
         return array_fill_keys($currenciesTo, null);
     }

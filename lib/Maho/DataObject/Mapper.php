@@ -42,13 +42,14 @@ class Mapper
      *
      * @param array|DataObject|callable $from
      * @param array|DataObject|callable $to
+     * @return array|DataObject
      */
     #[\Deprecated(message: <<<'TXT'
     since 26.5 For DataObject-to-DataObject copies use $target->addData($source->toArray($map)).
                  For arrays use array_intersect_key() / direct assignment. The callable-array source/target
                  form has no remaining callers in Maho core.
     TXT)]
-    public static function &accumulateByMap($from, $to, array $map, array $defaults = []): array|DataObject
+    public static function &accumulateByMap($from, $to, array $map, array $defaults = [])
     {
         $get = 'getData';
         if (is_array($from) && isset($from[0]) && is_object($from[0]) && isset($from[1]) && is_string($from[1]) && is_callable($from)) {

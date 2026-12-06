@@ -81,7 +81,7 @@ class Mage_Eav_Model_Attribute_Data_Select extends Mage_Eav_Model_Attribute_Data
      * @return $this
      */
     #[\Override]
-    public function restoreValue($value): static
+    public function restoreValue($value)
     {
         return $this->compactValue($value);
     }

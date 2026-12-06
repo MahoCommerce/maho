@@ -175,8 +175,9 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
      * Check exists customer (light check)
      *
      * @param int $customerId
+     * @return bool
      */
-    public function checkCustomerId($customerId): bool
+    public function checkCustomerId($customerId)
     {
         // Keyed by id: the session can point at another customer later in the request
         if ($this->_isCustomerIdChecked === null || $this->_checkedCustomerId !== (int) $customerId) {
@@ -359,7 +360,7 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
      * @param string $url
      * @return $this
      */
-    protected function _setAuthUrl($key, $url): static
+    protected function _setAuthUrl($key, $url)
     {
         return $this->setData($key, Mage::getModel('core/url')->getRebuiltUrl($url));
     }
@@ -385,7 +386,7 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
      * @param string $url
      * @return $this
      */
-    public function setBeforeAuthUrl($url): static
+    public function setBeforeAuthUrl($url)
     {
         return $this->_setAuthUrl('before_auth_url', $url);
     }
@@ -407,7 +408,7 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
      * @param string $url
      * @return $this
      */
-    public function setAfterAuthUrl($url): static
+    public function setAfterAuthUrl($url)
     {
         return $this->_setAuthUrl('after_auth_url', $url);
     }

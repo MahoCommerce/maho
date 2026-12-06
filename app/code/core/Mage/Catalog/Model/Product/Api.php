@@ -140,8 +140,9 @@ class Mage_Catalog_Model_Product_Api extends Mage_Catalog_Model_Api_Resource
      * @param string $sku
      * @param array $productData
      * @param string $store
+     * @return int
      */
-    public function create($type, $set, $sku, $productData, $store = null): int
+    public function create($type, $set, $sku, $productData, $store = null)
     {
         if (!$type || !$set || !$sku) {
             $this->_fault('data_invalid');

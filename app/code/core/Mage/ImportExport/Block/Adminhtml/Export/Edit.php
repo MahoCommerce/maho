@@ -34,9 +34,11 @@ class Mage_ImportExport_Block_Adminhtml_Export_Edit extends Mage_Adminhtml_Block
 
     /**
      * Get header text
+     *
+     * @return string
      */
     #[\Override]
-    public function getHeaderText(): string
+    public function getHeaderText()
     {
         return Mage::helper('importexport')->__('Export');
     }

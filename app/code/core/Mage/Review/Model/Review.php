@@ -140,7 +140,7 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _afterDeleteCommit(): static
+    protected function _afterDeleteCommit()
     {
         $this->getResource()->afterDeleteCommit($this);
         return parent::_afterDeleteCommit();
@@ -189,7 +189,7 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    protected function _beforeDelete(): static
+    protected function _beforeDelete()
     {
         $this->_protectFromNonAdmin();
         return parent::_beforeDelete();

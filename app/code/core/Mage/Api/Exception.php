@@ -28,8 +28,10 @@ class Mage_Api_Exception extends Mage_Core_Exception
 
     /**
      * Custom error message, if error is not in api.
+     *
+     * @return string
      */
-    public function getCustomMessage(): string
+    public function getCustomMessage()
     {
         return $this->_customMessage;
     }

@@ -21,8 +21,10 @@ abstract class Mage_Sales_Model_Api2_Order_Comment_Rest extends Mage_Sales_Model
 
     /**
      * Get sales order comments
+     *
+     * @return array
      */
-    protected function _retrieveCollection(): array
+    protected function _retrieveCollection()
     {
         $collection = $this->_getCollectionForRetrieve();
         $collection->addFieldToSelect($this->getForcedAttributes());

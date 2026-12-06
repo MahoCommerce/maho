@@ -83,8 +83,9 @@ class Mage_Catalog_Model_Api2_Product_Image_Rest_Admin_V1 extends Mage_Catalog_M
      *
      * @throws Mage_Api2_Exception
      * @param string $imageFileUri
+     * @return int
      */
-    protected function _getCreatedImageId($imageFileUri): int
+    protected function _getCreatedImageId($imageFileUri)
     {
         $imageId = null;
 

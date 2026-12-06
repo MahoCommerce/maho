@@ -49,8 +49,10 @@ class Mage_Sales_Model_Order_Address extends Mage_Customer_Model_Address_Abstrac
 
     /**
      * Get order
+     *
+     * @return Mage_Sales_Model_Order
      */
-    public function getOrder(): Mage_Sales_Model_Order
+    public function getOrder()
     {
         if (!$this->_order) {
             $this->_order = Mage::getModel('sales/order')->load($this->getParentId());
@@ -68,7 +70,7 @@ class Mage_Sales_Model_Order_Address extends Mage_Customer_Model_Address_Abstrac
     {
         parent::_beforeSave();
 
-        if (!$this->getParentId()) {
+        if (!$this->getParentId() && $this->getOrder()) {
             $this->setParentId($this->getOrder()->getId());
         }
 
@@ -222,7 +224,7 @@ class Mage_Sales_Model_Order_Address extends Mage_Customer_Model_Address_Abstrac
     #[\Override]
     protected function getConditionCustomer(): ?Mage_Customer_Model_Customer
     {
-        $customerId = (int) $this->getOrder()->getCustomerId();
+        $customerId = (int) $this->getOrder()?->getCustomerId();
         if (!$customerId) {
             return null;
         }
@@ -238,6 +240,7 @@ class Mage_Sales_Model_Order_Address extends Mage_Customer_Model_Address_Abstrac
     #[\Override]
     protected function getConditionCustomerGroupId(): int
     {
-        return (int) $this->getOrder()->getCustomerGroupId();
+        $order = $this->getOrder();
+        return $order ? (int) $order->getCustomerGroupId() : parent::getConditionCustomerGroupId();
     }
 }

@@ -101,8 +101,10 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
 
     /**
      * Returns subscribers collection for this queue
+     *
+     * @return Mage_Newsletter_Model_Resource_Subscriber_Collection
      */
-    public function getSubscribersCollection(): Mage_Newsletter_Model_Resource_Subscriber_Collection
+    public function getSubscribersCollection()
     {
         $this->_subscribersCollection ??= Mage::getResourceModel('newsletter/subscriber_collection')
             ->useQueue($this);
@@ -334,8 +336,10 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
 
     /**
      * Getter for save stores flag.
+     *
+     * @return bool
      */
-    public function getSaveStoresFlag(): bool
+    public function getSaveStoresFlag()
     {
         return $this->_saveStoresFlag;
     }
@@ -374,8 +378,10 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
 
     /**
      * Retrieve Newsletter Template object
+     *
+     * @return Mage_Newsletter_Model_Template
      */
-    public function getTemplate(): Mage_Newsletter_Model_Template
+    public function getTemplate()
     {
         $this->_template ??= Mage::getModel('newsletter/template')
             ->load($this->getTemplateId());

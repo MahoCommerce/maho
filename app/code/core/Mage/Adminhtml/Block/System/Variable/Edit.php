@@ -59,9 +59,11 @@ class Mage_Adminhtml_Block_System_Variable_Edit extends Mage_Adminhtml_Block_Wid
 
     /**
      * Return translated header text depending on creating/editing action
+     *
+     * @return string
      */
     #[\Override]
-    public function getHeaderText(): string
+    public function getHeaderText()
     {
         if ($this->getVariable()->getId()) {
             return Mage::helper('adminhtml')->__('Custom Variable "%s"', $this->escapeHtml($this->getVariable()->getName()));

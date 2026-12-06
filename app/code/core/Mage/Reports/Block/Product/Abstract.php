@@ -75,8 +75,9 @@ abstract class Mage_Reports_Block_Product_Abstract extends Mage_Catalog_Block_Pr
      * Retrieve Product Index model instance
      *
      * @throws \RuntimeException
+     * @return Mage_Reports_Model_Product_Index_Abstract
      */
-    protected function _getModel(): Mage_Reports_Model_Product_Index_Abstract
+    protected function _getModel()
     {
         if (is_null($this->_indexModel)) {
             if (is_null($this->_indexName)) {
@@ -95,16 +96,20 @@ abstract class Mage_Reports_Block_Product_Abstract extends Mage_Catalog_Block_Pr
 
     /**
      * Public method for retrieve Product Index model
+     *
+     * @return Mage_Reports_Model_Product_Index_Abstract
      */
-    public function getModel(): Mage_Reports_Model_Product_Index_Abstract
+    public function getModel()
     {
         return $this->_getModel();
     }
 
     /**
      * Retrieve Index Product Collection
+     *
+     * @return Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
      */
-    public function getItemsCollection(): Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
+    public function getItemsCollection()
     {
         if (is_null($this->_collection)) {
             $attributes = Mage::getSingleton('catalog/config')->getProductAttributes();

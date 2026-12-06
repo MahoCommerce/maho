@@ -17,8 +17,9 @@ class Mage_GiftMessage_Model_Api extends Mage_Checkout_Model_Api_Resource_Produc
      * Return an Array of attributes.
      *
      * @param array $arr
+     * @return array
      */
-    protected function _prepareData($arr): array
+    protected function _prepareData($arr)
     {
         if (is_array($arr)) {
             return $arr;

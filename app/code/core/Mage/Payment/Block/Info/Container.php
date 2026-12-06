@@ -43,7 +43,7 @@ class Mage_Payment_Block_Info_Container extends Mage_Core_Block_Template
      *
      * @return Mage_Payment_Model_Info|false
      */
-    public function getPaymentInfo(): Mage_Payment_Model_Info|false
+    public function getPaymentInfo()
     {
         return false;
     }

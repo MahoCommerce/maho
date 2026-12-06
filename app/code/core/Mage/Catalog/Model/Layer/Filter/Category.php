@@ -126,9 +126,11 @@ class Mage_Catalog_Model_Layer_Filter_Category extends Mage_Catalog_Model_Layer_
 
     /**
      * Get filter name
+     *
+     * @return string
      */
     #[\Override]
-    public function getName(): string
+    public function getName()
     {
         return Mage::helper('catalog')->__('Category');
     }

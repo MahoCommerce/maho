@@ -87,7 +87,10 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option extends
         return $this;
     }
 
-    public function getElement(): ?\Maho\Data\Form\Element\AbstractElement
+    /**
+     * @return \Maho\Data\Form\Element\AbstractElement|null
+     */
+    public function getElement()
     {
         return $this->_element;
     }
@@ -101,7 +104,7 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option extends
      * @return $this
      */
     #[\Override]
-    protected function _prepareLayout(): static
+    protected function _prepareLayout()
     {
         $this->setChild(
             'add_selection_button',

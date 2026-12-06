@@ -185,8 +185,9 @@ abstract class Io implements IoInterface
      * Replace full path to relative
      *
      * @param string $path
+     * @return string
      */
-    public function getFilteredPath($path): string
+    public function getFilteredPath($path)
     {
         $dir = pathinfo($_SERVER['SCRIPT_FILENAME'], PATHINFO_DIRNAME);
         $position = strpos($path, $dir);

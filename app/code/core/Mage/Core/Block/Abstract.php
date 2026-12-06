@@ -191,16 +191,20 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
 
     /**
      * Retrieve factory instance
+     *
+     * @return Mage_Core_Model_Factory
      */
-    protected function _getFactory(): Mage_Core_Model_Factory
+    protected function _getFactory()
     {
         return $this->_factory ?? Mage::getSingleton('core/factory');
     }
 
     /**
      * Retrieve application instance
+     *
+     * @return Mage_Core_Model_App
      */
-    protected function _getApp(): Mage_Core_Model_App
+    protected function _getApp()
     {
         return $this->_app ?? Mage::app();
     }
@@ -227,7 +231,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      *
      * @return self|null
      */
-    public function getParentBlock(): ?self
+    public function getParentBlock()
     {
         return $this->_parentBlock;
     }
@@ -291,8 +295,10 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
 
     /**
      * Check if block is using auto generated (Anonymous) name
+     *
+     * @return bool
      */
-    public function getIsAnonymous(): bool
+    public function getIsAnonymous()
     {
         return $this->_isAnonymous;
     }
@@ -389,7 +395,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * @param   mixed $value
      * @return  $this
      */
-    public function setAttribute($name, $value = null): static
+    public function setAttribute($name, $value = null)
     {
         return $this->setData($name, $value);
     }
@@ -1136,8 +1142,10 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
 
     /**
      * Helper getter for translations
+     *
+     * @return Mage_Core_Helper_Abstract
      */
-    public function getTranslationHelper(): Mage_Core_Helper_Abstract
+    public function getTranslationHelper()
     {
         return $this->_translationHelper ?? $this->helper('core');
     }
@@ -1158,8 +1166,10 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
 
     /**
      * Translate block sentence
+     *
+     * @return string
      */
-    public function __(): string
+    public function __()
     {
         $args = func_get_args();
         if ($this->_translationHelper instanceof Mage_Core_Helper_Abstract) {
@@ -1241,8 +1251,9 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      *
      * @param  string $data
      * @param  bool $addSlashes
+     * @return string
      */
-    public function quoteEscape($data, $addSlashes = false): string
+    public function quoteEscape($data, $addSlashes = false)
     {
         return $this->helper('core')->quoteEscape($data, $addSlashes);
     }
@@ -1498,7 +1509,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * @param iterable<Mage_Core_Model_Abstract> $items
      * @return list<string>
      */
-    public function getItemsTags($items): array
+    public function getItemsTags($items)
     {
         $tags = [];
         foreach ($items as $item) {

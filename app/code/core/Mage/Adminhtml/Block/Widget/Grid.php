@@ -500,7 +500,7 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
      * @param   string $columnId
      * @return  Mage_Adminhtml_Block_Widget_Grid_Column|false
      */
-    public function getColumn($columnId): Mage_Adminhtml_Block_Widget_Grid_Column|false
+    public function getColumn($columnId)
     {
         if (!empty($this->_columns[$columnId])) {
             return $this->_columns[$columnId];
@@ -862,8 +862,10 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Return visibility of column headers
+     *
+     * @return bool
      */
-    public function getHeadersVisibility(): bool
+    public function getHeadersVisibility()
     {
         return $this->_headersVisibility;
     }
@@ -880,8 +882,10 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Return visibility of pager
+     *
+     * @return bool
      */
-    public function getPagerVisibility(): bool
+    public function getPagerVisibility()
     {
         return $this->_pagerVisibility;
     }
@@ -898,8 +902,10 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Return visibility of filter
+     *
+     * @return bool
      */
-    public function getFilterVisibility(): bool
+    public function getFilterVisibility()
     {
         return $this->_filterVisibility;
     }
@@ -916,8 +922,10 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Return visibility of filter
+     *
+     * @return bool
      */
-    public function getMessageBlockVisibility(): bool
+    public function getMessageBlockVisibility()
     {
         return $this->_messageBlockVisibility;
     }
@@ -1576,8 +1584,10 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Retrieve massaction block name
+     *
+     * @return string
      */
-    public function getMassactionBlockName(): string
+    public function getMassactionBlockName()
     {
         return $this->_massactionBlockName;
     }
@@ -1708,8 +1718,10 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Return count subtotals
+     *
+     * @return bool
      */
-    public function getCountSubTotals(): bool
+    public function getCountSubTotals()
     {
         return $this->_countSubTotals;
     }
@@ -1729,8 +1741,9 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
      * Retrieve subtotal item
      *
      * @param \Maho\DataObject $item
+     * @return \Maho\DataObject|string
      */
-    public function getSubTotalItem($item): \Maho\DataObject|string
+    public function getSubTotalItem($item)
     {
         foreach ($this->_subtotals as $subtotalItem) {
             foreach ($this->_groupedColumn as $groupedColumn) {
@@ -1868,8 +1881,10 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Retrieve label for empty cell
+     *
+     * @return string
      */
-    public function getEmptyCellLabel(): string
+    public function getEmptyCellLabel()
     {
         return $this->_emptyCellLabel;
     }

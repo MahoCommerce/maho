@@ -70,16 +70,20 @@ abstract class Mage_Sales_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Get object created at date affected current active store timezone
+     *
+     * @return DateTimeImmutable
      */
-    public function getCreatedAtDate(): DateTimeImmutable
+    public function getCreatedAtDate()
     {
         return Mage::app()->getLocale()->utcToStore(null, strtotime($this->getCreatedAt()));
     }
 
     /**
      * Get object created at date affected with object store timezone
+     *
+     * @return DateTimeImmutable
      */
-    public function getCreatedAtStoreDate(): DateTimeImmutable
+    public function getCreatedAtStoreDate()
     {
         return Mage::app()->getLocale()->utcToStore(
             $this->getStore(),

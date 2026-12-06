@@ -17,7 +17,7 @@ class Mage_Adminhtml_Block_Catalog_Helper_Form_Wysiwyg_Content extends Mage_Admi
      * @return $this
      */
     #[\Override]
-    protected function _prepareForm(): static
+    protected function _prepareForm()
     {
         $form = new \Maho\Data\Form(['id' => 'wysiwyg_edit_form', 'action' => $this->getData('action'), 'method' => 'post']);
 

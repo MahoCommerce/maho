@@ -36,8 +36,10 @@ abstract class Mage_Core_Helper_Abstract
 
     /**
      * Retrieve request object
+     *
+     * @return Mage_Core_Controller_Request_Http
      */
-    protected function _getRequest(): Mage_Core_Controller_Request_Http
+    protected function _getRequest()
     {
         if (!$this->_request) {
             $this->_request = Mage::app()->getRequest();
@@ -93,8 +95,10 @@ abstract class Mage_Core_Helper_Abstract
 
     /**
      * Retrieve helper module name
+     *
+     * @return string
      */
-    protected function _getModuleName(): string
+    protected function _getModuleName()
     {
         if (!$this->_moduleName) {
             $class = static::class;
@@ -123,8 +127,9 @@ abstract class Mage_Core_Helper_Abstract
      * Check is module exists and enabled in global config.
      *
      * @param string $moduleName the full module name, example Mage_Core
+     * @return bool
      */
-    public function isModuleEnabled($moduleName = null): bool
+    public function isModuleEnabled($moduleName = null)
     {
         $moduleName ??= $this->_getModuleName();
 
@@ -145,8 +150,10 @@ abstract class Mage_Core_Helper_Abstract
 
     /**
      * Translate
+     *
+     * @return string
      */
-    public function __(): string
+    public function __()
     {
         $args = func_get_args();
         $expr = new Mage_Core_Model_Translate_Expr((string) array_shift($args), $this->_getModuleName());
@@ -322,8 +329,9 @@ abstract class Mage_Core_Helper_Abstract
      *
      * @param string $data
      * @param bool $addSlashes
+     * @return string
      */
-    public function quoteEscape($data, $addSlashes = false): string
+    public function quoteEscape($data, $addSlashes = false)
     {
         if (!$data) {
             return $data;
@@ -405,7 +413,7 @@ abstract class Mage_Core_Helper_Abstract
      * @param array<array-key, mixed> $arr
      * @return array<array-key, mixed>
      */
-    public function translateArray($arr = []): array
+    public function translateArray($arr = [])
     {
         foreach ($arr as $k => $v) {
             if (is_array($v)) {

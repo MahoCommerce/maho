@@ -172,8 +172,9 @@ class Mage_Api_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstract
      * Retrieve api user role data if it was assigned to role
      *
      * @param int | Mage_Api_Model_User $user
+     * @return null | array
      */
-    public function hasAssigned2Role($user): ?array
+    public function hasAssigned2Role($user)
     {
         $userId = null;
         $result = null;
@@ -284,8 +285,10 @@ class Mage_Api_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Retrieve roles data
+     *
+     * @return array
      */
-    public function _getRoles(Mage_Core_Model_Abstract $user): array
+    public function _getRoles(Mage_Core_Model_Abstract $user)
     {
         if (!$user->getId()) {
             return [];
@@ -370,8 +373,10 @@ class Mage_Api_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Retrieve roles which exists for user
+     *
+     * @return array
      */
-    public function roleUserExists(Mage_Core_Model_Abstract $user): array
+    public function roleUserExists(Mage_Core_Model_Abstract $user)
     {
         $result = [];
         if ($user->getUserId() > 0) {
@@ -386,8 +391,10 @@ class Mage_Api_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Check if user not unique
+     *
+     * @return array
      */
-    public function userExists(Mage_Core_Model_Abstract $user): array
+    public function userExists(Mage_Core_Model_Abstract $user)
     {
         $usersTable = $this->getTable('api/user');
         $adapter    = $this->_getReadAdapter();

@@ -106,7 +106,7 @@ class Store extends CrudResource
     public static function afterLoad(self $dto, object $model): void
     {
         $storeGroup = \Mage::app()->getGroup($model->getGroupId());
-        $dto->groupName = $storeGroup->getName();
+        $dto->groupName = $storeGroup ? $storeGroup->getName() : null;
         $dto->rootCategoryId = (int) $model->getRootCategoryId();
         $dto->baseUrl = $model->getBaseUrl(\Mage_Core_Model_Store::URL_TYPE_WEB);
         $dto->baseLinkUrl = $model->getBaseUrl(\Mage_Core_Model_Store::URL_TYPE_LINK);

@@ -41,8 +41,10 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
 
     /**
      * Get layer state key
+     *
+     * @return string
      */
-    public function getStateKey(): string
+    public function getStateKey()
     {
         if ($this->_stateKey === null) {
             $this->_stateKey = 'STORE_' . Mage::app()->getStore()->getId()
@@ -221,8 +223,9 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
      * Prepare attribute for use in layered navigation
      *
      * @param   Mage_Eav_Model_Entity_Attribute $attribute
+     * @return  Mage_Eav_Model_Entity_Attribute
      */
-    protected function _prepareAttribute($attribute): Mage_Eav_Model_Entity_Attribute
+    protected function _prepareAttribute($attribute)
     {
         Mage::getResourceSingleton('catalog/product')->getAttribute($attribute);
         return $attribute;
@@ -232,8 +235,9 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
      * Add filters to attribute collection
      *
      * @param   Mage_Catalog_Model_Resource_Product_Attribute_Collection $collection
+     * @return  Mage_Catalog_Model_Resource_Product_Attribute_Collection
      */
-    protected function _prepareAttributeCollection($collection): Mage_Catalog_Model_Resource_Product_Attribute_Collection
+    protected function _prepareAttributeCollection($collection)
     {
         $collection->addIsFilterableFilter();
         return $collection;

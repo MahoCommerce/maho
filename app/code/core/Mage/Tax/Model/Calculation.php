@@ -589,8 +589,9 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      * @param   float $taxRate
      * @param   bool $priceIncludeTax
      * @param   bool $round
+     * @return  float
      */
-    public function calcTaxAmount($price, $taxRate, $priceIncludeTax = false, $round = true): float
+    public function calcTaxAmount($price, $taxRate, $priceIncludeTax = false, $round = true)
     {
         $taxRate = $taxRate / 100;
 
@@ -624,8 +625,9 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      * Round tax amount
      *
      * @param   float $price
+     * @return  float
      */
-    public function round($price): float
+    public function round($price)
     {
         return Mage::app()->getStore()->roundPrice($price);
     }

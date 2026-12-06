@@ -1091,7 +1091,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
      * @return $this|Mage_Shipping_Model_Rate_Result_Error|false
      */
     #[\Override]
-    public function proccessAdditionalValidation(Mage_Shipping_Model_Rate_Request $request): static|Mage_Shipping_Model_Rate_Result_Error|false
+    public function proccessAdditionalValidation(Mage_Shipping_Model_Rate_Request $request)
     {
         //Skip by item validation if there is no items in request
         if (!count($this->getAllItems($request))) {

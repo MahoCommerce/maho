@@ -27,18 +27,22 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_Transactions extends Mage_Adminh
 
     /**
      * Retrieve tab label
+     *
+     * @return string
      */
     #[\Override]
-    public function getTabLabel(): string
+    public function getTabLabel()
     {
         return Mage::helper('sales')->__('Transactions');
     }
 
     /**
      * Retrieve tab title
+     *
+     * @return string
      */
     #[\Override]
-    public function getTabTitle(): string
+    public function getTabTitle()
     {
         return Mage::helper('sales')->__('Transactions');
     }

@@ -269,8 +269,10 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve country model
+     *
+     * @return Mage_Directory_Model_Country
      */
-    public function getCountryModel(): Mage_Directory_Model_Country
+    public function getCountryModel()
     {
         $countryId = (string) $this->getCountryId();
         self::$_countryModels[$countryId] ??= Mage::getModel('directory/country')
@@ -283,8 +285,9 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
      * Retrieve region model
      *
      * @param int|string|null $region
+     * @return Mage_Directory_Model_Region
      */
-    public function getRegionModel($region = null): Mage_Directory_Model_Region
+    public function getRegionModel($region = null)
     {
         $region ??= $this->getRegionId();
 
@@ -295,8 +298,10 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve HTML address format
+     *
+     * @return \Maho\DataObject
      */
-    public function getHtmlFormat(): \Maho\DataObject
+    public function getHtmlFormat()
     {
         return $this->getConfig()->getFormatByCode('html');
     }
@@ -316,8 +321,9 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
      */
     public function format($type)
     {
-        $formatType = $this->getConfig()->getFormatByCode($type);
-        if (!$formatType->getRenderer()) {
+        if (!($formatType = $this->getConfig()->getFormatByCode($type))
+            || !$formatType->getRenderer()
+        ) {
             return null;
         }
         Mage::dispatchEvent('customer_address_format', ['type' => $formatType, 'address' => $this]);

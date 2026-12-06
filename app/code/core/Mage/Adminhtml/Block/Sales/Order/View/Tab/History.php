@@ -186,18 +186,22 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_History extends Mage_Adminhtml_B
 
     /**
      * Get Tab Label
+     *
+     * @return string
      */
     #[\Override]
-    public function getTabLabel(): string
+    public function getTabLabel()
     {
         return Mage::helper('sales')->__('Comments History');
     }
 
     /**
      * Get Tab Title
+     *
+     * @return string
      */
     #[\Override]
-    public function getTabTitle(): string
+    public function getTabTitle()
     {
         return Mage::helper('sales')->__('Comments History');
     }

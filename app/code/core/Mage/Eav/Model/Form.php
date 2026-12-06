@@ -183,8 +183,9 @@ abstract class Mage_Eav_Model_Form
      * Return current form code
      *
      * @throws Mage_Core_Exception
+     * @return string
      */
-    public function getFormCode(): string
+    public function getFormCode()
     {
         if (empty($this->_formCode)) {
             Mage::throwException(Mage::helper('eav')->__('Form code is not defined'));
@@ -210,8 +211,9 @@ abstract class Mage_Eav_Model_Form
      * Return current entity instance
      *
      * @throws Mage_Core_Exception
+     * @return Mage_Core_Model_Abstract
      */
-    public function getEntity(): Mage_Core_Model_Abstract
+    public function getEntity()
     {
         if (is_null($this->_entity)) {
             Mage::throwException(Mage::helper('eav')->__('Entity instance is not defined'));
@@ -458,8 +460,10 @@ abstract class Mage_Eav_Model_Form
 
     /**
      * Return is AJAX Request
+     *
+     * @return bool
      */
-    public function getIsAjaxRequest(): bool
+    public function getIsAjaxRequest()
     {
         return $this->_isAjax;
     }
@@ -488,7 +492,7 @@ abstract class Mage_Eav_Model_Form
      * @param mixed $setValue
      * @return bool|$this
      */
-    public function ignoreInvisible($setValue = null): bool|static
+    public function ignoreInvisible($setValue = null)
     {
         if ($setValue !== null) {
             $this->_ignoreInvisible = (bool) $setValue;

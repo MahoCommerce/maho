@@ -128,8 +128,10 @@ class Mage_Customer_Block_Form_Register extends Mage_Directory_Block_Data
 
     /**
      * Return customer address instance
+     *
+     * @return Mage_Customer_Model_Address
      */
-    public function getAddress(): Mage_Customer_Model_Address
+    public function getAddress()
     {
         $this->_address ??= Mage::getModel('customer/address');
 

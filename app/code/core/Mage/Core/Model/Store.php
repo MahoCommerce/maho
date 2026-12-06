@@ -499,8 +499,9 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      *
      * @param self::URL_TYPE_* $type
      * @param bool|null $secure
+     * @return string
      */
-    public function getBaseUrl($type = self::URL_TYPE_LINK, $secure = null): string
+    public function getBaseUrl($type = self::URL_TYPE_LINK, $secure = null)
     {
         $cacheKey = $type . '/' . (is_null($secure) ? 'null' : ($secure ? 'true' : 'false'));
         if (!isset($this->_baseUrlCache[$cacheKey])) {
@@ -553,8 +554,9 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      * Add store code to url in case if it is enabled in configuration
      *
      * @param   string $url
+     * @return  string
      */
-    protected function _updatePathUseStoreView($url): string
+    protected function _updatePathUseStoreView($url)
     {
         if ($this->getStoreInUrl()) {
             $url .= $this->getCode() . '/';
@@ -598,8 +600,10 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Check if backend URLs should be secure
+     *
+     * @return bool
      */
-    public function isAdminUrlSecure(): bool
+    public function isAdminUrlSecure()
     {
         $this->_isAdminSecure ??= (bool) (int) (string) Mage::getConfig()
             ->getNode(Mage_Core_Model_Url::XML_PATH_SECURE_IN_ADMIN);
@@ -608,8 +612,10 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Check if frontend URLs should be secure
+     *
+     * @return bool
      */
-    public function isFrontUrlSecure(): bool
+    public function isFrontUrlSecure()
     {
         $this->_isFrontSecure ??= Mage::getStoreConfigFlag(
             Mage_Core_Model_Url::XML_PATH_SECURE_IN_FRONT,
@@ -1008,7 +1014,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      *
      * @return Mage_Core_Model_Store_Group|false
      */
-    public function getGroup(): Mage_Core_Model_Store_Group|false
+    public function getGroup()
     {
         $this->_group ??= Mage::getModel('core/store_group')->load($this->getGroupId());
         return $this->_group;

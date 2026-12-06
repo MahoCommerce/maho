@@ -54,16 +54,20 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Totals_Shipping extends Mage_Admin
 
     /**
      * Get label for shipping include tax
+     *
+     * @return string
      */
-    public function getIncludeTaxLabel(): string
+    public function getIncludeTaxLabel()
     {
         return $this->helper('tax')->__('Shipping Incl. Tax (%s)', $this->escapeHtml($this->getTotal()->getAddress()->getShippingDescription()));
     }
 
     /**
      * Get label for shipping exclude tax
+     *
+     * @return string
      */
-    public function getExcludeTaxLabel(): string
+    public function getExcludeTaxLabel()
     {
         return $this->helper('tax')->__('Shipping Excl. Tax (%s)', $this->escapeHtml($this->getTotal()->getAddress()->getShippingDescription()));
     }

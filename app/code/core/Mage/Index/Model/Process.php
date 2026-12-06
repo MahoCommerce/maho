@@ -104,8 +104,10 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
 
     /**
      * Check if event can be matched by process
+     *
+     * @return bool
      */
-    public function matchEvent(Mage_Index_Model_Event $event): bool
+    public function matchEvent(Mage_Index_Model_Event $event)
     {
         return $this->getIndexer()->matchEvent($event);
     }
@@ -115,8 +117,9 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
      *
      * @param   string $entity
      * @param   string $type
+     * @return  bool
      */
-    public function matchEntityAndType($entity, $type): bool
+    public function matchEntityAndType($entity, $type)
     {
         if ($entity !== null && $type !== null) {
             return $this->getIndexer()->matchEntityAndType($entity, $type);
@@ -256,8 +259,9 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
      * Get Indexer strategy object
      *
      * @throws Mage_Core_Exception
+     * @return Mage_Index_Model_Indexer_Abstract
      */
-    public function getIndexer(): Mage_Index_Model_Indexer_Abstract
+    public function getIndexer()
     {
         if ($this->_indexer === null) {
             $code = $this->_getData('indexer_code');
@@ -607,7 +611,10 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
      */
     public function disableIndexerKeys(): static
     {
-        $this->getIndexer()->disableKeys();
+        $indexer = $this->getIndexer();
+        if ($indexer) {
+            $indexer->disableKeys();
+        }
         return $this;
     }
 
@@ -619,7 +626,10 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
      */
     public function enableIndexerKeys(): static
     {
-        $this->getIndexer()->enableKeys();
+        $indexer = $this->getIndexer();
+        if ($indexer) {
+            $indexer->enableKeys();
+        }
         return $this;
     }
 

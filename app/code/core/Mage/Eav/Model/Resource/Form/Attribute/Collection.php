@@ -61,8 +61,10 @@ class Mage_Eav_Model_Resource_Form_Attribute_Collection extends Mage_Core_Model_
      *
      * Get table, where website-dependent attribute parameters are stored
      * If realization doesn't demand this functionality, let this function just return null
+     *
+     * @return string|null
      */
-    protected function _getEavWebsiteTable(): ?string
+    protected function _getEavWebsiteTable()
     {
         return null;
     }
@@ -123,7 +125,7 @@ class Mage_Eav_Model_Resource_Form_Attribute_Collection extends Mage_Core_Model_
      * @param string $code
      * @return $this
      */
-    public function addFormCodeFilter($code): static
+    public function addFormCodeFilter($code)
     {
         return $this->addFieldToFilter('main_table.form_code', $code);
     }
@@ -148,7 +150,7 @@ class Mage_Eav_Model_Resource_Form_Attribute_Collection extends Mage_Core_Model_
      * @param string $direction
      * @return $this
      */
-    public function setSortOrder($direction = self::SORT_ORDER_ASC): static
+    public function setSortOrder($direction = self::SORT_ORDER_ASC)
     {
         $this->setOrder('ea.is_user_defined', self::SORT_ORDER_ASC);
         return $this->setOrder('ca.sort_order', $direction);

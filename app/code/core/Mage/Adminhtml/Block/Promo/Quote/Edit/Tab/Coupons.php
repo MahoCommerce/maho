@@ -12,18 +12,22 @@ class Mage_Adminhtml_Block_Promo_Quote_Edit_Tab_Coupons extends Mage_Adminhtml_B
 {
     /**
      * Prepare content for tab
+     *
+     * @return string
      */
     #[\Override]
-    public function getTabLabel(): string
+    public function getTabLabel()
     {
         return Mage::helper('salesrule')->__('Manage Coupon Codes');
     }
 
     /**
      * Prepare title for tab
+     *
+     * @return string
      */
     #[\Override]
-    public function getTabTitle(): string
+    public function getTabTitle()
     {
         return Mage::helper('salesrule')->__('Manage Coupon Codes');
     }

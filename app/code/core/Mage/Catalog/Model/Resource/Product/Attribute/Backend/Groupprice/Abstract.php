@@ -64,8 +64,9 @@ abstract class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Groupprice_
      * Load specific db-select data
      *
      * @param Maho\Db\Select $select
+     * @return Maho\Db\Select
      */
-    protected function _loadPriceDataSelect($select): Maho\Db\Select
+    protected function _loadPriceDataSelect($select)
     {
         return $select;
     }

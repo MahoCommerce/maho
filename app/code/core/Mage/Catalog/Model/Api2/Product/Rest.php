@@ -24,8 +24,10 @@ abstract class Mage_Catalog_Model_Api2_Product_Rest extends Mage_Catalog_Model_A
 
     /**
      * Retrieve product data
+     *
+     * @return array
      */
-    protected function _retrieve(): array
+    protected function _retrieve()
     {
         $product = $this->_getProduct();
 
@@ -35,8 +37,10 @@ abstract class Mage_Catalog_Model_Api2_Product_Rest extends Mage_Catalog_Model_A
 
     /**
      * Retrieve list of products
+     *
+     * @return array
      */
-    protected function _retrieveCollection(): array
+    protected function _retrieveCollection()
     {
         /** @var Mage_Catalog_Model_Resource_Product_Collection $collection */
         $collection = Mage::getResourceModel('catalog/product_collection');
@@ -247,8 +251,10 @@ abstract class Mage_Catalog_Model_Api2_Product_Rest extends Mage_Catalog_Model_A
 
     /**
      * Load product by its SKU or ID provided in request
+     *
+     * @return Mage_Catalog_Model_Product
      */
-    protected function _getProduct(): Mage_Catalog_Model_Product
+    protected function _getProduct()
     {
         if (is_null($this->_product)) {
             $productId = $this->getRequest()->getParam('id');
@@ -307,6 +313,7 @@ abstract class Mage_Catalog_Model_Api2_Product_Rest extends Mage_Catalog_Model_A
      * @param null|int $ctc customer tax class
      * @param bool $priceIncludesTax flag that price parameter contain tax
      * @see Mage_Tax_Helper_Data::getPrice()
+     * @return float
      */
     protected function _getPrice(
         $price,
@@ -315,7 +322,7 @@ abstract class Mage_Catalog_Model_Api2_Product_Rest extends Mage_Catalog_Model_A
         $billingAddress = null,
         $ctc = null,
         $priceIncludesTax = null,
-    ): float {
+    ) {
         $product = $this->_getProduct();
         $store = $this->_getStore();
 
@@ -429,8 +436,10 @@ abstract class Mage_Catalog_Model_Api2_Product_Rest extends Mage_Catalog_Model_A
 
     /**
      * Default implementation. May be different for customer/guest/admin role.
+     *
+     * @return int|null
      */
-    protected function _getCustomerGroupId(): ?int
+    protected function _getCustomerGroupId()
     {
         return null;
     }
@@ -440,8 +449,9 @@ abstract class Mage_Catalog_Model_Api2_Product_Rest extends Mage_Catalog_Model_A
      *
      * @param float $price
      * @param bool $withTax
+     * @return float
      */
-    protected function _applyTaxToPrice($price, $withTax = true): float
+    protected function _applyTaxToPrice($price, $withTax = true)
     {
         return $price;
     }

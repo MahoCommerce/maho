@@ -51,7 +51,7 @@ class Mage_Bundle_Block_Catalog_Product_List_Partof extends Mage_Catalog_Block_P
      * @return $this
      */
     #[\Override]
-    protected function _beforeToHtml(): static
+    protected function _beforeToHtml()
     {
         $this->_prepareData();
         return parent::_beforeToHtml();

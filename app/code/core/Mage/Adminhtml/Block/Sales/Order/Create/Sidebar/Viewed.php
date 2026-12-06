@@ -35,7 +35,10 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Viewed extends Mage_Adminh
         return false;
     }
 
-    public function getHeaderText(): string
+    /**
+     * @return string
+     */
+    public function getHeaderText()
     {
         return Mage::helper('sales')->__('Recently Viewed');
     }

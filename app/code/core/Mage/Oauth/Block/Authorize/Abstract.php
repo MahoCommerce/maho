@@ -37,8 +37,10 @@ abstract class Mage_Oauth_Block_Authorize_Abstract extends Mage_Core_Block_Templ
 
     /**
      * Get consumer instance by token value
+     *
+     * @return Mage_Oauth_Model_Consumer
      */
-    public function getConsumer(): Mage_Oauth_Model_Consumer
+    public function getConsumer()
     {
         if ($this->_consumer === null) {
             /** @var Mage_Oauth_Model_Token $token */
@@ -53,9 +55,11 @@ abstract class Mage_Oauth_Block_Authorize_Abstract extends Mage_Core_Block_Templ
      * Get absolute path to template
      *
      * Load template from adminhtml/default area flag is_simple is set
+     *
+     * @return string
      */
     #[\Override]
-    public function getTemplateFile(): string
+    public function getTemplateFile()
     {
         if (!$this->getIsSimple()) {
             return parent::getTemplateFile();

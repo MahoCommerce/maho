@@ -55,8 +55,10 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Wishlist extends Mage_Adminhtml_Blo
 
     /**
      * Create customer wishlist item collection
+     *
+     * @return Mage_Wishlist_Model_Resource_Item_Collection
      */
-    protected function _createCollection(): Mage_Wishlist_Model_Resource_Item_Collection
+    protected function _createCollection()
     {
         return Mage::getModel('wishlist/item')->getCollection()
             ->setWebsiteId($this->_getCustomer()->getWebsiteId())
@@ -69,7 +71,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Wishlist extends Mage_Adminhtml_Blo
      * @return $this
      */
     #[\Override]
-    protected function _prepareCollection(): static
+    protected function _prepareCollection()
     {
         $customer = Mage::registry('current_customer');
         $storeIds = Mage::app()->getWebsite($this->getWebsiteId())->getStoreIds();
@@ -102,7 +104,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Wishlist extends Mage_Adminhtml_Blo
      * @return $this
      */
     #[\Override]
-    protected function _prepareColumns(): static
+    protected function _prepareColumns()
     {
         $this->addColumn('product_name', [
             'header'    => Mage::helper('catalog')->__('Product Name'),

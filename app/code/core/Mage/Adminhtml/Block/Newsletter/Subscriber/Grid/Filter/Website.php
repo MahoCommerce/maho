@@ -27,8 +27,9 @@ class Mage_Adminhtml_Block_Newsletter_Subscriber_Grid_Filter_Website extends Mag
 
     /**
      * @throws Mage_Core_Exception
+     * @return Mage_Core_Model_Resource_Website_Collection
      */
-    public function getCollection(): Mage_Core_Model_Resource_Website_Collection
+    public function getCollection()
     {
         $this->_websiteCollection ??= Mage::getResourceModel('core/website_collection')
             ->load();

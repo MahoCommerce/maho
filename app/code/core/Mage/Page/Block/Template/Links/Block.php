@@ -95,8 +95,10 @@ class Mage_Page_Block_Template_Links_Block extends Mage_Core_Block_Template
 
     /**
      * Return first position flag
+     *
+     * @return bool
      */
-    public function getIsFirst(): bool
+    public function getIsFirst()
     {
         return $this->_isFirst;
     }
@@ -115,8 +117,10 @@ class Mage_Page_Block_Template_Links_Block extends Mage_Core_Block_Template
 
     /**
      * Return last position flag
+     *
+     * @return bool
      */
-    public function getIsLast(): bool
+    public function getIsLast()
     {
         return $this->_isLast;
     }

@@ -76,7 +76,7 @@ class Mage_Adminhtml_Block_Promo_Widget_Chooser extends Mage_Adminhtml_Block_Wid
      * @return $this
      */
     #[\Override]
-    protected function _prepareCollection(): static
+    protected function _prepareCollection()
     {
         $collection = Mage::getModel('salesrule/rule')->getResourceCollection();
         $this->setCollection($collection);
@@ -94,7 +94,7 @@ class Mage_Adminhtml_Block_Promo_Widget_Chooser extends Mage_Adminhtml_Block_Wid
      * @return $this
      */
     #[\Override]
-    protected function _prepareColumns(): static
+    protected function _prepareColumns()
     {
         $this->addColumn('rule_id', [
             'header'    => Mage::helper('salesrule')->__('ID'),

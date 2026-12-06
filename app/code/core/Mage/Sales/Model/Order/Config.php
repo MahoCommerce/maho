@@ -76,8 +76,9 @@ class Mage_Sales_Model_Order_Config extends Mage_Core_Model_Config_Base
      * Retrieve status label
      *
      * @param   string $code
+     * @return  string
      */
-    public function getStatusLabel($code): string
+    public function getStatusLabel($code)
     {
         $key = $code . '/' . Mage::app()->getStore()->getStoreId();
         if (!isset($this->_statuses[$key])) {
@@ -91,8 +92,9 @@ class Mage_Sales_Model_Order_Config extends Mage_Core_Model_Config_Base
      * State label getter
      *
      * @param   string $state
+     * @return  string
      */
-    public function getStateLabel($state): string
+    public function getStateLabel($state)
     {
         $stateNode = $this->_getState($state);
         if ($stateNode) {

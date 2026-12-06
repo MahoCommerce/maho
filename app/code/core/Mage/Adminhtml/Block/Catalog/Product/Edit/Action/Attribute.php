@@ -51,8 +51,10 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Action_Attribute extends Mage_Ad
 
     /**
      * Retrieve selected products for update
+     *
+     * @return Mage_Catalog_Model_Resource_Product_Collection
      */
-    public function getProducts(): Mage_Catalog_Model_Resource_Product_Collection
+    public function getProducts()
     {
         return $this->_getHelper()->getProducts();
     }

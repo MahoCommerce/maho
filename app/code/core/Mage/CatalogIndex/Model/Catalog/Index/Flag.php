@@ -20,7 +20,7 @@ class Mage_CatalogIndex_Model_Catalog_Index_Flag extends Mage_Core_Model_Flag
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave(): static
+    protected function _beforeSave()
     {
         switch ($this->getState()) {
             case self::STATE_QUEUED:

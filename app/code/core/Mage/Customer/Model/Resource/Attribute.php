@@ -17,9 +17,11 @@ class Mage_Customer_Model_Resource_Attribute extends Mage_Eav_Model_Resource_Att
      *
      * Get table, where website-dependent attribute parameters are stored
      * If realization doesn't demand this functionality, let this function just return null
+     *
+     * @return string|null
      */
     #[\Override]
-    protected function _getEavWebsiteTable(): ?string
+    protected function _getEavWebsiteTable()
     {
         return $this->getTable('customer/eav_attribute_website');
     }
@@ -28,9 +30,11 @@ class Mage_Customer_Model_Resource_Attribute extends Mage_Eav_Model_Resource_Att
      * Get Form attribute table
      *
      * Get table, where dependency between form name and attribute ids is stored
+     *
+     * @return string|null
      */
     #[\Override]
-    protected function _getFormAttributeTable(): ?string
+    protected function _getFormAttributeTable()
     {
         return $this->getTable('customer/form_attribute');
     }

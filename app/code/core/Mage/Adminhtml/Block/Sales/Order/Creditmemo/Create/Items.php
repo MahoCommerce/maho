@@ -17,7 +17,7 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_Create_Items extends Mage_Admi
      * @return $this
      */
     #[\Override]
-    protected function _prepareLayout(): static
+    protected function _prepareLayout()
     {
         $onclick = "submitAndReloadArea(document.getElementById('creditmemo_item_container'),'" . $this->getUpdateUrl() . "')";
         $this->setChild(

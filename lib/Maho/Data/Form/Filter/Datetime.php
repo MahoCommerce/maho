@@ -33,9 +33,10 @@ class Datetime extends Date
      * Returns the result of filtering $value
      *
      * @param string|null $value
+     * @return string|null
      */
     #[\Override]
-    public function inputFilter($value): ?string
+    public function inputFilter($value)
     {
         if ($value === null || $value === '') {
             return $value;

@@ -35,13 +35,17 @@ abstract class Mage_Index_Model_Indexer_Abstract extends Mage_Core_Model_Abstrac
 
     /**
      * Get Indexer name
+     *
+     * @return string
      */
-    abstract public function getName(): string;
+    abstract public function getName();
 
     /**
      * Get Indexer description
+     *
+     * @return string
      */
-    public function getDescription(): string
+    public function getDescription()
     {
         return '';
     }
@@ -172,8 +176,10 @@ abstract class Mage_Index_Model_Indexer_Abstract extends Mage_Core_Model_Abstrac
 
     /**
      * Whether the indexer should be displayed on process/list page
+     *
+     * @return bool
      */
-    public function isVisible(): bool
+    public function isVisible()
     {
         return $this->_isVisible;
     }

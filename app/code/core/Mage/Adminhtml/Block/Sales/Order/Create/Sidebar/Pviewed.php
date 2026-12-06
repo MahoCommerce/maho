@@ -18,7 +18,10 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Pviewed extends Mage_Admin
         $this->setDataId('pviewed');
     }
 
-    public function getHeaderText(): string
+    /**
+     * @return string
+     */
+    public function getHeaderText()
     {
         return Mage::helper('sales')->__('Recently Viewed Products');
     }

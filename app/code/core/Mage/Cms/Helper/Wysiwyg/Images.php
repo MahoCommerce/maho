@@ -63,8 +63,10 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
 
     /**
      * Images Storage base URL
+     *
+     * @return string
      */
-    public function getBaseUrl(): string
+    public function getBaseUrl()
     {
         return Mage::getBaseUrl('media');
     }
@@ -223,8 +225,10 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
 
     /**
      * Return URL based on current selected directory or root directory for startup
+     *
+     * @return string
      */
-    public function getCurrentUrl(): string
+    public function getCurrentUrl()
     {
         if (!$this->_currentUrl) {
             $this->_currentUrl = Mage::app()->getStore($this->_storeId)->getBaseUrl('media') . $this->getCurrentPath() . '/';
@@ -268,7 +272,7 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
      * @param int $maxLength Maximum filename
      * @return string Truncated filename
      */
-    public function getShortFilename($filename, $maxLength = 20): string
+    public function getShortFilename($filename, $maxLength = 20)
     {
         if (strlen($filename) <= $maxLength) {
             return $filename;

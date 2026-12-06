@@ -58,8 +58,10 @@ class Mage_Api2_Model_Request extends Mage_Core_Controller_Request_Http
 
     /**
      * Get request interpreter
+     *
+     * @return Mage_Api2_Model_Request_Interpreter_Interface
      */
-    protected function _getInterpreter(): Mage_Api2_Model_Request_Interpreter_Interface
+    protected function _getInterpreter()
     {
         if ($this->_interpreter === null) {
             $interpreter = Mage_Api2_Model_Request_Interpreter::factory($this->getContentType());
@@ -106,8 +108,10 @@ class Mage_Api2_Model_Request extends Mage_Core_Controller_Request_Http
 
     /**
      * Get api type from Request
+     *
+     * @return string
      */
-    public function getApiType(): string
+    public function getApiType()
     {
         // getParam() is not used to avoid parameter fetch from $_GET or $_POST
         return $this->_params['api_type'] ?? null;
@@ -115,8 +119,10 @@ class Mage_Api2_Model_Request extends Mage_Core_Controller_Request_Http
 
     /**
      * Fetch data from HTTP Request body
+     *
+     * @return array
      */
-    public function getBodyParams(): array
+    public function getBodyParams()
     {
         if ($this->_bodyParams == null) {
             $this->_bodyParams = $this->_getInterpreter()->interpret((string) $this->getRawBody());
@@ -161,8 +167,10 @@ class Mage_Api2_Model_Request extends Mage_Core_Controller_Request_Http
 
     /**
      * Get resource model class name
+     *
+     * @return string|null
      */
-    public function getModel(): ?string
+    public function getModel()
     {
         // getParam() is not used to avoid parameter fetch from $_GET or $_POST
         return $this->_params['model'] ?? null;
@@ -245,8 +253,10 @@ class Mage_Api2_Model_Request extends Mage_Core_Controller_Request_Http
 
     /**
      * Retrieve resource type
+     *
+     * @return string
      */
-    public function getResourceType(): string
+    public function getResourceType()
     {
         // getParam() is not used to avoid parameter fetch from $_GET or $_POST
         return $this->_params['type'] ?? null;
@@ -264,8 +274,10 @@ class Mage_Api2_Model_Request extends Mage_Core_Controller_Request_Http
 
     /**
      * Retrieve action type
+     *
+     * @return string|null
      */
-    public function getActionType(): ?string
+    public function getActionType()
     {
         // getParam() is not used to avoid parameter fetch from $_GET or $_POST
         return $this->_params['action_type'] ?? null;

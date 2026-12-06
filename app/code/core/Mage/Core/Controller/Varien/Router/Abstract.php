@@ -34,16 +34,18 @@ abstract class Mage_Core_Controller_Varien_Router_Abstract
 
     /**
      * @param string $routeName
+     * @return string
      */
-    public function getFrontNameByRoute($routeName): string
+    public function getFrontNameByRoute($routeName)
     {
         return $routeName;
     }
 
     /**
      * @param string $frontName
+     * @return string
      */
-    public function getRouteByFrontName($frontName): string
+    public function getRouteByFrontName($frontName)
     {
         return $frontName;
     }

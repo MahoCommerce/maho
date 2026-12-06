@@ -32,7 +32,7 @@ class Mage_Core_Model_Config_Element extends \Maho\Simplexml\Element
     /**
      * @return false|string
      */
-    public function getClassName(): false|string
+    public function getClassName()
     {
         if ($this->class) {
             $model = (string) $this->class;

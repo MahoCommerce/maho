@@ -80,8 +80,10 @@ class Mage_CatalogSearch_Model_Advanced extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve array of attributes used in advanced search
+     *
+     * @return Mage_Catalog_Model_Resource_Product_Attribute_Collection
      */
-    public function getAttributes(): Mage_Catalog_Model_Resource_Product_Attribute_Collection
+    public function getAttributes()
     {
         /** @var Mage_Catalog_Model_Resource_Product_Attribute_Collection $attributes */
         $attributes = $this->getData('attributes');
@@ -273,8 +275,10 @@ class Mage_CatalogSearch_Model_Advanced extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve advanced search product collection
+     *
+     * @return Mage_CatalogSearch_Model_Resource_Advanced_Collection
      */
-    public function getProductCollection(): Mage_CatalogSearch_Model_Resource_Advanced_Collection
+    public function getProductCollection()
     {
         if (is_null($this->_productCollection)) {
             /** @var Mage_CatalogSearch_Model_Resource_Advanced_Collection $collection */

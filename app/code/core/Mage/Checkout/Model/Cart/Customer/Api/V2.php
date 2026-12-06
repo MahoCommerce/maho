@@ -17,9 +17,10 @@ class Mage_Checkout_Model_Cart_Customer_Api_V2 extends Mage_Checkout_Model_Cart_
      * Prepare customer entered data for implementing
      *
      * @param  object $data
+     * @return array
      */
     #[\Override]
-    protected function _prepareCustomerData($data): array
+    protected function _prepareCustomerData($data)
     {
         return parent::_prepareCustomerData(get_object_vars($data));
     }

@@ -17,7 +17,7 @@ class Mage_Sales_Model_Resource_Order_Invoice_Attribute_Backend_Child extends Ma
      * @return $this
      */
     #[\Override]
-    public function beforeSave($object): static
+    public function beforeSave($object)
     {
         if ($object->getInvoice()) {
             $object->setParentId($object->getInvoice()->getId());

@@ -60,8 +60,9 @@ class Mage_ImportExport_Model_Export extends Mage_ImportExport_Model_Abstract
      * Create instance of entity adapter and returns it.
      *
      * @throws Exception
+     * @return Mage_ImportExport_Model_Export_Entity_Abstract
      */
-    protected function _getEntityAdapter(): Mage_ImportExport_Model_Export_Entity_Abstract
+    protected function _getEntityAdapter()
     {
         if (!$this->_entityAdapter) {
             $validTypes = Mage_ImportExport_Model_Config::getModels(self::CONFIG_KEY_ENTITIES);
@@ -99,8 +100,9 @@ class Mage_ImportExport_Model_Export extends Mage_ImportExport_Model_Abstract
      * Get writer object.
      *
      * @throws Mage_Core_Exception
+     * @return Mage_ImportExport_Model_Export_Adapter_Abstract
      */
-    protected function _getWriter(): Mage_ImportExport_Model_Export_Adapter_Abstract
+    protected function _getWriter()
     {
         if (!$this->_writer) {
             $validWriters = Mage_ImportExport_Model_Config::getModels(self::CONFIG_KEY_FORMATS);
@@ -171,8 +173,10 @@ class Mage_ImportExport_Model_Export extends Mage_ImportExport_Model_Abstract
 
     /**
      * Clean up already loaded attribute collection.
+     *
+     * @return Mage_Eav_Model_Resource_Entity_Attribute_Collection
      */
-    public function filterAttributeCollection(Mage_Eav_Model_Resource_Entity_Attribute_Collection $collection): Mage_Eav_Model_Resource_Entity_Attribute_Collection
+    public function filterAttributeCollection(Mage_Eav_Model_Resource_Entity_Attribute_Collection $collection)
     {
         return $this->_getEntityAdapter()->filterAttributeCollection($collection);
     }
@@ -206,8 +210,10 @@ class Mage_ImportExport_Model_Export extends Mage_ImportExport_Model_Abstract
 
     /**
      * MIME-type for 'Content-Type' header.
+     *
+     * @return string
      */
-    public function getContentType(): string
+    public function getContentType()
     {
         return $this->_getWriter()->getContentType();
     }
@@ -228,8 +234,10 @@ class Mage_ImportExport_Model_Export extends Mage_ImportExport_Model_Abstract
 
     /**
      * Entity attributes collection getter.
+     *
+     * @return Mage_Eav_Model_Resource_Entity_Attribute_Collection
      */
-    public function getEntityAttributeCollection(): Mage_Eav_Model_Resource_Entity_Attribute_Collection
+    public function getEntityAttributeCollection()
     {
         return $this->_getEntityAdapter()->getAttributeCollection();
     }

@@ -564,8 +564,9 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
      * Get MAP message for price
      *
      * @param Mage_Catalog_Model_Product $product
+     * @return string
      */
-    public function getMsrpPriceMessage($product): string
+    public function getMsrpPriceMessage($product)
     {
         $message = '';
         if ($this->canApplyMsrp($product, Mage_Catalog_Model_Product_Attribute_Source_Msrp_Type::TYPE_IN_CART)) {

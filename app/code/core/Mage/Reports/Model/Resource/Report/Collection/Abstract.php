@@ -206,7 +206,7 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
      * @param null|bool $flag
      * @return $this|bool
      */
-    public function isTotals($flag = null): static|bool
+    public function isTotals($flag = null)
     {
         if (is_null($flag)) {
             return $this->_isTotals;
@@ -221,7 +221,7 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
      * @param null|bool $flag
      * @return $this|bool
      */
-    public function isSubTotals($flag = null): static|bool
+    public function isSubTotals($flag = null)
     {
         if (is_null($flag)) {
             return $this->_isSubTotals;

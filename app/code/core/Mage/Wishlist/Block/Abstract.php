@@ -334,9 +334,10 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
      *
      * @param  Mage_Wishlist_Model_Item|Mage_Catalog_Model_Product $item
      * @param  array<mixed> $additional
+     * @return string
      */
     #[\Override]
-    public function getProductUrl($item, $additional = []): string
+    public function getProductUrl($item, $additional = [])
     {
         if ($item instanceof Mage_Catalog_Model_Product) {
             $product = $item;

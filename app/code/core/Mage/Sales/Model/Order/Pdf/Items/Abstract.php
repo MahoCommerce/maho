@@ -54,8 +54,10 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
 
     /**
      * Get order model
+     *
+     * @return Mage_Sales_Model_Order|null
      */
-    public function getOrder(): ?Mage_Sales_Model_Order
+    public function getOrder()
     {
         return $this->_order;
     }
@@ -73,8 +75,10 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
 
     /**
      * Get source model
+     *
+     * @return Mage_Core_Model_Abstract|null
      */
-    public function getSource(): ?Mage_Core_Model_Abstract
+    public function getSource()
     {
         return $this->_source;
     }
@@ -92,8 +96,10 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
 
     /**
      * Get item object
+     *
+     * @return \Maho\DataObject|null
      */
-    public function getItem(): ?\Maho\DataObject
+    public function getItem()
     {
         return $this->_item;
     }
@@ -111,8 +117,10 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
 
     /**
      * Get Pdf model
+     *
+     * @return Mage_Sales_Model_Order_Pdf_Abstract|null
      */
-    public function getPdf(): ?Mage_Sales_Model_Order_Pdf_Abstract
+    public function getPdf()
     {
         return $this->_pdf;
     }

@@ -47,8 +47,11 @@ class Mage_Adminhtml_Block_Catalog_Product_Attribute_Edit extends Mage_Adminhtml
         }
     }
 
+    /**
+     * @return string
+     */
     #[\Override]
-    public function getHeaderText(): string
+    public function getHeaderText()
     {
         if (Mage::registry('entity_attribute')->getId()) {
             $frontendLabel = Mage::registry('entity_attribute')->getFrontendLabel();

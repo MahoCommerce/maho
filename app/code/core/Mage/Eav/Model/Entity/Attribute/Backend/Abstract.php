@@ -266,7 +266,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
      * @return $this
      */
     #[\Override]
-    public function afterSave($object): static
+    public function afterSave($object)
     {
         return $this;
     }

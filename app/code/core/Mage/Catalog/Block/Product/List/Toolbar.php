@@ -212,40 +212,50 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Getter for $_pageVarName
+     *
+     * @return string
      */
-    public function getPageVarName(): string
+    public function getPageVarName()
     {
         return $this->_pageVarName;
     }
 
     /**
      * Retrieve order field GET var name
+     *
+     * @return string
      */
-    public function getOrderVarName(): string
+    public function getOrderVarName()
     {
         return $this->_orderVarName;
     }
 
     /**
      * Retrieve sort direction GET var name
+     *
+     * @return string
      */
-    public function getDirectionVarName(): string
+    public function getDirectionVarName()
     {
         return $this->_directionVarName;
     }
 
     /**
      * Retrieve view mode GET var name
+     *
+     * @return string
      */
-    public function getModeVarName(): string
+    public function getModeVarName()
     {
         return $this->_modeVarName;
     }
 
     /**
      * Getter for $_limitVarName
+     *
+     * @return string
      */
-    public function getLimitVarName(): string
+    public function getLimitVarName()
     {
         return $this->_limitVarName;
     }
@@ -563,8 +573,10 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Is a enabled view switcher
+     *
+     * @return bool
      */
-    public function isEnabledViewSwitcher(): bool
+    public function isEnabledViewSwitcher()
     {
         return $this->_enableViewSwitcher;
     }
@@ -593,8 +605,10 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Check is Expanded
+     *
+     * @return bool
      */
-    public function isExpanded(): bool
+    public function isExpanded()
     {
         return $this->_isExpanded;
     }

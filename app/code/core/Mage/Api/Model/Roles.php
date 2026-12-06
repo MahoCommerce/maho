@@ -48,7 +48,7 @@ class Mage_Api_Model_Roles extends Mage_Core_Model_Abstract
     /**
      * @return array|false|\Maho\Simplexml\Element
      */
-    public function getResourcesTree(): array|false|\Maho\Simplexml\Element
+    public function getResourcesTree()
     {
         return $this->_buildResourcesArray(null, null, 0, null, true);
     }
@@ -56,7 +56,7 @@ class Mage_Api_Model_Roles extends Mage_Core_Model_Abstract
     /**
      * @return array|false|\Maho\Simplexml\Element
      */
-    public function getResourcesList(): array|false|\Maho\Simplexml\Element
+    public function getResourcesList()
     {
         return $this->_buildResourcesArray();
     }
@@ -64,12 +64,15 @@ class Mage_Api_Model_Roles extends Mage_Core_Model_Abstract
     /**
      * @return array|false|\Maho\Simplexml\Element
      */
-    public function getResourcesList2D(): array|false|\Maho\Simplexml\Element
+    public function getResourcesList2D()
     {
         return $this->_buildResourcesArray(null, null, 0, true);
     }
 
-    public function getRoleUsers(): array
+    /**
+     * @return array
+     */
+    public function getRoleUsers()
     {
         return $this->getResource()->getRoleUsers($this);
     }
@@ -89,7 +92,7 @@ class Mage_Api_Model_Roles extends Mage_Core_Model_Abstract
         $represent2Darray = null,
         $rawNodes = false,
         $module = 'adminhtml',
-    ): array|false|\Maho\Simplexml\Element {
+    ) {
         static $result;
 
         if (is_null($resource)) {

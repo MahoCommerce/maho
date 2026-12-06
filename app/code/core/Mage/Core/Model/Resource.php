@@ -409,8 +409,9 @@ class Mage_Core_Model_Resource
      * Get mapped table name
      *
      * @param string $tableName
+     * @return bool|string
      */
-    public function getMappedTableName($tableName): bool|string
+    public function getMappedTableName($tableName)
     {
         return $this->_mappedTableNames[$tableName] ?? false;
     }

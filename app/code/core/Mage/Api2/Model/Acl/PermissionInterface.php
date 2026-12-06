@@ -19,8 +19,10 @@ interface Mage_Api2_Model_Acl_PermissionInterface
      * Get ACL resources permissions
      *
      * Get permissions list with set permissions
+     *
+     * @return array
      */
-    public function getResourcesPermissions(): array;
+    public function getResourcesPermissions();
 
     /**
      * Set filter value

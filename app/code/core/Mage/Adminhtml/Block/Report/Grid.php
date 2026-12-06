@@ -250,8 +250,10 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
 
     /**
      * Return visibility of store switcher
+     *
+     * @return bool
      */
-    public function getStoreSwitcherVisibility(): bool
+    public function getStoreSwitcherVisibility()
     {
         return $this->_storeSwitcherVisibility;
     }
@@ -278,8 +280,10 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
 
     /**
      * Return visibility of date filter
+     *
+     * @return bool
      */
-    public function getDateFilterVisibility(): bool
+    public function getDateFilterVisibility()
     {
         return $this->_dateFilterVisibility;
     }
@@ -296,8 +300,10 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
 
     /**
      * Return visibility of export action
+     *
+     * @return bool
      */
-    public function getExportVisibility(): bool
+    public function getExportVisibility()
     {
         return $this->_exportVisibility;
     }
@@ -314,8 +320,10 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
 
     /**
      * Return visibility of subtotals
+     *
+     * @return bool
      */
-    public function getSubtotalVisibility(): bool
+    public function getSubtotalVisibility()
     {
         return $this->_subtotalVisibility;
     }
@@ -369,8 +377,10 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
 
     /**
      * Retrieve locale
+     *
+     * @return Mage_Core_Model_Locale
      */
-    public function getLocale(): Mage_Core_Model_Locale
+    public function getLocale()
     {
         if (!$this->_locale) {
             $this->_locale = Mage::app()->getLocale();
@@ -588,18 +598,27 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
         return $xmlObj->getData();
     }
 
-    public function getSubtotalText(): string
+    /**
+     * @return string
+     */
+    public function getSubtotalText()
     {
         return $this->__('Subtotal');
     }
 
-    public function getTotalText(): string
+    /**
+     * @return string
+     */
+    public function getTotalText()
     {
         return $this->__('Total');
     }
 
+    /**
+     * @return string
+     */
     #[\Override]
-    public function getEmptyText(): string
+    public function getEmptyText()
     {
         return $this->__('No records found for this period.');
     }

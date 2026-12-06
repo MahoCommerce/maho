@@ -50,8 +50,10 @@ class Mage_Adminhtml_Block_Notification_Toolbar extends Mage_Adminhtml_Block_Tem
 
     /**
      * Retrieve count of critical errors
+     *
+     * @return int
      */
-    public function getCriticalCount(): int
+    public function getCriticalCount()
     {
         return $this->_getHelper()
             ->getUnreadNoticeCount(Mage_AdminNotification_Model_Inbox::SEVERITY_CRITICAL);
@@ -59,8 +61,10 @@ class Mage_Adminhtml_Block_Notification_Toolbar extends Mage_Adminhtml_Block_Tem
 
     /**
      * Retrieve count of major errors
+     *
+     * @return int
      */
-    public function getMajorCount(): int
+    public function getMajorCount()
     {
         return $this->_getHelper()
             ->getUnreadNoticeCount(Mage_AdminNotification_Model_Inbox::SEVERITY_MAJOR);
@@ -68,8 +72,10 @@ class Mage_Adminhtml_Block_Notification_Toolbar extends Mage_Adminhtml_Block_Tem
 
     /**
      * Retrieve count of minor errors
+     *
+     * @return int
      */
-    public function getMinorCount(): int
+    public function getMinorCount()
     {
         return $this->_getHelper()
             ->getUnreadNoticeCount(Mage_AdminNotification_Model_Inbox::SEVERITY_MINOR);
@@ -77,8 +83,10 @@ class Mage_Adminhtml_Block_Notification_Toolbar extends Mage_Adminhtml_Block_Tem
 
     /**
      * Retrieve count of notices
+     *
+     * @return int
      */
-    public function getNoticeCount(): int
+    public function getNoticeCount()
     {
         return $this->_getHelper()
             ->getUnreadNoticeCount(Mage_AdminNotification_Model_Inbox::SEVERITY_NOTICE);
@@ -115,8 +123,10 @@ class Mage_Adminhtml_Block_Notification_Toolbar extends Mage_Adminhtml_Block_Tem
 
     /**
      * Check is Message Window Available
+     *
+     * @return bool
      */
-    public function isMessageWindowAvailable(): bool
+    public function isMessageWindowAvailable()
     {
         /** @var Mage_Adminhtml_Block_Notification_Window $block */
         $block = $this->getLayout()->getBlock('notification_window');

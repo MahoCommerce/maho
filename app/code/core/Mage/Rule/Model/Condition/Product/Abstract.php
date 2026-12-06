@@ -56,7 +56,7 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
      * @return array<string, list<string>>
      */
     #[\Override]
-    public function getDefaultOperatorInputByType(): array
+    public function getDefaultOperatorInputByType()
     {
         if ($this->_defaultOperatorInputByType === null) {
             parent::getDefaultOperatorInputByType();
@@ -120,8 +120,10 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
 
     /**
      * Rule condition SQL builder getter
+     *
+     * @return Mage_Rule_Model_Resource_Rule_Condition_SqlBuilder
      */
-    public function getRuleResourceHelper(): Mage_Rule_Model_Resource_Rule_Condition_SqlBuilder
+    public function getRuleResourceHelper()
     {
         if (!$this->_ruleResourceHelper) {
             $this->_ruleResourceHelper = Mage::getModel('rule/resource_rule_condition_sqlBuilder');
@@ -455,9 +457,11 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
 
     /**
      * Validate product attribute value for condition
+     *
+     * @return bool
      */
     #[\Override]
-    public function validate(\Maho\DataObject $object): bool
+    public function validate(\Maho\DataObject $object)
     {
         $attrCode = $this->getAttribute();
         if (!($object instanceof Mage_Catalog_Model_Product)) {
@@ -513,9 +517,11 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
 
     /**
      * Get correct operator for validation
+     *
+     * @return string
      */
     #[\Override]
-    public function getOperatorForValidate(): string
+    public function getOperatorForValidate()
     {
         return $this->correctOperator($this->getOperator(), $this->getInputType());
     }
@@ -526,8 +532,9 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
      *
      * @param string $operator
      * @param string $inputType
+     * @return string
      */
-    public function correctOperator($operator, $inputType): string
+    public function correctOperator($operator, $inputType)
     {
         if ($inputType == 'category') {
             if ($operator == '==') {

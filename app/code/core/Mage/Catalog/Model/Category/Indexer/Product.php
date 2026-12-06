@@ -64,18 +64,22 @@ class Mage_Catalog_Model_Category_Indexer_Product extends Mage_Index_Model_Index
 
     /**
      * Get Indexer name
+     *
+     * @return string
      */
     #[\Override]
-    public function getName(): string
+    public function getName()
     {
         return Mage::helper('catalog')->__('Category Products');
     }
 
     /**
      * Get Indexer description
+     *
+     * @return string
      */
     #[\Override]
-    public function getDescription(): string
+    public function getDescription()
     {
         return Mage::helper('catalog')->__('Indexed category/products association');
     }

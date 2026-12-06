@@ -135,12 +135,18 @@ class Collection implements ArrayAccess, IteratorAggregate, Countable
         return count($this->_nodes);
     }
 
-    public function lastNode(): ?Node
+    /**
+     * @return Node|null
+     */
+    public function lastNode()
     {
         return empty($this->_nodes) ? null : $this->_nodes[count($this->_nodes) - 1];
     }
 
-    public function searchById(int|string|null $nodeId): ?Node
+    /**
+     * @return Node|null
+     */
+    public function searchById(int|string|null $nodeId)
     {
         return $this->_nodes[$nodeId] ?? null;
     }

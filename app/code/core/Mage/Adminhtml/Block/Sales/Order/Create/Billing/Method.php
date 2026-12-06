@@ -16,7 +16,10 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Billing_Method extends Mage_Adminh
         $this->setId('sales_order_create_billing_method');
     }
 
-    public function getHeaderText(): string
+    /**
+     * @return string
+     */
+    public function getHeaderText()
     {
         return Mage::helper('sales')->__('Payment Method');
     }

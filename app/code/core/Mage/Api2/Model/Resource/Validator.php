@@ -71,8 +71,10 @@ abstract class Mage_Api2_Model_Resource_Validator
      *
      * If isValidData() was never called or if the most recent isValidData() call
      * returned true, then this method returns an empty array.
+     *
+     * @return array
      */
-    public function getErrors(): array
+    public function getErrors()
     {
         return $this->_errors;
     }

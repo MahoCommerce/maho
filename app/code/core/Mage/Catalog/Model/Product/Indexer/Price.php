@@ -66,18 +66,22 @@ class Mage_Catalog_Model_Product_Indexer_Price extends Mage_Index_Model_Indexer_
 
     /**
      * Retrieve Indexer name
+     *
+     * @return string
      */
     #[\Override]
-    public function getName(): string
+    public function getName()
     {
         return Mage::helper('catalog')->__('Product Prices');
     }
 
     /**
      * Retrieve Indexer description
+     *
+     * @return string
      */
     #[\Override]
-    public function getDescription(): string
+    public function getDescription()
     {
         return Mage::helper('catalog')->__('Index product prices');
     }

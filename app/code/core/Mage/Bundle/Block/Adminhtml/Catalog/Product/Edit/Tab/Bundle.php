@@ -92,14 +92,20 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle extends Mage_A
         return Mage::registry('product');
     }
 
+    /**
+     * @return string
+     */
     #[\Override]
-    public function getTabLabel(): string
+    public function getTabLabel()
     {
         return Mage::helper('bundle')->__('Bundle Items');
     }
 
+    /**
+     * @return string
+     */
     #[\Override]
-    public function getTabTitle(): string
+    public function getTabTitle()
     {
         return Mage::helper('bundle')->__('Bundle Items');
     }

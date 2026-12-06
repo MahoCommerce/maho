@@ -153,8 +153,10 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve value instance
+     *
+     * @return Mage_Catalog_Model_Product_Option_Value
      */
-    public function getValueInstance(): Mage_Catalog_Model_Product_Option_Value
+    public function getValueInstance()
     {
         if (!$this->_valueInstance) {
             $this->_valueInstance = Mage::getSingleton('catalog/product_option_value');
@@ -424,7 +426,7 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _afterSave(): static
+    protected function _afterSave()
     {
         $this->getValueInstance()->unsetValues();
         if (is_array($this->getData('values'))) {
@@ -484,8 +486,10 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * get Product Option Collection
+     *
+     * @return Mage_Catalog_Model_Resource_Product_Option_Collection
      */
-    public function getProductOptionCollection(Mage_Catalog_Model_Product $product): Mage_Catalog_Model_Resource_Product_Option_Collection
+    public function getProductOptionCollection(Mage_Catalog_Model_Product $product)
     {
         $storeId = $product->getPriceStoreId();
         $collection = $this->getCollection()
@@ -505,8 +509,10 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Get collection of values for current option
+     *
+     * @return Mage_Catalog_Model_Resource_Product_Option_Value_Collection
      */
-    public function getValuesCollection(): Mage_Catalog_Model_Resource_Product_Option_Value_Collection
+    public function getValuesCollection()
     {
         return $this->getValueInstance()
             ->getValuesCollection($this);

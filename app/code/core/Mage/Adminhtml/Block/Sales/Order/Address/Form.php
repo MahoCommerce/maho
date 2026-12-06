@@ -45,8 +45,10 @@ class Mage_Adminhtml_Block_Sales_Order_Address_Form extends Mage_Adminhtml_Block
 
     /**
      * Form header text getter
+     *
+     * @return string
      */
-    public function getHeaderText(): string
+    public function getHeaderText()
     {
         return Mage::helper('sales')->__('Order Address Information');
     }

@@ -190,8 +190,10 @@ class Mage_Core_Helper_Js extends Mage_Core_Helper_Abstract
 
     /**
      * Load config from files and try to cache it
+     *
+     * @return \Maho\Simplexml\Config
      */
-    protected function _getXmlConfig(): \Maho\Simplexml\Config
+    protected function _getXmlConfig()
     {
         if (is_null($this->_config)) {
             /** @var Mage_Core_Model_Translate_Config $xmlConfig */

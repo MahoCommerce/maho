@@ -32,7 +32,7 @@ class Mage_Eav_Model_Resource_Form_Fieldset_Collection extends Mage_Core_Model_R
      * @param Mage_Eav_Model_Form_Type|int $type
      * @return $this
      */
-    public function addTypeFilter($type): static
+    public function addTypeFilter($type)
     {
         if ($type instanceof Mage_Eav_Model_Form_Type) {
             $type = $type->getId();
@@ -54,8 +54,10 @@ class Mage_Eav_Model_Resource_Form_Fieldset_Collection extends Mage_Core_Model_R
 
     /**
      * Retrieve label store scope
+     *
+     * @return int|null
      */
-    public function getStoreId(): ?int
+    public function getStoreId()
     {
         if (is_null($this->_storeId)) {
             return Mage::app()->getStore()->getId();

@@ -66,9 +66,11 @@ class Mage_Catalog_Model_Api2_Product_Rest_Admin_V1 extends Mage_Catalog_Model_A
 
     /**
      * Retrieve list of products
+     *
+     * @return array
      */
     #[\Override]
-    protected function _retrieveCollection(): array
+    protected function _retrieveCollection()
     {
         /** @var Mage_Catalog_Model_Resource_Product_Collection $collection */
         $collection = Mage::getResourceModel('catalog/product_collection');

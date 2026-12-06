@@ -38,8 +38,9 @@ class Mage_CatalogInventory_Helper_Data extends Mage_Core_Helper_Abstract
      * Check if quantity defined for specified product type
      *
      * @param string $productTypeId
+     * @return bool
      */
-    public function isQty($productTypeId): bool
+    public function isQty($productTypeId)
     {
         $this->getIsQtyTypeIds();
         return self::$_isQtyTypeIds[$productTypeId] ?? false;

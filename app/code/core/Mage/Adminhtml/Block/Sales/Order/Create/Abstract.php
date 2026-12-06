@@ -28,16 +28,20 @@ abstract class Mage_Adminhtml_Block_Sales_Order_Create_Abstract extends Mage_Adm
 
     /**
      * Retrieve quote model object
+     *
+     * @return Mage_Sales_Model_Quote
      */
-    public function getQuote(): Mage_Sales_Model_Quote
+    public function getQuote()
     {
         return $this->_getSession()->getQuote();
     }
 
     /**
      * Retrieve customer model object
+     *
+     * @return Mage_Customer_Model_Customer
      */
-    public function getCustomer(): Mage_Customer_Model_Customer
+    public function getCustomer()
     {
         return $this->_getSession()->getCustomer();
     }

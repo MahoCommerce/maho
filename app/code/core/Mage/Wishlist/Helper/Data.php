@@ -147,8 +147,10 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve wishlist items collection
+     *
+     * @return Mage_Wishlist_Model_Resource_Item_Collection
      */
-    public function getWishlistItemCollection(): Mage_Wishlist_Model_Resource_Item_Collection
+    public function getWishlistItemCollection()
     {
         $this->_wishlistItemCollection ??= $this->_createWishlistItemCollection();
         return $this->_wishlistItemCollection;
@@ -376,16 +378,20 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve default empty comment message
+     *
+     * @return string
      */
-    public function defaultCommentString(): string
+    public function defaultCommentString()
     {
         return $this->__('Please, enter your comments...');
     }
 
     /**
      * Retrieve default empty comment message
+     *
+     * @return string
      */
-    public function getDefaultWishlistName(): string
+    public function getDefaultWishlistName()
     {
         return $this->__('Wishlist');
     }

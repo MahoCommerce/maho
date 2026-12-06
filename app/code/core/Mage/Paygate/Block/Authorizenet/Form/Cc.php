@@ -102,7 +102,7 @@ class Mage_Paygate_Block_Authorizenet_Form_Cc extends Mage_Payment_Block_Form
      *
      * @return string|false
      */
-    public function getPartialAuthorizationConfirmationMessage(): string|false
+    public function getPartialAuthorizationConfirmationMessage()
     {
         $lastActionState = $this->getMethod()->getPartialAuthorizationLastActionState();
         if ($lastActionState == Mage_Paygate_Model_Authorizenet::PARTIAL_AUTH_LAST_SUCCESS) {
@@ -144,8 +144,10 @@ class Mage_Paygate_Block_Authorizenet_Form_Cc extends Mage_Payment_Block_Form
 
     /**
      * Return cancel confirmation message
+     *
+     * @return string
      */
-    public function getCancelConfirmationMessage(): string
+    public function getCancelConfirmationMessage()
     {
         return $this->__('Are you sure you want to cancel your payment? Click OK to cancel your payment and release the amount on hold. Click Cancel to enter another credit card and continue with your payment.');
     }

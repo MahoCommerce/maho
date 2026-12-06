@@ -127,8 +127,10 @@ abstract class Mage_ImportExport_Model_Export_Adapter_Abstract
 
     /**
      * Get count of wrote lines
+     *
+     * @return int
      */
-    public function getRowsCount(): int
+    public function getRowsCount()
     {
         return $this->_rowsCount;
     }

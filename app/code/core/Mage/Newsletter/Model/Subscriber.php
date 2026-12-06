@@ -194,8 +194,10 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
 
     /**
      * Return status change flag value
+     *
+     * @return bool
      */
-    public function getIsStatusChanged(): bool
+    public function getIsStatusChanged()
     {
         return $this->_isStatusChanged;
     }

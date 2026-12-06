@@ -32,7 +32,10 @@ class Mage_Tag_Block_Customer_Recent extends Mage_Core_Block_Template
             ->addProductTags();
     }
 
-    public function count(): int
+    /**
+     * @return int
+     */
+    public function count()
     {
         return $this->_collection->getSize();
     }

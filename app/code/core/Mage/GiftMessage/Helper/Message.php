@@ -66,8 +66,9 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
      *
      * @param self::TYPE_* $type $type
      * @param bool|int|Mage_Core_Model_Store|null|string $store
+     * @return bool
      */
-    public function isMessagesAvailable($type, \Maho\DataObject $entity, $store = null): bool
+    public function isMessagesAvailable($type, \Maho\DataObject $entity, $store = null)
     {
         switch ($type) {
             case self::TYPE_ITEMS:
@@ -108,8 +109,9 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
      *
      * @param bool $productGiftMessageAllow
      * @param bool|int|Mage_Core_Model_Store|null|string $store
+     * @return bool
      */
-    protected function _getDependenceFromStoreConfig($productGiftMessageAllow, $store = null): bool
+    protected function _getDependenceFromStoreConfig($productGiftMessageAllow, $store = null)
     {
         $result = Mage::getStoreConfigFlag(self::XPATH_CONFIG_GIFT_MESSAGE_ALLOW_ITEMS, $store);
         if ($productGiftMessageAllow === '' || is_null($productGiftMessageAllow)) {
@@ -123,8 +125,9 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
      *
      * @param self::TYPE_* $type
      * @param bool|int|Mage_Core_Model_Store|null|string $store
+     * @return bool
      */
-    public function getIsMessagesAvailable($type, \Maho\DataObject $entity, $store = null): bool
+    public function getIsMessagesAvailable($type, \Maho\DataObject $entity, $store = null)
     {
         return $this->isMessagesAvailable($type, $entity, $store);
     }

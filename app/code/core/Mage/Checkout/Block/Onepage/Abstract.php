@@ -50,8 +50,10 @@ abstract class Mage_Checkout_Block_Onepage_Abstract extends Mage_Core_Block_Temp
 
     /**
      * Retrieve sales quote model
+     *
+     * @return Mage_Sales_Model_Quote
      */
-    public function getQuote(): Mage_Sales_Model_Quote
+    public function getQuote()
     {
         if (empty($this->_quote)) {
             $this->_quote = $this->getCheckout()->getQuote();

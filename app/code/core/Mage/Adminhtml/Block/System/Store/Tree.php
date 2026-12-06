@@ -33,7 +33,7 @@ class Mage_Adminhtml_Block_System_Store_Tree extends Mage_Adminhtml_Block_Widget
      * @return $this
      */
     #[\Override]
-    protected function _prepareLayout(): static
+    protected function _prepareLayout()
     {
         $this->_cellTemplate = $this->getLayout()
             ->createBlock('adminhtml/template')

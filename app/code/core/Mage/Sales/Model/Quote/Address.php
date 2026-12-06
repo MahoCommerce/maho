@@ -169,26 +169,28 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      */
     protected function _populateBeforeSaveData(): void
     {
-        $this->_dataSaveAllowed = (bool) $this->getQuote()->getId();
+        if ($this->getQuote()) {
+            $this->_dataSaveAllowed = (bool) $this->getQuote()->getId();
 
-        if ($this->getQuote()->getId()) {
-            $this->setQuoteId($this->getQuote()->getId());
-        }
-        $this->setCustomerId($this->getQuote()->getCustomerId());
+            if ($this->getQuote()->getId()) {
+                $this->setQuoteId($this->getQuote()->getId());
+            }
+            $this->setCustomerId($this->getQuote()->getCustomerId());
 
-        /**
-         * Init customer address id if customer address is assigned
-         */
-        if ($this->getCustomerAddress()) {
-            $this->setCustomerAddressId($this->getCustomerAddress()->getId());
-        }
+            /**
+             * Init customer address id if customer address is assigned
+             */
+            if ($this->getCustomerAddress()) {
+                $this->setCustomerAddressId($this->getCustomerAddress()->getId());
+            }
 
-        /**
-         * Set same_as_billing to "1" when default shipping address is set as default
-         * and it is not equal billing address
-         */
-        if (!$this->getId() && !$this->hasSameAsBilling()) {
-            $this->setSameAsBilling($this->_isSameAsBilling());
+            /**
+             * Set same_as_billing to "1" when default shipping address is set as default
+             * and it is not equal billing address
+             */
+            if (!$this->getId() && !$this->hasSameAsBilling()) {
+                $this->setSameAsBilling($this->_isSameAsBilling());
+            }
         }
     }
 
@@ -251,8 +253,10 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
 
     /**
      * Retrieve quote object
+     *
+     * @return Mage_Sales_Model_Quote
      */
-    public function getQuote(): Mage_Sales_Model_Quote
+    public function getQuote()
     {
         if (is_null($this->_quote)) {
             $this->_quote = Mage::getModel('sales/quote')->load($this->getQuoteId());
@@ -431,8 +435,10 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
 
     /**
      * Retrieve collection of quote shipping rates
+     *
+     * @return Mage_Sales_Model_Resource_Quote_Address_Rate_Collection
      */
-    public function getShippingRatesCollection(): Mage_Sales_Model_Resource_Quote_Address_Rate_Collection
+    public function getShippingRatesCollection()
     {
         if (is_null($this->_rates)) {
             $this->_rates = Mage::getModel('sales/quote_address_rate')->getCollection()
@@ -498,7 +504,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      * @param   int $rateId
      * @return  Mage_Sales_Model_Quote_Address_Rate | false
      */
-    public function getShippingRateById($rateId): Mage_Sales_Model_Quote_Address_Rate|false
+    public function getShippingRateById($rateId)
     {
         foreach ($this->getShippingRatesCollection() as $rate) {
             if ($rate->getId() == $rateId) {
@@ -514,7 +520,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      * @param   string $code
      * @return  Mage_Sales_Model_Quote_Address_Rate|false
      */
-    public function getShippingRateByCode($code): Mage_Sales_Model_Quote_Address_Rate|false
+    public function getShippingRateByCode($code)
     {
         foreach ($this->getShippingRatesCollection() as $rate) {
             // A rate removeAllShippingRates() marked deleted precedes the fresh
@@ -763,8 +769,10 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
 
     /**
      * Get totals collector model
+     *
+     * @return Mage_Sales_Model_Quote_Address_Total_Collector
      */
-    public function getTotalCollector(): Mage_Sales_Model_Quote_Address_Total_Collector
+    public function getTotalCollector()
     {
         if ($this->_totalCollector === null) {
             $this->_totalCollector = Mage::getSingleton(
@@ -899,7 +907,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      * @param bool $alreadyExclTax
      * @return $this
      */
-    public function setShippingAmount($value, $alreadyExclTax = false): static
+    public function setShippingAmount($value, $alreadyExclTax = false)
     {
         return $this->setData('shipping_amount', $value);
     }
@@ -911,7 +919,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      * @param bool $alreadyExclTax
      * @return $this
      */
-    public function setBaseShippingAmount($value, $alreadyExclTax = false): static
+    public function setBaseShippingAmount($value, $alreadyExclTax = false)
     {
         return $this->setData('base_shipping_amount', $value);
     }
@@ -982,8 +990,9 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      * Get total amount value by code
      *
      * @param   string $code
+     * @return  float
      */
-    public function getTotalAmount($code): float
+    public function getTotalAmount($code)
     {
         return $this->_totalAmounts[$code] ?? 0;
     }
@@ -992,8 +1001,9 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      * Get total amount value by code in base store curncy
      *
      * @param   string $code
+     * @return  float
      */
-    public function getBaseTotalAmount($code): float
+    public function getBaseTotalAmount($code)
     {
         return $this->_baseTotalAmounts[$code] ?? 0;
     }
@@ -1866,7 +1876,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
     protected function getConditionCustomer(): ?Mage_Customer_Model_Customer
     {
         $quote = $this->getQuote();
-        return $quote->getCustomerId() ? $quote->getCustomer() : null;
+        return $quote && $quote->getCustomerId() ? $quote->getCustomer() : null;
     }
 
     /**
@@ -1875,6 +1885,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
     #[\Override]
     protected function getConditionCustomerGroupId(): int
     {
-        return (int) $this->getQuote()->getCustomerGroupId();
+        $quote = $this->getQuote();
+        return $quote ? (int) $quote->getCustomerGroupId() : parent::getConditionCustomerGroupId();
     }
 }

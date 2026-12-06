@@ -79,8 +79,10 @@ class Mage_Dataflow_Model_Batch extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve Io Adapter
+     *
+     * @return Mage_Dataflow_Model_Batch_Io
      */
-    public function getIoAdapter(): Mage_Dataflow_Model_Batch_Io
+    public function getIoAdapter()
     {
         if (is_null($this->_ioAdapter)) {
             $this->_ioAdapter = Mage::getModel('dataflow/batch_io');

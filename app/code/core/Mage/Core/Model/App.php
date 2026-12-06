@@ -925,8 +925,9 @@ class Mage_Core_Model_App
      * Retrieve application area
      *
      * @param   string $code
+     * @return  Mage_Core_Model_App_Area
      */
-    public function getArea($code): Mage_Core_Model_App_Area
+    public function getArea($code)
     {
         $this->_areas[$code] ??= new Mage_Core_Model_App_Area($code, $this);
         return $this->_areas[$code];
@@ -937,8 +938,9 @@ class Mage_Core_Model_App
      *
      * @param null|string|bool|int|Mage_Core_Model_Store $id
      * @throws Mage_Core_Model_Store_Exception
+     * @return Mage_Core_Model_Store|null
      */
-    public function getStore($id = null): ?Mage_Core_Model_Store
+    public function getStore($id = null)
     {
         $this->_isInstalled ??= Mage::isInstalled();
 
@@ -1002,7 +1004,10 @@ class Mage_Core_Model_App
         return $stores;
     }
 
-    protected function _getDefaultStore(): Mage_Core_Model_Store
+    /**
+     * @return Mage_Core_Model_Store
+     */
+    protected function _getDefaultStore()
     {
         if (empty($this->_store)) {
             $this->_store = Mage::getModel('core/store')
@@ -1100,8 +1105,9 @@ class Mage_Core_Model_App
      * Retrieve application store group object
      *
      * @param null|Mage_Core_Model_Store_Group|int|string $id
+     * @return Mage_Core_Model_Store_Group
      */
-    public function getGroup($id = null): Mage_Core_Model_Store_Group
+    public function getGroup($id = null)
     {
         if (is_null($id)) {
             $id = $this->getStore()->getGroup()->getId();
@@ -1123,8 +1129,10 @@ class Mage_Core_Model_App
 
     /**
      * Retrieve application locale object
+     *
+     * @return Mage_Core_Model_Locale
      */
-    public function getLocale(): Mage_Core_Model_Locale
+    public function getLocale()
     {
         if (!$this->_locale) {
             $this->_locale = Mage::getSingleton('core/locale');
@@ -1151,8 +1159,10 @@ class Mage_Core_Model_App
 
     /**
      * Retrieve translate object
+     *
+     * @return Mage_Core_Model_Translate
      */
-    public function getTranslator(): Mage_Core_Model_Translate
+    public function getTranslator()
     {
         if (!$this->_translator) {
             $this->_translator = Mage::getSingleton('core/translate');
@@ -1303,8 +1313,10 @@ class Mage_Core_Model_App
 
     /**
      * Retrieve request object
+     *
+     * @return Mage_Core_Controller_Request_Http
      */
-    public function getRequest(): Mage_Core_Controller_Request_Http
+    public function getRequest()
     {
         if (empty($this->_request)) {
             $this->_request = new Mage_Core_Controller_Request_Http();
@@ -1353,8 +1365,10 @@ class Mage_Core_Model_App
 
     /**
      * Retrieve response object
+     *
+     * @return Mage_Core_Controller_Response_Http
      */
-    public function getResponse(): Mage_Core_Controller_Response_Http
+    public function getResponse()
     {
         if (empty($this->_response)) {
             $this->_response = new Mage_Core_Controller_Response_Http();
@@ -1559,7 +1573,10 @@ class Mage_Core_Model_App
         $this->_updateMode = $value;
     }
 
-    public function getUpdateMode(): bool
+    /**
+     * @return bool
+     */
+    public function getUpdateMode()
     {
         return $this->_updateMode;
     }

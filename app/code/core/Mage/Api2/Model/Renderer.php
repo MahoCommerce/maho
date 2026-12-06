@@ -20,7 +20,7 @@ abstract class Mage_Api2_Model_Renderer
      * @return false|Mage_Core_Model_Abstract
      * @throws Mage_Api2_Exception
      */
-    public static function factory($acceptTypes): false|Mage_Core_Model_Abstract
+    public static function factory($acceptTypes)
     {
         /** @var Mage_Api2_Helper_Data $helper */
         $helper   = Mage::helper('api2');

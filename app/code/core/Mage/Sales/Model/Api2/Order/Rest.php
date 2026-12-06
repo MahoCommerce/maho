@@ -17,8 +17,9 @@ abstract class Mage_Sales_Model_Api2_Order_Rest extends Mage_Sales_Model_Api2_Or
      * Retrieve information about specified order item
      *
      * @throws Mage_Api2_Exception
+     * @return array
      */
-    protected function _retrieve(): array
+    protected function _retrieve()
     {
         $orderId    = $this->getRequest()->getParam('id');
         $collection = $this->_getCollectionForSingleRetrieve($orderId);

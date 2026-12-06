@@ -131,8 +131,9 @@ class Mage_Paygate_Helper_Data extends Mage_Core_Helper_Abstract
      * Return operation name for request type
      *
      * @param  string $requestType
+     * @return bool|string
      */
-    protected function _getOperation($requestType): bool|string
+    protected function _getOperation($requestType)
     {
         return match ($requestType) {
             Mage_Paygate_Model_Authorizenet::REQUEST_TYPE_AUTH_ONLY => $this->__('authorize'),
@@ -148,8 +149,9 @@ class Mage_Paygate_Helper_Data extends Mage_Core_Helper_Abstract
      * Format price with currency sign
      * @param  Mage_Payment_Model_Info $payment
      * @param float $amount
+     * @return string
      */
-    protected function _formatPrice($payment, $amount): string
+    protected function _formatPrice($payment, $amount)
     {
         return $payment->getOrder()->getBaseCurrency()->formatTxt($amount);
     }

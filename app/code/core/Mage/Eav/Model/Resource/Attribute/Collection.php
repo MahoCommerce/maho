@@ -31,21 +31,27 @@ abstract class Mage_Eav_Model_Resource_Attribute_Collection extends Mage_Eav_Mod
 
     /**
      * Default attribute entity type code
+     *
+     * @return string
      */
-    abstract protected function _getEntityTypeCode(): string;
+    abstract protected function _getEntityTypeCode();
 
     /**
      * Get EAV website table
      *
      * Get table, where website-dependent attribute parameters are stored
      * If realization doesn't demand this functionality, let this function just return null
+     *
+     * @return string|null
      */
-    abstract protected function _getEavWebsiteTable(): ?string;
+    abstract protected function _getEavWebsiteTable();
 
     /**
      * Return eav entity type instance
+     *
+     * @return Mage_Eav_Model_Entity_Type
      */
-    public function getEntityType(): Mage_Eav_Model_Entity_Type
+    public function getEntityType()
     {
         if ($this->_entityType === null) {
             $this->_entityType = Mage::getSingleton('eav/config')->getEntityType($this->_getEntityTypeCode());
@@ -181,7 +187,7 @@ abstract class Mage_Eav_Model_Resource_Attribute_Collection extends Mage_Eav_Mod
      *
      * @return $this
      */
-    public function addVisibleFilter(): static
+    public function addVisibleFilter()
     {
         return $this->addFieldToFilter('is_visible', 1);
     }
@@ -218,7 +224,7 @@ abstract class Mage_Eav_Model_Resource_Attribute_Collection extends Mage_Eav_Mod
      *
      * @return $this
      */
-    public function addExcludeHiddenFrontendFilter(): static
+    public function addExcludeHiddenFrontendFilter()
     {
         return $this->addFieldToFilter('main_table.frontend_input', ['neq' => 'hidden']);
     }

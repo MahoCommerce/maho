@@ -41,9 +41,11 @@ class Mage_Index_Block_Adminhtml_Process_Edit extends Mage_Adminhtml_Block_Widge
 
     /**
      * Retrieve text for header element depending on loaded page
+     *
+     * @return string
      */
     #[\Override]
-    public function getHeaderText(): string
+    public function getHeaderText()
     {
         $process = Mage::registry('current_index_process');
         if ($process && $process->getId()) {

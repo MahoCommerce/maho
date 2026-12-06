@@ -18,7 +18,7 @@ class Mage_Catalog_Model_Entity_Product_Attribute_Frontend_Image extends Mage_Ea
      * @param string $size
      * @return false|string
      */
-    public function getUrl($object, $size = null): false|string
+    public function getUrl($object, $size = null)
     {
         return Mage::getModel('catalog/product_attribute_frontend_image')
             ->setAttribute($this->getAttribute())

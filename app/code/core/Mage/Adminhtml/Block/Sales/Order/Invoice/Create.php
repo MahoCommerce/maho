@@ -34,9 +34,11 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_Create extends Mage_Adminhtml_Blo
 
     /**
      * Retrieve text for header
+     *
+     * @return string
      */
     #[\Override]
-    public function getHeaderText(): string
+    public function getHeaderText()
     {
         return ($this->getInvoice()->getOrder()->getForcedDoShipmentWithInvoice())
             ? Mage::helper('sales')->__(

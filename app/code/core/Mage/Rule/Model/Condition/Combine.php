@@ -314,9 +314,10 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
 
     /**
      * @param string $format
+     * @return string
      */
     #[\Override]
-    public function asString($format = ''): string
+    public function asString($format = '')
     {
         return Mage::helper('rule')->__('If %s of these conditions are %s:', $this->getAggregatorName(), $this->getValueName());
     }
@@ -334,8 +335,11 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
         return $str;
     }
 
+    /**
+     * @return bool
+     */
     #[\Override]
-    public function validate(\Maho\DataObject $object): bool
+    public function validate(\Maho\DataObject $object)
     {
         if (!$this->getConditions()) {
             return true;
@@ -384,7 +388,7 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
      * @param array<int, Mage_Rule_Model_Condition_Abstract> $conditions
      * @return $this
      */
-    public function setConditions($conditions): static
+    public function setConditions($conditions)
     {
         $key = $this->getPrefix() ?: 'conditions';
         return $this->setData($key, $conditions);

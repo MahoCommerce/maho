@@ -14,16 +14,18 @@ class Mage_Page_Block_Switch extends Mage_Core_Block_Template
 
     /**
      * @throws Mage_Core_Model_Store_Exception
+     * @return int
      */
-    public function getCurrentWebsiteId(): int
+    public function getCurrentWebsiteId()
     {
         return Mage::app()->getStore()->getWebsiteId();
     }
 
     /**
      * @throws Mage_Core_Model_Store_Exception
+     * @return int
      */
-    public function getCurrentGroupId(): int
+    public function getCurrentGroupId()
     {
         return Mage::app()->getStore()->getGroupId();
     }

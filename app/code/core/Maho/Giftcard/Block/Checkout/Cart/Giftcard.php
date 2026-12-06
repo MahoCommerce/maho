@@ -37,8 +37,10 @@ class Maho_Giftcard_Block_Checkout_Cart_Giftcard extends Mage_Core_Block_Templat
 
     /**
      * Get quote
+     *
+     * @return Mage_Sales_Model_Quote
      */
-    public function getQuote(): Mage_Sales_Model_Quote
+    public function getQuote()
     {
         return Mage::getSingleton('checkout/session')->getQuote();
     }

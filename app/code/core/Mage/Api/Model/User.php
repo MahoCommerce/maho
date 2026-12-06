@@ -109,8 +109,10 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Get user roles
+     *
+     * @return array
      */
-    public function getRoles(): array
+    public function getRoles()
     {
         return $this->_getResource()->_getRoles($this);
     }
@@ -288,8 +290,9 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
      * Check if user is assigned to role
      *
      * @param int|Mage_Core_Model_Abstract $user
+     * @return array
      */
-    public function hasAssigned2Role($user): array
+    public function hasAssigned2Role($user)
     {
         return $this->getResource()->hasAssigned2Role($user);
     }

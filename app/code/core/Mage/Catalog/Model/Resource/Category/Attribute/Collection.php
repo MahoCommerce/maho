@@ -45,7 +45,7 @@ class Mage_Catalog_Model_Resource_Category_Attribute_Collection extends Mage_Eav
      *
      * @return $this
      */
-    public function addVisibleFilter(): static
+    public function addVisibleFilter()
     {
         return $this->addFieldToFilter('additional_table.is_visible', 1);
     }

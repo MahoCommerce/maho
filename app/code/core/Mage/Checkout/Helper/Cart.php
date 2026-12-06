@@ -62,8 +62,10 @@ class Mage_Checkout_Helper_Cart extends Mage_Core_Helper_Url
 
     /**
      * Retrieve current quote instance
+     *
+     * @return Mage_Sales_Model_Quote
      */
-    public function getQuote(): Mage_Sales_Model_Quote
+    public function getQuote()
     {
         return Mage::getSingleton('checkout/session')->getQuote();
     }

@@ -113,7 +113,7 @@ class Mage_Core_Model_Email_Info extends \Maho\DataObject
      *
      * @return Mage_Core_Model_Email_Attachment[]
      */
-    public function getAttachments(): array
+    public function getAttachments()
     {
         return $this->_attachments;
     }

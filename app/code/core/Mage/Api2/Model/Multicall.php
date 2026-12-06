@@ -178,8 +178,9 @@ class Mage_Api2_Model_Multicall
      * Retrieve list of subresources declared in configuration
      *
      * @param string $parentResourceName
+     * @return array
      */
-    protected function _getDeclaredSubresources($parentResourceName): array
+    protected function _getDeclaredSubresources($parentResourceName)
     {
         return $this->_getConfig()->getResourceSubresources($parentResourceName);
     }
@@ -202,8 +203,10 @@ class Mage_Api2_Model_Multicall
 
     /**
      * Retrieve parent request
+     *
+     * @return Mage_Api2_Model_Request
      */
-    protected function _getRequest(): Mage_Api2_Model_Request
+    protected function _getRequest()
     {
         return $this->_parentCallRequest;
     }

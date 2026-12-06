@@ -271,7 +271,7 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
      * @param int $storeId
      * @return $this
      */
-    public function setStoreId($storeId): static
+    public function setStoreId($storeId)
     {
         return $this->setData('store_id', $storeId);
     }
@@ -294,7 +294,7 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
      * @param int $websiteId
      * @return $this
      */
-    public function setWebsiteId($websiteId): static
+    public function setWebsiteId($websiteId)
     {
         return $this->setData('website_id', $websiteId);
     }
@@ -304,7 +304,7 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
      *
      * @return false|string
      */
-    public function getClearLinkText(): false|string
+    public function getClearLinkText()
     {
         return false;
     }

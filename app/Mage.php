@@ -347,8 +347,9 @@ final class Mage
      *
      * @param Mage_Core_Model_Store::URL_TYPE_* $type
      * @param null|bool $secure
+     * @return string
      */
-    public static function getBaseUrl($type = Mage_Core_Model_Store::URL_TYPE_LINK, $secure = null): string
+    public static function getBaseUrl($type = Mage_Core_Model_Store::URL_TYPE_LINK, $secure = null)
     {
         return self::app()->getStore()->getBaseUrl($type, $secure);
     }

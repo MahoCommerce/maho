@@ -24,7 +24,10 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option_Search 
         $this->setTemplate('bundle/product/edit/bundle/option/search.phtml');
     }
 
-    public function getHeaderText(): string
+    /**
+     * @return string
+     */
+    public function getHeaderText()
     {
         return Mage::helper('bundle')->__('Please Select Products to Add');
     }

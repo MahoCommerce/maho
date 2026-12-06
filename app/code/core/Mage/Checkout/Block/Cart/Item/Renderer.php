@@ -276,8 +276,10 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
 
     /**
      * Get checkout session
+     *
+     * @return Mage_Checkout_Model_Session
      */
-    public function getCheckoutSession(): Mage_Checkout_Model_Session
+    public function getCheckoutSession()
     {
         if ($this->_checkoutSession === null) {
             $this->_checkoutSession = Mage::getSingleton('checkout/session');
@@ -311,16 +313,19 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
         }
 
         // Add messages saved previously in checkout session
-        /** @var Mage_Core_Model_Message_Collection $collection */
-        $collection = $this->getCheckoutSession()->getQuoteItemMessages($quoteItem->getId(), true);
-        if ($collection) {
-            $additionalMessages = $collection->getItems();
-            foreach ($additionalMessages as $message) {
-                /** @var Mage_Core_Model_Message_Abstract $message */
-                $messages[] = [
-                    'text' => $message->getText(),
-                    'type' => ($message->getType() === Mage_Core_Model_Message::ERROR) ? 'error' : 'notice',
-                ];
+        $checkoutSession = $this->getCheckoutSession();
+        if ($checkoutSession) {
+            /** @var Mage_Core_Model_Message_Collection $collection */
+            $collection = $checkoutSession->getQuoteItemMessages($quoteItem->getId(), true);
+            if ($collection) {
+                $additionalMessages = $collection->getItems();
+                foreach ($additionalMessages as $message) {
+                    /** @var Mage_Core_Model_Message_Abstract $message */
+                    $messages[] = [
+                        'text' => $message->getText(),
+                        'type' => ($message->getType() === Mage_Core_Model_Message::ERROR) ? 'error' : 'notice',
+                    ];
+                }
             }
         }
 

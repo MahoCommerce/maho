@@ -49,8 +49,10 @@ class Mage_Index_Model_Indexer
 
     /**
      * Get collection of all available processes
+     *
+     * @return Mage_Index_Model_Resource_Process_Collection
      */
-    public function getProcessesCollection(): Mage_Index_Model_Resource_Process_Collection
+    public function getProcessesCollection()
     {
         $this->_processesCollection ??= Mage::getResourceModel('index/process_collection');
         return $this->_processesCollection;
@@ -62,7 +64,7 @@ class Mage_Index_Model_Indexer
      * @param int $processId
      * @return Mage_Index_Model_Process | false
      */
-    public function getProcessById($processId): Mage_Index_Model_Process|false
+    public function getProcessById($processId)
     {
         foreach ($this->getProcessesCollection() as $process) {
             if ($process->getId() == $processId) {
@@ -78,7 +80,7 @@ class Mage_Index_Model_Indexer
      * @param string $code
      * @return Mage_Index_Model_Process|false
      */
-    public function getProcessByCode($code): Mage_Index_Model_Process|false
+    public function getProcessByCode($code)
     {
         foreach ($this->getProcessesCollection() as $process) {
             if ($process->getIndexerCode() == $code) {

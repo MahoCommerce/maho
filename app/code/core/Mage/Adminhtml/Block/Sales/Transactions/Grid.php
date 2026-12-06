@@ -35,7 +35,7 @@ class Mage_Adminhtml_Block_Sales_Transactions_Grid extends Mage_Adminhtml_Block_
      * @return $this
      */
     #[\Override]
-    protected function _prepareCollection(): static
+    protected function _prepareCollection()
     {
         $collection = $this->getCollection() ?: Mage::getResourceModel('sales/order_payment_transaction_collection');
         $order = Mage::registry('current_order');

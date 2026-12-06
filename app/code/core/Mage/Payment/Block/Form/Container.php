@@ -40,8 +40,9 @@ class Mage_Payment_Block_Form_Container extends Mage_Core_Block_Template
      * Check payment method model
      *
      * @param Mage_Payment_Model_Method_Abstract $method
+     * @return bool
      */
-    protected function _canUseMethod($method): bool
+    protected function _canUseMethod($method)
     {
         return $method->isApplicableToQuote($this->getQuote(), Mage_Payment_Model_Method_Abstract::CHECK_USE_FOR_COUNTRY
             | Mage_Payment_Model_Method_Abstract::CHECK_USE_FOR_CURRENCY
@@ -111,7 +112,7 @@ class Mage_Payment_Block_Form_Container extends Mage_Core_Block_Template
      *
      * @return string|false
      */
-    public function getSelectedMethodCode(): string|false
+    public function getSelectedMethodCode()
     {
         $methods = $this->getMethods();
         if (!empty($methods)) {

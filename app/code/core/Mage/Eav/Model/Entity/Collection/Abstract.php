@@ -114,8 +114,9 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      * Retrieve table name
      *
      * @param string $table
+     * @return string
      */
-    public function getTable($table): string
+    public function getTable($table)
     {
         return $this->getResource()->getTable($table);
     }
@@ -175,8 +176,10 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
 
     /**
      * Get collection's entity object
+     *
+     * @return Mage_Eav_Model_Entity_Abstract
      */
-    public function getEntity(): Mage_Eav_Model_Entity_Abstract
+    public function getEntity()
     {
         if (empty($this->_entity)) {
             throw Mage::exception('Mage_Eav', Mage::helper('eav')->__('Entity is not initialized'));
@@ -188,8 +191,9 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      * Get resource instance
      *
      * @throws Mage_Core_Exception
+     * @return Mage_Eav_Model_Entity_Abstract
      */
-    public function getResource(): Mage_Eav_Model_Entity_Abstract
+    public function getResource()
     {
         return $this->getEntity();
     }
@@ -338,8 +342,9 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      * Retrieve attribute expression by specified column
      *
      * @param string $field
+     * @return string|Maho\Db\Expr
      */
-    protected function _prepareOrderExpression($field): string|Maho\Db\Expr
+    protected function _prepareOrderExpression($field)
     {
         foreach ($this->getSelect()->getPart(Maho\Db\Select::COLUMNS) as $columnEntry) {
             if ($columnEntry[2] != $field) {
@@ -1076,8 +1081,9 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      * @param Maho\Db\Select $select
      * @param string $table
      * @param string $type
+     * @return Maho\Db\Select
      */
-    protected function _addLoadAttributesSelectValues($select, $table, $type): Maho\Db\Select
+    protected function _addLoadAttributesSelectValues($select, $table, $type)
     {
         $helper = Mage::getResourceHelper('eav');
         $select->columns([
@@ -1144,8 +1150,9 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      * Retrieve attribute field name by attribute code
      *
      * @param string $attributeCode
+     * @return string|Maho\Db\Expr
      */
-    protected function _getAttributeFieldName($attributeCode): string|Maho\Db\Expr
+    protected function _getAttributeFieldName($attributeCode)
     {
         $attributeCode = trim($attributeCode);
         if (isset($this->_joinAttributes[$attributeCode]['condition_alias'])) {

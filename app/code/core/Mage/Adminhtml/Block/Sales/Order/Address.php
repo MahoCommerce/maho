@@ -20,9 +20,11 @@ class Mage_Adminhtml_Block_Sales_Order_Address extends Mage_Adminhtml_Block_Widg
 
     /**
      * Retrieve text for header element depending on loaded page
+     *
+     * @return string
      */
     #[\Override]
-    public function getHeaderText(): string
+    public function getHeaderText()
     {
         $address = Mage::registry('order_address');
         $orderId = $address->getOrder()->getIncrementId();

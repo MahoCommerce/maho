@@ -1185,8 +1185,10 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
 
     /**
      * Get tracking response
+     *
+     * @return string
      */
-    public function getResponse(): string
+    public function getResponse()
     {
         $statuses = '';
         if ($this->_result instanceof Mage_Shipping_Model_Tracking_Result) {

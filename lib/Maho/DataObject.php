@@ -136,8 +136,9 @@ class DataObject implements ArrayAccess, JsonSerializable
      * Set _isDeleted flag value (if $isDeleted param is defined) and return current flag value
      *
      * @param boolean $isDeleted
+     * @return boolean
      */
-    public function isDeleted($isDeleted = null): bool
+    public function isDeleted($isDeleted = null)
     {
         $result = $this->_isDeleted;
         if (!is_null($isDeleted)) {
@@ -389,7 +390,7 @@ class DataObject implements ArrayAccess, JsonSerializable
      * @param mixed $args
      * @return $this
      */
-    public function setDataUsingMethod($key, $args = []): static
+    public function setDataUsingMethod($key, $args = [])
     {
         $method = 'set' . $this->_camelize($key);
         if (!method_exists($this, $method)) {
@@ -609,8 +610,9 @@ class DataObject implements ArrayAccess, JsonSerializable
      * Will use $format as an template and substitute {{key}} for attributes
      *
      * @param string $format
+     * @return string
      */
-    public function toString($format = ''): string
+    public function toString($format = '')
     {
         if (empty($format)) {
             $str = implode(', ', $this->getData());

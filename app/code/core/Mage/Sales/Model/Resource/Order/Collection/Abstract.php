@@ -51,8 +51,10 @@ abstract class Mage_Sales_Model_Resource_Order_Collection_Abstract extends Mage_
 
     /**
      * Retrieve sales order as parent collection object
+     *
+     * @return Mage_Sales_Model_Order|null
      */
-    public function getSalesOrder(): ?Mage_Sales_Model_Order
+    public function getSalesOrder()
     {
         return $this->_salesOrder;
     }

@@ -259,8 +259,9 @@ class Mage_Tag_Model_Resource_Tag extends Mage_Core_Model_Resource_Db_Abstract
      * Replacing our buffer array with new statistics and incoming data.
      *
      * @param Mage_Tag_Model_Tag $object
+     * @return Mage_Tag_Model_Tag
      */
-    public function aggregate($object): Mage_Tag_Model_Tag
+    public function aggregate($object)
     {
         $tagId   = (int) $object->getId();
         $storeId = (int) $object->getStore();

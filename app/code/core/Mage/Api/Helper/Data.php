@@ -26,7 +26,10 @@ class Mage_Api_Helper_Data extends Mage_Core_Helper_Abstract
         return $this->isComplianceWSI() ? 'soap_wsi' : 'soap_v2';
     }
 
-    public function isComplianceWSI(): bool
+    /**
+     * @return bool
+     */
+    public function isComplianceWSI()
     {
         return Mage::getStoreConfig(self::XML_PATH_API_WSI);
     }

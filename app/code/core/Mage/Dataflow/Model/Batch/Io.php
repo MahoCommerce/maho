@@ -61,8 +61,10 @@ class Mage_Dataflow_Model_Batch_Io
 
     /**
      * Retrieve real path to tmp dir
+     *
+     * @return string
      */
-    public function getPath(): string
+    public function getPath()
     {
         if (is_null($this->_path)) {
             $this->_path = $this->getIoAdapter()->getCleanPath(Mage::getBaseDir('tmp'));
@@ -85,8 +87,10 @@ class Mage_Dataflow_Model_Batch_Io
 
     /**
      * Retrieve Io File Adapter
+     *
+     * @return \Maho\Io\File
      */
-    public function getIoAdapter(): \Maho\Io\File
+    public function getIoAdapter()
     {
         $this->_ioFile ??= new \Maho\Io\File();
         return $this->_ioFile;
@@ -159,8 +163,10 @@ class Mage_Dataflow_Model_Batch_Io
 
     /**
      * Get writed file size
+     *
+     * @return int
      */
-    public function getFileSize(): int
+    public function getFileSize()
     {
         return $this->_fileSize;
     }

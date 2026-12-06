@@ -214,16 +214,20 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit extends Mage_Adminhtml_Block
 
     /**
      * Return edit flag for block
+     *
+     * @return bool
      */
-    public function getEditMode(): bool
+    public function getEditMode()
     {
         return $this->_editMode;
     }
 
     /**
      * Return header text for form
+     *
+     * @return string
      */
-    public function getHeaderText(): string
+    public function getHeaderText()
     {
         if ($this->getEditMode()) {
             return Mage::helper('newsletter')->__('Edit Newsletter Template');

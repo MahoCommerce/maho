@@ -114,8 +114,10 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Get checkout quote instance by current session
+     *
+     * @return Mage_Sales_Model_Quote
      */
-    public function getQuote(): Mage_Sales_Model_Quote
+    public function getQuote()
     {
         Mage::dispatchEvent('custom_quote_process', ['checkout_session' => $this]);
 
@@ -426,8 +428,10 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Get order instance based on last order ID
+     *
+     * @return Mage_Sales_Model_Order
      */
-    public function getLastRealOrder(): Mage_Sales_Model_Order
+    public function getLastRealOrder()
     {
         $orderId = $this->getLastRealOrderId();
         if ($this->_order !== null && $orderId == $this->_order->getIncrementId()) {

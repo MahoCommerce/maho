@@ -56,34 +56,42 @@ class Mage_Api2_Block_Adminhtml_Attribute_Tab_Resource extends Mage_Adminhtml_Bl
 
     /**
      * Check if everything is allowed
+     *
+     * @return bool
      */
-    public function getEverythingAllowed(): bool
+    public function getEverythingAllowed()
     {
         return $this->_treeModel->getEverythingAllowed();
     }
 
     /**
      * Check if tree has entity only attributes
+     *
+     * @return bool
      */
-    public function hasEntityOnlyAttributes(): bool
+    public function hasEntityOnlyAttributes()
     {
         return $this->_treeModel->getHasEntityOnlyAttributes();
     }
 
     /**
      * Get tab label
+     *
+     * @return string
      */
     #[\Override]
-    public function getTabLabel(): string
+    public function getTabLabel()
     {
         return $this->__('ACL Attribute Rules');
     }
 
     /**
      * Get tab title
+     *
+     * @return string
      */
     #[\Override]
-    public function getTabTitle(): string
+    public function getTabTitle()
     {
         return $this->getTabLabel();
     }

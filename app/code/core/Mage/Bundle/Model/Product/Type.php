@@ -816,9 +816,11 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
 
     /**
      * Retrieve message for specify option(s)
+     *
+     * @return string
      */
     #[\Override]
-    public function getSpecifyOptionMessage(): string
+    public function getSpecifyOptionMessage()
     {
         return Mage::helper('bundle')->__('Please specify product option(s).');
     }

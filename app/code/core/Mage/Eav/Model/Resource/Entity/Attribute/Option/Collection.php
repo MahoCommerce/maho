@@ -30,7 +30,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Option_Collection extends Mage_Co
      * @param int $setId
      * @return $this
      */
-    public function setAttributeFilter($setId): static
+    public function setAttributeFilter($setId)
     {
         return $this->addFieldToFilter('attribute_id', $setId);
     }
@@ -87,7 +87,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Option_Collection extends Mage_Co
      * @param int|string|array<int|string> $optionId
      * @return $this
      */
-    public function setIdFilter($optionId): static
+    public function setIdFilter($optionId)
     {
         return $this->addFieldToFilter('option_id', ['in' => $optionId]);
     }

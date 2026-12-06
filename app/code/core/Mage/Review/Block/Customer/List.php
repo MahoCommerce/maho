@@ -32,8 +32,10 @@ class Mage_Review_Block_Customer_List extends Mage_Customer_Block_Account_Dashbo
 
     /**
      * Gets collection items count
+     *
+     * @return int
      */
-    public function count(): int
+    public function count()
     {
         return $this->_collection->getSize();
     }
@@ -54,7 +56,7 @@ class Mage_Review_Block_Customer_List extends Mage_Customer_Block_Account_Dashbo
      * @return $this
      */
     #[\Override]
-    protected function _prepareLayout(): static
+    protected function _prepareLayout()
     {
         $toolbar = $this->getLayout()->createBlock('page/html_pager', 'customer_review_list.toolbar')
             ->setCollection($this->getCollection());
@@ -113,7 +115,7 @@ class Mage_Review_Block_Customer_List extends Mage_Customer_Block_Account_Dashbo
      * @return $this
      */
     #[\Override]
-    protected function _beforeToHtml(): static
+    protected function _beforeToHtml()
     {
         $this->_getCollection()
             ->load()

@@ -414,8 +414,9 @@ class Db extends Collection
      * Try to get mapped field name for filter to collection
      *
      * @param   string $field
+     * @return  string
      */
-    protected function _getMappedField($field): string
+    protected function _getMappedField($field)
     {
         $mapper = $this->_getMapper();
 
@@ -475,8 +476,9 @@ class Db extends Collection
 
     /**
      * @param string $fieldName
+     * @return string
      */
-    protected function _getConditionFieldName($fieldName): string
+    protected function _getConditionFieldName($fieldName)
     {
         return $fieldName;
     }
@@ -679,7 +681,7 @@ class Db extends Collection
      * @return $this
      */
     #[\Override]
-    public function loadData($printQuery = false, $logQuery = false): static
+    public function loadData($printQuery = false, $logQuery = false)
     {
         return $this->load($printQuery, $logQuery);
     }
@@ -814,7 +816,7 @@ class Db extends Collection
      *
      * @return list<string>
      */
-    protected function _getCacheTags(): array
+    protected function _getCacheTags()
     {
         return $this->_cacheConf['tags'] ?? [];
     }

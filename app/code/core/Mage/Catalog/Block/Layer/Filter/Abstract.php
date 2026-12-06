@@ -107,16 +107,20 @@ abstract class Mage_Catalog_Block_Layer_Filter_Abstract extends Mage_Core_Block_
 
     /**
      * Retrieve filter items count
+     *
+     * @return int
      */
-    public function getItemsCount(): int
+    public function getItemsCount()
     {
         return $this->_filter->getItemsCount();
     }
 
     /**
      * Getter for $_displayProductCount
+     *
+     * @return bool
      */
-    public function shouldDisplayProductCount(): bool
+    public function shouldDisplayProductCount()
     {
         if ($this->_displayProductCount === null) {
             $this->_displayProductCount = Mage::helper('catalog')->shouldDisplayProductCountOnLayer();

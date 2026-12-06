@@ -235,8 +235,10 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve new (not loaded) Group collection object with website filter
+     *
+     * @return Mage_Core_Model_Resource_Store_Group_Collection
      */
-    public function getGroupCollection(): Mage_Core_Model_Resource_Store_Group_Collection
+    public function getGroupCollection()
     {
         return Mage::getModel('core/store_group')
             ->getCollection()
@@ -340,8 +342,10 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve new (not loaded) Store collection object with website filter
+     *
+     * @return Mage_Core_Model_Resource_Store_Collection
      */
-    public function getStoreCollection(): Mage_Core_Model_Resource_Store_Collection
+    public function getStoreCollection()
     {
         return Mage::getModel('core/store')
             ->getCollection()
@@ -389,8 +393,10 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve number stores in a website
+     *
+     * @return int
      */
-    public function getStoresCount(): int
+    public function getStoresCount()
     {
         if (is_null($this->_stores)) {
             $this->_loadStores();
@@ -400,8 +406,10 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * is can delete website
+     *
+     * @return bool
      */
-    public function isCanDelete(): bool
+    public function isCanDelete()
     {
         if ($this->_isReadOnly || !$this->getId()) {
             return false;

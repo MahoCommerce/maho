@@ -66,8 +66,10 @@ class Mage_Sales_Block_Order_Shipment extends Mage_Core_Block_Template
 
     /**
      * Return back title for logged in and guest users
+     *
+     * @return string
      */
-    public function getBackTitle(): string
+    public function getBackTitle()
     {
         if (Mage::getSingleton('customer/session')->isLoggedIn()) {
             return Mage::helper('sales')->__('Back to My Orders');

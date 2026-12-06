@@ -49,8 +49,10 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items extends Mage_Adminhtml_Block
 
     /**
      * Accordion header text
+     *
+     * @return string
      */
-    public function getHeaderText(): string
+    public function getHeaderText()
     {
         return Mage::helper('sales')->__('Items Ordered');
     }

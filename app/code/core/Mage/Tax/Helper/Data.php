@@ -142,8 +142,10 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Get tax calculation object
+     *
+     * @return  Mage_Tax_Model_Calculation
      */
-    public function getCalculator(): Mage_Tax_Model_Calculation
+    public function getCalculator()
     {
         if ($this->_calculator === null) {
             $this->_calculator = Mage::getSingleton('tax/calculation');
@@ -192,8 +194,9 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @param bool $flag
      * @param mixed $store
+     * @return string
      */
-    public function getIncExcText($flag, $store = null): string
+    public function getIncExcText($flag, $store = null)
     {
         if ($flag) {
             $s = $this->__('Incl. Tax');
@@ -430,6 +433,7 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      * @param bool $priceIncludesTax flag what price parameter contain tax
      * @param bool $roundPrice
      * @throws Mage_Core_Model_Store_Exception
+     * @return  float
      */
     public function getPrice(
         $product,
@@ -441,7 +445,7 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
         $store = null,
         $priceIncludesTax = null,
         $roundPrice = true,
-    ): float {
+    ) {
         if (!$price) {
             return $price;
         }
@@ -654,8 +658,9 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      * Check if shipping prices include tax
      *
      * @param null|string|bool|int|Mage_Core_Model_Store $store
+     * @return bool
      */
-    public function shippingPriceIncludesTax($store = null): bool
+    public function shippingPriceIncludesTax($store = null)
     {
         return $this->_config->shippingPriceIncludesTax($store);
     }
@@ -712,8 +717,9 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      * @param mixed $shippingAddress
      * @param mixed $ctc
      * @param null|string|bool|int|Mage_Core_Model_Store $store
+     * @return float
      */
-    public function getShippingPrice($price, $includingTax = null, $shippingAddress = null, $ctc = null, $store = null): float
+    public function getShippingPrice($price, $includingTax = null, $shippingAddress = null, $ctc = null, $store = null)
     {
         $pseudoProduct = new \Maho\DataObject();
         $pseudoProduct->setTaxClassId($this->getShippingTaxClass($store));

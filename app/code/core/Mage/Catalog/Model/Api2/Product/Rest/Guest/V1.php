@@ -27,9 +27,10 @@ class Mage_Catalog_Model_Api2_Product_Rest_Guest_V1 extends Mage_Catalog_Model_A
      *
      * @param float $price
      * @param bool $withTax
+     * @return float
      */
     #[\Override]
-    protected function _applyTaxToPrice($price, $withTax = true): float
+    protected function _applyTaxToPrice($price, $withTax = true)
     {
         return $this->_getPrice($price, $withTax);
     }

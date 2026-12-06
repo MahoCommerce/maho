@@ -291,8 +291,9 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      * Retrieve configurable attribute collection
      *
      * @param Mage_Catalog_Model_Product $product
+     * @return Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
      */
-    public function getConfigurableAttributeCollection($product = null): Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
+    public function getConfigurableAttributeCollection($product = null)
     {
         return Mage::getResourceModel('catalog/product_type_configurable_attribute_collection')
             ->setProductFilter($this->getProduct($product));
@@ -736,9 +737,11 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
 
     /**
      * Retrieve message for specify option(s)
+     *
+     * @return string
      */
     #[\Override]
-    public function getSpecifyOptionMessage(): string
+    public function getSpecifyOptionMessage()
     {
         return Mage::helper('catalog')->__('Please specify the product\'s option(s).');
     }

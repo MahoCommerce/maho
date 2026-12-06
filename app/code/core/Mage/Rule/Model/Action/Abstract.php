@@ -43,7 +43,10 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
         }
     }
 
-    public function getForm(): \Maho\Data\Form
+    /**
+     * @return \Maho\Data\Form
+     */
+    public function getForm()
     {
         return $this->getRule()->getForm();
     }
@@ -286,16 +289,18 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
 
     /**
      * @param string $format
+     * @return string
      */
-    public function asString($format = ''): string
+    public function asString($format = '')
     {
         return '';
     }
 
     /**
      * @param int $level
+     * @return string
      */
-    public function asStringRecursive($level = 0): string
+    public function asStringRecursive($level = 0)
     {
         return str_pad('', $level * 3, ' ', STR_PAD_LEFT) . $this->asString();
     }

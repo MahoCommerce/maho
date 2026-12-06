@@ -499,8 +499,9 @@ class Mysql extends AbstractPdoAdapter
      * This method requires further normalizing, if bind array is positional.
      *
      * @param array<int, string> $matches
+     * @return string
      */
-    public function proccessBindCallback($matches): string
+    public function proccessBindCallback($matches)
     {
         if (isset($matches[6])
             && (

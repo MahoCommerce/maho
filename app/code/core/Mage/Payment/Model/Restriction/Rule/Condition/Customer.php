@@ -171,7 +171,7 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Customer extends Mage_Rule_M
             $customer = $object;
         } elseif ($object instanceof Mage_Sales_Model_Quote) {
             $customer = $object->getCustomer();
-            if (!$customer->getId()) {
+            if (!$customer || !$customer->getId()) {
                 // For guest customers, we can only validate certain attributes
                 if (in_array($this->getAttribute(), ['group_id'])) {
                     $value = $object->getCustomerGroupId();
@@ -205,7 +205,7 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Customer extends Mage_Rule_M
         }
 
         // If customer exists, get the value
-        if ($customer instanceof Mage_Customer_Model_Customer && $customer->getId()) {
+        if (isset($customer) && $customer instanceof Mage_Customer_Model_Customer && $customer->getId()) {
             // Handle special runtime attributes
             if ($this->getAttribute() === 'orders_complete_count') {
                 $value = $this->getCustomerCompleteOrderCount($customer->getId());

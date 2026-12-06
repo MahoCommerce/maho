@@ -92,7 +92,7 @@ class Mage_Reports_Model_Resource_Product_Viewed_Collection extends Mage_Reports
      * @return $this
      */
     #[\Override]
-    protected function _beforeLoad(): static
+    protected function _beforeLoad()
     {
         $this->_applyStoreIds();
         return parent::_beforeLoad();

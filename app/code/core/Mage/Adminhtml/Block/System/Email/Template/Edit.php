@@ -212,8 +212,10 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit extends Mage_Adminhtml_Blo
 
     /**
      * Return header text for form
+     *
+     * @return string
      */
-    public function getHeaderText(): string
+    public function getHeaderText()
     {
         if ($this->getEditMode()) {
             return Mage::helper('adminhtml')->__('Edit Email Template');

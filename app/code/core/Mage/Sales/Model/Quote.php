@@ -395,8 +395,10 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve customer model object
+     *
+     * @return Mage_Customer_Model_Customer
      */
-    public function getCustomer(): Mage_Customer_Model_Customer
+    public function getCustomer()
     {
         if (is_null($this->_customer)) {
             $this->_customer = Mage::getModel('customer/customer');
@@ -1137,7 +1139,10 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     }
 
     /*********************** PAYMENTS ***************************/
-    public function getPaymentsCollection(): Mage_Sales_Model_Resource_Quote_Payment_Collection
+    /**
+     * @return Mage_Sales_Model_Resource_Quote_Payment_Collection
+     */
+    public function getPaymentsCollection()
     {
         if (is_null($this->_payments)) {
             $this->_payments = Mage::getModel('sales/quote_payment')->getCollection()
@@ -1152,7 +1157,10 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
         return $this->_payments;
     }
 
-    public function getPayment(): Mage_Sales_Model_Quote_Payment
+    /**
+     * @return Mage_Sales_Model_Quote_Payment
+     */
+    public function getPayment()
     {
         foreach ($this->getPaymentsCollection() as $payment) {
             if (!$payment->isDeleted()) {
@@ -1168,7 +1176,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      * @param int $paymentId
      * @return false|Mage_Sales_Model_Quote_Payment
      */
-    public function getPaymentById($paymentId): false|Mage_Sales_Model_Quote_Payment
+    public function getPaymentById($paymentId)
     {
         foreach ($this->getPaymentsCollection() as $payment) {
             if ($payment->getId() == $paymentId) {
@@ -1193,8 +1201,8 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     public function setPayment(Mage_Sales_Model_Quote_Payment $payment): Mage_Sales_Model_Quote_Payment
     {
-        if (!$this->getIsMultiPayment()) {
-            $payment->setId($this->getPayment()->getId());
+        if (!$this->getIsMultiPayment() && ($old = $this->getPayment())) {
+            $payment->setId($old->getId());
         }
         $this->addPayment($payment);
 
@@ -1396,7 +1404,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      * @param bool $flag
      * @return $this
      */
-    protected function _setHasError($flag): static
+    protected function _setHasError($flag)
     {
         return $this->setData('has_error', $flag);
     }
@@ -1763,7 +1771,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     /**
      * @return $this
      */
-    public function setCouponCode(?string $couponCode): static
+    public function setCouponCode(?string $couponCode)
     {
         return $this->setData('coupon_code', $couponCode);
     }

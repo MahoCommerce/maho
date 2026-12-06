@@ -41,8 +41,10 @@ class Mage_Adminhtml_Block_Cms_Wysiwyg_Images_Tree extends Mage_Adminhtml_Block_
 
     /**
      * Root node name of tree
+     *
+     * @return string
      */
-    public function getRootNodeName(): string
+    public function getRootNodeName()
     {
         return $this->helper('cms')->__('Storage Root');
     }

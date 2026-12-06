@@ -58,7 +58,7 @@ class Observer extends \Maho\DataObject
      * @param string $data
      * @return $this
      */
-    public function setName($data): static
+    public function setName($data)
     {
         return $this->setData('name', $data);
     }
@@ -75,7 +75,7 @@ class Observer extends \Maho\DataObject
      * @param string $data
      * @return $this
      */
-    public function setEventName($data): static
+    public function setEventName($data)
     {
         return $this->setData('event_name', $data);
     }
@@ -110,7 +110,7 @@ class Observer extends \Maho\DataObject
      * @param Event $data
      * @return $this
      */
-    public function setEvent($data): static
+    public function setEvent($data)
     {
         return $this->setData('event', $data);
     }

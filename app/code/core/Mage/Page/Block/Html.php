@@ -33,13 +33,19 @@ class Mage_Page_Block_Html extends Mage_Core_Block_Template
         }
     }
 
+    /**
+     * @return string
+     */
     #[\Override]
-    public function getBaseUrl(): string
+    public function getBaseUrl()
     {
         return $this->_urls['base'];
     }
 
-    public function getBaseSecureUrl(): string
+    /**
+     * @return string
+     */
+    public function getBaseSecureUrl()
     {
         return $this->_urls['baseSecure'];
     }

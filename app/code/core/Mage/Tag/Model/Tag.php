@@ -89,8 +89,10 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
 
     /**
      * Getter for addBasePopularity flag
+     *
+     * @return bool
      */
-    public function getAddBasePopularity(): bool
+    public function getAddBasePopularity()
     {
         return $this->_addBasePopularity;
     }
@@ -281,7 +283,7 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    protected function _beforeDelete(): static
+    protected function _beforeDelete()
     {
         $this->_protectFromNonAdmin();
         return parent::_beforeDelete();
@@ -401,7 +403,7 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _afterSave(): static
+    protected function _afterSave()
     {
         if ($this->hasData('tag_assigned_products')) {
             $tagRelationModel = Mage::getModel('tag/tag_relation');

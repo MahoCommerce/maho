@@ -216,8 +216,9 @@ class Mage_Index_Block_Adminhtml_Process_Grid extends Mage_Adminhtml_Block_Widge
      * @param Mage_Index_Model_Process $row
      * @param Mage_Adminhtml_Block_Widget_Grid_Column $column
      * @param bool $isExport
+     * @return string
      */
-    public function decorateDate($value, $row, $column, $isExport): string
+    public function decorateDate($value, $row, $column, $isExport)
     {
         if (!$value) {
             return $this->__('Never');

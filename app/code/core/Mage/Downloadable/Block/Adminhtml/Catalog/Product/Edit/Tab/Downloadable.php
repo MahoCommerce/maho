@@ -50,18 +50,22 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable ex
 
     /**
      * Get tab label
+     *
+     * @return string
      */
     #[\Override]
-    public function getTabLabel(): string
+    public function getTabLabel()
     {
         return Mage::helper('downloadable')->__('Downloadable Information');
     }
 
     /**
      * Get tab title
+     *
+     * @return string
      */
     #[\Override]
-    public function getTabTitle(): string
+    public function getTabTitle()
     {
         return Mage::helper('downloadable')->__('Downloadable Information');
     }

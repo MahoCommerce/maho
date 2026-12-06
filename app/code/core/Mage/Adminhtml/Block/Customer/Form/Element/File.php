@@ -89,8 +89,10 @@ class Mage_Adminhtml_Block_Customer_Form_Element_File extends \Maho\Data\Form\El
 
     /**
      * Return Delete CheckBox Label
+     *
+     * @return string
      */
-    protected function _getDeleteCheckboxLabel(): string
+    protected function _getDeleteCheckboxLabel()
     {
         return Mage::helper('adminhtml')->__('Delete File');
     }

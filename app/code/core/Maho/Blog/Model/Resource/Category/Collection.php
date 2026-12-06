@@ -114,7 +114,7 @@ class Maho_Blog_Model_Resource_Category_Collection extends Mage_Eav_Model_Entity
      * @return $this
      */
     #[\Override]
-    public function addAttributeToFilter($attribute, $condition = null, $joinType = 'inner'): static
+    public function addAttributeToFilter($attribute, $condition = null, $joinType = 'inner')
     {
         if (is_string($attribute) && $this->isStaticAttribute($attribute) && !$this->_isFilteringStaticAttribute) {
             $this->_isFilteringStaticAttribute = true;
@@ -132,7 +132,7 @@ class Maho_Blog_Model_Resource_Category_Collection extends Mage_Eav_Model_Entity
      * @return $this
      */
     #[\Override]
-    public function addAttributeToSelect($attribute, $joinType = false): static
+    public function addAttributeToSelect($attribute, $joinType = false)
     {
         if (is_string($attribute) && $this->isStaticAttribute($attribute)) {
             return $this;

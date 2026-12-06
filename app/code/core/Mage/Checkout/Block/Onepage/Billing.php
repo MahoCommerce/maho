@@ -104,7 +104,7 @@ class Mage_Checkout_Block_Onepage_Billing extends Mage_Checkout_Block_Onepage_Ab
     public function getFirstname()
     {
         $firstname = $this->getAddress()->getFirstname();
-        if (empty($firstname)) {
+        if (empty($firstname) && $this->getQuote()->getCustomer()) {
             return $this->getQuote()->getCustomer()->getFirstname();
         }
         return $firstname;
@@ -119,7 +119,7 @@ class Mage_Checkout_Block_Onepage_Billing extends Mage_Checkout_Block_Onepage_Ab
     public function getLastname()
     {
         $lastname = $this->getAddress()->getLastname();
-        if (empty($lastname)) {
+        if (empty($lastname) && $this->getQuote()->getCustomer()) {
             return $this->getQuote()->getCustomer()->getLastname();
         }
         return $lastname;
@@ -128,11 +128,13 @@ class Mage_Checkout_Block_Onepage_Billing extends Mage_Checkout_Block_Onepage_Ab
     /**
      * Return Customer Address Middle Name
      * If Sales Quote Address Middle Name is not defined - return Customer Middle Name
+     *
+     * @return string|null
      */
-    public function getMiddlename(): ?string
+    public function getMiddlename()
     {
         $middlename = $this->getAddress()->getMiddlename();
-        if (empty($middlename)) {
+        if (empty($middlename) && $this->getQuote()->getCustomer()) {
             return $this->getQuote()->getCustomer()->getMiddlename();
         }
         return $middlename;
@@ -150,8 +152,10 @@ class Mage_Checkout_Block_Onepage_Billing extends Mage_Checkout_Block_Onepage_Ab
 
     /**
      * Get Customer Taxvat Widget block
+     *
+     * @return Mage_Customer_Block_Widget_Taxvat
      */
-    protected function _getTaxvat(): Mage_Customer_Block_Widget_Taxvat
+    protected function _getTaxvat()
     {
         if (!$this->_taxvat) {
             /** @var Mage_Customer_Block_Widget_Taxvat $block */

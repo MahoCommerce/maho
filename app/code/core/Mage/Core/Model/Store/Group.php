@@ -134,8 +134,10 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve new (not loaded) Store collection object with group filter
+     *
+     * @return Mage_Core_Model_Resource_Store_Collection
      */
-    public function getStoreCollection(): Mage_Core_Model_Resource_Store_Collection
+    public function getStoreCollection()
     {
         return Mage::getModel('core/store')
             ->getCollection()
@@ -181,7 +183,10 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
         return $this->_storeCodes;
     }
 
-    public function getStoresCount(): int
+    /**
+     * @return int
+     */
+    public function getStoresCount()
     {
         if (is_null($this->_stores)) {
             $this->_loadStores();

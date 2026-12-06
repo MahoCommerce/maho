@@ -102,8 +102,10 @@ T: {{telephone}}';
 
     /**
      * Retrieve formats for
+     *
+     * @return Mage_Directory_Model_Resource_Country_Format_Collection|null
      */
-    public function getFormats(): ?Mage_Directory_Model_Resource_Country_Format_Collection
+    public function getFormats()
     {
         $countryId = (string) $this->getId();
         if ($countryId === '') {
@@ -121,8 +123,9 @@ T: {{telephone}}';
      * Retrieve format
      *
      * @param string $type
+     * @return Mage_Directory_Model_Country_Format|null
      */
-    public function getFormat($type): ?Mage_Directory_Model_Country_Format
+    public function getFormat($type)
     {
         if ($this->getFormats()) {
             foreach ($this->getFormats() as $format) {

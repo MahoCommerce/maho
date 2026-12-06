@@ -22,8 +22,10 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
 
     /**
      * Retrieve flag object
+     *
+     * @return Mage_Reports_Model_Flag
      */
-    protected function _getFlag(): Mage_Reports_Model_Flag
+    protected function _getFlag()
     {
         if ($this->_flag === null) {
             $this->_flag = Mage::getModel('reports/flag');
@@ -463,8 +465,9 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
      * Retrieve store timezone offset from UTC in the form acceptable by SQL's CONVERT_TZ()
      *
      * @param null|string|bool|int|Mage_Core_Model_Store $store
+     * @return string
      */
-    protected function _getStoreTimezoneUtcOffset($store = null): string
+    protected function _getStoreTimezoneUtcOffset($store = null)
     {
         return Mage::app()->getLocale()->utcToStore($store)->format('P');
     }
@@ -473,8 +476,9 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
      * Retrieve date in UTC timezone
      *
      * @param string|null $date
+     * @return DateTimeImmutable|null
      */
-    protected function _dateToUtc($date): ?DateTimeImmutable
+    protected function _dateToUtc($date)
     {
         if ($date === null) {
             return null;

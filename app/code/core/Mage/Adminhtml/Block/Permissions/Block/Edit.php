@@ -20,9 +20,11 @@ class Mage_Adminhtml_Block_Permissions_Block_Edit extends Mage_Adminhtml_Block_W
 
     /**
      * Return text that to be placed to block header
+     *
+     * @return string
      */
     #[\Override]
-    public function getHeaderText(): string
+    public function getHeaderText()
     {
         if (Mage::registry('permissions_block')->getId()) {
             return Mage::helper('adminhtml')->__("Edit Block '%s'", $this->escapeHtml(Mage::registry('permissions_block')->getBlockName()));

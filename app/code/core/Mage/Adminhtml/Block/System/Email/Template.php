@@ -46,8 +46,10 @@ class Mage_Adminhtml_Block_System_Email_Template extends Mage_Adminhtml_Block_Te
 
     /**
      * Get transactional emails page header text
+     *
+     * @return string
      */
-    public function getHeaderText(): string
+    public function getHeaderText()
     {
         return Mage::helper('adminhtml')->__('Transactional Emails');
     }

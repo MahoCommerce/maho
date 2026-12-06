@@ -27,9 +27,11 @@ class Mage_Adminhtml_Block_Customer_System_Config_Validatevat extends Mage_Admin
 
     /**
      * Unset some non-related element parameters
+     *
+     * @return string
      */
     #[\Override]
-    public function render(\Maho\Data\Form\Element\AbstractElement $element): string
+    public function render(\Maho\Data\Form\Element\AbstractElement $element)
     {
         $element->unsScope()->unsCanUseWebsiteValue()->unsCanUseDefaultValue();
         return parent::render($element);

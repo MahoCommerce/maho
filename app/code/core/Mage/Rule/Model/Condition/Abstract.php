@@ -113,7 +113,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
      *
      * @return array<string, list<string>>
      */
-    public function getDefaultOperatorInputByType(): array
+    public function getDefaultOperatorInputByType()
     {
         if ($this->_defaultOperatorInputByType === null) {
             $this->_defaultOperatorInputByType = [
@@ -137,7 +137,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
      *
      * @return array<string, string>
      */
-    public function getDefaultOperatorOptions(): array
+    public function getDefaultOperatorOptions()
     {
         $this->_defaultOperatorOptions ??= [
             '=='  => static::$translate ? Mage::helper('rule')->__('is') : 'is',
@@ -265,8 +265,10 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
      * This value will define which operators will be available for this condition.
      *
      * Possible values are: string, numeric, date, select, multiselect, grid, bool
+     *
+     * @return string
      */
-    public function getInputType(): string
+    public function getInputType()
     {
         return $this->_inputType ?? 'string';
     }
@@ -487,7 +489,10 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
            . $this->getChooserContainerHtml();
     }
 
-    public function asHtmlRecursive(): string
+    /**
+     * @return string
+     */
+    public function asHtmlRecursive()
     {
         return $this->asHtml();
     }
@@ -678,8 +683,9 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
 
     /**
      * @param string $format
+     * @return string
      */
-    public function asString($format = ''): string
+    public function asString($format = '')
     {
         return $this->getAttributeName() . ' ' . $this->getOperatorName() . ' ' . $this->getValueName();
     }
@@ -846,7 +852,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
      *
      * @return string|false|null
      */
-    public function getOperatorForValidate(): string|false|null
+    public function getOperatorForValidate()
     {
         return $this->getOperator();
     }

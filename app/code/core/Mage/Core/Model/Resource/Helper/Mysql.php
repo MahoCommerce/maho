@@ -59,8 +59,9 @@ class Mage_Core_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_Hel
      * No need to do additional actions on MySQL
      *
      * @param Maho\Db\Select $select
+     * @return Maho\Db\Select
      */
-    public function limitUnion($select): Maho\Db\Select
+    public function limitUnion($select)
     {
         return $select;
     }
@@ -107,8 +108,9 @@ class Mage_Core_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_Hel
      *
      * @param string $field
      * @param bool   $reverse OPTIONAL
+     * @return string
      */
-    protected function _truncateAliasName($field, $reverse = false): string
+    protected function _truncateAliasName($field, $reverse = false)
     {
         $string = $field;
         if (!is_numeric($field) && (str_contains($field, '.'))) {
@@ -249,8 +251,9 @@ class Mage_Core_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_Hel
      * @param string $groupConcatDelimiter
      * @param string $fieldsDelimiter
      * @param string $additionalWhere
+     * @return Maho\Db\Select
      */
-    public function addGroupConcatColumn($select, $fieldAlias, $fields, $groupConcatDelimiter = ',', $fieldsDelimiter = '', $additionalWhere = ''): Maho\Db\Select
+    public function addGroupConcatColumn($select, $fieldAlias, $fields, $groupConcatDelimiter = ',', $fieldsDelimiter = '', $additionalWhere = '')
     {
         if (is_array($fields)) {
             $fieldExpr = $this->_getReadAdapter()->getConcatSql($fields, $fieldsDelimiter);

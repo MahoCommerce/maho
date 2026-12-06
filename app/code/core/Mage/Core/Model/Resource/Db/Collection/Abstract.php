@@ -452,8 +452,9 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
      * Retrieve table name
      *
      * @param string $table
+     * @return string
      */
-    public function getTable($table): string
+    public function getTable($table)
     {
         return $this->getResource()->getTable($table);
     }
@@ -663,7 +664,7 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
      * @return list<string>
      */
     #[\Override]
-    protected function _getCacheTags(): array
+    protected function _getCacheTags()
     {
         $tags = parent::_getCacheTags();
         $tags[] = self::CACHE_TAG;
@@ -677,9 +678,10 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
      *
      * @param int|string|DateTime|bool $date
      * @param bool $withTime
+     * @return string|null
      */
     #[\Deprecated(message: 'since 26.5 Use Mage::app()->getLocale()->formatDateForDb() or now() instead')]
-    public function formatDate($date, $withTime = true): ?string
+    public function formatDate($date, $withTime = true)
     {
         if ($date === true) {
             return Mage::app()->getLocale()->formatDateForDb('now', $withTime);

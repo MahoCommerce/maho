@@ -416,8 +416,10 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
 
     /**
      * Entity type ID getter.
+     *
+     * @return int|null
      */
-    public function getEntityTypeId(): ?int
+    public function getEntityTypeId()
     {
         return $this->_entityTypeId;
     }
@@ -441,8 +443,10 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
 
     /**
      * Returns error counter value.
+     *
+     * @return int
      */
-    public function getErrorsCount(): int
+    public function getErrorsCount()
     {
         return $this->_errorsCount;
     }
@@ -457,16 +461,20 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
 
     /**
      * Returns number of checked entities.
+     *
+     * @return int
      */
-    public function getProcessedEntitiesCount(): int
+    public function getProcessedEntitiesCount()
     {
         return $this->_processedEntitiesCount;
     }
 
     /**
      * Returns number of checked rows.
+     *
+     * @return int
      */
-    public function getProcessedRowsCount(): int
+    public function getProcessedRowsCount()
     {
         return $this->_processedRowsCount;
     }
@@ -475,8 +483,9 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
      * Inner writer object getter.
      *
      * @throws Exception
+     * @return Mage_ImportExport_Model_Export_Adapter_Abstract
      */
-    public function getWriter(): Mage_ImportExport_Model_Export_Adapter_Abstract
+    public function getWriter()
     {
         if (!$this->_writer) {
             Mage::throwException(Mage::helper('importexport')->__('No writer specified'));

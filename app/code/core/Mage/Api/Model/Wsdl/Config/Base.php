@@ -54,8 +54,10 @@ class Mage_Api_Model_Wsdl_Config_Base extends \Maho\Simplexml\Config
 
     /**
      * Get handler
+     *
+     * @return string
      */
-    public function getHandler(): string
+    public function getHandler()
     {
         return $this->_handler;
     }

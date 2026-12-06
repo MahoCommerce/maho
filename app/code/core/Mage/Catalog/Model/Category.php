@@ -130,8 +130,10 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve URL instance
+     *
+     * @return Mage_Core_Model_Url
      */
-    public function getUrlInstance(): Mage_Core_Model_Url
+    public function getUrlInstance()
     {
         if (!self::$_url) {
             self::$_url = Mage::getModel('core/url');
@@ -141,8 +143,10 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Get url rewrite model
+     *
+     * @return Mage_Core_Model_Url_Rewrite
      */
-    public function getUrlRewrite(): Mage_Core_Model_Url_Rewrite
+    public function getUrlRewrite()
     {
         if (!self::$_urlRewrite) {
             self::$_urlRewrite = Mage::getSingleton('core/factory')->getUrlRewriteInstance();
@@ -158,7 +162,10 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
         return Mage::getResourceModel('catalog/category_tree');
     }
 
-    public function getTreeModelInstance(): Mage_Catalog_Model_Resource_Category_Tree
+    /**
+     * @return Mage_Catalog_Model_Resource_Category_Tree
+     */
+    public function getTreeModelInstance()
     {
         $this->_treeModel ??= Mage::getResourceSingleton('catalog/category_tree');
         return $this->_treeModel;
@@ -409,8 +416,10 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Get product url model
+     *
+     * @return Mage_Catalog_Model_Category_Url
      */
-    public function getUrlModel(): Mage_Catalog_Model_Category_Url
+    public function getUrlModel()
     {
         if ($this->_urlModel === null) {
             $this->_urlModel = Mage::getSingleton('catalog/factory')->getCategoryUrlInstance();
@@ -420,8 +429,10 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve category id URL
+     *
+     * @return string
      */
-    public function getCategoryIdUrl(): string
+    public function getCategoryIdUrl()
     {
         \Maho\Profiler::start('REGULAR: ' . __METHOD__);
         $locale = Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, $this->getStoreId());
@@ -888,23 +899,27 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
      *
      * @return Mage_Catalog_Model_Category[]
      */
-    public function getParentCategories(): array
+    public function getParentCategories()
     {
         return $this->getResource()->getParentCategories($this);
     }
 
     /**
      * Return children categories of current category
+     *
+     * @return Mage_Catalog_Model_Resource_Category_Collection
      */
-    public function getChildrenCategories(): Mage_Catalog_Model_Resource_Category_Collection
+    public function getChildrenCategories()
     {
         return $this->getResource()->getChildrenCategories($this);
     }
 
     /**
      * Return children categories of current category
+     *
+     * @return Mage_Catalog_Model_Resource_Category_Collection
      */
-    public function getChildrenCategoriesWithInactive(): Mage_Catalog_Model_Resource_Category_Collection
+    public function getChildrenCategoriesWithInactive()
     {
         return $this->getResource()->getChildrenCategoriesWithInactive($this);
     }

@@ -106,8 +106,11 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_View extends Mage_Adminhtml_Block
         return Mage::registry('current_invoice');
     }
 
+    /**
+     * @return string
+     */
     #[\Override]
-    public function getHeaderText(): string
+    public function getHeaderText()
     {
         if ($this->getInvoice()->getEmailSent()) {
             $emailSent = Mage::helper('sales')->__('the invoice email was sent');
@@ -204,8 +207,9 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_View extends Mage_Adminhtml_Block
      * Check whether is allowed action
      *
      * @param string $action
+     * @return bool
      */
-    protected function _isAllowedAction($action): bool
+    protected function _isAllowedAction($action)
     {
         return $this->_session->isAllowed('sales/order/actions/' . $action);
     }

@@ -55,8 +55,9 @@ abstract class Mage_Customer_Model_Api2_Customer_Address_Rest extends Mage_Custo
      * Retrieve information about specified customer address
      *
      * @throws Mage_Api2_Exception
+     * @return array
      */
-    protected function _retrieve(): array
+    protected function _retrieve()
     {
         $address = $this->_loadCustomerAddressById($this->getRequest()->getParam('id'));
         $addressData = $address->getData();

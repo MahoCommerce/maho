@@ -43,7 +43,7 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option_Search_
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    protected function _prepareCollection(): static
+    protected function _prepareCollection()
     {
         $collection = Mage::getModel('catalog/product')->getCollection()
             ->setStore($this->getStore())
@@ -78,7 +78,7 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option_Search_
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    protected function _prepareColumns(): static
+    protected function _prepareColumns()
     {
         $this->addColumn('id', [
             'header'    => Mage::helper('sales')->__('ID'),

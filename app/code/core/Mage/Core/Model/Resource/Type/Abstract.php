@@ -28,8 +28,10 @@ abstract class Mage_Core_Model_Resource_Type_Abstract
 
     /**
      * Retrieve entity type
+     *
+     * @return String
      */
-    public function getEntityClass(): string
+    public function getEntityClass()
     {
         return $this->_entityClass;
     }
@@ -46,8 +48,10 @@ abstract class Mage_Core_Model_Resource_Type_Abstract
 
     /**
      * Retrieve name
+     *
+     * @return String
      */
-    public function getName(): string
+    public function getName()
     {
         return $this->_name;
     }

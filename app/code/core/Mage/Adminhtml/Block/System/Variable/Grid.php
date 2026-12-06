@@ -28,7 +28,7 @@ class Mage_Adminhtml_Block_System_Variable_Grid extends Mage_Adminhtml_Block_Wid
      * @return $this
      */
     #[\Override]
-    protected function _prepareCollection(): static
+    protected function _prepareCollection()
     {
         /** @var Mage_Core_Model_Resource_Variable_Collection $collection */
         $collection = Mage::getModel('core/variable')->getCollection();
@@ -42,7 +42,7 @@ class Mage_Adminhtml_Block_System_Variable_Grid extends Mage_Adminhtml_Block_Wid
      * @return $this
      */
     #[\Override]
-    protected function _prepareColumns(): static
+    protected function _prepareColumns()
     {
         $this->addColumn('variable_id', [
             'header'    => Mage::helper('adminhtml')->__('Variable ID'),

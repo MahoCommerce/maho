@@ -68,8 +68,10 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
 
     /**
      * Retrieve adminhtml session model object
+     *
+     * @return Mage_Core_Model_Session_Abstract
      */
-    protected function _getSession(): Mage_Core_Model_Session_Abstract
+    protected function _getSession()
     {
         return Mage::getSingleton('adminhtml/session');
     }

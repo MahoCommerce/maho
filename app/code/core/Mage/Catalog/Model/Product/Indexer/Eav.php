@@ -55,18 +55,22 @@ class Mage_Catalog_Model_Product_Indexer_Eav extends Mage_Index_Model_Indexer_Ab
 
     /**
      * Retrieve Indexer name
+     *
+     * @return string
      */
     #[\Override]
-    public function getName(): string
+    public function getName()
     {
         return Mage::helper('catalog')->__('Product Attributes');
     }
 
     /**
      * Retrieve Indexer description
+     *
+     * @return string
      */
     #[\Override]
-    public function getDescription(): string
+    public function getDescription()
     {
         return Mage::helper('catalog')->__('Index product attributes for layered navigation building');
     }

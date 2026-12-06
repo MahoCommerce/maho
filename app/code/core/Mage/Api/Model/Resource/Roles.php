@@ -101,8 +101,10 @@ class Mage_Api_Model_Resource_Roles extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Get role users
+     *
+     * @return array
      */
-    public function getRoleUsers(Mage_Api_Model_Roles $role): array
+    public function getRoleUsers(Mage_Api_Model_Roles $role)
     {
         $adapter = $this->_getReadAdapter();
         $select  = $adapter->select()

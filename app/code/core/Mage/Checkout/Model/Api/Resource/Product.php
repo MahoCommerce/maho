@@ -63,12 +63,13 @@ class Mage_Checkout_Model_Api_Resource_Product extends Mage_Checkout_Model_Api_R
      * Get QuoteItem by Product and request info
      *
      * @throw Mage_Core_Exception
+     * @return Mage_Sales_Model_Quote_Item
      */
     protected function _getQuoteItemByProduct(
         Mage_Sales_Model_Quote $quote,
         Mage_Catalog_Model_Product $product,
         \Maho\DataObject $requestInfo,
-    ): Mage_Sales_Model_Quote_Item {
+    ) {
         $cartCandidates = $product->getTypeInstance(true)
                         ->prepareForCartAdvanced(
                             $requestInfo,

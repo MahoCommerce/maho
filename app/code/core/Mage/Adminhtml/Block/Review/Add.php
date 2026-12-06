@@ -32,8 +32,11 @@ class Mage_Adminhtml_Block_Review_Add extends Mage_Adminhtml_Block_Widget_Form_C
         JS;
     }
 
+    /**
+     * @return string
+     */
     #[\Override]
-    public function getHeaderText(): string
+    public function getHeaderText()
     {
         return Mage::helper('review')->__('Add New Review');
     }

@@ -106,24 +106,30 @@ class Mage_Api_Model_Config extends \Maho\Simplexml\Config
 
     /**
      * Retrieve handlers
+     *
+     * @return SimpleXMLElement
      */
-    public function getHandlers(): SimpleXMLElement
+    public function getHandlers()
     {
         return $this->getNode('handlers')->children();
     }
 
     /**
      * Retrieve resources
+     *
+     * @return SimpleXMLElement
      */
-    public function getResources(): SimpleXMLElement
+    public function getResources()
     {
         return $this->getNode('resources')->children();
     }
 
     /**
      * Retrieve resources alias
+     *
+     * @return SimpleXMLElement
      */
-    public function getResourcesAlias(): SimpleXMLElement
+    public function getResourcesAlias()
     {
         return $this->getNode('resources_alias')->children();
     }
@@ -163,8 +169,9 @@ class Mage_Api_Model_Config extends \Maho\Simplexml\Config
      * Get acl assert config
      *
      * @param string $name
+     * @return bool|Mage_Core_Model_Config_Element|SimpleXMLElement
      */
-    public function getAclAssert($name = ''): bool|Mage_Core_Model_Config_Element|SimpleXMLElement
+    public function getAclAssert($name = '')
     {
         $asserts = $this->getNode('acl/asserts');
         if ($name === '') {
@@ -178,8 +185,9 @@ class Mage_Api_Model_Config extends \Maho\Simplexml\Config
      * Retrieve privilege set by name
      *
      * @param string $name
+     * @return bool|Mage_Core_Model_Config_Element|SimpleXMLElement
      */
-    public function getAclPrivilegeSet($name = ''): bool|Mage_Core_Model_Config_Element|SimpleXMLElement
+    public function getAclPrivilegeSet($name = '')
     {
         $sets = $this->getNode('acl/privilegeSets');
         if ($name === '') {

@@ -34,9 +34,11 @@ class Mage_Api2_Model_Acl_Filter_Attribute_ResourcePermission implements Mage_Ap
 
     /**
      * Get resources permissions for selected role
+     *
+     * @return array
      */
     #[\Override]
-    public function getResourcesPermissions(): array
+    public function getResourcesPermissions()
     {
         if ($this->_resourcesPermissions === null) {
             $rulesPairs = [];
@@ -148,8 +150,10 @@ class Mage_Api2_Model_Acl_Filter_Attribute_ResourcePermission implements Mage_Ap
 
     /**
      * Get flag value
+     *
+     * @return bool
      */
-    public function getHasEntityOnlyAttributes(): bool
+    public function getHasEntityOnlyAttributes()
     {
         return $this->_hasEntityOnlyAttributes;
     }

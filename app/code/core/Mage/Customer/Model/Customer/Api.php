@@ -29,8 +29,9 @@ class Mage_Customer_Model_Customer_Api extends Mage_Customer_Model_Api_Resource
      * Creating array for stdClass Object
      *
      * @param array $data
+     * @return array
      */
-    protected function _prepareData($data): array
+    protected function _prepareData($data)
     {
         foreach ($this->_mapAttributes as $attributeAlias => $attributeCode) {
             if (isset($data[$attributeAlias])) {
@@ -46,8 +47,9 @@ class Mage_Customer_Model_Customer_Api extends Mage_Customer_Model_Api_Resource
      *
      * @param array<string, mixed>|stdClass $customerData
      * @throws Mage_Api_Exception
+     * @return int
      */
-    public function create($customerData): int
+    public function create($customerData)
     {
         $customer = Mage::getModel('customer/customer');
         $customer->setData($this->_prepareDataForCreate($customer, $customerData));

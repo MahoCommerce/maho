@@ -84,18 +84,22 @@ class Mage_CatalogSearch_Model_Indexer_Fulltext extends Mage_Index_Model_Indexer
 
     /**
      * Retrieve Indexer name
+     *
+     * @return string
      */
     #[\Override]
-    public function getName(): string
+    public function getName()
     {
         return Mage::helper('catalogsearch')->__('Catalog Search Index');
     }
 
     /**
      * Retrieve Indexer description
+     *
+     * @return string
      */
     #[\Override]
-    public function getDescription(): string
+    public function getDescription()
     {
         return Mage::helper('catalogsearch')->__('Rebuild Catalog product fulltext search index');
     }

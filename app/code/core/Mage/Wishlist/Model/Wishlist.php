@@ -242,7 +242,7 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
      * @param int $customerId
      * @return $this
      */
-    public function setCustomerId($customerId): static
+    public function setCustomerId($customerId)
     {
         return $this->setData($this->_getResource()->getCustomerIdFieldName(), $customerId);
     }

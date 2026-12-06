@@ -62,8 +62,10 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
 
     /**
      * Label getter
+     *
+     * @return string
      */
-    public function getLabel(): string
+    public function getLabel()
     {
         return '';
     }
@@ -108,8 +110,9 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
      * Get quote address object
      *
      * @throw   Mage_Core_Exception if address not declared
+     * @return  Mage_Sales_Model_Quote_Address
      */
-    protected function _getAddress(): Mage_Sales_Model_Quote_Address
+    protected function _getAddress()
     {
         if ($this->_address === null) {
             Mage::throwException(

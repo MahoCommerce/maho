@@ -428,8 +428,9 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      *
      * @param string $value
      * @param string $type
+     * @return string
      */
-    public function modifierEscape($value, $type = 'html'): string
+    public function modifierEscape($value, $type = 'html')
     {
         return match ($type) {
             'html' => htmlspecialchars($value, ENT_QUOTES),
@@ -540,8 +541,10 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
 
     /**
      * Get filename of CSS file to inline
+     *
+     * @return bool|string
      */
-    public function getInlineCssFile(): bool|string
+    public function getInlineCssFile()
     {
         return $this->_inlineCssFile;
     }

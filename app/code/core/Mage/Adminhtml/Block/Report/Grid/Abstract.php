@@ -58,7 +58,10 @@ class Mage_Adminhtml_Block_Report_Grid_Abstract extends Mage_Adminhtml_Block_Wid
         $this->setEmptyCellLabel(Mage::helper('adminhtml')->__('No records found for this period.'));
     }
 
-    public function getResourceCollectionName(): string
+    /**
+     * @return string
+     */
+    public function getResourceCollectionName()
     {
         return $this->_resourceCollectionName;
     }

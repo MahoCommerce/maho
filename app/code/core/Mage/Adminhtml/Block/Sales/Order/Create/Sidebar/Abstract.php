@@ -22,8 +22,10 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Abstract extends Mage_Admi
 
     /**
      * Return name of sidebar storage action
+     *
+     * @return string
      */
-    public function getSidebarStorageAction(): string
+    public function getSidebarStorageAction()
     {
         return $this->_sidebarStorageAction;
     }

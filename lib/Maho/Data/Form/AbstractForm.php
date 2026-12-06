@@ -58,7 +58,10 @@ abstract class AbstractForm extends \Maho\DataObject
         return $this;
     }
 
-    public function getElements(): Collection
+    /**
+     * @return Collection
+     */
+    public function getElements()
     {
         if (empty($this->_elements)) {
             $this->_elements = new Collection($this);

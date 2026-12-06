@@ -162,8 +162,9 @@ abstract class Mage_Catalog_Model_Api2_Product_Image_Rest extends Mage_Catalog_M
      *
      * @throws Mage_Api2_Exception
      * @param string $mimeType
+     * @return string
      */
-    protected function _getExtensionByMimeType($mimeType): string
+    protected function _getExtensionByMimeType($mimeType)
     {
         if (!array_key_exists($mimeType, $this->_mimeTypes)) {
             $this->_critical('Unsuppoted image MIME type', Mage_Api2_Model_Server::HTTP_BAD_REQUEST);
@@ -176,8 +177,9 @@ abstract class Mage_Catalog_Model_Api2_Product_Image_Rest extends Mage_Catalog_M
      *
      * @throws Mage_Api2_Exception
      * @param int $imageId
+     * @return string
      */
-    protected function _getImageFileById($imageId): string
+    protected function _getImageFileById($imageId)
     {
         $file = null;
         $mediaGalleryData = $this->_getProduct()->getData('media_gallery');

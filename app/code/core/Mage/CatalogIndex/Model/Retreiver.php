@@ -71,8 +71,10 @@ class Mage_CatalogIndex_Model_Retreiver extends Mage_Core_Model_Abstract
 
     /**
      * Return customer group collection
+     *
+     * @return Mage_Customer_Model_Resource_Group_Collection
      */
-    public function getCustomerGroups(): Mage_Customer_Model_Resource_Group_Collection
+    public function getCustomerGroups()
     {
         $this->_customerGroups ??= Mage::getModel('customer/group')->getCollection();
         return $this->_customerGroups;

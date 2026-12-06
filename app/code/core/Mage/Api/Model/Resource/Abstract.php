@@ -99,8 +99,10 @@ class Mage_Api_Model_Resource_Abstract
 
     /**
      * Retrieve configuration for api resource
+     *
+     * @return \Maho\Simplexml\Element
      */
-    public function getResourceConfig(): \Maho\Simplexml\Element
+    public function getResourceConfig()
     {
         return $this->_resourceConfig;
     }

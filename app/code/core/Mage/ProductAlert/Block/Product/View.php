@@ -73,8 +73,10 @@ class Mage_ProductAlert_Block_Product_View extends Mage_Core_Block_Template
 
     /**
      * Retrieve helper instance
+     *
+     * @return Mage_ProductAlert_Helper_Data
      */
-    protected function _getHelper(): Mage_ProductAlert_Helper_Data
+    protected function _getHelper()
     {
         $this->_helper ??= Mage::helper('productalert');
         return $this->_helper;

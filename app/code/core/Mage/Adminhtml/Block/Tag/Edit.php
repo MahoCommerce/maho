@@ -46,9 +46,11 @@ class Mage_Adminhtml_Block_Tag_Edit extends Mage_Adminhtml_Block_Widget_Form_Con
 
     /**
      * Retrieve Header text
+     *
+     * @return string
      */
     #[\Override]
-    public function getHeaderText(): string
+    public function getHeaderText()
     {
         if (Mage::registry('current_tag')->getId()) {
             return Mage::helper('tag')->__(

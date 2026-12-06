@@ -127,9 +127,10 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
      * @param Maho\Db\Select $select
      * @param string $table
      * @param string $type
+     * @return Maho\Db\Select
      */
     #[\Override]
-    protected function _addLoadAttributesSelectFields($select, $table, $type): Maho\Db\Select
+    protected function _addLoadAttributesSelectFields($select, $table, $type)
     {
         $helper = Mage::getResourceHelper('catalog');
         $select->columns(

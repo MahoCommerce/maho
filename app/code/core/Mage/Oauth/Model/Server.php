@@ -256,8 +256,10 @@ class Mage_Oauth_Model_Server
 
     /**
      * Retrieve response object
+     *
+     * @return Mage_Core_Controller_Response_Http
      */
-    protected function _getResponse(): Mage_Core_Controller_Response_Http
+    protected function _getResponse()
     {
         if ($this->_response === null) {
             $this->setResponse(Mage::app()->getResponse());
@@ -796,8 +798,9 @@ class Mage_Oauth_Model_Server
      *
      * @param int $userId Authorization user identifier
      * @param string $userType Authorization user type
+     * @return Mage_Oauth_Model_Token
      */
-    public function authorizeToken($userId, $userType): Mage_Oauth_Model_Token
+    public function authorizeToken($userId, $userType)
     {
         $token = $this->checkAuthorizeRequest();
 
@@ -808,8 +811,10 @@ class Mage_Oauth_Model_Server
 
     /**
      * Validate request with access token for specified URL
+     *
+     * @return Mage_Oauth_Model_Token
      */
-    public function checkAccessRequest(): Mage_Oauth_Model_Token
+    public function checkAccessRequest()
     {
         $this->_processRequest(self::REQUEST_RESOURCE);
 
@@ -818,8 +823,10 @@ class Mage_Oauth_Model_Server
 
     /**
      * Check authorize request for validity and return token
+     *
+     * @return Mage_Oauth_Model_Token
      */
-    public function checkAuthorizeRequest(): Mage_Oauth_Model_Token
+    public function checkAuthorizeRequest()
     {
         if (!$this->_request->isGet()) {
             Mage::throwException('Request is not GET');

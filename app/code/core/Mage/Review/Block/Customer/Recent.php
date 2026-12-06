@@ -31,7 +31,10 @@ class Mage_Review_Block_Customer_Recent extends Mage_Core_Block_Template
             ->addReviewSummary();
     }
 
-    public function count(): int
+    /**
+     * @return int
+     */
+    public function count()
     {
         return $this->_collection->getSize();
     }

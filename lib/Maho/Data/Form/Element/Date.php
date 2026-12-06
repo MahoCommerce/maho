@@ -145,8 +145,10 @@ class Date extends AbstractElement
 
     /**
      * Get value instance, if any
+     *
+     * @return DateTimeInterface|string|null
      */
-    public function getValueInstance(): DateTimeInterface|string|null
+    public function getValueInstance()
     {
         if (empty($this->_value)) {
             return null;

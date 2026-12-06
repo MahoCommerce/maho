@@ -12,8 +12,10 @@ class Mage_Bundle_Model_Resource_Indexer_Stock extends Mage_CatalogInventory_Mod
 {
     /**
      * Retrieve table name for temporary bundle option stock index
+     *
+     * @return string
      */
-    protected function _getBundleOptionTable(): string
+    protected function _getBundleOptionTable()
     {
         return $this->getTable('bundle/stock_index');
     }

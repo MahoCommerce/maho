@@ -74,8 +74,10 @@ class Mage_Checkout_Model_Type_Onepage
 
     /**
      * Quote object getter
+     *
+     * @return Mage_Sales_Model_Quote
      */
-    public function getQuote(): Mage_Sales_Model_Quote
+    public function getQuote()
     {
         return $this->_quote ?? $this->_checkoutSession->getQuote();
     }

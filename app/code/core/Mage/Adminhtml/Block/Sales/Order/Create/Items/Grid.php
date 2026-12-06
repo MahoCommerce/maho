@@ -103,8 +103,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
      * Returns whether the item's gift message is available
      *
      * @param null|Mage_Sales_Model_Quote_Item $item
+     * @return bool
      */
-    public function isGiftMessagesAvailable($item = null): bool
+    public function isGiftMessagesAvailable($item = null)
     {
         if (!$this->isModuleOutputEnabled('Mage_GiftMessage')) {
             return false;
@@ -228,8 +229,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
      * Returns the string that contains the 'quantity' title
      *
      * @param Mage_Sales_Model_Quote_Item $item
+     * @return string
      */
-    public function getQtyTitle($item): string
+    public function getQtyTitle($item)
     {
         $prices = $item->getProduct()->getTierPrice();
         if ($prices) {
@@ -295,8 +297,10 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
 
     /**
      * Get flag for rights to move items to customer storage
+     *
+     * @return bool
      */
-    public function getMoveToCustomerStorage(): bool
+    public function getMoveToCustomerStorage()
     {
         return $this->_moveToCustomerStorage;
     }
@@ -346,8 +350,10 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
 
     /**
      * Returns the text for the custom price (whether it includes or excludes tax)
+     *
+     * @return string
      */
-    public function getInclExclTaxMessage(): string
+    public function getInclExclTaxMessage()
     {
         if (Mage::helper('tax')->priceIncludesTax($this->getStore())) {
             return Mage::helper('sales')->__('* Enter custom price including tax');
@@ -417,8 +423,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
      * Retrieve collection of customer wishlists
      *
      * @throws Mage_Core_Exception
+     * @return Mage_Wishlist_Model_Resource_Wishlist_Collection
      */
-    public function getCustomerWishlists(): Mage_Wishlist_Model_Resource_Wishlist_Collection
+    public function getCustomerWishlists()
     {
         return Mage::getModel('wishlist/wishlist')->getCollection()
             ->filterByCustomerId($this->getCustomerId());

@@ -79,8 +79,9 @@ class Mage_Catalog_Model_Product_Link extends Mage_Core_Model_Abstract
      * Retrieve table name for attribute type
      *
      * @param   string $type
+     * @return  string
      */
-    public function getAttributeTypeTable($type): string
+    public function getAttributeTypeTable($type)
     {
         return $this->_getResource()->getAttributeTypeTable($type);
     }

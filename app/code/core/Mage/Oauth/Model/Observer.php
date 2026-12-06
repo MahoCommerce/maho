@@ -15,8 +15,10 @@ class Mage_Oauth_Model_Observer
 {
     /**
      * Retrieve oauth_token param from request
+     *
+     * @return string|null
      */
-    protected function _getOauthToken(): ?string
+    protected function _getOauthToken()
     {
         return Mage::helper('oauth')->getOauthToken();
     }

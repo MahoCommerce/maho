@@ -48,8 +48,10 @@ abstract class Mage_Adminhtml_Block_Sales_Order_Create_Form_Abstract extends Mag
 
     /**
      * Return Form object
+     *
+     * @return \Maho\Data\Form
      */
-    public function getForm(): \Maho\Data\Form
+    public function getForm()
     {
         if (is_null($this->_form)) {
             $this->_form = new \Maho\Data\Form();

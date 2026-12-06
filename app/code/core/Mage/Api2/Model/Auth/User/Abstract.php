@@ -31,16 +31,20 @@ abstract class Mage_Api2_Model_Auth_User_Abstract
 
     /**
      * Retrieve user human-readable label
+     *
+     * @return string
      */
-    public function getLabel(): string
+    public function getLabel()
     {
         return $this->getType();
     }
 
     /**
      * Retrieve user role
+     *
+     * @return int
      */
-    abstract public function getRole(): int;
+    abstract public function getRole();
 
     /**
      * Retrieve user type
@@ -49,8 +53,10 @@ abstract class Mage_Api2_Model_Auth_User_Abstract
 
     /**
      * Retrieve user identifier
+     *
+     * @return int
      */
-    public function getUserId(): int
+    public function getUserId()
     {
         return $this->_userId;
     }

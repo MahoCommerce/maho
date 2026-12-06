@@ -558,8 +558,10 @@ class Maho_Giftcard_Model_Giftcard extends Mage_Core_Model_Abstract
 
     /**
      * Get history collection
+     *
+     * @return Maho_Giftcard_Model_Resource_History_Collection
      */
-    public function getHistoryCollection(): Maho_Giftcard_Model_Resource_History_Collection
+    public function getHistoryCollection()
     {
         // Two entries of the same second keep the order in which they were written
         return Mage::getResourceModel('giftcard/history_collection')

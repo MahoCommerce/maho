@@ -497,8 +497,9 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * Check order payment void availability
      *
      * @throws Mage_Core_Exception
+     * @return bool
      */
-    public function canVoid(\Maho\DataObject $document): bool
+    public function canVoid(\Maho\DataObject $document)
     {
         if ($this->_canVoidLookup === null) {
             if (Mage::helper('payment')->getMethodModelClassName($this->getMethod()) === null) {
@@ -1171,8 +1172,9 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * @param string $type
      * @param Mage_Sales_Model_Abstract $salesDocument
      * @param bool $failsafe
+     * @return null|Mage_Sales_Model_Order_Payment_Transaction
      */
-    public function addTransaction($type, $salesDocument = null, $failsafe = false, ?string $message = null): ?Mage_Sales_Model_Order_Payment_Transaction
+    public function addTransaction($type, $salesDocument = null, $failsafe = false, ?string $message = null)
     {
         $transaction = $this->_addTransaction($type, $salesDocument, $failsafe);
 
@@ -1203,8 +1205,10 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
 
     /**
      * Get the billing agreement, if any
+     *
+     * @return Mage_Sales_Model_Billing_Agreement|null
      */
-    public function getBillingAgreement(): ?Mage_Sales_Model_Billing_Agreement
+    public function getBillingAgreement()
     {
         return $this->_billingAgreement;
     }
@@ -1241,8 +1245,9 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      *
      * @param Mage_Sales_Model_Order_Payment_Transaction|string|null $transaction
      * @param string $message
+     * @return string
      */
-    protected function _appendTransactionToMessage($transaction, $message): string
+    protected function _appendTransactionToMessage($transaction, $message)
     {
         if ($transaction) {
             $txnId = is_object($transaction) ? $transaction->getHtmlTxnId() : $transaction;
@@ -1274,8 +1279,9 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      *
      * @param string|float $amount
      * @param bool $asFloat
+     * @return string|float
      */
-    protected function _formatAmount($amount, $asFloat = false): string|float
+    protected function _formatAmount($amount, $asFloat = false)
     {
         $amount = Mage::app()->getStore()->roundPrice($amount);
         return $asFloat ? $amount : (string) $amount;
@@ -1301,7 +1307,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * @param string|false $txnType
      * @return Mage_Sales_Model_Order_Payment_Transaction|false
      */
-    protected function _lookupTransaction($txnId, $txnType = false): Mage_Sales_Model_Order_Payment_Transaction|false
+    protected function _lookupTransaction($txnId, $txnType = false)
     {
         if (!$txnId) {
             if ($txnType && $this->getId()) {
@@ -1340,7 +1346,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * @param string|false $txnType
      * @return Mage_Sales_Model_Order_Payment_Transaction|false
      */
-    public function lookupTransaction($txnId, $txnType = false): Mage_Sales_Model_Order_Payment_Transaction|false
+    public function lookupTransaction($txnId, $txnType = false)
     {
         return $this->_lookupTransaction($txnId, $txnType);
     }
@@ -1349,7 +1355,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * Lookup an authorization transaction using parent transaction id, if set
      * @return Mage_Sales_Model_Order_Payment_Transaction|false
      */
-    public function getAuthorizationTransaction(): Mage_Sales_Model_Order_Payment_Transaction|false
+    public function getAuthorizationTransaction()
     {
         if ($this->getParentTransactionId()) {
             $txn = $this->_lookupTransaction($this->getParentTransactionId());
@@ -1368,7 +1374,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * @param string $transactionId
      * @return Mage_Sales_Model_Order_Payment_Transaction|false
      */
-    public function getTransaction($transactionId): Mage_Sales_Model_Order_Payment_Transaction|false
+    public function getTransaction($transactionId)
     {
         return $this->_lookupTransaction($transactionId);
     }

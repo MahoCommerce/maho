@@ -18,7 +18,7 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_Create_Items extends Mage_Adminht
      * @return $this
      */
     #[\Override]
-    protected function _beforeToHtml(): static
+    protected function _beforeToHtml()
     {
         $onclick = "submitAndReloadArea(document.getElementById('invoice_item_container'),'" . $this->getUpdateUrl() . "')";
         $this->setChild(

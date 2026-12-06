@@ -37,7 +37,10 @@ class Mage_CatalogIndex_Model_Resource_Price extends Mage_CatalogIndex_Model_Res
         $this->_rate = $rate;
     }
 
-    public function getRate(): float
+    /**
+     * @return float
+     */
+    public function getRate()
     {
         if (!$this->_rate) {
             $this->_rate = 1;

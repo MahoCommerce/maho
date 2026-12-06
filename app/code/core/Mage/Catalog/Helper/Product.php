@@ -476,8 +476,10 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
 
     /**
      * Get flag that shows if Maho has to check product to be saleable (enabled and/or inStock)
+     *
+     * @return bool
      */
-    public function getSkipSaleableCheck(): bool
+    public function getSkipSaleableCheck()
     {
         return $this->_skipSaleableCheck;
     }

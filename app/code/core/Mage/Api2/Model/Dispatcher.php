@@ -96,8 +96,10 @@ class Mage_Api2_Model_Dispatcher
 
     /**
      * Get API user object
+     *
+     * @return Mage_Api2_Model_Auth_User_Abstract
      */
-    public function getApiUser(): Mage_Api2_Model_Auth_User_Abstract
+    public function getApiUser()
     {
         if (!$this->_apiUser) {
             throw new Exception('API user is not set.');

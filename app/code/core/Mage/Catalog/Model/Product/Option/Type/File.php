@@ -557,9 +557,10 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
      * Return formatted option value ready to edit, ready to parse
      *
      * @param string $optionValue Prepared for cart option value
+     * @return string
      */
     #[\Override]
-    public function getEditableOptionValue($optionValue): string
+    public function getEditableOptionValue($optionValue)
     {
         try {
             $value = Mage::helper('core/unserializeArray')->unserialize($optionValue);

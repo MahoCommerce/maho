@@ -189,8 +189,10 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Get admin role model
+     *
+     * @return Mage_Admin_Model_Roles
      */
-    public function getRole(): Mage_Admin_Model_Roles
+    public function getRole()
     {
         if ($this->_role === null) {
             $this->_role = Mage::getModel('admin/roles');
@@ -632,8 +634,10 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Check if user has available resources
+     *
+     * @return bool
      */
-    public function hasAvailableResources(): bool
+    public function hasAvailableResources()
     {
         return $this->_hasAvailableResources;
     }

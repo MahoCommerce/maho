@@ -160,8 +160,10 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
 
     /**
      * Get primary key field name
+     *
+     * @return string
      */
-    public function getIdFieldName(): string
+    public function getIdFieldName()
     {
         if (empty($this->_idFieldName)) {
             Mage::throwException(Mage::helper('core')->__('Empty identifier field name'));
@@ -172,8 +174,10 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
     /**
      * Returns main table name - extracted from "module/table" style and
      * validated by db adapter
+     *
+     * @return string
      */
-    public function getMainTable(): string
+    public function getMainTable()
     {
         if (empty($this->_mainTable)) {
             Mage::throwException(Mage::helper('core')->__('Empty main table name'));
@@ -230,8 +234,9 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      *
      * @param string $entityName
      * @param string $valueType
+     * @return string
      */
-    public function getValueTable($entityName, $valueType): string
+    public function getValueTable($entityName, $valueType)
     {
         return $this->getTable([$entityName, $valueType]);
     }
@@ -498,7 +503,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      *
      * @return list<UniqueField>
      */
-    public function getUniqueFields(): array
+    public function getUniqueFields()
     {
         if (is_null($this->_uniqueFields)) {
             $this->_initUniqueFields();
@@ -512,7 +517,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      * @param TModel $object
      * @return array<string, mixed>
      */
-    protected function _prepareDataForSave(Mage_Core_Model_Abstract $object): array
+    protected function _prepareDataForSave(Mage_Core_Model_Abstract $object)
     {
         return $this->_prepareDataForTable($object, $this->getMainTable());
     }

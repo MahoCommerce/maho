@@ -405,8 +405,9 @@ class Uploader
      * Convert filename to lowercase in case of case-insensitive file names
      *
      * @param string $fileName
+     * @return string
      */
-    public function correctFileNameCase($fileName): string
+    public function correctFileNameCase($fileName)
     {
         if ($this->_caseInsensitiveFilenames) {
             return strtolower($fileName);

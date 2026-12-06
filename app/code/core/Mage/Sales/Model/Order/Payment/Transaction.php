@@ -134,7 +134,7 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
      * @param string $txnId
      * @return $this
      */
-    public function setTxnId($txnId): static
+    public function setTxnId($txnId)
     {
         $this->_verifyTxnId($txnId);
         return $this->setData('txn_id', $txnId);
@@ -148,7 +148,7 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function setParentTxnId($parentTxnId, $txnId = null): static
+    public function setParentTxnId($parentTxnId, $txnId = null)
     {
         $this->_verifyTxnId($parentTxnId);
         if (empty($txnId)) {
@@ -169,7 +169,7 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
      * @param string $txnType
      * @return $this
      */
-    public function setTxnType($txnType): static
+    public function setTxnType($txnType)
     {
         $this->_verifyTxnType($txnType);
         return $this->setData('txn_type', $txnType);
@@ -341,7 +341,7 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
      * @param bool $whetherHasChild
      * @return bool|$this
      */
-    public function hasChildTransaction($whetherHasChild = null): bool|static
+    public function hasChildTransaction($whetherHasChild = null)
     {
         if ($whetherHasChild !== null) {
             $this->_hasChild = (bool) $whetherHasChild;
@@ -405,7 +405,7 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function setAdditionalInformation($key, $value): static
+    public function setAdditionalInformation($key, $value)
     {
         if (is_object($value)) {
             Mage::throwException(Mage::helper('sales')->__('Payment transactions disallow storing objects.'));
@@ -440,7 +440,7 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
      * @param string $key
      * @return $this
      */
-    public function unsAdditionalInformation($key = null): static
+    public function unsAdditionalInformation($key = null)
     {
         if ($key) {
             $info = $this->_getData('additional_information');
@@ -566,7 +566,7 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
      * @param bool|null $setFailsafe
      * @return bool|$this
      */
-    public function isFailsafe($setFailsafe = null): bool|static
+    public function isFailsafe($setFailsafe = null)
     {
         if ($setFailsafe === null) {
             return $this->_isFailsafe;
@@ -685,8 +685,10 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
 
     /**
      * Retrieve order website id
+     *
+     * @return int
      */
-    public function getOrderWebsiteId(): int
+    public function getOrderWebsiteId()
     {
         $this->_orderWebsiteId ??= (int) $this->getResource()->getOrderWebsiteId($this->getOrderId());
         return $this->_orderWebsiteId;
@@ -720,7 +722,7 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
      * @return Mage_Sales_Model_Order_Payment|null|false
      * @throws Mage_Core_Exception
      */
-    protected function _verifyPaymentObject($dryRun = false): Mage_Sales_Model_Order_Payment|false|null
+    protected function _verifyPaymentObject($dryRun = false)
     {
         if (!$this->_paymentObject || !$this->getOrderId()) {
             if (!$dryRun) {

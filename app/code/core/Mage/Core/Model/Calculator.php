@@ -42,8 +42,9 @@ class Mage_Core_Model_Calculator
      *
      * @param float $price
      * @param bool $negative Indicates if we perform addition (true) or subtraction (false) of rounded value
+     * @return float
      */
-    public function deltaRound($price, $negative = false): float
+    public function deltaRound($price, $negative = false)
     {
         $roundedPrice = $price;
         if ($roundedPrice) {

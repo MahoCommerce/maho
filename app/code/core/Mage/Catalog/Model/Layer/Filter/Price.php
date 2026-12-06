@@ -58,8 +58,10 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
 
     /**
      * Retrieve resource instance
+     *
+     * @return Mage_Catalog_Model_Resource_Layer_Filter_Price
      */
-    protected function _getResource(): Mage_Catalog_Model_Resource_Layer_Filter_Price
+    protected function _getResource()
     {
         $this->_resource ??= Mage::getResourceModel('catalog/layer_filter_price');
         return $this->_resource;
@@ -396,7 +398,7 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
      * @param int $customerGroupId
      * @return $this
      */
-    public function setCustomerGroupId($customerGroupId): static
+    public function setCustomerGroupId($customerGroupId)
     {
         return $this->setData('customer_group_id', $customerGroupId);
     }
@@ -419,7 +421,7 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
      * @param float $rate
      * @return $this
      */
-    public function setCurrencyRate($rate): static
+    public function setCurrencyRate($rate)
     {
         return $this->setData('currency_rate', $rate);
     }
@@ -465,7 +467,7 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
      * @return false|string
      */
     #[\Override]
-    public function getClearLinkText(): false|string
+    public function getClearLinkText()
     {
         if (Mage::app()->getStore()->getConfig(self::XML_PATH_RANGE_CALCULATION) == self::RANGE_CALCULATION_IMPROVED
             && $this->getPriorIntervals()

@@ -123,7 +123,7 @@ class Mage_Newsletter_Model_Resource_Subscriber extends Mage_Core_Model_Resource
      * @throws Mage_Core_Exception_Input
      */
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $object): static
+    protected function _beforeSave(Mage_Core_Model_Abstract $object)
     {
         if (!$object->getId() || $object->dataHasChangedFor('subscriber_email')) {
             $core = Mage::helper('core');

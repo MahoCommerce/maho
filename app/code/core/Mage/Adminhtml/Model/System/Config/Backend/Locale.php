@@ -17,7 +17,7 @@ class Mage_Adminhtml_Model_System_Config_Backend_Locale extends Mage_Core_Model_
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    protected function _beforeSave(): static
+    protected function _beforeSave()
     {
         $allCurrenciesOptions = Mage::getSingleton('adminhtml/system_config_source_locale_currency_all')
             ->toOptionArray(true);

@@ -26,7 +26,7 @@ class Mage_Adminhtml_Block_Urlrewrite_Edit_Form extends Mage_Adminhtml_Block_Wid
      * @return $this
      */
     #[\Override]
-    protected function _prepareForm(): static
+    protected function _prepareForm()
     {
         $model    = Mage::registry('current_urlrewrite');
         $product  = Mage::registry('current_product');

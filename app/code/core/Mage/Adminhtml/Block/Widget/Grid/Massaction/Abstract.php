@@ -106,8 +106,9 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract extends Mage
      * Retrieve massaction item with id $itemId
      *
      * @param string $itemId
+     * @return Mage_Adminhtml_Block_Widget_Grid_Massaction_Item|null
      */
-    public function getItem($itemId): ?Mage_Adminhtml_Block_Widget_Grid_Massaction_Item
+    public function getItem($itemId)
     {
         return $this->_items[$itemId] ?? null;
     }

@@ -196,8 +196,10 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
 
     /**
      * Inner source object getter.
+     *
+     * @return Mage_ImportExport_Model_Import_Adapter_Abstract
      */
-    protected function _getSource(): Mage_ImportExport_Model_Import_Adapter_Abstract
+    protected function _getSource()
     {
         if (!$this->_source) {
             Mage::throwException(Mage::helper('importexport')->__('No source specified'));
@@ -369,8 +371,10 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
 
     /**
      * Import behavior getter.
+     *
+     * @return string
      */
-    public function getBehavior(): string
+    public function getBehavior()
     {
         if (!isset($this->_parameters['behavior'])
             || ($this->_parameters['behavior'] != Mage_ImportExport_Model_Import::BEHAVIOR_APPEND
@@ -391,8 +395,10 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
 
     /**
      * Entity type ID getter.
+     *
+     * @return int|null
      */
-    public function getEntityTypeId(): ?int
+    public function getEntityTypeId()
     {
         return $this->_entityTypeId;
     }
@@ -421,16 +427,20 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
 
     /**
      * Returns error counter value.
+     *
+     * @return int
      */
-    public function getErrorsCount(): int
+    public function getErrorsCount()
     {
         return $this->_errorsCount;
     }
 
     /**
      * Returns error limit value.
+     *
+     * @return int
      */
-    public function getErrorsLimit(): int
+    public function getErrorsLimit()
     {
         return $this->_errorsLimit;
     }
@@ -455,16 +465,20 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
 
     /**
      * Returns number of checked entities.
+     *
+     * @return int
      */
-    public function getProcessedEntitiesCount(): int
+    public function getProcessedEntitiesCount()
     {
         return $this->_processedEntitiesCount;
     }
 
     /**
      * Returns number of checked rows.
+     *
+     * @return int
      */
-    public function getProcessedRowsCount(): int
+    public function getProcessedRowsCount()
     {
         return $this->_processedRowsCount;
     }
@@ -473,8 +487,9 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
      * Source object getter.
      *
      * @throws Exception
+     * @return Mage_ImportExport_Model_Import_Adapter_Abstract
      */
-    public function getSource(): Mage_ImportExport_Model_Import_Adapter_Abstract
+    public function getSource()
     {
         if (!$this->_source) {
             Mage::throwException(Mage::helper('importexport')->__('Source is not set'));
@@ -593,8 +608,10 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
 
     /**
      * Import possibility getter.
+     *
+     * @return bool
      */
-    public function isImportAllowed(): bool
+    public function isImportAllowed()
     {
         return $this->_importAllowed;
     }

@@ -994,8 +994,10 @@ class Mage_Core_Model_Resource_Setup
 
     /**
      * Check call afterApplyAllUpdates method for setup class
+     *
+     * @return bool
      */
-    public function getCallAfterApplyAllUpdates(): bool
+    public function getCallAfterApplyAllUpdates()
     {
         return $this->_callAfterApplyAllUpdates;
     }

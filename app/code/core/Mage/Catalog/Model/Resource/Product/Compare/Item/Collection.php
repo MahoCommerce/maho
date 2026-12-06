@@ -66,16 +66,20 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
 
     /**
      * Retrieve customer filter applied to collection
+     *
+     * @return int
      */
-    public function getCustomerId(): int
+    public function getCustomerId()
     {
         return $this->_customerId;
     }
 
     /**
      * Retrieve visitor filter applied to collection
+     *
+     * @return int
      */
-    public function getVisitorId(): int
+    public function getVisitorId()
     {
         return $this->_visitorId;
     }

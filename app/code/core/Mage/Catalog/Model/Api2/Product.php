@@ -18,9 +18,10 @@ class Mage_Catalog_Model_Api2_Product extends Mage_Api2_Model_Resource
      *
      * @param string $userType
      * @param string $operation
+     * @return array
      */
     #[\Override]
-    public function getAvailableAttributes($userType, $operation): array
+    public function getAvailableAttributes($userType, $operation)
     {
         $attributes = $this->getAvailableAttributesFromConfig();
         /** @var Mage_Eav_Model_Entity_Type $entityType */

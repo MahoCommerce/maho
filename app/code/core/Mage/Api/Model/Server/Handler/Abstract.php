@@ -169,8 +169,9 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
 
     /**
      * @param string $resource
+     * @return string
      */
-    protected function _prepareResourceModelName($resource): string
+    protected function _prepareResourceModelName($resource)
     {
         if ($this->_resourceSuffix !== null) {
             return $resource . $this->_resourceSuffix;

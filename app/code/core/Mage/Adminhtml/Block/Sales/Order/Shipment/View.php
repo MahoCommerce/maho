@@ -67,8 +67,11 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_View extends Mage_Adminhtml_Bloc
         return Mage::registry('current_shipment');
     }
 
+    /**
+     * @return string
+     */
     #[\Override]
-    public function getHeaderText(): string
+    public function getHeaderText()
     {
         if ($this->getShipment()->getEmailSent()) {
             $emailSent = Mage::helper('sales')->__('the shipment email was sent');

@@ -75,7 +75,10 @@ class Mage_Customer_Block_Account_Dashboard extends Mage_Core_Block_Template
         return $this->getUrl('*/newsletter/manage');
     }
 
-    public function getSubscriptionText(): string
+    /**
+     * @return string
+     */
+    public function getSubscriptionText()
     {
         if ($this->getSubscriptionObject()->isSubscribed()) {
             return Mage::helper('customer')->__('You are currently subscribed to our newsletter.');

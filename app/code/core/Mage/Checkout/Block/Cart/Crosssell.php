@@ -124,16 +124,20 @@ class Mage_Checkout_Block_Cart_Crosssell extends Mage_Catalog_Block_Product_Abst
 
     /**
      * Get quote instance
+     *
+     * @return Mage_Sales_Model_Quote
      */
-    public function getQuote(): Mage_Sales_Model_Quote
+    public function getQuote()
     {
         return Mage::getSingleton('checkout/session')->getQuote();
     }
 
     /**
      * Get crosssell products collection
+     *
+     * @return Mage_Catalog_Model_Resource_Product_Link_Product_Collection
      */
-    protected function _getCollection(): Mage_Catalog_Model_Resource_Product_Link_Product_Collection
+    protected function _getCollection()
     {
         $collection = Mage::getModel('catalog/product_link')->useCrossSellLinks()
             ->getProductCollection()

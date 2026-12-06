@@ -88,8 +88,10 @@ class Mage_Api2_Block_Adminhtml_Permissions_User_Edit_Tab_Roles extends Mage_Adm
 
     /**
      * Get selected API2 roles for grid
+     *
+     * @return array
      */
-    protected function _getSelectedRoles(): array
+    protected function _getSelectedRoles()
     {
         if ($this->_selectedRoles === null) {
             $userRoles = [];
@@ -112,18 +114,22 @@ class Mage_Api2_Block_Adminhtml_Permissions_User_Edit_Tab_Roles extends Mage_Adm
 
     /**
      * Prepare label for tab
+     *
+     * @return string
      */
     #[\Override]
-    public function getTabLabel(): string
+    public function getTabLabel()
     {
         return $this->__('REST Role');
     }
 
     /**
      * Prepare title for tab
+     *
+     * @return string
      */
     #[\Override]
-    public function getTabTitle(): string
+    public function getTabTitle()
     {
         return $this->__('REST Role');
     }

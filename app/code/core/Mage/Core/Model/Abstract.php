@@ -390,8 +390,9 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      * created in this transaction
      *
      * @param bool $flag
+     * @return bool
      */
-    public function isObjectNew($flag = null): bool
+    public function isObjectNew($flag = null)
     {
         if ($flag !== null) {
             $this->_isObjectNew = $flag;
@@ -420,7 +421,7 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      *
      * @return list<string>|false
      */
-    public function getCacheTags(): array|false
+    public function getCacheTags()
     {
         $tags = false;
         if ($this->_cacheTag) {

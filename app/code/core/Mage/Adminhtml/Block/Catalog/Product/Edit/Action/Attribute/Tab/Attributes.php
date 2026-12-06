@@ -86,14 +86,20 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Action_Attribute_Tab_Attributes 
                 <script>initDisableFields(\'' . $element->getId() . '\')</script>';
     }
 
+    /**
+     * @return string
+     */
     #[\Override]
-    public function getTabLabel(): string
+    public function getTabLabel()
     {
         return Mage::helper('catalog')->__('Attributes');
     }
 
+    /**
+     * @return string
+     */
     #[\Override]
-    public function getTabTitle(): string
+    public function getTabTitle()
     {
         return Mage::helper('catalog')->__('Attributes');
     }

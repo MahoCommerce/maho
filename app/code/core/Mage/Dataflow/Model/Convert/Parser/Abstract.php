@@ -30,8 +30,10 @@ abstract class Mage_Dataflow_Model_Convert_Parser_Abstract extends Mage_Dataflow
 
     /**
      * Retrieve Batch model singleton
+     *
+     * @return Mage_Dataflow_Model_Batch
      */
-    public function getBatchModel(): Mage_Dataflow_Model_Batch
+    public function getBatchModel()
     {
         $this->_batch ??= Mage::getSingleton('dataflow/batch');
         return $this->_batch;

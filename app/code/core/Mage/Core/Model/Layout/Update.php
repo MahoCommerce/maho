@@ -76,7 +76,10 @@ class Mage_Core_Model_Layout_Update
         }
     }
 
-    public function getElementClass(): string
+    /**
+     * @return string
+     */
+    public function getElementClass()
     {
         if (!$this->_elementClass) {
             $this->_elementClass = Mage::getConfig()->getModelClassName('core/layout_element');
@@ -160,8 +163,10 @@ class Mage_Core_Model_Layout_Update
 
     /**
      * Get cache id
+     *
+     * @return string
      */
-    public function getCacheId(): string
+    public function getCacheId()
     {
         if (!$this->_cacheId) {
             $this->_cacheId = 'LAYOUT_' . Mage::app()->getStore()->getId() . md5(implode('__', $this->getHandles()));

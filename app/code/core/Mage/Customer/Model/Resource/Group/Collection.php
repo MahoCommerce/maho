@@ -53,7 +53,7 @@ class Mage_Customer_Model_Resource_Group_Collection extends Mage_Core_Model_Reso
      *
      * @return $this
      */
-    public function setRealGroupsFilter(): static
+    public function setRealGroupsFilter()
     {
         return $this->addFieldToFilter('customer_group_id', ['gt' => 0]);
     }

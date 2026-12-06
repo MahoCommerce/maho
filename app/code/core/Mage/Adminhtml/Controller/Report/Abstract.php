@@ -19,9 +19,11 @@ abstract class Mage_Adminhtml_Controller_Report_Abstract extends Mage_Adminhtml_
 
     /**
      * Retrieve admin session model
+     *
+     * @return Mage_Admin_Model_Session
      */
     #[\Override]
-    protected function _getSession(): Mage_Admin_Model_Session
+    protected function _getSession()
     {
         $this->_adminSession ??= Mage::getSingleton('admin/session');
         return $this->_adminSession;

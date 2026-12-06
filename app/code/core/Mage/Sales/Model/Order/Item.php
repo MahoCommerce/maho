@@ -353,8 +353,10 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve status
+     *
+     * @return string
      */
-    public function getStatus(): string
+    public function getStatus()
     {
         return self::getStatusName($this->getStatusId());
     }
@@ -363,8 +365,9 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
      * Retrieve status name
      *
      * @param int $statusId
+     * @return string
      */
-    public static function getStatusName($statusId): string
+    public static function getStatusName($statusId)
     {
         if (is_null(self::$_statuses)) {
             self::getStatuses();

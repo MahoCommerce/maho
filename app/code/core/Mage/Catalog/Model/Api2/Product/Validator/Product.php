@@ -55,8 +55,10 @@ class Mage_Catalog_Model_Api2_Product_Validator_Product extends Mage_Api2_Model_
 
     /**
      * Get validator product
+     *
+     * @return Mage_Catalog_Model_Product|null
      */
-    protected function _getProduct(): ?Mage_Catalog_Model_Product
+    protected function _getProduct()
     {
         return $this->_product;
     }

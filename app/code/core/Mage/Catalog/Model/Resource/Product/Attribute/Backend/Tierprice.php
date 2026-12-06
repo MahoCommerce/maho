@@ -36,9 +36,10 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Tierprice extends Ma
      * Order by qty
      *
      * @param Maho\Db\Select $select
+     * @return Maho\Db\Select
      */
     #[\Override]
-    protected function _loadPriceDataSelect($select): Maho\Db\Select
+    protected function _loadPriceDataSelect($select)
     {
         $select->order('qty');
         return $select;

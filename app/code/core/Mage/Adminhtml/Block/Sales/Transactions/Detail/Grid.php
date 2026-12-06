@@ -27,7 +27,7 @@ class Mage_Adminhtml_Block_Sales_Transactions_Detail_Grid extends Mage_Adminhtml
      * @return $this
      */
     #[\Override]
-    protected function _prepareCollection(): static
+    protected function _prepareCollection()
     {
         $collection = new \Maho\Data\Collection();
         foreach ($this->getTransactionAdditionalInfo() as $key => $value) {
@@ -45,7 +45,7 @@ class Mage_Adminhtml_Block_Sales_Transactions_Detail_Grid extends Mage_Adminhtml
      * @return $this
      */
     #[\Override]
-    protected function _prepareColumns(): static
+    protected function _prepareColumns()
     {
         $this->addColumn('key', [
             'header'    => Mage::helper('sales')->__('Key'),

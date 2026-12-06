@@ -260,8 +260,10 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
 
     /**
      * Retrieve current entity config
+     *
+     * @return Mage_Eav_Model_Entity_Type
      */
-    public function getEntityType(): Mage_Eav_Model_Entity_Type
+    public function getEntityType()
     {
         if (empty($this->_type)) {
             throw Mage::exception('Mage_Eav', Mage::helper('eav')->__('Entity is not initialized'));
@@ -439,8 +441,9 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * Retrieve partial load flag
      *
      * @param bool $flag
+     * @return bool
      */
-    public function isPartialLoad($flag = null): bool
+    public function isPartialLoad($flag = null)
     {
         $result = $this->_isPartialLoad;
         if ($flag !== null) {
@@ -453,8 +456,9 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * Retrieve partial save flag
      *
      * @param bool $flag
+     * @return bool
      */
-    public function isPartialSave($flag = null): bool
+    public function isPartialSave($flag = null)
     {
         $result = $this->_isPartialSave;
         if ($flag !== null) {
@@ -502,7 +506,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * @param int $setId
      * @return array<string, Mage_Eav_Model_Entity_Attribute_Abstract>
      */
-    public function getSortedAttributes($setId = null): array
+    public function getSortedAttributes($setId = null)
     {
         $attributes = $this->getAttributesByCode();
         $setId ??= $this->getEntityType()->getDefaultAttributeSetId();
@@ -649,7 +653,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      *
      * @return array<string, Mage_Eav_Model_Entity_Attribute_Abstract>
      */
-    public function getAttributesByCode(): array
+    public function getAttributesByCode()
     {
         return $this->_attributesByCode;
     }
@@ -659,7 +663,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      *
      * @return array<int|string, Mage_Eav_Model_Entity_Attribute_Abstract>
      */
-    public function getAttributesById(): array
+    public function getAttributesById()
     {
         return $this->_attributesById;
     }
@@ -669,15 +673,17 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      *
      * @return array<string, array<string, Mage_Eav_Model_Entity_Attribute_Abstract>>
      */
-    public function getAttributesByTable(): array
+    public function getAttributesByTable()
     {
         return $this->_attributesByTable;
     }
 
     /**
      * Get entity table name
+     *
+     * @return string
      */
-    public function getEntityTable(): string
+    public function getEntityTable()
     {
         if (!$this->_entityTable) {
             $table = $this->getEntityType()->getEntityTable();
@@ -719,8 +725,10 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
 
     /**
      * Get prefix for value tables
+     *
+     * @return string
      */
-    public function getValueTablePrefix(): string
+    public function getValueTablePrefix()
     {
         if (!$this->_valueTablePrefix) {
             $prefix = (string) $this->getEntityType()->getValueTablePrefix();
@@ -1014,8 +1022,9 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * @param Maho\Db\Select $select
      * @param string $table
      * @param string $type
+     * @return Maho\Db\Select
      */
-    protected function _addLoadAttributesSelectFields($select, $table, $type): Maho\Db\Select
+    protected function _addLoadAttributesSelectFields($select, $table, $type)
     {
         $helper = Mage::getResourceHelper('eav');
         $select->columns($helper->attributeSelectFields($table, $type));
@@ -1335,7 +1344,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * @param   mixed $value
      * @return  $this
      */
-    protected function _insertAttribute($object, $attribute, $value): static
+    protected function _insertAttribute($object, $attribute, $value)
     {
         return $this->_saveAttribute($object, $attribute, $value);
     }
@@ -1349,7 +1358,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * @param   mixed $value
      * @return  $this
      */
-    protected function _updateAttribute($object, $attribute, $valueId, $value): static
+    protected function _updateAttribute($object, $attribute, $valueId, $value)
     {
         return $this->_saveAttribute($object, $attribute, $value);
     }

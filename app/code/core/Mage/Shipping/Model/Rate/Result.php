@@ -47,8 +47,10 @@ class Mage_Shipping_Model_Rate_Result
 
     /**
      * Get Error
+     *
+     * @return null|bool
      */
-    public function getError(): ?bool
+    public function getError()
     {
         return $this->_error;
     }

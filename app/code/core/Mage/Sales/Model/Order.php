@@ -219,8 +219,9 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * Retrieve can flag for action (edit, unhold, etc..)
      *
      * @param string $action
+     * @return bool|null
      */
-    public function getActionFlag($action): ?bool
+    public function getActionFlag($action)
     {
         return $this->_actionFlag[$action] ?? null;
     }
@@ -240,8 +241,10 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Return flag for order if it can sends new email to customer.
+     *
+     * @return bool
      */
-    public function getCanSendNewEmailFlag(): bool
+    public function getCanSendNewEmailFlag()
     {
         return $this->_canSendNewEmailFlag;
     }
@@ -335,8 +338,10 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Getter whether the payment can be voided
+     *
+     * @return bool
      */
-    public function canVoidPayment(): bool
+    public function canVoidPayment()
     {
         if ($this->getPayment() === false) {
             return false;
@@ -622,7 +627,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      *
      * @return Mage_Sales_Model_Order_Payment|false
      */
-    public function getPayment(): Mage_Sales_Model_Order_Payment|false
+    public function getPayment()
     {
         foreach ($this->getPaymentsCollection() as $payment) {
             if (!$payment->isDeleted()) {
@@ -772,8 +777,10 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve label of order status
+     *
+     * @return string
      */
-    public function getStatusLabel(): string
+    public function getStatusLabel()
     {
         return $this->getConfig()->getStatusLabel($this->getStatus());
     }
@@ -1204,7 +1211,10 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     }
 
     /*********************** ADDRESSES ***************************/
-    public function getAddressesCollection(): Mage_Sales_Model_Resource_Order_Address_Collection
+    /**
+     * @return Mage_Sales_Model_Resource_Order_Address_Collection
+     */
+    public function getAddressesCollection()
     {
         if (is_null($this->_addresses)) {
             $this->_addresses = Mage::getResourceModel('sales/order_address_collection')
@@ -1224,7 +1234,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * @param int|string $addressId
      * @return false|Mage_Sales_Model_Order_Address
      */
-    public function getAddressById($addressId): false|Mage_Sales_Model_Order_Address
+    public function getAddressById($addressId)
     {
         foreach ($this->getAddressesCollection() as $address) {
             if ($address->getId() == $addressId) {
@@ -1276,8 +1286,9 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * Get random items collection with related children
      *
      * @param int $limit
+     * @return Mage_Sales_Model_Resource_Order_Item_Collection
      */
-    public function getItemsRandomCollection($limit = 1): Mage_Sales_Model_Resource_Order_Item_Collection
+    public function getItemsRandomCollection($limit = 1)
     {
         return $this->_getItemsRandomCollection($limit);
     }
@@ -1286,8 +1297,9 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * Get random items collection without related children
      *
      * @param int $limit
+     * @return Mage_Sales_Model_Resource_Order_Item_Collection
      */
-    public function getParentItemsRandomCollection($limit = 1): Mage_Sales_Model_Resource_Order_Item_Collection
+    public function getParentItemsRandomCollection($limit = 1)
     {
         return $this->_getItemsRandomCollection($limit, true);
     }
@@ -1297,8 +1309,9 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      *
      * @param int $limit
      * @param bool $nonChildrenOnly
+     * @return Mage_Sales_Model_Resource_Order_Item_Collection
      */
-    protected function _getItemsRandomCollection($limit, $nonChildrenOnly = false): Mage_Sales_Model_Resource_Order_Item_Collection
+    protected function _getItemsRandomCollection($limit, $nonChildrenOnly = false)
     {
         $collection = Mage::getModel('sales/order_item')->getCollection()
             ->setOrderFilter($this)
@@ -1396,7 +1409,10 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     }
 
     /*********************** PAYMENTS ***************************/
-    public function getPaymentsCollection(): Mage_Sales_Model_Resource_Order_Payment_Collection
+    /**
+     * @return Mage_Sales_Model_Resource_Order_Payment_Collection
+     */
+    public function getPaymentsCollection()
     {
         if (is_null($this->_payments)) {
             $this->_payments = Mage::getResourceModel('sales/order_payment_collection')
@@ -1427,8 +1443,9 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * @param int $paymentId
+     * @return bool|Mage_Sales_Model_Order_Payment
      */
-    public function getPaymentById($paymentId): bool|Mage_Sales_Model_Order_Payment
+    public function getPaymentById($paymentId)
     {
         foreach ($this->getPaymentsCollection() as $payment) {
             if ($payment->getId() == $paymentId) {
@@ -1464,8 +1481,9 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     /*********************** STATUSES ***************************/
     /**
      * @param bool $reload
+     * @return Mage_Sales_Model_Resource_Order_Status_History_Collection
      */
-    public function getStatusHistoryCollection($reload = false): Mage_Sales_Model_Resource_Order_Status_History_Collection
+    public function getStatusHistoryCollection($reload = false)
     {
         if (is_null($this->_statusHistory) || $reload) {
             $this->_statusHistory = Mage::getResourceModel('sales/order_status_history_collection')
@@ -1518,7 +1536,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * @param int $statusId
      * @return false|Mage_Sales_Model_Order_Status_History
      */
-    public function getStatusHistoryById($statusId): false|Mage_Sales_Model_Order_Status_History
+    public function getStatusHistoryById($statusId)
     {
         foreach ($this->getStatusHistoryCollection() as $status) {
             if ($status->getId() == $statusId) {
@@ -1699,8 +1717,10 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve order invoices collection
+     *
+     * @return Mage_Sales_Model_Resource_Order_Invoice_Collection
      */
-    public function getInvoicesCollection(): Mage_Sales_Model_Resource_Order_Invoice_Collection
+    public function getInvoicesCollection()
     {
         return $this->getInvoiceCollection();
     }
@@ -1710,7 +1730,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      *
      * @return Mage_Sales_Model_Resource_Order_Shipment_Collection|false
      */
-    public function getShipmentsCollection(): Mage_Sales_Model_Resource_Order_Shipment_Collection|false
+    public function getShipmentsCollection()
     {
         if (empty($this->_shipments)) {
             if ($this->getId()) {
@@ -1745,8 +1765,10 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve order tracking numbers collection
+     *
+     * @return Mage_Sales_Model_Resource_Order_Shipment_Track_Collection
      */
-    public function getTracksCollection(): Mage_Sales_Model_Resource_Order_Shipment_Track_Collection
+    public function getTracksCollection()
     {
         if (empty($this->_tracks)) {
             $this->_tracks = Mage::getResourceModel('sales/order_shipment_track_collection')
@@ -1807,8 +1829,10 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve customer name
+     *
+     * @return string
      */
-    public function getCustomerName(): string
+    public function getCustomerName()
     {
         if ($this->getCustomerFirstname()) {
             $customerName = Mage::helper('customer')->getFullCustomerName($this);

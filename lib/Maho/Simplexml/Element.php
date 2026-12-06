@@ -41,8 +41,10 @@ class Element extends SimpleXMLElement
      * Returns parent node for the element
      *
      * Currently using xpath
+     *
+     * @return Element
      */
-    public function getParent(): Element
+    public function getParent()
     {
         if (!empty($this->_parent)) {
             $parent = $this->_parent;

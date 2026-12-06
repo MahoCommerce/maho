@@ -128,8 +128,9 @@ abstract class Mage_Catalog_Block_Product_View_Options_Abstract extends Mage_Cor
      * @param float $price
      * @param bool $includingTax
      * @throws Mage_Core_Model_Store_Exception
+     * @return float
      */
-    public function getPrice($price, $includingTax = null): float
+    public function getPrice($price, $includingTax = null)
     {
         if (!is_null($includingTax)) {
             $price = Mage::helper('tax')->getPrice($this->getProduct(), $price, true);

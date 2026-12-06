@@ -245,25 +245,31 @@ class Mage_Adminhtml_Block_Dashboard_Graph extends Mage_Adminhtml_Block_Dashboar
 
     /**
      * Get html id
+     *
+     * @return string
      */
     #[\Override]
-    public function getHtmlId(): string
+    public function getHtmlId()
     {
         return $this->_htmlId;
     }
 
     /**
      * Return chart width
+     *
+     * @return string
      */
-    protected function getWidth(): string
+    protected function getWidth()
     {
         return $this->_width;
     }
 
     /**
      * Return chart height
+     *
+     * @return string
      */
-    protected function getHeight(): string
+    protected function getHeight()
     {
         return $this->_height;
     }

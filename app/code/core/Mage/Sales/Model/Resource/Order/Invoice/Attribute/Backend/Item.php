@@ -17,7 +17,7 @@ class Mage_Sales_Model_Resource_Order_Invoice_Attribute_Backend_Item extends Mag
      * @return $this
      */
     #[\Override]
-    public function afterSave($object): static
+    public function afterSave($object)
     {
         if ($object->getOrderItem()) {
             $object->getOrderItem()->save();

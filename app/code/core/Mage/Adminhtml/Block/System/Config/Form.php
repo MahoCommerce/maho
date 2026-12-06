@@ -649,8 +649,9 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
      * Retrieve label for scope
      *
      * @param Mage_Core_Model_Config_Element $element
+     * @return string
      */
-    public function getScopeLabel($element): string
+    public function getScopeLabel($element)
     {
         if ((int) $element->show_in_store === 1) {
             return $this->_scopeLabels[self::SCOPE_STORES];

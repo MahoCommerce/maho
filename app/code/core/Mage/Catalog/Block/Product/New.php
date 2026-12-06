@@ -107,7 +107,7 @@ class Mage_Catalog_Block_Product_New extends Mage_Catalog_Block_Product_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _beforeToHtml(): static
+    protected function _beforeToHtml()
     {
         $this->setProductCollection($this->_getProductCollection());
         return parent::_beforeToHtml();

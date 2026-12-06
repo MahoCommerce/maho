@@ -110,8 +110,9 @@ class Mage_Tag_Block_Product_List extends Mage_Core_Block_Template
      * Generate unique html id
      *
      * @param string $prefix
+     * @return string
      */
-    public function getUniqueHtmlId($prefix = ''): string
+    public function getUniqueHtmlId($prefix = '')
     {
         $this->_uniqueHtmlId ??= Mage::helper('core/data')->uniqHash($prefix);
         return $this->_uniqueHtmlId;

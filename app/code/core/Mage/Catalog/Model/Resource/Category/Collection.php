@@ -161,8 +161,10 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
 
     /**
      * Get id of the store that we should count products on
+     *
+     * @return int
      */
-    public function getProductStoreId(): int
+    public function getProductStoreId()
     {
         $this->_productStoreId ??= Mage_Catalog_Model_Abstract::DEFAULT_STORE_ID;
         return $this->_productStoreId;

@@ -38,8 +38,9 @@ class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
 
     /**
      * @throws Mage_Core_Exception
+     * @return Mage_Core_Model_Resource_Website_Collection
      */
-    public function getWebsiteCollection(): Mage_Core_Model_Resource_Website_Collection
+    public function getWebsiteCollection()
     {
         $collection = Mage::getModel('core/website')->getResourceCollection();
 
@@ -71,8 +72,9 @@ class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
 
     /**
      * @param Mage_Core_Model_Website|int|string $website
+     * @return Mage_Core_Model_Resource_Store_Group_Collection
      */
-    public function getGroupCollection($website): Mage_Core_Model_Resource_Store_Group_Collection
+    public function getGroupCollection($website)
     {
         if (!$website instanceof Mage_Core_Model_Website) {
             $website = Mage::getModel('core/website')->load($website);
@@ -92,8 +94,9 @@ class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
 
     /**
      * @param Mage_Core_Model_Store_Group|int|string $group
+     * @return Mage_Core_Model_Resource_Store_Collection
      */
-    public function getStoreCollection($group): Mage_Core_Model_Resource_Store_Collection
+    public function getStoreCollection($group)
     {
         if (!$group instanceof Mage_Core_Model_Store_Group) {
             $group = Mage::getModel('core/store_group')->load($group);
@@ -192,8 +195,9 @@ class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
      * Set/Get whether the switcher should show default option
      *
      * @param bool $hasDefaultOption
+     * @return bool
      */
-    public function hasDefaultOption($hasDefaultOption = null): bool
+    public function hasDefaultOption($hasDefaultOption = null)
     {
         if ($hasDefaultOption !== null) {
             $this->_hasDefaultOption = $hasDefaultOption;

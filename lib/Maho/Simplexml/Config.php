@@ -129,7 +129,7 @@ class Config
      * @param string $xpath
      * @return Element[]|false
      */
-    public function getXpath($xpath): array|false
+    public function getXpath($xpath)
     {
         if (empty($this->_xml)) {
             return false;
@@ -166,7 +166,10 @@ class Config
         return $this;
     }
 
-    public function getCacheSaved(): bool
+    /**
+     * @return bool
+     */
+    public function getCacheSaved()
     {
         return $this->_cacheSaved;
     }
@@ -202,7 +205,7 @@ class Config
     /**
      * @return list<string>
      */
-    public function getCacheTags(): array
+    public function getCacheTags()
     {
         return $this->_cacheTags;
     }
@@ -217,7 +220,10 @@ class Config
         return $this;
     }
 
-    public function getCacheLifetime(): ?int
+    /**
+     * @return int|null
+     */
+    public function getCacheLifetime()
     {
         return $this->_cacheLifetime;
     }
@@ -258,7 +264,7 @@ class Config
     /**
      * @return string|false|null
      */
-    public function getCacheChecksum(): string|false|null
+    public function getCacheChecksum()
     {
         return $this->_cacheChecksum;
     }
@@ -495,8 +501,9 @@ class Config
      * Stub method for processing file data right after loading the file text
      *
      * @param string $text
+     * @return string
      */
-    public function processFileData($text): string
+    public function processFileData($text)
     {
         return $text;
     }

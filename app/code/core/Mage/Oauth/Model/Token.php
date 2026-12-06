@@ -225,8 +225,10 @@ class Mage_Oauth_Model_Token extends Mage_Core_Model_Abstract
 
     /**
      * Get Token Consumer
+     *
+     * @return Mage_Oauth_Model_Consumer
      */
-    public function getConsumer(): Mage_Oauth_Model_Consumer
+    public function getConsumer()
     {
         if (!$this->getData('consumer')) {
             /** @var Mage_Oauth_Model_Consumer $consumer */

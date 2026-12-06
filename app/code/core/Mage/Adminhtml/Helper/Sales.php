@@ -74,8 +74,9 @@ class Mage_Adminhtml_Helper_Sales extends Mage_Core_Helper_Abstract
      * Filter collection by removing not available product types
      *
      * @param Mage_Catalog_Model_Resource_Product_Collection $collection
+     * @return Mage_Catalog_Model_Resource_Product_Collection
      */
-    public function applySalableProductTypesFilter($collection): Mage_Catalog_Model_Resource_Product_Collection
+    public function applySalableProductTypesFilter($collection)
     {
         $productTypes = Mage::getConfig()->getNode('adminhtml/sales/order/create/available_product_types')->asArray();
         $productTypes = array_keys($productTypes);

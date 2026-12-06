@@ -215,8 +215,10 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
 
     /**
      * Retrieve current date for current rule
+     *
+     * @return string
      */
-    public function getNow(): string
+    public function getNow()
     {
         if (!$this->_now) {
             return Mage::app()->getLocale()->nowUtc();
@@ -427,8 +429,9 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
      * Calculate price using catalog price rule of product
      *
      * @param float $price
+     * @return float|null
      */
-    public function calcProductPriceRule(Mage_Catalog_Model_Product $product, $price): ?float
+    public function calcProductPriceRule(Mage_Catalog_Model_Product $product, $price)
     {
         $productId  = $product->getId();
         $storeId    = $product->getStoreId();

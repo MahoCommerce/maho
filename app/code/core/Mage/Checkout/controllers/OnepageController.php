@@ -573,8 +573,9 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
      * Get Order by quoteId
      *
      * @throws Mage_Payment_Model_Info_Exception
+     * @return Mage_Sales_Model_Order
      */
-    protected function _getOrder(): Mage_Sales_Model_Order
+    protected function _getOrder()
     {
         if (is_null($this->_order)) {
             $this->_order = Mage::getModel('sales/order')->load($this->getOnepage()->getQuote()->getId(), 'quote_id');

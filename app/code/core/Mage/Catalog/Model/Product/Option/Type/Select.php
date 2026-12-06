@@ -94,8 +94,10 @@ class Mage_Catalog_Model_Product_Option_Type_Select extends Mage_Catalog_Model_P
 
     /**
      * Return currently unavailable product configuration message
+     *
+     * @return string
      */
-    protected function _getWrongConfigurationMessage(): string
+    protected function _getWrongConfigurationMessage()
     {
         return Mage::helper('catalog')->__('Some of the selected item options are not currently available.');
     }
@@ -189,9 +191,10 @@ class Mage_Catalog_Model_Product_Option_Type_Select extends Mage_Catalog_Model_P
      *
      * @param string $optionValue Prepared for cart option value
      * @param float $basePrice
+     * @return float
      */
     #[\Override]
-    public function getOptionPrice($optionValue, $basePrice): float
+    public function getOptionPrice($optionValue, $basePrice)
     {
         $option = $this->getOption();
         $result = 0;

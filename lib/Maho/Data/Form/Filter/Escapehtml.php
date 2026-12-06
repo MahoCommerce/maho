@@ -19,9 +19,10 @@ class Escapehtml implements FilterInterface
      * Returns the result of filtering $value
      *
      * @param string $value
+     * @return string
      */
     #[\Override]
-    public function inputFilter($value): string
+    public function inputFilter($value)
     {
         return $value;
     }

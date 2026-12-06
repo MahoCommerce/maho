@@ -172,7 +172,10 @@ class Mage_Adminhtml_Block_Catalog_Category_Edit_Form extends Mage_Adminhtml_Blo
         return $this->getChildHtml('tabs');
     }
 
-    public function getHeader(): string
+    /**
+     * @return string
+     */
+    public function getHeader()
     {
         if ($this->hasStoreRootCategory()) {
             if ($this->getCategoryId()) {

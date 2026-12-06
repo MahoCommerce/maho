@@ -153,16 +153,20 @@ class Mage_Catalog_Model_Url
 
     /**
      * Retrieve Category model singleton
+     *
+     * @return Mage_Catalog_Model_Category
      */
-    public function getCategoryModel(): Mage_Catalog_Model_Category
+    public function getCategoryModel()
     {
         return $this->getResource()->getCategoryModel();
     }
 
     /**
      * Retrieve product model singleton
+     *
+     * @return Mage_Catalog_Model_Product
      */
-    public function getProductModel(): Mage_Catalog_Model_Product
+    public function getProductModel()
     {
         return $this->getResource()->getProductModel();
     }
@@ -204,8 +208,9 @@ class Mage_Catalog_Model_Url
      * Indicate whether to save URL Rewrite History or not (create redirects to old URLs)
      *
      * @param null|string|bool|int|Mage_Core_Model_Store $storeId Store View
+     * @return bool
      */
-    public function getShouldSaveRewritesHistory($storeId = null): bool
+    public function getShouldSaveRewritesHistory($storeId = null)
     {
         return $this->_saveRewritesHistory ?? Mage::helper('catalog')->shouldSaveUrlRewritesHistory($storeId);
     }
@@ -669,8 +674,9 @@ class Mage_Catalog_Model_Url
      * @param string $requestPath
      * @param string $idPath
      * @param string $urlKey
+     * @return string
      */
-    public function getUnusedPathByUrlKey($storeId, $requestPath, $idPath, $urlKey): string
+    public function getUnusedPathByUrlKey($storeId, $requestPath, $idPath, $urlKey)
     {
         if (str_contains($idPath, 'product')) {
             $suffix = $this->getProductUrlSuffix($storeId);
@@ -923,8 +929,9 @@ class Mage_Catalog_Model_Url
      * @param \Maho\DataObject|Mage_Catalog_Model_Category $category
      * @param string $parentPath
      * @throws Mage_Core_Exception
+     * @return string
      */
-    public function generatePath($type = 'target', $product = null, $category = null, $parentPath = null): string
+    public function generatePath($type = 'target', $product = null, $category = null, $parentPath = null)
     {
         if (!$product && !$category) {
             Mage::throwException(Mage::helper('core')->__('Please specify either a category or a product, or both.'));

@@ -18,7 +18,10 @@ class Mage_Shipping_Model_Tracking_Result_Error extends Mage_Shipping_Model_Trac
         return $this->_data;
     }
 
-    public function getErrorMessage(): string
+    /**
+     * @return string
+     */
+    public function getErrorMessage()
     {
         return  Mage::helper('shipping')->__('Tracking information is currently unavailable.');
     }

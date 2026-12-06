@@ -213,7 +213,7 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
      * @param int $degree Degrees of separation between child and root parent.
      * @return string The parent tab ID.
      */
-    protected function _getRootParentTabId($currentAfterTabId, &$degree): string
+    protected function _getRootParentTabId($currentAfterTabId, &$degree)
     {
         if (array_key_exists($currentAfterTabId, $this->_afterTabIds)) {
             $degree++;
@@ -280,8 +280,9 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
 
     /**
      * @param \Maho\DataObject|Mage_Adminhtml_Block_Widget_Tab_Interface $tab
+     * @return bool
      */
-    public function canShowTab($tab): bool
+    public function canShowTab($tab)
     {
         if ($tab instanceof Mage_Adminhtml_Block_Widget_Tab_Interface) {
             return $tab->canShowTab();

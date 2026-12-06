@@ -70,8 +70,10 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
 
     /**
      * Return options separator
+     *
+     * @return string
      */
-    public function getSeparator(): string
+    public function getSeparator()
     {
         return $this->_separator;
     }
@@ -652,8 +654,9 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
      * Retrieve Product Type Instance
      *
      * @param string $typeId
+     * @return Mage_Catalog_Model_Product_Type_Abstract
      */
-    protected function _getProductTypeInstance($typeId): Mage_Catalog_Model_Product_Type_Abstract
+    protected function _getProductTypeInstance($typeId)
     {
         if (!isset($this->_productTypes[$typeId])) {
             $productEmulator = $this->_getProductEmulator();
@@ -943,8 +946,9 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
      *
      * @param int $storeId
      * @param string $date
+     * @return string|null
      */
-    protected function _getStoreDate($storeId, $date = null): ?string
+    protected function _getStoreDate($storeId, $date = null)
     {
         if (is_empty_date($date)) {
             return null;

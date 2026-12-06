@@ -159,8 +159,10 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
 
     /**
      * Return is validate data in import flag
+     *
+     * @return bool
      */
-    public function getIsValidate(): bool
+    public function getIsValidate()
     {
         return $this->_isValidate;
     }
@@ -534,8 +536,10 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
 
     /**
      * Retrieve customer cart quote object model
+     *
+     * @return Mage_Sales_Model_Quote
      */
-    public function getCustomerCart(): Mage_Sales_Model_Quote
+    public function getCustomerCart()
     {
         if (!is_null($this->_cart)) {
             return $this->_cart;
@@ -621,7 +625,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
                     break;
                 case 'cart':
                     $cart = $this->getCustomerCart();
-                    if (!$item->isCustomItem() && is_null($item->getOptionByCode('additional_options'))) {
+                    if ($cart && !$item->isCustomItem() && is_null($item->getOptionByCode('additional_options'))) {
                         //options and info buy request
                         $product = Mage::getModel('catalog/product')
                             ->setStoreId($this->getQuote()->getStoreId())
@@ -765,9 +769,11 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
                 $this->removeQuoteItem($itemId);
                 break;
             case 'cart':
-                $this->getCustomerCart()->removeItem($itemId)
-                    ->collectTotals()
-                    ->save();
+                if ($cart = $this->getCustomerCart()) {
+                    $cart->removeItem($itemId)
+                        ->collectTotals()
+                        ->save();
+                }
                 break;
             case 'wishlist':
                 if ($wishlist = $this->getCustomerWishlist()) {

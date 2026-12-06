@@ -46,9 +46,11 @@ class Mage_Sales_Block_Adminhtml_Billing_Agreement_View extends Mage_Adminhtml_B
 
     /**
      * Retrieve header text
+     *
+     * @return string
      */
     #[\Override]
-    public function getHeaderText(): string
+    public function getHeaderText()
     {
         return $this->__('Billing Agreement #%s', $this->_getBillingAgreement()->getReferenceId());
     }

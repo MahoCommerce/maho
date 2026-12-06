@@ -248,8 +248,9 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
 
     /**
      * @param string $name
+     * @return bool|string
      */
-    public function getProductTypeId($name): bool|string
+    public function getProductTypeId($name)
     {
         if (is_numeric($name)) {
             return $name;
@@ -265,7 +266,7 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
      * @param int|string $id
      * @return string|false
      */
-    public function getProductTypeName($id): string|false
+    public function getProductTypeName($id)
     {
         if (!is_numeric($id)) {
             return $id;

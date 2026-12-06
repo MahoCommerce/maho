@@ -66,7 +66,7 @@ class Mage_Sales_Block_Order_Print_Creditmemo extends Mage_Sales_Block_Items_Abs
      * @return $this
      */
     #[\Override]
-    protected function _prepareItem(Mage_Core_Block_Abstract $renderer): static
+    protected function _prepareItem(Mage_Core_Block_Abstract $renderer)
     {
         $renderer->setPrintStatus(true);
         return parent::_prepareItem($renderer);

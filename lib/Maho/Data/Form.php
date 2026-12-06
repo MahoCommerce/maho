@@ -211,8 +211,9 @@ class Form extends AbstractForm
     /**
      * @param string $name
      * @param string $suffix
+     * @return string
      */
-    public function addSuffixToName($name, $suffix): string
+    public function addSuffixToName($name, $suffix)
     {
         if (!$name) {
             return $suffix;

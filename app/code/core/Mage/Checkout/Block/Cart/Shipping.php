@@ -47,8 +47,10 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
 
     /**
      * Get Address Model
+     *
+     * @return Mage_Sales_Model_Quote_Address
      */
-    public function getAddress(): Mage_Sales_Model_Quote_Address
+    public function getAddress()
     {
         if (is_null($this->_address)) {
             $this->_address = $this->getQuote()->getShippingAddress();

@@ -12,8 +12,10 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Shipping_Address extends Mage_Admi
 {
     /**
      * Return header text
+     *
+     * @return string
      */
-    public function getHeaderText(): string
+    public function getHeaderText()
     {
         return Mage::helper('sales')->__('Shipping Address');
     }

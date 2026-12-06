@@ -16,7 +16,7 @@ class Mage_Adminhtml_Block_Promo_Quote_Edit_Tab_Coupons_Form extends Mage_Adminh
      * @return $this
      */
     #[\Override]
-    protected function _prepareForm(): static
+    protected function _prepareForm()
     {
         $form = new \Maho\Data\Form();
 

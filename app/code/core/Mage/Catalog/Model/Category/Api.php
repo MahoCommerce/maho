@@ -220,8 +220,9 @@ class Mage_Catalog_Model_Category_Api extends Mage_Catalog_Model_Api_Resource
      * @param int $parentId
      * @param array $categoryData
      * @param int|null|string $store
+     * @return int
      */
-    public function create($parentId, $categoryData, $store = null): int
+    public function create($parentId, $categoryData, $store = null)
     {
         $parentCategory = $this->_initCategory($parentId, $store);
 
@@ -385,8 +386,9 @@ class Mage_Catalog_Model_Category_Api extends Mage_Catalog_Model_Api_Resource
      * @param null|string $identifierType Should be 'sku' when working with SKU's. Leave null when using ID's
      *
      * @throws Mage_Api_Exception
+     * @return int
      */
-    protected function _getProductId($productId, $identifierType = null): int
+    protected function _getProductId($productId, $identifierType = null)
     {
         $product = Mage::helper('catalog/product')->getProduct($productId, null, $identifierType);
         if (!$product->getId()) {

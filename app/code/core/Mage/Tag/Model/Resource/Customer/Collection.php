@@ -346,8 +346,10 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
 
     /**
      * Gets attribure for count
+     *
+     * @return string
      */
-    public function getCountAttribute(): string
+    public function getCountAttribute()
     {
         return $this->_countAttribute;
     }

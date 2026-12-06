@@ -71,8 +71,10 @@ class Mage_Catalog_Block_Product_Compare_List extends Mage_Catalog_Block_Product
 
     /**
      * Retrieve Product Compare items collection
+     *
+     * @return Mage_Catalog_Model_Resource_Product_Compare_Item_Collection
      */
-    public function getItems(): Mage_Catalog_Model_Resource_Product_Compare_Item_Collection
+    public function getItems()
     {
         if (is_null($this->_items)) {
             $this->_items = Mage::getResourceModel('catalog/product_compare_item_collection')

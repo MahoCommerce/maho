@@ -114,8 +114,9 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      *
      * @param Mage_Catalog_Model_Product $product
      * @param RouteParams $additional
+     * @return string
      */
-    public function getAddToCartUrl($product, array $additional = []): string
+    public function getAddToCartUrl($product, array $additional = [])
     {
         return $this->getAddToCartUrlCustom($product, $additional);
     }
@@ -140,8 +141,9 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      *
      * @param Mage_Catalog_Model_Product $product
      * @param RouteParams $additional
+     * @return string
      */
-    public function getSubmitUrl($product, array $additional = []): string
+    public function getSubmitUrl($product, array $additional = [])
     {
         return $this->getSubmitUrlCustom($product, $additional);
     }
@@ -201,8 +203,9 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * Return Block template
      *
      * @param string $productTypeId
+     * @return string
      */
-    protected function _getPriceBlockTemplate($productTypeId): string
+    protected function _getPriceBlockTemplate($productTypeId)
     {
         if (!isset($this->_priceBlockTypes[$productTypeId])) {
             return $this->_priceBlockDefaultTemplate;
@@ -449,8 +452,10 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * Add all attributes and apply pricing logic to products collection
      * to get correct values in different products lists.
      * E.g. crosssells, upsells, new products, recently viewed
+     *
+     * @return Mage_Catalog_Model_Resource_Product_Collection
      */
-    protected function _addProductAttributesAndPrices(Mage_Catalog_Model_Resource_Product_Collection $collection): Mage_Catalog_Model_Resource_Product_Collection
+    protected function _addProductAttributesAndPrices(Mage_Catalog_Model_Resource_Product_Collection $collection)
     {
         return $collection
             ->addPriceData()
@@ -485,8 +490,9 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      *
      * @param Mage_Catalog_Model_Product $product
      * @param RouteParams $additional the route params
+     * @return string
      */
-    public function getProductUrl($product, array $additional = []): string
+    public function getProductUrl($product, array $additional = [])
     {
         if ($this->hasProductUrl($product)) {
             $additional['_escape'] ??= true;
@@ -560,8 +566,9 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * Retrieve row size depends on page layout
      *
      * @param string $pageLayout
+     * @return int|null
      */
-    public function getColumnCountLayoutDepend($pageLayout): ?int
+    public function getColumnCountLayoutDepend($pageLayout)
     {
         return $this->_columnCountLayoutDepend[$pageLayout] ?? null;
     }
@@ -661,8 +668,9 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * @param Mage_Catalog_Model_Product $product
      * @param RouteParams $additional
      * @param bool $addFormKey
+     * @return string
      */
-    public function getAddToCartUrlCustom($product, array $additional = [], $addFormKey = true): string
+    public function getAddToCartUrlCustom($product, array $additional = [], $addFormKey = true)
     {
         /** @var Mage_Checkout_Helper_Cart $helper */
         $helper = $this->helper('checkout/cart');
@@ -694,8 +702,9 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * @param Mage_Catalog_Model_Product $product
      * @param RouteParams $additional
      * @param bool $addFormKey
+     * @return string
      */
-    public function getSubmitUrlCustom($product, array $additional = [], $addFormKey = true): string
+    public function getSubmitUrlCustom($product, array $additional = [], $addFormKey = true)
     {
         $submitRouteData = $this->getData('submit_route_data');
         if ($submitRouteData) {

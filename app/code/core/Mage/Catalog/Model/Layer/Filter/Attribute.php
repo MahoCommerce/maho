@@ -41,8 +41,10 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
 
     /**
      * Retrieve resource instance
+     *
+     * @return Mage_Catalog_Model_Resource_Layer_Filter_Attribute
      */
-    protected function _getResource(): Mage_Catalog_Model_Resource_Layer_Filter_Attribute
+    protected function _getResource()
     {
         $this->_resource ??= Mage::getResourceModel('catalog/layer_filter_attribute');
         return $this->_resource;

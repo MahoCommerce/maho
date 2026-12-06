@@ -30,9 +30,11 @@ class Mage_Api2_Block_Adminhtml_Attribute_Edit extends Mage_Adminhtml_Block_Widg
 
     /**
      * Retrieve text for header element depending on loaded page
+     *
+     * @return string
      */
     #[\Override]
-    public function getHeaderText(): string
+    public function getHeaderText()
     {
         $userTypes = Mage_Api2_Model_Auth_User::getUserTypes();
         return $this->__('Edit attribute rules for %s Role', $userTypes[$this->getRequest()->getParam('type')]);

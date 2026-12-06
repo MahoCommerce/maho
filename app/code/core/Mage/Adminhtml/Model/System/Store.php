@@ -301,8 +301,9 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
      * Retrieve Website name by Id
      *
      * @param int $websiteId
+     * @return string|null
      */
-    public function getWebsiteName($websiteId): ?string
+    public function getWebsiteName($websiteId)
     {
         foreach ($this->_websiteCollection as $website) {
             if ($website->getId() == $websiteId) {
@@ -316,8 +317,9 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
      * Retrieve Group name by Id
      *
      * @param int $groupId
+     * @return string|null
      */
-    public function getGroupName($groupId): ?string
+    public function getGroupName($groupId)
     {
         foreach ($this->_groupCollection as $group) {
             if ($group->getId() == $groupId) {

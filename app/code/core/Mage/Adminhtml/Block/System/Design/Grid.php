@@ -44,7 +44,7 @@ class Mage_Adminhtml_Block_System_Design_Grid extends Mage_Adminhtml_Block_Widge
      * @return $this
      */
     #[\Override]
-    protected function _prepareColumns(): static
+    protected function _prepareColumns()
     {
         if (!Mage::app()->isSingleStoreMode()) {
             $this->addColumn('store_id', [

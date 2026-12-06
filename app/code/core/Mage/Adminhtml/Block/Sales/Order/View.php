@@ -201,8 +201,11 @@ class Mage_Adminhtml_Block_Sales_Order_View extends Mage_Adminhtml_Block_Widget_
         return $this->getOrder()->getId();
     }
 
+    /**
+     * @return string
+     */
     #[\Override]
-    public function getHeaderText(): string
+    public function getHeaderText()
     {
         if ($extOrderId = $this->getOrder()->getExtOrderId()) {
             $extOrderId = '[' . $extOrderId . '] ';

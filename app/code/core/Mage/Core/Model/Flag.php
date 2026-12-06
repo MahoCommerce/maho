@@ -69,7 +69,7 @@ class Mage_Core_Model_Flag extends Mage_Core_Model_Abstract
      * @param mixed $value
      * @return $this
      */
-    public function setFlagData($value): static
+    public function setFlagData($value)
     {
         return $this->setData('flag_data', Mage::helper('core')->jsonEncode($value));
     }

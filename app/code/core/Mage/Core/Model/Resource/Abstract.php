@@ -114,9 +114,10 @@ abstract class Mage_Core_Model_Resource_Abstract
      *
      * @param int|string|DateTime|bool|null $date
      * @param bool $withTime
+     * @return string|null
      */
     #[\Deprecated(message: 'since 26.5 Use Mage::app()->getLocale()->formatDateForDb() instead')]
-    public function formatDate($date, $withTime = true): ?string
+    public function formatDate($date, $withTime = true)
     {
         if ($date === true) {
             return Mage::app()->getLocale()->formatDateForDb('now', $withTime);
@@ -205,7 +206,7 @@ abstract class Mage_Core_Model_Resource_Abstract
      * @param string $table
      * @return array<string, mixed> the value of each column, as prepareColumnValue() of the adapter returns it
      */
-    protected function _prepareDataForTable(\Maho\DataObject $object, $table): array
+    protected function _prepareDataForTable(\Maho\DataObject $object, $table)
     {
         $data = [];
         $fields = $this->_getReadAdapter()->describeTable($table);

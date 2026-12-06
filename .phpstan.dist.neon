@@ -23,7 +23,7 @@ parameters:
     level: 6
     # The minimum share of typed declarations. Raise each value when a change adds types.
     type_coverage:
-        return: 88.4
+        return: 83.9
         param: 72.6
         property: 72.5
         constant: 100

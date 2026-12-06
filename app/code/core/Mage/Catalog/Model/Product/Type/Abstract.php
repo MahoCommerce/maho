@@ -456,8 +456,10 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
 
     /**
      * Retrieve message for specify option(s)
+     *
+     * @return string
      */
-    public function getSpecifyOptionMessage(): string
+    public function getSpecifyOptionMessage()
     {
         return Mage::helper('catalog')->__('Please specify the product\'s required option(s).');
     }
@@ -680,8 +682,9 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * Check if product is composite (grouped, configurable, etc)
      *
      * @param Mage_Catalog_Model_Product $product
+     * @return bool
      */
-    public function isComposite($product = null): bool
+    public function isComposite($product = null)
     {
         return $this->_isComposite;
     }
@@ -690,16 +693,19 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * Check if product is configurable
      *
      * @param Mage_Catalog_Model_Product $product
+     * @return bool
      */
-    public function canConfigure($product = null): bool
+    public function canConfigure($product = null)
     {
         return $this->_canConfigure;
     }
 
     /**
      * Check if product qty is fractional number
+     *
+     * @return bool
      */
-    public function canUseQtyDecimals(): bool
+    public function canUseQtyDecimals()
     {
         return $this->_canUseQtyDecimals;
     }

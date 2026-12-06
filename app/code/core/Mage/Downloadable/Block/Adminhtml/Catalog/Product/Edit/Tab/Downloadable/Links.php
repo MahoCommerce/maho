@@ -47,8 +47,10 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Li
 
     /**
      * Retrieve Purchased Separately Attribute object
+     *
+     * @return Mage_Catalog_Model_Resource_Eav_Attribute
      */
-    public function getPurchasedSeparatelyAttribute(): Mage_Catalog_Model_Resource_Eav_Attribute
+    public function getPurchasedSeparatelyAttribute()
     {
         if ($this->_purchasedSeparatelyAttribute === null) {
             $attributeCode = 'links_purchased_separately';

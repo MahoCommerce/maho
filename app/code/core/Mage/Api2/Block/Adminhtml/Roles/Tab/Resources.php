@@ -79,8 +79,10 @@ class Mage_Api2_Block_Adminhtml_Roles_Tab_Resources extends Mage_Adminhtml_Block
 
     /**
      * Check if everything is allowed
+     *
+     * @return bool
      */
-    public function getEverythingAllowed(): bool
+    public function getEverythingAllowed()
     {
         $this->_prepareTreeModel();
         return $this->_treeModel->getEverythingAllowed();
@@ -88,18 +90,22 @@ class Mage_Api2_Block_Adminhtml_Roles_Tab_Resources extends Mage_Adminhtml_Block
 
     /**
      * Get tab label
+     *
+     * @return string
      */
     #[\Override]
-    public function getTabLabel(): string
+    public function getTabLabel()
     {
         return Mage::helper('api2')->__('Role API Resources');
     }
 
     /**
      * Get tab title
+     *
+     * @return string
      */
     #[\Override]
-    public function getTabTitle(): string
+    public function getTabTitle()
     {
         return $this->getTabLabel();
     }

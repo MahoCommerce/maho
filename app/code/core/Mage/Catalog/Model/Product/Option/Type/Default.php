@@ -281,8 +281,9 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
      *
      * @param string $optionValue Prepared for cart option value
      * @param float $basePrice For percent price type
+     * @return float
      */
-    public function getOptionPrice($optionValue, $basePrice): float
+    public function getOptionPrice($optionValue, $basePrice)
     {
         $option = $this->getOption();
 
@@ -337,8 +338,9 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
      * @param float $price Price of option
      * @param bool $isPercent Price type - percent or fixed
      * @param float $basePrice For percent price type
+     * @return float
      */
-    protected function _getChargableOptionPrice($price, $isPercent, $basePrice): float
+    protected function _getChargableOptionPrice($price, $isPercent, $basePrice)
     {
         if ($isPercent) {
             return ($basePrice * $price / 100);

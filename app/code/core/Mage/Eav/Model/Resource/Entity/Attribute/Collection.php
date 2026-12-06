@@ -200,7 +200,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      * @param array<int|string> $attributes The attribute IDs
      * @return $this
      */
-    public function setAttributesExcludeFilter($attributes): static
+    public function setAttributesExcludeFilter($attributes)
     {
         return $this->addFieldToFilter('main_table.attribute_id', ['nin' => $attributes]);
     }
@@ -240,7 +240,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      *
      * @return $this
      */
-    public function addIsUniqueFilter(): static
+    public function addIsUniqueFilter()
     {
         return $this->addFieldToFilter('is_unique', ['gt' => 0]);
     }
@@ -250,7 +250,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      *
      * @return $this
      */
-    public function addIsNotUniqueFilter(): static
+    public function addIsNotUniqueFilter()
     {
         return $this->addFieldToFilter('is_unique', 0);
     }
@@ -283,7 +283,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      * @param string $frontendInputType
      * @return $this
      */
-    public function setFrontendInputTypeFilter($frontendInputType): static
+    public function setFrontendInputTypeFilter($frontendInputType)
     {
         return $this->addFieldToFilter('frontend_input', $frontendInputType);
     }
@@ -369,7 +369,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      * @param string|array<string> $code
      * @return $this
      */
-    public function setCodeFilter($code): static
+    public function setCodeFilter($code)
     {
         if (empty($code)) {
             return $this;

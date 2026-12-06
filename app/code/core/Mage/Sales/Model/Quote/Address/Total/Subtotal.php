@@ -133,9 +133,11 @@ class Mage_Sales_Model_Quote_Address_Total_Subtotal extends Mage_Sales_Model_Quo
 
     /**
      * Get Subtotal label
+     *
+     * @return string
      */
     #[\Override]
-    public function getLabel(): string
+    public function getLabel()
     {
         return Mage::helper('sales')->__('Subtotal');
     }

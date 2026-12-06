@@ -86,15 +86,20 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View extends Mage_Adminhtml_Block_T
 
     /**
      * Get customer last login date
+     *
+     * @return string
      */
-    public function getLastLoginDate(): string
+    public function getLastLoginDate()
     {
         return ($date = $this->getCustomerLog()->getLoginAtTimestamp())
             ? $this->formatTimezoneDate($date, Mage_Core_Model_Locale::FORMAT_TYPE_MEDIUM, true)
             : Mage::helper('customer')->__('Never');
     }
 
-    public function getStoreLastLoginDate(): string
+    /**
+     * @return string
+     */
+    public function getStoreLastLoginDate()
     {
         if ($date = $this->getCustomerLog()->getLoginAtTimestamp()) {
             $date = Mage::app()->getLocale()->utcToStore(
@@ -112,7 +117,10 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View extends Mage_Adminhtml_Block_T
             ->getConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_TIMEZONE);
     }
 
-    public function getCurrentStatus(): string
+    /**
+     * @return string
+     */
+    public function getCurrentStatus()
     {
         $log = $this->getCustomerLog();
         if ($log->getLogoutAt()
@@ -124,7 +132,10 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View extends Mage_Adminhtml_Block_T
         return Mage::helper('customer')->__('Online');
     }
 
-    public function getIsConfirmedStatus(): string
+    /**
+     * @return string
+     */
+    public function getIsConfirmedStatus()
     {
         $this->getCustomer();
         if (!$this->_customer->getConfirmation()) {
@@ -175,14 +186,20 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View extends Mage_Adminhtml_Block_T
         return $this->getChildHtml('sales');
     }
 
+    /**
+     * @return string
+     */
     #[\Override]
-    public function getTabLabel(): string
+    public function getTabLabel()
     {
         return Mage::helper('customer')->__('Customer View');
     }
 
+    /**
+     * @return string
+     */
     #[\Override]
-    public function getTabTitle(): string
+    public function getTabTitle()
     {
         return Mage::helper('customer')->__('Customer View');
     }

@@ -228,8 +228,10 @@ class Mage_Api2_Model_Acl_Global_Rule_Tree extends Mage_Core_Helper_Abstract
 
     /**
      * Get tree resources
+     *
+     * @return array
      */
-    public function getTreeResources(): array
+    public function getTreeResources()
     {
         $this->_init();
         $root = $this->_getTreeNode($this->_resourcesConfig, 1);
@@ -241,8 +243,9 @@ class Mage_Api2_Model_Acl_Global_Rule_Tree extends Mage_Core_Helper_Abstract
      *
      * @param \Maho\Simplexml\Element|array $node
      * @param int $level
+     * @return array|null
      */
-    protected function _getTreeNode($node, $level = 0): ?array
+    protected function _getTreeNode($node, $level = 0)
     {
         $item = [];
 
@@ -456,8 +459,10 @@ class Mage_Api2_Model_Acl_Global_Rule_Tree extends Mage_Core_Helper_Abstract
 
     /**
      * Get role
+     *
+     * @return Mage_Api2_Model_Acl_Global_Role
      */
-    public function getRole(): Mage_Api2_Model_Acl_Global_Role
+    public function getRole()
     {
         return $this->_role;
     }
@@ -476,8 +481,10 @@ class Mage_Api2_Model_Acl_Global_Rule_Tree extends Mage_Core_Helper_Abstract
 
     /**
      * Get resources permissions
+     *
+     * @return array
      */
-    public function getResourcesPermissions(): array
+    public function getResourcesPermissions()
     {
         return $this->_resourcesPermissions;
     }
@@ -496,8 +503,10 @@ class Mage_Api2_Model_Acl_Global_Rule_Tree extends Mage_Core_Helper_Abstract
 
     /**
      * Get has entity only attributes flag
+     *
+     * @return bool
      */
-    public function getHasEntityOnlyAttributes(): bool
+    public function getHasEntityOnlyAttributes()
     {
         return $this->_hasEntityOnlyAttributes;
     }

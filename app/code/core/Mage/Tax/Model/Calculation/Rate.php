@@ -141,7 +141,7 @@ class Mage_Tax_Model_Calculation_Rate extends Mage_Core_Model_Abstract
      * @throws Mage_Core_Exception_Conflict when a tax rule uses the rate
      */
     #[\Override]
-    protected function _beforeDelete(): static
+    protected function _beforeDelete()
     {
         if ($this->_isInRule()) {
             throw new Mage_Core_Exception_Conflict(Mage::helper('tax')->__('Tax rate cannot be removed. It exists in tax rule'));
@@ -186,8 +186,10 @@ class Mage_Tax_Model_Calculation_Rate extends Mage_Core_Model_Abstract
 
     /**
      * Returns the Mage_Tax_Model_Calculation_Rate_Title
+     *
+     * @return Mage_Tax_Model_Calculation_Rate_Title
      */
-    public function getTitleModel(): Mage_Tax_Model_Calculation_Rate_Title
+    public function getTitleModel()
     {
         $this->_titleModel ??= Mage::getModel('tax/calculation_rate_title');
         return $this->_titleModel;

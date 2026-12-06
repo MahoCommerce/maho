@@ -21,9 +21,11 @@ class Mage_Api2_Block_Adminhtml_Attribute_Buttons extends Mage_Adminhtml_Block_T
 
     /**
      * Prepare global layout
+     *
+     * @return Mage_Core_Block_Abstract
      */
     #[\Override]
-    protected function _prepareLayout(): Mage_Core_Block_Abstract
+    protected function _prepareLayout()
     {
         $buttons = [
             'backButton'    => [
@@ -48,24 +50,30 @@ class Mage_Api2_Block_Adminhtml_Attribute_Buttons extends Mage_Adminhtml_Block_T
 
     /**
      * Get back button HTML
+     *
+     * @return string
      */
-    public function getBackButtonHtml(): string
+    public function getBackButtonHtml()
     {
         return $this->getChildHtml('backButton');
     }
 
     /**
      * Get reset button HTML
+     *
+     * @return string
      */
-    public function getResetButtonHtml(): string
+    public function getResetButtonHtml()
     {
         return $this->getChildHtml('resetButton');
     }
 
     /**
      * Get save button HTML
+     *
+     * @return string
      */
-    public function getSaveButtonHtml(): string
+    public function getSaveButtonHtml()
     {
         if (!Mage::getSingleton('admin/session')->isAllowed('system/api/rest_attributes/edit')) {
             return '';
@@ -76,8 +84,10 @@ class Mage_Api2_Block_Adminhtml_Attribute_Buttons extends Mage_Adminhtml_Block_T
 
     /**
      * Get block caption
+     *
+     * @return string
      */
-    public function getCaption(): string
+    public function getCaption()
     {
         return $this->__('Edit');
     }

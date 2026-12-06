@@ -1166,8 +1166,10 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
 
     /**
      * Return authorize payment request
+     *
+     * @return Mage_Paygate_Model_Authorizenet_Request
      */
-    protected function _getRequest(): Mage_Paygate_Model_Authorizenet_Request
+    protected function _getRequest()
     {
         return Mage::getModel('paygate/authorizenet_request')
             ->setXVersion(3.1)
@@ -1183,8 +1185,9 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
      *
      * @link http://www.authorize.net/support/AIM_guide.pdf
      * @param Mage_Payment_Model_Info $payment
+     * @return Mage_Paygate_Model_Authorizenet_Request
      */
-    protected function _buildRequest(\Maho\DataObject $payment): Mage_Paygate_Model_Authorizenet_Request
+    protected function _buildRequest(\Maho\DataObject $payment)
     {
         $order = $payment->getOrder();
 
@@ -1365,8 +1368,9 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
      * Gateway response wrapper
      *
      * @param string $text
+     * @return string
      */
-    protected function _wrapGatewayError($text): string
+    protected function _wrapGatewayError($text)
     {
         return Mage::helper('paygate')->__('Gateway error: %s', $text);
     }

@@ -676,7 +676,7 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
      *
      *  @return string 3-digit currency code
      */
-    public function getCurrencyCode(): string
+    public function getCurrencyCode()
     {
         $codes = [
             'DOP' => 'RDD', // Dominican Peso
@@ -877,8 +877,10 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
 
     /**
      * Get tracking response
+     *
+     * @return string
      */
-    public function getResponse(): string
+    public function getResponse()
     {
         $statuses = '';
         if ($this->_result instanceof Mage_Shipping_Model_Tracking_Result) {

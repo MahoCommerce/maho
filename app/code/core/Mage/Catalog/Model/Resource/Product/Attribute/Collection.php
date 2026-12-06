@@ -87,7 +87,7 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Collection extends Mage_Eav_
      *
      * @return $this
      */
-    public function removePriceFilter(): static
+    public function removePriceFilter()
     {
         return $this->addFieldToFilter('main_table.attribute_code', ['neq' => 'price']);
     }
@@ -97,7 +97,7 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Collection extends Mage_Eav_
      *
      * @return $this
      */
-    public function addDisplayInAdvancedSearchFilter(): static
+    public function addDisplayInAdvancedSearchFilter()
     {
         return $this->addFieldToFilter('additional_table.is_visible_in_advanced_search', 1);
     }
@@ -107,7 +107,7 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Collection extends Mage_Eav_
      *
      * @return $this
      */
-    public function addIsFilterableFilter(): static
+    public function addIsFilterableFilter()
     {
         return $this->addFieldToFilter('additional_table.is_filterable', ['gt' => 0]);
     }
@@ -117,7 +117,7 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Collection extends Mage_Eav_
      *
      * @return $this
      */
-    public function addIsFilterableInSearchFilter(): static
+    public function addIsFilterableInSearchFilter()
     {
         return $this->addFieldToFilter('additional_table.is_filterable_in_search', ['gt' => 0]);
     }
@@ -127,7 +127,7 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Collection extends Mage_Eav_
      *
      * @return $this
      */
-    public function addVisibleFilter(): static
+    public function addVisibleFilter()
     {
         return $this->addFieldToFilter('additional_table.is_visible', 1);
     }
@@ -137,7 +137,7 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Collection extends Mage_Eav_
      *
      * @return $this
      */
-    public function addIsSearchableFilter(): static
+    public function addIsSearchableFilter()
     {
         return $this->addFieldToFilter('additional_table.is_searchable', 1);
     }

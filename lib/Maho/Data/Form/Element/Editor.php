@@ -35,8 +35,11 @@ class Editor extends Textarea
         }
     }
 
+    /**
+     * @return string
+     */
     #[\Override]
-    public function getElementHtml(): string
+    public function getElementHtml()
     {
         $this->addClass('textarea');
         if ($this->isEnabled()) {
@@ -240,8 +243,9 @@ class Editor extends Textarea
      * If 'no_display' config option is set to true, the div will be invisible
      *
      * @param string $html HTML code to wrap
+     * @return string
      */
-    protected function _wrapIntoContainer($html): string
+    protected function _wrapIntoContainer($html)
     {
         if (!$this->getConfig('use_container')) {
             return $html;
@@ -278,8 +282,9 @@ class Editor extends Textarea
      * Translate string using defined helper
      *
      * @param string $string String to be translated
+     * @return string
      */
-    public function translate($string): string
+    public function translate($string)
     {
         $translator = $this->getConfig('translator');
         if ($translator && method_exists($translator, '__')) {

@@ -70,7 +70,7 @@ class Mage_Page_Helper_Layout extends Mage_Core_Helper_Abstract
      *
      * @return \Maho\DataObject|false
      */
-    public function getCurrentPageLayout(): \Maho\DataObject|false
+    public function getCurrentPageLayout()
     {
         if ($this->getLayout()->getBlock('root')
             && $this->getLayout()->getBlock('root')->getLayoutCode()

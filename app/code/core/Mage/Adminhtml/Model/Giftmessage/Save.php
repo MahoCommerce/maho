@@ -241,8 +241,9 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
      * Retrieve is gift message available for item (product)
      *
      * @param \Maho\DataObject $item
+     * @return bool
      */
-    public function isGiftMessagesAvailable($item): bool
+    public function isGiftMessagesAvailable($item)
     {
         return Mage::helper('giftmessage/message')->getIsMessagesAvailable(
             'item',

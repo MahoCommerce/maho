@@ -228,7 +228,7 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
      * @return $this
      */
     #[\Override]
-    public function setOrder($field, $direction = self::SORT_ORDER_DESC): static
+    public function setOrder($field, $direction = self::SORT_ORDER_DESC)
     {
         return parent::setOrder($this->_getSummaryOrderExpression($field), $direction);
     }
@@ -251,8 +251,9 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
      * addSummary() groups the select by main_table.tag_id
      *
      * @param string $field
+     * @return string
      */
-    protected function _getSummaryOrderExpression($field): string
+    protected function _getSummaryOrderExpression($field)
     {
         if ($this->getFlag('summary')
             && is_string($field)

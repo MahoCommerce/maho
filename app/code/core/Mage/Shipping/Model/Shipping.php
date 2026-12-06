@@ -37,8 +37,10 @@ class Mage_Shipping_Model_Shipping
 
     /**
      * Get shipping rate result model
+     *
+     * @return Mage_Shipping_Model_Rate_Result
      */
-    public function getResult(): Mage_Shipping_Model_Rate_Result
+    public function getResult()
     {
         if (empty($this->_result)) {
             $this->_result = Mage::getModel('shipping/rate_result');

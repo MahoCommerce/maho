@@ -28,9 +28,11 @@ class Mage_Adminhtml_Block_Tax_Rule_Edit extends Mage_Adminhtml_Block_Widget_For
 
     /**
      * Get Header text
+     *
+     * @return string
      */
     #[\Override]
-    public function getHeaderText(): string
+    public function getHeaderText()
     {
         if (Mage::registry('tax_rule')->getId()) {
             return Mage::helper('tax')->__('Edit Rule');
