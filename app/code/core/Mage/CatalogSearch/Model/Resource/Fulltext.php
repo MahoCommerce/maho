@@ -574,7 +574,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
      * @param string $field
      * @param string $backendType
      */
-    protected function _unifyField($field, $backendType = 'varchar'): string
+    protected function _unifyField($field, $backendType = 'varchar'): Maho\Db\Expr
     {
         $helper = Mage::getResourceHelper('catalogsearch');
 
