@@ -94,14 +94,21 @@ class Mage_Catalog_Service_Product_Option
         if ($option->getGroupByType() !== Option::OPTION_GROUP_SELECT && (float) $option->getData('price') < 0) {
             throw new Mage_Core_Exception_Input()->addError('price', Mage::helper('catalog')->__('Price must not be negative'));
         }
-        $saved = $this->write($product, $option, false);
-        // The option of the save is the last one, so the option instance of the product holds the ID of a new option
-        $option = $this->getById($saved, (int) ($option->getId() ?: $saved->getOptionInstance()->getId()));
         if ($storeId === Mage_Core_Model_App::ADMIN_STORE_ID) {
-            return $option;
+            return $this->writeAndLoad($product, $option);
         }
 
-        $this->saveTitles($option, $option->getValuesCollection()->getItems(), $storeId);
+        // A failed title write must not leave the new option, or a retry of the request adds it twice
+        $resource = Mage::getResourceSingleton('catalog/product_option');
+        $resource->beginTransaction();
+        try {
+            $option = $this->writeAndLoad($product, $option);
+            $this->saveTitles($option, $option->getValuesCollection()->getItems(), $storeId);
+            $resource->commit();
+        } catch (Throwable $e) {
+            $resource->rollBack();
+            throw $e;
+        }
         return $this->getById($product, (int) $option->getId());
     }
 
@@ -290,6 +297,13 @@ class Mage_Catalog_Service_Product_Option
             $resource->rollBack();
             throw $e;
         }
+    }
+
+    private function writeAndLoad(Product $product, Option $option): Option
+    {
+        $saved = $this->write($product, $option, false);
+        // The option of the save is the last one, so the option instance of the product holds the ID of a new option
+        return $this->getById($saved, (int) ($option->getId() ?: $saved->getOptionInstance()->getId()));
     }
 
     private function write(Product $product, Option $target, bool $delete): Product

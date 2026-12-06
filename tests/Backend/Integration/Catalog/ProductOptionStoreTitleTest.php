@@ -211,3 +211,27 @@ it('adds an option in a store view with its title as the default and the store v
 
     expect(optionStoreTitleRows('catalog/product_option_title', 'option_id', (int) $saved->getId()))->toBe([0 => 'Gravur', $this->storeId => 'Gravur']);
 });
+
+it('adds no option in a store view when the title write fails', function (): void {
+    $before = optionStoreTitleOptionIds($this->productId);
+    $registryKey = '_resource_singleton/catalog/product_option';
+    $resource = Mage::registry($registryKey);
+    Mage::unregister($registryKey);
+    Mage::register($registryKey, new class extends Mage_Catalog_Model_Resource_Product_Option {
+        #[\Override]
+        public function saveTitle(Mage_Catalog_Model_Product_Option $object): void
+        {
+            throw new RuntimeException('The title write failed');
+        }
+    });
+
+    try {
+        expect(fn() => $this->service->save(optionStoreTitleProduct($this->productId, $this->storeId), optionStoreTitleNew('Gravur')))
+            ->toThrow(RuntimeException::class, 'The title write failed');
+    } finally {
+        Mage::unregister($registryKey);
+        Mage::register($registryKey, $resource);
+    }
+
+    expect(optionStoreTitleOptionIds($this->productId))->toBe($before);
+});
