@@ -20,6 +20,7 @@ declare(strict_types=1);
  * @method bool hasCustomerGroupIds()
  * @method bool hasDiscountAmount()
  * @method bool hasWebsiteIds()
+ * @method Mage_Rule_Model_Resource_Abstract _getResource()
  */
 abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
 {
@@ -535,7 +536,7 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
     public function getWebsiteIds()
     {
         if (!$this->hasWebsiteIds()) {
-            $websiteIds = $this->_getResource()->getWebsiteIds($this->getId());
+            $websiteIds = $this->_getResource()->getWebsiteIds((int) $this->getId());
             $this->setData('website_ids', (array) $websiteIds);
         }
         $value = $this->getData('website_ids');
