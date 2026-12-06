@@ -47,10 +47,9 @@ class Mage_Adminhtml_Block_Newsletter_Queue_Edit extends Mage_Adminhtml_Block_Te
     }
 
     /**
-     * @return string
      * @throws Exception
      */
-    public function getSaveUrl()
+    public function getSaveUrl(): string
     {
         if ($this->getTemplateId()) {
             $params = ['template_id' => $this->getTemplateId()];
@@ -126,10 +125,8 @@ class Mage_Adminhtml_Block_Newsletter_Queue_Edit extends Mage_Adminhtml_Block_Te
 
     /**
      * Return preview action url for form
-     *
-     * @return string
      */
-    public function getPreviewUrl()
+    public function getPreviewUrl(): string
     {
         return $this->getUrl('*/*/preview');
     }

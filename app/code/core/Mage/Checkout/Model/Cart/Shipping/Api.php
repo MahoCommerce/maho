@@ -54,9 +54,8 @@ class Mage_Checkout_Model_Cart_Shipping_Api extends Mage_Checkout_Model_Api_Reso
      *
      * @param  int $quoteId
      * @param  int|string $store
-     * @return array
      */
-    public function getShippingMethodsList($quoteId, $store = null)
+    public function getShippingMethodsList($quoteId, $store = null): array
     {
         $quote = $this->_getQuote($quoteId, $store);
 

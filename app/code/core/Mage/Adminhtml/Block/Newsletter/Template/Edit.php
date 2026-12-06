@@ -258,20 +258,16 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit extends Mage_Adminhtml_Block
 
     /**
      * Return action url for form
-     *
-     * @return string
      */
-    public function getSaveUrl()
+    public function getSaveUrl(): string
     {
         return $this->getUrl('*/*/save');
     }
 
     /**
      * Return preview action url for form
-     *
-     * @return string
      */
-    public function getPreviewUrl()
+    public function getPreviewUrl(): string
     {
         return $this->getUrl('*/*/preview');
     }
@@ -288,10 +284,8 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit extends Mage_Adminhtml_Block
 
     /**
      * Return delete url for customer group
-     *
-     * @return string
      */
-    public function getDeleteUrl()
+    public function getDeleteUrl(): string
     {
         return $this->getUrl('*/*/delete', ['id' => $this->getRequest()->getParam('id')]);
     }

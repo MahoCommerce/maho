@@ -14,9 +14,8 @@ class Mage_Sales_Model_Convert_Quote extends \Maho\DataObject
      * Convert quote model to order model
      *
      * @param null|Mage_Sales_Model_Order  $order
-     * @return  Mage_Sales_Model_Order
      */
-    public function toOrder(Mage_Sales_Model_Quote $quote, $order = null)
+    public function toOrder(Mage_Sales_Model_Quote $quote, $order = null): Mage_Sales_Model_Order
     {
         if (!($order instanceof Mage_Sales_Model_Order)) {
             $order = Mage::getModel('sales/order');
@@ -37,9 +36,8 @@ class Mage_Sales_Model_Convert_Quote extends \Maho\DataObject
      * Convert quote address model to order
      *
      * @param   null|Mage_Sales_Model_Order $order
-     * @return  Mage_Sales_Model_Order
      */
-    public function addressToOrder(Mage_Sales_Model_Quote_Address $address, $order = null)
+    public function addressToOrder(Mage_Sales_Model_Quote_Address $address, $order = null): Mage_Sales_Model_Order
     {
         if (!($order instanceof Mage_Sales_Model_Order)) {
             $order = $this->toOrder($address->getQuote());
@@ -53,10 +51,8 @@ class Mage_Sales_Model_Convert_Quote extends \Maho\DataObject
 
     /**
      * Convert quote address to order address
-     *
-     * @return  Mage_Sales_Model_Order_Address
      */
-    public function addressToOrderAddress(Mage_Sales_Model_Quote_Address $address)
+    public function addressToOrderAddress(Mage_Sales_Model_Quote_Address $address): Mage_Sales_Model_Order_Address
     {
         $orderAddress = Mage::getModel('sales/order_address')
             ->setStoreId($address->getStoreId())
@@ -76,10 +72,8 @@ class Mage_Sales_Model_Convert_Quote extends \Maho\DataObject
 
     /**
      * Convert quote payment to order payment
-     *
-     * @return  Mage_Sales_Model_Order_Payment
      */
-    public function paymentToOrderPayment(Mage_Sales_Model_Quote_Payment $payment)
+    public function paymentToOrderPayment(Mage_Sales_Model_Quote_Payment $payment): Mage_Sales_Model_Order_Payment
     {
         $orderPayment = Mage::getModel('sales/order_payment')
             ->setStoreId($payment->getStoreId())
@@ -96,10 +90,8 @@ class Mage_Sales_Model_Convert_Quote extends \Maho\DataObject
 
     /**
      * Convert quote item to order item
-     *
-     * @return  Mage_Sales_Model_Order_Item
      */
-    public function itemToOrderItem(Mage_Sales_Model_Quote_Item_Abstract $item)
+    public function itemToOrderItem(Mage_Sales_Model_Quote_Item_Abstract $item): Mage_Sales_Model_Order_Item
     {
         $orderItem = Mage::getModel('sales/order_item')
             ->setStoreId($item->getStoreId())

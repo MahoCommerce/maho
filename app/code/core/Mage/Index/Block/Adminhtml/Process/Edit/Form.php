@@ -24,10 +24,7 @@ class Mage_Index_Block_Adminhtml_Process_Edit_Form extends Mage_Adminhtml_Block_
         return parent::_prepareForm();
     }
 
-    /**
-     * @return string
-     */
-    public function getActionUrl()
+    public function getActionUrl(): string
     {
         return $this->getUrl('adminhtml/process/save');
     }

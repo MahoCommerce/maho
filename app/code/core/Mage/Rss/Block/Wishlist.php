@@ -40,8 +40,8 @@ class Mage_Rss_Block_Wishlist extends Mage_Wishlist_Block_Abstract
     /**
      * Retrieve Wishlist model
      *
-     * @return Mage_Wishlist_Model_Wishlist
      * @throws Exception
+     * @return Mage_Wishlist_Model_Wishlist
      */
     #[\Override]
     protected function _getWishlist()
@@ -66,8 +66,8 @@ class Mage_Rss_Block_Wishlist extends Mage_Wishlist_Block_Abstract
     /**
      * Retrieve Customer instance
      *
-     * @return Mage_Customer_Model_Customer
      * @throws Exception
+     * @return Mage_Customer_Model_Customer
      */
     protected function _getCustomer()
     {
@@ -88,8 +88,8 @@ class Mage_Rss_Block_Wishlist extends Mage_Wishlist_Block_Abstract
     /**
      * Build wishlist rss feed title
      *
-     * @return string
      * @throws Exception
+     * @return string
      */
     protected function _getTitle()
     {

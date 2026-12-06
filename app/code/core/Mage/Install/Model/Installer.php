@@ -55,10 +55,8 @@ class Mage_Install_Model_Installer extends Maho\DataObject
 
     /**
      * Check server settings
-     *
-     * @return bool
      */
-    public function checkServer()
+    public function checkServer(): bool
     {
         try {
             Mage::getModel('install/installer_filesystem')->install();

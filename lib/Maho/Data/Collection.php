@@ -191,9 +191,8 @@ class Collection implements IteratorAggregate, Countable
      * Get current collection page
      *
      * @param  int $displacement
-     * @return int
      */
-    public function getCurPage($displacement = 0)
+    public function getCurPage($displacement = 0): int
     {
         if ($this->_curPage + $displacement <= 1) {
             return 1;
@@ -231,10 +230,8 @@ class Collection implements IteratorAggregate, Countable
 
     /**
      * Retrieve collection all items count
-     *
-     * @return int
      */
-    public function getSize()
+    public function getSize(): int
     {
         $this->load();
         $this->_totalRecords ??= count($this->getItems());
@@ -541,10 +538,8 @@ class Collection implements IteratorAggregate, Countable
 
     /**
      * Render sql select orders
-     *
-     * @return  Collection
      */
-    protected function _renderOrders()
+    protected function _renderOrders(): Collection
     {
         return $this;
     }

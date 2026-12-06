@@ -1188,9 +1188,8 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      *
      * @param   string $type
      * @param   string $moduleName
-     * @return  string
      */
-    public function getModuleDir($type, $moduleName)
+    public function getModuleDir($type, $moduleName): string
     {
         $codePool = (string) $this->getModuleConfig($moduleName)->codePool;
         $dir = $this->getOptions()->getCodeDir() . DS . $codePool . DS . uc_words($moduleName, DS);
@@ -1505,7 +1504,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * @param string $name
      * @return false|Mage_Core_Model_Config_Element
      */
-    public function getResourceConnectionConfig($name)
+    public function getResourceConnectionConfig($name): false|Mage_Core_Model_Config_Element
     {
         $config = $this->getResourceConfig($name);
         if ($config) {

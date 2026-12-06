@@ -72,10 +72,8 @@ class Mage_CatalogInventory_Model_Stock extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve items collection object with stock filter
-     *
-     * @return Mage_CatalogInventory_Model_Resource_Stock_Item_Collection
      */
-    public function getItemCollection()
+    public function getItemCollection(): Mage_CatalogInventory_Model_Resource_Stock_Item_Collection
     {
         return Mage::getResourceModel('cataloginventory/stock_item_collection')
             ->addStockFilter($this->getId());

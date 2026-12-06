@@ -32,10 +32,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Group extends Mage_Adm
         }
     }
 
-    /**
-     * @return string
-     */
-    public function getTabUrl()
+    public function getTabUrl(): string
     {
         return $this->getUrl('*/*/superGroup', ['_current' => true]);
     }

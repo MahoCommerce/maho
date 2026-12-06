@@ -46,8 +46,8 @@ class Mage_Customer_Model_Customer_Api extends Mage_Customer_Model_Api_Resource
      * Create new customer. A customer ID in the input is refused, see _prepareDataForCreate().
      *
      * @param array<string, mixed>|stdClass $customerData
-     * @return int
      * @throws Mage_Api_Exception
+     * @return int
      */
     public function create($customerData)
     {

@@ -227,11 +227,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Widget_Chooser extends Mage_Adminhtml
 
     /**
      * Adds additional parameter to URL for loading only products grid
-     *
-     * @return string
      */
     #[\Override]
-    public function getGridUrl()
+    public function getGridUrl(): string
     {
         return $this->getUrl('*/catalog_product_widget/chooser', [
             'products_grid' => true,

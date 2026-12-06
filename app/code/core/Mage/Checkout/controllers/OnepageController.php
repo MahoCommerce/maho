@@ -137,10 +137,8 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
 
     /**
      * Get one page checkout model
-     *
-     * @return Mage_Checkout_Model_Type_Onepage
      */
-    public function getOnepage()
+    public function getOnepage(): Mage_Checkout_Model_Type_Onepage
     {
         return Mage::getSingleton('checkout/type_onepage');
     }
@@ -205,11 +203,9 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
      *
      * This function is called from the reloadProgessBlock
      * function from the javascript
-     *
-     * @return string|null
      */
     #[Maho\Config\Route('/checkout/onepage/progress', name: 'checkout.onepage.progress', methods: ['GET'])]
-    public function progressAction()
+    public function progressAction(): ?string
     {
         // previous step should never be null. We always start with billing and go forward
         $prevStep = $this->getRequest()->getParam('prevStep', false);
@@ -593,11 +589,10 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
     /**
      * Create invoice
      *
-     * @return Mage_Sales_Model_Order_Invoice
      * @throws Mage_Core_Exception
      * @throws Mage_Payment_Model_Info_Exception
      */
-    protected function _initInvoice()
+    protected function _initInvoice(): Mage_Sales_Model_Order_Invoice
     {
         $items = [];
         foreach ($this->_getOrder()->getAllItems() as $item) {

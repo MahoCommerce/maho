@@ -300,11 +300,9 @@ class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_M
 
     /**
      * Entity attributes collection getter.
-     *
-     * @return Mage_Customer_Model_Resource_Attribute_Collection
      */
     #[\Override]
-    public function getAttributeCollection()
+    public function getAttributeCollection(): Mage_Customer_Model_Resource_Attribute_Collection
     {
         return Mage::getResourceModel('customer/attribute_collection');
     }

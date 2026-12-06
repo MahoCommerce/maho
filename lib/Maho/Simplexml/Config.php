@@ -292,10 +292,7 @@ class Config
         return $newChecksum === $cachedChecksum;
     }
 
-    /**
-     * @return bool
-     */
-    public function loadCache()
+    public function loadCache(): bool
     {
         if (!$this->validateCacheChecksum()) {
             return false;

@@ -48,10 +48,8 @@ abstract class Mage_Api2_Model_Auth_User_Abstract
 
     /**
      * Retrieve user type
-     *
-     * @return string
      */
-    abstract public function getType();
+    abstract public function getType(): string;
 
     /**
      * Retrieve user identifier
@@ -67,9 +65,8 @@ abstract class Mage_Api2_Model_Auth_User_Abstract
      * Set user identifier
      *
      * @param int $userId User identifier
-     * @return Mage_Api2_Model_Auth_User_Abstract
      */
-    public function setUserId($userId)
+    public function setUserId($userId): Mage_Api2_Model_Auth_User_Abstract
     {
         $this->_userId = $userId;
 

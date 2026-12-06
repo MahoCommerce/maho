@@ -115,7 +115,7 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      * @param mixed $data
      * @return $this
      */
-    public function setOrigData($key = null, $data = null)
+    public function setOrigData($key = null, $data = null): static
     {
         if (is_null($key)) {
             $this->_origData = $this->_data;
@@ -129,9 +129,8 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      * Compare object data with original data
      *
      * @param string $field
-     * @return boolean
      */
-    public function dataHasChangedFor($field)
+    public function dataHasChangedFor($field): bool
     {
         $newData = $this->getData($field);
         $origData = $this->getOrigData($field);
@@ -210,7 +209,7 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      * @return  $this
      */
     #[\Override]
-    public function setId($id)
+    public function setId($id): static
     {
         if ($this->getIdFieldName()) {
             $this->setData($this->getIdFieldName(), $id);
@@ -274,7 +273,7 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      *
      * @return array<string, static>
      */
-    protected function _getEventData()
+    protected function _getEventData(): array
     {
         return [
             'data_object'       => $this,
@@ -289,7 +288,7 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      * @param string|null $field
      * @return $this
      */
-    protected function _beforeLoad($id, $field = null)
+    protected function _beforeLoad($id, $field = null): static
     {
         $params = ['object' => $this, 'field' => $field, 'value' => $id];
         Mage::dispatchEvent('model_load_before', $params);
@@ -315,7 +314,7 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      *
      * @return $this
      */
-    public function afterLoad()
+    public function afterLoad(): static
     {
         $this->getResource()->afterLoad($this);
         $this->_afterLoad();
@@ -376,7 +375,7 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      *
      * @return $this
      */
-    public function afterCommitCallback()
+    public function afterCommitCallback(): static
     {
         $this->cleanModelCache();
         Mage::dispatchEvent('model_save_commit_after', ['object' => $this]);
@@ -448,7 +447,7 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      *
      * @return list<string>|false
      */
-    public function getCacheIdTags()
+    public function getCacheIdTags(): array|false
     {
         $tags = false;
         if ($this->getId() && $this->_cacheTag) {
@@ -469,7 +468,7 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      *
      * @return $this
      */
-    public function cleanModelCache()
+    public function cleanModelCache(): static
     {
         $tags = $this->getCacheTags();
         if ($tags !== false) {
@@ -496,7 +495,7 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      * @return $this
      * @throws Throwable
      */
-    public function delete()
+    public function delete(): static
     {
         $this->_getResource()->beginTransaction();
         try {
@@ -588,7 +587,7 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      *
      * @return $this
      */
-    final public function clearInstance()
+    final public function clearInstance(): static
     {
         $this->_clearReferences();
         Mage::dispatchEvent($this->_eventPrefix . '_clear', $this->_getEventData());
@@ -601,7 +600,7 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      *
      * @return $this
      */
-    protected function _clearReferences()
+    protected function _clearReferences(): static
     {
         return $this;
     }
@@ -611,7 +610,7 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      *
      * @return $this
      */
-    protected function _clearData()
+    protected function _clearData(): static
     {
         return $this;
     }

@@ -149,7 +149,7 @@ class Mage_Adminhtml_Block_Report_Sales_Coupons_Grid extends Mage_Adminhtml_Bloc
      * @return $this
      */
     #[\Override]
-    protected function _addCustomFilter($collection, $filterData)
+    protected function _addCustomFilter($collection, $filterData): static
     {
         if ($filterData->getPriceRuleType()) {
             $rulesList = $filterData->getData('rules_list');

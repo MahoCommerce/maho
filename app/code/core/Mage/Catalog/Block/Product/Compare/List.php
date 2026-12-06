@@ -138,10 +138,8 @@ class Mage_Catalog_Block_Product_Compare_List extends Mage_Catalog_Block_Product
 
     /**
      * Retrieve Print URL
-     *
-     * @return string
      */
-    public function getPrintUrl()
+    public function getPrintUrl(): string
     {
         return $this->getUrl('*/*/*', ['_current' => true, 'print' => 1]);
     }

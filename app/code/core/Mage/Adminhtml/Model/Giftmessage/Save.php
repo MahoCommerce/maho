@@ -304,10 +304,8 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
 
     /**
      * Retrieve session object
-     *
-     * @return Mage_Adminhtml_Model_Session_Quote
      */
-    protected function _getSession()
+    protected function _getSession(): Mage_Adminhtml_Model_Session_Quote
     {
         return Mage::getSingleton('adminhtml/session_quote');
     }

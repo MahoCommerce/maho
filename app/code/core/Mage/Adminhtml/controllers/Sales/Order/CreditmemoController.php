@@ -31,7 +31,7 @@ class Mage_Adminhtml_Sales_Order_CreditmemoController extends Mage_Adminhtml_Con
      * @return false|Mage_Sales_Model_Order_Invoice
      * @throws Mage_Core_Exception_NoSuchEntity when the order has no such invoice
      */
-    protected function _initInvoice($order)
+    protected function _initInvoice($order): false|Mage_Sales_Model_Order_Invoice
     {
         $invoiceId = (int) $this->getRequest()->getParam('invoice_id');
         return $invoiceId ? Mage::getService('sales/order_document')->requireInvoice($invoiceId, (int) $order->getId())->setOrder($order) : false;

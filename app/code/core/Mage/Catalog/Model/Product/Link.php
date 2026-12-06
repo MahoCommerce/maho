@@ -88,9 +88,8 @@ class Mage_Catalog_Model_Product_Link extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve linked product collection
-     * @return Mage_Catalog_Model_Resource_Product_Link_Product_Collection
      */
-    public function getProductCollection()
+    public function getProductCollection(): Mage_Catalog_Model_Resource_Product_Link_Product_Collection
     {
         return Mage::getResourceModel('catalog/product_link_product_collection')
             ->setLinkModel($this);
@@ -98,9 +97,8 @@ class Mage_Catalog_Model_Product_Link extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve link collection
-     * @return Mage_Catalog_Model_Resource_Product_Link_Collection
      */
-    public function getLinkCollection()
+    public function getLinkCollection(): Mage_Catalog_Model_Resource_Product_Link_Collection
     {
         return Mage::getResourceModel('catalog/product_link_collection')
             ->setLinkModel($this);

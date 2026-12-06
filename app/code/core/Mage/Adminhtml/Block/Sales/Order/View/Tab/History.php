@@ -224,10 +224,8 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_History extends Mage_Adminhtml_B
 
     /**
      * Get Tab Url
-     *
-     * @return string
      */
-    public function getTabUrl()
+    public function getTabUrl(): string
     {
         return $this->getUrl('*/*/commentsHistory', ['_current' => true]);
     }

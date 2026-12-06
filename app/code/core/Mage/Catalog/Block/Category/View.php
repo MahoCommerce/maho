@@ -203,10 +203,9 @@ class Mage_Catalog_Block_Category_View extends Mage_Core_Block_Template
     }
 
     /**
-     * @return string
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getRssLink()
+    public function getRssLink(): string
     {
         return Mage::getUrl(
             'rss/catalog/category',
@@ -271,10 +270,8 @@ class Mage_Catalog_Block_Category_View extends Mage_Core_Block_Template
     /**
      * Check if category display mode is "Static Block Only"
      * For anchor category with applied filter Static Block Only mode not allowed
-     *
-     * @return bool
      */
-    public function isContentMode()
+    public function isContentMode(): bool
     {
         $category = $this->getCurrentCategory();
         $res = false;

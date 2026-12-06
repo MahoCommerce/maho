@@ -55,10 +55,7 @@ class Mage_Adminhtml_Block_System_Config_Edit extends Mage_Adminhtml_Block_Widge
         return $this->getChildHtml('save_button');
     }
 
-    /**
-     * @return string
-     */
-    public function getSaveUrl()
+    public function getSaveUrl(): string
     {
         return $this->getUrl('*/*/save', ['_current' => true]);
     }

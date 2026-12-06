@@ -467,10 +467,8 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve website base currency code
-     *
-     * @return string
      */
-    public function getBaseCurrencyCode()
+    public function getBaseCurrencyCode(): string
     {
         if ($this->getConfig(Mage_Core_Model_Store::XML_PATH_PRICE_SCOPE)
             == Mage_Core_Model_Store::PRICE_SCOPE_GLOBAL

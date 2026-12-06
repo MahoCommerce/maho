@@ -139,11 +139,8 @@ class Mage_Adminhtml_Block_Sales_Creditmemo_Grid extends Mage_Adminhtml_Block_Wi
         return '';
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getGridUrl()
+    public function getGridUrl(): string
     {
         return $this->getUrl('*/*/*', ['_current' => true]);
     }

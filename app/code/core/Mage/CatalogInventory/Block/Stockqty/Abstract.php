@@ -57,20 +57,16 @@ abstract class Mage_CatalogInventory_Block_Stockqty_Abstract extends Mage_Core_B
 
     /**
      * Retrieve id of message placeholder in template
-     *
-     * @return string
      */
-    public function getPlaceholderId()
+    public function getPlaceholderId(): string
     {
         return 'stock-qty-' . $this->_getProduct()->getId();
     }
 
     /**
      * Retrieve visibility of stock qty message
-     *
-     * @return bool
      */
-    public function isMsgVisible()
+    public function isMsgVisible(): bool
     {
         return ($this->getStockQty() > 0 && $this->getStockQty() <= $this->getThresholdQty());
     }

@@ -176,7 +176,7 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
      *
      * @return $this
      */
-    protected function _initWebsites()
+    protected function _initWebsites(): static
     {
         foreach (Mage::app()->getWebsites(true) as $website) {
             $this->_websiteIdToCode[$website->getId()] = $website->getCode();
@@ -189,7 +189,7 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
      *
      * @return $this
      */
-    protected function _initStores()
+    protected function _initStores(): static
     {
         foreach (Mage::app()->getStores(true) as $store) {
             $this->_storeIdToCode[$store->getId()]      = $store->getCode();
@@ -232,10 +232,8 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
 
     /**
      * Initialize attribute option values.
-     *
-     * @return Mage_ImportExport_Model_Export_Entity_Abstract
      */
-    protected function _initAttrValues()
+    protected function _initAttrValues(): Mage_ImportExport_Model_Export_Entity_Abstract
     {
         foreach ($this->getAttributeCollection() as $attribute) {
             $this->_attributeValues[$attribute->getAttributeCode()] = $this->getAttributeOptions($attribute);
@@ -318,7 +316,7 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
      * @param int $errorRowNum Row number.
      * @return $this
      */
-    public function addRowError($errorCode, $errorRowNum)
+    public function addRowError($errorCode, $errorRowNum): static
     {
         $this->_errors[$errorCode][] = $errorRowNum + 1; // one added for human readability
         $this->_invalidRows[$errorRowNum] = true;
@@ -334,7 +332,7 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
      * @param string $message Message template
      * @return $this
      */
-    public function addMessageTemplate($errorCode, $message)
+    public function addMessageTemplate($errorCode, $message): static
     {
         $this->_messageTemplates[$errorCode] = $message;
 
@@ -359,10 +357,8 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
 
     /**
      * Clean up attribute collection.
-     *
-     * @return Mage_Eav_Model_Resource_Entity_Attribute_Collection
      */
-    public function filterAttributeCollection(Mage_Eav_Model_Resource_Entity_Attribute_Collection $collection)
+    public function filterAttributeCollection(Mage_Eav_Model_Resource_Entity_Attribute_Collection $collection): Mage_Eav_Model_Resource_Entity_Attribute_Collection
     {
         $collection->load();
 
@@ -376,10 +372,8 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
 
     /**
      * Entity attributes collection getter.
-     *
-     * @return Mage_Eav_Model_Resource_Entity_Attribute_Collection
      */
-    abstract public function getAttributeCollection();
+    abstract public function getAttributeCollection(): Mage_Eav_Model_Resource_Entity_Attribute_Collection;
 
     /**
      * Returns attributes all values in label-value or value-value pairs form. Labels are lower-cased.
@@ -417,9 +411,8 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
      * EAV entity type code getter.
      *
      * @abstract
-     * @return string
      */
-    abstract public function getEntityTypeCode();
+    abstract public function getEntityTypeCode(): string;
 
     /**
      * Entity type ID getter.
@@ -460,10 +453,8 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
 
     /**
      * Returns invalid rows count.
-     *
-     * @return int
      */
-    public function getInvalidRowsCount()
+    public function getInvalidRowsCount(): int
     {
         return count($this->_invalidRows);
     }
@@ -516,10 +507,8 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
 
     /**
      * Writer model setter.
-     *
-     * @return Mage_ImportExport_Model_Export_Entity_Abstract
      */
-    public function setWriter(Mage_ImportExport_Model_Export_Adapter_Abstract $writer)
+    public function setWriter(Mage_ImportExport_Model_Export_Adapter_Abstract $writer): Mage_ImportExport_Model_Export_Entity_Abstract
     {
         $this->_writer = $writer;
 

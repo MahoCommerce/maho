@@ -20,10 +20,8 @@ abstract class Mage_Sales_Model_Api2_Order_Item_Rest extends Mage_Sales_Model_Ap
 
     /**
      * Get order items list
-     *
-     * @return array
      */
-    protected function _retrieveCollection()
+    protected function _retrieveCollection(): array
     {
         $data = [];
         /** @var Mage_Sales_Model_Order_Item $item */
@@ -36,10 +34,8 @@ abstract class Mage_Sales_Model_Api2_Order_Item_Rest extends Mage_Sales_Model_Ap
     }
     /**
      * Retrieve order items collection
-     *
-     * @return Mage_Sales_Model_Resource_Order_Item_Collection
      */
-    protected function _getCollectionForRetrieve()
+    protected function _getCollectionForRetrieve(): Mage_Sales_Model_Resource_Order_Item_Collection
     {
         $order = $this->_loadOrderById(
             $this->getRequest()->getParam(self::PARAM_ORDER_ID),
@@ -57,9 +53,8 @@ abstract class Mage_Sales_Model_Api2_Order_Item_Rest extends Mage_Sales_Model_Ap
      *
      * @param int $id
      * @throws Mage_Api2_Exception
-     * @return Mage_Sales_Model_Order
      */
-    protected function _loadOrderById($id)
+    protected function _loadOrderById($id): Mage_Sales_Model_Order
     {
         /** @var Mage_Sales_Model_Order $order */
         $order = Mage::getModel('sales/order')->load($id);

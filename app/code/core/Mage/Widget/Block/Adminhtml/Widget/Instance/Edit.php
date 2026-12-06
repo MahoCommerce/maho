@@ -67,21 +67,17 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit extends Mage_Adminhtml_Bl
 
     /**
      * Return validation url for edit form
-     *
-     * @return string
      */
-    public function getValidationUrl()
+    public function getValidationUrl(): string
     {
         return $this->getUrl('*/*/validate', ['_current' => true]);
     }
 
     /**
      * Return form action url for edit form
-     *
-     * @return string
      */
     #[\Override]
-    public function getFormActionUrl()
+    public function getFormActionUrl(): string
     {
         return $this->getUrl('*/*/save', ['_current' => true, 'back' => null]);
     }

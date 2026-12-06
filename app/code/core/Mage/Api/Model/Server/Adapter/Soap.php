@@ -201,9 +201,8 @@ class Mage_Api_Model_Server_Adapter_Soap extends \Maho\DataObject implements Mag
      *
      * @param array $params
      * @param bool $withAuth
-     * @return string
      */
-    protected function getWsdlUrl($params = null, $withAuth = true)
+    protected function getWsdlUrl($params = null, $withAuth = true): string
     {
         $urlModel = Mage::getModel('core/url')
             ->setUseSession(false);

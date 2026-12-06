@@ -742,9 +742,8 @@ class Mage_Catalog_Model_Url
      * Retrieve product rewrite sufix for store
      *
      * @param int $storeId
-     * @return string
      */
-    public function getProductUrlSuffix($storeId)
+    public function getProductUrlSuffix($storeId): string
     {
         return Mage::helper('catalog/product')->getProductUrlSuffix($storeId);
     }
@@ -753,9 +752,8 @@ class Mage_Catalog_Model_Url
      * Retrieve category rewrite sufix for store
      *
      * @param int $storeId
-     * @return string
      */
-    public function getCategoryUrlSuffix($storeId)
+    public function getCategoryUrlSuffix($storeId): string
     {
         return Mage::helper('catalog/category')->getCategoryUrlSuffix($storeId);
     }
@@ -930,8 +928,8 @@ class Mage_Catalog_Model_Url
      * @param \Maho\DataObject|Mage_Catalog_Model_Product $product
      * @param \Maho\DataObject|Mage_Catalog_Model_Category $category
      * @param string $parentPath
-     * @return string
      * @throws Mage_Core_Exception
+     * @return string
      */
     public function generatePath($type = 'target', $product = null, $category = null, $parentPath = null)
     {

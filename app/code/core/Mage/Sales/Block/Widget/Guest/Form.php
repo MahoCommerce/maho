@@ -62,10 +62,8 @@ class Mage_Sales_Block_Widget_Guest_Form extends Mage_Core_Block_Template implem
 
     /**
      * Return quick search form action url
-     *
-     * @return string
      */
-    public function getActionUrl()
+    public function getActionUrl(): string
     {
         return $this->getUrl('sales/guest/view', ['_secure' => $this->_isSecure()]);
     }

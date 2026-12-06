@@ -60,10 +60,8 @@ class Mage_CurrencySymbol_Block_Adminhtml_System_Currencysymbol extends Mage_Adm
 
     /**
      * Returns URL for save action
-     *
-     * @return string
      */
-    public function getFormActionUrl()
+    public function getFormActionUrl(): string
     {
         return $this->getUrl('*/*/save');
     }

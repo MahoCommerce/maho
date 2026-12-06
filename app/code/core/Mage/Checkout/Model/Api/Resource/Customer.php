@@ -28,10 +28,9 @@ class Mage_Checkout_Model_Api_Resource_Customer extends Mage_Checkout_Model_Api_
 
     /**
      * @param int $customerId
-     * @return Mage_Customer_Model_Customer
      * @throws Mage_Api_Exception
      */
-    protected function _getCustomer($customerId)
+    protected function _getCustomer($customerId): Mage_Customer_Model_Customer
     {
         /** @var Mage_Customer_Model_Customer $customer */
         $customer = Mage::getModel('customer/customer')
@@ -47,9 +46,8 @@ class Mage_Checkout_Model_Api_Resource_Customer extends Mage_Checkout_Model_Api_
      * Get customer address by identifier
      *
      * @param   int $addressId
-     * @return  Mage_Customer_Model_Address
      */
-    protected function _getCustomerAddress($addressId)
+    protected function _getCustomerAddress($addressId): Mage_Customer_Model_Address
     {
         $address = Mage::getModel('customer/address')->load((int) $addressId);
         if (is_null($address->getId())) {
@@ -63,10 +61,7 @@ class Mage_Checkout_Model_Api_Resource_Customer extends Mage_Checkout_Model_Api_
         return $address;
     }
 
-    /**
-     * @return bool
-     */
-    public function prepareCustomerForQuote(Mage_Sales_Model_Quote $quote)
+    public function prepareCustomerForQuote(Mage_Sales_Model_Quote $quote): bool
     {
         $isNewCustomer = false;
         switch ($quote->getCheckoutMethod()) {

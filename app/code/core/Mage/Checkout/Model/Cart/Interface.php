@@ -16,25 +16,22 @@ interface Mage_Checkout_Model_Cart_Interface
      * Add product to shopping cart (quote)
      *
      * @param \Maho\DataObject|array<string, mixed>|int|float|numeric-string|null $requestInfo
-     * @return Mage_Checkout_Model_Cart_Interface
      */
-    public function addProduct(int|Mage_Catalog_Model_Product $productInfo, \Maho\DataObject|array|int|float|string|null $requestInfo = null);
+    public function addProduct(int|Mage_Catalog_Model_Product $productInfo, \Maho\DataObject|array|int|float|string|null $requestInfo = null): Mage_Checkout_Model_Cart_Interface;
 
     /**
      * Save cart
      *
      * @abstract
-     * @return Mage_Checkout_Model_Cart_Interface
      */
-    public function saveQuote();
+    public function saveQuote(): Mage_Checkout_Model_Cart_Interface;
 
     /**
      * Associate quote with the cart
      *
      * @abstract
-     * @return Mage_Checkout_Model_Cart_Interface
      */
-    public function setQuote(Mage_Sales_Model_Quote $quote);
+    public function setQuote(Mage_Sales_Model_Quote $quote): Mage_Checkout_Model_Cart_Interface;
 
     /**
      * Get quote object associated with cart

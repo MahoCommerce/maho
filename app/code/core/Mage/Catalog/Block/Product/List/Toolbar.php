@@ -124,10 +124,8 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Retrieve Catalog Config object
-     *
-     * @return Mage_Catalog_Model_Config
      */
-    protected function _getConfig()
+    protected function _getConfig(): Mage_Catalog_Model_Config
     {
         return Mage::getSingleton('catalog/config');
     }
@@ -762,10 +760,7 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
         return $collection->getPageSize() * ($collection->getCurPage() - 1) + $collection->count();
     }
 
-    /**
-     * @return int
-     */
-    public function getTotalNum()
+    public function getTotalNum(): int
     {
         return $this->getCollection()->getSize();
     }

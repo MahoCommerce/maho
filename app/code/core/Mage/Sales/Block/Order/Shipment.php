@@ -55,10 +55,8 @@ class Mage_Sales_Block_Order_Shipment extends Mage_Core_Block_Template
 
     /**
      * Return back url for logged in and guest users
-     *
-     * @return string
      */
-    public function getBackUrl()
+    public function getBackUrl(): string
     {
         if (Mage::getSingleton('customer/session')->isLoggedIn()) {
             return Mage::getUrl('*/*/history');
@@ -81,45 +79,40 @@ class Mage_Sales_Block_Order_Shipment extends Mage_Core_Block_Template
 
     /**
      * @param Mage_Sales_Model_Order $order
-     * @return string
      */
-    public function getInvoiceUrl($order)
+    public function getInvoiceUrl($order): string
     {
         return Mage::getUrl('*/*/invoice', ['order_id' => $order->getId()]);
     }
 
     /**
      * @param Mage_Sales_Model_Order $order
-     * @return string
      */
-    public function getViewUrl($order)
+    public function getViewUrl($order): string
     {
         return Mage::getUrl('*/*/view', ['order_id' => $order->getId()]);
     }
 
     /**
      * @param Mage_Sales_Model_Order $order
-     * @return string
      */
-    public function getCreditmemoUrl($order)
+    public function getCreditmemoUrl($order): string
     {
         return Mage::getUrl('*/*/creditmemo', ['order_id' => $order->getId()]);
     }
 
     /**
      * @param Mage_Sales_Model_Order_Shipment $shipment
-     * @return string
      */
-    public function getPrintShipmentUrl($shipment)
+    public function getPrintShipmentUrl($shipment): string
     {
         return Mage::getUrl('*/*/printShipment', ['shipment_id' => $shipment->getId()]);
     }
 
     /**
      * @param Mage_Sales_Model_Order $order
-     * @return string
      */
-    public function getPrintAllShipmentsUrl($order)
+    public function getPrintAllShipmentsUrl($order): string
     {
         return Mage::getUrl('*/*/printShipment', ['order_id' => $order->getId()]);
     }

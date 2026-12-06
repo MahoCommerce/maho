@@ -34,11 +34,9 @@ class Mage_Rss_Block_Catalog_Review extends Mage_Rss_Block_Abstract
 
     /**
      * Render XML response
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         $newUrl = Mage::getUrl('rss/catalog/review');
         $title = Mage::helper('rss')->__('Pending product review(s)');

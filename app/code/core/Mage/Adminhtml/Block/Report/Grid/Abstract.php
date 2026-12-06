@@ -320,7 +320,7 @@ class Mage_Adminhtml_Block_Report_Grid_Abstract extends Mage_Adminhtml_Block_Wid
      * @param \Maho\DataObject $filterData
      * @return $this
      */
-    protected function _addCustomFilter($collection, $filterData)
+    protected function _addCustomFilter($collection, $filterData): static
     {
         return $this;
     }

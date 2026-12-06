@@ -43,10 +43,8 @@ abstract class Mage_Adminhtml_Model_System_Config_Backend_Currency_Abstract exte
 
     /**
      * Retrieve Base Currency value for current scope
-     *
-     * @return string
      */
-    protected function _getCurrencyBase()
+    protected function _getCurrencyBase(): string
     {
         if (!$value = $this->getData('groups/options/fields/base/value')) {
             $value = Mage::getConfig()->getNode(
@@ -60,10 +58,8 @@ abstract class Mage_Adminhtml_Model_System_Config_Backend_Currency_Abstract exte
 
     /**
      * Retrieve Default desplay Currency value for current scope
-     *
-     * @return string
      */
-    protected function _getCurrencyDefault()
+    protected function _getCurrencyDefault(): string
     {
         if (!$value = $this->getData('groups/options/fields/default/value')) {
             $value = Mage::getConfig()->getNode(

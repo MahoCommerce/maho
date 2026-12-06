@@ -182,7 +182,7 @@ class Mage_Eav_Model_Attribute_Data_File extends Mage_Eav_Model_Attribute_Data_A
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function compactValue($value)
+    public function compactValue($value): static
     {
         if ($this->getIsAjaxRequest()) {
             return $this;

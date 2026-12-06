@@ -22,10 +22,8 @@ class Mage_Downloadable_Block_Checkout_Cart_Item_Renderer extends Mage_Checkout_
 
     /**
      * Return title of links section
-     *
-     * @return string
      */
-    public function getLinksTitle()
+    public function getLinksTitle(): string
     {
         return Mage::helper('downloadable/catalog_product_configuration')->getLinksTitle($this->getProduct());
     }

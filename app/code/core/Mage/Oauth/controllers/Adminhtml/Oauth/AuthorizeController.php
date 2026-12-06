@@ -227,10 +227,8 @@ class Mage_Oauth_Adminhtml_Oauth_AuthorizeController extends Mage_Adminhtml_Cont
     /**
      * Check is login data has empty login or pass
      * See Mage_Admin_Model_Session: there is no any error message if login or password is empty
-     *
-     * @return bool
      */
-    protected function _checkLoginIsEmpty()
+    protected function _checkLoginIsEmpty(): bool
     {
         $error = false;
         $action = $this->getRequest()->getActionName();

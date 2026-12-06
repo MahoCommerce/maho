@@ -146,9 +146,8 @@ class Mage_Adminhtml_Block_Cms_Page_Edit_Tab_Main extends Mage_Adminhtml_Block_W
      * Check permission for passed action
      *
      * @param string $action
-     * @return bool
      */
-    protected function _isAllowedAction($action)
+    protected function _isAllowedAction($action): bool
     {
         return Mage::getSingleton('admin/session')->isAllowed('cms/page/' . $action);
     }

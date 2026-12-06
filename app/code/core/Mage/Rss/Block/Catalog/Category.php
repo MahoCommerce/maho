@@ -29,13 +29,12 @@ class Mage_Rss_Block_Catalog_Category extends Mage_Rss_Block_Catalog_Abstract
     }
 
     /**
-     * @return string
      * @throws Mage_Core_Exception
      * @throws Mage_Core_Model_Store_Exception
      * @throws Exception
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         $categoryId = $this->getRequest()->getParam('cid');
         $storeId = $this->_getStoreId();

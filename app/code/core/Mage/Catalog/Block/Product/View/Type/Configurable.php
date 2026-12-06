@@ -19,10 +19,8 @@ class Mage_Catalog_Block_Product_View_Type_Configurable extends Mage_Catalog_Blo
 {
     /**
      * Get helper for calculation purposes
-     *
-     * @return Mage_Catalog_Helper_Product_Type_Composite
      */
-    protected function _getHelper()
+    protected function _getHelper(): Mage_Catalog_Helper_Product_Type_Composite
     {
         return $this->helper('catalog/product_type_composite');
     }
@@ -95,10 +93,8 @@ class Mage_Catalog_Block_Product_View_Type_Configurable extends Mage_Catalog_Blo
 
     /**
      * Composes configuration for js
-     *
-     * @return string
      */
-    public function getJsonConfig()
+    public function getJsonConfig(): string
     {
         $attributes = [];
         $options    = [];

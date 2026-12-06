@@ -258,8 +258,8 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
     /**
      * Get Indexer strategy object
      *
-     * @return Mage_Index_Model_Indexer_Abstract
      * @throws Mage_Core_Exception
+     * @return Mage_Index_Model_Indexer_Abstract
      */
     public function getIndexer()
     {
@@ -472,10 +472,8 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
 
     /**
      * Returns the named-lock service.
-     *
-     * @return Mage_Core_Model_Lock
      */
-    protected function _getLockInstance()
+    protected function _getLockInstance(): Mage_Core_Model_Lock
     {
         return Mage::getSingleton('core/lock');
     }
@@ -682,10 +680,8 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
 
     /**
      * Get unprocessed events collection
-     *
-     * @return Mage_Index_Model_Resource_Event_Collection
      */
-    public function getUnprocessedEventsCollection()
+    public function getUnprocessedEventsCollection(): Mage_Index_Model_Resource_Event_Collection
     {
         /** @var Mage_Index_Model_Resource_Event_Collection $eventsCollection */
         $eventsCollection = Mage::getResourceModel('index/event_collection');

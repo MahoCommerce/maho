@@ -77,7 +77,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      * @param  Mage_Eav_Model_Entity_Type | int $type
      * @return $this
      */
-    public function setEntityTypeFilter($type)
+    public function setEntityTypeFilter($type): static
     {
         if ($type instanceof Mage_Eav_Model_Entity_Type) {
             $additionalTable = $type->getAdditionalAttributeTable();
@@ -356,7 +356,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      * @return $this
      */
     #[\Override]
-    protected function _afterLoadData()
+    protected function _afterLoadData(): static
     {
         $this->_addSetInfo();
 

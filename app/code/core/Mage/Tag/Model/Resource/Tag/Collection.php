@@ -241,7 +241,7 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
      * @return $this
      */
     #[\Override]
-    public function addOrder($field, $direction = self::SORT_ORDER_DESC)
+    public function addOrder($field, $direction = self::SORT_ORDER_DESC): static
     {
         return parent::addOrder($this->_getSummaryOrderExpression($field), $direction);
     }

@@ -25,9 +25,8 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
      * @param int $errorCode
      * @param string $errorMessage
      * @param string $errorFile
-     * @return bool
      */
-    protected function handlePhpError($errorCode, $errorMessage, $errorFile, $errLine)
+    protected function handlePhpError($errorCode, $errorMessage, $errorFile, $errLine): bool
     {
         Mage::log($errorMessage . ' in ' . $errorFile . ' on line ' . $errLine, Mage::LOG_ERROR);
         if (in_array($errorCode, [E_ERROR, E_USER_ERROR, E_RECOVERABLE_ERROR])) {
@@ -38,30 +37,24 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
 
     /**
      * Retrieve webservice session
-     *
-     * @return Mage_Api_Model_Session
      */
-    protected function _getSession()
+    protected function _getSession(): Mage_Api_Model_Session
     {
         return Mage::getSingleton('api/session');
     }
 
     /**
      * Retrieve webservice configuration
-     *
-     * @return Mage_Api_Model_Config
      */
-    protected function _getConfig()
+    protected function _getConfig(): Mage_Api_Model_Config
     {
         return Mage::getSingleton('api/config');
     }
 
     /**
      * Retrieve webservice server
-     *
-     * @return Mage_Api_Model_Server
      */
-    protected function _getServer()
+    protected function _getServer(): Mage_Api_Model_Server
     {
         return Mage::getSingleton('api/server');
     }
@@ -70,9 +63,8 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
      * Start webservice session
      *
      * @param string $sessionId
-     * @return Mage_Api_Model_Server_Handler_Abstract
      */
-    protected function _startSession($sessionId = null)
+    protected function _startSession($sessionId = null): Mage_Api_Model_Server_Handler_Abstract
     {
         $this->_getSession()->setSessionId($sessionId);
         $this->_getSession()->init('api', 'api');
@@ -85,7 +77,7 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
      * @param stdClass|string|null $sessionId
      * @return $this
      */
-    protected function _instaLogin(&$sessionId)
+    protected function _instaLogin(&$sessionId): static
     {
         if ($sessionId === null && !empty($_SERVER['PHP_AUTH_USER']) && !empty($_SERVER['PHP_AUTH_PW'])) {
             $this->_getSession()->setIsInstaLogin();
@@ -99,9 +91,8 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
      *
      * @param   string $resource
      * @param   string $privilege
-     * @return  bool
      */
-    protected function _isAllowed($resource, $privilege = null)
+    protected function _isAllowed($resource, $privilege = null): bool
     {
         return $this->_getSession()->isAllowed($resource, $privilege);
     }
@@ -136,9 +127,8 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
      * @param string $faultName
      * @param string $resourceName
      * @param string $customMessage
-     * @return array
      */
-    protected function _faultAsArray($faultName, $resourceName = null, $customMessage = null)
+    protected function _faultAsArray($faultName, $resourceName = null, $customMessage = null): array
     {
         $faults = $this->_getConfig()->getFaults($resourceName);
         if (!isset($faults[$faultName]) && !is_null($resourceName)) {
@@ -157,10 +147,8 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
 
     /**
      * Start web service session
-     *
-     * @return string
      */
-    public function startSession()
+    public function startSession(): string
     {
         $this->_startSession();
         return $this->_getSession()->getSessionId();
@@ -552,9 +540,8 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
      * List of global faults
      *
      * @param  string $sessionId
-     * @return array
      */
-    public function globalFaults($sessionId)
+    public function globalFaults($sessionId): array
     {
         $this->_instaLogin($sessionId)
             ->_startSession($sessionId);

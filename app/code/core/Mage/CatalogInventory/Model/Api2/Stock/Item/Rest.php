@@ -38,10 +38,8 @@ abstract class Mage_CatalogInventory_Model_Api2_Stock_Item_Rest extends Mage_Cat
 
     /**
      * Retrieve stock items collection
-     *
-     * @return Mage_CatalogInventory_Model_Resource_Stock_Item_Collection
      */
-    protected function _getCollectionForRetrieve()
+    protected function _getCollectionForRetrieve(): Mage_CatalogInventory_Model_Resource_Stock_Item_Collection
     {
         /** @var Mage_CatalogInventory_Model_Resource_Stock_Item_Collection $collection */
         $collection = Mage::getResourceModel('cataloginventory/stock_item_collection');

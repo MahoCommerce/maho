@@ -91,7 +91,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Shipping_Method_Form extends Mage_
      *
      * @return Mage_Sales_Model_Quote_Address_Rate | false
      */
-    public function getActiveMethodRate()
+    public function getActiveMethodRate(): Mage_Sales_Model_Quote_Address_Rate|false
     {
         foreach ($this->getShippingRates() as $group) {
             foreach ($group as $rate) {

@@ -110,11 +110,9 @@ class Mage_Core_Model_Design_Config extends \Maho\Simplexml\Config
 
     /**
      * Load cache
-     *
-     * @return bool
      */
     #[\Override]
-    public function loadCache()
+    public function loadCache(): bool
     {
         if ($this->_canUseCache()) {
             return parent::loadCache();

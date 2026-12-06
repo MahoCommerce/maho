@@ -116,10 +116,8 @@ class Mage_Checkout_Block_Cart_Crosssell extends Mage_Catalog_Block_Product_Abst
 
     /**
      * Get last product ID that was added to cart and remove this information from session
-     *
-     * @return int|string|null
      */
-    protected function _getLastAddedProductId()
+    protected function _getLastAddedProductId(): int|string|null
     {
         return Mage::getSingleton('checkout/session')->getLastAddedProductId(true);
     }

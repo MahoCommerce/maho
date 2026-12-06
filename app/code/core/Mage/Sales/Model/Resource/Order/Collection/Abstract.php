@@ -35,7 +35,7 @@ abstract class Mage_Sales_Model_Resource_Order_Collection_Abstract extends Mage_
      * @param Mage_Sales_Model_Order $order
      * @return $this
      */
-    public function setSalesOrder($order)
+    public function setSalesOrder($order): static
     {
         $this->_salesOrder = $order;
         if ($this->_eventPrefix && $this->_eventObject) {

@@ -241,7 +241,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      *
      * @return  $this
      */
-    public function setParentBlock(Mage_Core_Block_Abstract $block)
+    public function setParentBlock(Mage_Core_Block_Abstract $block): static
     {
         $this->_parentBlock = $block;
         return $this;
@@ -262,7 +262,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      *
      * @return  $this
      */
-    public function setLayout(Mage_Core_Model_Layout $layout)
+    public function setLayout(Mage_Core_Model_Layout $layout): static
     {
         $this->_layout = $layout;
         Mage::dispatchEvent('core_block_abstract_prepare_layout_before', ['block' => $this]);
@@ -295,6 +295,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
 
     /**
      * Check if block is using auto generated (Anonymous) name
+     *
      * @return bool
      */
     public function getIsAnonymous()
@@ -308,7 +309,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * @param  bool $flag
      * @return $this
      */
-    public function setIsAnonymous($flag)
+    public function setIsAnonymous($flag): static
     {
         $this->_isAnonymous = (bool) $flag;
         return $this;
@@ -330,7 +331,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * @param string $suffix
      * @return $this
      */
-    public function setAnonSuffix($suffix)
+    public function setAnonSuffix($suffix): static
     {
         $this->_anonSuffix = $suffix;
         return $this;
@@ -352,7 +353,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * @param string $alias
      * @return $this
      */
-    public function setBlockAlias($alias)
+    public function setBlockAlias($alias): static
     {
         $this->_alias = $alias;
         return $this;
@@ -364,7 +365,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * @param string $name
      * @return $this
      */
-    public function setNameInLayout($name)
+    public function setNameInLayout($name): static
     {
         if (!empty($this->_nameInLayout) && $this->getLayout()) {
             $this->getLayout()->unsetBlock($this->_nameInLayout)
@@ -406,7 +407,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * @param   Mage_Core_Block_Abstract $block
      * @return  $this
      */
-    public function setChild($alias, $block)
+    public function setChild($alias, $block): static
     {
         if (is_string($block)) {
             $block = $this->getLayout()->getBlock($block);
@@ -447,7 +448,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * @param  string $alias
      * @return $this
      */
-    public function unsetChild($alias)
+    public function unsetChild($alias): static
     {
         if (isset($this->_children[$alias])) {
             $block = $this->_children[$alias];
@@ -482,7 +483,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      *                                    layout puts each argument in its own element
      * @return $this
      */
-    public function unsetCallChild($alias, $callback, $result, $params)
+    public function unsetCallChild($alias, $callback, $result, $params): static
     {
         $args = func_get_args();
         $child = $this->getChild($alias);
@@ -507,7 +508,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      *
      * @return $this
      */
-    public function unsetChildren()
+    public function unsetChildren(): static
     {
         $this->_children = [];
         $this->_sortedChildren = [];
@@ -706,7 +707,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * @param bool $force force re-sort all children
      * @return $this
      */
-    public function sortChildren($force = false)
+    public function sortChildren($force = false): static
     {
         foreach ($this->_sortInstructions as $name => $list) {
             [$siblingName, $after, $exists] = $list;
@@ -753,7 +754,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * @param   string $alias
      * @return  $this
      */
-    public function append($block, $alias = '')
+    public function append($block, $alias = ''): static
     {
         $this->insert($block, '', true, $alias);
         return $this;
@@ -778,7 +779,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * @param string $groupName
      * @return $this
      */
-    public function addToParentGroup($groupName)
+    public function addToParentGroup($groupName): static
     {
         $this->getParentBlock()->addToChildGroup($groupName, $this);
         return $this;
@@ -852,7 +853,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * @param string $closeTag
      * @return $this
      */
-    public function setFrameTags($openTag, $closeTag = null)
+    public function setFrameTags($openTag, $closeTag = null): static
     {
         $this->_frameOpenTag = $openTag;
         if ($closeTag) {
@@ -941,20 +942,16 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
 
     /**
      * Returns url model class name
-     *
-     * @return string
      */
-    protected function _getUrlModelClass()
+    protected function _getUrlModelClass(): string
     {
         return 'core/url';
     }
 
     /**
      * Create and return url object
-     *
-     * @return Mage_Core_Model_Url
      */
-    protected function _getUrlModel()
+    protected function _getUrlModel(): Mage_Core_Model_Url
     {
         $model = Mage::getModel($this->_getUrlModelClass());
         assert($model instanceof \Mage_Core_Model_Url);
@@ -966,9 +963,8 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      *
      * @param   string $route
      * @param   RouteParams $params
-     * @return  string
      */
-    public function getUrl($route = '', $params = [])
+    public function getUrl($route = '', $params = []): string
     {
         return $this->_getUrlModel()->getUrl($route, $params);
     }
@@ -978,9 +974,8 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      *
      * @param   string $route
      * @param   RouteParams $params
-     * @return  string
      */
-    public function getUrlBase64($route = '', $params = [])
+    public function getUrlBase64($route = '', $params = []): string
     {
         return Mage::helper('core')->urlEncode($this->getUrl($route, $params));
     }
@@ -990,9 +985,8 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      *
      * @param   string $route
      * @param   RouteParams $params
-     * @return  string
      */
-    public function getUrlEncoded($route = '', $params = [])
+    public function getUrlEncoded($route = '', $params = []): string
     {
         return Mage::helper('core')->urlEncode($this->getUrl($route, $params));
     }
@@ -1003,9 +997,8 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * @param   string $file path to file in skin
      * @param   array{_area?: string, _package?: string, _theme?: string, _secure?: bool} $params the area, the
      *          design package and the theme to read the file from, and true for a secure URL
-     * @return  string
      */
-    public function getSkinUrl($file = null, array $params = [])
+    public function getSkinUrl($file = null, array $params = []): string
     {
         return Mage::getDesign()->getSkinUrl($file, $params);
     }
@@ -1028,7 +1021,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      *
      * @return  $this
      */
-    public function setMessagesBlock(Mage_Core_Block_Messages $block)
+    public function setMessagesBlock(Mage_Core_Block_Messages $block): static
     {
         $this->_messagesBlock = $block;
         return $this;
@@ -1065,9 +1058,8 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * @param string|int|DateTimeInterface|null $date
      * @param string $format
      * @param bool $withTime
-     * @return string
      */
-    public function formatDate($date = null, $format = Mage_Core_Model_Locale::FORMAT_TYPE_SHORT, $withTime = false)
+    public function formatDate($date = null, $format = Mage_Core_Model_Locale::FORMAT_TYPE_SHORT, $withTime = false): string
     {
         /** @var Mage_Core_Helper_Data $helper */
         $helper = $this->helper('core');
@@ -1164,7 +1156,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * @param Mage_Core_Helper_Abstract $helper
      * @return $this
      */
-    public function setTranslationHelper($helper)
+    public function setTranslationHelper($helper): static
     {
         if ($helper instanceof Mage_Core_Helper_Abstract) {
             $this->_translationHelper = $helper;
@@ -1247,9 +1239,8 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * Escape html entities in url
      *
      * @param string $data
-     * @return string
      */
-    public function escapeUrl($data)
+    public function escapeUrl($data): string
     {
         return $this->helper('core')->escapeUrl($data);
     }
@@ -1312,9 +1303,8 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
 
     /**
      * Get children blocks count
-     * @return int
      */
-    public function countChildren()
+    public function countChildren(): int
     {
         return count($this->_children);
     }
@@ -1365,7 +1355,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      *
      * @return array<int|string, mixed>
      */
-    public function getCacheTags()
+    public function getCacheTags(): array
     {
         $tagsCache = $this->_getApp()->loadCache($this->_getTagsCacheKey());
         if ($tagsCache) {
@@ -1386,7 +1376,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * @param string|array<int, string> $tag
      * @return $this
      */
-    public function addCacheTag($tag)
+    public function addCacheTag($tag): static
     {
         $tag = is_array($tag) ? $tag : [$tag];
         $tags = $this->hasData(self::CACHE_TAGS_DATA_KEY)
@@ -1400,7 +1390,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      *
      * @return $this
      */
-    public function addModelTags(Mage_Core_Model_Abstract $model)
+    public function addModelTags(Mage_Core_Model_Abstract $model): static
     {
         $cacheTags = $model->getCacheIdTags();
         if ($cacheTags !== false) {
@@ -1462,7 +1452,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * @param string $data
      * @return $this|false
      */
-    protected function _saveCache($data)
+    protected function _saveCache($data): static|false
     {
         if (is_null($this->getCacheLifetime()) || !$this->_getApp()->useCache(self::CACHE_GROUP)) {
             return false;
@@ -1494,9 +1484,8 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * Get cache key for tags
      *
      * @param string $cacheKey
-     * @return string
      */
-    protected function _getTagsCacheKey($cacheKey = null)
+    protected function _getTagsCacheKey($cacheKey = null): string
     {
         $cacheKey = empty($cacheKey) ? $this->getCacheKey() : $cacheKey;
         $cacheKey = md5($cacheKey . '_tags');

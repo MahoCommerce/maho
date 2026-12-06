@@ -169,10 +169,8 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Edit extends Mage_Adminhtml_Block_T
 
     /**
      * Retrieve Attribute Set Group Tree as JSON format
-     *
-     * @return string
      */
-    public function getGroupTreeJson()
+    public function getGroupTreeJson(): string
     {
         $items = [];
         $setId = $this->_getSetId();
@@ -243,10 +241,8 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Edit extends Mage_Adminhtml_Block_T
 
     /**
      * Retrieve Unused in Attribute Set Attribute Tree as JSON
-     *
-     * @return string
      */
-    public function getAttributeTreeJson()
+    public function getAttributeTreeJson(): string
     {
         $items = [];
         $setId = $this->_getSetId();

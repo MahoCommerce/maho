@@ -38,9 +38,8 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
      *
      * @param string $code
      * @param mixed $value
-     * @return Mage_Reports_Model_Resource_Report_Abstract
      */
-    protected function _setFlagData($code, $value = null)
+    protected function _setFlagData($code, $value = null): Mage_Reports_Model_Resource_Report_Abstract
     {
         $this->_getFlag()
             ->setReportFlagCode($code)
@@ -80,9 +79,8 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
      * Truncate table
      *
      * @param string $table
-     * @return Mage_Reports_Model_Resource_Report_Abstract
      */
-    protected function _truncateTable($table)
+    protected function _truncateTable($table): Mage_Reports_Model_Resource_Report_Abstract
     {
         if ($this->_getWriteAdapter()->getTransactionLevel() > 0) {
             $this->_getWriteAdapter()->delete($table);
@@ -102,7 +100,6 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
      * @param string|null $to
      * @param Maho\Db\Select|string|null $subSelect
      * @param bool $doNotUseTruncate
-     * @return Mage_Reports_Model_Resource_Report_Abstract
      */
     protected function _clearTableByDateRange(
         $table,
@@ -110,7 +107,7 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
         $to = null,
         $subSelect = null,
         $doNotUseTruncate = false,
-    ) {
+    ): Mage_Reports_Model_Resource_Report_Abstract {
         if ($from === null && $to === null && !$doNotUseTruncate) {
             $this->_truncateTable($table);
             return $this;
@@ -300,9 +297,8 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
      *
      * @param mixed $from
      * @param mixed $to
-     * @return Mage_Reports_Model_Resource_Report_Abstract
      */
-    protected function _checkDates(&$from, &$to)
+    protected function _checkDates(&$from, &$to): Mage_Reports_Model_Resource_Report_Abstract
     {
         if ($from !== null) {
             $from = Mage::app()->getLocale()->formatDateForDb($from);

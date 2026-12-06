@@ -47,18 +47,12 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
         $this->_init('review/review');
     }
 
-    /**
-     * @return Mage_Review_Model_Resource_Review_Product_Collection
-     */
-    public function getProductCollection()
+    public function getProductCollection(): Mage_Review_Model_Resource_Review_Product_Collection
     {
         return Mage::getResourceModel('review/review_product_collection');
     }
 
-    /**
-     * @return Mage_Review_Model_Resource_Review_Status_Collection
-     */
-    public function getStatusCollection()
+    public function getStatusCollection(): Mage_Review_Model_Resource_Review_Status_Collection
     {
         return Mage::getResourceModel('review/review_status_collection');
     }

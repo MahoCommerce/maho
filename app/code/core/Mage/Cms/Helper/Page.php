@@ -168,9 +168,8 @@ class Mage_Cms_Helper_Page extends Mage_Core_Helper_Abstract
      * Retrieve page direct URL
      *
      * @param string $pageId
-     * @return string|null
      */
-    public function getPageUrl($pageId = null)
+    public function getPageUrl($pageId = null): ?string
     {
         $page = Mage::getModel('cms/page');
         if (!is_null($pageId) && $pageId !== $page->getId()) {

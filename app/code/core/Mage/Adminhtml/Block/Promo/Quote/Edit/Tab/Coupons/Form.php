@@ -113,10 +113,8 @@ class Mage_Adminhtml_Block_Promo_Quote_Edit_Tab_Coupons_Form extends Mage_Adminh
 
     /**
      * Retrieve URL to Generate Action
-     *
-     * @return string
      */
-    public function getGenerateUrl()
+    public function getGenerateUrl(): string
     {
         return $this->getUrl('*/*/generate');
     }

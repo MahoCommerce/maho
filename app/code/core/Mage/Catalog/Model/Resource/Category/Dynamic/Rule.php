@@ -134,7 +134,7 @@ class Mage_Catalog_Model_Resource_Category_Dynamic_Rule extends Mage_Core_Model_
      * @return $this
      */
     #[\Override]
-    public function save(Mage_Core_Model_Abstract $rule)
+    public function save(Mage_Core_Model_Abstract $rule): static
     {
         $now = Mage::app()->getLocale()->formatDateForDb('now');
         $rule->setUpdatedAt($now);

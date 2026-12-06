@@ -34,10 +34,8 @@ class Mage_Wishlist_Block_Customer_Sharing extends Mage_Core_Block_Template
 
     /**
      * Retrieve Send Form Action URL
-     *
-     * @return string
      */
-    public function getSendUrl()
+    public function getSendUrl(): string
     {
         return $this->getUrl('*/*/send');
     }
@@ -61,10 +59,8 @@ class Mage_Wishlist_Block_Customer_Sharing extends Mage_Core_Block_Template
 
     /**
      * Retrieve back button url
-     *
-     * @return string
      */
-    public function getBackUrl()
+    public function getBackUrl(): string
     {
         return $this->getUrl('*/*/index');
     }

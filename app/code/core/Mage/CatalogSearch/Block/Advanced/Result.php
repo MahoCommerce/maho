@@ -77,10 +77,7 @@ class Mage_CatalogSearch_Block_Advanced_Result extends Mage_Core_Block_Template
         return $this->getSearchModel()->getProductCollection();
     }
 
-    /**
-     * @return Mage_CatalogSearch_Model_Advanced|Mage_Core_Model_Abstract
-     */
-    public function getSearchModel()
+    public function getSearchModel(): Mage_CatalogSearch_Model_Advanced|Mage_Core_Model_Abstract
     {
         return Mage::getSingleton('catalogsearch/advanced');
     }
@@ -106,10 +103,9 @@ class Mage_CatalogSearch_Block_Advanced_Result extends Mage_Core_Block_Template
     }
 
     /**
-     * @return string
      * @throws Exception
      */
-    public function getFormUrl()
+    public function getFormUrl(): string
     {
         return Mage::getModel('core/url')
             ->setQueryParams($this->getRequest()->getQuery())

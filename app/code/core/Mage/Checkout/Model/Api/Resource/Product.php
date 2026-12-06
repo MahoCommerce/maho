@@ -27,9 +27,8 @@ class Mage_Checkout_Model_Api_Resource_Product extends Mage_Checkout_Model_Api_R
      * @param  int|string $productId (SKU or ID)
      * @param  int|string $store
      * @param  string $identifierType
-     * @return Mage_Catalog_Model_Product
      */
-    protected function _getProduct($productId, $store = null, $identifierType = null)
+    protected function _getProduct($productId, $store = null, $identifierType = null): Mage_Catalog_Model_Product
     {
         return Mage::helper('catalog/product')->getProduct(
             $productId,
@@ -42,9 +41,8 @@ class Mage_Checkout_Model_Api_Resource_Product extends Mage_Checkout_Model_Api_R
      * Get request for product add to cart procedure
      *
      * @param   mixed $requestInfo
-     * @return \Maho\DataObject
      */
-    protected function _getProductRequest($requestInfo)
+    protected function _getProductRequest($requestInfo): \Maho\DataObject
     {
         if ($requestInfo instanceof \Maho\DataObject) {
             $request = $requestInfo;
@@ -64,8 +62,8 @@ class Mage_Checkout_Model_Api_Resource_Product extends Mage_Checkout_Model_Api_R
     /**
      * Get QuoteItem by Product and request info
      *
-     * @return Mage_Sales_Model_Quote_Item
      * @throw Mage_Core_Exception
+     * @return Mage_Sales_Model_Quote_Item
      */
     protected function _getQuoteItemByProduct(
         Mage_Sales_Model_Quote $quote,

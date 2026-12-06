@@ -184,7 +184,7 @@ class Mage_Sales_Billing_AgreementController extends Mage_Core_Controller_Front_
      *
      * @return Mage_Sales_Model_Billing_Agreement|false
      */
-    protected function _initAgreement()
+    protected function _initAgreement(): Mage_Sales_Model_Billing_Agreement|false
     {
         $agreementId = $this->getRequest()->getParam('agreement');
         $billingAgreement = false;
@@ -203,10 +203,8 @@ class Mage_Sales_Billing_AgreementController extends Mage_Core_Controller_Front_
 
     /**
      * Retrieve customer session model
-     *
-     * @return Mage_Customer_Model_Session
      */
-    protected function _getSession()
+    protected function _getSession(): Mage_Customer_Model_Session
     {
         return Mage::getSingleton('customer/session');
     }

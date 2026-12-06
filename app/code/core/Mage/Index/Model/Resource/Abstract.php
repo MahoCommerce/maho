@@ -63,10 +63,8 @@ abstract class Mage_Index_Model_Resource_Abstract extends Mage_Core_Model_Resour
 
     /**
      * Reindex all
-     *
-     * @return Mage_Index_Model_Resource_Abstract
      */
-    public function reindexAll()
+    public function reindexAll(): Mage_Index_Model_Resource_Abstract
     {
         $this->useIdxTable(true);
         return $this;
@@ -103,10 +101,8 @@ abstract class Mage_Index_Model_Resource_Abstract extends Mage_Core_Model_Resour
     /**
      * Make the main table equal to the index table. Only the rows that differ are written,
      * so a full reindex of a catalog that did not change writes almost nothing.
-     *
-     * @return Mage_Index_Model_Resource_Abstract
      */
-    public function syncData()
+    public function syncData(): Mage_Index_Model_Resource_Abstract
     {
         $adapter   = $this->_getWriteAdapter();
         $mainTable = $this->getMainTable();
@@ -170,10 +166,8 @@ abstract class Mage_Index_Model_Resource_Abstract extends Mage_Core_Model_Resour
 
     /**
      * Replace all rows of the main table with the rows of the index table
-     *
-     * @return Mage_Index_Model_Resource_Abstract
      */
-    protected function _replaceData()
+    protected function _replaceData(): Mage_Index_Model_Resource_Abstract
     {
         $this->beginTransaction();
         try {
@@ -196,9 +190,8 @@ abstract class Mage_Index_Model_Resource_Abstract extends Mage_Core_Model_Resour
      * @param string $sourceTable
      * @param string $destTable
      * @param bool $readToIndex data migration direction (true - read=>index, false - index=>read)
-     * @return Mage_Index_Model_Resource_Abstract
      */
-    public function insertFromTable($sourceTable, $destTable, $readToIndex = true)
+    public function insertFromTable($sourceTable, $destTable, $readToIndex = true): Mage_Index_Model_Resource_Abstract
     {
         if ($readToIndex) {
             $sourceColumns = array_keys($this->_getReadAdapter()->describeTable($sourceTable));
@@ -300,10 +293,8 @@ abstract class Mage_Index_Model_Resource_Abstract extends Mage_Core_Model_Resour
 
     /**
      * Disable Main Table keys
-     *
-     * @return Mage_Index_Model_Resource_Abstract
      */
-    public function disableTableKeys()
+    public function disableTableKeys(): Mage_Index_Model_Resource_Abstract
     {
         if ($this->useDisableKeys()) {
             $this->_getWriteAdapter()->disableTableKeys($this->getMainTable());
@@ -313,10 +304,8 @@ abstract class Mage_Index_Model_Resource_Abstract extends Mage_Core_Model_Resour
 
     /**
      * Enable Main Table keys
-     *
-     * @return Mage_Index_Model_Resource_Abstract
      */
-    public function enableTableKeys()
+    public function enableTableKeys(): Mage_Index_Model_Resource_Abstract
     {
         if ($this->useDisableKeys()) {
             $this->_getWriteAdapter()->enableTableKeys($this->getMainTable());

@@ -121,9 +121,8 @@ abstract class Mage_Core_Controller_Varien_Action
 
     /**
      * @param string $action
-     * @return bool
      */
-    public function hasAction($action)
+    public function hasAction($action): bool
     {
         return method_exists($this, $this->getActionMethodName($action));
     }
@@ -169,7 +168,7 @@ abstract class Mage_Core_Controller_Varien_Action
      * @param   string $flag
      * @return  $this
      */
-    public function setFlag($action, $flag, bool $value)
+    public function setFlag($action, $flag, bool $value): static
     {
         if ($action === '') {
             $action = $this->getRequest()->getActionName() ?? '';
@@ -183,9 +182,8 @@ abstract class Mage_Core_Controller_Varien_Action
      * current module
      *
      * @param   string $delimiter
-     * @return  string
      */
-    public function getFullActionName($delimiter = '_')
+    public function getFullActionName($delimiter = '_'): string
     {
         return $this->getRequest()->getRequestedRouteName() . $delimiter
             . $this->getRequest()->getRequestedControllerName() . $delimiter
@@ -194,10 +192,8 @@ abstract class Mage_Core_Controller_Varien_Action
 
     /**
      * Retrieve current layout object
-     *
-     * @return Mage_Core_Model_Layout
      */
-    public function getLayout()
+    public function getLayout(): Mage_Core_Model_Layout
     {
         return Mage::getSingleton('core/layout');
     }
@@ -240,7 +236,7 @@ abstract class Mage_Core_Controller_Varien_Action
      * @return $this
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function addActionLayoutHandles()
+    public function addActionLayoutHandles(): static
     {
         $update = $this->getLayout()->getUpdate();
 
@@ -263,7 +259,7 @@ abstract class Mage_Core_Controller_Varien_Action
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function loadLayoutUpdates()
+    public function loadLayoutUpdates(): static
     {
         $profilerKey = self::PROFILER_KEY . '.' . $this->getFullActionName();
 
@@ -284,7 +280,7 @@ abstract class Mage_Core_Controller_Varien_Action
     /**
      * @return $this
      */
-    public function generateLayoutXml()
+    public function generateLayoutXml(): static
     {
         $profilerKey = self::PROFILER_KEY . '.' . $this->getFullActionName();
         // dispatch event for adding text layouts
@@ -306,7 +302,7 @@ abstract class Mage_Core_Controller_Varien_Action
     /**
      * @return $this
      */
-    public function generateLayoutBlocks()
+    public function generateLayoutBlocks(): static
     {
         $profilerKey = self::PROFILER_KEY . '.' . $this->getFullActionName();
         // dispatch event for adding xml layout elements
@@ -441,9 +437,8 @@ abstract class Mage_Core_Controller_Varien_Action
      * Retrieve action method name
      *
      * @param string $action
-     * @return string
      */
-    public function getActionMethodName($action)
+    public function getActionMethodName($action): string
     {
         return $action . 'Action';
     }
@@ -622,7 +617,7 @@ abstract class Mage_Core_Controller_Varien_Action
      * @param   string $url
      * @return  $this
      */
-    protected function _redirectUrl($url)
+    protected function _redirectUrl($url): static
     {
         $this->getResponse()->setRedirect($url);
         return $this;
@@ -635,7 +630,7 @@ abstract class Mage_Core_Controller_Varien_Action
      * @param   RouteParams $arguments
      * @return  $this
      */
-    protected function _redirect($path, $arguments = [])
+    protected function _redirect($path, $arguments = []): static
     {
         return $this->setRedirectWithCookieCheck($path, $arguments);
     }
@@ -645,7 +640,7 @@ abstract class Mage_Core_Controller_Varien_Action
      * @param   RouteParams $arguments
      * @return  $this
      */
-    public function setRedirectWithCookieCheck($path, array $arguments = [])
+    public function setRedirectWithCookieCheck($path, array $arguments = []): static
     {
         $this->getResponse()->setRedirect(Mage::getUrl($path, $arguments));
         return $this;
@@ -657,7 +652,7 @@ abstract class Mage_Core_Controller_Varien_Action
      * @param string $defaultUrl
      * @return $this
      */
-    protected function _redirectSuccess($defaultUrl)
+    protected function _redirectSuccess($defaultUrl): static
     {
         $successUrl = $this->getRequest()->getParam(self::PARAM_NAME_SUCCESS_URL);
         if (empty($successUrl)) {
@@ -676,7 +671,7 @@ abstract class Mage_Core_Controller_Varien_Action
      * @param string $defaultUrl
      * @return  $this
      */
-    protected function _redirectError($defaultUrl)
+    protected function _redirectError($defaultUrl): static
     {
         $errorUrl = $this->getRequest()->getParam(self::PARAM_NAME_ERROR_URL);
         if (empty($errorUrl)) {
@@ -695,7 +690,7 @@ abstract class Mage_Core_Controller_Varien_Action
      * @param   string $defaultUrl
      * @return  $this
      */
-    protected function _redirectReferer($defaultUrl = null)
+    protected function _redirectReferer($defaultUrl = null): static
     {
         $refererUrl = $this->_getRefererUrl();
         if (empty($refererUrl)) {
@@ -733,9 +728,8 @@ abstract class Mage_Core_Controller_Varien_Action
      * Check url to be used as internal
      *
      * @param   string $url
-     * @return  bool
      */
-    protected function _isUrlInternal($url)
+    protected function _isUrlInternal($url): bool
     {
         return Mage::helper('core/url')->isInternalUrl((string) $url);
     }
@@ -784,7 +778,7 @@ abstract class Mage_Core_Controller_Varien_Action
      *
      * @return bool true if rewrite happened
      */
-    protected function _rewrite()
+    protected function _rewrite(): bool
     {
         $route = $this->getRequest()->getRouteName();
         $controller = $this->getRequest()->getControllerName();
@@ -819,10 +813,8 @@ abstract class Mage_Core_Controller_Varien_Action
 
     /**
      * Validate Form Key
-     *
-     * @return bool
      */
-    protected function _validateFormKey()
+    protected function _validateFormKey(): bool
     {
         $formKey = $this->getRequest()->getParam('form_key');
         if (!is_string($formKey) || $formKey === '') {
@@ -849,7 +841,7 @@ abstract class Mage_Core_Controller_Varien_Action
      * @param bool $resetIfExists
      * @return $this
      */
-    protected function _title($text = null, $resetIfExists = true)
+    protected function _title($text = null, $resetIfExists = true): static
     {
         if (is_string($text)) {
             $this->_titles[] = $text;

@@ -187,22 +187,18 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
 
     /**
      * Getter for rule conditions collection
-     *
-     * @return Mage_CatalogRule_Model_Rule_Condition_Combine
      */
     #[\Override]
-    public function getConditionsInstance()
+    public function getConditionsInstance(): Mage_CatalogRule_Model_Rule_Condition_Combine
     {
         return Mage::getModel('catalogrule/rule_condition_combine');
     }
 
     /**
      * Getter for rule actions collection
-     *
-     * @return Mage_CatalogRule_Model_Rule_Action_Collection
      */
     #[\Override]
-    public function getActionsInstance()
+    public function getActionsInstance(): Mage_CatalogRule_Model_Rule_Action_Collection
     {
         return Mage::getModel('catalogrule/rule_action_collection');
     }

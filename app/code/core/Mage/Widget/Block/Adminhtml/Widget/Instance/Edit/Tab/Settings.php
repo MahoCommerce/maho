@@ -121,10 +121,8 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Settings extends Mage
 
     /**
      * Return url for continue button
-     *
-     * @return string
      */
-    public function getContinueUrl()
+    public function getContinueUrl(): string
     {
         return $this->getUrl('*/*/*', [
             '_current'  => true,

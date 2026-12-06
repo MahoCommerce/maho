@@ -272,10 +272,8 @@ class Mage_Adminhtml_Block_Widget_Form_Element_Dependence extends Mage_Adminhtml
 
     /**
      * Field dependencies JSON map generator
-     *
-     * @return string
      */
-    protected function _getDependsJson()
+    protected function _getDependsJson(): string
     {
         return Mage::helper('core')->jsonEncode($this->_depends);
     }

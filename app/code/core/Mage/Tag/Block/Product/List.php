@@ -76,10 +76,7 @@ class Mage_Tag_Block_Product_List extends Mage_Core_Block_Template
         return parent::_beforeToHtml();
     }
 
-    /**
-     * @return string
-     */
-    public function getFormAction()
+    public function getFormAction(): string
     {
         return Mage::getUrl('tag/index/save', [
             'product' => $this->getProductId(),

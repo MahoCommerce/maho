@@ -34,10 +34,8 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
 
     /**
      * Get shopping cart resource model
-     *
-     * @return Mage_Checkout_Model_Resource_Cart
      */
-    protected function _getResource()
+    protected function _getResource(): Mage_Checkout_Model_Resource_Cart
     {
         return Mage::getResourceSingleton('checkout/cart');
     }
@@ -49,20 +47,16 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
 
     /**
      * Retrieve checkout session model
-     *
-     * @return Mage_Checkout_Model_Session
      */
-    public function getCheckoutSession()
+    public function getCheckoutSession(): Mage_Checkout_Model_Session
     {
         return Mage::getSingleton('checkout/session');
     }
 
     /**
      * Retrieve customer session model
-     *
-     * @return Mage_Customer_Model_Session
      */
-    public function getCustomerSession()
+    public function getCustomerSession(): Mage_Customer_Model_Session
     {
         return Mage::getSingleton('customer/session');
     }
@@ -181,9 +175,8 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
      * Get product object based on requested product information
      *
      * @param   mixed $productInfo
-     * @return  Mage_Catalog_Model_Product
      */
-    protected function _getProduct($productInfo)
+    protected function _getProduct($productInfo): Mage_Catalog_Model_Product
     {
         if ($productInfo instanceof Mage_Catalog_Model_Product) {
             return $productInfo;
@@ -195,9 +188,8 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
      * Get request for product add to cart procedure
      *
      * @param   mixed $requestInfo
-     * @return \Maho\DataObject
      */
-    protected function _getProductRequest($requestInfo)
+    protected function _getProductRequest($requestInfo): \Maho\DataObject
     {
         if ($requestInfo instanceof \Maho\DataObject) {
             $request = $requestInfo;

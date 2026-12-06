@@ -42,7 +42,7 @@ abstract class Mage_Sales_Model_Resource_Collection_Abstract extends Mage_Core_M
      * @param string $attribute
      * @return $this
      */
-    public function addAttributeToSelect($attribute)
+    public function addAttributeToSelect($attribute): static
     {
         $this->addFieldToSelect($this->_attributeToField($attribute));
         return $this;
@@ -68,7 +68,7 @@ abstract class Mage_Sales_Model_Resource_Collection_Abstract extends Mage_Core_M
      * @param string $dir
      * @return $this
      */
-    public function addAttributeToSort($attribute, $dir = 'asc')
+    public function addAttributeToSort($attribute, $dir = 'asc'): static
     {
         $this->addOrder($this->_attributeToField($attribute), $dir);
         return $this;
@@ -82,7 +82,7 @@ abstract class Mage_Sales_Model_Resource_Collection_Abstract extends Mage_Core_M
      * @param int $pageSize
      * @return $this
      */
-    public function setPage($pageNum, $pageSize)
+    public function setPage($pageNum, $pageSize): static
     {
         $this->setCurPage($pageNum)
             ->setPageSize($pageSize);
@@ -137,7 +137,7 @@ abstract class Mage_Sales_Model_Resource_Collection_Abstract extends Mage_Core_M
      * @param int $storeId
      * @return $this
      */
-    public function joinAttribute($alias, $attribute, $bind, $filter = null, $joinType = 'inner', $storeId = null)
+    public function joinAttribute($alias, $attribute, $bind, $filter = null, $joinType = 'inner', $storeId = null): static
     {
         return $this;
     }

@@ -7,6 +7,8 @@
  * SPDX-License-Identifier: OSL-3.0
  */
 
+declare(strict_types=1);
+
 namespace Maho\Filter\Template\Tokenizer;
 
 abstract class AbstractTokenizer
@@ -54,10 +56,8 @@ abstract class AbstractTokenizer
 
     /**
      * Return current char
-     *
-     * @return string
      */
-    public function char()
+    public function char(): string
     {
         return $this->_string[$this->_currentIndex];
     }
@@ -81,10 +81,8 @@ abstract class AbstractTokenizer
 
     /**
      * Return true if current char is white-space
-     *
-     * @return boolean
      */
-    public function isWhiteSpace()
+    public function isWhiteSpace(): bool
     {
         $char = $this->char();
         return trim($char) != $char;

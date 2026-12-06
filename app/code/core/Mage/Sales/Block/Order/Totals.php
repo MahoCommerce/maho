@@ -78,7 +78,7 @@ class Mage_Sales_Block_Order_Totals extends Mage_Core_Block_Template
      *
      * @return $this
      */
-    protected function _initTotals()
+    protected function _initTotals(): static
     {
         $source = $this->getSource();
 

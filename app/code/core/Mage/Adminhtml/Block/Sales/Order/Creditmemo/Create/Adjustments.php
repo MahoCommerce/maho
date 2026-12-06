@@ -62,6 +62,7 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_Create_Adjustments extends Mag
 
     /**
      * Get label for shipping total based on configuration settings
+     *
      * @return string
      */
     public function getShippingLabel()

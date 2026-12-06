@@ -411,10 +411,8 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve template processor for catalog content
-     *
-     * @return \Maho\Filter\Template
      */
-    public function getPageTemplateProcessor()
+    public function getPageTemplateProcessor(): \Maho\Filter\Template
     {
         $model = (string) Mage::getConfig()->getNode(self::XML_PATH_CONTENT_TEMPLATE_FILTER);
         $model = Mage::getModel($model);

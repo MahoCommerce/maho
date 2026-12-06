@@ -970,11 +970,9 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
 
     /**
      * Entity attributes collection getter.
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Attribute_Collection
      */
     #[\Override]
-    public function getAttributeCollection()
+    public function getAttributeCollection(): Mage_Catalog_Model_Resource_Product_Attribute_Collection
     {
         return Mage::getResourceModel('catalog/product_attribute_collection');
     }

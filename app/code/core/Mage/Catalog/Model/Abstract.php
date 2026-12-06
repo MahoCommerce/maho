@@ -67,7 +67,7 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
      * @param string $attributeCode
      * @return $this
      */
-    public function lockAttribute($attributeCode)
+    public function lockAttribute($attributeCode): static
     {
         $this->_lockedAttributes[$attributeCode] = true;
         return $this;
@@ -79,7 +79,7 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
      * @param string $attributeCode
      * @return $this
      */
-    public function unlockAttribute($attributeCode)
+    public function unlockAttribute($attributeCode): static
     {
         if ($this->isLockedAttribute($attributeCode)) {
             unset($this->_lockedAttributes[$attributeCode]);
@@ -93,7 +93,7 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function unlockAttributes()
+    public function unlockAttributes(): static
     {
         $this->_lockedAttributes = [];
         return $this;
@@ -111,10 +111,8 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Checks that model have locked attributes
-     *
-     * @return bool
      */
-    public function hasLockedAttributes()
+    public function hasLockedAttributes(): bool
     {
         return !empty($this->_lockedAttributes);
     }
@@ -123,9 +121,8 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
      * Retrieve locked attributes
      *
      * @param string $attributeCode
-     * @return bool
      */
-    public function isLockedAttribute($attributeCode)
+    public function isLockedAttribute($attributeCode): bool
     {
         return isset($this->_lockedAttributes[$attributeCode]);
     }
@@ -247,7 +244,7 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
      * @param mixed $value the value of the attribute in the default store
      * @return  $this
      */
-    public function setAttributeDefaultValue($attributeCode, $value)
+    public function setAttributeDefaultValue($attributeCode, $value): static
     {
         $this->_defaultValues[$attributeCode] = $value;
         return $this;
@@ -271,7 +268,7 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
      * @param   string $attributeCode
      * @return  $this
      */
-    public function setExistsStoreValueFlag($attributeCode)
+    public function setExistsStoreValueFlag($attributeCode): static
     {
         $this->_storeValuesFlags[$attributeCode] = true;
         return $this;
@@ -281,9 +278,8 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
      * Check if object attribute has value in current store
      *
      * @param   string $attributeCode
-     * @return  bool
      */
-    public function getExistsStoreValueFlag($attributeCode)
+    public function getExistsStoreValueFlag($attributeCode): bool
     {
         return array_key_exists($attributeCode, $this->_storeValuesFlags);
     }
@@ -444,7 +440,7 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
      * @param bool $value
      * @return $this
      */
-    public function setIsDeleteable($value)
+    public function setIsDeleteable($value): static
     {
         $this->_isDeleteable = (bool) $value;
         return $this;
@@ -466,7 +462,7 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
      * @param bool $value
      * @return $this
      */
-    public function setIsReadonly($value)
+    public function setIsReadonly($value): static
     {
         $this->_isReadonly = (bool) $value;
         return $this;

@@ -192,10 +192,8 @@ class Mage_Core_Model_Resource_Setup
 
     /**
      * Get core resource resource model
-     *
-     * @return Mage_Core_Model_Resource_Resource
      */
-    protected function _getResource()
+    protected function _getResource(): Mage_Core_Model_Resource_Resource
     {
         return Mage::getResourceSingleton('core/resource');
     }
@@ -683,7 +681,7 @@ class Mage_Core_Model_Resource_Setup
      * @throws Mage_Core_Exception
      */
 
-    protected function _modifyResourceDb($actionType, $fromVersion, $toVersion)
+    protected function _modifyResourceDb($actionType, $fromVersion, $toVersion): string|false
     {
         $files = match ($actionType) {
             self::TYPE_DB_INSTALL, self::TYPE_DB_UPGRADE => $this->_getAvailableDbFiles($actionType, $fromVersion, $toVersion),

@@ -53,11 +53,9 @@ class Mage_CatalogInventory_Block_Adminhtml_Form_Field_Customergroup extends Mag
 
     /**
      * Render block HTML
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         if (!$this->getOptions()) {
             if ($this->_addGroupAllOption) {

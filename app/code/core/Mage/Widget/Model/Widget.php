@@ -20,10 +20,8 @@ class Mage_Widget_Model_Widget extends \Maho\DataObject
 {
     /**
      * Load Widgets XML config from widget.xml files and cache it
-     *
-     * @return \Maho\Simplexml\Config
      */
-    public function getXmlConfig()
+    public function getXmlConfig(): \Maho\Simplexml\Config
     {
         $cachedXml = Mage::app()->loadCache('widget_config');
         if ($cachedXml) {

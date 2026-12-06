@@ -60,15 +60,15 @@ it('keeps the full order weight for a carrier after a carrier that quotes per pa
         }
 
         #[\Override]
-        public function checkAvailableShipCountries(Mage_Shipping_Model_Rate_Request $request): true
+        public function checkAvailableShipCountries(Mage_Shipping_Model_Rate_Request $request): static
         {
-            return true;
+            return $this;
         }
 
         #[\Override]
-        public function proccessAdditionalValidation(Mage_Shipping_Model_Rate_Request $request): true
+        public function proccessAdditionalValidation(Mage_Shipping_Model_Rate_Request $request): static
         {
-            return true;
+            return $this;
         }
 
         #[\Override]

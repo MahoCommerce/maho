@@ -103,10 +103,9 @@ class Mage_Adminhtml_Block_Urlrewrite_Category_Tree extends Mage_Adminhtml_Block
      * Returns URL for loading tree
      *
      * @param ?bool $expanded deprecated
-     * @return string
      */
     #[\Override]
-    public function getLoadTreeUrl($expanded = null)
+    public function getLoadTreeUrl($expanded = null): string
     {
         return $this->getUrl('*/*/categoriesJson', ['_current' => ['product']]);
     }

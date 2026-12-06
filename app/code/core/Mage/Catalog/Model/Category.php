@@ -156,10 +156,8 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve category tree model
-     *
-     * @return Mage_Catalog_Model_Resource_Category_Tree
      */
-    public function getTreeModel()
+    public function getTreeModel(): Mage_Catalog_Model_Resource_Category_Tree
     {
         return Mage::getResourceModel('catalog/category_tree');
     }
@@ -271,10 +269,8 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Get category products collection
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Collection
      */
-    public function getProductCollection()
+    public function getProductCollection(): Mage_Catalog_Model_Resource_Product_Collection
     {
         return Mage::getResourceModel('catalog/product_collection')
             ->setStoreId($this->getStoreId())

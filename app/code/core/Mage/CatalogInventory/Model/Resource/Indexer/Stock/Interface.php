@@ -42,5 +42,5 @@ interface Mage_CatalogInventory_Model_Resource_Indexer_Stock_Interface
      * @param bool $flag
      * @return $this
      */
-    public function setIsComposite($flag);
+    public function setIsComposite($flag): static;
 }

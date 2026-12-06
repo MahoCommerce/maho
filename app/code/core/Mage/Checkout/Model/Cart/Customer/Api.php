@@ -210,9 +210,8 @@ class Mage_Checkout_Model_Cart_Customer_Api extends Mage_Checkout_Model_Api_Reso
      * Prepare customer entered data for implementing
      *
      * @param  array $data
-     * @return array|null
      */
-    protected function _prepareCustomerAddressData($data)
+    protected function _prepareCustomerAddressData($data): ?array
     {
         if (!is_array($data) || !is_array($data[0])) {
             return null;

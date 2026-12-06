@@ -102,10 +102,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
 
     /**
      * Get catalog product helper
-     *
-     * @return Mage_Catalog_Helper_Product
      */
-    public function getProductHelper()
+    public function getProductHelper(): Mage_Catalog_Helper_Product
     {
         return Mage::helper('catalog/product');
     }
@@ -165,9 +163,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * Retrieve Add Product to Compare Products List URL
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return string
      */
-    public function getAddToCompareUrl($product)
+    public function getAddToCompareUrl($product): string
     {
         return $this->getAddToCompareUrlCustom($product);
     }
@@ -176,9 +173,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * Gets minimal sales quantity
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return float|null
      */
-    public function getMinimalQty($product)
+    public function getMinimalQty($product): ?float
     {
         return $this->getProductHelper()->getMinimalQty($product);
     }
@@ -306,9 +302,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      *
      * @param string $type
      * @param string $template
-     * @return string
      */
-    public function addReviewSummaryTemplate($type, $template)
+    public function addReviewSummaryTemplate($type, $template): string
     {
         if ($this->_initReviewsHelperBlock()) {
             $this->_reviewsHelperBlock->addTemplate($type, $template);
@@ -319,10 +314,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
 
     /**
      * Create reviews summary helper block once
-     *
-     * @return bool
      */
-    protected function _initReviewsHelperBlock()
+    protected function _initReviewsHelperBlock(): bool
     {
         if (!$this->_reviewsHelperBlock) {
             if (!$this->isModuleEnabled('Mage_Review', 'catalog')) {
@@ -512,9 +505,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * Check Product has URL
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return bool
      */
-    public function hasProductUrl($product)
+    public function hasProductUrl($product): bool
     {
         if ($product->getVisibleInSiteVisibilities()) {
             return true;
@@ -551,7 +543,7 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * @param int|string $columnCount a string when a layout XML action sets it
      * @return $this
      */
-    public function addColumnCountLayoutDepend($pageLayout, $columnCount)
+    public function addColumnCountLayoutDepend($pageLayout, $columnCount): static
     {
         $this->_columnCountLayoutDepend[$pageLayout] = (int) $columnCount;
         return $this;
@@ -563,7 +555,7 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * @param string $pageLayout
      * @return $this
      */
-    public function removeColumnCountLayoutDepend($pageLayout)
+    public function removeColumnCountLayoutDepend($pageLayout): static
     {
         if (isset($this->_columnCountLayoutDepend[$pageLayout])) {
             unset($this->_columnCountLayoutDepend[$pageLayout]);
@@ -599,19 +591,16 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * Check whether the price can be shown for the specified product
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return bool
      */
-    public function getCanShowProductPrice($product)
+    public function getCanShowProductPrice($product): bool
     {
         return $product->getCanShowPrice() !== false;
     }
 
     /**
      * Get if it is necessary to show product stock status
-     *
-     * @return bool
      */
-    public function displayProductStockStatus()
+    public function displayProductStockStatus(): bool
     {
         $statusInfo = new \Maho\DataObject(['display_status' => true]);
         Mage::dispatchEvent('catalog_block_product_status_display', ['status' => $statusInfo]);
@@ -641,9 +630,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      *
      * @param Mage_Catalog_Model_Product $product
      * @param bool $addFormKey
-     * @return string
      */
-    public function getAddToCompareUrlCustom($product, $addFormKey = true)
+    public function getAddToCompareUrlCustom($product, $addFormKey = true): string
     {
         /** @var Mage_Catalog_Helper_Product_Compare $helper */
         $helper = $this->helper('catalog/product_compare');

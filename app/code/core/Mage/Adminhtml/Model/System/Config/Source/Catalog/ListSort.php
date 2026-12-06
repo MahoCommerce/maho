@@ -34,10 +34,8 @@ class Mage_Adminhtml_Model_System_Config_Source_Catalog_ListSort
 
     /**
      * Retrieve Catalog Config Singleton
-     *
-     * @return Mage_Catalog_Model_Config
      */
-    protected function _getCatalogConfig()
+    protected function _getCatalogConfig(): Mage_Catalog_Model_Config
     {
         return Mage::getSingleton('catalog/config');
     }

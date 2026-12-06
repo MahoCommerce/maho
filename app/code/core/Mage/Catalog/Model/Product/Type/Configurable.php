@@ -374,9 +374,8 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      * Retrieve related products collection
      *
      * @param  Mage_Catalog_Model_Product $product
-     * @return Mage_Catalog_Model_Resource_Product_Type_Configurable_Product_Collection
      */
-    public function getUsedProductCollection($product = null)
+    public function getUsedProductCollection($product = null): Mage_Catalog_Model_Resource_Product_Type_Configurable_Product_Collection
     {
         $collection = Mage::getResourceModel('catalog/product_type_configurable_product_collection')
             ->setFlag('require_stock_items', true)
@@ -509,10 +508,9 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      * Check is product available for sale
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return bool
      */
     #[\Override]
-    public function isSalable($product = null)
+    public function isSalable($product = null): bool
     {
         $salable = parent::isSalable($product);
 
@@ -537,9 +535,8 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      * is alias to isSalable for compatibility
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return bool
      */
-    public function getIsSalable($product = null)
+    public function getIsSalable($product = null): bool
     {
         return $this->isSalable($product);
     }

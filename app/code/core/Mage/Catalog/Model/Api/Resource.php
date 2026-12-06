@@ -91,9 +91,8 @@ class Mage_Catalog_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
      * @param  int|string $productId (SKU or ID)
      * @param  int|string $store
      * @param  string $identifierType
-     * @return Mage_Catalog_Model_Product
      */
-    protected function _getProduct($productId, $store = null, $identifierType = null)
+    protected function _getProduct($productId, $store = null, $identifierType = null): Mage_Catalog_Model_Product
     {
         $product = Mage::helper('catalog/product')->getProduct($productId, $this->_getStoreId($store), $identifierType);
         if (is_null($product->getId())) {

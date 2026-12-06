@@ -130,11 +130,8 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_View extends Mage_Adminhtml_Block
         );
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getBackUrl()
+    public function getBackUrl(): string
     {
         return $this->getUrl(
             '*/sales_order/view',
@@ -145,34 +142,22 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_View extends Mage_Adminhtml_Block
         );
     }
 
-    /**
-     * @return string
-     */
-    public function getCaptureUrl()
+    public function getCaptureUrl(): string
     {
         return $this->getUrl('*/*/capture', ['invoice_id' => $this->getInvoice()->getId()]);
     }
 
-    /**
-     * @return string
-     */
-    public function getVoidUrl()
+    public function getVoidUrl(): string
     {
         return $this->getUrl('*/*/void', ['invoice_id' => $this->getInvoice()->getId()]);
     }
 
-    /**
-     * @return string
-     */
-    public function getCancelUrl()
+    public function getCancelUrl(): string
     {
         return $this->getUrl('*/*/cancel', ['invoice_id' => $this->getInvoice()->getId()]);
     }
 
-    /**
-     * @return string
-     */
-    public function getEmailUrl()
+    public function getEmailUrl(): string
     {
         return $this->getUrl('*/*/email', [
             'order_id'  => $this->getInvoice()->getOrder()->getId(),
@@ -180,10 +165,7 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_View extends Mage_Adminhtml_Block
         ]);
     }
 
-    /**
-     * @return string
-     */
-    public function getCreditMemoUrl()
+    public function getCreditMemoUrl(): string
     {
         return $this->getUrl('*/sales_order_creditmemo/start', [
             'order_id'  => $this->getInvoice()->getOrder()->getId(),
@@ -191,10 +173,7 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_View extends Mage_Adminhtml_Block
         ]);
     }
 
-    /**
-     * @return string
-     */
-    public function getPrintUrl()
+    public function getPrintUrl(): string
     {
         return $this->getUrl('*/*/print', [
             'invoice_id' => $this->getInvoice()->getId(),

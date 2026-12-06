@@ -48,10 +48,8 @@ abstract class Mage_Catalog_Block_Layer_Filter_Abstract extends Mage_Core_Block_
 
     /**
      * Initialize filter model object
-     *
-     * @return Mage_Catalog_Block_Layer_Filter_Abstract
      */
-    public function init()
+    public function init(): Mage_Catalog_Block_Layer_Filter_Abstract
     {
         $this->_initFilter();
         return $this;
@@ -60,10 +58,9 @@ abstract class Mage_Catalog_Block_Layer_Filter_Abstract extends Mage_Core_Block_
     /**
      * Init filter model object
      *
-     * @return Mage_Catalog_Block_Layer_Filter_Abstract
      * @throws \RuntimeException
      */
-    protected function _initFilter()
+    protected function _initFilter(): Mage_Catalog_Block_Layer_Filter_Abstract
     {
         if (!$this->_filterModelName) {
             Mage::throwException(Mage::helper('catalog')->__('Filter model name must be declared.'));
@@ -82,10 +79,8 @@ abstract class Mage_Catalog_Block_Layer_Filter_Abstract extends Mage_Core_Block_
 
     /**
      * Prepare filter process
-     *
-     * @return Mage_Catalog_Block_Layer_Filter_Abstract
      */
-    protected function _prepareFilter()
+    protected function _prepareFilter(): Mage_Catalog_Block_Layer_Filter_Abstract
     {
         return $this;
     }
@@ -122,6 +117,7 @@ abstract class Mage_Catalog_Block_Layer_Filter_Abstract extends Mage_Core_Block_
 
     /**
      * Getter for $_displayProductCount
+     *
      * @return bool
      */
     public function shouldDisplayProductCount()

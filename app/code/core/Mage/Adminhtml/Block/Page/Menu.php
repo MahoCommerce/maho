@@ -225,9 +225,8 @@ class Mage_Adminhtml_Block_Page_Menu extends Mage_Adminhtml_Block_Template
      * Check is Allow menu item for admin user
      *
      * @param string $resource
-     * @return bool
      */
-    protected function _checkAcl($resource)
+    protected function _checkAcl($resource): bool
     {
         try {
             $res =  Mage::getSingleton('admin/session')->isAllowed($resource);

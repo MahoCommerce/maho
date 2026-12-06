@@ -82,10 +82,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Totals extends Mage_Adminhtml_Bloc
         return $html;
     }
 
-    /**
-     * @return bool
-     */
-    public function canSendNewOrderConfirmationEmail()
+    public function canSendNewOrderConfirmationEmail(): bool
     {
         return Mage::helper('sales')->canSendNewOrderConfirmationEmail($this->getQuote()->getStoreId());
     }

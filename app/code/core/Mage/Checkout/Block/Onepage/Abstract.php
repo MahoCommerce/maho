@@ -61,10 +61,7 @@ abstract class Mage_Checkout_Block_Onepage_Abstract extends Mage_Core_Block_Temp
         return $this->_quote;
     }
 
-    /**
-     * @return bool
-     */
-    public function isCustomerLoggedIn()
+    public function isCustomerLoggedIn(): bool
     {
         return Mage::getSingleton('customer/session')->isLoggedIn();
     }
@@ -94,10 +91,7 @@ abstract class Mage_Checkout_Block_Onepage_Abstract extends Mage_Core_Block_Temp
         return $this->_regionCollection;
     }
 
-    /**
-     * @return int
-     */
-    public function customerHasAddresses()
+    public function customerHasAddresses(): int
     {
         return count($this->getCustomer()->getAddresses());
     }
@@ -190,10 +184,8 @@ abstract class Mage_Checkout_Block_Onepage_Abstract extends Mage_Core_Block_Temp
 
     /**
      * Retrieve is allow and show block
-     *
-     * @return bool
      */
-    public function isShow()
+    public function isShow(): bool
     {
         return true;
     }

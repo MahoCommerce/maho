@@ -39,10 +39,8 @@ class Mage_Core_Helper_Js extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve JSON of JS sentences translation
-     *
-     * @return string
      */
-    public function getTranslateJson()
+    public function getTranslateJson(): string
     {
         return Mage::helper('core')->jsonEncode($this->_getTranslateData());
     }

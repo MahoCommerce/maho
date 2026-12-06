@@ -217,7 +217,7 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
      * @return $this
      */
     #[\Override]
-    protected function _joinAttributeToSelect($method, $attribute, $tableAlias, $condition, $fieldCode, $fieldAlias)
+    protected function _joinAttributeToSelect($method, $attribute, $tableAlias, $condition, $fieldCode, $fieldAlias): static
     {
         $storeId = $this->_joinAttributes[$fieldCode]['store_id'] ?? $this->getStoreId();
 

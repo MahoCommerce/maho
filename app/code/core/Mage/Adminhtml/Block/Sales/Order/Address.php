@@ -38,11 +38,9 @@ class Mage_Adminhtml_Block_Sales_Order_Address extends Mage_Adminhtml_Block_Widg
 
     /**
      * Back button url getter
-     *
-     * @return string
      */
     #[\Override]
-    public function getBackUrl()
+    public function getBackUrl(): string
     {
         return $this->getUrl(
             '*/*/view',

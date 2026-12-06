@@ -39,19 +39,16 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Attribute_Assigned extends Mag
 
     /**
      * Initialize and retrieve a helper instance
-     * @return Mage_SalesRule_Helper_Data
      */
-    protected function _getHelper()
+    protected function _getHelper(): Mage_SalesRule_Helper_Data
     {
         return Mage::helper('salesrule');
     }
 
     /**
      * Retrieve a product instance and initialize if needed
-     *
-     * @return Mage_Catalog_Model_Product
      */
-    protected function _getProduct(\Maho\DataObject $object)
+    protected function _getProduct(\Maho\DataObject $object): Mage_Catalog_Model_Product
     {
         return $object->getProduct() instanceof Mage_Catalog_Model_Product
             ? $object->getProduct()
@@ -116,6 +113,7 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Attribute_Assigned extends Mag
 
     /**
      * Generate a condition html
+     *
      * @return string
      */
     #[\Override]

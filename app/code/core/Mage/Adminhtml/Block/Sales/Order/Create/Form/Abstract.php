@@ -24,7 +24,7 @@ abstract class Mage_Adminhtml_Block_Sales_Order_Create_Form_Abstract extends Mag
      * @return $this
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         parent::_prepareLayout();
 
@@ -96,10 +96,8 @@ abstract class Mage_Adminhtml_Block_Sales_Order_Create_Form_Abstract extends Mag
 
     /**
      * Add additional data to form element
-     *
-     * @return Mage_Adminhtml_Block_Sales_Order_Create_Form_Abstract
      */
-    protected function _addAdditionalFormElementData(\Maho\Data\Form\Element\AbstractElement $element)
+    protected function _addAdditionalFormElementData(\Maho\Data\Form\Element\AbstractElement $element): Mage_Adminhtml_Block_Sales_Order_Create_Form_Abstract
     {
         return $this;
     }

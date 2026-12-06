@@ -60,20 +60,16 @@ class Mage_Paygate_Block_Authorizenet_Form_Cc extends Mage_Payment_Block_Form
 
     /**
      * Return url to cancel controller
-     *
-     * @return string
      */
-    public function getCancelUrl()
+    public function getCancelUrl(): string
     {
         return $this->getUrl('paygate/authorizenet_payment/cancel');
     }
 
     /**
      * Return url to admin cancel controller from admin url model
-     *
-     * @return string
      */
-    public function getAdminCancelUrl()
+    public function getAdminCancelUrl(): string
     {
         return Mage::getModel('adminhtml/url')->getUrl('adminhtml/paygate_authorizenet_payment/cancel');
     }

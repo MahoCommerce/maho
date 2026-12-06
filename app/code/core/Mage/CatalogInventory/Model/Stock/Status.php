@@ -74,7 +74,7 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
      * @param string $productType
      * @return Mage_Catalog_Model_Product_Type_Abstract|false
      */
-    public function getProductTypeInstance($productType)
+    public function getProductTypeInstance($productType): Mage_Catalog_Model_Product_Type_Abstract|false
     {
         $types = $this->getProductTypeInstances();
         return $types[$productType] ?? false;
@@ -112,20 +112,16 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve Catalog Product Status Model
-     *
-     * @return Mage_Catalog_Model_Product_Status
      */
-    public function getProductStatusModel()
+    public function getProductStatusModel(): Mage_Catalog_Model_Product_Status
     {
         return Mage::getSingleton('catalog/product_status');
     }
 
     /**
      * Retrieve CatalogInventory empty Stock Item model
-     *
-     * @return Mage_CatalogInventory_Model_Stock_Item
      */
-    public function getStockItemModel()
+    public function getStockItemModel(): Mage_CatalogInventory_Model_Stock_Item
     {
         return Mage::getModel('cataloginventory/stock_item');
     }

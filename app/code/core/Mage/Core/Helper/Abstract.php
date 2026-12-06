@@ -64,9 +64,8 @@ abstract class Mage_Core_Helper_Abstract
      * @param mixed $data
      * @param string $id
      * @param list<string> $tags
-     * @return  Mage_Core_Helper_Abstract
      */
-    protected function _saveCache($data, $id, array $tags = [], ?int $lifeTime = null)
+    protected function _saveCache($data, $id, array $tags = [], ?int $lifeTime = null): Mage_Core_Helper_Abstract
     {
         Mage::app()->saveCache($data, $id, $tags, $lifeTime);
         return $this;
@@ -76,9 +75,8 @@ abstract class Mage_Core_Helper_Abstract
      * Removing cache
      *
      * @param   string $id
-     * @return  Mage_Core_Helper_Abstract
      */
-    protected function _removeCache($id)
+    protected function _removeCache($id): Mage_Core_Helper_Abstract
     {
         Mage::app()->removeCache($id);
         return $this;
@@ -88,9 +86,8 @@ abstract class Mage_Core_Helper_Abstract
      * Cleaning cache
      *
      * @param   list<string> $tags
-     * @return  Mage_Core_Helper_Abstract
      */
-    protected function _cleanCache(array $tags = [])
+    protected function _cleanCache(array $tags = []): Mage_Core_Helper_Abstract
     {
         Mage::app()->cleanCache($tags);
         return $this;
@@ -114,9 +111,8 @@ abstract class Mage_Core_Helper_Abstract
      * Check whether the module output is enabled in Configuration
      *
      * @param string $moduleName Full module name
-     * @return bool
      */
-    public function isModuleOutputEnabled($moduleName = null)
+    public function isModuleOutputEnabled($moduleName = null): bool
     {
         $moduleName ??= $this->_getModuleName();
 
@@ -204,9 +200,8 @@ abstract class Mage_Core_Helper_Abstract
      * new tags from encoded markup, such as "&lt;img&gt;".
      *
      * @param   string $html
-     * @return  string
      */
-    public function removeTags($html)
+    public function removeTags($html): string
     {
         $html = (string) $html;
         do {
@@ -243,9 +238,8 @@ abstract class Mage_Core_Helper_Abstract
      * Escape html entities in url
      *
      * @param string $data
-     * @return string
      */
-    public function escapeUrl($data)
+    public function escapeUrl($data): string
     {
         return htmlspecialchars(
             $this->escapeScriptIdentifiers((string) $data),
@@ -270,9 +264,8 @@ abstract class Mage_Core_Helper_Abstract
      * Remove `\t`,`\n`,`\r`,`\0`,`\x0B:` symbols from the string.
      *
      * @param string $data
-     * @return string
      */
-    public function escapeSpecial($data)
+    public function escapeSpecial($data): string
     {
         $specialSymbolsFiltrationPattern = '/[\t\n\r\0\x0B]+/';
 
@@ -283,9 +276,8 @@ abstract class Mage_Core_Helper_Abstract
      * Remove `javascript:`, `vbscript:`, `data:` words from the string.
      *
      * @param string $data
-     * @return string
      */
-    public function escapeScriptIdentifiers($data)
+    public function escapeScriptIdentifiers($data): string
     {
         $scripIdentifiersFiltrationPattern = '/((javascript(\\\\x3a|:|%3A))|(data(\\\\x3a|:|%3A))|(vbscript:))|'
             . '((\\\\x6A\\\\x61\\\\x76\\\\x61\\\\x73\\\\x63\\\\x72\\\\x69\\\\x70\\\\x74(\\\\x3a|:|%3A))|'
@@ -364,9 +356,8 @@ abstract class Mage_Core_Helper_Abstract
      * Declare layout
      *
      * @param   Mage_Core_Model_Layout $layout
-     * @return  Mage_Core_Helper_Abstract
      */
-    public function setLayout($layout)
+    public function setLayout($layout): Mage_Core_Helper_Abstract
     {
         $this->_layout = $layout;
         return $this;
@@ -386,9 +377,8 @@ abstract class Mage_Core_Helper_Abstract
      *  base64_encode() for URLs encoding
      *
      *  @param    string $url
-     *  @return   string
      */
-    public function urlEncode($url)
+    public function urlEncode($url): string
     {
         return strtr(base64_encode($url), '+/=', '-_,');
     }
@@ -397,9 +387,8 @@ abstract class Mage_Core_Helper_Abstract
      *  base64_decode() for URLs decoding
      *
      *  @param    string $url
-     *  @return   string
      */
-    public function urlDecode($url)
+    public function urlDecode($url): string
     {
         return base64_decode(strtr($url, '-_,', '+/='));
     }
@@ -408,9 +397,8 @@ abstract class Mage_Core_Helper_Abstract
      *  base64_decode() and escape quotes in url
      *
      *  @param    string $url
-     *  @return   string
      */
-    public function urlDecodeAndEscape($url)
+    public function urlDecodeAndEscape($url): string
     {
         $url = $this->urlDecode($url);
         $quote = ['\'', '"'];
@@ -444,9 +432,8 @@ abstract class Mage_Core_Helper_Abstract
      * @param string|array<array-key, mixed> $data
      * @param list<string> $arrayKeys keys of the array being checked that are excluded and included in the check
      * @param bool $skipTags skip transferred array keys, if false then check only them
-     * @return bool
      */
-    public function hasTags($data, array $arrayKeys = [], $skipTags = true)
+    public function hasTags($data, array $arrayKeys = [], $skipTags = true): bool
     {
         if (is_array($data)) {
             foreach ($data as $key => $item) {

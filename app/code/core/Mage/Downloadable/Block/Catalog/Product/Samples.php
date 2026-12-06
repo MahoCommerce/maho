@@ -31,9 +31,8 @@ class Mage_Downloadable_Block_Catalog_Product_Samples extends Mage_Catalog_Block
 
     /**
      * @param Mage_Downloadable_Model_Sample $sample
-     * @return string
      */
-    public function getSampleUrl($sample)
+    public function getSampleUrl($sample): string
     {
         return $this->getUrl('downloadable/download/sample', ['sample_id' => $sample->getId()]);
     }

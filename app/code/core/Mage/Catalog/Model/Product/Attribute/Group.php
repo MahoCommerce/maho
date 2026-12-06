@@ -1,6 +1,7 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -11,10 +12,8 @@ class Mage_Catalog_Model_Product_Attribute_Group extends Mage_Eav_Model_Entity_A
 {
     /**
      * Check if group contains system attributes
-     *
-     * @return bool
      */
-    public function hasSystemAttributes()
+    public function hasSystemAttributes(): bool
     {
         $result = false;
         /** @var Mage_Catalog_Model_Resource_Product_Attribute_Collection $attributesCollection */
@@ -31,10 +30,8 @@ class Mage_Catalog_Model_Product_Attribute_Group extends Mage_Eav_Model_Entity_A
 
     /**
      * Check if contains attributes used in the configurable products
-     *
-     * @return bool
      */
-    public function hasConfigurableAttributes()
+    public function hasConfigurableAttributes(): bool
     {
         $result = false;
         /** @var Mage_Catalog_Model_Resource_Product_Attribute_Collection $attributesCollection */

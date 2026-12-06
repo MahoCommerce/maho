@@ -124,9 +124,8 @@ class Mage_Sales_Model_Service_Order
 
     /**
      * @param array<string, mixed> $data
-     * @return void
      */
-    protected function _initCreditmemoData(Mage_Sales_Model_Order_Creditmemo $creditmemo, array $data)
+    protected function _initCreditmemoData(Mage_Sales_Model_Order_Creditmemo $creditmemo, array $data): void
     {
         $this->getDocumentService()->setCreditmemoAmounts($creditmemo, $data);
     }

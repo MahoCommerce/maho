@@ -66,10 +66,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View extends Mage_Adminhtml_Block_T
             : null;
     }
 
-    /**
-     * @return string|null
-     */
-    public function getStoreCreateDate()
+    public function getStoreCreateDate(): ?string
     {
         if ($date = $this->getCustomer()->getCreatedAtTimestamp()) {
             $date = Mage::app()->getLocale()->utcToStore(

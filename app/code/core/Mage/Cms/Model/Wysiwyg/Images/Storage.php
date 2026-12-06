@@ -453,19 +453,16 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
 
     /**
      * Media Storage Helper getter
-     * @return Mage_Cms_Helper_Wysiwyg_Images
      */
-    public function getHelper()
+    public function getHelper(): Mage_Cms_Helper_Wysiwyg_Images
     {
         return Mage::helper('cms/wysiwyg_images');
     }
 
     /**
      * Storage session
-     *
-     * @return Mage_Adminhtml_Model_Session
      */
-    public function getSession()
+    public function getSession(): Mage_Adminhtml_Model_Session
     {
         return Mage::getSingleton('adminhtml/session');
     }

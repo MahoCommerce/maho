@@ -149,9 +149,8 @@ class Mage_Tax_Block_Adminhtml_Notifications extends Mage_Adminhtml_Block_Templa
      * Get URL to ignore tax notifications
      *
      * @param string $section
-     * @return string
      */
-    public function getIgnoreTaxNotificationUrl($section)
+    public function getIgnoreTaxNotificationUrl($section): string
     {
         return $this->getUrl('adminhtml/tax/ignoreTaxNotification', ['section' => $section]);
     }
@@ -169,10 +168,8 @@ class Mage_Tax_Block_Adminhtml_Notifications extends Mage_Adminhtml_Block_Templa
 
     /**
      * Get tax management url
-     *
-     * @return string
      */
-    public function getManageUrl()
+    public function getManageUrl(): string
     {
         return $this->getUrl('adminhtml/system_config/edit/section/tax');
     }

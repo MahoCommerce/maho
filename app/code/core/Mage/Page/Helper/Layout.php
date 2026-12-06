@@ -98,10 +98,8 @@ class Mage_Page_Helper_Layout extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve page config
-     *
-     * @return Mage_Page_Model_Config
      */
-    protected function _getConfig()
+    protected function _getConfig(): Mage_Page_Model_Config
     {
         return Mage::getSingleton('page/config');
     }

@@ -16,7 +16,7 @@ class Mage_Catalog_CategoryController extends Mage_Core_Controller_Front_Action
      * @return Mage_Catalog_Model_Category|false
      * @throws Mage_Core_Exception
      */
-    protected function _initCategory()
+    protected function _initCategory(): Mage_Catalog_Model_Category|false
     {
         Mage::dispatchEvent('catalog_controller_category_init_before', ['controller_action' => $this]);
         $categoryId = (int) $this->getRequest()->getParam('id', false);

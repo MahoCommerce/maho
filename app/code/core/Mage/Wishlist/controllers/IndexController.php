@@ -148,10 +148,9 @@ class Mage_Wishlist_IndexController extends Mage_Wishlist_Controller_Abstract
     /**
      * Add the item to wish list
      *
-     * @return void
      * @throws Throwable
      */
-    protected function _addItemToWishList()
+    protected function _addItemToWishList(): void
     {
         $wishlist = $this->_getWishlist();
         if (!$wishlist) {

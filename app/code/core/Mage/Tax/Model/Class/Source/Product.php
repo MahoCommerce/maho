@@ -36,7 +36,7 @@ class Mage_Tax_Model_Class_Source_Product extends Mage_Eav_Model_Entity_Attribut
      * @return string|false
      */
     #[\Override]
-    public function getOptionText($value)
+    public function getOptionText($value): string|false
     {
         $options = $this->getAllOptions(false);
 

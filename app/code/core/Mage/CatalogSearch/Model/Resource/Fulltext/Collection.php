@@ -81,11 +81,9 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog
 
     /**
      * Get collection size
-     *
-     * @return int
      */
     #[\Override]
-    public function getSize()
+    public function getSize(): int
     {
         if (!$this->_isSearchFiltersApplied) {
             $this->_applySearchFilters();

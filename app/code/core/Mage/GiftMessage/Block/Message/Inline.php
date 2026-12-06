@@ -169,10 +169,8 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
 
     /**
      * Retrieve additional url
-     *
-     * @return string
      */
-    public function getAdditionalUrl()
+    public function getAdditionalUrl(): string
     {
         return $this->getUrl('*/*/getAdditional');
     }

@@ -554,10 +554,9 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      * Rewritten for logging exceptions
      *
      * @param string $value
-     * @return string
      */
     #[\Override]
-    public function filter($value)
+    public function filter($value): string
     {
         try {
             $value = parent::filter($value);

@@ -29,10 +29,8 @@ class Mage_Admin_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Generate unique token for reset password confirmation link
-     *
-     * @return string
      */
-    public function generateResetPasswordLinkToken()
+    public function generateResetPasswordLinkToken(): string
     {
         return Mage::helper('core')->uniqHash();
     }

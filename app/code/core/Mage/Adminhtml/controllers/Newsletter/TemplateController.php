@@ -12,11 +12,9 @@ class Mage_Adminhtml_Newsletter_TemplateController extends Mage_Adminhtml_Contro
 {
     /**
      * Check is allowed access
-     *
-     * @return bool
      */
     #[\Override]
-    protected function _isAllowed()
+    protected function _isAllowed(): bool
     {
         return Mage::getSingleton('admin/session')
             ->isAllowed('newsletter/template');
@@ -27,7 +25,7 @@ class Mage_Adminhtml_Newsletter_TemplateController extends Mage_Adminhtml_Contro
      *
      * @return $this
      */
-    protected function _setTitle()
+    protected function _setTitle(): static
     {
         return $this->_title($this->__('Newsletter'))->_title($this->__('Newsletter Templates'));
     }

@@ -40,10 +40,7 @@ class Mage_Api_Model_Roles extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * @return Mage_Api_Model_Resource_Roles_User_Collection
-     */
-    public function getUsersCollection()
+    public function getUsersCollection(): Mage_Api_Model_Resource_Roles_User_Collection
     {
         return Mage::getResourceModel('api/roles_user_collection');
     }

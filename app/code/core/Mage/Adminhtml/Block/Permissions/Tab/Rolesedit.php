@@ -101,10 +101,8 @@ class Mage_Adminhtml_Block_Permissions_Tab_Rolesedit extends Mage_Adminhtml_Bloc
 
     /**
      * Get Json Representation of Resource Tree
-     *
-     * @return string
      */
-    public function getResTreeJson()
+    public function getResTreeJson(): string
     {
         $resources = Mage::getModel('admin/roles')->getResourcesTree();
 

@@ -53,10 +53,8 @@ class Mage_Catalog_Block_Product_Compare_Sidebar extends Mage_Catalog_Block_Prod
 
     /**
      * Retrieve compare product helper
-     *
-     * @return Mage_Catalog_Helper_Product_Compare
      */
-    public function getCompareProductHelper()
+    public function getCompareProductHelper(): Mage_Catalog_Helper_Product_Compare
     {
         return $this->_getHelper();
     }

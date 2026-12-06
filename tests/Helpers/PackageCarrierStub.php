@@ -51,15 +51,15 @@ final class PackageCarrierStub extends \Mage_Shipping_Model_Carrier_Abstract
     }
 
     #[\Override]
-    public function checkAvailableShipCountries(\Mage_Shipping_Model_Rate_Request $request): true
+    public function checkAvailableShipCountries(\Mage_Shipping_Model_Rate_Request $request): static
     {
-        return true;
+        return $this;
     }
 
     #[\Override]
-    public function proccessAdditionalValidation(\Mage_Shipping_Model_Rate_Request $request): true
+    public function proccessAdditionalValidation(\Mage_Shipping_Model_Rate_Request $request): static
     {
-        return true;
+        return $this;
     }
 
     #[\Override]

@@ -65,11 +65,8 @@ class Mage_Adminhtml_Block_Permissions_Block_Grid extends Mage_Adminhtml_Block_W
         return $this->getUrl('*/*/edit', ['block_id' => $row->getId()]);
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getGridUrl()
+    public function getGridUrl(): string
     {
         return $this->getUrl('*/*/blockGrid', []);
     }

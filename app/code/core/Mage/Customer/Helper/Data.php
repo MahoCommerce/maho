@@ -161,10 +161,8 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Check customer is logged in
-     *
-     * @return bool
      */
-    public function isLoggedIn()
+    public function isLoggedIn(): bool
     {
         return Mage::getSingleton('customer/session')->isLoggedIn();
     }
@@ -551,10 +549,8 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Generate unique token for reset password confirmation link
-     *
-     * @return string
      */
-    public function generateResetPasswordLinkToken()
+    public function generateResetPasswordLinkToken(): string
     {
         return Mage::helper('core')->uniqHash();
     }
@@ -563,9 +559,8 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
      * Generate unique token based on customer Id for reset password confirmation link
      *
      * @param int $customerId
-     * @return string
      */
-    public function generateResetPasswordLinkCustomerId($customerId)
+    public function generateResetPasswordLinkCustomerId($customerId): string
     {
         return Mage::helper('core')->uniqHash();
     }
@@ -932,10 +927,8 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
      * @param string $vatNumber
      * @param string $requesterCountryCode
      * @param string $requesterVatNumber
-     *
-     * @return bool
      */
-    public function canCheckVatNumber($countryCode, $vatNumber, $requesterCountryCode, $requesterVatNumber)
+    public function canCheckVatNumber($countryCode, $vatNumber, $requesterCountryCode, $requesterVatNumber): bool
     {
         $result = true;
         /** @var Mage_Core_Helper_Data $coreHelper */

@@ -46,9 +46,15 @@ class Mage_Cms_Model_Preview_Provider_Block extends Mage_Cms_Model_Preview_Provi
 
         $action->loadLayout(['default', 'cms_preview_block']);
         $layout = $action->getLayout();
-        $layout->getBlock('head')?->setTitle((string) ($draft['data']['title'] ?? ''));
+        $head = $layout->getBlock('head');
+        if ($head) {
+            $head->setTitle((string) ($draft['data']['title'] ?? ''));
+        }
         // The observer fills this block with the draft, as it does on a context page
-        $layout->getBlock('content')?->append($layout->createBlock('core/text', 'cms_preview_block'));
+        $content = $layout->getBlock('content');
+        if ($content) {
+            $content->append($layout->createBlock('core/text', 'cms_preview_block'));
+        }
         $action->renderLayout();
 
         return true;

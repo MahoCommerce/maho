@@ -93,8 +93,8 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
      * @param array $data
      * @param string|int $store
      * @param string|null $identifierType
-     * @return string
      * @throws Mage_Api_Exception
+     * @return string
      */
     public function create($productId, $data, $store = null, $identifierType = null)
     {
@@ -366,10 +366,8 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
     /**
      * Retrie
      * ve media config
-     *
-     * @return Mage_Catalog_Model_Product_Media_Config
      */
-    protected function _getMediaConfig()
+    protected function _getMediaConfig(): Mage_Catalog_Model_Product_Media_Config
     {
         return Mage::getSingleton('catalog/product_media_config');
     }
@@ -406,9 +404,8 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
      * @param int|string $productId
      * @param string|int $store
      * @param  string $identifierType
-     * @return Mage_Catalog_Model_Product
      */
-    protected function _initProduct($productId, $store = null, $identifierType = null)
+    protected function _initProduct($productId, $store = null, $identifierType = null): Mage_Catalog_Model_Product
     {
         $product = Mage::helper('catalog/product')->getProduct($productId, $this->_getStoreId($store), $identifierType);
         if (!$product->getId()) {

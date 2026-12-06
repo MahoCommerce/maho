@@ -18,7 +18,7 @@ abstract class Mage_Core_Controller_Varien_Router_Abstract
      * @param Mage_Core_Controller_Varien_Front $front
      * @return $this
      */
-    public function setFront($front)
+    public function setFront($front): static
     {
         $this->_front = $front;
         return $this;

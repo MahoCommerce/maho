@@ -126,7 +126,7 @@ class Mage_Api2_Model_Config extends \Maho\Simplexml\Config
      *
      * @return \Maho\Simplexml\Element|false
      */
-    public function getResourceGroups()
+    public function getResourceGroups(): \Maho\Simplexml\Element|false
     {
         $groups = $this->getXpath('//' . self::NODE_RESOURCE_GROUPS);
         if (!$groups) {

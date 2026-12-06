@@ -211,9 +211,8 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
      * Import data rows.
      *
      * @abstract
-     * @return bool
      */
-    abstract protected function _importData();
+    abstract protected function _importData(): bool;
 
     /**
      * Returns boolean TRUE if row scope is default (fundamental) scope.
@@ -311,9 +310,8 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
      * @param string $errorCode Error code or simply column name
      * @param int $errorRowNum Row number.
      * @param string $colName OPTIONAL Column name.
-     * @return Mage_ImportExport_Model_Import_Entity_Abstract
      */
-    public function addRowError($errorCode, $errorRowNum, $colName = null)
+    public function addRowError($errorCode, $errorRowNum, $colName = null): Mage_ImportExport_Model_Import_Entity_Abstract
     {
         $this->_errors[$errorCode][] = [$errorRowNum + 1, $colName]; // one added for human readability
         $this->_invalidRows[$errorRowNum] = true;
@@ -327,9 +325,8 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
      *
      * @param string $errorCode Error code
      * @param string $message Message template
-     * @return Mage_ImportExport_Model_Import_Entity_Abstract
      */
-    public function addMessageTemplate($errorCode, $message)
+    public function addMessageTemplate($errorCode, $message): Mage_ImportExport_Model_Import_Entity_Abstract
     {
         $this->_messageTemplates[$errorCode] = $message;
 
@@ -393,9 +390,8 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
      * EAV entity type code getter.
      *
      * @abstract
-     * @return string
      */
-    abstract public function getEntityTypeCode();
+    abstract public function getEntityTypeCode(): string;
 
     /**
      * Entity type ID getter.
@@ -451,10 +447,8 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
 
     /**
      * Returns invalid rows count.
-     *
-     * @return int
      */
-    public function getInvalidRowsCount()
+    public function getInvalidRowsCount(): int
     {
         return count($this->_invalidRows);
     }
@@ -508,7 +502,7 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
      *
      * @return bool Result of operation.
      */
-    public function importData()
+    public function importData(): bool
     {
         return $this->_importData();
     }
@@ -517,9 +511,8 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
      * Is attribute contains particular data (not plain entity attribute).
      *
      * @param string $attrCode
-     * @return bool
      */
-    public function isAttributeParticular($attrCode)
+    public function isAttributeParticular($attrCode): bool
     {
         return in_array($attrCode, $this->_particularAttributes);
     }
@@ -606,10 +599,8 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
 
     /**
      * Is all of data valid?
-     *
-     * @return bool
      */
-    public function isDataValid()
+    public function isDataValid(): bool
     {
         $this->validateData();
         return $this->_errorsCount == 0;
@@ -655,10 +646,8 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
 
     /**
      * Source model setter.
-     *
-     * @return Mage_ImportExport_Model_Import_Entity_Abstract
      */
-    public function setSource(Mage_ImportExport_Model_Import_Adapter_Abstract $source)
+    public function setSource(Mage_ImportExport_Model_Import_Adapter_Abstract $source): Mage_ImportExport_Model_Import_Entity_Abstract
     {
         $this->_source = $source;
         $this->_dataValidated = false;

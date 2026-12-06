@@ -62,10 +62,8 @@ class Mage_Shipping_Model_Shipping
 
     /**
      * Retrieve configuration model
-     *
-     * @return Mage_Shipping_Model_Config
      */
-    public function getConfig()
+    public function getConfig(): Mage_Shipping_Model_Config
     {
         return Mage::getSingleton('shipping/config');
     }

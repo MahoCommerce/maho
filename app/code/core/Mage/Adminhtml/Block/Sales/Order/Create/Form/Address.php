@@ -52,10 +52,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Form_Address extends Mage_Adminhtm
 
     /**
      * Return Customer Address Collection as JSON
-     *
-     * @return string
      */
-    public function getAddressCollectionJson()
+    public function getAddressCollectionJson(): string
     {
         $addressForm = $this->_getAddressForm();
         $data = [];

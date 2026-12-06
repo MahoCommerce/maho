@@ -235,7 +235,7 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
      *
      * @return $this
      */
-    protected function _applyCustomFilter()
+    protected function _applyCustomFilter(): static
     {
         return $this;
     }

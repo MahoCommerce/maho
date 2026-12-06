@@ -197,9 +197,8 @@ class Mage_Index_Model_Indexer
      * @param   string $entityType
      * @param   string $eventType
      * @param   bool $doSave
-     * @return  Mage_Index_Model_Event
      */
-    public function logEvent(\Maho\DataObject $entity, $entityType, $eventType, $doSave = true)
+    public function logEvent(\Maho\DataObject $entity, $entityType, $eventType, $doSave = true): Mage_Index_Model_Event
     {
         $event = Mage::getModel('index/event')
             ->setEntity($entityType)

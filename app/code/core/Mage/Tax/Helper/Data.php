@@ -374,9 +374,8 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      * Get prices javascript format json
      *
      * @param   null|string|bool|int|Mage_Core_Model_Store $store
-     * @return  string
      */
-    public function getPriceFormat($store = null)
+    public function getPriceFormat($store = null): string
     {
         if (!$store) {
             return Mage::helper('core')->jsonEncode($this->_app->getLocale()->getJsPriceFormat());
@@ -395,9 +394,8 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      * [value_{$productTaxClassId} => $rate]
      *
      * @param null|string|bool|int|Mage_Core_Model_Store $store
-     * @return string
      */
-    public function getAllRatesByProductClass($store = null)
+    public function getAllRatesByProductClass($store = null): string
     {
         return $this->_getAllRatesByProductClass($store);
     }
@@ -408,9 +406,8 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      * [value_{$productTaxClassId} => $rate]
      *
      * @param null|string|bool|int|Mage_Core_Model_Store $store
-     * @return string
      */
-    protected function _getAllRatesByProductClass($store = null)
+    protected function _getAllRatesByProductClass($store = null): string
     {
         $result = [];
         $calc = Mage::getSingleton('tax/calculation');
@@ -435,8 +432,8 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      * @param null|Mage_Core_Model_Store $store
      * @param bool $priceIncludesTax flag what price parameter contain tax
      * @param bool $roundPrice
-     * @return  float
      * @throws Mage_Core_Model_Store_Exception
+     * @return  float
      */
     public function getPrice(
         $product,
@@ -615,9 +612,8 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      * @param   float $percent
      * @param   bool $type true - to calculate the price including tax and false if calculating price to exclude tax
      * @param   bool $roundTaxFirst
-     * @return  float
      */
-    protected function _calculatePrice($price, $percent, $type, $roundTaxFirst = false)
+    protected function _calculatePrice($price, $percent, $type, $roundTaxFirst = false): float
     {
         $calculator = $this->getCalculator();
         if ($type) {

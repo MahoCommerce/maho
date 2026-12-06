@@ -139,10 +139,7 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
         return parent::_beforeSave();
     }
 
-    /**
-     * @return Mage_Admin_Model_Session
-     */
-    protected function getSession()
+    protected function getSession(): Mage_Admin_Model_Session
     {
         return  Mage::getSingleton('admin/session');
     }
@@ -603,9 +600,8 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
      * Retrieve encoded password
      *
      * @param string $password
-     * @return string
      */
-    protected function _getEncodedPassword(#[\SensitiveParameter] $password)
+    protected function _getEncodedPassword(#[\SensitiveParameter] $password): string
     {
         return Mage::helper('core')->getHashPassword($password);
     }
@@ -616,9 +612,8 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
      * @param Mage_Core_Model_Config_Element|\Maho\Simplexml\Element $parent
      * @param string $path
      * @param int $level
-     * @return string
      */
-    public function findFirstAvailableMenu($parent = null, $path = '', $level = 0)
+    public function findFirstAvailableMenu($parent = null, $path = '', $level = 0): string
     {
         if ($parent == null) {
             $parent = Mage::getSingleton('admin/config')->getAdminhtmlConfig()->getNode('menu');
@@ -649,10 +644,8 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Find admin start page url
-     *
-     * @return string
      */
-    public function getStartupPageUrl()
+    public function getStartupPageUrl(): string
     {
         $startupPage = Mage::getStoreConfig(self::XML_PATH_STARTUP_PAGE);
         $aclResource = 'admin/' . $startupPage;

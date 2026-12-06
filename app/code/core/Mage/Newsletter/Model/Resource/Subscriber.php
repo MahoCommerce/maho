@@ -166,10 +166,8 @@ class Mage_Newsletter_Model_Resource_Subscriber extends Mage_Core_Model_Resource
 
     /**
      * Generates random code for subscription confirmation
-     *
-     * @return string
      */
-    protected function _generateRandomCode()
+    protected function _generateRandomCode(): string
     {
         return Mage::helper('core')->uniqHash();
     }

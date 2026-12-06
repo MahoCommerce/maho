@@ -55,7 +55,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Group_Collection extends Mage_Cor
      * @param string $direction
      * @return $this
      */
-    public function setSortOrder($direction = self::SORT_ORDER_ASC)
+    public function setSortOrder($direction = self::SORT_ORDER_ASC): static
     {
         return $this->addOrder('sort_order', $direction);
     }

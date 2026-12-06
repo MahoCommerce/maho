@@ -30,10 +30,8 @@ class Mage_Adminhtml_Block_Notification_Curl extends Mage_Adminhtml_Block_Templa
 
     /**
      * Check cURL version and return true if system must show notification message.
-     *
-     * @return bool
      */
-    protected function _canShow()
+    protected function _canShow(): bool
     {
         $result = false;
         if ($this->getRequest()->getParam('section') == 'payment'

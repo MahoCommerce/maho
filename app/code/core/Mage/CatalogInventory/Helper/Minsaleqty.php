@@ -30,9 +30,8 @@ class Mage_CatalogInventory_Helper_Minsaleqty extends Mage_Core_Helper_Abstract
      * Generate a storable representation of a value
      *
      * @param mixed $value
-     * @return string
      */
-    protected function _serializeValue($value)
+    protected function _serializeValue($value): string
     {
         if (is_numeric($value)) {
             $data = (float) $value;
@@ -162,9 +161,8 @@ class Mage_CatalogInventory_Helper_Minsaleqty extends Mage_Core_Helper_Abstract
      * Make value ready for store
      *
      * @param mixed $value
-     * @return string
      */
-    public function makeStorableArrayFieldValue($value)
+    public function makeStorableArrayFieldValue($value): string
     {
         if ($this->_isEncodedArrayFieldValue($value)) {
             $value = $this->_decodeArrayFieldValue($value);

@@ -256,9 +256,8 @@ class Mage_CatalogInventory_Model_Resource_Indexer_Stock extends Mage_Catalog_Mo
      * Retrieve Stock indexer by Product Type
      *
      * @param string $productTypeId
-     * @return Mage_CatalogInventory_Model_Resource_Indexer_Stock_Interface
      */
-    protected function _getIndexer($productTypeId)
+    protected function _getIndexer($productTypeId): Mage_CatalogInventory_Model_Resource_Indexer_Stock_Interface
     {
         $types = $this->_getTypeIndexers();
         if (!isset($types[$productTypeId])) {

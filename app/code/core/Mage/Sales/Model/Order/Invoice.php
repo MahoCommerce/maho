@@ -130,10 +130,8 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve invoice configuration model
-     *
-     * @return Mage_Sales_Model_Order_Invoice_Config
      */
-    public function getConfig()
+    public function getConfig(): Mage_Sales_Model_Order_Invoice_Config
     {
         return Mage::getSingleton('sales/order_invoice_config');
     }
@@ -164,10 +162,8 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve the order the invoice for created for
-     *
-     * @return Mage_Sales_Model_Order
      */
-    public function getOrder()
+    public function getOrder(): Mage_Sales_Model_Order
     {
         if (!$this->_order instanceof Mage_Sales_Model_Order) {
             $this->_order = Mage::getModel('sales/order')->load($this->getOrderId());
@@ -319,6 +315,7 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
 
     /**
      * Whether pay() method was called (whether order and payment totals were updated)
+     *
      * @return bool
      */
     public function wasPayCalled()
@@ -874,7 +871,7 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
     {
         parent::_beforeSave();
 
-        if (!$this->getOrderId() && $this->getOrder()) {
+        if (!$this->getOrderId()) {
             $this->setOrderId($this->getOrder()->getId());
             $this->setBillingAddressId($this->getOrder()->getBillingAddress()->getId());
         }

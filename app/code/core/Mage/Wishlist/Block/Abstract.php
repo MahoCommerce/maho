@@ -50,20 +50,16 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
 
     /**
      * Retrieve Wishlist Data Helper
-     *
-     * @return Mage_Wishlist_Helper_Data
      */
-    protected function _getHelper()
+    protected function _getHelper(): Mage_Wishlist_Helper_Data
     {
         return Mage::helper('wishlist');
     }
 
     /**
      * Retrieve Customer Session instance
-     *
-     * @return Mage_Customer_Model_Session
      */
-    protected function _getCustomerSession()
+    protected function _getCustomerSession(): Mage_Customer_Model_Session
     {
         return Mage::getSingleton('customer/session');
     }
@@ -84,7 +80,7 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
      * @param Mage_Wishlist_Model_Resource_Item_Collection $collection
      * @return $this
      */
-    protected function _prepareCollection($collection)
+    protected function _prepareCollection($collection): static
     {
         return $this;
     }
@@ -128,10 +124,8 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
      * Retrieve URL for Removing item from wishlist
      *
      * @param Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item
-     *
-     * @return string
      */
-    public function getItemRemoveUrl($item)
+    public function getItemRemoveUrl($item): string
     {
         return $this->getItemRemoveUrlCustom($item);
     }
@@ -140,9 +134,8 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
      * Retrieve Add Item to shopping cart URL
      *
      * @param string|Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item
-     * @return string
      */
-    public function getItemAddToCartUrl($item)
+    public function getItemAddToCartUrl($item): string
     {
         return $this->getItemAddToCartUrlCustom($item);
     }
@@ -151,9 +144,8 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
      * Retrieve Add Item to shopping cart URL from shared wishlist
      *
      * @param string|Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item
-     * @return string
      */
-    public function getSharedItemAddToCartUrl($item)
+    public function getSharedItemAddToCartUrl($item): string
     {
         return $this->_getHelper()->getSharedAddToCartUrl($item);
     }
@@ -174,10 +166,8 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
      * Returns item configure url in wishlist
      *
      * @param Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $product
-     *
-     * @return string
      */
-    public function getItemConfigureUrl($product)
+    public function getItemConfigureUrl($product): string
     {
         if ($product instanceof Mage_Catalog_Model_Product) {
             $id = $product->getWishlistItemId();
@@ -207,9 +197,8 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
      * Check Wishlist item has description
      *
      * @param Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item
-     * @return bool
      */
-    public function hasDescription($item)
+    public function hasDescription($item): bool
     {
         return trim($item->getDescription() ?? '') != '';
     }
@@ -218,19 +207,16 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
      * Retrieve formatted Date
      *
      * @param string $date
-     * @return string
      */
-    public function getFormatedDate($date)
+    public function getFormatedDate($date): string
     {
         return $this->formatDate($date, Mage_Core_Model_Locale::FORMAT_TYPE_MEDIUM);
     }
 
     /**
      * Check is the wishlist has a salable product(s)
-     *
-     * @return bool
      */
-    public function isSaleable()
+    public function isSaleable(): bool
     {
         foreach ($this->getWishlistItems() as $item) {
             if ($item->getProduct()->isSaleable()) {
@@ -255,9 +241,8 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
      * Retrieve Qty from item
      *
      * @param Mage_Wishlist_Model_Item|Mage_Catalog_Model_Product $item
-     * @return float
      */
-    public function getQty($item)
+    public function getQty($item): float
     {
         $qty = $item->getQty() * 1;
         if (!$qty) {
@@ -268,10 +253,8 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
 
     /**
      * Check is the wishlist has items
-     *
-     * @return bool
      */
-    public function hasWishlistItems()
+    public function hasWishlistItems(): bool
     {
         return $this->getWishlistItemsCount() > 0;
     }
@@ -394,9 +377,8 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
      *
      * @param Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item
      * @param bool $addFormKey
-     * @return string
      */
-    public function getItemRemoveUrlCustom($item, $addFormKey = true)
+    public function getItemRemoveUrlCustom($item, $addFormKey = true): string
     {
         if (!$addFormKey) {
             return $this->_getHelper()->getRemoveUrlCustom($item, false);
@@ -409,9 +391,8 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
      *
      * @param string|Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item
      * @param bool $addFormKey
-     * @return string
      */
-    public function getItemAddToCartUrlCustom($item, $addFormKey = true)
+    public function getItemAddToCartUrlCustom($item, $addFormKey = true): string
     {
         if (!$addFormKey) {
             return $this->_getHelper()->getAddToCartUrlCustom($item, false);

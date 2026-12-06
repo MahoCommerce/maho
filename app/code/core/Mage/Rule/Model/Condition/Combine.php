@@ -324,10 +324,9 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
 
     /**
      * @param int $level
-     * @return string
      */
     #[\Override]
-    public function asStringRecursive($level = 0)
+    public function asStringRecursive($level = 0): string
     {
         $str = parent::asStringRecursive($level);
         foreach ($this->getConditions() as $cond) {

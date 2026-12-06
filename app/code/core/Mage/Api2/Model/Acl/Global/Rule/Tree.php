@@ -150,10 +150,8 @@ class Mage_Api2_Model_Acl_Global_Rule_Tree extends Mage_Core_Helper_Abstract
 
     /**
      * Convert to array serialized post data from tree grid
-     *
-     * @return array
      */
-    public function getPostResources()
+    public function getPostResources(): array
     {
         $isAll = Mage::app()->getRequest()->getParam(Mage_Api2_Model_Acl_Global_Rule::RESOURCE_ALL);
         $allow = Mage_Api2_Model_Acl_Global_Rule_Permission::TYPE_ALLOW;

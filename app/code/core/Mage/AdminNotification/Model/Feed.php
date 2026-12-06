@@ -132,10 +132,7 @@ class Mage_AdminNotification_Model_Feed extends Mage_Core_Model_Abstract
         return $xml;
     }
 
-    /**
-     * @return SimpleXMLElement
-     */
-    public function getFeedXml()
+    public function getFeedXml(): SimpleXMLElement
     {
         try {
             $data = $this->getFeedData();

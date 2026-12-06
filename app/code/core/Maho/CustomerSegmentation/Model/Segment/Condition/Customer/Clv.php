@@ -36,12 +36,6 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Clv extends Mah
         return $this;
     }
 
-    #[\Override]
-    public function getValueElementType(): string
-    {
-        return 'text';
-    }
-
 
     #[\Override]
     public function getConditionsSql(\Maho\Db\Adapter\AdapterInterface $adapter, ?int $websiteId = null): string|false

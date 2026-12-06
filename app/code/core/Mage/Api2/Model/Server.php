@@ -207,10 +207,8 @@ class Mage_Api2_Model_Server
 
     /**
      * Get api2 config instance
-     *
-     * @return Mage_Api2_Model_Config
      */
-    protected function _getConfig()
+    protected function _getConfig(): Mage_Api2_Model_Config
     {
         return Mage::getModel('api2/config');
     }

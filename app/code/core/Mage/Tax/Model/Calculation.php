@@ -424,9 +424,8 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      *
      * @param \Maho\DataObject $first
      * @param \Maho\DataObject $second
-     * @return  bool
      */
-    public function compareRequests($first, $second)
+    public function compareRequests($first, $second): bool
     {
         $country = $first->getCountryId() == $second->getCountryId();
         // "0" support for admin dropdown with --please select--

@@ -44,7 +44,7 @@ abstract class Mage_Rule_Model_Resource_Rule_Collection_Abstract extends Mage_Co
      * @return $this
      */
     #[\Override]
-    protected function _afterLoad()
+    protected function _afterLoad(): static
     {
         parent::_afterLoad();
         if ($this->getFlag('add_websites_to_result') && $this->_items) {
@@ -60,10 +60,8 @@ abstract class Mage_Rule_Model_Resource_Rule_Collection_Abstract extends Mage_Co
      * Init flag for adding rule website ids to collection result
      *
      * @param bool|null $flag
-     *
-     * @return Mage_Rule_Model_Resource_Rule_Collection_Abstract
      */
-    public function addWebsitesToResult($flag = null)
+    public function addWebsitesToResult($flag = null): Mage_Rule_Model_Resource_Rule_Collection_Abstract
     {
         $flag ??= true;
         $this->setFlag('add_websites_to_result', $flag);
@@ -77,7 +75,7 @@ abstract class Mage_Rule_Model_Resource_Rule_Collection_Abstract extends Mage_Co
      *
      * @return $this
      */
-    public function addWebsiteFilter($websiteId)
+    public function addWebsiteFilter($websiteId): static
     {
         $entityInfo = $this->_getAssociatedEntityInfo('website');
         if (!$this->getFlag('is_website_table_joined')) {
@@ -106,7 +104,7 @@ abstract class Mage_Rule_Model_Resource_Rule_Collection_Abstract extends Mage_Co
      * @return $this
      */
     #[\Override]
-    public function addFieldToFilter($field, $condition = null)
+    public function addFieldToFilter($field, $condition = null): static
     {
         if ($field == 'website_ids') {
             return $this->addWebsiteFilter($condition);
@@ -120,10 +118,8 @@ abstract class Mage_Rule_Model_Resource_Rule_Collection_Abstract extends Mage_Co
      * Filter collection to only active or inactive rules
      *
      * @param int $isActive
-     *
-     * @return Mage_Rule_Model_Resource_Rule_Collection_Abstract
      */
-    public function addIsActiveFilter($isActive = 1)
+    public function addIsActiveFilter($isActive = 1): Mage_Rule_Model_Resource_Rule_Collection_Abstract
     {
         if (!$this->getFlag('is_active_filter')) {
             $this->addFieldToFilter('is_active', (int) $isActive ? 1 : 0);

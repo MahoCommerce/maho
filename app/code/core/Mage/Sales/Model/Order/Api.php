@@ -29,9 +29,8 @@ class Mage_Sales_Model_Order_Api extends Mage_Sales_Model_Api_Resource
      * Initialize basic order model
      *
      * @param mixed $orderIncrementId
-     * @return Mage_Sales_Model_Order
      */
-    protected function _initOrder($orderIncrementId)
+    protected function _initOrder($orderIncrementId): Mage_Sales_Model_Order
     {
         $order = Mage::getModel('sales/order');
 

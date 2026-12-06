@@ -57,7 +57,7 @@ abstract class Mage_Eav_Model_Convert_Parser_Abstract extends Mage_Dataflow_Mode
      * @param int $entityTypeId
      * @return $this
      */
-    public function loadAttributeSets($entityTypeId)
+    public function loadAttributeSets($entityTypeId): static
     {
         $attributeSetCollection = Mage::getResourceModel('eav/entity_attribute_set_collection')
             ->setEntityTypeFilter($entityTypeId)

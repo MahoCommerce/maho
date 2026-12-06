@@ -301,9 +301,8 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
      * Retrieve encoded api key
      *
      * @param string $apiKey
-     * @return string
      */
-    protected function _getEncodedApiKey(#[\SensitiveParameter] $apiKey)
+    protected function _getEncodedApiKey(#[\SensitiveParameter] $apiKey): string
     {
         return Mage::helper('core')->getHashPassword($apiKey);
     }
@@ -370,10 +369,8 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Get min customer password length
-     *
-     * @return int
      */
-    protected function _getMinCustomerPasswordLength()
+    protected function _getMinCustomerPasswordLength(): int
     {
         return Mage::getSingleton('customer/customer')->getMinPasswordLength();
     }

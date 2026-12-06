@@ -101,9 +101,8 @@ class Mage_Adminhtml_Model_Url extends Mage_Core_Model_Url
      *
      * @param string $controller Controller name
      * @param string $action Action name
-     * @return string
      */
-    public function getSecretKey($controller = null, $action = null, ?string $formKey = null)
+    public function getSecretKey($controller = null, $action = null, ?string $formKey = null): string
     {
         $salt = $formKey ?? Mage::getSingleton('core/session')->getFormKey();
 

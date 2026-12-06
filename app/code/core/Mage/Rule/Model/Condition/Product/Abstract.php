@@ -75,7 +75,7 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
      * @param string|int|array<int|string> $value
      * @return array<string>
      */
-    public function bindArrayOfIds($value)
+    public function bindArrayOfIds($value): array
     {
         if (!is_array($value)) {
             $value = explode(',', $value);
@@ -333,11 +333,9 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
 
     /**
      * Retrieve input type
-     *
-     * @return string
      */
     #[\Override]
-    public function getInputType()
+    public function getInputType(): string
     {
         if ($this->getAttribute() === 'attribute_set_id') {
             return 'select';
@@ -362,11 +360,9 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
 
     /**
      * Retrieve value element type
-     *
-     * @return string
      */
     #[\Override]
-    public function getValueElementType()
+    public function getValueElementType(): string
     {
         if ($this->getAttribute() === 'attribute_set_id') {
             return 'select';

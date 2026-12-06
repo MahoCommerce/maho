@@ -133,10 +133,8 @@ abstract class Mage_Core_Model_Template extends Mage_Core_Model_Abstract
 
     /**
      * Return true if template type eq text
-     *
-     * @return bool
      */
-    public function isPlain()
+    public function isPlain(): bool
     {
         return $this->getType() == self::TYPE_TEXT;
     }

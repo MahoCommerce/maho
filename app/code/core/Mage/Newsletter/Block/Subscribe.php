@@ -12,22 +12,18 @@ class Mage_Newsletter_Block_Subscribe extends Mage_Core_Block_Template
 {
     /**
      * This method returns plain text. The template must escape it.
-     *
-     * @return string
      */
     #[\Deprecated(message: 'render the messages with a core/messages block instead', since: '26.9')]
-    public function getSuccessMessage()
+    public function getSuccessMessage(): string
     {
         return Mage::getSingleton('newsletter/session')->getSuccess();
     }
 
     /**
      * This method returns plain text. The template must escape it.
-     *
-     * @return string
      */
     #[\Deprecated(message: 'render the messages with a core/messages block instead', since: '26.9')]
-    public function getErrorMessage()
+    public function getErrorMessage(): string
     {
         return Mage::getSingleton('newsletter/session')->getError();
     }
@@ -35,10 +31,8 @@ class Mage_Newsletter_Block_Subscribe extends Mage_Core_Block_Template
     /**
      * Retrieve form action url and set "secure" param to avoid confirm
      * message when we submit form from secure page to unsecure
-     *
-     * @return string
      */
-    public function getFormActionUrl()
+    public function getFormActionUrl(): string
     {
         return $this->getUrl('newsletter/subscriber/new', ['_secure' => true]);
     }

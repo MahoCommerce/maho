@@ -51,9 +51,6 @@ class Mage_Rss_Helper_Data extends Mage_Core_Helper_Abstract
         }
         if ($user && $user->getId() && $user->getIsActive() == '1' && $this->_adminSession->isAllowed($path)) {
             $adminUserExtra = $user->getExtra();
-            if ($adminUserExtra && !is_array($adminUserExtra)) {
-                $adminUserExtra = Mage::helper('core/unserializeArray')->unserialize($user->getExtra());
-            }
             if (!isset($adminUserExtra['indirect_login'])) {
                 $adminUserExtra = array_merge($adminUserExtra, ['indirect_login' => true]);
                 $user->saveExtra($adminUserExtra);

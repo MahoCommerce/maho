@@ -19,10 +19,9 @@ class Mage_Catalog_Model_Product_Option_Api_V2 extends Mage_Catalog_Model_Produc
      * @param string $productId
      * @param array $data
      * @param int|string|null $store
-     * @return bool
      */
     #[\Override]
-    public function add($productId, $data, $store = null)
+    public function add($productId, $data, $store = null): bool
     {
         Mage::helper('api')->toArray($data);
         return parent::add($productId, $data, $store);
@@ -34,10 +33,9 @@ class Mage_Catalog_Model_Product_Option_Api_V2 extends Mage_Catalog_Model_Produc
      * @param string $optionId
      * @param array $data
      * @param int|string|null $store
-     * @return bool
      */
     #[\Override]
-    public function update($optionId, $data, $store = null)
+    public function update($optionId, $data, $store = null): bool
     {
         Mage::helper('api')->toArray($data);
         return parent::update($optionId, $data, $store);
@@ -48,10 +46,9 @@ class Mage_Catalog_Model_Product_Option_Api_V2 extends Mage_Catalog_Model_Produc
      *
      * @param string $productId
      * @param int|string|null $store
-     * @return array
      */
     #[\Override]
-    public function items($productId, $store = null)
+    public function items($productId, $store = null): array
     {
         $result = parent::items($productId, $store);
         foreach ($result as $key => $option) {

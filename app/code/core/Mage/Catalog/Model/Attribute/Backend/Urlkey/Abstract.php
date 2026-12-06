@@ -18,7 +18,7 @@ abstract class Mage_Catalog_Model_Attribute_Backend_Urlkey_Abstract extends Mage
      * @throws \RuntimeException
      */
     #[\Override]
-    public function beforeSave($object)
+    public function beforeSave($object): static
     {
         $attributeName = $this->getAttribute()->getName();
 
@@ -48,7 +48,7 @@ abstract class Mage_Catalog_Model_Attribute_Backend_Urlkey_Abstract extends Mage
      * @return $this
      */
     #[\Override]
-    public function afterSave($object)
+    public function afterSave($object): static
     {
         /**
          * This logic moved to Mage_Catalog_Model_Indexer_Url

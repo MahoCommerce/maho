@@ -104,10 +104,9 @@ class Mage_Catalog_Block_Product_View extends Mage_Catalog_Block_Product_Abstrac
      * Get JSON encoded configuration array which can be used for JS dynamic
      * price calculation depending on product options
      *
-     * @return string
      * @throws Mage_Core_Exception
      */
-    public function getJsonConfig()
+    public function getJsonConfig(): string
     {
         $config = [];
         if (!$this->hasOptions()) {

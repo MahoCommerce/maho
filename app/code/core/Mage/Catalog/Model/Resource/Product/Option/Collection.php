@@ -207,7 +207,7 @@ class Mage_Catalog_Model_Resource_Product_Option_Collection extends Mage_Core_Mo
      *
      * @return $this
      */
-    public function reset()
+    public function reset(): static
     {
         return $this->_reset();
     }

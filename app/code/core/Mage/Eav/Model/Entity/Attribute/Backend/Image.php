@@ -60,7 +60,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Image extends Mage_Eav_Mo
      * @return $this
      */
     #[\Override]
-    public function afterSave($object)
+    public function afterSave($object): static
     {
         $name = $this->getAttribute()->getName();
         $value = $object->getData($name);
@@ -155,7 +155,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Image extends Mage_Eav_Mo
      * @return $this
      */
     #[\Override]
-    public function beforeDelete($object)
+    public function beforeDelete($object): static
     {
         $fileName = $object->getData($this->getAttribute()->getName());
         if (is_string($fileName) && $fileName !== '') {

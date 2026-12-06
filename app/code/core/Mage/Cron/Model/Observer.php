@@ -156,13 +156,11 @@ class Mage_Cron_Model_Observer
                 continue;
             }
             $schedule = $this->_getAlwaysJobSchedule($jobCode);
-            if ($schedule !== false) {
-                try {
-                    $this->_processCompiledJob($schedule, $jobDef, true);
-                } catch (\Throwable $e) {
-                    Mage::getService('cron/job')->recordError($schedule, $e);
-                    $schedule->save();
-                }
+            try {
+                $this->_processCompiledJob($schedule, $jobDef, true);
+            } catch (\Throwable $e) {
+                Mage::getService('cron/job')->recordError($schedule, $e);
+                $schedule->save();
             }
         }
     }
@@ -402,10 +400,7 @@ class Mage_Cron_Model_Observer
             return;
         }
 
-        $schedule = $this->_getAlwaysJobSchedule($jobCode);
-        if ($schedule !== false) {
-            $this->_processJob($schedule, $jobConfig, true);
-        }
+        $this->_processJob($this->_getAlwaysJobSchedule($jobCode), $jobConfig, true);
 
         return $this;
     }
@@ -553,9 +548,8 @@ class Mage_Cron_Model_Observer
      * Get job for task marked as always
      *
      * @param string $jobCode
-     * @return Mage_Cron_Model_Schedule
      */
-    protected function _getAlwaysJobSchedule($jobCode)
+    protected function _getAlwaysJobSchedule($jobCode): Mage_Cron_Model_Schedule
     {
         /** @var Mage_Cron_Model_Schedule $schedule */
         $schedule = Mage::getModel('cron/schedule')->load($jobCode, 'job_code');

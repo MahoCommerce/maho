@@ -81,10 +81,8 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
 
     /**
      * Returns additional params for processing options
-     *
-     * @return \Maho\DataObject
      */
-    protected function _getProcessingParams()
+    protected function _getProcessingParams(): \Maho\DataObject
     {
         $buyRequest = $this->getRequest();
         $params = $buyRequest->getData('_processing_params');
@@ -744,9 +742,8 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
      * Main Destination directory
      *
      * @param bool $relative If true - returns relative path to the webroot
-     * @return string
      */
-    public function getTargetDir($relative = false)
+    public function getTargetDir($relative = false): string
     {
         $fullPath = Mage::getBaseDir('media') . DS . 'custom_options';
         return $relative ? str_replace(Mage::getBaseDir(), '', $fullPath) : $fullPath;

@@ -163,10 +163,8 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve customer sharing configuration model
-     *
-     * @return Mage_Customer_Model_Config_Share
      */
-    public function getSharingConfig()
+    public function getSharingConfig(): Mage_Customer_Model_Config_Share
     {
         return Mage::getSingleton('customer/config_share');
     }
@@ -351,9 +349,8 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * Retrieve customer address by address id
      *
      * @param   int|null $addressId
-     * @return  Mage_Customer_Model_Address
      */
-    public function getAddressById($addressId)
+    public function getAddressById($addressId): Mage_Customer_Model_Address
     {
         $address = Mage::getModel('customer/address')->load($addressId);
         if ($this->getId() == $address->getParentId()) {
@@ -376,10 +373,8 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve not loaded address collection
-     *
-     * @return Mage_Customer_Model_Resource_Address_Collection
      */
-    public function getAddressCollection()
+    public function getAddressCollection(): Mage_Customer_Model_Resource_Address_Collection
     {
         return Mage::getResourceModel('customer/address_collection');
     }
@@ -387,8 +382,8 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * Customer addresses collection
      *
-     * @return Mage_Customer_Model_Resource_Address_Collection
      * @throws Mage_Core_Exception
+     * @return Mage_Customer_Model_Resource_Address_Collection
      */
     public function getAddressesCollection()
     {
@@ -436,8 +431,8 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * Get customer attribute model object
      *
      * @param string $attributeCode
-     * @return Mage_Eav_Model_Entity_Attribute_Abstract|null
      * @throws Mage_Core_Exception
+     * @return Mage_Eav_Model_Entity_Attribute_Abstract|null
      */
     public function getAttribute($attributeCode)
     {
@@ -476,9 +471,8 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * Retrieve random password
      *
      * @param   int $length
-     * @return  string
      */
-    public function generatePassword($length = 8)
+    public function generatePassword($length = 8): string
     {
         $minPasswordLength = $this->getMinPasswordLength();
         if ($minPasswordLength > $length) {
@@ -495,9 +489,8 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * Validate password with salted hash
      *
      * @param string $password
-     * @return bool
      */
-    public function validatePassword(#[\SensitiveParameter] $password)
+    public function validatePassword(#[\SensitiveParameter] $password): bool
     {
         $hash = $this->getPasswordHash();
         if (!$hash) {
@@ -510,9 +503,8 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * Encrypt password
      *
      * @param   string $password
-     * @return  string
      */
-    public function encryptPassword(#[\SensitiveParameter] $password)
+    public function encryptPassword(#[\SensitiveParameter] $password): string
     {
         return Mage::helper('core')->encrypt($password);
     }
@@ -521,9 +513,8 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * Decrypt password
      *
      * @param   string $password
-     * @return  string
      */
-    public function decryptPassword(#[\SensitiveParameter] $password)
+    public function decryptPassword(#[\SensitiveParameter] $password): string
     {
         return Mage::helper('core')->decrypt($password);
     }
@@ -712,10 +703,8 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
 
     /**
      * Generate random confirmation key
-     *
-     * @return string
      */
-    public function getRandomConfirmationKey()
+    public function getRandomConfirmationKey(): string
     {
         return Mage::helper('core')->uniqHash();
     }
@@ -1697,8 +1686,8 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * Return Entity Type instance
      *
-     * @return Mage_Eav_Model_Entity_Type
      * @throws Mage_Core_Exception
+     * @return Mage_Eav_Model_Entity_Type
      */
     public function getEntityType()
     {

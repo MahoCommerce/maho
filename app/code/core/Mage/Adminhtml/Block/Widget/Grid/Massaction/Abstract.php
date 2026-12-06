@@ -125,10 +125,8 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract extends Mage
 
     /**
      * Retrieve massaction items JSON
-     *
-     * @return string
      */
-    public function getItemsJson()
+    public function getItemsJson(): string
     {
         $result = [];
         foreach ($this->getItems() as $itemId => $item) {
@@ -140,20 +138,16 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract extends Mage
 
     /**
      * Retrieve massaction items count
-     *
-     * @return int
      */
-    public function getCount()
+    public function getCount(): int
     {
         return count($this->_items);
     }
 
     /**
      * Checks are massactions available
-     *
-     * @return bool
      */
-    public function isAvailable()
+    public function isAvailable(): bool
     {
         return $this->getCount() > 0 && $this->getParentBlock()->getMassactionIdField();
     }
@@ -170,20 +164,16 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract extends Mage
 
     /**
      * Retrieve form field name for internal use. Based on $this->getFormFieldName()
-     *
-     * @return string
      */
-    public function getFormFieldNameInternal()
+    public function getFormFieldNameInternal(): string
     {
         return  'internal_' . $this->getFormFieldName();
     }
 
     /**
      * Retrieve massaction block js object name
-     *
-     * @return string
      */
-    public function getJsObjectName()
+    public function getJsObjectName(): string
     {
         return $this->getHtmlId() . 'JsObject';
     }
@@ -200,10 +190,8 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract extends Mage
 
     /**
      * Retrieve JSON string of selected checkboxes
-     *
-     * @return string
      */
-    public function getSelectedJson()
+    public function getSelectedJson(): string
     {
         if ($selected = $this->getRequest()->getParam($this->getFormFieldNameInternal())) {
             $selected = explode(',', $this->quoteEscape($selected));
@@ -236,10 +224,7 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract extends Mage
         return $this->getButtonHtml($this->__('Submit'), $this->getJsObjectName() . '.apply()');
     }
 
-    /**
-     * @return string
-     */
-    public function getJavaScript()
+    public function getJavaScript(): string
     {
         return " var {$this->getJsObjectName()} = new varienGridMassaction('{$this->getHtmlId()}', "
                 . "{$this->getGridJsObjectName()}, '{$this->getSelectedJson()}'"
@@ -251,10 +236,7 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract extends Mage
                 . "{$this->getJsObjectName()}.errorText = '{$this->getErrorText()}';";
     }
 
-    /**
-     * @return string
-     */
-    public function getGridIdsJson()
+    public function getGridIdsJson(): string
     {
         if (!$this->getUseSelectAll()) {
             return '';
@@ -268,11 +250,8 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract extends Mage
         return '';
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getHtmlId()
+    public function getHtmlId(): string
     {
         return $this->getParentBlock()->getHtmlId() . '_massaction';
     }
@@ -281,9 +260,8 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract extends Mage
      * Remove existing massaction item by its id
      *
      * @param string $itemId
-     * @return Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract
      */
-    public function removeItem($itemId)
+    public function removeItem($itemId): Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract
     {
         if (isset($this->_items[$itemId])) {
             unset($this->_items[$itemId]);
@@ -294,10 +272,8 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract extends Mage
 
     /**
      * Retrieve select all functionality flag check
-     *
-     * @return bool
      */
-    public function getUseSelectAll()
+    public function getUseSelectAll(): bool
     {
         return $this->_getData('use_select_all') === null || $this->_getData('use_select_all');
     }
@@ -306,9 +282,8 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract extends Mage
      * Retrieve select all functionality flag check
      *
      * @param bool $flag
-     * @return Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract
      */
-    public function setUseSelectAll($flag)
+    public function setUseSelectAll($flag): Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract
     {
         $this->setData('use_select_all', (bool) $flag);
         return $this;

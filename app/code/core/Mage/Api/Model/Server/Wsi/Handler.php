@@ -21,9 +21,8 @@ class Mage_Api_Model_Server_Wsi_Handler extends Mage_Api_Model_Server_Handler_Ab
      *
      * @param string $function
      * @param array $args
-     * @return stdClass
      */
-    public function __call($function, $args)
+    public function __call($function, $args): stdClass
     {
         $args = $args[0];
 

@@ -278,7 +278,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function capture($invoice)
+    public function capture($invoice): static
     {
         if (is_null($invoice)) {
             $invoice = $this->_invoice();
@@ -496,8 +496,8 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
     /**
      * Check order payment void availability
      *
-     * @return bool
      * @throws Mage_Core_Exception
+     * @return bool
      */
     public function canVoid(\Maho\DataObject $document)
     {

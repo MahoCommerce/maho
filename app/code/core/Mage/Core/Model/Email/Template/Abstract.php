@@ -44,7 +44,7 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
      * should be used to load the email template
      * @return   $this|null
      */
-    public function loadByConfigPath($configPath)
+    public function loadByConfigPath($configPath): ?static
     {
         $templateId = Mage::getStoreConfig($configPath);
 
@@ -89,9 +89,8 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
      * Take logo from skin if custom logo is undefined
      *
      * @param  Mage_Core_Model_Store|int|string $store
-     * @return string
      */
-    protected function _getLogoUrl($store)
+    protected function _getLogoUrl($store): string
     {
         $store = Mage::app()->getStore($store);
         $fileName = $store->getConfig(self::XML_PATH_DESIGN_EMAIL_LOGO);
@@ -185,9 +184,8 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
      * Load CSS content from filesystem
      *
      * @param string $filename
-     * @return string
      */
-    protected function _getCssFileContent($filename)
+    protected function _getCssFileContent($filename): string
     {
         $storeId = $this->getDesignConfig()->getStore();
         $area = $this->getDesignConfig()->getArea();
@@ -248,10 +246,8 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
     /**
      * Loads content of files with non-inline CSS styles and merges them with any CSS styles that are specified
      * within the <!--@styles @--> comments or in the Transactional Emails
-     *
-     * @return string
      */
-    protected function _getNonInlineCssTag()
+    protected function _getNonInlineCssTag(): string
     {
         $styleTagWrapper = "<style type=\"text/css\">\n%s\n</style>\n";
         // Load the no-inline CSS styles from theme so they can be included in the style tag

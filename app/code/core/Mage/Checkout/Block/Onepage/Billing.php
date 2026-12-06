@@ -53,10 +53,8 @@ class Mage_Checkout_Block_Onepage_Billing extends Mage_Checkout_Block_Onepage_Ab
 
     /**
      * Return country collection
-     *
-     * @return Mage_Directory_Model_Resource_Country_Collection
      */
-    public function getCountries()
+    public function getCountries(): Mage_Directory_Model_Resource_Country_Collection
     {
         return Mage::getResourceModel('directory/country_collection')->loadByStore();
     }

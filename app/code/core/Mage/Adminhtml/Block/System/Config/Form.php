@@ -608,9 +608,8 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
      * Checking field visibility
      *
      * @param \Maho\Simplexml\Element $field
-     * @return  bool
      */
-    protected function _canShowField($field)
+    protected function _canShowField($field): bool
     {
         $ifModuleEnabled = trim((string) $field->if_module_enabled);
         if ($ifModuleEnabled && !$this->isModuleEnabled($ifModuleEnabled)) {

@@ -93,10 +93,8 @@ abstract class Mage_ImportExport_Model_Export_Adapter_Abstract
 
     /**
      * Method called as last step of object instance creation. Can be overridden in child classes.
-     *
-     * @return Mage_ImportExport_Model_Export_Adapter_Abstract
      */
-    protected function _init()
+    protected function _init(): Mage_ImportExport_Model_Export_Adapter_Abstract
     {
         return $this;
     }
@@ -113,20 +111,16 @@ abstract class Mage_ImportExport_Model_Export_Adapter_Abstract
 
     /**
      * MIME-type for 'Content-Type' header.
-     *
-     * @return string
      */
-    public function getContentType()
+    public function getContentType(): string
     {
         return 'application/octet-stream';
     }
 
     /**
      * Return file extension for downloading.
-     *
-     * @return string
      */
-    public function getFileExtension()
+    public function getFileExtension(): string
     {
         return '';
     }

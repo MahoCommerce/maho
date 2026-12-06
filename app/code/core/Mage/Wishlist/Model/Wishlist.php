@@ -207,10 +207,8 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve sharing code (random string)
-     *
-     * @return string
      */
-    protected function _getSharingRandomCode()
+    protected function _getSharingRandomCode(): string
     {
         return Mage::helper('core')->uniqHash();
     }
@@ -318,10 +316,8 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve wishlist items count
-     *
-     * @return int
      */
-    public function getItemsCount()
+    public function getItemsCount(): int
     {
         return $this->getItemsCollection()->getSize();
     }
@@ -490,9 +486,8 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
      *
      * @param   int $qty
      * @param   bool $forciblySetQty
-     * @return  Mage_Wishlist_Model_Item
      */
-    protected function _addCatalogProduct(Mage_Catalog_Model_Product $product, $qty = 1, $forciblySetQty = false)
+    protected function _addCatalogProduct(Mage_Catalog_Model_Product $product, $qty = 1, $forciblySetQty = false): Mage_Wishlist_Model_Item
     {
         $newItem = false;
         $item = $this->getItemByProduct($product);

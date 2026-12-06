@@ -65,7 +65,7 @@ abstract class Mage_Eav_Model_Resource_Attribute_Collection extends Mage_Eav_Mod
      * @param Mage_Core_Model_Website|int $website
      * @return $this
      */
-    public function setWebsite($website)
+    public function setWebsite($website): static
     {
         $this->_website = Mage::app()->getWebsite($website);
         $this->addBindParam('scope_website_id', $this->_website->getId());
@@ -91,7 +91,7 @@ abstract class Mage_Eav_Model_Resource_Attribute_Collection extends Mage_Eav_Mod
      * @return $this
      */
     #[\Override]
-    protected function _initSelect()
+    protected function _initSelect(): static
     {
         $select         = $this->getSelect();
         $connection     = $this->getConnection();
@@ -177,7 +177,7 @@ abstract class Mage_Eav_Model_Resource_Attribute_Collection extends Mage_Eav_Mod
      * @return $this
      */
     #[\Override]
-    public function setEntityTypeFilter($type)
+    public function setEntityTypeFilter($type): static
     {
         return $this;
     }
@@ -197,7 +197,7 @@ abstract class Mage_Eav_Model_Resource_Attribute_Collection extends Mage_Eav_Mod
      *
      * @return $this
      */
-    public function addSystemHiddenFilter()
+    public function addSystemHiddenFilter(): static
     {
         $field = '(CASE WHEN additional_table.is_system = 1 AND additional_table.is_visible = 0 THEN 1 ELSE 0 END)';
         $resultCondition = $this->_getConditionSql($field, 0);
@@ -210,7 +210,7 @@ abstract class Mage_Eav_Model_Resource_Attribute_Collection extends Mage_Eav_Mod
      *
      * @return $this
      */
-    public function addSystemHiddenFilterWithPasswordHash()
+    public function addSystemHiddenFilterWithPasswordHash(): static
     {
         $field = '(CASE WHEN additional_table.is_system = 1 AND additional_table.is_visible = 0
             AND main_table.attribute_code != ' . $this->getConnection()->quote(self::EAV_CODE_PASSWORD_HASH) . ' THEN 1 ELSE 0 END)';

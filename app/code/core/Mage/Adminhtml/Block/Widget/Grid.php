@@ -1022,10 +1022,9 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
      * Can be overloaded in descendant classes to perform custom changes to url passed to addRssList()
      *
      * @param string $url
-     * @return string
      * @throws Mage_Core_Model_Store_Exception
      */
-    protected function _getRssUrl($url)
+    protected function _getRssUrl($url): string
     {
         $urlModel = Mage::getModel('core/url');
         if (Mage::app()->getStore()->getStoreInUrl()) {

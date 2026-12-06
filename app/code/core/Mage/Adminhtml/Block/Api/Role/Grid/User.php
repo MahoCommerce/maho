@@ -119,11 +119,10 @@ class Mage_Adminhtml_Block_Api_Role_Grid_User extends Mage_Adminhtml_Block_Widge
     }
 
     /**
-     * @return string
      * @throws Exception
      */
     #[\Override]
-    public function getGridUrl()
+    public function getGridUrl(): string
     {
         $roleId = $this->getRequest()->getParam('rid');
         return $this->getUrl('*/*/editrolegrid', ['rid' => $roleId]);

@@ -231,20 +231,16 @@ class Mage_CatalogSearch_Block_Advanced_Form extends Mage_Core_Block_Template
 
     /**
      * Retrieve advanced search model object
-     *
-     * @return Mage_CatalogSearch_Model_Advanced
      */
-    public function getModel()
+    public function getModel(): Mage_CatalogSearch_Model_Advanced
     {
         return Mage::getSingleton('catalogsearch/advanced');
     }
 
     /**
      * Retrieve search form action url
-     *
-     * @return string
      */
-    public function getSearchPostUrl()
+    public function getSearchPostUrl(): string
     {
         return $this->getUrl('*/*/result', ['_secure' => $this->_isSecure()]);
     }

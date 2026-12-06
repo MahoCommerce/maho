@@ -107,11 +107,8 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Orders extends Mage_Adminhtml_Block
         return $this->getUrl('*/sales_order/view', ['order_id' => $row->getId()]);
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getGridUrl()
+    public function getGridUrl(): string
     {
         return $this->getUrl('*/*/orders', ['_current' => true]);
     }

@@ -111,10 +111,8 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option_Selecti
 
     /**
      * Return search url
-     *
-     * @return string
      */
-    public function getSelectionSearchUrl()
+    public function getSelectionSearchUrl(): string
     {
         return $this->getUrl('*/bundle_selection/search');
     }

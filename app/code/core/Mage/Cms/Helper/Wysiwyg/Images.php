@@ -161,10 +161,8 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
 
     /**
      * Check whether using static URLs is allowed
-     *
-     * @return bool
      */
-    public function isUsingStaticUrlsAllowed()
+    public function isUsingStaticUrlsAllowed(): bool
     {
         $checkResult = new stdClass();
         $checkResult->isAllowed = false;
@@ -240,10 +238,8 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
 
     /**
      * Storage model singleton
-     *
-     * @return Mage_Cms_Model_Wysiwyg_Images_Storage
      */
-    public function getStorage()
+    public function getStorage(): Mage_Cms_Model_Wysiwyg_Images_Storage
     {
         return Mage::getSingleton('cms/wysiwyg_images_storage');
     }

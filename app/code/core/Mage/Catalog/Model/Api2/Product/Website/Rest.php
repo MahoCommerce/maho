@@ -23,10 +23,8 @@ abstract class Mage_Catalog_Model_Api2_Product_Website_Rest extends Mage_Catalog
 
     /**
      * Get product websites list
-     *
-     * @return array
      */
-    protected function _retrieveCollection()
+    protected function _retrieveCollection(): array
     {
         $return = [];
         foreach ($this->_loadProductById($this->getRequest()->getParam('product_id'))->getWebsiteIds() as $websiteId) {
@@ -37,10 +35,8 @@ abstract class Mage_Catalog_Model_Api2_Product_Website_Rest extends Mage_Catalog
 
     /**
      * Product website assign
-     *
-     * @return string
      */
-    protected function _create(array $data)
+    protected function _create(array $data): string
     {
         $product = $this->_loadProductById($this->getRequest()->getParam('product_id'));
 
@@ -210,7 +206,7 @@ abstract class Mage_Catalog_Model_Api2_Product_Website_Rest extends Mage_Catalog
      * @return string URL
      */
     #[\Override]
-    protected function _getLocation($website)
+    protected function _getLocation($website): string
     {
         /** @var Mage_Api2_Model_Route_ApiType $apiTypeRoute */
         $apiTypeRoute = Mage::getModel('api2/route_apiType');

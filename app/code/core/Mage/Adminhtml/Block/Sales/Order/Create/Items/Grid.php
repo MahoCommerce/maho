@@ -124,9 +124,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
      * Returns whether the item is allowed for the gift message
      *
      * @param Mage_Sales_Model_Quote_Item $item
-     * @return bool
      */
-    public function isAllowedForGiftMessage($item)
+    public function isAllowedForGiftMessage($item): bool
     {
         if (!$this->isModuleOutputEnabled('Mage_GiftMessage')) {
             return false;
@@ -163,10 +162,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
 
     /**
      * Returns the subtotal with any discount removed
-     *
-     * @return float
      */
-    public function getSubtotalWithDiscount()
+    public function getSubtotalWithDiscount(): float
     {
         $address = $this->getQuoteAddress();
         if ($this->displayTotalsIncludeTax()) {
@@ -179,10 +176,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
 
     /**
      * Return whether the catalog prices include tax
-     *
-     * @return bool
      */
-    public function getIsPriceInclTax()
+    public function getIsPriceInclTax(): bool
     {
         return Mage::getSingleton('tax/config')->priceIncludesTax($this->getStore());
     }
@@ -427,8 +422,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
     /**
      * Retrieve collection of customer wishlists
      *
-     * @return Mage_Wishlist_Model_Resource_Wishlist_Collection
      * @throws Mage_Core_Exception
+     * @return Mage_Wishlist_Model_Resource_Wishlist_Collection
      */
     public function getCustomerWishlists()
     {

@@ -292,9 +292,8 @@ final class Mage
      *
      * @param string $type
      * @param string $moduleName
-     * @return string
      */
-    public static function getModuleDir($type, $moduleName)
+    public static function getModuleDir($type, $moduleName): string
     {
         return self::getConfig()->getModuleDir($type, $moduleName);
     }
@@ -360,19 +359,16 @@ final class Mage
      *
      * @param   null|string $route
      * @param   array<string, mixed> $params
-     * @return  string
      */
-    public static function getUrl($route = '', $params = [])
+    public static function getUrl($route = '', $params = []): string
     {
         return self::getModel('core/url')->getUrl($route, $params);
     }
 
     /**
      * Get design package singleton
-     *
-     * @return Mage_Core_Model_Design_Package
      */
-    public static function getDesign()
+    public static function getDesign(): Mage_Core_Model_Design_Package
     {
         return self::getSingleton('core/design_package');
     }
@@ -416,9 +412,8 @@ final class Mage
      *
      * @param string $name
      * @param array<string, mixed> $data
-     * @return Mage_Core_Model_App
      */
-    public static function dispatchEvent($name, array $data = [])
+    public static function dispatchEvent($name, array $data = []): Mage_Core_Model_App
     {
         \Maho\Profiler::start('DISPATCH EVENT:' . $name);
         $result = self::app()->dispatchEvent($name, $data);
@@ -1043,9 +1038,8 @@ final class Mage
      *
      * @param   string  $folder
      * @param   boolean $exitIfNot
-     * @return  string
      */
-    public static function getScriptSystemUrl($folder, $exitIfNot = false)
+    public static function getScriptSystemUrl($folder, $exitIfNot = false): string
     {
         $runDirUrl  = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/');
         $runDir     = rtrim(dirname($_SERVER['SCRIPT_FILENAME']), DS);

@@ -75,10 +75,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Edit_Form extends Mage_Adminhtml_Blo
         return parent::_prepareLayout();
     }
 
-    /**
-     * @return string
-     */
-    public function getStoreConfigurationUrl()
+    public function getStoreConfigurationUrl(): string
     {
         $storeId = (int) $this->getRequest()->getParam('store');
         $params = [];
@@ -228,10 +225,8 @@ class Mage_Adminhtml_Block_Catalog_Category_Edit_Form extends Mage_Adminhtml_Blo
 
     /**
      * Return JSON for category edit product grid
-     *
-     * @return string
      */
-    public function getProductsInfoJson()
+    public function getProductsInfoJson(): string
     {
         $gridBlock = $this->getLayout()->getBlock('category.product.grid');
         if ($gridBlock && $gridJsObject = $gridBlock->getJsObjectName()) {

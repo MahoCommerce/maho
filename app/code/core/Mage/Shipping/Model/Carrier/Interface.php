@@ -14,10 +14,8 @@ interface Mage_Shipping_Model_Carrier_Interface
 {
     /**
      * Check if carrier has shipping tracking option available
-     *
-     * @return bool
      */
-    public function isTrackingAvailable();
+    public function isTrackingAvailable(): bool;
 
     /**
      * Get allowed shipping methods
@@ -27,5 +25,5 @@ interface Mage_Shipping_Model_Carrier_Interface
      *
      * @return array<int|string, string>
      */
-    public function getAllowedMethods();
+    public function getAllowedMethods(): array;
 }

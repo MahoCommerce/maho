@@ -107,34 +107,22 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
         return $arr[$line - 1] ?? '';
     }
 
-    /**
-     * @return string
-     */
-    public function getStreet1()
+    public function getStreet1(): string
     {
         return $this->getStreet(1);
     }
 
-    /**
-     * @return string
-     */
-    public function getStreet2()
+    public function getStreet2(): string
     {
         return $this->getStreet(2);
     }
 
-    /**
-     * @return string
-     */
-    public function getStreet3()
+    public function getStreet3(): string
     {
         return $this->getStreet(3);
     }
 
-    /**
-     * @return string
-     */
-    public function getStreet4()
+    public function getStreet4(): string
     {
         return $this->getStreet(4);
     }
@@ -344,10 +332,8 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve address config object
-     *
-     * @return Mage_Customer_Model_Address_Config
      */
-    public function getConfig()
+    public function getConfig(): Mage_Customer_Model_Address_Config
     {
         return Mage::getSingleton('customer/address_config');
     }

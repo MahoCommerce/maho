@@ -155,20 +155,16 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Engine extends Mage_Core_Model_
 
     /**
      * Retrieve fulltext search result data collection
-     *
-     * @return Mage_CatalogSearch_Model_Resource_Fulltext_Collection
      */
-    public function getResultCollection()
+    public function getResultCollection(): Mage_CatalogSearch_Model_Resource_Fulltext_Collection
     {
         return Mage::getResourceModel('catalogsearch/fulltext_collection');
     }
 
     /**
      * Retrieve advanced search result data collection
-     *
-     * @return Mage_CatalogSearch_Model_Resource_Advanced_Collection
      */
-    public function getAdvancedResultCollection()
+    public function getAdvancedResultCollection(): Mage_CatalogSearch_Model_Resource_Advanced_Collection
     {
         return Mage::getResourceModel('catalogsearch/advanced_collection');
     }

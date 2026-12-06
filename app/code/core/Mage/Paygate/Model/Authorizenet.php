@@ -508,7 +508,7 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
      * @return $this
      * @throws Mage_Core_Exception
      */
-    protected function _place($payment, $amount, $requestType)
+    protected function _place($payment, $amount, $requestType): static
     {
         $payment->setAnetTransType($requestType);
         $payment->setAmount($amount);
@@ -1289,9 +1289,8 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
      * Post request to gateway and return response
      *
      * @param Mage_Paygate_Model_Authorizenet_Request $request)
-     * @return Mage_Paygate_Model_Authorizenet_Result
      */
-    protected function _postRequest(\Maho\DataObject $request)
+    protected function _postRequest(\Maho\DataObject $request): Mage_Paygate_Model_Authorizenet_Result
     {
         $debugData = ['request' => $request->getData()];
 
@@ -1378,10 +1377,8 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
 
     /**
      * Retrieve session object
-     *
-     * @return Mage_Core_Model_Session_Abstract
      */
-    protected function _getSession()
+    protected function _getSession(): Mage_Core_Model_Session_Abstract
     {
         if (Mage::app()->getStore()->isAdmin()) {
             return Mage::getSingleton('adminhtml/session_quote');

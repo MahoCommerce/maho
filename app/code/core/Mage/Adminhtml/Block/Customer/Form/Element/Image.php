@@ -18,6 +18,7 @@ class Mage_Adminhtml_Block_Customer_Form_Element_Image extends Mage_Adminhtml_Bl
 
     /**
      * Return Delete CheckBox Label
+     *
      * @return string
      */
     #[\Override]
@@ -73,7 +74,7 @@ class Mage_Adminhtml_Block_Customer_Form_Element_Image extends Mage_Adminhtml_Bl
      * @return string|false
      */
     #[\Override]
-    protected function _getPreviewUrl()
+    protected function _getPreviewUrl(): string|false
     {
         if (is_array($this->getValue())) {
             return false;

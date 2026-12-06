@@ -15,10 +15,8 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Store extends Mage_Adminh
 
     /**
      * Retrieve System Store model
-     *
-     * @return Mage_Adminhtml_Model_System_Store
      */
-    protected function _getStoreModel()
+    protected function _getStoreModel(): Mage_Adminhtml_Model_System_Store
     {
         return Mage::getSingleton('adminhtml/system_store');
     }

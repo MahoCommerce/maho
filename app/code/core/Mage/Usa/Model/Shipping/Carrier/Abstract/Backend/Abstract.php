@@ -52,7 +52,7 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract_Backend_Abstract extends
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $sourceModel = Mage::getSingleton($this->_sourceModel);
         if (!method_exists($sourceModel, 'toOptionArray')) {

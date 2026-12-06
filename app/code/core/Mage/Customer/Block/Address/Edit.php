@@ -98,10 +98,7 @@ class Mage_Customer_Block_Address_Edit extends Mage_Directory_Block_Data
         return $this->getUrl('customer/account/');
     }
 
-    /**
-     * @return string
-     */
-    public function getSaveUrl()
+    public function getSaveUrl(): string
     {
         return Mage::getUrl('customer/address/formPost', ['_secure' => true, 'id' => $this->getAddress()->getId()]);
     }
@@ -173,10 +170,7 @@ class Mage_Customer_Block_Address_Edit extends Mage_Directory_Block_Data
         return Mage::getSingleton('customer/session')->getCustomer();
     }
 
-    /**
-     * @return string
-     */
-    public function getBackButtonUrl()
+    public function getBackButtonUrl(): string
     {
         if ($this->getCustomerAddressCount()) {
             return $this->getUrl('customer/address');

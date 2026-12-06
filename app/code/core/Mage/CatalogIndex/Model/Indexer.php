@@ -501,9 +501,8 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
      * Retrieve Base to Specified Currency Rate
      *
      * @param string $code
-     * @return float|null
      */
-    protected function _getBaseToSpecifiedCurrencyRate($code)
+    protected function _getBaseToSpecifiedCurrencyRate($code): ?float
     {
         return Mage::helper('directory')->getRateOrWarn(
             Mage::app()->getStore()->getBaseCurrencyCode(),

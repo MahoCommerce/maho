@@ -286,10 +286,8 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
 
     /**
      * Export data to customer address object
-     *
-     * @return Mage_Customer_Model_Address
      */
-    public function exportCustomerAddress()
+    public function exportCustomerAddress(): Mage_Customer_Model_Address
     {
         $address = Mage::getModel('customer/address');
         Mage::helper('core')->copyFieldset('sales_convert_quote_address', 'to_customer_address', $this, $address);
@@ -684,10 +682,8 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
     /**
      * Request shipping rates for entire address or specified item
      * Returns true if current selected shipping method code corresponds to one of the found rates that isSelectable() accepts
-     *
-     * @return bool
      */
-    public function requestShippingRates(?Mage_Sales_Model_Quote_Item_Abstract $item = null)
+    public function requestShippingRates(?Mage_Sales_Model_Quote_Item_Abstract $item = null): bool
     {
         /** @var Mage_Shipping_Model_Rate_Request $request */
         $request = Mage::getModel('shipping/rate_request');

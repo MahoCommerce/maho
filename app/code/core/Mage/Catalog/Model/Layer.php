@@ -33,10 +33,8 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
 
     /**
      * Get data aggregation object
-     *
-     * @return Mage_CatalogIndex_Model_Aggregation
      */
-    public function getAggregator()
+    public function getAggregator(): Mage_CatalogIndex_Model_Aggregation
     {
         return Mage::getSingleton('catalogindex/aggregation');
     }

@@ -23,7 +23,7 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract extends
      * @return $this
      */
     #[\Override]
-    public function setColumn($column)
+    public function setColumn($column): static
     {
         $this->_column = $column;
         return $this;
@@ -83,10 +83,7 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract extends
         return null;
     }
 
-    /**
-     * @return string
-     */
-    public function _getInputValueElement(\Maho\DataObject $row)
+    public function _getInputValueElement(\Maho\DataObject $row): string
     {
         return  '<input type="text" class="input-text '
                 . $this->getColumn()->getValidateClass()
@@ -122,10 +119,7 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract extends
         return $out;
     }
 
-    /**
-     * @return string
-     */
-    public function renderProperty()
+    public function renderProperty(): string
     {
         $out = '';
         $width = $this->_defaultWidth;

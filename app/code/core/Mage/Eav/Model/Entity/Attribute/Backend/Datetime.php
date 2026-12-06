@@ -25,7 +25,7 @@ class Mage_Eav_Model_Entity_Attribute_Backend_Datetime extends Mage_Eav_Model_En
      * @return $this
      */
     #[\Override]
-    public function beforeSave($object)
+    public function beforeSave($object): static
     {
         $attributeName = $this->getAttribute()->getName();
         $_formated     = $object->getData($attributeName . '_is_formated');

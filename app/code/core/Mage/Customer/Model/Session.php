@@ -43,10 +43,8 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Retrieve customer sharing configuration model
-     *
-     * @return Mage_Customer_Model_Config_Share
      */
-    public function getCustomerConfigShare()
+    public function getCustomerConfigShare(): Mage_Customer_Model_Config_Share
     {
         return Mage::getSingleton('customer/config_share');
     }

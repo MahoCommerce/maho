@@ -12,10 +12,8 @@ class Mage_Customer_AddressController extends Mage_Core_Controller_Front_Action
 {
     /**
      * Retrieve customer session object
-     *
-     * @return Mage_Customer_Model_Session
      */
-    protected function _getSession()
+    protected function _getSession(): Mage_Customer_Model_Session
     {
         return Mage::getSingleton('customer/session');
     }

@@ -597,10 +597,8 @@ class Mage_Core_Model_App
 
     /**
      * Retrieve cookie object
-     *
-     * @return Mage_Core_Model_Cookie
      */
-    public function getCookie()
+    public function getCookie(): Mage_Core_Model_Cookie
     {
         return Mage::getSingleton('core/cookie');
     }
@@ -939,8 +937,8 @@ class Mage_Core_Model_App
      * Retrieve application store object
      *
      * @param null|string|bool|int|Mage_Core_Model_Store $id
-     * @return Mage_Core_Model_Store|null
      * @throws Mage_Core_Model_Store_Exception
+     * @return Mage_Core_Model_Store|null
      */
     public function getStore($id = null)
     {
@@ -1185,10 +1183,8 @@ class Mage_Core_Model_App
 
     /**
      * Retrieve application base currency code
-     *
-     * @return string
      */
-    public function getBaseCurrencyCode()
+    public function getBaseCurrencyCode(): string
     {
         // Normalised here rather than at each comparison against it
         return Mage::helper('directory')->normalizeCurrencyCode((string) Mage::app()->getConfig()

@@ -395,10 +395,8 @@ class Mage_Sitemap_Model_Llms
     /**
      * Active CMS pages of this store view, without the pages that serve the store itself: home,
      * 404 and the no-cookies notice.
-     *
-     * @return Mage_Cms_Model_Resource_Page_Collection
      */
-    protected function _getPageCollection(Mage_Core_Model_Store $store)
+    protected function _getPageCollection(Mage_Core_Model_Store $store): Mage_Cms_Model_Resource_Page_Collection
     {
         $skip = [Mage_Cms_Model_Page::NOROUTE_PAGE_ID];
         foreach (['web/default/cms_home_page', 'web/default/cms_no_route', 'web/default/cms_no_cookies'] as $path) {

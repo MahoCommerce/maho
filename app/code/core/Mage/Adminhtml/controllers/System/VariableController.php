@@ -28,10 +28,9 @@ class Mage_Adminhtml_System_VariableController extends Mage_Adminhtml_Controller
     /**
      * Initialize Variable object
      *
-     * @return Mage_Core_Model_Variable
      * @throws Mage_Core_Exception
      */
-    protected function _initVariable()
+    protected function _initVariable(): Mage_Core_Model_Variable
     {
         $this->_title($this->__('System'))->_title($this->__('Custom Variables'));
 

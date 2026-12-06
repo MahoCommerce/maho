@@ -218,9 +218,8 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
      * Retrieve gift message with specified id
      *
      * @param int $messageId
-     * @return Mage_GiftMessage_Model_Message
      */
-    public function getGiftMessage($messageId = null)
+    public function getGiftMessage($messageId = null): Mage_GiftMessage_Model_Message
     {
         $message = Mage::getModel('giftmessage/message');
         if (!is_null($messageId)) {

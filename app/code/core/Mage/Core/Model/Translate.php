@@ -322,10 +322,8 @@ class Mage_Core_Model_Translate
 
     /**
      * Retrieve DB resource model
-     *
-     * @return Mage_Core_Model_Resource_Translate
      */
-    public function getResource()
+    public function getResource(): Mage_Core_Model_Resource_Translate
     {
         return Mage::getResourceSingleton('core/translate');
     }

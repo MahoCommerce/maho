@@ -29,9 +29,9 @@ class Mage_Api2_Model_Auth_User_Admin extends Mage_Api2_Model_Auth_User_Abstract
     /**
      * Retrieve user role
      *
-     * @return int
      * @throws Exception
      * @throws Mage_Api2_Exception
+     * @return int
      */
     #[\Override]
     public function getRole()

@@ -22,10 +22,9 @@ class Mage_Api2_Model_Renderer_Json implements Mage_Api2_Model_Renderer_Interfac
      * Convert Array to JSON
      *
      * @param array|object $data
-     * @return string
      */
     #[\Override]
-    public function render($data)
+    public function render($data): string
     {
         return Mage::helper('core')->jsonEncode($data);
     }

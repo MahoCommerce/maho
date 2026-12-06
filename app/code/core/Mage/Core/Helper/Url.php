@@ -15,10 +15,8 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve current url
-     *
-     * @return string
      */
-    public function getCurrentUrl()
+    public function getCurrentUrl(): string
     {
         $request = Mage::app()->getRequest();
         $port = $request->getServer('SERVER_PORT');
@@ -35,10 +33,8 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve current url in base64 encoding
-     *
-     * @return string
      */
-    public function getCurrentBase64Url()
+    public function getCurrentBase64Url(): string
     {
         return $this->urlEncode($this->getCurrentUrl());
     }
@@ -47,9 +43,8 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
      * Return encoded url
      *
      * @param null|string $url
-     * @return string
      */
-    public function getEncodedUrl($url = null)
+    public function getEncodedUrl($url = null): string
     {
         if (!$url) {
             $url = $this->getCurrentUrl();
@@ -351,8 +346,8 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
      * Retrieve decoding domain name from punycode
      *
      * @param string $url decode url from Punycode
-     * @return string
      * @throws Exception
+     * @return string
      */
     public function decodePunycode($url)
     {

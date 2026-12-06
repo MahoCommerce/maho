@@ -24,11 +24,9 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Massaction extends Mage_A
 
     /**
      * Render HTML properties
-     *
-     * @return string
      */
     #[\Override]
-    public function renderProperty()
+    public function renderProperty(): string
     {
         $out = parent::renderProperty();
         $out = preg_replace('/class=".*?"/i', '', $out);

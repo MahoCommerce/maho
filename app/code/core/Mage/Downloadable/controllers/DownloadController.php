@@ -14,20 +14,16 @@ class Mage_Downloadable_DownloadController extends Mage_Core_Controller_Front_Ac
 
     /**
      * Return core session object
-     *
-     * @return Mage_Core_Model_Session
      */
-    protected function _getSession()
+    protected function _getSession(): Mage_Core_Model_Session
     {
         return Mage::getSingleton('core/session');
     }
 
     /**
      * Return customer session object
-     *
-     * @return Mage_Customer_Model_Session
      */
-    protected function _getCustomerSession()
+    protected function _getCustomerSession(): Mage_Customer_Model_Session
     {
         return Mage::getSingleton('customer/session');
     }

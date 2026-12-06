@@ -196,7 +196,7 @@ class DataObject implements ArrayAccess, JsonSerializable
      * @param   mixed $value
      * @return  $this
      */
-    public function setId($value)
+    public function setId($value): static
     {
         if ($this->getIdFieldName()) {
             $this->setData($this->getIdFieldName(), $value);

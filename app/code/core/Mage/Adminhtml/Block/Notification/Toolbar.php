@@ -20,10 +20,8 @@ class Mage_Adminhtml_Block_Notification_Toolbar extends Mage_Adminhtml_Block_Tem
 
     /**
      * Retrieve helper
-     *
-     * @return Mage_AdminNotification_Helper_Data
      */
-    protected function _getHelper()
+    protected function _getHelper(): Mage_AdminNotification_Helper_Data
     {
         return Mage::helper('adminnotification');
     }
@@ -96,10 +94,8 @@ class Mage_Adminhtml_Block_Notification_Toolbar extends Mage_Adminhtml_Block_Tem
 
     /**
      * Retrieve Notices Inbox URL
-     *
-     * @return string
      */
-    public function getNoticesInboxUrl()
+    public function getNoticesInboxUrl(): string
     {
         return $this->getUrl('adminhtml/notification');
     }

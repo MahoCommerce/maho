@@ -70,9 +70,8 @@ class Mage_Adminhtml_Block_System_Config_Form_Fieldset extends Mage_Adminhtml_Bl
      * Get group xml data of the element
      *
      * @param null|\Maho\Data\Form\Element\AbstractElement $element
-     * @return Mage_Core_Model_Config_Element
      */
-    public function getGroup($element = null)
+    public function getGroup($element = null): Mage_Core_Model_Config_Element
     {
         $element ??= $this->getElement();
         if ($element && $element->getGroup() instanceof Mage_Core_Model_Config_Element) {
@@ -153,9 +152,8 @@ class Mage_Adminhtml_Block_System_Config_Form_Fieldset extends Mage_Adminhtml_Bl
      *
      * @param \Maho\Data\Form\Element\AbstractElement $element
      * @param bool $tooltipsExist Init tooltips observer or not
-     * @return string
      */
-    protected function _getExtraJs($element, $tooltipsExist = false)
+    protected function _getExtraJs($element, $tooltipsExist = false): string
     {
         $id = $element->getHtmlId();
         $js = "Fieldset.applyCollapse('{$id}');";

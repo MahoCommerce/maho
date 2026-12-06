@@ -53,10 +53,9 @@ class Mage_Adminhtml_Catalog_ProductController extends Mage_Adminhtml_Controller
     /**
      * Initialize product from request parameters
      *
-     * @return Mage_Catalog_Model_Product
      * @throws Mage_Core_Exception
      */
-    protected function _initProduct()
+    protected function _initProduct(): Mage_Catalog_Model_Product
     {
         $this->_title($this->__('Catalog'))
              ->_title($this->__('Manage Products'));

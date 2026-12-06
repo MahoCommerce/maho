@@ -161,26 +161,17 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit extends Mage_Adminhtml_Block_Wid
         return $this->getChildHtml('duplicate_button');
     }
 
-    /**
-     * @return string
-     */
-    public function getValidationUrl()
+    public function getValidationUrl(): string
     {
         return $this->getUrl('*/*/validate', ['_current' => true]);
     }
 
-    /**
-     * @return string
-     */
-    public function getSaveUrl()
+    public function getSaveUrl(): string
     {
         return $this->getUrl('*/*/save', ['_current' => true, 'back' => null]);
     }
 
-    /**
-     * @return string
-     */
-    public function getSaveAndContinueUrl()
+    public function getSaveAndContinueUrl(): string
     {
         return $this->getUrl('*/*/save', [
             '_current'   => true,
@@ -210,18 +201,12 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit extends Mage_Adminhtml_Block_Wid
         return $this->getProduct()->isGrouped();
     }
 
-    /**
-     * @return string
-     */
-    public function getDeleteUrl()
+    public function getDeleteUrl(): string
     {
         return $this->getUrl('*/*/delete', ['_current' => true]);
     }
 
-    /**
-     * @return string
-     */
-    public function getDuplicateUrl()
+    public function getDuplicateUrl(): string
     {
         return $this->getUrl('*/*/duplicate', ['_current' => true]);
     }

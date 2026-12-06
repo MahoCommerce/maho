@@ -25,10 +25,8 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
 
     /**
      * Configuration for popup window for packaging
-     *
-     * @return string
      */
-    public function getConfigDataJson()
+    public function getConfigDataJson(): string
     {
         $shipmentId = $this->getShipment()->getId();
         $shippingMethod = $this->getShipment()->getOrder()->getShippingMethod();

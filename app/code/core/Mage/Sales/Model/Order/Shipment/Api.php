@@ -96,7 +96,6 @@ class Mage_Sales_Model_Order_Shipment_Api extends Mage_Sales_Model_Api_Resource
      * @param string $comment
      * @param bool $notifyCustomer
      * @param bool $includeComment
-     * @return string|null
      */
     public function create(
         $orderIncrementId,
@@ -104,7 +103,7 @@ class Mage_Sales_Model_Order_Shipment_Api extends Mage_Sales_Model_Api_Resource
         $comment = null,
         $notifyCustomer = false,
         $includeComment = false,
-    ) {
+    ): ?string {
         $order = Mage::getModel('sales/order')->loadByIncrementId($orderIncrementId);
 
         /**

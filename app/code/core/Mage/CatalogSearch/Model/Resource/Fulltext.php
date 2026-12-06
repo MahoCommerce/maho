@@ -491,10 +491,8 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
 
     /**
      * Retrieve EAV Config Singleton
-     *
-     * @return Mage_Eav_Model_Config
      */
-    public function getEavConfig()
+    public function getEavConfig(): Mage_Eav_Model_Config
     {
         return Mage::getSingleton('eav/config');
     }
@@ -577,9 +575,8 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
      *
      * @param string $field
      * @param string $backendType
-     * @return string
      */
-    protected function _unifyField($field, $backendType = 'varchar')
+    protected function _unifyField($field, $backendType = 'varchar'): Maho\Db\Expr
     {
         $helper = Mage::getResourceHelper('catalogsearch');
 

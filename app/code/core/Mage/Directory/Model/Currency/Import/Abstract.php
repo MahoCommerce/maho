@@ -55,9 +55,8 @@ abstract class Mage_Directory_Model_Currency_Import_Abstract
      * Saving currency rates
      *
      * @param   array<string, array<string, float|null>> $rates
-     * @return  Mage_Directory_Model_Currency_Import_Abstract
      */
-    protected function _saveRates($rates)
+    protected function _saveRates($rates): Mage_Directory_Model_Currency_Import_Abstract
     {
         // An empty answer from a service is not an error, but saveRates() rejects an empty set
         if (!is_array($rates) || !$rates) {
@@ -70,10 +69,8 @@ abstract class Mage_Directory_Model_Currency_Import_Abstract
 
     /**
      * Import rates
-     *
-     * @return Mage_Directory_Model_Currency_Import_Abstract
      */
-    public function importRates()
+    public function importRates(): Mage_Directory_Model_Currency_Import_Abstract
     {
         $data = $this->fetchRates();
         $this->_saveRates($data);

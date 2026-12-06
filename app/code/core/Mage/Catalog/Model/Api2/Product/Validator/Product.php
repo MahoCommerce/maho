@@ -73,10 +73,8 @@ class Mage_Catalog_Model_Api2_Product_Validator_Product extends Mage_Api2_Model_
 
     /**
      * Validate product data
-     *
-     * @return bool
      */
-    public function isValidData(array $data)
+    public function isValidData(array $data): bool
     {
         if ($this->_isUpdate()) {
             $product = $this->_getProduct();

@@ -76,7 +76,7 @@ class Mage_Adminhtml_Promo_WidgetController extends Mage_Adminhtml_Controller_Ac
      *
      * @return Mage_Catalog_Model_Category|false
      */
-    protected function _initCategory()
+    protected function _initCategory(): Mage_Catalog_Model_Category|false
     {
         $categoryId = (int) $this->getRequest()->getParam('id', false);
         $storeId    = (int) $this->getRequest()->getParam('store');

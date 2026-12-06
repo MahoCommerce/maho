@@ -55,10 +55,8 @@ class Mage_Sales_Block_Order_View extends Mage_Core_Block_Template
 
     /**
      * Return back url for logged in and guest users
-     *
-     * @return string
      */
-    public function getBackUrl()
+    public function getBackUrl(): string
     {
         if (Mage::getSingleton('customer/session')->isLoggedIn()) {
             return Mage::getUrl('*/*/history');
@@ -81,27 +79,24 @@ class Mage_Sales_Block_Order_View extends Mage_Core_Block_Template
 
     /**
      * @param Mage_Sales_Model_Order $order
-     * @return string
      */
-    public function getInvoiceUrl($order)
+    public function getInvoiceUrl($order): string
     {
         return Mage::getUrl('*/*/invoice', ['order_id' => $order->getId()]);
     }
 
     /**
      * @param Mage_Sales_Model_Order $order
-     * @return string
      */
-    public function getShipmentUrl($order)
+    public function getShipmentUrl($order): string
     {
         return Mage::getUrl('*/*/shipment', ['order_id' => $order->getId()]);
     }
 
     /**
      * @param Mage_Sales_Model_Order $order
-     * @return string
      */
-    public function getCreditmemoUrl($order)
+    public function getCreditmemoUrl($order): string
     {
         return Mage::getUrl('*/*/creditmemo', ['order_id' => $order->getId()]);
     }

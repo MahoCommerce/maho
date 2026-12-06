@@ -226,20 +226,16 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
 
     /**
      * Return 'Estimate Shipping and Tax' form action url
-     *
-     * @return string
      */
-    public function getFormActionUrl()
+    public function getFormActionUrl(): string
     {
         return $this->getUrl('checkout/cart/estimatePost', ['_secure' => $this->_isSecure()]);
     }
 
     /**
      * Return 'Update Estimate Shipping and Tax' form action url
-     *
-     * @return string
      */
-    public function getUpdateFormActionUrl()
+    public function getUpdateFormActionUrl(): string
     {
         return $this->getUrl('checkout/cart/estimateUpdatePost', ['_secure' => $this->_isSecure()]);
     }

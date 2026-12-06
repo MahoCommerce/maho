@@ -23,18 +23,12 @@ class Mage_Adminhtml_Block_Page_Footer extends Mage_Adminhtml_Block_Template
         $this->setShowProfiler(true);
     }
 
-    /**
-     * @return string
-     */
-    public function getChangeLocaleUrl()
+    public function getChangeLocaleUrl(): string
     {
         return $this->getUrl('adminhtml/index/changeLocale');
     }
 
-    /**
-     * @return string
-     */
-    public function getUrlForReferer()
+    public function getUrlForReferer(): string
     {
         return $this->getUrlEncoded('*/*/*', ['_current' => true]);
     }

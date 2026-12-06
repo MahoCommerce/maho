@@ -65,40 +65,32 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Main_Layout extends M
 
     /**
      * Generate url to get categories chooser by ajax query
-     *
-     * @return string
      */
-    public function getCategoriesChooserUrl()
+    public function getCategoriesChooserUrl(): string
     {
         return $this->getUrl('*/*/categories', ['_current' => true]);
     }
 
     /**
      * Generate url to get products chooser by ajax query
-     *
-     * @return string
      */
-    public function getProductsChooserUrl()
+    public function getProductsChooserUrl(): string
     {
         return $this->getUrl('*/*/products', ['_current' => true]);
     }
 
     /**
      * Generate url to get reference block chooser by ajax query
-     *
-     * @return string
      */
-    public function getBlockChooserUrl()
+    public function getBlockChooserUrl(): string
     {
         return $this->getUrl('*/*/blocks', ['_current' => true]);
     }
 
     /**
      * Generate url to get template chooser by ajax query
-     *
-     * @return string
      */
-    public function getTemplateChooserUrl()
+    public function getTemplateChooserUrl(): string
     {
         return $this->getUrl('*/*/template', ['_current' => true]);
     }

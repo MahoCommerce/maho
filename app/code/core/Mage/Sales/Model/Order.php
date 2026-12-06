@@ -605,10 +605,8 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve order configuration model
-     *
-     * @return Mage_Sales_Model_Order_Config
      */
-    public function getConfig()
+    public function getConfig(): Mage_Sales_Model_Order_Config
     {
         return Mage::getSingleton('sales/order_config');
     }
@@ -793,9 +791,8 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      *
      * @param string $comment
      * @param bool|string $status
-     * @return Mage_Sales_Model_Order_Status_History
      */
-    public function addStatusHistoryComment($comment, $status = false)
+    public function addStatusHistoryComment($comment, $status = false): Mage_Sales_Model_Order_Status_History
     {
         if ($status === false) {
             $status = $this->getStatus();
@@ -1214,7 +1211,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     }
 
     /*********************** ADDRESSES ***************************/
-
     /**
      * @return Mage_Sales_Model_Resource_Order_Address_Collection
      */
@@ -1413,7 +1409,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     }
 
     /*********************** PAYMENTS ***************************/
-
     /**
      * @return Mage_Sales_Model_Resource_Order_Payment_Collection
      */
@@ -1484,7 +1479,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     }
 
     /*********************** STATUSES ***************************/
-
     /**
      * @param bool $reload
      * @return Mage_Sales_Model_Resource_Order_Status_History_Collection
@@ -1797,10 +1791,8 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Check order shipments availability
-     *
-     * @return bool
      */
-    public function hasShipments()
+    public function hasShipments(): bool
     {
         $result = false;
         $shipmentsCollection = $this->getShipmentsCollection();
@@ -1812,10 +1804,8 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Check order creditmemos availability
-     *
-     * @return bool
      */
-    public function hasCreditmemos()
+    public function hasCreditmemos(): bool
     {
         $result = false;
         $creditmemosCollection = $this->getCreditmemosCollection();
@@ -1867,9 +1857,8 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * Get formatted order created date in store timezone
      *
      * @param   string $format date format type (short|medium|long|full)
-     * @return  string
      */
-    public function getCreatedAtFormated($format)
+    public function getCreatedAtFormated($format): string
     {
         return Mage::helper('core')->formatDate($this->getCreatedAtStoreDate(), $format, true);
     }

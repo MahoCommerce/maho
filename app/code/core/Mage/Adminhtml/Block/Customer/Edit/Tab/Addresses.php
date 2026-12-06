@@ -19,10 +19,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Addresses extends Mage_Adminhtml_Bl
         $this->setTemplate('customer/tab/addresses.phtml');
     }
 
-    /**
-     * @return string
-     */
-    public function getRegionsUrl()
+    public function getRegionsUrl(): string
     {
         return $this->getUrl('*/json/countryRegion');
     }
@@ -310,10 +307,9 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Addresses extends Mage_Adminhtml_Bl
     /**
      * Return JSON object with countries associated to possible websites
      *
-     * @return string
      * @throws Mage_Core_Exception
      */
-    public function getDefaultCountriesJson()
+    public function getDefaultCountriesJson(): string
     {
         $websites = Mage::getSingleton('adminhtml/system_store')->getWebsiteValuesForForm(false, true);
         $result = [];

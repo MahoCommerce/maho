@@ -202,11 +202,9 @@ class Db extends Collection
 
     /**
      * Get collection size
-     *
-     * @return int
      */
     #[\Override]
-    public function getSize()
+    public function getSize(): int
     {
         if (is_null($this->_totalRecords)) {
             $sql = $this->getSelectCountSql();
@@ -275,7 +273,7 @@ class Db extends Collection
      * @param string $direction
      * @return $this
      */
-    public function addOrder($field, $direction = self::SORT_ORDER_DESC)
+    public function addOrder($field, $direction = self::SORT_ORDER_DESC): static
     {
         return $this->_setOrder($field, $direction);
     }
@@ -491,7 +489,7 @@ class Db extends Collection
      * @return  $this
      */
     #[\Override]
-    protected function _renderOrders()
+    protected function _renderOrders(): static
     {
         if (!$this->_isOrdersRendered) {
             foreach ($this->_orders as $field => $direction) {
@@ -653,7 +651,7 @@ class Db extends Collection
      *
      * @return $this
      */
-    protected function _afterLoadData()
+    protected function _afterLoadData(): static
     {
         return $this;
     }
@@ -724,7 +722,7 @@ class Db extends Collection
      *
      * @return $this
      */
-    protected function _reset()
+    protected function _reset(): static
     {
         $this->getSelect()->reset();
         $this->_initSelect();
@@ -779,7 +777,7 @@ class Db extends Collection
      * @param Select $select
      * @return $this
      */
-    protected function _saveCache($data, $select)
+    protected function _saveCache($data, $select): static
     {
         $object = $this->getCache();
         $object->save(serialize($data), $this->_getSelectCacheId($select), $this->_getCacheTags());
@@ -788,10 +786,8 @@ class Db extends Collection
 
     /**
      * Check if cache can be used for collection data
-     *
-     * @return bool
      */
-    protected function _canUseCache()
+    protected function _canUseCache(): bool
     {
         return $this->getCache() !== null;
     }

@@ -256,9 +256,8 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
      * Group model factory
      *
      * @param string $type Option type
-     * @return Mage_Catalog_Model_Product_Option_Type_Default
      */
-    public function groupFactory($type)
+    public function groupFactory($type): Mage_Catalog_Model_Product_Option_Type_Default
     {
         $group = $this->getGroupByType($type);
         if (!empty($group)) {
@@ -523,9 +522,8 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
      * Get collection of values by given option ids
      *
      * @param list<int> $optionIds
-     * @return Mage_Catalog_Model_Resource_Product_Option_Value_Collection
      */
-    public function getOptionValuesByOptionId(array $optionIds, ?int $storeId)
+    public function getOptionValuesByOptionId(array $optionIds, ?int $storeId): Mage_Catalog_Model_Resource_Product_Option_Value_Collection
     {
         return Mage::getModel('catalog/product_option_value')
             ->getValuesByOption($optionIds, $this->getOptionId(), $storeId);
@@ -608,10 +606,8 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Check whether custom option could have multiple values
-     *
-     * @return bool
      */
-    public function isMultipleType()
+    public function isMultipleType(): bool
     {
         return match ($this->getType()) {
             self::OPTION_TYPE_MULTIPLE, self::OPTION_TYPE_CHECKBOX => true,

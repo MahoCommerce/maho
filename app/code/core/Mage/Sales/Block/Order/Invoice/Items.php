@@ -1,6 +1,7 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -21,18 +22,16 @@ class Mage_Sales_Block_Order_Invoice_Items extends Mage_Sales_Block_Items_Abstra
 
     /**
      * @param Mage_Sales_Model_Order_Invoice $invoice
-     * @return string
      */
-    public function getPrintInvoiceUrl($invoice)
+    public function getPrintInvoiceUrl($invoice): string
     {
         return Mage::getUrl('*/*/printInvoice', ['invoice_id' => $invoice->getId()]);
     }
 
     /**
      * @param Mage_Sales_Model_Order $order
-     * @return string
      */
-    public function getPrintAllInvoicesUrl($order)
+    public function getPrintAllInvoicesUrl($order): string
     {
         return Mage::getUrl('*/*/printInvoice', ['order_id' => $order->getId()]);
     }

@@ -81,7 +81,7 @@ class Mage_Eav_Model_Attribute_Data_Image extends Mage_Eav_Model_Attribute_Data_
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function compactValue($value)
+    public function compactValue($value): static
     {
         if (is_array($value) && !$this->getIsAjaxRequest()) {
             $value = $this->_setImageTypeExtension($value);

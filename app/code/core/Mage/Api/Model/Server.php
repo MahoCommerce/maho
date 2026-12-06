@@ -116,6 +116,7 @@ class Mage_Api_Model_Server
 
     /**
      * Get Api name by Adapter
+     *
      * @return string
      */
     public function getApiName()

@@ -15,20 +15,16 @@ class Mage_CatalogIndex_Model_Observer extends Mage_Core_Model_Abstract
 
     /**
      * Get indexer object
-     *
-     * @return Mage_CatalogIndex_Model_Indexer
      */
-    protected function _getIndexer()
+    protected function _getIndexer(): Mage_CatalogIndex_Model_Indexer
     {
         return Mage::getSingleton('catalogindex/indexer');
     }
 
     /**
      * Get aggregation object
-     *
-     * @return Mage_CatalogIndex_Model_Aggregation
      */
-    protected function _getAggregator()
+    protected function _getAggregator(): Mage_CatalogIndex_Model_Aggregation
     {
         return Mage::getSingleton('catalogindex/aggregation');
     }

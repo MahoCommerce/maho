@@ -311,10 +311,9 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
      * Set free method request
      *
      * @param string $freeMethod
-     * @return void
      */
     #[\Override]
-    protected function _setFreeMethodRequest($freeMethod)
+    protected function _setFreeMethodRequest($freeMethod): void
     {
         $r = $this->_rawRequest;
 
@@ -721,9 +720,8 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
      *
      * @param string $trackingValue
      * @param string $jsonResponse
-     * @return void
      */
-    protected function _parseRestTrackingResponse($trackingValue, $jsonResponse)
+    protected function _parseRestTrackingResponse($trackingValue, $jsonResponse): void
     {
         $errorTitle = 'For some reason we can\'t retrieve tracking info right now.';
         $resultArr = [];
@@ -1682,10 +1680,9 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
     /**
      * To receive access token
      *
-     * @return string
      * @throws Exception
      */
-    protected function setAPIAccessRequest()
+    protected function setAPIAccessRequest(): string
     {
         $userId = $this->getConfigData('client_id');
         $userIdPass = $this->getConfigData('client_secret');

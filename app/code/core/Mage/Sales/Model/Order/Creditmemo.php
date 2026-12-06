@@ -92,10 +92,8 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve Creditmemo configuration model
-     *
-     * @return Mage_Sales_Model_Order_Creditmemo_Config
      */
-    public function getConfig()
+    public function getConfig(): Mage_Sales_Model_Order_Creditmemo_Config
     {
         return Mage::getSingleton('sales/order_creditmemo_config');
     }

@@ -34,10 +34,8 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute extends Ma
 
     /**
      * Retrieve Catalog Helper
-     *
-     * @return Mage_Catalog_Helper_Data
      */
-    public function getCatalogHelper()
+    public function getCatalogHelper(): Mage_Catalog_Helper_Data
     {
         return Mage::helper('catalog');
     }

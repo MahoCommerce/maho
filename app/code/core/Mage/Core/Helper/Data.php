@@ -533,9 +533,8 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * @param null|string|bool|int|Mage_Core_Model_Store $storeId
-     * @return bool
      */
-    public function isDevAllowed($storeId = null)
+    public function isDevAllowed($storeId = null): bool
     {
         $allow = true;
 
@@ -593,9 +592,8 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
      * @param string $fieldset
      * @param string $aspect
      * @param string $root
-     * @return bool
      */
-    public function copyFieldset($fieldset, $aspect, ?\Maho\DataObject $source, \Maho\DataObject $target, $root = 'global')
+    public function copyFieldset($fieldset, $aspect, ?\Maho\DataObject $source, \Maho\DataObject $target, $root = 'global'): bool
     {
         if ($source === null) {
             return false;

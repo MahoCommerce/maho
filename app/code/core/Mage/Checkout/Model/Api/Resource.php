@@ -87,9 +87,8 @@ class Mage_Checkout_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
      *
      * @param int $quoteId
      * @param string|int $store
-     * @return Mage_Sales_Model_Quote
      */
-    protected function _getQuote($quoteId, $store = null)
+    protected function _getQuote($quoteId, $store = null): Mage_Sales_Model_Quote
     {
         /** @var Mage_Sales_Model_Quote $quote */
         $quote = Mage::getModel('sales/quote');

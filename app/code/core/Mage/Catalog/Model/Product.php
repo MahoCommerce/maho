@@ -1273,20 +1273,16 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve product media config
-     *
-     * @return Mage_Catalog_Model_Product_Media_Config
      */
-    public function getMediaConfig()
+    public function getMediaConfig(): Mage_Catalog_Model_Product_Media_Config
     {
         return Mage::getSingleton('catalog/product_media_config');
     }
 
     /**
      * Create duplicate
-     *
-     * @return Mage_Catalog_Model_Product
      */
-    public function duplicate(bool $duplicateImages = true)
+    public function duplicate(bool $duplicateImages = true): Mage_Catalog_Model_Product
     {
         $this->getWebsiteIds();
         $this->getCategoryIds();
@@ -1954,10 +1950,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Return Catalog Product Image helper instance
-     *
-     * @return Mage_Catalog_Helper_Image
      */
-    protected function _getImageHelper()
+    protected function _getImageHelper(): Mage_Catalog_Helper_Image
     {
         return Mage::helper('catalog/image');
     }

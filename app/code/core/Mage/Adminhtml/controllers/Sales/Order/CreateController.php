@@ -36,11 +36,9 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
 
     /**
      * Retrieve session object
-     *
-     * @return Mage_Adminhtml_Model_Session_Quote
      */
     #[\Override]
-    protected function _getSession()
+    protected function _getSession(): Mage_Adminhtml_Model_Session_Quote
     {
         return Mage::getSingleton('adminhtml/session_quote');
     }
@@ -57,20 +55,16 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
 
     /**
      * Retrieve order create model
-     *
-     * @return Mage_Adminhtml_Model_Sales_Order_Create
      */
-    protected function _getOrderCreateModel()
+    protected function _getOrderCreateModel(): Mage_Adminhtml_Model_Sales_Order_Create
     {
         return Mage::getSingleton('adminhtml/sales_order_create');
     }
 
     /**
      * Retrieve gift message save model
-     *
-     * @return Mage_Adminhtml_Model_Giftmessage_Save
      */
-    protected function _getGiftmessageSaveModel()
+    protected function _getGiftmessageSaveModel(): Mage_Adminhtml_Model_Giftmessage_Save
     {
         return Mage::getSingleton('adminhtml/giftmessage_save');
     }

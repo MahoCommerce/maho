@@ -11,11 +11,10 @@
 abstract class Mage_Dataflow_Model_Batch_Abstract extends Mage_Core_Model_Abstract
 {
     /**
-     * @return Mage_Dataflow_Model_Resource_Batch_Abstract
      * @throws \RuntimeException
      */
     #[\Override]
-    public function getResource()
+    public function getResource(): Mage_Dataflow_Model_Resource_Batch_Abstract
     {
         $resource = parent::getResource();
         if (!$resource instanceof Mage_Dataflow_Model_Resource_Batch_Abstract) {
@@ -29,9 +28,8 @@ abstract class Mage_Dataflow_Model_Batch_Abstract extends Mage_Core_Model_Abstra
      * automatic convert to serialize data
      *
      * @param mixed $data
-     * @return Mage_Dataflow_Model_Batch_Abstract
      */
-    public function setBatchData($data)
+    public function setBatchData($data): Mage_Dataflow_Model_Batch_Abstract
     {
         if ('"libiconv"' == ICONV_IMPL) {
             foreach ($data as &$value) {

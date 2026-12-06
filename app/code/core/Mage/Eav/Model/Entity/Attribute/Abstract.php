@@ -128,7 +128,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
      *
      * @return $this
      */
-    public function getConfig()
+    public function getConfig(): static
     {
         return $this;
     }
@@ -149,7 +149,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
      * @param   int $data
      * @return  $this
      */
-    public function setAttributeId($data)
+    public function setAttributeId($data): static
     {
         $this->_data['attribute_id'] = $data;
         return $this;
@@ -271,7 +271,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
      * @param mixed $id
      * @return $this
      */
-    public function setAttributeSetId($id)
+    public function setAttributeSetId($id): static
     {
         $this->_data['attribute_set_id'] = $id;
         return $this;
@@ -289,7 +289,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
      * @param mixed $id
      * @return $this
      */
-    public function setEntityTypeId($id)
+    public function setEntityTypeId($id): static
     {
         $this->_data['entity_type_id'] = $id;
         return $this;
@@ -299,7 +299,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
      * @param mixed $type
      * @return $this
      */
-    public function setEntityType($type)
+    public function setEntityType($type): static
     {
         $this->setData('entity_type', $type);
         return $this;
@@ -309,9 +309,8 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
      * Get attribute alias as "entity_type/attribute_code"
      *
      * @param Mage_Eav_Model_Entity_Abstract $entity exclude this entity
-     * @return string
      */
-    public function getAlias($entity = null)
+    public function getAlias($entity = null): string
     {
         $alias = '';
         if (($entity === null) || ($entity->getType() !== $this->getEntity()->getType())) {
@@ -349,7 +348,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
      * @param Mage_Eav_Model_Entity_Abstract $entity
      * @return $this
      */
-    public function setEntity($entity)
+    public function setEntity($entity): static
     {
         $this->_entity = $entity;
         return $this;
@@ -440,27 +439,18 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
         return $this->_source;
     }
 
-    /**
-     * @return bool
-     */
-    public function usesSource()
+    public function usesSource(): bool
     {
         return $this->getFrontendInput() === 'select' || $this->getFrontendInput() === 'multiselect'
             || $this->getData('source_model') != '';
     }
 
-    /**
-     * @return string
-     */
-    protected function _getDefaultBackendModel()
+    protected function _getDefaultBackendModel(): string
     {
         return Mage_Eav_Model_Entity::DEFAULT_BACKEND_MODEL;
     }
 
-    /**
-     * @return string
-     */
-    protected function _getDefaultFrontendModel()
+    protected function _getDefaultFrontendModel(): string
     {
         return Mage_Eav_Model_Entity::DEFAULT_FRONTEND_MODEL;
     }
@@ -477,21 +467,17 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
         return (string) $this->getEntity()->getDefaultAttributeSourceModel();
     }
 
-    /**
-     * @return string
-     */
     #[\Deprecated(message: 'since 26.1 use getDefaultSourceModel() instead')]
-    protected function _getDefaultSourceModel()
+    protected function _getDefaultSourceModel(): string
     {
         return $this->getDefaultSourceModel();
     }
 
     /**
      * @param mixed $value
-     * @return bool
      * @throws Mage_Core_Exception
      */
-    public function isValueEmpty($value)
+    public function isValueEmpty($value): bool
     {
         $attrType = $this->getBackend()->getType();
         return is_array($value)
@@ -514,9 +500,8 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
      * Check if attribute in specified set
      *
      * @param int|string|array<int|string> $setId
-     * @return bool
      */
-    public function isInSet($setId)
+    public function isInSet($setId): bool
     {
         if (!$this->hasAttributeSetInfo()) {
             return true;
@@ -542,9 +527,8 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
      *
      * @param int $setId
      * @param int $groupId
-     * @return bool
      */
-    public function isInGroup($setId, $groupId)
+    public function isInGroup($setId, $groupId): bool
     {
         $dataPath = sprintf('attribute_set_info/%s/group_id', $setId);
         if ($this->isInSet($setId) && $this->getData($dataPath) == $groupId) {
@@ -570,10 +554,8 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
 
     /**
      * Check if attribute is static
-     *
-     * @return bool
      */
-    public function isStatic()
+    public function isStatic(): bool
     {
         return $this->getBackendType() == self::TYPE_STATIC || $this->getBackendType() == '';
     }
@@ -603,7 +585,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
     /**
      * @return list<string> The product types of the attribute, or none for all types
      */
-    public function getApplyTo()
+    public function getApplyTo(): array
     {
         return [];
     }

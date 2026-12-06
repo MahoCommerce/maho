@@ -44,10 +44,8 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
 
     /**
      * Retrieve catalog helper
-     *
-     * @return Mage_Catalog_Helper_Data
      */
-    public function getHelper()
+    public function getHelper(): Mage_Catalog_Helper_Data
     {
         return Mage::helper('catalog');
     }

@@ -130,10 +130,8 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
 
     /**
      * Returns code mass generator instance for auto generated specific coupons
-     *
-     * @return Mage_Core_Model_Abstract|Mage_SalesRule_Model_Coupon_Massgenerator
      */
-    public static function getCouponMassGenerator()
+    public static function getCouponMassGenerator(): Mage_Core_Model_Abstract|Mage_SalesRule_Model_Coupon_Massgenerator
     {
         return Mage::getSingleton('salesrule/coupon_massgenerator');
     }
@@ -260,22 +258,18 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
 
     /**
      * Get rule condition combine model instance
-     *
-     * @return Mage_SalesRule_Model_Rule_Condition_Combine
      */
     #[\Override]
-    public function getConditionsInstance()
+    public function getConditionsInstance(): Mage_SalesRule_Model_Rule_Condition_Combine
     {
         return Mage::getModel('salesrule/rule_condition_combine');
     }
 
     /**
      * Get rule condition product combine model instance
-     *
-     * @return Mage_SalesRule_Model_Rule_Condition_Product_Combine
      */
     #[\Override]
-    public function getActionsInstance()
+    public function getActionsInstance(): Mage_SalesRule_Model_Rule_Condition_Product_Combine
     {
         return Mage::getModel('salesrule/rule_condition_product_combine');
     }
@@ -406,7 +400,6 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
      *
      * @param bool $saveNewlyCreated Whether or not to save newly created coupon
      * @param int $saveAttemptCount Number of attempts to save newly created coupon
-     *
      * @return Mage_SalesRule_Model_Coupon|null
      */
     public function acquireCoupon($saveNewlyCreated = true, $saveAttemptCount = 10)

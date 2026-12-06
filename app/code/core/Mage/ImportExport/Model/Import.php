@@ -187,9 +187,8 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
      * DB data source model getter.
      *
      * @static
-     * @return Mage_ImportExport_Model_Resource_Import_Data
      */
-    public static function getDataSourceModel()
+    public static function getDataSourceModel(): Mage_ImportExport_Model_Resource_Import_Data
     {
         return Mage::getResourceSingleton('importexport/import_data');
     }

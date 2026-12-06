@@ -325,10 +325,8 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
      *
      * @param string $itemKey
      * @param bool $clear
-     *
-     * @return null|Mage_Core_Model_Message_Collection
      */
-    public function getItemAdditionalMessages($itemKey, $clear = false)
+    public function getItemAdditionalMessages($itemKey, $clear = false): ?Mage_Core_Model_Message_Collection
     {
         $allMessages = $this->getAdditionalMessages();
         if (!isset($allMessages[$itemKey])) {
@@ -366,10 +364,8 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
      * Retrieves list of quote item messages
      * @param int $itemId
      * @param bool $clear
-     *
-     * @return null|Mage_Core_Model_Message_Collection
      */
-    public function getQuoteItemMessages($itemId, $clear = false)
+    public function getQuoteItemMessages($itemId, $clear = false): ?Mage_Core_Model_Message_Collection
     {
         return $this->getItemAdditionalMessages('quote_item' . $itemId, $clear);
     }
@@ -450,10 +446,8 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Get order model
-     *
-     * @return Mage_Sales_Model_Order
      */
-    protected function _getOrderModel()
+    protected function _getOrderModel(): Mage_Sales_Model_Order
     {
         return Mage::getModel('sales/order');
     }

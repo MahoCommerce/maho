@@ -122,10 +122,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
         return $this->getId() == $this->getGrid()->getLastColumnId();
     }
 
-    /**
-     * @return string
-     */
-    public function getHtmlProperty()
+    public function getHtmlProperty(): string
     {
         return $this->getRenderer()->renderProperty();
     }
@@ -331,10 +328,8 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
 
     /**
      * Retrieve column renderer
-     *
-     * @return Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract
      */
-    public function getRenderer()
+    public function getRenderer(): Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract
     {
         if (!$this->_renderer) {
             $rendererClass = $this->getData('renderer');

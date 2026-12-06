@@ -186,9 +186,8 @@ class Mage_ImportExport_Model_Export extends Mage_ImportExport_Model_Abstract
      *
      * @static
      * @throws Exception
-     * @return string
      */
-    public static function getAttributeFilterType(Mage_Eav_Model_Entity_Attribute $attribute)
+    public static function getAttributeFilterType(Mage_Eav_Model_Entity_Attribute $attribute): string
     {
         if ($attribute->usesSource() || $attribute->getFilterOptions()) {
             return self::FILTER_TYPE_SELECT;

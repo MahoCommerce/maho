@@ -37,10 +37,7 @@ class Mage_Adminhtml_Block_Customer_Edit extends Mage_Adminhtml_Block_Widget_For
         }
     }
 
-    /**
-     * @return string
-     */
-    public function getCreateOrderUrl()
+    public function getCreateOrderUrl(): string
     {
         return $this->getUrl('*/sales_order_create/start', ['customer_id' => $this->getCustomerId()]);
     }
@@ -74,10 +71,7 @@ class Mage_Adminhtml_Block_Customer_Edit extends Mage_Adminhtml_Block_Widget_For
         return $html;
     }
 
-    /**
-     * @return string
-     */
-    public function getValidationUrl()
+    public function getValidationUrl(): string
     {
         return $this->getUrl('*/*/validate', ['_current' => true]);
     }
@@ -96,10 +90,7 @@ class Mage_Adminhtml_Block_Customer_Edit extends Mage_Adminhtml_Block_Widget_For
         return parent::_prepareLayout();
     }
 
-    /**
-     * @return string
-     */
-    protected function _getSaveAndContinueUrl()
+    protected function _getSaveAndContinueUrl(): string
     {
         return $this->getUrl('*/*/save', [
             '_current'  => true,

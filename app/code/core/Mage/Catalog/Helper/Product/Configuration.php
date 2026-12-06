@@ -179,7 +179,7 @@ class Mage_Catalog_Helper_Product_Configuration extends Mage_Core_Helper_Abstrac
      * @return list<ItemOption>
      */
     #[\Override]
-    public function getOptions(Mage_Catalog_Model_Product_Configuration_Item_Interface $item)
+    public function getOptions(Mage_Catalog_Model_Product_Configuration_Item_Interface $item): array
     {
         $typeId = $item->getProduct()->getTypeId();
         return match ($typeId) {

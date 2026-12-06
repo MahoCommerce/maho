@@ -34,7 +34,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Source_Abstract implements Mage_E
      * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
      * @return $this
      */
-    public function setAttribute($attribute)
+    public function setAttribute($attribute): static
     {
         $this->_attribute = $attribute;
         return $this;

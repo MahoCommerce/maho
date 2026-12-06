@@ -35,10 +35,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Totals_Shipping extends Mage_Admin
 
     /**
      * Get shipping amount include tax
-     *
-     * @return float
      */
-    public function getShippingIncludeTax()
+    public function getShippingIncludeTax(): float
     {
         return $this->getTotal()->getAddress()->getShippingAmount()
             + $this->getTotal()->getAddress()->getShippingTaxAmount();

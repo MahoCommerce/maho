@@ -17,10 +17,9 @@ class Mage_Catalog_Model_Product_Attribute_Api_V2 extends Mage_Catalog_Model_Pro
      * Create new product attribute
      *
      * @param array $data input data
-     * @return int
      */
     #[\Override]
-    public function create($data)
+    public function create($data): int
     {
         $helper = Mage::helper('api');
         $helper->v2AssociativeArrayUnpacker($data);
@@ -33,10 +32,9 @@ class Mage_Catalog_Model_Product_Attribute_Api_V2 extends Mage_Catalog_Model_Pro
      *
      * @param string|int $attribute attribute code or ID
      * @param array $data
-     * @return bool
      */
     #[\Override]
-    public function update($attribute, $data)
+    public function update($attribute, $data): bool
     {
         $helper = Mage::helper('api');
         $helper->v2AssociativeArrayUnpacker($data);
@@ -49,10 +47,9 @@ class Mage_Catalog_Model_Product_Attribute_Api_V2 extends Mage_Catalog_Model_Pro
      *
      * @param  int|string $attribute attribute ID or code
      * @param  array $data
-     * @return bool
      */
     #[\Override]
-    public function addOption($attribute, $data)
+    public function addOption($attribute, $data): bool
     {
         Mage::helper('api')->toArray($data);
         return parent::addOption($attribute, $data);
@@ -62,10 +59,9 @@ class Mage_Catalog_Model_Product_Attribute_Api_V2 extends Mage_Catalog_Model_Pro
      * Get full information about attribute with list of options
      *
      * @param int|string $attribute attribute ID or code
-     * @return array
      */
     #[\Override]
-    public function info($attribute)
+    public function info($attribute): array
     {
         $result = parent::info($attribute);
         if (!empty($result['additional_fields'])) {

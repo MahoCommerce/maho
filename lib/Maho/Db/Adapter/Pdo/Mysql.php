@@ -624,7 +624,7 @@ class Mysql extends AbstractPdoAdapter
      * @return list<\Maho\Db\Statement\Pdo\Mysql>
      */
     // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps
-    public function multi_query($sql)
+    public function multi_query($sql): array
     {
         ##$result = $this->raw_query($sql);
 

@@ -98,10 +98,9 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
     #[\Override]
     public function prepareForCart()
     {
-        $option = $this->getOption();
         $value = $this->getUserValue();
 
-        if ($this->getIsValid() && $option !== null && $value !== null) {
+        if ($this->getIsValid() && $value !== null) {
             if (isset($value['date_internal']) && $value['date_internal'] != '') {
                 $this->_setInternalInRequest($value['date_internal']);
                 return $value['date_internal'];

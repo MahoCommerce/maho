@@ -567,10 +567,9 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
      *
      * @param mixed $qty
      * @param Mage_Catalog_Model_Product|null $product
-     * @return float
      */
     #[\Override]
-    public function prepareQuoteItemQty($qty, $product = null)
+    public function prepareQuoteItemQty($qty, $product = null): float
     {
         return (int) $qty;
     }

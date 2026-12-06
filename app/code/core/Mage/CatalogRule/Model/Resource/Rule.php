@@ -466,10 +466,8 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
      * @param int $wId
      * @param int $gId
      * @param int $pId
-     *
-     * @return float|bool
      */
-    public function getRulePrice($date, $wId, $gId, $pId)
+    public function getRulePrice($date, $wId, $gId, $pId): float|bool
     {
         if ($pId === null) {
             return false;

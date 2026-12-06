@@ -111,7 +111,7 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    public function setId($id)
+    public function setId($id): static
     {
         $this->_rates = [];
         return parent::setId($id);

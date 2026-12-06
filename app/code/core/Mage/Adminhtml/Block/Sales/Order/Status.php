@@ -27,21 +27,17 @@ class Mage_Adminhtml_Block_Sales_Order_Status extends Mage_Adminhtml_Block_Widge
 
     /**
      * Create url getter
-     *
-     * @return string
      */
     #[\Override]
-    public function getCreateUrl()
+    public function getCreateUrl(): string
     {
         return $this->getUrl('*/sales_order_status/new');
     }
 
     /**
      * Assign url getter
-     *
-     * @return string
      */
-    public function getAssignUrl()
+    public function getAssignUrl(): string
     {
         return $this->getUrl('*/sales_order_status/assign');
     }

@@ -28,9 +28,8 @@ class Mage_Api2_Model_Multicall
      *
      * @param string $parentResourceId
      * @param string $parentResourceName
-     * @return Mage_Api2_Model_Response
      */
-    public function call($parentResourceId, $parentResourceName, Mage_Api2_Model_Request $parentCallRequest)
+    public function call($parentResourceId, $parentResourceName, Mage_Api2_Model_Request $parentCallRequest): Mage_Api2_Model_Response
     {
         $this->_parentResourceId = $parentResourceId;
         $this->_parentCallRequest = $parentCallRequest;
@@ -139,9 +138,8 @@ class Mage_Api2_Model_Multicall
      * @param string $subresourceName
      * @param array $data
      * @param string|null $parentResourceIdFieldName
-     * @return Mage_Api2_Model_Request_Internal
      */
-    protected function _prepareRequest($subresourceName, $data, $parentResourceIdFieldName = null)
+    protected function _prepareRequest($subresourceName, $data, $parentResourceIdFieldName = null): Mage_Api2_Model_Request_Internal
     {
         $subresourceUri = $this->_createSubresourceUri($subresourceName, $parentResourceIdFieldName);
         /** @var Mage_Api2_Model_Request_Internal $internalRequest */
@@ -189,20 +187,16 @@ class Mage_Api2_Model_Multicall
 
     /**
      * Retrieve API2 config
-     *
-     * @return Mage_Api2_Model_Config
      */
-    protected function _getConfig()
+    protected function _getConfig(): Mage_Api2_Model_Config
     {
         return Mage::getSingleton('api2/config');
     }
 
     /**
      * Retrieve global response
-     *
-     * @return Mage_Api2_Model_Response
      */
-    protected function _getResponse()
+    protected function _getResponse(): Mage_Api2_Model_Response
     {
         return Mage::getSingleton('api2/response');
     }
@@ -234,9 +228,8 @@ class Mage_Api2_Model_Multicall
      * Retrieve created resource id from response
      *
      * @param Mage_Api2_Model_Response $response
-     * @return string|int
      */
-    protected function _getCreatedResourceId($response)
+    protected function _getCreatedResourceId($response): string|int
     {
         $resourceId = 0;
         $headers = $response->getHeaders();

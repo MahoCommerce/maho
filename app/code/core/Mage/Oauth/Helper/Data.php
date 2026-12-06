@@ -259,10 +259,8 @@ class Mage_Oauth_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Is current authorize page is simple
-     *
-     * @return bool
      */
-    protected function _getIsSimple()
+    protected function _getIsSimple(): bool
     {
         $simple = false;
         if (stristr($this->_getRequest()->getActionName(), 'simple')
