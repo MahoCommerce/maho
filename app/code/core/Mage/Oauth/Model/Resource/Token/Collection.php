@@ -8,6 +8,8 @@
  * @package Mage_Oauth
  */
 
+declare(strict_types=1);
+
 /**
  * @deprecated since 26.9 Use Maho_ApiPlatform instead.
  */
@@ -44,10 +46,9 @@ class Mage_Oauth_Model_Resource_Token_Collection extends Mage_Core_Model_Resourc
     /**
      * Add filter by admin ID
      *
-     * @param int $adminId
      * @return $this
      */
-    public function addFilterByAdminId($adminId): static
+    public function addFilterByAdminId(int $adminId): static
     {
         $this->addFilter('main_table.admin_id', $adminId);
         return $this;

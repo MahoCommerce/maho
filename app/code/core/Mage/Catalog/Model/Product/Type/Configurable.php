@@ -118,12 +118,10 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      *   group => [ids]
      * ]
      *
-     * @param  int $parentId
-     * @param  bool $required
      * @return array<int, array<int, int|string>>
      */
     #[\Override]
-    public function getChildrenIds($parentId, $required = true): array
+    public function getChildrenIds(int $parentId, bool $required = true): array
     {
         return Mage::getResourceSingleton('catalog/product_type_configurable')
             ->getChildrenIds($parentId, $required);
@@ -418,7 +416,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
 
         $data = $product->getConfigurableProductsData();
         if (is_array($data)) {
-            $existing = $product->getId() ? ($this->getChildrenIds($product->getId(), false)[0] ?? []) : [];
+            $existing = $product->getId() ? ($this->getChildrenIds((int) $product->getId(), false)[0] ?? []) : [];
             $this->_validateChildProducts(
                 array_values(array_diff(array_map(intval(...), array_keys($data)), array_map(intval(...), $existing))),
                 array_keys((array) Mage::getConfig()->getNode(Mage_Catalog_Helper_Product_Configuration::XML_PATH_CONFIGURABLE_ALLOWED_TYPES)?->asArray()),

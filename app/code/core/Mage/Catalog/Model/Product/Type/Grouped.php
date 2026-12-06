@@ -96,12 +96,10 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
      *   group => [ids]
      * ]
      *
-     * @param int $parentId
-     * @param bool $required
      * @return array<int, array<int, int|string>>
      */
     #[\Override]
-    public function getChildrenIds($parentId, $required = true): array
+    public function getChildrenIds(int $parentId, bool $required = true): array
     {
         return Mage::getResourceSingleton('catalog/product_link')
             ->getChildrenIds(
@@ -210,7 +208,7 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
         $product = $this->getProduct($product);
         $data = $product->getGroupedLinkData();
         if (is_array($data)) {
-            $existing = $product->getId() ? ($this->getChildrenIds($product->getId(), false)[Mage_Catalog_Model_Product_Link::LINK_TYPE_GROUPED] ?? []) : [];
+            $existing = $product->getId() ? ($this->getChildrenIds((int) $product->getId(), false)[Mage_Catalog_Model_Product_Link::LINK_TYPE_GROUPED] ?? []) : [];
             $this->_validateChildProducts(
                 array_values(array_diff(array_map(intval(...), array_keys($data)), array_map(intval(...), $existing))),
                 array_keys((array) Mage::getConfig()->getNode('global/catalog/product/type/grouped/allow_product_types')?->asArray()),

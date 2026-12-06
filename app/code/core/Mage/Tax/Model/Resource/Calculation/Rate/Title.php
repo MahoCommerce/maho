@@ -19,10 +19,9 @@ class Mage_Tax_Model_Resource_Calculation_Rate_Title extends Mage_Core_Model_Res
     /**
      * Delete title by rate identifier
      *
-     * @param int $rateId
      * @return $this
      */
-    public function deleteByRateId($rateId): static
+    public function deleteByRateId(int $rateId): static
     {
         $conn = $this->_getWriteAdapter();
         $where = $conn->quoteInto('tax_calculation_rate_id = ?', (int) $rateId);

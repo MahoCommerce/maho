@@ -79,10 +79,9 @@ class Mage_Bundle_Model_Resource_Option_Collection extends Mage_Core_Model_Resou
     /**
      * Sets product id filter
      *
-     * @param int $productId
      * @return $this
      */
-    public function setProductIdFilter($productId): static
+    public function setProductIdFilter(int $productId): static
     {
         $this->addFieldToFilter('main_table.parent_id', $productId);
         return $this;

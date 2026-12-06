@@ -234,7 +234,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage_Form extends Mage_Admi
     {
         /** @var Mage_GiftMessage_Helper_Message $helper */
         $helper = $this->helper('giftmessage/message');
-        $this->_giftMessage = $helper->getGiftMessage($this->getEntity()->getGiftMessageId());
+        $this->_giftMessage = $helper->getGiftMessage($this->getEntity()->getGiftMessageId() === null ? null : (int) $this->getEntity()->getGiftMessageId());
         return $this;
     }
 

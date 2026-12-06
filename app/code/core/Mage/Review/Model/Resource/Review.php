@@ -418,10 +418,9 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
      * Delete reviews by product id.
      * Better to call this method in transaction, because operation performed on two separated tables
      *
-     * @param int $productId
      * @return $this
      */
-    public function deleteReviewsByProductId($productId): static
+    public function deleteReviewsByProductId(int $productId): static
     {
         $this->_getWriteAdapter()->delete($this->_reviewTable, [
             'entity_pk_value=?' => $productId,

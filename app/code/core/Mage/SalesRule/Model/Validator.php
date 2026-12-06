@@ -183,8 +183,8 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
                         $couponUsage = new \Maho\DataObject();
                         Mage::getResourceModel('salesrule/coupon_usage')->loadByCustomerCoupon(
                             $couponUsage,
-                            $customerId,
-                            $coupon->getId(),
+                            (int) $customerId,
+                            (int) $coupon->getId(),
                         );
                         if ($couponUsage->getCouponId()
                             && $couponUsage->getTimesUsed() >= $coupon->getUsagePerCustomer()
@@ -204,7 +204,7 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
         if ($ruleId && $rule->getUsesPerCustomer()) {
             $customerId     = $address->getQuote()->getCustomerId();
             $ruleCustomer   = Mage::getModel('salesrule/rule_customer');
-            $ruleCustomer->loadByCustomerRule($customerId, $ruleId);
+            $ruleCustomer->loadByCustomerRule((int) $customerId, (int) $ruleId);
             if ($ruleCustomer->getId()) {
                 if ($ruleCustomer->getTimesUsed() >= $rule->getUsesPerCustomer()) {
                     $rule->setIsValidForAddress($address, false);

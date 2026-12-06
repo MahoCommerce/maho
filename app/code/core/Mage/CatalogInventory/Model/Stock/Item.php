@@ -444,7 +444,7 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
         $parentItem = $this->getParentItem();
         if ($this->getIsChildItem() && !empty($parentItem)) {
             $typeInstance = $parentItem->getProduct()->getTypeInstance(true);
-            $requiredChildrenIds = $typeInstance->getChildrenIds($parentItem->getProductId(), true);
+            $requiredChildrenIds = $typeInstance->getChildrenIds((int) $parentItem->getProductId(), true);
             $childrenIds = [];
             foreach ($requiredChildrenIds as $groupedChildrenIds) {
                 $childrenIds = array_merge($childrenIds, $groupedChildrenIds);

@@ -118,7 +118,7 @@ class Mage_Sales_Model_Observer
         }
         if ($product instanceof Mage_Catalog_Model_Product) {
             $childrenProductList = $product->getTypeInstance(true)
-                ->getChildrenIds($product->getId(), false);
+                ->getChildrenIds((int) $product->getId(), false);
 
             $productIdList = [(int) $product->getId()];
             foreach ($childrenProductList as $groupData) {

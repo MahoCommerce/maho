@@ -81,7 +81,7 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract extends 
     public function reindexAttribute($attributeId, $isIndexable = true): Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract
     {
         if (!$isIndexable) {
-            $this->_removeAttributeIndexData($attributeId);
+            $this->_removeAttributeIndexData((int) $attributeId);
         } else {
             self::runWithTmpTableLock(function () use ($attributeId): void {
                 $this->clearTemporaryIndexTable();
@@ -90,7 +90,7 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract extends 
                 $this->_prepareRelationIndex();
                 $this->_removeNotVisibleEntityFromIndex();
 
-                $this->_synchronizeAttributeIndexData($attributeId);
+                $this->_synchronizeAttributeIndexData((int) $attributeId);
             });
         }
 
@@ -195,10 +195,8 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract extends 
 
     /**
      * Remove index data from index by attribute id
-     *
-     * @param int $attributeId
      */
-    protected function _removeAttributeIndexData($attributeId): Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract
+    protected function _removeAttributeIndexData(int $attributeId): Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract
     {
         $adapter = $this->_getWriteAdapter();
         $adapter->beginTransaction();
@@ -217,10 +215,9 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract extends 
     /**
      * Synchronize temporary index table with index table by attribute id
      *
-     * @param int $attributeId
      * @throws Exception
      */
-    protected function _synchronizeAttributeIndexData($attributeId): Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract
+    protected function _synchronizeAttributeIndexData(int $attributeId): Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract
     {
         $adapter = $this->_getWriteAdapter();
         $adapter->beginTransaction();

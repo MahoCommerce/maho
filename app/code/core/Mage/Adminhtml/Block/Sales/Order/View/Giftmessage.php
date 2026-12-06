@@ -199,7 +199,7 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
     {
         /** @var Mage_GiftMessage_Helper_Message $helper */
         $helper = $this->helper('giftmessage/message');
-        $this->_giftMessage = $helper->getGiftMessage($this->getEntity()->getGiftMessageId());
+        $this->_giftMessage = $helper->getGiftMessage($this->getEntity()->getGiftMessageId() === null ? null : (int) $this->getEntity()->getGiftMessageId());
 
         // init default values for giftmessage form
         if (!$this->getMessage()->getSender()) {

@@ -303,10 +303,10 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
         $useCategory = $categoryId !== false;
         if (!$categoryId && $useCategory) {
             $lastId = Mage::getSingleton('catalog/session')->getLastVisitedCategoryId();
-            if ($product->canBeShowInCategory($lastId)) {
+            if ($product->canBeShowInCategory((int) $lastId)) {
                 $categoryId = $lastId;
             }
-        } elseif (!$product->canBeShowInCategory($categoryId)) {
+        } elseif (!$product->canBeShowInCategory((int) $categoryId)) {
             $categoryId = null;
         }
         if (!$categoryId && $useCategory) {

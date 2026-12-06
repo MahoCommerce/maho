@@ -41,7 +41,7 @@ abstract class Mage_Wishlist_Controller_Abstract extends Mage_Core_Controller_Fr
             $this->_forward('noRoute');
             return;
         }
-        $isOwner    = $wishlist->isOwner(Mage::getSingleton('customer/session')->getCustomerId());
+        $isOwner    = $wishlist->isOwner((int) Mage::getSingleton('customer/session')->getCustomerId());
 
         $messages   = [];
         $addedItems = [];
@@ -80,7 +80,7 @@ abstract class Mage_Wishlist_Controller_Abstract extends Mage_Core_Controller_Fr
         }
 
         if ($isOwner) {
-            $indexUrl = Mage::helper('wishlist')->getListUrl($wishlist->getId());
+            $indexUrl = Mage::helper('wishlist')->getListUrl($wishlist->getId() === null ? null : (int) $wishlist->getId());
         } else {
             $indexUrl = Mage::getUrl('wishlist/shared', ['code' => $wishlist->getSharingCode()]);
         }

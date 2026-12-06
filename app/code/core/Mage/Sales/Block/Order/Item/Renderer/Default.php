@@ -169,7 +169,7 @@ class Mage_Sales_Block_Order_Item_Renderer_Default extends Mage_Core_Block_Templ
         /** @var Mage_GiftMessage_Helper_Message $helper */
         $helper = $this->helper('giftmessage/message');
         if ($this->getItem()->getGiftMessageId()) {
-            return $helper->getGiftMessage($this->getItem()->getGiftMessageId());
+            return $helper->getGiftMessage((int) $this->getItem()->getGiftMessageId());
         }
         return null;
     }

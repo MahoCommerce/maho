@@ -114,10 +114,8 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Collection_Abstract ext
 
     /**
      * Set customer id, that will be used in 'whereCondition'
-     *
-     * @param int $id
      */
-    public function setCustomerId($id): Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
+    public function setCustomerId(int $id): Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
     {
         $this->_customerId = (int) $id;
         return $this;

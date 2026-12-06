@@ -36,7 +36,7 @@ function cmpfkController(string $action, array $post): Mage_Catalog_Product_Comp
 function cmpfkCompareCount(): int
 {
     return (int) Mage::getResourceModel('catalog/product_compare_item_collection')
-        ->setVisitorId(Mage::getSingleton('log/visitor')->getId())
+        ->setVisitorId((int) Mage::getSingleton('log/visitor')->getId())
         ->getSize();
 }
 

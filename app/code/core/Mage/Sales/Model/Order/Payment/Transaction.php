@@ -623,7 +623,7 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
         $children = $this->getResourceCollection()
             ->setOrderFilter($orderFilter)
             ->addPaymentIdFilter($paymentId)
-            ->addParentIdFilter($this->getId());
+            ->addParentIdFilter((int) $this->getId());
 
         // set basic children array and attempt to map them per txn_id, if all of them have txn_id
         $this->_children = [];
@@ -685,7 +685,7 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
      */
     public function getOrderWebsiteId()
     {
-        $this->_orderWebsiteId ??= (int) $this->getResource()->getOrderWebsiteId($this->getOrderId());
+        $this->_orderWebsiteId ??= (int) $this->getResource()->getOrderWebsiteId((int) $this->getOrderId());
         return $this->_orderWebsiteId;
     }
 

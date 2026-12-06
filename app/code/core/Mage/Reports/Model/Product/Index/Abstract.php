@@ -142,7 +142,7 @@ abstract class Mage_Reports_Model_Product_Index_Abstract extends Mage_Core_Model
     public function calculate(): Mage_Reports_Model_Product_Index_Abstract
     {
         $collection = $this->getCollection()
-            ->setCustomerId($this->getCustomerId())
+            ->setCustomerId((int) $this->getCustomerId())
             ->setVisibility(Mage_Catalog_Model_Product_Visibility::getVisibleInSiteIds())
             ->addIndexFilter();
 

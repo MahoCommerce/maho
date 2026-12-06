@@ -71,7 +71,7 @@ class Mage_Eav_Model_Entity_Type extends Mage_Core_Model_Abstract
             return $this->_attributesBySet[$setId];
         }
 
-        $collection = $this->newAttributeCollection($setId);
+        $collection = $this->newAttributeCollection($setId === null ? null : (int) $setId);
 
         if ($setId === null) {
             $this->_attributes = $collection;
@@ -84,10 +84,8 @@ class Mage_Eav_Model_Entity_Type extends Mage_Core_Model_Abstract
 
     /**
      * Create entity type attributes collection
-     *
-     * @param int|null $setId
      */
-    public function newAttributeCollection($setId = null): Mage_Eav_Model_Resource_Entity_Attribute_Collection
+    public function newAttributeCollection(?int $setId = null): Mage_Eav_Model_Resource_Entity_Attribute_Collection
     {
         $collection = $this->_getAttributeCollection()
             ->setEntityTypeFilter($this);

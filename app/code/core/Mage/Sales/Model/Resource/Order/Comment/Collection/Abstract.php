@@ -17,10 +17,9 @@ abstract class Mage_Sales_Model_Resource_Order_Comment_Collection_Abstract exten
     /**
      * Set filter on comments by their parent item
      *
-     * @param Mage_Core_Model_Abstract|int $parent
      * @return $this
      */
-    public function setParentFilter($parent)
+    public function setParentFilter(Mage_Core_Model_Abstract|int $parent)
     {
         if ($parent instanceof Mage_Core_Model_Abstract) {
             $parent = $parent->getId();

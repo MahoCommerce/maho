@@ -178,7 +178,7 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
      */
     public function getOrderIncrementId()
     {
-        return Mage::getModel('sales/order')->getResource()->getIncrementId($this->getOrderId());
+        return Mage::getModel('sales/order')->getResource()->getIncrementId((int) $this->getOrderId());
     }
 
     /**
@@ -425,7 +425,7 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
     {
         if (empty($this->_items)) {
             $this->_items = Mage::getResourceModel('sales/order_invoice_item_collection')
-                ->setInvoiceFilter($this->getId());
+                ->setInvoiceFilter((int) $this->getId());
 
             if ($this->getId()) {
                 foreach ($this->_items as $item) {
@@ -638,7 +638,7 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
     {
         if (is_null($this->_comments) || $reload) {
             $this->_comments = Mage::getResourceModel('sales/order_invoice_comment_collection')
-                ->setInvoiceFilter($this->getId())
+                ->setInvoiceFilter((int) $this->getId())
                 ->setCreatedAtOrder();
             /**
              * When invoice created with adding comment, comments collection

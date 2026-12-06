@@ -73,7 +73,7 @@ describe('SalesRule Observer Integration', function () {
 
         // Verify customer-specific usage
         $ruleCustomer = Mage::getModel('salesrule/rule_customer')
-            ->loadByCustomerRule($customer->getId(), $rule->getId());
+            ->loadByCustomerRule((int) $customer->getId(), (int) $rule->getId());
         expect($ruleCustomer->getId())->toBeGreaterThan(0, 'Customer rule record should exist');
         expect($ruleCustomer->getTimesUsed())->toBe(1, 'Customer-specific rule usage should be tracked');
     });

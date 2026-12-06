@@ -152,7 +152,7 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
     public function getGiftMessageForEntity(\Maho\DataObject $entity)
     {
         if ($entity->getGiftMessageId() && !$entity->getGiftMessage()) {
-            $message = $this->getGiftMessage($entity->getGiftMessageId());
+            $message = $this->getGiftMessage((int) $entity->getGiftMessageId());
             $entity->setGiftMessage($message);
         }
         return $entity->getGiftMessage();
@@ -205,10 +205,8 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
 
     /**
      * Retrieve gift message with specified id
-     *
-     * @param int $messageId
      */
-    public function getGiftMessage($messageId = null): Mage_GiftMessage_Model_Message
+    public function getGiftMessage(?int $messageId = null): Mage_GiftMessage_Model_Message
     {
         $message = Mage::getModel('giftmessage/message');
         if (!is_null($messageId)) {

@@ -8,6 +8,8 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Sales_Model_Resource_Order_Comment_Collection_Abstract<Mage_Sales_Model_Order_Creditmemo_Comment>
  */
@@ -35,10 +37,9 @@ class Mage_Sales_Model_Resource_Order_Creditmemo_Comment_Collection extends Mage
     /**
      * Set creditmemo filter
      *
-     * @param int $creditmemoId
      * @return $this
      */
-    public function setCreditmemoFilter($creditmemoId)
+    public function setCreditmemoFilter(int $creditmemoId)
     {
         return $this->setParentFilter($creditmemoId);
     }

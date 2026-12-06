@@ -72,10 +72,9 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
     /**
      * Delete calculation settings by rule id
      *
-     * @param int $ruleId
      * @return $this
      */
-    public function deleteByRuleId($ruleId): static
+    public function deleteByRuleId(int $ruleId): static
     {
         $conn = $this->_getWriteAdapter();
         $where = $conn->quoteInto('tax_calculation_rule_id = ?', (int) $ruleId);
@@ -87,10 +86,9 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
     /**
      * Retrieve the distinct IDs in the column $field of the calculations of the rule $ruleId
      *
-     * @param int $ruleId
      * @return list<int>
      */
-    public function getDistinct(string $field, $ruleId): array
+    public function getDistinct(string $field, int $ruleId): array
     {
         $select = $this->_getReadAdapter()->select();
         $select->from($this->getMainTable(), $field)

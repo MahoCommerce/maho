@@ -48,10 +48,8 @@ class Mage_Bundle_Model_Resource_Bundle extends Mage_CatalogIndex_Model_Resource
 
     /**
      * Removing all quote items for specified product
-     *
-     * @param int $productId
      */
-    public function dropAllQuoteChildItems($productId): void
+    public function dropAllQuoteChildItems(int $productId): void
     {
         $quoteItemIds = $this->_getReadAdapter()->fetchCol(
             $this->_getReadAdapter()->select()

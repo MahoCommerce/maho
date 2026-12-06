@@ -161,10 +161,8 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
 
     /**
      * Delete calculation settings by rule id
-     *
-     * @param   int $ruleId
      */
-    public function deleteByRuleId($ruleId): static
+    public function deleteByRuleId(int $ruleId): static
     {
         $this->_getResource()->deleteByRuleId($ruleId);
         return $this;
@@ -178,7 +176,7 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      */
     public function getRates($ruleId): array
     {
-        $this->_rates[(int) $ruleId] ??= $this->_getResource()->getDistinct('tax_calculation_rate_id', $ruleId);
+        $this->_rates[(int) $ruleId] ??= $this->_getResource()->getDistinct('tax_calculation_rate_id', (int) $ruleId);
         return $this->_rates[(int) $ruleId];
     }
 
@@ -190,7 +188,7 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      */
     public function getCustomerTaxClasses($ruleId): array
     {
-        $this->_ctc[(int) $ruleId] ??= $this->_getResource()->getDistinct('customer_tax_class_id', $ruleId);
+        $this->_ctc[(int) $ruleId] ??= $this->_getResource()->getDistinct('customer_tax_class_id', (int) $ruleId);
         return $this->_ctc[(int) $ruleId];
     }
 
@@ -202,7 +200,7 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      */
     public function getProductTaxClasses($ruleId): array
     {
-        $this->_ptc[(int) $ruleId] ??= $this->getResource()->getDistinct('product_tax_class_id', $ruleId);
+        $this->_ptc[(int) $ruleId] ??= $this->getResource()->getDistinct('product_tax_class_id', (int) $ruleId);
         return $this->_ptc[(int) $ruleId];
     }
 

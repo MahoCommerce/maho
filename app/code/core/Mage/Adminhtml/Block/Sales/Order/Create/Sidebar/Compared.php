@@ -41,7 +41,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Compared extends Mage_Admi
                     ->useProductItem()
                     ->setStoreId($this->getQuote()->getStoreId())
                     ->addStoreFilter($this->getQuote()->getStoreId())
-                    ->setCustomerId($this->getCustomerId())
+                    ->setCustomerId((int) $this->getCustomerId())
                     ->addAttributeToSelect('name')
                     ->addAttributeToSelect('price')
                     ->addAttributeToSelect('image')

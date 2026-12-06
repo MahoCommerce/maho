@@ -41,7 +41,7 @@ class Mage_Oauth_Block_Adminhtml_Oauth_Admin_Token_Grid extends Mage_Adminhtml_B
         $collection = Mage::getModel('oauth/token')->getCollection();
         $collection->joinConsumerAsApplication()
                 ->addFilterByType(Mage_Oauth_Model_Token::TYPE_ACCESS)
-                ->addFilterByAdminId($user->getId());
+                ->addFilterByAdminId((int) $user->getId());
         $this->setCollection($collection);
 
         parent::_prepareCollection();

@@ -232,10 +232,9 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
     /**
      * Add filtration by customer id
      *
-     * @param int $customerId
      * @return $this
      */
-    public function addCustomerIdFilter($customerId): static
+    public function addCustomerIdFilter(int $customerId): static
     {
         $this->getSelect()
             ->join(
@@ -468,10 +467,9 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
     /**
      * Setter for $_customerGroupId
      *
-     * @param int $customerGroupId
      * @return $this
      */
-    public function setCustomerGroupId($customerGroupId): static
+    public function setCustomerGroupId(int $customerGroupId): static
     {
         $this->_customerGroupId = $customerGroupId;
         return $this;

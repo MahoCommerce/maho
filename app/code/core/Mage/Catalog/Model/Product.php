@@ -641,7 +641,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         if ($groupId) {
             $attributes = [];
             foreach ($productAttributes as $attribute) {
-                if ($attribute->isInGroup($this->getAttributeSetId(), $groupId)) {
+                if ($attribute->isInGroup((int) $this->getAttributeSetId(), $groupId)) {
                     $attributes[] = $attribute;
                 }
             }
@@ -1894,10 +1894,9 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Check availability display product in category
      *
-     * @param   int $categoryId
      * @return  string
      */
-    public function canBeShowInCategory($categoryId)
+    public function canBeShowInCategory(int $categoryId)
     {
         return $this->_getResource()->canBeShowInCategory($this, $categoryId);
     }

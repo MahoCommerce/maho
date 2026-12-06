@@ -40,7 +40,7 @@ class Mage_Adminhtml_Block_Sales_Transactions_Grid extends Mage_Adminhtml_Block_
         $collection = $this->getCollection() ?: Mage::getResourceModel('sales/order_payment_transaction_collection');
         $order = Mage::registry('current_order');
         if ($order) {
-            $collection->addOrderIdFilter($order->getId());
+            $collection->addOrderIdFilter((int) $order->getId());
         }
         $collection->addOrderInformation(['increment_id']);
         $collection->addPaymentInformation(['method']);

@@ -210,7 +210,7 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
         foreach ($this->getItems() as $item) {
             $votesCollection = Mage::getModel('rating/rating_option_vote')
                 ->getResourceCollection()
-                ->setReviewFilter($item->getId())
+                ->setReviewFilter((int) $item->getId())
                 ->setStoreFilter(Mage::app()->getStore()->getId())
                 ->addRatingInfo(Mage::app()->getStore()->getId())
                 ->load();

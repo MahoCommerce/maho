@@ -164,10 +164,8 @@ class Mage_Checkout_Model_Type_Onepage
 
     /**
      * Get customer address by identifier
-     *
-     * @param   int $addressId
      */
-    public function getAddress($addressId): Mage_Customer_Model_Address
+    public function getAddress(int $addressId): Mage_Customer_Model_Address
     {
         $address = Mage::getModel('customer/address')->load((int) $addressId);
         $address->explodeStreetAddress();
@@ -524,7 +522,7 @@ class Mage_Checkout_Model_Type_Onepage
         } else {
             $this->getCustomerSession()
                  ->setRememberMe($this->_checkoutSession->getRememberMe())
-                 ->loginById($customer->getId());
+                 ->loginById((int) $customer->getId());
         }
         return $this;
     }

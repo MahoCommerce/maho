@@ -22,10 +22,9 @@ class Mage_Admin_Model_Resource_Rules_Collection extends Mage_Core_Model_Resourc
     /**
      * Get rules by role id
      *
-     * @param int $id
      * @return $this
      */
-    public function getByRoles($id): static
+    public function getByRoles(int $id): static
     {
         $this->addFieldToFilter('role_id', (int) $id);
         return $this;

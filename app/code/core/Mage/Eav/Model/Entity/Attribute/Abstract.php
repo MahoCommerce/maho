@@ -524,11 +524,8 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
 
     /**
      * Check if attribute in specified group
-     *
-     * @param int $setId
-     * @param int $groupId
      */
-    public function isInGroup($setId, $groupId): bool
+    public function isInGroup(int $setId, int $groupId): bool
     {
         $dataPath = sprintf('attribute_set_info/%s/group_id', $setId);
         if ($this->isInSet($setId) && $this->getData($dataPath) == $groupId) {

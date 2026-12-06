@@ -500,10 +500,9 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Get children categories count
      *
-     * @param int $categoryId
      * @return string
      */
-    public function getChildrenCount($categoryId)
+    public function getChildrenCount(int $categoryId)
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getEntityTable(), 'children_count')
@@ -516,10 +515,9 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Check if category id exist
      *
-     * @param int $entityId
      * @return string
      */
-    public function checkId($entityId)
+    public function checkId(int $entityId)
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getEntityTable(), 'entity_id')
@@ -950,10 +948,8 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Check category is forbidden to delete.
      * If category is root and assigned to store group return false
-     *
-     * @param int $categoryId
      */
-    public function isForbiddenToDelete($categoryId): bool
+    public function isForbiddenToDelete(int $categoryId): bool
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getTable('core/store_group'), ['group_id'])
@@ -984,15 +980,14 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Move category to another parent node
      *
-     * @param null|int $afterCategoryId
      * @return $this
      */
     public function changeParent(
         Mage_Catalog_Model_Category $category,
         Mage_Catalog_Model_Category $newParent,
-        $afterCategoryId = null,
+        ?int $afterCategoryId = null,
     ): static {
-        $childrenCount  = (int) $this->getChildrenCount($category->getId()) + 1;
+        $childrenCount  = (int) $this->getChildrenCount((int) $category->getId()) + 1;
         $table          = $this->getEntityTable();
         $adapter        = $this->_getWriteAdapter();
         $levelFiled     = $adapter->quoteIdentifier('level');
@@ -1055,12 +1050,9 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      * Process positions of old parent category children and new parent category children.
      * Get position for moved category
      *
-     * @param Mage_Catalog_Model_Category $category
-     * @param Mage_Catalog_Model_Category $newParent
-     * @param null|int $afterCategoryId
      * @return int
      */
-    protected function _processPositions($category, $newParent, $afterCategoryId): int|float
+    protected function _processPositions(Mage_Catalog_Model_Category $category, Mage_Catalog_Model_Category $newParent, ?int $afterCategoryId): int|float
     {
         $table          = $this->getEntityTable();
         $adapter        = $this->_getWriteAdapter();
@@ -1123,7 +1115,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
         // Get existing rules for this category
         $collection = Mage::getResourceModel('catalog/category_dynamic_rule_collection')
-            ->addCategoryFilter($category->getId());
+            ->addCategoryFilter((int) $category->getId());
 
         // Clear existing rules
         foreach ($collection as $rule) {

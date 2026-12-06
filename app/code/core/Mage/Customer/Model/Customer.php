@@ -843,7 +843,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     {
         /** @var Mage_Customer_Helper_Data $helper */
         $helper = Mage::helper('customer');
-        $this->changeResetPasswordLinkCustomerId($helper->generateResetPasswordLinkCustomerId($this->getId()));
+        $this->changeResetPasswordLinkCustomerId($helper->generateResetPasswordLinkCustomerId((int) $this->getId()));
         $this->changeResetPasswordLinkToken($helper->generateResetPasswordLinkToken());
 
         return $this->sendPasswordResetConfirmationEmail();
@@ -865,7 +865,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
         /** @var Mage_Customer_Helper_Data $helper */
         $helper = Mage::helper('customer');
         $newResetPasswordLinkToken = $helper->generateResetPasswordLinkToken();
-        $newResetPasswordLinkCustomerId = $helper->generateResetPasswordLinkCustomerId($this->getId());
+        $newResetPasswordLinkCustomerId = $helper->generateResetPasswordLinkCustomerId((int) $this->getId());
         $this->changeResetPasswordLinkCustomerId($newResetPasswordLinkCustomerId);
         $this->changeResetPasswordLinkToken($newResetPasswordLinkToken);
 

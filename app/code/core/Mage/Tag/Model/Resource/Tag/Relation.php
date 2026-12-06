@@ -109,11 +109,9 @@ class Mage_Tag_Model_Resource_Tag_Relation extends Mage_Core_Model_Resource_Db_A
     /**
      * Deactivate tag relations by tag and customer
      *
-     * @param int $tagId
-     * @param int $customerId
      * @return $this
      */
-    public function deactivate($tagId, $customerId): static
+    public function deactivate(int $tagId, int $customerId): static
     {
         $condition = [
             'tag_id = ?'      => $tagId,

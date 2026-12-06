@@ -146,11 +146,9 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      *   group => [ids]
      * ]
      *
-     * @param int $parentId
-     * @param bool $required
      * @return array<int, array<int, int|string>>
      */
-    public function getChildrenIds($parentId, $required = true): array
+    public function getChildrenIds(int $parentId, bool $required = true): array
     {
         return [];
     }

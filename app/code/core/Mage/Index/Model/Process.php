@@ -456,7 +456,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
      */
     public function updateEventStatus(Mage_Index_Model_Event $event, string $status): static
     {
-        $this->_getResource()->updateEventStatus($this->getId(), $event->getId(), $status);
+        $this->_getResource()->updateEventStatus((int) $this->getId(), (int) $event->getId(), $status);
         return $this;
     }
 

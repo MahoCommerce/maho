@@ -12,7 +12,7 @@
     <div class="my-wishlist">
         <div class="page-title title-buttons">
             <?php if ($this->helper('wishlist')->isRssAllow() && $this->hasWishlistItems()): ?>
-                <a href="<?= $this->helper('wishlist')->getRssUrl($this->getWishlistInstance()->getId()) ?>" class="link-rss"><?= $this->__('RSS Feed') ?></a>
+                <a href="<?= $this->helper('wishlist')->getRssUrl($this->getWishlistInstance()->getId() === null ? null : (int) $this->getWishlistInstance()->getId()) ?>" class="link-rss"><?= $this->__('RSS Feed') ?></a>
             <?php endif ?>
             <h1><?= $this->getTitle() ?></h1>
         </div>

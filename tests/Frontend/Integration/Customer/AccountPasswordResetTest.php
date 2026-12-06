@@ -74,7 +74,7 @@ it('clears the link and confirms the email when the new password is saved', func
     $helper = Mage::helper('customer');
     $token = $helper->generateResetPasswordLinkToken();
     $this->customer->setConfirmation($this->customer->getRandomConfirmationKey())->save();
-    $this->customer->changeResetPasswordLinkCustomerId($helper->generateResetPasswordLinkCustomerId($this->customer->getId()));
+    $this->customer->changeResetPasswordLinkCustomerId($helper->generateResetPasswordLinkCustomerId((int) $this->customer->getId()));
     $this->customer->changeResetPasswordLinkToken($token);
     Mage::getSingleton('customer/session')
         ->setData(Mage_Customer_AccountController::CUSTOMER_ID_SESSION_NAME, (int) $this->customer->getId())
@@ -96,7 +96,7 @@ it('clears the link and confirms the email when the new password is saved', func
 it('keeps the old password when the new one is too long', function () {
     $helper = Mage::helper('customer');
     $token = $helper->generateResetPasswordLinkToken();
-    $this->customer->changeResetPasswordLinkCustomerId($helper->generateResetPasswordLinkCustomerId($this->customer->getId()));
+    $this->customer->changeResetPasswordLinkCustomerId($helper->generateResetPasswordLinkCustomerId((int) $this->customer->getId()));
     $this->customer->changeResetPasswordLinkToken($token);
     Mage::getSingleton('customer/session')
         ->setData(Mage_Customer_AccountController::CUSTOMER_ID_SESSION_NAME, (int) $this->customer->getId())

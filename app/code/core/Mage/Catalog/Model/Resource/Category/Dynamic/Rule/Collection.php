@@ -6,6 +6,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Core_Model_Resource_Db_Collection_Abstract<Mage_Catalog_Model_Category_Dynamic_Rule>
  */
@@ -20,10 +22,9 @@ class Mage_Catalog_Model_Resource_Category_Dynamic_Rule_Collection extends Mage_
     /**
      * Filter by category ID
      *
-     * @param int $categoryId
      * @return $this
      */
-    public function addCategoryFilter($categoryId): static
+    public function addCategoryFilter(int $categoryId): static
     {
         $this->addFieldToFilter('category_id', $categoryId);
         return $this;

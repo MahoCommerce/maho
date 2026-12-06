@@ -314,7 +314,7 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
     public function getCustomerGroupIds(): array
     {
         if (!$this->hasCustomerGroupIds()) {
-            $customerGroupIds = $this->_getResource()->getCustomerGroupIds($this->getId());
+            $customerGroupIds = $this->_getResource()->getCustomerGroupIds((int) $this->getId());
             $this->setData('customer_group_ids', (array) $customerGroupIds);
         }
         return parent::getCustomerGroupIds() ?? [];

@@ -358,10 +358,9 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
     /**
      * Adds filter by customer id
      *
-     * @param int $customerId
      * @return $this
      */
-    public function addCustomerFilter($customerId): static
+    public function addCustomerFilter(int $customerId): static
     {
         $this->getSelect()
             ->where('relation.customer_id = ?', $customerId);

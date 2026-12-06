@@ -555,10 +555,8 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Generate unique token based on customer Id for reset password confirmation link
-     *
-     * @param int $customerId
      */
-    public function generateResetPasswordLinkCustomerId($customerId): string
+    public function generateResetPasswordLinkCustomerId(int $customerId): string
     {
         return Mage::helper('core')->uniqHash();
     }
@@ -1035,7 +1033,7 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
      */
     public function getPasswordTimestamp($customerId)
     {
-        return Mage::getResourceModel('customer/customer')->getPasswordTimestamp($customerId);
+        return Mage::getResourceModel('customer/customer')->getPasswordTimestamp((int) $customerId);
     }
 
     /**

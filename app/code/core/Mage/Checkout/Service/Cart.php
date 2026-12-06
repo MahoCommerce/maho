@@ -764,7 +764,7 @@ class Mage_Checkout_Service_Cart
             return;
         }
         $minimumQty = (float) $stockItem->getMinSaleQty();
-        if ($minimumQty > 0 && (float) $buyRequest->getQty() < $minimumQty && !$quote->hasProductId($product->getId())) {
+        if ($minimumQty > 0 && (float) $buyRequest->getQty() < $minimumQty && !$quote->hasProductId((int) $product->getId())) {
             $buyRequest->setQty($minimumQty);
         }
     }

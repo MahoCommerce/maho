@@ -54,10 +54,9 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
     /**
      * adds filter by product id
      *
-     * @param int $productId
      * @return $this
      */
-    public function addProductFilter($productId): static
+    public function addProductFilter(int $productId): static
     {
         $this->getSelect()
             ->where('tr.product_id = ?', $productId);
@@ -196,10 +195,9 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
     /**
      * Adds filter by customer id
      *
-     * @param int $customerId
      * @return $this
      */
-    public function addCustomerFilter($customerId): static
+    public function addCustomerFilter(int $customerId): static
     {
         $this->getSelect()->where('tr.customer_id = ?', $customerId);
         return $this;

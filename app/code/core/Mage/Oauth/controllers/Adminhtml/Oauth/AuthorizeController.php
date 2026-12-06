@@ -159,7 +159,7 @@ class Mage_Oauth_Adminhtml_Oauth_AuthorizeController extends Mage_Adminhtml_Cont
             /** @var Mage_Oauth_Model_Server $server */
             $server = Mage::getModel('oauth/server');
 
-            $token = $server->authorizeToken($user->getId(), Mage_Oauth_Model_Token::USER_TYPE_ADMIN);
+            $token = $server->authorizeToken((int) $user->getId(), Mage_Oauth_Model_Token::USER_TYPE_ADMIN);
 
             if (($callback = $helper->getFullCallbackUrl($token))) { //false in case of OOB
                 $this->getResponse()->setRedirect($callback . ($simple ? '&simple=1' : ''));

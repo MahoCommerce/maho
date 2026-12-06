@@ -800,7 +800,7 @@ class Mage_Oauth_Model_Server
      * @param string $userType Authorization user type
      * @return Mage_Oauth_Model_Token
      */
-    public function authorizeToken($userId, $userType)
+    public function authorizeToken(int $userId, string $userType)
     {
         $token = $this->checkAuthorizeRequest();
 

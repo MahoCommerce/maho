@@ -373,7 +373,7 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
                 if (isset($itemInfo['before_suggest_qty']) && ($itemInfo['before_suggest_qty'] != $qty)) {
                     $qtyRecalculatedFlag = true;
                     $message = $messageFactory->notice(Mage::helper('checkout')->__('Quantity was recalculated from %d to %d', $itemInfo['before_suggest_qty'], $qty));
-                    $session->addQuoteItemMessage($item->getId(), $message);
+                    $session->addQuoteItemMessage((int) $item->getId(), $message);
                 }
             }
         }

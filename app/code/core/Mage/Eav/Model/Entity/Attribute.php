@@ -810,7 +810,7 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
     public function getStoreLabels()
     {
         if (!$this->getData('store_labels')) {
-            $storeLabel = $this->getResource()->getStoreLabelsByAttributeId($this->getId());
+            $storeLabel = $this->getResource()->getStoreLabelsByAttributeId((int) $this->getId());
             $this->setData('store_labels', $storeLabel);
         }
         return $this->getData('store_labels');

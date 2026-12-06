@@ -470,11 +470,9 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
     /**
      * Check availability display product in category
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param int $categoryId
      * @return string
      */
-    public function canBeShowInCategory($product, $categoryId)
+    public function canBeShowInCategory(Mage_Catalog_Model_Product $product, int $categoryId)
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getTable('catalog/category_product_index'), 'product_id')

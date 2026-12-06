@@ -108,7 +108,7 @@ class Mage_Tag_Model_Tag_Relation extends Mage_Core_Model_Abstract
      */
     public function deactivate(): static
     {
-        $this->_getResource()->deactivate($this->getTagId(), $this->getCustomerId());
+        $this->_getResource()->deactivate((int) $this->getTagId(), (int) $this->getCustomerId());
         return $this;
     }
 

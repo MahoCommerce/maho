@@ -25,10 +25,9 @@ class Mage_Rating_Model_Resource_Rating_Option_Vote_Collection extends Mage_Core
     /**
      * Set review filter
      *
-     * @param int $reviewId
      * @return $this
      */
-    public function setReviewFilter($reviewId): static
+    public function setReviewFilter(int $reviewId): static
     {
         $this->getSelect()
             ->where('main_table.review_id = ?', $reviewId);
@@ -38,10 +37,9 @@ class Mage_Rating_Model_Resource_Rating_Option_Vote_Collection extends Mage_Core
     /**
      * Set EntityPk filter
      *
-     * @param int $entityId
      * @return $this
      */
-    public function setEntityPkFilter($entityId): static
+    public function setEntityPkFilter(int $entityId): static
     {
         $this->getSelect()
             ->where('entity_pk_value = ?', $entityId);

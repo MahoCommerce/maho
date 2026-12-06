@@ -161,10 +161,9 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
     /**
      * Add customer filter
      *
-     * @param int $customerId
      * @return $this
      */
-    public function addCustomerFilter($customerId): static
+    public function addCustomerFilter(int $customerId): static
     {
         $this->getSelect()
             ->where('rdt.customer_id = ?', $customerId);
@@ -174,10 +173,9 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
     /**
      * Add entity filter
      *
-     * @param int $entityId
      * @return $this
      */
-    public function addEntityFilter($entityId): static
+    public function addEntityFilter(int $entityId): static
     {
         $this->getSelect()
             ->where('rt.entity_pk_value = ?', $entityId);
@@ -239,7 +237,7 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
         foreach ($this->getItems() as $item) {
             $votesCollection = Mage::getModel('rating/rating_option_vote')
                 ->getResourceCollection()
-                ->setEntityPkFilter($item->getEntityId())
+                ->setEntityPkFilter((int) $item->getEntityId())
                 ->setStoreFilter(Mage::app()->getStore()->getId())
                 ->load();
             $item->setRatingVotes($votesCollection);

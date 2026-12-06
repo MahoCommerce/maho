@@ -37,7 +37,7 @@ class Mage_Review_Model_Observer
         /** @var Mage_Catalog_Model_Product $eventProduct */
         $eventProduct = $observer->getEvent()->getProduct();
         if ($eventProduct && $eventProduct->getId()) {
-            Mage::getResourceSingleton('review/review')->deleteReviewsByProductId($eventProduct->getId());
+            Mage::getResourceSingleton('review/review')->deleteReviewsByProductId((int) $eventProduct->getId());
         }
 
         return $this;

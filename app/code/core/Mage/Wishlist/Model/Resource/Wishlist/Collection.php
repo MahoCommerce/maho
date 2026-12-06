@@ -8,6 +8,8 @@
  * @package Mage_Wishlist
  */
 
+declare(strict_types=1);
+
 /**
  * Wislist model collection
  *
@@ -33,16 +35,15 @@ class Mage_Wishlist_Model_Resource_Wishlist_Collection extends Mage_Core_Model_R
      */
     public function filterByCustomer(Mage_Customer_Model_Customer $customer): static
     {
-        return $this->filterByCustomerId($customer->getId());
+        return $this->filterByCustomerId((int) $customer->getId());
     }
 
     /**
      * Filter collection by customer id
      *
-     * @param int $customerId
      * @return $this
      */
-    public function filterByCustomerId($customerId): static
+    public function filterByCustomerId(int $customerId): static
     {
         $this->addFieldToFilter('customer_id', $customerId);
         return $this;

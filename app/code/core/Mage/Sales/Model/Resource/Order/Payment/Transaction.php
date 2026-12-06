@@ -106,10 +106,9 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction extends Mage_Sales_Mod
     /**
      * Retrieve order website id
      *
-     * @param int $orderId
      * @return string
      */
-    public function getOrderWebsiteId($orderId)
+    public function getOrderWebsiteId(int $orderId)
     {
         $adapter = $this->_getReadAdapter();
         $bind    = [':entity_id' => $orderId];

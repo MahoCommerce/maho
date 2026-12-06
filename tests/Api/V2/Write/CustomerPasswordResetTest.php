@@ -37,7 +37,7 @@ function giveResetLink(Mage_Customer_Model_Customer $customer): string
 {
     $helper = \Mage::helper('customer');
     $token = $helper->generateResetPasswordLinkToken();
-    $customer->changeResetPasswordLinkCustomerId($helper->generateResetPasswordLinkCustomerId($customer->getId()));
+    $customer->changeResetPasswordLinkCustomerId($helper->generateResetPasswordLinkCustomerId((int) $customer->getId()));
     $customer->changeResetPasswordLinkToken($token);
 
     return $token;

@@ -28,11 +28,9 @@ class Mage_SalesRule_Model_Rule_Customer extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param int $customerId
-     * @param int $ruleId
      * @return $this
      */
-    public function loadByCustomerRule($customerId, $ruleId): static
+    public function loadByCustomerRule(int $customerId, int $ruleId): static
     {
         $this->_getResource()->loadByCustomerRule($this, $customerId, $ruleId);
         return $this;

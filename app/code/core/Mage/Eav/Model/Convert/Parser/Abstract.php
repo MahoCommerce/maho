@@ -53,10 +53,9 @@ abstract class Mage_Eav_Model_Convert_Parser_Abstract extends Mage_Dataflow_Mode
     }
 
     /**
-     * @param int $entityTypeId
      * @return $this
      */
-    public function loadAttributeSets($entityTypeId): static
+    public function loadAttributeSets(int $entityTypeId): static
     {
         $attributeSetCollection = Mage::getResourceModel('eav/entity_attribute_set_collection')
             ->setEntityTypeFilter($entityTypeId)
@@ -83,7 +82,7 @@ abstract class Mage_Eav_Model_Convert_Parser_Abstract extends Mage_Dataflow_Mode
     public function getAttributeSetName($entityTypeId, $id)
     {
         if (!$this->_attributeSetsById) {
-            $this->loadAttributeSets($entityTypeId);
+            $this->loadAttributeSets((int) $entityTypeId);
         }
         return $this->_attributeSetsById[$id] ?? false;
     }
@@ -96,7 +95,7 @@ abstract class Mage_Eav_Model_Convert_Parser_Abstract extends Mage_Dataflow_Mode
     public function getAttributeSetId($entityTypeId, $name)
     {
         if (!$this->_attributeSetsByName) {
-            $this->loadAttributeSets($entityTypeId);
+            $this->loadAttributeSets((int) $entityTypeId);
         }
         return $this->_attributeSetsByName[$name] ?? false;
     }

@@ -206,10 +206,9 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
     /**
      * Filter by attribute group id
      *
-     * @param int $groupId
      * @return $this
      */
-    public function setAttributeGroupFilter($groupId): static
+    public function setAttributeGroupFilter(int $groupId): static
     {
         $this->join(
             'entity_attribute',

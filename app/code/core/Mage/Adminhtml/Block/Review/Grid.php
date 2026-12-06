@@ -33,7 +33,7 @@ class Mage_Adminhtml_Block_Review_Grid extends Mage_Adminhtml_Block_Widget_Grid
                 $productId = $this->getRequest()->getParam('productId');
             }
             $this->setProductId($productId);
-            $collection->addEntityFilter($this->getProductId());
+            $collection->addEntityFilter((int) $this->getProductId());
         }
 
         if ($this->getCustomerId() || $this->getRequest()->getParam('customerId', false)) {
@@ -42,7 +42,7 @@ class Mage_Adminhtml_Block_Review_Grid extends Mage_Adminhtml_Block_Widget_Grid
                 $customerId = $this->getRequest()->getParam('customerId');
             }
             $this->setCustomerId($customerId);
-            $collection->addCustomerFilter($this->getCustomerId());
+            $collection->addCustomerFilter((int) $this->getCustomerId());
         }
 
         if (Mage::registry('usePendingFilter') === true) {

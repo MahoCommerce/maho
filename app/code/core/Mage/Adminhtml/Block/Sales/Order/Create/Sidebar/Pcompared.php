@@ -45,7 +45,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Pcompared extends Mage_Adm
                 $collection = $collection->getItemCollection()
                     ->useProductItem()
                     ->setStoreId($this->getStoreId())
-                    ->setCustomerId($this->getCustomerId())
+                    ->setCustomerId((int) $this->getCustomerId())
                     ->load();
                 foreach ($collection as $item) {
                     $skipProducts[] = $item->getProductId();

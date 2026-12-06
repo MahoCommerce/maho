@@ -99,12 +99,10 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
      *   group => [ids]
      * ]
      *
-     * @param int $parentId
-     * @param bool $required
      * @return array<int, array<int, int>>
      */
     #[\Override]
-    public function getChildrenIds($parentId, $required = true): array
+    public function getChildrenIds(int $parentId, bool $required = true): array
     {
         return Mage::getResourceSingleton('bundle/selection')
             ->getChildrenIds($parentId, $required);
@@ -325,7 +323,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
 
             // An ID that is not an option or a selection of this bundle makes a new row, so a save never changes another product
             $ownOptionIds = array_map(intval(...), Mage::getResourceModel('bundle/option_collection')
-                ->setProductIdFilter($product->getId())
+                ->setProductIdFilter((int) $product->getId())
                 ->getAllIds());
             /** @var Mage_Bundle_Model_Resource_Selection $selectionResource */
             $selectionResource = Mage::getResourceSingleton('bundle/selection');
@@ -387,7 +385,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
             }
 
             if ($product->getData('price_type') != $product->getOrigData('price_type')) {
-                $resource->dropAllQuoteChildItems($product->getId());
+                $resource->dropAllQuoteChildItems((int) $product->getId());
             }
         }
 
@@ -482,7 +480,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     {
         if (!$this->getProduct($product)->hasData($this->_keyOptionsCollection)) {
             $optionsCollection = Mage::getModel('bundle/option')->getResourceCollection()
-                ->setProductIdFilter($this->getProduct($product)->getId())
+                ->setProductIdFilter((int) $this->getProduct($product)->getId())
                 ->setPositionOrder();
 
             $storeId = $this->getStoreFilter($product);
@@ -883,7 +881,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
 
         if (!$usedOptions || $usedOptionsIds != $optionIds) {
             $usedOptions = Mage::getModel('bundle/option')->getResourceCollection()
-                ->setProductIdFilter($this->getProduct($product)->getId())
+                ->setProductIdFilter((int) $this->getProduct($product)->getId())
                 ->setPositionOrder()
                 ->joinValues(Mage::app()->getStore()->getId())
                 ->setIdFilter($optionIds);

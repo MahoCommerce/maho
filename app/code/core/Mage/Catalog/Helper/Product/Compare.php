@@ -186,11 +186,11 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
                 ->setStoreId(Mage::app()->getStore()->getId());
 
             if ($this->_customerSession->isLoggedIn()) {
-                $this->_itemCollection->setCustomerId($this->_customerSession->getCustomerId());
+                $this->_itemCollection->setCustomerId((int) $this->_customerSession->getCustomerId());
             } elseif ($this->_customerId) {
-                $this->_itemCollection->setCustomerId($this->_customerId);
+                $this->_itemCollection->setCustomerId((int) $this->_customerId);
             } else {
-                $this->_itemCollection->setVisitorId($this->_logVisitor->getId());
+                $this->_itemCollection->setVisitorId((int) $this->_logVisitor->getId());
             }
 
             $this->_itemCollection->setVisibility(Mage_Catalog_Model_Product_Visibility::getVisibleInSiteIds());
@@ -223,11 +223,11 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
             $collection = Mage::getResourceModel('catalog/product_compare_item_collection')
                 ->useProductItem();
             if (!$logout && $this->_customerSession->isLoggedIn()) {
-                $collection->setCustomerId($this->_customerSession->getCustomerId());
+                $collection->setCustomerId((int) $this->_customerSession->getCustomerId());
             } elseif ($this->_customerId) {
-                $collection->setCustomerId($this->_customerId);
+                $collection->setCustomerId((int) $this->_customerId);
             } else {
-                $collection->setVisitorId($this->_logVisitor->getId());
+                $collection->setVisitorId((int) $this->_logVisitor->getId());
             }
 
             /* Price data is added to consider item stock status using price index */
@@ -276,10 +276,9 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
     /**
      * Setter for customer id
      *
-     * @param int $id
      * @return $this
      */
-    public function setCustomerId($id): static
+    public function setCustomerId(int $id): static
     {
         $this->_customerId = $id;
         return $this;

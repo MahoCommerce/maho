@@ -122,7 +122,7 @@ class IndexReindexProduct extends BaseMahoCommand
         if (!empty($configurableIds)) {
             $resourceModel = Mage::getResourceModel('catalog/product_type_configurable');
             foreach ($configurableIds as $configurableId) {
-                $children = $resourceModel->getChildrenIds($configurableId);
+                $children = $resourceModel->getChildrenIds((int) $configurableId);
                 foreach ($children as $childGroup) {
                     if ($childGroup) {
                         array_push($childIds, ...array_values($childGroup));

@@ -8,6 +8,8 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Sales_Model_Resource_Collection_Abstract<Mage_Sales_Model_Order_Shipment_Item>
  */
@@ -34,10 +36,9 @@ class Mage_Sales_Model_Resource_Order_Shipment_Item_Collection extends Mage_Sale
     /**
      * Set shipment filter
      *
-     * @param int $shipmentId
      * @return $this
      */
-    public function setShipmentFilter($shipmentId): static
+    public function setShipmentFilter(int $shipmentId): static
     {
         $this->addFieldToFilter('parent_id', $shipmentId);
         return $this;

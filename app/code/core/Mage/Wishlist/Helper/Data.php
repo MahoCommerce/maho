@@ -298,10 +298,8 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve customer wishlist url
-     *
-     * @param int|null $wishlistId
      */
-    public function getListUrl($wishlistId = null): string
+    public function getListUrl(?int $wishlistId = null): string
     {
         $params = [];
         if ($wishlistId) {
@@ -343,10 +341,8 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve RSS URL
-     *
-     * @param int $wishlistId
      */
-    public function getRssUrl($wishlistId = null): string
+    public function getRssUrl(?int $wishlistId = null): string
     {
         $params = [];
         $customer = $this->_getCurrentCustomer();

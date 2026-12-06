@@ -8,6 +8,8 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Sales_Model_Resource_Collection_Abstract<Mage_Sales_Model_Order_Creditmemo_Item>
  */
@@ -34,10 +36,9 @@ class Mage_Sales_Model_Resource_Order_Creditmemo_Item_Collection extends Mage_Sa
     /**
      * Set creditmemo filter
      *
-     * @param int $creditmemoId
      * @return $this
      */
-    public function setCreditmemoFilter($creditmemoId): static
+    public function setCreditmemoFilter(int $creditmemoId): static
     {
         $this->addFieldToFilter('parent_id', $creditmemoId);
         return $this;

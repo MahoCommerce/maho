@@ -387,11 +387,9 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
     /**
      * Update grid table on entity update
      *
-     * @param string $field
-     * @param int $entityId
      * @return $this
      */
-    public function updateOnRelatedRecordChanged($field, $entityId): static
+    public function updateOnRelatedRecordChanged(string $field, int $entityId): static
     {
         $adapter = $this->_getWriteAdapter();
         $column = [];

@@ -87,7 +87,7 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
     {
         /** @var Mage_GiftMessage_Helper_Message $helper */
         $helper = $this->helper('giftmessage/message');
-        $this->_giftMessage = $helper->getGiftMessage($this->getEntity()->getGiftMessageId());
+        $this->_giftMessage = $helper->getGiftMessage($this->getEntity()->getGiftMessageId() === null ? null : (int) $this->getEntity()->getGiftMessageId());
         return $this;
     }
 
@@ -133,7 +133,7 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
             if (!$entity->getGiftMessage()) {
                 /** @var Mage_GiftMessage_Helper_Message $helper */
                 $helper = $this->helper('giftmessage/message');
-                $entity->setGiftMessage($helper->getGiftMessage($entity->getGiftMessageId()));
+                $entity->setGiftMessage($helper->getGiftMessage($entity->getGiftMessageId() === null ? null : (int) $entity->getGiftMessageId()));
             }
             return $entity->getGiftMessage();
         }

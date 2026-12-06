@@ -256,7 +256,7 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
     {
         foreach ($this->_relatedOrders as $order) {
             $orderId = $order instanceof Mage_Sales_Model_Order ? $order->getId() : (int) $order;
-            $this->getResource()->addOrderRelation($this->getId(), $orderId);
+            $this->getResource()->addOrderRelation((int) $this->getId(), (int) $orderId);
         }
     }
 

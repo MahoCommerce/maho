@@ -52,7 +52,7 @@ class Mage_Catalog_Model_Product_Attribute_Set_Api extends Mage_Api_Model_Resour
             $attributeSet->validate();
             // copy parameters to new set from skeleton set
             $attributeSet->save();
-            $attributeSet->initFromSkeleton($skeletonSetId)->save();
+            $attributeSet->initFromSkeleton((int) $skeletonSetId)->save();
         } catch (Mage_Core_Exception_Conflict|Mage_Core_Exception_Input $e) {
             $this->_fault('invalid_data', $e->getMessage());
         } catch (Exception $e) {

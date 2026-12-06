@@ -221,7 +221,7 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
         foreach ($allIds as $id) {
             $parents = $this->getNodeById($id)->getPath();
             foreach ($parents as $parent) {
-                if (!$this->_getItemIsActive($parent->getId())) {
+                if (!$this->_getItemIsActive((int) $parent->getId())) {
                     $disabledIds[] = (int) $id;
                     continue;
                 }
@@ -290,10 +290,8 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
 
     /**
      * Check is category items active
-     *
-     * @param int $id
      */
-    protected function _getItemIsActive($id): bool
+    protected function _getItemIsActive(int $id): bool
     {
         if (!in_array($id, $this->_inactiveItems)) {
             return true;

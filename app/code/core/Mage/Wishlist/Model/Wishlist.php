@@ -228,10 +228,8 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
 
     /**
      * Check customer is owner this wishlist
-     *
-     * @param int $customerId
      */
-    public function isOwner($customerId): bool
+    public function isOwner(int $customerId): bool
     {
         return $customerId == $this->getCustomerId();
     }

@@ -257,7 +257,7 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
             return $this;
         }
 
-        $requiredChildrenIds = $typeInstance->getChildrenIds($productId, true);
+        $requiredChildrenIds = $typeInstance->getChildrenIds((int) $productId, true);
         if ($requiredChildrenIds) {
             $childrenIds = [];
             foreach ($requiredChildrenIds as $groupedChildrenIds) {

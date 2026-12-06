@@ -196,11 +196,9 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item extends Mage_Core_Model_R
     /**
      * Clear compare items by visitor and/or customer
      *
-     * @param int $visitorId
-     * @param int $customerId
      * @return $this
      */
-    public function clearItems($visitorId = null, $customerId = null): static
+    public function clearItems(?int $visitorId = null, ?int $customerId = null): static
     {
         $where = [];
         if ($customerId) {

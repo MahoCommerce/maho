@@ -313,7 +313,7 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
         }
         $addressId = $this->getRequest()->getParam('address', false);
         if ($addressId) {
-            $address = $this->getOnepage()->getAddress($addressId);
+            $address = $this->getOnepage()->getAddress((int) $addressId);
 
             if (Mage::getSingleton('customer/session')->getCustomer()->getId() == $address->getCustomerId()) {
                 $this->_prepareDataJSON($address->toArray());

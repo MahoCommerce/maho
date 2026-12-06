@@ -84,7 +84,7 @@ it('loads an EAV entity and the cart and wishlist of a customer that has no id y
 
     expect(Mage::getModel('customer/customer')->load(null)->getId())->toBeNull()
         ->and(Mage::getModel('sales/quote')->loadByCustomer($customer)->getId())->toBeNull()
-        ->and(Mage::getModel('wishlist/item')->getCollection()->addCustomerIdFilter($customer->getId())->getSize())->toBe(0);
+        ->and(Mage::getModel('wishlist/item')->getCollection()->addCustomerIdFilter((int) $customer->getId())->getSize())->toBe(0);
 });
 
 it('finds the catalog rules of a product that has no id yet', function () {

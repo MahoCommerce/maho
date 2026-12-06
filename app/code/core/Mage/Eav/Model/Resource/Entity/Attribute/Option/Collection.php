@@ -27,10 +27,9 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Option_Collection extends Mage_Co
     /**
      * Set attribute filter
      *
-     * @param int $setId
      * @return $this
      */
-    public function setAttributeFilter($setId)
+    public function setAttributeFilter(int $setId)
     {
         return $this->addFieldToFilter('attribute_id', $setId);
     }
