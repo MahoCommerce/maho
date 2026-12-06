@@ -994,7 +994,8 @@ interface AdapterInterface
     public function lastInsertId(?string $tableName = null, ?string $primaryKey = null): string|int;
 
     /**
-     * Acquire a named lock
+     * Acquire a named lock. The lock belongs to the database of the connection, so a store on another
+     * database of the same server can hold a lock with the same name.
      *
      * @param string $lockName The name of the lock
      * @param int $timeout Timeout in seconds to wait for the lock

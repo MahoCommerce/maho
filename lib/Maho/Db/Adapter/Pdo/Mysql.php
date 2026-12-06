@@ -2016,7 +2016,7 @@ class Mysql extends AbstractPdoAdapter
     public function getLock(string $lockName, int $timeout = 0): bool
     {
         $this->_connect();
-        return (bool) $this->fetchOne('SELECT GET_LOCK(?, ?)', [$lockName, $timeout]);
+        return (bool) $this->fetchOne('SELECT GET_LOCK(?, ?)', [$this->_serverLockName($lockName), $timeout]);
     }
 
     /**
@@ -2026,7 +2026,7 @@ class Mysql extends AbstractPdoAdapter
     public function releaseLock(string $lockName): bool
     {
         $this->_connect();
-        return (bool) $this->fetchOne('SELECT RELEASE_LOCK(?)', [$lockName]);
+        return (bool) $this->fetchOne('SELECT RELEASE_LOCK(?)', [$this->_serverLockName($lockName)]);
     }
 
     /**
@@ -2036,7 +2036,17 @@ class Mysql extends AbstractPdoAdapter
     public function isLocked(string $lockName): bool
     {
         $this->_connect();
-        return (bool) $this->fetchOne('SELECT IS_USED_LOCK(?)', [$lockName]);
+        return (bool) $this->fetchOne('SELECT IS_USED_LOCK(?)', [$this->_serverLockName($lockName)]);
+    }
+
+    /**
+     * Put the name of the database before $lockName. A GET_LOCK() name is global to the server,
+     * and two stores on one server must not share a lock. MySQL refuses a name longer than 64 characters.
+     */
+    protected function _serverLockName(string $lockName): string
+    {
+        $name = ($this->_config['dbname'] ?? '') . '.' . $lockName;
+        return strlen($name) > 64 ? md5($name) : $name;
     }
 
     /**
