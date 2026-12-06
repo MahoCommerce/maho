@@ -162,7 +162,11 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
         $collection = Mage::getResourceModel('reports/report_collection');
 
         $period = $this->getFilter('report_period');
-        $collection->setPeriod(is_string($period) ? $period : '');
+        if (!is_string($period) || !isset($collection->getPeriods()[$period])) {
+            $period = $this->_defaultFilters['report_period'];
+            $this->setFilter('report_period', $period);
+        }
+        $collection->setPeriod($period);
 
         if ($this->getFilter('report_from') && $this->getFilter('report_to')) {
             /**

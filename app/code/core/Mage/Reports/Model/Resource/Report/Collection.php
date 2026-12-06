@@ -80,7 +80,8 @@ class Mage_Reports_Model_Resource_Report_Collection extends \Maho\Data\Collectio
     {
         if (!$this->_intervals) {
             $this->_intervals = [];
-            if (!$this->_from && !$this->_to) {
+            // The loop below moves the start date only for a known period
+            if ((!$this->_from && !$this->_to) || !isset($this->getPeriods()[$this->_period ?? ''])) {
                 return $this->_intervals;
             }
             $dateStart  = new DateTime($this->_from->format(Mage_Core_Model_Locale::DATETIME_FORMAT));
