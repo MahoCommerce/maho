@@ -16,7 +16,7 @@ class Mage_Tag_Block_Customer_Recent extends Mage_Core_Block_Template
     protected $_collection;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
 
@@ -32,10 +32,7 @@ class Mage_Tag_Block_Customer_Recent extends Mage_Core_Block_Template
             ->addProductTags();
     }
 
-    /**
-     * @return int
-     */
-    public function count()
+    public function count(): int
     {
         return $this->_collection->getSize();
     }

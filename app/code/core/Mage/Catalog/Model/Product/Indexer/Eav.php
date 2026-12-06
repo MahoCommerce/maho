@@ -76,7 +76,7 @@ class Mage_Catalog_Model_Product_Indexer_Eav extends Mage_Index_Model_Indexer_Ab
     }
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('catalog/product_indexer_eav');
     }
@@ -121,10 +121,8 @@ class Mage_Catalog_Model_Product_Indexer_Eav extends Mage_Index_Model_Indexer_Ab
 
     /**
      * Check is attribute indexable in EAV
-     *
-     * @param Mage_Catalog_Model_Resource_Eav_Attribute|string $attribute
      */
-    protected function _attributeIsIndexable($attribute): bool
+    protected function _attributeIsIndexable(Mage_Catalog_Model_Resource_Eav_Attribute|string $attribute): bool
     {
         if (!$attribute instanceof Mage_Catalog_Model_Resource_Eav_Attribute) {
             $attribute = Mage::getSingleton('eav/config')
@@ -136,10 +134,8 @@ class Mage_Catalog_Model_Product_Indexer_Eav extends Mage_Index_Model_Indexer_Ab
 
     /**
      * Check that attribute has an effects on other attributes
-     *
-     * @param Mage_Catalog_Model_Resource_Eav_Attribute|string $attribute
      */
-    protected function _attributeIsDependent($attribute): bool
+    protected function _attributeIsDependent(Mage_Catalog_Model_Resource_Eav_Attribute|string $attribute): bool
     {
         if ($attribute instanceof Mage_Catalog_Model_Resource_Eav_Attribute) {
             $attribute = $attribute->getAttributeCode();

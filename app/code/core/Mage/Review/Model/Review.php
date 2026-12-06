@@ -42,7 +42,7 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
     public const int MAX_DETAIL_LENGTH = 65535;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('review/review');
     }
@@ -205,10 +205,8 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
 
     /**
      * Check if current review available on passed store
-     *
-     * @param int|Mage_Core_Model_Store $store
      */
-    public function isAvailableOnStore($store = null): bool
+    public function isAvailableOnStore(Mage_Core_Model_Store|int|null $store = null): bool
     {
         $store = Mage::app()->getStore($store);
         if ($store) {

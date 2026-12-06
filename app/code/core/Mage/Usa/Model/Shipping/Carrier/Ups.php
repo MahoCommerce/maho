@@ -271,10 +271,8 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
      * Namely:
      * Checks the current weight to comply with the minimum weight standards set by the carrier.
      * Then strictly rounds the weight up until the first significant digit after the decimal point.
-     *
-     * @param float|int $weight
      */
-    protected function _getCorrectWeight($weight): float
+    protected function _getCorrectWeight(float|int $weight): float
     {
         $minWeight = $this->getConfigData('min_package_weight');
 
@@ -309,11 +307,9 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
 
     /**
      * Set free method request
-     *
-     * @param string $freeMethod
      */
     #[\Override]
-    protected function _setFreeMethodRequest($freeMethod): void
+    protected function _setFreeMethodRequest(string $freeMethod): void
     {
         $r = $this->_rawRequest;
 
@@ -658,7 +654,7 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
      * @param string[] $trackings
      * @return Mage_Shipping_Model_Tracking_Result|null
      */
-    protected function _getRestTracking($trackings)
+    protected function _getRestTracking(array $trackings)
     {
         $url = $this->getConfigData('tracking_rest_url');
         if (!$url) {

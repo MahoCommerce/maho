@@ -39,7 +39,7 @@ class Mage_CatalogIndex_Model_Indexer_Minimalprice extends Mage_CatalogIndex_Mod
     protected bool $_processChildren = false;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('catalogindex/indexer_minimalprice');
         $this->_currencyModel = Mage::getModel('directory/currency');

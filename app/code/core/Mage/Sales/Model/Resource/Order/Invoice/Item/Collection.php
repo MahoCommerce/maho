@@ -8,6 +8,8 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Sales_Model_Resource_Collection_Abstract<Mage_Sales_Model_Order_Invoice_Item>
  */
@@ -26,7 +28,7 @@ class Mage_Sales_Model_Resource_Order_Invoice_Item_Collection extends Mage_Sales
     protected $_eventObject    = 'order_invoice_item_collection';
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('sales/order_invoice_item');
     }
@@ -34,10 +36,9 @@ class Mage_Sales_Model_Resource_Order_Invoice_Item_Collection extends Mage_Sales
     /**
      * Set invoice filter
      *
-     * @param int $invoiceId
      * @return $this
      */
-    public function setInvoiceFilter($invoiceId): static
+    public function setInvoiceFilter(int $invoiceId): static
     {
         $this->addFieldToFilter('parent_id', $invoiceId);
         return $this;

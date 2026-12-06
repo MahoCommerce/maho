@@ -41,10 +41,9 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
     /**
      * Set customer filter to collection
      *
-     * @param int $customerId
      * @return $this
      */
-    public function setCustomerId($customerId): static
+    public function setCustomerId(int $customerId): static
     {
         $this->_customerId = (int) $customerId;
         $this->_addJoinToSelect();
@@ -54,10 +53,9 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
     /**
      * Set visitor filter to collection
      *
-     * @param int $visitorId
      * @return $this
      */
-    public function setVisitorId($visitorId): static
+    public function setVisitorId(int $visitorId): static
     {
         $this->_visitorId = (int) $visitorId;
         $this->_addJoinToSelect();
@@ -279,7 +277,7 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
     public function clear(): static
     {
         Mage::getResourceSingleton('catalog/product_compare_item')
-            ->clearItems($this->getVisitorId(), $this->getCustomerId());
+            ->clearItems($this->getVisitorId() === null ? null : (int) $this->getVisitorId(), $this->getCustomerId() === null ? null : (int) $this->getCustomerId());
         Mage::dispatchEvent('catalog_product_compare_item_collection_clear');
 
         return $this;

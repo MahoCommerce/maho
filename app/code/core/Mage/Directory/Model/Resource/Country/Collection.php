@@ -21,7 +21,7 @@ class Mage_Directory_Model_Resource_Country_Collection extends Mage_Core_Model_R
     protected string $_countryNameTable;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('directory/country');
         $this->_countryNameTable = $this->getTable('directory/country_name');
@@ -100,7 +100,7 @@ class Mage_Directory_Model_Resource_Country_Collection extends Mage_Core_Model_R
      * @param string|array<string> $iso
      * @return $this
      */
-    public function addCountryCodeFilter($countryCode, $iso = ['iso3', 'iso2']): static
+    public function addCountryCodeFilter(array|string $countryCode, array|string $iso = ['iso3', 'iso2']): static
     {
         if (!empty($countryCode)) {
             if (is_array($countryCode)) {
@@ -134,7 +134,7 @@ class Mage_Directory_Model_Resource_Country_Collection extends Mage_Core_Model_R
      * @param string|array<string> $countryId
      * @return $this
      */
-    public function addCountryIdFilter($countryId): static
+    public function addCountryIdFilter(array|string $countryId): static
     {
         if (!empty($countryId)) {
             if (is_array($countryId)) {

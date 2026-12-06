@@ -66,7 +66,7 @@ class Mage_GiftMessage_Block_Adminhtml_Sales_Order_Create_Items extends Mage_Adm
         if ($this->getItem()->getGiftMessageId()) {
             /** @var Mage_GiftMessage_Helper_Message $helper */
             $helper = $this->helper('giftmessage/message');
-            $model = $helper->getGiftMessage($this->getItem()->getGiftMessageId());
+            $model = $helper->getGiftMessage((int) $this->getItem()->getGiftMessageId());
             return $this->escapeHtml($model->getMessage());
         }
         return '';

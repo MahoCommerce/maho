@@ -19,7 +19,7 @@ declare(strict_types=1);
 class Mage_Eav_Block_Frontend_Attributes extends Mage_Core_Block_Template
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->setTemplate('eav/frontend/attributes.phtml');

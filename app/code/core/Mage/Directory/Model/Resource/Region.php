@@ -107,11 +107,9 @@ class Mage_Directory_Model_Resource_Region extends Mage_Core_Model_Resource_Db_A
     /**
      * Load data by country id and default region name
      *
-     * @param string $regionName
-     * @param string $countryId
      * @return $this
      */
-    public function loadByName(Mage_Directory_Model_Region $region, $regionName, $countryId): static
+    public function loadByName(Mage_Directory_Model_Region $region, string $regionName, string $countryId): static
     {
         return $this->_loadByCountry($region, $countryId, (string) $regionName, 'default_name');
     }

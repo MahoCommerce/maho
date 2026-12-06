@@ -135,11 +135,11 @@ class Mage_Catalog_Product_CompareController extends Mage_Core_Controller_Front_
         $items = Mage::getResourceModel('catalog/product_compare_item_collection');
 
         if (Mage::getSingleton('customer/session')->isLoggedIn()) {
-            $items->setCustomerId(Mage::getSingleton('customer/session')->getCustomerId());
+            $items->setCustomerId((int) Mage::getSingleton('customer/session')->getCustomerId());
         } elseif ($this->_customerId) {
-            $items->setCustomerId($this->_customerId);
+            $items->setCustomerId((int) $this->_customerId);
         } else {
-            $items->setVisitorId(Mage::getSingleton('log/visitor')->getId());
+            $items->setVisitorId((int) Mage::getSingleton('log/visitor')->getId());
         }
 
         /** @var Mage_Catalog_Model_Session $session */
@@ -161,10 +161,9 @@ class Mage_Catalog_Product_CompareController extends Mage_Core_Controller_Front_
     /**
      * Setter for customer id
      *
-     * @param int $id
      * @return $this
      */
-    public function setCustomerId($id): static
+    public function setCustomerId(int $id): static
     {
         $this->_customerId = $id;
         return $this;
@@ -172,10 +171,8 @@ class Mage_Catalog_Product_CompareController extends Mage_Core_Controller_Front_
 
     /**
      * Check if product is available
-     *
-     * @param int $productId
      */
-    public function isProductAvailable($productId): bool
+    public function isProductAvailable(int $productId): bool
     {
         return Mage::getModel('catalog/product')->load($productId)->isAvailable();
     }

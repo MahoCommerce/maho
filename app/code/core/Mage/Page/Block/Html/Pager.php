@@ -56,7 +56,7 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
     protected $_frameEnd;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->setData('show_amounts', true);
@@ -250,10 +250,7 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
         return $limit == $this->getLimit();
     }
 
-    /**
-     * @param int $page
-     */
-    public function isPageCurrent($page): bool
+    public function isPageCurrent(int $page): bool
     {
         return $page == $this->getCurrentPage();
     }
@@ -556,10 +553,9 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
     /**
      * Setter for flag _frameInitialized
      *
-     * @param bool $flag
      * @return $this
      */
-    protected function _setFrameInitialized($flag): static
+    protected function _setFrameInitialized(bool $flag): static
     {
         $this->_frameInitialized = (bool) $flag;
         return $this;

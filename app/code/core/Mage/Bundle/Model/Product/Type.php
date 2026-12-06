@@ -99,12 +99,10 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
      *   group => [ids]
      * ]
      *
-     * @param int $parentId
-     * @param bool $required
      * @return array<int, array<int, int>>
      */
     #[\Override]
-    public function getChildrenIds($parentId, $required = true): array
+    public function getChildrenIds(int $parentId, bool $required = true): array
     {
         return Mage::getResourceSingleton('bundle/selection')
             ->getChildrenIds($parentId, $required);
@@ -124,11 +122,10 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     /**
      * Return product sku based on sku_type attribute
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return string
      */
     #[\Override]
-    public function getSku($product = null)
+    public function getSku(?Mage_Catalog_Model_Product $product = null)
     {
         $sku = parent::getSku($product);
 
@@ -152,11 +149,10 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     /**
      * Return product weight based on weight_type attribute
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return float
      */
     #[\Override]
-    public function getWeight($product = null)
+    public function getWeight(?Mage_Catalog_Model_Product $product = null)
     {
         if ($this->getProduct($product)->getData('weight_type')) {
             return $this->getProduct($product)->getData('weight');
@@ -327,7 +323,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
 
             // An ID that is not an option or a selection of this bundle makes a new row, so a save never changes another product
             $ownOptionIds = array_map(intval(...), Mage::getResourceModel('bundle/option_collection')
-                ->setProductIdFilter($product->getId())
+                ->setProductIdFilter((int) $product->getId())
                 ->getAllIds());
             /** @var Mage_Bundle_Model_Resource_Selection $selectionResource */
             $selectionResource = Mage::getResourceSingleton('bundle/selection');
@@ -389,7 +385,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
             }
 
             if ($product->getData('price_type') != $product->getOrigData('price_type')) {
-                $resource->dropAllQuoteChildItems($product->getId());
+                $resource->dropAllQuoteChildItems((int) $product->getId());
             }
         }
 
@@ -484,7 +480,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     {
         if (!$this->getProduct($product)->hasData($this->_keyOptionsCollection)) {
             $optionsCollection = Mage::getModel('bundle/option')->getResourceCollection()
-                ->setProductIdFilter($this->getProduct($product)->getId())
+                ->setProductIdFilter((int) $this->getProduct($product)->getId())
                 ->setPositionOrder();
 
             $storeId = $this->getStoreFilter($product);
@@ -885,7 +881,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
 
         if (!$usedOptions || $usedOptionsIds != $optionIds) {
             $usedOptions = Mage::getModel('bundle/option')->getResourceCollection()
-                ->setProductIdFilter($this->getProduct($product)->getId())
+                ->setProductIdFilter((int) $this->getProduct($product)->getId())
                 ->setPositionOrder()
                 ->joinValues(Mage::app()->getStore()->getId())
                 ->setIdFilter($optionIds);
@@ -1007,11 +1003,10 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     /**
      * Allow for updates of chidren qty's
      *
-     * @param Mage_Catalog_Model_Product|null $product
      * @return true
      */
     #[\Override]
-    public function getForceChildItemQtyChanges($product = null): bool
+    public function getForceChildItemQtyChanges(?Mage_Catalog_Model_Product $product = null): bool
     {
         return true;
     }
@@ -1020,11 +1015,10 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
      * Retrieve additional searchable data from type instance
      * Using based on product id and store_id data
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return list<string>
      */
     #[\Override]
-    public function getSearchableData($product = null): array
+    public function getSearchableData(?Mage_Catalog_Model_Product $product = null): array
     {
         $searchData = parent::getSearchableData($product);
         $product = $this->getProduct($product);
@@ -1041,12 +1035,11 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     /**
      * Check if product can be bought
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return $this
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function checkProductBuyState($product = null): static
+    public function checkProductBuyState(?Mage_Catalog_Model_Product $product = null): static
     {
         parent::checkProductBuyState($product);
         $product            = $this->getProduct($product);
@@ -1097,11 +1090,10 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
      * Retrieve products divided into groups required to purchase
      * At least one product in each group has to be purchased
      *
-     * @param  Mage_Catalog_Model_Product $product
      * @return list<list<Mage_Catalog_Model_Product>>
      */
     #[\Override]
-    public function getProductsToPurchaseByReqGroups($product = null): array
+    public function getProductsToPurchaseByReqGroups(?Mage_Catalog_Model_Product $product = null): array
     {
         $product = $this->getProduct($product);
         $groups = [];
@@ -1127,12 +1119,10 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     /**
      * Prepare selected options for bundle product
      *
-     * @param  Mage_Catalog_Model_Product $product
-     * @param \Maho\DataObject $buyRequest
      * @return array{bundle_option: array<int, mixed>, bundle_option_qty: array<int, mixed>} the selections and the quantities of the buy request by option ID
      */
     #[\Override]
-    public function processBuyRequest($product, $buyRequest): array
+    public function processBuyRequest(Mage_Catalog_Model_Product $product, Maho\DataObject $buyRequest): array
     {
         $option     = $buyRequest->getBundleOption();
         $optionQty  = $buyRequest->getBundleOptionQty();

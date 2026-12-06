@@ -169,10 +169,9 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
     /**
      * Set Active Tab
      *
-     * @param string $tabId
      * @return $this
      */
-    protected function _setActiveTab($tabId): static
+    protected function _setActiveTab(string $tabId): static
     {
         foreach ($this->_tabs as $id => $tab) {
             if ($this->getTabId($tab) == $tabId) {
@@ -457,10 +456,9 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
     /**
      * Removes tab with passed id from tabs block
      *
-     * @param string $tabId
      * @return $this
      */
-    public function removeTab($tabId): static
+    public function removeTab(string $tabId): static
     {
         if (isset($this->_tabs[$tabId])) {
             unset($this->_tabs[$tabId]);

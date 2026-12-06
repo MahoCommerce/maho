@@ -19,7 +19,7 @@ class Mage_Rss_Block_Catalog_NotifyStock extends Mage_Rss_Block_Abstract
     public const string CACHE_TAG = 'block_html_rss_catalog_notifystock';
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->setCacheTags([self::CACHE_TAG]);
         /*

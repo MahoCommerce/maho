@@ -64,10 +64,9 @@ class Mage_Page_Block_Html_Wrapper extends Mage_Core_Block_Abstract
 
     /**
      * Setter whether this block depends on children
-     * @param string $depends
      * @return $this
      */
-    public function dependsOnChildren($depends = '0'): static
+    public function dependsOnChildren(string $depends = '0'): static
     {
         $this->_dependsOnChildren = (bool) (int) $depends;
         return $this;

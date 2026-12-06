@@ -30,7 +30,7 @@ class Mage_Adminhtml_Block_Tag_Grid_Customers extends Mage_Adminhtml_Block_Widge
             ->addAttributeToSelect('lastname');
 
         if ($productId = $this->getRequest()->getParam('product_id')) {
-            $collection->addProductFilter($productId);
+            $collection->addProductFilter((int) $productId);
         }
         if ($tagId = $this->getRequest()->getParam('tag_id')) {
             $collection->addTagFilter($tagId);

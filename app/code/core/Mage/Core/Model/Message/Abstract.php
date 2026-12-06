@@ -89,20 +89,18 @@ abstract class Mage_Core_Model_Message_Abstract
     }
 
     /**
-     * @param string $class
      * @return $this
      */
-    public function setClass($class): static
+    public function setClass(string $class): static
     {
         $this->_class = $class;
         return $this;
     }
 
     /**
-     * @param string $method
      * @return $this
      */
-    public function setMethod($method): static
+    public function setMethod(string $method): static
     {
         $this->_method = $method;
         return $this;
@@ -115,10 +113,8 @@ abstract class Mage_Core_Model_Message_Abstract
 
     /**
      * Set message identifier
-     *
-     * @param string $id
      */
-    public function setIdentifier($id): Mage_Core_Model_Message_Abstract
+    public function setIdentifier(string $id): Mage_Core_Model_Message_Abstract
     {
         $this->_identifier = $id;
         return $this;
@@ -136,10 +132,8 @@ abstract class Mage_Core_Model_Message_Abstract
 
     /**
      * Set message sticky status
-     *
-     * @param bool $isSticky
      */
-    public function setIsSticky($isSticky = true): Mage_Core_Model_Message_Abstract
+    public function setIsSticky(bool $isSticky = true): Mage_Core_Model_Message_Abstract
     {
         $this->_isSticky = $isSticky;
         return $this;

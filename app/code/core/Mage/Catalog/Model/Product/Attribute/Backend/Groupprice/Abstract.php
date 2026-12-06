@@ -47,10 +47,9 @@ abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract 
      *
      * Answered fresh every call; the resource model's rate cache already memoises the lookups.
      *
-     * @param int|null $websiteId
      * @return array<int, array{code: string, rate: float|null}>
      */
-    protected function _getWebsiteCurrencyRates($websiteId = null)
+    protected function _getWebsiteCurrencyRates(?int $websiteId = null)
     {
         $rates = [];
         $baseCurrency = Mage::app()->getBaseCurrencyCode();
@@ -100,10 +99,9 @@ abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract 
     /**
      * Whether group price value fixed or percent of original price
      *
-     * @param Mage_Catalog_Model_Product_Type_Price $priceObject
      * @return bool
      */
-    protected function _isPriceFixed($priceObject)
+    protected function _isPriceFixed(Mage_Catalog_Model_Product_Type_Price $priceObject)
     {
         return $priceObject->isGroupPriceFixed();
     }

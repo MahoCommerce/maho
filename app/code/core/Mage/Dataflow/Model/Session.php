@@ -22,7 +22,7 @@ declare(strict_types=1);
 class Mage_Dataflow_Model_Session extends Mage_Core_Model_Abstract
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('dataflow/session');
     }

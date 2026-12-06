@@ -473,10 +473,8 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
 
     /**
      * Get Customer Form Initialized Model
-     *
-     * @param Mage_Customer_Model_Customer $customer
      */
-    protected function _getCustomerForm($customer): Mage_Customer_Model_Form
+    protected function _getCustomerForm(Mage_Customer_Model_Customer $customer): Mage_Customer_Model_Form
     {
         $customerForm = Mage::getModel('customer/form');
         $customerForm->setFormCode('customer_account_create');
@@ -518,7 +516,7 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
      * @throws Mage_Core_Model_Store_Exception
      * @throws Mage_Core_Exception
      */
-    protected function _welcomeCustomer(Mage_Customer_Model_Customer $customer, $isJustConfirmed = false): string
+    protected function _welcomeCustomer(Mage_Customer_Model_Customer $customer, bool $isJustConfirmed = false): string
     {
         $this->_getSession()->addSuccess(
             $this->__('Thank you for registering with %s.', Mage::app()->getStore()->getFrontendName()),
@@ -855,11 +853,9 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
     /**
      * Check if password reset token is valid
      *
-     * @param int $customerId
-     * @param string $resetPasswordLinkToken
      * @throws Mage_Core_Exception
      */
-    protected function _validateResetPasswordLinkToken($customerId, $resetPasswordLinkToken): void
+    protected function _validateResetPasswordLinkToken(int $customerId, string $resetPasswordLinkToken): void
     {
         $this->getAuthentication()->getByResetToken((int) $customerId, (string) $resetPasswordLinkToken);
     }
@@ -1095,10 +1091,8 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
 
     /**
      * Check whether VAT ID validation is enabled
-     *
-     * @param Mage_Core_Model_Store|string|int $store
      */
-    protected function _isVatValidationEnabled($store = null): bool
+    protected function _isVatValidationEnabled(Mage_Core_Model_Store|int|string|null $store = null): bool
     {
         /** @var Mage_Customer_Helper_Address $helper */
         $helper = Mage::helper('customer/address');
@@ -1121,11 +1115,9 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
     /**
      * Save restore password params to session.
      *
-     * @param int $customerId
-     * @param  string $resetPasswordLinkToken
      * @return $this
      */
-    protected function _saveRestorePasswordParameters($customerId, $resetPasswordLinkToken): static
+    protected function _saveRestorePasswordParameters(int $customerId, string $resetPasswordLinkToken): static
     {
         $this->_getSession()
             ->setData(self::CUSTOMER_ID_SESSION_NAME, $customerId)

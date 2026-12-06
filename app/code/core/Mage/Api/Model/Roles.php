@@ -26,7 +26,7 @@ class Mage_Api_Model_Roles extends Mage_Core_Model_Abstract
     protected $_filters;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('api/roles');
     }

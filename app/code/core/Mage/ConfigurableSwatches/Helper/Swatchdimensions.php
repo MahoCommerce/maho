@@ -8,6 +8,8 @@
  * @package Mage_ConfigurableSwatches
  */
 
+declare(strict_types=1);
+
 class Mage_ConfigurableSwatches_Helper_Swatchdimensions extends Mage_Core_Helper_Abstract
 {
     public const string AREA_DETAIL = 'product_detail_dimensions';
@@ -30,12 +32,9 @@ class Mage_ConfigurableSwatches_Helper_Swatchdimensions extends Mage_Core_Helper
     /**
      * Get any dimension
      *
-     * @param string $area
-     * @param string $dimension
-     * @param bool $outer
      * @return int
      */
-    public function getDimension($area, $dimension, $outer = false): int|float
+    public function getDimension(string $area, string $dimension, bool $outer = false): int|float
     {
         $dimension = Mage::getStoreConfigAsInt(
             Mage_ConfigurableSwatches_Helper_Data::CONFIG_PATH_BASE . '/' . $area . '/' . $dimension,
@@ -49,10 +48,9 @@ class Mage_ConfigurableSwatches_Helper_Swatchdimensions extends Mage_Core_Helper
     /**
      * Get inner width for any area
      *
-     * @param string $area
      * @return int
      */
-    public function getInnerWidth($area): int|float
+    public function getInnerWidth(string $area): int|float
     {
         return $this->getDimension($area, self::DIM_WIDTH);
     }
@@ -60,10 +58,9 @@ class Mage_ConfigurableSwatches_Helper_Swatchdimensions extends Mage_Core_Helper
     /**
      * Get inner height for any area
      *
-     * @param string $area
      * @return int
      */
-    public function getInnerHeight($area): int|float
+    public function getInnerHeight(string $area): int|float
     {
         return $this->getDimension($area, self::DIM_HEIGHT);
     }
@@ -71,10 +68,9 @@ class Mage_ConfigurableSwatches_Helper_Swatchdimensions extends Mage_Core_Helper
     /**
      * Get outer width for any area
      *
-     * @param string $area
      * @return int
      */
-    public function getOuterWidth($area): int|float
+    public function getOuterWidth(string $area): int|float
     {
         return $this->getDimension($area, self::DIM_WIDTH, true);
     }
@@ -82,10 +78,9 @@ class Mage_ConfigurableSwatches_Helper_Swatchdimensions extends Mage_Core_Helper
     /**
      * Get outer height for any area
      *
-     * @param string $area
      * @return int
      */
-    public function getOuterHeight($area): int|float
+    public function getOuterHeight(string $area): int|float
     {
         return $this->getDimension($area, self::DIM_HEIGHT, true);
     }

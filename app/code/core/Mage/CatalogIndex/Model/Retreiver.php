@@ -42,7 +42,7 @@ class Mage_CatalogIndex_Model_Retreiver extends Mage_Core_Model_Abstract
      * Retriever factory init, load retriever settings
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $config = Mage::getConfig()->getNode('global/catalog/product/type')->asArray();
         foreach ($config as $type => $data) {

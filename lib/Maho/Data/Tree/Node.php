@@ -166,10 +166,9 @@ class Node extends \Maho\DataObject
     }
 
     /**
-     * @param Node $node
      * @todo LTS implement
      */
-    public function isChildOf($node): void {}
+    public function isChildOf(\Maho\Data\Tree\Node $node): void {}
 
     /**
      * Load node children
@@ -224,42 +223,36 @@ class Node extends \Maho\DataObject
     }
 
     /**
-     * @param Node|null $prevNode
      * @return $this
      */
-    public function appendChild($prevNode = null): static
+    public function appendChild(?\Maho\Data\Tree\Node $prevNode = null): static
     {
         $this->_tree->appendChild($this, $prevNode);
         return $this;
     }
 
     /**
-     * @param Node $parentNode
-     * @param Node|null $prevNode
      * @return $this
      */
-    public function moveTo($parentNode, $prevNode = null): static
+    public function moveTo(\Maho\Data\Tree\Node $parentNode, ?\Maho\Data\Tree\Node $prevNode = null): static
     {
         $this->_tree->moveNodeTo($this, $parentNode, $prevNode);
         return $this;
     }
 
     /**
-     * @param Node $parentNode
-     * @param Node|null $prevNode
      * @return $this
      */
-    public function copyTo($parentNode, $prevNode = null): static
+    public function copyTo(\Maho\Data\Tree\Node $parentNode, ?\Maho\Data\Tree\Node $prevNode = null): static
     {
         $this->_tree->copyNodeTo($this, $parentNode, $prevNode);
         return $this;
     }
 
     /**
-     * @param Node $childNode
      * @return $this
      */
-    public function removeChild($childNode): static
+    public function removeChild(\Maho\Data\Tree\Node $childNode): static
     {
         $this->_childNodes->delete($childNode);
         return $this;

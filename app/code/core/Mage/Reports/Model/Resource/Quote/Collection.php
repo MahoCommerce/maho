@@ -39,17 +39,16 @@ class Mage_Reports_Model_Resource_Quote_Collection extends Mage_Sales_Model_Reso
     /**
      * Set type for COUNT SQL select
      *
-     * @param int $type
      * @return $this
      */
-    public function setSelectCountSqlType($type): static
+    public function setSelectCountSqlType(int $type): static
     {
         $this->_selectCountSqlType = $type;
         return $this;
     }
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         /**

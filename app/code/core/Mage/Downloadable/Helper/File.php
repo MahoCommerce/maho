@@ -47,12 +47,8 @@ class Mage_Downloadable_Helper_File extends Mage_Core_Helper_Abstract
 
     /**
      * Move file from tmp path to base path, both on the downloadable mount
-     *
-     * @param string $baseTmpPath
-     * @param string $basePath
-     * @param string $file
      */
-    protected function _moveFileFromTmp($baseTmpPath, $basePath, $file): string
+    protected function _moveFileFromTmp(string $baseTmpPath, string $basePath, string $file): string
     {
         if (strrpos($file, '.tmp') == strlen($file) - 4) {
             $file = substr($file, 0, -4);
@@ -102,12 +98,9 @@ class Mage_Downloadable_Helper_File extends Mage_Core_Helper_Abstract
 
     /**
      * Return full path to file
-     *
-     * @param string $path
-     * @param string|null $file
      */
     #[\Deprecated(message: 'the file is on the downloadable mount, use getStoragePath()', since: '26.11')]
-    public function getFilePath($path, $file): string
+    public function getFilePath(string $path, ?string $file): string
     {
         if ($file === null || $file === '') {
             return $path . DS;

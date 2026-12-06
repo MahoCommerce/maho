@@ -231,12 +231,9 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
     /**
      * Retrieve price attribute html content
      *
-     * @param string $code
-     * @param bool $strong
-     * @param string $separator
      * @return string
      */
-    public function displayPriceAttribute($code, $strong = false, $separator = '<br>')
+    public function displayPriceAttribute(string $code, bool $strong = false, string $separator = '<br>')
     {
         if ($code == 'tax_amount' && $this->getOrder()->getRowTaxDisplayPrecision()) {
             return $this->displayRoundedPrices(
@@ -323,10 +320,9 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
     /**
      * Retrieve subtotal price include tax html formatted content
      *
-     * @param \Maho\DataObject $item
      * @return string
      */
-    public function displaySubtotalInclTax($item)
+    public function displaySubtotalInclTax(Maho\DataObject $item)
     {
         $baseTax = ($item->getBaseTaxBeforeDiscount() ?: (($item->getBaseTaxAmount() ?: 0)));
         $tax = ($item->getTaxBeforeDiscount() ?: (($item->getTaxAmount() ?: 0)));

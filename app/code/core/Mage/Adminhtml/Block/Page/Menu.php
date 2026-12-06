@@ -41,7 +41,7 @@ class Mage_Adminhtml_Block_Page_Menu extends Mage_Adminhtml_Block_Template
      * Initialize template and cache settings
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->setTemplate('page/menu.phtml');
@@ -223,10 +223,8 @@ class Mage_Adminhtml_Block_Page_Menu extends Mage_Adminhtml_Block_Template
 
     /**
      * Check is Allow menu item for admin user
-     *
-     * @param string $resource
      */
-    protected function _checkAcl($resource): bool
+    protected function _checkAcl(string $resource): bool
     {
         try {
             $res =  Mage::getSingleton('admin/session')->isAllowed($resource);

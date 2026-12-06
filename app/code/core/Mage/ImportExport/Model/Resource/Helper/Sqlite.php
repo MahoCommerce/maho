@@ -27,10 +27,9 @@ class Mage_ImportExport_Model_Resource_Helper_Sqlite extends Mage_Core_Model_Res
     /**
      * Returns next autoincrement value for a table
      *
-     * @param string $tableName
      * @throws Mage_Core_Exception
      */
-    public function getNextAutoincrement($tableName): int
+    public function getNextAutoincrement(string $tableName): int
     {
         $adapter = $this->_getReadAdapter();
 

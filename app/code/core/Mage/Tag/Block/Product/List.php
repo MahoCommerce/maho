@@ -88,11 +88,9 @@ class Mage_Tag_Block_Product_List extends Mage_Core_Block_Template
     /**
      * Render tags by specified pattern and implode them by specified 'glue' string
      *
-     * @param string $pattern
-     * @param string $glue
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function renderTags($pattern, $glue = ' '): string
+    public function renderTags(string $pattern, string $glue = ' '): string
     {
         $out = [];
         foreach ($this->getTags() as $tag) {

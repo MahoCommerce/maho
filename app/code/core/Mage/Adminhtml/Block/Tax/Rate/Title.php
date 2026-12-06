@@ -16,7 +16,7 @@ class Mage_Adminhtml_Block_Tax_Rate_Title extends Mage_Core_Block_Template
     protected ?array $_titles = null;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->setTemplate('tax/rate/title.phtml');
     }

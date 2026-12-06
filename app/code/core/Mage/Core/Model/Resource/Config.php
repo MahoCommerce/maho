@@ -19,10 +19,9 @@ class Mage_Core_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Load configuration values into xml config object
      *
-     * @param string $condition
      * @return $this
      */
-    public function loadToXml(Mage_Core_Model_Config $xmlConfig, $condition = null): static
+    public function loadToXml(Mage_Core_Model_Config $xmlConfig, ?string $condition = null): static
     {
         $read = $this->_getReadAdapter();
         if (!$read) {
@@ -181,12 +180,9 @@ class Mage_Core_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Delete config value
      *
-     * @param string $path
-     * @param string $scope
-     * @param int $scopeId
      * @return $this
      */
-    public function deleteConfig($path, $scope, $scopeId): static
+    public function deleteConfig(string $path, string $scope, int $scopeId): static
     {
         $adapter = $this->_getWriteAdapter();
         $adapter->delete($this->getMainTable(), [

@@ -14,7 +14,7 @@
 class Mage_Catalog_Model_Resource_Product_Option_Value_Collection extends Mage_Core_Model_Resource_Db_Collection_Abstract
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('catalog/product_option_value');
     }
@@ -36,10 +36,9 @@ class Mage_Catalog_Model_Resource_Product_Option_Value_Collection extends Mage_C
     /**
      * Add titles to result
      *
-     * @param int $storeId
      * @return $this
      */
-    public function addTitlesToResult($storeId): static
+    public function addTitlesToResult(int $storeId): static
     {
         $adapter = $this->getConnection();
         $optionTypePriceTable = $this->getTable('catalog/product_option_type_price');

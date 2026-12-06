@@ -21,7 +21,7 @@ class Mage_Checkout_Block_Onepage_Shipping extends Mage_Checkout_Block_Onepage_A
      * Initialize shipping address step
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->getCheckout()->setStepData('shipping', [
             'label'     => Mage::helper('checkout')->__('Shipping Information'),

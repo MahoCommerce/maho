@@ -18,16 +18,15 @@ declare(strict_types=1);
 class Mage_Tax_Model_Calculation_Rate_Title extends Mage_Core_Model_Abstract
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('tax/calculation_rate_title');
     }
 
     /**
-     * @param int $rateId
      * @return $this
      */
-    public function deleteByRateId($rateId): static
+    public function deleteByRateId(int $rateId): static
     {
         $this->getResource()->deleteByRateId($rateId);
         return $this;

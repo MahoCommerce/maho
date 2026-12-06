@@ -17,10 +17,9 @@ abstract class Mage_Sales_Model_Resource_Order_Comment_Collection_Abstract exten
     /**
      * Set filter on comments by their parent item
      *
-     * @param Mage_Core_Model_Abstract|int $parent
      * @return $this
      */
-    public function setParentFilter($parent)
+    public function setParentFilter(Mage_Core_Model_Abstract|int $parent)
     {
         if ($parent instanceof Mage_Core_Model_Abstract) {
             $parent = $parent->getId();
@@ -31,10 +30,9 @@ abstract class Mage_Sales_Model_Resource_Order_Comment_Collection_Abstract exten
     /**
      * Adds filter to get only 'visible on front' comments
      *
-     * @param int $flag
      * @return $this
      */
-    public function addVisibleOnFrontFilter($flag = 1)
+    public function addVisibleOnFrontFilter(int $flag = 1)
     {
         return $this->addFieldToFilter('is_visible_on_front', $flag);
     }
@@ -42,10 +40,9 @@ abstract class Mage_Sales_Model_Resource_Order_Comment_Collection_Abstract exten
     /**
      * Set created_at sort order
      *
-     * @param string $direction
      * @return $this
      */
-    public function setCreatedAtOrder($direction = 'desc')
+    public function setCreatedAtOrder(string $direction = 'desc')
     {
         return $this->setOrder('created_at', $direction);
     }

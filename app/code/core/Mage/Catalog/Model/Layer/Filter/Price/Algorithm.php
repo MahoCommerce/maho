@@ -191,10 +191,9 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
     /**
      * Set prices model
      *
-     * @param Mage_Catalog_Model_Layer_Filter_Price $pricesModel
      * @return $this
      */
-    public function setPricesModel($pricesModel): static
+    public function setPricesModel(Mage_Catalog_Model_Layer_Filter_Price $pricesModel): static
     {
         $this->_pricesModel = $pricesModel;
         return $this;
@@ -227,7 +226,7 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
      *
      * @param int $quantileNumber should be from 1 to n-1 where n is number of intervals
      */
-    protected function _getQuantile($quantileNumber): int|float
+    protected function _getQuantile(int $quantileNumber): int|float
     {
         if ($quantileNumber < 1 || $quantileNumber >= $this->getIntervalsNumber()) {
             return 0;

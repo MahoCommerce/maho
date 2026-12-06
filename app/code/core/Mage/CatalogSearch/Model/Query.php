@@ -45,7 +45,7 @@ class Mage_CatalogSearch_Model_Query extends Mage_Core_Model_Abstract
      * Init resource model
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('catalogsearch/query');
     }

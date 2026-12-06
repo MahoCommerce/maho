@@ -31,7 +31,7 @@ class Mage_Core_Model_Variable extends Mage_Core_Model_Abstract
      * Internal Constructor
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->_init('core/variable');

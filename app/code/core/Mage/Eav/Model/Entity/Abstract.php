@@ -249,10 +249,9 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      *
      * Accepts config node or name of entity type
      *
-     * @param string|Mage_Eav_Model_Entity_Type $type
      * @return $this
      */
-    public function setType($type): static
+    public function setType(Mage_Eav_Model_Entity_Type|string $type): static
     {
         $this->_type = Mage::getSingleton('eav/config')->getEntityType($type);
         return $this;
@@ -440,10 +439,9 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
     /**
      * Retrieve partial load flag
      *
-     * @param bool $flag
      * @return bool
      */
-    public function isPartialLoad($flag = null)
+    public function isPartialLoad(?bool $flag = null)
     {
         $result = $this->_isPartialLoad;
         if ($flag !== null) {
@@ -455,10 +453,9 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
     /**
      * Retrieve partial save flag
      *
-     * @param bool $flag
      * @return bool
      */
-    public function isPartialSave($flag = null)
+    public function isPartialSave(?bool $flag = null)
     {
         $result = $this->_isPartialSave;
         if ($flag !== null) {
@@ -570,12 +567,11 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * if $method is in format "part/method" will run method on specified part
      * for example: $this->walkAttributes('backend/validate');
      *
-     * @param string $partMethod
      * @param list<TModel> $args
      * @return ($partMethod is 'backend/validate' ? array<string, Mage_Eav_Model_Entity_Attribute_Backend_Abstract|bool|string> : array<string, mixed>) The result of the method of each attribute, by attribute code
      * @throws Mage_Eav_Model_Entity_Attribute_Exception
      */
-    public function walkAttributes($partMethod, array $args = [])
+    public function walkAttributes(string $partMethod, array $args = [])
     {
         $methodArr = explode('/', $partMethod);
         $part = '';
@@ -821,10 +817,8 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
 
     /**
      * Check attribute unique value
-     *
-     * @param \Maho\DataObject $object
      */
-    public function checkAttributeUniqueValue(Mage_Eav_Model_Entity_Attribute_Abstract $attribute, $object): bool
+    public function checkAttributeUniqueValue(Mage_Eav_Model_Entity_Attribute_Abstract $attribute, Maho\DataObject $object): bool
     {
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select();

@@ -153,20 +153,16 @@ class Mage_Catalog_Model_Url
 
     /**
      * Retrieve Category model singleton
-     *
-     * @return Mage_Catalog_Model_Category
      */
-    public function getCategoryModel()
+    public function getCategoryModel(): Mage_Catalog_Model_Category
     {
         return $this->getResource()->getCategoryModel();
     }
 
     /**
      * Retrieve product model singleton
-     *
-     * @return Mage_Catalog_Model_Product
      */
-    public function getProductModel()
+    public function getProductModel(): Mage_Catalog_Model_Product
     {
         return $this->getResource()->getProductModel();
     }
@@ -240,10 +236,9 @@ class Mage_Catalog_Model_Url
      * Refresh all rewrite urls for some store or for all stores
      * Used to make full reindexing of url rewrites
      *
-     * @param int $storeId
      * @return $this
      */
-    public function refreshRewrites($storeId = null): static
+    public function refreshRewrites(?int $storeId = null): static
     {
         if (is_null($storeId)) {
             foreach ($this->getStores() as $store) {
@@ -649,10 +644,9 @@ class Mage_Catalog_Model_Url
     /**
      * Deletes old rewrites for store, left from the times when store had some other root category
      *
-     * @param int $storeId
      * @return $this
      */
-    public function clearStoreInvalidRewrites($storeId = null): static
+    public function clearStoreInvalidRewrites(?int $storeId = null): static
     {
         if (is_null($storeId)) {
             foreach ($this->getStores() as $store) {
@@ -826,11 +820,9 @@ class Mage_Catalog_Model_Url
     /**
      * Get unique product request path
      *
-     * @param \Maho\DataObject|Mage_Catalog_Model_Product $product
-     * @param \Maho\DataObject|Mage_Catalog_Model_Category $category
      * @return string
      */
-    public function getProductRequestPath($product, $category)
+    public function getProductRequestPath(Maho\DataObject $product, Maho\DataObject $category)
     {
         $locale = Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, $product->getStoreId());
         if ($product->getUrlKey() == '' || in_array($product->getId(), self::$_mustCreateProductUrlkey)) {

@@ -19,7 +19,7 @@ class Mage_Rating_Model_Observer
         /** @var Mage_Catalog_Model_Product $eventProduct */
         $eventProduct = $observer->getEvent()->getProduct();
         if ($eventProduct && $eventProduct->getId()) {
-            Mage::getResourceSingleton('rating/rating')->deleteAggregatedRatingsByProductId($eventProduct->getId());
+            Mage::getResourceSingleton('rating/rating')->deleteAggregatedRatingsByProductId((int) $eventProduct->getId());
         }
         return $this;
     }

@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 class Mage_Catalog_Model_Product_Attribute_Group extends Mage_Eav_Model_Entity_Attribute_Group
 {
     /**
@@ -18,7 +20,7 @@ class Mage_Catalog_Model_Product_Attribute_Group extends Mage_Eav_Model_Entity_A
         $result = false;
         /** @var Mage_Catalog_Model_Resource_Product_Attribute_Collection $attributesCollection */
         $attributesCollection = Mage::getResourceModel('catalog/product_attribute_collection');
-        $attributesCollection->setAttributeGroupFilter($this->getId());
+        $attributesCollection->setAttributeGroupFilter((int) $this->getId());
         foreach ($attributesCollection as $attribute) {
             if (!$attribute->getIsUserDefined()) {
                 $result = true;
@@ -36,7 +38,7 @@ class Mage_Catalog_Model_Product_Attribute_Group extends Mage_Eav_Model_Entity_A
         $result = false;
         /** @var Mage_Catalog_Model_Resource_Product_Attribute_Collection $attributesCollection */
         $attributesCollection = Mage::getResourceModel('catalog/product_attribute_collection');
-        $attributesCollection->setAttributeGroupFilter($this->getId());
+        $attributesCollection->setAttributeGroupFilter((int) $this->getId());
         foreach ($attributesCollection as $attribute) {
             if ($attribute->getIsConfigurable()) {
                 $result = true;

@@ -409,10 +409,9 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     /**
      * Remove existing column
      *
-     * @param string $columnId
      * @return $this
      */
-    public function removeColumn($columnId): static
+    public function removeColumn(string $columnId): static
     {
         if (isset($this->_columns[$columnId])) {
             unset($this->_columns[$columnId]);
@@ -1767,10 +1766,8 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Check whether subtotal should be rendered
-     *
-     * @param \Maho\DataObject $item
      */
-    public function shouldRenderSubTotal($item): bool
+    public function shouldRenderSubTotal(Maho\DataObject $item): bool
     {
         return ($this->_countSubTotals && count($this->_subtotals) > 0 && count($this->getMultipleRows($item)) > 0);
     }
@@ -1843,11 +1840,8 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Check whether should render cell
-     *
-     * @param \Maho\DataObject $item
-     * @param Mage_Adminhtml_Block_Widget_Grid_Column $column
      */
-    public function shouldRenderCell($item, $column): bool
+    public function shouldRenderCell(Maho\DataObject $item, Mage_Adminhtml_Block_Widget_Grid_Column $column): bool
     {
         if ($this->isColumnGrouped($column) && $item->getIsEmpty()) {
             return true;
@@ -1860,11 +1854,8 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Check whether should render empty cell
-     *
-     * @param \Maho\DataObject $item
-     * @param Mage_Adminhtml_Block_Widget_Grid_Column $column
      */
-    public function shouldRenderEmptyCell($item, $column): bool
+    public function shouldRenderEmptyCell(Maho\DataObject $item, Mage_Adminhtml_Block_Widget_Grid_Column $column): bool
     {
         return ($item->getIsEmpty() && in_array($column['index'], $this->_groupedColumn));
     }

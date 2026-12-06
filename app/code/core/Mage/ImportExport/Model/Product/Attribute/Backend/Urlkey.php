@@ -15,10 +15,9 @@ class Mage_ImportExport_Model_Product_Attribute_Backend_Urlkey extends Mage_Cata
     /**
      * No need to validate url_key during import
      *
-     * @param Mage_Catalog_Model_Product $object
      * @return $this
      */
-    protected function _validateUrlKey($object): static
+    protected function _validateUrlKey(Mage_Catalog_Model_Product $object): static
     {
         return $this;
     }

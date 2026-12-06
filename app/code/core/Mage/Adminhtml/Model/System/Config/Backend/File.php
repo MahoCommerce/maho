@@ -154,10 +154,8 @@ class Mage_Adminhtml_Model_System_Config_Backend_File extends Mage_Core_Model_Co
      * Add scope info to path
      *
      * E.g. 'path/stores/2' , 'path/websites/3', 'path/default'
-     *
-     * @param string $path
      */
-    protected function _appendScopeInfo($path): string
+    protected function _appendScopeInfo(string $path): string
     {
         $path .= '/' . $this->getScope();
         if ($this->getScope() != 'default') {

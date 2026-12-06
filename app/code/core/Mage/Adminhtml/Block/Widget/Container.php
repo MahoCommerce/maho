@@ -77,10 +77,9 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
     /**
      * Remove existing button
      *
-     * @param string $id
      * @return $this
      */
-    protected function _removeButton($id): static
+    protected function _removeButton(string $id): static
     {
         foreach ($this->_buttons as $level => $buttons) {
             if (isset($buttons[$id])) {
@@ -93,10 +92,9 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
     /**
      * Public wrapper for the _removeButton() method
      *
-     * @param string $id
      * @return $this
      */
-    public function removeButton($id): static
+    public function removeButton(string $id): static
     {
         return $this->_removeButton($id);
     }
@@ -170,10 +168,9 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
     /**
      * Adding child block with specified child's id.
      *
-     * @param string $childId
      * @return Mage_Adminhtml_Block_Widget_Button
      */
-    protected function _addButtonChildBlock($childId)
+    protected function _addButtonChildBlock(string $childId)
     {
         $block = $this->getLayout()->createBlock('adminhtml/widget_button');
         $this->setChild($childId, $block);

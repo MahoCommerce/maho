@@ -170,7 +170,7 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
      * @param string $groupBy Kept for backward compatibility, now ignored
      * @return $this
      */
-    public function setGroupBy($groupBy = 'e.entity_id'): static
+    public function setGroupBy(string $groupBy = 'e.entity_id'): static
     {
         $this->getSelect()->distinct(true);
         return $this;

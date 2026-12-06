@@ -32,7 +32,7 @@ class Mage_Rating_Model_Rating extends Mage_Core_Model_Abstract
      * Define resource model
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('rating/rating');
     }
@@ -69,10 +69,9 @@ class Mage_Rating_Model_Rating extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param int $optionId
      * @return $this
      */
-    public function updateOptionVote($optionId): static
+    public function updateOptionVote(int $optionId): static
     {
         Mage::getModel('rating/rating_option')->setOptionId((int) $optionId)
             ->setVoteId($this->getVoteId())

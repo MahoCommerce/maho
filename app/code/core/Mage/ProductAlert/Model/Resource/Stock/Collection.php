@@ -17,7 +17,7 @@ class Mage_ProductAlert_Model_Resource_Stock_Collection extends Mage_Core_Model_
      * Define stock collection
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('productalert/stock');
     }
@@ -68,10 +68,9 @@ class Mage_ProductAlert_Model_Resource_Stock_Collection extends Mage_Core_Model_
     /**
      * Add status filter
      *
-     * @param int $status
      * @return $this
      */
-    public function addStatusFilter($status): static
+    public function addStatusFilter(int $status): static
     {
         $condition = $this->getConnection()->quoteInto('status=?', $status);
         $this->addFilter('status', $condition, 'string');
@@ -81,10 +80,9 @@ class Mage_ProductAlert_Model_Resource_Stock_Collection extends Mage_Core_Model_
     /**
      * Set order by customer
      *
-     * @param string $sort
      * @return $this
      */
-    public function setCustomerOrder($sort = 'ASC'): static
+    public function setCustomerOrder(string $sort = 'ASC'): static
     {
         $this->getSelect()->order('customer_id ' . $sort);
         return $this;

@@ -32,10 +32,9 @@ interface Mage_Catalog_Model_Resource_Product_Indexer_Price_Interface
     /**
      * Set Product Type code
      *
-     * @param string $typeCode
      * @return $this
      */
-    public function setTypeId($typeCode): static;
+    public function setTypeId(string $typeCode): static;
 
     /**
      * Retrieve Product Type Code
@@ -47,10 +46,9 @@ interface Mage_Catalog_Model_Resource_Product_Indexer_Price_Interface
     /**
      * Set Product Type Composite flag
      *
-     * @param bool $flag
      * @return $this
      */
-    public function setIsComposite($flag): static;
+    public function setIsComposite(bool $flag): static;
 
     /**
      * Check product type is composite

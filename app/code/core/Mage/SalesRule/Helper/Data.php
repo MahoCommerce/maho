@@ -8,6 +8,8 @@
  * @package Mage_SalesRule
  */
 
+declare(strict_types=1);
+
 class Mage_SalesRule_Helper_Data extends Mage_Core_Helper_Abstract
 {
     #[\Override]
@@ -16,11 +18,9 @@ class Mage_SalesRule_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Set store and base price which will be used during discount calculation to item object
      *
-     * @param   float $basePrice
-     * @param   float $price
      * @return  $this
      */
-    public function setItemDiscountPrices(Mage_Sales_Model_Quote_Item_Abstract $item, $basePrice, $price): static
+    public function setItemDiscountPrices(Mage_Sales_Model_Quote_Item_Abstract $item, float $basePrice, float $price): static
     {
         $item->setDiscountCalculationPrice($price);
         $item->setBaseDiscountCalculationPrice($basePrice);
@@ -30,11 +30,9 @@ class Mage_SalesRule_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Add additional amounts to discount calculation prices
      *
-     * @param   float $basePrice
-     * @param   float $price
      * @return  $this
      */
-    public function addItemDiscountPrices(Mage_Sales_Model_Quote_Item_Abstract $item, $basePrice, $price): static
+    public function addItemDiscountPrices(Mage_Sales_Model_Quote_Item_Abstract $item, float $basePrice, float $price): static
     {
         $discountPrice      = $item->getDiscountCalculationPrice();
         $baseDiscountPrice  = $item->getBaseDiscountCalculationPrice();

@@ -156,13 +156,9 @@ class Mage_Core_Model_Resource_Translate_String extends Mage_Core_Model_Resource
     /**
      * Save translation
      *
-     * @param String $string
-     * @param String $translate
-     * @param String $locale
-     * @param int|null $storeId
      * @return $this
      */
-    public function saveTranslate($string, $translate, $locale = null, $storeId = null): static
+    public function saveTranslate(string $string, string $translate, ?string $locale = null, ?int $storeId = null): static
     {
         $write = $this->_getWriteAdapter();
         $table = $this->getMainTable();

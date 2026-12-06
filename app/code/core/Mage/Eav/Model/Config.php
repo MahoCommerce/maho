@@ -347,10 +347,9 @@ class Mage_Eav_Model_Config
      * Create model instance from array
      *
      * @param array<string, DbValue|AttributeSetInfo> $attributeData The row of the attribute and of its additional table, with the attribute_set_info that the collection adds
-     * @return Mage_Eav_Model_Entity_Attribute_Abstract|false
      * @throws Mage_Core_Exception
      */
-    protected function _hydrateAttribute($attributeData): Mage_Eav_Model_Entity_Attribute_Abstract|false
+    protected function _hydrateAttribute(array $attributeData): Mage_Eav_Model_Entity_Attribute_Abstract|false
     {
         $entityType = $this->getEntityType($attributeData['entity_type_id']);
         if (!empty($attributeData['attribute_model'])) {
@@ -596,11 +595,10 @@ class Mage_Eav_Model_Config
 
     /**
      * Return first attribute sorting information found for a given list of attribute sets
-     * @param int $attributeId
      * @param int|int[] $attributeSetIds
      * @return false|array{group_id: DbValue, group_sort: DbValue, sort: DbValue}
      */
-    public function getAttributeSetGroupInfo($attributeId, $attributeSetIds)
+    public function getAttributeSetGroupInfo(int $attributeId, array|int $attributeSetIds)
     {
         if (!is_array($attributeSetIds)) {
             $attributeSetIds = [$attributeSetIds];

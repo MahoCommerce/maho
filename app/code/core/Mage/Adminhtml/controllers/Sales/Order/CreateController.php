@@ -26,7 +26,7 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
      * Additional initialization
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->setUsedModuleName('Mage_Sales');
 
@@ -128,10 +128,9 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
     /**
      * Process request data with additional logic for saving quote and creating order
      *
-     * @param string $action
      * @return $this
      */
-    protected function _processActionData($action = null): static
+    protected function _processActionData(?string $action = null): static
     {
         $eventData = [
             'order_create_model' => $this->_getOrderCreateModel(),

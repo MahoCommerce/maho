@@ -48,11 +48,9 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * @param float $price
-     * @param bool $format
      * @return float
      */
-    public function convertPrice($price, $format = true)
+    public function convertPrice(float $price, bool $format = true)
     {
         return $this->getQuote()->getStore()->convertPrice($price, $format);
     }
@@ -164,12 +162,9 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Send email id payment was failed
      *
-     * @param Mage_Sales_Model_Quote $checkout
-     * @param string $message
-     * @param string $checkoutType
      * @return $this
      */
-    public function sendPaymentFailedEmail($checkout, $message, $checkoutType = 'onepage'): static
+    public function sendPaymentFailedEmail(Mage_Sales_Model_Quote $checkout, string $message, string $checkoutType = 'onepage'): static
     {
         $mailTemplate = Mage::getModel('core/email_template');
         /** @var Mage_Core_Model_Email_Template $mailTemplate */

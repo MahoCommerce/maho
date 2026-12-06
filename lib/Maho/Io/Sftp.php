@@ -214,7 +214,7 @@ class Sftp extends \Maho\Io
      * @param  string $src local filename
      * @return boolean
      */
-    public function writeFile($filename, $src)
+    public function writeFile(string $filename, string $src)
     {
         return $this->_connection->put($filename, $src, PhpSecLibSftp::SOURCE_LOCAL_FILE); // @phpstan-ignore class.notFound,class.notFound
     }

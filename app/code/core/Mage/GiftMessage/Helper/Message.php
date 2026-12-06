@@ -152,7 +152,7 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
     public function getGiftMessageForEntity(\Maho\DataObject $entity)
     {
         if ($entity->getGiftMessageId() && !$entity->getGiftMessage()) {
-            $message = $this->getGiftMessage($entity->getGiftMessageId());
+            $message = $this->getGiftMessage((int) $entity->getGiftMessageId());
             $entity->setGiftMessage($message);
         }
         return $entity->getGiftMessage();
@@ -163,10 +163,9 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
      *
      * If cached data not found return null.
      *
-     * @param string $key
      * @return mixed|null
      */
-    public function getCached($key)
+    public function getCached(string $key)
     {
         if ($this->isCached($key)) {
             return $this->_innerCache[$key];
@@ -177,9 +176,8 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
 
     /**
      * Check availability for internal cached data with specified key
-     * @param string $key
      */
-    public function isCached($key): bool
+    public function isCached(string $key): bool
     {
         return isset($this->_innerCache[$key]);
     }
@@ -199,27 +197,16 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
 
     /**
      * Check availability for onepage checkout items
-     *
-     * @param Mage_Sales_Model_Quote $quote
-     * @param Mage_Core_Model_Store|integer $store
      */
-    public function getAvailableForQuoteItems($quote, $store = null): bool
+    public function getAvailableForQuoteItems(Mage_Sales_Model_Quote $quote, Mage_Core_Model_Store|int|null $store = null): bool
     {
-        foreach ($quote->getAllItems() as $item) {
-            if ($this->isMessagesAvailable('item', $item, $store)) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any($quote->getAllItems(), fn($item) => $this->isMessagesAvailable('item', $item, $store));
     }
 
     /**
      * Retrieve gift message with specified id
-     *
-     * @param int $messageId
      */
-    public function getGiftMessage($messageId = null): Mage_GiftMessage_Model_Message
+    public function getGiftMessage(?int $messageId = null): Mage_GiftMessage_Model_Message
     {
         $message = Mage::getModel('giftmessage/message');
         if (!is_null($messageId)) {

@@ -17,7 +17,7 @@ declare(strict_types=1);
 class Maho_AccessibilityScan_Block_Pdf_Report extends Mage_Core_Block_Pdf
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->setTemplate('accessibilityscan/pdf/report.phtml');

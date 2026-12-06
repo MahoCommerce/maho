@@ -194,10 +194,9 @@ class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
     /**
      * Set/Get whether the switcher should show default option
      *
-     * @param bool $hasDefaultOption
      * @return bool
      */
-    public function hasDefaultOption($hasDefaultOption = null)
+    public function hasDefaultOption(?bool $hasDefaultOption = null)
     {
         if ($hasDefaultOption !== null) {
             $this->_hasDefaultOption = $hasDefaultOption;

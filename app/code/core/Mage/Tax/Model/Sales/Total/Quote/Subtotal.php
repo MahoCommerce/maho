@@ -733,10 +733,9 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
     /**
      * Get request for fetching store tax rate
      *
-     * @param   Mage_Sales_Model_Quote_Address $address
      * @return \Maho\DataObject
      */
-    protected function _getStoreTaxRequest($address)
+    protected function _getStoreTaxRequest(Mage_Sales_Model_Quote_Address $address)
     {
         $this->_storeTaxRequest ??= $this->_calculator->getRateOriginRequest($address->getQuote()->getStore());
         return $this->_storeTaxRequest;
@@ -744,10 +743,8 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
 
     /**
      * Get request for fetching address tax rate
-     *
-     * @param   Mage_Sales_Model_Quote_Address $address
      */
-    protected function _getAddressTaxRequest($address): \Maho\DataObject
+    protected function _getAddressTaxRequest(Mage_Sales_Model_Quote_Address $address): \Maho\DataObject
     {
         return $this->_calculator->getRateRequest(
             $address,

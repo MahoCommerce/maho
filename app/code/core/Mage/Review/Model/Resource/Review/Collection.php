@@ -87,10 +87,9 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
     }
 
     /**
-     * @param int $customerId
      * @return $this
      */
-    public function addCustomerFilter($customerId): static
+    public function addCustomerFilter(int $customerId): static
     {
         $this->addFilter(
             'customer',
@@ -169,10 +168,9 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
     /**
      * Add status filter
      *
-     * @param int|string $status
      * @return $this
      */
-    public function addStatusFilter($status): static
+    public function addStatusFilter(int|string $status): static
     {
         if (is_string($status)) {
             $statuses = array_flip(Mage::helper('review')->getReviewStatuses());
@@ -191,10 +189,9 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
     /**
      * Set date order
      *
-     * @param string $dir
      * @return $this
      */
-    public function setDateOrder($dir = 'DESC'): static
+    public function setDateOrder(string $dir = 'DESC'): static
     {
         $this->setOrder('main_table.created_at', $dir);
         return $this;
@@ -213,7 +210,7 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
         foreach ($this->getItems() as $item) {
             $votesCollection = Mage::getModel('rating/rating_option_vote')
                 ->getResourceCollection()
-                ->setReviewFilter($item->getId())
+                ->setReviewFilter((int) $item->getId())
                 ->setStoreFilter(Mage::app()->getStore()->getId())
                 ->addRatingInfo(Mage::app()->getStore()->getId())
                 ->load();

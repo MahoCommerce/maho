@@ -203,7 +203,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      * Initialize object
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('core/store');
         $this->_configCacheBaseNodes = [
@@ -244,10 +244,9 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
     /**
      * Loading store configuration data
      *
-     * @param   string $code
      * @return  $this
      */
-    public function loadConfig($code): static
+    public function loadConfig(string $code): static
     {
         if (is_numeric($code)) {
             foreach (Mage::getConfig()->getNode()->stores->children() as $storeCode => $store) {

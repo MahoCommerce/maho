@@ -67,7 +67,7 @@ class Mage_Tax_Model_Calculation_Rule extends Mage_Core_Model_Abstract
      * Varien model constructor
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('tax/calculation_rule');
     }
@@ -166,7 +166,7 @@ class Mage_Tax_Model_Calculation_Rule extends Mage_Core_Model_Abstract
         $ptc = $this->getData('tax_product_class');
         $rates = $this->getData('tax_rate');
 
-        Mage::getSingleton('tax/calculation')->deleteByRuleId($this->getId());
+        Mage::getSingleton('tax/calculation')->deleteByRuleId((int) $this->getId());
         foreach ($ctc as $c) {
             foreach ($ptc as $p) {
                 foreach ($rates as $r) {

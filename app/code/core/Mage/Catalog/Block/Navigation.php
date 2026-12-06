@@ -42,7 +42,7 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
      * Set cache data
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->addData(['cache_lifetime' => false]);
         $this->addCacheTag([
@@ -380,7 +380,7 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
      * @param string $outermostItemClass Extra class of outermost list items
      * @param string $childrenWrapClass If specified wraps children list in div with this class
      */
-    public function renderCategoriesMenuHtml($level = 0, $outermostItemClass = '', $childrenWrapClass = ''): string
+    public function renderCategoriesMenuHtml(int $level = 0, string $outermostItemClass = '', string $childrenWrapClass = ''): string
     {
         $activeCategories = [];
         foreach ($this->getStoreCategories() as $child) {

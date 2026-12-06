@@ -18,7 +18,7 @@ declare(strict_types=1);
 class Mage_Customer_Block_Widget_Name extends Mage_Customer_Block_Widget_Abstract
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
 
@@ -28,10 +28,8 @@ class Mage_Customer_Block_Widget_Name extends Mage_Customer_Block_Widget_Abstrac
 
     /**
      * Can show config value
-     *
-     * @param string $key
      */
-    protected function _showConfig($key): bool
+    protected function _showConfig(string $key): bool
     {
         return (bool) $this->getConfig($key);
     }

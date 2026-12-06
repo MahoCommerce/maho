@@ -72,10 +72,9 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
     /**
      * Delete calculation settings by rule id
      *
-     * @param int $ruleId
      * @return $this
      */
-    public function deleteByRuleId($ruleId): static
+    public function deleteByRuleId(int $ruleId): static
     {
         $conn = $this->_getWriteAdapter();
         $where = $conn->quoteInto('tax_calculation_rule_id = ?', (int) $ruleId);
@@ -87,10 +86,9 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
     /**
      * Retrieve the distinct IDs in the column $field of the calculations of the rule $ruleId
      *
-     * @param int $ruleId
      * @return list<int>
      */
-    public function getDistinct(string $field, $ruleId): array
+    public function getDistinct(string $field, int $ruleId): array
     {
         $select = $this->_getReadAdapter()->select();
         $select->from($this->getMainTable(), $field)
@@ -102,10 +100,9 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
     /**
      * Get tax rate information: calculation process data and tax rate
      *
-     * @param \Maho\DataObject $request
      * @return array{process: list<CalculationStep>, value: float|int}
      */
-    public function getRateInfo($request): array
+    public function getRateInfo(Maho\DataObject $request): array
     {
         $rates = $this->_getRates($request);
         return [
@@ -117,10 +114,9 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
     /**
      * Get tax rate for specific tax rate request
      *
-     * @param \Maho\DataObject $request
      * @return int
      */
-    public function getRate($request): float|int
+    public function getRate(Maho\DataObject $request): float|int
     {
         return $this->_calculateRate($this->_getRates($request));
     }
@@ -220,11 +216,9 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
     /**
      * Return combined percent value
      *
-     * @param float|int $percent
-     * @param float|int $rate
      * @return int
      */
-    protected function _collectPercent($percent, $rate): int|float
+    protected function _collectPercent(float|int $percent, float|int $rate): int|float
     {
         return (100 + $percent) * ($rate / 100);
     }
@@ -289,10 +283,9 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
      * Returns tax rates for request - either pereforms SELECT from DB, or returns already cached result
      * Notice that productClassId due to optimization can be array of ids
      *
-     * @param \Maho\DataObject $request
      * @return list<TaxRateRow>
      */
-    protected function _getRates($request): array
+    protected function _getRates(Maho\DataObject $request): array
     {
         // Extract params that influence our SELECT statement and use them to create cache key
         $storeId = Mage::app()->getStore($request->getStore())->getId();
@@ -452,10 +445,9 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
     /**
      * Get rate ids applicable for some address
      *
-     * @param \Maho\DataObject $request
      * @return list<int>
      */
-    public function getApplicableRateIds($request): array
+    public function getApplicableRateIds(Maho\DataObject $request): array
     {
         $countryId = $request->getCountryId();
         $regionId = $request->getRegionId();
@@ -517,10 +509,9 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
     /**
      * Retrieve rate ids
      *
-     * @param \Maho\DataObject $request
      * @return list<int>
      */
-    public function getRateIds($request): array
+    public function getRateIds(Maho\DataObject $request): array
     {
         $result = [];
         $rates  = $this->_getRates($request);

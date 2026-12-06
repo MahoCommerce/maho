@@ -37,40 +37,32 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Get weee amount display type on product view page
-     *
-     * @param   bool|int|Mage_Core_Model_Store|null|string $store
      */
-    public function getPriceDisplayType($store = null): int
+    public function getPriceDisplayType(Mage_Core_Model_Store|bool|int|string|null $store = null): int
     {
         return (int) Mage::getStoreConfig('tax/weee/display', $store);
     }
 
     /**
      * Get weee amount display type on product list page
-     *
-     * @param   bool|int|Mage_Core_Model_Store|null|string $store
      */
-    public function getListPriceDisplayType($store = null): int
+    public function getListPriceDisplayType(Mage_Core_Model_Store|bool|int|string|null $store = null): int
     {
         return (int) Mage::getStoreConfig('tax/weee/display_list', $store);
     }
 
     /**
      * Get weee amount display type in sales modules
-     *
-     * @param   bool|int|Mage_Core_Model_Store|null|string $store
      */
-    public function getSalesPriceDisplayType($store = null): int
+    public function getSalesPriceDisplayType(Mage_Core_Model_Store|bool|int|string|null $store = null): int
     {
         return (int) Mage::getStoreConfig('tax/weee/display_sales', $store);
     }
 
     /**
      * Get weee amount display type in email templates
-     *
-     * @param   bool|int|Mage_Core_Model_Store|null|string $store
      */
-    public function getEmailPriceDisplayType($store = null): int
+    public function getEmailPriceDisplayType(Mage_Core_Model_Store|bool|int|string|null $store = null): int
     {
         return (int) Mage::getStoreConfig('tax/weee/display_email', $store);
     }
@@ -463,10 +455,9 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Returns amount to display including taxes
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return float
      */
-    public function getAmountForDisplayInclTaxes($product): float|int
+    public function getAmountForDisplayInclTaxes(Mage_Catalog_Model_Product $product): float|int
     {
         if ($this->isEnabled()) {
             $attributes = $this->getProductWeeeAttributesForRenderer(
@@ -693,10 +684,9 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Get the total tax applied on weee by unit
      *
-     * @param Mage_Core_Model_Abstract $item
      * @return float
      */
-    public function getTotalTaxAppliedForWeeeTax($item): int|float
+    public function getTotalTaxAppliedForWeeeTax(Mage_Core_Model_Abstract $item): int|float
     {
         $weeeTaxAppliedAmounts = $this->getApplied($item);
         $totalTaxForWeeeTax = 0;
@@ -710,10 +700,9 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Get the total tax applied on weee by unit
      *
-     * @param Mage_Core_Model_Abstract $item
      * @return float
      */
-    public function getBaseTotalTaxAppliedForWeeeTax($item): int|float
+    public function getBaseTotalTaxAppliedForWeeeTax(Mage_Core_Model_Abstract $item): int|float
     {
         $weeeTaxAppliedAmounts = $this->getApplied($item);
         $totalTaxForWeeeTax = 0;

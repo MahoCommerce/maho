@@ -42,10 +42,9 @@ class Mage_Adminhtml_Helper_Catalog extends Mage_Core_Helper_Abstract
     /**
      * Set Custom Attribute Tab Block Name for Product Edit
      *
-     * @param string $attributeTabBlock
      * @return $this
      */
-    public function setAttributeTabBlock($attributeTabBlock): static
+    public function setAttributeTabBlock(string $attributeTabBlock): static
     {
         $this->_attributeTabBlock = $attributeTabBlock;
         return $this;
@@ -64,10 +63,9 @@ class Mage_Adminhtml_Helper_Catalog extends Mage_Core_Helper_Abstract
     /**
      * Set Custom Attribute Tab Block Name for Category Edit
      *
-     * @param string $attributeTabBlock
      * @return $this
      */
-    public function setCategoryAttributeTabBlock($attributeTabBlock): static
+    public function setCategoryAttributeTabBlock(string $attributeTabBlock): static
     {
         $this->_categoryAttributeTabBlock = $attributeTabBlock;
         return $this;

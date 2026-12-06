@@ -57,10 +57,9 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
     /**
      * Set attribute instance
      *
-     * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
      * @return $this
      */
-    public function setAttribute($attribute): static
+    public function setAttribute(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): static
     {
         $this->_attribute = $attribute;
         return $this;

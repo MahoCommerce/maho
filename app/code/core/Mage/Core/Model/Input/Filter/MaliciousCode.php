@@ -374,10 +374,9 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
     /**
      * Add expression
      *
-     * @param string $expression
      * @return $this
      */
-    public function addExpression($expression): static
+    public function addExpression(string $expression): static
     {
         if (!in_array($expression, $this->_expressions)) {
             $this->_expressions[] = $expression;

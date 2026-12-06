@@ -38,10 +38,8 @@ class Mage_Catalog_Model_Layer_Filter_Item extends \Maho\DataObject
      *
      * For a multi-select filter this value is appended to the values already
      * selected in the facet (OR logic) rather than replacing them.
-     *
-     * @return string
      */
-    public function getUrl()
+    public function getUrl(): string
     {
         $filter = $this->getFilter();
         $query = [

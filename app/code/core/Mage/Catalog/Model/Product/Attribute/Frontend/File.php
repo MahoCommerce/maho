@@ -31,11 +31,8 @@ class Mage_Catalog_Model_Product_Attribute_Frontend_File extends Mage_Eav_Model_
 
     /**
      * Get file name without path
-     *
-     * @param \Maho\DataObject $object
-     * @return string|false
      */
-    public function getFileName($object): string|false
+    public function getFileName(Maho\DataObject $object): string|false
     {
         $fileName = $object->getData($this->getAttribute()->getAttributeCode());
 
@@ -48,10 +45,8 @@ class Mage_Catalog_Model_Product_Attribute_Frontend_File extends Mage_Eav_Model_
 
     /**
      * Get value as HTML with download link
-     *
-     * @param \Maho\DataObject $object
      */
-    public function getValueAsHtml($object): string
+    public function getValueAsHtml(Maho\DataObject $object): string
     {
         $url = $this->getUrl($object);
         $fileName = $this->getFileName($object);

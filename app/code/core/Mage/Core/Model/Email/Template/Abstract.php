@@ -107,10 +107,9 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
     /**
      * Return logo alt for emails
      *
-     * @param  Mage_Core_Model_Store|int|string $store
      * @return string
      */
-    protected function _getLogoAlt($store)
+    protected function _getLogoAlt(Mage_Core_Model_Store|int|string $store)
     {
         $store = Mage::app()->getStore($store);
         $alt = $store->getConfig(self::XML_PATH_DESIGN_EMAIL_LOGO_ALT);
@@ -124,10 +123,9 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
      * Add variables that are used by transactional emails and newsletter emails
      *
      * @param array<string, mixed> $variables
-     * @param int $storeId
      * @return array<string, mixed>
      */
-    protected function _addEmailVariables($variables, $storeId)
+    protected function _addEmailVariables(array $variables, int $storeId)
     {
         $variables['store'] ??= Mage::app()->getStore($storeId);
         $variables['logo_url'] ??= $this->_getLogoUrl($storeId);
@@ -221,10 +219,9 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
      * Accepts a path to a System Config setting that contains a comma-delimited list of files to load. Loads those
      * files and then returns the concatenated content.
      *
-     * @param string $configPath
      * @return string
      */
-    protected function _getCssByConfig($configPath)
+    protected function _getCssByConfig(string $configPath)
     {
         if (!isset($this->_cssFileCache[$configPath])) {
             $filesToLoad = Mage::getStoreConfig($configPath);

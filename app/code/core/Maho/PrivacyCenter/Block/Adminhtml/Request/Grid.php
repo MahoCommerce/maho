@@ -233,7 +233,7 @@ class Maho_PrivacyCenter_Block_Adminhtml_Request_Grid extends Mage_Adminhtml_Blo
     }
 
     #[\Override]
-    public function getGridUrl()
+    public function getGridUrl(): string
     {
         return $this->getUrl('*/*/grid', ['_current' => true]);
     }

@@ -22,7 +22,7 @@ class Mage_Adminhtml_Block_Report_Tag_Product_Detail_Grid extends Mage_Adminhtml
         $collection = Mage::getResourceModel('reports/tag_product_collection');
 
         $collection->addTagedCount()
-            ->addProductFilter($this->getRequest()->getParam('id'))
+            ->addProductFilter((int) $this->getRequest()->getParam('id'))
             ->addStatusFilter(Mage::getModel('tag/tag')->getApprovedStatus())
             ->addStoresVisibility()
             ->setActiveFilter()

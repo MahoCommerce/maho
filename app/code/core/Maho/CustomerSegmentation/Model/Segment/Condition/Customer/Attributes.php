@@ -239,6 +239,9 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Attributes exte
         return Mage::helper('customersegmentation')->__('Customer') . ':' . ' ' . $attributeName;
     }
 
+    /**
+     * @param string $format
+     */
     #[\Override]
     public function asString($format = ''): string
     {

@@ -274,10 +274,8 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit extends Mage_Adminhtml_Block
 
     /**
      * Check Template Type is Plain Text
-     *
-     * @return bool
      */
-    public function isTextType()
+    public function isTextType(): bool
     {
         return $this->getModel()->isPlain();
     }

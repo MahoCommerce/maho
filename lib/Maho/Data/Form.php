@@ -194,10 +194,8 @@ class Form extends AbstractForm
 
     /**
      * Add suffix to name of all elements
-     *
-     * @param string $suffix
      */
-    public function addFieldNameSuffix($suffix): static
+    public function addFieldNameSuffix(string $suffix): static
     {
         foreach ($this->_allElements as $element) {
             $name = $element->getName();

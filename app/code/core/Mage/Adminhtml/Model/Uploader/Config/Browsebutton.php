@@ -15,7 +15,7 @@ declare(strict_types=1);
 class Mage_Adminhtml_Model_Uploader_Config_Browsebutton extends Mage_Adminhtml_Model_Uploader_Config_Abstract
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->setIsDirectory(false);
     }

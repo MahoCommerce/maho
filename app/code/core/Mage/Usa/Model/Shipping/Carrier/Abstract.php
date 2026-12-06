@@ -114,11 +114,9 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
 
     /**
      * Determine whether zip-code is required for the country of destination
-     *
-     * @param string|null $countryId
      */
     #[\Override]
-    public function isZipCodeRequired($countryId = null): bool
+    public function isZipCodeRequired(?string $countryId = null): bool
     {
         if ($countryId != null) {
             return !Mage::helper('directory')->isZipCodeOptional($countryId);
@@ -421,10 +419,8 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
 
     /**
      * Check is Canada
-     *
-     * @param string $countryId
      */
-    protected function _isCanada($countryId): bool
+    protected function _isCanada(string $countryId): bool
     {
         return $countryId == 'CA';
     }

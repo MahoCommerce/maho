@@ -17,7 +17,7 @@ class Maho_Blog_Block_Widget_Posts extends Mage_Core_Block_Template implements M
     protected ?Maho_Blog_Model_Resource_Post_Collection $_posts = null;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->addData(['cache_lifetime' => 86400]);

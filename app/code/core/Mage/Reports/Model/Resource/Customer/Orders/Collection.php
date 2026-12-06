@@ -13,7 +13,7 @@ declare(strict_types=1);
 class Mage_Reports_Model_Resource_Customer_Orders_Collection extends Mage_Reports_Model_Resource_Order_Collection
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->_useAnalyticFunction = true;
@@ -21,11 +21,9 @@ class Mage_Reports_Model_Resource_Customer_Orders_Collection extends Mage_Report
     /**
      * Join fields
      *
-     * @param string $from
-     * @param string $to
      * @return $this
      */
-    protected function _joinFields($from = '', $to = ''): static
+    protected function _joinFields(string $from = '', string $to = ''): static
     {
         $this->joinCustomerName()
             ->groupByCustomer()

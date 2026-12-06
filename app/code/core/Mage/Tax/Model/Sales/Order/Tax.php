@@ -19,7 +19,7 @@ declare(strict_types=1);
 class Mage_Tax_Model_Sales_Order_Tax extends Mage_Sales_Model_Order_Tax
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('tax/sales_order_tax');
     }

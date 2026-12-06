@@ -31,10 +31,9 @@ abstract class Mage_Eav_Model_Entity_Attribute_Source_Abstract implements Mage_E
     /**
      * Set attribute instance
      *
-     * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
      * @return $this
      */
-    public function setAttribute($attribute): static
+    public function setAttribute(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): static
     {
         $this->_attribute = $attribute;
         return $this;
@@ -72,10 +71,9 @@ abstract class Mage_Eav_Model_Entity_Attribute_Source_Abstract implements Mage_E
     }
 
     /**
-     * @param string $value
      * @return string|null
      */
-    public function getOptionId($value)
+    public function getOptionId(string $value)
     {
         $bcWarning = false;
         foreach ($this->getAllOptions() as $option) {

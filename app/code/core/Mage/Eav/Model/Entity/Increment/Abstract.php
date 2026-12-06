@@ -47,10 +47,9 @@ abstract class Mage_Eav_Model_Entity_Increment_Abstract extends \Maho\DataObject
     }
 
     /**
-     * @param string $id
      * @return string
      */
-    public function frontendFormat($id)
+    public function frontendFormat(string $id)
     {
         return $id;
     }

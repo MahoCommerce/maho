@@ -348,7 +348,7 @@ class Mage_Oauth_Model_Server
      * @return $this
      * @throws Mage_Core_Exception
      */
-    protected function _processRequest($requestType): static
+    protected function _processRequest(string $requestType): static
     {
         // validate request type to process (AUTHORIZE request is not allowed for method)
         if (self::REQUEST_INITIATE != $requestType
@@ -800,7 +800,7 @@ class Mage_Oauth_Model_Server
      * @param string $userType Authorization user type
      * @return Mage_Oauth_Model_Token
      */
-    public function authorizeToken($userId, $userType)
+    public function authorizeToken(int $userId, string $userType)
     {
         $token = $this->checkAuthorizeRequest();
 

@@ -29,10 +29,8 @@ class Element extends SimpleXMLElement
 
     /**
      * For future use
-     *
-     * @param Element $element
      */
-    public function setParent($element): void
+    public function setParent(\Maho\Simplexml\Element $element): void
     {
         #$this->_parent = $element;
     }
@@ -156,7 +154,7 @@ class Element extends SimpleXMLElement
      * @param bool $isCanonical - whether to ignore attributes
      * @return array<int|string, array<mixed>|string>|string
      */
-    protected function _asArray($isCanonical = false)
+    protected function _asArray(bool $isCanonical = false)
     {
         $result = [];
         if (!$isCanonical) {
@@ -187,10 +185,9 @@ class Element extends SimpleXMLElement
     /**
      * Makes nicely formatted XML from the node
      *
-     * @param string $filename
      * @param int|boolean $level if false
      */
-    public function asNiceXml($filename = '', $level = 0): string
+    public function asNiceXml(string $filename = '', bool|int $level = 0): string
     {
         if (is_numeric($level)) {
             $pad = str_pad('', $level * 3, ' ', STR_PAD_LEFT);
@@ -230,10 +227,7 @@ class Element extends SimpleXMLElement
         return $out;
     }
 
-    /**
-     * @param int $level
-     */
-    public function innerXml($level = 0): string
+    public function innerXml(int $level = 0): string
     {
         $out = '';
         foreach ($this->children() as $child) {
@@ -264,10 +258,8 @@ class Element extends SimpleXMLElement
 
     /**
      * Appends $source to current node
-     *
-     * @param Element $source
      */
-    public function appendChild($source): static
+    public function appendChild(\Maho\Simplexml\Element $source): static
     {
         if ($source->children()) {
             $child = $this->addChild($source->getName());

@@ -107,7 +107,7 @@ class Mage_Bundle_Service_Option
         $options = [];
         $selections = [];
         $collection = Mage::getResourceModel('bundle/option_collection')
-            ->setProductIdFilter($product->getId())
+            ->setProductIdFilter((int) $product->getId())
             ->joinValues(Mage_Core_Model_App::ADMIN_STORE_ID);
         foreach ($collection as $option) {
             if ((int) $option->getId() === (int) $target->getId()) {
@@ -157,6 +157,6 @@ class Mage_Bundle_Service_Option
      */
     private function getOptionIds(Product $product): array
     {
-        return array_map(intval(...), Mage::getResourceModel('bundle/option_collection')->setProductIdFilter($product->getId())->getAllIds());
+        return array_map(intval(...), Mage::getResourceModel('bundle/option_collection')->setProductIdFilter((int) $product->getId())->getAllIds());
     }
 }

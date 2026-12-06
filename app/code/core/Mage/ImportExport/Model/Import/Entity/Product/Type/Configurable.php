@@ -130,11 +130,9 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Ma
 
     /**
      * Have we check attribute for is_required? Used as last chance to disable this type of check.
-     *
-     * @param string $attrCode
      */
     #[\Override]
-    protected function _isAttributeRequiredCheckNeeded($attrCode): bool
+    protected function _isAttributeRequiredCheckNeeded(string $attrCode): bool
     {
         return !$this->_isAttributeSuper($attrCode); // do not check super attributes
     }

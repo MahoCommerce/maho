@@ -34,7 +34,7 @@ class Mage_Tax_Block_Sales_Order_Tax extends Mage_Core_Block_Template
      * Initialize configuration object
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_config = Mage::getSingleton('tax/config');
     }
@@ -86,10 +86,9 @@ class Mage_Tax_Block_Sales_Order_Tax extends Mage_Core_Block_Template
     /**
      * Add tax total string
      *
-     * @param string $after
      * @return $this
      */
-    protected function _addTax($after = 'discount'): static
+    protected function _addTax(string $after = 'discount'): static
     {
         /** @var Mage_Sales_Block_Order_Totals $parent */
         $parent = $this->getParentBlock();

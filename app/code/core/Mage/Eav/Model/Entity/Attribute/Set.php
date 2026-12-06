@@ -28,7 +28,7 @@ class Mage_Eav_Model_Entity_Attribute_Set extends Mage_Core_Model_Abstract
     protected $_eventPrefix = 'eav_entity_attribute_set';
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('eav/entity_attribute_set');
     }
@@ -36,10 +36,9 @@ class Mage_Eav_Model_Entity_Attribute_Set extends Mage_Core_Model_Abstract
     /**
      * Init attribute set from skeleton (another attribute set)
      *
-     * @param int $skeletonId
      * @return $this
      */
-    public function initFromSkeleton($skeletonId): static
+    public function initFromSkeleton(int $skeletonId): static
     {
         $groups = Mage::getModel('eav/entity_attribute_group')
             ->getResourceCollection()
@@ -57,7 +56,7 @@ class Mage_Eav_Model_Entity_Attribute_Set extends Mage_Core_Model_Abstract
 
             $groupAttributesCollection = Mage::getModel('eav/entity_attribute')
                 ->getResourceCollection()
-                ->setAttributeGroupFilter($group->getId())
+                ->setAttributeGroupFilter((int) $group->getId())
                 ->load();
 
             $newAttributes = [];
@@ -201,7 +200,7 @@ class Mage_Eav_Model_Entity_Attribute_Set extends Mage_Core_Model_Abstract
 
         if ($attributeIds) {
             $setInfo = $this->_getResource()
-                ->getSetInfo($attributeIds, $setId);
+                ->getSetInfo($attributeIds, $setId === null ? null : (int) $setId);
 
             foreach ($attributes as $attribute) {
                 $attribute = $config->getAttribute($entityType, $attribute);
@@ -243,7 +242,7 @@ class Mage_Eav_Model_Entity_Attribute_Set extends Mage_Core_Model_Abstract
     {
         $setId ??= $this->getId();
         if ($setId) {
-            $groupId = $this->_getResource()->getDefaultGroupId($setId);
+            $groupId = $this->_getResource()->getDefaultGroupId((int) $setId);
         } else {
             $groupId = null;
         }

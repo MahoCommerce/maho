@@ -123,7 +123,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
      * Initialize resource mode
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('catalog/category');
     }
@@ -232,7 +232,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
             Mage::dispatchEvent('catalog_category_tree_move_before', $eventParams);
             Mage::dispatchEvent($this->_eventPrefix . '_move_before', $eventParams);
 
-            $this->getResource()->changeParent($this, $parent, $afterCategoryId);
+            $this->getResource()->changeParent($this, $parent, $afterCategoryId === null ? null : (int) $afterCategoryId);
 
             Mage::dispatchEvent($this->_eventPrefix . '_move_after', $eventParams);
             Mage::dispatchEvent('catalog_category_tree_move_after', $eventParams);
@@ -760,7 +760,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
      */
     public function checkId($id): bool
     {
-        return (bool) $this->_getResource()->checkId($id);
+        return (bool) $this->_getResource()->checkId((int) $id);
     }
 
     /**
@@ -833,7 +833,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
     protected function _beforeDelete()
     {
         $this->_protectFromNonAdmin();
-        if ((int) $this->getId() === self::TREE_ROOT_ID || $this->getResource()->isForbiddenToDelete($this->getId())) {
+        if ((int) $this->getId() === self::TREE_ROOT_ID || $this->getResource()->isForbiddenToDelete((int) $this->getId())) {
             throw new Mage_Core_Exception_Conflict(Mage::helper('catalog')->__("Can't delete root category."));
         }
         return parent::_beforeDelete();

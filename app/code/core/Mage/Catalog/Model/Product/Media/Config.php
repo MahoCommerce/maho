@@ -105,10 +105,7 @@ class Mage_Catalog_Model_Product_Media_Config
         return $this->getBaseMediaUrl() . '/' . $file;
     }
 
-    /**
-     * @param string $file
-     */
-    public function getMediaPath($file): string
+    public function getMediaPath(string $file): string
     {
         $file = $this->_prepareFileForPath($file);
 
@@ -119,10 +116,7 @@ class Mage_Catalog_Model_Product_Media_Config
         return $this->getBaseMediaPath() . DS . $file;
     }
 
-    /**
-     * @param string $file
-     */
-    public function getTmpMediaUrl($file): string
+    public function getTmpMediaUrl(string $file): string
     {
         $file = $this->_prepareFileForUrl($file);
 
@@ -136,10 +130,8 @@ class Mage_Catalog_Model_Product_Media_Config
     /**
      * Part of URL of temporary product images
      * relatively to media folder
-     *
-     * @param string $file
      */
-    public function getTmpMediaShortUrl($file): string
+    public function getTmpMediaShortUrl(string $file): string
     {
         $file = $this->_prepareFileForUrl($file);
 
@@ -152,10 +144,8 @@ class Mage_Catalog_Model_Product_Media_Config
 
     /**
      * Part of URL of product images relatively to media folder
-     *
-     * @param string $file
      */
-    public function getMediaShortUrl($file): string
+    public function getMediaShortUrl(string $file): string
     {
         $file = $this->_prepareFileForUrl($file);
 
@@ -166,11 +156,8 @@ class Mage_Catalog_Model_Product_Media_Config
         return $this->getBaseMediaUrlAddition() . '/' . $file;
     }
 
-    /**
-     * @param string $file
-     */
     #[\Deprecated(message: 'the file is on the media mount, use getTmpMediaStoragePath()', since: '26.11')]
-    public function getTmpMediaPath($file): string
+    public function getTmpMediaPath(string $file): string
     {
         $file = $this->_prepareFileForPath($file);
 
@@ -189,10 +176,7 @@ class Mage_Catalog_Model_Product_Media_Config
         return str_replace(DS, '/', $file);
     }
 
-    /**
-     * @param string $file
-     */
-    protected function _prepareFileForPath($file): string
+    protected function _prepareFileForPath(string $file): string
     {
         return str_replace('/', DS, $file);
     }

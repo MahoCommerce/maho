@@ -39,7 +39,7 @@ class Mage_Eav_Model_Entity_Type extends Mage_Core_Model_Abstract
     protected $_sets;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('eav/entity_type');
     }
@@ -47,10 +47,9 @@ class Mage_Eav_Model_Entity_Type extends Mage_Core_Model_Abstract
     /**
      * Load type by code
      *
-     * @param string $code
      * @return $this
      */
-    public function loadByCode($code): static
+    public function loadByCode(string $code): static
     {
         $this->_getResource()->loadByCode($this, $code);
         $this->_afterLoad();
@@ -72,7 +71,7 @@ class Mage_Eav_Model_Entity_Type extends Mage_Core_Model_Abstract
             return $this->_attributesBySet[$setId];
         }
 
-        $collection = $this->newAttributeCollection($setId);
+        $collection = $this->newAttributeCollection($setId === null ? null : (int) $setId);
 
         if ($setId === null) {
             $this->_attributes = $collection;
@@ -85,10 +84,8 @@ class Mage_Eav_Model_Entity_Type extends Mage_Core_Model_Abstract
 
     /**
      * Create entity type attributes collection
-     *
-     * @param int|null $setId
      */
-    public function newAttributeCollection($setId = null): Mage_Eav_Model_Resource_Entity_Attribute_Collection
+    public function newAttributeCollection(?int $setId = null): Mage_Eav_Model_Resource_Entity_Attribute_Collection
     {
         $collection = $this->_getAttributeCollection()
             ->setEntityTypeFilter($this);

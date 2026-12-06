@@ -156,10 +156,9 @@ class Mage_Adminhtml_Block_Catalog_Category_Tree extends Mage_Adminhtml_Block_Ca
     /**
      * Check if the node can be moved
      *
-     * @param \Maho\DataObject $node
      * @return bool
      */
-    protected function _isCategoryMoveable($node)
+    protected function _isCategoryMoveable(Maho\DataObject $node)
     {
         $options = new \Maho\DataObject([
             'is_moveable' => true,

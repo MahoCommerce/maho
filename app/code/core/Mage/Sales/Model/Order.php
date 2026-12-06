@@ -179,7 +179,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     protected $_historyEntityName = self::HISTORY_ENTITY_NAME;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('sales/order');
     }
@@ -542,10 +542,8 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve order reorder availability
-     *
-     * @param bool $ignoreSalable
      */
-    protected function _canReorder($ignoreSalable = false): bool
+    protected function _canReorder(bool $ignoreSalable = false): bool
     {
         if ($this->canUnhold() || $this->isPaymentReview()) {
             return false;
@@ -1024,7 +1022,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * @return $this
      * @throws Exception
      */
-    public function queueNewOrderEmail($forceMode = false): static
+    public function queueNewOrderEmail(bool $forceMode = false): static
     {
         $storeId = $this->getStore()->getId();
 
@@ -1625,10 +1623,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
         return $this->_baseCurrency;
     }
 
-    /**
-     * @param float $price
-     */
-    public function formatBasePrice($price): string
+    public function formatBasePrice(float $price): string
     {
         return $this->formatBasePricePrecision($price, 2);
     }

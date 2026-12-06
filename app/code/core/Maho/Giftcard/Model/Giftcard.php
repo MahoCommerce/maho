@@ -36,7 +36,7 @@ class Maho_Giftcard_Model_Giftcard extends Mage_Core_Model_Abstract
     private ?string $creationComment = null;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('giftcard/giftcard');
     }

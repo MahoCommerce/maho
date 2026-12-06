@@ -198,7 +198,7 @@ class Review extends CrudResource
             $storeId = (int) \Mage::app()->getStore()->getId();
             $ratingVotes = \Mage::getModel('rating/rating_option_vote')
                 ->getResourceCollection()
-                ->setReviewFilter($model->getId())
+                ->setReviewFilter((int) $model->getId())
                 ->setStoreFilter($storeId)
                 ->addRatingInfo($storeId)
                 ->load();

@@ -37,10 +37,8 @@ class Mage_Directory_Model_Currency_Filter
 
     /**
      * Set filter rate
-     *
-     * @param double $rate
      */
-    public function setRate($rate): void
+    public function setRate(float $rate): void
     {
         $this->_rate = $rate;
     }

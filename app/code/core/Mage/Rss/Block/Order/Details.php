@@ -1,6 +1,7 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2022-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -37,7 +38,7 @@ class Mage_Rss_Block_Order_Details extends Mage_Core_Block_Template
         /** @var Mage_GiftMessage_Helper_Message $helper */
         $helper = $this->helper('giftmessage/message');
         if ($order->getGiftMessageId()) {
-            return $helper->getGiftMessage($order->getGiftMessageId());
+            return $helper->getGiftMessage((int) $order->getGiftMessageId());
         }
         return null;
     }

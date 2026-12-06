@@ -27,7 +27,7 @@ class Mage_Catalog_Model_Product_Status extends Mage_Core_Model_Abstract
     protected $_attribute;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('catalog/product_status');
     }
@@ -133,12 +133,8 @@ class Mage_Catalog_Model_Product_Status extends Mage_Core_Model_Abstract
 
     /**
      * Update status value for product
-     *
-     * @param   int $productId
-     * @param   int $storeId
-     * @param   int $value
      */
-    public function updateProductStatus($productId, $storeId, $value): static
+    public function updateProductStatus(int $productId, int $storeId, int $value): static
     {
         Mage::getSingleton('catalog/product_action')
             ->updateAttributes([$productId], ['status' => $value], $storeId);
@@ -202,11 +198,10 @@ class Mage_Catalog_Model_Product_Status extends Mage_Core_Model_Abstract
     /**
      * Add Value Sort To Collection Select
      *
-     * @param Mage_Catalog_Model_Resource_Product_Collection $collection
      * @param string $dir direction
      * @throws Mage_Core_Exception
      */
-    public function addValueSortToCollection($collection, $dir = 'asc'): static
+    public function addValueSortToCollection(Mage_Catalog_Model_Resource_Product_Collection $collection, string $dir = 'asc'): static
     {
         $attributeCode  = $this->getAttribute()->getAttributeCode();
         $attributeId    = $this->getAttribute()->getId();

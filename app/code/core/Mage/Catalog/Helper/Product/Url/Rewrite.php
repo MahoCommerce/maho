@@ -57,11 +57,9 @@ class Mage_Catalog_Helper_Product_Url_Rewrite extends Mage_Core_Helper_Abstract 
 
     /**
      * Prepare url rewrite left join statement for given select instance and store_id parameter.
-     *
-     * @param int $storeId
      */
     #[\Override]
-    public function joinTableToSelect(\Maho\Db\Select $select, $storeId): static
+    public function joinTableToSelect(\Maho\Db\Select $select, int $storeId): static
     {
         $select->joinLeft(
             ['url_rewrite' => $this->_resource->getTableName('core/url_rewrite')],

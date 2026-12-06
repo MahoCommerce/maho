@@ -85,7 +85,7 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
      * Initialize creditmemo resource model
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('sales/order_creditmemo');
     }
@@ -158,7 +158,7 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
     {
         if (empty($this->_items)) {
             $this->_items = Mage::getResourceModel('sales/order_creditmemo_item_collection')
-                ->setCreditmemoFilter($this->getId());
+                ->setCreditmemoFilter((int) $this->getId());
 
             if ($this->getId()) {
                 foreach ($this->_items as $item) {
@@ -240,12 +240,10 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
     /**
      * Round price considering delta
      *
-     * @param float $price
-     * @param string $type
      * @param bool $negative Indicates if we perform addition (true) or subtraction (false) of rounded value
      * @return float
      */
-    public function roundPrice($price, $type = 'regular', $negative = false)
+    public function roundPrice(float $price, string $type = 'regular', bool $negative = false)
     {
         if ($price) {
             $this->_calculators[$type] ??= Mage::getModel('core/calculator', $this->getStore());
@@ -598,7 +596,7 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
     {
         if (is_null($this->_comments) || $reload) {
             $this->_comments = Mage::getResourceModel('sales/order_creditmemo_comment_collection')
-                ->setCreditmemoFilter($this->getId())
+                ->setCreditmemoFilter((int) $this->getId())
                 ->setCreatedAtOrder();
             /**
              * When credit memo created with adding comment,

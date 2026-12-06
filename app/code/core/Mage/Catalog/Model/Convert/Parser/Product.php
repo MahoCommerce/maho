@@ -113,10 +113,9 @@ class Mage_Catalog_Model_Convert_Parser_Product extends Mage_Eav_Model_Convert_P
     /**
      * Retrieve Product type name by code
      *
-     * @param string $code
      * @return string
      */
-    public function getProductTypeName($code)
+    public function getProductTypeName(string $code)
     {
         $productTypes = $this->getProductTypes();
         return $productTypes[$code] ?? false;

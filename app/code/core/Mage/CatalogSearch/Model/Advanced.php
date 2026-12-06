@@ -50,7 +50,7 @@ class Mage_CatalogSearch_Model_Advanced extends Mage_Core_Model_Abstract
     protected $_productCollection;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_getEngine();
         $this->_init('catalogsearch/advanced');
@@ -293,11 +293,10 @@ class Mage_CatalogSearch_Model_Advanced extends Mage_Core_Model_Abstract
     /**
      * Prepare product collection
      *
-     * @param Mage_CatalogSearch_Model_Resource_Advanced_Collection $collection
      * @return $this
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function prepareProductCollection($collection): static
+    public function prepareProductCollection(Mage_CatalogSearch_Model_Resource_Advanced_Collection $collection): static
     {
         $collection->addAttributeToSelect(Mage::getSingleton('catalog/config')->getProductAttributes())
             ->setStore(Mage::app()->getStore())

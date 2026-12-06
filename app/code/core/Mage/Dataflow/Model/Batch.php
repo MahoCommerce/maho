@@ -47,7 +47,7 @@ class Mage_Dataflow_Model_Batch extends Mage_Core_Model_Abstract
      * Init model
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('dataflow/batch');
     }

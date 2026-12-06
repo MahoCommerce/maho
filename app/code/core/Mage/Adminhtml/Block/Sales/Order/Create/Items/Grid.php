@@ -102,10 +102,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
     /**
      * Returns whether the item's gift message is available
      *
-     * @param null|Mage_Sales_Model_Quote_Item $item
      * @return bool
      */
-    public function isGiftMessagesAvailable($item = null)
+    public function isGiftMessagesAvailable(?Mage_Sales_Model_Quote_Item $item = null)
     {
         if (!$this->isModuleOutputEnabled('Mage_GiftMessage')) {
             return false;
@@ -122,10 +121,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
 
     /**
      * Returns whether the item is allowed for the gift message
-     *
-     * @param Mage_Sales_Model_Quote_Item $item
      */
-    public function isAllowedForGiftMessage($item): bool
+    public function isAllowedForGiftMessage(Mage_Sales_Model_Quote_Item $item): bool
     {
         if (!$this->isModuleOutputEnabled('Mage_GiftMessage')) {
             return false;
@@ -206,10 +203,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
 
     /**
      * Define if specified item has already applied custom price
-     *
-     * @param Mage_Sales_Model_Quote_Item $item
      */
-    public function usedCustomPriceForItem($item): bool
+    public function usedCustomPriceForItem(Mage_Sales_Model_Quote_Item $item): bool
     {
         // The custom price of a custom line is its own price, not an override
         return $item->hasCustomPrice() && !$item->isCustomItem();
@@ -217,10 +212,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
 
     /**
      * Define if custom price can be applied for specified item
-     *
-     * @param Mage_Sales_Model_Quote_Item $item
      */
-    public function canApplyCustomPrice($item): bool
+    public function canApplyCustomPrice(Mage_Sales_Model_Quote_Item $item): bool
     {
         return !$item->isChildrenCalculated();
     }
@@ -308,10 +301,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
     /**
      * Returns the item's subtotal that includes tax
      *
-     * @param Mage_Sales_Model_Quote_Item $item
      * @return string
      */
-    public function displaySubtotalInclTax($item)
+    public function displaySubtotalInclTax(Mage_Sales_Model_Quote_Item $item)
     {
         if ($item->getTaxBeforeDiscount()) {
             $tax = $item->getTaxBeforeDiscount();
@@ -324,10 +316,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
     /**
      * Returns the item's original price that includes tax
      *
-     * @param Mage_Sales_Model_Quote_Item $item
      * @return double
      */
-    public function displayOriginalPriceInclTax($item): float|string
+    public function displayOriginalPriceInclTax(Mage_Sales_Model_Quote_Item $item): float|string
     {
         $tax = 0;
         if ($item->getTaxPercent()) {
@@ -339,10 +330,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
     /**
      * Returns the item's row total with any discount and also with any tax
      *
-     * @param Mage_Sales_Model_Quote_Item $item
      * @return string
      */
-    public function displayRowTotalWithDiscountInclTax($item)
+    public function displayRowTotalWithDiscountInclTax(Mage_Sales_Model_Quote_Item $item)
     {
         $tax = ($item->getTaxAmount() ?: 0);
         return $this->formatPrice($item->getRowTotal() - $item->getDiscountAmount() + $tax);
@@ -411,10 +401,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
 
     /**
      * Returns whether moving to wishlist is allowed for this item
-     *
-     * @param Mage_Sales_Model_Quote_Item $item
      */
-    public function isMoveToWishlistAllowed($item): bool
+    public function isMoveToWishlistAllowed(Mage_Sales_Model_Quote_Item $item): bool
     {
         return Mage::helper('wishlist')->isAllow() && $item->getProduct()->isVisibleInSiteVisibility();
     }
@@ -428,6 +416,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
     public function getCustomerWishlists()
     {
         return Mage::getModel('wishlist/wishlist')->getCollection()
-            ->filterByCustomerId($this->getCustomerId());
+            ->filterByCustomerId((int) $this->getCustomerId());
     }
 }

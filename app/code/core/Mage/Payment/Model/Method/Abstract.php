@@ -454,10 +454,8 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
 
     /**
      * Set capture transaction ID to invoice for informational purposes
-     * @param Mage_Sales_Model_Order_Invoice $invoice
-     * @param Mage_Sales_Model_Order_Payment $payment
      */
-    public function processInvoice($invoice, $payment): Mage_Payment_Model_Method_Abstract
+    public function processInvoice(Mage_Sales_Model_Order_Invoice $invoice, Mage_Sales_Model_Order_Payment $payment): Mage_Payment_Model_Method_Abstract
     {
         $invoice->setTransactionId($payment->getLastTransId());
         return $this;
@@ -495,10 +493,8 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
 
     /**
      * Set transaction ID into creditmemo for informational purposes
-     * @param Mage_Sales_Model_Order_Creditmemo $creditmemo
-     * @param Mage_Sales_Model_Order_Payment $payment
      */
-    public function processCreditmemo($creditmemo, $payment): Mage_Payment_Model_Method_Abstract
+    public function processCreditmemo(Mage_Sales_Model_Order_Creditmemo $creditmemo, Mage_Sales_Model_Order_Payment $payment): Mage_Payment_Model_Method_Abstract
     {
         $creditmemo->setTransactionId($payment->getLastTransId());
         return $this;

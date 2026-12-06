@@ -30,10 +30,8 @@ class Mage_Adminhtml_Block_System_Config_Form_Fieldset extends Mage_Adminhtml_Bl
 
     /**
      * Return header html for fieldset
-     *
-     * @param \Maho\Data\Form\Element\AbstractElement $element
      */
-    protected function _getHeaderHtml($element): string
+    protected function _getHeaderHtml(Maho\Data\Form\Element\AbstractElement $element): string
     {
         if ($element->getIsNested()) {
             $html = '<div class="config-row nested"><div class="' . $this->_getFrontendClass($element) . '">';
@@ -57,10 +55,8 @@ class Mage_Adminhtml_Block_System_Config_Form_Fieldset extends Mage_Adminhtml_Bl
 
     /**
      * Get frontend class
-     *
-     * @param \Maho\Data\Form\Element\AbstractElement $element
      */
-    protected function _getFrontendClass($element): string
+    protected function _getFrontendClass(Maho\Data\Form\Element\AbstractElement $element): string
     {
         $frontendClass = (string) $this->getGroup($element)->frontend_class;
         return 'section-config' . (empty($frontendClass) ? '' : (' ' . $frontendClass));
@@ -83,10 +79,8 @@ class Mage_Adminhtml_Block_System_Config_Form_Fieldset extends Mage_Adminhtml_Bl
 
     /**
      * Return header title part of html for fieldset
-     *
-     * @param \Maho\Data\Form\Element\AbstractElement $element
      */
-    protected function _getHeaderTitleHtml($element): string
+    protected function _getHeaderTitleHtml(Maho\Data\Form\Element\AbstractElement $element): string
     {
         return '<div class="entry-edit-head collapseable" ><a id="' . $element->getHtmlId()
             . '-head" href="#" onclick="Fieldset.toggleCollapse(\'' . $element->getHtmlId() . '\', \''
@@ -95,10 +89,8 @@ class Mage_Adminhtml_Block_System_Config_Form_Fieldset extends Mage_Adminhtml_Bl
 
     /**
      * Return header comment part of html for fieldset
-     *
-     * @param \Maho\Data\Form\Element\AbstractElement $element
      */
-    protected function _getHeaderCommentHtml($element): string
+    protected function _getHeaderCommentHtml(Maho\Data\Form\Element\AbstractElement $element): string
     {
         $package = (string) ($this->getGroup($element)->mandatory_package ?? '');
         if ($package) {
@@ -116,10 +108,8 @@ class Mage_Adminhtml_Block_System_Config_Form_Fieldset extends Mage_Adminhtml_Bl
 
     /**
      * Return full css class name for form fieldset
-     *
-     * @param null|\Maho\Data\Form\Element\AbstractElement $element
      */
-    protected function _getFieldsetCss($element = null): string
+    protected function _getFieldsetCss(?Maho\Data\Form\Element\AbstractElement $element = null): string
     {
         $configCss = (string) $this->getGroup($element)->fieldset_css;
         return 'config collapseable' . ($configCss ? ' ' . $configCss : '');
@@ -128,10 +118,8 @@ class Mage_Adminhtml_Block_System_Config_Form_Fieldset extends Mage_Adminhtml_Bl
     /**
      * Return footer html for fieldset
      * Add extra tooltip comments to elements
-     *
-     * @param \Maho\Data\Form\Element\AbstractElement $element
      */
-    protected function _getFooterHtml($element): string
+    protected function _getFooterHtml(Maho\Data\Form\Element\AbstractElement $element): string
     {
         $tooltipsExist = false;
         $html = '</div>';
@@ -150,10 +138,9 @@ class Mage_Adminhtml_Block_System_Config_Form_Fieldset extends Mage_Adminhtml_Bl
      * - observe fieldset rows;
      * - apply collapse;
      *
-     * @param \Maho\Data\Form\Element\AbstractElement $element
      * @param bool $tooltipsExist Init tooltips observer or not
      */
-    protected function _getExtraJs($element, $tooltipsExist = false): string
+    protected function _getExtraJs(Maho\Data\Form\Element\AbstractElement $element, bool $tooltipsExist = false): string
     {
         $id = $element->getHtmlId();
         $js = "Fieldset.applyCollapse('{$id}');";
@@ -163,10 +150,9 @@ class Mage_Adminhtml_Block_System_Config_Form_Fieldset extends Mage_Adminhtml_Bl
     /**
      * Collapsed or expanded fieldset when page loaded?
      *
-     * @param \Maho\Data\Form\Element\AbstractElement $element
      * @return int|false
      */
-    protected function _getCollapseState($element)
+    protected function _getCollapseState(Maho\Data\Form\Element\AbstractElement $element)
     {
         if ($element->getExpanded() !== null) {
             return 1;

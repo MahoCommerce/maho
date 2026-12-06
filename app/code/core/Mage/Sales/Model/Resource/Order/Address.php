@@ -67,7 +67,7 @@ class Mage_Sales_Model_Resource_Order_Address extends Mage_Sales_Model_Resource_
             foreach ($gridList as $gridResource => $field) {
                 Mage::getResourceModel($gridResource)->updateOnRelatedRecordChanged(
                     $field,
-                    $object->getParentId(),
+                    (int) $object->getParentId(),
                 );
             }
         }

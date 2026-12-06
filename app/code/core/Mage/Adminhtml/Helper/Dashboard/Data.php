@@ -59,10 +59,8 @@ class Mage_Adminhtml_Helper_Dashboard_Data extends Mage_Core_Helper_Data
     /**
      * Create data hash to ensure that we got valid
      * data, and it is not changed by someone else.
-     *
-     * @param string $data
      */
-    public function getChartDataHash($data): string
+    public function getChartDataHash(string $data): string
     {
         $secret = (string) Mage::getConfig()->getNode(Mage_Core_Model_App::XML_PATH_INSTALL_DATE);
         return md5($data . $secret);

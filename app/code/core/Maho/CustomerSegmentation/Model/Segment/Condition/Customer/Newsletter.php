@@ -117,6 +117,9 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Newsletter exte
         return Mage::helper('customersegmentation')->__('Newsletter') . ':' . ' ' . $attributeName;
     }
 
+    /**
+     * @param string $format
+     */
     #[\Override]
     public function asString($format = ''): string
     {

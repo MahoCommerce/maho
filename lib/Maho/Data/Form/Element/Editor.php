@@ -189,7 +189,7 @@ class Editor extends Textarea
      * @param array<string, string|array{search: list<string>, subject: string}> $options
      * @return array<string, string|array{search: list<string>, subject: string}>
      */
-    protected function _prepareOptions($options): array
+    protected function _prepareOptions(array $options): array
     {
         $preparedOptions = [];
         foreach ($options as $name => $value) {
@@ -211,7 +211,7 @@ class Editor extends Textarea
      *
      * @param array<string, string|array{search: list<string>, subject: string}> $data Button params
      */
-    protected function _getButtonHtml($data): string
+    protected function _getButtonHtml(array $data): string
     {
         $title = $data['title'];
 
@@ -245,7 +245,7 @@ class Editor extends Textarea
      * @param string $html HTML code to wrap
      * @return string
      */
-    protected function _wrapIntoContainer($html)
+    protected function _wrapIntoContainer(string $html)
     {
         if (!$this->getConfig('use_container')) {
             return $html;

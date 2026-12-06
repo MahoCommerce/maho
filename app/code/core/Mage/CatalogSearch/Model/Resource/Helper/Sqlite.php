@@ -15,12 +15,9 @@ class Mage_CatalogSearch_Model_Resource_Helper_Sqlite extends Mage_Eav_Model_Res
      * Join information for using full text search
      * SQLite uses FTS5 for full text search, but we fall back to LIKE for compatibility
      *
-     * @param string $table
-     * @param string $alias
-     * @param Maho\Db\Select $select
      * @return Maho\Db\Expr $select
      */
-    public function chooseFulltext($table, $alias, $select): \Maho\Db\Expr
+    public function chooseFulltext(string $table, string $alias, Maho\Db\Select $select): \Maho\Db\Expr
     {
         // SQLite has no MATCH AGAINST. Wrap the bound :query with % wildcards
         // so LIKE matches the term anywhere inside data_index, without the

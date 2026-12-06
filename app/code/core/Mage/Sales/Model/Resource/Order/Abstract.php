@@ -284,7 +284,7 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
      * @param string|string[]|Mage_Eav_Model_Entity_Attribute_Abstract $attribute
      * @return $this
      */
-    public function saveAttribute(Mage_Core_Model_Abstract $object, $attribute): static
+    public function saveAttribute(Mage_Core_Model_Abstract $object, Mage_Eav_Model_Entity_Attribute_Abstract|array|string $attribute): static
     {
         if ($attribute instanceof Mage_Eav_Model_Entity_Attribute_Abstract) {
             $attribute = $attribute->getAttributeCode();
@@ -361,10 +361,9 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
     /**
      * Set main resource table
      *
-     * @param string $table
      * @return $this
      */
-    public function setMainTable($table): static
+    public function setMainTable(string $table): static
     {
         $this->_mainTable = $table;
         return $this;
@@ -388,11 +387,9 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
     /**
      * Update grid table on entity update
      *
-     * @param string $field
-     * @param int $entityId
      * @return $this
      */
-    public function updateOnRelatedRecordChanged($field, $entityId): static
+    public function updateOnRelatedRecordChanged(string $field, int $entityId): static
     {
         $adapter = $this->_getWriteAdapter();
         $column = [];

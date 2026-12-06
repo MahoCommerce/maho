@@ -48,7 +48,7 @@ function checkoutOnepagePost(Mage_Sales_Model_Quote $quote, string $action, arra
         }
 
         #[\Override]
-        protected function _getAdditionalHtml()
+        protected function _getAdditionalHtml(): string
         {
             return '';
         }

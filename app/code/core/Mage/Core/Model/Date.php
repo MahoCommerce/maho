@@ -67,9 +67,7 @@ class Mage_Core_Model_Date
     /**
      * Forms GMT date
      *
-     * @param  string $format
      * @param  int|string $input date in current timezone
-     * @return false|string
      */
     #[\Deprecated(message: <<<'TXT'
     since 26.5 For DB-bound strings use Mage::app()->getLocale()->formatDateForDb('now')
@@ -77,7 +75,7 @@ class Mage_Core_Model_Date
                  Mage::app()->getLocale()->nowUtc() / todayUtc(). When converting a store-TZ input
                  to a UTC string, use Mage::app()->getLocale()->storeToUtc($store, $input)->format($format).
     TXT)]
-    public function gmtDate($format = null, $input = null): false|string
+    public function gmtDate(?string $format = null, int|string|null $input = null): false|string
     {
         $format ??= Mage_Core_Model_Locale::DATETIME_FORMAT;
 
@@ -112,14 +110,13 @@ class Mage_Core_Model_Date
      * Forms GMT timestamp
      *
      * @param  int|string $input date in current timezone
-     * @return string|false|int
      */
     #[\Deprecated(message: <<<'TXT'
     since 26.5 For "now" use the native time() — Unix epochs are timezone-agnostic.
                  For converting a store-TZ input to a UTC epoch, use
                  Mage::app()->getLocale()->storeToUtc($store, $input)->getTimestamp().
     TXT)]
-    public function gmtTimestamp($input = null): string|false|int
+    public function gmtTimestamp(int|string|null $input = null): string|false|int
     {
         if (is_null($input)) {
             return gmdate('U');
@@ -184,14 +181,13 @@ class Mage_Core_Model_Date
     /**
      * Get current timezone offset in seconds/minutes/hours
      *
-     * @param  string $type
      * @return int
      */
     #[\Deprecated(message: <<<'TXT'
     since 26.5 Use a DateTimeZone directly:
                  (new DateTimeZone($store->getConfig('general/locale/timezone')))->getOffset(new DateTimeImmutable())
     TXT)]
-    public function getGmtOffset($type = 'seconds'): int|float
+    public function getGmtOffset(string $type = 'seconds'): int|float
     {
         $result = $this->_offset;
         switch ($type) {

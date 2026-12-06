@@ -92,7 +92,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      * Init resource model
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('sales/quote');
     }
@@ -447,7 +447,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     {
         if (is_null($this->_addresses)) {
             $this->_addresses = Mage::getModel('sales/quote_address')->getCollection()
-                ->setQuoteFilter($this->getId());
+                ->setQuoteFilter((int) $this->getId());
 
             if ($this->getId()) {
                 foreach ($this->_addresses as $address) {
@@ -460,10 +460,8 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve quote address by type
-     *
-     * @param   string $type
      */
-    protected function _getAddressByType($type): Mage_Sales_Model_Quote_Address
+    protected function _getAddressByType(string $type): Mage_Sales_Model_Quote_Address
     {
         foreach ($this->getAddressesCollection() as $address) {
             if ($address->getAddressType() == $type && !$address->isDeleted()) {
@@ -569,10 +567,9 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param int $addressId
      * @return $this
      */
-    public function removeAddress($addressId): static
+    public function removeAddress(int $addressId): static
     {
         foreach ($this->getAddressesCollection() as $address) {
             if ($address->getId() == $addressId) {
@@ -729,10 +726,8 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     /**
      * Checking product exist in Quote
-     *
-     * @param int $productId
      */
-    public function hasProductId($productId): bool
+    public function hasProductId(int $productId): bool
     {
         return array_any($this->getAllItems(), fn(\Mage_Sales_Model_Quote_Item $item): bool => $item->getProductId() == $productId);
     }
@@ -1146,7 +1141,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     {
         if (is_null($this->_payments)) {
             $this->_payments = Mage::getModel('sales/quote_payment')->getCollection()
-                ->setQuoteFilter($this->getId());
+                ->setQuoteFilter((int) $this->getId());
 
             if ($this->getId()) {
                 foreach ($this->_payments as $payment) {
@@ -1401,10 +1396,9 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     /**
      * Sets flag, whether this quote has some error associated with it.
      *
-     * @param bool $flag
      * @return $this
      */
-    protected function _setHasError($flag)
+    protected function _setHasError(bool $flag)
     {
         return $this->setData('has_error', $flag);
     }

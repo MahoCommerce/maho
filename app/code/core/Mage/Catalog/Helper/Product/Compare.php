@@ -134,20 +134,16 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
 
     /**
      * Retrieve add to wishlist url
-     *
-     * @param Mage_Catalog_Model_Product $product
      */
-    public function getAddToWishlistUrl($product): string
+    public function getAddToWishlistUrl(Mage_Catalog_Model_Product $product): string
     {
         return $this->getAddToWishlistUrlCustom($product);
     }
 
     /**
      * Retrieve add to cart url
-     *
-     * @param Mage_Catalog_Model_Product $product
      */
-    public function getAddToCartUrl($product): string
+    public function getAddToCartUrl(Mage_Catalog_Model_Product $product): string
     {
         return $this->getAddToCartUrlCustom($product);
     }
@@ -190,11 +186,11 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
                 ->setStoreId(Mage::app()->getStore()->getId());
 
             if ($this->_customerSession->isLoggedIn()) {
-                $this->_itemCollection->setCustomerId($this->_customerSession->getCustomerId());
+                $this->_itemCollection->setCustomerId((int) $this->_customerSession->getCustomerId());
             } elseif ($this->_customerId) {
-                $this->_itemCollection->setCustomerId($this->_customerId);
+                $this->_itemCollection->setCustomerId((int) $this->_customerId);
             } else {
-                $this->_itemCollection->setVisitorId($this->_logVisitor->getId());
+                $this->_itemCollection->setVisitorId((int) $this->_logVisitor->getId());
             }
 
             $this->_itemCollection->setVisibility(Mage_Catalog_Model_Product_Visibility::getVisibleInSiteIds());
@@ -216,10 +212,9 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
     /**
      * Calculate cache product compare collection
      *
-     * @param  bool $logout
      * @return $this
      */
-    public function calculate($logout = false): static
+    public function calculate(bool $logout = false): static
     {
         // first visit
         if (!$this->_catalogSession->hasCatalogCompareItemsCount() && !$this->_customerId) {
@@ -228,11 +223,11 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
             $collection = Mage::getResourceModel('catalog/product_compare_item_collection')
                 ->useProductItem();
             if (!$logout && $this->_customerSession->isLoggedIn()) {
-                $collection->setCustomerId($this->_customerSession->getCustomerId());
+                $collection->setCustomerId((int) $this->_customerSession->getCustomerId());
             } elseif ($this->_customerId) {
-                $collection->setCustomerId($this->_customerId);
+                $collection->setCustomerId((int) $this->_customerId);
             } else {
-                $collection->setVisitorId($this->_logVisitor->getId());
+                $collection->setVisitorId((int) $this->_logVisitor->getId());
             }
 
             /* Price data is added to consider item stock status using price index */
@@ -281,10 +276,9 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
     /**
      * Setter for customer id
      *
-     * @param int $id
      * @return $this
      */
-    public function setCustomerId($id): static
+    public function setCustomerId(int $id): static
     {
         $this->_customerId = $id;
         return $this;
@@ -310,11 +304,8 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
 
     /**
      * Retrieve add to wishlist url with or without Form Key
-     *
-     * @param Mage_Catalog_Model_Product $product
-     * @param bool $addFormKey
      */
-    public function getAddToWishlistUrlCustom($product, $addFormKey = true): string
+    public function getAddToWishlistUrlCustom(Mage_Catalog_Model_Product $product, bool $addFormKey = true): string
     {
         $beforeCompareUrl = $this->_catalogSession->getBeforeCompareUrl();
         $params = $this->_getUrlCustomParams($product, $addFormKey, $beforeCompareUrl);

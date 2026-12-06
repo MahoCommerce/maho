@@ -25,10 +25,8 @@ class Mage_Catalog_Model_Template_Filter extends \Maho\Filter\Template
 
     /**
      * Set use absolute links flag
-     *
-     * @param bool $flag
      */
-    public function setUseAbsoluteLinks($flag): static
+    public function setUseAbsoluteLinks(bool $flag): static
     {
         $this->_useAbsoluteLinks = $flag;
         return $this;

@@ -58,11 +58,9 @@ class Mage_Reports_Model_Resource_Report_Collection extends \Maho\Data\Collectio
     /**
      * Set interval
      *
-     * @param DateTime $from
-     * @param DateTime $to
      * @return $this
      */
-    public function setInterval($from, $to): static
+    public function setInterval(DateTime $from, DateTime $to): static
     {
         $this->_from = $from;
         $this->_to   = $to;
@@ -184,10 +182,9 @@ class Mage_Reports_Model_Resource_Report_Collection extends \Maho\Data\Collectio
     /**
      * Init report
      *
-     * @param string $modelClass
      * @return $this
      */
-    public function initReport($modelClass): static
+    public function initReport(string $modelClass): static
     {
         $this->_model = Mage::getModel('reports/report')
             ->setPageSize($this->getPageSize())

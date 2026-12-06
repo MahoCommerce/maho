@@ -217,12 +217,10 @@ class Mage_Bundle_Block_Catalog_Product_View_Type_Bundle_Option extends Mage_Bun
     /**
      * Format price string
      *
-     * @param float $price
-     * @param bool $includeContainer
      * @return string
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function formatPriceString($price, $includeContainer = true)
+    public function formatPriceString(float $price, bool $includeContainer = true)
     {
         $taxHelper  = Mage::helper('tax');
         /** @var Mage_Core_Helper_Data $coreHelper */

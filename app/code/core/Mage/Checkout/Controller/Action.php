@@ -17,7 +17,7 @@ abstract class Mage_Checkout_Controller_Action extends Mage_Core_Controller_Fron
      * @param bool $redirect - stop dispatch and redirect?
      * @param bool $addErrors - add error messages?
      */
-    protected function _preDispatchValidateCustomer($redirect = true, $addErrors = true): bool
+    protected function _preDispatchValidateCustomer(bool $redirect = true, bool $addErrors = true): bool
     {
         $customer = Mage::getSingleton('customer/session')->getCustomer();
         if ($customer && $customer->getId()) {

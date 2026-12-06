@@ -53,11 +53,8 @@ abstract class Mage_ProductAlert_Model_Resource_Abstract extends Mage_Core_Model
 
     /**
      * Delete all customer alerts on website
-     *
-     * @param int $customerId
-     * @param int $websiteId
      */
-    public function deleteCustomer(Mage_Core_Model_Abstract $object, $customerId, $websiteId = null): Mage_ProductAlert_Model_Resource_Abstract
+    public function deleteCustomer(Mage_Core_Model_Abstract $object, int $customerId, ?int $websiteId = null): Mage_ProductAlert_Model_Resource_Abstract
     {
         $adapter = $this->_getWriteAdapter();
         $where   = [];

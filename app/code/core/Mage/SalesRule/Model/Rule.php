@@ -121,7 +121,7 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
      * Set resource model and Id field name
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->_init('salesrule/rule');
@@ -314,7 +314,7 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
     public function getCustomerGroupIds(): array
     {
         if (!$this->hasCustomerGroupIds()) {
-            $customerGroupIds = $this->_getResource()->getCustomerGroupIds($this->getId());
+            $customerGroupIds = $this->_getResource()->getCustomerGroupIds((int) $this->getId());
             $this->setData('customer_group_ids', (array) $customerGroupIds);
         }
         return parent::getCustomerGroupIds() ?? [];
@@ -450,10 +450,8 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
 
     /**
      * Check cached validation result for specific address
-     *
-     * @param   Mage_Sales_Model_Quote_Address $address
      */
-    public function hasIsValidForAddress($address): bool
+    public function hasIsValidForAddress(Mage_Sales_Model_Quote_Address $address): bool
     {
         $addressId = $this->_getAddressId($address);
         if ($addressId === null) {

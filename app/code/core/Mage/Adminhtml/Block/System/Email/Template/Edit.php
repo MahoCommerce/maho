@@ -249,10 +249,7 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit extends Mage_Adminhtml_Blo
         return $this->getUrl('*/*/preview');
     }
 
-    /**
-     * @return bool
-     */
-    public function isTextType()
+    public function isTextType(): bool
     {
         return $this->getEmailTemplate()->isPlain();
     }

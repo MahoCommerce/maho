@@ -58,10 +58,8 @@ abstract class Mage_Rule_Model_Resource_Rule_Collection_Abstract extends Mage_Co
 
     /**
      * Init flag for adding rule website ids to collection result
-     *
-     * @param bool|null $flag
      */
-    public function addWebsitesToResult($flag = null): Mage_Rule_Model_Resource_Rule_Collection_Abstract
+    public function addWebsitesToResult(?bool $flag = null): Mage_Rule_Model_Resource_Rule_Collection_Abstract
     {
         $flag ??= true;
         $this->setFlag('add_websites_to_result', $flag);
@@ -116,10 +114,8 @@ abstract class Mage_Rule_Model_Resource_Rule_Collection_Abstract extends Mage_Co
 
     /**
      * Filter collection to only active or inactive rules
-     *
-     * @param int $isActive
      */
-    public function addIsActiveFilter($isActive = 1): Mage_Rule_Model_Resource_Rule_Collection_Abstract
+    public function addIsActiveFilter(int $isActive = 1): Mage_Rule_Model_Resource_Rule_Collection_Abstract
     {
         if (!$this->getFlag('is_active_filter')) {
             $this->addFieldToFilter('is_active', (int) $isActive ? 1 : 0);
@@ -132,11 +128,9 @@ abstract class Mage_Rule_Model_Resource_Rule_Collection_Abstract extends Mage_Co
      * Retrieve correspondent entity information (associations table name, columns names)
      * of rule's associated entity by specified entity type
      *
-     * @param string $entityType
-     *
      * @return AssociatedEntityInfo
      */
-    protected function _getAssociatedEntityInfo($entityType)
+    protected function _getAssociatedEntityInfo(string $entityType)
     {
         if (isset($this->_associatedEntitiesMap[$entityType])) {
             return $this->_associatedEntitiesMap[$entityType];

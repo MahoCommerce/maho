@@ -36,11 +36,10 @@ class Mage_Customer_Model_Address_Config extends Mage_Core_Model_Config_Base
     private array $_defaultType = [];
 
     /**
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      * @return $this
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function setStore($store): static
+    public function setStore(Mage_Core_Model_Store|bool|int|string|null $store): static
     {
         $this->_store = Mage::app()->getStore($store);
         return $this;

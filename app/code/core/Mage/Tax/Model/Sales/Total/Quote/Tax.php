@@ -252,10 +252,9 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
      * We are using price include tax just in case when catalog prices are including tax
      * and customer tax request is same as store tax request
      *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      * @return bool
      */
-    protected function _usePriceIncludeTax($store)
+    protected function _usePriceIncludeTax(Mage_Core_Model_Store|bool|int|string|null $store)
     {
         if ($this->_config->priceIncludesTax($store) || $this->_config->getNeedUsePriceExcludeTax()) {
             return $this->_areTaxRequestsSimilar;

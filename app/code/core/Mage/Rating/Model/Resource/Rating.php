@@ -421,10 +421,9 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Delete ratings by product id
      *
-     * @param int $productId
      * @return $this
      */
-    public function deleteAggregatedRatingsByProductId($productId): static
+    public function deleteAggregatedRatingsByProductId(int $productId): static
     {
         $entityId = $this->getEntityIdByCode(Mage_Rating_Model_Rating::ENTITY_PRODUCT_CODE);
         $adapter  = $this->_getWriteAdapter();

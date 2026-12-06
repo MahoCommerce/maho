@@ -594,10 +594,8 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
 
     /**
      * Determine whether zip-code is required for the country of destination
-     *
-     * @param string|null $countryId
      */
-    public function isZipCodeRequired($countryId = null): bool
+    public function isZipCodeRequired(?string $countryId = null): bool
     {
         return false;
     }

@@ -43,10 +43,9 @@ class Mage_Log_Model_Resource_Log extends Mage_Core_Model_Resource_Db_Abstract
     /**
      * Clean visitors table
      *
-     * @param int $time
      * @return $this
      */
-    protected function _cleanVisitors($time): static
+    protected function _cleanVisitors(int $time): static
     {
         $readAdapter    = $this->_getReadAdapter();
         $writeAdapter   = $this->_getWriteAdapter();
@@ -94,10 +93,9 @@ class Mage_Log_Model_Resource_Log extends Mage_Core_Model_Resource_Db_Abstract
     /**
      * Clean customer table
      *
-     * @param int $time
      * @return $this
      */
-    protected function _cleanCustomers($time): static
+    protected function _cleanCustomers(int $time): static
     {
         $readAdapter    = $this->_getReadAdapter();
         $writeAdapter   = $this->_getWriteAdapter();

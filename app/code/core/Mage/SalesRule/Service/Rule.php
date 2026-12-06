@@ -336,13 +336,13 @@ class Mage_SalesRule_Service_Rule
     {
         if ($coupon->getUsagePerCustomer()) {
             $usage = new \Maho\DataObject();
-            Mage::getResourceModel('salesrule/coupon_usage')->loadByCustomerCoupon($usage, $customerId, $coupon->getId());
+            Mage::getResourceModel('salesrule/coupon_usage')->loadByCustomerCoupon($usage, $customerId, (int) $coupon->getId());
             if ($usage->getCouponId() && $usage->getTimesUsed() >= $coupon->getUsagePerCustomer()) {
                 return true;
             }
         }
         if ($rule->getUsesPerCustomer()) {
-            $ruleCustomer = Mage::getModel('salesrule/rule_customer')->loadByCustomerRule($customerId, $rule->getId());
+            $ruleCustomer = Mage::getModel('salesrule/rule_customer')->loadByCustomerRule($customerId, (int) $rule->getId());
             return $ruleCustomer->getId() && $ruleCustomer->getTimesUsed() >= $rule->getUsesPerCustomer();
         }
         return false;

@@ -30,7 +30,7 @@ class Maho_PrivacyCenter_Model_Export_Reviews extends Maho_PrivacyCenter_Model_E
             return [];
         }
         $reviews = Mage::getResourceModel('review/review_product_collection')
-            ->addCustomerFilter($subject->customerId)
+            ->addCustomerFilter((int) $subject->customerId)
             ->setDateOrder();
         $votes = $this->getVotes(array_map(intval(...), $reviews->getColumnValues('review_id')));
         $data = [];

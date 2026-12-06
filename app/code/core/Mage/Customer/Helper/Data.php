@@ -226,10 +226,8 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve full customer name from provided object
-     *
-     * @param Mage_Newsletter_Model_Subscriber|Mage_Sales_Model_Order|Mage_Sales_Model_Quote $object
      */
-    public function getFullCustomerName($object = null): string
+    public function getFullCustomerName(Mage_Newsletter_Model_Subscriber|Mage_Sales_Model_Order|Mage_Sales_Model_Quote|null $object = null): string
     {
         $name = '';
         if (is_null($object)) {
@@ -557,10 +555,8 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Generate unique token based on customer Id for reset password confirmation link
-     *
-     * @param int $customerId
      */
-    public function generateResetPasswordLinkCustomerId($customerId): string
+    public function generateResetPasswordLinkCustomerId(int $customerId): string
     {
         return Mage::helper('core')->uniqHash();
     }
@@ -983,12 +979,8 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Get validation message that will be displayed to user by VAT validation result object
-     *
-     * @param Mage_Customer_Model_Address $customerAddress
-     * @param bool $customerGroupAutoAssignDisabled
-     * @param \Maho\DataObject $validationResult
      */
-    public function getVatValidationUserMessage($customerAddress, $customerGroupAutoAssignDisabled, $validationResult): \Maho\DataObject
+    public function getVatValidationUserMessage(Mage_Customer_Model_Address $customerAddress, bool $customerGroupAutoAssignDisabled, Maho\DataObject $validationResult): \Maho\DataObject
     {
         $isError = true;
         $customerVatClass = $this->getCustomerVatClass($customerAddress->getCountryId(), $validationResult);
@@ -1041,15 +1033,13 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
      */
     public function getPasswordTimestamp($customerId)
     {
-        return Mage::getResourceModel('customer/customer')->getPasswordTimestamp($customerId);
+        return Mage::getResourceModel('customer/customer')->getPasswordTimestamp((int) $customerId);
     }
 
     /**
      * Create SOAP client based on VAT validation service WSDL
-     *
-     * @param bool $trace
      */
-    protected function _createVatNumberValidationSoapClient($trace = false): \SoapClient
+    protected function _createVatNumberValidationSoapClient(bool $trace = false): \SoapClient
     {
         return new SoapClient(self::VAT_VALIDATION_WSDL_URL, ['trace' => $trace]);
     }

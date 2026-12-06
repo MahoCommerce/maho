@@ -232,11 +232,9 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
     /**
      * Retrieve table name for the entity separated value
      *
-     * @param string $entityName
-     * @param string $valueType
      * @return string
      */
-    public function getValueTable($entityName, $valueType)
+    public function getValueTable(string $entityName, string $valueType)
     {
         return $this->getTable([$entityName, $valueType]);
     }
@@ -244,10 +242,9 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
     /**
      * Get connection by name or type
      *
-     * @param string $connectionName
      * @return Maho\Db\Adapter\AdapterInterface|false
      */
-    protected function _getConnection($connectionName)
+    protected function _getConnection(string $connectionName)
     {
         if (isset($this->_connections[$connectionName])) {
             return $this->_connections[$connectionName];
@@ -263,10 +260,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
         return $this->_connections[$connectionName];
     }
 
-    /**
-     * @param string $connectionName
-     */
-    public function hasConnection($connectionName): bool
+    public function hasConnection(string $connectionName): bool
     {
         return isset($this->_connections[$connectionName]);
     }

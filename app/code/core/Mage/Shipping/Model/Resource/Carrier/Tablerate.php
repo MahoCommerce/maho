@@ -405,10 +405,8 @@ class Mage_Shipping_Model_Resource_Carrier_Tablerate extends Mage_Core_Model_Res
     /**
      * Parse and validate positive decimal value
      * Return false if value is not decimal or is not positive
-     *
-     * @param string $value
      */
-    protected function _parseDecimalValue($value): false|float
+    protected function _parseDecimalValue(string $value): false|float
     {
         if (!is_numeric($value)) {
             return false;

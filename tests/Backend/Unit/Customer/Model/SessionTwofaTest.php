@@ -60,7 +60,7 @@ it('refuses loginById for an enrolled customer instead of bypassing 2FA', functi
     $session = Mage::getSingleton('customer/session');
     $session->logout();
 
-    expect($session->loginById($customer->getId()))->toBeFalse();
+    expect($session->loginById((int) $customer->getId()))->toBeFalse();
     expect($session->isLoggedIn())->toBeFalse();
 });
 

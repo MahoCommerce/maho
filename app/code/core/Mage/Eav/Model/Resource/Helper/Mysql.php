@@ -34,11 +34,8 @@ class Mage_Eav_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_Help
 
     /**
      * Returns columns for select
-     *
-     * @param string $tableAlias
-     * @param string $eavType
      */
-    public function attributeSelectFields($tableAlias, $eavType): string
+    public function attributeSelectFields(string $tableAlias, string $eavType): string
     {
         return '*';
     }
@@ -46,11 +43,9 @@ class Mage_Eav_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_Help
     /**
      * Prepares value fields for unions depend on type
      *
-     * @param string $value
-     * @param string $eavType
      * @return string
      */
-    public function prepareEavAttributeValue($value, $eavType)
+    public function prepareEavAttributeValue(string $value, string $eavType)
     {
         return $value;
     }
@@ -64,10 +59,9 @@ class Mage_Eav_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_Help
      * mode is active, columns from LEFT-JOINed tables (like t_d.value /
      * t_s.value in EAV reads) must be wrapped in an aggregate.
      *
-     * @param string|Maho\Db\Expr $value
      * @return string|Maho\Db\Expr
      */
-    public function wrapForGroupBy($value)
+    public function wrapForGroupBy(Maho\Db\Expr|string $value)
     {
         if ($this->requiresStrictGroupBy()) {
             return new Maho\Db\Expr("MAX($value)");
@@ -93,7 +87,7 @@ class Mage_Eav_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_Help
      * @param array<string, list<Maho\Db\Select>> $selects The selects by backend type
      * @return list<Maho\Db\Select>
      */
-    public function getLoadAttributesSelectGroups($selects): array
+    public function getLoadAttributesSelectGroups(array $selects): array
     {
         $mainGroup  = [];
         foreach ($selects as $selectGroup) {
@@ -104,10 +98,8 @@ class Mage_Eav_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_Help
 
     /**
      * Retrieve 'cast to int' expression
-     *
-     * @param string|Maho\Db\Expr $expression
      */
-    public function getCastToIntExpression($expression): \Maho\Db\Expr
+    public function getCastToIntExpression(Maho\Db\Expr|string $expression): \Maho\Db\Expr
     {
         return new Maho\Db\Expr("CAST($expression AS SIGNED)");
     }

@@ -34,7 +34,7 @@ class Mage_Catalog_Model_Product_Link extends Mage_Core_Model_Abstract
      * Initialize resource
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('catalog/product_link');
     }
@@ -115,10 +115,8 @@ class Mage_Catalog_Model_Product_Link extends Mage_Core_Model_Abstract
 
     /**
      * Save data for product relations
-     *
-     * @param   Mage_Catalog_Model_Product $product
      */
-    public function saveProductRelations($product): static
+    public function saveProductRelations(Mage_Catalog_Model_Product $product): static
     {
         $data = $product->getRelatedLinkData();
         if (!is_null($data)) {
@@ -138,10 +136,9 @@ class Mage_Catalog_Model_Product_Link extends Mage_Core_Model_Abstract
     /**
      * Save grouped product relation links
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return $this
      */
-    public function saveGroupedLinks($product): static
+    public function saveGroupedLinks(Mage_Catalog_Model_Product $product): static
     {
         $data = $product->getGroupedLinkData();
         if (!is_null($data)) {

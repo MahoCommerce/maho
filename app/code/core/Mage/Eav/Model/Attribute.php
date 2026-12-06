@@ -93,10 +93,9 @@ abstract class Mage_Eav_Model_Attribute extends Mage_Eav_Model_Entity_Attribute
     /**
      * Return scope value by key
      *
-     * @param string $key
      * @return mixed
      */
-    protected function _getScopeValue($key)
+    protected function _getScopeValue(string $key)
     {
         $scopeKey = sprintf('scope_%s', $key);
         return $this->getData($scopeKey) ?? $this->getData($key);

@@ -25,7 +25,7 @@ class Mage_Core_Model_Resource_Website_Collection extends Mage_Core_Model_Resour
      * Define resource model
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->setFlag('load_default_website', false);
         $this->_init('core/website');
@@ -34,10 +34,9 @@ class Mage_Core_Model_Resource_Website_Collection extends Mage_Core_Model_Resour
     /**
      * Set flag for load default (admin) website
      *
-     * @param bool $loadDefault
      * @return $this
      */
-    public function setLoadDefault($loadDefault): static
+    public function setLoadDefault(bool $loadDefault): static
     {
         $this->setFlag('load_default_website', (bool) $loadDefault);
         return $this;

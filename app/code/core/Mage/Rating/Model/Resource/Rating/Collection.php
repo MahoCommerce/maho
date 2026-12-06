@@ -19,7 +19,7 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
     protected $_isStoreJoined = false;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('rating/rating');
     }
@@ -58,10 +58,8 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
 
     /**
      * set order by position field
-     *
-     * @param   string $dir
      */
-    public function setPositionOrder($dir = 'ASC'): static
+    public function setPositionOrder(string $dir = 'ASC'): static
     {
         $this->setOrder('main_table.position', $dir);
         return $this;

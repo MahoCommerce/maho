@@ -13,7 +13,7 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Toolbar_Add extends Mage_Adminhtml_
     use Mage_Eav_Block_Adminhtml_EntityTypeUrlTrait;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->setTemplate('eav/attribute/set/toolbar/add.phtml');
     }

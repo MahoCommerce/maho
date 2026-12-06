@@ -21,7 +21,7 @@ declare(strict_types=1);
 class Mage_Directory_Model_Region extends Mage_Core_Model_Abstract
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('directory/region');
     }
@@ -54,11 +54,9 @@ class Mage_Directory_Model_Region extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param string $name
-     * @param string $countryId
      * @return $this
      */
-    public function loadByName($name, $countryId): static
+    public function loadByName(string $name, string $countryId): static
     {
         $this->_getResource()->loadByName($this, $name, $countryId);
         return $this;

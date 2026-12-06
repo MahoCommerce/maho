@@ -124,12 +124,11 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
     /**
      * Return model instance
      *
-     * @param string $className
      * @param array<mixed> $arguments the argument of the model constructor
      * @return Mage_Core_Model_Abstract|false
      */
     #[\Deprecated(message: 'use Mage::getSingleton()')]
-    protected function _getSingletonModel($className, $arguments = [])
+    protected function _getSingletonModel(string $className, array $arguments = [])
     {
         return Mage::getSingleton($className, $arguments);
     }
@@ -552,10 +551,9 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
     /**
      * Remove row size depends on page layout
      *
-     * @param string $pageLayout
      * @return $this
      */
-    public function removeColumnCountLayoutDepend($pageLayout): static
+    public function removeColumnCountLayoutDepend(string $pageLayout): static
     {
         if (isset($this->_columnCountLayoutDepend[$pageLayout])) {
             unset($this->_columnCountLayoutDepend[$pageLayout]);

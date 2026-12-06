@@ -23,8 +23,6 @@ interface Mage_Catalog_Helper_Product_Url_Rewrite_Interface
 
     /**
      * Prepare url rewrite left join statement for given select instance and store_id parameter.
-     *
-     * @param int $storeId
      */
-    public function joinTableToSelect(\Maho\Db\Select $select, $storeId): Mage_Catalog_Helper_Product_Url_Rewrite_Interface;
+    public function joinTableToSelect(\Maho\Db\Select $select, int $storeId): Mage_Catalog_Helper_Product_Url_Rewrite_Interface;
 }

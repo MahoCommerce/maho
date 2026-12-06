@@ -129,11 +129,7 @@ abstract class Mage_CatalogIndex_Model_Indexer_Abstract extends Mage_Core_Model_
         return [];
     }
 
-    /**
-     * @param int $productId
-     * @param int $storeId
-     */
-    public function cleanup($productId, $storeId = null): void
+    public function cleanup(int $productId, ?int $storeId = null): void
     {
         $this->_getResource()->cleanup($productId, $storeId);
     }

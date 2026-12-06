@@ -104,11 +104,10 @@ class Mage_Eav_Model_Entity_Setup extends Mage_Core_Model_Resource_Setup
      *
      * If already exists updates the entity type with params data
      *
-     * @param string $code
      * @param EntityDefinition $params
      * @return $this
      */
-    public function addEntityType($code, array $params): static
+    public function addEntityType(string $code, array $params): static
     {
         $data = [
             'entity_type_code'              => $code,
@@ -335,13 +334,11 @@ class Mage_Eav_Model_Entity_Setup extends Mage_Core_Model_Resource_Setup
     /**
      * Set Default Attribute Set to Entity Type
      *
-     * @param string $entityType
-     * @param string $attributeSet
      * @return $this
      * @throws Mage_Core_Exception
      * @throws Mage_Eav_Exception
      */
-    public function setDefaultSetToEntityType($entityType, $attributeSet = 'Default'): static
+    public function setDefaultSetToEntityType(string $entityType, string $attributeSet = 'Default'): static
     {
         $entityTypeId = $this->getEntityTypeId($entityType);
         $setId        = $this->getAttributeSetId($entityTypeId, $attributeSet);
@@ -352,11 +349,10 @@ class Mage_Eav_Model_Entity_Setup extends Mage_Core_Model_Resource_Setup
     /**
      * Get identifiers of all attribute sets
      *
-     * @param int $entityTypeId
      * @return list<int|string>
      * @throws Mage_Core_Exception
      */
-    public function getAllAttributeSetIds($entityTypeId = null): array
+    public function getAllAttributeSetIds(?int $entityTypeId = null): array
     {
         $select = $this->_conn->select()
             ->from($this->getTable('eav/attribute_set'), 'attribute_set_id');
@@ -1179,7 +1175,7 @@ class Mage_Eav_Model_Entity_Setup extends Mage_Core_Model_Resource_Setup
      * @param array<string, EntityDefinition>|null $entities
      * @return $this
      */
-    public function installEntities($entities = null): static
+    public function installEntities(?array $entities = null): static
     {
         $this->cleanCache();
 

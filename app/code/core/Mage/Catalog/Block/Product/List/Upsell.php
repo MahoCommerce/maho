@@ -46,7 +46,7 @@ class Mage_Catalog_Block_Product_List_Upsell extends Mage_Catalog_Block_Product_
         if ($this->isModuleEnabled('Mage_Checkout', 'catalog')) {
             Mage::getResourceSingleton('checkout/cart')->addExcludeProductFilter(
                 $this->_itemCollection,
-                Mage::getSingleton('checkout/session')->getQuoteId(),
+                (int) Mage::getSingleton('checkout/session')->getQuoteId(),
             );
 
             $this->_addProductAttributesAndPrices($this->_itemCollection);

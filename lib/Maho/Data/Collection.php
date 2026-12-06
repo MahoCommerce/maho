@@ -139,7 +139,7 @@ class Collection implements IteratorAggregate, Countable
      * @param string|list<string> $field
      * @return DataObject|array<int, DataObject|array{field: string, value: mixed, is_and: bool, callback: callable, is_inverted: bool}>|null
      */
-    public function getFilter($field)
+    public function getFilter(array|string $field)
     {
         if (is_array($field)) {
             // empty array: get all filters
@@ -189,10 +189,8 @@ class Collection implements IteratorAggregate, Countable
 
     /**
      * Get current collection page
-     *
-     * @param  int $displacement
      */
-    public function getCurPage($displacement = 0): int
+    public function getCurPage(int $displacement = 0): int
     {
         if ($this->_curPage + $displacement <= 1) {
             return 1;
@@ -611,7 +609,7 @@ class Collection implements IteratorAggregate, Countable
      * @param list<string> $arrRequiredFields
      * @return array{totalRecords: int, items: list<array<array-key, mixed>>}|array<array-key, array<array-key, mixed>>
      */
-    public function toArray($arrRequiredFields = [])
+    public function toArray(array $arrRequiredFields = [])
     {
         $arrItems = [];
         $arrItems['totalRecords'] = $this->getSize();
@@ -676,11 +674,9 @@ class Collection implements IteratorAggregate, Countable
      * return items hash
      * array($value => $label)
      *
-     * @param   string $valueField
-     * @param   string $labelField
      * @return  array<array-key, mixed>
      */
-    protected function _toOptionHash($valueField = 'id', $labelField = 'name'): array
+    protected function _toOptionHash(string $valueField = 'id', string $labelField = 'name'): array
     {
         $res = [];
         foreach ($this as $item) {
@@ -725,10 +721,9 @@ class Collection implements IteratorAggregate, Countable
     }
 
     /**
-     * @param string $key
      * @return $this
      */
-    public function setCacheKey($key): static
+    public function setCacheKey(string $key): static
     {
         $this->_cacheKey = $key;
         return $this;
@@ -746,7 +741,7 @@ class Collection implements IteratorAggregate, Countable
      * @param list<string> $tags
      * @return $this
      */
-    public function setCacheTags($tags): static
+    public function setCacheTags(array $tags): static
     {
         $this->_cacheTags = $tags;
         return $this;
@@ -768,10 +763,9 @@ class Collection implements IteratorAggregate, Countable
     /**
      * Retrieve Flag
      *
-     * @param string $flag
      * @return mixed
      */
-    public function getFlag($flag)
+    public function getFlag(string $flag)
     {
         return $this->_flags[$flag] ?? null;
     }
@@ -791,10 +785,8 @@ class Collection implements IteratorAggregate, Countable
 
     /**
      * Has Flag
-     *
-     * @param string $flag
      */
-    public function hasFlag($flag): bool
+    public function hasFlag(string $flag): bool
     {
         return array_key_exists($flag, $this->_flags);
     }

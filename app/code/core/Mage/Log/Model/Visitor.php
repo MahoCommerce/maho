@@ -58,7 +58,7 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
      * Object initialization
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('log/visitor');
         if ($this->_logCondition->isVisitorLoggingDisabled()) {
@@ -175,11 +175,10 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
      *
      * Used in event "controller_action_predispatch"
      *
-     * @param \Maho\Event\Observer $observer
      * @return  $this
      */
     #[Maho\Config\Observer('controller_action_predispatch', area: 'frontend', type: 'singleton')]
-    public function initByRequest($observer): static
+    public function initByRequest(Maho\Event\Observer $observer): static
     {
         if ($this->_skipRequestLogging || $this->isModuleIgnored($observer)
             || $this->_session->getSessionId() === false
@@ -220,11 +219,10 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
      *
      * Used in event "controller_action_postdispatch"
      *
-     * @param \Maho\Event\Observer $observer
      * @return  $this
      */
     #[Maho\Config\Observer('controller_action_postdispatch', area: 'frontend', type: 'singleton')]
-    public function saveByRequest($observer): static
+    public function saveByRequest(Maho\Event\Observer $observer): static
     {
         if ($this->_skipRequestLogging || $this->isModuleIgnored($observer)
             || $this->_session->getSessionId() === false
@@ -248,11 +246,10 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
      *
      * Used in event "customer_login"
      *
-     * @param \Maho\Event\Observer $observer
      * @return  $this
      */
     #[Maho\Config\Observer('customer_login', area: 'frontend', type: 'singleton')]
-    public function bindCustomerLogin($observer): static
+    public function bindCustomerLogin(Maho\Event\Observer $observer): static
     {
         /** @var Mage_Customer_Model_Customer $customer */
         $customer = $observer->getEvent()->getCustomer();
@@ -276,11 +273,10 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
      *
      * Used in event "customer_logout"
      *
-     * @param \Maho\Event\Observer $observer
      * @return  $this
      */
     #[Maho\Config\Observer('customer_logout', area: 'frontend', type: 'singleton')]
-    public function bindCustomerLogout($observer): static
+    public function bindCustomerLogout(Maho\Event\Observer $observer): static
     {
         if ($this->getCustomerId() && $observer->getEvent()->getCustomer()) {
             $this->setDoCustomerLogout();
@@ -289,11 +285,10 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param \Maho\Event\Observer $observer
      * @return $this
      */
     #[Maho\Config\Observer('sales_quote_save_after', area: 'frontend', type: 'singleton')]
-    public function bindQuoteCreate($observer): static
+    public function bindQuoteCreate(Maho\Event\Observer $observer): static
     {
         /** @var Mage_Sales_Model_Quote $quote */
         $quote = $observer->getEvent()->getQuote();
@@ -307,11 +302,10 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param \Maho\Event\Observer $observer
      * @return $this
      */
     #[Maho\Config\Observer('checkout_quote_destroy', area: 'frontend', type: 'singleton')]
-    public function bindQuoteDestroy($observer): static
+    public function bindQuoteDestroy(Maho\Event\Observer $observer): static
     {
         /** @var Mage_Sales_Model_Quote $quote */
         $quote = $observer->getEvent()->getQuote();
@@ -323,10 +317,9 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
 
     /**
      * Methods for research (depends from customer online admin section)
-     * @param \Maho\DataObject $data
      * @return $this
      */
-    public function addIpData($data): static
+    public function addIpData(Maho\DataObject $data): static
     {
         $ipData = [];
         $data->setIpData($ipData);
@@ -334,10 +327,9 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param \Maho\DataObject $data
      * @return $this
      */
-    public function addCustomerData($data): static
+    public function addCustomerData(Maho\DataObject $data): static
     {
         $customerId = $data->getCustomerId();
         if ((int) $customerId <= 0) {
@@ -354,10 +346,9 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param \Maho\DataObject $data
      * @return $this
      */
-    public function addQuoteData($data): static
+    public function addQuoteData(Maho\DataObject $data): static
     {
         $quoteId = $data->getQuoteId();
         if ((int) $quoteId <= 0) {

@@ -142,10 +142,9 @@ abstract class Mage_Adminhtml_Block_System_Config_Form_Field_Array_Abstract exte
     /**
      * Render array cell for JavaScript template
      *
-     * @param string $columnName
      * @return string
      */
-    protected function _renderCellTemplate($columnName)
+    protected function _renderCellTemplate(string $columnName)
     {
         if (empty($this->_columns[$columnName])) {
             throw new Exception('Wrong column name specified.');

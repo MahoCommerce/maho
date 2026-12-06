@@ -32,7 +32,7 @@ class Mage_Customer_Model_Resource_Form_Attribute_Collection extends Mage_Eav_Mo
     protected $_entityTypeCode = 'customer';
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->_init('eav/attribute', 'customer/form_attribute');

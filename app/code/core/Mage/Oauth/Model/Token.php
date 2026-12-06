@@ -42,7 +42,7 @@ class Mage_Oauth_Model_Token extends Mage_Core_Model_Abstract
      * Initialize resource model
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('oauth/token');
     }
@@ -163,11 +163,9 @@ class Mage_Oauth_Model_Token extends Mage_Core_Model_Abstract
 
     /**
      * Get string representation of token
-     *
-     * @param string $format
      */
     #[\Override]
-    public function toString($format = ''): string
+    public function toString(string $format = ''): string
     {
         return http_build_query(['oauth_token' => $this->getToken(), 'oauth_token_secret' => $this->getSecret()]);
     }

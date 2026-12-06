@@ -155,11 +155,9 @@ class Mage_Core_Model_Resource_Setup
     /**
      * Add table placeholder/table name relation
      *
-     * @param string $tableName
-     * @param string $realTableName
      * @return $this
      */
-    public function setTable($tableName, $realTableName): static
+    public function setTable(string $tableName, string $realTableName): static
     {
         $this->_tables[$tableName] = $realTableName;
         return $this;
@@ -474,10 +472,9 @@ class Mage_Core_Model_Resource_Setup
     /**
      * Run data install scripts
      *
-     * @param string $newVersion
      * @return $this
      */
-    protected function _installData($newVersion): static
+    protected function _installData(string $newVersion): static
     {
         $oldVersion = $this->_modifyResourceDb(self::TYPE_DATA_INSTALL, '', $newVersion);
         $this->_modifyResourceDb(self::TYPE_DATA_UPGRADE, $oldVersion, $newVersion);
@@ -504,10 +501,9 @@ class Mage_Core_Model_Resource_Setup
     /**
      * Run resource installation file
      *
-     * @param string $newVersion
      * @return $this
      */
-    protected function _installResourceDb($newVersion): static
+    protected function _installResourceDb(string $newVersion): static
     {
         $oldVersion = $this->_modifyResourceDb(self::TYPE_DB_INSTALL, '', $newVersion);
         $this->_modifyResourceDb(self::TYPE_DB_UPGRADE, $oldVersion, $newVersion);
@@ -550,7 +546,7 @@ class Mage_Core_Model_Resource_Setup
      * @param string $version existing resource version
      * @return $this
      */
-    protected function _uninstallResourceDb($version): static
+    protected function _uninstallResourceDb(string $version): static
     {
         $this->_modifyResourceDb(self::TYPE_DB_UNINSTALL, $version, '');
         return $this;
@@ -888,10 +884,8 @@ class Mage_Core_Model_Resource_Setup
 
     /**
      * Check is table exists
-     *
-     * @param string $table
      */
-    public function tableExists($table): bool
+    public function tableExists(string $table): bool
     {
         if (str_contains($table, '/')) {
             $table = $this->getTable($table);
@@ -919,11 +913,10 @@ class Mage_Core_Model_Resource_Setup
     /**
      * Delete config field values
      *
-     * @param string $path
      * @param string $scope (default|stores|websites|config)
      * @return $this
      */
-    public function deleteConfigData($path, $scope = null): static
+    public function deleteConfigData(string $path, ?string $scope = null): static
     {
         $where = ['path = ?' => $path];
         if (!is_null($scope)) {

@@ -14,7 +14,7 @@ class Mage_Core_Model_Resource_Design_Collection extends Mage_Core_Model_Resourc
      * Core Design resource collection
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('core/design');
     }
@@ -36,10 +36,9 @@ class Mage_Core_Model_Resource_Design_Collection extends Mage_Core_Model_Resourc
     /**
      * Add date filter to collection
      *
-     * @param null|int|string|DateTime $date
      * @return $this
      */
-    public function addDateFilter($date = null): static
+    public function addDateFilter(DateTime|int|string|null $date = null): static
     {
         if (is_null($date)) {
             // date_from/date_to are admin-entered as store-local — compare in store TZ

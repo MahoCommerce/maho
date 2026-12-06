@@ -48,10 +48,9 @@ class Mage_Tax_Model_Resource_Calculation_Rate extends Mage_Core_Model_Resource_
     /**
      * Check if this rate exists in rule
      *
-     * @param int $rateId
      * @return list<DbValue>
      */
-    public function isInRule($rateId): array
+    public function isInRule(int $rateId): array
     {
         $adapter = $this->_getReadAdapter();
         $select  = $adapter->select()

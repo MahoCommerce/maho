@@ -201,10 +201,8 @@ class Mage_ImportExport_Model_Import_Uploader extends Mage_Core_Model_File_Uploa
 
     /**
      * Returns file MIME type by extension
-     *
-     * @param string $ext
      */
-    protected function _getMimeTypeByExt($ext): string
+    protected function _getMimeTypeByExt(string $ext): string
     {
         if (array_key_exists($ext, $this->_allowedMimeTypes)) {
             return $this->_allowedMimeTypes[$ext];

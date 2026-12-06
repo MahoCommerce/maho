@@ -265,10 +265,8 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
 
     /**
      * Check customer by id
-     *
-     * @param int $customerId
      */
-    public function checkCustomerId($customerId): bool
+    public function checkCustomerId(int $customerId): bool
     {
         $adapter = $this->_getReadAdapter();
         $bind    = ['entity_id' => (int) $customerId];
@@ -287,10 +285,9 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
     /**
      * Get customer website id
      *
-     * @param int $customerId
      * @return string
      */
-    public function getWebsiteId($customerId)
+    public function getWebsiteId(int $customerId)
     {
         $adapter = $this->_getReadAdapter();
         $bind    = ['entity_id' => (int) $customerId];
@@ -360,10 +357,9 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
      * Get password created at timestamp for a customer by id
      * If attribute password_created_at is empty, return created_at timestamp
      *
-     * @param int $customerId
      * @return int|false
      */
-    public function getPasswordTimestamp($customerId)
+    public function getPasswordTimestamp(int $customerId)
     {
         $field = $this->_getReadAdapter()->getIfNullSql('t2.value', 't0.created_at');
         $select = $this->_getReadAdapter()->select()
@@ -391,10 +387,9 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
     /**
      * Get email by customer ID.
      *
-     * @param int $customerId
      * @return string|false
      */
-    public function getEmail($customerId)
+    public function getEmail(int $customerId)
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getEntityTable(), 'email')

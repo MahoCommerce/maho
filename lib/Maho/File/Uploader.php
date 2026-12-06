@@ -356,12 +356,10 @@ class Uploader
     /**
      * Add validation callback model for us in self::_validateFile()
      *
-     * @param string $callbackName
-     * @param object $callbackObject
      * @param string $callbackMethod    Method name of $callbackObject. It must
      *                                  have interface (string $tmpFilePath)
      */
-    public function addValidateCallback($callbackName, $callbackObject, $callbackMethod): static
+    public function addValidateCallback(string $callbackName, object $callbackObject, string $callbackMethod): static
     {
         $this->_validateCallbacks[$callbackName] = [
             'object' => $callbackObject,
@@ -373,10 +371,9 @@ class Uploader
     /**
      * Delete validation callback model for us in self::_validateFile()
      *
-     * @param string $callbackName
      * @access public
      */
-    public function removeValidateCallback($callbackName): static
+    public function removeValidateCallback(string $callbackName): static
     {
         if (isset($this->_validateCallbacks[$callbackName])) {
             unset($this->_validateCallbacks[$callbackName]);
@@ -518,7 +515,7 @@ class Uploader
      *
      * @param array<string> $mimeTypes
      */
-    public function setValidMimeTypes($mimeTypes = []): static
+    public function setValidMimeTypes(array $mimeTypes = []): static
     {
         $this->_validMimeTypes = [];
         foreach ((array) $mimeTypes as $mimeType) {
@@ -529,10 +526,8 @@ class Uploader
 
     /**
      * Check if specified extension is allowed
-     *
-     * @param string $extension
      */
-    public function checkAllowedExtension($extension): bool
+    public function checkAllowedExtension(string $extension): bool
     {
         if (!is_array($this->_allowedExtensions) || empty($this->_allowedExtensions)) {
             return true;

@@ -105,10 +105,8 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
 
     /**
      * Declaring layout direct output flag
-     *
-     * @param   bool $flag
      */
-    public function setDirectOutput($flag): static
+    public function setDirectOutput(bool $flag): static
     {
         $this->_directOutput = $flag;
         return $this;
@@ -168,10 +166,8 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
 
     /**
      * Create layout blocks hierarchy from layout xml configuration
-     *
-     * @param Mage_Core_Model_Layout_Element|\Maho\Simplexml\Element|null $parent
      */
-    public function generateBlocks($parent = null): void
+    public function generateBlocks(?Maho\Simplexml\Element $parent = null): void
     {
         if (empty($parent)) {
             $parent = $this->getNode();
@@ -204,11 +200,9 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
     /**
      * Add block object to layout based on xml node data
      *
-     * @param \Maho\Simplexml\Element $node
-     * @param Mage_Core_Model_Layout_Element $parent
      * @return $this
      */
-    protected function _generateBlock($node, $parent): static
+    protected function _generateBlock(Maho\Simplexml\Element $node, Mage_Core_Model_Layout_Element $parent): static
     {
         if (!empty($node['class'])) {
             $className = (string) $node['class'];
@@ -268,11 +262,9 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
     }
 
     /**
-     * @param \Maho\Simplexml\Element $node
-     * @param Mage_Core_Model_Layout_Element $parent
      * @return $this
      */
-    protected function _generateAction($node, $parent): static
+    protected function _generateAction(Maho\Simplexml\Element $node, Mage_Core_Model_Layout_Element $parent): static
     {
         if (isset($node['ifconfig']) && ($configPath = (string) $node['ifconfig'])) {
             if (!Mage::getStoreConfigFlag($configPath)) {
@@ -452,11 +444,9 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
     /**
      * Add a block to registry, create new object if needed
      *
-     * @param string|Mage_Core_Block_Abstract $block
-     * @param string $blockName
      * @return Mage_Core_Block_Abstract
      */
-    public function addBlock($block, $blockName): \Mage_Core_Block_Abstract|false
+    public function addBlock(Mage_Core_Block_Abstract|string $block, string $blockName): \Mage_Core_Block_Abstract|false
     {
         return $this->createBlock($block, $blockName);
     }
@@ -516,10 +506,9 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
     }
 
     /**
-     * @param string $blockName
      * @return $this
      */
-    public function removeOutputBlock($blockName): static
+    public function removeOutputBlock(string $blockName): static
     {
         unset($this->_output[$blockName]);
         return $this;

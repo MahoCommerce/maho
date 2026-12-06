@@ -68,10 +68,9 @@ class Mage_Core_Model_Message_Collection
     /**
      * Get first even message by identifier
      *
-     * @param string $identifier
      * @return Mage_Core_Model_Message_Abstract|void
      */
-    public function getMessageByIdentifier($identifier)
+    public function getMessageByIdentifier(string $identifier)
     {
         foreach ($this->_messages as $messages) {
             foreach ($messages as $message) {
@@ -100,10 +99,7 @@ class Mage_Core_Model_Message_Collection
         return $this;
     }
 
-    /**
-     * @param string $identifier
-     */
-    public function deleteMessageByIdentifier($identifier): void
+    public function deleteMessageByIdentifier(string $identifier): void
     {
         foreach ($this->_messages as $type => $messages) {
             foreach ($messages as $id => $message) {

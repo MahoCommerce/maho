@@ -25,7 +25,7 @@ class Mage_Adminhtml_Block_Review_Rating_Summary extends Mage_Adminhtml_Block_Te
         if (!$this->getRatingCollection()) {
             $ratingCollection = Mage::getModel('rating/rating_option_vote')
                 ->getResourceCollection()
-                ->setReviewFilter($this->getReviewId())
+                ->setReviewFilter((int) $this->getReviewId())
                 ->addRatingInfo()
                 ->load();
             $this->setRatingCollection(($ratingCollection->getSize()) ? $ratingCollection : false);

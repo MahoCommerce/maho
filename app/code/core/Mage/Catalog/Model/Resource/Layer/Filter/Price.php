@@ -57,10 +57,9 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Price extends Mage_Core_Model_Res
     /**
      * Retrieve clean select with joined price index table
      *
-     * @param Mage_Catalog_Model_Layer_Filter_Price $filter
      * @return Maho\Db\Select
      */
-    protected function _getSelect($filter)
+    protected function _getSelect(Mage_Catalog_Model_Layer_Filter_Price $filter)
     {
         $collection = $filter->getLayer()->getProductCollection();
         $collection->addPriceData($filter->getCustomerGroupId(), $filter->getWebsiteId());
@@ -156,12 +155,8 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Price extends Mage_Core_Model_Res
 
     /**
      * Get comparing value sql part
-     *
-     * @param float $price
-     * @param Mage_Catalog_Model_Layer_Filter_Price $filter
-     * @param bool $decrease
      */
-    protected function _getComparingValue($price, $filter, $decrease = true): string
+    protected function _getComparingValue(float $price, Mage_Catalog_Model_Layer_Filter_Price $filter, bool $decrease = true): string
     {
         $currencyRate = $filter->getLayer()->getProductCollection()->getCurrencyRate();
         if ($decrease) {
@@ -297,10 +292,9 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Price extends Mage_Core_Model_Res
     /**
      * Apply price range filter to product collection
      *
-     * @param Mage_Catalog_Model_Layer_Filter_Price $filter
      * @return $this
      */
-    public function applyPriceRange($filter): static
+    public function applyPriceRange(Mage_Catalog_Model_Layer_Filter_Price $filter): static
     {
         $interval = $filter->getInterval();
         if (!$interval) {

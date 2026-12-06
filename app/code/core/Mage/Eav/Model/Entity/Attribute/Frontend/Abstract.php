@@ -174,10 +174,9 @@ abstract class Mage_Eav_Model_Entity_Attribute_Frontend_Abstract implements Mage
     /**
      * Reireive config field
      *
-     * @param string $fieldName
      * @return mixed
      */
-    public function getConfigField($fieldName)
+    public function getConfigField(string $fieldName)
     {
         return $this->getAttribute()->getData('frontend_' . $fieldName);
     }

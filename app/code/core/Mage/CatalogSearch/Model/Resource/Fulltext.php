@@ -913,12 +913,9 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
     /**
      * Save Product index
      *
-     * @param int $productId
-     * @param int $storeId
-     * @param string $index
      * @return $this
      */
-    protected function _saveProductIndex($productId, $storeId, $index): static
+    protected function _saveProductIndex(int $productId, int $storeId, string $index): static
     {
         if ($this->_engine) {
             $this->_engine->saveEntityIndex($productId, $storeId, $index);

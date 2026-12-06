@@ -11,16 +11,15 @@
 class Mage_Reports_Model_Resource_Review_Collection extends Mage_Review_Model_Resource_Review_Collection
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('review/review');
     }
 
     /**
-     * @param string|int $productId
      * @return $this
      */
-    public function addProductFilter($productId): static
+    public function addProductFilter(int|string $productId): static
     {
         $this->addFieldToFilter('entity_pk_value', ['eq' => (int) $productId]);
 

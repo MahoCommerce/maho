@@ -58,7 +58,7 @@ class Mage_Weee_Model_Tax extends Mage_Core_Model_Abstract
      * Initialize resource
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('weee/tax');
     }
@@ -242,16 +242,15 @@ class Mage_Weee_Model_Tax extends Mage_Core_Model_Abstract
     /**
      * Get discount percentage for a product
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return int
      */
-    protected function _getDiscountPercentForProduct($product): int|float
+    protected function _getDiscountPercentForProduct(Mage_Catalog_Model_Product $product): int|float
     {
         $website = Mage::app()->getStore()->getWebsiteId();
         $group = $product->getCustomerGroupId() ?? Mage::helper('customer')->getCurrentGroupId();
         $key = implode('-', [$website, $group, $product->getId()]);
         $this->_productDiscounts[$key] ??= (int) $this->getResource()
-            ->getProductDiscountPercent($product->getId(), $website, $group);
+            ->getProductDiscountPercent((int) $product->getId(), $website, $group);
         $value = $this->_productDiscounts[$key];
         if ($value) {
             return 100 - min(100, max(0, $value));

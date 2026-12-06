@@ -75,7 +75,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
     protected $_errorInfos = null;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('sales/quote_item');
         $this->_errorInfos = Mage::getModel('sales/status_list');
@@ -554,10 +554,9 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
     /**
      *Remove option from item options
      *
-     * @param string $code
      * @return $this
      */
-    public function removeOption($code): static
+    public function removeOption(string $code): static
     {
         $option = $this->getOptionByCode($code);
         if ($option) {
@@ -569,10 +568,9 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
     /**
      * Register option code
      *
-     * @param   Mage_Sales_Model_Quote_Item_Option $option
      * @return  $this
      */
-    protected function _addOptionCode($option): static
+    protected function _addOptionCode(Mage_Sales_Model_Quote_Item_Option $option): static
     {
         if (!isset($this->_optionsByCode[$option->getCode()])) {
             $this->_optionsByCode[$option->getCode()] = $option;
@@ -701,10 +699,9 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
     /**
      * Sets flag, whether this quote item has some error associated with it.
      *
-     * @param bool $flag
      * @return $this
      */
-    protected function _setHasError($flag)
+    protected function _setHasError(bool $flag)
     {
         return $this->setData('has_error', $flag);
     }

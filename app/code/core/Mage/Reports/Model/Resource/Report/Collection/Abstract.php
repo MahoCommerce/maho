@@ -191,10 +191,9 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
     /**
      * Set apply filters flag
      *
-     * @param bool $flag
      * @return $this
      */
-    public function setApplyFilters($flag): static
+    public function setApplyFilters(bool $flag): static
     {
         $this->_applyFilters = $flag;
         return $this;
@@ -203,10 +202,9 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
     /**
      * Getter/Setter for isTotals
      *
-     * @param null|bool $flag
      * @return $this|bool
      */
-    public function isTotals($flag = null)
+    public function isTotals(?bool $flag = null)
     {
         if (is_null($flag)) {
             return $this->_isTotals;
@@ -218,10 +216,9 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
     /**
      * Getter/Setter for isSubTotals
      *
-     * @param null|bool $flag
      * @return $this|bool
      */
-    public function isSubTotals($flag = null)
+    public function isSubTotals(?bool $flag = null)
     {
         if (is_null($flag)) {
             return $this->_isSubTotals;

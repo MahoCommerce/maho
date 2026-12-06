@@ -33,7 +33,7 @@ describe('Configurable Setup, Read', function (): void {
             $this->markTestSkipped("No configurable product found for SKU {$sku}");
         }
 
-        $configProduct = array_values($configurable)[0];
+        $configProduct = array_first($configurable);
         $productId = $configProduct['id'];
 
         $read = apiGet("/api/rest/v2/products/{$productId}/configurable");
@@ -81,7 +81,7 @@ describe('Configurable Setup, Child Management', function (): void {
             $this->markTestSkipped("No configurable product found for SKU {$sku}");
         }
 
-        $configId = array_values($configurable)[0]['id'];
+        $configId = array_first($configurable)['id'];
 
         // Read current children
         $before = apiGet("/api/rest/v2/products/{$configId}/configurable");
@@ -123,7 +123,7 @@ describe('Configurable Setup, Child Management', function (): void {
         $final = apiGet("/api/rest/v2/products/{$configId}/configurable");
         $finalData = getItems($final);
         expect($finalData[0]['childProductIds'])->not->toContain($childId)
-            ->and(Mage::getResourceSingleton('catalog/product_type_configurable')->getChildrenIds($configId, false)[0])
+            ->and(Mage::getResourceSingleton('catalog/product_type_configurable')->getChildrenIds((int) $configId, false)[0])
             ->not->toHaveKey($childId);
     });
 

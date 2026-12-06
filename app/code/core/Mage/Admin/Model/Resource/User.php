@@ -375,11 +375,9 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
     /**
      * Save user extra data
      *
-     * @param Mage_Core_Model_Abstract $object
-     * @param string $data
      * @return $this
      */
-    public function saveExtra($object, $data): static
+    public function saveExtra(Mage_Core_Model_Abstract $object, string $data): static
     {
         if ($object->getId()) {
             $this->_getWriteAdapter()->update(
@@ -396,11 +394,9 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
      * Make each session of the user build its ACL again on its next request. A $flag that is not 0
      * gives the user a new ACL version (see bumpAclVersion()). A $flag of 0 clears the reload_acl_flag.
      *
-     * @param Mage_Core_Model_Abstract $object
-     * @param int|bool $flag
      * @return $this
      */
-    public function saveReloadAclFlag($object, $flag): static
+    public function saveReloadAclFlag(Mage_Core_Model_Abstract $object, bool|int $flag): static
     {
         $userId = (int) $object->getId();
         if ($userId <= 0) {

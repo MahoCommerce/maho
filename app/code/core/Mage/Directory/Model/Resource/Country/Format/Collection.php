@@ -14,7 +14,7 @@
 class Mage_Directory_Model_Resource_Country_Format_Collection extends Mage_Core_Model_Resource_Db_Collection_Abstract
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('directory/country_format');
     }
@@ -22,10 +22,9 @@ class Mage_Directory_Model_Resource_Country_Format_Collection extends Mage_Core_
     /**
      * Set country filter
      *
-     * @param string|Mage_Directory_Model_Country $country
      * @return $this
      */
-    public function setCountryFilter($country)
+    public function setCountryFilter(Mage_Directory_Model_Country|string $country)
     {
         if ($country instanceof Mage_Directory_Model_Country) {
             $countryId = $country->getId();

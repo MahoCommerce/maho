@@ -257,6 +257,9 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Product_Wishlist extends
         return Mage::helper('customersegmentation')->__('Wishlist') . ':' . ' ' . $attributeName;
     }
 
+    /**
+     * @param string $format
+     */
     #[\Override]
     public function asString($format = ''): string
     {

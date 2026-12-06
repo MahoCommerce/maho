@@ -56,10 +56,9 @@ abstract class Mage_Core_Model_Resource_Abstract
     /**
      * Subscribe some callback to transaction commit
      *
-     * @param callable $callback
      * @return $this
      */
-    public function addCommitCallback($callback): static
+    public function addCommitCallback(callable $callback): static
     {
         $adapterKey = spl_object_id($this->_getWriteAdapter());
         self::$_commitCallbacks[$adapterKey][] = $callback;
@@ -128,10 +127,9 @@ abstract class Mage_Core_Model_Resource_Abstract
     /**
      * Convert internal date to UNIX timestamp
      *
-     * @param string $str
      * @return int
      */
-    public function mktime($str)
+    public function mktime(string $str)
     {
         return strtotime($str);
     }

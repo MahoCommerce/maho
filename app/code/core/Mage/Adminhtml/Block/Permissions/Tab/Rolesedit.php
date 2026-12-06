@@ -71,7 +71,7 @@ class Mage_Adminhtml_Block_Permissions_Tab_Rolesedit extends Mage_Adminhtml_Bloc
 
         $resources = Mage::getModel('admin/roles')->getResourcesList();
 
-        $rules = Mage::getResourceModel('admin/rules_collection')->getByRoles($rid)->load();
+        $rules = Mage::getResourceModel('admin/rules_collection')->getByRoles((int) $rid)->load();
 
         $selrids = [];
 

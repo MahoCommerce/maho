@@ -39,11 +39,10 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Default extends Mage_Cat
     /**
      * Set Product Type code
      *
-     * @param string $typeCode
      * @return $this
      */
     #[\Override]
-    public function setTypeId($typeCode): static
+    public function setTypeId(string $typeCode): static
     {
         $this->_typeId = $typeCode;
         return $this;
@@ -66,11 +65,10 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Default extends Mage_Cat
     /**
      * Set Product Type Composite flag
      *
-     * @param bool $flag
      * @return $this
      */
     #[\Override]
-    public function setIsComposite($flag): static
+    public function setIsComposite(bool $flag): static
     {
         $this->_isComposite = (bool) $flag;
         return $this;
@@ -639,11 +637,10 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Default extends Mage_Cat
     /**
      * Retrieve temporary index table name
      *
-     * @param string $table
      * @return string
      */
     #[\Override]
-    public function getIdxTable($table = null)
+    public function getIdxTable(?string $table = null)
     {
         if ($this->useIdxTable()) {
             return $this->getTable('catalog/product_price_indexer_idx');

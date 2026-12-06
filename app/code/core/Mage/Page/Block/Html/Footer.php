@@ -16,7 +16,7 @@ class Mage_Page_Block_Html_Footer extends Mage_Core_Block_Template
     protected $_copyright;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->addData(['cache_lifetime' => false]);
         $this->addCacheTag([

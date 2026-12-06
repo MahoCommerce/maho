@@ -37,12 +37,10 @@ class Mage_Shipping_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Retrieve tracking url with params
      *
-     * @param  string $key
-     * @param  int|Mage_Sales_Model_Order|Mage_Sales_Model_Order_Shipment|Mage_Sales_Model_Order_Shipment_Track $model
      * @param  string $method - option
      * @return string
      */
-    protected function _getTrackingUrl($key, $model, $method = 'getId')
+    protected function _getTrackingUrl(string $key, Mage_Sales_Model_Order|Mage_Sales_Model_Order_Shipment|Mage_Sales_Model_Order_Shipment_Track|int $model, string $method = 'getId')
     {
         $param = [
             'hash' => Mage::helper('core')->urlEncode("{$key}:{$model->$method()}:{$model->getProtectCode()}"),
@@ -79,11 +77,7 @@ class Mage_Shipping_Helper_Data extends Mage_Core_Helper_Abstract
         return $this->_getUrl('shipping/tracking/ajax');
     }
 
-    /**
-     * @param string $method
-     * @param int $storeId
-     */
-    public function isFreeMethod($method, $storeId = null): bool
+    public function isFreeMethod(string $method, ?int $storeId = null): bool
     {
         $arr = explode('_', $method, 2);
         if (!isset($arr[1])) {

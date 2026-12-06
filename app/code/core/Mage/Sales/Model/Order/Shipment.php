@@ -84,7 +84,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
      * Initialize shipment resource model
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('sales/order_shipment');
     }
@@ -239,7 +239,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
     {
         if (empty($this->_items)) {
             $this->_items = Mage::getResourceModel('sales/order_shipment_item_collection')
-                ->setShipmentFilter($this->getId());
+                ->setShipmentFilter((int) $this->getId());
 
             if ($this->getId()) {
                 foreach ($this->_items as $item) {
@@ -296,7 +296,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
     {
         if (empty($this->_tracks)) {
             $this->_tracks = Mage::getResourceModel('sales/order_shipment_track_collection')
-                ->setShipmentFilter($this->getId());
+                ->setShipmentFilter((int) $this->getId());
 
             if ($this->getId()) {
                 foreach ($this->_tracks as $track) {
@@ -395,7 +395,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
     {
         if (is_null($this->_comments) || $reload) {
             $this->_comments = Mage::getResourceModel('sales/order_shipment_comment_collection')
-                ->setShipmentFilter($this->getId())
+                ->setShipmentFilter((int) $this->getId())
                 ->setCreatedAtOrder();
 
             /**

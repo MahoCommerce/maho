@@ -275,13 +275,10 @@ class Mage_ConfigurableSwatches_Helper_Mediafallback extends Mage_Core_Helper_Ab
      * The URL of the image of the product, or of $image when it is given, for the fallback. The
      * small type is the 2x file of the listing slot, any other type the 2x file of the gallery slot.
      *
-     * @param Mage_Catalog_Model_Product $product
      * @param string $type MEDIA_IMAGE_TYPE_SMALL, or image
      * @param bool $keepFrame not used since 26.11, the theme sets the fit
-     * @param string $image
-     * @param bool $placeholder
      */
-    protected function _resizeProductImage($product, $type, $keepFrame, $image = null, $placeholder = false): string|false
+    protected function _resizeProductImage(Mage_Catalog_Model_Product $product, string $type, bool $keepFrame, ?string $image = null, bool $placeholder = false): string|false
     {
         $hasImage = $product->getImage() && $product->getImage() != 'no_selection';
         if ($image == 'no_selection') {

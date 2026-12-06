@@ -22,7 +22,7 @@ declare(strict_types=1);
 class Mage_Dataflow_Model_Batch_Import extends Mage_Dataflow_Model_Batch_Abstract
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('dataflow/batch_import');
     }

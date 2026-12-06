@@ -28,12 +28,9 @@ class Mage_Reports_Model_Resource_Helper_Sqlite extends Mage_Core_Model_Resource
      * SQLite doesn't support user-defined variables like MySQL, so we use window functions
      *
      * @param string $type day|month|year
-     * @param string $column
-     * @param string $mainTable
-     * @param string $aggregationTable
      */
     #[\Override]
-    public function updateReportRatingPos($type, $column, $mainTable, $aggregationTable): static
+    public function updateReportRatingPos(string $type, string $column, string $mainTable, string $aggregationTable): static
     {
         $adapter = $this->_getWriteAdapter();
 

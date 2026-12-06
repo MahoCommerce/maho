@@ -21,7 +21,7 @@ class Mage_Adminhtml_Block_Cms_Page_Grid extends Mage_Adminhtml_Block_Widget_Gri
     }
 
     #[\Override]
-    public function getGridUrl()
+    public function getGridUrl(): string
     {
         return $this->getUrl('*/*/grid', ['_current' => true]);
     }
@@ -109,11 +109,7 @@ class Mage_Adminhtml_Block_Cms_Page_Grid extends Mage_Adminhtml_Block_Widget_Gri
         return parent::_afterLoadCollection();
     }
 
-    /**
-     * @param Mage_Cms_Model_Resource_Page_Collection $collection
-     * @param Mage_Adminhtml_Block_Widget_Grid_Column $column
-     */
-    protected function _filterStoreCondition($collection, $column): void
+    protected function _filterStoreCondition(Mage_Cms_Model_Resource_Page_Collection $collection, Mage_Adminhtml_Block_Widget_Grid_Column $column): void
     {
         if ($value = $column->getFilter()->getValue()) {
             $collection->addStoreFilter($value);

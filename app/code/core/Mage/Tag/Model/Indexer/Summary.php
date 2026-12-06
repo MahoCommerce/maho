@@ -35,7 +35,7 @@ class Mage_Tag_Model_Indexer_Summary extends Mage_Index_Model_Indexer_Abstract
     ];
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('tag/indexer_summary');
     }

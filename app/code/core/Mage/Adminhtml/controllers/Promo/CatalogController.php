@@ -242,10 +242,8 @@ class Mage_Adminhtml_Promo_CatalogController extends Mage_Adminhtml_Controller_A
 
     /**
      * Set dirty rules notice message
-     *
-     * @param string $dirtyRulesNoticeMessage
      */
-    public function setDirtyRulesNoticeMessage($dirtyRulesNoticeMessage): void
+    public function setDirtyRulesNoticeMessage(string $dirtyRulesNoticeMessage): void
     {
         $this->_dirtyRulesNoticeMessage = $dirtyRulesNoticeMessage;
     }

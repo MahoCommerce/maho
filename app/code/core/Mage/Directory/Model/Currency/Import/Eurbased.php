@@ -167,11 +167,9 @@ abstract class Mage_Directory_Model_Currency_Import_Eurbased extends Mage_Direct
     /**
      * Get response from external service
      *
-     * @param string $url
-     * @param int $retry
      * @return array<mixed>
      */
-    protected function _getServiceResponse($url, $retry = 0): array
+    protected function _getServiceResponse(string $url, int $retry = 0): array
     {
         $response = [];
         try {

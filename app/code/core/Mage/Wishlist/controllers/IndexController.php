@@ -236,7 +236,7 @@ class Mage_Wishlist_IndexController extends Mage_Wishlist_Controller_Abstract
                 Mage::helper('wishlist')->calculate();
             }
             $params->setBuyRequest($buyRequest);
-            Mage::helper('catalog/product_view')->prepareAndRender($item->getProductId(), $this, $params);
+            Mage::helper('catalog/product_view')->prepareAndRender((int) $item->getProductId(), $this, $params);
         } catch (Mage_Core_Exception $e) {
             Mage::getSingleton('customer/session')->addError($e->getMessage());
             $this->_redirect('*');

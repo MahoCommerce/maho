@@ -55,10 +55,8 @@ class Event extends DataObject
 
     /**
      * Removes an observer by its name
-     *
-     * @param string $observerName
      */
-    public function removeObserverByName($observerName): static
+    public function removeObserverByName(string $observerName): static
     {
         $this->getObservers()->removeObserverByName($observerName);
         return $this;

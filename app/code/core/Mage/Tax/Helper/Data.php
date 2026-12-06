@@ -252,20 +252,16 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Check if we need display full tax summary information in totals block
-     *
-     * @param   null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function displayFullSummary($store = null): bool
+    public function displayFullSummary(Mage_Core_Model_Store|bool|int|string|null $store = null): bool
     {
         return $this->_config->displayCartFullSummary($store);
     }
 
     /**
      * Check if we need display zero tax in subtotal
-     *
-     * @param   null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function displayZeroTax($store = null): bool
+    public function displayZeroTax(Mage_Core_Model_Store|bool|int|string|null $store = null): bool
     {
         return $this->_config->displayCartZeroTax($store);
     }
@@ -352,10 +348,8 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Check if we need display price exclude tax for order/invoice subtotal
-     *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function displaySalesSubtotalExclTax($store = null): bool
+    public function displaySalesSubtotalExclTax(Mage_Core_Model_Store|bool|int|string|null $store = null): bool
     {
         return $this->_config->displaySalesSubtotalExclTax($store);
     }
@@ -645,10 +639,8 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Returns the include / exclude tax label
-     *
-     * @param bool $flag
      */
-    public function getIncExcTaxLabel($flag): string
+    public function getIncExcTaxLabel(bool $flag): string
     {
         $text = $this->getIncExcText($flag);
         return $text ? ' <span class="tax-flag">(' . $text . ')</span>' : '';
@@ -667,10 +659,8 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Get shipping methods prices display type
-     *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function getShippingPriceDisplayType($store = null): int
+    public function getShippingPriceDisplayType(Mage_Core_Model_Store|bool|int|string|null $store = null): int
     {
         return $this->_config->getShippingPriceDisplayType($store);
     }
@@ -741,11 +731,8 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Returns the SQL for the price tax
-     *
-     * @param string $priceField
-     * @param string $taxClassField
      */
-    public function getPriceTaxSql($priceField, $taxClassField): string
+    public function getPriceTaxSql(string $priceField, string $taxClassField): string
     {
         if (!$this->priceIncludesTax() && $this->displayPriceExcludingTax()) {
             return '';
@@ -802,12 +789,9 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Join tax class
-     * @param Maho\Db\Select $select
-     * @param int $storeId
-     * @param string $priceTable
      * @return $this
      */
-    public function joinTaxClass($select, $storeId, $priceTable = 'main_table'): static
+    public function joinTaxClass(Maho\Db\Select $select, int $storeId, string $priceTable = 'main_table'): static
     {
         $taxClassAttribute = Mage::getSingleton('eav/config')
             ->getAttribute(Mage_Catalog_Model_Product::ENTITY, 'tax_class_id');
@@ -851,30 +835,25 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      * Get value of "Apply Tax On" custom/original price configuration settings.
      * Result is 0 or 1
      *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      * @return string
      */
-    public function getTaxBasedOn($store = null)
+    public function getTaxBasedOn(Mage_Core_Model_Store|bool|int|string|null $store = null)
     {
         return Mage::getStoreConfig(Mage_Tax_Model_Config::CONFIG_XML_PATH_BASED_ON, $store);
     }
 
     /**
      * Check if tax can be applied to custom price
-     *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function applyTaxOnCustomPrice($store = null): bool
+    public function applyTaxOnCustomPrice(Mage_Core_Model_Store|bool|int|string|null $store = null): bool
     {
         return Mage::getStoreConfigAsInt(Mage_Tax_Model_Config::CONFIG_XML_PATH_APPLY_ON, $store) == 0;
     }
 
     /**
      * Check if tax should be applied just to original price
-     *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function applyTaxOnOriginalPrice($store = null): bool
+    public function applyTaxOnOriginalPrice(Mage_Core_Model_Store|bool|int|string|null $store = null): bool
     {
         return Mage::getStoreConfigAsInt(Mage_Tax_Model_Config::CONFIG_XML_PATH_APPLY_ON, $store) == 1;
     }
@@ -883,10 +862,8 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      * Get taxes/discounts calculation sequence.
      * This sequence depends on "Catalog price include tax", "Apply Tax After Discount"
      * and "Apply Discount On Prices Including Tax" configuration options.
-     *
-     * @param null|int|string|Mage_Core_Model_Store $store
      */
-    public function getCalculationSequence($store = null): string
+    public function getCalculationSequence(Mage_Core_Model_Store|int|string|null $store = null): string
     {
         return $this->_config->getCalculationSequence($store);
     }
@@ -894,10 +871,9 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Get tax calculation algorithm code
      *
-     * @param   null|int $store
      * @return  string
      */
-    public function getCalculationAgorithm($store = null)
+    public function getCalculationAgorithm(?int $store = null)
     {
         return $this->_config->getAlgorithm($store);
     }
@@ -953,7 +929,7 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
                 foreach ($current->getItemsCollection() as $item) {
                     $taxCollection = Mage::getResourceModel('tax/sales_order_tax_item')
                         ->getTaxItemsByItemId(
-                            $item->getOrderItemId() ?: $item->getItemId(),
+                            (int) ($item->getOrderItemId() ?: $item->getItemId()),
                         );
 
                     foreach ($taxCollection as $tax) {

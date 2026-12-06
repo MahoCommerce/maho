@@ -114,11 +114,9 @@ class Mage_Catalog_Helper_Image extends Mage_Core_Helper_Abstract implements \St
      * Ask for an image of this size. The URL is the one of the smallest width that is the
      * larger of $width and $height or more.
      *
-     * @param int|string|null $width
-     * @param int|string|null $height
      * @return $this
      */
-    public function resize($width, $height = null): static
+    public function resize(int|string|null $width, int|string|null $height = null): static
     {
         $this->size = max((int) $width, (int) $height);
         return $this;
@@ -229,21 +227,19 @@ class Mage_Catalog_Helper_Image extends Mage_Core_Helper_Abstract implements \St
     }
 
     /**
-     * @param int $quality
      * @return $this
      */
     #[\Deprecated(message: 'the store config sets the quality of all images', since: '26.11')]
-    public function setQuality($quality): static
+    public function setQuality(int $quality): static
     {
         return $this;
     }
 
     /**
-     * @param bool $flag
      * @return $this
      */
     #[\Deprecated(message: 'the ratio of the theme applies to all images', since: '26.11')]
-    public function keepAspectRatio($flag): static
+    public function keepAspectRatio(bool $flag): static
     {
         return $this;
     }
@@ -259,22 +255,19 @@ class Mage_Catalog_Helper_Image extends Mage_Core_Helper_Abstract implements \St
     }
 
     /**
-     * @param bool $flag
-     * @param int $alphaOpacity
      * @return $this
      */
     #[\Deprecated(message: 'the output format decides whether transparency stays', since: '26.11')]
-    public function keepTransparency($flag, $alphaOpacity = null): static
+    public function keepTransparency(bool $flag, ?int $alphaOpacity = null): static
     {
         return $this;
     }
 
     /**
-     * @param bool $flag
      * @return $this
      */
     #[\Deprecated(message: 'an image is never scaled up', since: '26.11')]
-    public function constrainOnly($flag): static
+    public function constrainOnly(bool $flag): static
     {
         return $this;
     }
@@ -290,11 +283,10 @@ class Mage_Catalog_Helper_Image extends Mage_Core_Helper_Abstract implements \St
     }
 
     /**
-     * @param int $angle
      * @return $this
      */
     #[\Deprecated(message: 'a rotation is not supported, rotate the original instead', since: '26.11')]
-    public function rotate($angle): static
+    public function rotate(int $angle): static
     {
         return $this;
     }
@@ -313,21 +305,19 @@ class Mage_Catalog_Helper_Image extends Mage_Core_Helper_Abstract implements \St
     }
 
     /**
-     * @param string $size
      * @return $this
      */
     #[\Deprecated(message: 'the store config sets the watermark of all product images', since: '26.11')]
-    public function setWatermarkSize($size): static
+    public function setWatermarkSize(string $size): static
     {
         return $this;
     }
 
     /**
-     * @param int $imageOpacity
      * @return $this
      */
     #[\Deprecated(message: 'the store config sets the watermark of all product images', since: '26.11')]
-    public function setWatermarkImageOpacity($imageOpacity): static
+    public function setWatermarkImageOpacity(int $imageOpacity): static
     {
         return $this;
     }

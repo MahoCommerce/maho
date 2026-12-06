@@ -28,7 +28,7 @@ class Mage_Reports_Model_Event extends Mage_Core_Model_Abstract
      * Initialize resource
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('reports/event');
     }

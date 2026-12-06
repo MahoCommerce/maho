@@ -19,11 +19,9 @@ class Mage_Eav_Model_Resource_Entity_Type extends Mage_Core_Model_Resource_Db_Ab
     /**
      * Load Entity Type by Code
      *
-     * @param Mage_Core_Model_Abstract $object
-     * @param string $code
      * @return $this
      */
-    public function loadByCode($object, $code)
+    public function loadByCode(Mage_Core_Model_Abstract $object, string $code)
     {
         return $this->load($object, $code, 'entity_type_code');
     }
@@ -31,10 +29,9 @@ class Mage_Eav_Model_Resource_Entity_Type extends Mage_Core_Model_Resource_Db_Ab
     /**
      * Retrieve additional attribute table name for specified entity type
      *
-     * @param int $entityTypeId
      * @return string
      */
-    public function getAdditionalAttributeTable($entityTypeId)
+    public function getAdditionalAttributeTable(int $entityTypeId)
     {
         $adapter = $this->_getReadAdapter();
         $bind    = ['entity_type_id' => $entityTypeId];

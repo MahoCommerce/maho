@@ -77,13 +77,12 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
     /**
      * Retrieve attributes load select
      *
-     * @param string $table
      * @param array<int|string|null> $attributeIds the attribute IDs, as the parent method declares them
      * @return Maho\Db\Select
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    protected function _getLoadAttributesSelect($table, $attributeIds = [])
+    protected function _getLoadAttributesSelect(string $table, array $attributeIds = [])
     {
         if (empty($attributeIds)) {
             $attributeIds = $this->_selectAttributes;

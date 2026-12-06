@@ -86,10 +86,8 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
 
     /**
      * Standard model initialization
-     *
-     * @param string $resourceModel
      */
-    protected function _init($resourceModel): void
+    protected function _init(string $resourceModel): void
     {
         $this->_setResourceModel($resourceModel);
     }
@@ -142,11 +140,8 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      * Set resource names
      *
      * If collection name is omitted, resource name will be used with _collection appended
-     *
-     * @param string $resourceName
-     * @param string|null $resourceCollectionName
      */
-    protected function _setResourceModel($resourceName, $resourceCollectionName = null): void
+    protected function _setResourceModel(string $resourceName, ?string $resourceCollectionName = null): void
     {
         $this->_resourceName = $resourceName;
         $resourceCollectionName ??= $resourceName . '_collection';
@@ -260,7 +255,7 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      */
     public function load(int|string|null $id, ?string $field = null): static
     {
-        $this->_beforeLoad($id, $field);
+        $this->_beforeLoad((int) $id, $field);
         $this->_getResource()->load($this, $id, $field);
         $this->_afterLoad();
         $this->setOrigData();
@@ -284,11 +279,9 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
     /**
      * Processing object before load data
      *
-     * @param int $id
-     * @param string|null $field
      * @return $this
      */
-    protected function _beforeLoad($id, $field = null): static
+    protected function _beforeLoad(int $id, ?string $field = null): static
     {
         $params = ['object' => $this, 'field' => $field, 'value' => $id];
         Mage::dispatchEvent('model_load_before', $params);
@@ -389,10 +382,9 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      * problem is what in after save object has id and we can't detect what object was
      * created in this transaction
      *
-     * @param bool $flag
      * @return bool
      */
-    public function isObjectNew($flag = null)
+    public function isObjectNew(?bool $flag = null)
     {
         if ($flag !== null) {
             $this->_isObjectNew = $flag;

@@ -234,7 +234,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage_Form extends Mage_Admi
     {
         /** @var Mage_GiftMessage_Helper_Message $helper */
         $helper = $this->helper('giftmessage/message');
-        $this->_giftMessage = $helper->getGiftMessage($this->getEntity()->getGiftMessageId());
+        $this->_giftMessage = $helper->getGiftMessage($this->getEntity()->getGiftMessageId() === null ? null : (int) $this->getEntity()->getGiftMessageId());
         return $this;
     }
 
@@ -254,20 +254,16 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage_Form extends Mage_Admi
 
     /**
      * Retrieve real name for field
-     *
-     * @param string $name
      */
-    protected function _getFieldName($name): string
+    protected function _getFieldName(string $name): string
     {
         return 'giftmessage[' . $this->getEntity()->getId() . '][' . $name . ']';
     }
 
     /**
      * Retrieve real html id for field
-     *
-     * @param string $id
      */
-    protected function _getFieldId($id): string
+    protected function _getFieldId(string $id): string
     {
         return $this->_getFieldIdPrefix() . $id;
     }

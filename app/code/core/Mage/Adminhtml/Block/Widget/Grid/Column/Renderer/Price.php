@@ -33,10 +33,9 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Price extends Mage_Adminh
     /**
      * Returns currency code for the row, false on error
      *
-     * @param \Maho\DataObject $row
      * @return string|bool
      */
-    protected function _getCurrencyCode($row)
+    protected function _getCurrencyCode(Maho\DataObject $row)
     {
         if ($code = $this->getColumn()->getCurrencyCode()) {
             return $code;
@@ -49,10 +48,8 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Price extends Mage_Adminh
 
     /**
      * Returns rate for the row, 1 by default
-     *
-     * @param \Maho\DataObject $row
      */
-    protected function _getRate($row): float|int
+    protected function _getRate(Maho\DataObject $row): float|int
     {
         if ($rate = $this->getColumn()->getRate()) {
             return (float) $rate;

@@ -45,7 +45,7 @@ class Mage_ImportExport_Model_Import_Adapter
      *
      * @param string $source Source file path.
      */
-    public static function findAdapterFor($source): \Mage_ImportExport_Model_Import_Adapter_Abstract
+    public static function findAdapterFor(string $source): \Mage_ImportExport_Model_Import_Adapter_Abstract
     {
         return self::factory(pathinfo($source, PATHINFO_EXTENSION), $source);
     }

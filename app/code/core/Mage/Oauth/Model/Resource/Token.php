@@ -62,10 +62,9 @@ class Mage_Oauth_Model_Resource_Token extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Delete old entries
      *
-     * @param int $minutes
      * @return int
      */
-    public function deleteOldEntries($minutes)
+    public function deleteOldEntries(int $minutes)
     {
         if ($minutes > 0) {
             $adapter = $this->_getWriteAdapter();

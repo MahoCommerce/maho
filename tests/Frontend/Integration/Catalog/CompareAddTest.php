@@ -90,12 +90,12 @@ it('adds a product to a guest comparison list end to end', function () {
     expect($visitorId)->not->toBeNull();
 
     $before = (int) Mage::getResourceModel('catalog/product_compare_item_collection')
-        ->setVisitorId($visitorId)->getSize();
+        ->setVisitorId((int) $visitorId)->getSize();
 
     $controller->dispatch('add');
 
     $after = (int) Mage::getResourceModel('catalog/product_compare_item_collection')
-        ->setVisitorId($visitorId)->getSize();
+        ->setVisitorId((int) $visitorId)->getSize();
 
     expect($after)->toBe($before + 1);
 });

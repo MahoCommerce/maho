@@ -32,11 +32,8 @@ class Mage_Eav_Model_Resource_Helper_Sqlite extends Mage_Core_Model_Resource_Hel
 
     /**
      * Returns columns for select
-     *
-     * @param string $tableAlias
-     * @param string $eavType
      */
-    public function attributeSelectFields($tableAlias, $eavType): string
+    public function attributeSelectFields(string $tableAlias, string $eavType): string
     {
         return '*';
     }
@@ -44,11 +41,9 @@ class Mage_Eav_Model_Resource_Helper_Sqlite extends Mage_Core_Model_Resource_Hel
     /**
      * Prepares value fields for unions depend on type
      *
-     * @param string $value
-     * @param string $eavType
      * @return string
      */
-    public function prepareEavAttributeValue($value, $eavType)
+    public function prepareEavAttributeValue(string $value, string $eavType)
     {
         return $value;
     }
@@ -58,10 +53,9 @@ class Mage_Eav_Model_Resource_Helper_Sqlite extends Mage_Core_Model_Resource_Hel
      *
      * SQLite is lenient like MySQL with GROUP BY, so no wrapping is needed.
      *
-     * @param string|Maho\Db\Expr $value
      * @return string|Maho\Db\Expr
      */
-    public function wrapForGroupBy($value)
+    public function wrapForGroupBy(Maho\Db\Expr|string $value)
     {
         return $value;
     }
@@ -80,7 +74,7 @@ class Mage_Eav_Model_Resource_Helper_Sqlite extends Mage_Core_Model_Resource_Hel
      * @param array<string, list<Maho\Db\Select>> $selects The selects by backend type
      * @return list<Maho\Db\Select>
      */
-    public function getLoadAttributesSelectGroups($selects): array
+    public function getLoadAttributesSelectGroups(array $selects): array
     {
         $mainGroup = [];
         foreach ($selects as $selectGroup) {
@@ -91,10 +85,8 @@ class Mage_Eav_Model_Resource_Helper_Sqlite extends Mage_Core_Model_Resource_Hel
 
     /**
      * Retrieve 'cast to int' expression
-     *
-     * @param string|Maho\Db\Expr $expression
      */
-    public function getCastToIntExpression($expression): \Maho\Db\Expr
+    public function getCastToIntExpression(Maho\Db\Expr|string $expression): \Maho\Db\Expr
     {
         return new Maho\Db\Expr("CAST($expression AS INTEGER)");
     }

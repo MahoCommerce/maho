@@ -8,13 +8,15 @@
  * @package Mage_Tax
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Core_Model_Resource_Db_Collection_Abstract<Mage_Tax_Model_Calculation_Rate_Title>
  */
 class Mage_Tax_Model_Resource_Calculation_Rate_Title_Collection extends Mage_Core_Model_Resource_Db_Collection_Abstract
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('tax/calculation_rate_title', 'tax/calculation_rate_title');
     }
@@ -22,10 +24,9 @@ class Mage_Tax_Model_Resource_Calculation_Rate_Title_Collection extends Mage_Cor
     /**
      * Add rate id filter
      *
-     * @param int $rateId
      * @return $this
      */
-    public function loadByRateId($rateId)
+    public function loadByRateId(int $rateId)
     {
         $this->addFieldToFilter('main_table.tax_calculation_rate_id', $rateId);
         return $this->load();

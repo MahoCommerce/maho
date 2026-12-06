@@ -128,11 +128,8 @@ class Mage_Cms_Helper_Page extends Mage_Core_Helper_Abstract
      * Renders CMS Page with more flexibility then original renderPage function.
      * Allows to use also backend action as first parameter.
      * Also takes third parameter which allows not run renderLayout method.
-     *
-     * @param string $pageId
-     * @param bool $renderLayout
      */
-    public function renderPageExtended(Mage_Core_Controller_Varien_Action $action, $pageId = null, $renderLayout = true): bool
+    public function renderPageExtended(Mage_Core_Controller_Varien_Action $action, ?string $pageId = null, bool $renderLayout = true): bool
     {
         return $this->_renderPage($action, $pageId, $renderLayout);
     }

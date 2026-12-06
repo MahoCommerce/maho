@@ -255,7 +255,7 @@ describe('Layered Navigation SEO', function () {
             $filter = Mage::getModel('catalog/layer_filter_attribute')->setAttributeModel($attribute);
             $item = new class extends Mage_Catalog_Model_Layer_Filter_Item {
                 #[\Override]
-                public function getUrl()
+                public function getUrl(): string
                 {
                     return 'https://example.com/shoes.html?color=1';
                 }

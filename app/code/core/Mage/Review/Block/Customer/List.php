@@ -21,21 +21,19 @@ class Mage_Review_Block_Customer_List extends Mage_Customer_Block_Account_Dashbo
      * Initializes collection
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_collection = Mage::getModel('review/review')->getProductCollection();
         $this->_collection
             ->addStoreFilter(Mage::app()->getStore()->getId())
-            ->addCustomerFilter(Mage::getSingleton('customer/session')->getCustomerId())
+            ->addCustomerFilter((int) Mage::getSingleton('customer/session')->getCustomerId())
             ->setDateOrder();
     }
 
     /**
      * Gets collection items count
-     *
-     * @return int
      */
-    public function count()
+    public function count(): int
     {
         return $this->_collection->getSize();
     }

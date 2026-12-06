@@ -44,7 +44,7 @@ class Mage_Cms_Model_Page extends Mage_Core_Model_Abstract
     protected $_eventPrefix = 'cms_page';
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('cms/page');
     }

@@ -19,7 +19,7 @@ declare(strict_types=1);
 class Mage_Admin_Model_Role extends Mage_Core_Model_Abstract
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('admin/role');
     }

@@ -40,10 +40,8 @@ class Mage_Checkout_Helper_Cart extends Mage_Core_Helper_Url
 
     /**
      * Retrieve url for remove product from cart
-     *
-     * @param   Mage_Sales_Model_Quote_Item $item
      */
-    public function getRemoveUrl($item): string
+    public function getRemoveUrl(Mage_Sales_Model_Quote_Item $item): string
     {
         $params = [
             'id' => $item->getId(),
@@ -110,10 +108,8 @@ class Mage_Checkout_Helper_Cart extends Mage_Core_Helper_Url
 
     /**
      * Checks if customer should be redirected to shopping cart after adding a product
-     *
-     * @param int|string|Mage_Core_Model_Store $store
      */
-    public function getShouldRedirectToCart($store = null): bool
+    public function getShouldRedirectToCart(Mage_Core_Model_Store|int|string|null $store = null): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_REDIRECT_TO_CART, $store);
     }

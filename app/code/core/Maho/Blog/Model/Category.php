@@ -26,7 +26,7 @@ class Maho_Blog_Model_Category extends Mage_Core_Model_Abstract
 
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('blog/category');
     }

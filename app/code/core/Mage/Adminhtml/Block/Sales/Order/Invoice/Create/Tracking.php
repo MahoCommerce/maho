@@ -11,7 +11,7 @@
 class Mage_Adminhtml_Block_Sales_Order_Invoice_Create_Tracking extends Mage_Adminhtml_Block_Template
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->setTemplate('sales/order/invoice/create/tracking.phtml');
     }

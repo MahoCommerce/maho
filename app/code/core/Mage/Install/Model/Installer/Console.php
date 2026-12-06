@@ -162,10 +162,9 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
     /**
      * Add error
      *
-     * @param string $error
      * @return $this
      */
-    public function addError($error): static
+    public function addError(string $error): static
     {
         $this->_getDataModel()->addError($error);
         return $this;

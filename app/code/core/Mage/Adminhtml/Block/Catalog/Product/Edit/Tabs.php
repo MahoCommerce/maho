@@ -31,7 +31,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tabs extends Mage_Adminhtml_Bloc
 
         if ($setId) {
             $groupCollection = Mage::getResourceModel('eav/entity_attribute_group_collection')
-                ->setAttributeSetFilter($setId)
+                ->setAttributeSetFilter((int) $setId)
                 ->setSortOrder()
                 ->load();
 

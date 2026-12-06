@@ -14,7 +14,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Totals_Default extends Mage_Adminh
     protected $_template = 'sales/order/create/totals/default.phtml';
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->setTemplate($this->_template);
     }

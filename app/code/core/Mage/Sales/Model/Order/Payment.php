@@ -94,7 +94,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
     protected array $_transactionAdditionalInfo = [];
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('sales/order_payment');
     }
@@ -365,11 +365,9 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * Prevents transaction double processing
      * Updates payment totals, updates order status and adds proper comments
      *
-     * @param float $amount
-     * @param bool $skipFraudDetection
      * @return $this
      */
-    public function registerCaptureNotification($amount, $skipFraudDetection = false): static
+    public function registerCaptureNotification(float $amount, bool $skipFraudDetection = false): static
     {
         $this->_generateTransactionId(
             Mage_Sales_Model_Order_Payment_Transaction::TYPE_CAPTURE,
@@ -430,10 +428,9 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * Process authorization notification
      *
      * @see self::_authorize()
-     * @param float $amount
      * @return $this
      */
-    public function registerAuthorizationNotification($amount): static
+    public function registerAuthorizationNotification(float $amount): static
     {
         return ($this->_isTransactionExists()) ? $this : $this->_authorize(false, $amount);
     }
@@ -441,10 +438,9 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
     /**
      * Register payment fact: update self totals from the invoice
      *
-     * @param Mage_Sales_Model_Order_Invoice $invoice
      * @return $this
      */
-    public function pay($invoice): static
+    public function pay(Mage_Sales_Model_Order_Invoice $invoice): static
     {
         $this->_updateTotals([
             'amount_paid' => $invoice->getGrandTotal(),
@@ -531,11 +527,10 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
     /**
      * Process void notification
      *
-     * @param float $amount
      * @return $this
      * @see self::_void()
      */
-    public function registerVoidNotification($amount = null): static
+    public function registerVoidNotification(?float $amount = null): static
     {
         if (!$this->hasMessage()) {
             $this->setMessage(Mage::helper('sales')->__('Registered a Void notification.'));
@@ -630,10 +625,9 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * Prevents transaction double processing
      * Updates payment totals, updates order status and adds proper comments
      *
-     * @param float $amount
      * @return $this
      */
-    public function registerRefundNotification($amount): static
+    public function registerRefundNotification(float $amount): static
     {
         $notificationAmount = $amount;
         $this->_generateTransactionId(
@@ -720,10 +714,9 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
     /**
      * Cancel a credit memo: subtract its totals from the payment
      *
-     * @param Mage_Sales_Model_Order_Creditmemo $creditmemo
      * @return $this
      */
-    public function cancelCreditmemo($creditmemo): static
+    public function cancelCreditmemo(Mage_Sales_Model_Order_Creditmemo $creditmemo): static
     {
         $this->_updateTotals([
             'amount_refunded' => -1 * $creditmemo->getGrandTotal(),
@@ -807,11 +800,9 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      *
      * Sets order to processing state and optionally approves invoice or cancels the order
      *
-     * @param string $action
-     * @param bool $isOnline
      * @return $this
      */
-    public function registerPaymentReviewAction($action, $isOnline): static
+    public function registerPaymentReviewAction(string $action, bool $isOnline): static
     {
         $order = $this->getOrder();
 
@@ -1029,12 +1020,9 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      *       the amount void amount, for informational purposes.
      * Updates payment totals, updates order status and adds proper comments
      *
-     * @param bool $isOnline
-     * @param float $amount
-     * @param string $gatewayCallback
      * @return $this
      */
-    protected function _void($isOnline, $amount = null, $gatewayCallback = 'void'): static
+    protected function _void(bool $isOnline, ?float $amount = null, string $gatewayCallback = 'void'): static
     {
         $order = $this->getOrder();
         $authTransaction = $this->getAuthorizationTransaction();
@@ -1169,12 +1157,9 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
     /**
      * Public access to _addTransaction method
      *
-     * @param string $type
-     * @param Mage_Sales_Model_Abstract $salesDocument
-     * @param bool $failsafe
      * @return null|Mage_Sales_Model_Order_Payment_Transaction
      */
-    public function addTransaction($type, $salesDocument = null, $failsafe = false, ?string $message = null)
+    public function addTransaction(string $type, ?Mage_Sales_Model_Abstract $salesDocument = null, bool $failsafe = false, ?string $message = null)
     {
         $transaction = $this->_addTransaction($type, $salesDocument, $failsafe);
 
@@ -1231,10 +1216,8 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
 
     /**
      * Check transaction existence by specified transaction id
-     *
-     * @param string $txnId
      */
-    protected function _isTransactionExists($txnId = null): bool
+    protected function _isTransactionExists(?string $txnId = null): bool
     {
         $txnId ??= $this->getTransactionId();
         return $txnId && $this->_lookupTransaction($txnId);
@@ -1342,11 +1325,9 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
 
     /**
      * Find one transaction by ID or type
-     * @param string|false $txnId
-     * @param string|false $txnType
      * @return Mage_Sales_Model_Order_Payment_Transaction|false
      */
-    public function lookupTransaction($txnId, $txnType = false)
+    public function lookupTransaction(false|string $txnId, false|string $txnType = false)
     {
         return $this->_lookupTransaction($txnId, $txnType);
     }

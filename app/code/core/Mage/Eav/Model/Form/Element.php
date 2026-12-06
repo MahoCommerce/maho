@@ -26,7 +26,7 @@ class Mage_Eav_Model_Form_Element extends Mage_Core_Model_Abstract
     protected $_eventPrefix = 'eav_form_element';
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('eav/form_element');
     }

@@ -116,10 +116,9 @@ class Filesystem extends Collection
      * Allowed dirs mask setter
      * Set empty to not filter
      *
-     * @param string $regex
      * @return $this
      */
-    public function setDirsFilter($regex): static
+    public function setDirsFilter(string $regex): static
     {
         $this->_allowedDirsMask = (string) $regex;
         return $this;
@@ -129,10 +128,9 @@ class Filesystem extends Collection
      * Allowed files mask setter
      * Set empty to not filter
      *
-     * @param string $regex
      * @return $this
      */
-    public function setFilesFilter($regex): static
+    public function setFilesFilter(string $regex): static
     {
         $this->_allowedFilesMask = (string) $regex;
         return $this;
@@ -142,10 +140,9 @@ class Filesystem extends Collection
      * Disallowed files mask setter
      * Set empty value to not use this filter
      *
-     * @param string $regex
      * @return $this
      */
-    public function setDisallowedFilesFilter($regex): static
+    public function setDisallowedFilesFilter(string $regex): static
     {
         $this->_disallowedFilesMask = (string) $regex;
         return $this;
@@ -154,10 +151,9 @@ class Filesystem extends Collection
     /**
      * Set whether to collect dirs
      *
-     * @param bool $value
      * @return $this
      */
-    public function setCollectDirs($value): static
+    public function setCollectDirs(bool $value): static
     {
         $this->_collectDirs = (bool) $value;
         return $this;
@@ -166,10 +162,9 @@ class Filesystem extends Collection
     /**
      * Set whether to collect files
      *
-     * @param bool $value
      * @return $this
      */
-    public function setCollectFiles($value): static
+    public function setCollectFiles(bool $value): static
     {
         $this->_collectFiles = (bool) $value;
         return $this;
@@ -178,10 +173,9 @@ class Filesystem extends Collection
     /**
      * Set whether to collect recursively
      *
-     * @param bool $value
      * @return $this
      */
-    public function setCollectRecursively($value): static
+    public function setCollectRecursively(bool $value): static
     {
         $this->_collectRecursively = (bool) $value;
         return $this;
@@ -190,10 +184,9 @@ class Filesystem extends Collection
     /**
      * Set whether to collect children directory count
      *
-     * @param bool $value
      * @return $this
      */
-    public function setCollectSubdirCount($value): static
+    public function setCollectSubdirCount(bool $value): static
     {
         $this->_collectSubdirCount = (bool) $value;
         return $this;
@@ -202,10 +195,9 @@ class Filesystem extends Collection
     /**
      * Target directory setter. Adds directory to be scanned
      *
-     * @param string $value
      * @return $this
      */
-    public function addTargetDir($value): static
+    public function addTargetDir(string $value): static
     {
         $value = (string) $value;
         if (!is_dir($value)) {
@@ -219,10 +211,9 @@ class Filesystem extends Collection
      * Set whether to collect directories before files
      * Works *before* sorting.
      *
-     * @param bool $value
      * @return $this
      */
-    public function setDirsFirst($value): static
+    public function setDirsFirst(bool $value): static
     {
         $this->_dirsFirst = (bool) $value;
         return $this;
@@ -470,11 +461,10 @@ class Filesystem extends Collection
      * Invokes specified callback
      * Skips, if there is no filtered key in the row
      *
-     * @param callable $callback
      * @param array{0: string, 1: mixed, 2: FileRow} $callbackParams
      * @return bool
      */
-    protected function _invokeFilter($callback, $callbackParams)
+    protected function _invokeFilter(callable $callback, array $callbackParams)
     {
         [$field, , $row] = $callbackParams;
         if (!array_key_exists((string) $field, $row)) {
@@ -568,11 +558,9 @@ class Filesystem extends Collection
     /**
      * Prepare a bracket into filters
      *
-     * @param string $bracket
-     * @param bool $isAnd
      * @return $this
      */
-    protected function _addFilterBracket($bracket = '(', $isAnd = true): static
+    protected function _addFilterBracket(string $bracket = '(', bool $isAnd = true): static
     {
         $this->_filterBrackets[$this->_filterIncrement] = [
             'value' => $bracket === ')' ? ')' : '(',

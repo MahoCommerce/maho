@@ -33,10 +33,9 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Layout extends Ma
     /**
      * Add not allowed layout handle pattern
      *
-     * @param string $pattern
      * @return $this
      */
-    public function addLayoutHandlePattern($pattern): static
+    public function addLayoutHandlePattern(string $pattern): static
     {
         $this->_layoutHandlePatterns[] = $pattern;
         return $this;
@@ -151,10 +150,8 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Layout extends Ma
 
     /**
      * Check if given layout handle allowed (do not match not allowed patterns)
-     *
-     * @param string $layoutHandle
      */
-    protected function _filterLayoutHandle($layoutHandle): bool
+    protected function _filterLayoutHandle(string $layoutHandle): bool
     {
         $wildCard = '/(' . implode(')|(', $this->getLayoutHandlePatterns()) . ')/';
         if (preg_match($wildCard, $layoutHandle)) {

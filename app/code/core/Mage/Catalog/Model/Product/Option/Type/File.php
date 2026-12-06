@@ -874,7 +874,7 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
      * @param string $option php.ini Var name
      * @return int Setting value
      */
-    protected function _getBytesIniValue($option): int
+    protected function _getBytesIniValue(string $option): int
     {
         $_bytes = @ini_get($option);
 

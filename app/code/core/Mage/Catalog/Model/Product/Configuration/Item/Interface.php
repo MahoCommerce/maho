@@ -24,10 +24,9 @@ interface Mage_Catalog_Model_Product_Configuration_Item_Interface
     /**
      * Get item option by code
      *
-     * @param   string $code
      * @return  Mage_Catalog_Model_Product_Configuration_Item_Option_Interface|null
      */
-    public function getOptionByCode($code);
+    public function getOptionByCode(string $code);
 
     /**
      * Returns special download params (if needed) for custom option with type = 'file''

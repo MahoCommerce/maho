@@ -27,7 +27,7 @@ class Maho_Blog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_Attri
     protected $_eventObject = 'attribute';
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('blog/attribute');
     }

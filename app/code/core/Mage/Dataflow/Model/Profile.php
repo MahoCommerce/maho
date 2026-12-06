@@ -48,7 +48,7 @@ class Mage_Dataflow_Model_Profile extends Mage_Core_Model_Abstract
     protected array $_customerTablePermanentAttributes = ['email', 'website'];
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('dataflow/profile');
     }

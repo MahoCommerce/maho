@@ -93,7 +93,7 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
     protected $_customerGroupId = null;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('wishlist/item');
         $this->addFilterToMap('store_id', 'main_table.store_id');
@@ -232,10 +232,9 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
     /**
      * Add filtration by customer id
      *
-     * @param int $customerId
      * @return $this
      */
-    public function addCustomerIdFilter($customerId): static
+    public function addCustomerIdFilter(int $customerId): static
     {
         $this->getSelect()
             ->join(
@@ -292,10 +291,9 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
     /**
      * Set product Visibility Filter to product collection flag
      *
-     * @param bool $flag
      * @return $this
      */
-    public function setVisibilityFilter($flag = true): static
+    public function setVisibilityFilter(bool $flag = true): static
     {
         $this->_productVisible = (bool) $flag;
         return $this;
@@ -305,10 +303,9 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
      * Set Salable Filter.
      * This filter apply Salable Product Types Filter to product collection.
      *
-     * @param bool $flag
      * @return $this
      */
-    public function setSalableFilter($flag = true): static
+    public function setSalableFilter(bool $flag = true): static
     {
         $this->_productSalable = (bool) $flag;
         return $this;
@@ -318,10 +315,9 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
      * Set In Stock Filter.
      * This filter remove items with no salable product.
      *
-     * @param bool $flag
      * @return $this
      */
-    public function setInStockFilter($flag = true): static
+    public function setInStockFilter(bool $flag = true): static
     {
         $this->_productInStock = (bool) $flag;
         return $this;
@@ -471,10 +467,9 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
     /**
      * Setter for $_customerGroupId
      *
-     * @param int $customerGroupId
      * @return $this
      */
-    public function setCustomerGroupId($customerGroupId): static
+    public function setCustomerGroupId(int $customerGroupId): static
     {
         $this->_customerGroupId = $customerGroupId;
         return $this;

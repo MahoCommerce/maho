@@ -14,7 +14,7 @@
 class Mage_Tax_Model_Resource_Calculation_Rule_Collection extends Mage_Core_Model_Resource_Db_Collection_Abstract
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('tax/calculation_rule');
     }
@@ -25,7 +25,7 @@ class Mage_Tax_Model_Resource_Calculation_Rule_Collection extends Mage_Core_Mode
      * @param string $alias table alias
      * @return $this
      */
-    public function joinCalculationData($alias): static
+    public function joinCalculationData(string $alias): static
     {
         $this->getSelect()->joinLeft(
             [$alias => $this->getTable('tax/tax_calculation')],
@@ -40,14 +40,9 @@ class Mage_Tax_Model_Resource_Calculation_Rule_Collection extends Mage_Core_Mode
     /**
      * Join tax data to collection
      *
-     * @param string $itemTable
-     * @param string $primaryJoinField
-     * @param string $secondaryJoinField
-     * @param string $titleField
-     * @param string $dataField
      * @return $this
      */
-    protected function _add($itemTable, $primaryJoinField, $secondaryJoinField, $titleField, $dataField): static
+    protected function _add(string $itemTable, string $primaryJoinField, string $secondaryJoinField, string $titleField, string $dataField): static
     {
         $children = [];
         foreach ($this as $rule) {
@@ -116,12 +111,10 @@ class Mage_Tax_Model_Resource_Calculation_Rule_Collection extends Mage_Core_Mode
     /**
      * Add class type filter
      *
-     * @param string $type
-     * @param int $id
      * @throws Mage_Core_Exception
      * @return $this
      */
-    public function setClassTypeFilter($type, $id): static
+    public function setClassTypeFilter(string $type, int $id): static
     {
         switch ($type) {
             case Mage_Tax_Model_Class::TAX_CLASS_TYPE_PRODUCT:

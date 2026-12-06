@@ -163,7 +163,7 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Abstract extends Mage
      * @param int|array<int|string> $parentIds the product ID of a parent, or the IDs of the parents
      * @return list<int>
      */
-    public function getRelationsByParent($parentIds): array
+    public function getRelationsByParent(array|int $parentIds): array
     {
         if (!is_array($parentIds)) {
             $parentIds = [$parentIds];

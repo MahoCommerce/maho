@@ -144,10 +144,9 @@ class Mage_Core_Model_Layout_Update
     }
 
     /**
-     * @param string $handle
      * @return $this
      */
-    public function removeHandle($handle): static
+    public function removeHandle(string $handle): static
     {
         unset($this->_handles[$handle]);
         return $this;
@@ -177,10 +176,9 @@ class Mage_Core_Model_Layout_Update
     /**
      * Set cache id
      *
-     * @param string $cacheId
      * @return $this
      */
-    public function setCacheId($cacheId): static
+    public function setCacheId(string $cacheId): static
     {
         $this->_cacheId = $cacheId;
         return $this;
@@ -371,10 +369,9 @@ class Mage_Core_Model_Layout_Update
     }
 
     /**
-     * @param SimpleXMLElement $updateXml
      * @return $this
      */
-    public function fetchRecursiveUpdates($updateXml): static
+    public function fetchRecursiveUpdates(SimpleXMLElement $updateXml): static
     {
         foreach ($updateXml->children() as $child) {
             if ((strtolower($child->getName()) == 'update') && isset($child['handle'])) {

@@ -208,10 +208,8 @@ class Mage_Catalog_Model_Observer
 
     /**
      * Checks whether category belongs to active category's path
-     *
-     * @param \Maho\Data\Tree\Node $category
      */
-    protected function _isActiveMenuCategory($category): bool
+    protected function _isActiveMenuCategory(Maho\Data\Tree\Node $category): bool
     {
         $catalogLayer = Mage::getSingleton('catalog/layer');
         if (!$catalogLayer) {

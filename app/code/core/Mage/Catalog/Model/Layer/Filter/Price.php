@@ -155,11 +155,9 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
     /**
      * Prepare text of range label
      *
-     * @param float|string $fromPrice
-     * @param float|string $toPrice
      * @return string
      */
-    protected function _renderRangeLabel($fromPrice, $toPrice)
+    protected function _renderRangeLabel(float|string $fromPrice, float|string $toPrice)
     {
         $store      = Mage::app()->getStore();
         $formattedFromPrice  = $store->formatPrice($fromPrice);

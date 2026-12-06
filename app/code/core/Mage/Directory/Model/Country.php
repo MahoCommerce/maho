@@ -25,7 +25,7 @@ class Mage_Directory_Model_Country extends Mage_Core_Model_Abstract
     public static array $_format = [];
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('directory/country');
     }
@@ -61,10 +61,9 @@ class Mage_Directory_Model_Country extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param bool $html
      * @return string
      */
-    public function formatAddress(\Maho\DataObject $address, $html = false)
+    public function formatAddress(\Maho\DataObject $address, bool $html = false)
     {
         //TODO: is it still used?
         $address->getRegion();

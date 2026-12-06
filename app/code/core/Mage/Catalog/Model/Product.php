@@ -380,10 +380,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Get product price through type instance
-     *
-     * @return float|null
      */
-    public function getPrice()
+    public function getPrice(): ?float
     {
         if ($this->_calculatePrice || !$this->getData('price')) {
             return $this->getPriceModel()->getPrice($this);
@@ -643,7 +641,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         if ($groupId) {
             $attributes = [];
             foreach ($productAttributes as $attribute) {
-                if ($attribute->isInGroup($this->getAttributeSetId(), $groupId)) {
+                if ($attribute->isInGroup((int) $this->getAttributeSetId(), $groupId)) {
                     $attributes[] = $attribute;
                 }
             }
@@ -759,10 +757,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Check/set if options can be affected when saving product
      * If value specified, it will be set.
-     *
-     * @param   bool $value
      */
-    public function canAffectOptions($value = null): bool
+    public function canAffectOptions(?bool $value = null): bool
     {
         if ($value !== null) {
             $this->_canAffectOptions = (bool) $value;
@@ -1898,10 +1894,9 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Check availability display product in category
      *
-     * @param   int $categoryId
      * @return  string
      */
-    public function canBeShowInCategory($categoryId)
+    public function canBeShowInCategory(int $categoryId)
     {
         return $this->_getResource()->canBeShowInCategory($this, $categoryId);
     }

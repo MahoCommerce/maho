@@ -158,7 +158,7 @@ abstract class Mage_ImportExport_Model_Import_Adapter_Abstract implements Seekab
      */
     #[\ReturnTypeWillChange]
     #[\Override]
-    public function seek($position): void
+    public function seek(int $position): void
     {
         Mage::throwException(Mage::helper('importexport')->__('Not implemented yet'));
     }

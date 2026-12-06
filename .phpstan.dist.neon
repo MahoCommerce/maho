@@ -23,9 +23,9 @@ parameters:
     level: 6
     # The minimum share of typed declarations. Raise each value when a change adds types.
     type_coverage:
-        return: 83.9
-        param: 72.6
-        property: 72.5
+        return: 85.6
+        param: 80.8
+        property: 72.7
         constant: 100
     tmpDir: .phpstan.cache
     reportUnmatchedIgnoredErrors: true

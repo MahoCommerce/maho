@@ -52,13 +52,10 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Engine extends Mage_Core_Model_
     /**
      * Add entity data to fulltext search table
      *
-     * @param int $entityId
-     * @param int $storeId
-     * @param string $index
      * @param string $entity 'product'|'cms'
      * @return $this
      */
-    public function saveEntityIndex($entityId, $storeId, $index, $entity = 'product'): static
+    public function saveEntityIndex(int $entityId, int $storeId, string $index, string $entity = 'product'): static
     {
         $this->_getWriteAdapter()->insert($this->getIndexTable(), [
             'product_id'    => $entityId,
@@ -114,12 +111,11 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Engine extends Mage_Core_Model_
     /**
      * Remove entity data from fulltext search table
      *
-     * @param int|null $storeId
      * @param list<int>|null $entityId the entity IDs, or null for all entities
      * @param string $entity 'product'|'cms'
      * @return $this
      */
-    public function cleanIndex($storeId = null, $entityId = null, $entity = 'product'): static
+    public function cleanIndex(?int $storeId = null, ?array $entityId = null, string $entity = 'product'): static
     {
         $where = [];
 

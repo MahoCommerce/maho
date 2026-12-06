@@ -178,7 +178,7 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Edit extends Mage_Adminhtml_Block_T
         /** @var Mage_Eav_Model_Resource_Entity_Attribute_Group_Collection $groups */
         $groups = Mage::getModel('eav/entity_attribute_group')
             ->getResourceCollection()
-            ->setAttributeSetFilter($setId)
+            ->setAttributeSetFilter((int) $setId)
             ->setSortOrder()
             ->load();
 
@@ -197,7 +197,7 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Edit extends Mage_Adminhtml_Block_T
             ];
 
             $nodeChildren = $this->_getAttributeCollection()
-                ->setAttributeGroupFilter($node->getId())
+                ->setAttributeGroupFilter((int) $node->getId())
                 ->load();
             $item['has_hidden_system_attributes'] = array_diff(
                 $systemAttributeIds[(int) $node->getId()] ?? [],

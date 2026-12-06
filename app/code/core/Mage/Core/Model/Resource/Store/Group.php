@@ -96,11 +96,9 @@ class Mage_Core_Model_Resource_Store_Group extends Mage_Core_Model_Resource_Db_A
     /**
      * Save default store for store group
      *
-     * @param int $groupId
-     * @param int $storeId
      * @return $this
      */
-    protected function _saveDefaultStore($groupId, $storeId): static
+    protected function _saveDefaultStore(int $groupId, int $storeId): static
     {
         $bind  = ['default_store_id' => $storeId];
         $where = ['group_id = ?' => $groupId];

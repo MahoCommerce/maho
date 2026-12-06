@@ -13,7 +13,7 @@ declare(strict_types=1);
 class Mage_Payment_Block_Form_Checkmo extends Mage_Payment_Block_Form
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->setTemplate('payment/form/checkmo.phtml');

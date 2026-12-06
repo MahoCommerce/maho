@@ -168,16 +168,15 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
      */
     public function isLoggedIn(): bool
     {
-        return (bool) $this->getId() && (bool) $this->checkCustomerId($this->getId());
+        return (bool) $this->getId() && (bool) $this->checkCustomerId((int) $this->getId());
     }
 
     /**
      * Check exists customer (light check)
      *
-     * @param int $customerId
      * @return bool
      */
-    public function checkCustomerId($customerId)
+    public function checkCustomerId(int $customerId)
     {
         // Keyed by id: the session can point at another customer later in the request
         if ($this->_isCustomerIdChecked === null || $this->_checkedCustomerId !== (int) $customerId) {
@@ -242,10 +241,8 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Authorization customer by identifier
-     *
-     * @param   int $customerId
      */
-    public function loginById($customerId): bool
+    public function loginById(int $customerId): bool
     {
         $customer = Mage::getModel('customer/customer')->load($customerId);
         if ($customer->getId()) {

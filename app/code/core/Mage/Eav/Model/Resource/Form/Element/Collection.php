@@ -14,7 +14,7 @@ class Mage_Eav_Model_Resource_Form_Element_Collection extends Mage_Core_Model_Re
      * Initialize collection model
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('eav/form_element');
     }
@@ -22,10 +22,9 @@ class Mage_Eav_Model_Resource_Form_Element_Collection extends Mage_Core_Model_Re
     /**
      * Add Form Type filter to collection
      *
-     * @param Mage_Eav_Model_Form_Type|int $type
      * @return $this
      */
-    public function addTypeFilter($type)
+    public function addTypeFilter(Mage_Eav_Model_Form_Type|int $type)
     {
         if ($type instanceof Mage_Eav_Model_Form_Type) {
             $type = $type->getId();
@@ -37,10 +36,9 @@ class Mage_Eav_Model_Resource_Form_Element_Collection extends Mage_Core_Model_Re
     /**
      * Add Form Fieldset filter to collection
      *
-     * @param Mage_Eav_Model_Form_Fieldset|int $fieldset
      * @return $this
      */
-    public function addFieldsetFilter($fieldset)
+    public function addFieldsetFilter(Mage_Eav_Model_Form_Fieldset|int $fieldset)
     {
         if ($fieldset instanceof Mage_Eav_Model_Form_Fieldset) {
             $fieldset = $fieldset->getId();
@@ -52,11 +50,9 @@ class Mage_Eav_Model_Resource_Form_Element_Collection extends Mage_Core_Model_Re
     /**
      * Add Attribute filter to collection
      *
-     * @param Mage_Eav_Model_Entity_Attribute_Abstract|int $attribute
-     *
      * @return $this
      */
-    public function addAttributeFilter($attribute)
+    public function addAttributeFilter(Mage_Eav_Model_Entity_Attribute_Abstract|int $attribute)
     {
         if ($attribute instanceof Mage_Eav_Model_Entity_Attribute_Abstract) {
             $attribute = $attribute->getId();

@@ -27,9 +27,6 @@ interface Mage_Reports_Model_Resource_Helper_Interface
      * Update rating position
      *
      * @param string $type day|month|year
-     * @param string $column
-     * @param string $mainTable
-     * @param string $aggregationTable
      */
-    public function updateReportRatingPos($type, $column, $mainTable, $aggregationTable): Mage_Core_Model_Resource_Helper_Abstract;
+    public function updateReportRatingPos(string $type, string $column, string $mainTable, string $aggregationTable): Mage_Core_Model_Resource_Helper_Abstract;
 }

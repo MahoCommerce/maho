@@ -504,10 +504,9 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Retrieve max value by attribute
      *
-     * @param string $attribute
      * @return mixed
      */
-    public function getMaxAttributeValue($attribute)
+    public function getMaxAttributeValue(string $attribute)
     {
         $select        = clone $this->getSelect();
         $attribute     = $this->getEntity()->getAttribute($attribute);
@@ -535,11 +534,9 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Retrieve ranging product count for attribute range
      *
-     * @param string $attribute
-     * @param int $range
      * @return array<int, int> the product count, by range number
      */
-    public function getAttributeValueCountByRange($attribute, $range): array
+    public function getAttributeValueCountByRange(string $attribute, int $range): array
     {
         $select        = clone $this->getSelect();
         $attribute     = $this->getEntity()->getAttribute($attribute);
@@ -578,10 +575,9 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Retrieve product count by some value of attribute
      *
-     * @param string $attribute
      * @return array<int|string, int> the product count, by attribute value
      */
-    public function getAttributeValueCount($attribute): array
+    public function getAttributeValueCount(string $attribute): array
     {
         $select        = clone $this->getSelect();
         $attribute     = $this->getEntity()->getAttribute($attribute);
@@ -1002,10 +998,9 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Retrieve all ids
      *
-     * @param bool $resetCache
      * @return list<int>
      */
-    public function getAllIdsCache($resetCache = false)
+    public function getAllIdsCache(bool $resetCache = false)
     {
         $ids = null;
         if (!$resetCache) {
@@ -1026,7 +1021,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * @param list<int> $value
      * @return $this
      */
-    public function setAllIdsCache($value): static
+    public function setAllIdsCache(array $value): static
     {
         $this->_allIdsCache = $value;
         return $this;
@@ -1443,12 +1438,11 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Join Product Price Table with left-join possibility
      *
-     * @param bool $joinLeft
      * @return $this
      * @throws Doctrine\DBAL\Exception
      * @see Mage_Catalog_Model_Resource_Product_Collection::_productLimitationJoinPrice()
      */
-    protected function _productLimitationPrice($joinLeft = false): static
+    protected function _productLimitationPrice(bool $joinLeft = false): static
     {
         $filters = $this->_productLimitationFilters;
         if (empty($filters['use_price_index'])) {
@@ -1740,7 +1734,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * @return $this
      * @throws Exception
      */
-    public function addPriceDataFieldFilter($comparisonFormat, array $fields): static
+    public function addPriceDataFieldFilter(string $comparisonFormat, array $fields): static
     {
         if (!preg_match('/^%s( (<|>|=|<=|>=|<>) %s)*$/', $comparisonFormat)) {
             throw new Exception('Invalid comparison format.');

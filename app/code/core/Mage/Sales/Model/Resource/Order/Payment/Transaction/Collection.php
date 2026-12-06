@@ -74,7 +74,7 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction_Collection extends Mag
      * Initialize collection items factory class
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('sales/order_payment_transaction');
         parent::_construct();
@@ -106,10 +106,9 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction_Collection extends Mag
     /**
      * Order ID filter setter
      *
-     * @param int $orderId
      * @return $this
      */
-    public function addOrderIdFilter($orderId): static
+    public function addOrderIdFilter(int $orderId): static
     {
         $this->_orderId = (int) $orderId;
         return $this;
@@ -135,10 +134,9 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction_Collection extends Mag
     /**
      * Parent ID filter setter
      *
-     * @param int $parentId
      * @return $this
      */
-    public function addParentIdFilter($parentId): static
+    public function addParentIdFilter(int $parentId): static
     {
         $this->_parentId = (int) $parentId;
         return $this;

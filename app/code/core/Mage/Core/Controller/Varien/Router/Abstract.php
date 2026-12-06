@@ -15,10 +15,9 @@ abstract class Mage_Core_Controller_Varien_Router_Abstract
     protected ?Mage_Core_Controller_Varien_Front $_front = null;
 
     /**
-     * @param Mage_Core_Controller_Varien_Front $front
      * @return $this
      */
-    public function setFront($front): static
+    public function setFront(Mage_Core_Controller_Varien_Front $front): static
     {
         $this->_front = $front;
         return $this;
@@ -33,19 +32,17 @@ abstract class Mage_Core_Controller_Varien_Router_Abstract
     }
 
     /**
-     * @param string $routeName
      * @return string
      */
-    public function getFrontNameByRoute($routeName)
+    public function getFrontNameByRoute(string $routeName)
     {
         return $routeName;
     }
 
     /**
-     * @param string $frontName
      * @return string
      */
-    public function getRouteByFrontName($frontName)
+    public function getRouteByFrontName(string $frontName)
     {
         return $frontName;
     }

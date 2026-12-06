@@ -42,10 +42,8 @@ class Date extends AbstractElement
     /**
      * If script executes on x64 system, converts large
      * numeric values to timestamp limit
-     *
-     * @param string $value
      */
-    protected function _toTimestamp($value): int
+    protected function _toTimestamp(string $value): int
     {
         $value = (int) $value;
         if ($value > 3155760000) {

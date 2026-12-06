@@ -62,7 +62,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Wishlist extends Mage_Adminhtml_Blo
     {
         return Mage::getModel('wishlist/item')->getCollection()
             ->setWebsiteId($this->_getCustomer()->getWebsiteId())
-            ->setCustomerGroupId($this->_getCustomer()->getGroupId());
+            ->setCustomerGroupId((int) $this->_getCustomer()->getGroupId());
     }
 
     /**
@@ -88,7 +88,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Wishlist extends Mage_Adminhtml_Blo
 
         $collection
             ->setWebsiteId($this->_getCustomer()->getWebsiteId())
-            ->setCustomerGroupId($this->_getCustomer()->getGroupId())
+            ->setCustomerGroupId((int) $this->_getCustomer()->getGroupId())
             ->resetSortOrder()
             ->setDaysInWishlist(true)
             ->addStoreData();

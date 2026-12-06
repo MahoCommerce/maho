@@ -368,10 +368,9 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
     /**
      * Calculate bundle product selections price by product type
      *
-     * @param int $priceType
      * @return $this
      */
-    protected function _calculateBundleSelectionPrice($priceType): static
+    protected function _calculateBundleSelectionPrice(int $priceType): static
     {
         $write = $this->_getWriteAdapter();
 

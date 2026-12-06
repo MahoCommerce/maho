@@ -85,10 +85,8 @@ class Mage_Catalog_Helper_Category extends Mage_Core_Helper_Abstract
 
     /**
      * Check if a category can be shown
-     *
-     * @param  Mage_Catalog_Model_Category|int $category
      */
-    public function canShow($category): bool
+    public function canShow(Mage_Catalog_Model_Category|int $category): bool
     {
         if (is_int($category)) {
             $category = Mage::getModel('catalog/category')->load($category);
@@ -146,40 +144,32 @@ class Mage_Catalog_Helper_Category extends Mage_Core_Helper_Abstract
 
     /**
      * Check if <link rel="canonical"> can be used for category
-     *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function canUseCanonicalTag($store = null): bool
+    public function canUseCanonicalTag(Mage_Core_Model_Store|bool|int|string|null $store = null): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_USE_CATEGORY_CANONICAL_TAG, $store);
     }
 
     /**
      * Check if filtered layered-navigation pages should be marked NOINDEX,FOLLOW
-     *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function canUseNoindexForFilteredPages($store = null): bool
+    public function canUseNoindexForFilteredPages(Mage_Core_Model_Store|bool|int|string|null $store = null): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_LN_NOINDEX_FILTERED, $store);
     }
 
     /**
      * Check if paginated category pages (p > 1) should be marked NOINDEX,FOLLOW
-     *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function canUseNoindexForPaginatedPages($store = null): bool
+    public function canUseNoindexForPaginatedPages(Mage_Core_Model_Store|bool|int|string|null $store = null): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_LN_NOINDEX_PAGINATED, $store);
     }
 
     /**
      * Check if layered-navigation filter links should carry rel="nofollow"
-     *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function canUseNofollowForFilterLinks($store = null): bool
+    public function canUseNofollowForFilterLinks(Mage_Core_Model_Store|bool|int|string|null $store = null): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_LN_NOFOLLOW_FILTER_LINKS, $store);
     }

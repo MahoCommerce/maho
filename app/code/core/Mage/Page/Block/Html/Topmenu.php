@@ -28,7 +28,7 @@ class Mage_Page_Block_Html_Topmenu extends Mage_Core_Block_Template
      * Init top menu tree structure and cache
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_menu = new \Maho\Data\Tree\Node([], 'root', new \Maho\Data\Tree());
         /*

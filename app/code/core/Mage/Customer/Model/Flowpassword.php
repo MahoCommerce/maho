@@ -23,7 +23,7 @@ class Mage_Customer_Model_Flowpassword extends Mage_Core_Model_Abstract
     public const int IP_WINDOW = 3600;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('customer/flowpassword');
     }

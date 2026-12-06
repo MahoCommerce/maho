@@ -16,7 +16,7 @@ class Mage_SalesRule_Model_Resource_Rule_Product_Collection extends Mage_Core_Mo
      * Collection constructor
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->_init('salesrule/rule_product');

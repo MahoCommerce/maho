@@ -134,7 +134,7 @@ class Maho_AccessibilityScan_Block_Adminhtml_Dashboard_Grid extends Mage_Adminht
     }
 
     #[\Override]
-    public function getGridUrl()
+    public function getGridUrl(): string
     {
         return $this->getUrl('*/accessibilityscan_dashboard/grid', ['_current' => true]);
     }

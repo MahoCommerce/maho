@@ -17,7 +17,7 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Collection extends Mage_Eav_
      * Resource model initialization
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('catalog/resource_eav_attribute', 'eav/entity_attribute');
     }
@@ -145,10 +145,9 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Collection extends Mage_Eav_
     /**
      * Specify filter for attributes that have to be indexed
      *
-     * @param bool $addRequiredCodes
      * @return $this
      */
-    public function addToIndexFilter($addRequiredCodes = false): static
+    public function addToIndexFilter(bool $addRequiredCodes = false): static
     {
         $conditions = [
             'additional_table.is_searchable = 1',

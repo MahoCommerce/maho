@@ -45,23 +45,18 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Combine extends Mage_Rule_Mode
 
     /**
      * Check whether the attribute is a quote item attribute
-     * @param string $attributeCode
      */
-    protected function _getIsQuoteItemAttribute($attributeCode): bool
+    protected function _getIsQuoteItemAttribute(string $attributeCode): bool
     {
         return str_starts_with($attributeCode, 'quote_item_');
     }
 
     /**
      * Add an attribute condition to the conditions group
-     * @param string $conditionType
-     * @param string $conditionModel
-     * @param string $attributeCode
-     * @param string $attributeLabel
      *
      * @return $this
      */
-    protected function _addAttributeToConditionGroup($conditionType, $conditionModel, $attributeCode, $attributeLabel): static
+    protected function _addAttributeToConditionGroup(string $conditionType, string $conditionModel, string $attributeCode, string $attributeLabel): static
     {
         if (!array_key_exists($conditionType, $this->_productAttributesInfo)) {
             $this->_productAttributesInfo[$conditionType] = [];

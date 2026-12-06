@@ -25,7 +25,7 @@ class Mage_Rss_Block_Catalog_Special extends Mage_Rss_Block_Catalog_Abstract
      * @throws Exception
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         /*
         * setting cache to save the rss for 10 minutes
@@ -182,11 +182,8 @@ class Mage_Rss_Block_Catalog_Special extends Mage_Rss_Block_Catalog_Abstract
 
     /**
      * Function for comparing two items in collection
-     *
-     * @param \Maho\DataObject $a
-     * @param \Maho\DataObject $b
      */
-    public function sortByStartDate($a, $b): int
+    public function sortByStartDate(Maho\DataObject $a, Maho\DataObject $b): int
     {
         return $b['start_date'] <=> $a['start_date'];
     }

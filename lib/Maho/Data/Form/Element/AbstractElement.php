@@ -237,10 +237,9 @@ abstract class AbstractElement extends AbstractForm
     /**
      * Remove CSS class
      *
-     * @param string $class
      * @return $this
      */
-    public function removeClass($class): static
+    public function removeClass(string $class): static
     {
         $classes = array_unique(explode(' ', (string) $this->getClass()));
         if (false !== ($key = array_search($class, $classes))) {

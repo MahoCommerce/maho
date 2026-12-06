@@ -15,11 +15,8 @@ class Mage_Catalog_Model_Design extends Mage_Core_Model_Abstract
 
     /**
      * Apply package and theme
-     *
-     * @param string $package
-     * @param string $theme
      */
-    protected function _apply($package, $theme): void
+    protected function _apply(string $package, string $theme): void
     {
         Mage::getSingleton('core/design_package')
             ->setPackageName($package)
@@ -100,11 +97,9 @@ class Mage_Catalog_Model_Design extends Mage_Core_Model_Abstract
     /**
      * Merge custom design settings
      *
-     * @param \Maho\DataObject $categorySettings
-     * @param \Maho\DataObject $productSettings
      * @return \Maho\DataObject
      */
-    protected function _mergeSettings($categorySettings, $productSettings)
+    protected function _mergeSettings(Maho\DataObject $categorySettings, Maho\DataObject $productSettings)
     {
         if ($productSettings->getCustomDesign()) {
             $categorySettings->setCustomDesign($productSettings->getCustomDesign());

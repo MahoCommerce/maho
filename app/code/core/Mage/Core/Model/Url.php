@@ -128,7 +128,7 @@ class Mage_Core_Model_Url extends \Maho\DataObject
      * Initialize object
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->setStore(null);
     }

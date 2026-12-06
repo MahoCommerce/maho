@@ -19,10 +19,9 @@ interface Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Interface
      * Set column for renderer
      *
      * @abstract
-     * @param Mage_Adminhtml_Block_Widget_Grid_Column $column
      * @return void
      */
-    public function setColumn($column);
+    public function setColumn(Mage_Adminhtml_Block_Widget_Grid_Column $column);
 
     /**
      * Returns row associated with the renderer

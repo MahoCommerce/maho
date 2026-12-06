@@ -79,7 +79,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Set extends Mage_Core_Model_Resou
             foreach ($object->getRemoveGroups() as $group) {
                 $group->delete();
             }
-            Mage::getResourceModel('eav/entity_attribute_group')->updateDefaultGroup($object->getId());
+            Mage::getResourceModel('eav/entity_attribute_group')->updateDefaultGroup((int) $object->getId());
         }
         if ($object->getRemoveAttributes()) {
             foreach ($object->getRemoveAttributes() as $attribute) {
@@ -120,10 +120,9 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Set extends Mage_Core_Model_Resou
      * Retrieve Set info by attributes
      *
      * @param array<int|string> $attributeIds
-     * @param int|null $setId
      * @return array<int|string, AttributeSetInfo> The set info by attribute ID
      */
-    public function getSetInfo(array $attributeIds = [], $setId = null): array
+    public function getSetInfo(array $attributeIds = [], ?int $setId = null): array
     {
         $adapter = $this->_getReadAdapter();
         $setInfo = [];
@@ -172,10 +171,9 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Set extends Mage_Core_Model_Resou
     /**
      * Retrurn default attribute group id for attribute set id
      *
-     * @param int $setId
      * @return string
      */
-    public function getDefaultGroupId($setId)
+    public function getDefaultGroupId(int $setId)
     {
         $adapter = $this->_getReadAdapter();
         $bind    = [

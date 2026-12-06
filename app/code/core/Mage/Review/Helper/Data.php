@@ -15,10 +15,7 @@ class Mage_Review_Helper_Data extends Mage_Core_Helper_Abstract
     #[\Override]
     protected $_moduleName = 'Mage_Review';
 
-    /**
-     * @param string $origDetail
-     */
-    public function getDetail($origDetail): string
+    public function getDetail(string $origDetail): string
     {
         return nl2br(Mage::helper('core/string')->truncate($origDetail, 50));
     }

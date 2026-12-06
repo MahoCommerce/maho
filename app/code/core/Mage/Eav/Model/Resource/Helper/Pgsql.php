@@ -81,7 +81,7 @@ class Mage_Eav_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Help
      * @param array<string, list<Maho\Db\Select>> $selects The selects by backend type
      * @return list<Maho\Db\Select>
      */
-    public function getLoadAttributesSelectGroups($selects): array
+    public function getLoadAttributesSelectGroups(array $selects): array
     {
         $mainGroup = [];
         foreach ($selects as $selectGroup) {

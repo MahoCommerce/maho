@@ -53,10 +53,9 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Set Type for COUNT SQL Select
      *
-     * @param int $type
      * @return $this
      */
-    public function setSelectCountSqlType($type): static
+    public function setSelectCountSqlType(int $type): static
     {
         $this->_selectCountSqlType = $type;
         return $this;
@@ -104,10 +103,9 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Set product entity type id
      *
-     * @param int $value
      * @return $this
      */
-    public function setProductEntityTypeId($value): static
+    public function setProductEntityTypeId(int $value): static
     {
         $this->_productEntityTypeId = $value;
         return $this;
@@ -205,11 +203,9 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Add orders count
      *
-     * @param string $from
-     * @param string $to
      * @return $this
      */
-    public function addOrdersCount($from = '', $to = ''): static
+    public function addOrdersCount(string $from = '', string $to = ''): static
     {
         $orderItemTableName = $this->getTable('sales/order_item');
         $productFieldName   = sprintf('e.%s', $this->getProductEntityId());
@@ -241,11 +237,9 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Add ordered qty's
      *
-     * @param string $from
-     * @param string $to
      * @return $this
      */
-    public function addOrderedQty($from = '', $to = ''): static
+    public function addOrderedQty(string $from = '', string $to = ''): static
     {
         $adapter              = $this->getConnection();
         $compositeTypeIds     = Mage::getSingleton('catalog/product_type')->getCompositeTypes();
@@ -324,11 +318,9 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Add views count
      *
-     * @param string $from
-     * @param string $to
      * @return $this
      */
-    public function addViewsCount($from = '', $to = ''): static
+    public function addViewsCount(string $from = '', string $to = ''): static
     {
         /**
          * Getting event type id for catalog_product_view event
@@ -375,11 +367,9 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * Prepare between sql
      *
      * @param  string $fieldName Field name with table suffix ('created_at' or 'main_table.created_at')
-     * @param  string $from
-     * @param  string $to
      * @return string Formatted sql string
      */
-    protected function _prepareBetweenSql($fieldName, $from, $to): string
+    protected function _prepareBetweenSql(string $fieldName, string $from, string $to): string
     {
         return sprintf(
             '(%s BETWEEN %s AND %s)',

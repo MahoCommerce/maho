@@ -290,10 +290,7 @@ class Mage_Adminhtml_Block_Sales_Order_View extends Mage_Adminhtml_Block_Widget_
         return $this->getUrl('*/*/voidPayment');
     }
 
-    /**
-     * @param string $action
-     */
-    protected function _isAllowedAction($action): bool
+    protected function _isAllowedAction(string $action): bool
     {
         return Mage::getSingleton('admin/session')->isAllowed('sales/order/actions/' . $action);
     }

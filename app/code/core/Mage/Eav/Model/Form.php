@@ -324,7 +324,7 @@ abstract class Mage_Eav_Model_Form
      * @param bool $scopeOnly search value only in scope or search value in global too
      * @return array<string, InputValue>
      */
-    public function extractData(Mage_Core_Controller_Request_Http $request, $scope = null, $scopeOnly = true): array
+    public function extractData(Mage_Core_Controller_Request_Http $request, ?string $scope = null, bool $scopeOnly = true): array
     {
         $data = [];
         foreach ($this->getAttributes() as $attribute) {

@@ -86,7 +86,7 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
      * @param list<string>|null $tags
      */
     #[\Override]
-    public function saveCache($tags = null): static
+    public function saveCache(?array $tags = null): static
     {
         if ($this->getCacheSaved()) {
             return $this;
@@ -217,12 +217,9 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
     /**
      * System configuration section, fieldset or field label getter
      *
-     * @param string $sectionName
-     * @param string $groupName
-     * @param string $fieldName
      * @return string
      */
-    public function getSystemConfigNodeLabel($sectionName, $groupName = null, $fieldName = null)
+    public function getSystemConfigNodeLabel(string $sectionName, ?string $groupName = null, ?string $fieldName = null)
     {
         $sectionName = trim($sectionName, '/');
         $path = '//sections/' . $sectionName;

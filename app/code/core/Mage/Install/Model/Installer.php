@@ -224,10 +224,9 @@ class Mage_Install_Model_Installer extends Maho\DataObject
      * Validating encryption key.
      * Returns TRUE or array of error messages.
      *
-     * @param string $key
      * @return string[]|true
      */
-    public function validateEncryptionKey($key): true|array
+    public function validateEncryptionKey(string $key): true|array
     {
         if (!$key || Mage::helper('core')->validateKeyAsHex($key)) {
             return true;

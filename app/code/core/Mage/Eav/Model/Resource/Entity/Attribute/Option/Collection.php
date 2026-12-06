@@ -18,7 +18,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Option_Collection extends Mage_Co
     protected $_optionValueTable;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('eav/entity_attribute_option');
         $this->_optionValueTable = Mage::getSingleton('core/resource')->getTableName('eav/attribute_option_value');
@@ -27,10 +27,9 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Option_Collection extends Mage_Co
     /**
      * Set attribute filter
      *
-     * @param int $setId
      * @return $this
      */
-    public function setAttributeFilter($setId)
+    public function setAttributeFilter(int $setId)
     {
         return $this->addFieldToFilter('attribute_id', $setId);
     }
@@ -87,7 +86,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Option_Collection extends Mage_Co
      * @param int|string|array<int|string> $optionId
      * @return $this
      */
-    public function setIdFilter($optionId)
+    public function setIdFilter(array|int|string $optionId)
     {
         return $this->addFieldToFilter('option_id', ['in' => $optionId]);
     }

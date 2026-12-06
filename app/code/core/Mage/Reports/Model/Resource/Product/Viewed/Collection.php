@@ -20,12 +20,10 @@ class Mage_Reports_Model_Resource_Product_Viewed_Collection extends Mage_Reports
     /**
      * Join fields
      *
-     * @param string $from
-     * @param string $to
      * @return $this
      */
     #[\Override]
-    protected function _joinFields($from = '', $to = ''): static
+    protected function _joinFields(string $from = '', string $to = ''): static
     {
         $this->addAttributeToSelect('*')
             ->addViewsCount($from, $to);
@@ -35,11 +33,9 @@ class Mage_Reports_Model_Resource_Product_Viewed_Collection extends Mage_Reports
     /**
      * Set date range
      *
-     * @param string $from
-     * @param string $to
      * @return $this
      */
-    public function setDateRange($from, $to): static
+    public function setDateRange(string $from, string $to): static
     {
         $this->_reset()
             ->_joinFields($from, $to);

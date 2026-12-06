@@ -76,8 +76,8 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
     {
         // A missing rule has no ID, and PostgreSQL refuses to compare rule_id with ''
         if ($object->getId()) {
-            $object->setData('customer_group_ids', (array) $this->getCustomerGroupIds($object->getId()));
-            $object->setData('website_ids', (array) $this->getWebsiteIds($object->getId()));
+            $object->setData('customer_group_ids', (array) $this->getCustomerGroupIds((int) $object->getId()));
+            $object->setData('website_ids', (array) $this->getWebsiteIds((int) $object->getId()));
         }
 
         parent::_afterLoad($object);
@@ -153,12 +153,9 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
     /**
      * Retrieve coupon/rule uses for specified customer
      *
-     * @param Mage_SalesRule_Model_Rule $rule
-     * @param int $customerId
-     *
      * @return string
      */
-    public function getCustomerUses($rule, $customerId)
+    public function getCustomerUses(Mage_SalesRule_Model_Rule $rule, int $customerId)
     {
         $read = $this->_getReadAdapter();
         $select = $read->select()->from($this->getTable('rule_customer'), ['cnt' => 'count(*)'])
@@ -229,11 +226,9 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
     /**
      * Get rule label by specific store id
      *
-     * @param int $ruleId
-     * @param int $storeId
      * @return string
      */
-    public function getStoreLabel($ruleId, $storeId)
+    public function getStoreLabel(int $ruleId, int $storeId)
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getTable('salesrule/label'), 'label')

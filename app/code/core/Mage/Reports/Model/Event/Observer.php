@@ -25,13 +25,9 @@ class Mage_Reports_Model_Event_Observer
      *
      * Save event
      *
-     * @param int $eventTypeId
-     * @param int $objectId
-     * @param int $subjectId
-     * @param int $subtype
      * @return $this
      */
-    protected function _event($eventTypeId, $objectId, $subjectId = null, $subtype = 0): static
+    protected function _event(int $eventTypeId, int $objectId, ?int $subjectId = null, int $subtype = 0): static
     {
         if (is_null($subjectId)) {
             if (Mage::getSingleton('customer/session')->isLoggedIn()) {
@@ -122,7 +118,7 @@ class Mage_Reports_Model_Event_Observer
             ->save()
             ->calculate();
 
-        return $this->_event(Mage_Reports_Model_Event::EVENT_PRODUCT_VIEW, $productId);
+        return $this->_event(Mage_Reports_Model_Event::EVENT_PRODUCT_VIEW, (int) $productId);
     }
 
     /**
@@ -180,7 +176,7 @@ class Mage_Reports_Model_Event_Observer
             ->save()
             ->calculate();
 
-        return $this->_event(Mage_Reports_Model_Event::EVENT_PRODUCT_COMPARE, $productId);
+        return $this->_event(Mage_Reports_Model_Event::EVENT_PRODUCT_COMPARE, (int) $productId);
     }
 
     /**
@@ -196,7 +192,7 @@ class Mage_Reports_Model_Event_Observer
             $quoteItem = $observer->getEvent()->getItem();
             if (!$quoteItem->getId() && !$quoteItem->getParentItem()) {
                 $productId = $quoteItem->getProductId();
-                $this->_event(Mage_Reports_Model_Event::EVENT_PRODUCT_TO_CART, $productId);
+                $this->_event(Mage_Reports_Model_Event::EVENT_PRODUCT_TO_CART, (int) $productId);
             }
         }
 
@@ -217,7 +213,7 @@ class Mage_Reports_Model_Event_Observer
 
         return $this->_event(
             Mage_Reports_Model_Event::EVENT_PRODUCT_TO_WISHLIST,
-            $observer->getEvent()->getProduct()->getId(),
+            (int) $observer->getEvent()->getProduct()->getId(),
         );
     }
 
@@ -235,7 +231,7 @@ class Mage_Reports_Model_Event_Observer
 
         return $this->_event(
             Mage_Reports_Model_Event::EVENT_WISHLIST_SHARE,
-            $observer->getEvent()->getWishlist()->getId(),
+            (int) $observer->getEvent()->getWishlist()->getId(),
         );
     }
 

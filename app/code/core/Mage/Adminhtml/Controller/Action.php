@@ -235,10 +235,9 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
     /**
      * Set currently used module name
      *
-     * @param string $moduleName
      * @return $this
      */
-    public function setUsedModuleName($moduleName): static
+    public function setUsedModuleName(string $moduleName): static
     {
         $this->_usedModuleName = $moduleName;
         return $this;

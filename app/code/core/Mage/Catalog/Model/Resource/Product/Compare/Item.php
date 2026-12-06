@@ -54,11 +54,9 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item extends Mage_Core_Model_R
     /**
      * Resource retrieve count compare items
      *
-     * @param int $customerId
-     * @param int $visitorId
      * @return false|string|null
      */
-    public function getCount($customerId, $visitorId)
+    public function getCount(int $customerId, int $visitorId)
     {
         $bind = ['visitore_id' => (int) $visitorId];
         $select = $this->_getReadAdapter()->select()->from($this->getMainTable(), 'COUNT(*)')
@@ -106,10 +104,9 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item extends Mage_Core_Model_R
     /**
      * Purge visitor data after customer logout
      *
-     * @param Mage_Catalog_Model_Product_Compare_Item $object
      * @return $this
      */
-    public function purgeVisitorByCustomer($object): static
+    public function purgeVisitorByCustomer(Mage_Catalog_Model_Product_Compare_Item $object): static
     {
         if (!$object->getCustomerId()) {
             return $this;
@@ -129,10 +126,9 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item extends Mage_Core_Model_R
      * Update (Merge) customer data from visitor
      * After Login process
      *
-     * @param Mage_Catalog_Model_Product_Compare_Item $object
      * @return $this
      */
-    public function updateCustomerFromVisitor($object): static
+    public function updateCustomerFromVisitor(Mage_Catalog_Model_Product_Compare_Item $object): static
     {
         if (!$object->getCustomerId()) {
             return $this;
@@ -200,11 +196,9 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item extends Mage_Core_Model_R
     /**
      * Clear compare items by visitor and/or customer
      *
-     * @param int $visitorId
-     * @param int $customerId
      * @return $this
      */
-    public function clearItems($visitorId = null, $customerId = null): static
+    public function clearItems(?int $visitorId = null, ?int $customerId = null): static
     {
         $where = [];
         if ($customerId) {

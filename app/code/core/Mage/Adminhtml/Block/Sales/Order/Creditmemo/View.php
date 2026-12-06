@@ -190,10 +190,8 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_View extends Mage_Adminhtml_Bl
 
     /**
      * Check whether action is allowed
-     *
-     * @param string $action
      */
-    public function _isAllowedAction($action): bool
+    public function _isAllowedAction(string $action): bool
     {
         return Mage::getSingleton('admin/session')->isAllowed('sales/order/actions/' . $action);
     }

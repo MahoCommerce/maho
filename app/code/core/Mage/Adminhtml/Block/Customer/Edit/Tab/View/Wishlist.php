@@ -43,7 +43,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View_Wishlist extends Mage_Adminhtm
 
         $collection
             ->setWebsiteId($customer->getWebsiteId())
-            ->setCustomerGroupId($customer->getGroupId())
+            ->setCustomerGroupId((int) $customer->getGroupId())
             ->resetSortOrder()
             ->setDaysInWishlist(true)
             ->addStoreData();

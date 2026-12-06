@@ -102,10 +102,8 @@ class Mage_Reports_Model_Resource_Product_Lowstock_Collection extends Mage_Repor
 
     /**
      * Retrieve catalog inventory stock item field correlation name
-     *
-     * @param string $field
      */
-    protected function _getInventoryItemField($field): string
+    protected function _getInventoryItemField(string $field): string
     {
         return sprintf('%s.%s', $this->_getInventoryItemTableAlias(), $field);
     }

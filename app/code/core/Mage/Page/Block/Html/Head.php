@@ -27,7 +27,7 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
      * Initialize template
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->setTemplate('page/html/head.phtml');
         $this->_addThemeFonts();
@@ -643,10 +643,8 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
 
     /**
      * If DB file storage is on - find there, otherwise - just file_exists
-     *
-     * @param string $filename
      */
-    protected function _isFile($filename): bool
+    protected function _isFile(string $filename): bool
     {
         return is_file($filename);
     }

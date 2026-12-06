@@ -14,11 +14,9 @@ class Mage_Downloadable_Model_Observer
 
     /**
      * Prepare product to save
-     *
-     * @param \Maho\Event\Observer $observer
      */
     #[Maho\Config\Observer('catalog_product_prepare_save', area: 'adminhtml')]
-    public function prepareProductSave($observer): static
+    public function prepareProductSave(Maho\Event\Observer $observer): static
     {
         $request = $observer->getEvent()->getRequest();
         /** @var Mage_Catalog_Model_Product $product */
@@ -114,11 +112,10 @@ class Mage_Downloadable_Model_Observer
     /**
      * Set checkout session flag if order has downloadable product(s)
      *
-     * @param \Maho\Event\Observer $observer
      * @return $this
      */
     #[Maho\Config\Observer('checkout_type_onepage_save_order_after', area: 'frontend')]
-    public function setHasDownloadableProducts($observer): static
+    public function setHasDownloadableProducts(Maho\Event\Observer $observer): static
     {
         $session = Mage::getSingleton('checkout/session');
         if (!$session->getHasDownloadableProducts()) {
@@ -141,11 +138,10 @@ class Mage_Downloadable_Model_Observer
     /**
      * Set status of link
      *
-     * @param \Maho\Event\Observer $observer
      * @return $this
      */
     #[Maho\Config\Observer('sales_order_save_commit_after')]
-    public function setLinkStatus($observer): static
+    public function setLinkStatus(Maho\Event\Observer $observer): static
     {
         /** @var Mage_Sales_Model_Order $order */
         $order = $observer->getEvent()->getOrder();

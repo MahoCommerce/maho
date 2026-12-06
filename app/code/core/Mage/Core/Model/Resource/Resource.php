@@ -40,7 +40,7 @@ class Mage_Core_Model_Resource_Resource extends Mage_Core_Model_Resource_Db_Abst
      * @param string $needType Can be 'db' or 'data'
      * @return $this
      */
-    protected function _loadVersionData($needType): static
+    protected function _loadVersionData(string $needType): static
     {
         if ((($needType == 'db') && is_null(self::$_versions))
             || (($needType == 'data') && is_null(self::$_dataVersions))

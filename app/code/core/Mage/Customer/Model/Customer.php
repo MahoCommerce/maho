@@ -156,7 +156,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * Initialize customer model
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('customer/customer');
     }
@@ -469,10 +469,8 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve random password
-     *
-     * @param   int $length
      */
-    public function generatePassword($length = 8): string
+    public function generatePassword(int $length = 8): string
     {
         $minPasswordLength = $this->getMinPasswordLength();
         if ($minPasswordLength > $length) {
@@ -501,10 +499,8 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
 
     /**
      * Encrypt password
-     *
-     * @param   string $password
      */
-    public function encryptPassword(#[\SensitiveParameter] $password): string
+    public function encryptPassword(#[\SensitiveParameter] string $password): string
     {
         return Mage::helper('core')->encrypt($password);
     }
@@ -653,14 +649,10 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * Send email with new account related information
      *
-     * @param string $type
-     * @param string $backUrl
-     * @param string|int $storeId
-     * @param string $password
      * @throws Mage_Core_Exception
      * @return $this
      */
-    public function sendNewAccountEmail($type = 'registered', $backUrl = '', $storeId = '0', #[\SensitiveParameter] $password = null): static
+    public function sendNewAccountEmail(string $type = 'registered', string $backUrl = '', int|string $storeId = '0', #[\SensitiveParameter] ?string $password = null): static
     {
         $types = [
             'registered'   => self::XML_PATH_REGISTER_EMAIL_TEMPLATE, // welcome email, when confirmation is disabled
@@ -851,7 +843,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     {
         /** @var Mage_Customer_Helper_Data $helper */
         $helper = Mage::helper('customer');
-        $this->changeResetPasswordLinkCustomerId($helper->generateResetPasswordLinkCustomerId($this->getId()));
+        $this->changeResetPasswordLinkCustomerId($helper->generateResetPasswordLinkCustomerId((int) $this->getId()));
         $this->changeResetPasswordLinkToken($helper->generateResetPasswordLinkToken());
 
         return $this->sendPasswordResetConfirmationEmail();
@@ -873,7 +865,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
         /** @var Mage_Customer_Helper_Data $helper */
         $helper = Mage::helper('customer');
         $newResetPasswordLinkToken = $helper->generateResetPasswordLinkToken();
-        $newResetPasswordLinkCustomerId = $helper->generateResetPasswordLinkCustomerId($this->getId());
+        $newResetPasswordLinkCustomerId = $helper->generateResetPasswordLinkCustomerId((int) $this->getId());
         $this->changeResetPasswordLinkCustomerId($newResetPasswordLinkCustomerId);
         $this->changeResetPasswordLinkToken($newResetPasswordLinkToken);
 
@@ -1543,9 +1535,8 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * Validate address
      *
      * @param array<string, int|string|null> $data
-     * @param string $type
      */
-    public function validateAddress(array $data, $type = 'billing'): bool
+    public function validateAddress(array $data, string $type = 'billing'): bool
     {
         $fields = ['city', 'country', 'postcode', 'telephone', 'street1'];
         $usca   = ['US', 'CA'];
@@ -1713,11 +1704,10 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * Get either first store ID from a set website or the provided as default
      *
-     * @param int|string|null $defaultStoreId
      * @return int
      * @throws Mage_Core_Exception
      */
-    protected function _getWebsiteStoreId($defaultStoreId = null)
+    protected function _getWebsiteStoreId(int|string|null $defaultStoreId = null)
     {
         if ($this->getWebsiteId() != 0 && empty($defaultStoreId)) {
             $storeIds = Mage::app()->getWebsite($this->getWebsiteId())->getStoreIds();

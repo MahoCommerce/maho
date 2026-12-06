@@ -112,7 +112,7 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
     protected $_orderWebsiteId = null;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('sales/order_payment_transaction');
         parent::_construct();
@@ -258,12 +258,10 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
      * Returns the authorization transaction on success. Otherwise false.
      * $dryRun = true prevents actual closing, it just allows to check whether this operation is possible
      *
-     * @param bool $shouldSave
-     * @param bool $dryRun
      * @return $this|false
      * @throws Exception
      */
-    public function closeAuthorization($shouldSave = true, $dryRun = false)
+    public function closeAuthorization(bool $shouldSave = true, bool $dryRun = false)
     {
         try {
             $this->_verifyThisTransactionExists();
@@ -296,11 +294,10 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
     /**
      * Close a capture transaction
      * Logic is similar to closeAuthorization(), but for a capture transaction
-     * @param bool $shouldSave
      * @return bool|false|$this
      * @see self::closeAuthorization()
      */
-    public function closeCapture($shouldSave = true)
+    public function closeCapture(bool $shouldSave = true)
     {
         $this->_verifyThisTransactionExists();
         $captureTransaction = false;
@@ -338,10 +335,9 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
 
     /**
      * Getter/Setter of whether current transaction has a child transaction
-     * @param bool $whetherHasChild
      * @return bool|$this
      */
-    public function hasChildTransaction($whetherHasChild = null)
+    public function hasChildTransaction(?bool $whetherHasChild = null)
     {
         if ($whetherHasChild !== null) {
             $this->_hasChild = (bool) $whetherHasChild;
@@ -437,10 +433,9 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
 
     /**
      * Unsetter for entire additional_information value or one of its element by key
-     * @param string $key
      * @return $this
      */
-    public function unsAdditionalInformation($key = null)
+    public function unsAdditionalInformation(?string $key = null)
     {
         if ($key) {
             $info = $this->_getData('additional_information');
@@ -628,7 +623,7 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
         $children = $this->getResourceCollection()
             ->setOrderFilter($orderFilter)
             ->addPaymentIdFilter($paymentId)
-            ->addParentIdFilter($this->getId());
+            ->addParentIdFilter((int) $this->getId());
 
         // set basic children array and attempt to map them per txn_id, if all of them have txn_id
         $this->_children = [];
@@ -690,7 +685,7 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
      */
     public function getOrderWebsiteId()
     {
-        $this->_orderWebsiteId ??= (int) $this->getResource()->getOrderWebsiteId($this->getOrderId());
+        $this->_orderWebsiteId ??= (int) $this->getResource()->getOrderWebsiteId((int) $this->getOrderId());
         return $this->_orderWebsiteId;
     }
 
@@ -718,11 +713,10 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
     /**
      * Check whether the payment object is set and it has order object or there is an order_id is set
      * $dryRun allows to not throw exception
-     * @param bool $dryRun
      * @return Mage_Sales_Model_Order_Payment|null|false
      * @throws Mage_Core_Exception
      */
-    protected function _verifyPaymentObject($dryRun = false)
+    protected function _verifyPaymentObject(bool $dryRun = false)
     {
         if (!$this->_paymentObject || !$this->getOrderId()) {
             if (!$dryRun) {

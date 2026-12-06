@@ -76,10 +76,8 @@ class Mage_Review_ProductController extends Mage_Core_Controller_Front_Action
     /**
      * Load product model with data by passed id.
      * Return false if product was not loaded or has incorrect status.
-     *
-     * @param int $productId
      */
-    protected function _loadProduct($productId): false|\Mage_Catalog_Model_Product
+    protected function _loadProduct(int $productId): false|\Mage_Catalog_Model_Product
     {
         try {
             $product = $this->reviewService()->getProduct((int) $productId, (int) Mage::app()->getStore()->getId());

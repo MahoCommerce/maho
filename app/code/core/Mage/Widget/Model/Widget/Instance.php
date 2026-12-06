@@ -77,7 +77,7 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
      * Internal Constructor
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_cacheTag = 'widget_instance';
         parent::_construct();

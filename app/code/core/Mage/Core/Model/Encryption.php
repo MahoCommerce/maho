@@ -35,10 +35,9 @@ class Mage_Core_Model_Encryption
     /**
      * Set helper instance
      *
-     * @param Mage_Core_Helper_Data $helper
      * @return $this
      */
-    public function setHelper($helper): static
+    public function setHelper(Mage_Core_Helper_Data $helper): static
     {
         $this->_helper = $helper;
         return $this;

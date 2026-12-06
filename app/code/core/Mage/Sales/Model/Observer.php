@@ -118,7 +118,7 @@ class Mage_Sales_Model_Observer
         }
         if ($product instanceof Mage_Catalog_Model_Product) {
             $childrenProductList = $product->getTypeInstance(true)
-                ->getChildrenIds($product->getId(), false);
+                ->getChildrenIds((int) $product->getId(), false);
 
             $productIdList = [(int) $product->getId()];
             foreach ($childrenProductList as $groupData) {
@@ -241,11 +241,9 @@ class Mage_Sales_Model_Observer
 
     /**
      * Block admin ability to use customer billing agreements
-     *
-     * @param \Maho\Event\Observer $observer
      */
     #[Maho\Config\Observer('payment_method_is_active', area: 'adminhtml', id: 'sales_billing_agreement')]
-    public function restrictAdminBillingAgreementUsage($observer): void
+    public function restrictAdminBillingAgreementUsage(Maho\Event\Observer $observer): void
     {
         $methodInstance = $observer->getEvent()->getMethodInstance();
         if (!($methodInstance instanceof Mage_Sales_Model_Payment_Method_Billing_AgreementAbstract)) {
@@ -345,11 +343,9 @@ class Mage_Sales_Model_Observer
     /**
      * Retrieve sales address (order or quote) on which tax calculation must be based
      *
-     * @param Mage_Core_Model_Abstract $salesModel
-     * @param Mage_Core_Model_Store|string|int|null $store
      * @return Mage_Customer_Model_Address_Abstract|null
      */
-    protected function _getVatRequiredSalesAddress($salesModel, $store = null)
+    protected function _getVatRequiredSalesAddress(Mage_Core_Model_Abstract $salesModel, Mage_Core_Model_Store|int|string|null $store = null)
     {
         $configAddressType = Mage::helper('customer/address')->getTaxCalculationAddressType($store);
         return match ($configAddressType) {
@@ -360,10 +356,8 @@ class Mage_Sales_Model_Observer
 
     /**
      * Retrieve customer address (default billing or default shipping) ID on which tax calculation must be based
-     *
-     * @param Mage_Core_Model_Store|string|int|null $store
      */
-    protected function _getVatRequiredCustomerAddress(Mage_Customer_Model_Customer $customer, $store = null): ?int
+    protected function _getVatRequiredCustomerAddress(Mage_Customer_Model_Customer $customer, Mage_Core_Model_Store|int|string|null $store = null): ?int
     {
         $configAddressType = Mage::helper('customer/address')->getTaxCalculationAddressType($store);
         return match ($configAddressType) {
@@ -472,11 +466,9 @@ class Mage_Sales_Model_Observer
 
     /**
      * Restore initial customer group ID in quote if needed on collect_totals_after event of quote address
-     *
-     * @param \Maho\Event\Observer $observer
      */
     #[Maho\Config\Observer('sales_quote_address_collect_totals_after', area: 'frontend', id: 'sales_customer_validate_vat_number')]
-    public function restoreQuoteCustomerGroupId($observer): void
+    public function restoreQuoteCustomerGroupId(Maho\Event\Observer $observer): void
     {
         /** @var Mage_Sales_Model_Quote_Address $quoteAddress */
         $quoteAddress = $observer->getQuoteAddress();

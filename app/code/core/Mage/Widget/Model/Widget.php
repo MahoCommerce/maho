@@ -294,10 +294,8 @@ class Mage_Widget_Model_Widget extends \Maho\DataObject
 
     /**
      * Encode string to valid HTML id element, based on base64 encoding
-     *
-     * @param string $string
      */
-    protected function _idEncode($string): string
+    protected function _idEncode(string $string): string
     {
         return strtr(base64_encode($string), '+/=', ':_-');
     }
@@ -315,11 +313,8 @@ class Mage_Widget_Model_Widget extends \Maho\DataObject
 
     /**
      * Widget parameters sort callback
-     *
-     * @param \Maho\DataObject $a
-     * @param \Maho\DataObject $b
      */
-    protected function _sortParameters($a, $b): int
+    protected function _sortParameters(Maho\DataObject $a, Maho\DataObject $b): int
     {
         $aOrder = (int) $a->getData('sort_order');
         $bOrder = (int) $b->getData('sort_order');

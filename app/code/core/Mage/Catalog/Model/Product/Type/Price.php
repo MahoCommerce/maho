@@ -28,10 +28,9 @@ class Mage_Catalog_Model_Product_Type_Price
     /**
      * Default action to get price of product
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return float|null
      */
-    public function getPrice($product)
+    public function getPrice(Mage_Catalog_Model_Product $product)
     {
         return $product->getPriceAttributeValue('price');
     }
@@ -106,10 +105,9 @@ class Mage_Catalog_Model_Product_Type_Price
     /**
      * Get product group price
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return float|null
      */
-    public function getGroupPrice($product)
+    public function getGroupPrice(Mage_Catalog_Model_Product $product)
     {
         $groupPrices = $product->getData('group_price');
 
@@ -162,11 +160,9 @@ class Mage_Catalog_Model_Product_Type_Price
     /**
      * Get product tier price by qty
      *
-     * @param float|null $qty
-     * @param Mage_Catalog_Model_Product $product
      * @return DbValue|array<int, TierPrice> the tier price for $qty, or the tiers of the customer group when $qty is empty
      */
-    public function getTierPrice($qty, $product)
+    public function getTierPrice(?float $qty, Mage_Catalog_Model_Product $product)
     {
         $allGroups = Mage_Customer_Model_Group::CUST_GROUP_ALL;
         $prices = $product->getData('tier_price');
@@ -243,10 +239,9 @@ class Mage_Catalog_Model_Product_Type_Price
     }
 
     /**
-     * @param Mage_Catalog_Model_Product $product
      * @return int
      */
-    protected function _getCustomerGroupId($product)
+    protected function _getCustomerGroupId(Mage_Catalog_Model_Product $product)
     {
         // A guest cart sets group 0 on its products, which must not fall back to the caller
         return $product->getCustomerGroupId() ?? Mage::helper('customer')->getCurrentGroupId();
@@ -284,11 +279,9 @@ class Mage_Catalog_Model_Product_Type_Price
     /**
      * Get formatted by currency tier price
      *
-     * @param float|null $qty
-     * @param Mage_Catalog_Model_Product $product
      * @return array<int, TierPriceFormatted>|string the formatted tier price for $qty, or the tiers of the customer group when $qty is empty
      */
-    public function getFormatedTierPrice($qty, $product)
+    public function getFormatedTierPrice(?float $qty, Mage_Catalog_Model_Product $product)
     {
         $price = $product->getTierPrice($qty);
         if (is_array($price)) {
@@ -308,11 +301,10 @@ class Mage_Catalog_Model_Product_Type_Price
     /**
      * Get formatted by currency product price
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return string|float
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getFormatedPrice($product)
+    public function getFormatedPrice(Mage_Catalog_Model_Product $product)
     {
         return Mage::app()->getStore()->formatPrice($product->getFinalPrice());
     }

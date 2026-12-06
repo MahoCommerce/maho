@@ -213,11 +213,11 @@ class Mage_Adminhtml_Permissions_RoleController extends Mage_Adminhtml_Controlle
                 ->saveRel();
 
             foreach ($oldRoleUsers as $oUid) {
-                $this->_deleteUserFromRole($oUid, $role->getId());
+                $this->_deleteUserFromRole((int) $oUid, (int) $role->getId());
             }
 
             foreach ($roleUsers as $nRuid) {
-                $this->_addUserToRole($nRuid, $role->getId());
+                $this->_addUserToRole((int) $nRuid, (int) $role->getId());
             }
 
             Mage::getSingleton('adminhtml/session')->addSuccess($this->__('The role has been successfully saved.'));
@@ -268,11 +268,9 @@ class Mage_Adminhtml_Permissions_RoleController extends Mage_Adminhtml_Controlle
     /**
      * Remove user from role
      *
-     * @param int $userId
-     * @param int $roleId
      * @return true
      */
-    protected function _deleteUserFromRole($userId, $roleId): bool
+    protected function _deleteUserFromRole(int $userId, int $roleId): bool
     {
         try {
             Mage::getModel('admin/user')
@@ -287,11 +285,8 @@ class Mage_Adminhtml_Permissions_RoleController extends Mage_Adminhtml_Controlle
 
     /**
      * Assign user to role
-     *
-     * @param int $userId
-     * @param int $roleId
      */
-    protected function _addUserToRole($userId, $roleId): bool
+    protected function _addUserToRole(int $userId, int $roleId): bool
     {
         $user = Mage::getModel('admin/user')->load($userId);
         $user->setRoleId($roleId)->setUserId($userId);

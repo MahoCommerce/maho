@@ -105,7 +105,7 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
     protected $_taxHelper;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('tax/calculation');
     }
@@ -161,10 +161,8 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
 
     /**
      * Delete calculation settings by rule id
-     *
-     * @param   int $ruleId
      */
-    public function deleteByRuleId($ruleId): static
+    public function deleteByRuleId(int $ruleId): static
     {
         $this->_getResource()->deleteByRuleId($ruleId);
         return $this;
@@ -178,7 +176,7 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      */
     public function getRates($ruleId): array
     {
-        $this->_rates[(int) $ruleId] ??= $this->_getResource()->getDistinct('tax_calculation_rate_id', $ruleId);
+        $this->_rates[(int) $ruleId] ??= $this->_getResource()->getDistinct('tax_calculation_rate_id', (int) $ruleId);
         return $this->_rates[(int) $ruleId];
     }
 
@@ -190,7 +188,7 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      */
     public function getCustomerTaxClasses($ruleId): array
     {
-        $this->_ctc[(int) $ruleId] ??= $this->_getResource()->getDistinct('customer_tax_class_id', $ruleId);
+        $this->_ctc[(int) $ruleId] ??= $this->_getResource()->getDistinct('customer_tax_class_id', (int) $ruleId);
         return $this->_ctc[(int) $ruleId];
     }
 
@@ -202,7 +200,7 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      */
     public function getProductTaxClasses($ruleId): array
     {
-        $this->_ptc[(int) $ruleId] ??= $this->getResource()->getDistinct('product_tax_class_id', $ruleId);
+        $this->_ptc[(int) $ruleId] ??= $this->getResource()->getDistinct('product_tax_class_id', (int) $ruleId);
         return $this->_ptc[(int) $ruleId];
     }
 
@@ -421,11 +419,8 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      * Notice:
      * a) productClassId MUST be identical for both requests, because we intend to check selling SAME products to DIFFERENT locations
      * b) due to optimization productClassId can be array of ids, not only single id
-     *
-     * @param \Maho\DataObject $first
-     * @param \Maho\DataObject $second
      */
-    public function compareRequests($first, $second): bool
+    public function compareRequests(Maho\DataObject $first, Maho\DataObject $second): bool
     {
         $country = $first->getCountryId() == $second->getCountryId();
         // "0" support for admin dropdown with --please select--
@@ -634,20 +629,16 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
 
     /**
      * Round price up
-     *
-     * @param   float $price
      */
-    public function roundUp($price): float
+    public function roundUp(float $price): float
     {
         return ceil($price * 100) / 100;
     }
 
     /**
      * Round price down
-     *
-     * @param   float $price
      */
-    public function roundDown($price): float
+    public function roundDown(float $price): float
     {
         return floor($price * 100) / 100;
     }

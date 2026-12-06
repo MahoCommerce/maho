@@ -17,7 +17,7 @@ class Mage_Core_Model_Resource_Store_Group_Collection extends Mage_Core_Model_Re
      * Define resource model
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->setFlag('load_default_store_group', false);
         $this->_init('core/store_group');
@@ -26,11 +26,9 @@ class Mage_Core_Model_Resource_Store_Group_Collection extends Mage_Core_Model_Re
     /**
      * Set flag for load default (admin) store
      *
-     * @param bool $loadDefault
-     *
      * @return $this
      */
-    public function setLoadDefault($loadDefault): \Maho\Data\Collection
+    public function setLoadDefault(bool $loadDefault): \Maho\Data\Collection
     {
         return $this->setFlag('load_default_store_group', (bool) $loadDefault);
     }

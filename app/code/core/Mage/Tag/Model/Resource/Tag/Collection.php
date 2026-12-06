@@ -36,7 +36,7 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
      * Define resource model and model
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('tag/tag');
     }
@@ -76,10 +76,9 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
     /**
      * Replacing popularity by sum of popularity and base_popularity
      *
-     * @param int $limit
      * @return $this
      */
-    public function addPopularity($limit = null): static
+    public function addPopularity(?int $limit = null): static
     {
         if (!$this->getFlag('popularity')) {
             $this->getSelect()
@@ -333,10 +332,9 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
     /**
      * Adds filter by status
      *
-     * @param int $status
      * @return $this
      */
-    public function addStatusFilter($status): static
+    public function addStatusFilter(int $status): static
     {
         $this->getSelect()->where('main_table.status = ?', $status);
         return $this;
@@ -360,10 +358,9 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
     /**
      * Adds filter by customer id
      *
-     * @param int $customerId
      * @return $this
      */
-    public function addCustomerFilter($customerId): static
+    public function addCustomerFilter(int $customerId): static
     {
         $this->getSelect()
             ->where('relation.customer_id = ?', $customerId);

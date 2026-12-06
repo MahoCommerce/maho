@@ -103,12 +103,8 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      * Init validator
      * Init process load collection of rules for specific website,
      * customer group and coupon code
-     *
-     * @param   int $websiteId
-     * @param   int $customerGroupId
-     * @param   string $couponCode
      */
-    public function init($websiteId, $customerGroupId, $couponCode): static
+    public function init(int $websiteId, int $customerGroupId, string $couponCode): static
     {
         $this->setWebsiteId($websiteId)
             ->setCustomerGroupId($customerGroupId)
@@ -187,8 +183,8 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
                         $couponUsage = new \Maho\DataObject();
                         Mage::getResourceModel('salesrule/coupon_usage')->loadByCustomerCoupon(
                             $couponUsage,
-                            $customerId,
-                            $coupon->getId(),
+                            (int) $customerId,
+                            (int) $coupon->getId(),
                         );
                         if ($couponUsage->getCouponId()
                             && $couponUsage->getTimesUsed() >= $coupon->getUsagePerCustomer()
@@ -208,7 +204,7 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
         if ($ruleId && $rule->getUsesPerCustomer()) {
             $customerId     = $address->getQuote()->getCustomerId();
             $ruleCustomer   = Mage::getModel('salesrule/rule_customer');
-            $ruleCustomer->loadByCustomerRule($customerId, $ruleId);
+            $ruleCustomer->loadByCustomerRule((int) $customerId, (int) $ruleId);
             if ($ruleCustomer->getId()) {
                 if ($ruleCustomer->getTimesUsed() >= $rule->getUsesPerCustomer()) {
                     $rule->setIsValidForAddress($address, false);
@@ -701,7 +697,7 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      * @param Mage_Sales_Model_Quote_Item_Abstract[] $items
      * @return $this
      */
-    public function processWeeeAmount(Mage_Sales_Model_Quote_Address $address, $items): static
+    public function processWeeeAmount(Mage_Sales_Model_Quote_Address $address, array $items): static
     {
         /** @var Mage_Weee_Helper_Data $helper */
         $helper = Mage::helper('weee');
@@ -1343,10 +1339,9 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
     /**
      * Return item price
      *
-     * @param Mage_Sales_Model_Quote_Item_Abstract $item
      * @return float
      */
-    protected function _getItemPrice($item)
+    protected function _getItemPrice(Mage_Sales_Model_Quote_Item_Abstract $item)
     {
         $price = $item->getDiscountCalculationPrice();
         $calcPrice = $item->getCalculationPrice();
@@ -1356,11 +1351,10 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
     /**
      * Return item original price
      *
-     * @param Mage_Sales_Model_Quote_Item_Abstract $item
      * @throws Mage_Core_Model_Store_Exception
      * @return float
      */
-    protected function _getItemOriginalPrice($item)
+    protected function _getItemOriginalPrice(Mage_Sales_Model_Quote_Item_Abstract $item)
     {
         return Mage::helper('tax')->getPrice($item, $item->getOriginalPrice(), true);
     }
@@ -1368,10 +1362,9 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
     /**
      * Return item base price
      *
-     * @param Mage_Sales_Model_Quote_Item_Abstract $item
      * @return float
      */
-    protected function _getItemBasePrice($item)
+    protected function _getItemBasePrice(Mage_Sales_Model_Quote_Item_Abstract $item)
     {
         $price = $item->getDiscountCalculationPrice();
         return ($price !== null) ? $item->getBaseDiscountCalculationPrice() : $item->getBaseCalculationPrice();
@@ -1380,11 +1373,10 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
     /**
      * Return item base original price
      *
-     * @param Mage_Sales_Model_Quote_Item_Abstract $item
      * @throws Mage_Core_Model_Store_Exception
      * @return float
      */
-    protected function _getItemBaseOriginalPrice($item)
+    protected function _getItemBaseOriginalPrice(Mage_Sales_Model_Quote_Item_Abstract $item)
     {
         return Mage::helper('tax')->getPrice($item, $item->getBaseOriginalPrice(), true);
     }
@@ -1408,11 +1400,9 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
     /**
      * Convert address discount description array to string
      *
-     * @param Mage_Sales_Model_Quote_Address $address
-     * @param string $separator
      * @return $this
      */
-    public function prepareDescription($address, $separator = ', '): static
+    public function prepareDescription(Mage_Sales_Model_Quote_Address $address, string $separator = ', '): static
     {
         $descriptionArray = $address->getDiscountDescriptionArray();
         /** @see Mage_SalesRule_Model_Validator::_getAddress */
@@ -1431,11 +1421,10 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
     /**
      * wrap Mage::getSingleton
      *
-     * @param string $name
      * @return Mage_Core_Model_Abstract|false
      */
     #[\Deprecated(message: 'use Mage::getSingleton()')]
-    protected function _getSingleton($name)
+    protected function _getSingleton(string $name)
     {
         return Mage::getSingleton($name);
     }
@@ -1443,11 +1432,10 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
     /**
      * wrap Mage::helper
      *
-     * @param string $name
      * @return Mage_Core_Helper_Abstract|false
      */
     #[\Deprecated(message: 'use Mage::helper()')]
-    protected function _getHelper($name)
+    protected function _getHelper(string $name)
     {
         return Mage::helper($name);
     }

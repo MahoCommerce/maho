@@ -344,11 +344,10 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
     /**
      * Removes field from select
      *
-     * @param string|null $field
      * @param bool $isAlias Alias identifier
      * @return $this
      */
-    public function removeFieldFromSelect($field, $isAlias = false): static
+    public function removeFieldFromSelect(?string $field, bool $isAlias = false): static
     {
         if ($isAlias) {
             if (isset($this->_fieldsToSelect[$field])) {
@@ -417,10 +416,8 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
 
     /**
      *  Set resource model name for collection items
-     *
-     * @param string $model
      */
-    public function setResourceModel($model): void
+    public function setResourceModel(string $model): void
     {
         $this->_resourceModel = $model;
     }
@@ -564,10 +561,9 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
     /**
      * Set reset items data changed flag
      *
-     * @param bool $flag
      * @return $this
      */
-    public function setResetItemsDataChanged($flag): static
+    public function setResetItemsDataChanged(bool $flag): static
     {
         $this->_resetItemsDataChanged = (bool) $flag;
         return $this;

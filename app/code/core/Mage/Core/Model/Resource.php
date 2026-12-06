@@ -233,9 +233,8 @@ class Mage_Core_Model_Resource
      * Retrieve connection adapter class name by connection type
      *
      * @param string $type  the connection type
-     * @return string|false
      */
-    protected function _getConnectionAdapterClassName($type): string|false
+    protected function _getConnectionAdapterClassName(string $type): string|false
     {
         $config = Mage::getConfig()->getResourceTypeConfig($type);
         if (!empty($config->adapter)) {
@@ -315,10 +314,9 @@ class Mage_Core_Model_Resource
      *
      * Creates new if doesn't exist
      *
-     * @param string $type
      * @return Mage_Core_Model_Resource_Type_Db
      */
-    public function getConnectionTypeInstance($type)
+    public function getConnectionTypeInstance(string $type)
     {
         if (!isset($this->_connectionTypes[$type])) {
             $config = Mage::getConfig()->getResourceTypeConfig($type);
@@ -331,11 +329,9 @@ class Mage_Core_Model_Resource
     /**
      * Get resource entity
      *
-     * @param string $model
-     * @param string $entity
      * @return SimpleXMLElement|\Maho\Simplexml\Config
      */
-    public function getEntity($model, $entity)
+    public function getEntity(string $model, string $entity)
     {
         return Mage::getConfig()->getNode()->global->models->$model->entities->{$entity};
     }
@@ -395,11 +391,9 @@ class Mage_Core_Model_Resource
     /**
      * Set mapped table name
      *
-     * @param string $tableName
-     * @param string $mappedName
      * @return $this
      */
-    public function setMappedTableName($tableName, $mappedName): static
+    public function setMappedTableName(string $tableName, string $mappedName): static
     {
         $this->_mappedTableNames[$tableName] = $mappedName;
         return $this;

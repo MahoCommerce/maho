@@ -17,7 +17,7 @@ declare(strict_types=1);
 class Mage_Log_Block_Dashboard_Engagement extends Mage_Adminhtml_Block_Dashboard_Abstract
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->setTemplate('log/dashboard/engagement.phtml');

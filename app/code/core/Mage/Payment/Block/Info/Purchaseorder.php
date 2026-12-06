@@ -13,7 +13,7 @@ declare(strict_types=1);
 class Mage_Payment_Block_Info_Purchaseorder extends Mage_Payment_Block_Info
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->setTemplate('payment/info/purchaseorder.phtml');

@@ -121,10 +121,8 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
 
     /**
      * Binary-safe strrev()
-     *
-     * @param string $str
      */
-    public function strrev($str): string
+    public function strrev(string $str): string
     {
         $result = '';
         $strlen = $this->strlen($str);
@@ -383,10 +381,8 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
 
     /**
      * Validate query pair string
-     *
-     * @param string $str
      */
-    protected function _validateQueryStr($str): bool
+    protected function _validateQueryStr(string $str): bool
     {
         if (!$str || !str_contains($str, '=')) {
             return false;
@@ -528,7 +524,7 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
      *
      * @param  string $c char to get value from
      */
-    public function uniOrd($c): int
+    public function uniOrd(string $c): int
     {
         $h = ord($c[0]);
 

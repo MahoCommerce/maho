@@ -33,7 +33,7 @@ class Mage_Tax_Model_Calculation_Rate extends Mage_Core_Model_Abstract
      * Varien model constructor
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('tax/calculation_rate');
     }
@@ -169,7 +169,7 @@ class Mage_Tax_Model_Calculation_Rate extends Mage_Core_Model_Abstract
     {
         $titles ??= $this->getTitle();
 
-        $this->getTitleModel()->deleteByRateId($this->getId());
+        $this->getTitleModel()->deleteByRateId((int) $this->getId());
         if (is_array($titles) && $titles) {
             foreach ($titles as $store => $title) {
                 if ($title !== '') {
@@ -197,7 +197,7 @@ class Mage_Tax_Model_Calculation_Rate extends Mage_Core_Model_Abstract
 
     public function getTitles(): Mage_Tax_Model_Resource_Calculation_Rate_Title_Collection
     {
-        $this->_titles ??= $this->getTitleModel()->getCollection()->loadByRateId($this->getId());
+        $this->_titles ??= $this->getTitleModel()->getCollection()->loadByRateId((int) $this->getId());
         return $this->_titles;
     }
 
@@ -232,7 +232,7 @@ class Mage_Tax_Model_Calculation_Rate extends Mage_Core_Model_Abstract
      */
     protected function _isInRule(): array
     {
-        return $this->getResource()->isInRule($this->getId());
+        return $this->getResource()->isInRule((int) $this->getId());
     }
 
     public function getCode(): ?string

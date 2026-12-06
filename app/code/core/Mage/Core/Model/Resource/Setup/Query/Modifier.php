@@ -206,10 +206,8 @@ class Mage_Core_Model_Resource_Setup_Query_Modifier
 
     /**
      * Returns whether table exists
-     *
-     * @param string $table
      */
-    protected function _tableExists($table): bool
+    protected function _tableExists(string $table): bool
     {
         $rows = $this->_adapter->fetchAll('SHOW TABLES');
         foreach ($rows as $row) {

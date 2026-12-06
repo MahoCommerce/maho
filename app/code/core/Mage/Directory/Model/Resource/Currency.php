@@ -197,12 +197,9 @@ class Mage_Directory_Model_Resource_Currency extends Mage_Core_Model_Resource_Db
     /**
      * Retrieve config currency data by config path
      *
-     * @param Mage_Directory_Model_Currency $model
-     * @param string $path
-     *
      * @return array<int, string>
      */
-    public function getConfigCurrencies($model, $path): array
+    public function getConfigCurrencies(Mage_Directory_Model_Currency $model, string $path): array
     {
         $result  = [];
         $config = Mage::app()->getConfig();

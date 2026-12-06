@@ -79,10 +79,9 @@ class Mage_Catalog_Model_Product_Url extends \Maho\DataObject
     /**
      * 'no_selection' shouldn't be a valid image attribute value
      *
-     * @param string $image
      * @return string
      */
-    protected function _validImage($image)
+    protected function _validImage(string $image)
     {
         if ($image == 'no_selection') {
             $image = null;

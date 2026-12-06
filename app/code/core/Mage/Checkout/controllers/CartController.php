@@ -322,7 +322,7 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
             $params->setConfigureMode(true);
             $params->setBuyRequest($quoteItem->getBuyRequest());
 
-            Mage::helper('catalog/product_view')->prepareAndRender($quoteItem->getProduct()->getId(), $this, $params);
+            Mage::helper('catalog/product_view')->prepareAndRender((int) $quoteItem->getProduct()->getId(), $this, $params);
         } catch (Exception $e) {
             $this->_getSession()->addError($this->__('Cannot configure product.'));
             Mage::logException($e);

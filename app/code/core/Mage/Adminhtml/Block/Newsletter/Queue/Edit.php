@@ -14,7 +14,7 @@ class Mage_Adminhtml_Block_Newsletter_Queue_Edit extends Mage_Adminhtml_Block_Te
      * Check for template Id in request
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $templateId = $this->getRequest()->getParam('template_id');
@@ -214,10 +214,8 @@ class Mage_Adminhtml_Block_Newsletter_Queue_Edit extends Mage_Adminhtml_Block_Te
 
     /**
      * Getter for check is this newsletter the plain text.
-     *
-     * @return bool
      */
-    public function getIsTextType()
+    public function getIsTextType(): bool
     {
         return $this->getQueue()->isPlain();
     }

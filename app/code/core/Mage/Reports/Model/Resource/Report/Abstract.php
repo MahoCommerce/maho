@@ -62,10 +62,9 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
     /**
      * Retrieve flag data
      *
-     * @param string $code
      * @return mixed
      */
-    protected function _getFlagData($code)
+    protected function _getFlagData(string $code)
     {
         $this->_getFlag()
             ->setReportFlagCode($code)
@@ -432,10 +431,8 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
 
     /**
      * Logs the exceptions
-     *
-     * @param Exception $exception
      */
-    protected function _logException($exception): void
+    protected function _logException(Exception $exception): void
     {
         Mage::logException($exception);
     }
@@ -464,10 +461,9 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
     /**
      * Retrieve store timezone offset from UTC in the form acceptable by SQL's CONVERT_TZ()
      *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      * @return string
      */
-    protected function _getStoreTimezoneUtcOffset($store = null)
+    protected function _getStoreTimezoneUtcOffset(Mage_Core_Model_Store|bool|int|string|null $store = null)
     {
         return Mage::app()->getLocale()->utcToStore($store)->format('P');
     }

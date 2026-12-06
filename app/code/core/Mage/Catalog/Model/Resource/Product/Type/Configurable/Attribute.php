@@ -43,10 +43,9 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute extends Ma
     /**
      * Save Custom labels for Attribute name
      *
-     * @param Mage_Catalog_Model_Product_Type_Configurable_Attribute $attribute
      * @return $this
      */
-    public function saveLabel($attribute): static
+    public function saveLabel(Mage_Catalog_Model_Product_Type_Configurable_Attribute $attribute): static
     {
         $adapter = $this->_getWriteAdapter();
 

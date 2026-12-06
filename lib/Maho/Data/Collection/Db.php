@@ -242,10 +242,9 @@ class Db extends Collection
     /**
      * Get sql select string or object
      *
-     * @param   bool $stringMode
      * @return  string|Select
      */
-    public function getSelectSql($stringMode = false)
+    public function getSelectSql(bool $stringMode = false)
     {
         if ($stringMode) {
             return $this->_select->__toString();
@@ -475,10 +474,9 @@ class Db extends Collection
     }
 
     /**
-     * @param string $fieldName
      * @return string
      */
-    protected function _getConditionFieldName($fieldName)
+    protected function _getConditionFieldName(string $fieldName)
     {
         return $fieldName;
     }
@@ -616,11 +614,9 @@ class Db extends Collection
      *
      * @see     fetchItem()
      *
-     * @param   string $valueField
-     * @param   string $labelField
      * @return  array<array-key, mixed>
      */
-    protected function _toOptionHashOptimized($valueField = 'id', $labelField = 'name'): array
+    protected function _toOptionHashOptimized(string $valueField = 'id', string $labelField = 'name'): array
     {
         $result = [];
         while ($item = $this->fetchItem()) {

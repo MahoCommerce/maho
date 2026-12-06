@@ -31,7 +31,7 @@ class Mage_Shipping_Model_Resource_Carrier_Tablerate_Collection extends Mage_Cor
      * Define resource model and item
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('shipping/carrier_tablerate');
         $this->_countryTable    = $this->getTable('directory/country');
@@ -93,10 +93,9 @@ class Mage_Shipping_Model_Resource_Carrier_Tablerate_Collection extends Mage_Cor
     /**
      * Add country filter to collection
      *
-     * @param string $countryId
      * @return $this
      */
-    public function setCountryFilter($countryId)
+    public function setCountryFilter(string $countryId)
     {
         return $this->addFieldToFilter('dest_country_id', $countryId);
     }

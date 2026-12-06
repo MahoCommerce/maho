@@ -103,7 +103,7 @@ abstract class Mage_Eav_Block_Adminhtml_Attribute_Edit_Options_Abstract extends 
         if (is_null($values)) {
             $values = [];
             $optionCollection = Mage::getResourceModel('eav/entity_attribute_option_collection')
-                ->setAttributeFilter($this->getAttributeObject()->getId())
+                ->setAttributeFilter((int) $this->getAttributeObject()->getId())
                 ->setPositionOrder('asc', true)
                 ->load();
 
@@ -169,7 +169,7 @@ abstract class Mage_Eav_Block_Adminhtml_Attribute_Edit_Options_Abstract extends 
         if (is_null($values)) {
             $values = [];
             $valuesCollection = Mage::getResourceModel('eav/entity_attribute_option_collection')
-                ->setAttributeFilter($this->getAttributeObject()->getId())
+                ->setAttributeFilter((int) $this->getAttributeObject()->getId())
                 ->setStoreFilter($storeId, false)
                 ->load();
             /** @var Mage_Eav_Model_Entity_Attribute_Option $item */

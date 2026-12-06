@@ -34,7 +34,7 @@ class Mage_Api_Model_Server_Adapter_Soap extends \Maho\DataObject implements Mag
      * Internal constructor
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->wsdlConfig = $this->_getWsdlConfig();
     }

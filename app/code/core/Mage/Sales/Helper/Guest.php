@@ -66,10 +66,8 @@ class Mage_Sales_Helper_Guest extends Mage_Core_Helper_Data
 
     /**
      * Get Breadcrumbs for current controller action
-     *
-     * @param  Mage_Core_Controller_Front_Action $controller
      */
-    public function getBreadcrumbs($controller): void
+    public function getBreadcrumbs(Mage_Core_Controller_Front_Action $controller): void
     {
         /** @var Mage_Page_Block_Html_Breadcrumbs $breadcrumbs */
         $breadcrumbs = $controller->getLayout()->getBlock('breadcrumbs');
@@ -92,11 +90,9 @@ class Mage_Sales_Helper_Guest extends Mage_Core_Helper_Data
 
     /**
      * Load the order that the cookie $cookie of the guest order form names.
-     *
-     * @param string|null $cookie
      */
     #[\Deprecated('No core code calls it. Use Mage_Sales_Service_Order::findForGuestByProtectCode().', since: '27.1')]
-    protected function _loadOrderByCookie($cookie = null): ?Mage_Sales_Model_Order
+    protected function _loadOrderByCookie(?string $cookie = null): ?Mage_Sales_Model_Order
     {
         [$protectCode, $incrementId] = array_pad(explode(':', (string) base64_decode((string) $cookie)), 2, '');
         $order = $protectCode !== '' && $incrementId !== ''

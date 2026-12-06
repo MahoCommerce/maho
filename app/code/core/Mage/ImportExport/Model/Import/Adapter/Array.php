@@ -150,7 +150,7 @@ class Mage_ImportExport_Model_Import_Adapter_Array extends Mage_ImportExport_Mod
      */
     #[\ReturnTypeWillChange]
     #[\Override]
-    public function seek($position): void
+    public function seek(int $position): void
     {
         if ($position < 0 || $position >= $this->_count) {
             throw new OutOfBoundsException(

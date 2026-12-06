@@ -44,7 +44,7 @@ class Mage_Core_Model_Config_Data extends Mage_Core_Model_Abstract
      * Varien model constructor
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('core/config_data');
     }

@@ -24,7 +24,7 @@ declare(strict_types=1);
 class Mage_CatalogIndex_Model_Indexer_Eav extends Mage_CatalogIndex_Model_Indexer_Abstract
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('catalogindex/indexer_eav');
         parent::_construct();

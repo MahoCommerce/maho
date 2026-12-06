@@ -13,19 +13,17 @@ class Mage_Sales_Model_Config
     public const string XML_PATH_ORDER_STATES = 'global/sales/order/states';
 
     /**
-     * @param string $type
      * @return Mage_Core_Model_Abstract|false
      */
-    public function getQuoteRuleConditionInstance($type)
+    public function getQuoteRuleConditionInstance(string $type)
     {
         return Mage::getConfig()->getNodeClassInstance("global/sales/quote/rule/conditions/$type");
     }
 
     /**
-     * @param string $type
      * @return Mage_Core_Model_Abstract|false
      */
-    public function getQuoteRuleActionInstance($type)
+    public function getQuoteRuleActionInstance(string $type)
     {
         return Mage::getConfig()->getNodeClassInstance("global/sales/quote/rule/actions/$type");
     }

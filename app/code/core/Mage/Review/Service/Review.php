@@ -246,7 +246,7 @@ class Mage_Review_Service_Review
             return;
         }
         $existing = Mage::getModel('rating/rating_option_vote')->getResourceCollection()
-            ->setReviewFilter($review->getId())
+            ->setReviewFilter((int) $review->getId())
             ->load();
         foreach ($votes as $ratingId => $optionId) {
             $vote = $existing->getItemByColumnValue('rating_id', $ratingId);

@@ -83,10 +83,9 @@ abstract class Mage_Index_Model_Resource_Abstract extends Mage_Core_Model_Resour
     /**
      * Get index table name with additional suffix
      *
-     * @param string $table
      * @return string
      */
-    public function getIdxTable($table = null)
+    public function getIdxTable(?string $table = null)
     {
         $suffix = self::TMP_SUFFIX;
         if ($this->_isNeedUseIdxTable) {
@@ -252,10 +251,9 @@ abstract class Mage_Index_Model_Resource_Abstract extends Mage_Core_Model_Resour
     /**
      * Set or get what either "_idx" or "_tmp" suffixed temporary index table need to use
      *
-     * @param bool $value
      * @return bool
      */
-    public function useIdxTable($value = null)
+    public function useIdxTable(?bool $value = null)
     {
         if (!is_null($value)) {
             $this->_isNeedUseIdxTable = (bool) $value;
@@ -266,10 +264,9 @@ abstract class Mage_Index_Model_Resource_Abstract extends Mage_Core_Model_Resour
     /**
      * Set or get flag that defines if need to disable keys during data inserting
      *
-     * @param bool $value
      * @return bool
      */
-    public function useDisableKeys($value = null)
+    public function useDisableKeys(?bool $value = null)
     {
         if (!is_null($value)) {
             $this->_isDisableKeys = (bool) $value;

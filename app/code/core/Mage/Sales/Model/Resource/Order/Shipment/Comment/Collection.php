@@ -8,6 +8,8 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Sales_Model_Resource_Order_Comment_Collection_Abstract<Mage_Sales_Model_Order_Shipment_Comment>
  */
@@ -26,7 +28,7 @@ class Mage_Sales_Model_Resource_Order_Shipment_Comment_Collection extends Mage_S
     protected $_eventObject    = 'order_shipment_comment_collection';
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('sales/order_shipment_comment');
     }
@@ -34,10 +36,9 @@ class Mage_Sales_Model_Resource_Order_Shipment_Comment_Collection extends Mage_S
     /**
      * Set shipment filter
      *
-     * @param int $shipmentId
      * @return $this
      */
-    public function setShipmentFilter($shipmentId)
+    public function setShipmentFilter(int $shipmentId)
     {
         return $this->setParentFilter($shipmentId);
     }

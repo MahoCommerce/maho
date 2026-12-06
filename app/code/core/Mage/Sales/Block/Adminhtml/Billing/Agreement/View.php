@@ -75,10 +75,8 @@ class Mage_Sales_Block_Adminhtml_Billing_Agreement_View extends Mage_Adminhtml_B
 
     /**
      * Check current user permissions for specified action
-     *
-     * @param string $action
      */
-    protected function _isAllowed($action): bool
+    protected function _isAllowed(string $action): bool
     {
         return Mage::getSingleton('admin/session')->isAllowed($action);
     }

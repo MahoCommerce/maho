@@ -14,7 +14,7 @@ class Mage_Adminhtml_Block_Catalog_Form_Renderer_Fieldset_Element extends Mage_A
      * Initialize block template
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->setTemplate('catalog/form/renderer/fieldset/element.phtml');
     }

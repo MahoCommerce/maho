@@ -30,7 +30,7 @@ class Mage_Oauth_Model_Consumer extends Mage_Core_Model_Abstract
     public const int SECRET_LENGTH = 32;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('oauth/consumer');
     }

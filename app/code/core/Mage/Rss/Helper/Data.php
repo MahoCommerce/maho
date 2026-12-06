@@ -37,10 +37,8 @@ class Mage_Rss_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Authenticate admin and check ACL
-     *
-     * @param string $path
      */
-    public function authAdmin($path): void
+    public function authAdmin(string $path): void
     {
         if (!$this->_rssSession->isAdminLoggedIn() || !$this->_adminSession->isLoggedIn()) {
             [$username, $password] = $this->authValidate();

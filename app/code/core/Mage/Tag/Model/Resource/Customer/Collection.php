@@ -54,10 +54,9 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
     /**
      * adds filter by product id
      *
-     * @param int $productId
      * @return $this
      */
-    public function addProductFilter($productId): static
+    public function addProductFilter(int $productId): static
     {
         $this->getSelect()
             ->where('tr.product_id = ?', $productId);
@@ -76,10 +75,9 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
     /**
      * Adds filter by status
      *
-     * @param int $status
      * @return $this
      */
-    public function addStatusFilter($status): static
+    public function addStatusFilter(int $status): static
     {
         $this->getSelect()
             ->where('t.status = ?', $status);
@@ -151,7 +149,7 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
      * @param bool $aggregateTagColumns whether to expand t.* into aggregated columns
      * @return $this
      */
-    protected function _aggregateRelationColumns($aggregateTagColumns = false): static
+    protected function _aggregateRelationColumns(bool $aggregateTagColumns = false): static
     {
         $aggregates = [
             'tag_relation_id' => 'MAX(tr.tag_relation_id)',
@@ -197,10 +195,9 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
     /**
      * Adds filter by customer id
      *
-     * @param int $customerId
      * @return $this
      */
-    public function addCustomerFilter($customerId): static
+    public function addCustomerFilter(int $customerId): static
     {
         $this->getSelect()->where('tr.customer_id = ?', $customerId);
         return $this;
@@ -335,10 +332,9 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
     /**
      * Sets attribute for count
      *
-     * @param string $value
      * @return $this
      */
-    public function setCountAttribute($value): static
+    public function setCountAttribute(string $value): static
     {
         $this->_countAttribute = $value;
         return $this;

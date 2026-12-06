@@ -14,7 +14,7 @@
 class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Pcompared extends Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Abstract
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->setId('sales_order_create_sidebar_pcompared');
@@ -45,7 +45,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Pcompared extends Mage_Adm
                 $collection = $collection->getItemCollection()
                     ->useProductItem()
                     ->setStoreId($this->getStoreId())
-                    ->setCustomerId($this->getCustomerId())
+                    ->setCustomerId((int) $this->getCustomerId())
                     ->load();
                 foreach ($collection as $item) {
                     $skipProducts[] = $item->getProductId();

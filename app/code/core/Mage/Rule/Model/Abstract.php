@@ -20,6 +20,7 @@ declare(strict_types=1);
  * @method bool hasCustomerGroupIds()
  * @method bool hasDiscountAmount()
  * @method bool hasWebsiteIds()
+ * @method Mage_Rule_Model_Resource_Abstract _getResource()
  */
 abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
 {
@@ -249,10 +250,8 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Reset rule actions
-     *
-     * @param null|Mage_Rule_Model_Action_Collection|Mage_Rule_Model_Condition_Combine $actions
      */
-    protected function _resetActions($actions = null): Mage_Rule_Model_Abstract
+    protected function _resetActions(Mage_Rule_Model_Action_Collection|Mage_Rule_Model_Condition_Combine|null $actions = null): Mage_Rule_Model_Abstract
     {
         $actions ??= $this->getActionsInstance();
         $actions->setRule($this)->setId('1')->setPrefix('actions');
@@ -537,7 +536,7 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
     public function getWebsiteIds()
     {
         if (!$this->hasWebsiteIds()) {
-            $websiteIds = $this->_getResource()->getWebsiteIds($this->getId());
+            $websiteIds = $this->_getResource()->getWebsiteIds((int) $this->getId());
             $this->setData('website_ids', (array) $websiteIds);
         }
         $value = $this->getData('website_ids');

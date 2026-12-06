@@ -17,7 +17,7 @@ class Mage_ProductAlert_Model_Resource_Price_Collection extends Mage_Core_Model_
      * Define price collection
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('productalert/price');
     }
@@ -66,10 +66,9 @@ class Mage_ProductAlert_Model_Resource_Price_Collection extends Mage_Core_Model_
     /**
      * Set order by customer
      *
-     * @param string $sort
      * @return $this
      */
-    public function setCustomerOrder($sort = 'ASC'): static
+    public function setCustomerOrder(string $sort = 'ASC'): static
     {
         $this->getSelect()->order('customer_id ' . $sort);
         return $this;

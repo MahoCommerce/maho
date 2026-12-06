@@ -46,10 +46,9 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
     /**
      * Load all entity type attributes
      *
-     * @param int $entityTypeId
      * @return $this
      */
-    protected function _loadTypeAttributes($entityTypeId): static
+    protected function _loadTypeAttributes(int $entityTypeId): static
     {
         if (!isset(self::$_entityAttributes[$entityTypeId])) {
             $adapter = $this->_getReadAdapter();
@@ -228,7 +227,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
      */
     protected function _saveAdditionalAttributeData(Mage_Core_Model_Abstract $object): static
     {
-        $additionalTable = $this->getAdditionalAttributeTable($object->getEntityTypeId());
+        $additionalTable = $this->getAdditionalAttributeTable((int) $object->getEntityTypeId());
         if ($additionalTable) {
             $adapter    = $this->_getWriteAdapter();
             $data       = $this->_prepareDataForTable($object, $this->getTable($additionalTable));
@@ -448,10 +447,9 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
     /**
      * Returns the column descriptions for a table
      *
-     * @param string $table
      * @return array<string, ColumnDescription>
      */
-    public function describeTable($table)
+    public function describeTable(string $table)
     {
         return $this->_getReadAdapter()->describeTable($table);
     }
@@ -459,10 +457,9 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
     /**
      * Retrieve additional attribute table name for specified entity type
      *
-     * @param int $entityTypeId
      * @return string
      */
-    public function getAdditionalAttributeTable($entityTypeId)
+    public function getAdditionalAttributeTable(int $entityTypeId)
     {
         return Mage::getResourceSingleton('eav/entity_type')->getAdditionalAttributeTable($entityTypeId);
     }
@@ -482,7 +479,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
         if ($entityType) {
             $additionalTable = $entityType->getAdditionalAttributeTable();
         } else {
-            $additionalTable = $this->getAdditionalAttributeTable($object->getEntityTypeId());
+            $additionalTable = $this->getAdditionalAttributeTable((int) $object->getEntityTypeId());
         }
 
         if ($additionalTable) {
@@ -504,10 +501,9 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
     /**
      * Retrieve store labels by given attribute id
      *
-     * @param int $attributeId
      * @return array<int|string, ?string> The labels by store ID
      */
-    public function getStoreLabelsByAttributeId($attributeId)
+    public function getStoreLabelsByAttributeId(int $attributeId)
     {
         $adapter   = $this->_getReadAdapter();
         $bind      = [':attribute_id' => $attributeId];
@@ -524,7 +520,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
      * @param array<int|string> $attributeIds
      * @return list<int|string>
      */
-    public function getValidAttributeIds($attributeIds)
+    public function getValidAttributeIds(array $attributeIds)
     {
         $adapter   = $this->_getReadAdapter();
         $select    = $adapter->select()

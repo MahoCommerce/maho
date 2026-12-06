@@ -245,7 +245,7 @@ final class Mage
      * @param string $key optional, if specified will load this key
      * @return \Maho\DataObject\Cache
      */
-    public static function objects($key = null)
+    public static function objects(?string $key = null)
     {
         if (!self::$_objects) {
             self::$_objects = new \Maho\DataObject\Cache();
@@ -259,10 +259,9 @@ final class Mage
     /**
      * Retrieve application root absolute path
      *
-     * @param string $type
      * @return string
      */
-    public static function getBaseDir($type = 'base')
+    public static function getBaseDir(string $type = 'base')
     {
         return self::getConfig()->getOptions()->getDir($type);
     }
@@ -289,11 +288,8 @@ final class Mage
 
     /**
      * Retrieve module absolute path by directory type
-     *
-     * @param string $type
-     * @param string $moduleName
      */
-    public static function getModuleDir($type, $moduleName): string
+    public static function getModuleDir(string $type, string $moduleName): string
     {
         return self::getConfig()->getModuleDir($type, $moduleName);
     }
@@ -310,10 +306,7 @@ final class Mage
         return self::app()->getStore($store)->getConfig($path);
     }
 
-    /**
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
-     */
-    public static function getStoreConfigAsFloat(string $path, $store = null): float
+    public static function getStoreConfigAsFloat(string $path, Mage_Core_Model_Store|bool|int|string|null $store = null): float
     {
         return (float) self::getStoreConfig($path, $store);
     }
@@ -410,10 +403,9 @@ final class Mage
      * Calls all observer callbacks registered for this event
      * and multiple observers matching event name pattern
      *
-     * @param string $name
      * @param array<string, mixed> $data
      */
-    public static function dispatchEvent($name, array $data = []): Mage_Core_Model_App
+    public static function dispatchEvent(string $name, array $data = []): Mage_Core_Model_App
     {
         \Maho\Profiler::start('DISPATCH EVENT:' . $name);
         $result = self::app()->dispatchEvent($name, $data);
@@ -527,10 +519,9 @@ final class Mage
     /**
      * Retrieve block object
      *
-     * @param string $type
      * @return Mage_Core_Block_Abstract|stdClass|false
      */
-    public static function getBlockSingleton($type)
+    public static function getBlockSingleton(string $type)
     {
         $action = self::app()->getFrontController()->getAction();
         return $action ? $action->getLayout()->getBlockSingleton($type) : false;
@@ -590,10 +581,9 @@ final class Mage
      * $model = Mage::getResourceHelper('core'); // Mage_Core_Model_Resource_Helper_Mysql4
      * ```
      *
-     * @param string $moduleAlias
      * @return Mage_Core_Model_Resource_Helper_Abstract|false
      */
-    public static function getResourceHelper($moduleAlias)
+    public static function getResourceHelper(string $moduleAlias)
     {
         $registryKey = "_resource_helper/$moduleAlias";
         if (!isset(self::$_registry[$registryKey])) {
@@ -787,7 +777,7 @@ final class Mage
      *
      * @param string|array<string, mixed> $options
      */
-    public static function isInstalled($options = []): bool
+    public static function isInstalled(array|string $options = []): bool
     {
         if (self::$_isInstalled === null) {
             self::setRoot();
@@ -1035,11 +1025,8 @@ final class Mage
     /**
      * Define system folder directory url by virtue of running script directory name
      * Try to find requested folder by shifting to domain root directory
-     *
-     * @param   string  $folder
-     * @param   boolean $exitIfNot
      */
-    public static function getScriptSystemUrl($folder, $exitIfNot = false): string
+    public static function getScriptSystemUrl(string $folder, bool $exitIfNot = false): string
     {
         $runDirUrl  = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/');
         $runDir     = rtrim(dirname($_SERVER['SCRIPT_FILENAME']), DS);

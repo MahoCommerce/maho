@@ -42,7 +42,7 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
      * Init resource model
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('cataloginventory/stock_status');
     }
@@ -158,11 +158,9 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
     /**
      * Assign Stock Status to Product
      *
-     * @param int $stockId
-     * @param bool|int|null $stockStatus
      * @return $this
      */
-    public function assignProduct(Mage_Catalog_Model_Product $product, $stockId = 1, $stockStatus = null): static
+    public function assignProduct(Mage_Catalog_Model_Product $product, int $stockId = 1, bool|int|null $stockStatus = null): static
     {
         if (is_null($stockStatus)) {
             $productId = $product->getId();
@@ -181,10 +179,9 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
     /**
      * Rebuild stock status for all products
      *
-     * @param int $websiteId
      * @return $this
      */
-    public function rebuild($websiteId = null): static
+    public function rebuild(?int $websiteId = null): static
     {
         $lastProductId = 0;
         while (true) {
@@ -260,7 +257,7 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
             return $this;
         }
 
-        $requiredChildrenIds = $typeInstance->getChildrenIds($productId, true);
+        $requiredChildrenIds = $typeInstance->getChildrenIds((int) $productId, true);
         if ($requiredChildrenIds) {
             $childrenIds = [];
             foreach ($requiredChildrenIds as $groupedChildrenIds) {
@@ -476,10 +473,9 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
     /**
      * Add only is in stock products filter to product collection
      *
-     * @param Mage_Catalog_Model_Resource_Product_Collection $collection
      * @return $this
      */
-    public function addIsInStockFilterToCollection($collection): static
+    public function addIsInStockFilterToCollection(Mage_Catalog_Model_Resource_Product_Collection $collection): static
     {
         $this->_getResource()->addIsInStockFilterToCollection($collection);
         return $this;

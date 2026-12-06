@@ -85,10 +85,9 @@ class Mage_Core_Model_Resource_Transaction
     /**
      * Adding object for using in transaction
      *
-     * @param string $alias
      * @return $this
      */
-    public function addObject(Mage_Core_Model_Abstract $object, $alias = ''): static
+    public function addObject(Mage_Core_Model_Abstract $object, string $alias = ''): static
     {
         $this->_objects[] = $object;
         if (!empty($alias)) {
@@ -100,10 +99,9 @@ class Mage_Core_Model_Resource_Transaction
     /**
      * Add callback function which will be called before commit transactions
      *
-     * @param callable $callback
      * @return $this
      */
-    public function addCommitCallback($callback): static
+    public function addCommitCallback(callable $callback): static
     {
         $this->_beforeCommitCallbacks[] = $callback;
         return $this;

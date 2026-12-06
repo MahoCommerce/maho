@@ -23,7 +23,7 @@ class Mage_Payment_Block_Form_Cashondelivery extends Mage_Payment_Block_Form
      * Block construction. Set block template.
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->setTemplate('payment/form/cashondelivery.phtml');

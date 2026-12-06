@@ -301,10 +301,9 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
     /**
      * Add category path filter
      *
-     * @param string $regexp
      * @return $this
      */
-    public function addPathFilter($regexp): static
+    public function addPathFilter(string $regexp): static
     {
         $this->addFieldToFilter('path', ['regexp' => $regexp]);
         return $this;
@@ -334,10 +333,9 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
     /**
      * Add filter by path to collection
      *
-     * @param string $parent
      * @return $this
      */
-    public function addParentPathFilter($parent): static
+    public function addParentPathFilter(string $parent): static
     {
         $this->addFieldToFilter('path', ['like' => "{$parent}/%"]);
         return $this;
@@ -414,10 +412,9 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
     /**
      * Add category level filter
      *
-     * @param int|string $level
      * @return $this
      */
-    public function addLevelFilter($level): static
+    public function addLevelFilter(int|string $level): static
     {
         $this->addFieldToFilter('level', ['lteq' => $level]);
         return $this;
@@ -438,10 +435,9 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
     /**
      * Add order field
      *
-     * @param string $field
      * @return $this
      */
-    public function addOrderField($field): static
+    public function addOrderField(string $field): static
     {
         $this->setOrder($field, self::SORT_ORDER_ASC);
         return $this;

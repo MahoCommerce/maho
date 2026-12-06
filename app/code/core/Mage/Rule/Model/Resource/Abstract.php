@@ -131,9 +131,8 @@ abstract class Mage_Rule_Model_Resource_Abstract extends Mage_Core_Model_Resourc
      *
      * @param array<int|string>|int|string $ruleIds
      * @param array<int|string>|int|string $entityIds
-     * @param string $entityType
      */
-    public function unbindRuleFromEntity($ruleIds, $entityIds, $entityType): Mage_Rule_Model_Resource_Abstract
+    public function unbindRuleFromEntity(array|int|string $ruleIds, array|int|string $entityIds, string $entityType): Mage_Rule_Model_Resource_Abstract
     {
         $writeAdapter = $this->_getWriteAdapter();
         $entityInfo = $this->_getAssociatedEntityInfo($entityType);
@@ -161,12 +160,9 @@ abstract class Mage_Rule_Model_Resource_Abstract extends Mage_Core_Model_Resourc
     /**
      * Retrieve rule's associated entity Ids by entity type
      *
-     * @param int $ruleId
-     * @param string $entityType
-     *
      * @return list<int|string>
      */
-    public function getAssociatedEntityIds($ruleId, $entityType)
+    public function getAssociatedEntityIds(int $ruleId, string $entityType)
     {
         // A rule that is not saved has no associations, and PostgreSQL refuses to compare rule_id with ''
         if (!$ruleId) {
@@ -185,10 +181,9 @@ abstract class Mage_Rule_Model_Resource_Abstract extends Mage_Core_Model_Resourc
     /**
      * Retrieve website ids of specified rule
      *
-     * @param int $ruleId
      * @return list<int|string>
      */
-    public function getWebsiteIds($ruleId)
+    public function getWebsiteIds(int $ruleId)
     {
         return $this->getAssociatedEntityIds($ruleId, 'website');
     }
@@ -196,10 +191,9 @@ abstract class Mage_Rule_Model_Resource_Abstract extends Mage_Core_Model_Resourc
     /**
      * Retrieve customer group ids of specified rule
      *
-     * @param int $ruleId
      * @return list<int|string>
      */
-    public function getCustomerGroupIds($ruleId)
+    public function getCustomerGroupIds(int $ruleId)
     {
         return $this->getAssociatedEntityIds($ruleId, 'customer_group');
     }

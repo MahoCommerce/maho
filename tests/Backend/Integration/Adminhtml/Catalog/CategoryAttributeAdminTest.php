@@ -380,7 +380,7 @@ function categoryAttributeAdminTabHtml(string $code, ?string $groupName = null):
     foreach ($groups as $group) {
         $attributes = array_filter(
             $category->getAttributes(),
-            fn($attribute) => $attribute->isInGroup($setId, $group->getId()),
+            fn($attribute) => $attribute->isInGroup($setId, (int) $group->getId()),
         );
         if (!isset($attributes[$code])) {
             continue;

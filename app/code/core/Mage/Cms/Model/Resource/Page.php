@@ -541,10 +541,9 @@ class Mage_Cms_Model_Resource_Page extends Mage_Core_Model_Resource_Db_Abstract
     /**
      * Retrieves cms page identifier from DB by passed id.
      *
-     * @param string $id
      * @return string|false
      */
-    public function getCmsPageIdentifierById($id)
+    public function getCmsPageIdentifierById(string $id)
     {
         $adapter = $this->_getReadAdapter();
 

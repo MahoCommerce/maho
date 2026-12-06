@@ -19,7 +19,7 @@ class Mage_Tax_Model_Resource_Calculation_Rate_Collection extends Mage_Core_Mode
     public const int TAX_RULES_CHUNK_SIZE = 1000;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('tax/calculation_rate');
     }
@@ -58,10 +58,9 @@ class Mage_Tax_Model_Resource_Calculation_Rate_Collection extends Mage_Core_Mode
     /**
      * Join rate title for specified store
      *
-     * @param Mage_Core_Model_Store|string|int $store
      * @return $this
      */
-    public function joinTitle($store = null): static
+    public function joinTitle(Mage_Core_Model_Store|int|string|null $store = null): static
     {
         $storeId = (int) Mage::app()->getStore($store)->getId();
         $this->_select->joinLeft(

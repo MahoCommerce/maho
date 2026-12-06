@@ -103,10 +103,9 @@ class Mage_Admin_Model_Config extends \Maho\Simplexml\Config
     /**
      * Retrieve privilege set by name
      *
-     * @param string $name
      * @return false|SimpleXMLElement|\Maho\Simplexml\Element
      */
-    public function getAclPrivilegeSet($name = '')
+    public function getAclPrivilegeSet(string $name = '')
     {
         $sets = $this->getNode('admin/acl/privilegeSets');
         if ($name === '') {
@@ -129,10 +128,9 @@ class Mage_Admin_Model_Config extends \Maho\Simplexml\Config
     /**
      * Get menu item label by item path
      *
-     * @param string $path
      * @return string
      */
-    public function getMenuItemLabel($path)
+    public function getMenuItemLabel(string $path)
     {
         $moduleName = 'adminhtml';
         $menuNode = $this->getAdminhtmlConfig()->getNode('menu/' . str_replace('/', '/children/', trim($path, '/')));

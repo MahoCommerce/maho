@@ -31,7 +31,7 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
      * Init model
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('sales/billing_agreement');
     }
@@ -232,10 +232,8 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
 
     /**
      * Check whether need to create billing agreement for customer
-     *
-     * @param int $customerId
      */
-    public function needToCreateForCustomer($customerId): bool
+    public function needToCreateForCustomer(int $customerId): bool
     {
         return $customerId ? count($this->getAvailableCustomerBillingAgreements($customerId)) == 0 : false;
     }
@@ -243,10 +241,9 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
     /**
      * Add order relation to current billing agreement
      *
-     * @param int|Mage_Sales_Model_Order $orderId
      * @return $this
      */
-    public function addOrderRelation($orderId): static
+    public function addOrderRelation(Mage_Sales_Model_Order|int $orderId): static
     {
         $this->_relatedOrders[] = $orderId;
         return $this;
@@ -259,7 +256,7 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
     {
         foreach ($this->_relatedOrders as $order) {
             $orderId = $order instanceof Mage_Sales_Model_Order ? $order->getId() : (int) $order;
-            $this->getResource()->addOrderRelation($this->getId(), $orderId);
+            $this->getResource()->addOrderRelation((int) $this->getId(), (int) $orderId);
         }
     }
 

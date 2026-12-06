@@ -82,11 +82,11 @@ class Mage_Catalog_Block_Product_Compare_List extends Mage_Catalog_Block_Product
                 ->setStoreId(Mage::app()->getStore()->getId());
 
             if (Mage::getSingleton('customer/session')->isLoggedIn()) {
-                $this->_items->setCustomerId(Mage::getSingleton('customer/session')->getCustomerId());
+                $this->_items->setCustomerId((int) Mage::getSingleton('customer/session')->getCustomerId());
             } elseif ($this->_customerId) {
-                $this->_items->setCustomerId($this->_customerId);
+                $this->_items->setCustomerId((int) $this->_customerId);
             } else {
-                $this->_items->setVisitorId(Mage::getSingleton('log/visitor')->getId());
+                $this->_items->setVisitorId((int) Mage::getSingleton('log/visitor')->getId());
             }
 
             $this->_items

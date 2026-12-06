@@ -14,7 +14,7 @@ class Mage_Core_Model_Resource_Config_Data_Collection extends Mage_Core_Model_Re
      * Define resource model
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('core/config_data');
     }
@@ -38,10 +38,9 @@ class Mage_Core_Model_Resource_Config_Data_Collection extends Mage_Core_Model_Re
     /**
      *  Add path filter
      *
-     * @param string $section
      * @return $this
      */
-    public function addPathFilter($section): static
+    public function addPathFilter(string $section): static
     {
         $this->addFieldToFilter('path', ['like' => $section . '/%']);
         return $this;
@@ -50,10 +49,9 @@ class Mage_Core_Model_Resource_Config_Data_Collection extends Mage_Core_Model_Re
     /**
      * Add value filter
      *
-     * @param int|string $value
      * @return $this
      */
-    public function addValueFilter($value): static
+    public function addValueFilter(int|string $value): static
     {
         $this->addFieldToFilter('value', ['like' => $value]);
         return $this;

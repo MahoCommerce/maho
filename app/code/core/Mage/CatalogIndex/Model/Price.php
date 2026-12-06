@@ -24,7 +24,7 @@ declare(strict_types=1);
 class Mage_CatalogIndex_Model_Price extends Mage_Core_Model_Abstract
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('catalogindex/price');
         $this->_getResource()->setStoreId(Mage::app()->getStore()->getId());
@@ -62,13 +62,9 @@ class Mage_CatalogIndex_Model_Price extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param Mage_Eav_Model_Resource_Entity_Attribute_Collection $collection
-     * @param Mage_Eav_Model_Entity_Attribute $attribute
-     * @param int $range
-     * @param int $index
      * @return Mage_CatalogIndex_Model_Resource_Price
      */
-    public function applyFilterToCollection($collection, $attribute, $range, $index)
+    public function applyFilterToCollection(Mage_Eav_Model_Resource_Entity_Attribute_Collection $collection, Mage_Eav_Model_Entity_Attribute $attribute, int $range, int $index)
     {
         return $this->_getResource()->applyFilterToCollection($collection, $attribute, $range, $index);
     }

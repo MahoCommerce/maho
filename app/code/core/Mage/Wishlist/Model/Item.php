@@ -78,7 +78,7 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
     protected ?bool $_flagOptionsSaved = null;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_cacheTag = 'wishlist_item';
         $this->_init('wishlist/item');
@@ -130,10 +130,9 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
     /**
      * Register option code
      *
-     * @param   Mage_Wishlist_Model_Item_Option $option
      * @return  $this
      */
-    protected function _addOptionCode($option): static
+    protected function _addOptionCode(Mage_Wishlist_Model_Item_Option $option): static
     {
         if (!isset($this->_optionsByCode[$option->getCode()])) {
             $this->_optionsByCode[$option->getCode()] = $option;
@@ -433,10 +432,8 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
 
     /**
      * Check product representation in item
-     *
-     * @param   Mage_Catalog_Model_Product $product
      */
-    public function representProduct($product): bool
+    public function representProduct(Mage_Catalog_Model_Product $product): bool
     {
         $itemProduct = $this->getProduct();
         if ($itemProduct->getId() != $product->getId()) {
@@ -544,10 +541,9 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
     /**
      *Remove option from item options
      *
-     * @param string $code
      * @return $this
      */
-    public function removeOption($code): static
+    public function removeOption(string $code): static
     {
         $option = $this->getOptionByCode($code);
         if ($option) {

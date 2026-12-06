@@ -30,7 +30,7 @@ class Mage_Sales_Model_Resource_Order_Grid_Collection extends Mage_Sales_Model_R
     protected $_customerModeFlag = false;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->setMainTable('sales/order_grid');
@@ -64,10 +64,9 @@ class Mage_Sales_Model_Resource_Order_Grid_Collection extends Mage_Sales_Model_R
     /**
      * Set customer mode flag value
      *
-     * @param bool $value
      * @return $this
      */
-    public function setIsCustomerMode($value): static
+    public function setIsCustomerMode(bool $value): static
     {
         $this->_customerModeFlag = (bool) $value;
         return $this;

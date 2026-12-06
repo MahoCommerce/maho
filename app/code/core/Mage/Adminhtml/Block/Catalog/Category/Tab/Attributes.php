@@ -251,7 +251,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Tab_Attributes extends Mage_Adminhtm
 
             if ($category && $category->getId()) {
                 $collection = Mage::getResourceModel('catalog/category_dynamic_rule_collection')
-                    ->addCategoryFilter($category->getId())
+                    ->addCategoryFilter((int) $category->getId())
                     ->setPageSize(1);
 
                 if ($collection->getSize() > 0) {

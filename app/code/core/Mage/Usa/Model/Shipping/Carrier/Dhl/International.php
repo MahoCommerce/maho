@@ -145,7 +145,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
      * Sets necessary data
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         if ($this->getConfigData('content_type') == self::DHL_CONTENT_TYPE_DOC) {
             $this->_freeMethod = 'free_method_doc';
@@ -223,11 +223,9 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Set Free Method Request
-     *
-     * @param string $freeMethod
      */
     #[\Override]
-    protected function _setFreeMethodRequest($freeMethod): void
+    protected function _setFreeMethodRequest(string $freeMethod): void
     {
         $rawRequest = $this->_rawRequest;
 
@@ -719,10 +717,8 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Add dimension to piece
-     *
-     * @param SimpleXMLElement $nodePiece
      */
-    protected function _addDimension($nodePiece): void
+    protected function _addDimension(SimpleXMLElement $nodePiece): void
     {
         $sizeChecker = (string) $this->getConfigData('size');
 
@@ -870,10 +866,8 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Set pick-up date in request XML object
-     *
-     * @param string $date
      */
-    protected function _setQuotesRequestXmlDate(SimpleXMLElement $requestXml, $date): SimpleXMLElement
+    protected function _setQuotesRequestXmlDate(SimpleXMLElement $requestXml, string $date): SimpleXMLElement
     {
         $requestXml->GetQuote->BkgDetails->Date = $date;
         return $requestXml;

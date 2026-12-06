@@ -177,10 +177,9 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
     /**
      * Add allowed quote item for gift messages
      *
-     * @param int $item
      * @return $this
      */
-    public function addAllowQuoteItem($item): static
+    public function addAllowQuoteItem(int $item): static
     {
         $items = $this->getAllowQuoteItems();
         if (!in_array($item, $items)) {

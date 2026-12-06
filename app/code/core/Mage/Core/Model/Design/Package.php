@@ -713,10 +713,8 @@ class Mage_Core_Model_Design_Package
 
     /**
      * Set file dir for css file
-     *
-     * @param string $file
      */
-    protected function _setCallbackFileDir($file): void
+    protected function _setCallbackFileDir(string $file): void
     {
         $file = str_replace(Mage::getBaseDir() . DS, '', $file);
         $this->_callbackFileDir = dirname($file);
@@ -724,10 +722,8 @@ class Mage_Core_Model_Design_Package
 
     /**
      * Prepare url for css replacement
-     *
-     * @param string $uri
      */
-    protected function _prepareUrl($uri): string
+    protected function _prepareUrl(string $uri): string
     {
         // check absolute or relative url
         if (!preg_match('/^https?:/i', $uri) && !preg_match('/^\//i', $uri)) {

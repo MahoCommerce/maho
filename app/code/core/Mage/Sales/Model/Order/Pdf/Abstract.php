@@ -67,10 +67,8 @@ abstract class Mage_Sales_Model_Order_Pdf_Abstract extends \Maho\DataObject
 
     /**
      * Generate PDF from HTML (public wrapper for external use)
-     *
-     * @param string $html
      */
-    public function generatePdfFromHtml($html): string
+    public function generatePdfFromHtml(string $html): string
     {
         return $this->generatePdf($html);
     }

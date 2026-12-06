@@ -28,7 +28,7 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
     protected $_eventPrefix = 'api_user';
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('api/user');
     }

@@ -34,7 +34,7 @@ class Mage_Sales_Model_Resource_Order_Item_Collection extends Mage_Sales_Model_R
     protected $_orderField     = 'order_id';
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('sales/order_item');
     }
@@ -102,10 +102,9 @@ class Mage_Sales_Model_Resource_Order_Item_Collection extends Mage_Sales_Model_R
     /**
      * Filter collection by parent_item_id
      *
-     * @param int $parentId
      * @return $this
      */
-    public function filterByParent($parentId = null): static
+    public function filterByParent(?int $parentId = null): static
     {
         if (empty($parentId)) {
             $this->addFieldToFilter('parent_item_id', ['null' => true]);

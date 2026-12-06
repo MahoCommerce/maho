@@ -22,10 +22,9 @@ class Mage_Tax_Model_Resource_Sales_Order_Tax_Item extends Mage_Core_Model_Resou
     /**
      * Get Tax Items with order tax information
      *
-     * @param int $itemId
      * @return list<array<string, DbValue>>
      */
-    public function getTaxItemsByItemId($itemId): array
+    public function getTaxItemsByItemId(int $itemId): array
     {
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()

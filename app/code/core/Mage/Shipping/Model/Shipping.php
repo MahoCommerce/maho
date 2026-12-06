@@ -367,10 +367,9 @@ class Mage_Shipping_Model_Shipping
     /**
      * Set part of carrier xml config path
      *
-     * @param string $code
      * @return $this
      */
-    public function setCarrierAvailabilityConfigField($code = 'active'): static
+    public function setCarrierAvailabilityConfigField(string $code = 'active'): static
     {
         $this->_availabilityConfigField = $code;
         return $this;
@@ -404,10 +403,8 @@ class Mage_Shipping_Model_Shipping
 
     /**
      * Prepare and do request to shipment
-     *
-     * @return \Maho\DataObject
      */
-    public function requestToShipment(Mage_Sales_Model_Order_Shipment $orderShipment)
+    public function requestToShipment(Mage_Sales_Model_Order_Shipment $orderShipment): Maho\DataObject
     {
         $admin = Mage::getSingleton('admin/session')->getUser();
         $order = $orderShipment->getOrder();

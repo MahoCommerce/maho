@@ -73,11 +73,8 @@ abstract class Mage_Adminhtml_Controller_Report_Abstract extends Mage_Adminhtml_
 
     /**
      * Add refresh statistics links
-     *
-     * @param string $flagCode
-     * @param string $refreshCode
      */
-    protected function _showLastExecutionTime($flagCode, $refreshCode): Mage_Adminhtml_Controller_Report_Abstract
+    protected function _showLastExecutionTime(string $flagCode, string $refreshCode): Mage_Adminhtml_Controller_Report_Abstract
     {
         $flag = Mage::getModel('reports/flag')->setReportFlagCode($flagCode)->loadSelf();
         $updatedAt = 'undefined';

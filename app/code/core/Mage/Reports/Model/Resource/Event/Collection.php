@@ -33,7 +33,7 @@ class Mage_Reports_Model_Resource_Event_Collection extends Mage_Core_Model_Resou
     protected $_useAnalyticFunction         = true;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('reports/event');
     }

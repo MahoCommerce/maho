@@ -64,10 +64,9 @@ class Mage_Paygate_Model_Authorizenet_Cards
     /**
      * Save data from card object in cards storage
      *
-     * @param \Maho\DataObject $card
      * @return $this
      */
-    public function updateCard($card): static
+    public function updateCard(Maho\DataObject $card): static
     {
         $cardId = $card->getData(self::CARD_ID_KEY);
         if ($cardId && isset($this->_cards[$cardId])) {
@@ -79,11 +78,8 @@ class Mage_Paygate_Model_Authorizenet_Cards
 
     /**
      * Retrieve card by ID
-     *
-     * @param string $cardId
-     * @return \Maho\DataObject|false
      */
-    public function getCard($cardId): \Maho\DataObject|false
+    public function getCard(string $cardId): \Maho\DataObject|false
     {
         if (isset($this->_cards[$cardId])) {
             return new \Maho\DataObject($this->_cards[$cardId]);

@@ -190,10 +190,8 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Retrieve result page url and set "secure" param to avoid confirm
      * message when we submit form from secure page to unsecure
-     *
-     * @param   string $query
      */
-    public function getResultUrl($query = null): string
+    public function getResultUrl(?string $query = null): string
     {
         return $this->_getUrl('catalogsearch/result', [
             '_query' => [self::QUERY_VAR_NAME => $query],

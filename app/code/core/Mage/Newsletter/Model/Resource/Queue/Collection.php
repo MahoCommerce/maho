@@ -28,7 +28,7 @@ class Mage_Newsletter_Model_Resource_Queue_Collection extends Mage_Core_Model_Re
      * Initializes collection
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_map['fields']['queue_id'] = 'main_table.queue_id';
         $this->_init('newsletter/queue');

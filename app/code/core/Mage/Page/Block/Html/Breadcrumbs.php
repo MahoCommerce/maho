@@ -75,10 +75,7 @@ class Mage_Page_Block_Html_Breadcrumbs extends Mage_Core_Block_Template
         }
     }
 
-    /**
-     * @param string $crumbName
-     */
-    public function removeCrumb($crumbName): void
+    public function removeCrumb(string $crumbName): void
     {
         if (isset($this->_crumbs[$crumbName])) {
             unset($this->_crumbs[$crumbName]);

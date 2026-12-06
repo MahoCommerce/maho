@@ -128,7 +128,7 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
      * Init resource model and id field
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->_init('catalogrule/rule');
@@ -207,7 +207,7 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
     public function getCustomerGroupIds(): array
     {
         if (!$this->hasCustomerGroupIds()) {
-            $customerGroupIds = $this->_getResource()->getCustomerGroupIds($this->getId());
+            $customerGroupIds = $this->_getResource()->getCustomerGroupIds((int) $this->getId());
             $this->setData('customer_group_ids', (array) $customerGroupIds);
         }
         return parent::getCustomerGroupIds() ?? [];
@@ -428,10 +428,9 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
     /**
      * Calculate price using catalog price rule of product
      *
-     * @param float $price
      * @return float|null
      */
-    public function calcProductPriceRule(Mage_Catalog_Model_Product $product, $price)
+    public function calcProductPriceRule(Mage_Catalog_Model_Product $product, float $price)
     {
         $productId  = $product->getId();
         $storeId    = $product->getStoreId();

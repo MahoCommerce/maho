@@ -100,10 +100,8 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Check is category link
-     *
-     * @param int $categoryId
      */
-    protected function _isCategoryLink($categoryId): bool
+    protected function _isCategoryLink(int $categoryId): bool
     {
         if ($this->getProduct()) {
             return true;
@@ -595,7 +593,7 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
      * Whether to display items count for each filter option
      * @param int $storeId Store view ID
      */
-    public function shouldDisplayProductCountOnLayer($storeId = null): bool
+    public function shouldDisplayProductCountOnLayer(?int $storeId = null): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_DISPLAY_PRODUCT_COUNT, $storeId);
     }

@@ -28,7 +28,7 @@ class Mage_Checkout_Block_Onepage_Billing extends Mage_Checkout_Block_Onepage_Ab
      * Initialize billing address step
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->getCheckout()->setStepData('billing', [
             'label'     => Mage::helper('checkout')->__('Billing Information'),

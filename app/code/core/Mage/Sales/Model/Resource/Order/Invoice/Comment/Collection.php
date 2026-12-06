@@ -8,6 +8,8 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Sales_Model_Resource_Order_Comment_Collection_Abstract<Mage_Sales_Model_Order_Invoice_Comment>
  */
@@ -26,7 +28,7 @@ class Mage_Sales_Model_Resource_Order_Invoice_Comment_Collection extends Mage_Sa
     protected $_eventObject    = 'order_invoice_comment_collection';
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->_init('sales/order_invoice_comment');
@@ -35,10 +37,9 @@ class Mage_Sales_Model_Resource_Order_Invoice_Comment_Collection extends Mage_Sa
     /**
      * Set invoice filter
      *
-     * @param int $invoiceId
      * @return $this
      */
-    public function setInvoiceFilter($invoiceId)
+    public function setInvoiceFilter(int $invoiceId)
     {
         return $this->setParentFilter($invoiceId);
     }

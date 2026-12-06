@@ -357,14 +357,11 @@ class Mage_ConfigurableSwatches_Helper_Productimg extends Mage_Core_Helper_Abstr
     /**
      * Create a swatch image for the given filename
      *
-     * @param string $value
-     * @param int $width
-     * @param int $height
      * @return string|false $destPath
      * @throws Mage_Core_Exception
      */
     #[\Deprecated(message: 'a color swatch is an SVG data URL, see getGlobalSwatchUrl()', since: '26.11')]
-    public function createSwatchImage($value, $width, $height): false|string
+    public function createSwatchImage(string $value, int $width, int $height): false|string
     {
         $filename = Mage::helper('configurableswatches')->getHyphenatedString($value) . self::getSwatchFileExt();
         $mount = Mage::getStorage('media');
@@ -392,15 +389,9 @@ class Mage_ConfigurableSwatches_Helper_Productimg extends Mage_Core_Helper_Abstr
     /**
      * Performs the resize operation on the given swatch image file and returns a
      * relative path to the resulting image file
-     *
-     * @param string $filename
-     * @param string $tag
-     * @param int $width
-     * @param int $height
-     * @return false|string
      */
     #[\Deprecated(message: 'a swatch image has the resized files of its image entity, product or swatch', since: '26.11')]
-    protected function _resizeSwatchImage($filename, $tag, $width, $height): false|string
+    protected function _resizeSwatchImage(string $filename, string $tag, int $width, int $height): false|string
     {
         $mount = Mage::getStorage('media');
         $destPath = $this->getSwatchCachePath($mount, $tag, (string) $filename, (int) $width, (int) $height);

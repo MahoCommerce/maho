@@ -94,10 +94,8 @@ class Mage_Log_Model_Resource_Aggregation extends Mage_Core_Model_Resource_Db_Ab
 
     /**
      * Remove empty records
-     *
-     * @param string $date
      */
-    public function removeEmpty($date): void
+    public function removeEmpty(string $date): void
     {
         $adapter    = $this->_getWriteAdapter();
         $condition  = [
@@ -111,11 +109,9 @@ class Mage_Log_Model_Resource_Aggregation extends Mage_Core_Model_Resource_Db_Ab
     /**
      * Retrieve log id
      *
-     * @param string $from
-     * @param string $to
      * @return string
      */
-    public function getLogId($from, $to)
+    public function getLogId(string $from, string $to)
     {
         $adapter    = $this->_getReadAdapter();
         $select     = $adapter->select()

@@ -42,13 +42,8 @@ class Mage_CatalogIndex_Model_Resource_Indexer_Minimalprice extends Mage_Catalog
         return $value === false || $value === null ? null : (float) $value;
     }
 
-    /**
-     * @param int $productId
-     * @param int $storeId
-     * @param int $attributeId
-     */
     #[\Override]
-    public function cleanup($productId, $storeId = null, $attributeId = null): void
+    public function cleanup(int $productId, ?int $storeId = null, ?int $attributeId = null): void
     {
         $conditions = [];
         $conditions[] = $this->_getWriteAdapter()->quoteInto("{$this->_entityIdFieldName} = ?", $productId);

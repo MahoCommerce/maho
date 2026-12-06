@@ -17,7 +17,7 @@ class Mage_Rating_Model_Resource_Rating_Option_Vote_Collection extends Mage_Core
      * Define model
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('rating/rating_option_vote');
     }
@@ -25,10 +25,9 @@ class Mage_Rating_Model_Resource_Rating_Option_Vote_Collection extends Mage_Core
     /**
      * Set review filter
      *
-     * @param int $reviewId
      * @return $this
      */
-    public function setReviewFilter($reviewId): static
+    public function setReviewFilter(int $reviewId): static
     {
         $this->getSelect()
             ->where('main_table.review_id = ?', $reviewId);
@@ -38,10 +37,9 @@ class Mage_Rating_Model_Resource_Rating_Option_Vote_Collection extends Mage_Core
     /**
      * Set EntityPk filter
      *
-     * @param int $entityId
      * @return $this
      */
-    public function setEntityPkFilter($entityId): static
+    public function setEntityPkFilter(int $entityId): static
     {
         $this->getSelect()
             ->where('entity_pk_value = ?', $entityId);
@@ -71,10 +69,9 @@ class Mage_Rating_Model_Resource_Rating_Option_Vote_Collection extends Mage_Core
     /**
      * Add rating info to select
      *
-     * @param int $storeId
      * @return $this
      */
-    public function addRatingInfo($storeId = null): static
+    public function addRatingInfo(?int $storeId = null): static
     {
         $adapter = $this->getConnection();
         $ratingCodeCond = $adapter->getIfNullSql('title.value', 'rating.rating_code');

@@ -11,7 +11,7 @@ class Mage_Adminhtml_Catalog_Product_Action_SetController extends Mage_Adminhtml
     public const string ADMIN_RESOURCE = 'catalog/attributes/sets';
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         // Define module dependent translate
         $this->setUsedModuleName('Mage_Catalog');

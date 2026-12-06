@@ -14,7 +14,7 @@ class Mage_Payment_Block_Info_Checkmo extends Mage_Payment_Block_Info
     protected ?string $_mailingAddress = null;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->setTemplate('payment/info/checkmo.phtml');

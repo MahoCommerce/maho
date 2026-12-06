@@ -707,7 +707,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * @param bool $force force re-sort all children
      * @return $this
      */
-    public function sortChildren($force = false): static
+    public function sortChildren(bool $force = false): static
     {
         foreach ($this->_sortInstructions as $name => $list) {
             [$siblingName, $after, $exists] = $list;
@@ -762,10 +762,8 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
 
     /**
      * Make sure specified block will be registered in the specified child groups
-     *
-     * @param string $groupName
      */
-    public function addToChildGroup($groupName, Mage_Core_Block_Abstract $child): void
+    public function addToChildGroup(string $groupName, Mage_Core_Block_Abstract $child): void
     {
         $this->_childGroups[$groupName] ??= [];
         if (!in_array($child->getBlockAlias(), $this->_childGroups[$groupName])) {

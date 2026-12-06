@@ -84,7 +84,7 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
      * Init resource model
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('sales/order_item');
     }
@@ -545,10 +545,8 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
      * This is Dummy item or not
      * if $shipment is true then we checking this for shipping situation if not
      * then we checking this for calculation
-     *
-     * @param bool $shipment
      */
-    public function isDummy($shipment = false): bool
+    public function isDummy(bool $shipment = false): bool
     {
         if ($shipment) {
             if ($this->getHasChildren() && $this->isShipSeparately()) {

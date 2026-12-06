@@ -12,10 +12,8 @@ class Mage_Sales_Model_Convert_Quote extends \Maho\DataObject
 {
     /**
      * Convert quote model to order model
-     *
-     * @param null|Mage_Sales_Model_Order  $order
      */
-    public function toOrder(Mage_Sales_Model_Quote $quote, $order = null): Mage_Sales_Model_Order
+    public function toOrder(Mage_Sales_Model_Quote $quote, ?Mage_Sales_Model_Order $order = null): Mage_Sales_Model_Order
     {
         if (!($order instanceof Mage_Sales_Model_Order)) {
             $order = Mage::getModel('sales/order');
@@ -34,10 +32,8 @@ class Mage_Sales_Model_Convert_Quote extends \Maho\DataObject
 
     /**
      * Convert quote address model to order
-     *
-     * @param   null|Mage_Sales_Model_Order $order
      */
-    public function addressToOrder(Mage_Sales_Model_Quote_Address $address, $order = null): Mage_Sales_Model_Order
+    public function addressToOrder(Mage_Sales_Model_Quote_Address $address, ?Mage_Sales_Model_Order $order = null): Mage_Sales_Model_Order
     {
         if (!($order instanceof Mage_Sales_Model_Order)) {
             $order = $this->toOrder($address->getQuote());
