@@ -516,8 +516,10 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
 
     /**
      * Retrieve product amount per row
+     *
+     * @return int
      */
-    public function getColumnCount(): int
+    public function getColumnCount()
     {
         if (!$this->_getData('column_count')) {
             $pageLayout = $this->getPageLayout();

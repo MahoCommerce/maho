@@ -53,8 +53,10 @@ class Mage_Adminhtml_Block_Catalog_Product_Created extends Mage_Adminhtml_Block_
 
     /**
      * Retrieve serialized json with configurable attributes values of simple
+     *
+     * @return string
      */
-    public function getAttributesJson(): string
+    public function getAttributesJson()
     {
         $result = [];
         foreach ($this->getAttributes() as $attribute) {
