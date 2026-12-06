@@ -27,9 +27,9 @@ class Mage_Sales_Model_Resource_Report_Order_Collection extends Mage_Sales_Model
     /**
      * Selected columns
      *
-     * @var array
+     * @var array<string, string|\Maho\Db\Expr>
      */
-    protected $_selectedColumns    = [];
+    protected array $_selectedColumns = [];
 
     private bool $isConstructed = false;
 
@@ -46,9 +46,9 @@ class Mage_Sales_Model_Resource_Report_Order_Collection extends Mage_Sales_Model
     /**
      * Get selected columns
      *
-     * @return array
+     * @return array<string, string|\Maho\Db\Expr>
      */
-    protected function _getSelectedColumns()
+    protected function _getSelectedColumns(): array
     {
         $adapter = $this->getConnection();
         if ($this->_period == 'month') {
@@ -94,7 +94,7 @@ class Mage_Sales_Model_Resource_Report_Order_Collection extends Mage_Sales_Model
      * @return $this
      */
     #[\Override]
-    protected function _initSelect()
+    protected function _initSelect(): static
     {
         // The parent constructor calls this method before the caller sets the period and the filters
         if (!$this->isConstructed) {

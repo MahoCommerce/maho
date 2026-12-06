@@ -36,11 +36,9 @@ class Mage_Checkout_Block_Cart_Item_Renderer_Grouped extends Mage_Checkout_Block
 
     /**
      * Get product thumbnail image
-     *
-     * @return Mage_Catalog_Helper_Image
      */
     #[\Override]
-    public function getProductThumbnail()
+    public function getProductThumbnail(): \Mage_Catalog_Helper_Image
     {
         $product = $this->getProduct();
         if (!$product->getImage()
@@ -79,10 +77,10 @@ class Mage_Checkout_Block_Cart_Item_Renderer_Grouped extends Mage_Checkout_Block
     /**
      * Retrieve block cache tags
      *
-     * @return array
+     * @return array<int|string, string>
      */
     #[\Override]
-    public function getCacheTags()
+    public function getCacheTags(): array
     {
         return array_merge(parent::getCacheTags(), $this->getGroupedProduct()->getCacheIdTags());
     }

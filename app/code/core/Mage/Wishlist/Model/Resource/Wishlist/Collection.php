@@ -31,7 +31,7 @@ class Mage_Wishlist_Model_Resource_Wishlist_Collection extends Mage_Core_Model_R
      *
      * @return $this
      */
-    public function filterByCustomer(Mage_Customer_Model_Customer $customer)
+    public function filterByCustomer(Mage_Customer_Model_Customer $customer): static
     {
         return $this->filterByCustomerId($customer->getId());
     }
@@ -42,7 +42,7 @@ class Mage_Wishlist_Model_Resource_Wishlist_Collection extends Mage_Core_Model_R
      * @param int $customerId
      * @return $this
      */
-    public function filterByCustomerId($customerId)
+    public function filterByCustomerId($customerId): static
     {
         $this->addFieldToFilter('customer_id', $customerId);
         return $this;
@@ -51,9 +51,9 @@ class Mage_Wishlist_Model_Resource_Wishlist_Collection extends Mage_Core_Model_R
     /**
      * Filter collection by customer ids
      *
-     * @return $this
+     * @param list<int> $customerIds
      */
-    public function filterByCustomerIds(array $customerIds)
+    public function filterByCustomerIds(array $customerIds): static
     {
         $this->addFieldToFilter('customer_id', ['in' => $customerIds]);
         return $this;

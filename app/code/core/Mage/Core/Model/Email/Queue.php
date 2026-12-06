@@ -19,6 +19,17 @@ use Maho\Queue\QueueManager;
  * Mage_Core_Model_Email_SendMessageHandler, with retries and backoff.
  * New code should dispatch a Mage_Core_Model_Email_SendMessage via
  * \Maho\Queue\QueueManager::dispatch() directly.
+ *
+ * @phpstan-type Recipient array{0: string, 1: string, 2: int}
+ * @phpstan-type MessageParameters array{
+ *     subject?: string,
+ *     is_plain?: bool,
+ *     from_email?: string,
+ *     from_name?: string,
+ *     reply_to?: string,
+ *     return_to?: string,
+ *     attachments?: list<array{source_model: string, entity_model: string, entity_id: int, filename: string, mime_type?: string}>,
+ * }
  */
 class Mage_Core_Model_Email_Queue extends \Maho\DataObject
 {
@@ -34,7 +45,7 @@ class Mage_Core_Model_Email_Queue extends \Maho\DataObject
     /**
      * Store message recipients list
      *
-     * @var list<array{0: string, 1: string, 2: int}>
+     * @var list<Recipient>
      */
     protected array $_recipients = [];
 
@@ -95,12 +106,10 @@ class Mage_Core_Model_Email_Queue extends \Maho\DataObject
     /**
      * Add message recipients by email type
      *
-     * @param array|string $emails
-     * @param array|string|null $names
-     * @param int $type
-     * @return $this
+     * @param string|array<string> $emails
+     * @param string|array<string>|null $names
      */
-    public function addRecipients($emails, $names = null, $type = self::EMAIL_TYPE_TO)
+    public function addRecipients(string|array $emails, string|array|null $names = null, int $type = self::EMAIL_TYPE_TO): static
     {
         $_supportedEmailTypes = [
             self::EMAIL_TYPE_TO,
@@ -122,7 +131,7 @@ class Mage_Core_Model_Email_Queue extends \Maho\DataObject
      *
      * @return $this
      */
-    public function clearRecipients()
+    public function clearRecipients(): static
     {
         $this->_recipients = [];
         return $this;
@@ -131,9 +140,9 @@ class Mage_Core_Model_Email_Queue extends \Maho\DataObject
     /**
      * Set message recipients data
      *
-     * @return $this
+     * @param list<Recipient> $recipients
      */
-    public function setRecipients(array $recipients)
+    public function setRecipients(array $recipients): static
     {
         $this->_recipients = $recipients;
         return $this;
@@ -142,18 +151,24 @@ class Mage_Core_Model_Email_Queue extends \Maho\DataObject
     /**
      * Get message recipients list
      *
-     * @return array
+     * @return list<Recipient>
      */
-    public function getRecipients()
+    public function getRecipients(): array
     {
         return $this->_recipients;
     }
 
+    /**
+     * @return MessageParameters|null
+     */
     public function getMessageParameters(): ?array
     {
         return $this->getData('message_parameters');
     }
 
+    /**
+     * @param MessageParameters|null $value
+     */
     public function setMessageParameters(?array $value): static
     {
         return $this->setData('message_parameters', $value);

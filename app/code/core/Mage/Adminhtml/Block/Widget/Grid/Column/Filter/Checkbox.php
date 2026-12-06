@@ -8,6 +8,9 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * @phpstan-import-type SqlCondition from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Checkbox extends Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Select
 {
     #[\Override]
@@ -16,9 +19,6 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Checkbox extends Mage_Admin
         return '<span class="head-massaction">' . parent::getHtml() . '</span>';
     }
 
-    /**
-     * @return array[]
-     */
     #[\Override]
     protected function _getOptions(): array
     {
@@ -39,13 +39,13 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Checkbox extends Mage_Admin
     }
 
     /**
-     * @return array|null
+     * @return SqlCondition the column value to match, or a value that differs from it or is null
      */
     #[\Override]
-    public function getCondition()
+    public function getCondition(): array
     {
         if ($this->getValue()) {
-            return $this->getColumn()->getValue();
+            return ['eq' => $this->getColumn()->getValue()];
         }
         return [
             ['neq' => $this->getColumn()->getValue()],

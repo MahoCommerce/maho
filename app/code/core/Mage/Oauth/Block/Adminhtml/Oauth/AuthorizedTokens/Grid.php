@@ -32,7 +32,7 @@ class Mage_Oauth_Block_Adminhtml_Oauth_AuthorizedTokens_Grid extends Mage_Adminh
      * @return $this
      */
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         /** @var Mage_Oauth_Model_Resource_Token_Collection $collection */
         $collection = Mage::getModel('oauth/token')->getCollection();
@@ -50,7 +50,7 @@ class Mage_Oauth_Block_Adminhtml_Oauth_AuthorizedTokens_Grid extends Mage_Adminh
      * @return $this
      */
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('entity_id', [
             'header'    => Mage::helper('oauth')->__('ID'),
@@ -92,11 +92,9 @@ class Mage_Oauth_Block_Adminhtml_Oauth_AuthorizedTokens_Grid extends Mage_Adminh
 
     /**
      * Get grid URL
-     *
-     * @return string
      */
     #[\Override]
-    public function getGridUrl()
+    public function getGridUrl(): string
     {
         return $this->getUrl('*/*/grid', ['_current' => true]);
     }
@@ -105,9 +103,8 @@ class Mage_Oauth_Block_Adminhtml_Oauth_AuthorizedTokens_Grid extends Mage_Adminh
      * Get revoke URL
      *
      * @param Mage_Oauth_Model_Token $row
-     * @return string|null
      */
-    public function getRevokeUrl($row)
+    public function getRevokeUrl($row): ?string
     {
         return $this->getUrl('*/*/revoke', ['id' => $row->getId()]);
     }
@@ -116,9 +113,8 @@ class Mage_Oauth_Block_Adminhtml_Oauth_AuthorizedTokens_Grid extends Mage_Adminh
      * Get delete URL
      *
      * @param Mage_Oauth_Model_Token $row
-     * @return string|null
      */
-    public function getDeleteUrl($row)
+    public function getDeleteUrl($row): ?string
     {
         return $this->getUrl('*/*/delete', ['id' => $row->getId()]);
     }
@@ -129,7 +125,7 @@ class Mage_Oauth_Block_Adminhtml_Oauth_AuthorizedTokens_Grid extends Mage_Adminh
      * @return $this
      */
     #[\Override]
-    protected function _prepareMassaction()
+    protected function _prepareMassaction(): static
     {
         if (!$this->_isAllowed()) {
             return $this;
@@ -189,10 +185,8 @@ class Mage_Oauth_Block_Adminhtml_Oauth_AuthorizedTokens_Grid extends Mage_Adminh
 
     /**
      * Check admin permissions
-     *
-     * @return bool
      */
-    protected function _isAllowed()
+    protected function _isAllowed(): bool
     {
         /** @var Mage_Admin_Model_Session $session */
         $session = Mage::getSingleton('admin/session');

@@ -20,9 +20,9 @@ class Mage_Sales_Model_Resource_Report_Invoiced_Collection_Order extends Mage_Sa
     /**
      * Columns for select
      *
-     * @var array
+     * @var array<string, string|\Maho\Db\Expr>
      */
-    protected $_selectedColumns    = [];
+    protected array $_selectedColumns = [];
 
     protected string $_aggregationTable = 'sales/invoiced_aggregated_order';
 
@@ -41,9 +41,9 @@ class Mage_Sales_Model_Resource_Report_Invoiced_Collection_Order extends Mage_Sa
     /**
      * Retrieve columns for select
      *
-     * @return array
+     * @return array<string, string|\Maho\Db\Expr>
      */
-    protected function _getSelectedColumns()
+    protected function _getSelectedColumns(): array
     {
         $adapter = $this->getConnection();
         if ($this->_period == 'month') {
@@ -78,7 +78,7 @@ class Mage_Sales_Model_Resource_Report_Invoiced_Collection_Order extends Mage_Sa
      * @return $this
      */
     #[\Override]
-    protected function _initSelect()
+    protected function _initSelect(): static
     {
         // The parent constructor calls this method before the caller sets the period and the filters
         if (!$this->isConstructed) {

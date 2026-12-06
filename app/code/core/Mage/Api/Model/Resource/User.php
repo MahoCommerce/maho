@@ -25,7 +25,7 @@ class Mage_Api_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _initUniqueFields()
+    protected function _initUniqueFields(): static
     {
         $this->_uniqueFields = [
             [
@@ -45,7 +45,7 @@ class Mage_Api_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstract
      *
      * @return $this
      */
-    public function recordLogin(Mage_Api_Model_User $user)
+    public function recordLogin(Mage_Api_Model_User $user): static
     {
         $data = [
             'lognum'  => $user->getLognum() + 1,
@@ -60,7 +60,7 @@ class Mage_Api_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstract
      *
      * @return $this
      */
-    public function recordSession(Mage_Api_Model_User $user)
+    public function recordSession(Mage_Api_Model_User $user): static
     {
         $readAdapter    = $this->_getReadAdapter();
         $writeAdapter   = $this->_getWriteAdapter();
@@ -95,7 +95,7 @@ class Mage_Api_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstract
      *
      * @return $this
      */
-    public function cleanOldSessions(?Mage_Api_Model_User $user)
+    public function cleanOldSessions(?Mage_Api_Model_User $user): static
     {
         $readAdapter    = $this->_getReadAdapter();
         $writeAdapter   = $this->_getWriteAdapter();
@@ -122,9 +122,8 @@ class Mage_Api_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstract
      * load by session id
      *
      * @param string $sessId
-     * @return array
      */
-    public function loadBySessId($sessId)
+    public function loadBySessId($sessId): array
     {
         $result = [];
         $adapter = $this->_getReadAdapter();
@@ -148,7 +147,7 @@ class Mage_Api_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstract
      * @param string $sessid
      * @return $this
      */
-    public function clearBySessId($sessid)
+    public function clearBySessId($sessid): static
     {
         $this->_getWriteAdapter()->delete(
             $this->getTable('api/session'),
@@ -201,7 +200,7 @@ class Mage_Api_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $user)
+    protected function _beforeSave(Mage_Core_Model_Abstract $user): static
     {
         $now = Mage::app()->getLocale()->formatDateForDb('now');
         if (!$user->getId()) {
@@ -218,7 +217,7 @@ class Mage_Api_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstract
      * @throws Exception
      */
     #[\Override]
-    public function delete(Mage_Core_Model_Abstract $user)
+    public function delete(Mage_Core_Model_Abstract $user): static
     {
         $dbh = $this->_getWriteAdapter();
         $uid = (int) $user->getId();
@@ -239,7 +238,7 @@ class Mage_Api_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstract
      *
      * @return $this|Mage_Core_Model_Abstract
      */
-    public function _saveRelations(Mage_Core_Model_Abstract $user)
+    public function _saveRelations(Mage_Core_Model_Abstract $user): \Mage_Core_Model_Abstract|static
     {
         $rolesIds = $user->getRoleIds();
         if (!is_array($rolesIds) || count($rolesIds) == 0) {
@@ -316,7 +315,7 @@ class Mage_Api_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstract
      *
      * @return $this
      */
-    public function add(Mage_Core_Model_Abstract $user)
+    public function add(Mage_Core_Model_Abstract $user): static
     {
         $adapter = $this->_getWriteAdapter();
         $aRoles  = $this->hasAssigned2Role($user);
@@ -351,7 +350,7 @@ class Mage_Api_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstract
      *
      * @return $this
      */
-    public function deleteFromRole(Mage_Core_Model_Abstract $user)
+    public function deleteFromRole(Mage_Core_Model_Abstract $user): static
     {
         if ($user->getUserId() <= 0) {
             return $this;

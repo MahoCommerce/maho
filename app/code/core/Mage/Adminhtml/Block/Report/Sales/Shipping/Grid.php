@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Block_Report_Sales_Shipping_Grid extends Mage_Adminhtml_Block_Report_Grid_Abstract
 {
     #[\Override]
@@ -21,7 +23,7 @@ class Mage_Adminhtml_Block_Report_Sales_Shipping_Grid extends Mage_Adminhtml_Blo
     }
 
     #[\Override]
-    public function getResourceCollectionName()
+    public function getResourceCollectionName(): string
     {
         return ($this->getFilterData()->getData('report_type') == 'created_at_shipment')
             ? 'sales/report_shipping_collection_shipment'

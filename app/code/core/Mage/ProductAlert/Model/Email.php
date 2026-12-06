@@ -38,16 +38,16 @@ class Mage_ProductAlert_Model_Email extends Mage_Core_Model_Abstract
     /**
      * Products collection where changed price
      *
-     * @var array
+     * @var array<int, Mage_Catalog_Model_Product>
      */
-    protected $_priceProducts = [];
+    protected array $_priceProducts = [];
 
     /**
      * Product collection which of back in stock
      *
-     * @var array
+     * @var array<int, Mage_Catalog_Model_Product>
      */
-    protected $_stockProducts = [];
+    protected array $_stockProducts = [];
 
     /**
      * Price block
@@ -88,7 +88,7 @@ class Mage_ProductAlert_Model_Email extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function setWebsite(Mage_Core_Model_Website $website)
+    public function setWebsite(Mage_Core_Model_Website $website): static
     {
         $this->_website = $website;
         return $this;
@@ -100,7 +100,7 @@ class Mage_ProductAlert_Model_Email extends Mage_Core_Model_Abstract
      * @param int $websiteId
      * @return $this
      */
-    public function setWebsiteId($websiteId)
+    public function setWebsiteId($websiteId): static
     {
         $this->_website = Mage::app()->getWebsite($websiteId);
         return $this;
@@ -112,7 +112,7 @@ class Mage_ProductAlert_Model_Email extends Mage_Core_Model_Abstract
      * @param int $customerId
      * @return $this
      */
-    public function setCustomerId($customerId)
+    public function setCustomerId($customerId): static
     {
         $this->_customer = Mage::getModel('customer/customer')->load($customerId);
         return $this;
@@ -123,7 +123,7 @@ class Mage_ProductAlert_Model_Email extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function setCustomer(Mage_Customer_Model_Customer $customer)
+    public function setCustomer(Mage_Customer_Model_Customer $customer): static
     {
         $this->_customer = $customer;
         return $this;
@@ -134,7 +134,7 @@ class Mage_ProductAlert_Model_Email extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function clean()
+    public function clean(): static
     {
         $this->_customer      = null;
         $this->_priceProducts = [];
@@ -148,7 +148,7 @@ class Mage_ProductAlert_Model_Email extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function addPriceProduct(Mage_Catalog_Model_Product $product)
+    public function addPriceProduct(Mage_Catalog_Model_Product $product): static
     {
         $this->_priceProducts[$product->getId()] = $product;
         return $this;
@@ -159,7 +159,7 @@ class Mage_ProductAlert_Model_Email extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function addStockProduct(Mage_Catalog_Model_Product $product)
+    public function addStockProduct(Mage_Catalog_Model_Product $product): static
     {
         $this->_stockProducts[$product->getId()] = $product;
         return $this;
@@ -185,10 +185,8 @@ class Mage_ProductAlert_Model_Email extends Mage_Core_Model_Abstract
 
     /**
      * Send customer email
-     *
-     * @return bool
      */
-    public function send()
+    public function send(): bool
     {
         if (is_null($this->_website) || is_null($this->_customer)) {
             return false;

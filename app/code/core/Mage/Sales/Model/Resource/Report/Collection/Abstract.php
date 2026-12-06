@@ -25,7 +25,7 @@ class Mage_Sales_Model_Resource_Report_Collection_Abstract extends Mage_Reports_
      * @param string|list<string>|null $orderStatus
      * @return $this
      */
-    public function addOrderStatusFilter($orderStatus)
+    public function addOrderStatusFilter($orderStatus): static
     {
         $this->_orderStatus = $orderStatus;
         return $this;
@@ -36,7 +36,7 @@ class Mage_Sales_Model_Resource_Report_Collection_Abstract extends Mage_Reports_
      *
      * @return $this
      */
-    protected function _applyOrderStatusFilter()
+    protected function _applyOrderStatusFilter(): static
     {
         if (is_null($this->_orderStatus)) {
             return $this;
@@ -55,7 +55,7 @@ class Mage_Sales_Model_Resource_Report_Collection_Abstract extends Mage_Reports_
      * @return $this
      */
     #[\Override]
-    protected function _applyCustomFilter()
+    protected function _applyCustomFilter(): static
     {
         return $this->_applyOrderStatusFilter();
     }

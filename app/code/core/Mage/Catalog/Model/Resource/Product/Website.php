@@ -18,10 +18,8 @@ class Mage_Catalog_Model_Resource_Product_Website extends Mage_Core_Model_Resour
 
     /**
      * Get catalog product resource model
-     *
-     * @return Mage_Catalog_Model_Resource_Product
      */
-    protected function _getProductResource()
+    protected function _getProductResource(): Mage_Catalog_Model_Resource_Product
     {
         return Mage::getResourceSingleton('catalog/product');
     }
@@ -29,16 +27,14 @@ class Mage_Catalog_Model_Resource_Product_Website extends Mage_Core_Model_Resour
     /**
      * Removes products from websites
      *
-     * @param array $websiteIds
-     * @param array $productIds
+     * @param array<int|string> $websiteIds
+     * @param list<int> $productIds
      * @return $this
      * @throws Exception
      */
-    public function removeProducts($websiteIds, $productIds)
+    public function removeProducts(array $websiteIds, array $productIds): static
     {
-        if (!is_array($websiteIds) || !is_array($productIds)
-            || count($websiteIds) == 0 || count($productIds) == 0
-        ) {
+        if (!$websiteIds || !$productIds) {
             return $this;
         }
 
@@ -66,8 +62,8 @@ class Mage_Catalog_Model_Resource_Product_Website extends Mage_Core_Model_Resour
      *
      * @throws Exception
      *
-     * @param list<int|string> $websiteIds
-     * @param list<int|string> $productIds
+     * @param array<int|string> $websiteIds
+     * @param list<int> $productIds
      */
     public function addProducts(array $websiteIds, array $productIds): static
     {
@@ -113,10 +109,10 @@ class Mage_Catalog_Model_Resource_Product_Website extends Mage_Core_Model_Resour
     /**
      * Retrieve product(s) website ids.
      *
-     * @param array $productIds
-     * @return array
+     * @param list<int> $productIds
+     * @return array<int, list<int>> the website IDs by product ID
      */
-    public function getWebsites($productIds)
+    public function getWebsites(array $productIds): array
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getMainTable(), ['product_id', 'website_id'])
@@ -125,7 +121,7 @@ class Mage_Catalog_Model_Resource_Product_Website extends Mage_Core_Model_Resour
 
         $result = [];
         foreach ($rowset as $row) {
-            $result[$row['product_id']][] = $row['website_id'];
+            $result[(int) $row['product_id']][] = (int) $row['website_id'];
         }
 
         return $result;

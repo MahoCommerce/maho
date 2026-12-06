@@ -12,10 +12,7 @@ class Mage_Sales_Block_Order_Invoice_Totals extends Mage_Sales_Block_Order_Total
 {
     protected ?Mage_Sales_Model_Order_Invoice $_invoice = null;
 
-    /**
-     * @return mixed|null
-     */
-    public function getInvoice()
+    public function getInvoice(): ?\Mage_Sales_Model_Order_Invoice
     {
         if ($this->_invoice === null) {
             if ($this->hasData('invoice')) {
@@ -33,7 +30,7 @@ class Mage_Sales_Block_Order_Invoice_Totals extends Mage_Sales_Block_Order_Total
      * @param Mage_Sales_Model_Order_Invoice $invoice
      * @return $this
      */
-    public function setInvoice($invoice)
+    public function setInvoice($invoice): static
     {
         $this->_invoice = $invoice;
         return $this;
@@ -41,11 +38,9 @@ class Mage_Sales_Block_Order_Invoice_Totals extends Mage_Sales_Block_Order_Total
 
     /**
      * Get totals source object
-     *
-     * @return Mage_Sales_Model_Order
      */
     #[\Override]
-    public function getSource()
+    public function getSource(): ?\Mage_Sales_Model_Order_Invoice
     {
         return $this->getInvoice();
     }
@@ -56,7 +51,7 @@ class Mage_Sales_Block_Order_Invoice_Totals extends Mage_Sales_Block_Order_Total
      * @return $this
      */
     #[\Override]
-    protected function _initTotals()
+    protected function _initTotals(): static
     {
         parent::_initTotals();
         $this->removeTotal('base_grandtotal');

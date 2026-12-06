@@ -38,7 +38,7 @@ class Mage_Adminhtml_Block_Promo_Quote_Edit_Tab_Actions extends Mage_Adminhtml_B
      * @return true
      */
     #[\Override]
-    public function canShowTab()
+    public function canShowTab(): bool
     {
         return true;
     }
@@ -49,7 +49,7 @@ class Mage_Adminhtml_Block_Promo_Quote_Edit_Tab_Actions extends Mage_Adminhtml_B
      * @return false
      */
     #[\Override]
-    public function isHidden()
+    public function isHidden(): bool
     {
         return false;
     }

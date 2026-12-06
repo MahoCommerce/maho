@@ -31,7 +31,7 @@ class Mage_Bundle_Model_Resource_Selection_Collection extends Mage_Catalog_Model
      * @return $this
      */
     #[\Override]
-    protected function _afterLoad()
+    protected function _afterLoad(): static
     {
         parent::_afterLoad();
         if ($this->getStoreId() && $this->_items) {
@@ -46,7 +46,7 @@ class Mage_Bundle_Model_Resource_Selection_Collection extends Mage_Catalog_Model
      * Initialize collection select
      */
     #[\Override]
-    protected function _initSelect()
+    protected function _initSelect(): static
     {
         parent::_initSelect();
         $this->getSelect()->join(
@@ -64,7 +64,7 @@ class Mage_Bundle_Model_Resource_Selection_Collection extends Mage_Catalog_Model
      * @param int $websiteId
      * @return $this
      */
-    public function joinPrices($websiteId)
+    public function joinPrices($websiteId): static
     {
         $adapter = $this->getConnection();
         $priceType = $adapter->getCheckSql(
@@ -92,10 +92,9 @@ class Mage_Bundle_Model_Resource_Selection_Collection extends Mage_Catalog_Model
     /**
      * Apply option ids filter to collection
      *
-     * @param array $optionIds
-     * @return $this
+     * @param array<int> $optionIds the bundle option IDs. An empty array applies no filter.
      */
-    public function setOptionIdsFilter($optionIds)
+    public function setOptionIdsFilter(array $optionIds): static
     {
         if (!empty($optionIds)) {
             $this->getSelect()->where('selection.option_id IN (?)', $optionIds);
@@ -106,10 +105,9 @@ class Mage_Bundle_Model_Resource_Selection_Collection extends Mage_Catalog_Model
     /**
      * Apply selection ids filter to collection
      *
-     * @param array $selectionIds
-     * @return $this
+     * @param array<int> $selectionIds An empty array applies no filter.
      */
-    public function setSelectionIdsFilter($selectionIds)
+    public function setSelectionIdsFilter(array $selectionIds): static
     {
         if (!empty($selectionIds)) {
             $this->getSelect()->where('selection.selection_id IN (?)', $selectionIds);
@@ -122,7 +120,7 @@ class Mage_Bundle_Model_Resource_Selection_Collection extends Mage_Catalog_Model
      *
      * @return $this
      */
-    public function setPositionOrder()
+    public function setPositionOrder(): static
     {
         $this->getSelect()->order('selection.position asc')
             ->order('selection.selection_id asc');

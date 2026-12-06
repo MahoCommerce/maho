@@ -25,19 +25,12 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
     protected $_countAttribute           = 'tr.tag_id';
 
     /**
-     * Array with joined tables
-     *
-     * @var array
-     */
-    protected $_joinFlags                = [];
-
-    /**
      * Prepare select
      *
      * @return $this
      */
     #[\Override]
-    protected function _initSelect()
+    protected function _initSelect(): static
     {
         parent::_initSelect();
         $this->_joinFields();
@@ -51,7 +44,7 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
      * @param int $tagId
      * @return $this
      */
-    public function addTagFilter($tagId)
+    public function addTagFilter($tagId): static
     {
         $this->getSelect()
             ->where('tr.tag_id = ?', $tagId);
@@ -64,7 +57,7 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
      * @param int $productId
      * @return $this
      */
-    public function addProductFilter($productId)
+    public function addProductFilter($productId): static
     {
         $this->getSelect()
             ->where('tr.product_id = ?', $productId);
@@ -72,12 +65,9 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
     }
 
     /**
-     * Apply filter by store id(s).
-     *
-     * @param int|array $storeId
-     * @return $this
+     * Apply filter by store id.
      */
-    public function addStoreFilter($storeId)
+    public function addStoreFilter(?int $storeId): static
     {
         $this->getSelect()->where('tr.store_id IN (?)', $storeId);
         return $this;
@@ -89,7 +79,7 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
      * @param int $status
      * @return $this
      */
-    public function addStatusFilter($status)
+    public function addStatusFilter($status): static
     {
         $this->getSelect()
             ->where('t.status = ?', $status);
@@ -101,7 +91,7 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
      *
      * @return $this
      */
-    public function addDescOrder()
+    public function addDescOrder(): static
     {
         // Order by the output alias (not tr.tag_relation_id) so the ORDER BY stays
         // valid under strict GROUP BY when stacked with addGroupByTag(), which
@@ -116,7 +106,7 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
      *
      * @return $this
      */
-    public function addGroupByTag()
+    public function addGroupByTag(): static
     {
         // Grouping by the tag and customer primary keys legalizes t.* and e.* under
         // strict GROUP BY (ONLY_FULL_GROUP_BY / PostgreSQL); the tag relation columns
@@ -140,7 +130,7 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
      *
      * @return $this
      */
-    public function addGroupByCustomer()
+    public function addGroupByCustomer(): static
     {
         // Grouping by the customer primary key legalizes e.* under strict GROUP BY;
         // the tag relation and tag table columns must be aggregated
@@ -161,7 +151,7 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
      * @param bool $aggregateTagColumns whether to expand t.* into aggregated columns
      * @return $this
      */
-    protected function _aggregateRelationColumns($aggregateTagColumns = false)
+    protected function _aggregateRelationColumns($aggregateTagColumns = false): static
     {
         $aggregates = [
             'tag_relation_id' => 'MAX(tr.tag_relation_id)',
@@ -197,7 +187,7 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
      *
      * @return $this
      */
-    public function addGroupByCustomerProduct()
+    public function addGroupByCustomerProduct(): static
     {
         // Nothing need to group
         $this->_allowDisableGrouping = false;
@@ -210,7 +200,7 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
      * @param int $customerId
      * @return $this
      */
-    public function addCustomerFilter($customerId)
+    public function addCustomerFilter($customerId): static
     {
         $this->getSelect()->where('tr.customer_id = ?', $customerId);
         return $this;
@@ -277,7 +267,7 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
      *
      * @return $this
      */
-    public function addProductName()
+    public function addProductName(): static
     {
         $productsId   = [];
         $productsSku  = [];
@@ -318,7 +308,7 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
      *
      * @return $this
      */
-    public function addProductToSelect()
+    public function addProductToSelect(): static
     {
         $resource = Mage::getModel('catalog/product')->getResource();
 
@@ -348,7 +338,7 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
      * @param string $value
      * @return $this
      */
-    public function setCountAttribute($value)
+    public function setCountAttribute($value): static
     {
         $this->_countAttribute = $value;
         return $this;
@@ -381,7 +371,7 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
      * @return $this
      */
     #[\Override]
-    protected function _renderOrders()
+    protected function _renderOrders(): static
     {
         if (!$this->_isOrdersRendered) {
             parent::_renderOrders();

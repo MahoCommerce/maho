@@ -19,19 +19,16 @@ class Mage_Adminhtml_Block_Sales_Order_View_Items_Renderer_Default extends Mage_
      * Retrieve real html id for field
      *
      * @param string $id
-     * @return string
      */
-    public function getFieldId($id)
+    public function getFieldId($id): string
     {
         return $this->getFieldIdPrefix() . $id;
     }
 
     /**
      * Retrieve field html id prefix
-     *
-     * @return string
      */
-    public function getFieldIdPrefix()
+    public function getFieldIdPrefix(): string
     {
         return 'order_item_' . $this->getItem()->getId() . '_';
     }
@@ -39,20 +36,17 @@ class Mage_Adminhtml_Block_Sales_Order_View_Items_Renderer_Default extends Mage_
     /**
      * Indicate that block can display container
      *
-     * @return bool
      * @throws Exception
      */
-    public function canDisplayContainer()
+    public function canDisplayContainer(): bool
     {
         return $this->getRequest()->getParam('reload') != 1;
     }
 
     /**
      * Retrieve block html id
-     *
-     * @return string
      */
-    public function getHtmlId()
+    public function getHtmlId(): string
     {
         return substr($this->getFieldIdPrefix(), 0, -1);
     }
@@ -61,6 +55,7 @@ class Mage_Adminhtml_Block_Sales_Order_View_Items_Renderer_Default extends Mage_
      * Indicates that block can display giftmessages form
      *
      * TODO set return type
+     *
      * @return bool
      */
     public function canDisplayGiftmessage()

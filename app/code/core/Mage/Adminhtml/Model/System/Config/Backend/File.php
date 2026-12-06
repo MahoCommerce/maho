@@ -23,7 +23,7 @@ class Mage_Adminhtml_Model_System_Config_Backend_File extends Mage_Core_Model_Co
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $value = $this->getValue();
         if (!empty($_FILES['groups']['tmp_name'][$this->getGroupId()]['fields'][$this->getField()]['value'])) {
@@ -80,10 +80,8 @@ class Mage_Adminhtml_Model_System_Config_Backend_File extends Mage_Core_Model_Co
 
     /**
      * Makes a decision about whether to add info about the scope.
-     *
-     * @return bool
      */
-    protected function _addWhetherScopeInfo()
+    protected function _addWhetherScopeInfo(): bool
     {
         $fieldConfig = $this->getFieldConfig();
         if (!$fieldConfig instanceof \Maho\Simplexml\Element) {
@@ -96,10 +94,9 @@ class Mage_Adminhtml_Model_System_Config_Backend_File extends Mage_Core_Model_Co
     /**
      * The upload directory on the media mount
      *
-     * @return string
      * @throw Mage_Core_Exception
      */
-    protected function _getUploadDir()
+    protected function _getUploadDir(): string
     {
         $fieldConfig = $this->getFieldConfig();
         /** @var \Maho\Simplexml\Element $fieldConfig */
@@ -143,9 +140,8 @@ class Mage_Adminhtml_Model_System_Config_Backend_File extends Mage_Core_Model_Co
      * E.g. 'stores/2/path' , 'websites/3/path', 'default/path'
      *
      * @param string $path
-     * @return string
      */
-    protected function _prependScopeInfo($path)
+    protected function _prependScopeInfo($path): string
     {
         $scopeInfo = $this->getScope();
         if ($this->getScope() != 'default') {
@@ -160,9 +156,8 @@ class Mage_Adminhtml_Model_System_Config_Backend_File extends Mage_Core_Model_Co
      * E.g. 'path/stores/2' , 'path/websites/3', 'path/default'
      *
      * @param string $path
-     * @return string
      */
-    protected function _appendScopeInfo($path)
+    protected function _appendScopeInfo($path): string
     {
         $path .= '/' . $this->getScope();
         if ($this->getScope() != 'default') {
@@ -174,9 +169,9 @@ class Mage_Adminhtml_Model_System_Config_Backend_File extends Mage_Core_Model_Co
     /**
      * Getter for allowed extensions of uploaded files
      *
-     * @return array
+     * @return list<string>
      */
-    protected function _getAllowedExtensions()
+    protected function _getAllowedExtensions(): array
     {
         /** @var \Maho\Simplexml\Element $fieldConfig */
         $fieldConfig = $this->getFieldConfig();

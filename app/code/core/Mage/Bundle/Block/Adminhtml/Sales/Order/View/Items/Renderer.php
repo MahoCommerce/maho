@@ -8,13 +8,15 @@
  * @package Mage_Bundle
  */
 
+/**
+ * @phpstan-import-type SelectionAttributes from Mage_Bundle_Model_Product_Type
+ */
 class Mage_Bundle_Block_Adminhtml_Sales_Order_View_Items_Renderer extends Mage_Adminhtml_Block_Sales_Order_View_Items_Renderer_Default
 {
     /**
      * @param Mage_Sales_Model_Order_Item $item
-     * @return bool
      */
-    public function isShipmentSeparately($item = null)
+    public function isShipmentSeparately($item = null): bool
     {
         if ($item) {
             if ($parentItem = $item->getParentItem()) {
@@ -50,9 +52,8 @@ class Mage_Bundle_Block_Adminhtml_Sales_Order_View_Items_Renderer extends Mage_A
 
     /**
      * @param Mage_Sales_Model_Order_Item $item
-     * @return bool
      */
-    public function isChildCalculated($item = null)
+    public function isChildCalculated($item = null): bool
     {
         if ($item) {
             if ($parentItem = $item->getParentItem()) {
@@ -87,26 +88,24 @@ class Mage_Bundle_Block_Adminhtml_Sales_Order_View_Items_Renderer extends Mage_A
     }
 
     /**
-     * @param \Maho\DataObject|Mage_Sales_Model_Order_Item $item
-     * @return mixed|null
+     * Return the attributes of the bundle selection of $item, or null when its order item has none
+     *
+     * @return SelectionAttributes|null
      */
-    public function getSelectionAttributes($item)
+    public function getSelectionAttributes(Mage_Sales_Model_Order_Item $item): ?array
     {
-        if ($item instanceof Mage_Sales_Model_Order_Item) {
-            $options = $item->getProductOptions();
-        } else {
-            $options = $item->getOrderItem()->getProductOptions();
+        $options = $item->getProductOptions();
+        if (!isset($options['bundle_selection_attributes'])) {
+            return null;
         }
-        if (isset($options['bundle_selection_attributes'])) {
-            return Mage::helper('core/string')->unserialize($options['bundle_selection_attributes']);
-        }
-        return null;
+        $attributes = Mage::helper('core/string')->unserialize($options['bundle_selection_attributes']);
+        return is_array($attributes) ? $attributes : null;
     }
 
     /**
-     * @return array
+     * @return list<array<string, mixed>> the custom options, the additional options and the configurable attributes of the order item, each with its label and its value
      */
-    public function getOrderOptions()
+    public function getOrderOptions(): array
     {
         $result = [];
         if ($options = $this->getItem()->getProductOptions()) {
@@ -143,9 +142,8 @@ class Mage_Bundle_Block_Adminhtml_Sales_Order_View_Items_Renderer extends Mage_A
 
     /**
      * @param Mage_Sales_Model_Order_Item $item
-     * @return bool
      */
-    public function canShowPriceInfo($item)
+    public function canShowPriceInfo($item): bool
     {
         if (($item->getParentItem() && $this->isChildCalculated())
                 || (!$item->getParentItem() && !$this->isChildCalculated())

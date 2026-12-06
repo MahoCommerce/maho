@@ -39,7 +39,7 @@ class Mage_Index_Model_Resource_Process_Collection extends Mage_Core_Model_Resou
      *
      * @return $this
      */
-    public function addEventsStats()
+    public function addEventsStats(): static
     {
         $countsSelect = $this->getConnection()
             ->select()

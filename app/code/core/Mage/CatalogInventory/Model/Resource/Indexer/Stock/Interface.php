@@ -19,8 +19,10 @@ interface Mage_CatalogInventory_Model_Resource_Indexer_Stock_Interface
 
     /**
      * Reindex stock status data for defined ids
+     *
+     * @param array<int> $entityIds
      */
-    public function reindexEntity(int|array $entityIds): static;
+    public function reindexEntity(array $entityIds): static;
 
     /**
      * Set Product Type Id for indexer
@@ -40,5 +42,5 @@ interface Mage_CatalogInventory_Model_Resource_Indexer_Stock_Interface
      * @param bool $flag
      * @return $this
      */
-    public function setIsComposite($flag);
+    public function setIsComposite($flag): static;
 }

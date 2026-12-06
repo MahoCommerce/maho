@@ -12,11 +12,8 @@ declare(strict_types=1);
 
 class Mage_Core_Block_Html_Date extends Mage_Core_Block_Template
 {
-    /**
-     * @return string
-     */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         // Convert value to ISO format for native date input
         $isoValue = '';
@@ -65,9 +62,8 @@ class Mage_Core_Block_Html_Date extends Mage_Core_Block_Template
 
     /**
      * @param null $index deprecated
-     * @return string
      */
-    public function getEscapedValue($index = null)
+    public function getEscapedValue($index = null): string
     {
         if ($this->getFormat() && $this->getValue()) {
             return date($this->getFormat(), strtotime($this->getValue()));

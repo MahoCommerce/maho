@@ -75,7 +75,7 @@ class Mage_Catalog_Block_Layer_Filter_Price extends Mage_Catalog_Block_Layer_Fil
      * @return $this
      */
     #[\Override]
-    protected function _prepareFilter()
+    protected function _prepareFilter(): static
     {
         $this->_filter->setAttributeModel($this->getAttributeModel());
         return $this;

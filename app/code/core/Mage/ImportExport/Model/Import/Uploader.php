@@ -14,6 +14,10 @@ class Mage_ImportExport_Model_Import_Uploader extends Mage_Core_Model_File_Uploa
     private string $_destStoragePath = '';
     private bool $_validated = false;
     private bool $_trustedMedia = false;
+
+    /**
+     * @var array<string, string>
+     */
     protected array $_allowedMimeTypes = [
         'webp' => 'image/webp',
         'avif' => 'image/avif',
@@ -73,11 +77,10 @@ class Mage_ImportExport_Model_Import_Uploader extends Mage_Core_Model_File_Uploa
     /**
      * Proceed moving a file from TMP to destination folder
      *
-     * @param string $fileName
-     * @return array
+     * @return array<string, string|int>
      * @throws Exception
      */
-    public function move($fileName)
+    public function move(string $fileName): array
     {
         $mount = Mage::getStorage('media');
         $filePath = false;
@@ -153,10 +156,9 @@ class Mage_ImportExport_Model_Import_Uploader extends Mage_Core_Model_File_Uploa
     /**
      * Reads file info
      *
-     * @param string $filePath
-     * @return array
+     * @return array{name: string, type: string, tmp_name: string, error: int, size: int|false}
      */
-    protected function _readFileInfo($filePath)
+    protected function _readFileInfo(string $filePath): array
     {
         $fileInfo = pathinfo($filePath);
 
@@ -201,9 +203,8 @@ class Mage_ImportExport_Model_Import_Uploader extends Mage_Core_Model_File_Uploa
      * Returns file MIME type by extension
      *
      * @param string $ext
-     * @return string
      */
-    protected function _getMimeTypeByExt($ext)
+    protected function _getMimeTypeByExt($ext): string
     {
         if (array_key_exists($ext, $this->_allowedMimeTypes)) {
             return $this->_allowedMimeTypes[$ext];
@@ -213,10 +214,8 @@ class Mage_ImportExport_Model_Import_Uploader extends Mage_Core_Model_File_Uploa
 
     /**
      * Obtain TMP file path prefix
-     *
-     * @return string
      */
-    public function getTmpDir()
+    public function getTmpDir(): string
     {
         return $this->_tmpDir;
     }
@@ -225,9 +224,8 @@ class Mage_ImportExport_Model_Import_Uploader extends Mage_Core_Model_File_Uploa
      * Set TMP file path prefix
      *
      * @param string $path
-     * @return bool
      */
-    public function setTmpDir($path)
+    public function setTmpDir($path): bool
     {
         if (is_string($path) && is_readable($path)) {
             $this->_tmpDir = $path;

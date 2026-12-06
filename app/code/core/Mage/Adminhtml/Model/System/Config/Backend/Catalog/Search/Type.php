@@ -16,7 +16,7 @@ class Mage_Adminhtml_Model_System_Config_Backend_Catalog_Search_Type extends Mag
      * @return $this
      */
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         $newValue = $this->getValue();
         $oldValue = Mage::getConfig()->getNode(

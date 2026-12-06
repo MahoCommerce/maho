@@ -17,11 +17,9 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Template extends 
 {
     /**
      * Prepare html output
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         if (!$this->getWidgetTemplates()) {
             $html = '<p class="nm"><small>' . Mage::helper('widget')->__('Please Select Block Reference First') . '</small></p>';
@@ -50,11 +48,17 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Template extends 
         return $this->setData('selected', $value);
     }
 
+    /**
+     * @return array<array-key, array{value: string, label: string}>|null
+     */
     public function getWidgetTemplates(): ?array
     {
         return $this->getData('widget_templates');
     }
 
+    /**
+     * @param array<array-key, array{value: string, label: string}>|null $value
+     */
     public function setWidgetTemplates(?array $value): static
     {
         return $this->setData('widget_templates', $value);

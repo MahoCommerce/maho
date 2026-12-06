@@ -21,9 +21,9 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Collection_Abstract ext
      * List of ids
      * After collection will be loaded Items will be sorted as this list
      *
-     * @var array
+     * @var array<int|string>
      */
-    protected $_sortIds = [];
+    protected array $_sortIds = [];
 
     /**
      * Retrieve Product Index table name
@@ -32,10 +32,8 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Collection_Abstract ext
 
     /**
      * Join index table
-     *
-     * @return Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
      */
-    protected function _joinIdxTable()
+    protected function _joinIdxTable(): Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
     {
         if (!$this->getFlag('is_idx_table_joined')) {
             // Join a derived table pre-aggregated to one row per product instead of
@@ -67,10 +65,8 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Collection_Abstract ext
 
     /**
      * Add Viewed Products Index to Collection
-     *
-     * @return Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
      */
-    public function addIndexFilter()
+    public function addIndexFilter(): Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
     {
         $this->_joinIdxTable();
         $this->_productLimitationFilters['store_table'] = 'idx_table';
@@ -82,10 +78,9 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Collection_Abstract ext
     /**
      * Add filter by product ids
      *
-     * @param array $ids
-     * @return Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
+     * @param array<int|string> $ids
      */
-    public function addFilterByIds($ids)
+    public function addFilterByIds(array $ids): static
     {
         if (empty($ids)) {
             $this->getSelect()->where('1=0');
@@ -96,11 +91,11 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Collection_Abstract ext
     }
 
     /**
-     * Retrieve Where Condition to Index table
+     * Return the value of the customer_id or the visitor_id column that the index rows must have
      *
-     * @return array
+     * @return array{customer_id?: int, visitor_id?: int}
      */
-    protected function _getWhereCondition()
+    protected function _getWhereCondition(): array
     {
         $condition = [];
 
@@ -121,9 +116,8 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Collection_Abstract ext
      * Set customer id, that will be used in 'whereCondition'
      *
      * @param int $id
-     * @return Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
      */
-    public function setCustomerId($id)
+    public function setCustomerId($id): Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
     {
         $this->_customerId = (int) $id;
         return $this;
@@ -133,9 +127,8 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Collection_Abstract ext
      * Add order by "added at"
      *
      * @param string $dir
-     * @return Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
      */
-    public function setAddedAtOrder($dir = self::SORT_ORDER_DESC)
+    public function setAddedAtOrder($dir = self::SORT_ORDER_DESC): Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
     {
         if ($this->getFlag('is_idx_table_joined')) {
             $this->getSelect()->order('added_at ' . $dir);
@@ -146,9 +139,9 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Collection_Abstract ext
     /**
      * Set list of ids with expected order
      *
-     * @return Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
+     * @param array<int|string> $ids
      */
-    public function setSortIds(array $ids)
+    public function setSortIds(array $ids): static
     {
         $this->_sortIds = $ids;
         return $this;
@@ -156,10 +149,8 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Collection_Abstract ext
 
     /**
      * Sort loaded collection by predefined items ids
-     *
-     * @return Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
      */
-    protected function _sort()
+    protected function _sort(): Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
     {
         if (!empty($this->_sortIds)) {
             $orderedItems = [];
@@ -179,7 +170,7 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Collection_Abstract ext
      * @return $this
      */
     #[\Override]
-    protected function _afterLoad()
+    protected function _afterLoad(): static
     {
         $result = parent::_afterLoad();
         $this->_sort();
@@ -189,10 +180,9 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Collection_Abstract ext
     /**
      * Add exclude Product Ids
      *
-     * @param int|array $productIds
-     * @return Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
+     * @param list<int> $productIds
      */
-    public function excludeProductIds($productIds)
+    public function excludeProductIds(array $productIds): static
     {
         if (empty($productIds)) {
             return $this;

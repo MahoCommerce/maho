@@ -15,10 +15,8 @@ class Mage_Downloadable_Model_Link_Api extends Mage_Catalog_Model_Api_Resource
 {
     /**
      * Return validator instance
-     *
-     * @return Mage_Downloadable_Model_Link_Api_Validator
      */
-    protected function _getValidator()
+    protected function _getValidator(): Mage_Downloadable_Model_Link_Api_Validator
     {
         return Mage::getSingleton('downloadable/link_api_validator');
     }
@@ -28,9 +26,8 @@ class Mage_Downloadable_Model_Link_Api extends Mage_Catalog_Model_Api_Resource
      *
      * @param array $fileInfo
      * @param string $type
-     * @return string
      */
-    protected function _uploadFile($fileInfo, $type)
+    protected function _uploadFile($fileInfo, $type): string
     {
         $tmpPath = '';
         if ($type == 'sample') {
@@ -69,9 +66,8 @@ class Mage_Downloadable_Model_Link_Api extends Mage_Catalog_Model_Api_Resource
      * @param string $resourceType
      * @param string|int|null $store
      * @param string|null $identifierType ('sku'|'id')
-     * @return bool
      */
-    public function add($productId, $resource, $resourceType, $store = null, $identifierType = null)
+    public function add($productId, $resource, $resourceType, $store = null, $identifierType = null): bool
     {
         try {
             $this->_getValidator()->validateType($resourceType);
@@ -123,9 +119,8 @@ class Mage_Downloadable_Model_Link_Api extends Mage_Catalog_Model_Api_Resource
      * @param int|string $productId
      * @param string|int $store
      * @param string $identifierType ('sku'|'id')
-     * @return array
      */
-    public function items($productId, $store = null, $identifierType = null)
+    public function items($productId, $store = null, $identifierType = null): array
     {
         $product = $this->_getProduct($productId, $store, $identifierType);
 
@@ -198,9 +193,8 @@ class Mage_Downloadable_Model_Link_Api extends Mage_Catalog_Model_Api_Resource
      * Remove downloadable product link
      * @param string $linkId
      * @param string $resourceType
-     * @return bool
      */
-    public function remove($linkId, $resourceType)
+    public function remove($linkId, $resourceType): bool
     {
         try {
             $this->_getValidator()->validateType($resourceType);
@@ -241,10 +235,9 @@ class Mage_Downloadable_Model_Link_Api extends Mage_Catalog_Model_Api_Resource
      * @param  int|string $productId (SKU or ID)
      * @param  int|string $store
      * @param  string $identifierType
-     * @return Mage_Catalog_Model_Product
      */
     #[\Override]
-    protected function _getProduct($productId, $store = null, $identifierType = null)
+    protected function _getProduct($productId, $store = null, $identifierType = null): Mage_Catalog_Model_Product
     {
         $product = parent::_getProduct($productId, $store, $identifierType);
 

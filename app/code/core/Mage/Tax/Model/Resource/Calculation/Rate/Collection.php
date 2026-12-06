@@ -29,7 +29,7 @@ class Mage_Tax_Model_Resource_Calculation_Rate_Collection extends Mage_Core_Mode
      *
      * @return $this
      */
-    public function joinCountryTable()
+    public function joinCountryTable(): static
     {
         $this->_select->join(
             ['country_table' => $this->getTable('directory/country')],
@@ -45,7 +45,7 @@ class Mage_Tax_Model_Resource_Calculation_Rate_Collection extends Mage_Core_Mode
      *
      * @return $this
      */
-    public function joinRegionTable()
+    public function joinRegionTable(): static
     {
         $this->_select->joinLeft(
             ['region_table' => $this->getTable('directory/country_region')],
@@ -61,7 +61,7 @@ class Mage_Tax_Model_Resource_Calculation_Rate_Collection extends Mage_Core_Mode
      * @param Mage_Core_Model_Store|string|int $store
      * @return $this
      */
-    public function joinTitle($store = null)
+    public function joinTitle($store = null): static
     {
         $storeId = (int) Mage::app()->getStore($store)->getId();
         $this->_select->joinLeft(
@@ -79,7 +79,7 @@ class Mage_Tax_Model_Resource_Calculation_Rate_Collection extends Mage_Core_Mode
      *
      * @return $this
      */
-    public function joinStoreTitles()
+    public function joinStoreTitles(): static
     {
         $storeCollection =  Mage::app()->getStores(true);
         foreach ($storeCollection as $store) {
@@ -112,42 +112,54 @@ class Mage_Tax_Model_Resource_Calculation_Rate_Collection extends Mage_Core_Mode
         return $this;
     }
 
+    /**
+     * @return list<array{value: int, label: ?string}>
+     */
     #[\Override]
     public function toOptionArray(): array
     {
-        return $this->_toOptionArray('tax_calculation_rate_id', 'code');
+        $options = [];
+        foreach ($this as $rate) {
+            $options[] = ['value' => (int) $rate->getId(), 'label' => $rate->getCode()];
+        }
+        return $options;
     }
 
     /**
      * Retrieve option hash
      *
-     * @return array
+     * @return array<int, ?string>
      */
     #[\Override]
-    public function toOptionHash()
+    public function toOptionHash(): array
     {
-        return $this->_toOptionHash('tax_calculation_rate_id', 'code');
+        $hash = [];
+        foreach ($this as $rate) {
+            $hash[(int) $rate->getId()] = $rate->getCode();
+        }
+        return $hash;
     }
 
     /**
-     * Convert items array to hash for select options
-     * unsing fetchItem method
+     * Return the code of each rate by its ID. Fetch the rates one by one, so that the collection does not hold them all.
      *
-     * @see     _toOptionHashOptimized()
-     *
-     * @return  array
+     * @return array<int, ?string>
      */
-    public function toOptionHashOptimized()
+    public function toOptionHashOptimized(): array
     {
-        return $this->_toOptionHashOptimized('tax_calculation_rate_id', 'code');
+        $hash = [];
+        while ($rate = $this->fetchItem()) {
+            $hash[(int) $rate->getId()] = $rate->getCode();
+        }
+        return $hash;
     }
 
     /**
      * Get rates array without memory leak
      *
-     * @return array
+     * @return list<array{value: int, label: ?string}>
      */
-    public function getOptionRates()
+    public function getOptionRates(): array
     {
         $size = self::TAX_RULES_CHUNK_SIZE;
         $page = 1;

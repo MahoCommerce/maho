@@ -19,7 +19,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View_Grid_Renderer_Item extends Mag
      * @return $this
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): static
     {
         parent::_construct();
         $this->setTemplate('customer/edit/tab/view/grid/item.phtml');
@@ -30,9 +30,8 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View_Grid_Renderer_Item extends Mag
      * Returns helper for product type
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return Mage_Catalog_Helper_Product_Configuration_Interface
      */
-    protected function _getProductHelper($product)
+    protected function _getProductHelper($product): Mage_Catalog_Helper_Product_Configuration_Interface
     {
         // Retrieve whole array of renderers
         $productHelpers = $this->getProductHelpers();
@@ -88,7 +87,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View_Grid_Renderer_Item extends Mag
      * @param ItemOption $option
      * @return array{value: string|list<string>, full_view?: string}
      */
-    protected function getFormattedOptionValue($option)
+    protected function getFormattedOptionValue($option): array
     {
         $params = [
             'max_length' => 55,

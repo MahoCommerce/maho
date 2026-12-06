@@ -8,6 +8,9 @@
  * @package Mage_ImportExport
  */
 
+/**
+ * @phpstan-type ExportRow array<string, scalar|null>
+ */
 abstract class Mage_ImportExport_Model_Export_Adapter_Abstract
 {
     /**
@@ -40,9 +43,9 @@ abstract class Mage_ImportExport_Model_Export_Adapter_Abstract
     /**
      * Header columns names.
      *
-     * @var array
+     * @var array<string, false>|null
      */
-    protected $_headerCols = null;
+    protected ?array $_headerCols = null;
 
     /**
      * Count of rows
@@ -90,10 +93,8 @@ abstract class Mage_ImportExport_Model_Export_Adapter_Abstract
 
     /**
      * Method called as last step of object instance creation. Can be overridden in child classes.
-     *
-     * @return Mage_ImportExport_Model_Export_Adapter_Abstract
      */
-    protected function _init()
+    protected function _init(): Mage_ImportExport_Model_Export_Adapter_Abstract
     {
         return $this;
     }
@@ -110,20 +111,16 @@ abstract class Mage_ImportExport_Model_Export_Adapter_Abstract
 
     /**
      * MIME-type for 'Content-Type' header.
-     *
-     * @return string
      */
-    public function getContentType()
+    public function getContentType(): string
     {
         return 'application/octet-stream';
     }
 
     /**
      * Return file extension for downloading.
-     *
-     * @return string
      */
-    public function getFileExtension()
+    public function getFileExtension(): string
     {
         return '';
     }
@@ -141,10 +138,10 @@ abstract class Mage_ImportExport_Model_Export_Adapter_Abstract
     /**
      * Set column names.
      *
+     * @param list<string> $headerCols
      * @throws Exception
-     * @return Mage_ImportExport_Model_Export_Adapter_Abstract
      */
-    public function setHeaderCols(array $headerCols)
+    public function setHeaderCols(array $headerCols): static
     {
         if ($this->_headerCols !== null) {
             Mage::throwException(Mage::helper('importexport')->__('Header column names already set'));
@@ -170,7 +167,7 @@ abstract class Mage_ImportExport_Model_Export_Adapter_Abstract
     /**
      * Write row data to source file.
      *
-     * @return Mage_ImportExport_Model_Export_Adapter_Abstract
+     * @param ExportRow $rowData
      */
-    abstract public function writeRow(array $rowData);
+    abstract public function writeRow(array $rowData): static;
 }

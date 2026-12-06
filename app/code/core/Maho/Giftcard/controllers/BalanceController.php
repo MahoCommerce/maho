@@ -18,7 +18,7 @@ class Maho_Giftcard_BalanceController extends Mage_Core_Controller_Front_Action
      * Force-login, same as every other customer/account/* action.
      */
     #[\Override]
-    public function preDispatch()
+    public function preDispatch(): static
     {
         parent::preDispatch();
 

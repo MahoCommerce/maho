@@ -11,13 +11,14 @@
 class Mage_Adminhtml_Block_Customer_Form_Element_Image extends Mage_Adminhtml_Block_Customer_Form_Element_File
 {
     #[\Override]
-    public function getElementHtml()
+    public function getElementHtml(): string
     {
         return '<div class="image-field">' . parent::getElementHtml() . '</div>';
     }
 
     /**
      * Return Delete CheckBox Label
+     *
      * @return string
      */
     #[\Override]
@@ -28,20 +29,18 @@ class Mage_Adminhtml_Block_Customer_Form_Element_Image extends Mage_Adminhtml_Bl
 
     /**
      * Return Delete CheckBox SPAN Class name
-     * @return string
      */
     #[\Override]
-    protected function _getDeleteCheckboxSpanClass()
+    protected function _getDeleteCheckboxSpanClass(): string
     {
         return 'delete-image';
     }
 
     /**
      * Return File preview link HTML
-     * @return string
      */
     #[\Override]
-    protected function _getPreviewHtml()
+    protected function _getPreviewHtml(): string
     {
         $html = '';
         if ($this->getValue() && !is_array($this->getValue())) {
@@ -75,7 +74,7 @@ class Mage_Adminhtml_Block_Customer_Form_Element_Image extends Mage_Adminhtml_Bl
      * @return string|false
      */
     #[\Override]
-    protected function _getPreviewUrl()
+    protected function _getPreviewUrl(): string|false
     {
         if (is_array($this->getValue())) {
             return false;

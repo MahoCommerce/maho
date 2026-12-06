@@ -57,16 +57,16 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
     /**
      * List of available order fields
      *
-     * @var array
+     * @var array<string, ?string> the labels of the sort orders, by attribute code
      */
-    protected $_availableOrder      = [];
+    protected array $_availableOrder = [];
 
     /**
      * List of available view types
      *
-     * @var array
+     * @var array<string, string> the labels of the view modes, by mode
      */
-    protected $_availableMode       = [];
+    protected array $_availableMode = [];
 
     /**
      * Is enable View switcher
@@ -106,16 +106,16 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
     /**
      * Available page limits for different list modes
      *
-     * @var array
+     * @var array<string, array<int|string, string>> the labels of the page sizes of each view mode, by mode and page size, such as 12 or 'all'
      */
-    protected $_availableLimit  = [];
+    protected array $_availableLimit = [];
 
     /**
      * Default limits per page
      *
-     * @var array
+     * @var array<int, int>
      */
-    protected $_defaultAvailableLimit  = [10 => 10,20 => 20,50 => 50];
+    protected array $_defaultAvailableLimit = [10 => 10,20 => 20,50 => 50];
 
     /**
      * @var bool $_paramsMemorizeAllowed
@@ -124,10 +124,8 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Retrieve Catalog Config object
-     *
-     * @return Mage_Catalog_Model_Config
      */
-    protected function _getConfig()
+    protected function _getConfig(): Mage_Catalog_Model_Config
     {
         return Mage::getSingleton('catalog/config');
     }
@@ -181,7 +179,7 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
      * @param mixed $value parameter value
      * @return $this
      */
-    protected function _memorizeParam($param, $value)
+    protected function _memorizeParam($param, $value): static
     {
         $session = Mage::getSingleton('catalog/session');
         if ($this->_paramsMemorizeAllowed && !$session->getParamsMemorizeDisabled()) {
@@ -264,10 +262,8 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Return current page from request
-     *
-     * @return int
      */
-    public function getCurrentPage()
+    public function getCurrentPage(): int
     {
         if ($page = (int) $this->getRequest()->getParam($this->getPageVarName())) {
             return $page;
@@ -367,7 +363,7 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
      * @param string $field
      * @return $this
      */
-    public function setDefaultOrder($field)
+    public function setDefaultOrder($field): static
     {
         if (isset($this->_availableOrder[$field])) {
             $this->_orderField = $field;
@@ -381,7 +377,7 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
      * @param string $dir
      * @return $this
      */
-    public function setDefaultDirection($dir)
+    public function setDefaultDirection($dir): static
     {
         if (in_array(strtolower($dir), ['asc', 'desc'])) {
             $this->_direction = strtolower($dir);
@@ -392,9 +388,9 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
     /**
      * Retrieve available Order fields list
      *
-     * @return array
+     * @return array<string, ?string> the labels of the sort orders, by attribute code
      */
-    public function getAvailableOrders()
+    public function getAvailableOrders(): array
     {
         return $this->_availableOrder;
     }
@@ -402,10 +398,10 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
     /**
      * Set Available order fields list
      *
-     * @param array $orders
+     * @param array<string, ?string> $orders the labels of the sort orders, by attribute code
      * @return $this
      */
-    public function setAvailableOrders($orders)
+    public function setAvailableOrders(array $orders): static
     {
         $this->_availableOrder = $orders;
         return $this;
@@ -418,7 +414,7 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
      * @param string $value
      * @return $this
      */
-    public function addOrderToAvailableOrders($order, $value)
+    public function addOrderToAvailableOrders($order, $value): static
     {
         $this->_availableOrder[$order] = $value;
         return $this;
@@ -428,9 +424,8 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
      * Remove order from available orders if exists
      *
      * @param string $order
-     * @return Mage_Catalog_Block_Product_List_Toolbar
      */
-    public function removeOrderFromAvailableOrders($order)
+    public function removeOrderFromAvailableOrders($order): static
     {
         if (isset($this->_availableOrder[$order])) {
             unset($this->_availableOrder[$order]);
@@ -442,9 +437,8 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
      * Compare defined order field vith current order field
      *
      * @param string $order
-     * @return bool
      */
-    public function isOrderCurrent($order)
+    public function isOrderCurrent($order): bool
     {
         return ($order == $this->getCurrentOrder());
     }
@@ -454,11 +448,10 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
      *
      * @param string|null $order
      * @param string $direction
-     * @return string
      */
-    public function getOrderUrl($order, $direction)
+    public function getOrderUrl($order, $direction): string
     {
-        $order ??= $this->getCurrentOrder() ?: $this->_availableOrder[0];
+        $order ??= $this->getCurrentOrder() ?: array_key_first($this->_availableOrder);
         return $this->getPagerUrl([
             $this->getOrderVarName() => $order,
             $this->getDirectionVarName() => $direction,
@@ -469,10 +462,9 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
     /**
      * Return current URL with rewrites and additional parameters
      *
-     * @param array $params Query parameters
-     * @return string
+     * @param array<string, int|string|null> $params Query parameters
      */
-    public function getPagerUrl($params = [])
+    public function getPagerUrl(array $params = []): string
     {
         $urlParams = [];
         $urlParams['_current']  = true;
@@ -517,9 +509,8 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
      * Compare defined view mode with current active mode
      *
      * @param string $mode
-     * @return bool
      */
-    public function isModeActive($mode)
+    public function isModeActive($mode): bool
     {
         return $this->getCurrentMode() == $mode;
     }
@@ -527,9 +518,9 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
     /**
      * Retrieve availables view modes
      *
-     * @return array
+     * @return array<string, string> the labels of the view modes, by mode
      */
-    public function getModes()
+    public function getModes(): array
     {
         return $this->_availableMode;
     }
@@ -537,10 +528,10 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
     /**
      * Set available view modes list
      *
-     * @param array $modes
+     * @param array<string, string> $modes the labels of the view modes, by mode
      * @return $this
      */
-    public function setModes($modes)
+    public function setModes(array $modes): static
     {
         if (!$this->_availableMode) {
             $this->_availableMode = $modes;
@@ -552,9 +543,8 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
      * Retrieve URL for view mode
      *
      * @param string $mode
-     * @return string
      */
-    public function getModeUrl($mode)
+    public function getModeUrl($mode): string
     {
         return $this->getPagerUrl([$this->getModeVarName() => $mode, $this->getPageVarName() => null]);
     }
@@ -564,7 +554,7 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
      *
      * @return $this
      */
-    public function disableViewSwitcher()
+    public function disableViewSwitcher(): static
     {
         $this->_enableViewSwitcher = false;
         return $this;
@@ -575,7 +565,7 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
      *
      * @return $this
      */
-    public function enableViewSwitcher()
+    public function enableViewSwitcher(): static
     {
         $this->_enableViewSwitcher = true;
         return $this;
@@ -596,7 +586,7 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
      *
      * @return $this
      */
-    public function disableExpanded()
+    public function disableExpanded(): static
     {
         $this->_isExpanded = false;
         return $this;
@@ -607,7 +597,7 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
      *
      * @return $this
      */
-    public function enableExpanded()
+    public function enableExpanded(): static
     {
         $this->_isExpanded = true;
         return $this;
@@ -653,7 +643,7 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
      * @param string $label
      * @return $this
      */
-    public function addPagerLimit($mode, $value, $label = '')
+    public function addPagerLimit($mode, $value, $label = ''): static
     {
         $this->_availableLimit[$mode] ??= [];
         $this->_availableLimit[$mode][$value] = empty($label) ? $value : $label;
@@ -663,9 +653,9 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
     /**
      * Retrieve available limits for current view mode
      *
-     * @return array
+     * @return array<int|string, int|string> the labels of the page sizes, by page size, such as 12 or 'all'
      */
-    public function getAvailableLimit()
+    public function getAvailableLimit(): array
     {
         $currentMode = $this->getCurrentMode();
         if (in_array($currentMode, ['list', 'grid'])) {
@@ -677,10 +667,9 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
     /**
      * Retrieve available limits for specified view mode
      *
-     * @param string $mode
-     * @return array
+     * @return array<int|string, string> the labels of the page sizes, by page size, such as 12 or 'all'
      */
-    protected function _getAvailableLimit($mode)
+    protected function _getAvailableLimit(string $mode): array
     {
         if (isset($this->_availableLimit[$mode])) {
             return $this->_availableLimit[$mode];
@@ -736,9 +725,8 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
      * Retrieve Limit Pager URL
      *
      * @param int $limit
-     * @return string
      */
-    public function getLimitUrl($limit)
+    public function getLimitUrl($limit): string
     {
         return $this->getPagerUrl([
             $this->getLimitVarName() => $limit,
@@ -748,9 +736,8 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * @param int $limit
-     * @return bool
      */
-    public function isLimitCurrent($limit)
+    public function isLimitCurrent($limit): bool
     {
         return $limit == $this->getLimit();
     }
@@ -758,7 +745,7 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
     /**
      * @return int
      */
-    public function getFirstNum()
+    public function getFirstNum(): int|float
     {
         $collection = $this->getCollection();
         return $collection->getPageSize() * ($collection->getCurPage() - 1) + 1;
@@ -767,32 +754,23 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
     /**
      * @return int
      */
-    public function getLastNum()
+    public function getLastNum(): int|float
     {
         $collection = $this->getCollection();
         return $collection->getPageSize() * ($collection->getCurPage() - 1) + $collection->count();
     }
 
-    /**
-     * @return int
-     */
-    public function getTotalNum()
+    public function getTotalNum(): int
     {
         return $this->getCollection()->getSize();
     }
 
-    /**
-     * @return bool
-     */
-    public function isFirstPage()
+    public function isFirstPage(): bool
     {
         return $this->getCollection()->getCurPage() == 1;
     }
 
-    /**
-     * @return int
-     */
-    public function getLastPageNum()
+    public function getLastPageNum(): int
     {
         return $this->getCollection()->getLastPageNumber();
     }

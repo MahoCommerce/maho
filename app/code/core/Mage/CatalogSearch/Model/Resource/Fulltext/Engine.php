@@ -8,6 +8,9 @@
  * @package Mage_CatalogSearch
  */
 
+/**
+ * @phpstan-import-type ProductIndex from Mage_CatalogSearch_Helper_Data
+ */
 class Mage_CatalogSearch_Model_Resource_Fulltext_Engine extends Mage_Core_Model_Resource_Db_Abstract
 {
     /** Shadow table a staged rebuild writes to. Null means write in place. */
@@ -55,7 +58,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Engine extends Mage_Core_Model_
      * @param string $entity 'product'|'cms'
      * @return $this
      */
-    public function saveEntityIndex($entityId, $storeId, $index, $entity = 'product')
+    public function saveEntityIndex($entityId, $storeId, $index, $entity = 'product'): static
     {
         $this->_getWriteAdapter()->insert($this->getIndexTable(), [
             'product_id'    => $entityId,
@@ -68,15 +71,12 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Engine extends Mage_Core_Model_
     /**
      * Multi add entities data to fulltext search table
      *
-     * @param int $storeId
-     * @param array $entityIndexes
+     * @param array<int, string> $entityIndexes the index text, by entity ID
      * @param string $entity 'product'|'cms'
-     * @return $this
      */
-    public function saveEntityIndexes($storeId, $entityIndexes, $entity = 'product')
+    public function saveEntityIndexes(int $storeId, array $entityIndexes, string $entity = 'product'): static
     {
         $data    = [];
-        $storeId = (int) $storeId;
         foreach ($entityIndexes as $entityId => $index) {
             $data[] = [
                 'product_id'    => (int) $entityId,
@@ -96,19 +96,17 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Engine extends Mage_Core_Model_
     /**
      * Retrieve allowed visibility values for current engine
      *
-     * @return array
+     * @return list<int>
      */
-    public function getAllowedVisibility()
+    public function getAllowedVisibility(): array
     {
         return Mage_Catalog_Model_Product_Visibility::getVisibleInSearchIds();
     }
 
     /**
      * Define if current search engine supports advanced index
-     *
-     * @return bool
      */
-    public function allowAdvancedIndex()
+    public function allowAdvancedIndex(): bool
     {
         return false;
     }
@@ -116,12 +114,12 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Engine extends Mage_Core_Model_
     /**
      * Remove entity data from fulltext search table
      *
-     * @param int $storeId
-     * @param int $entityId
+     * @param int|null $storeId
+     * @param list<int>|null $entityId the entity IDs, or null for all entities
      * @param string $entity 'product'|'cms'
      * @return $this
      */
-    public function cleanIndex($storeId = null, $entityId = null, $entity = 'product')
+    public function cleanIndex($storeId = null, $entityId = null, $entity = 'product'): static
     {
         $where = [];
 
@@ -140,11 +138,9 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Engine extends Mage_Core_Model_
     /**
      * Prepare index array as a string glued by separator
      *
-     * @param array $index
-     * @param string $separator
-     * @return string
+     * @param ProductIndex $index
      */
-    public function prepareEntityIndex($index, $separator = ' ')
+    public function prepareEntityIndex(array $index, string $separator = ' '): string
     {
         return Mage::helper('catalogsearch')->prepareIndexdata($index, $separator);
     }
@@ -159,40 +155,32 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Engine extends Mage_Core_Model_
 
     /**
      * Retrieve fulltext search result data collection
-     *
-     * @return Mage_CatalogSearch_Model_Resource_Fulltext_Collection
      */
-    public function getResultCollection()
+    public function getResultCollection(): Mage_CatalogSearch_Model_Resource_Fulltext_Collection
     {
         return Mage::getResourceModel('catalogsearch/fulltext_collection');
     }
 
     /**
      * Retrieve advanced search result data collection
-     *
-     * @return Mage_CatalogSearch_Model_Resource_Advanced_Collection
      */
-    public function getAdvancedResultCollection()
+    public function getAdvancedResultCollection(): Mage_CatalogSearch_Model_Resource_Advanced_Collection
     {
         return Mage::getResourceModel('catalogsearch/advanced_collection');
     }
 
     /**
      * Define if Layered Navigation is allowed
-     *
-     * @return bool
      */
-    public function isLeyeredNavigationAllowed()
+    public function isLeyeredNavigationAllowed(): bool
     {
         return true;
     }
 
     /**
      * Define if engine is available
-     *
-     * @return bool
      */
-    public function test()
+    public function test(): bool
     {
         return true;
     }

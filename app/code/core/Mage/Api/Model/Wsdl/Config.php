@@ -48,11 +48,8 @@ class Mage_Api_Model_Wsdl_Config extends Mage_Api_Model_Wsdl_Config_Base
         return self::$_namespacesPrefix;
     }
 
-    /**
-     * @return Mage_Core_Model_Cache
-     */
     #[\Override]
-    public function getCache()
+    public function getCache(): \Mage_Core_Model_Cache
     {
         return Mage::app()->getCache();
     }
@@ -71,29 +68,29 @@ class Mage_Api_Model_Wsdl_Config extends Mage_Api_Model_Wsdl_Config_Base
      * @param string $data
      * @param string $id
      * @param array $tags
-     * @param int|false|null $lifetime
-     * @return bool|Mage_Core_Model_App
+     * @param int|null $lifetime
      */
     #[\Override]
-    protected function _saveCache($data, $id, $tags = [], $lifetime = false)
+    protected function _saveCache($data, $id, $tags = [], $lifetime = null): bool
     {
-        return Mage::app()->saveCache($data, $id, $tags, $lifetime);
+        Mage::app()->saveCache($data, $id, $tags, $lifetime);
+        return true;
     }
 
     /**
      * @param string $id
-     * @return Mage_Core_Model_App
      */
     #[\Override]
-    protected function _removeCache($id)
+    protected function _removeCache($id): bool
     {
-        return Mage::app()->removeCache($id);
+        Mage::app()->removeCache($id);
+        return true;
     }
 
     /**
      * @return $this
      */
-    public function init()
+    public function init(): static
     {
         $this->setCacheChecksum(null);
         $saveCache = true;

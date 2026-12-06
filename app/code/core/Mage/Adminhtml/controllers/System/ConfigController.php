@@ -42,7 +42,7 @@ class Mage_Adminhtml_System_ConfigController extends Mage_Adminhtml_Controller_A
      * @return $this
      */
     #[\Override]
-    public function preDispatch()
+    public function preDispatch(): static
     {
         parent::preDispatch();
 
@@ -183,7 +183,8 @@ class Mage_Adminhtml_System_ConfigController extends Mage_Adminhtml_Controller_A
             );
         }
 
-        $this->_saveState($this->getRequest()->getPost('config_state'));
+        $configState = $this->getRequest()->getPost('config_state');
+        $this->_saveState(is_array($configState) ? array_filter($configState, is_string(...)) : null);
 
         $this->_redirect('*/*/edit', ['_current' => ['section', 'website', 'store']]);
     }
@@ -241,9 +242,8 @@ class Mage_Adminhtml_System_ConfigController extends Mage_Adminhtml_Controller_A
      * Will forward to deniedAction(), if not allowed.
      *
      * @param string $section
-     * @return bool
      */
-    protected function _isSectionAllowed($section)
+    protected function _isSectionAllowed($section): bool
     {
         $session = Mage::getSingleton('admin/session');
         $acl = $session->getData('acl');
@@ -274,13 +274,12 @@ class Mage_Adminhtml_System_ConfigController extends Mage_Adminhtml_Controller_A
     /**
      * Save state of configuration field sets
      *
-     * @param array $configState
-     * @return bool
+     * @param array<string, string>|null $configState the open state of each fieldset, '1' when open, by fieldset ID
      */
-    protected function _saveState($configState = [])
+    protected function _saveState(?array $configState = []): bool
     {
         $adminUser = Mage::getSingleton('admin/session')->getUser();
-        if (is_array($configState)) {
+        if ($configState !== null) {
             $extra = $adminUser->getExtra();
             if (!is_array($extra)) {
                 $extra = [];

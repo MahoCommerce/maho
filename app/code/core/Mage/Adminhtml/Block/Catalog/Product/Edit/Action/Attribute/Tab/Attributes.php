@@ -21,7 +21,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Action_Attribute_Tab_Attributes 
      * @return $this
      */
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         $this->setFormExcludedFieldList([
             'tier_price','gallery', 'media_gallery', 'group_price',
@@ -45,9 +45,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Action_Attribute_Tab_Attributes 
     /**
      * Retrieve attributes for product massupdate
      *
-     * @return array
+     * @return array<array-key, Mage_Eav_Model_Entity_Attribute>
      */
-    public function getAttributes()
+    public function getAttributes(): array
     {
         /** @var Mage_Adminhtml_Helper_Catalog_Product_Edit_Action_Attribute $helper */
         $helper = $this->helper('adminhtml/catalog_product_edit_action_attribute');
@@ -56,11 +56,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Action_Attribute_Tab_Attributes 
 
     /**
      * Additional element types for product attributes
-     *
-     * @return array
      */
     #[\Override]
-    protected function _getAdditionalElementTypes()
+    protected function _getAdditionalElementTypes(): array
     {
         return [
             'price' => Mage::getConfig()->getBlockClassName('adminhtml/catalog_product_helper_form_price'),
@@ -74,10 +72,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Action_Attribute_Tab_Attributes 
      * Custom additional element html
      *
      * @param \Maho\Data\Form\Element\AbstractElement $element
-     * @return string
      */
     #[\Override]
-    protected function _getAdditionalElementHtml($element)
+    protected function _getAdditionalElementHtml($element): string
     {
         // Add name attribute to checkboxes that correspond to multiselect elements
         $nameAttributeHtml = ($element->getExtType() === 'multiple') ? 'name="' . $element->getId() . '_checkbox"'
@@ -111,7 +108,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Action_Attribute_Tab_Attributes 
      * @return true
      */
     #[\Override]
-    public function canShowTab()
+    public function canShowTab(): bool
     {
         return true;
     }
@@ -120,7 +117,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Action_Attribute_Tab_Attributes 
      * @return false
      */
     #[\Override]
-    public function isHidden()
+    public function isHidden(): bool
     {
         return false;
     }

@@ -20,10 +20,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Totals_Subtotal extends Mage_Admin
 
     /**
      * Check if we need display both sobtotals
-     *
-     * @return bool
      */
-    public function displayBoth()
+    public function displayBoth(): bool
     {
         // Check without store parameter - we will get admin configuration value
         $displayBoth = Mage::getSingleton('tax/config')->displayCartSubtotalBoth();

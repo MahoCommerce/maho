@@ -91,8 +91,8 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Retrieve region collection
      * @param string|array<string>|null $countryFilter If string, accepts iso2_code; if array, accepts iso2_code[].
-     * @return Mage_Directory_Model_Resource_Region_Collection
      * @throws Mage_Core_Exception
+     * @return Mage_Directory_Model_Resource_Region_Collection
      */
     public function getRegionCollection($countryFilter = null)
     {
@@ -107,8 +107,8 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Retrieve country collection
      *
-     * @return Mage_Directory_Model_Resource_Country_Collection
      * @throws Mage_Core_Exception
+     * @return Mage_Directory_Model_Resource_Country_Collection
      */
     public function getCountryCollection()
     {
@@ -292,12 +292,11 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
      * @param float $amount
      * @param string $from
      * @param string $to
-     * @return float
      * @throws Mage_Core_Exception
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Deprecated(message: 'use convert(), which names both currencies and answers null instead of throwing')]
-    public function currencyConvert($amount, $from, $to = null)
+    public function currencyConvert($amount, $from, $to = null): float
     {
         $to ??= Mage::app()->getStore()->getCurrentCurrencyCode();
 
@@ -352,9 +351,8 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
      * Check whether zip code is optional for specified country code
      *
      * @param string $countryCode
-     * @return bool
      */
-    public function isZipCodeOptional($countryCode)
+    public function isZipCodeOptional($countryCode): bool
     {
         $this->getCountriesWithOptionalZip();
         return in_array($countryCode, $this->_optionalZipCountries);
@@ -377,10 +375,8 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Return flag, which indicates whether or not non required state should be shown
-     *
-     * @return bool
      */
-    public function getShowNonRequiredState()
+    public function getShowNonRequiredState(): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_DISPLAY_ALL_STATES);
     }
@@ -389,9 +385,8 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
      * Returns flag, which indicates whether region is required for specified country
      *
      * @param string $countryId
-     * @return bool
      */
-    public function isRegionRequired($countryId)
+    public function isRegionRequired($countryId): bool
     {
         $countyList = $this->getCountriesWithStatesRequired();
         if (!is_array($countyList)) {

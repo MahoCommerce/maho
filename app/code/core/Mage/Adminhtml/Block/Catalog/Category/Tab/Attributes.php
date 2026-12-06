@@ -33,7 +33,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Tab_Attributes extends Mage_Adminhtm
      * Load Wysiwyg on demand and Prepare layout
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         parent::_prepareLayout();
         if (Mage::getSingleton('cms/wysiwyg_config')->isEnabled()) {
@@ -302,11 +302,9 @@ class Mage_Adminhtml_Block_Catalog_Category_Tab_Attributes extends Mage_Adminhtm
 
     /**
      * Retrieve Additional Element Types
-     *
-     * @return array
      */
     #[\Override]
-    protected function _getAdditionalElementTypes()
+    protected function _getAdditionalElementTypes(): array
     {
         return [
             'image' => Mage::getConfig()->getBlockClassName('adminhtml/catalog_category_helper_image'),

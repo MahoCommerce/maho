@@ -27,16 +27,16 @@ class Mage_SalesRule_Model_Resource_Report_Collection extends Mage_Sales_Model_R
     /**
      * array of columns that should be aggregated
      *
-     * @var array
+     * @var array<int|string, string|\Maho\Db\Expr>
      */
-    protected $_selectedColumns    = [];
+    protected array $_selectedColumns = [];
 
     /**
-     * array where rules ids stored
+     * The positions in getUniqRulesNamesList() of the rules to show
      *
-     * @var array
+     * @var array<int>|null
      */
-    protected $_rulesIdsFilter;
+    protected ?array $_rulesIdsFilter = null;
 
     private bool $isConstructed = false;
 
@@ -53,9 +53,9 @@ class Mage_SalesRule_Model_Resource_Report_Collection extends Mage_Sales_Model_R
     /**
      * collect columns for collection
      *
-     * @return array
+     * @return array<int|string, string|\Maho\Db\Expr>
      */
-    protected function _getSelectedColumns()
+    protected function _getSelectedColumns(): array
     {
         $adapter = $this->getConnection();
         if ($this->_period == 'month') {
@@ -101,7 +101,7 @@ class Mage_SalesRule_Model_Resource_Report_Collection extends Mage_Sales_Model_R
      * @return $this
      */
     #[\Override]
-    protected function _initSelect()
+    protected function _initSelect(): static
     {
         // The parent constructor calls this method before the caller sets the period and the filters
         if (!$this->isConstructed) {
@@ -124,10 +124,9 @@ class Mage_SalesRule_Model_Resource_Report_Collection extends Mage_Sales_Model_R
     /**
      * Add filtering by rules ids
      *
-     * @param array $rulesList
-     * @return $this
+     * @param array<int> $rulesList The positions in getUniqRulesNamesList() of the rules to show
      */
-    public function addRuleFilter($rulesList)
+    public function addRuleFilter(array $rulesList): static
     {
         $this->_rulesIdsFilter = $rulesList;
         return $this;
@@ -138,9 +137,9 @@ class Mage_SalesRule_Model_Resource_Report_Collection extends Mage_Sales_Model_R
      *
      * @return $this
      */
-    protected function _applyRulesFilter()
+    protected function _applyRulesFilter(): static
     {
-        if (empty($this->_rulesIdsFilter) || !is_array($this->_rulesIdsFilter)) {
+        if (empty($this->_rulesIdsFilter)) {
             return $this;
         }
 
@@ -169,7 +168,7 @@ class Mage_SalesRule_Model_Resource_Report_Collection extends Mage_Sales_Model_R
      * @return $this
      */
     #[\Override]
-    protected function _applyCustomFilter()
+    protected function _applyCustomFilter(): static
     {
         $this->_applyRulesFilter();
         return parent::_applyCustomFilter();

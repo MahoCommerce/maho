@@ -43,7 +43,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Option_Collection extends Mage_Co
      * @return $this
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function setStoreFilter($storeId = null, $useDefaultValue = true)
+    public function setStoreFilter($storeId = null, $useDefaultValue = true): static
     {
         $storeId ??= Mage::app()->getStore()->getId();
         $adapter = $this->getConnection();
@@ -99,7 +99,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Option_Collection extends Mage_Co
      * @return list<array{value: mixed, label: mixed}>
      */
     #[\Override]
-    public function toOptionArray($valueKey = 'value')
+    public function toOptionArray($valueKey = 'value'): array
     {
         return $this->_toOptionArray('option_id', $valueKey);
     }
@@ -111,7 +111,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Option_Collection extends Mage_Co
      * @param bool $sortAlpha sort alphabetically by values in admin
      * @return $this
      */
-    public function setPositionOrder($dir = self::SORT_ORDER_ASC, $sortAlpha = false)
+    public function setPositionOrder($dir = self::SORT_ORDER_ASC, $sortAlpha = false): static
     {
         $this->setOrder('main_table.sort_order', $dir);
         // sort alphabetically by values in admin

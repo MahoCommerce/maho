@@ -13,14 +13,15 @@ class Mage_Checkout_Block_Cart_Totals extends Mage_Checkout_Block_Cart_Abstract
     /** @var array<string, Mage_Core_Block_Abstract>|null */
     protected ?array $_totalRenderers = null;
     protected string $_defaultRenderer = 'checkout/total_default';
+    /** @var array<string, Mage_Sales_Model_Quote_Address_Total>|null */
     #[\Override]
     protected ?array $_totals = null;
 
     /**
-     * @return array
+     * @return array<string, Mage_Sales_Model_Quote_Address_Total>
      */
     #[\Override]
-    public function getTotals()
+    public function getTotals(): array
     {
         if (is_null($this->_totals)) {
             return parent::getTotals();
@@ -29,10 +30,10 @@ class Mage_Checkout_Block_Cart_Totals extends Mage_Checkout_Block_Cart_Abstract
     }
 
     /**
-     * @param array $value
+     * @param array<string, Mage_Sales_Model_Quote_Address_Total>|null $value
      * @return $this
      */
-    public function setTotals($value)
+    public function setTotals(?array $value): static
     {
         $this->_totals = $value;
         return $this;
@@ -86,9 +87,8 @@ class Mage_Checkout_Block_Cart_Totals extends Mage_Checkout_Block_Cart_Abstract
      *
      * @param   null|string $area
      * @param   int $colspan
-     * @return  string
      */
-    public function renderTotals($area = null, $colspan = 1)
+    public function renderTotals($area = null, $colspan = 1): string
     {
         $html = '';
         foreach ($this->getTotals() as $total) {
@@ -102,10 +102,8 @@ class Mage_Checkout_Block_Cart_Totals extends Mage_Checkout_Block_Cart_Abstract
 
     /**
      * Check if we have display grand total in base currency
-     *
-     * @return bool
      */
-    public function needDisplayBaseGrandtotal()
+    public function needDisplayBaseGrandtotal(): bool
     {
         $quote  = $this->getQuote();
         if ($quote->getBaseCurrencyCode() != $quote->getQuoteCurrencyCode()) {
@@ -116,10 +114,8 @@ class Mage_Checkout_Block_Cart_Totals extends Mage_Checkout_Block_Cart_Abstract
 
     /**
      * Get formatted in base currency base grand total value
-     *
-     * @return string
      */
-    public function displayBaseGrandtotal()
+    public function displayBaseGrandtotal(): string
     {
         $firstTotal = reset($this->_totals);
         if ($firstTotal) {

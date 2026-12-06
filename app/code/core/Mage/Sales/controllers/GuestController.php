@@ -14,10 +14,9 @@ class Mage_Sales_GuestController extends Mage_Sales_Controller_Abstract
      * Try to load valid order and register it
      *
      * @param int $orderId
-     * @return bool
      */
     #[\Override]
-    protected function _loadValidOrder($orderId = null)
+    protected function _loadValidOrder($orderId = null): bool
     {
         return Mage::helper('sales/guest')->loadValidOrder();
     }
@@ -26,10 +25,9 @@ class Mage_Sales_GuestController extends Mage_Sales_Controller_Abstract
      * Check order view availability
      *
      * @param   Mage_Sales_Model_Order $order
-     * @return  bool
      */
     #[\Override]
-    protected function _canViewOrder($order)
+    protected function _canViewOrder($order): bool
     {
         $currentOrder = Mage::registry('current_order');
         if ($order->getId() && ($order->getId() === $currentOrder->getId())) {

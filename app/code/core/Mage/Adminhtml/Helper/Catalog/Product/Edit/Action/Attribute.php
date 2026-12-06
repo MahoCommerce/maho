@@ -27,9 +27,9 @@ class Mage_Adminhtml_Helper_Catalog_Product_Edit_Action_Attribute extends Mage_C
     /**
      * Excluded from batch update attribute codes
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_excludedAttributes = ['url_key'];
+    protected array $_excludedAttributes = ['url_key'];
 
     /**
      * Return product collection with selected product filter
@@ -56,6 +56,8 @@ class Mage_Adminhtml_Helper_Catalog_Product_Edit_Action_Attribute extends Mage_C
 
     /**
      * Return array of selected product ids from post or session
+     *
+     * @return list<int>|null
      */
     public function getProductIds(): ?array
     {
@@ -63,7 +65,10 @@ class Mage_Adminhtml_Helper_Catalog_Product_Edit_Action_Attribute extends Mage_C
         $session = Mage::getSingleton('adminhtml/session');
 
         if ($this->_getRequest()->isPost() && strtolower($this->_getRequest()->getActionName()) === 'edit') {
-            $session->setProductIds($this->_getRequest()->getParam('product'));
+            $productIds = $this->_getRequest()->getParam('product');
+            $session->setProductIds(is_array($productIds)
+                ? array_values(array_map(intval(...), array_filter($productIds, is_numeric(...))))
+                : null);
         }
 
         return $session->getProductIds();
@@ -71,10 +76,8 @@ class Mage_Adminhtml_Helper_Catalog_Product_Edit_Action_Attribute extends Mage_C
 
     /**
      * Return selected store id from request
-     *
-     * @return int
      */
-    public function getSelectedStoreId()
+    public function getSelectedStoreId(): int
     {
         return (int) $this->_getRequest()->getParam('store', Mage_Core_Model_App::ADMIN_STORE_ID);
     }
@@ -82,11 +85,11 @@ class Mage_Adminhtml_Helper_Catalog_Product_Edit_Action_Attribute extends Mage_C
     /**
      * Return array of attribute sets by selected products
      *
-     * @return array
+     * @return list<int>
      */
-    public function getProductsSetIds()
+    public function getProductsSetIds(): array
     {
-        return $this->getProducts()->getSetIds();
+        return array_map(intval(...), $this->getProducts()->getSetIds());
     }
 
     /**

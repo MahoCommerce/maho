@@ -8,14 +8,20 @@
  * @package Mage_Widget
  */
 
+/**
+ * A widget type that the admin can insert, with these keys.
+ * - name: the label of the widget
+ * - code: the code of the widget in widget.xml
+ * - type: the block type of the widget
+ * - description: the description of the widget
+ * @phpstan-type WidgetInfo array{name: string, code: string, type: string, description: string}
+ */
 class Mage_Widget_Model_Widget extends \Maho\DataObject
 {
     /**
      * Load Widgets XML config from widget.xml files and cache it
-     *
-     * @return \Maho\Simplexml\Config
      */
-    public function getXmlConfig()
+    public function getXmlConfig(): \Maho\Simplexml\Config
     {
         $cachedXml = Mage::app()->loadCache('widget_config');
         if ($cachedXml) {
@@ -49,9 +55,8 @@ class Mage_Widget_Model_Widget extends \Maho\DataObject
      * The type is compared as a string and never goes into an XPath expression.
      *
      * @param string $type Widget type
-     * @return null|\Maho\Simplexml\Element
      */
-    public function getXmlElementByType($type)
+    public function getXmlElementByType($type): ?\Maho\Simplexml\Element
     {
         if (!is_string($type) || $type === '') {
             return null;
@@ -98,9 +103,8 @@ class Mage_Widget_Model_Widget extends \Maho\DataObject
      * Wrapper for getXmlElementByType method
      *
      * @param string $type Widget type
-     * @return null|\Maho\Simplexml\Element
      */
-    public function getConfigAsXml($type)
+    public function getConfigAsXml($type): ?\Maho\Simplexml\Element
     {
         return $this->getXmlElementByType($type);
     }
@@ -109,9 +113,8 @@ class Mage_Widget_Model_Widget extends \Maho\DataObject
      * Return widget XML configuration as \Maho\DataObject and makes some data preparations
      *
      * @param string $type Widget type
-     * @return \Maho\DataObject
      */
-    public function getConfigAsObject($type)
+    public function getConfigAsObject($type): \Maho\DataObject
     {
         $xml = $this->getConfigAsXml($type);
 
@@ -177,16 +180,16 @@ class Mage_Widget_Model_Widget extends \Maho\DataObject
     /**
      * Return filtered list of widgets as SimpleXml object
      *
-     * @param array $filters Key-value array of filters for widget node properties
+     * @param array<string, string|int> $filters Key-value array of filters for widget node properties
      * @return \Maho\Simplexml\Element
      */
-    public function getWidgetsXml($filters = [])
+    public function getWidgetsXml(array $filters = [])
     {
         $widgets = $this->getXmlConfig()->getNode();
         $result = clone $widgets;
 
         // filter widgets by params
-        if (is_array($filters) && count($filters) > 0) {
+        if ($filters !== []) {
             foreach ($widgets as $code => $widget) {
                 try {
                     $reflection = new ReflectionObject($widget);
@@ -208,39 +211,46 @@ class Mage_Widget_Model_Widget extends \Maho\DataObject
     /**
      * Return list of widgets as array
      *
-     * @param array $filters Key-value array of filters for widget node properties
-     * @return array
+     * @param array<string, string|int> $filters Key-value array of filters for widget node properties
+     * @return list<WidgetInfo>
      */
-    public function getWidgetsArray($filters = [])
+    public function getWidgetsArray(array $filters = []): array
     {
-        if (!$this->_getData('widgets_array')) {
-            $result = [];
-            /** @var \Maho\Simplexml\Element $widget */
-            foreach ($this->getWidgetsXml($filters) as $widget) {
-                $helper = $widget->getAttribute('module') ?: 'widget';
-                $helper = Mage::helper($helper);
-                $widgetName = $widget->getName();
-                $result[$widgetName] = [
-                    'name'          => $helper->__((string) $widget->name),
-                    'code'          => $widgetName,
-                    'type'          => $widget->getAttribute('type'),
-                    'description'   => $helper->__((string) $widget->description),
-                ];
+        if ($filters === [] && $this->_getData('widgets_array')) {
+            return $this->_getData('widgets_array');
+        }
+        $result = [];
+        /** @var \Maho\Simplexml\Element $widget */
+        foreach ($this->getWidgetsXml($filters) as $widget) {
+            $helper = $widget->getAttribute('module') ?: 'widget';
+            $helper = Mage::helper($helper);
+            $type = $widget->getAttribute('type');
+            if ($type === null) {
+                continue;
             }
-            usort($result, $this->_sortWidgets(...));
+            $widgetName = $widget->getName();
+            $result[$widgetName] = [
+                'name'          => $helper->__((string) $widget->name),
+                'code'          => $widgetName,
+                'type'          => $type,
+                'description'   => $helper->__((string) $widget->description),
+            ];
+        }
+        usort($result, $this->_sortWidgets(...));
+        if ($filters === []) {
             $this->setData('widgets_array', $result);
         }
-        return $this->_getData('widgets_array');
+        return $result;
     }
 
     /**
      * Return widget presentation code in WYSIWYG editor
      *
      * @param string $type Widget Type
-     * @param array $params Pre-configured Widget Params
+     * @param array<string, string|list<string>> $params Pre-configured Widget Params
      * @return string Widget directive ready to parse
      */
-    public function getWidgetDeclaration($type, $params = [])
+    public function getWidgetDeclaration(string $type, array $params = []): string
     {
         $directive = '{{widget type="' . $type . '"';
 
@@ -267,9 +277,9 @@ class Mage_Widget_Model_Widget extends \Maho\DataObject
     /**
      * Return list of required JS files to be included on the top of the page before insertion plugin loaded
      *
-     * @return array
+     * @return list<string>
      */
-    public function getWidgetsRequiredJsFiles()
+    public function getWidgetsRequiredJsFiles(): array
     {
         $result = [];
         foreach ($this->getWidgetsXml() as $widget) {
@@ -286,9 +296,8 @@ class Mage_Widget_Model_Widget extends \Maho\DataObject
      * Encode string to valid HTML id element, based on base64 encoding
      *
      * @param string $string
-     * @return string
      */
-    protected function _idEncode($string)
+    protected function _idEncode($string): string
     {
         return strtr(base64_encode($string), '+/=', ':_-');
     }
@@ -296,11 +305,10 @@ class Mage_Widget_Model_Widget extends \Maho\DataObject
     /**
      * User-defined widgets sorting by Name
      *
-     * @param array $a
-     * @param array $b
-     * @return int<-1, 1>
+     * @param WidgetInfo $a
+     * @param WidgetInfo $b
      */
-    protected function _sortWidgets($a, $b)
+    protected function _sortWidgets(array $a, array $b): int
     {
         return strcmp($a['name'], $b['name']);
     }
@@ -310,9 +318,8 @@ class Mage_Widget_Model_Widget extends \Maho\DataObject
      *
      * @param \Maho\DataObject $a
      * @param \Maho\DataObject $b
-     * @return int
      */
-    protected function _sortParameters($a, $b)
+    protected function _sortParameters($a, $b): int
     {
         $aOrder = (int) $a->getData('sort_order');
         $bOrder = (int) $b->getData('sort_order');

@@ -10,6 +10,8 @@
 
 /**
  * @extends Mage_Sales_Model_Resource_Collection_Abstract<Mage_Sales_Model_Order>
+ * @phpstan-import-type QuoteValue from \Maho\Db\Adapter\AdapterInterface
+ * @phpstan-import-type SqlCondition from \Maho\Db\Adapter\AdapterInterface
  */
 class Mage_Sales_Model_Resource_Order_Collection extends Mage_Sales_Model_Resource_Collection_Abstract
 {
@@ -42,7 +44,7 @@ class Mage_Sales_Model_Resource_Order_Collection extends Mage_Sales_Model_Resour
      *
      * @return $this
      */
-    public function addItemCountExpr()
+    public function addItemCountExpr(): static
     {
         if (is_null($this->_fieldsToSelect)) {
             // If we select all fields from table, we need to add column alias
@@ -86,7 +88,7 @@ class Mage_Sales_Model_Resource_Order_Collection extends Mage_Sales_Model_Resour
      *
      * @return $this
      */
-    protected function _addAddressFields()
+    protected function _addAddressFields(): static
     {
         $billingAliasName = 'billing_o_a';
         $shippingAliasName = 'shipping_o_a';
@@ -139,10 +141,8 @@ class Mage_Sales_Model_Resource_Order_Collection extends Mage_Sales_Model_Resour
 
     /**
      * Add addresses information to select
-     *
-     * @return Mage_Sales_Model_Resource_Collection_Abstract
      */
-    public function addAddressFields()
+    public function addAddressFields(): static
     {
         return $this->_addAddressFields();
     }
@@ -152,11 +152,9 @@ class Mage_Sales_Model_Resource_Order_Collection extends Mage_Sales_Model_Resour
      *
      * @see self::_getConditionSql for $condition
      *
-     * @param string $field
-     * @param null|string|array $condition
-     * @return $this
+     * @param int|string|SqlCondition|null $condition
      */
-    public function addFieldToSearchFilter($field, $condition = null)
+    public function addFieldToSearchFilter(string $field, int|string|array|null $condition = null): static
     {
         $field = $this->_getMappedField($field);
         $this->_select->orWhere($this->_getConditionSql($field, $condition));
@@ -168,6 +166,9 @@ class Mage_Sales_Model_Resource_Order_Collection extends Mage_Sales_Model_Resour
      *
      * Each condition in the list has an "attribute" key and the keys of a field condition.
      * $condition applies only to one attribute code.
+     *
+     * @param string|list<array{attribute: string, ...<string, QuoteValue>}> $attributes
+     * @param int|string|SqlCondition|null $condition
      */
     public function addAttributeToSearchFilter(array|string $attributes, array|int|string|null $condition = null): static
     {
@@ -186,10 +187,9 @@ class Mage_Sales_Model_Resource_Order_Collection extends Mage_Sales_Model_Resour
     /**
      * Add filter by specified billing agreements
      *
-     * @param int|array $agreements
-     * @return $this
+     * @param int|string|array<int|string>|null $agreements
      */
-    public function addBillingAgreementsFilter($agreements)
+    public function addBillingAgreementsFilter(int|string|array|null $agreements): static
     {
         $agreements = (is_array($agreements)) ? $agreements : [$agreements];
         $this->getSelect()

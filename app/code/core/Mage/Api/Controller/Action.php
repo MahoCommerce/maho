@@ -19,21 +19,19 @@ class Mage_Api_Controller_Action extends Mage_Core_Controller_Front_Action
      * @return $this
      */
     #[\Override]
-    public function preDispatch()
+    public function preDispatch(): static
     {
         $this->getLayout()->setArea('adminhtml');
         Mage::app()->setCurrentStore('admin');
-        $this->setFlag('', self::FLAG_NO_START_SESSION, 1); // Do not start standard session
+        $this->setFlag('', self::FLAG_NO_START_SESSION, true); // Do not start standard session
         parent::preDispatch();
         return $this;
     }
 
     /**
      * Retrieve webservice server
-     *
-     * @return Mage_Api_Model_Server
      */
-    protected function _getServer()
+    protected function _getServer(): Mage_Api_Model_Server
     {
         return Mage::getSingleton('api/server');
     }

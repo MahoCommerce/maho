@@ -277,9 +277,8 @@ class Select implements \Stringable
      * @param  string $correlationName Correlation name or table name
      * @param  array<int|string, string|Expr|Select|null>|string|Expr $cols The columns to add
      * @param  string $afterCorrelationName OPTIONAL place the columns after this correlation
-     * @return void
      */
-    protected function _tableCols($correlationName, $cols, $afterCorrelationName = null)
+    protected function _tableCols($correlationName, $cols, $afterCorrelationName = null): void
     {
         if (!is_array($cols)) {
             $cols = [$cols];
@@ -830,7 +829,7 @@ class Select implements \Stringable
      *
      * @return $this
      */
-    protected function _resetJoinLeft()
+    protected function _resetJoinLeft(): static
     {
         foreach ($this->_parts[self::FROM] as $tableId => $tableProp) {
             if ($tableProp['joinType'] == self::LEFT_JOIN) {
@@ -863,9 +862,8 @@ class Select implements \Stringable
      *
      * @param string $table
      * @param string|Expr $cond
-     * @return bool
      */
-    protected function _findTableInCond($table, $cond)
+    protected function _findTableInCond($table, $cond): bool
     {
         $cond  = (string) $cond;
         $quote = '`';

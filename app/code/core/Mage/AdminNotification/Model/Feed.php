@@ -36,7 +36,7 @@ class Mage_AdminNotification_Model_Feed extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function checkUpdate()
+    public function checkUpdate(): static
     {
         $frequency = (int) $this->getFrequency();
         if ($frequency === 0 || ($frequency + (int) $this->getLastUpdate()) > time()) {
@@ -71,7 +71,7 @@ class Mage_AdminNotification_Model_Feed extends Mage_Core_Model_Abstract
      * @param string $rssDate
      * @return string YYYY-MM-DD YY:HH:SS
      */
-    public function getDate($rssDate)
+    public function getDate($rssDate): string
     {
         return gmdate(Maho\Db\Adapter\Pdo\Mysql::TIMESTAMP_FORMAT, strtotime($rssDate));
     }
@@ -81,7 +81,7 @@ class Mage_AdminNotification_Model_Feed extends Mage_Core_Model_Abstract
      *
      * @return int
      */
-    public function getFrequency()
+    public function getFrequency(): int|float
     {
         return Mage::getStoreConfig(self::XML_FREQUENCY_PATH) * 3600;
     }
@@ -101,7 +101,7 @@ class Mage_AdminNotification_Model_Feed extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function setLastUpdate()
+    public function setLastUpdate(): static
     {
         Mage::app()->saveCache(time(), 'admin_notifications_lastcheck');
         return $this;
@@ -112,7 +112,7 @@ class Mage_AdminNotification_Model_Feed extends Mage_Core_Model_Abstract
      *
      * @return SimpleXMLElement|false
      */
-    public function getFeedData()
+    public function getFeedData(): false|\SimpleXMLElement
     {
         $client = \Maho\Http\Client::create(['timeout' => 2]);
 
@@ -132,10 +132,7 @@ class Mage_AdminNotification_Model_Feed extends Mage_Core_Model_Abstract
         return $xml;
     }
 
-    /**
-     * @return SimpleXMLElement
-     */
-    public function getFeedXml()
+    public function getFeedXml(): SimpleXMLElement
     {
         try {
             $data = $this->getFeedData();

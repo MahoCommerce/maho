@@ -30,11 +30,9 @@ class Link extends AbstractElement
 
     /**
      * Generates element html
-     *
-     * @return string
      */
     #[\Override]
-    public function getElementHtml()
+    public function getElementHtml(): string
     {
         $html = $this->getBeforeElementHtml();
         $html .= '<a id="' . $this->getHtmlId() . '" ' . $this->serialize($this->getHtmlAttributes()) . '>' . $this->getEscapedValue() . "</a>\n";
@@ -48,7 +46,7 @@ class Link extends AbstractElement
      * @return list<string>
      */
     #[\Override]
-    public function getHtmlAttributes()
+    public function getHtmlAttributes(): array
     {
         return ['charset', 'coords', 'href', 'hreflang', 'rel', 'rev', 'name',
             'shape', 'target', 'accesskey', 'class', 'dir', 'lang', 'style',

@@ -22,7 +22,7 @@ class Mage_Tag_Model_Resource_Tag_Relation extends Mage_Core_Model_Resource_Db_A
      * @param Mage_Tag_Model_Tag_Relation $model
      * @return $this
      */
-    public function loadByTagCustomer($model)
+    public function loadByTagCustomer($model): static
     {
         if ($model->getTagId() && $model->getCustomerId()) {
             $read = $this->_getReadAdapter();
@@ -59,10 +59,9 @@ class Mage_Tag_Model_Resource_Tag_Relation extends Mage_Core_Model_Resource_Db_A
     /**
      * Retrieve Tagged Products
      *
-     * @param Mage_Tag_Model_Tag_Relation $model
-     * @return array
+     * @return list<int>
      */
-    public function getProductIds($model)
+    public function getProductIds(Mage_Tag_Model_Tag_Relation $model): array
     {
         $bind = [
             'tag_id' => $model->getTagId(),
@@ -90,23 +89,22 @@ class Mage_Tag_Model_Resource_Tag_Relation extends Mage_Core_Model_Resource_Db_A
             $bind['t_status'] = $model->getStatusFilter();
         }
 
-        return $this->_getReadAdapter()->fetchCol($select, $bind);
+        return array_map(intval(...), $this->_getReadAdapter()->fetchCol($select, $bind));
     }
 
     /**
      * Retrieve related to product tag ids
      *
-     * @param Mage_Tag_Model_Tag_Relation $model
-     * @return array
+     * @return list<int>
      */
-    public function getRelatedTagIds($model)
+    public function getRelatedTagIds(Mage_Tag_Model_Tag_Relation $model): array
     {
         $productIds = (is_array($model->getProductId())) ? $model->getProductId() : [$model->getProductId()];
         $select = $this->_getReadAdapter()->select()
             ->from($this->getMainTable(), 'tag_id')
             ->where('product_id IN(?)', $productIds)
             ->order('tag_id');
-        return $this->_getReadAdapter()->fetchCol($select);
+        return array_map(intval(...), $this->_getReadAdapter()->fetchCol($select));
     }
 
     /**
@@ -116,7 +114,7 @@ class Mage_Tag_Model_Resource_Tag_Relation extends Mage_Core_Model_Resource_Db_A
      * @param int $customerId
      * @return $this
      */
-    public function deactivate($tagId, $customerId)
+    public function deactivate($tagId, $customerId): static
     {
         $condition = [
             'tag_id = ?'      => $tagId,
@@ -134,7 +132,7 @@ class Mage_Tag_Model_Resource_Tag_Relation extends Mage_Core_Model_Resource_Db_A
      * @param Mage_Tag_Model_Tag_Relation $model
      * @return $this
      */
-    public function addRelations($model)
+    public function addRelations($model): static
     {
         $addedIds = $model->getAddedProductIds();
 

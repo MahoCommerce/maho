@@ -29,18 +29,16 @@ class Mage_Sales_Block_Order_Recent extends Mage_Core_Block_Template
 
     /**
      * @param Mage_Sales_Model_Order $order
-     * @return string
      */
-    public function getViewUrl($order)
+    public function getViewUrl($order): string
     {
         return $this->getUrl('sales/order/view', ['order_id' => $order->getId()]);
     }
 
     /**
      * @param Mage_Sales_Model_Order $order
-     * @return string
      */
-    public function getTrackUrl($order)
+    public function getTrackUrl($order): string
     {
         return $this->getUrl('sales/order/track', ['order_id' => $order->getId()]);
     }
@@ -59,9 +57,8 @@ class Mage_Sales_Block_Order_Recent extends Mage_Core_Block_Template
 
     /**
      * @param Mage_Sales_Model_Order $order
-     * @return string
      */
-    public function getReorderUrl($order)
+    public function getReorderUrl($order): string
     {
         return $this->getUrl('sales/order/reorder', ['order_id' => $order->getId()]);
     }

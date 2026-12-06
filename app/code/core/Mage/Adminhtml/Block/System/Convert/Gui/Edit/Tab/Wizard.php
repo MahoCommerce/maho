@@ -13,15 +13,16 @@ declare(strict_types=1);
 class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Adminhtml_Block_Widget_Container
 {
     protected ?Mage_Adminhtml_Model_System_Store $_storeModel = null;
+    /** @var array<string, array<int|string, string>> the result of getAttributes(), by entity type */
     protected array $_attributes = [];
     protected ?string $_addMapButtonHtml = null;
     protected ?string $_removeMapButtonHtml = null;
     protected ?string $_shortDateFormat = null;
 
     /**
-     * @var array
+     * @var array<string, string>|null the name of each store view, by store code
      */
-    protected $_filterStores;
+    protected ?array $_filterStores = null;
 
     /**
      * Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard constructor.
@@ -36,7 +37,7 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
      * @return $this
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         if ($head = $this->getLayout()->getBlock('head')) {
             $head->setCanLoadCalendarJs(true);
@@ -45,10 +46,9 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
     }
 
     /**
-     * @param string $entityType
-     * @return array|string[]
+     * @return array<int|string, string> the label of each attribute, by attribute code, with '' for no choice
      */
-    public function getAttributes($entityType)
+    public function getAttributes(string $entityType): array
     {
         if (!isset($this->_attributes[$entityType])) {
             $attributes = [];
@@ -64,7 +64,7 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
                     break;
             }
 
-            array_splice($attributes, 0, 0, ['' => $this->__('Choose an attribute')]);
+            $attributes = ['' => $this->__('Choose an attribute')] + $attributes;
             $this->_attributes[$entityType] = $attributes;
         }
         return $this->_attributes[$entityType];
@@ -91,9 +91,8 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
     /**
      * @param string $key
      * @param string|bool|int $value
-     * @return string
      */
-    public function getSelected($key, $value)
+    public function getSelected($key, $value): string
     {
         return $this->getData($key) == $value ? 'selected="selected"' : '';
     }
@@ -104,10 +103,9 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
     }
 
     /**
-     * @param string $entityType
-     * @return array
+     * @return array<int, string> the database field of each mapping row of the profile, by row
      */
-    public function getMappings($entityType)
+    public function getMappings(string $entityType): array
     {
         $maps = $this->getData('gui_data/map/' . $entityType . '/db');
         return $maps ?: [];
@@ -140,19 +138,19 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
     }
 
     /**
-     * @return array
+     * @return array<int|string, string> the label of each product type, by type code, with '' for any type
      */
-    public function getProductTypeFilterOptions()
+    public function getProductTypeFilterOptions(): array
     {
         $options = Mage::getSingleton('catalog/product_type')->getOptionArray();
-        array_splice($options, 0, 0, ['' => $this->__('Any Type')]);
+        $options = ['' => $this->__('Any Type')] + $options;
         return $options;
     }
 
     /**
-     * @return array
+     * @return array<int|string, string> the name of each attribute set, by attribute set ID, with '' for any set
      */
-    public function getProductAttributeSetFilterOptions()
+    public function getProductAttributeSetFilterOptions(): array
     {
         $options = Mage::getResourceModel('eav/entity_attribute_set_collection')
             ->setEntityTypeFilter(Mage::getModel('catalog/product')->getResource()->getTypeId())
@@ -169,29 +167,29 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
     }
 
     /**
-     * @return array
+     * @return array<int|string, string> the label of each visibility, by visibility value, with '' for any visibility
      */
-    public function getProductVisibilityFilterOptions()
+    public function getProductVisibilityFilterOptions(): array
     {
         $options = Mage::getSingleton('catalog/product_visibility')->getOptionArray();
-        array_splice($options, 0, 0, ['' => $this->__('Any Visibility')]);
+        $options = ['' => $this->__('Any Visibility')] + $options;
         return $options;
     }
 
     /**
-     * @return array
+     * @return array<int|string, string> the label of each status, by status value, with '' for any status
      */
-    public function getProductStatusFilterOptions()
+    public function getProductStatusFilterOptions(): array
     {
         $options = Mage::getSingleton('catalog/product_status')->getOptionArray();
-        array_splice($options, 0, 0, ['' => $this->__('Any Status')]);
+        $options = ['' => $this->__('Any Status')] + $options;
         return $options;
     }
 
     /**
-     * @return array
+     * @return array<string, string> the name of each store view, by store code
      */
-    public function getStoreFilterOptions()
+    public function getStoreFilterOptions(): array
     {
         if (!$this->_filterStores) {
             $this->_filterStores = [];
@@ -203,23 +201,23 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
     }
 
     /**
-     * @return array
+     * @return array<int|string, string> the code of each customer group, by group ID, with '' for any group
      */
-    public function getCustomerGroupFilterOptions()
+    public function getCustomerGroupFilterOptions(): array
     {
         $options = Mage::getResourceModel('customer/group_collection')
             ->addFieldToFilter('customer_group_id', ['gt' => 0])
             ->load()
             ->toOptionHash();
 
-        array_splice($options, 0, 0, ['' => $this->__('Any Group')]);
+        $options = ['' => $this->__('Any Group')] + $options;
         return $options;
     }
 
     /**
-     * @return array
+     * @return list<array{value: string, label: string, title?: ?string}>
      */
-    public function getCountryFilterOptions()
+    public function getCountryFilterOptions(): array
     {
         $options = Mage::getResourceModel('directory/country_collection')
             ->load()->toOptionArray(false);
@@ -229,35 +227,33 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
 
     /**
      * Retrieve system store model
-     *
-     * @return Mage_Adminhtml_Model_System_Store
      */
-    protected function _getStoreModel()
+    protected function _getStoreModel(): \Mage_Adminhtml_Model_System_Store
     {
         $this->_storeModel ??= Mage::getSingleton('adminhtml/system_store');
         return $this->_storeModel;
     }
 
     /**
-     * @return array
+     * @return array<Mage_Core_Model_Website>
      */
-    public function getWebsiteCollection()
+    public function getWebsiteCollection(): array
     {
         return $this->_getStoreModel()->getWebsiteCollection();
     }
 
     /**
-     * @return array
+     * @return array<Mage_Core_Model_Store_Group>
      */
-    public function getGroupCollection()
+    public function getGroupCollection(): array
     {
         return $this->_getStoreModel()->getGroupCollection();
     }
 
     /**
-     * @return array
+     * @return array<Mage_Core_Model_Store>
      */
-    public function getStoreCollection()
+    public function getStoreCollection(): array
     {
         return $this->_getStoreModel()->getStoreCollection();
     }

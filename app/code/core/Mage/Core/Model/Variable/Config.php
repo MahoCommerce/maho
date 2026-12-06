@@ -13,10 +13,9 @@ class Mage_Core_Model_Variable_Config
     /**
      * Prepare variable wysiwyg config
      *
-     * @param \Maho\DataObject $config
-     * @return array
+     * @return array{variable_window_url: string, plugins: list<array{name: string, options?: array<string, string|array{search: list<string>, subject: string}>}>}
      */
-    public function getWysiwygPluginSettings($config)
+    public function getWysiwygPluginSettings(\Maho\DataObject $config): array
     {
         $variableConfig = [];
 
@@ -43,10 +42,8 @@ class Mage_Core_Model_Variable_Config
 
     /**
      * Return url of action to get variables
-     *
-     * @return string
      */
-    public function getVariablesWysiwygActionUrl()
+    public function getVariablesWysiwygActionUrl(): string
     {
         return Mage::getSingleton('adminhtml/url')->getUrl('*/system_variable/wysiwygPlugin');
     }

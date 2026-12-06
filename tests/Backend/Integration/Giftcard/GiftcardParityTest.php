@@ -274,7 +274,7 @@ it('emails a purchased card through the service, which records the email', funct
         public array $items = [];
 
         #[\Override]
-        public function getAllItems()
+        public function getAllItems(): array
         {
             return $this->items;
         }

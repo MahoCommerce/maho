@@ -22,7 +22,7 @@ class Mage_Customer_Model_Resource_Group extends Mage_Core_Model_Resource_Db_Abs
      * @return $this
      */
     #[\Override]
-    protected function _initUniqueFields()
+    protected function _initUniqueFields(): static
     {
         $this->_uniqueFields = [
             [

@@ -64,9 +64,9 @@ abstract class Mage_Reports_Block_Product_Abstract extends Mage_Catalog_Block_Pr
     /**
      * Retrieve product ids, that must not be included in collection
      *
-     * @return array
+     * @return list<int>
      */
-    protected function _getProductsToSkip()
+    protected function _getProductsToSkip(): array
     {
         return [];
     }
@@ -74,8 +74,8 @@ abstract class Mage_Reports_Block_Product_Abstract extends Mage_Catalog_Block_Pr
     /**
      * Retrieve Product Index model instance
      *
-     * @return Mage_Reports_Model_Product_Index_Abstract
      * @throws \RuntimeException
+     * @return Mage_Reports_Model_Product_Index_Abstract
      */
     protected function _getModel()
     {
@@ -150,9 +150,8 @@ abstract class Mage_Reports_Block_Product_Abstract extends Mage_Catalog_Block_Pr
      * Set flag that defines whether products ids order should be used
      *
      * @param bool $use
-     * @return Mage_Reports_Block_Product_Abstract
      */
-    public function useProductIdsOrder($use = true)
+    public function useProductIdsOrder($use = true): Mage_Reports_Block_Product_Abstract
     {
         $this->_useProductIdsOrder = $use;
         return $this;
@@ -177,6 +176,9 @@ abstract class Mage_Reports_Block_Product_Abstract extends Mage_Catalog_Block_Pr
         return $value === null ? null : (int) $value;
     }
 
+    /**
+     * @return array<int|string>|null
+     */
     public function getProductIds(): ?array
     {
         return $this->getData('product_ids');

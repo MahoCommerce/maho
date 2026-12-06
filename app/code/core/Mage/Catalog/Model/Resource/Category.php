@@ -10,6 +10,7 @@
 
 /**
  * @extends Mage_Catalog_Model_Resource_Abstract<Mage_Catalog_Model_Category>
+ * @phpstan-import-type BindValue from \Maho\Db\Adapter\AdapterInterface
  */
 class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_Abstract
 {
@@ -58,7 +59,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /** A database migrated from Magento 1 can lack the attribute rows of these table columns, and a save then skips them. */
     #[\Override]
-    protected function _getDefaultAttributes()
+    protected function _getDefaultAttributes(): array
     {
         return [...parent::_getDefaultAttributes(), 'path', 'position', 'level', 'children_count'];
     }
@@ -69,7 +70,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      * @param int $storeId
      * @return $this
      */
-    public function setStoreId($storeId)
+    public function setStoreId($storeId): static
     {
         $this->_storeId = $storeId;
         return $this;
@@ -107,7 +108,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      * @return $this
      */
     #[\Override]
-    protected function _beforeDelete(\Maho\DataObject $object)
+    protected function _beforeDelete(\Maho\DataObject $object): static
     {
         parent::_beforeDelete($object);
 
@@ -130,7 +131,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      *
      * @return $this
      */
-    public function deleteChildren(\Maho\DataObject $object)
+    public function deleteChildren(\Maho\DataObject $object): static
     {
         $adapter = $this->_getWriteAdapter();
         $pathField = $adapter->quoteIdentifier('path');
@@ -139,7 +140,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
             ->from($this->getEntityTable(), ['entity_id'])
             ->where($pathField . ' LIKE :c_path');
 
-        $childrenIds = $adapter->fetchCol($select, ['c_path' => $object->getPath() . '/%']);
+        $childrenIds = array_map(intval(...), $adapter->fetchCol($select, ['c_path' => $object->getPath() . '/%']));
 
         if (!empty($childrenIds)) {
             $adapter->delete(
@@ -163,7 +164,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave(\Maho\DataObject $object)
+    protected function _beforeSave(\Maho\DataObject $object): static
     {
         parent::_beforeSave($object);
 
@@ -230,7 +231,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      * @param Mage_Catalog_Model_Category $object
      * @return $this
      */
-    protected function _savePath($object)
+    protected function _savePath($object): static
     {
         if ($object->getId()) {
             $this->_getWriteAdapter()->update(
@@ -275,7 +276,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      * @param Mage_Catalog_Model_Category $category
      * @return $this
      */
-    protected function _saveCategoryProducts($category)
+    protected function _saveCategoryProducts($category): static
     {
         $category->setIsChangedProductList(false);
         $id = $category->getId();
@@ -484,10 +485,9 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Get positions of associated to category products
      *
-     * @param Mage_Catalog_Model_Category $category
-     * @return array
+     * @return array<int, int|string> the position of each product, by product ID, as the database gives it
      */
-    public function getProductsPosition($category)
+    public function getProductsPosition(Mage_Catalog_Model_Category $category): array
     {
         $select = $this->_getWriteAdapter()->select()
             ->from($this->_categoryProductTable, ['product_id', 'position'])
@@ -532,9 +532,10 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Check array of category identifiers
      *
-     * @return array
+     * @param array<int> $ids
+     * @return list<int> the IDs of $ids that exist
      */
-    public function verifyIds(array $ids)
+    public function verifyIds(array $ids): array
     {
         if (empty($ids)) {
             return [];
@@ -544,7 +545,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
             ->from($this->getEntityTable(), 'entity_id')
             ->where('entity_id IN(?)', $ids);
 
-        return $this->_getReadAdapter()->fetchCol($select);
+        return array_map(intval(...), $this->_getReadAdapter()->fetchCol($select));
     }
 
     /**
@@ -608,12 +609,12 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Return entities where attribute value is
      *
-     * @param array|int $entityIdsFilter
+     * @param array<int> $entityIdsFilter the category IDs to check
      * @param Mage_Eav_Model_Entity_Attribute $attribute
-     * @param mixed $expectedValue
-     * @return array
+     * @param BindValue $expectedValue
+     * @return list<int> the IDs of $entityIdsFilter whose attribute has the value $expectedValue
      */
-    public function findWhereAttributeIs($entityIdsFilter, $attribute, $expectedValue)
+    public function findWhereAttributeIs(array $entityIdsFilter, $attribute, $expectedValue): array
     {
         $bind = [
             'attribute_id' => $attribute->getId(),
@@ -625,16 +626,15 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
             ->where('value = :value')
             ->where('entity_id IN(?)', $entityIdsFilter);
 
-        return $this->_getReadAdapter()->fetchCol($select, $bind);
+        return array_map(intval(...), $this->_getReadAdapter()->fetchCol($select, $bind));
     }
 
     /**
      * Get products count in category
      *
      * @param Mage_Catalog_Model_Category $category
-     * @return int
      */
-    public function getProductCount($category)
+    public function getProductCount($category): int
     {
         $productTable = Mage::getSingleton('core/resource')->getTableName('catalog/category_product');
 
@@ -656,7 +656,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      * @param bool|string $sorted
      * @param bool $asCollection
      * @param bool $toLoad
-     * @return \Maho\Data\Tree\Node\Collection|Mage_Catalog_Model_Resource_Category_Collection
+     * @return ($asCollection is true ? Mage_Catalog_Model_Resource_Category_Collection : \Maho\Data\Tree\Node\Collection)
      */
     public function getCategories($parent, $recursionLevel = 0, $sorted = false, $asCollection = false, $toLoad = true)
     {
@@ -699,7 +699,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      * @param Mage_Catalog_Model_Category $category
      * @return Mage_Catalog_Model_Category
      */
-    public function getParentDesignCategory($category)
+    public function getParentDesignCategory($category): \Maho\DataObject
     {
         $pathIds = array_reverse($category->getPathIds());
         $collection = $category->getCollection()
@@ -792,9 +792,9 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      *
      * @param Mage_Catalog_Model_Category $category
      * @param bool $recursive
-     * @return array
+     * @return list<int>
      */
-    public function getChildren($category, $recursive = true)
+    public function getChildren($category, $recursive = true): array
     {
         $attributeId  = (int) $this->_getIsActiveAttributeId();
         $backendTable = $this->getTable([$this->getEntityTablePrefix(), 'int']);
@@ -821,7 +821,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
             ->order('m.position ASC')
             ->order('m.entity_id ASC');
 
-        return $adapter->fetchCol($select, $bind);
+        return array_map(intval(...), $adapter->fetchCol($select, $bind));
     }
 
     /**
@@ -895,26 +895,23 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Return IDs of category's children along with inactive categories.
      *
-     * @param Mage_Catalog_Model_Category $category
-     * @param bool $recursive
-     * @return array
+     * @return list<int>
      */
-    public function getChildrenIds($category, $recursive = true)
+    public function getChildrenIds(Mage_Catalog_Model_Category $category, bool $recursive = true): array
     {
         $select = $this->_getChildrenIdSelect($category, $recursive);
-        return $this->_getReadAdapter()->fetchCol($select);
+        return array_map(intval(...), $this->_getReadAdapter()->fetchCol($select));
     }
 
     /**
      * Return all children ids of category (with category id)
      *
-     * @param Mage_Catalog_Model_Category $category
-     * @return array
+     * @return list<int>
      */
-    public function getAllChildren($category)
+    public function getAllChildren(Mage_Catalog_Model_Category $category): array
     {
         $children = $this->getChildren($category);
-        $myId = [$category->getId()];
+        $myId = [(int) $category->getId()];
         $children = array_merge($myId, $children);
 
         return $children;
@@ -924,9 +921,8 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      * Check if category is a child of current store root category
      *
      * @param Mage_Catalog_Model_Category $category
-     * @return bool
      */
-    public function isInRootCategoryList($category)
+    public function isInRootCategoryList($category): bool
     {
         return $this->isInStoreRootCategory($category);
     }
@@ -973,9 +969,8 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      * If category is root and assigned to store group return false
      *
      * @param int $categoryId
-     * @return bool
      */
-    public function isForbiddenToDelete($categoryId)
+    public function isForbiddenToDelete($categoryId): bool
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getTable('core/store_group'), ['group_id'])
@@ -1014,7 +1009,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
         Mage_Catalog_Model_Category $category,
         Mage_Catalog_Model_Category $newParent,
         $afterCategoryId = null,
-    ) {
+    ): static {
         $childrenCount  = (int) $this->getChildrenCount($category->getId()) + 1;
         $table          = $this->getEntityTable();
         $adapter        = $this->_getWriteAdapter();
@@ -1083,7 +1078,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      * @param null|int $afterCategoryId
      * @return int
      */
-    protected function _processPositions($category, $newParent, $afterCategoryId)
+    protected function _processPositions($category, $newParent, $afterCategoryId): int|float
     {
         $table          = $this->getEntityTable();
         $adapter        = $this->_getWriteAdapter();

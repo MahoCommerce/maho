@@ -13,9 +13,9 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
     /**
      * List of functions for section update
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected $_sectionUpdateFunctions = [
+    protected array $_sectionUpdateFunctions = [
         'payment-method'  => '_getPaymentMethodsHtml',
         'shipping-method' => '_getShippingMethodsHtml',
         'review'          => '_getReviewHtml',
@@ -32,7 +32,7 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
      * @return $this
      */
     #[\Override]
-    public function preDispatch()
+    public function preDispatch(): static
     {
         parent::preDispatch();
         $this->_preDispatchValidateCustomer();
@@ -52,7 +52,7 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
      *
      * @return $this
      */
-    protected function _ajaxRedirectResponse()
+    protected function _ajaxRedirectResponse(): static
     {
         $this->getResponse()
             ->setHttpResponseCode(403)
@@ -63,10 +63,8 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
 
     /**
      * Validate ajax request and redirect on failure
-     *
-     * @return bool
      */
-    protected function _expireAjax()
+    protected function _expireAjax(): bool
     {
         if (!$this->getOnepage()->getQuote()->hasItems()
             || $this->getOnepage()->getQuote()->getHasError()
@@ -86,10 +84,8 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
 
     /**
      * Get shipping method step html
-     *
-     * @return string
      */
-    protected function _getShippingMethodsHtml()
+    protected function _getShippingMethodsHtml(): string
     {
         $layout = $this->getLayout();
         $update = $layout->getUpdate();
@@ -101,10 +97,8 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
 
     /**
      * Get payment method step html
-     *
-     * @return string
      */
-    protected function _getPaymentMethodsHtml()
+    protected function _getPaymentMethodsHtml(): string
     {
         $layout = $this->getLayout();
         $update = $layout->getUpdate();
@@ -143,10 +137,8 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
 
     /**
      * Get one page checkout model
-     *
-     * @return Mage_Checkout_Model_Type_Onepage
      */
-    public function getOnepage()
+    public function getOnepage(): Mage_Checkout_Model_Type_Onepage
     {
         return Mage::getSingleton('checkout/type_onepage');
     }
@@ -211,11 +203,9 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
      *
      * This function is called from the reloadProgessBlock
      * function from the javascript
-     *
-     * @return string|null
      */
     #[Maho\Config\Route('/checkout/onepage/progress', name: 'checkout.onepage.progress', methods: ['GET'])]
-    public function progressAction()
+    public function progressAction(): ?string
     {
         // previous step should never be null. We always start with billing and go forward
         $prevStep = $this->getRequest()->getParam('prevStep', false);
@@ -599,11 +589,10 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
     /**
      * Create invoice
      *
-     * @return Mage_Sales_Model_Order_Invoice
      * @throws Mage_Core_Exception
      * @throws Mage_Payment_Model_Info_Exception
      */
-    protected function _initInvoice()
+    protected function _initInvoice(): Mage_Sales_Model_Order_Invoice
     {
         $items = [];
         foreach ($this->_getOrder()->getAllItems() as $item) {
@@ -703,23 +692,9 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
     }
 
     /**
-     * Filtering posted data. Converting localized data if needed
-     *
-     * @param array $data
-     * @return array
-     */
-    protected function _filterPostData($data)
-    {
-        $data = $this->_filterDates($data, ['dob']);
-        return $data;
-    }
-
-    /**
      * Check can page show for unregistered users
-     *
-     * @return bool
      */
-    protected function _canShowForUnregisteredUsers()
+    protected function _canShowForUnregisteredUsers(): bool
     {
         return Mage::getSingleton('customer/session')->isLoggedIn()
             || $this->getRequest()->getActionName() == 'index'
@@ -730,9 +705,8 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
      * Prepare JSON formatted data for response to client
      *
      * @param mixed $response
-     * @return Mage_Core_Controller_Response_Http
      */
-    protected function _prepareDataJSON($response)
+    protected function _prepareDataJSON($response): \Mage_Core_Controller_Response_Http
     {
         return $this->getResponse()->setBodyJson($response);
     }

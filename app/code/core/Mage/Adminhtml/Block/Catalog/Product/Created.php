@@ -20,7 +20,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Created extends Mage_Adminhtml_Block_
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->setChild(
             'close_button',
@@ -45,10 +45,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Created extends Mage_Adminhtml_Block_
 
     /**
      * Identifies edit mode of popup
-     *
-     * @return bool
      */
-    public function isEdit()
+    public function isEdit(): bool
     {
         return (bool) $this->getRequest()->getParam('edit');
     }
@@ -74,6 +72,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Created extends Mage_Adminhtml_Block_
         return Mage::helper('core')->jsonEncode($result);
     }
 
+    /**
+     * @return array<int, Mage_Eav_Model_Entity_Attribute_Abstract> the attributes, by attribute ID or as a list
+     */
     public function getAttributes(): array
     {
         if ($this->getConfigurableProduct()->getId()) {
@@ -104,7 +105,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Created extends Mage_Adminhtml_Block_
      *
      * @return Mage_Catalog_Model_Product
      */
-    public function getConfigurableProduct()
+    public function getConfigurableProduct(): ?\Mage_Catalog_Model_Product
     {
         $this->_configurableProduct ??= Mage::getModel('catalog/product')
             ->setStore(0)
@@ -117,7 +118,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Created extends Mage_Adminhtml_Block_
      *
      * @return Mage_Catalog_Model_Product
      */
-    public function getProduct()
+    public function getProduct(): ?\Mage_Catalog_Model_Product
     {
         $this->_product ??= Mage::getModel('catalog/product')
             ->setStore(0)

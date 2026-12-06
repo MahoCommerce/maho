@@ -55,9 +55,9 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Cache of deleted rating data
      *
-     * @var array
+     * @var array{}|array{ratingIds: list<int>, entityPkValue: ?int}
      */
-    private $_deleteCache   = [];
+    private array $_deleteCache = [];
 
     #[\Override]
     protected function _construct(): void
@@ -88,17 +88,15 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $object)
+    protected function _beforeSave(Mage_Core_Model_Abstract $object): static
     {
         if (!$object->getId()) {
             $object->setCreatedAt(Mage::app()->getLocale()->formatDateForDb('now'));
         }
-        if ($object->hasData('stores') && is_array($object->getStores())) {
-            $stores = $object->getStores();
+        $stores = $object->getStores();
+        if ($stores !== null) {
             $stores[] = 0;
             $object->setStores($stores);
-        } elseif ($object->hasData('stores')) {
-            $object->setStores([$object->getStores(), 0]);
         }
         return $this;
     }
@@ -110,7 +108,7 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
      * @throws Doctrine\DBAL\Exception
      */
     #[\Override]
-    protected function _afterSave(Mage_Core_Model_Abstract $object)
+    protected function _afterSave(Mage_Core_Model_Abstract $object): static
     {
         $adapter = $this->_getWriteAdapter();
         /**
@@ -175,7 +173,7 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    protected function _afterLoad(Mage_Core_Model_Abstract $object)
+    protected function _afterLoad(Mage_Core_Model_Abstract $object): static
     {
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()
@@ -196,7 +194,7 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
      * @return $this
      */
     #[\Override]
-    protected function _beforeDelete(Mage_Core_Model_Abstract $object)
+    protected function _beforeDelete(Mage_Core_Model_Abstract $object): static
     {
         // prepare rating ids, that depend on review
         $this->_deleteCache = [
@@ -211,7 +209,7 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
      *
      * @return $this
      */
-    public function afterDeleteCommit(Mage_Core_Model_Abstract $object)
+    public function afterDeleteCommit(Mage_Core_Model_Abstract $object): static
     {
         $readAdapter = $this->_getReadAdapter();
         $select = $readAdapter->select()
@@ -357,10 +355,9 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Get rating IDs from review votes
      *
-     * @param int $reviewId
-     * @return array
+     * @return list<int>
      */
-    protected function _loadVotedRatingIds($reviewId)
+    protected function _loadVotedRatingIds(int|string|null $reviewId): array
     {
         $adapter = $this->_getReadAdapter();
         if (empty($reviewId) || !Mage::helper('review')->isModuleEnabled('Mage_Rating')) {
@@ -370,22 +367,17 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
             ->from(['v' => $this->getTable('rating/rating_option_vote')], 'r.rating_id')
             ->joinInner(['r' => $this->getTable('rating/rating')], 'v.rating_id=r.rating_id')
             ->where('v.review_id = :revire_id');
-        return $adapter->fetchCol($select, [':revire_id' => $reviewId]);
+        return array_map(intval(...), $adapter->fetchCol($select, [':revire_id' => $reviewId]));
     }
 
     /**
      * Aggregate this review's ratings.
      * Useful, when changing the review.
      *
-     * @param array $ratingIds
-     * @param int $entityPkValue
-     * @return $this
+     * @param list<int> $ratingIds
      */
-    protected function _aggregateRatings($ratingIds, $entityPkValue)
+    protected function _aggregateRatings(array $ratingIds, ?int $entityPkValue): static
     {
-        if ($ratingIds && !is_array($ratingIds)) {
-            $ratingIds = [(int) $ratingIds];
-        }
         if ($ratingIds && $entityPkValue
             && ($resource = Mage::getResourceSingleton('rating/rating_option'))
         ) {
@@ -414,9 +406,8 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
      * Get review entity type id by code
      *
      * @param string $entityCode
-     * @return int|bool
      */
-    public function getEntityIdByCode($entityCode)
+    public function getEntityIdByCode($entityCode): int|false
     {
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()
@@ -433,7 +424,7 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
      * @param int $productId
      * @return $this
      */
-    public function deleteReviewsByProductId($productId)
+    public function deleteReviewsByProductId($productId): static
     {
         $this->_getWriteAdapter()->delete($this->_reviewTable, [
             'entity_pk_value=?' => $productId,

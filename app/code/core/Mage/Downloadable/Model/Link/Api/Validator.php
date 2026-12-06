@@ -12,22 +12,22 @@ class Mage_Downloadable_Model_Link_Api_Validator
 {
     /**
      * Acceptable resourceTypes array
-     * @var array
+     * @var list<string>
      */
-    protected $_types = ['link', 'sample'];
+    protected array $_types = ['link', 'sample'];
 
     /**
      * Acceptable upload types array
-     * @var array
+     * @var list<string>
      */
-    protected $_uploadTypes = ['file', 'url'];
+    protected array $_uploadTypes = ['file', 'url'];
 
     /**
      * List of all attributes and names endings of validation functions
      *
-     * @var array
+     * @var array<string, array<string, string|array<string, string>>>
      */
-    protected $_defaultAttributes = [
+    protected array $_defaultAttributes = [
         'link' => [
             'title' => 'Title',                         // $1
             'price' => 'Price',                         // $2
@@ -56,9 +56,9 @@ class Mage_Downloadable_Model_Link_Api_Validator
     /**
      * Get resource types
      *
-     * @return array
+     * @return list<string>
      */
-    public function getResourceTypes()
+    public function getResourceTypes(): array
     {
         return $this->_types;
     }
@@ -67,9 +67,8 @@ class Mage_Downloadable_Model_Link_Api_Validator
      * Validate resourceType, it should be one of (links|samples|link_samples)
      *
      * @param string $type
-     * @return bool
      */
-    public function validateType($type)
+    public function validateType($type): bool
     {
         if (!in_array($type, $this->getResourceTypes())) {
             throw new Exception('unknown_resource_type');
@@ -80,10 +79,9 @@ class Mage_Downloadable_Model_Link_Api_Validator
     /**
      * Validate all parameters and loads default values for omitted parameters.
      *
-     * @param array $resource
-     * @param string $resourceType
+     * @param array<string, mixed> $resource
      */
-    public function validateAttributes(&$resource, $resourceType): void
+    public function validateAttributes(array &$resource, string $resourceType): void
     {
         $fields = $this->_defaultAttributes[$resourceType];
         $this->_dispatch($resource, $fields);
@@ -94,10 +92,9 @@ class Mage_Downloadable_Model_Link_Api_Validator
     /**
      * Final check
      *
-     * @param array $resource
-     * @param string $resourceType
+     * @param array<string, mixed> $resource
      */
-    public function completeCheck(&$resource, $resourceType): void
+    public function completeCheck(array &$resource, string $resourceType): void
     {
         if ($resourceType == 'link') {
             if ($resource['type'] == 'file') {
@@ -145,10 +142,10 @@ class Mage_Downloadable_Model_Link_Api_Validator
     /**
      * Runs all checks.
      *
-     * @param array $resource
-     * @param array $fields
+     * @param array<string, mixed> $resource
+     * @param array<string, string|array<string, string>> $fields
      */
-    protected function _dispatch(&$resource, $fields): void
+    protected function _dispatch(array &$resource, array $fields): void
     {
         foreach ($fields as $name => $validator) {
             if (is_string($validator) && $validator !== '' && array_key_exists($name, $resource)) {
@@ -216,10 +213,8 @@ class Mage_Downloadable_Model_Link_Api_Validator
 
     /**
      * Validate variable, in case of fault loads default entity.
-     *
-     * @param array $var
      */
-    public function validateFile(&$var): void
+    public function validateFile(mixed &$var): void
     {
         $var = is_array($var) ? $var : null;
     }

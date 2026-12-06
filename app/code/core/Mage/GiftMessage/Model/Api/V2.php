@@ -61,10 +61,9 @@ class Mage_GiftMessage_Model_Api_V2 extends Mage_GiftMessage_Model_Api
      * @param String $entityId
      * @param Mage_Core_Controller_Request_Http $request
      * @param Mage_Sales_Model_Quote $quote
-     * @return stdClass
      */
     #[\Override]
-    protected function _setGiftMessage($entityId, $request, $quote)
+    protected function _setGiftMessage($entityId, $request, $quote): \stdClass
     {
         $response = new stdClass();
         $response->entityId = $entityId;

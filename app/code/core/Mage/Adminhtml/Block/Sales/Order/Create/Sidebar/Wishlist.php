@@ -59,10 +59,10 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Wishlist extends Mage_Admi
     /**
      * Retrieve all items
      *
-     * @return array
+     * @return array<array-key, \Maho\DataObject>
      */
     #[\Override]
-    public function getItems()
+    public function getItems(): array
     {
         $items = parent::getItems();
         foreach ($items as $item) {
@@ -106,11 +106,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Wishlist extends Mage_Admi
 
     /**
      * Retrieve possibility to display quantity column in grid of wishlist block
-     *
-     * @return bool
      */
     #[\Override]
-    public function canDisplayItemQty()
+    public function canDisplayItemQty(): bool
     {
         return true;
     }

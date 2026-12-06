@@ -8,36 +8,49 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * An option of a store view select: the empty option (''), the "All Store Views" option (0), a website with an
+ * empty list, or a store group with the list of its store views. The value of a store view is its ID.
+ * @phpstan-type StoreOption array{label: string, value: ''|0|list<array{label: string, value: ?int}>}
+ *
+ * A store view in the tree of getStoresStructure(). The value is the store view ID.
+ * @phpstan-type StoreNode array{value: ?int, label: ?string}
+ *
+ * A store group in the tree of getStoresStructure(). The value is the store group ID, and the children are the
+ * store views, by store view ID.
+ * @phpstan-type GroupNode array{value: int, label: ?string, children: array<int, StoreNode>}
+ *
+ * A website in the tree of getStoresStructure(). The value is the website ID, and the children are the store
+ * groups, by store group ID. The "All Store Views" entry has the value 0 and no children.
+ * @phpstan-type WebsiteNode array{value: int, label: ?string, children?: array<int, GroupNode>}
+ */
 class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
 {
     /**
      * Website collection
      * websiteId => Mage_Core_Model_Website
      *
-     * @var array
+     * @var array<Mage_Core_Model_Website>
      */
-    protected $_websiteCollection = [];
+    protected array $_websiteCollection = [];
 
     /**
      * Group collection
      * groupId => Mage_Core_Model_Store_Group
      *
-     * @var array
+     * @var array<Mage_Core_Model_Store_Group>
      */
-    protected $_groupCollection = [];
+    protected array $_groupCollection = [];
 
     /**
      * Store collection
      * storeId => Mage_Core_Model_Store
      *
-     * @var array
+     * @var array<Mage_Core_Model_Store>
      */
-    protected $_storeCollection;
+    protected array $_storeCollection = [];
 
-    /**
-     * @var bool
-     */
-    private $_isAdminScopeAllowed = true;
+    private bool $_isAdminScopeAllowed = true;
 
     /**
      * Init model
@@ -54,7 +67,7 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
      *
      * @return $this
      */
-    protected function _loadWebsiteCollection()
+    protected function _loadWebsiteCollection(): static
     {
         $this->_websiteCollection = Mage::app()->getWebsites();
         return $this;
@@ -65,7 +78,7 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
      *
      * @return $this
      */
-    protected function _loadGroupCollection()
+    protected function _loadGroupCollection(): static
     {
         $this->_groupCollection = [];
         foreach (Mage::app()->getWebsites() as $website) {
@@ -81,7 +94,7 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
      *
      * @return $this
      */
-    protected function _loadStoreCollection()
+    protected function _loadStoreCollection(): static
     {
         $this->_storeCollection = Mage::app()->getStores();
         return $this;
@@ -90,11 +103,9 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
     /**
      * Retrieve store values for form
      *
-     * @param bool $empty
-     * @param bool $all
-     * @return array
+     * @return list<StoreOption>
      */
-    public function getStoreValuesForForm($empty = false, $all = false)
+    public function getStoreValuesForForm(bool $empty = false, bool $all = false): array
     {
         $options = [];
         if ($empty) {
@@ -156,13 +167,12 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
     /**
      * Retrieve stores structure
      *
-     * @param bool $isAll
-     * @param array $storeIds
-     * @param array $groupIds
-     * @param array $websiteIds
-     * @return array
+     * @param array<int|string|null> $storeIds the store views to keep, all when empty
+     * @param array<int|string|null> $groupIds the store groups to keep, all when empty
+     * @param array<int|string|null> $websiteIds the websites to keep, all when empty
+     * @return array<int, WebsiteNode> the websites, by website ID
      */
-    public function getStoresStructure($isAll = false, $storeIds = [], $groupIds = [], $websiteIds = [])
+    public function getStoresStructure(bool $isAll = false, array $storeIds = [], array $groupIds = [], array $websiteIds = []): array
     {
         $out = [];
         $websites = $this->getWebsiteCollection();
@@ -175,41 +185,41 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
         }
 
         foreach ($websites as $website) {
-            $websiteId = $website->getId();
+            $websiteId = (int) $website->getId();
             if ($websiteIds && !in_array($websiteId, $websiteIds)) {
                 continue;
             }
-            $out[$websiteId] = [
-                'value' => $websiteId,
-                'label' => $website->getName(),
-            ];
-
+            $groups = [];
             foreach ($website->getGroups() as $group) {
-                $groupId = $group->getId();
+                $groupId = (int) $group->getId();
                 if ($groupIds && !in_array($groupId, $groupIds)) {
                     continue;
                 }
-                $out[$websiteId]['children'][$groupId] = [
-                    'value' => $groupId,
-                    'label' => $group->getName(),
-                ];
-
+                $stores = [];
                 foreach ($group->getStores() as $store) {
                     $storeId = $store->getId();
                     if ($storeIds && !in_array($storeId, $storeIds)) {
                         continue;
                     }
-                    $out[$websiteId]['children'][$groupId]['children'][$storeId] = [
+                    $stores[$storeId] = [
                         'value' => $storeId,
                         'label' => $store->getName(),
                     ];
                 }
-                if (empty($out[$websiteId]['children'][$groupId]['children'])) {
-                    unset($out[$websiteId]['children'][$groupId]);
+                if ($stores) {
+                    $groups[$groupId] = [
+                        'value' => $groupId,
+                        'label' => $group->getName(),
+                        'children' => $stores,
+                    ];
                 }
             }
-            if (empty($out[$websiteId]['children'])) {
-                unset($out[$websiteId]);
+            if ($groups) {
+                $out[$websiteId] = [
+                    'value' => $websiteId,
+                    'label' => $website->getName(),
+                    'children' => $groups,
+                ];
             }
         }
         return $out;
@@ -218,11 +228,9 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
     /**
      * Website label/value array getter, compatible with form dropdown options
      *
-     * @param bool $empty
-     * @param bool $all
-     * @return array
+     * @return list<array{label: ?string, value: int|''}> the websites, with the website IDs as values
      */
-    public function getWebsiteValuesForForm($empty = false, $all = false)
+    public function getWebsiteValuesForForm(bool $empty = false, bool $all = false): array
     {
         $options = [];
         if ($empty) {
@@ -241,7 +249,7 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
         foreach ($this->_websiteCollection as $website) {
             $options[] = [
                 'label' => $website->getName(),
-                'value' => $website->getId(),
+                'value' => (int) $website->getId(),
             ];
         }
         return $options;
@@ -250,15 +258,13 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
     /**
      * Get websites as id => name associative array
      *
-     * @param bool $withDefault
-     * @param string $attribute
-     * @return array
+     * @return array<int, ?string>
      */
-    public function getWebsiteOptionHash($withDefault = false, $attribute = 'name')
+    public function getWebsiteOptionHash(bool $withDefault = false): array
     {
         $options = [];
-        foreach (Mage::app()->getWebsites((bool) $withDefault && $this->_isAdminScopeAllowed) as $website) {
-            $options[$website->getId()] = $website->getDataUsingMethod($attribute);
+        foreach (Mage::app()->getWebsites($withDefault && $this->_isAdminScopeAllowed) as $website) {
+            $options[(int) $website->getId()] = $website->getName();
         }
         return $options;
     }
@@ -266,15 +272,13 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
     /**
      * Get store views as id => name associative array
      *
-     * @param bool $withDefault
-     * @param string $attribute
-     * @return array
+     * @return array<int, ?string>
      */
-    public function getStoreOptionHash($withDefault = false, $attribute = 'name')
+    public function getStoreOptionHash(bool $withDefault = false): array
     {
         $options = [];
-        foreach (Mage::app()->getStores((bool) $withDefault && $this->_isAdminScopeAllowed) as $store) {
-            $options[$store->getId()] = $store->getDataUsingMethod($attribute);
+        foreach (Mage::app()->getStores($withDefault && $this->_isAdminScopeAllowed) as $store) {
+            $options[(int) $store->getId()] = $store->getName();
         }
         return $options;
     }
@@ -282,14 +286,13 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
     /**
      * Get store groups as id => name associative array
      *
-     * @param string $attribute
-     * @return array
+     * @return array<int, ?string>
      */
-    public function getStoreGroupOptionHash($attribute = 'name')
+    public function getStoreGroupOptionHash(): array
     {
         $options = [];
         foreach ($this->_groupCollection as $group) {
-            $options[$group->getId()] = $group->getDataUsingMethod($attribute);
+            $options[(int) $group->getId()] = $group->getName();
         }
         return $options;
     }
@@ -355,9 +358,8 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
      * Retrieve store name with website and website store
      *
      * @param  int $storeId
-     * @return string
      **/
-    public function getStoreNameWithWebsite($storeId)
+    public function getStoreNameWithWebsite($storeId): string
     {
         $name = '';
         if (is_array($storeId)) {
@@ -380,9 +382,9 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
     /**
      * Retrieve Website collection as array
      *
-     * @return array
+     * @return array<Mage_Core_Model_Website>
      */
-    public function getWebsiteCollection()
+    public function getWebsiteCollection(): array
     {
         return $this->_websiteCollection;
     }
@@ -390,9 +392,9 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
     /**
      * Retrieve Group collection as array
      *
-     * @return array
+     * @return array<Mage_Core_Model_Store_Group>
      */
-    public function getGroupCollection()
+    public function getGroupCollection(): array
     {
         return $this->_groupCollection;
     }
@@ -400,9 +402,9 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
     /**
      * Retrieve Store collection as array
      *
-     * @return array
+     * @return array<Mage_Core_Model_Store>
      */
-    public function getStoreCollection()
+    public function getStoreCollection(): array
     {
         return $this->_storeCollection;
     }
@@ -414,7 +416,7 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
      * @param string $type
      * @return $this
      */
-    public function reload($type = null)
+    public function reload($type = null): static
     {
         if (is_null($type)) {
             $this->_loadWebsiteCollection();
@@ -442,9 +444,8 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
      * Retrieve store path with website and website store
      *
      * @param  int $storeId
-     * @return string
      **/
-    public function getStoreNamePath($storeId)
+    public function getStoreNamePath($storeId): string
     {
         $name = '';
         if (is_array($storeId)) {
@@ -469,7 +470,7 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
      * @param bool $value
      * @return $this
      */
-    public function setIsAdminScopeAllowed($value)
+    public function setIsAdminScopeAllowed($value): static
     {
         $this->_isAdminScopeAllowed = (bool) $value;
         return $this;

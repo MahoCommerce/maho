@@ -10,6 +10,9 @@
 
 declare(strict_types=1);
 
+/**
+ * @phpstan-import-type LinkSettings from Mage_CatalogIndex_Model_Data_Abstract
+ */
 class Mage_CatalogIndex_Model_Data_Grouped extends Mage_CatalogIndex_Model_Data_Abstract
 {
     /**
@@ -34,11 +37,9 @@ class Mage_CatalogIndex_Model_Data_Grouped extends Mage_CatalogIndex_Model_Data_
 
     /**
      * Retrieve product type code
-     *
-     * @return string
      */
     #[\Override]
-    public function getTypeCode()
+    public function getTypeCode(): string
     {
         return Mage_Catalog_Model_Product_Type::TYPE_GROUPED;
     }
@@ -46,10 +47,10 @@ class Mage_CatalogIndex_Model_Data_Grouped extends Mage_CatalogIndex_Model_Data_
     /**
      * Get child link table and field settings
      *
-     * @return array
+     * @return LinkSettings
      */
     #[\Override]
-    protected function _getLinkSettings()
+    protected function _getLinkSettings(): array
     {
         return [
             'table' => 'catalog/product_link',

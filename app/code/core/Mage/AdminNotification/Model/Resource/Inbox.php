@@ -8,6 +8,9 @@
  * @package Mage_AdminNotification
  */
 
+/**
+ * @phpstan-type Notice array{severity: int, date_added: string, title: string, description: string, url: string, internal?: bool, admin_user_id?: ?int, acl_resource?: ?string}
+ */
 class Mage_AdminNotification_Model_Resource_Inbox extends Mage_Core_Model_Resource_Db_Abstract
 {
     #[\Override]
@@ -21,7 +24,7 @@ class Mage_AdminNotification_Model_Resource_Inbox extends Mage_Core_Model_Resour
      *
      * @return $this
      */
-    public function loadLatestNotice(Mage_AdminNotification_Model_Inbox $object)
+    public function loadLatestNotice(Mage_AdminNotification_Model_Inbox $object): static
     {
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()
@@ -45,9 +48,9 @@ class Mage_AdminNotification_Model_Resource_Inbox extends Mage_Core_Model_Resour
     /**
      * Get notifications grouped by severity
      *
-     * @return array
+     * @return array<int, int>
      */
-    public function getNoticeStatus(Mage_AdminNotification_Model_Inbox $object)
+    public function getNoticeStatus(Mage_AdminNotification_Model_Inbox $object): array
     {
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()
@@ -58,7 +61,7 @@ class Mage_AdminNotification_Model_Resource_Inbox extends Mage_Core_Model_Resour
             ->where('is_remove=?', 0)
             ->where('is_read=?', 0);
         $this->addAudienceFilter($select);
-        return $adapter->fetchPairs($select);
+        return array_map(intval(...), $adapter->fetchPairs($select));
     }
 
     /**
@@ -89,6 +92,8 @@ class Mage_AdminNotification_Model_Resource_Inbox extends Mage_Core_Model_Resour
 
     /**
      * Save notifications (if not exists)
+     *
+     * @param list<Notice> $data
      */
     public function parse(Mage_AdminNotification_Model_Inbox $object, array $data): void
     {

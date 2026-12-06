@@ -8,6 +8,9 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * @phpstan-import-type ItemInput from Mage_Adminhtml_Model_Sales_Order_Create
+ */
 class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Controller_Action
 {
     /**
@@ -33,11 +36,9 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
 
     /**
      * Retrieve session object
-     *
-     * @return Mage_Adminhtml_Model_Session_Quote
      */
     #[\Override]
-    protected function _getSession()
+    protected function _getSession(): Mage_Adminhtml_Model_Session_Quote
     {
         return Mage::getSingleton('adminhtml/session_quote');
     }
@@ -54,20 +55,16 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
 
     /**
      * Retrieve order create model
-     *
-     * @return Mage_Adminhtml_Model_Sales_Order_Create
      */
-    protected function _getOrderCreateModel()
+    protected function _getOrderCreateModel(): Mage_Adminhtml_Model_Sales_Order_Create
     {
         return Mage::getSingleton('adminhtml/sales_order_create');
     }
 
     /**
      * Retrieve gift message save model
-     *
-     * @return Mage_Adminhtml_Model_Giftmessage_Save
      */
-    protected function _getGiftmessageSaveModel()
+    protected function _getGiftmessageSaveModel(): Mage_Adminhtml_Model_Giftmessage_Save
     {
         return Mage::getSingleton('adminhtml/giftmessage_save');
     }
@@ -77,7 +74,7 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
      *
      * @return $this
      */
-    protected function _initSession()
+    protected function _initSession(): static
     {
         /**
          * Identify customer
@@ -123,7 +120,7 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
      *
      * @return $this
      */
-    protected function _processData()
+    protected function _processData(): static
     {
         return $this->_processActionData();
     }
@@ -134,7 +131,7 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
      * @param string $action
      * @return $this
      */
-    protected function _processActionData($action = null)
+    protected function _processActionData($action = null): static
     {
         $eventData = [
             'order_create_model' => $this->_getOrderCreateModel(),
@@ -298,14 +295,6 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
         }
 
         /**
-         * Importing gift message allow items from specific product grid
-         */
-        if ($data = $this->getRequest()->getPost('add_products')) {
-            $this->_getGiftmessageSaveModel()
-                ->importAllowQuoteItemsFromProducts(Mage::helper('core')->jsonDecode($data));
-        }
-
-        /**
          * Importing gift message allow items on update quote items
          */
         if ($this->getRequest()->getPost('update_items')) {
@@ -334,10 +323,10 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
     /**
      * Process buyRequest file options of items
      *
-     * @param array $items
-     * @return array
+     * @param array<int, ItemInput> $items
+     * @return array<int, ItemInput>
      */
-    protected function _processFiles($items)
+    protected function _processFiles(array $items): array
     {
         /** @var Mage_Catalog_Helper_Product $productHelper */
         $productHelper = Mage::helper('catalog/product');
@@ -599,10 +588,8 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
 
     /**
      * Get acl resource
-     *
-     * @return string
      */
-    protected function _getAclResourse()
+    protected function _getAclResourse(): string
     {
         $action = strtolower($this->getRequest()->getActionName());
         if (in_array($action, self::QUOTE_ACTIONS, true)) {
@@ -624,7 +611,7 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
      * @return $this
      */
     #[Maho\Config\Route('/admin/sales_order_create/configureProductToAdd')]
-    public function configureProductToAddAction()
+    public function configureProductToAddAction(): static
     {
         $sessionQuote = Mage::getSingleton('adminhtml/session_quote');
         $configureResult = new \Maho\DataObject([
@@ -645,7 +632,7 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
      * @return $this
      */
     #[Maho\Config\Route('/admin/sales_order_create/configureQuoteItems')]
-    public function configureQuoteItemsAction()
+    public function configureQuoteItemsAction(): static
     {
         try {
             $quoteItemId = (int) $this->getRequest()->getParam('id');

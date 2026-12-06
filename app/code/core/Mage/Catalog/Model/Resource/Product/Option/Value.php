@@ -203,7 +203,7 @@ class Mage_Catalog_Model_Resource_Product_Option_Value extends Mage_Core_Model_R
      * @param int|string $optionId
      * @return $this
      */
-    public function deleteValue($optionId)
+    public function deleteValue($optionId): static
     {
         $statement = $this->_getReadAdapter()->select()
             ->from($this->getTable('catalog/product_option_type_value'))
@@ -252,9 +252,8 @@ class Mage_Catalog_Model_Resource_Product_Option_Value extends Mage_Core_Model_R
      *
      * @param int $oldOptionId
      * @param int $newOptionId
-     * @return Mage_Catalog_Model_Product_Option_Value
      */
-    public function duplicate(Mage_Catalog_Model_Product_Option_Value $object, $oldOptionId, $newOptionId)
+    public function duplicate(Mage_Catalog_Model_Product_Option_Value $object, $oldOptionId, $newOptionId): Mage_Catalog_Model_Product_Option_Value
     {
         $writeAdapter = $this->_getWriteAdapter();
         $readAdapter  = $this->_getReadAdapter();

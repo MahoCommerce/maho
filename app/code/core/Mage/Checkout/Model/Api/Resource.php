@@ -41,9 +41,8 @@ class Mage_Checkout_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
      * Check if quote already exist with provided quoteId for creating
      *
      * @param int $quoteId
-     * @return bool
      */
-    protected function _isQuoteExist($quoteId)
+    protected function _isQuoteExist($quoteId): bool
     {
         if (empty($quoteId)) {
             return false;
@@ -88,9 +87,8 @@ class Mage_Checkout_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
      *
      * @param int $quoteId
      * @param string|int $store
-     * @return Mage_Sales_Model_Quote
      */
-    protected function _getQuote($quoteId, $store = null)
+    protected function _getQuote($quoteId, $store = null): Mage_Sales_Model_Quote
     {
         /** @var Mage_Sales_Model_Quote $quote */
         $quote = Mage::getModel('sales/quote');
@@ -133,7 +131,7 @@ class Mage_Checkout_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
      * @param string $type
      * @return $this
      */
-    protected function _updateAttributes($data, $object, $type, ?array $attributes = null)
+    protected function _updateAttributes($data, $object, $type, ?array $attributes = null): static
     {
         foreach ($data as $attribute => $value) {
             if ($this->_isAllowedAttribute($attribute, $type, $attributes)) {
@@ -149,9 +147,8 @@ class Mage_Checkout_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
      *
      * @param Mage_Core_Model_Abstract $object
      * @param string $type
-     * @return array
      */
-    protected function _getAttributes($object, $type, ?array $attributes = null)
+    protected function _getAttributes($object, $type, ?array $attributes = null): array
     {
         $result = [];
 
@@ -187,9 +184,8 @@ class Mage_Checkout_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
      *
      * @param string $attributeCode
      * @param string $type
-     * @return bool
      */
-    protected function _isAllowedAttribute($attributeCode, $type, ?array $attributes = null)
+    protected function _isAllowedAttribute($attributeCode, $type, ?array $attributes = null): bool
     {
         if (!empty($attributes)
             && !(in_array($attributeCode, $attributes))

@@ -26,18 +26,12 @@ class Mage_Customer_Block_Address_Book extends Mage_Core_Block_Template
         return parent::_prepareLayout();
     }
 
-    /**
-     * @return string
-     */
-    public function getAddAddressUrl()
+    public function getAddAddressUrl(): string
     {
         return $this->getUrl('customer/address/new', ['_secure' => true]);
     }
 
-    /**
-     * @return string
-     */
-    public function getBackUrl()
+    public function getBackUrl(): string
     {
         if ($this->getRefererUrl()) {
             return $this->getRefererUrl();
@@ -45,10 +39,7 @@ class Mage_Customer_Block_Address_Book extends Mage_Core_Block_Template
         return $this->getUrl('customer/account/', ['_secure' => true]);
     }
 
-    /**
-     * @return string
-     */
-    public function getDeleteUrl()
+    public function getDeleteUrl(): string
     {
         return $this->getUrl(
             'customer/address/delete',
@@ -58,9 +49,8 @@ class Mage_Customer_Block_Address_Book extends Mage_Core_Block_Template
 
     /**
      * @param Mage_Customer_Model_Address $address
-     * @return string
      */
-    public function getAddressEditUrl($address)
+    public function getAddressEditUrl($address): string
     {
         return $this->getUrl('customer/address/edit', ['_secure' => true, 'id' => $address->getId()]);
     }
@@ -81,10 +71,7 @@ class Mage_Customer_Block_Address_Book extends Mage_Core_Block_Template
         return $this->getCustomer()->getPrimaryShippingAddress();
     }
 
-    /**
-     * @return bool
-     */
-    public function hasPrimaryAddress()
+    public function hasPrimaryAddress(): bool
     {
         return $this->getPrimaryBillingAddress() || $this->getPrimaryShippingAddress();
     }

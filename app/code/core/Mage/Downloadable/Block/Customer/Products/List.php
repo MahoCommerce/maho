@@ -55,7 +55,7 @@ class Mage_Downloadable_Block_Customer_Products_List extends Mage_Core_Block_Tem
      * @return $this
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         parent::_prepareLayout();
 
@@ -74,17 +74,13 @@ class Mage_Downloadable_Block_Customer_Products_List extends Mage_Core_Block_Tem
      * Return order view url
      *
      * @param int $orderId
-     * @return string
      */
-    public function getOrderViewUrl($orderId)
+    public function getOrderViewUrl($orderId): string
     {
         return $this->getUrl('sales/order/view', ['order_id' => $orderId]);
     }
 
-    /**
-     * @return string
-     */
-    public function getBackUrl()
+    public function getBackUrl(): string
     {
         if ($this->getRefererUrl()) {
             return $this->getRefererUrl();
@@ -110,19 +106,16 @@ class Mage_Downloadable_Block_Customer_Products_List extends Mage_Core_Block_Tem
      * Return url to download link
      *
      * @param Mage_Downloadable_Model_Link_Purchased_Item $item
-     * @return string
      */
-    public function getDownloadUrl($item)
+    public function getDownloadUrl($item): string
     {
         return $this->getUrl('*/download/link', ['id' => $item->getLinkHash(), '_secure' => true]);
     }
 
     /**
      * Return true if target of link new window
-     *
-     * @return bool
      */
-    public function getIsOpenInNewWindow()
+    public function getIsOpenInNewWindow(): bool
     {
         return Mage::getStoreConfigFlag(Mage_Downloadable_Model_Link::XML_PATH_TARGET_NEW_WINDOW);
     }

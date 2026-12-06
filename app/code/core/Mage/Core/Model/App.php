@@ -12,6 +12,19 @@
  * Application model
  *
  * Application should have: areas, store, locale, translator, design package
+ *
+ * An observer of an event, from the XML configuration or from a #[Maho\Config\Observer] attribute, with these keys.
+ * - type: singleton, disabled, or any other value for a new model on each event
+ * - model: the class alias or the class name of the observer
+ * - args: the <args> node of the XML observer
+ * - module: the module that declares the attribute observer, which runs only while the module is enabled
+ * @phpstan-type ObserverConfig array{type: string, model: string, method: string, args?: array<string, mixed>, module?: string}
+ * @phpstan-import-type CacheOptions from Mage_Core_Model_Cache
+ * The options of the application start, with these keys. The other keys are options of the configuration model,
+ * such as etc_dir.
+ * - is_installed: the installed state of the application. It replaces the check of local.xml.
+ * - config_model: the class of the configuration model
+ * @phpstan-type AppOptions array{is_installed?: bool, cache?: CacheOptions, request?: Mage_Core_Controller_Request_Http, response?: Mage_Core_Controller_Response_Http, config_model?: string, ...<string, string>}
  */
 class Mage_Core_Model_App
 {
@@ -65,9 +78,9 @@ class Mage_Core_Model_App
     /**
      * Application loaded areas array
      *
-     * @var array
+     * @var array<string, Mage_Core_Model_App_Area>
      */
-    protected $_areas = [];
+    protected array $_areas = [];
 
     /**
      * Application store object
@@ -133,13 +146,6 @@ class Mage_Core_Model_App
     protected $_cache;
 
     /**
-     * Use Cache
-     *
-     * @var array
-     */
-    protected $_useCache;
-
-    /**
      * Websites cache
      *
      * @var Mage_Core_Model_Website[]
@@ -196,9 +202,9 @@ class Mage_Core_Model_App
     /**
      * Events cache
      *
-     * @var array
+     * @var array<string, array<string, array{observers: array<string, ObserverConfig>}|false>>
      */
-    protected $_events = [];
+    protected array $_events = [];
 
     /**
      * Update process run flag
@@ -231,12 +237,9 @@ class Mage_Core_Model_App
     /**
      * Initialize application without request processing
      *
-     * @param  string|array $code
-     * @param  string $type
-     * @param  string|array $options
-     * @return $this
+     * @param string|AppOptions $options
      */
-    public function init($code, $type = null, $options = [])
+    public function init(string $code, ?string $type = null, string|array $options = []): static
     {
         $this->_initEnvironment();
         if (is_string($options)) {
@@ -263,10 +266,9 @@ class Mage_Core_Model_App
     /**
      * Common logic for all run types
      *
-     * @param  string|array $options
-     * @return $this
+     * @param string|AppOptions $options
      */
-    public function baseInit($options)
+    public function baseInit(string|array $options): static
     {
         $this->_initEnvironment();
 
@@ -285,13 +287,10 @@ class Mage_Core_Model_App
      *
      * @see Mage_Core_Model_App::run()
      *
-     * @param  string|array $scopeCode
-     * @param  string $scopeType
-     * @param  string|array $options
-     * @param  string|array $modules
-     * @return $this
+     * @param AppOptions $options
+     * @param string|list<string> $modules
      */
-    public function initSpecified($scopeCode, $scopeType = null, $options = [], $modules = [])
+    public function initSpecified(string $scopeCode, ?string $scopeType = null, array $options = [], string|array $modules = []): static
     {
         $this->baseInit($options);
 
@@ -311,10 +310,9 @@ class Mage_Core_Model_App
      *  scope_type - type of default scope (website/group/store)
      *  options    - configuration options
      *
-     * @param  array $params application run parameters
-     * @return $this
+     * @param array{scope_code?: string, scope_type?: string, options?: string|AppOptions} $params
      */
-    public function run($params)
+    public function run(array $params): static
     {
         $options = $params['options'] ?? [];
         $this->baseInit($options);
@@ -390,7 +388,7 @@ class Mage_Core_Model_App
      *
      * @return $this
      */
-    protected function _initEnvironment()
+    protected function _initEnvironment(): static
     {
         $this->setErrorHandler(self::DEFAULT_ERROR_HANDLER);
         date_default_timezone_set(Mage_Core_Model_Locale::DEFAULT_TIMEZONE);
@@ -403,7 +401,7 @@ class Mage_Core_Model_App
      *
      * @return $this
      */
-    protected function _initBaseConfig()
+    protected function _initBaseConfig(): static
     {
         \Maho\Profiler::start('mage::app::init::system_config');
         $this->_config->loadBase();
@@ -414,9 +412,9 @@ class Mage_Core_Model_App
     /**
      * Initialize application cache instance
      *
-     * @return $this
+     * @param CacheOptions $cacheInitOptions
      */
-    protected function _initCache(array $cacheInitOptions = [])
+    protected function _initCache(array $cacheInitOptions = []): static
     {
         $this->_isCacheLocked = true;
         $options = $this->_config->getNode('global/cache');
@@ -436,7 +434,7 @@ class Mage_Core_Model_App
      *
      * @return $this
      */
-    protected function _initModules()
+    protected function _initModules(): static
     {
         if (!$this->_config->loadModulesCache()) {
             try {
@@ -465,10 +463,8 @@ class Mage_Core_Model_App
 
     /**
      * Check whether modules updates processing should be skipped
-     *
-     * @return bool
      */
-    protected function _shouldSkipProcessModulesUpdates()
+    protected function _shouldSkipProcessModulesUpdates(): bool
     {
         // The installer applies setup scripts itself; a mid-install boot must
         // not run them against the not-yet-populated database.
@@ -555,7 +551,7 @@ class Mage_Core_Model_App
      *
      * @return $this
      */
-    protected function _initRequest()
+    protected function _initRequest(): static
     {
         $this->getRequest()->setPathInfo();
         return $this;
@@ -601,10 +597,8 @@ class Mage_Core_Model_App
 
     /**
      * Retrieve cookie object
-     *
-     * @return Mage_Core_Model_Cookie
      */
-    public function getCookie()
+    public function getCookie(): Mage_Core_Model_Cookie
     {
         return Mage::getSingleton('core/cookie');
     }
@@ -615,7 +609,7 @@ class Mage_Core_Model_App
      * @param string $type
      * @return $this
      */
-    protected function _checkGetStore($type)
+    protected function _checkGetStore($type): static
     {
         if (empty($_GET)) {
             return $this;
@@ -665,7 +659,7 @@ class Mage_Core_Model_App
      * @param string $type
      * @return $this
      */
-    protected function _checkCookieStore($type)
+    protected function _checkCookieStore($type): static
     {
         if (!$this->getCookie()->get()) {
             return $this;
@@ -832,7 +826,7 @@ class Mage_Core_Model_App
      * @param null|string|bool|int|Mage_Core_Model_Store $store
      * @return $this
      */
-    public function setCurrentStore($store)
+    public function setCurrentStore($store): static
     {
         $this->_currentStore = $store;
         return $this;
@@ -880,7 +874,7 @@ class Mage_Core_Model_App
      *
      * @return $this
      */
-    protected function _initFrontController()
+    protected function _initFrontController(): static
     {
         $this->_frontController = new Mage_Core_Controller_Varien_Front();
         Mage::register('controller', $this->_frontController);
@@ -896,7 +890,7 @@ class Mage_Core_Model_App
      * @param   callable|null $handler
      * @return  $this
      */
-    public function setErrorHandler($handler)
+    public function setErrorHandler($handler): static
     {
         set_error_handler($handler);
         return $this;
@@ -908,7 +902,7 @@ class Mage_Core_Model_App
      * @param   string $code
      * @return  $this
      */
-    public function loadArea($code)
+    public function loadArea($code): static
     {
         $this->getArea($code)->load();
         return $this;
@@ -921,7 +915,7 @@ class Mage_Core_Model_App
      * @param   string $part
      * @return  $this
      */
-    public function loadAreaPart($area, $part)
+    public function loadAreaPart($area, $part): static
     {
         $this->getArea($area)->load($part);
         return $this;
@@ -943,8 +937,8 @@ class Mage_Core_Model_App
      * Retrieve application store object
      *
      * @param null|string|bool|int|Mage_Core_Model_Store $id
-     * @return Mage_Core_Model_Store|null
      * @throws Mage_Core_Model_Store_Exception
+     * @return Mage_Core_Model_Store|null
      */
     public function getStore($id = null)
     {
@@ -993,7 +987,7 @@ class Mage_Core_Model_App
      * @param bool $codeKey
      * @return Mage_Core_Model_Store[]
      */
-    public function getStores($withDefault = false, $codeKey = false)
+    public function getStores($withDefault = false, $codeKey = false): array
     {
         $stores = [];
         foreach ($this->_stores as $store) {
@@ -1041,10 +1035,7 @@ class Mage_Core_Model_App
         return null;
     }
 
-    /**
-     * @return string
-     */
-    public function getDistroLocaleCode()
+    public function getDistroLocaleCode(): string
     {
         return self::DISTRO_LOCALE_CODE;
     }
@@ -1090,7 +1081,7 @@ class Mage_Core_Model_App
      * @param bool $codeKey
      * @return Mage_Core_Model_Website[]
      */
-    public function getWebsites($withDefault = false, $codeKey = false)
+    public function getWebsites($withDefault = false, $codeKey = false): array
     {
         $websites = [];
         if (is_array($this->_websites)) {
@@ -1192,10 +1183,8 @@ class Mage_Core_Model_App
 
     /**
      * Retrieve application base currency code
-     *
-     * @return string
      */
-    public function getBaseCurrencyCode()
+    public function getBaseCurrencyCode(): string
     {
         // Normalised here rather than at each comparison against it
         return Mage::helper('directory')->normalizeCurrencyCode((string) Mage::app()->getConfig()
@@ -1251,13 +1240,9 @@ class Mage_Core_Model_App
     /**
      * Saving cache data
      *
-     * @param   mixed $data
-     * @param   string $id
-     * @param   array $tags
-     * @param null|false|int $lifeTime
-     * @return  $this
+     * @param array<int, string> $tags
      */
-    public function saveCache($data, $id, $tags = [], $lifeTime = false)
+    public function saveCache(mixed $data, string $id, array $tags = [], ?int $lifeTime = null): static
     {
         $this->_cache->save($data, $id, $tags, $lifeTime);
         return $this;
@@ -1277,7 +1262,7 @@ class Mage_Core_Model_App
      * @param   string $id
      * @return  $this
      */
-    public function removeCache($id)
+    public function removeCache($id): static
     {
         $this->_cache->remove($id);
         return $this;
@@ -1286,10 +1271,9 @@ class Mage_Core_Model_App
     /**
      * Cleaning cache
      *
-     * @param   array $tags
-     * @return  $this
+     * @param array<int, string> $tags
      */
-    public function cleanCache($tags = [])
+    public function cleanCache(array $tags = []): static
     {
         $this->_cache->clean($tags);
         Mage::dispatchEvent('application_clean_cache', ['tags' => $tags]);
@@ -1298,11 +1282,8 @@ class Mage_Core_Model_App
 
     /**
      * Check whether to use cache for specific component
-     *
-     * @param null|string $type
-     * @return false|array
      */
-    public function useCache($type = null)
+    public function useCache(string $type): bool
     {
         return $this->_cache->canUse($type);
     }
@@ -1310,10 +1291,9 @@ class Mage_Core_Model_App
     /**
      * Save cache usage settings
      *
-     * @param array $data
-     * @return $this
+     * @param array<string, int> $data the state of each cache type, by type code: 1 when the cache type is enabled, 0 when not
      */
-    public function saveUseCache($data)
+    public function saveUseCache(array $data): static
     {
         $this->_cache->saveOptions($data);
         return $this;
@@ -1349,16 +1329,13 @@ class Mage_Core_Model_App
      *
      * @return $this
      */
-    public function setRequest(Mage_Core_Controller_Request_Http $request)
+    public function setRequest(Mage_Core_Controller_Request_Http $request): static
     {
         $this->_request = $request;
         return $this;
     }
 
-    /**
-     * @return bool
-     */
-    public function isCurrentlySecure()
+    public function isCurrentlySecure(): bool
     {
         if (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') {
             return true;
@@ -1406,7 +1383,7 @@ class Mage_Core_Model_App
      *
      * @return $this
      */
-    public function setResponse(Mage_Core_Controller_Response_Http $response)
+    public function setResponse(Mage_Core_Controller_Response_Http $response): static
     {
         $this->_response = $response;
         return $this;
@@ -1416,7 +1393,7 @@ class Mage_Core_Model_App
      * @param string $area
      * @return $this
      */
-    public function addEventArea($area)
+    public function addEventArea($area): static
     {
         $this->_events[$area] ??= [];
         return $this;
@@ -1425,12 +1402,10 @@ class Mage_Core_Model_App
     /**
      * Dispatch event to observers
      *
-     * @param string $eventName
-     * @param array $args
-     * @return $this
+     * @param array<string, mixed> $args
      * @throws Mage_Core_Exception
      */
-    public function dispatchEvent($eventName, $args)
+    public function dispatchEvent(string $eventName, array $args): static
     {
         $eventName = strtolower($eventName);
         foreach ($this->_events as $area => $events) {
@@ -1446,7 +1421,7 @@ class Mage_Core_Model_App
                     foreach ($eventConfig->observers->children() as $obsName => $obsConfig) {
                         $observers[$obsName] = [
                             'type'  => (string) $obsConfig->type,
-                            'model' => $obsConfig->class ? (string) $obsConfig->class : $obsConfig->getClassName(),
+                            'model' => $obsConfig->class ? (string) $obsConfig->class : ($obsConfig->getClassName() ?: ''),
                             'method' => (string) $obsConfig->method,
                             'args'  => (array) $obsConfig->args,
                         ];
@@ -1526,7 +1501,7 @@ class Mage_Core_Model_App
      * @return $this
      * @throws Mage_Core_Exception
      */
-    protected function _callObserverMethod($object, $method, $observer, $observerName = 'undefined')
+    protected function _callObserverMethod($object, $method, $observer, $observerName = 'undefined'): static
     {
         if (is_object($object) && method_exists($object, $method)) {
             $object->$method($observer);
@@ -1542,6 +1517,9 @@ class Mage_Core_Model_App
         return $this;
     }
 
+    /**
+     * @param ObserverConfig $observer
+     */
     protected function _getObserverModulePosition(array $observer): int
     {
         static $positions = null;
@@ -1577,6 +1555,9 @@ class Mage_Core_Model_App
         return PHP_INT_MAX;
     }
 
+    /**
+     * @param array<string, ObserverConfig> $observers
+     */
     protected function _applyCompiledReplaces(string $area, string $eventName, array &$observers): void
     {
         foreach (Maho::getCompiledAttributes()['replaces'][$area][$eventName] ?? [] as $replace) {
@@ -1631,7 +1612,7 @@ class Mage_Core_Model_App
      * @param bool $value
      * @return $this
      */
-    public function setIsSingleStoreModeAllowed($value)
+    public function setIsSingleStoreModeAllowed($value): static
     {
         $this->_isSingleStoreAllowed = (bool) $value;
         return $this;
@@ -1646,7 +1627,7 @@ class Mage_Core_Model_App
      * @param bool $codeKey
      * @return Mage_Core_Model_Store_Group[]
      */
-    public function getGroups($withDefault = false, $codeKey = false)
+    public function getGroups($withDefault = false, $codeKey = false): array
     {
         $groups = [];
         if (is_array($this->_groups)) {
@@ -1667,10 +1648,8 @@ class Mage_Core_Model_App
 
     /**
      * Get is cache locked
-     *
-     * @return bool
      */
-    public function getIsCacheLocked()
+    public function getIsCacheLocked(): bool
     {
         return (bool) $this->_isCacheLocked;
     }

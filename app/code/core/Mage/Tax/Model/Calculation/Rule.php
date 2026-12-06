@@ -14,6 +14,7 @@ declare(strict_types=1);
  * @method Mage_Tax_Model_Resource_Calculation_Rule _getResource()
  * @method Mage_Tax_Model_Resource_Calculation_Rule getResource()
  * @method Mage_Tax_Model_Resource_Calculation_Rule_Collection getCollection()
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  */
 class Mage_Tax_Model_Calculation_Rule extends Mage_Core_Model_Abstract
 {
@@ -135,7 +136,7 @@ class Mage_Tax_Model_Calculation_Rule extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         parent::_afterSave();
         if ($this->hasCalculationData()) {
@@ -191,25 +192,25 @@ class Mage_Tax_Model_Calculation_Rule extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @return mixed
+     * @return list<int>
      */
-    public function getRates()
+    public function getRates(): array
     {
         return $this->getCalculationModel()->getRates($this->getId());
     }
 
     /**
-     * @return mixed
+     * @return list<int>
      */
-    public function getCustomerTaxClasses()
+    public function getCustomerTaxClasses(): array
     {
         return $this->getCalculationModel()->getCustomerTaxClasses($this->getId());
     }
 
     /**
-     * @return mixed
+     * @return list<int>
      */
-    public function getProductTaxClasses()
+    public function getProductTaxClasses(): array
     {
         return $this->getCalculationModel()->getProductTaxClasses($this->getId());
     }
@@ -218,12 +219,12 @@ class Mage_Tax_Model_Calculation_Rule extends Mage_Core_Model_Abstract
      * Fetches rules by rate, customer tax class and product tax class
      * and product tax class combination
      *
-     * @param array $rateId
-     * @param array $customerTaxClassId
-     * @param array $productTaxClassId
-     * @return array
+     * @param list<int> $rateId
+     * @param list<int> $customerTaxClassId
+     * @param list<int> $productTaxClassId
+     * @return list<DbValue>
      */
-    public function fetchRuleCodes($rateId, $customerTaxClassId, $productTaxClassId)
+    public function fetchRuleCodes(array $rateId, array $customerTaxClassId, array $productTaxClassId): array
     {
         return $this->getResource()->fetchRuleCodes($rateId, $customerTaxClassId, $productTaxClassId);
     }
@@ -266,6 +267,9 @@ class Mage_Tax_Model_Calculation_Rule extends Mage_Core_Model_Abstract
         return $this->setData('priority', $value);
     }
 
+    /**
+     * @return list<int>|null
+     */
     public function getTaxCustomerClass(): ?array
     {
         return $this->getData('tax_customer_class');
@@ -279,6 +283,9 @@ class Mage_Tax_Model_Calculation_Rule extends Mage_Core_Model_Abstract
         return $this->setData('tax_customer_class', $value);
     }
 
+    /**
+     * @return list<int>|null
+     */
     public function getTaxProductClass(): ?array
     {
         return $this->getData('tax_product_class');
@@ -292,6 +299,9 @@ class Mage_Tax_Model_Calculation_Rule extends Mage_Core_Model_Abstract
         return $this->setData('tax_product_class', $value);
     }
 
+    /**
+     * @return list<int>|null
+     */
     public function getTaxRate(): ?array
     {
         return $this->getData('tax_rate');

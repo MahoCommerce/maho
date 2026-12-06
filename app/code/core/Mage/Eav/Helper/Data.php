@@ -32,7 +32,7 @@ class Mage_Eav_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @return list<array{value: string, label: string}>
      */
-    protected function _getDefaultFrontendClasses()
+    protected function _getDefaultFrontendClasses(): array
     {
         return [
             [
@@ -72,7 +72,7 @@ class Mage_Eav_Helper_Data extends Mage_Core_Helper_Abstract
      * @param string $entityTypeCode
      * @return list<array{value: string, label: string}>
      */
-    public function getFrontendClasses($entityTypeCode)
+    public function getFrontendClasses($entityTypeCode): array
     {
         $_defaultClasses = $this->_getDefaultFrontendClasses();
         if (isset($this->_entityTypeFrontendClasses[$entityTypeCode])) {

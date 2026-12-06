@@ -27,14 +27,16 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option extends
     /**
      * List of bundle product options
      *
-     * @var array|null
+     * @var array<array-key, Mage_Bundle_Model_Option>|null
      */
-    protected $_options = null;
+    protected ?array $_options = null;
 
     /**
      * Bundle option renderer class constructor
      *
      * Sets block template and necessary data
+     *
+     * @param array<string, mixed> $args
      */
     public function __construct(array $args = [])
     {
@@ -44,18 +46,12 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option extends
         $this->setCanEditPrice();
     }
 
-    /**
-     * @return string
-     */
-    public function getFieldId()
+    public function getFieldId(): string
     {
         return 'bundle_option';
     }
 
-    /**
-     * @return string
-     */
-    public function getFieldName()
+    public function getFieldName(): string
     {
         return 'bundle_options';
     }
@@ -85,7 +81,7 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option extends
     /**
      * @return $this
      */
-    public function setElement(\Maho\Data\Form\Element\AbstractElement $element)
+    public function setElement(\Maho\Data\Form\Element\AbstractElement $element): static
     {
         $this->_element = $element;
         return $this;
@@ -99,10 +95,7 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option extends
         return $this->_element;
     }
 
-    /**
-     * @return bool
-     */
-    public function isMultiWebsites()
+    public function isMultiWebsites(): bool
     {
         return !Mage::app()->isSingleStoreMode();
     }
@@ -180,9 +173,9 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option extends
     /**
      * Retrieve list of bundle product options
      *
-     * @return array
+     * @return array<array-key, Mage_Bundle_Model_Option>
      */
-    public function getOptions()
+    public function getOptions(): array
     {
         if (!$this->_options) {
             $product = $this->getProduct();
@@ -277,10 +270,7 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option extends
         return $select->getHtml();
     }
 
-    /**
-     * @return bool
-     */
-    public function isDefaultStore()
+    public function isDefaultStore(): bool
     {
         return ($this->getProduct()->getStoreId() == '0');
     }

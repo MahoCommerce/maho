@@ -8,6 +8,9 @@
  * @package Mage_Sitemap
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Sitemap_Model_Resource_Catalog_Product extends Mage_Sitemap_Model_Resource_Catalog_Abstract
 {
     #[\Override]
@@ -22,11 +25,10 @@ class Mage_Sitemap_Model_Resource_Catalog_Product extends Mage_Sitemap_Model_Res
     /**
      * Get product collection array
      *
-     * @param int $storeId
-     * @return array|false
+     * @return array<int, \Maho\DataObject>|false
      */
     #[\Override]
-    public function getCollection($storeId)
+    public function getCollection(int $storeId): array|false
     {
         $store = Mage::app()->getStore($storeId);
         if (!$store) {
@@ -66,12 +68,10 @@ class Mage_Sitemap_Model_Resource_Catalog_Product extends Mage_Sitemap_Model_Res
     /**
      * Retrieve entity url
      *
-     * @param array $row
-     * @param \Maho\DataObject $entity
-     * @return string
+     * @param array<string, DbValue> $row
      */
     #[\Override]
-    protected function _getEntityUrl($row, $entity)
+    protected function _getEntityUrl(array $row, \Maho\DataObject $entity): string
     {
         return empty($row['request_path']) ? 'catalog/product/view/id/' . $entity->getId() : $row['request_path'];
     }
@@ -80,16 +80,15 @@ class Mage_Sitemap_Model_Resource_Catalog_Product extends Mage_Sitemap_Model_Res
      * Loads product attribute by given attribute code
      *
      * @param string $attributeCode
-     * @return Mage_Sitemap_Model_Resource_Catalog_Abstract
      */
     #[\Override]
-    protected function _loadAttribute($attributeCode)
+    protected function _loadAttribute($attributeCode): static
     {
         $attribute = Mage::getSingleton('catalog/product')->getResource()->getAttribute($attributeCode);
 
         $this->_attributesCache[$attributeCode] = [
-            'entity_type_id' => $attribute->getEntityTypeId(),
-            'attribute_id'   => $attribute->getId(),
+            'entity_type_id' => (int) $attribute->getEntityTypeId(),
+            'attribute_id'   => (int) $attribute->getId(),
             'table'          => $attribute->getBackend()->getTable(),
             'is_global'      => $attribute->getIsGlobal() == Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_GLOBAL,
             'backend_type'   => $attribute->getBackendType(),

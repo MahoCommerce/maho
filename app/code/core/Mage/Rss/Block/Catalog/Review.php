@@ -8,6 +8,9 @@
  * @package Mage_Rss
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Rss_Block_Catalog_Review extends Mage_Rss_Block_Abstract
 {
     /**
@@ -31,11 +34,9 @@ class Mage_Rss_Block_Catalog_Review extends Mage_Rss_Block_Abstract
 
     /**
      * Render XML response
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         $newUrl = Mage::getUrl('rss/catalog/review');
         $title = Mage::helper('rss')->__('Pending product review(s)');
@@ -69,9 +70,9 @@ class Mage_Rss_Block_Catalog_Review extends Mage_Rss_Block_Abstract
     /**
      * Format single RSS element
      *
-     * @param array $args
+     * @param array{rssObj: Mage_Rss_Model_Rss, reviewModel: Mage_Review_Model_Review, row: array<string, DbValue>, idx: int} $args
      */
-    public function addReviewItemXmlCallback($args): void
+    public function addReviewItemXmlCallback(array $args): void
     {
         $rssObj = $args['rssObj'];
         $row = $args['row'];
@@ -94,7 +95,7 @@ class Mage_Rss_Block_Catalog_Review extends Mage_Rss_Block_Abstract
                      . '</p>';
         $data = [
             'title'         => $this->__('Product: "%s" review By: %s', $this->escapeHtml($row['name']), $this->escapeHtml($row['nickname'])),
-            'link'          => 'test',
+            'link'          => $reviewUrl,
             'description'   => $description,
         ];
         $rssObj->_addEntry($data);

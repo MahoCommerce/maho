@@ -1,6 +1,7 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2022-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -12,10 +13,9 @@ class Mage_Widget_Model_Template_Filter extends Mage_Cms_Model_Template_Filter
     /**
      * Generate widget
      *
-     * @param array $construction
-     * @return string
+     * @param array<int, string> $construction
      */
-    public function widgetDirective($construction)
+    public function widgetDirective(array $construction): string
     {
         $params = $this->_getIncludeParameters($construction[2]);
 
@@ -27,7 +27,10 @@ class Mage_Widget_Model_Template_Filter extends Mage_Cms_Model_Template_Filter
             $type = $params['type'];
         } elseif (!empty($params['id'])) {
             $preconfigured = Mage::getResourceSingleton('widget/widget')
-                ->loadPreconfiguredWidget($params['id']);
+                ->loadPreconfiguredWidget((int) $params['id']);
+            if ($preconfigured === false) {
+                return '';
+            }
             $type = $preconfigured['widget_type'];
             $params = $preconfigured['parameters'];
         } else {

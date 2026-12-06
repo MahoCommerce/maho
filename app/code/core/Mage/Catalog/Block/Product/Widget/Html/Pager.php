@@ -108,7 +108,7 @@ class Mage_Catalog_Block_Product_Widget_Html_Pager extends Mage_Page_Block_Html_
      * @return $this
      */
     #[\Override]
-    public function setCollection($collection)
+    public function setCollection($collection): static
     {
         $this->_collection = $collection;
         $this->_collection->setPageSize(null)->setCurPage(null);
@@ -129,7 +129,7 @@ class Mage_Catalog_Block_Product_Widget_Html_Pager extends Mage_Page_Block_Html_
      * @return int
      */
     #[\Override]
-    public function getFirstNum()
+    public function getFirstNum(): int|float
     {
         return $this->getLimit() * ($this->getCurrentPage() - 1) + 1;
     }
@@ -140,7 +140,7 @@ class Mage_Catalog_Block_Product_Widget_Html_Pager extends Mage_Page_Block_Html_
      * @return int
      */
     #[\Override]
-    public function getLastNum()
+    public function getLastNum(): int|float
     {
         $collection = $this->getCollection();
         return $this->getLimit() * ($this->getCurrentPage() - 1) + $collection->count();
@@ -178,22 +178,18 @@ class Mage_Catalog_Block_Product_Widget_Html_Pager extends Mage_Page_Block_Html_
 
     /**
      * Checks if current page is the first page
-     *
-     * @return bool
      */
     #[\Override]
-    public function isFirstPage()
+    public function isFirstPage(): bool
     {
         return $this->getCurrentPage() == 1;
     }
 
     /**
      * Checks if current page is the last page
-     *
-     * @return bool
      */
     #[\Override]
-    public function isLastPage()
+    public function isLastPage(): bool
     {
         return $this->getCurrentPage() >= $this->getLastPageNum();
     }
@@ -201,10 +197,10 @@ class Mage_Catalog_Block_Product_Widget_Html_Pager extends Mage_Page_Block_Html_
     /**
      * Return array of pages
      *
-     * @return array
+     * @return list<int>
      */
     #[\Override]
-    public function getPages()
+    public function getPages(): array
     {
         $start = 1;
         $finish = 1;
@@ -212,7 +208,7 @@ class Mage_Catalog_Block_Product_Widget_Html_Pager extends Mage_Page_Block_Html_
         if ($this->getLastPageNum() <= $this->_displayPages) {
             $pages = range(1, $this->getLastPageNum());
         } else {
-            $half = ceil($this->_displayPages / 2);
+            $half = (int) ceil($this->_displayPages / 2);
             if ($this->getCurrentPage() >= $half && $this->getCurrentPage() <= $this->getLastPageNum() - $half) {
                 $start  = ($this->getCurrentPage() - $half) + 1;
                 $finish = ($start + $this->_displayPages) - 1;
@@ -229,33 +225,27 @@ class Mage_Catalog_Block_Product_Widget_Html_Pager extends Mage_Page_Block_Html_
 
     /**
      * Retrieve url for previous page
-     *
-     * @return string
      */
     #[\Override]
-    public function getPreviousPageUrl()
+    public function getPreviousPageUrl(): string
     {
         return $this->getPageUrl($this->getCurrentPage() - 1);
     }
 
     /**
      * Retrieve url for next page
-     *
-     * @return string
      */
     #[\Override]
-    public function getNextPageUrl()
+    public function getNextPageUrl(): string
     {
         return $this->getPageUrl($this->getCurrentPage() + 1);
     }
 
     /**
      * Retrieve url for last page
-     *
-     * @return string
      */
     #[\Override]
-    public function getLastPageUrl()
+    public function getLastPageUrl(): string
     {
         return $this->getPageUrl($this->getLastPageNum());
     }
@@ -266,7 +256,7 @@ class Mage_Catalog_Block_Product_Widget_Html_Pager extends Mage_Page_Block_Html_
      * @return $this
      */
     #[\Override]
-    protected function _initFrame()
+    protected function _initFrame(): static
     {
         if (!$this->isFrameInitialized()) {
             $start = 0;

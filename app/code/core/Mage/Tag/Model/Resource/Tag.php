@@ -10,6 +10,7 @@
 
 /**
  * @extends Mage_Core_Model_Resource_Db_Abstract<Mage_Tag_Model_Tag>
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  */
 class Mage_Tag_Model_Resource_Tag extends Mage_Core_Model_Resource_Db_Abstract
 {
@@ -25,7 +26,7 @@ class Mage_Tag_Model_Resource_Tag extends Mage_Core_Model_Resource_Db_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _initUniqueFields()
+    protected function _initUniqueFields(): static
     {
         $this->_uniqueFields = [[
             'field' => 'name',
@@ -110,10 +111,9 @@ class Mage_Tag_Model_Resource_Tag extends Mage_Core_Model_Resource_Db_Abstract
     /**
      * Getting base popularity per store view for specified tag
      *
-     * @param int $tagId
-     * @return array
+     * @return array<int|string, array<string, DbValue>>
      */
-    protected function _getExistingBasePopularity($tagId)
+    protected function _getExistingBasePopularity(int $tagId): array
     {
         $read = $this->_getReadAdapter();
         $selectSummary = $read->select()
@@ -130,10 +130,9 @@ class Mage_Tag_Model_Resource_Tag extends Mage_Core_Model_Resource_Db_Abstract
     /**
      * Get aggregation data per store view
      *
-     * @param int $tagId
-     * @return array
+     * @return list<array<string, DbValue>>
      */
-    protected function _getAggregationPerStoreView($tagId)
+    protected function _getAggregationPerStoreView(int $tagId): array
     {
         $readAdapter = $this->_getReadAdapter();
         $selectLocal = $readAdapter->select()
@@ -199,10 +198,9 @@ class Mage_Tag_Model_Resource_Tag extends Mage_Core_Model_Resource_Db_Abstract
     /**
      * Get global aggregation data for row with store_id = 0
      *
-     * @param int $tagId
-     * @return array
+     * @return array<string, DbValue>
      */
-    protected function _getGlobalAggregation($tagId)
+    protected function _getGlobalAggregation(int $tagId): array
     {
         $readAdapter = $this->_getReadAdapter();
         // customers and products stats
@@ -315,9 +313,10 @@ class Mage_Tag_Model_Resource_Tag extends Mage_Core_Model_Resource_Db_Abstract
     /**
      * Decrementing tag products quantity as action for product delete
      *
+     * @param list<int|string> $tagsId
      * @return int The number of affected rows
      */
-    public function decrementProducts(array $tagsId)
+    public function decrementProducts(array $tagsId): int
     {
         $writeAdapter = $this->_getWriteAdapter();
         if (empty($tagsId)) {
@@ -355,7 +354,7 @@ class Mage_Tag_Model_Resource_Tag extends Mage_Core_Model_Resource_Db_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _afterLoad(Mage_Core_Model_Abstract $object)
+    protected function _afterLoad(Mage_Core_Model_Abstract $object): static
     {
         $read = $this->_getReadAdapter();
         $select = $read->select()
@@ -363,7 +362,7 @@ class Mage_Tag_Model_Resource_Tag extends Mage_Core_Model_Resource_Db_Abstract
             ->where('tag_id = :tag_id');
         $storeIds = $read->fetchCol($select, ['tag_id' => $object->getId()]);
 
-        $object->setVisibleInStoreIds($storeIds);
+        $object->setVisibleInStoreIds(array_map(intval(...), $storeIds));
 
         return $this;
     }

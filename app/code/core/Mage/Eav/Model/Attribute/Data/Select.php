@@ -33,7 +33,7 @@ class Mage_Eav_Model_Attribute_Data_Select extends Mage_Eav_Model_Attribute_Data
      * @return true|list<string>
      */
     #[\Override]
-    public function validateValue($value)
+    public function validateValue($value): true|array
     {
         $errors     = [];
         $attribute  = $this->getAttribute();

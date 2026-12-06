@@ -47,9 +47,8 @@ class Mage_Wishlist_Model_Item_Option extends Mage_Core_Model_Abstract implement
      * Set quote item
      *
      * @param   Mage_Wishlist_Model_Item $item
-     * @return  Mage_Wishlist_Model_Item_Option
      */
-    public function setItem($item)
+    public function setItem($item): static
     {
         $this->_item = $item;
         if ($this->getWishlistItemId() != $item->getId()) {
@@ -63,7 +62,7 @@ class Mage_Wishlist_Model_Item_Option extends Mage_Core_Model_Abstract implement
      *
      * @return Mage_Wishlist_Model_Item
      */
-    public function getItem()
+    public function getItem(): ?\Mage_Wishlist_Model_Item
     {
         return $this->_item;
     }
@@ -72,9 +71,8 @@ class Mage_Wishlist_Model_Item_Option extends Mage_Core_Model_Abstract implement
      * Set option product
      *
      * @param   Mage_Catalog_Model_Product $product
-     * @return  Mage_Wishlist_Model_Item_Option
      */
-    public function setProduct($product)
+    public function setProduct($product): static
     {
         $this->_product = $product;
         if ($this->getProductId() != $product->getId()) {
@@ -88,7 +86,7 @@ class Mage_Wishlist_Model_Item_Option extends Mage_Core_Model_Abstract implement
      *
      * @return Mage_Catalog_Model_Product
      */
-    public function getProduct()
+    public function getProduct(): ?\Mage_Catalog_Model_Product
     {
         return $this->_product;
     }

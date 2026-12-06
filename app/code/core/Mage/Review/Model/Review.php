@@ -47,18 +47,12 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
         $this->_init('review/review');
     }
 
-    /**
-     * @return Mage_Review_Model_Resource_Review_Product_Collection
-     */
-    public function getProductCollection()
+    public function getProductCollection(): Mage_Review_Model_Resource_Review_Product_Collection
     {
         return Mage::getResourceModel('review/review_product_collection');
     }
 
-    /**
-     * @return Mage_Review_Model_Resource_Review_Status_Collection
-     */
-    public function getStatusCollection()
+    public function getStatusCollection(): Mage_Review_Model_Resource_Review_Status_Collection
     {
         return Mage::getResourceModel('review/review_status_collection');
     }
@@ -77,7 +71,7 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
     /**
      * @return $this
      */
-    public function aggregate()
+    public function aggregate(): static
     {
         $this->getResource()->aggregate($this);
         return $this;
@@ -92,10 +86,7 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
         $product->setRatingSummary($product->getReviewSummary($storeId));
     }
 
-    /**
-     * @return int
-     */
-    public function getPendingStatus()
+    public function getPendingStatus(): int
     {
         return self::STATUS_PENDING;
     }
@@ -119,7 +110,7 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
      *
      * @return array<string, string>|true
      */
-    public function validate()
+    public function validate(): array|true
     {
         $core = Mage::helper('core');
         $helper = Mage::helper('review');
@@ -161,7 +152,7 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
      * @param Mage_Catalog_Model_Resource_Product_Collection $collection
      * @return $this
      */
-    public function appendSummary($collection)
+    public function appendSummary($collection): static
     {
         $entityIds = [];
         foreach ($collection->getItems() as $item) {
@@ -206,10 +197,8 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
 
     /**
      * Check if current review approved or not
-     *
-     * @return bool
      */
-    public function isApproved()
+    public function isApproved(): bool
     {
         return $this->getStatusId() == self::STATUS_APPROVED;
     }
@@ -218,9 +207,8 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
      * Check if current review available on passed store
      *
      * @param int|Mage_Core_Model_Store $store
-     * @return bool
      */
-    public function isAvailableOnStore($store = null)
+    public function isAvailableOnStore($store = null): bool
     {
         $store = Mage::app()->getStore($store);
         if ($store) {
@@ -234,9 +222,8 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
      * Get review entity type id by code
      *
      * @param string $entityCode
-     * @return int|bool
      */
-    public function getEntityIdByCode($entityCode)
+    public function getEntityIdByCode($entityCode): int|false
     {
         return $this->getResource()->getEntityIdByCode($entityCode);
     }
@@ -313,11 +300,18 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
         return $this->setData('store_id', $value);
     }
 
+    /**
+     * @return list<int>|null
+     */
     public function getStores(): ?array
     {
-        return $this->getData('stores');
+        $value = $this->getData('stores');
+        return $value === null ? null : array_values(array_map(intval(...), $value));
     }
 
+    /**
+     * @param list<int|string>|null $value
+     */
     public function setStores(?array $value): static
     {
         return $this->setData('stores', $value);

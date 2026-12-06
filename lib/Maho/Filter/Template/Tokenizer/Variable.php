@@ -68,10 +68,8 @@ class Variable extends AbstractTokenizer
 
     /**
      * Get string value for method args
-     *
-     * @return string
      */
-    public function getString()
+    public function getString(): string
     {
         $value = '';
         $isEmpty = $this->isWhiteSpace();
@@ -106,20 +104,16 @@ class Variable extends AbstractTokenizer
 
     /**
      * Return true if current char is a number
-     *
-     * @return boolean
      */
-    public function isNumeric()
+    public function isNumeric(): bool
     {
         return $this->char() >= '0' && $this->char() <= '9';
     }
 
     /**
      * Return true if current char is quote or apostrophe
-     *
-     * @return boolean
      */
-    public function isQuote()
+    public function isQuote(): bool
     {
         return $this->char() == '"' || $this->char() == "'";
     }
@@ -129,7 +123,7 @@ class Variable extends AbstractTokenizer
      *
      * @return list<float|string>
      */
-    public function getMethodArgs()
+    public function getMethodArgs(): array
     {
         $value = [];
 
@@ -149,10 +143,8 @@ class Variable extends AbstractTokenizer
 
     /**
      * Return number value for method args
-     *
-     * @return float
      */
-    public function getNumber()
+    public function getNumber(): float
     {
         $value = $this->char();
         while (($this->isNumeric() || $this->char() == '.') && $this->next()) {

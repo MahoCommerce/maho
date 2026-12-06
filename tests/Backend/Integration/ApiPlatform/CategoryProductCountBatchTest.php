@@ -217,7 +217,7 @@ class CategoryBatchRewrittenModel extends Mage_Catalog_Model_Category
     }
 
     #[\Override]
-    public function getChildren()
+    public function getChildren(): string
     {
         self::$childrenCalls++;
         return '';
@@ -230,14 +230,14 @@ class CategoryBatchRewrittenResource extends Mage_Catalog_Model_Resource_Categor
     public static int $childrenCalls = 0;
 
     #[\Override]
-    public function getProductCount($category)
+    public function getProductCount($category): int
     {
         self::$countCalls++;
         return 702;
     }
 
     #[\Override]
-    public function getChildren($category, $recursive = true)
+    public function getChildren($category, $recursive = true): array
     {
         self::$childrenCalls++;
         return parent::getChildren($category, $recursive);

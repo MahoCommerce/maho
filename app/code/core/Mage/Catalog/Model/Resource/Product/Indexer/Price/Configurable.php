@@ -34,10 +34,10 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Configurable extends Mag
     /**
      * Reindex temporary (price result data) for defined product(s)
      *
-     * @param int|array $entityIds
+     * @param array<int> $entityIds the product IDs
      */
     #[\Override]
-    public function reindexEntity($entityIds): static
+    public function reindexEntity(array $entityIds): static
     {
         $this->_prepareFinalPriceData($entityIds);
         $this->_applyCustomOption();
@@ -78,7 +78,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Configurable extends Mag
      *
      * @return $this
      */
-    protected function _prepareConfigurableOptionAggregateTable()
+    protected function _prepareConfigurableOptionAggregateTable(): static
     {
         $this->_getWriteAdapter()->delete($this->_getConfigurableOptionAggregateTable());
         return $this;
@@ -89,7 +89,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Configurable extends Mag
      *
      * @return $this
      */
-    protected function _prepareConfigurableOptionPriceTable()
+    protected function _prepareConfigurableOptionPriceTable(): static
     {
         $this->_getWriteAdapter()->delete($this->_getConfigurableOptionPriceTable());
         return $this;
@@ -101,7 +101,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Configurable extends Mag
      *
      * @return $this
      */
-    protected function _applyConfigurableOption()
+    protected function _applyConfigurableOption(): static
     {
         $write      = $this->_getWriteAdapter();
         $coaTable   = $this->_getConfigurableOptionAggregateTable();

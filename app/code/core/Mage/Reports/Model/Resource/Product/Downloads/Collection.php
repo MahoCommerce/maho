@@ -8,6 +8,9 @@
  * @package Mage_Reports
  */
 
+/**
+ * @phpstan-import-type SqlCondition from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Reports_Model_Resource_Product_Downloads_Collection extends Mage_Catalog_Model_Resource_Product_Collection
 {
     /**
@@ -22,7 +25,7 @@ class Mage_Reports_Model_Resource_Product_Downloads_Collection extends Mage_Cata
      *
      * @return $this
      */
-    public function addSummary()
+    public function addSummary(): static
     {
         $adapter  = $this->getConnection();
         $linkExpr = $adapter->getIfNullSql('l_store.title', 'l.title');
@@ -68,7 +71,7 @@ class Mage_Reports_Model_Resource_Product_Downloads_Collection extends Mage_Cata
      * @return $this
      */
     #[\Override]
-    public function setOrder($attribute, $dir = self::SORT_ORDER_DESC)
+    public function setOrder($attribute, $dir = self::SORT_ORDER_DESC): static
     {
         if ($attribute == 'purchases' || $attribute == 'downloads' || $attribute == 'link_title') {
             $this->getSelect()->order($attribute . ' ' . $dir);
@@ -81,12 +84,11 @@ class Mage_Reports_Model_Resource_Product_Downloads_Collection extends Mage_Cata
     /**
      * Add filtering
      *
-     * @param string|array $field
-     * @param int|string|array|null $condition
-     * @return $this
+     * @param string|list<string> $field
+     * @param int|string|SqlCondition|null $condition
      */
     #[\Override]
-    public function addFieldToFilter($field, $condition = null)
+    public function addFieldToFilter($field, $condition = null): static
     {
         if ($field == 'link_title') {
             $conditionSql = $this->_getConditionSql('l.title', $condition);

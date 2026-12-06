@@ -143,10 +143,8 @@ class Mage_Adminhtml_Catalog_Product_Action_AttributeController extends Mage_Adm
 
     /**
      * Validate selection of products for massupdate
-     *
-     * @return bool
      */
-    protected function _validateProducts()
+    protected function _validateProducts(): bool
     {
         $error = false;
         $productIds = $this->_getHelper()->getProductIds();
@@ -172,11 +170,9 @@ class Mage_Adminhtml_Catalog_Product_Action_AttributeController extends Mage_Adm
 
     /**
      * Retrieve data manipulation helper
-     *
-     * @return Mage_Adminhtml_Helper_Catalog_Product_Edit_Action_Attribute
      */
     #[\Override]
-    protected function _getHelper()
+    protected function _getHelper(): Mage_Adminhtml_Helper_Catalog_Product_Edit_Action_Attribute
     {
         return Mage::helper('adminhtml/catalog_product_edit_action_attribute');
     }

@@ -12,10 +12,8 @@ class Mage_CatalogSearch_ResultController extends Mage_Core_Controller_Front_Act
 {
     /**
      * Retrieve catalog session
-     *
-     * @return Mage_Catalog_Model_Session
      */
-    protected function _getSession()
+    protected function _getSession(): Mage_Catalog_Model_Session
     {
         return Mage::getSingleton('catalog/session');
     }

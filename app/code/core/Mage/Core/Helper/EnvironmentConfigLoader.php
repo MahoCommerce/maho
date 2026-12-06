@@ -20,6 +20,7 @@ class Mage_Core_Helper_EnvironmentConfigLoader extends Mage_Core_Helper_Abstract
     protected const array ALLOWED_CHARS = ['A-Z', '-', '_'];
     #[\Override]
     protected $_moduleName = 'Mage_Core';
+    /** @var array<string, string> */
     protected array $envStore = [];
 
     /**
@@ -41,10 +42,8 @@ class Mage_Core_Helper_EnvironmentConfigLoader extends Mage_Core_Helper_Abstract
      * @example MAHO_CONFIG__WEBSITES__BASE__GENERAL__STORE_INFORMATION__NAME=website
      * Override the store 'german' configuration:
      * @example MAHO_CONFIG__STORES__GERMAN__GENERAL__STORE_INFORMATION__NAME=store_german
-     *
-     * @return void
      */
-    public function overrideEnvironment(\Maho\Simplexml\Config $xmlConfig)
+    public function overrideEnvironment(\Maho\Simplexml\Config $xmlConfig): void
     {
         $env = $this->getEnv();
 
@@ -75,12 +74,16 @@ class Mage_Core_Helper_EnvironmentConfigLoader extends Mage_Core_Helper_Abstract
 
     /**
      * @internal method mostly for mocking
+     * @param array<string, string> $envStorage
      */
     public function setEnvStore(array $envStorage): void
     {
         $this->envStore = $envStorage;
     }
 
+    /**
+     * @return array<string, string>
+     */
     public function getEnv(): array
     {
         if (empty($this->envStore)) {
@@ -89,6 +92,9 @@ class Mage_Core_Helper_EnvironmentConfigLoader extends Mage_Core_Helper_Abstract
         return $this->envStore;
     }
 
+    /**
+     * @return array{array<int, string>, string}
+     */
     protected function getConfigKey(string $configKey): array
     {
         $configKeyParts = array_filter(explode(static::ENV_KEY_SEPARATOR, $configKey), boolval(...));

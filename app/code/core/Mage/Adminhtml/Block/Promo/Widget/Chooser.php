@@ -13,9 +13,9 @@ class Mage_Adminhtml_Block_Promo_Widget_Chooser extends Mage_Adminhtml_Block_Wid
     /**
      * Block constructor, prepare grid params
      *
-     * @param array $arguments
+     * @param array<string, mixed> $arguments
      */
-    public function __construct($arguments = [])
+    public function __construct(array $arguments = [])
     {
         parent::__construct($arguments);
         $this->setDefaultSort('rule_id');
@@ -27,9 +27,8 @@ class Mage_Adminhtml_Block_Promo_Widget_Chooser extends Mage_Adminhtml_Block_Wid
      * Prepare chooser element HTML
      *
      * @param \Maho\Data\Form\Element\AbstractElement $element Form Element
-     * @return \Maho\Data\Form\Element\AbstractElement
      */
-    public function prepareElementHtml(\Maho\Data\Form\Element\AbstractElement $element)
+    public function prepareElementHtml(\Maho\Data\Form\Element\AbstractElement $element): \Maho\Data\Form\Element\AbstractElement
     {
         $uniqId = Mage::helper('core')->uniqHash($element->getId());
         $sourceUrl = $this->getUrl('*/promo_quote/chooser', ['uniq_id' => $uniqId]);
@@ -55,10 +54,8 @@ class Mage_Adminhtml_Block_Promo_Widget_Chooser extends Mage_Adminhtml_Block_Wid
 
     /**
      * Grid Row JS Callback
-     *
-     * @return string
      */
-    public function getRowClickCallback()
+    public function getRowClickCallback(): string
     {
         $chooserJsObject = $this->getId();
         return '
@@ -151,11 +148,9 @@ class Mage_Adminhtml_Block_Promo_Widget_Chooser extends Mage_Adminhtml_Block_Wid
 
     /**
      * Prepare grid URL
-     *
-     * @return string
      */
     #[\Override]
-    public function getGridUrl()
+    public function getGridUrl(): string
     {
         return $this->getUrl('*/promo_quote/chooser', ['_current' => true]);
     }

@@ -15,7 +15,7 @@ class Mage_Core_Model_Resource_Design_Package_Collection extends \Maho\DataObjec
      *
      * @return $this
      */
-    public function load()
+    public function load(): static
     {
         $packages = $this->getData('packages');
         if (is_null($packages)) {
@@ -26,6 +26,9 @@ class Mage_Core_Model_Resource_Design_Package_Collection extends \Maho\DataObjec
         return $this;
     }
 
+    /**
+     * @return list<array{value: string, label: string}>
+     */
     public function toOptionArray(): array
     {
         $options = [];

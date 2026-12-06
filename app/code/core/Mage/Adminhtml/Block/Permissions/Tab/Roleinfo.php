@@ -23,13 +23,13 @@ class Mage_Adminhtml_Block_Permissions_Tab_Roleinfo extends Mage_Adminhtml_Block
     }
 
     #[\Override]
-    public function canShowTab()
+    public function canShowTab(): bool
     {
         return true;
     }
 
     #[\Override]
-    public function isHidden()
+    public function isHidden(): bool
     {
         return false;
     }

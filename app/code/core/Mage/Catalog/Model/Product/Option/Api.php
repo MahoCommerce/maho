@@ -21,7 +21,7 @@ class Mage_Catalog_Model_Product_Option_Api extends Mage_Catalog_Model_Api_Resou
      * @param int|string|null $store
      * @return bool $isAdded
      */
-    public function add($productId, $data, $store = null)
+    public function add($productId, $data, $store = null): bool
     {
         $product = $this->_getProduct($productId, $store);
         if (!(is_array($data['additional_fields']) && count($data['additional_fields']))) {
@@ -81,9 +81,8 @@ class Mage_Catalog_Model_Product_Option_Api extends Mage_Catalog_Model_Api_Resou
      * @param string $optionId
      * @param array $data
      * @param int|string|null $store
-     * @return bool
      */
-    public function update($optionId, $data, $store = null)
+    public function update($optionId, $data, $store = null): bool
     {
         /** @var Mage_Catalog_Model_Product_Option $option */
         $option = Mage::getModel('catalog/product_option')->load($optionId);
@@ -192,10 +191,8 @@ class Mage_Catalog_Model_Product_Option_Api extends Mage_Catalog_Model_Api_Resou
 
     /**
      * Read list of possible custom option types from module config
-     *
-     * @return array
      */
-    public function types()
+    public function types(): array
     {
         $path = Mage_Adminhtml_Model_System_Config_Source_Product_Options_Type::PRODUCT_OPTIONS_GROUPS_PATH;
         $types = [];
@@ -218,9 +215,8 @@ class Mage_Catalog_Model_Product_Option_Api extends Mage_Catalog_Model_Api_Resou
      *
      * @param int|string $optionId
      * @param  int|string|null $store
-     * @return array
      */
-    public function info($optionId, $store = null)
+    public function info($optionId, $store = null): array
     {
         /** @var Mage_Catalog_Model_Product_Option $option */
         $option = Mage::getModel('catalog/product_option')->load($optionId);
@@ -278,9 +274,8 @@ class Mage_Catalog_Model_Product_Option_Api extends Mage_Catalog_Model_Api_Resou
      *
      * @param  string $productId
      * @param  int|string|null $store
-     * @return array
      */
-    public function items($productId, $store = null)
+    public function items($productId, $store = null): array
     {
         $result = [];
         $product = $this->_getProduct($productId, $store);
@@ -301,9 +296,8 @@ class Mage_Catalog_Model_Product_Option_Api extends Mage_Catalog_Model_Api_Resou
      * Remove product custom option
      *
      * @param string $optionId
-     * @return bool
      */
-    public function remove($optionId)
+    public function remove($optionId): bool
     {
         /** @var Mage_Catalog_Model_Product_Option $option */
         $option = Mage::getModel('catalog/product_option')->load($optionId);
@@ -325,9 +319,8 @@ class Mage_Catalog_Model_Product_Option_Api extends Mage_Catalog_Model_Api_Resou
      * Check is type in allowed set
      *
      * @param string $type
-     * @return bool
      */
-    protected function _isTypeAllowed($type)
+    protected function _isTypeAllowed($type): bool
     {
         $allowedTypes = [];
         foreach ($this->types() as $optionType) {

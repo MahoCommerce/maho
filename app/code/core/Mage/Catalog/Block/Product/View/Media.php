@@ -48,29 +48,26 @@ class Mage_Catalog_Block_Product_View_Media extends Mage_Catalog_Block_Product_V
 
     /**
      * Retrieve list of gallery images
-     *
-     * @return array|\Maho\Data\Collection
      */
-    public function getGalleryImages()
+    public function getGalleryImages(): \Maho\Data\Collection
     {
         if ($this->_isGalleryDisabled) {
-            return [];
+            return new \Maho\Data\Collection();
         }
         $product = $this->getProduct();
         Mage::getSingleton('core/image_size')->preload(
             Mage_Catalog_Model_Product_Image_Provider::ENTITY,
             [$product->getData('image'), ...array_column($product->getMediaGallery()['images'] ?? [], 'file')],
         );
-        return $product->getMediaGalleryImages();
+        return $product->getMediaGalleryImages() ?? new \Maho\Data\Collection();
     }
 
     /**
      * Retrieve gallery url
      *
      * @param null|\Maho\DataObject $image
-     * @return string
      */
-    public function getGalleryUrl($image = null)
+    public function getGalleryUrl($image = null): string
     {
         $params = ['id' => $this->getProduct()->getId()];
         if ($image) {
@@ -83,9 +80,8 @@ class Mage_Catalog_Block_Product_View_Media extends Mage_Catalog_Block_Product_V
      * The URL of the largest file of a gallery image.
      *
      * @param null|\Maho\DataObject $image
-     * @return string|null
      */
-    public function getGalleryImageUrl($image)
+    public function getGalleryImageUrl($image): ?string
     {
         if ($image) {
             /** @var Mage_Catalog_Helper_Image $helper */

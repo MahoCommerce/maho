@@ -8,6 +8,18 @@
  * @package Mage_Usa
  */
 
+/**
+ * One step of the progress of a shipment, as the tracking popup shows it
+ * @phpstan-type TrackingEvent array{activity: string, deliverydate?: string, deliverytime?: string, deliverylocation?: string}
+ * The tracking data of a shipment that the carrier returns, as the tracking popup shows it
+ * @phpstan-type TrackingData array{status?: string, service?: string, weight?: string, deliverydate?: string, deliverytime?: string, deliveryto?: string, deliverylocation?: string, shippeddate?: string, signedby?: string, progressdetail?: list<TrackingEvent>}
+ * A shipping label that the carrier creates: the tracking number and the label image or PDF
+ * @phpstan-type ShipmentLabel array{tracking_number: string, label_content: string}
+ * The containers that the carrier allows for a set of shipping methods, with these keys.
+ * - containers: the container codes
+ * - filters: the shipping methods that the containers apply to, by filter name
+ * @phpstan-type ContainerFilter array{containers: list<string>, filters: array<string, array{method: list<string>}>}
+ */
 abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Model_Carrier_Abstract
 {
     public const string USA_COUNTRY_ID = 'US';
@@ -15,6 +27,11 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
     public const string GUAM_COUNTRY_ID = 'GU';
     public const string GUAM_REGION_CODE = 'GU';
 
+    /**
+     * Responses of the carrier service, by the cache key of the request
+     *
+     * @var array<int, string>
+     */
     protected static array $_quotesCache = [];
 
     /**
@@ -79,22 +96,18 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
     /**
      * Check if carrier has shipping tracking option available
      * All Mage_Usa carriers have shipping tracking option available
-     *
-     * @return bool
      */
     #[\Override]
-    public function isTrackingAvailable()
+    public function isTrackingAvailable(): bool
     {
         return true;
     }
 
     /**
      * Check if city option required
-     *
-     * @return bool
      */
     #[\Override]
-    public function isCityRequired()
+    public function isCityRequired(): bool
     {
         return true;
     }
@@ -103,10 +116,9 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
      * Determine whether zip-code is required for the country of destination
      *
      * @param string|null $countryId
-     * @return bool
      */
     #[\Override]
-    public function isZipCodeRequired($countryId = null)
+    public function isZipCodeRequired($countryId = null): bool
     {
         if ($countryId != null) {
             return !Mage::helper('directory')->isZipCodeOptional($countryId);
@@ -116,11 +128,9 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
 
     /**
      * Check if carrier has shipping label option available
-     *
-     * @return bool
      */
     #[\Override]
-    public function isShippingLabelsAvailable()
+    public function isShippingLabelsAvailable(): bool
     {
         return true;
     }
@@ -130,9 +140,9 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
      * bundle itself, otherwise we may not get a rate at all (e.g. when total weight of a bundle exceeds max weight
      * despite each item by itself is not)
      *
-     * @return array
+     * @return list<Mage_Sales_Model_Quote_Item_Abstract>
      */
-    public function getAllItems(Mage_Shipping_Model_Rate_Request $request)
+    public function getAllItems(Mage_Shipping_Model_Rate_Request $request): array
     {
         $items = [];
         if ($request->getAllItems()) {
@@ -172,6 +182,7 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
         }
 
         $maxAllowedWeight   = (float) $this->getConfigData('max_package_weight');
+        $roundingTolerance  = 2 * PHP_FLOAT_EPSILON * abs($maxAllowedWeight);
         $errorMsg           = '';
         $configErrorMsg     = $this->getConfigData('specificerrmsg');
         $defaultErrorMsg    = Mage::helper('shipping')->__('The shipping module is not available.');
@@ -184,8 +195,9 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
                 $doValidation   = true;
 
                 if ($stockItem->getIsQtyDecimal() && $stockItem->getIsDecimalDivided()) {
-                    if ($stockItem->getEnableQtyIncrements() && $stockItem->getQtyIncrements()) {
-                        $weight = $weight * $stockItem->getQtyIncrements();
+                    $qtyIncrement = $this->getShippingQtyIncrement($item);
+                    if ($qtyIncrement !== null) {
+                        $weight = $weight * $qtyIncrement;
                     } else {
                         $doValidation = false;
                     }
@@ -193,7 +205,9 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
                     $weight = $weight * $item->getQty();
                 }
 
-                if ($doValidation && $weight > $maxAllowedWeight) {
+                if ($doValidation && $maxAllowedWeight !== 0.0
+                    && (float) $this->convertWeightToLbs($weight) - $maxAllowedWeight > $roundingTolerance
+                ) {
                     $errorMsg = $configErrorMsg ?: $defaultErrorMsg;
                     break;
                 }
@@ -219,22 +233,9 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
 
     /**
      * Returns cache key for some request to carrier quotes service
-     *
-     * @param string|array $requestParams
-     * @return int
      */
-    protected function _getQuotesCacheKey($requestParams)
+    protected function _getQuotesCacheKey(string $requestParams): int
     {
-        if (is_array($requestParams)) {
-            $requestParams = implode(
-                ',',
-                array_merge(
-                    [$this->getCarrierCode()],
-                    array_keys($requestParams),
-                    $requestParams,
-                ),
-            );
-        }
         return crc32($requestParams);
     }
 
@@ -243,11 +244,8 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
      * Used to reduce number of same requests done to carrier service during one session
      *
      * Returns cached response or null
-     *
-     * @param string|array $requestParams
-     * @return null|string
      */
-    protected function _getCachedQuotes($requestParams)
+    protected function _getCachedQuotes(string $requestParams): ?string
     {
         $key = $this->_getQuotesCacheKey($requestParams);
         return self::$_quotesCache[$key] ?? null;
@@ -255,12 +253,8 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
 
     /**
      * Sets received carrier quotes to cache
-     *
-     * @param string|array $requestParams
-     * @param string $response
-     * @return Mage_Usa_Model_Shipping_Carrier_Abstract
      */
-    protected function _setCachedQuotes($requestParams, $response)
+    protected function _setCachedQuotes(string $requestParams, string $response): static
     {
         $key = $this->_getQuotesCacheKey($requestParams);
         self::$_quotesCache[$key] = $response;
@@ -273,7 +267,7 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
      * @param string|object $name  service name or object with implemented __toString() method
      * @return string              prepared service name
      */
-    protected function _prepareServiceName($name)
+    protected function _prepareServiceName($name): string
     {
         $name = html_entity_decode((string) $name);
         $name = strip_tags(preg_replace('#&\w+;#', '', $name));
@@ -297,11 +291,9 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
 
     /**
      * Do request to shipment
-     *
-     * @return \Maho\DataObject
      */
     #[\Override]
-    public function requestToShipment(Mage_Shipping_Model_Shipment_Request $request)
+    public function requestToShipment(Mage_Shipping_Model_Shipment_Request $request): \Maho\DataObject
     {
         $packages = $request->getPackages();
         if (!is_array($packages) || !$packages) {
@@ -348,10 +340,9 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
      * Do request to RMA shipment
      *
      * @param $request
-     * @return \Maho\DataObject
      */
     #[\Override]
-    public function returnOfShipment($request)
+    public function returnOfShipment($request): \Maho\DataObject
     {
         $request->setIsReturn(true);
         $packages = $request->getPackages();
@@ -400,10 +391,9 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
      * request is failed
      *
      * @todo implement rollback logic
-     * @param array $data
-     * @return bool
+     * @param list<ShipmentLabel> $data
      */
-    public function rollBack($data)
+    public function rollBack(array $data): bool
     {
         return true;
     }
@@ -419,9 +409,8 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
      * Check is Country U.S. Possessions and Trust Territories
      *
      * @param string $countyId
-     * @return bool
      */
-    protected function _isUSCountry($countyId)
+    protected function _isUSCountry($countyId): bool
     {
         return match ($countyId) {
             // Samoa American, Guam, Northern Mariana Islands, Palau, Puerto Rico, Virgin Islands US, United States
@@ -434,9 +423,8 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
      * Check is Canada
      *
      * @param string $countryId
-     * @return bool
      */
-    protected function _isCanada($countryId)
+    protected function _isCanada($countryId): bool
     {
         return $countryId == 'CA';
     }
@@ -445,9 +433,8 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
      * Check whether girth is allowed for the carrier
      *
      * @param null|string $countyDest
-     * @return bool
      */
-    public function isGirthAllowed($countyDest = null)
+    public function isGirthAllowed($countyDest = null): bool
     {
         return false;
     }

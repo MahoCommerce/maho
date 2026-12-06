@@ -17,14 +17,17 @@
  */
 class Mage_Adminhtml_Block_Catalog_Product_Widget_Chooser extends Mage_Adminhtml_Block_Widget_Grid
 {
+    /**
+     * @var array<array-key, string> the IDs of the selected products, as the widget parameter gives them
+     */
     protected array $_selectedProducts = [];
 
     /**
      * Block construction, prepare grid params
      *
-     * @param array $arguments Object data
+     * @param array<string, mixed> $arguments Object data
      */
-    public function __construct($arguments = [])
+    public function __construct(array $arguments = [])
     {
         parent::__construct($arguments);
         $this->setDefaultSort('name');
@@ -72,10 +75,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Widget_Chooser extends Mage_Adminhtml
 
     /**
      * Checkbox Check JS Callback
-     *
-     * @return string
      */
-    public function getCheckboxCheckCallback()
+    public function getCheckboxCheckCallback(): string
     {
         if ($this->getUseMassaction()) {
             return "function (grid, element) {
@@ -87,10 +88,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Widget_Chooser extends Mage_Adminhtml
 
     /**
      * Grid Row JS Callback
-     *
-     * @return string
      */
-    public function getRowClickCallback()
+    public function getRowClickCallback(): string
     {
         if (!$this->getUseMassaction()) {
             $chooserJsObject = $this->getId();
@@ -118,10 +117,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Widget_Chooser extends Mage_Adminhtml
 
     /**
      * Category Tree node onClick listener js function
-     *
-     * @return string
      */
-    public function getCategoryClickListenerJs()
+    public function getCategoryClickListenerJs(): string
     {
         $jsObject = $this->getJsObjectName();
         return <<<JS
@@ -230,11 +227,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Widget_Chooser extends Mage_Adminhtml
 
     /**
      * Adds additional parameter to URL for loading only products grid
-     *
-     * @return string
      */
     #[\Override]
-    public function getGridUrl()
+    public function getGridUrl(): string
     {
         return $this->getUrl('*/catalog_product_widget/chooser', [
             'products_grid' => true,
@@ -245,17 +240,23 @@ class Mage_Adminhtml_Block_Catalog_Product_Widget_Chooser extends Mage_Adminhtml
         ]);
     }
 
+    /**
+     * @param array<array-key, string> $selectedProducts the IDs of the selected products, as the widget parameter gives them
+     */
     public function setSelectedProducts(array $selectedProducts): static
     {
         $this->_selectedProducts = $selectedProducts;
         return $this;
     }
 
+    /**
+     * @return array<array-key, string> the IDs of the selected products, as the widget parameter gives them
+     */
     public function getSelectedProducts(): array
     {
         $selectedProducts = $this->getRequest()->getParam('selected_products');
         if (is_array($selectedProducts) && $selectedProducts) {
-            $this->setSelectedProducts($selectedProducts);
+            $this->setSelectedProducts(array_filter($selectedProducts, is_string(...)));
         }
         return $this->_selectedProducts;
     }

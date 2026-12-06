@@ -13,10 +13,8 @@ class Mage_Directory_Block_Currency extends Mage_Core_Block_Template
     /**
      * Retrieve count of currencies
      * Return 0 if only one currency
-     *
-     * @return int
      */
-    public function getCurrencyCount()
+    public function getCurrencyCount(): int
     {
         return count($this->getCurrencies());
     }
@@ -48,10 +46,8 @@ class Mage_Directory_Block_Currency extends Mage_Core_Block_Template
 
     /**
      * Retrieve Currency Switch URL
-     *
-     * @return string
      */
-    public function getSwitchUrl()
+    public function getSwitchUrl(): string
     {
         return $this->getUrl('directory/currency/switch');
     }
@@ -60,9 +56,8 @@ class Mage_Directory_Block_Currency extends Mage_Core_Block_Template
      * Return URL for specified currency to switch
      *
      * @param string $code Currency code
-     * @return string
      */
-    public function getSwitchCurrencyUrl($code)
+    public function getSwitchCurrencyUrl($code): string
     {
         return Mage::helper('directory/url')->getSwitchCurrencyUrl(['currency' => $code]);
     }

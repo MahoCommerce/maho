@@ -6,18 +6,20 @@
  * @package Mage_Core
  */
 
+/**
+ * @phpstan-import-type ConnectionConfig from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Core_Model_Resource_Type_Db_Pdo_Sqlite extends Mage_Core_Model_Resource_Type_Db
 {
     /**
      * Get connection
      *
-     * @param array $config Connection config
-     * @return \Maho\Db\Adapter\Pdo\Sqlite
+     * @param ConnectionConfig $config Connection config
      */
     #[\Override]
-    public function getConnection($config)
+    public function getConnection(array $config): \Maho\Db\Adapter\Pdo\Sqlite
     {
-        $configArr = (array) $config;
+        $configArr = $config;
         $configArr['profiler'] = !empty($configArr['profiler']) && $configArr['profiler'] !== 'false';
 
         // SQLite uses 'path' instead of traditional host/user/password
@@ -37,10 +39,9 @@ class Mage_Core_Model_Resource_Type_Db_Pdo_Sqlite extends Mage_Core_Model_Resour
     /**
      * Create and return DB adapter object instance
      *
-     * @param array $configArr Connection config
-     * @return \Maho\Db\Adapter\Pdo\Sqlite
+     * @param ConnectionConfig $configArr Connection config
      */
-    protected function _getDbAdapterInstance($configArr)
+    protected function _getDbAdapterInstance(array $configArr): \Maho\Db\Adapter\Pdo\Sqlite
     {
         $className = $this->_getDbAdapterClassName();
         return new $className($configArr);
@@ -48,10 +49,8 @@ class Mage_Core_Model_Resource_Type_Db_Pdo_Sqlite extends Mage_Core_Model_Resour
 
     /**
      * Retrieve DB adapter class name
-     *
-     * @return string
      */
-    protected function _getDbAdapterClassName()
+    protected function _getDbAdapterClassName(): string
     {
         return \Maho\Db\Adapter\Pdo\Sqlite::class;
     }

@@ -8,6 +8,9 @@
  * @package Mage_CatalogInventory
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_CatalogInventory_Model_Resource_Stock_Status extends Mage_Core_Model_Resource_Db_Abstract
 {
     #[\Override]
@@ -34,7 +37,7 @@ class Mage_CatalogInventory_Model_Resource_Stock_Status extends Mage_Core_Model_
         $qty = 0,
         $stockId = 1,
         $websiteId = null,
-    ) {
+    ): static {
         $websites = array_keys($object->getWebsites($websiteId));
         $adapter = $this->_getWriteAdapter();
         foreach ($websites as $websiteId) {
@@ -87,12 +90,12 @@ class Mage_CatalogInventory_Model_Resource_Stock_Status extends Mage_Core_Model_
      * Retrieve product status
      * Return array as key product id, value - stock status
      *
-     * @param int|array $productIds
+     * @param int|string|array<int|string> $productIds
      * @param int $websiteId
      * @param int $stockId
-     * @return array
+     * @return array<int|string, DbValue>
      */
-    public function getProductStatus($productIds, $websiteId, $stockId = 1)
+    public function getProductStatus($productIds, $websiteId, $stockId = 1): array
     {
         if (!is_array($productIds)) {
             $productIds = [$productIds];
@@ -109,12 +112,12 @@ class Mage_CatalogInventory_Model_Resource_Stock_Status extends Mage_Core_Model_
     /**
      * Retrieve product(s) data array
      *
-     * @param int|array $productIds
+     * @param int|string|array<int|string> $productIds
      * @param int $websiteId
      * @param int $stockId
-     * @return array
+     * @return array<int|string, array<string, DbValue>>
      */
-    public function getProductData($productIds, $websiteId, $stockId = 1)
+    public function getProductData($productIds, $websiteId, $stockId = 1): array
     {
         if (!is_array($productIds)) {
             $productIds = [$productIds];
@@ -132,9 +135,9 @@ class Mage_CatalogInventory_Model_Resource_Stock_Status extends Mage_Core_Model_
      * Retrieve websites and default stores
      * Return array as key website_id, value store_id
      *
-     * @return array
+     * @return array<int|string, DbValue>
      */
-    public function getWebsiteStores()
+    public function getWebsiteStores(): array
     {
         $select = Mage::getModel('core/website')->getDefaultStoresSelect(false);
         return $this->_getReadAdapter()->fetchPairs($select);
@@ -143,10 +146,10 @@ class Mage_CatalogInventory_Model_Resource_Stock_Status extends Mage_Core_Model_
     /**
      * Retrieve Product Type
      *
-     * @param array|int $productIds
-     * @return array
+     * @param int|string|array<int|string> $productIds
+     * @return array<int|string, DbValue>
      */
-    public function getProductsType($productIds)
+    public function getProductsType($productIds): array
     {
         if (!is_array($productIds)) {
             $productIds = [$productIds];
@@ -165,11 +168,9 @@ class Mage_CatalogInventory_Model_Resource_Stock_Status extends Mage_Core_Model_
      * Retrieve Product part Collection array
      * Return array as key product id, value product type
      *
-     * @param int $lastEntityId
-     * @param int $limit
-     * @return array
+     * @return array<int|string, DbValue>
      */
-    public function getProductCollection($lastEntityId = 0, $limit = 1000)
+    public function getProductCollection(int $lastEntityId = 0, int $limit = 1000): array
     {
         $select = $this->_getReadAdapter()->select()
             ->from(
@@ -187,7 +188,7 @@ class Mage_CatalogInventory_Model_Resource_Stock_Status extends Mage_Core_Model_
      *
      * @return $this
      */
-    public function addStockStatusToSelect(\Maho\Db\Select $select, Mage_Core_Model_Website $website)
+    public function addStockStatusToSelect(\Maho\Db\Select $select, Mage_Core_Model_Website $website): static
     {
         $websiteId = $website->getId();
         $select->joinLeft(
@@ -206,7 +207,7 @@ class Mage_CatalogInventory_Model_Resource_Stock_Status extends Mage_Core_Model_
      * @param string|Maho\Db\Expr $websiteField
      * @return $this
      */
-    public function prepareCatalogProductIndexSelect(\Maho\Db\Select $select, $entityField, $websiteField)
+    public function prepareCatalogProductIndexSelect(\Maho\Db\Select $select, $entityField, $websiteField): static
     {
         $inStock = $this->_getReadAdapter()->select()
             ->from(['ciss' => $this->getMainTable()], [new Maho\Db\Expr('1')])
@@ -224,7 +225,7 @@ class Mage_CatalogInventory_Model_Resource_Stock_Status extends Mage_Core_Model_
      * @param Mage_Catalog_Model_Resource_Product_Collection $collection
      * @return $this
      */
-    public function addIsInStockFilterToCollection($collection)
+    public function addIsInStockFilterToCollection($collection): static
     {
         $websiteId = Mage::app()->getStore($collection->getStoreId())->getWebsiteId();
         $joinCondition = $this->_getReadAdapter()

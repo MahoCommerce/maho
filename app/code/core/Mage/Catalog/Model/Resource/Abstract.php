@@ -9,35 +9,33 @@
  */
 
 /**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  * @template TModel of Mage_Catalog_Model_Abstract = Mage_Catalog_Model_Abstract
  * @extends Mage_Eav_Model_Entity_Abstract<TModel>
  */
 abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entity_Abstract
 {
     /**
-     * Store firstly set attributes to filter selected attributes when used specific store_id
+     * The first value row that the load reads for each attribute, by attribute ID. A later row of the same
+     * attribute is the store view value, and the first row is the default value.
      *
-     * @var array
+     * @var array<int, array<string, DbValue>>
      */
     protected $_attributes   = [];
 
     /**
      * Redeclare attribute model
-     *
-     * @return string
      */
     #[\Override]
-    protected function _getDefaultAttributeModel()
+    protected function _getDefaultAttributeModel(): string
     {
         return 'catalog/resource_eav_attribute';
     }
 
     /**
      * Returns default Store ID
-     *
-     * @return int
      */
-    public function getDefaultStoreId()
+    public function getDefaultStoreId(): int
     {
         return Mage_Catalog_Model_Abstract::DEFAULT_STORE_ID;
     }
@@ -47,10 +45,9 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
      *
      * @param \Maho\DataObject $object
      * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
-     * @return bool
      */
     #[\Override]
-    protected function _isApplicableAttribute($object, $attribute)
+    protected function _isApplicableAttribute($object, $attribute): bool
     {
         $applyTo = $attribute->getApplyTo();
         return count($applyTo) == 0 || in_array($object->getTypeId(), $applyTo);
@@ -61,11 +58,10 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
      *
      * @param Mage_Eav_Model_Entity_Attribute_Abstract|Mage_Eav_Model_Entity_Attribute_Backend_Abstract|Mage_Eav_Model_Entity_Attribute_Frontend_Abstract|Mage_Eav_Model_Entity_Attribute_Source_Abstract $instance
      * @param string $method
-     * @param array $args array of arguments
-     * @return bool
+     * @param list<TModel> $args array of arguments
      */
     #[\Override]
-    protected function _isCallableAttributeInstance($instance, $method, $args)
+    protected function _isCallableAttributeInstance($instance, $method, $args): bool
     {
         if ($instance instanceof Mage_Eav_Model_Entity_Attribute_Backend_Abstract
             && ($method == 'beforeSave' || $method == 'afterSave')
@@ -160,27 +156,28 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
      * Initialize attribute value for object
      *
      * @param TModel $object
-     * @param array $valueRow
+     * @param array<string, DbValue> $valueRow
      * @return $this
      */
     #[\Override]
-    protected function _setAttributeValue($object, $valueRow)
+    protected function _setAttributeValue($object, $valueRow): static
     {
-        $attribute = $this->getAttribute($valueRow['attribute_id']);
+        $attributeId = (int) $valueRow['attribute_id'];
+        $attribute = $this->getAttribute($attributeId);
         if ($attribute) {
             $attributeCode = $attribute->getAttributeCode();
             $isDefaultStore = $valueRow['store_id'] == $this->getDefaultStoreId();
-            if (isset($this->_attributes[$valueRow['attribute_id']])) {
+            if (isset($this->_attributes[$attributeId])) {
                 if ($isDefaultStore) {
                     $object->setAttributeDefaultValue($attributeCode, $valueRow['value']);
                 } else {
                     $object->setAttributeDefaultValue(
                         $attributeCode,
-                        $this->_attributes[$valueRow['attribute_id']]['value'],
+                        $this->_attributes[$attributeId]['value'],
                     );
                 }
             } else {
-                $this->_attributes[$valueRow['attribute_id']] = $valueRow;
+                $this->_attributes[$attributeId] = $valueRow;
             }
 
             $value   = $valueRow['value'];
@@ -205,7 +202,7 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
      * @return $this
      * @throws \InvalidArgumentException
      */
-    protected function _saveAttributeValue($object, $attribute, $value)
+    protected function _saveAttributeValue($object, $attribute, $value): static
     {
         if (!$attribute instanceof Mage_Catalog_Model_Resource_Eav_Attribute) {
             throw new \InvalidArgumentException('A catalog entity saves only attributes of the type Mage_Catalog_Model_Resource_Eav_Attribute.');
@@ -294,7 +291,7 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
      * @return $this
      */
     #[\Override]
-    protected function _insertAttribute($object, $attribute, $value)
+    protected function _insertAttribute($object, $attribute, $value): static
     {
         /**
          * save required attributes in global scope every time if store id different from default
@@ -341,7 +338,7 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
      * @return $this
      */
     #[\Override]
-    protected function _updateAttribute($object, $attribute, $valueId, $value)
+    protected function _updateAttribute($object, $attribute, $valueId, $value): static
     {
         return $this->_saveAttributeValue($object, $attribute, $value);
     }
@@ -353,9 +350,8 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
      * @param object $attribute
      * @param mixed $value
      * @param int $storeId
-     * @return Mage_Catalog_Model_Resource_Abstract
      */
-    protected function _updateAttributeForStore($object, $attribute, $value, $storeId)
+    protected function _updateAttributeForStore($object, $attribute, $value, $storeId): Mage_Catalog_Model_Resource_Abstract
     {
         $adapter = $this->_getWriteAdapter();
         $table   = $attribute->getBackend()->getTable();
@@ -401,11 +397,11 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
      *
      * @param \Maho\DataObject $object
      * @param string $table
-     * @param array $info
+     * @param list<array{attribute_id: int, value_id: ?int}> $info
      * @return $this
      */
     #[\Override]
-    protected function _deleteAttributes($object, $table, $info)
+    protected function _deleteAttributes($object, $table, $info): static
     {
         $adapter            = $this->_getWriteAdapter();
         $entityIdField      = $this->getEntityIdField();
@@ -540,14 +536,13 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
      * We should insert on duplicate key update values if we unchecked 'STORE VIEW' checkbox in store view.
      *
      * @param mixed $value New value of the attribute.
-     * @return bool
      */
     #[\Override]
     protected function _canUpdateAttribute(
         Mage_Eav_Model_Entity_Attribute_Abstract $attribute,
         $value,
         array &$origData,
-    ) {
+    ): bool {
         $result = parent::_canUpdateAttribute($attribute, $value, $origData);
         if ($result
             && $attribute instanceof Mage_Catalog_Model_Resource_Eav_Attribute
@@ -582,9 +577,10 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
      * Retrieve attribute's raw value from DB.
      *
      * @param int $entityId
-     * @param int|string|array $attribute attribute's ids or codes
+     * @param int|string|list<int|string> $attribute attribute's ids or codes
      * @param int|Mage_Core_Model_Store $store
-     * @return bool|string|null|array
+     * @return DbValue|array<string, DbValue>|false the value, the values by attribute code when $attribute
+     *     has more than one attribute, or false when the entity has no value
      */
     public function getAttributeRawValue($entityId, $attribute, $store)
     {
@@ -731,9 +727,11 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
      * Retrieve attribute's raw value from DB using its source model if available.
      *
      * @param int $entityId
-     * @param int|string|array $attribute attribute's ids or codes
+     * @param int|string|list<int|string> $attribute attribute's ids or codes
      * @param int|Mage_Core_Model_Store $store
-     * @return bool|string|array
+     * @return DbValue|list<string>|array<string, DbValue|list<string>|false>|false the value or the option text,
+     *     the values by attribute code when $attribute has more than one attribute, or false when the entity has
+     *     no value or the source has no option for the value
      */
     public function getAttributeRawText($entityId, $attribute, $store)
     {

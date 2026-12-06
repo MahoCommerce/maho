@@ -117,40 +117,36 @@ class Mage_Downloadable_Model_Link extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve base temporary path
-     * @return string
      */
     #[\Deprecated(message: 'the file is on the downloadable mount, use getBaseTmpStoragePath()', since: '26.11')]
-    public static function getBaseTmpPath()
+    public static function getBaseTmpPath(): string
     {
         return Mage::getBaseDir('media') . DS . 'downloadable' . DS . 'tmp' . DS . 'links';
     }
 
     /**
      * Retrieve Base files path
-     * @return string
      */
     #[\Deprecated(message: 'the file is on the downloadable mount, use getBaseStoragePath()', since: '26.11')]
-    public static function getBasePath()
+    public static function getBasePath(): string
     {
         return Mage::getBaseDir('media') . DS . 'downloadable' . DS . 'files' . DS . 'links';
     }
 
     /**
      * Retrieve base sample temporary path
-     * @return string
      */
     #[\Deprecated(message: 'the file is on the downloadable mount, use getBaseSampleTmpStoragePath()', since: '26.11')]
-    public static function getBaseSampleTmpPath()
+    public static function getBaseSampleTmpPath(): string
     {
         return Mage::getBaseDir('media') . DS . 'downloadable' . DS . 'tmp' . DS . 'link_samples';
     }
 
     /**
      * Retrieve base sample path
-     * @return string
      */
     #[\Deprecated(message: 'the file is on the downloadable mount, use getBaseSampleStoragePath()', since: '26.11')]
-    public static function getBaseSamplePath()
+    public static function getBaseSamplePath(): string
     {
         return Mage::getBaseDir('media') . DS . 'downloadable' . DS . 'files' . DS . 'link_samples';
     }
@@ -166,11 +162,9 @@ class Mage_Downloadable_Model_Link extends Mage_Core_Model_Abstract
     /**
      * Retrieve links searchable data
      *
-     * @param int $productId
-     * @param int $storeId
      * @return list<string>
      */
-    public function getSearchableData($productId, $storeId): array
+    public function getSearchableData(int $productId, ?int $storeId): array
     {
         return $this->_getResource()
             ->getSearchableData($productId, $storeId);
@@ -269,11 +263,18 @@ class Mage_Downloadable_Model_Link extends Mage_Core_Model_Abstract
         return $this->setData('product_id', $value);
     }
 
+    /**
+     * @return list<int>|null
+     */
     public function getProductWebsiteIds(): ?array
     {
-        return $this->getData('product_website_ids');
+        $value = $this->getData('product_website_ids');
+        return $value === null ? null : array_map(intval(...), array_values($value));
     }
 
+    /**
+     * @param array<int>|null $value the website IDs of the product
+     */
     public function setProductWebsiteIds(?array $value): static
     {
         return $this->setData('product_website_ids', $value);

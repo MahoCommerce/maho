@@ -46,7 +46,7 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
      *
      * @return  $this
      */
-    public function setItem(Mage_Sales_Model_Quote_Item $item)
+    public function setItem(Mage_Sales_Model_Quote_Item $item): static
     {
         $this->_item = $item;
         return $this;
@@ -57,7 +57,7 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
      *
      * @return Mage_Sales_Model_Quote_Item
      */
-    public function getItem()
+    public function getItem(): ?\Mage_Sales_Model_Quote_Item
     {
         return $this->_item;
     }
@@ -80,10 +80,8 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
 
     /**
      * Get product thumbnail image
-     *
-     * @return Mage_Catalog_Helper_Image
      */
-    public function getProductThumbnail()
+    public function getProductThumbnail(): Mage_Catalog_Helper_Image
     {
         if (!is_null($this->_productThumbnail)) {
             return $this->_productThumbnail;
@@ -102,10 +100,8 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
 
     /**
      * Check Product has URL
-     *
-     * @return bool
      */
-    public function hasProductUrl()
+    public function hasProductUrl(): bool
     {
         if ($this->_ignoreProductUrl) {
             return false;
@@ -166,7 +162,7 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
      *
      * @return list<ItemOption>
      */
-    public function getProductOptions()
+    public function getProductOptions(): array
     {
         /** @var Mage_Catalog_Helper_Product_Configuration $helper */
         $helper = Mage::helper('catalog/product_configuration');
@@ -178,17 +174,15 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
      *
      * @return list<ItemOption>
      */
-    public function getOptionList()
+    public function getOptionList(): array
     {
         return $this->getProductOptions();
     }
 
     /**
      * Get item configure url
-     *
-     * @return string
      */
-    public function getConfigureUrl()
+    public function getConfigureUrl(): string
     {
         return $this->getUrl(
             'checkout/cart/configure',
@@ -235,10 +229,9 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
     /**
      * Get item ajax delete url
      *
-     * @return string
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getAjaxDeleteUrl()
+    public function getAjaxDeleteUrl(): string
     {
         /** @var Mage_Core_Helper_Url $helper */
         $helper = $this->helper('core/url');
@@ -255,10 +248,9 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
     /**
      * Get item ajax update url
      *
-     * @return string
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getAjaxUpdateUrl()
+    public function getAjaxUpdateUrl(): string
     {
         /** @var Mage_Core_Helper_Url $helper */
         $helper = $this->helper('core/url');
@@ -273,10 +265,8 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
     }
     /**
      * Get quote item qty
-     *
-     * @return float|int|string
      */
-    public function getQty()
+    public function getQty(): string|int|float
     {
         if (!$this->_strictQtyMode && (string) $this->getItem()->getQty() == '') {
             return '';
@@ -304,9 +294,9 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
      * text => the message text
      * type => type of a message
      *
-     * @return array
+     * @return list<array{text: string, type: string}>
      */
-    public function getMessages()
+    public function getMessages(): array
     {
         $messages = [];
         $quoteItem = $this->getItem();
@@ -348,7 +338,7 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
      * @param string|list<string>|ItemOption $optionValue a value, a list of values, or an option with its value
      * @return array{value: string|list<string>, full_view?: string}
      */
-    public function getFormatedOptionValue($optionValue)
+    public function getFormatedOptionValue($optionValue): array
     {
         /** @var Mage_Catalog_Helper_Product_Configuration $helper */
         $helper = Mage::helper('catalog/product_configuration');
@@ -361,10 +351,8 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
 
     /**
      * Check whether Product is visible in site
-     *
-     * @return bool
      */
-    public function isProductVisible()
+    public function isProductVisible(): bool
     {
         return $this->getProduct()->isVisibleInSiteVisibility();
     }
@@ -399,7 +387,7 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
      * @param bool $strict
      * @return $this
      */
-    public function setQtyMode($strict)
+    public function setQtyMode($strict): static
     {
         $this->_strictQtyMode = $strict;
         return $this;
@@ -411,7 +399,7 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
      * @param bool $ignore
      * @return $this
      */
-    public function setIgnoreProductUrl($ignore = true)
+    public function setIgnoreProductUrl($ignore = true): static
     {
         $this->_ignoreProductUrl = $ignore;
         return $this;
@@ -450,10 +438,10 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
     /**
      * Retrieve block cache tags
      *
-     * @return array
+     * @return array<int|string, string>
      */
     #[\Override]
-    public function getCacheTags()
+    public function getCacheTags(): array
     {
         $tags = $this->getProduct()->getCacheIdTags();
         $tags = is_array($tags) ? $tags : [];
@@ -464,10 +452,9 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
     /**
      * Returns true if user is going through checkout process now.
      *
-     * @return bool
      * @throws Exception
      */
-    public function isOnCheckoutPage()
+    public function isOnCheckoutPage(): bool
     {
         $module = $this->getRequest()->getModuleName();
         $controller = $this->getRequest()->getControllerName();

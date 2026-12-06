@@ -35,9 +35,9 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
     /**
      * Inner cache
      *
-     * @var array
+     * @var array<string, mixed>
      */
-    protected $_innerCache = [];
+    protected array $_innerCache = [];
 
     /**
      * Retrieve inline giftmessage edit form for specified entity
@@ -134,10 +134,8 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
 
     /**
      * Retrieve escaped and preformatted gift message text for specified entity
-     *
-     * @return string|null
      */
-    public function getEscapedGiftMessage(\Maho\DataObject $entity)
+    public function getEscapedGiftMessage(\Maho\DataObject $entity): ?string
     {
         $message = $this->getGiftMessageForEntity($entity);
         if ($message) {
@@ -179,11 +177,9 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
 
     /**
      * Check availability for internal cached data with specified key
-     *
      * @param string $key
-     * @return bool
      */
-    public function isCached($key)
+    public function isCached($key): bool
     {
         return isset($this->_innerCache[$key]);
     }
@@ -195,7 +191,7 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
      * @param mixed $value
      * @return $this
      */
-    public function setCached($key, $value)
+    public function setCached($key, $value): static
     {
         $this->_innerCache[$key] = $value;
         return $this;
@@ -206,9 +202,8 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
      *
      * @param Mage_Sales_Model_Quote $quote
      * @param Mage_Core_Model_Store|integer $store
-     * @return bool
      */
-    public function getAvailableForQuoteItems($quote, $store = null)
+    public function getAvailableForQuoteItems($quote, $store = null): bool
     {
         foreach ($quote->getAllItems() as $item) {
             if ($this->isMessagesAvailable('item', $item, $store)) {
@@ -223,9 +218,8 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
      * Retrieve gift message with specified id
      *
      * @param int $messageId
-     * @return Mage_GiftMessage_Model_Message
      */
-    public function getGiftMessage($messageId = null)
+    public function getGiftMessage($messageId = null): Mage_GiftMessage_Model_Message
     {
         $message = Mage::getModel('giftmessage/message');
         if (!is_null($messageId)) {

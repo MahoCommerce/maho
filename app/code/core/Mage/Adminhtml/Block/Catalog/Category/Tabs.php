@@ -41,10 +41,8 @@ class Mage_Adminhtml_Block_Catalog_Category_Tabs extends Mage_Adminhtml_Block_Wi
 
     /**
      * Return Adminhtml Catalog Helper
-     *
-     * @return Mage_Adminhtml_Helper_Catalog
      */
-    public function getCatalogHelper()
+    public function getCatalogHelper(): Mage_Adminhtml_Helper_Catalog
     {
         return Mage::helper('adminhtml/catalog');
     }

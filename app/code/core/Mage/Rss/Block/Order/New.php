@@ -8,6 +8,9 @@
  * @package Mage_Rss
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Rss_Block_Order_New extends Mage_Core_Block_Template
 {
     /**
@@ -27,11 +30,10 @@ class Mage_Rss_Block_Order_New extends Mage_Core_Block_Template
     }
 
     /**
-     * @return string
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         $storeId = $this->getRequest()->getParam('store');
         $order = Mage::getModel('sales/order');
@@ -71,9 +73,9 @@ class Mage_Rss_Block_Order_New extends Mage_Core_Block_Template
     }
 
     /**
-     * @param array $args
+     * @param array{rssObj: Mage_Rss_Model_Rss, order: Mage_Sales_Model_Order, detailBlock: Mage_Rss_Block_Order_Details, row: array<string, DbValue>, idx: int} $args
      */
-    public function addNewOrderXmlCallback($args): void
+    public function addNewOrderXmlCallback(array $args): void
     {
         $rssObj = $args['rssObj'];
         $order = $args['order'];

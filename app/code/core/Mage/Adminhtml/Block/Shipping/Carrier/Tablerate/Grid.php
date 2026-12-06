@@ -46,7 +46,7 @@ class Mage_Adminhtml_Block_Shipping_Carrier_Tablerate_Grid extends Mage_Adminhtm
      * @param int $websiteId
      * @return $this
      */
-    public function setWebsiteId($websiteId)
+    public function setWebsiteId($websiteId): static
     {
         $this->_websiteId = Mage::app()->getWebsite($websiteId)->getId();
         return $this;
@@ -69,7 +69,7 @@ class Mage_Adminhtml_Block_Shipping_Carrier_Tablerate_Grid extends Mage_Adminhtm
      * @param string $name
      * @return $this
      */
-    public function setConditionName($name)
+    public function setConditionName($name): static
     {
         $this->_conditionName = $name;
         return $this;

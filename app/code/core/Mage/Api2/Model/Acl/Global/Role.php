@@ -56,7 +56,7 @@ class Mage_Api2_Model_Acl_Global_Role extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         if ($this->isObjectNew() && $this->getCreatedAt() === null) {
             $this->setCreatedAt(Mage::app()->getLocale()->formatDateForDb('now'));
@@ -85,7 +85,7 @@ class Mage_Api2_Model_Acl_Global_Role extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _beforeDelete()
+    protected function _beforeDelete(): static
     {
         if (self::isSystemRole($this)) {
             /** @var Mage_Core_Helper_Data $helper */
@@ -115,10 +115,8 @@ class Mage_Api2_Model_Acl_Global_Role extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve system roles
-     *
-     * @return array
      */
-    public static function getSystemRoles()
+    public static function getSystemRoles(): array
     {
         return [
             self::ROLE_GUEST_ID,
@@ -130,19 +128,16 @@ class Mage_Api2_Model_Acl_Global_Role extends Mage_Core_Model_Abstract
      * Get role system belonging
      *
      * @param Mage_Api2_Model_Acl_Global_Role $role
-     * @return bool
      */
-    public static function isSystemRole($role)
+    public static function isSystemRole($role): bool
     {
         return in_array($role->getId(), self::getSystemRoles());
     }
 
     /**
      * Get config node identifiers
-     *
-     * @return string
      */
-    public function getConfigNodeName()
+    public function getConfigNodeName(): string
     {
         switch ($this->getId()) {
             case self::ROLE_GUEST_ID:

@@ -114,14 +114,14 @@ it('puts in the price alert email the price with tax that the cart charges', fun
         public array $finalPrices = [];
 
         #[\Override]
-        public function addPriceProduct(Mage_Catalog_Model_Product $product)
+        public function addPriceProduct(Mage_Catalog_Model_Product $product): static
         {
             $this->finalPrices[] = (float) $product->getFinalPrice();
             return $this;
         }
 
         #[\Override]
-        public function send()
+        public function send(): bool
         {
             return false;
         }

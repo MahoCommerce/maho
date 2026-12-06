@@ -10,6 +10,9 @@
 
 class Mage_Adminhtml_Block_Catalog_Category_Widget_Chooser extends Mage_Adminhtml_Block_Catalog_Category_Abstract
 {
+    /**
+     * @var array<int, string> the IDs of the selected categories, as the widget parameter gives them
+     */
     protected array $_selectedCategories = [];
 
     /**
@@ -24,26 +27,18 @@ class Mage_Adminhtml_Block_Catalog_Category_Widget_Chooser extends Mage_Adminhtm
     }
 
     /**
-     * Setter
-     *
-     * @param array $selectedCategories
-     * @return $this
+     * @param list<string> $selectedCategories the IDs of the selected categories, as the widget parameter gives them
      */
-    public function setSelectedCategories($selectedCategories)
+    public function setSelectedCategories(array $selectedCategories): static
     {
-        if (!is_array($selectedCategories)) {
-            $selectedCategories = [$selectedCategories];
-        }
         $this->_selectedCategories = array_filter($selectedCategories, boolval(...));
         return $this;
     }
 
     /**
-     * Getter
-     *
-     * @return array
+     * @return array<int, string> the IDs of the selected categories, as the widget parameter gives them
      */
-    public function getSelectedCategories()
+    public function getSelectedCategories(): array
     {
         return $this->_selectedCategories;
     }
@@ -52,9 +47,8 @@ class Mage_Adminhtml_Block_Catalog_Category_Widget_Chooser extends Mage_Adminhtm
      * Prepare chooser element HTML
      *
      * @param \Maho\Data\Form\Element\AbstractElement $element Form Element
-     * @return \Maho\Data\Form\Element\AbstractElement
      */
-    public function prepareElementHtml(\Maho\Data\Form\Element\AbstractElement $element)
+    public function prepareElementHtml(\Maho\Data\Form\Element\AbstractElement $element): \Maho\Data\Form\Element\AbstractElement
     {
         $uniqId = Mage::helper('core')->uniqHash($element->getId());
         $sourceUrl = $this->getUrl(
@@ -151,7 +145,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Widget_Chooser extends Mage_Adminhtm
     }
 
     #[\Override]
-    protected function _getNodeJson($node, $level = 0)
+    protected function _getNodeJson(\Maho\Data\Tree\Node $node, int $level = 0): array
     {
         $item = parent::_getNodeJson($node, $level);
         if (in_array($node->getId(), $this->getSelectedCategories())) {
@@ -166,7 +160,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Widget_Chooser extends Mage_Adminhtm
     }
 
     #[\Override]
-    protected function _isParentSelectedCategory($node)
+    protected function _isParentSelectedCategory($node): bool
     {
         $allChildrenIds = array_keys($node->getAllChildNodes());
         $selectedChildren = array_intersect($this->getSelectedCategories(), $allChildrenIds);
@@ -188,10 +182,9 @@ class Mage_Adminhtml_Block_Catalog_Category_Widget_Chooser extends Mage_Adminhtm
      * Tree JSON source URL
      *
      * @param ?bool $expanded deprecated
-     * @return string
      */
     #[\Override]
-    public function getLoadTreeUrl($expanded = null)
+    public function getLoadTreeUrl($expanded = null): string
     {
         return $this->getUrl('*/catalog_category_widget/categoriesJson', [
             'uniq_id' => $this->getId(),

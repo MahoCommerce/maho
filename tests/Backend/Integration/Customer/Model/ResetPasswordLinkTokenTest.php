@@ -25,7 +25,7 @@ function customerResetTokenSpy(int $customerId): Mage_Customer_Model_Customer
         public array $sent = [];
 
         #[\Override]
-        protected function _sendEmailTemplate($template, $sender, $templateParams = [], $storeId = null, $customerEmail = null)
+        protected function _sendEmailTemplate($template, $sender, $templateParams = [], $storeId = null, $customerEmail = null): static
         {
             $this->sent[] = [$template, $templateParams];
             return $this;

@@ -15,11 +15,9 @@ class Mage_Catalog_Model_Api2_Product_Rest_Guest_V1 extends Mage_Catalog_Model_A
 {
     /**
      * Get customer group
-     *
-     * @return int
      */
     #[\Override]
-    protected function _getCustomerGroupId()
+    protected function _getCustomerGroupId(): int
     {
         return Mage_Customer_Model_Group::NOT_LOGGED_IN_ID;
     }

@@ -16,9 +16,9 @@ class Mage_ConfigurableSwatches_Model_Resource_Catalog_Product_Attribute_Super_C
     /**
      * Filter parent products to these IDs
      *
-     * @return $this
+     * @param list<int> $parentProductIds
      */
-    public function addParentProductsFilter(array $parentProductIds)
+    public function addParentProductsFilter(array $parentProductIds): static
     {
         $this->addFieldToFilter('product_id', ['in' => $parentProductIds]);
         return $this;
@@ -29,7 +29,7 @@ class Mage_ConfigurableSwatches_Model_Resource_Catalog_Product_Attribute_Super_C
      *
      * @return $this
      */
-    public function attachEavAttributes()
+    public function attachEavAttributes(): static
     {
         if ($this->_eavAttributesJoined) {
             return $this;
@@ -50,7 +50,7 @@ class Mage_ConfigurableSwatches_Model_Resource_Catalog_Product_Attribute_Super_C
      * @param int $storeId
      * @return $this
      */
-    public function setStoreId($storeId)
+    public function setStoreId($storeId): static
     {
         $this->_storeId = $storeId;
         return $this;
@@ -58,11 +58,9 @@ class Mage_ConfigurableSwatches_Model_Resource_Catalog_Product_Attribute_Super_C
 
     /**
      * Retrieve Store Id
-     *
-     * @return int
      */
     #[\Override]
-    public function getStoreId()
+    public function getStoreId(): int
     {
         return (int) $this->_storeId;
     }
@@ -73,7 +71,7 @@ class Mage_ConfigurableSwatches_Model_Resource_Catalog_Product_Attribute_Super_C
      * @return $this
      */
     #[\Override]
-    protected function _afterLoad()
+    protected function _afterLoad(): static
     {
         Mage_Core_Model_Resource_Db_Collection_Abstract::_afterLoad();
         $this->_loadOptionLabels();
@@ -85,7 +83,7 @@ class Mage_ConfigurableSwatches_Model_Resource_Catalog_Product_Attribute_Super_C
      *
      * @return $this
      */
-    protected function _loadOptionLabels()
+    protected function _loadOptionLabels(): static
     {
         $labels = $this->_getOptionLabels();
         foreach ($this->getItems() as $item) {
@@ -95,11 +93,11 @@ class Mage_ConfigurableSwatches_Model_Resource_Catalog_Product_Attribute_Super_C
     }
 
     /**
-     * Get Option Labels
+     * Get the labels of the options of the attributes, by option ID and store ID
      *
-     * @return array
+     * @return array<int, array<int, ?string>>
      */
-    protected function _getOptionLabels()
+    protected function _getOptionLabels(): array
     {
         $attributeIds = $this->_getAttributeIds();
 
@@ -133,18 +131,15 @@ class Mage_ConfigurableSwatches_Model_Resource_Catalog_Product_Attribute_Super_C
     }
 
     /**
-     * Get Attribute IDs
-     *
-     * @return array
+     * @return list<int>
      */
-    protected function _getAttributeIds()
+    protected function _getAttributeIds(): array
     {
         $attributeIds = [];
         foreach ($this->getItems() as $item) {
             $attributeIds[] = $item->getAttributeId();
         }
-        $attributeIds = array_unique($attributeIds);
 
-        return $attributeIds;
+        return array_values(array_unique($attributeIds));
     }
 }

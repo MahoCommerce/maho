@@ -16,7 +16,7 @@ abstract class Mage_Eav_Block_Adminhtml_Attribute_Edit_Main_Abstract extends Mag
      * @param Mage_Catalog_Model_Resource_Eav_Attribute $attribute
      * @return $this
      */
-    public function setAttributeObject($attribute)
+    public function setAttributeObject($attribute): static
     {
         $this->_attribute = $attribute;
         return $this;
@@ -159,7 +159,7 @@ abstract class Mage_Eav_Block_Adminhtml_Attribute_Edit_Main_Abstract extends Mag
      * @return $this
      */
     #[\Override]
-    protected function _beforeToHtml()
+    protected function _beforeToHtml(): static
     {
         parent::_beforeToHtml();
         $attributeObject = $this->getAttributeObject();
@@ -184,10 +184,9 @@ abstract class Mage_Eav_Block_Adminhtml_Attribute_Edit_Main_Abstract extends Mag
      * Adding js block to the end of this block
      *
      * @param   string $html
-     * @return  string
      */
     #[\Override]
-    protected function _afterToHtml($html)
+    protected function _afterToHtml($html): string
     {
         $jsScripts = $this->getLayout()
             ->createBlock('eav/adminhtml_attribute_edit_js')->toHtml();

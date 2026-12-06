@@ -18,11 +18,11 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
     public const string XML_PATH_MAX_SELECTED_FILTERS = 'catalog/layered_navigation/max_selected_filters';
 
     /**
-     * Product collections array
+     * The product collections, by category ID
      *
-     * @var array
+     * @var array<int, TCollection>
      */
-    protected $_productCollections = [];
+    protected array $_productCollections = [];
 
     /**
      * Key which can be used for load/save aggregation data
@@ -33,10 +33,8 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
 
     /**
      * Get data aggregation object
-     *
-     * @return Mage_CatalogIndex_Model_Aggregation
      */
-    public function getAggregator()
+    public function getAggregator(): Mage_CatalogIndex_Model_Aggregation
     {
         return Mage::getSingleton('catalogindex/aggregation');
     }
@@ -60,9 +58,10 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
     /**
      * Get default tags for current layer state
      *
-     * @return  array
+     * @param list<string> $additionalTags
+     * @return list<string>
      */
-    public function getStateTags(array $additionalTags = [])
+    public function getStateTags(array $additionalTags = []): array
     {
         $additionalTags = array_merge($additionalTags, [
             Mage_Catalog_Model_Category::CACHE_TAG . $this->getCurrentCategory()->getId(),
@@ -78,12 +77,13 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
      */
     public function getProductCollection()
     {
-        if (isset($this->_productCollections[$this->getCurrentCategory()->getId()])) {
-            $collection = $this->_productCollections[$this->getCurrentCategory()->getId()];
+        $categoryId = (int) $this->getCurrentCategory()->getId();
+        if (isset($this->_productCollections[$categoryId])) {
+            $collection = $this->_productCollections[$categoryId];
         } else {
             $collection = $this->getCurrentCategory()->getProductCollection();
             $this->prepareProductCollection($collection);
-            $this->_productCollections[$this->getCurrentCategory()->getId()] = $collection;
+            $this->_productCollections[$categoryId] = $collection;
         }
 
         return $collection;
@@ -95,7 +95,7 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
      * @param TCollection $collection
      * @return $this
      */
-    public function prepareProductCollection($collection)
+    public function prepareProductCollection($collection): static
     {
         $collection
             ->addAttributeToSelect(Mage::getSingleton('catalog/config')->getProductAttributes())
@@ -115,7 +115,7 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
      *
      * @return $this
      */
-    public function apply()
+    public function apply(): static
     {
         $stateSuffix = '';
         foreach ($this->getState()->getFilters() as $filterItem) {
@@ -156,7 +156,7 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
      * @param mixed $category
      * @return $this
      */
-    public function setCurrentCategory($category)
+    public function setCurrentCategory($category): static
     {
         if (is_numeric($category)) {
             $category = Mage::getModel('catalog/category')->load($category);
@@ -337,9 +337,9 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
     /**
      * Get attribute sets identifiers of current product set
      *
-     * @return array
+     * @return list<int>
      */
-    protected function _getSetIds()
+    protected function _getSetIds(): array
     {
         $key = $this->getStateKey() . '_SET_IDS';
         $setIds = $this->getAggregator()->getCacheData($key);
@@ -349,7 +349,7 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
             $this->getAggregator()->saveCacheData($setIds, $key, $this->getStateTags());
         }
 
-        return $setIds;
+        return array_map(intval(...), array_values($setIds));
     }
 
     public function setStore(?int $value): static

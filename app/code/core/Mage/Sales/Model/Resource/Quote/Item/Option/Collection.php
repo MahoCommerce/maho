@@ -8,21 +8,26 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
+/**
+ * @extends Mage_Core_Model_Resource_Db_Collection_Abstract<Mage_Sales_Model_Quote_Item_Option>
+ */
 class Mage_Sales_Model_Resource_Quote_Item_Option_Collection extends Mage_Core_Model_Resource_Db_Collection_Abstract
 {
     /**
      * Array of option ids grouped by item id
      *
-     * @var array
+     * @var array<int, list<int>>
      */
-    protected $_optionsByItem        = [];
+    protected array $_optionsByItem = [];
 
     /**
      * Array of option ids grouped by product id
      *
-     * @var array
+     * @var array<int, list<int>>
      */
-    protected $_optionsByProduct     = [];
+    protected array $_optionsByProduct = [];
 
     /**
      * Define resource model for collection
@@ -39,14 +44,15 @@ class Mage_Sales_Model_Resource_Quote_Item_Option_Collection extends Mage_Core_M
      * @return $this
      */
     #[\Override]
-    protected function _afterLoad()
+    protected function _afterLoad(): static
     {
         parent::_afterLoad();
 
         foreach ($this as $option) {
-            $optionId   = $option->getId();
-            $itemId     = $option->getItemId();
-            $productId  = $option->getProductId();
+            // item_id and product_id are NOT NULL columns, so a loaded option always has both
+            $optionId   = (int) $option->getId();
+            $itemId     = (int) $option->getItemId();
+            $productId  = (int) $option->getProductId();
             if (isset($this->_optionsByItem[$itemId])) {
                 $this->_optionsByItem[$itemId][] = $optionId;
             } else {
@@ -65,20 +71,15 @@ class Mage_Sales_Model_Resource_Quote_Item_Option_Collection extends Mage_Core_M
     /**
      * Apply quote item(s) filter to collection
      *
-     * @param int | array $item
-     * @return $this
+     * @param array<int|string> $itemIds
      */
-    public function addItemFilter($item)
+    public function addItemFilter(array $itemIds): static
     {
-        if (empty($item)) {
+        if ($itemIds === []) {
             $this->_totalRecords = 0;
             $this->_setIsLoaded(true);
-        } elseif (is_array($item)) {
-            $this->addFieldToFilter('item_id', ['in' => $item]);
-        } elseif ($item instanceof Mage_Sales_Model_Quote_Item) {
-            $this->addFieldToFilter('item_id', $item->getId());
         } else {
-            $this->addFieldToFilter('item_id', $item);
+            $this->addFieldToFilter('item_id', ['in' => $itemIds]);
         }
 
         return $this;
@@ -87,9 +88,9 @@ class Mage_Sales_Model_Resource_Quote_Item_Option_Collection extends Mage_Core_M
     /**
      * Get array of all product ids
      *
-     * @return array
+     * @return list<int>
      */
-    public function getProductIds()
+    public function getProductIds(): array
     {
         $this->load();
 
@@ -99,16 +100,11 @@ class Mage_Sales_Model_Resource_Quote_Item_Option_Collection extends Mage_Core_M
     /**
      * Get all option for item
      *
-     * @param mixed $item
-     * @return array
+     * @return list<Mage_Sales_Model_Quote_Item_Option>
      */
-    public function getOptionsByItem($item)
+    public function getOptionsByItem(Mage_Sales_Model_Quote_Item $item): array
     {
-        if ($item instanceof Mage_Sales_Model_Quote_Item) {
-            $itemId = $item->getId();
-        } else {
-            $itemId = $item;
-        }
+        $itemId = (int) $item->getId();
 
         $this->load();
 
@@ -123,18 +119,13 @@ class Mage_Sales_Model_Resource_Quote_Item_Option_Collection extends Mage_Core_M
     }
 
     /**
-     * Get all option for item
+     * Get all option for product
      *
-     * @param int | Mage_Catalog_Model_Product $product
-     * @return array
+     * @return list<Mage_Sales_Model_Quote_Item_Option>
      */
-    public function getOptionsByProduct($product)
+    public function getOptionsByProduct(int|Mage_Catalog_Model_Product $product): array
     {
-        if ($product instanceof Mage_Catalog_Model_Product) {
-            $productId = $product->getId();
-        } else {
-            $productId = $product;
-        }
+        $productId = $product instanceof Mage_Catalog_Model_Product ? (int) $product->getId() : $product;
 
         $this->load();
 

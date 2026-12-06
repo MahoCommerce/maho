@@ -10,6 +10,9 @@
 
 class Mage_Sales_Block_Order_Info extends Mage_Core_Block_Template
 {
+    /**
+     * @var array<string, \Maho\DataObject>
+     */
     protected array $_links = [];
 
     #[\Override]
@@ -61,7 +64,7 @@ class Mage_Sales_Block_Order_Info extends Mage_Core_Block_Template
      * @param string $label
      * @return $this
      */
-    public function addLink($name, $path, $label)
+    public function addLink($name, $path, $label): static
     {
         $this->_links[$name] = new \Maho\DataObject([
             'name' => $name,
@@ -77,7 +80,7 @@ class Mage_Sales_Block_Order_Info extends Mage_Core_Block_Template
      * @param string $name of the link
      * @return $this
      */
-    public function removeLink($name)
+    public function removeLink($name): static
     {
         if (isset($this->_links[$name])) {
             unset($this->_links[$name]);
@@ -86,9 +89,9 @@ class Mage_Sales_Block_Order_Info extends Mage_Core_Block_Template
     }
 
     /**
-     * @return array
+     * @return array<string, \Maho\DataObject>
      */
-    public function getLinks()
+    public function getLinks(): array
     {
         $this->checkLinks();
         return $this->_links;

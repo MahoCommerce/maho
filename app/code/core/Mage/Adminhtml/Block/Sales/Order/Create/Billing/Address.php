@@ -22,10 +22,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Billing_Address extends Mage_Admin
 
     /**
      * Return Header CSS Class
-     *
-     * @return string
      */
-    public function getHeaderCssClass()
+    public function getHeaderCssClass(): string
     {
         return 'head-billing-address';
     }
@@ -36,7 +34,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Billing_Address extends Mage_Admin
      * @return $this
      */
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         $this->setJsVariablePrefix('billingAddress');
         parent::_prepareForm();
@@ -51,10 +49,10 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Billing_Address extends Mage_Admin
     /**
      * Return Form Elements values
      *
-     * @return array
+     * @return array<string, mixed>
      */
     #[\Override]
-    public function getFormValues()
+    public function getFormValues(): array
     {
         return $this->getCreateOrderModel()->getBillingAddress()->getData();
     }
@@ -70,10 +68,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Billing_Address extends Mage_Admin
 
     /**
      * Return billing address object
-     *
-     * @return Mage_Sales_Model_Quote_Address
      */
-    public function getAddress()
+    public function getAddress(): \Mage_Sales_Model_Quote_Address
     {
         return $this->getCreateOrderModel()->getBillingAddress();
     }

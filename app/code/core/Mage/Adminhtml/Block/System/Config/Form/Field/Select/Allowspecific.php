@@ -11,7 +11,7 @@
 class Mage_Adminhtml_Block_System_Config_Form_Field_Select_Allowspecific extends \Maho\Data\Form\Element\Select
 {
     #[\Override]
-    public function getAfterElementHtml()
+    public function getAfterElementHtml(): string
     {
         $javaScript = "
             <script>

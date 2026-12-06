@@ -17,9 +17,9 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
     /**
      * Product collections per store
      *
-     * @var array
+     * @var array<int, Mage_Customer_Model_Resource_Customer_Collection>|null
      */
-    protected $_collections;
+    protected ?array $_collections = null;
 
     protected ?Mage_Customer_Model_Customer $_customerModel = null;
     protected ?Mage_Customer_Model_Address $_customerAddressModel = null;
@@ -27,15 +27,21 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
     protected ?Mage_Core_Model_Store $_store = null;
     protected ?int $_storeId = null;
 
+    /**
+     * @var array<int, Mage_Core_Model_Store>|null
+     */
     protected ?array $_stores = null;
 
     /**
      * Website collection array
      *
-     * @var array|null
+     * @var array<int, Mage_Core_Model_Website>|null
      */
-    protected $_websites;
+    protected ?array $_websites = null;
 
+    /**
+     * @var array<string, Mage_Eav_Model_Entity_Attribute_Abstract|false>
+     */
     protected array $_attributes = [];
 
     /** @var Mage_Core_Model_Config_Element[]|SimpleXMLElement|null */
@@ -43,9 +49,10 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
 
     /**
      * Array to contain customer groups
-     * @var null|array
+     *
+     * @var array<int, ?string>|null
      */
-    protected $_customerGroups = null;
+    protected ?array $_customerGroups = null;
 
     /**
      * @return Mage_Core_Model_Config_Element[]|SimpleXMLElement|null
@@ -129,9 +136,9 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
      * Retrieve eav entity attribute model
      *
      * @param string $code
-     * @return Mage_Eav_Model_Entity_Attribute
+     * @return Mage_Eav_Model_Entity_Attribute_Abstract|false
      */
-    public function getAttribute($code)
+    public function getAttribute($code): \Mage_Eav_Model_Entity_Attribute_Abstract|false
     {
         $this->_attributes[$code] ??= $this->getCustomerModel()->getResource()->getAttribute($code);
         return $this->_attributes[$code];
@@ -286,9 +293,9 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
     }
 
     /**
-     * @return array
+     * @return array<string, string>
      */
-    public function getExternalAttributes()
+    public function getExternalAttributes(): array
     {
         $internal = [
             'store_id',
@@ -369,7 +376,7 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
 
             /** @var Mage_Customer_Model_Group $group */
             foreach ($groups as $group) {
-                $this->_customerGroups[$group->getId()] = $group->getData('customer_group_code');
+                $this->_customerGroups[(int) $group->getId()] = $group->getCustomerGroupCode();
             }
         }
 

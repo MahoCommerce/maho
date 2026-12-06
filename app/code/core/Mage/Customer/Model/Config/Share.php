@@ -23,24 +23,23 @@ class Mage_Customer_Model_Config_Share extends Mage_Core_Model_Config_Data
 
     /**
      * Check whether current customers sharing scope is global
-     *
-     * @return bool
      */
-    public function isGlobalScope()
+    public function isGlobalScope(): bool
     {
         return !$this->isWebsiteScope();
     }
 
     /**
      * Check whether current customers sharing scope is website
-     *
-     * @return bool
      */
-    public function isWebsiteScope()
+    public function isWebsiteScope(): bool
     {
         return Mage::getStoreConfig(self::XML_PATH_CUSTOMER_ACCOUNT_SHARE) == self::SHARE_WEBSITE;
     }
 
+    /**
+     * @return array<int, string>
+     */
     public function toOptionArray(): array
     {
         return [
@@ -56,7 +55,7 @@ class Mage_Customer_Model_Config_Share extends Mage_Core_Model_Config_Data
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $value = $this->getValue();
         if ($value == self::SHARE_GLOBAL) {

@@ -27,7 +27,7 @@ class Mage_Catalog_Model_Entity_Product_Attribute_Design_Options_Container exten
      * @return string|false
      */
     #[\Override]
-    public function getOptionText($value)
+    public function getOptionText($value): string|false
     {
         $options = $this->getAllOptions();
         if (count($options)) {

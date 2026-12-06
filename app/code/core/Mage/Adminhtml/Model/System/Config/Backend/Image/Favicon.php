@@ -19,26 +19,25 @@ class Mage_Adminhtml_Model_System_Config_Backend_Image_Favicon extends Mage_Admi
 
     /**
      * The upload directory on the media mount
-     *
-     * @return string
      */
     #[\Override]
-    protected function _getUploadDir()
+    protected function _getUploadDir(): string
     {
         return $this->_appendScopeInfo(self::UPLOAD_DIR);
     }
 
     /**
      * Makes a decision about whether to add info about the scope.
-     *
-     * @return bool
      */
     #[\Override]
-    protected function _addWhetherScopeInfo()
+    protected function _addWhetherScopeInfo(): bool
     {
         return true;
     }
 
+    /**
+     * @return list<string>
+     */
     #[\Override]
     protected function _getAllowedExtensions(): array
     {

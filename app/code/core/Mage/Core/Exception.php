@@ -10,12 +10,13 @@
 
 class Mage_Core_Exception extends Exception
 {
+    /** @var array<string, list<Mage_Core_Model_Message_Abstract>> */
     protected array $_messages = [];
 
     /**
      * @return $this
      */
-    public function addMessage(Mage_Core_Model_Message_Abstract $message)
+    public function addMessage(Mage_Core_Model_Message_Abstract $message): static
     {
         $this->_messages[$message->getType()] ??= [];
         $this->_messages[$message->getType()][] = $message;
@@ -23,10 +24,9 @@ class Mage_Core_Exception extends Exception
     }
 
     /**
-     * @param string $type
-     * @return array|Mage_Core_Model_Message_Abstract[]
+     * @return list<Mage_Core_Model_Message_Abstract>
      */
-    public function getMessages($type = '')
+    public function getMessages(string $type = ''): array
     {
         if ($type == '') {
             $arrRes = [];
@@ -45,7 +45,7 @@ class Mage_Core_Exception extends Exception
      * @param bool $append
      * @return $this
      */
-    public function setMessage($message, $append = false)
+    public function setMessage($message, $append = false): static
     {
         if ($append) {
             $this->message .= $message;

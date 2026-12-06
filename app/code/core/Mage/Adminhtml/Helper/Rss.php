@@ -15,10 +15,9 @@ class Mage_Adminhtml_Helper_Rss extends Mage_Core_Helper_Abstract
 
     /**
      * @param string $path
-     * @return void
      * @see Mage_Rss_Helper_Data::authAdmin()
      */
-    public function authAdmin($path)
+    public function authAdmin($path): void
     {
         $session = Mage::getSingleton('rss/session');
         if ($session->isAdminLoggedIn()) {

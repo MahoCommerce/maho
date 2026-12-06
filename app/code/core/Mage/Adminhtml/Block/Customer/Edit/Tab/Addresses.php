@@ -19,10 +19,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Addresses extends Mage_Adminhtml_Bl
         $this->setTemplate('customer/tab/addresses.phtml');
     }
 
-    /**
-     * @return string
-     */
-    public function getRegionsUrl()
+    public function getRegionsUrl(): string
     {
         return $this->getUrl('*/json/countryRegion');
     }
@@ -95,7 +92,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Addresses extends Mage_Adminhtml_Bl
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function initForm()
+    public function initForm(): static
     {
         /** @var Mage_Customer_Model_Customer $customer */
         $customer = Mage::registry('current_customer');
@@ -289,21 +286,16 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Addresses extends Mage_Adminhtml_Bl
         return $this->getChildHtml('add_address_button');
     }
 
-    /**
-     * @return string
-     */
-    public function getTemplatePrefix()
+    public function getTemplatePrefix(): string
     {
         return '_template_';
     }
 
     /**
      * Return predefined additional element types
-     *
-     * @return array
      */
     #[\Override]
-    protected function _getAdditionalElementTypes()
+    protected function _getAdditionalElementTypes(): array
     {
         return [
             'file'      => Mage::getConfig()->getBlockClassName('adminhtml/customer_form_element_file'),
@@ -315,10 +307,9 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Addresses extends Mage_Adminhtml_Bl
     /**
      * Return JSON object with countries associated to possible websites
      *
-     * @return string
      * @throws Mage_Core_Exception
      */
-    public function getDefaultCountriesJson()
+    public function getDefaultCountriesJson(): string
     {
         $websites = Mage::getSingleton('adminhtml/system_store')->getWebsiteValuesForForm(false, true);
         $result = [];
@@ -333,11 +324,8 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Addresses extends Mage_Adminhtml_Bl
 
     /**
      * Add specified values to name prefix element values
-     *
-     * @param string|int|array $values
-     * @return $this
      */
-    public function addValuesToNamePrefixElement($values)
+    public function addValuesToNamePrefixElement(?string $values): static
     {
         if ($this->getForm() && $this->getForm()->getElement('prefix')) {
             $this->getForm()->getElement('prefix')->addElementValues($values);
@@ -347,11 +335,8 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Addresses extends Mage_Adminhtml_Bl
 
     /**
      * Add specified values to name suffix element values
-     *
-     * @param string|int|array $values
-     * @return $this
      */
-    public function addValuesToNameSuffixElement($values)
+    public function addValuesToNameSuffixElement(?string $values): static
     {
         if ($this->getForm() && $this->getForm()->getElement('suffix')) {
             $this->getForm()->getElement('suffix')->addElementValues($values);

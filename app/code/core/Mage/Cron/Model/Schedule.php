@@ -40,10 +40,10 @@ class Mage_Cron_Model_Schedule extends Mage_Core_Model_Abstract
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function setCronExpr($expr)
+    public function setCronExpr($expr): static
     {
         $e = preg_split('#\s+#', $expr, -1, PREG_SPLIT_NO_EMPTY);
-        if (count($e) < 5 || count($e) > 6) {
+        if ($e === false || count($e) < 5 || count($e) > 6) {
             throw Mage::exception('Mage_Cron', 'Invalid cron expression: ' . $expr);
         }
 
@@ -57,9 +57,8 @@ class Mage_Cron_Model_Schedule extends Mage_Core_Model_Abstract
      * Supports $this->setCronExpr('* 0-5,10-59/5 2-10,15-25 january-june/2 mon-fri')
      *
      * @param string|int $time
-     * @return bool
      */
-    public function trySchedule($time)
+    public function trySchedule($time): bool
     {
         $e = $this->getCronExprArr();
         if (!$e || !$time) {
@@ -91,10 +90,9 @@ class Mage_Cron_Model_Schedule extends Mage_Core_Model_Abstract
     /**
      * @param string $expr
      * @param int $num
-     * @return bool
      * @throws Mage_Core_Exception
      */
-    public function matchCronExpression($expr, $num)
+    public function matchCronExpression($expr, $num): bool
     {
         // handle ALL match
         if ($expr === '*') {
@@ -206,12 +204,18 @@ class Mage_Cron_Model_Schedule extends Mage_Core_Model_Abstract
         return $result;
     }
 
-    public function getCronExprArr(): array|false|null
+    /**
+     * @return list<string>|null
+     */
+    public function getCronExprArr(): ?array
     {
         return $this->getData('cron_expr_arr');
     }
 
-    public function setCronExprArr(array|false|null $value): static
+    /**
+     * @param list<string>|null $value
+     */
+    public function setCronExprArr(?array $value): static
     {
         return $this->setData('cron_expr_arr', $value);
     }

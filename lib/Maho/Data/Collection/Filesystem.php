@@ -119,7 +119,7 @@ class Filesystem extends Collection
      * @param string $regex
      * @return $this
      */
-    public function setDirsFilter($regex)
+    public function setDirsFilter($regex): static
     {
         $this->_allowedDirsMask = (string) $regex;
         return $this;
@@ -132,7 +132,7 @@ class Filesystem extends Collection
      * @param string $regex
      * @return $this
      */
-    public function setFilesFilter($regex)
+    public function setFilesFilter($regex): static
     {
         $this->_allowedFilesMask = (string) $regex;
         return $this;
@@ -145,7 +145,7 @@ class Filesystem extends Collection
      * @param string $regex
      * @return $this
      */
-    public function setDisallowedFilesFilter($regex)
+    public function setDisallowedFilesFilter($regex): static
     {
         $this->_disallowedFilesMask = (string) $regex;
         return $this;
@@ -157,7 +157,7 @@ class Filesystem extends Collection
      * @param bool $value
      * @return $this
      */
-    public function setCollectDirs($value)
+    public function setCollectDirs($value): static
     {
         $this->_collectDirs = (bool) $value;
         return $this;
@@ -169,7 +169,7 @@ class Filesystem extends Collection
      * @param bool $value
      * @return $this
      */
-    public function setCollectFiles($value)
+    public function setCollectFiles($value): static
     {
         $this->_collectFiles = (bool) $value;
         return $this;
@@ -181,7 +181,7 @@ class Filesystem extends Collection
      * @param bool $value
      * @return $this
      */
-    public function setCollectRecursively($value)
+    public function setCollectRecursively($value): static
     {
         $this->_collectRecursively = (bool) $value;
         return $this;
@@ -193,7 +193,7 @@ class Filesystem extends Collection
      * @param bool $value
      * @return $this
      */
-    public function setCollectSubdirCount($value)
+    public function setCollectSubdirCount($value): static
     {
         $this->_collectSubdirCount = (bool) $value;
         return $this;
@@ -205,7 +205,7 @@ class Filesystem extends Collection
      * @param string $value
      * @return $this
      */
-    public function addTargetDir($value)
+    public function addTargetDir($value): static
     {
         $value = (string) $value;
         if (!is_dir($value)) {
@@ -222,7 +222,7 @@ class Filesystem extends Collection
      * @param bool $value
      * @return $this
      */
-    public function setDirsFirst($value)
+    public function setDirsFirst($value): static
     {
         $this->_dirsFirst = (bool) $value;
         return $this;
@@ -279,7 +279,7 @@ class Filesystem extends Collection
      * @return $this
      */
     #[\Override]
-    public function loadData($printQuery = false, $logQuery = false)
+    public function loadData($printQuery = false, $logQuery = false): static
     {
         if ($this->isLoaded()) {
             return $this;
@@ -377,7 +377,7 @@ class Filesystem extends Collection
      * @return  $this
      */
     #[\Override]
-    public function setOrder($field, $direction = self::SORT_ORDER_DESC)
+    public function setOrder($field, $direction = self::SORT_ORDER_DESC): static
     {
         $this->_orders = [$field => $direction];
         return $this;
@@ -389,7 +389,7 @@ class Filesystem extends Collection
      * @param string $filename
      * @return FileRow
      */
-    protected function _generateRow($filename)
+    protected function _generateRow($filename): array
     {
         $row = [
             'filename' => $filename,
@@ -421,7 +421,7 @@ class Filesystem extends Collection
      * @param bool $isInverted
      * @return $this
      */
-    public function addCallbackFilter($field, $value, $type, $callback, $isInverted = false)
+    public function addCallbackFilter($field, $value, $type, $callback, $isInverted = false): static
     {
         $this->_filters[$this->_filterIncrement] = [
             'field'       => $field,
@@ -439,9 +439,8 @@ class Filesystem extends Collection
      * Aplies to each row, renders once.
      *
      * @param FileRow $row
-     * @return bool
      */
-    protected function _filterRow($row)
+    protected function _filterRow($row): bool
     {
         // render filters once
         if (!$this->_isFiltersRendered) {
@@ -493,7 +492,7 @@ class Filesystem extends Collection
      * @see \Maho\Data\Collection\Db::addFieldToFilter()
      * @return $this
      */
-    public function addFieldToFilter($field, $cond, $type = 'and')
+    public function addFieldToFilter($field, $cond, $type = 'and'): static
     {
         $inverted = true;
 
@@ -573,7 +572,7 @@ class Filesystem extends Collection
      * @param bool $isAnd
      * @return $this
      */
-    protected function _addFilterBracket($bracket = '(', $isAnd = true)
+    protected function _addFilterBracket($bracket = '(', $isAnd = true): static
     {
         $this->_filterBrackets[$this->_filterIncrement] = [
             'value' => $bracket === ')' ? ')' : '(',
@@ -588,9 +587,8 @@ class Filesystem extends Collection
      *
      * @param int $increment
      * @param bool $isAnd
-     * @return string
      */
-    protected function _renderConditionBeforeFilterElement($increment, $isAnd)
+    protected function _renderConditionBeforeFilterElement($increment, $isAnd): string
     {
         if (isset($this->_filterBrackets[$increment]) && ')' === $this->_filterBrackets[$increment]['value']) {
             return '';
@@ -623,7 +621,7 @@ class Filesystem extends Collection
      * @return list<array-key>
      */
     #[\Override]
-    public function getAllIds()
+    public function getAllIds(): array
     {
         return array_keys($this->_items);
     }
@@ -634,11 +632,10 @@ class Filesystem extends Collection
      * @param string $field
      * @param mixed $filterValue
      * @param FileRow $row
-     * @return bool
      * @see addFieldToFilter()
      * @see addCallbackFilter()
      */
-    public function filterCallbackLike($field, $filterValue, $row)
+    public function filterCallbackLike($field, $filterValue, $row): bool
     {
         $filterValueRegex = str_replace('%', '(.*?)', preg_quote($filterValue, '/'));
         return (bool) preg_match("/^{$filterValueRegex}$/i", $row[$field]);
@@ -650,11 +647,10 @@ class Filesystem extends Collection
      * @param string $field
      * @param mixed $filterValue
      * @param FileRow $row
-     * @return bool
      * @see addFieldToFilter()
      * @see addCallbackFilter()
      */
-    public function filterCallbackEq($field, $filterValue, $row)
+    public function filterCallbackEq($field, $filterValue, $row): bool
     {
         return $filterValue == $row[$field];
     }
@@ -665,11 +661,10 @@ class Filesystem extends Collection
      * @param string $field
      * @param mixed $filterValue
      * @param FileRow $row
-     * @return bool
      * @see addFieldToFilter()
      * @see addCallbackFilter()
      */
-    public function filterCallbackInArray($field, $filterValue, $row)
+    public function filterCallbackInArray($field, $filterValue, $row): bool
     {
         return in_array($row[$field], $filterValue);
     }
@@ -680,11 +675,10 @@ class Filesystem extends Collection
      * @param string $field
      * @param mixed $filterValue
      * @param FileRow $row
-     * @return bool
      * @see addFieldToFilter()
      * @see addCallbackFilter()
      */
-    public function filterCallbackIsNull($field, $filterValue, $row)
+    public function filterCallbackIsNull($field, $filterValue, $row): bool
     {
         return null === $row[$field];
     }
@@ -695,11 +689,10 @@ class Filesystem extends Collection
      * @param string $field
      * @param mixed $filterValue
      * @param FileRow $row
-     * @return bool
      * @see addFieldToFilter()
      * @see addCallbackFilter()
      */
-    public function filterCallbackIsMoreThan($field, $filterValue, $row)
+    public function filterCallbackIsMoreThan($field, $filterValue, $row): bool
     {
         return $row[$field] > $filterValue;
     }
@@ -710,11 +703,10 @@ class Filesystem extends Collection
      * @param string $field
      * @param mixed $filterValue
      * @param FileRow $row
-     * @return bool
      * @see addFieldToFilter()
      * @see addCallbackFilter()
      */
-    public function filterCallbackIsLessThan($field, $filterValue, $row)
+    public function filterCallbackIsLessThan($field, $filterValue, $row): bool
     {
         return $row[$field] < $filterValue;
     }

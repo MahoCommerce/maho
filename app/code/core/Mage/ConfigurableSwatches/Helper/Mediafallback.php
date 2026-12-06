@@ -8,6 +8,15 @@
  * @package Mage_ConfigurableSwatches
  */
 
+/**
+ * The images that the swatches of a configurable product swap in, with these keys. An empty array when the product
+ * has no media gallery.
+ * - option_labels: by option label, the images of the configurable product for the label and the IDs of the children
+ *   that have the label. The IDs keep the type of getId(), see LabelMapping of Mage_Catalog_Model_Product.
+ * - option_products: the IDs of the children of each option, by option ID
+ * - small_image, base_image: the image of each child and of the configurable product, by product ID
+ * @phpstan-type ImagesFallback array{}|array{option_labels: array<int|string, array{configurable_product: array{small_image: string|false|null, base_image: string|false|null}, products: list<int|string>}>, option_products: array<int, list<int>>, small_image: array<int, string>, base_image: array<int, string>}
+ */
 class Mage_ConfigurableSwatches_Helper_Mediafallback extends Mage_Core_Helper_Abstract
 {
     public const string MEDIA_GALLERY_ATTRIBUTE_CODE = 'media_gallery';
@@ -21,10 +30,9 @@ class Mage_ConfigurableSwatches_Helper_Mediafallback extends Mage_Core_Helper_Ab
      * Depends on following product data:
      * - product must have children products attached
      *
-     * @param int $storeId
-     * @param bool $onlyListAttributes
+     * @param array<int, Mage_Catalog_Model_Product> $parentProducts
      */
-    public function attachProductChildrenAttributeMapping(array $parentProducts, $storeId, $onlyListAttributes = false): void
+    public function attachProductChildrenAttributeMapping(array $parentProducts, int $storeId, bool $onlyListAttributes = false): void
     {
         $listAttributeIds = Mage::helper('configurableswatches/productlist')->getSwatchAttributeIds();
         $swatchAttributeIds = $listAttributeIds;
@@ -38,7 +46,7 @@ class Mage_ConfigurableSwatches_Helper_Mediafallback extends Mage_Core_Helper_Ab
         $parentProductIds = [];
         /** @var Mage_Catalog_Model_Product $parentProduct */
         foreach ($parentProducts as $parentProduct) {
-            $parentProductIds[] = $parentProduct->getId();
+            $parentProductIds[] = (int) $parentProduct->getId();
         }
 
         $configAttributes = Mage::getResourceModel('configurableswatches/catalog_product_attribute_super_collection')
@@ -166,15 +174,15 @@ class Mage_ConfigurableSwatches_Helper_Mediafallback extends Mage_Core_Helper_Ab
      * - product must have media gallery attached which attaches and differentiates local images and child images
      * - product must have child products attached
      *
-     * @param array $imageTypes - image types to select for child products
+     * @param list<string> $imageTypes - image types to select for child products
      * @param bool $keepFrame not used since 26.11, the theme sets the fit
-     * @return array
+     * @return ImagesFallback
      */
     public function getConfigurableImagesFallbackArray(
         Mage_Catalog_Model_Product $product,
         array $imageTypes,
-        $keepFrame = false,
-    ) {
+        bool $keepFrame = false,
+    ): array {
         if (!$product->hasConfigurableImagesFallbackArray()) {
             $mapping = $product->getChildAttributeLabelMapping() ?? [];
             $mediaGallery = $product->getMediaGallery();
@@ -260,7 +268,7 @@ class Mage_ConfigurableSwatches_Helper_Mediafallback extends Mage_Core_Helper_Ab
             $product->setConfigurableImagesFallbackArray($array);
         }
 
-        return $product->getConfigurableImagesFallbackArray();
+        return $product->getConfigurableImagesFallbackArray() ?? [];
     }
 
     /**
@@ -272,9 +280,8 @@ class Mage_ConfigurableSwatches_Helper_Mediafallback extends Mage_Core_Helper_Ab
      * @param bool $keepFrame not used since 26.11, the theme sets the fit
      * @param string $image
      * @param bool $placeholder
-     * @return string|bool
      */
-    protected function _resizeProductImage($product, $type, $keepFrame, $image = null, $placeholder = false)
+    protected function _resizeProductImage($product, $type, $keepFrame, $image = null, $placeholder = false): string|false
     {
         $hasImage = $product->getImage() && $product->getImage() != 'no_selection';
         if ($image == 'no_selection') {
@@ -320,9 +327,9 @@ class Mage_ConfigurableSwatches_Helper_Mediafallback extends Mage_Core_Helper_Ab
     /**
      * For given product set, attach media_gallery attribute values.
      *
-     * @param int $storeId
+     * @param array<int, Mage_Catalog_Model_Product> $products
      */
-    public function attachGallerySetToCollection(array $products, $storeId): void
+    public function attachGallerySetToCollection(array $products, int $storeId): void
     {
         $productIds = [];
         /** @var Mage_Catalog_Model_Product $product */
@@ -383,9 +390,9 @@ class Mage_ConfigurableSwatches_Helper_Mediafallback extends Mage_Core_Helper_Ab
      * Determines which product attributes should be selected
      * when children products are attached to parent products
      *
-     * @return array
+     * @return list<string>
      */
-    protected function _getChildrenProductsAttributes()
+    protected function _getChildrenProductsAttributes(): array
     {
         $attributes = ['image', 'image_label'];
         foreach (Mage::helper('configurableswatches/productlist')->getSwatchAttributeIds() as $attributeId) {
@@ -401,14 +408,13 @@ class Mage_ConfigurableSwatches_Helper_Mediafallback extends Mage_Core_Helper_Ab
      * Attaches children product to each product via
      * ->setChildrenProducts()
      *
-     * @param int $storeId
+     * @param array<int, Mage_Catalog_Model_Product> $products
      */
-    public function attachChildrenProducts(array $products, $storeId): void
+    public function attachChildrenProducts(array $products, int $storeId): void
     {
         $productIds = [];
-        /** @var Mage_Catalog_Model_Product $product */
         foreach ($products as $product) {
-            $productIds[] = $product->getId();
+            $productIds[] = (int) $product->getId();
         }
 
         $collection = Mage::getResourceModel(

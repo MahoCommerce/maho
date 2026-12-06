@@ -16,14 +16,10 @@ class Mage_Catalog_Model_Product_Option_Type_Text extends Mage_Catalog_Model_Pro
     }
 
     /**
-     * Validate user input for option
-     *
      * @throws Mage_Core_Exception
-     * @param array $values All product option values, i.e. array (option_id => mixed, option_id => mixed...)
-     * @return $this
      */
     #[\Override]
-    public function validateUserValue($values)
+    public function validateUserValue(mixed $values): static
     {
         parent::validateUserValue($values);
 
@@ -53,7 +49,7 @@ class Mage_Catalog_Model_Product_Option_Type_Text extends Mage_Catalog_Model_Pro
      * @return string|null Prepared option value
      */
     #[\Override]
-    public function prepareForCart()
+    public function prepareForCart(): ?string
     {
         if ($this->getIsValid() && $this->getUserValue() !== '') {
             return $this->getUserValue();

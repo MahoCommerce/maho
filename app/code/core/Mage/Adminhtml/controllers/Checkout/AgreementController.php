@@ -126,10 +126,8 @@ class Mage_Adminhtml_Checkout_AgreementController extends Mage_Adminhtml_Control
 
     /**
      * Initialize action
-     *
-     * @return Mage_Adminhtml_Controller_Action
      */
-    protected function _initAction()
+    protected function _initAction(): static
     {
         $this->loadLayout()
             ->_setActiveMenu('sales/checkoutagreement')

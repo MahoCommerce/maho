@@ -44,7 +44,7 @@ abstract class Mage_Rule_Model_Resource_Abstract extends Mage_Core_Model_Resourc
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $object)
+    protected function _beforeSave(Mage_Core_Model_Abstract $object): static
     {
         $object->setFromDate($object->getFromDate() ?: null);
         $object->setToDate($object->getToDate() ?: null);
@@ -62,9 +62,8 @@ abstract class Mage_Rule_Model_Resource_Abstract extends Mage_Core_Model_Resourc
      * @param bool $deleteOldResults
      *
      * @throws Exception
-     * @return Mage_Rule_Model_Resource_Abstract
      */
-    public function bindRuleToEntity($ruleIds, $entityIds, $entityType, $deleteOldResults = true)
+    public function bindRuleToEntity($ruleIds, $entityIds, $entityType, $deleteOldResults = true): Mage_Rule_Model_Resource_Abstract
     {
         if (empty($ruleIds) || empty($entityIds)) {
             return $this;
@@ -133,10 +132,8 @@ abstract class Mage_Rule_Model_Resource_Abstract extends Mage_Core_Model_Resourc
      * @param array<int|string>|int|string $ruleIds
      * @param array<int|string>|int|string $entityIds
      * @param string $entityType
-     *
-     * @return Mage_Rule_Model_Resource_Abstract
      */
-    public function unbindRuleFromEntity($ruleIds, $entityIds, $entityType)
+    public function unbindRuleFromEntity($ruleIds, $entityIds, $entityType): Mage_Rule_Model_Resource_Abstract
     {
         $writeAdapter = $this->_getWriteAdapter();
         $entityInfo = $this->_getAssociatedEntityInfo($entityType);

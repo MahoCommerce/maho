@@ -8,6 +8,9 @@
  * @package Mage_CatalogInventory
  */
 
+/**
+ * @phpstan-type QtyRow array{customer_group_id: int|string, min_sale_qty: scalar|null}
+ */
 class Mage_CatalogInventory_Helper_Minsaleqty extends Mage_Core_Helper_Abstract
 {
     #[\Override]
@@ -17,9 +20,8 @@ class Mage_CatalogInventory_Helper_Minsaleqty extends Mage_Core_Helper_Abstract
      * Retrieve fixed qty value
      *
      * @param mixed $qty
-     * @return float|null
      */
-    protected function _fixQty($qty)
+    protected function _fixQty($qty): ?float
     {
         return (empty($qty) ? null : (float) $qty);
     }
@@ -28,9 +30,8 @@ class Mage_CatalogInventory_Helper_Minsaleqty extends Mage_Core_Helper_Abstract
      * Generate a storable representation of a value
      *
      * @param mixed $value
-     * @return string
      */
-    protected function _serializeValue($value)
+    protected function _serializeValue($value): string
     {
         if (is_numeric($value)) {
             $data = (float) $value;
@@ -54,48 +55,55 @@ class Mage_CatalogInventory_Helper_Minsaleqty extends Mage_Core_Helper_Abstract
     /**
      * Create a value from a storable representation
      *
-     * @param mixed $value
-     * @return array
+     * @return array<int|string, scalar|null>
      */
-    protected function _unserializeValue($value)
+    protected function _unserializeValue(string $value): array
     {
         if (is_numeric($value)) {
             return [
                 Mage_Customer_Model_Group::CUST_GROUP_ALL => $this->_fixQty($value),
             ];
         }
-        if (is_string($value) && !empty($value)) {
-            try {
-                return Mage::helper('core/unserializeArray')->unserialize($value);
-            } catch (Exception) {
-                return [];
-            }
-        } else {
+        if ($value === '') {
             return [];
         }
+        try {
+            $result = Mage::helper('core/unserializeArray')->unserialize($value);
+        } catch (Exception) {
+            return [];
+        }
+        if (!is_array($result)) {
+            return [];
+        }
+        if ($this->_isEncodedArrayFieldValue($result)) {
+            return $this->_decodeArrayFieldValue($result);
+        }
+        return array_filter($result, fn($qty) => $qty === null || is_scalar($qty));
     }
 
     /**
      * Check whether value is in form retrieved by _encodeArrayFieldValue()
      *
      * @param mixed $value
-     * @return bool
      */
-    protected function _isEncodedArrayFieldValue($value)
+    protected function _isEncodedArrayFieldValue($value): bool
     {
         if (!is_array($value)) {
             return false;
         }
         unset($value['__empty']);
-        return array_all($value, fn($row) => !(!is_array($row) || !array_key_exists('customer_group_id', $row) || !array_key_exists('min_sale_qty', $row)));
+        return array_all($value, fn($row) => is_array($row)
+            && array_key_exists('customer_group_id', $row) && (is_int($row['customer_group_id']) || is_string($row['customer_group_id']))
+            && array_key_exists('min_sale_qty', $row) && ($row['min_sale_qty'] === null || is_scalar($row['min_sale_qty'])));
     }
 
     /**
      * Encode value to be used in Mage_Adminhtml_Block_System_Config_Form_Field_Array_Abstract
      *
-     * @return array
+     * @param array<int|string, scalar|null> $value
+     * @return array<string, array{customer_group_id: int|string, min_sale_qty: ?float}>
      */
-    protected function _encodeArrayFieldValue(array $value)
+    protected function _encodeArrayFieldValue(array $value): array
     {
         $result = [];
         foreach ($value as $groupId => $qty) {
@@ -111,19 +119,17 @@ class Mage_CatalogInventory_Helper_Minsaleqty extends Mage_Core_Helper_Abstract
     /**
      * Decode value from used in Mage_Adminhtml_Block_System_Config_Form_Field_Array_Abstract
      *
-     * @return array
+     * @param array<array-key, QtyRow|string> $value rows that _isEncodedArrayFieldValue() accepts
+     * @return array<int|string, ?float>
      */
-    protected function _decodeArrayFieldValue(array $value)
+    protected function _decodeArrayFieldValue(array $value): array
     {
         $result = [];
         unset($value['__empty']);
-        foreach ($value as $_id => $row) {
-            if (!is_array($row) || !array_key_exists('customer_group_id', $row) || !array_key_exists('min_sale_qty', $row)) {
-                continue;
+        foreach ($value as $row) {
+            if (is_array($row)) {
+                $result[$row['customer_group_id']] = $this->_fixQty($row['min_sale_qty']);
             }
-            $groupId = $row['customer_group_id'];
-            $qty = $this->_fixQty($row['min_sale_qty']);
-            $result[$groupId] = $qty;
         }
         return $result;
     }
@@ -133,49 +139,30 @@ class Mage_CatalogInventory_Helper_Minsaleqty extends Mage_Core_Helper_Abstract
      *
      * @param int $customerGroupId
      * @param mixed $store
-     * @return float|null
      */
-    public function getConfigValue($customerGroupId, $store = null)
+    public function getConfigValue($customerGroupId, $store = null): ?float
     {
-        $value = Mage::getStoreConfig(Mage_CatalogInventory_Model_Stock_Item::XML_PATH_MIN_SALE_QTY, $store);
-        $value = $this->_unserializeValue($value);
-        if ($this->_isEncodedArrayFieldValue($value)) {
-            $value = $this->_decodeArrayFieldValue($value);
-        }
-        $result = null;
-        foreach ($value as $groupId => $qty) {
-            if ($groupId == $customerGroupId) {
-                $result = $qty;
-                break;
-            } elseif ($groupId == Mage_Customer_Model_Group::CUST_GROUP_ALL) {
-                $result = $qty;
-            }
-        }
-        return $this->_fixQty($result);
+        $value = $this->_unserializeValue((string) Mage::getStoreConfig(Mage_CatalogInventory_Model_Stock_Item::XML_PATH_MIN_SALE_QTY, $store));
+        $groupId = array_key_exists($customerGroupId, $value) ? $customerGroupId : Mage_Customer_Model_Group::CUST_GROUP_ALL;
+        return $this->_fixQty($value[$groupId] ?? null);
     }
 
     /**
      * Make value readable by Mage_Adminhtml_Block_System_Config_Form_Field_Array_Abstract
      *
-     * @param mixed $value
-     * @return array
+     * @return array<string, array{customer_group_id: int|string, min_sale_qty: ?float}>
      */
-    public function makeArrayFieldValue($value)
+    public function makeArrayFieldValue(string $value): array
     {
-        $value = $this->_unserializeValue($value);
-        if (!$this->_isEncodedArrayFieldValue($value)) {
-            $value = $this->_encodeArrayFieldValue($value);
-        }
-        return $value;
+        return $this->_encodeArrayFieldValue($this->_unserializeValue($value));
     }
 
     /**
      * Make value ready for store
      *
      * @param mixed $value
-     * @return string
      */
-    public function makeStorableArrayFieldValue($value)
+    public function makeStorableArrayFieldValue($value): string
     {
         if ($this->_isEncodedArrayFieldValue($value)) {
             $value = $this->_decodeArrayFieldValue($value);

@@ -8,8 +8,13 @@
  * @package Mage_ImportExport
  */
 
+declare(strict_types=1);
+
 class Mage_ImportExport_Model_Source_Export_Entity
 {
+    /**
+     * @return list<array{value: string, label: string}>
+     */
     public function toOptionArray(): array
     {
         return Mage_ImportExport_Model_Config::getModelsComboOptions(

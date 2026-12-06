@@ -95,9 +95,8 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Set extends Mage_Core_Model_Resou
      *
      * @param Mage_Eav_Model_Entity_Attribute_Set $object
      * @param string $attributeSetName
-     * @return bool
      */
-    public function validate($object, $attributeSetName)
+    public function validate($object, $attributeSetName): bool
     {
         $adapter = $this->_getReadAdapter();
         $bind = [
@@ -124,7 +123,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Set extends Mage_Core_Model_Resou
      * @param int|null $setId
      * @return array<int|string, AttributeSetInfo> The set info by attribute ID
      */
-    public function getSetInfo(array $attributeIds = [], $setId = null)
+    public function getSetInfo(array $attributeIds = [], $setId = null): array
     {
         $adapter = $this->_getReadAdapter();
         $setInfo = [];

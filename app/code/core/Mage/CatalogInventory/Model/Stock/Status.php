@@ -17,6 +17,7 @@ declare(strict_types=1);
  *
  * @method Mage_CatalogInventory_Model_Resource_Stock_Status _getResource()
  * @method Mage_CatalogInventory_Model_Resource_Stock_Status getResource()
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  */
 class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
 {
@@ -26,16 +27,16 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
     /**
      * Product Type Instances cache
      *
-     * @var array|null
+     * @var array<string, Mage_Catalog_Model_Product_Type_Abstract>|null
      */
-    protected $_productTypes;
+    protected ?array $_productTypes = null;
 
     /**
      * Websites cache
      *
-     * @var array|null
+     * @var array<int|string, DbValue>|null
      */
-    protected $_websites;
+    protected ?array $_websites = null;
 
     /**
      * Init resource model
@@ -73,7 +74,7 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
      * @param string $productType
      * @return Mage_Catalog_Model_Product_Type_Abstract|false
      */
-    public function getProductTypeInstance($productType)
+    public function getProductTypeInstance($productType): Mage_Catalog_Model_Product_Type_Abstract|false
     {
         $types = $this->getProductTypeInstances();
         return $types[$productType] ?? false;
@@ -83,9 +84,9 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
      * Retrieve website models
      *
      * @param string|int|null $websiteId
-     * @return array
+     * @return array<int|string, DbValue>
      */
-    public function getWebsites($websiteId = null)
+    public function getWebsites($websiteId = null): array
     {
         $this->_websites ??= $this->getResource()->getWebsiteStores();
 
@@ -111,30 +112,24 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve Catalog Product Status Model
-     *
-     * @return Mage_Catalog_Model_Product_Status
      */
-    public function getProductStatusModel()
+    public function getProductStatusModel(): Mage_Catalog_Model_Product_Status
     {
         return Mage::getSingleton('catalog/product_status');
     }
 
     /**
      * Retrieve CatalogInventory empty Stock Item model
-     *
-     * @return Mage_CatalogInventory_Model_Stock_Item
      */
-    public function getStockItemModel()
+    public function getStockItemModel(): Mage_CatalogInventory_Model_Stock_Item
     {
         return Mage::getModel('cataloginventory/stock_item');
     }
 
     /**
      * Retrieve Product Status Enabled Constant
-     *
-     * @return int
      */
-    public function getProductStatusEnabled()
+    public function getProductStatusEnabled(): int
     {
         return Mage_Catalog_Model_Product_Status::STATUS_ENABLED;
     }
@@ -144,7 +139,7 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function changeItemStatus(Mage_CatalogInventory_Model_Stock_Item $item)
+    public function changeItemStatus(Mage_CatalogInventory_Model_Stock_Item $item): static
     {
         $productId  = (int) $item->getProductId();
         if (!$productType = $item->getProductTypeId()) {
@@ -167,7 +162,7 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
      * @param bool|int|null $stockStatus
      * @return $this
      */
-    public function assignProduct(Mage_Catalog_Model_Product $product, $stockId = 1, $stockStatus = null)
+    public function assignProduct(Mage_Catalog_Model_Product $product, $stockId = 1, $stockStatus = null): static
     {
         if (is_null($stockStatus)) {
             $productId = $product->getId();
@@ -189,7 +184,7 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
      * @param int $websiteId
      * @return $this
      */
-    public function rebuild($websiteId = null)
+    public function rebuild($websiteId = null): static
     {
         $lastProductId = 0;
         while (true) {
@@ -248,7 +243,7 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
         $status = self::STATUS_IN_STOCK,
         $stockId = 1,
         $websiteId = null,
-    ) {
+    ): static {
         if ($status == self::STATUS_OUT_OF_STOCK) {
             $this->saveProductStatus($productId, $status, $qty, $stockId, $websiteId);
             return $this;
@@ -271,11 +266,12 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
             foreach ($requiredChildrenIds as $groupedChildrenIds) {
                 $childrenIds = array_merge($childrenIds, $groupedChildrenIds);
             }
+            $childrenIds = array_map(intval(...), $childrenIds);
             $childrenWebsites = Mage::getSingleton('catalog/product_website')
                 ->getWebsites($childrenIds);
             foreach ($websites as $websiteId => $storeId) {
                 $childrenStatus = $this->getProductStatusModel()
-                    ->getProductStatus($childrenIds, $storeId);
+                    ->getProductStatus($childrenIds, (int) $storeId);
                 $childrenStock  = $this->getProductStatus($childrenIds, $websiteId, $stockId);
 
                 $websiteStatus = $statuses[$websiteId];
@@ -352,7 +348,7 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
      * @param int|null $websiteId
      * @return $this
      */
-    public function saveProductStatus($productId, $status, $qty = 0, $stockId = 1, $websiteId = null)
+    public function saveProductStatus($productId, $status, $qty = 0, $stockId = 1, $websiteId = null): static
     {
         $this->getResource()->saveProductStatus($this, $productId, $status, $qty, $stockId, $websiteId);
         return $this;
@@ -361,12 +357,12 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
     /**
      * Retrieve Product(s) status
      *
-     * @param int|array $productIds
+     * @param int|string|array<int|string> $productIds
      * @param int $websiteId
      * @param int $stockId
-     * @return array
+     * @return array<int|string, DbValue>
      */
-    public function getProductStatus($productIds, $websiteId, $stockId = 1)
+    public function getProductStatus($productIds, $websiteId, $stockId = 1): array
     {
         return $this->getResource()->getProductStatus($productIds, $websiteId, $stockId);
     }
@@ -374,12 +370,12 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
     /**
      * Retrieve Product(s) Data array
      *
-     * @param int|array $productIds
+     * @param int|string|array<int|string> $productIds
      * @param int $websiteId
      * @param int $stockId
-     * @return array
+     * @return array<int|string, array<string, DbValue>>
      */
-    public function getProductData($productIds, $websiteId, $stockId = 1)
+    public function getProductData($productIds, $websiteId, $stockId = 1): array
     {
         return $this->getResource()->getProductData($productIds, $websiteId, $stockId);
     }
@@ -400,10 +396,10 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
      * Retrieve Products Type as array
      * Return array as key product_id, value type
      *
-     * @param array|int $productIds
-     * @return array
+     * @param int|string|array<int|string> $productIds
+     * @return array<int|string, DbValue>
      */
-    public function getProductsType($productIds)
+    public function getProductsType($productIds): array
     {
         return $this->getResource()->getProductsType($productIds);
     }
@@ -414,9 +410,8 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
      * @param   Mage_Catalog_Model_Resource_Product_Collection $productCollection
      * @param   int|null $websiteId
      * @param   int|null $stockId
-     * @return  Mage_CatalogInventory_Model_Stock_Status
      */
-    public function addStockStatusToProducts($productCollection, $websiteId = null, $stockId = null)
+    public function addStockStatusToProducts($productCollection, $websiteId = null, $stockId = null): static
     {
         $stockId ??= Mage_CatalogInventory_Model_Stock::DEFAULT_STOCK_ID;
         if ($websiteId === null) {
@@ -454,7 +449,7 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function addStockStatusToSelect(\Maho\Db\Select $select, Mage_Core_Model_Website $website)
+    public function addStockStatusToSelect(\Maho\Db\Select $select, Mage_Core_Model_Website $website): static
     {
         $this->_getResource()->addStockStatusToSelect($select, $website);
         return $this;
@@ -467,7 +462,7 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
      * @param string|Maho\Db\Expr $websiteField
      * @return $this
      */
-    public function prepareCatalogProductIndexSelect(\Maho\Db\Select $select, $entityField, $websiteField)
+    public function prepareCatalogProductIndexSelect(\Maho\Db\Select $select, $entityField, $websiteField): static
     {
         if (Mage::helper('cataloginventory')->isShowOutOfStock()) {
             return $this;
@@ -484,7 +479,7 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
      * @param Mage_Catalog_Model_Resource_Product_Collection $collection
      * @return $this
      */
-    public function addIsInStockFilterToCollection($collection)
+    public function addIsInStockFilterToCollection($collection): static
     {
         $this->_getResource()->addIsInStockFilterToCollection($collection);
         return $this;

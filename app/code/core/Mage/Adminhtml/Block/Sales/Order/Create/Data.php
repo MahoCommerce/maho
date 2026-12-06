@@ -13,9 +13,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Data extends Mage_Adminhtml_Block_
     /**
      * Retrieve available currency codes
      *
-     * @return array
+     * @return list<string>
      */
-    public function getAvailableCurrencies()
+    public function getAvailableCurrencies(): array
     {
         // The order's store, not the admin store
         $store = $this->getStore();
@@ -46,9 +46,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Data extends Mage_Adminhtml_Block_
      * Retrieve curency symbol by code
      *
      * @param   string $code
-     * @return  string
      */
-    public function getCurrencySymbol($code)
+    public function getCurrencySymbol($code): string
     {
         return Mage::app()->getLocale()->getCurrencySymbol($code);
     }

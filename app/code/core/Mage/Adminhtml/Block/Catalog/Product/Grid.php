@@ -36,7 +36,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Grid extends Mage_Adminhtml_Block_Wid
     }
 
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         $store = $this->_getStore();
         $collection = Mage::getModel('catalog/product')->getCollection()
@@ -234,10 +234,10 @@ class Mage_Adminhtml_Block_Catalog_Product_Grid extends Mage_Adminhtml_Block_Wid
                 'renderer' => 'adminhtml/widget_grid_column_renderer_iconoptions',
                 'filter' => 'adminhtml/widget_grid_column_filter_iconoptions',
                 'icons' => [
-                    Mage_Catalog_Model_Product_Visibility::VISIBILITY_NOT_VISIBLE => 'eye-off',
-                    Mage_Catalog_Model_Product_Visibility::VISIBILITY_IN_CATALOG  => 'layout-grid',
-                    Mage_Catalog_Model_Product_Visibility::VISIBILITY_IN_SEARCH   => 'search',
-                    Mage_Catalog_Model_Product_Visibility::VISIBILITY_BOTH        => ['layout-grid', 'search'],
+                    Mage_Catalog_Model_Product_Visibility::VISIBILITY_NOT_VISIBLE => ['icons' => ['eye-off']],
+                    Mage_Catalog_Model_Product_Visibility::VISIBILITY_IN_CATALOG  => ['icons' => ['layout-grid']],
+                    Mage_Catalog_Model_Product_Visibility::VISIBILITY_IN_SEARCH   => ['icons' => ['search']],
+                    Mage_Catalog_Model_Product_Visibility::VISIBILITY_BOTH        => ['icons' => ['layout-grid', 'search']],
                 ],
             ],
         );
@@ -254,8 +254,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Grid extends Mage_Adminhtml_Block_Wid
                 'renderer' => 'adminhtml/widget_grid_column_renderer_iconoptions',
                 'filter' => 'adminhtml/widget_grid_column_filter_iconoptions',
                 'icons' => [
-                    Mage_Catalog_Model_Product_Status::STATUS_ENABLED  => ['icon' => 'circle', 'variant' => 'filled', 'class' => 'grid-icon-value--on'],
-                    Mage_Catalog_Model_Product_Status::STATUS_DISABLED => ['icon' => 'circle', 'variant' => 'filled', 'class' => 'grid-icon-value--off'],
+                    Mage_Catalog_Model_Product_Status::STATUS_ENABLED  => ['icons' => ['circle'], 'variant' => 'filled', 'class' => 'grid-icon-value--on'],
+                    Mage_Catalog_Model_Product_Status::STATUS_DISABLED => ['icons' => ['circle'], 'variant' => 'filled', 'class' => 'grid-icon-value--off'],
                 ],
             ],
         );
@@ -307,7 +307,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Grid extends Mage_Adminhtml_Block_Wid
      * @return $this
      */
     #[\Override]
-    protected function _prepareMassaction()
+    protected function _prepareMassaction(): static
     {
         $this->setMassactionIdField('entity_id');
         $this->getMassactionBlock()->setFormFieldName('product');
@@ -365,11 +365,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Grid extends Mage_Adminhtml_Block_Wid
         return $this;
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getGridUrl()
+    public function getGridUrl(): string
     {
         return $this->getUrl('*/*/grid', ['_current' => true]);
     }

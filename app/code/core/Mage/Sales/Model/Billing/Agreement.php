@@ -23,9 +23,9 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
     /**
      * Related agreement orders
      *
-     * @var array
+     * @var list<int|Mage_Sales_Model_Order>
      */
-    protected $_relatedOrders = [];
+    protected array $_relatedOrders = [];
 
     /**
      * Init model
@@ -85,8 +85,7 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
     #[\Override]
     public function initToken(): ?string
     {
-        $this->getPaymentMethodInstance()
-            ->initBillingAgreementToken($this);
+        $this->_getAgreementMethod()->initBillingAgreementToken($this);
         return $this->getRedirectUrl();
     }
 
@@ -97,8 +96,7 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
     #[\Override]
     public function verifyToken(): static
     {
-        $this->getPaymentMethodInstance()
-            ->getBillingAgreementTokenInfo();
+        $this->_getAgreementMethod()->getBillingAgreementTokenInfo($this);
         return $this;
     }
 
@@ -106,9 +104,8 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
      * Check for permissions
      *
      * @param int $customerIdSession
-     * @return bool
      */
-    public function canPerformAction($customerIdSession)
+    public function canPerformAction($customerIdSession): bool
     {
         // Get the customer id from billing agreement and compare to logged in customer id
         return (int) $this->getCustomerId() === (int) $customerIdSession;
@@ -122,14 +119,13 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
     {
         $this->verifyToken();
 
-        $paymentMethodInstance = $this->getPaymentMethodInstance()
-            ->placeBillingAgreement($this);
+        $this->_getAgreementMethod()->placeBillingAgreement($this);
 
         $this->setCustomerId($this->getCustomer()->getId())
             ->setMethodCode($this->getMethodCode())
             ->setReferenceId($this->getBillingAgreementId())
             ->setStatus(self::STATUS_ACTIVE)
-            ->setAgreementLabel($paymentMethodInstance->getTitle())
+            ->setAgreementLabel($this->getPaymentMethodInstance()->getTitle())
             ->save();
         return $this;
     }
@@ -141,16 +137,26 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
     public function cancel(): static
     {
         $this->setStatus(self::STATUS_CANCELED);
-        $this->getPaymentMethodInstance()->updateBillingAgreementStatus($this);
+        $this->_getAgreementMethod()->updateBillingAgreementStatus($this);
         return $this->save();
     }
 
     /**
-     * Check whether can cancel billing agreement
-     *
-     * @return bool
+     * Return the payment method of the agreement. Throw a LogicException when the method does not manage billing agreements.
      */
-    public function canCancel()
+    protected function _getAgreementMethod(): Mage_Payment_Model_Billing_Agreement_MethodInterface
+    {
+        $method = $this->getPaymentMethodInstance();
+        if (!$method instanceof Mage_Payment_Model_Billing_Agreement_MethodInterface) {
+            throw new LogicException(sprintf('The payment method "%s" does not manage billing agreements.', $this->getMethodCode()));
+        }
+        return $method;
+    }
+
+    /**
+     * Check whether can cancel billing agreement
+     */
+    public function canCancel(): bool
     {
         return ($this->getStatus() != self::STATUS_CANCELED);
     }
@@ -158,9 +164,9 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
     /**
      * Retrieve billing agreement statuses array
      *
-     * @return array
+     * @return array<string, string>
      */
-    public function getStatusesArray()
+    public function getStatusesArray(): array
     {
         return [
             self::STATUS_ACTIVE     => Mage::helper('sales')->__('Active'),
@@ -170,11 +176,9 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
 
     /**
      * Validate data
-     *
-     * @return bool
      */
     #[\Override]
-    public function isValid()
+    public function isValid(): bool
     {
         $result = parent::isValid();
         if (!$this->getCustomerId()) {
@@ -195,7 +199,7 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
      *
      * @return $this
      */
-    public function importOrderPayment(Mage_Sales_Model_Order_Payment $payment)
+    public function importOrderPayment(Mage_Sales_Model_Order_Payment $payment): static
     {
         $baData = $payment->getBillingAgreementData();
 
@@ -216,9 +220,8 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
      * Retrieve available customer Billing Agreements
      *
      * @param int $customerId
-     * @return Mage_Sales_Model_Resource_Billing_Agreement_Collection
      */
-    public function getAvailableCustomerBillingAgreements($customerId)
+    public function getAvailableCustomerBillingAgreements($customerId): Mage_Sales_Model_Resource_Billing_Agreement_Collection
     {
         $collection = Mage::getResourceModel('sales/billing_agreement_collection');
         $collection->addFieldToFilter('customer_id', $customerId)
@@ -231,9 +234,8 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
      * Check whether need to create billing agreement for customer
      *
      * @param int $customerId
-     * @return bool
      */
-    public function needToCreateForCustomer($customerId)
+    public function needToCreateForCustomer($customerId): bool
     {
         return $customerId ? count($this->getAvailableCustomerBillingAgreements($customerId)) == 0 : false;
     }
@@ -244,7 +246,7 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
      * @param int|Mage_Sales_Model_Order $orderId
      * @return $this
      */
-    public function addOrderRelation($orderId)
+    public function addOrderRelation($orderId): static
     {
         $this->_relatedOrders[] = $orderId;
         return $this;

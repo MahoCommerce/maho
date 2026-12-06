@@ -34,7 +34,7 @@ class Mage_ImportExport_Adminhtml_ExportController extends Mage_Adminhtml_Contro
      *
      * @return $this
      */
-    protected function _initAction()
+    protected function _initAction(): static
     {
         $this
             ->_title($this->__('Import/Export'))
@@ -55,7 +55,11 @@ class Mage_ImportExport_Adminhtml_ExportController extends Mage_Adminhtml_Contro
             try {
                 /** @var Mage_ImportExport_Model_Export $model */
                 $model = Mage::getModel('importexport/export');
-                $model->setData($this->getRequest()->getParams())
+                $params = $this->getRequest()->getParams();
+                if (isset($params[Mage_ImportExport_Model_Export::FILTER_ELEMENT_SKIP])) {
+                    $params[Mage_ImportExport_Model_Export::FILTER_ELEMENT_SKIP] = array_values(array_map(intval(...), (array) $params[Mage_ImportExport_Model_Export::FILTER_ELEMENT_SKIP]));
+                }
+                $model->setData($params)
                     ->queueExport(Mage::helper('adminnotification')->getCurrentAdminUserId());
                 $this->_getSession()->addSuccess(
                     $this->__('The export will run in the background. A message in the notifications tells you when the file is ready.'),

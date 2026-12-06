@@ -87,7 +87,7 @@ class Mage_Adminhtml_Block_Tag_Grid_Pending extends Mage_Adminhtml_Block_Widget_
     protected function _addColumnFilterToCollection(Mage_Adminhtml_Block_Widget_Grid_Column $column): static
     {
         if ($column->getIndex() === 'stores') {
-            $this->getCollection()->addStoreFilter($column->getFilter()->getCondition(), false);
+            $this->getCollection()->addStoreFilter((int) $column->getFilter()->getValue(), false);
         } else {
             parent::_addColumnFilterToCollection($column);
         }
@@ -99,7 +99,7 @@ class Mage_Adminhtml_Block_Tag_Grid_Pending extends Mage_Adminhtml_Block_Widget_
      * @return $this
      */
     #[\Override]
-    protected function _prepareMassaction()
+    protected function _prepareMassaction(): static
     {
         $this->setMassactionIdField('tag_id');
         $this->getMassactionBlock()->setFormFieldName('tag');
@@ -134,11 +134,9 @@ class Mage_Adminhtml_Block_Tag_Grid_Pending extends Mage_Adminhtml_Block_Widget_
 
     /**
      * Retrieves Grid Url
-     *
-     * @return string
      */
     #[\Override]
-    public function getGridUrl()
+    public function getGridUrl(): string
     {
         return $this->getUrl('*/tag/ajaxPendingGrid', ['_current' => true]);
     }

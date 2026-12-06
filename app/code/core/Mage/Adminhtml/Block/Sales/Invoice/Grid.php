@@ -23,10 +23,8 @@ class Mage_Adminhtml_Block_Sales_Invoice_Grid extends Mage_Adminhtml_Block_Widge
 
     /**
      * Retrieve collection class
-     *
-     * @return string
      */
-    protected function _getCollectionClass()
+    protected function _getCollectionClass(): string
     {
         return 'sales/order_invoice_grid_collection';
     }
@@ -119,7 +117,7 @@ class Mage_Adminhtml_Block_Sales_Invoice_Grid extends Mage_Adminhtml_Block_Widge
      * @return $this
      */
     #[\Override]
-    protected function _prepareMassaction()
+    protected function _prepareMassaction(): static
     {
         $this->setMassactionIdField('entity_id');
         $this->getMassactionBlock()->setFormFieldName('invoice_ids');
@@ -143,11 +141,8 @@ class Mage_Adminhtml_Block_Sales_Invoice_Grid extends Mage_Adminhtml_Block_Widge
         return '';
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getGridUrl()
+    public function getGridUrl(): string
     {
         return $this->getUrl('*/*/grid', ['_current' => true]);
     }

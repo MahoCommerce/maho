@@ -6,6 +6,9 @@
  * @package Mage_Payment
  */
 
+/**
+ * @phpstan-import-type SourceOption from Mage_Eav_Model_Entity_Attribute_Source_Interface
+ */
 class Mage_Payment_Model_Restriction_Rule_Condition_Customer extends Mage_Rule_Model_Condition_Abstract
 {
     public function __construct()
@@ -22,7 +25,7 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Customer extends Mage_Rule_M
      * @return $this
      */
     #[\Override]
-    public function loadAttributeOptions()
+    public function loadAttributeOptions(): static
     {
         $attributes = [
             'group_id' => Mage::helper('payment')->__('Customer Group'),
@@ -94,8 +97,8 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Customer extends Mage_Rule_M
                 'group_id' => Mage::getModel('adminhtml/system_config_source_customer_group')
                     ->toOptionArray(),
                 'gender' => [
-                    ['value' => '1', 'label' => Mage::helper('customer')->__('Male')],
-                    ['value' => '2', 'label' => Mage::helper('customer')->__('Female')],
+                    ['value' => '1', 'label' => Mage::helper('payment')->__('Male')],
+                    ['value' => '2', 'label' => Mage::helper('payment')->__('Female')],
                 ],
                 'is_active' => [
                     ['value' => '1', 'label' => Mage::helper('customer')->__('Active')],
@@ -127,6 +130,8 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Customer extends Mage_Rule_M
 
     /**
      * Get select options for customer attribute
+     *
+     * @return list<SourceOption>
      */
     protected function _getAttributeSelectOptions(): array
     {

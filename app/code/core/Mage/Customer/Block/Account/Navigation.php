@@ -11,9 +11,9 @@
 class Mage_Customer_Block_Account_Navigation extends Mage_Core_Block_Template
 {
     /**
-     * @var array
+     * @var array<string, \Maho\DataObject>
      */
-    protected $_links = [];
+    protected array $_links = [];
 
     /**
      * @var false|string
@@ -21,13 +21,9 @@ class Mage_Customer_Block_Account_Navigation extends Mage_Core_Block_Template
     protected $_activeLink = false;
 
     /**
-     * @param string $name
-     * @param string $path
-     * @param string $label
-     * @param array $urlParams
-     * @return $this
+     * @param array<string, mixed> $urlParams
      */
-    public function addLink($name, $path, $label, $urlParams = [])
+    public function addLink(string $name, string $path, string $label, $urlParams = []): static
     {
         $this->_links[$name] = new \Maho\DataObject([
             'name' => $name,
@@ -44,7 +40,7 @@ class Mage_Customer_Block_Account_Navigation extends Mage_Core_Block_Template
      * @param string $name Name of the link
      * @return $this
      */
-    public function removeLink($name)
+    public function removeLink($name): static
     {
         if (isset($this->_links[$name])) {
             unset($this->_links[$name]);
@@ -56,25 +52,24 @@ class Mage_Customer_Block_Account_Navigation extends Mage_Core_Block_Template
      * @param string $path
      * @return $this
      */
-    public function setActive($path)
+    public function setActive($path): static
     {
         $this->_activeLink = $this->_completePath($path);
         return $this;
     }
 
     /**
-     * @return array
+     * @return array<string, \Maho\DataObject>
      */
-    public function getLinks()
+    public function getLinks(): array
     {
         return $this->_links;
     }
 
     /**
      * @param \Maho\DataObject $link
-     * @return bool
      */
-    public function isActive($link)
+    public function isActive($link): bool
     {
         if (empty($this->_activeLink)) {
             $this->_activeLink = $this->getAction()->getFullActionName('/');
@@ -87,9 +82,8 @@ class Mage_Customer_Block_Account_Navigation extends Mage_Core_Block_Template
 
     /**
      * @param string $path
-     * @return string
      */
-    protected function _completePath($path)
+    protected function _completePath($path): string
     {
         $path = rtrim($path, '/');
         switch (count(explode('/', $path))) {

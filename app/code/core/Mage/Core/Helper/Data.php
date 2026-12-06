@@ -64,6 +64,7 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
      */
     protected $_encryptor = null;
 
+    /** @var list<string> */
     protected array $_allowedFormats = [
         Mage_Core_Model_Locale::FORMAT_TYPE_FULL,
         Mage_Core_Model_Locale::FORMAT_TYPE_LONG,
@@ -175,9 +176,8 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
      * @param   string|int|DateTimeInterface|null   $date If empty, return current datetime.
      * @param   string                      $format   See Mage_Core_Model_Locale::FORMAT_TYPE_* constants
      * @param   bool                        $withTime Whether to include time
-     * @return  string
      */
-    public function formatDate($date = null, $format = Mage_Core_Model_Locale::FORMAT_TYPE_SHORT, $withTime = false)
+    public function formatDate($date = null, $format = Mage_Core_Model_Locale::FORMAT_TYPE_SHORT, $withTime = false): string
     {
         return $this->formatTimezoneDate($date, $format, $withTime);
     }
@@ -392,9 +392,8 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * @param int $len
      * @param string|null $chars
-     * @return string
      */
-    public function getRandomString($len, $chars = null)
+    public function getRandomString($len, $chars = null): string
     {
         $chars ??= self::CHARS_LOWERS . self::CHARS_UPPERS . self::CHARS_DIGITS;
         $str = '';
@@ -409,9 +408,8 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @param string $password
      * @param string|int|bool $salt
-     * @return string
      */
-    public function getHash(#[\SensitiveParameter] $password, $salt = false)
+    public function getHash(#[\SensitiveParameter] $password, $salt = false): string
     {
         return $this->getEncryptor()->getHash($password, $salt);
     }
@@ -448,20 +446,17 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * @param string $password
      * @param string $hash
-     * @return bool
      * @throws Exception
      */
-    public function validateHash(#[\SensitiveParameter] $password, $hash)
+    public function validateHash(#[\SensitiveParameter] $password, $hash): bool
     {
         return $this->getEncryptor()->validateHash($password, $hash);
     }
 
     /**
      * Get the hash version used for newly generated hashes.
-     *
-     * @return int
      */
-    public function getVersionHash(Mage_Core_Model_Encryption $encryptionModel)
+    public function getVersionHash(Mage_Core_Model_Encryption $encryptionModel): int
     {
         return $encryptionModel::HASH_VERSION_LATEST;
     }
@@ -480,9 +475,8 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * @param string $string
      * @param bool $german
-     * @return false|string
      */
-    public function removeAccents($string, $german = false)
+    public function removeAccents($string, $german = false): string
     {
         static $replacements;
         $setKey = (int) $german;
@@ -539,9 +533,8 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * @param null|string|bool|int|Mage_Core_Model_Store $storeId
-     * @return bool
      */
-    public function isDevAllowed($storeId = null)
+    public function isDevAllowed($storeId = null): bool
     {
         $allow = true;
 
@@ -562,9 +555,9 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Get information about available cache types
      *
-     * @return array
+     * @return array<string, string> the label of each cache type, by code
      */
-    public function getCacheTypes()
+    public function getCacheTypes(): array
     {
         $types = [];
         $config = Mage::getConfig()->getNode(Mage_Core_Model_Cache::XML_PATH_TYPES);
@@ -577,9 +570,9 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Get information about available cache beta types
      *
-     * @return array
+     * @return array<string, string> the label of each cache type, by code
      */
-    public function getCacheBetaTypes()
+    public function getCacheBetaTypes(): array
     {
         $types = [];
         $config = Mage::getConfig()->getNode(self::XML_PATH_CACHE_BETA_TYPES);
@@ -592,24 +585,17 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Copy data from object|array to object|array containing fields
-     * from fieldset matching an aspect.
-     *
-     * Contents of $aspect are a field name in target object or array.
-     * If '*' - will be used the same name as in the source object or array.
+     * Copy each field of $fieldset that has an $aspect node from $source to $target.
+     * The $aspect node gives the name of the field in $target. The value '*' keeps the name of the field.
+     * Return false when $source is null, such as the shipping address of a virtual order.
      *
      * @param string $fieldset
      * @param string $aspect
-     * @param array|\Maho\DataObject $source
-     * @param array|\Maho\DataObject $target
      * @param string $root
-     * @return bool
      */
-    public function copyFieldset($fieldset, $aspect, $source, $target, $root = 'global')
+    public function copyFieldset($fieldset, $aspect, ?\Maho\DataObject $source, \Maho\DataObject $target, $root = 'global'): bool
     {
-        if (!(is_array($source) || $source instanceof \Maho\DataObject)
-            || !(is_array($target) || $target instanceof \Maho\DataObject)
-        ) {
+        if ($source === null) {
             return false;
         }
         $fields = Mage::getConfig()->getFieldset($fieldset, $root);
@@ -617,29 +603,18 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
             return false;
         }
 
-        $sourceIsArray = is_array($source);
-        $targetIsArray = is_array($target);
-
         $result = false;
         foreach ($fields as $code => $node) {
             if (empty($node->$aspect)) {
                 continue;
             }
 
-            if ($sourceIsArray) {
-                $value = $source[$code] ?? null;
-            } else {
-                $value = $source->getDataUsingMethod($code);
-            }
+            $value = $source->getDataUsingMethod($code);
 
             $targetCode = (string) $node->$aspect;
             $targetCode = $targetCode == '*' ? $code : $targetCode;
 
-            if ($targetIsArray) {
-                $target[$targetCode] = $value;
-            } else {
-                $target->setDataUsingMethod($targetCode, $value);
-            }
+            $target->setDataUsingMethod($targetCode, $value);
 
             $result = true;
         }
@@ -658,11 +633,11 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
      * Transform an assoc array to SimpleXMLElement object
      * Array has some limitations. Appropriate exceptions will be thrown
      *
+     * @param array<string, mixed> $array
      * @param string $rootName
-     * @return SimpleXMLElement
      * @throws Exception
      */
-    public function assocToXml(array $array, $rootName = '_')
+    public function assocToXml(array $array, $rootName = '_'): \SimpleXMLElement
     {
         if (empty($rootName) || is_numeric($rootName)) {
             throw new Exception('Root element must not be empty or numeric');
@@ -684,11 +659,11 @@ XML;
     /**
      * Function, that actually recursively transforms array to xml
      *
+     * @param array<array-key, mixed> $array
      * @param string $rootName
-     * @return SimpleXMLElement
      * @throws Exception
      */
-    private function _assocToXml(array $array, $rootName, SimpleXMLElement &$xml)
+    private function _assocToXml(array $array, $rootName, SimpleXMLElement &$xml): SimpleXMLElement
     {
         $hasNumericKey = false;
         $hasStringKey  = false;
@@ -718,9 +693,9 @@ XML;
      * Transform SimpleXMLElement to associative array
      * SimpleXMLElement must be conform structure, generated by assocToXml()
      *
-     * @return array
+     * @return array<string, string|list<string>|array<string, mixed>>
      */
-    public function xmlToAssoc(SimpleXMLElement $xml)
+    public function xmlToAssoc(SimpleXMLElement $xml): array
     {
         $array = [];
         foreach ($xml as $key => $value) {
@@ -746,10 +721,9 @@ XML;
      * Encode the mixed $valueToEncode into the JSON format
      *
      * @param mixed $valueToEncode
-     * @return string
      * @throws JsonException
      */
-    public function jsonEncode($valueToEncode)
+    public function jsonEncode($valueToEncode): string
     {
         return json_encode($valueToEncode, JSON_THROW_ON_ERROR);
     }
@@ -781,9 +755,8 @@ XML;
     /**
      * Generate a hash from unique ID
      * @param string $prefix
-     * @return string
      */
-    public function uniqHash($prefix = '')
+    public function uniqHash($prefix = ''): string
     {
         return $prefix . bin2hex(random_bytes(16));
     }
@@ -828,9 +801,8 @@ XML;
      * Retrieve merchant country code
      *
      * @param Mage_Core_Model_Store|string|int|null $store
-     * @return string
      */
-    public function getMerchantCountryCode($store = null)
+    public function getMerchantCountryCode($store = null): string
     {
         return (string) Mage::getStoreConfig(self::XML_PATH_MERCHANT_COUNTRY_CODE, $store);
     }
@@ -839,9 +811,8 @@ XML;
      * Retrieve merchant VAT number
      *
      * @param Mage_Core_Model_Store|string|int|null $store
-     * @return string
      */
-    public function getMerchantVatNumber($store = null)
+    public function getMerchantVatNumber($store = null): string
     {
         return (string) Mage::getStoreConfig(self::XML_PATH_MERCHANT_VAT_NUMBER, $store);
     }
@@ -851,9 +822,8 @@ XML;
      *
      * @param string $countryCode
      * @param null|int $storeId
-     * @return bool
      */
-    public function isCountryInEU($countryCode, $storeId = null)
+    public function isCountryInEU($countryCode, $storeId = null): bool
     {
         $euCountries = explode(',', Mage::getStoreConfig(self::XML_PATH_EU_COUNTRIES_LIST, $storeId));
         return in_array($countryCode, $euCountries);
@@ -864,9 +834,8 @@ XML;
      *
      * @param float|int $dividend
      * @param float|int $divisor
-     * @return float|int
      */
-    public function getExactDivision($dividend, $divisor)
+    public function getExactDivision($dividend, $divisor): float|int
     {
         $epsilon = $divisor / self::DIVIDE_EPSILON;
 
@@ -884,21 +853,19 @@ XML;
      * Security enhancement for CSV data processing by Excel-like applications.
      * @see https://bugzilla.mozilla.org/show_bug.cgi?id=1054702
      *
-     * @return array
+     * @template TKey of array-key
+     * @param array<TKey, string|int|float|null> $data
+     * @return array<TKey, string>
      */
-    public function getEscapedCSVData(array $data)
+    public function getEscapedCSVData(array $data): array
     {
-        if (Mage::getStoreConfigFlag(Mage_ImportExport_Model_Export_Adapter_Csv::CONFIG_ESCAPING_FLAG)) {
-            foreach ($data as $key => $value) {
-                $value = (string) $value;
-
-                $firstLetter = substr($value, 0, 1);
-                if ($firstLetter && in_array($firstLetter, ['=', '+', '-', '@'])) {
-                    $data[$key] = ' ' . $value;
-                }
-            }
+        $escape = Mage::getStoreConfigFlag(Mage_ImportExport_Model_Export_Adapter_Csv::CONFIG_ESCAPING_FLAG);
+        $result = [];
+        foreach ($data as $key => $value) {
+            $value = (string) $value;
+            $result[$key] = $escape && in_array(substr($value, 0, 1), ['=', '+', '-', '@'], true) ? ' ' . $value : $value;
         }
-        return $data;
+        return $result;
     }
 
     /**
@@ -1097,6 +1064,8 @@ XML;
      * behind your own module setting. Works for any request shape that
      * exposes form data as an array, so it's usable from web controllers
      * (`$request->getPost()`) and API processors (decoded JSON body) alike.
+     *
+     * @param array<array-key, mixed> $body
      */
     public function isHoneypotTriggered(array $body): bool
     {
@@ -1230,6 +1199,8 @@ XML;
 
     /**
      * Remove HTML and PHP tags, optionally allowing specific tags
+     *
+     * @param list<string>|string|null $allowedTags
      */
     public function filterStripTags(mixed $value, array|string|null $allowedTags = null): string
     {

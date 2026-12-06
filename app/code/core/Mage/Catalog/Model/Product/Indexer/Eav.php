@@ -21,7 +21,7 @@ declare(strict_types=1);
 class Mage_Catalog_Model_Product_Indexer_Eav extends Mage_Index_Model_Indexer_Abstract
 {
     /**
-     * @var array
+     * @var array<string, list<string>>
      */
     #[\Override]
     protected $_matchedEntities = [
@@ -44,9 +44,9 @@ class Mage_Catalog_Model_Product_Indexer_Eav extends Mage_Index_Model_Indexer_Ab
     /**
      * The list of attributes that have an effect on other attributes
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_dependentAttributes = [
+    protected array $_dependentAttributes = [
         'status',
     ];
 
@@ -123,9 +123,8 @@ class Mage_Catalog_Model_Product_Indexer_Eav extends Mage_Index_Model_Indexer_Ab
      * Check is attribute indexable in EAV
      *
      * @param Mage_Catalog_Model_Resource_Eav_Attribute|string $attribute
-     * @return bool
      */
-    protected function _attributeIsIndexable($attribute)
+    protected function _attributeIsIndexable($attribute): bool
     {
         if (!$attribute instanceof Mage_Catalog_Model_Resource_Eav_Attribute) {
             $attribute = Mage::getSingleton('eav/config')
@@ -139,9 +138,8 @@ class Mage_Catalog_Model_Product_Indexer_Eav extends Mage_Index_Model_Indexer_Ab
      * Check that attribute has an effects on other attributes
      *
      * @param Mage_Catalog_Model_Resource_Eav_Attribute|string $attribute
-     * @return bool
      */
-    protected function _attributeIsDependent($attribute)
+    protected function _attributeIsDependent($attribute): bool
     {
         if ($attribute instanceof Mage_Catalog_Model_Resource_Eav_Attribute) {
             $attribute = $attribute->getAttributeCode();
@@ -155,7 +153,7 @@ class Mage_Catalog_Model_Product_Indexer_Eav extends Mage_Index_Model_Indexer_Ab
      *
      * @return $this
      */
-    protected function _registerCatalogProductSaveEvent(Mage_Index_Model_Event $event)
+    protected function _registerCatalogProductSaveEvent(Mage_Index_Model_Event $event): static
     {
         /** @var Mage_Catalog_Model_Product $product */
         $product    = $event->getDataObject();
@@ -183,7 +181,7 @@ class Mage_Catalog_Model_Product_Indexer_Eav extends Mage_Index_Model_Indexer_Ab
      *
      * @return $this
      */
-    protected function _registerCatalogProductDeleteEvent(Mage_Index_Model_Event $event)
+    protected function _registerCatalogProductDeleteEvent(Mage_Index_Model_Event $event): static
     {
         /** @var Mage_Catalog_Model_Product $product */
         $product    = $event->getDataObject();
@@ -201,7 +199,7 @@ class Mage_Catalog_Model_Product_Indexer_Eav extends Mage_Index_Model_Indexer_Ab
      *
      * @return $this
      */
-    protected function _registerCatalogProductMassActionEvent(Mage_Index_Model_Event $event)
+    protected function _registerCatalogProductMassActionEvent(Mage_Index_Model_Event $event): static
     {
         $actionObject = $event->getDataObject();
         $attrData     = $actionObject->getAttributesData();
@@ -240,7 +238,7 @@ class Mage_Catalog_Model_Product_Indexer_Eav extends Mage_Index_Model_Indexer_Ab
      *
      * @return $this
      */
-    protected function _registerCatalogAttributeSaveEvent(Mage_Index_Model_Event $event)
+    protected function _registerCatalogAttributeSaveEvent(Mage_Index_Model_Event $event): static
     {
         /** @var Mage_Catalog_Model_Resource_Eav_Attribute $attribute */
         $attribute = $event->getDataObject();

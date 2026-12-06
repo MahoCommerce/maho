@@ -30,11 +30,8 @@ class Select extends AbstractElement
         $this->_prepareOptions();
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getElementHtml()
+    public function getElementHtml(): string
     {
         $this->addClass('select');
         $html = '<select id="' . $this->getHtmlId() . '" name="' . $this->getName() . '" ' . $this->serialize($this->getHtmlAttributes()) . '>' . "\n";
@@ -74,9 +71,8 @@ class Select extends AbstractElement
     /**
      * @param array<string, mixed> $option
      * @param string|array<mixed> $selected
-     * @return string
      */
-    protected function _optionToHtml($option, $selected)
+    protected function _optionToHtml($option, $selected): string
     {
         if (is_array($option['value'])) {
             $html = '<optgroup label="' . $this->_escapeAttribute($option['label']) . '">' . "\n";
@@ -117,7 +113,7 @@ class Select extends AbstractElement
      * @return list<string>
      */
     #[\Override]
-    public function getHtmlAttributes()
+    public function getHtmlAttributes(): array
     {
         return ['title', 'class', 'style', 'onclick', 'onchange', 'disabled', 'readonly', 'tabindex'];
     }

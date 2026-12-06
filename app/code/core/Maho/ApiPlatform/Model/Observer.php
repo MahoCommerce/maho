@@ -181,9 +181,12 @@ class Maho_ApiPlatform_Model_Observer
         }
 
         $layout = Mage::app()->getLayout();
-        $layout->getBlock('content')?->append(
-            $layout->createBlock('apiplatform/adminhtml_apiplatform_oauth_connections', 'apiplatform.oauth.connections'),
-        );
+        $content = $layout->getBlock('content');
+        if ($content) {
+            $content->append(
+                $layout->createBlock('apiplatform/adminhtml_apiplatform_oauth_connections', 'apiplatform.oauth.connections'),
+            );
+        }
     }
 
     /**

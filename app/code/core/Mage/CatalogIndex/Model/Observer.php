@@ -10,25 +10,21 @@
 
 class Mage_CatalogIndex_Model_Observer extends Mage_Core_Model_Abstract
 {
-    protected array $_parentProductIds = [];
+    /** @var list<int> */
     protected array $_productIdsMassupdate = [];
 
     /**
      * Get indexer object
-     *
-     * @return Mage_CatalogIndex_Model_Indexer
      */
-    protected function _getIndexer()
+    protected function _getIndexer(): Mage_CatalogIndex_Model_Indexer
     {
         return Mage::getSingleton('catalogindex/indexer');
     }
 
     /**
      * Get aggregation object
-     *
-     * @return Mage_CatalogIndex_Model_Aggregation
      */
-    protected function _getAggregator()
+    protected function _getAggregator(): Mage_CatalogIndex_Model_Aggregation
     {
         return Mage::getSingleton('catalogindex/aggregation');
     }
@@ -38,7 +34,7 @@ class Mage_CatalogIndex_Model_Observer extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function reindexAll()
+    public function reindexAll(): static
     {
         $this->_getIndexer()->plainReindex();
         $this->_getAggregator()->clearCacheData();
@@ -50,7 +46,7 @@ class Mage_CatalogIndex_Model_Observer extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function reindexDaily()
+    public function reindexDaily(): static
     {
         $this->_getIndexer()->plainReindex(
             null,
@@ -62,20 +58,18 @@ class Mage_CatalogIndex_Model_Observer extends Mage_Core_Model_Abstract
 
     /**
      * Process product after save
-     *
-     * @return  Mage_CatalogIndex_Model_Observer
      */
-    public function processAfterSaveEvent(\Maho\Event\Observer $observer)
+    public function processAfterSaveEvent(\Maho\Event\Observer $observer): static
     {
         $productIds = [];
         /** @var Mage_Catalog_Model_Product $eventProduct */
         $eventProduct = $observer->getEvent()->getProduct();
-        $productIds[] = $eventProduct->getId();
+        $productIds[] = (int) $eventProduct->getId();
 
         if (!$eventProduct->getIsMassupdate()) {
             $this->_getIndexer()->plainReindex($eventProduct);
         } else {
-            $this->_productIdsMassupdate[] = $eventProduct->getId();
+            $this->_productIdsMassupdate[] = (int) $eventProduct->getId();
         }
         $this->_getAggregator()->clearProductData($productIds);
         return $this;
@@ -83,10 +77,8 @@ class Mage_CatalogIndex_Model_Observer extends Mage_Core_Model_Abstract
 
     /**
      * Reindex price data after attribute scope change
-     *
-     * @return  Mage_CatalogIndex_Model_Observer
      */
-    public function processPriceScopeChange(\Maho\Event\Observer $observer)
+    public function processPriceScopeChange(\Maho\Event\Observer $observer): static
     {
         $configOption   = $observer->getEvent()->getOption();
         if ($configOption->isValueChanged()) {
@@ -101,10 +93,8 @@ class Mage_CatalogIndex_Model_Observer extends Mage_Core_Model_Abstract
 
     /**
      * Process catalog index after price rules were applied
-     *
-     * @return  Mage_CatalogIndex_Model_Observer
      */
-    public function processPriceRuleApplication(\Maho\Event\Observer $observer)
+    public function processPriceRuleApplication(\Maho\Event\Observer $observer): static
     {
         $eventProduct = $observer->getEvent()->getProduct();
         $productCondition = $observer->getEvent()->getProductCondition();
@@ -122,10 +112,8 @@ class Mage_CatalogIndex_Model_Observer extends Mage_Core_Model_Abstract
 
     /**
      * Cleanup product index after product delete
-     *
-     * @return  Mage_CatalogIndex_Model_Observer
      */
-    public function processAfterDeleteEvent(\Maho\Event\Observer $observer)
+    public function processAfterDeleteEvent(\Maho\Event\Observer $observer): static
     {
         /** @var Mage_Catalog_Model_Product $eventProduct */
         $eventProduct = $observer->getEvent()->getProduct();
@@ -141,10 +129,8 @@ class Mage_CatalogIndex_Model_Observer extends Mage_Core_Model_Abstract
 
     /**
      * Process index data after attribute information was changed
-     *
-     * @return  Mage_CatalogIndex_Model_Observer
      */
-    public function processAttributeChangeEvent(\Maho\Event\Observer $observer)
+    public function processAttributeChangeEvent(\Maho\Event\Observer $observer): static
     {
         $attribute = $observer->getEvent()->getAttribute();
         $tags = [
@@ -166,10 +152,8 @@ class Mage_CatalogIndex_Model_Observer extends Mage_Core_Model_Abstract
 
     /**
      * Create index for new store
-     *
-     * @return  Mage_CatalogIndex_Model_Observer
      */
-    public function processStoreAdd(\Maho\Event\Observer $observer)
+    public function processStoreAdd(\Maho\Event\Observer $observer): static
     {
         $store = $observer->getEvent()->getStore();
         $this->_getIndexer()->plainReindex(null, null, $store);
@@ -178,10 +162,8 @@ class Mage_CatalogIndex_Model_Observer extends Mage_Core_Model_Abstract
 
     /**
      * Rebuild index after catalog import
-     *
-     * @return  Mage_CatalogIndex_Model_Observer
      */
-    public function catalogProductImportAfter(\Maho\Event\Observer $observer)
+    public function catalogProductImportAfter(\Maho\Event\Observer $observer): static
     {
         $this->_getIndexer()->plainReindex();
         $this->_getAggregator()->clearCacheData();
@@ -193,7 +175,7 @@ class Mage_CatalogIndex_Model_Observer extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function runQueuedIndexing()
+    public function runQueuedIndexing(): static
     {
         $flag = Mage::getModel('catalogindex/catalog_index_flag')->loadSelf();
         if ($flag->getState() == Mage_CatalogIndex_Model_Catalog_Index_Flag::STATE_QUEUED) {
@@ -205,10 +187,8 @@ class Mage_CatalogIndex_Model_Observer extends Mage_Core_Model_Abstract
 
     /**
      * Clear aggregated layered navigation data
-     *
-     * @return  Mage_CatalogIndex_Model_Observer
      */
-    public function cleanCache(\Maho\Event\Observer $observer)
+    public function cleanCache(\Maho\Event\Observer $observer): static
     {
         $tagsArray = $observer->getEvent()->getTags();
         $tagName = Mage_CatalogIndex_Model_Aggregation::CACHE_FLAG_NAME;
@@ -221,10 +201,8 @@ class Mage_CatalogIndex_Model_Observer extends Mage_Core_Model_Abstract
 
     /**
      * Process index data after category save
-     *
-     * @return  Mage_CatalogIndex_Model_Observer
      */
-    public function catalogCategorySaveAfter(\Maho\Event\Observer $observer)
+    public function catalogCategorySaveAfter(\Maho\Event\Observer $observer): static
     {
         /** @var Mage_Catalog_Model_Category $category */
         $category = $observer->getEvent()->getCategory();
@@ -243,7 +221,7 @@ class Mage_CatalogIndex_Model_Observer extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function clearPriceAggregation()
+    public function clearPriceAggregation(): static
     {
         $this->_getAggregator()->clearCacheData([
             Mage_Catalog_Model_Product_Type_Price::CACHE_TAG,
@@ -256,7 +234,7 @@ class Mage_CatalogIndex_Model_Observer extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function clearSearchLayerCache()
+    public function clearSearchLayerCache(): static
     {
         $this->_getAggregator()->clearCacheData([
             Mage_CatalogSearch_Model_Query::CACHE_TAG,
@@ -266,23 +244,19 @@ class Mage_CatalogIndex_Model_Observer extends Mage_Core_Model_Abstract
 
     /**
      * Load parent ids for products before deleting
-     *
-     * @return  Mage_CatalogIndex_Model_Observer
      */
-    public function registerParentIds(\Maho\Event\Observer $observer)
+    public function registerParentIds(\Maho\Event\Observer $observer): static
     {
         /** @var Mage_Catalog_Model_Product $product */
         $product = $observer->getEvent()->getProduct();
-        $this->_getAggregator()->clearProductData([$product->getId()]);
+        $this->_getAggregator()->clearProductData([(int) $product->getId()]);
         return $this;
     }
 
     /**
      * Reindex producs after change websites associations
-     *
-     * @return  Mage_CatalogIndex_Model_Observer
      */
-    public function processProductsWebsitesChange(\Maho\Event\Observer $observer)
+    public function processProductsWebsitesChange(\Maho\Event\Observer $observer): static
     {
         $productIds = $observer->getEvent()->getProducts();
         $this->_getIndexer()->plainReindex($productIds);

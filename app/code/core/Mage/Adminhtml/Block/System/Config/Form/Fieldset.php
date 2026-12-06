@@ -12,11 +12,9 @@ class Mage_Adminhtml_Block_System_Config_Form_Fieldset extends Mage_Adminhtml_Bl
 {
     /**
      * Render fieldset html
-     *
-     * @return string
      */
     #[\Override]
-    public function render(\Maho\Data\Form\Element\AbstractElement $element)
+    public function render(\Maho\Data\Form\Element\AbstractElement $element): string
     {
         $this->setElement($element);
         $html = $this->_getHeaderHtml($element);
@@ -34,9 +32,8 @@ class Mage_Adminhtml_Block_System_Config_Form_Fieldset extends Mage_Adminhtml_Bl
      * Return header html for fieldset
      *
      * @param \Maho\Data\Form\Element\AbstractElement $element
-     * @return string
      */
-    protected function _getHeaderHtml($element)
+    protected function _getHeaderHtml($element): string
     {
         if ($element->getIsNested()) {
             $html = '<div class="config-row nested"><div class="' . $this->_getFrontendClass($element) . '">';
@@ -62,9 +59,8 @@ class Mage_Adminhtml_Block_System_Config_Form_Fieldset extends Mage_Adminhtml_Bl
      * Get frontend class
      *
      * @param \Maho\Data\Form\Element\AbstractElement $element
-     * @return string
      */
-    protected function _getFrontendClass($element)
+    protected function _getFrontendClass($element): string
     {
         $frontendClass = (string) $this->getGroup($element)->frontend_class;
         return 'section-config' . (empty($frontendClass) ? '' : (' ' . $frontendClass));
@@ -74,9 +70,8 @@ class Mage_Adminhtml_Block_System_Config_Form_Fieldset extends Mage_Adminhtml_Bl
      * Get group xml data of the element
      *
      * @param null|\Maho\Data\Form\Element\AbstractElement $element
-     * @return Mage_Core_Model_Config_Element
      */
-    public function getGroup($element = null)
+    public function getGroup($element = null): Mage_Core_Model_Config_Element
     {
         $element ??= $this->getElement();
         if ($element && $element->getGroup() instanceof Mage_Core_Model_Config_Element) {
@@ -90,9 +85,8 @@ class Mage_Adminhtml_Block_System_Config_Form_Fieldset extends Mage_Adminhtml_Bl
      * Return header title part of html for fieldset
      *
      * @param \Maho\Data\Form\Element\AbstractElement $element
-     * @return string
      */
-    protected function _getHeaderTitleHtml($element)
+    protected function _getHeaderTitleHtml($element): string
     {
         return '<div class="entry-edit-head collapseable" ><a id="' . $element->getHtmlId()
             . '-head" href="#" onclick="Fieldset.toggleCollapse(\'' . $element->getHtmlId() . '\', \''
@@ -103,9 +97,8 @@ class Mage_Adminhtml_Block_System_Config_Form_Fieldset extends Mage_Adminhtml_Bl
      * Return header comment part of html for fieldset
      *
      * @param \Maho\Data\Form\Element\AbstractElement $element
-     * @return string
      */
-    protected function _getHeaderCommentHtml($element)
+    protected function _getHeaderCommentHtml($element): string
     {
         $package = (string) ($this->getGroup($element)->mandatory_package ?? '');
         if ($package) {
@@ -125,9 +118,8 @@ class Mage_Adminhtml_Block_System_Config_Form_Fieldset extends Mage_Adminhtml_Bl
      * Return full css class name for form fieldset
      *
      * @param null|\Maho\Data\Form\Element\AbstractElement $element
-     * @return string
      */
-    protected function _getFieldsetCss($element = null)
+    protected function _getFieldsetCss($element = null): string
     {
         $configCss = (string) $this->getGroup($element)->fieldset_css;
         return 'config collapseable' . ($configCss ? ' ' . $configCss : '');
@@ -138,9 +130,8 @@ class Mage_Adminhtml_Block_System_Config_Form_Fieldset extends Mage_Adminhtml_Bl
      * Add extra tooltip comments to elements
      *
      * @param \Maho\Data\Form\Element\AbstractElement $element
-     * @return string
      */
-    protected function _getFooterHtml($element)
+    protected function _getFooterHtml($element): string
     {
         $tooltipsExist = false;
         $html = '</div>';
@@ -161,9 +152,8 @@ class Mage_Adminhtml_Block_System_Config_Form_Fieldset extends Mage_Adminhtml_Bl
      *
      * @param \Maho\Data\Form\Element\AbstractElement $element
      * @param bool $tooltipsExist Init tooltips observer or not
-     * @return string
      */
-    protected function _getExtraJs($element, $tooltipsExist = false)
+    protected function _getExtraJs($element, $tooltipsExist = false): string
     {
         $id = $element->getHtmlId();
         $js = "Fieldset.applyCollapse('{$id}');";

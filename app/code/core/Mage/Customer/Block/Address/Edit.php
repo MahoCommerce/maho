@@ -22,7 +22,7 @@ class Mage_Customer_Block_Address_Edit extends Mage_Directory_Block_Data
     protected ?Mage_Directory_Model_Resource_Region_Collection $_regionCollection = null;
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         parent::_prepareLayout();
         $this->_address = Mage::getModel('customer/address');
@@ -98,10 +98,7 @@ class Mage_Customer_Block_Address_Edit extends Mage_Directory_Block_Data
         return $this->getUrl('customer/account/');
     }
 
-    /**
-     * @return string
-     */
-    public function getSaveUrl()
+    public function getSaveUrl(): string
     {
         return Mage::getUrl('customer/address/formPost', ['_secure' => true, 'id' => $this->getAddress()->getId()]);
     }
@@ -109,7 +106,7 @@ class Mage_Customer_Block_Address_Edit extends Mage_Directory_Block_Data
     /**
      * @return Mage_Customer_Model_Address
      */
-    public function getAddress()
+    public function getAddress(): ?\Mage_Customer_Model_Address
     {
         return $this->_address;
     }
@@ -132,18 +129,12 @@ class Mage_Customer_Block_Address_Edit extends Mage_Directory_Block_Data
         return $this->getAddress()->getRegionId();
     }
 
-    /**
-     * @return int
-     */
-    public function getCustomerAddressCount()
+    public function getCustomerAddressCount(): int
     {
         return count(Mage::getSingleton('customer/session')->getCustomer()->getAddresses());
     }
 
-    /**
-     * @return bool|int
-     */
-    public function canSetAsDefaultBilling()
+    public function canSetAsDefaultBilling(): int|bool
     {
         if (!$this->getAddress()->getId()) {
             return $this->getCustomerAddressCount();
@@ -151,10 +142,7 @@ class Mage_Customer_Block_Address_Edit extends Mage_Directory_Block_Data
         return !$this->isDefaultBilling();
     }
 
-    /**
-     * @return bool|int
-     */
-    public function canSetAsDefaultShipping()
+    public function canSetAsDefaultShipping(): int|bool
     {
         if (!$this->getAddress()->getId()) {
             return $this->getCustomerAddressCount();
@@ -162,19 +150,13 @@ class Mage_Customer_Block_Address_Edit extends Mage_Directory_Block_Data
         return !$this->isDefaultShipping();
     }
 
-    /**
-     * @return bool
-     */
-    public function isDefaultBilling()
+    public function isDefaultBilling(): bool
     {
         $defaultBilling = Mage::getSingleton('customer/session')->getCustomer()->getDefaultBilling();
         return $this->getAddress()->getId() && $this->getAddress()->getId() == $defaultBilling;
     }
 
-    /**
-     * @return bool
-     */
-    public function isDefaultShipping()
+    public function isDefaultShipping(): bool
     {
         $defaultShipping = Mage::getSingleton('customer/session')->getCustomer()->getDefaultShipping();
         return $this->getAddress()->getId() && $this->getAddress()->getId() == $defaultShipping;
@@ -188,10 +170,7 @@ class Mage_Customer_Block_Address_Edit extends Mage_Directory_Block_Data
         return Mage::getSingleton('customer/session')->getCustomer();
     }
 
-    /**
-     * @return string
-     */
-    public function getBackButtonUrl()
+    public function getBackButtonUrl(): string
     {
         if ($this->getCustomerAddressCount()) {
             return $this->getUrl('customer/address');

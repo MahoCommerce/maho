@@ -10,11 +10,6 @@
 
 class Mage_Sales_Model_Resource_Order_Shipment extends Mage_Sales_Model_Resource_Order_Abstract
 {
-    /**
-     * Serializeable field: packages
-     *
-     * @var array
-     */
     #[\Override]
     protected $_serializableFields = [
         'packages' => [null, []],
@@ -58,7 +53,7 @@ class Mage_Sales_Model_Resource_Order_Shipment extends Mage_Sales_Model_Resource
      * @return $this
      */
     #[\Override]
-    protected function _initVirtualGridColumns()
+    protected function _initVirtualGridColumns(): static
     {
         parent::_initVirtualGridColumns();
         $adapter           = $this->getReadConnection();

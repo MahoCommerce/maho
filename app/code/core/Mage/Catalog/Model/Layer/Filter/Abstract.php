@@ -10,6 +10,13 @@
 
 declare(strict_types=1);
 
+/**
+ * The data of one filter item:
+ * - label: the text of the item
+ * - value: the value of the request parameter that applies the item
+ * - count: the number of products that the item matches
+ * @phpstan-type FilterItemData array{label: string, value: string, count: int}
+ */
 abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
 {
     /**
@@ -22,7 +29,7 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
     /**
      * Array of filter items
      *
-     * @var array|null
+     * @var list<Mage_Catalog_Model_Layer_Filter_Item>|null
      */
     protected $_items;
 
@@ -32,7 +39,7 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
      * @param   string $varName
      * @return  $this
      */
-    public function setRequestVar($varName)
+    public function setRequestVar($varName): static
     {
         $this->_requestVar = $varName;
         return $this;
@@ -72,6 +79,8 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
      * Values currently applied for a multi-select filter, in the order selected.
      *
      * Empty for single-value filters.
+     *
+     * @return list<int|string>
      */
     public function getAppliedValues(): array
     {
@@ -107,10 +116,8 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
 
     /**
      * Get filter items count
-     *
-     * @return int
      */
-    public function getItemsCount()
+    public function getItemsCount(): int
     {
         return count($this->getItems());
     }
@@ -118,7 +125,7 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
     /**
      * Get all filter items
      *
-     * @return array
+     * @return list<Mage_Catalog_Model_Layer_Filter_Item>
      */
     public function getItems()
     {
@@ -131,18 +138,9 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
     /**
      * Get data array for building filter items
      *
-     * result array should have next structure:
-     * [
-     *      $index => [
-     *          'label' => $label,
-     *          'value' => $value,
-     *          'count' => $count
-     *      ]
-     * ]
-     *
-     * @return array
+     * @return list<FilterItemData>
      */
-    protected function _getItemsData()
+    protected function _getItemsData(): array
     {
         return [];
     }
@@ -152,7 +150,7 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
      *
      * @return  $this
      */
-    protected function _initItems()
+    protected function _initItems(): static
     {
         $data = $this->_getItemsData();
         $items = [];
@@ -188,9 +186,8 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
      * @param   string $label
      * @param   mixed $value
      * @param   int $count
-     * @return  Mage_Catalog_Model_Layer_Filter_Item
      */
-    protected function _createItem($label, $value, $count = 0)
+    protected function _createItem($label, $value, $count = 0): Mage_Catalog_Model_Layer_Filter_Item
     {
         return Mage::getModel('catalog/layer_filter_item')
             ->setFilter($this)
@@ -202,7 +199,7 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
     /**
      * Get all product ids from from collection with applied filters
      *
-     * @return array
+     * @return list<int|string>
      */
     protected function _getFilterEntityIds()
     {
@@ -225,7 +222,7 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
      * @param   Mage_Eav_Model_Entity_Attribute $attribute
      * @return  $this
      */
-    public function setAttributeModel($attribute)
+    public function setAttributeModel($attribute): static
     {
         $this->setRequestVar($attribute->getAttributeCode());
         $this->setData('attribute_model', $attribute);

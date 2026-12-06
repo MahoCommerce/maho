@@ -18,9 +18,9 @@ class Mage_Bundle_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Retrieve array of allowed product types for bundle selection product
      *
-     * @return array
+     * @return list<string>
      */
-    public function getAllowedSelectionTypes()
+    public function getAllowedSelectionTypes(): array
     {
         $config = Mage::getConfig()->getNode(self::XML_NODE_BUNDLE_PRODUCT_TYPE);
         return array_keys($config->allowed_selection_types->asArray());

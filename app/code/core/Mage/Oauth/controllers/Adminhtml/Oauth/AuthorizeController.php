@@ -37,7 +37,7 @@ class Mage_Oauth_Adminhtml_Oauth_AuthorizeController extends Mage_Adminhtml_Cont
      * @return $this
      */
     #[\Override]
-    public function preDispatch()
+    public function preDispatch(): static
     {
         Mage::app()->getRequest()->setInternallyForwarded();
 
@@ -89,7 +89,7 @@ class Mage_Oauth_Adminhtml_Oauth_AuthorizeController extends Mage_Adminhtml_Cont
      * @param bool $simple
      * @return $this
      */
-    protected function _initForm($simple = false)
+    protected function _initForm($simple = false): static
     {
         $server = Mage::getModel('oauth/server');
         $session = Mage::getSingleton($this->_sessionName);
@@ -135,7 +135,7 @@ class Mage_Oauth_Adminhtml_Oauth_AuthorizeController extends Mage_Adminhtml_Cont
      * @param bool $simple
      * @return $this
      */
-    protected function _initConfirmPage($simple = false)
+    protected function _initConfirmPage($simple = false): static
     {
         $helper = Mage::helper('oauth');
 
@@ -187,9 +187,8 @@ class Mage_Oauth_Adminhtml_Oauth_AuthorizeController extends Mage_Adminhtml_Cont
      * Init reject page
      *
      * @param bool $simple
-     * @return Mage_Oauth_Adminhtml_Oauth_AuthorizeController
      */
-    protected function _initRejectPage($simple = false)
+    protected function _initRejectPage($simple = false): static
     {
         $server = Mage::getModel('oauth/server');
 
@@ -228,10 +227,8 @@ class Mage_Oauth_Adminhtml_Oauth_AuthorizeController extends Mage_Adminhtml_Cont
     /**
      * Check is login data has empty login or pass
      * See Mage_Admin_Model_Session: there is no any error message if login or password is empty
-     *
-     * @return bool
      */
-    protected function _checkLoginIsEmpty()
+    protected function _checkLoginIsEmpty(): bool
     {
         $error = false;
         $action = $this->getRequest()->getActionName();
@@ -291,7 +288,7 @@ class Mage_Oauth_Adminhtml_Oauth_AuthorizeController extends Mage_Adminhtml_Cont
      * @return true
      */
     #[\Override]
-    protected function _isAllowed()
+    protected function _isAllowed(): bool
     {
         return true;
     }

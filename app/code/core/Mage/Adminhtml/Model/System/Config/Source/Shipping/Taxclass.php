@@ -8,8 +8,14 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * @phpstan-import-type SourceOption from Mage_Eav_Model_Entity_Attribute_Source_Interface
+ */
 class Mage_Adminhtml_Model_System_Config_Source_Shipping_Taxclass
 {
+    /**
+     * @return list<SourceOption>
+     */
     public function toOptionArray(): array
     {
         return Mage::getModel('tax/class_source_product')->toOptionArray();

@@ -52,6 +52,9 @@ class Mage_Customer_Model_Group extends Mage_Core_Model_Abstract
     #[\Override]
     protected $_eventObject = 'object';
 
+    /**
+     * @var array<int, int|string|null>
+     */
     protected static array $_taxClassIds = [];
 
     #[\Override]
@@ -64,9 +67,8 @@ class Mage_Customer_Model_Group extends Mage_Core_Model_Abstract
      * Alias for setCustomerGroupCode
      *
      * @param string $value
-     * @return static
      */
-    public function setCode($value)
+    public function setCode($value): static
     {
         return $this->setCustomerGroupCode($value);
     }
@@ -76,7 +78,7 @@ class Mage_Customer_Model_Group extends Mage_Core_Model_Abstract
      *
      * @return string
      */
-    public function getCode()
+    public function getCode(): ?string
     {
         return $this->getCustomerGroupCode();
     }
@@ -97,10 +99,7 @@ class Mage_Customer_Model_Group extends Mage_Core_Model_Abstract
         return $this->getData('tax_class_id');
     }
 
-    /**
-     * @return bool
-     */
-    public function usesAsDefault()
+    public function usesAsDefault(): bool
     {
         $data = Mage::getConfig()->getStoresConfigByPath(self::XML_PATH_DEFAULT_ID);
         if (in_array($this->getId(), $data)) {
@@ -115,7 +114,7 @@ class Mage_Customer_Model_Group extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    public function afterCommitCallback()
+    public function afterCommitCallback(): static
     {
         parent::afterCommitCallback();
         Mage::getSingleton('index/indexer')->processEntityAction(
@@ -200,7 +199,7 @@ class Mage_Customer_Model_Group extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    protected function _prepareData()
+    protected function _prepareData(): static
     {
         $this->setCode(
             mb_substr((string) $this->getCode(), 0, self::GROUP_CODE_MAX_LENGTH),

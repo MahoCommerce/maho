@@ -16,7 +16,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Attribute_Edit_Tab_Main extends Mage_
      * @return $this
      */
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         parent::_prepareForm();
         $attributeObject = $this->getAttributeObject();
@@ -247,11 +247,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Attribute_Edit_Tab_Main extends Mage_
 
     /**
      * Retrieve additional element types for product attributes
-     *
-     * @return array
      */
     #[\Override]
-    protected function _getAdditionalElementTypes()
+    protected function _getAdditionalElementTypes(): array
     {
         return [
             'apply'         => Mage::getConfig()->getBlockClassName('adminhtml/catalog_product_helper_form_apply'),

@@ -29,13 +29,12 @@ class Mage_Rss_Block_Catalog_Category extends Mage_Rss_Block_Catalog_Abstract
     }
 
     /**
-     * @return string
      * @throws Mage_Core_Exception
      * @throws Mage_Core_Model_Store_Exception
      * @throws Exception
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         $categoryId = $this->getRequest()->getParam('cid');
         $storeId = $this->_getStoreId();
@@ -98,9 +97,9 @@ class Mage_Rss_Block_Catalog_Category extends Mage_Rss_Block_Catalog_Abstract
     /**
      * Preparing data and adding to rss object
      *
-     * @param array $args
+     * @param array{rssObj: Mage_Rss_Model_Rss, product: Mage_Catalog_Model_Product} $args
      */
-    public function addNewItemXmlCallback($args): void
+    public function addNewItemXmlCallback(array $args): void
     {
         $product = $args['product'];
         $product->setAllowedInRss(true);

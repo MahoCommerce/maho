@@ -12,10 +12,8 @@ class Mage_Adminhtml_Block_Cms_Wysiwyg_Images_Tree extends Mage_Adminhtml_Block_
 {
     /**
      * Json tree builder
-     *
-     * @return string
      */
-    public function getTreeJson(?string $path = null)
+    public function getTreeJson(?string $path = null): string
     {
         $helper = Mage::helper('cms/wysiwyg_images');
         $path ??= $helper->getStorageRootPath();
@@ -35,10 +33,8 @@ class Mage_Adminhtml_Block_Cms_Wysiwyg_Images_Tree extends Mage_Adminhtml_Block_
 
     /**
      * Json source URL
-     *
-     * @return string
      */
-    public function getTreeLoaderUrl()
+    public function getTreeLoaderUrl(): string
     {
         return $this->getUrl('*/*/treeJson');
     }
@@ -63,10 +59,8 @@ class Mage_Adminhtml_Block_Cms_Wysiwyg_Images_Tree extends Mage_Adminhtml_Block_
 
     /**
      * Return tree node full path based on current path
-     *
-     * @return string
      */
-    public function getTreeCurrentPath()
+    public function getTreeCurrentPath(): string
     {
         $treePath = '/root';
         $helper = Mage::helper('cms/wysiwyg_images');

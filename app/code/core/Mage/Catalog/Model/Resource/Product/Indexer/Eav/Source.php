@@ -19,10 +19,9 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Source extends Mage_Catalo
     /**
      * Retrieve indexable eav attribute ids
      *
-     * @param bool $multiSelect
-     * @return array
+     * @return list<int> the attribute IDs
      */
-    protected function _getIndexableAttributes($multiSelect)
+    protected function _getIndexableAttributes(bool $multiSelect): array
     {
         $select = $this->_getReadAdapter()->select()
             ->from(['ca' => $this->getTable('catalog/eav_attribute')], 'attribute_id')
@@ -41,11 +40,13 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Source extends Mage_Catalo
                 ->where('ea.frontend_input = ?', 'select');
         }
 
-        return $this->_getReadAdapter()->fetchCol($select);
+        return array_map(intval(...), $this->_getReadAdapter()->fetchCol($select));
     }
 
     /**
      * Prepare data index for indexable attributes
+     *
+     * @param array<int>|null $entityIds the product IDs, or null for all products
      */
     #[\Override]
     protected function _prepareIndex(?array $entityIds = null, ?int $attributeId = null): static
@@ -59,11 +60,10 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Source extends Mage_Catalo
     /**
      * Prepare data index for indexable select attributes
      *
-     * @param array $entityIds      the entity ids limitation
-     * @param int $attributeId      the attribute id limitation
-     * @return $this
+     * @param array<int>|null $entityIds the product IDs, or null for all products
+     * @param int|null $attributeId the attribute id limitation
      */
-    protected function _prepareSelectIndex($entityIds = null, $attributeId = null)
+    protected function _prepareSelectIndex(?array $entityIds = null, ?int $attributeId = null): static
     {
         $adapter    = $this->_getWriteAdapter();
         $idxTable   = $this->getIdxTable();
@@ -139,11 +139,10 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Source extends Mage_Catalo
     /**
      * Prepare data index for indexable multiply select attributes
      *
-     * @param array $entityIds      the entity ids limitation
-     * @param int $attributeId      the attribute id limitation
-     * @return $this
+     * @param array<int>|null $entityIds the product IDs, or null for all products
+     * @param int|null $attributeId the attribute id limitation
      */
-    protected function _prepareMultiselectIndex($entityIds = null, $attributeId = null)
+    protected function _prepareMultiselectIndex(?array $entityIds = null, ?int $attributeId = null): static
     {
         $adapter    = $this->_getWriteAdapter();
 
@@ -218,10 +217,10 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Source extends Mage_Catalo
             foreach ($values as $valueId) {
                 if (isset($options[$row['attribute_id']][$valueId])) {
                     $data[] = [
-                        $row['entity_id'],
-                        $row['attribute_id'],
-                        $row['store_id'],
-                        $valueId,
+                        (int) $row['entity_id'],
+                        (int) $row['attribute_id'],
+                        (int) $row['store_id'],
+                        (int) $valueId,
                     ];
                     $i++;
                     if ($i % 10000 == 0) {
@@ -242,9 +241,10 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Source extends Mage_Catalo
     /**
      * Save a data to temporary source index table
      *
-     * @return $this
+     * @param list<array{int, int, int, int}> $data the rows: the product ID, the attribute ID, the store ID and the
+     *     option ID
      */
-    protected function _saveIndexData(array $data)
+    protected function _saveIndexData(array $data): static
     {
         if (!$data) {
             return $this;

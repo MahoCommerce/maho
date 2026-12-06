@@ -57,11 +57,10 @@ class Mage_Customer_Block_Address_Renderer_Default extends Mage_Core_Block_Abstr
      * Render address
      *
      * @param string|null $format
-     * @return string
      * @throws Exception
      */
     #[\Override]
-    public function render(Mage_Customer_Model_Address_Abstract $address, $format = null)
+    public function render(Mage_Customer_Model_Address_Abstract $address, $format = null): string
     {
         $dataFormat = match ($this->getType()->getCode()) {
             'html' => Mage_Customer_Model_Attribute_Data::OUTPUT_FORMAT_HTML,
@@ -124,7 +123,7 @@ class Mage_Customer_Block_Address_Renderer_Default extends Mage_Core_Block_Abstr
      * Return a "Label: value" line for each custom attribute that has a value and that $format does not name.
      * An attribute that only the admin forms show stays out, because the customer emails use this renderer.
      *
-     * @param iterable<Mage_Customer_Model_Attribute> $attributes
+     * @param iterable<Mage_Eav_Model_Entity_Attribute_Abstract> $attributes
      * @param array<string, mixed> $data the template variables, escaped when the type escapes HTML
      */
     protected function _renderUnlistedAttributes(iterable $attributes, array $data, string $format): string

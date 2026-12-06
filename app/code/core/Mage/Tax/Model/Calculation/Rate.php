@@ -16,6 +16,7 @@ declare(strict_types=1);
  * @method Mage_Tax_Model_Resource_Calculation_Rate_Collection getCollection()
  *
  * @method bool hasTaxPostcode()
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  */
 class Mage_Tax_Model_Calculation_Rate extends Mage_Core_Model_Abstract
 {
@@ -44,7 +45,7 @@ class Mage_Tax_Model_Calculation_Rate extends Mage_Core_Model_Abstract
      * @throws Mage_Core_Exception_Input with one error for each invalid field
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $helper = Mage::helper('tax');
         $this->validateRecord()->throwIfErrors();
@@ -162,9 +163,9 @@ class Mage_Tax_Model_Calculation_Rate extends Mage_Core_Model_Abstract
     /**
      * Saves the tax titles
      *
-     * @param array | null $titles
+     * @param array<int, string>|null $titles
      */
-    public function saveTitles($titles = null): void
+    public function saveTitles(?array $titles = null): void
     {
         $titles ??= $this->getTitle();
 
@@ -205,7 +206,7 @@ class Mage_Tax_Model_Calculation_Rate extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function deleteAllRates()
+    public function deleteAllRates(): static
     {
         $this->_getResource()->deleteAllRates();
         Mage::dispatchEvent('tax_settings_change_after');
@@ -218,7 +219,7 @@ class Mage_Tax_Model_Calculation_Rate extends Mage_Core_Model_Abstract
      * @param  string $code
      * @return $this
      */
-    public function loadByCode($code)
+    public function loadByCode($code): static
     {
         $this->load($code, 'code');
         return $this;
@@ -227,9 +228,9 @@ class Mage_Tax_Model_Calculation_Rate extends Mage_Core_Model_Abstract
     /**
      * Check if rate exists in tax rule
      *
-     * @return array
+     * @return list<DbValue>
      */
-    protected function _isInRule()
+    protected function _isInRule(): array
     {
         return $this->getResource()->isInRule($this->getId());
     }
@@ -299,11 +300,17 @@ class Mage_Tax_Model_Calculation_Rate extends Mage_Core_Model_Abstract
         return $this->setData('tax_region_id', $value);
     }
 
+    /**
+     * @return array<int, string>|null
+     */
     public function getTitle(): ?array
     {
         return $this->getData('title');
     }
 
+    /**
+     * @param array<int, string>|null $value the title of each store view, by store ID
+     */
     public function setTitle(?array $value): static
     {
         return $this->setData('title', $value);

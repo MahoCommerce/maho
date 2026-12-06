@@ -76,7 +76,7 @@ class Mage_Cms_PreviewController extends Mage_Core_Controller_Front_Action
      * updates of that page apply too.
      */
     #[\Override]
-    public function addActionLayoutHandles()
+    public function addActionLayoutHandles(): static
     {
         parent::addActionLayoutHandles();
         if ($this->storefrontAction !== null) {
@@ -89,7 +89,7 @@ class Mage_Cms_PreviewController extends Mage_Core_Controller_Front_Action
      * Add the body class of the storefront page, which the theme uses to style the content.
      */
     #[\Override]
-    public function generateLayoutBlocks()
+    public function generateLayoutBlocks(): static
     {
         parent::generateLayoutBlocks();
         $root = $this->getLayout()->getBlock('root');

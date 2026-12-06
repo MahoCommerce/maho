@@ -8,22 +8,24 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
+/**
+ * @phpstan-import-type ElementConfig from \Maho\Data\Form\Element\AbstractElement
+ */
 class Mage_Adminhtml_Block_System_Config_Form_Field_Import extends \Maho\Data\Form\Element\AbstractElement
 {
     /**
-     * @param array $data
+     * @param ElementConfig $data
      */
-    public function __construct($data)
+    public function __construct(array $data)
     {
         parent::__construct($data);
         $this->setType('file');
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getElementHtml()
+    public function getElementHtml(): string
     {
         $html = '';
 

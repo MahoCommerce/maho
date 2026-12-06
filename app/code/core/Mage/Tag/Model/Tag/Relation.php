@@ -41,7 +41,7 @@ class Mage_Tag_Model_Tag_Relation extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    public function afterCommitCallback()
+    public function afterCommitCallback(): static
     {
         parent::afterCommitCallback();
         Mage::getSingleton('index/indexer')->processEntityAction(
@@ -61,7 +61,7 @@ class Mage_Tag_Model_Tag_Relation extends Mage_Core_Model_Abstract
      * @param int|null $storeId
      * @return $this
      */
-    public function loadByTagCustomer($productId, $tagId, $customerId, $storeId = null)
+    public function loadByTagCustomer($productId, $tagId, $customerId, $storeId = null): static
     {
         $this->setProductId($productId);
         $this->setTagId($tagId);
@@ -76,9 +76,9 @@ class Mage_Tag_Model_Tag_Relation extends Mage_Core_Model_Abstract
     /**
      * Retrieve Relation Product Ids
      *
-     * @return array
+     * @return list<int>
      */
-    public function getProductIds()
+    public function getProductIds(): array
     {
         $ids = $this->getData('product_ids');
         if (is_null($ids)) {
@@ -91,9 +91,9 @@ class Mage_Tag_Model_Tag_Relation extends Mage_Core_Model_Abstract
     /**
      * Retrieve list of related tag ids for products specified in current object
      *
-     * @return array
+     * @return list<int>
      */
-    public function getRelatedTagIds()
+    public function getRelatedTagIds(): array
     {
         if (is_null($this->getData('related_tag_ids'))) {
             $this->setRelatedTagIds($this->_getResource()->getRelatedTagIds($this));
@@ -106,7 +106,7 @@ class Mage_Tag_Model_Tag_Relation extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function deactivate()
+    public function deactivate(): static
     {
         $this->_getResource()->deactivate($this->getTagId(), $this->getCustomerId());
         return $this;
@@ -115,10 +115,9 @@ class Mage_Tag_Model_Tag_Relation extends Mage_Core_Model_Abstract
     /**
      * Add TAG to PRODUCT relations
      *
-     * @param array $productIds
-     * @return $this
+     * @param list<int> $productIds
      */
-    public function addRelations(Mage_Tag_Model_Tag $model, $productIds = [])
+    public function addRelations(Mage_Tag_Model_Tag $model, array $productIds = []): static
     {
         $this->setAddedProductIds($productIds);
         $this->setTagId((int) $model->getTagId());
@@ -139,11 +138,17 @@ class Mage_Tag_Model_Tag_Relation extends Mage_Core_Model_Abstract
         return $this->setData('active', $value);
     }
 
+    /**
+     * @return list<int>|null
+     */
     public function getAddedProductIds(): ?array
     {
         return $this->getData('added_product_ids');
     }
 
+    /**
+     * @param list<int>|null $value
+     */
     public function setAddedProductIds(?array $value): static
     {
         return $this->setData('added_product_ids', $value);
@@ -160,33 +165,46 @@ class Mage_Tag_Model_Tag_Relation extends Mage_Core_Model_Abstract
         return $this->setData('customer_id', $value);
     }
 
+    /**
+     * @return array<int|string>|int|null
+     */
     public function getProductId(): array|int|null
     {
         $value = $this->getData('product_id');
         return $value === null || is_array($value) ? $value : (int) $value;
     }
 
+    /**
+     * @param array<int|string>|int|null $value
+     */
     public function setProductId(array|int|null $value): static
     {
         return $this->setData('product_id', $value);
     }
 
+    /**
+     * @param list<int>|null $value
+     */
     public function setProductIds(?array $value): static
     {
         return $this->setData('product_ids', $value);
     }
 
+    /**
+     * @param list<int>|null $value
+     */
     public function setRelatedTagIds(?array $value): static
     {
         return $this->setData('related_tag_ids', $value);
     }
 
-    public function getStatusFilter(): array|int|string|null
+    public function getStatusFilter(): ?int
     {
-        return $this->getData('status_filter');
+        $value = $this->getData('status_filter');
+        return $value === null ? null : (int) $value;
     }
 
-    public function setStatusFilter(array|int|string|null $value): static
+    public function setStatusFilter(?int $value): static
     {
         return $this->setData('status_filter', $value);
     }

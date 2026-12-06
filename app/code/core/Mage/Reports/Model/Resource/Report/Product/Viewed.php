@@ -25,10 +25,9 @@ class Mage_Reports_Model_Resource_Report_Product_Viewed extends Mage_Sales_Model
      *
      * @param mixed $from
      * @param mixed $to
-     * @return Mage_Reports_Model_Resource_Report_Product_Viewed
      * @throws Mage_Core_Exception
      */
-    public function aggregate($from = null, $to = null)
+    public function aggregate($from = null, $to = null): static
     {
         $mainTable   = $this->getMainTable();
         $adapter = $this->_getWriteAdapter();

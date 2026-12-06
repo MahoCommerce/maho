@@ -23,7 +23,7 @@ class Mage_Catalog_Block_Product_List_Related extends Mage_Catalog_Block_Product
     /**
      * @return $this
      */
-    protected function _prepareData()
+    protected function _prepareData(): static
     {
         $product = Mage::registry('product');
         /** @var Mage_Catalog_Model_Product $product */
@@ -61,10 +61,7 @@ class Mage_Catalog_Block_Product_List_Related extends Mage_Catalog_Block_Product
         return parent::_beforeToHtml();
     }
 
-    /**
-     * @return mixed
-     */
-    public function getItems()
+    public function getItems(): ?\Mage_Catalog_Model_Resource_Product_Link_Product_Collection
     {
         return $this->_itemCollection;
     }
@@ -72,10 +69,10 @@ class Mage_Catalog_Block_Product_List_Related extends Mage_Catalog_Block_Product
     /**
      * Get tags array for saving cache
      *
-     * @return array
+     * @return list<string>
      */
     #[\Override]
-    public function getCacheTags()
+    public function getCacheTags(): array
     {
         return array_merge(parent::getCacheTags(), $this->getItemsTags($this->getItems()));
     }

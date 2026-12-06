@@ -8,6 +8,16 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * A node of the ACL tree below the second level, for the tree script, with these keys.
+ * - text: the title of the ACL resource
+ * - id: the path of the ACL resource, such as admin/sales/order
+ * - checked: true when the role has the resource
+ * - children: the nodes below it
+ * @phpstan-type AclChild array{text: string, sort_order: int|string, id: string, checked?: true, children?: list<array<string, mixed>>}
+ * A node of the first two levels of the ACL tree, with the keys of AclChild
+ * @phpstan-type AclNode array{text: string, sort_order: int|string, id: string, checked?: true, children?: list<AclChild>}
+ */
 class Mage_Adminhtml_Block_Permissions_Tab_Rolesedit extends Mage_Adminhtml_Block_Widget_Form implements Mage_Adminhtml_Block_Widget_Tab_Interface
 {
     /**
@@ -34,22 +44,18 @@ class Mage_Adminhtml_Block_Permissions_Tab_Rolesedit extends Mage_Adminhtml_Bloc
 
     /**
      * Whether tab is available
-     *
-     * @return bool
      */
     #[\Override]
-    public function canShowTab()
+    public function canShowTab(): bool
     {
         return true;
     }
 
     /**
      * Whether tab is visible
-     *
-     * @return bool
      */
     #[\Override]
-    public function isHidden()
+    public function isHidden(): bool
     {
         return false;
     }
@@ -87,20 +93,16 @@ class Mage_Adminhtml_Block_Permissions_Tab_Rolesedit extends Mage_Adminhtml_Bloc
 
     /**
      * Check if everything is allowed
-     *
-     * @return bool
      */
-    public function getEverythingAllowed()
+    public function getEverythingAllowed(): bool
     {
         return in_array('all', $this->getSelectedResources());
     }
 
     /**
      * Get Json Representation of Resource Tree
-     *
-     * @return string
      */
-    public function getResTreeJson()
+    public function getResTreeJson(): string
     {
         $resources = Mage::getModel('admin/roles')->getResourcesTree();
 
@@ -112,11 +114,10 @@ class Mage_Adminhtml_Block_Permissions_Tab_Rolesedit extends Mage_Adminhtml_Bloc
     /**
      * Compare two nodes of the Resource Tree
      *
-     * @param array $a
-     * @param array $b
-     * @return int
+     * @param AclChild $a
+     * @param AclChild $b
      */
-    protected function _sortTree($a, $b)
+    protected function _sortTree(array $a, array $b): int
     {
         return $a['sort_order'] <=> $b['sort_order'];
     }
@@ -124,11 +125,10 @@ class Mage_Adminhtml_Block_Permissions_Tab_Rolesedit extends Mage_Adminhtml_Bloc
     /**
      * Get Node Json
      *
-     * @param mixed $node
-     * @param int $level
-     * @return array
+     * @param int<0, max> $level
+     * @return ($level is 0 ? AclNode|array{} : AclNode)
      */
-    protected function _getNodeJson($node, $level = 0)
+    protected function _getNodeJson(\Maho\Simplexml\Element $node, int $level = 0): array
     {
         $item = [];
         $selres = $this->getSelectedResources();

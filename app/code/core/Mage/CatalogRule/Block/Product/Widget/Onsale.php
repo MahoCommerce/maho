@@ -38,8 +38,11 @@ class Mage_CatalogRule_Block_Product_Widget_Onsale extends Mage_Catalog_Block_Pr
         return (string) $this->getData('order');
     }
 
+    /**
+     * @return array<int|string, int|string|null>
+     */
     #[\Override]
-    public function getCacheKeyInfo()
+    public function getCacheKeyInfo(): array
     {
         return array_merge(parent::getCacheKeyInfo(), [
             (int) $this->getRuleId(),

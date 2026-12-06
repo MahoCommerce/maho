@@ -28,7 +28,7 @@ class Mage_Core_Block_Template extends Mage_Core_Block_Abstract
     /**
      * Assigned variables for view
      *
-     * @var array
+     * @var array<string, mixed>
      */
     protected $_viewVars = [];
 
@@ -136,11 +136,11 @@ class Mage_Core_Block_Template extends Mage_Core_Block_Abstract
     /**
      * Assign variable
      *
-     * @param   string|array $key
+     * @param   string|array<string, mixed> $key
      * @param   mixed $value
      * @return  $this
      */
-    public function assign($key, $value = null)
+    public function assign($key, $value = null): static
     {
         if (is_array($key)) {
             foreach ($key as $k => $v) {
@@ -158,7 +158,7 @@ class Mage_Core_Block_Template extends Mage_Core_Block_Abstract
      * @param string $dir
      * @return $this
      */
-    public function setScriptPath($dir)
+    public function setScriptPath($dir): static
     {
         if (!str_contains($dir, '..') && ($dir === Mage::getBaseDir('design') || str_starts_with(realpath($dir), realpath(Mage::getBaseDir('design'))))) {
             $this->_viewDir = $dir;
@@ -181,10 +181,7 @@ class Mage_Core_Block_Template extends Mage_Core_Block_Abstract
         return false;
     }
 
-    /**
-     * @return bool
-     */
-    public function getShowTemplateHintsAdmin()
+    public function getShowTemplateHintsAdmin(): bool
     {
         if (is_null(self::$_showTemplateHintsAdmin)) {
             self::$_showTemplateHintsAdmin = Mage::getStoreConfig(self::XML_PATH_DEBUG_TEMPLATE_HINTS_ADMIN)
@@ -195,10 +192,7 @@ class Mage_Core_Block_Template extends Mage_Core_Block_Abstract
         return self::$_showTemplateHintsAdmin;
     }
 
-    /**
-     * @return bool
-     */
-    public function getShowTemplateHints()
+    public function getShowTemplateHints(): bool
     {
         if (is_null(self::$_showTemplateHints)) {
             self::$_showTemplateHints = Mage::getStoreConfig(self::XML_PATH_DEBUG_TEMPLATE_HINTS)
@@ -254,7 +248,7 @@ class Mage_Core_Block_Template extends Mage_Core_Block_Abstract
      *
      * @return  string
      */
-    public function fetchView(string $fileName)
+    public function fetchView(string $fileName): string|false
     {
         \Maho\Profiler::start($fileName);
 
@@ -379,9 +373,8 @@ HTML;
      * To get url of skin javascript file use getSkinUrl()
      *
      * @param string $fileName
-     * @return string
      */
-    public function getJsUrl($fileName = '')
+    public function getJsUrl($fileName = ''): string
     {
         if (!$this->_jsUrl) {
             $this->_jsUrl = Mage::getBaseUrl('js');
@@ -400,6 +393,9 @@ HTML;
         return $object->getDataUsingMethod((string) $key);
     }
 
+    /**
+     * @return array<int|string, mixed>
+     */
     #[\Override]
     public function getCacheKeyInfo()
     {

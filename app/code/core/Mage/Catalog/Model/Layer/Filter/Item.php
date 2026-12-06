@@ -56,10 +56,8 @@ class Mage_Catalog_Model_Layer_Filter_Item extends \Maho\DataObject
      *
      * For a multi-select filter only this value is removed; the other selected
      * values in the facet are kept.
-     *
-     * @return string
      */
-    public function getRemoveUrl()
+    public function getRemoveUrl(): string
     {
         $filter = $this->getFilter();
         $query = [$filter->getRequestVar() => $this->_getRemovedValue()];
@@ -116,7 +114,7 @@ class Mage_Catalog_Model_Layer_Filter_Item extends \Maho\DataObject
      *
      * @return false|string
      */
-    public function getClearLinkUrl()
+    public function getClearLinkUrl(): false|string
     {
         $clearLinkText = $this->getFilter()->getClearLinkText();
         if (!$clearLinkText) {
@@ -147,7 +145,7 @@ class Mage_Catalog_Model_Layer_Filter_Item extends \Maho\DataObject
      *
      * @return string
      */
-    public function getValueString()
+    public function getValueString(): ?string
     {
         $value = $this->getValue();
         if (is_array($value)) {
@@ -183,11 +181,17 @@ class Mage_Catalog_Model_Layer_Filter_Item extends \Maho\DataObject
         return $this->setData('label', $value);
     }
 
+    /**
+     * @return list<string>|string|null
+     */
     public function getValue(): array|string|null
     {
         return $this->getData('value');
     }
 
+    /**
+     * @param list<string>|string|null $value
+     */
     public function setValue(array|string|null $value): static
     {
         return $this->setData('value', $value);

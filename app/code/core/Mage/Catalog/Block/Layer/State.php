@@ -29,23 +29,17 @@ class Mage_Catalog_Block_Layer_State extends Mage_Core_Block_Template
     /**
      * Retrieve active filters
      *
-     * @return array
+     * @return list<Mage_Catalog_Model_Layer_Filter_Item>
      */
-    public function getActiveFilters()
+    public function getActiveFilters(): array
     {
-        $filters = $this->getLayer()->getState()->getFilters();
-        if (!is_array($filters)) {
-            $filters = [];
-        }
-        return $filters;
+        return $this->getLayer()->getState()->getFilters();
     }
 
     /**
      * Retrieve Clear Filters URL
-     *
-     * @return string
      */
-    public function getClearUrl()
+    public function getClearUrl(): string
     {
         $filterState = [];
         foreach ($this->getActiveFilters() as $item) {

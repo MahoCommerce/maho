@@ -8,6 +8,20 @@
  * @package Mage_Payment
  */
 
+/**
+ * The configuration of a payment method under payment/<code>, with these keys and the other fields of the method.
+ * - model: the model alias of the method
+ * - title: the title that the customer sees
+ * - group: the code of the method group
+ * - active: 1 when the method is on
+ * - order_status: the status of a new order
+ * @phpstan-type MethodConfig array{model?: string, title?: string, group?: string, active?: string, order_status?: string, ...<string, string>}
+ * One payment method in a list of options: the method code and its title
+ * @phpstan-type MethodOption array{value: string, label: string}
+ * One group of payment methods in a list of options: the title of the group and its methods by method code.
+ * The methods are empty when no active method belongs to the group.
+ * @phpstan-type MethodGroupOption array{label: string, value: array<string, MethodOption>}
+ */
 class Mage_Payment_Helper_Data extends Mage_Core_Helper_Abstract
 {
     public const string XML_PATH_PAYMENT_METHODS = 'payment';
@@ -47,11 +61,9 @@ class Mage_Payment_Helper_Data extends Mage_Core_Helper_Abstract
      * array structure:
      *  $index => \Maho\Simplexml\Element
      *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
-     * @param Mage_Sales_Model_Quote $quote
-     * @return Mage_Payment_Model_Method_Abstract[]
+     * @return list<Mage_Payment_Model_Method_Abstract>
      */
-    public function getStoreMethods($store = null, $quote = null)
+    public function getStoreMethods(Mage_Core_Model_Store|int|null $store = null, ?Mage_Sales_Model_Quote $quote = null): array
     {
         $res = [];
         foreach (array_keys($this->getPaymentMethods($store)) as $code) {
@@ -80,9 +92,8 @@ class Mage_Payment_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * @param object $a
      * @param object $b
-     * @return int
      */
-    protected function _sortMethods($a, $b)
+    protected function _sortMethods($a, $b): int
     {
         if (is_object($a)) {
             return (int) $a->sort_order <=> (int) $b->sort_order;
@@ -152,11 +163,9 @@ class Mage_Payment_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Retrieve available billing agreement methods
      *
-     * @param mixed $store
-     * @param Mage_Sales_Model_Quote $quote
-     * @return array
+     * @return list<Mage_Payment_Model_Method_Abstract>
      */
-    public function getBillingAgreementMethods($store = null, $quote = null)
+    public function getBillingAgreementMethods(Mage_Core_Model_Store|int|null $store = null, ?Mage_Sales_Model_Quote $quote = null): array
     {
         $result = [];
         foreach ($this->getStoreMethods($store, $quote) as $method) {
@@ -170,10 +179,9 @@ class Mage_Payment_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Retrieve all payment methods
      *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
-     * @return array
+     * @return array<string, MethodConfig>
      */
-    public function getPaymentMethods($store = null)
+    public function getPaymentMethods(Mage_Core_Model_Store|int|null $store = null): array
     {
         return Mage::getStoreConfig(self::XML_PATH_PAYMENT_METHODS, $store);
     }
@@ -194,13 +202,9 @@ class Mage_Payment_Helper_Data extends Mage_Core_Helper_Abstract
      *                 ...
      *             ]
      *
-     * @param bool $sorted
-     * @param bool $asLabelValue
-     * @param bool $withGroups
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
-     * @return array
+     * @return ($asLabelValue is true ? array<string, MethodOption|MethodGroupOption> : array<string, string>)
      */
-    public function getPaymentMethodList($sorted = true, $asLabelValue = false, $withGroups = false, $store = null)
+    public function getPaymentMethodList(bool $sorted = true, bool $asLabelValue = false, bool $withGroups = false, Mage_Core_Model_Store|int|null $store = null): array
     {
         $methods = [];
         $groups = [];
@@ -214,7 +218,7 @@ class Mage_Payment_Helper_Data extends Mage_Core_Helper_Abstract
                 if ($paymentMethodModelClassName) {
                     $paymentMethod = Mage::getModel($paymentMethodModelClassName);
                     if ($paymentMethod instanceof Mage_Payment_Model_Method_Abstract) {
-                        $methods[$code] = $paymentMethod->getConfigData('title', $store);
+                        $methods[$code] = (string) $paymentMethod->getConfigData('title', $store);
                     }
                 }
             }
@@ -239,6 +243,7 @@ class Mage_Payment_Helper_Data extends Mage_Core_Helper_Abstract
             foreach ($methods as $code => $title) {
                 if (isset($groups[$code])) {
                     $labelValues[$code]['label'] = $title;
+                    $labelValues[$code]['value'] ??= [];
                 } elseif (isset($groupRelations[$code])) {
                     unset($labelValues[$code]);
                     $groupCode = $groupRelations[$code];
@@ -257,9 +262,9 @@ class Mage_Payment_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Retrieve all billing agreement methods (code and label)
      *
-     * @return array
+     * @return array<string, string>
      */
-    public function getAllBillingAgreementMethods()
+    public function getAllBillingAgreementMethods(): array
     {
         $result = [];
         $interface = 'Mage_Payment_Model_Billing_Agreement_MethodInterface';

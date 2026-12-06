@@ -24,7 +24,7 @@ class Mage_Payment_Model_Method_Checkmo extends Mage_Payment_Model_Method_Abstra
      * @return $this
      */
     #[\Override]
-    public function assignData($data)
+    public function assignData($data): static
     {
         $details = [];
         if ($this->getPayableTo()) {

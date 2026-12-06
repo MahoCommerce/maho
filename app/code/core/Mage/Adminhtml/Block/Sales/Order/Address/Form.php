@@ -33,7 +33,7 @@ class Mage_Adminhtml_Block_Sales_Order_Address_Form extends Mage_Adminhtml_Block
      * @return $this
      */
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         parent::_prepareForm();
         $this->_form->setId('edit_form');
@@ -56,10 +56,10 @@ class Mage_Adminhtml_Block_Sales_Order_Address_Form extends Mage_Adminhtml_Block
     /**
      * Return Form Elements values
      *
-     * @return array
+     * @return array<string, mixed>
      */
     #[\Override]
-    public function getFormValues()
+    public function getFormValues(): array
     {
         return $this->_getAddress()->getData();
     }

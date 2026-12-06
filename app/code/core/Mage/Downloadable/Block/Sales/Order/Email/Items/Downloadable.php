@@ -22,10 +22,7 @@ class Mage_Downloadable_Block_Sales_Order_Email_Items_Downloadable extends Mage_
      */
     protected $_purchased = null;
 
-    /**
-     * @return Mage_Downloadable_Model_Link_Purchased
-     */
-    public function getLinks()
+    public function getLinks(): Mage_Downloadable_Model_Link_Purchased
     {
         $this->_purchased = Mage::getModel('downloadable/link_purchased')
             ->load($this->getItem()->getOrder()->getId(), 'order_id');
@@ -49,9 +46,8 @@ class Mage_Downloadable_Block_Sales_Order_Email_Items_Downloadable extends Mage_
 
     /**
      * @param Mage_Downloadable_Model_Link_Purchased_Item $item
-     * @return string
      */
-    public function getPurchasedLinkUrl($item)
+    public function getPurchasedLinkUrl($item): string
     {
         return $this->getUrl('downloadable/download/link', [
             'id'        => $item->getLinkHash(),
@@ -60,7 +56,7 @@ class Mage_Downloadable_Block_Sales_Order_Email_Items_Downloadable extends Mage_
         ]);
     }
 
-    public function getItem(): ?Mage_Downloadable_Model_Link_Purchased_Item
+    public function getItem(): Mage_Sales_Model_Order_Invoice_Item|Mage_Sales_Model_Order_Creditmemo_Item|null
     {
         return $this->getData('item');
     }

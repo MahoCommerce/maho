@@ -10,15 +10,19 @@
 
 /**
  * @extends Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract<Mage_Sales_Model_Order>
+ * One link of the action column.
+ * - @: the HTML attributes of the link, by name
+ * - #: the text of the link
+ * @phpstan-type LinkAction array{'@': array<string, string>, '#': string}
  */
 class Mage_Adminhtml_Block_Sales_Reorder_Renderer_Action extends Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract
 {
     /**
-     * Array to store all options data
+     * The attributes and the text of each link
      *
-     * @var array
+     * @var list<LinkAction>
      */
-    protected $_actions = [];
+    protected array $_actions = [];
 
     /**
      * @param Mage_Sales_Model_Order $row
@@ -46,9 +50,9 @@ class Mage_Adminhtml_Block_Sales_Reorder_Renderer_Action extends Mage_Adminhtml_
     /**
      * Render options array as a HTML string
      *
-     * @return string
+     * @param list<LinkAction> $actions
      */
-    protected function _actionsToHtml(array $actions = [])
+    protected function _actionsToHtml(array $actions = []): string
     {
         $html = [];
         $attributesObject = new \Maho\DataObject();
@@ -67,9 +71,9 @@ class Mage_Adminhtml_Block_Sales_Reorder_Renderer_Action extends Mage_Adminhtml_
     /**
      * Add one action array to all options data storage
      *
-     * @param array $actionArray
+     * @param LinkAction $actionArray
      */
-    public function addToActions($actionArray): void
+    public function addToActions(array $actionArray): void
     {
         $this->_actions[] = $actionArray;
     }

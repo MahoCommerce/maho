@@ -35,9 +35,9 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
     /**
      * Config object as array
      *
-     * @var array|string
+     * @var array<int|string, array<mixed>|string>|null
      */
-    protected $_configAsArray;
+    protected ?array $_configAsArray = null;
 
     public function getMount(): Mount
     {
@@ -209,19 +209,19 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
     /**
      * Create new directory in storage
      *
-     * @param string $name New directory name
+     * @param ?string $name New directory name
      * @param string $path Parent directory path
      * @throws Mage_Core_Exception
-     * @return array New directory info
+     * @return array{name: string, short_name: string, path: string, id: string} New directory info
      */
-    public function createDirectory($name, $path)
+    public function createDirectory(?string $name, string $path): array
     {
         $name = (string) $name;
         if (!preg_match(self::DIRECTORY_NAME_REGEXP, $name)) {
             Mage::throwException(Mage::helper('cms')->__('Invalid folder name. Please, use alphanumeric characters, underscores and dashes.'));
         }
         $mount = $this->getMount();
-        $path = $this->pathInRoot((string) $path, true);
+        $path = $this->pathInRoot($path, true);
         if ($path === null || !$mount->directoryExists($path)) {
             $path = $this->getHelper()->getStorageRootPath();
         }
@@ -280,7 +280,7 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
      * @param string $target File path to be deleted
      * @return $this
      */
-    public function deleteFile($target)
+    public function deleteFile($target): static
     {
         $mount = $this->getMount();
         $target = $this->pathInRoot((string) $target);
@@ -306,12 +306,12 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
      * Upload and resize new file
      *
      * @param string $targetPath Target directory
-     * @param string $type Type of storage, e.g. image, media etc.
+     * @param ?string $type Type of storage, e.g. image, media etc.
      * @param string $fileId The name of the upload field
-     * @return array
+     * @return array<string, string|int>
      * @throws Mage_Core_Exception
      */
-    public function uploadFile($targetPath, $type = null, string $fileId = 'image')
+    public function uploadFile(string $targetPath, ?string $type = null, string $fileId = 'image'): array
     {
         $uploader = Mage::getModel('core/file_uploader', $fileId);
         if ($allowed = $this->getAllowedExtensions($type)) {
@@ -351,7 +351,7 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
      * @param bool $checkFile OPTIONAL is it necessary to check file availability
      * @return string | false
      */
-    public function getThumbnailPath($filePath, $checkFile = false)
+    public function getThumbnailPath($filePath, $checkFile = false): string|false
     {
         $root = $this->getHelper()->getStorageRootPath();
         $filePath = trim(str_replace('\\', '/', (string) $filePath), '/');
@@ -374,7 +374,7 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
      * @param bool $checkFile OPTIONAL is it necessary to check file availability
      * @return string|false
      */
-    public function getThumbnailUrl($filePath, $checkFile = false)
+    public function getThumbnailUrl($filePath, $checkFile = false): false|string
     {
         $thumbPath = $this->getThumbnailPath($filePath, $checkFile);
         if ($thumbPath === false) {
@@ -389,9 +389,9 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
      *
      * @param string $source Image path to be resized
      * @param bool $keepRation Keep aspect ratio or not
-     * @return bool|string Resized filepath or false if errors were occurred
+     * @return string|false Resized filepath or false if errors were occurred
      */
-    public function resizeFile($source, $keepRation = true)
+    public function resizeFile($source, $keepRation = true): false|string
     {
         $mount = $this->getMount();
         $source = $this->pathInRoot((string) $source);
@@ -422,9 +422,9 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
      * Resize images on the fly in controller action
      *
      * @param string $filename File basename
-     * @return bool|string Thumbnail path or false for errors
+     * @return string|false Thumbnail path or false for errors
      */
-    public function resizeOnTheFly($filename)
+    public function resizeOnTheFly($filename): false|string
     {
         $filename = (string) $filename;
         if ($filename === '' || basename(str_replace('\\', '/', $filename)) !== $filename) {
@@ -441,9 +441,8 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
      * The thumbnail directory of a file, or the thumbnail root
      *
      * @param false|string $filePath Path of the file on the media mount
-     * @return string
      */
-    public function getThumbsPath($filePath = false)
+    public function getThumbsPath($filePath = false): string
     {
         if (!$filePath) {
             return $this->getThumbnailRoot();
@@ -454,19 +453,16 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
 
     /**
      * Media Storage Helper getter
-     * @return Mage_Cms_Helper_Wysiwyg_Images
      */
-    public function getHelper()
+    public function getHelper(): Mage_Cms_Helper_Wysiwyg_Images
     {
         return Mage::helper('cms/wysiwyg_images');
     }
 
     /**
      * Storage session
-     *
-     * @return Mage_Adminhtml_Model_Session
      */
-    public function getSession()
+    public function getSession(): Mage_Adminhtml_Model_Session
     {
         return Mage::getSingleton('adminhtml/session');
     }
@@ -486,14 +482,15 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
     }
 
     /**
-     * Config object as array getter
+     * Return the cms/browser configuration as an array. A node with no children gives an empty array.
      *
-     * @return array|string
+     * @return array<int|string, array<mixed>|string>
      */
-    public function getConfigAsArray()
+    public function getConfigAsArray(): array
     {
-        if (!$this->_configAsArray) {
-            $this->_configAsArray = $this->getConfig()->asCanonicalArray();
+        if ($this->_configAsArray === null) {
+            $config = $this->getConfig()->asCanonicalArray();
+            $this->_configAsArray = is_array($config) ? $config : [];
         }
 
         return $this->_configAsArray;
@@ -517,14 +514,14 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
     /**
      * Prepare allowed_extensions config settings
      *
-     * @param string $type Type of storage, e.g. image, media etc.
-     * @return array Array of allowed file extensions
+     * @param ?string $type Type of storage, e.g. image, media etc.
+     * @return list<string> Array of allowed file extensions
      */
-    public function getAllowedExtensions($type = null)
+    public function getAllowedExtensions(?string $type = null): array
     {
         $extensions = $this->getConfigData('extensions');
 
-        if (is_string($type) && array_key_exists("{$type}_allowed", $extensions)) {
+        if ($type !== null && array_key_exists("{$type}_allowed", $extensions)) {
             $allowed = $extensions["{$type}_allowed"];
         } else {
             $allowed = $extensions['allowed'];
@@ -543,9 +540,8 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
      * Simple way to check whether file is image or not based on extension
      *
      * @param string $filename
-     * @return bool
      */
-    public function isImage($filename)
+    public function isImage($filename): bool
     {
         if (!$this->hasData('_image_extensions')) {
             $this->setData('_image_extensions', $this->getAllowedExtensions('image'));

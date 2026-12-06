@@ -15,9 +15,9 @@ interface Mage_Dataflow_Model_Convert_Action_Interface
     /**
      * Run current action
      *
-     * @return Mage_Dataflow_Model_Convert_Action_Abstract
+     * @param array<string, mixed> $args
      */
-    public function run();
+    public function run(array $args = []): Mage_Dataflow_Model_Convert_Action_Abstract;
 
     public function setProfile(Mage_Dataflow_Model_Convert_Profile_Interface $profile): static;
 
@@ -25,6 +25,9 @@ interface Mage_Dataflow_Model_Convert_Action_Interface
 
     public function getParam(string $key, mixed $default = null): mixed;
 
+    /**
+     * @param array<string, string>|string $key
+     */
     public function setParam(array|string $key, mixed $value = null): static;
 
     public function getContainer(string|int|null $name = null): Mage_Dataflow_Model_Convert_Container_Interface;

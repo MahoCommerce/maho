@@ -10,6 +10,7 @@
 
 /**
  * @extends Mage_Core_Model_Resource_Db_Abstract<Mage_Admin_Model_User>
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  */
 class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstract
 {
@@ -23,7 +24,7 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
      * @return $this
      */
     #[\Override]
-    protected function _initUniqueFields()
+    protected function _initUniqueFields(): static
     {
         $this->_uniqueFields = [
             [
@@ -43,7 +44,7 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
      *
      * @return $this
      */
-    public function recordLogin(Mage_Admin_Model_User $user)
+    public function recordLogin(Mage_Admin_Model_User $user): static
     {
         $adapter = $this->_getWriteAdapter();
 
@@ -65,9 +66,9 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
      * Check if user is assigned to any role
      *
      * @param int|Mage_Core_Model_Abstract|Mage_Admin_Model_User $user
-     * @return null|array
+     * @return list<array<string, DbValue>>|null
      */
-    public function hasAssigned2Role($user)
+    public function hasAssigned2Role($user): ?array
     {
         if (is_numeric($user)) {
             $userId = $user;
@@ -116,7 +117,7 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
      * @return $this
      */
     #[\Override]
-    protected function _afterSave(Mage_Core_Model_Abstract $user)
+    protected function _afterSave(Mage_Core_Model_Abstract $user): static
     {
         $this->_unserializeExtraData($user);
         return $this;
@@ -141,7 +142,7 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
      * @throws Exception
      */
     #[\Override]
-    public function delete(Mage_Core_Model_Abstract $user)
+    public function delete(Mage_Core_Model_Abstract $user): static
     {
         $this->_beforeDelete($user);
         $adapter = $this->_getWriteAdapter();
@@ -167,7 +168,7 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
     /**
      * @return $this|Mage_Core_Model_Abstract
      */
-    public function _saveRelations(Mage_Core_Model_Abstract $user)
+    public function _saveRelations(Mage_Core_Model_Abstract $user): \Mage_Core_Model_Abstract|static
     {
         $rolesIds = $user->getRoleIds();
         if (!is_array($rolesIds) || count($rolesIds) == 0) {
@@ -220,9 +221,9 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
     /**
      * Get user roles
      *
-     * @return array
+     * @return list<int>
      */
-    public function getRoles(Mage_Core_Model_Abstract $user)
+    public function getRoles(Mage_Core_Model_Abstract $user): array
     {
         if (!$user->getId()) {
             return [];
@@ -246,7 +247,7 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
         $roles = $adapter->fetchCol($select, $binds);
 
         if ($roles) {
-            return $roles;
+            return array_map(intval(...), $roles);
         }
 
         return [];
@@ -257,7 +258,7 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
      *
      * @return $this
      */
-    public function add(Mage_Core_Model_Abstract $user)
+    public function add(Mage_Core_Model_Abstract $user): static
     {
         $dbh = $this->_getWriteAdapter();
         $aRoles = $this->hasAssigned2Role($user);
@@ -301,7 +302,7 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
      *
      * @return $this
      */
-    public function deleteFromRole(Mage_Core_Model_Abstract $user)
+    public function deleteFromRole(Mage_Core_Model_Abstract $user): static
     {
         if ($user->getUserId() <= 0) {
             return $this;
@@ -325,9 +326,9 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
     /**
      * Check if role user exists
      *
-     * @return array
+     * @return list<DbValue> The IDs of the role rows of the user in the role
      */
-    public function roleUserExists(Mage_Core_Model_Abstract $user)
+    public function roleUserExists(Mage_Core_Model_Abstract $user): array
     {
         if ($user->getUserId() > 0) {
             $roleTable = $this->getTable('admin/role');
@@ -351,9 +352,9 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
     /**
      * Check if user exists
      *
-     * @return array|false
+     * @return array<string, DbValue>|false
      */
-    public function userExists(Mage_Core_Model_Abstract $user)
+    public function userExists(Mage_Core_Model_Abstract $user): array|false
     {
         $adapter = $this->_getReadAdapter();
         $select  = $adapter->select();
@@ -378,7 +379,7 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
      * @param string $data
      * @return $this
      */
-    public function saveExtra($object, $data)
+    public function saveExtra($object, $data): static
     {
         if ($object->getId()) {
             $this->_getWriteAdapter()->update(
@@ -399,7 +400,7 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
      * @param int|bool $flag
      * @return $this
      */
-    public function saveReloadAclFlag($object, $flag)
+    public function saveReloadAclFlag($object, $flag): static
     {
         $userId = (int) $object->getId();
         if ($userId <= 0) {
@@ -495,9 +496,11 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
     /**
      * Do not write acl_version, or a reload_acl_flag that did not change, when a loaded user is saved.
      * The value that the request loaded can be old, and writing it back undoes a concurrent change.
+     *
+     * @return array<string, mixed>
      */
     #[\Override]
-    protected function _prepareDataForSave(Mage_Core_Model_Abstract $object)
+    protected function _prepareDataForSave(Mage_Core_Model_Abstract $object): array
     {
         $data = parent::_prepareDataForSave($object);
         if ((int) $object->getId() > 0) {
@@ -512,24 +515,22 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
 
     /**
      * Unserializes user extra data
-     *
-     * @return Mage_Core_Model_Abstract
      */
-    protected function _unserializeExtraData(Mage_Core_Model_Abstract $user)
+    protected function _unserializeExtraData(Mage_Core_Model_Abstract $user): Mage_Core_Model_Abstract
     {
         try {
-            $extra = Mage::helper('core/unserializeArray')->unserialize($user->getExtra());
+            $extra = Mage::helper('core/unserializeArray')->unserialize($user->getData('extra'));
             // Rows saved through the old loadByUsername() path hold a JSON string inside JSON
             while (is_string($extra) && json_validate($extra)) {
                 $extra = Mage::helper('core')->jsonDecode($extra);
             }
-            $user->setExtra($extra);
+            $user->setExtra(is_array($extra) ? $extra : []);
         } catch (\Throwable) {
             // Catch Throwable, not Exception — PHP 8's TypeError extends
             // Error (not Exception), and the helper called above can throw
             // TypeError (json_validate requires string) on a re-load where
             // setExtra(array) was already called by a previous pass.
-            $user->setExtra(false);
+            $user->setExtra([]);
         }
         return $user;
     }

@@ -8,6 +8,9 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * @phpstan-import-type FilterOption from Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Select
+ */
 class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Theme extends Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Abstract
 {
     #[\Override]
@@ -29,9 +32,9 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Theme extends Mage_Adminhtm
      * Retrieve options set in column.
      * Or load if options was not set.
      *
-     * @return array
+     * @return list<FilterOption>
      */
-    public function getOptions()
+    public function getOptions(): array
     {
         $options = $this->getColumn()->getOptions();
         if (empty($options) || !is_array($options)) {
@@ -44,12 +47,11 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Theme extends Mage_Adminhtm
     /**
      * Render SELECT options
      *
-     * @param array $options
-     * @return string
+     * @param list<FilterOption> $options
      */
-    protected function _drawOptions($options)
+    protected function _drawOptions(array $options): string
     {
-        if (empty($options) || !is_array($options)) {
+        if (empty($options)) {
             return '';
         }
 
@@ -75,11 +77,9 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Theme extends Mage_Adminhtm
 
     /**
      * Retrieve filter condition for collection
-     *
-     * @return array|null
      */
     #[\Override]
-    public function getCondition()
+    public function getCondition(): ?array
     {
         if (is_null($this->getValue())) {
             return null;

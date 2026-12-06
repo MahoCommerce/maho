@@ -12,6 +12,13 @@ use Maho\Security\RateLimitScope;
 
 /**
  * Creates and finds carts, changes their items, codes, addresses, shipping and payment, and merges them.
+ *
+ * The payment data that the client sends with a payment method, by field. buildPaymentImportData() keeps the scalar
+ * values that the method can take.
+ * @phpstan-type ApiPaymentData array<string, mixed>
+ * The fields of a quote address. CartRequest::mapAddress() gives them from the API body, and setBillingAddress()
+ * copies them from the shipping address.
+ * @phpstan-type AddressData array{prefix?: ?string, firstname?: ?string, middlename?: ?string, lastname?: ?string, suffix?: ?string, company?: ?string, street?: list<string>, city?: ?string, region?: ?string, region_id?: ?int, postcode?: ?string, country_id?: ?string, telephone?: ?string, fax?: ?string, email?: ?string, vat_id?: ?string, save_in_address_book?: bool}
  */
 class Mage_Checkout_Service_Cart
 {
@@ -550,7 +557,7 @@ class Mage_Checkout_Service_Cart
     /**
      * Add item to cart
      *
-     * @param array $options Custom options (option_id => value), or the keys of a buy request
+     * @param array<int|string, mixed> $options Custom options (option_id => value), or the keys of a buy request
      * @param float|null $customPrice the unit price in the currency of the cart, which only staff can set
      */
     #[\Deprecated(message: 'use getProductBySku() and addProduct()', since: '27.1')]
@@ -1192,10 +1199,10 @@ class Mage_Checkout_Service_Cart
      * for the addresses and the shipping method, then again for the payment method, and the cart is saved once at
      * the end. When a step fails, nothing is saved.
      *
-     * @param array<string, mixed>|null $shippingAddress the fields of the address model, see applyShippingAddress()
-     * @param array<string, mixed>|null $billingAddress the fields of the address model, see applyBillingAddress()
+     * @param AddressData|null $shippingAddress the fields of the address model, see applyShippingAddress()
+     * @param AddressData|null $billingAddress the fields of the address model, see applyBillingAddress()
      * @param string|null $shippingMethod "carrier_method"
-     * @param array<string, mixed>|null $paymentData see setPaymentMethod()
+     * @param ApiPaymentData|null $paymentData see setPaymentMethod()
      * @throws \Mage_Core_Exception_Input when an address is not valid. The name of each field starts with
      *                                    "shipping_address." or "billing_address."
      * @throws \Mage_Core_Exception when the shipping method or the payment method is not available for the cart
@@ -1277,6 +1284,7 @@ class Mage_Checkout_Service_Cart
      * applies to a customer cart only. The address is no longer the same as the billing address, as on the shipping
      * step of the checkout, so that the order adds it to the address book on its own.
      *
+     * @param AddressData $addressData
      * @throws \Mage_Core_Exception_Input when the address is not valid
      */
     public function applyShippingAddress(
@@ -1300,6 +1308,7 @@ class Mage_Checkout_Service_Cart
      * Give the billing address of $quote the fields of $addressData and check it, without a save. The
      * save_in_address_book field applies to a customer cart only.
      *
+     * @param AddressData $addressData
      * @throws \Mage_Core_Exception_Input when the address is not valid
      */
     public function applyBillingAddress(
@@ -1317,6 +1326,8 @@ class Mage_Checkout_Service_Cart
     /**
      * Mark $address for the address book of the customer when $addressData asks for it, as the Save in Address Book
      * checkbox of the checkout and of the admin order create does. Mage_Sales_Service_Order::submit() adds it.
+     *
+     * @param AddressData $addressData
      */
     private function applySaveInAddressBook(\Mage_Sales_Model_Quote $quote, \Mage_Sales_Model_Quote_Address $address, array $addressData): void
     {
@@ -1324,6 +1335,7 @@ class Mage_Checkout_Service_Cart
     }
 
     /**
+     * @param AddressData $addressData
      * @throws \Mage_Core_Exception_Input when the address is not valid
      */
     public function setShippingAddress(\Mage_Sales_Model_Quote $quote, array $addressData): \Mage_Sales_Model_Quote
@@ -1340,6 +1352,7 @@ class Mage_Checkout_Service_Cart
      * applies, and the shipping address becomes the same as the billing address, so that the order adds the address
      * to the address book once.
      *
+     * @param AddressData $addressData
      * @throws \Mage_Core_Exception_Conflict when $sameAsShipping is true and the cart has no shipping address
      * @throws \Mage_Core_Exception_Input when the address is not valid
      */
@@ -1350,12 +1363,15 @@ class Mage_Checkout_Service_Cart
             if (!$shippingAddress->getCountryId()) {
                 throw new \Mage_Core_Exception_Conflict('Cart has no shipping address to copy');
             }
-            $addressData = ['save_in_address_book' => $addressData['save_in_address_book'] ?? false]
-                + array_filter(
-                    array_combine(self::ADDRESS_FIELDS, array_map($shippingAddress->getData(...), self::ADDRESS_FIELDS)),
-                    static fn(mixed $value, string $field): bool => $value !== null || $field !== 'email',
-                    ARRAY_FILTER_USE_BOTH,
-                );
+            $addressData = [
+                'save_in_address_book' => $addressData['save_in_address_book'] ?? false,
+                'street' => array_values($shippingAddress->getStreet()),
+                'region_id' => $shippingAddress->getRegionId(),
+            ] + array_filter(
+                array_combine(self::ADDRESS_FIELDS, array_map($shippingAddress->getData(...), self::ADDRESS_FIELDS)),
+                static fn(mixed $value, string $field): bool => $value !== null || $field !== 'email',
+                ARRAY_FILTER_USE_BOTH,
+            );
             $shippingAddress->setSameAsBilling(true);
         }
 
@@ -1402,6 +1418,7 @@ class Mage_Checkout_Service_Cart
      * is for a client that cannot send card data: it refuses a card method and removes the keys that
      * buildPaymentImportData() lists. $actor gives the checks of the method, see getPaymentChecks().
      *
+     * @param ApiPaymentData|null $additionalData
      * @throws \Mage_Core_Exception_Input when $methodCode is empty
      * @throws \Mage_Core_Exception when the method is not available for the cart, or refuses the data
      */
@@ -1433,6 +1450,7 @@ class Mage_Checkout_Service_Cart
      * Import the client payment data that buildPaymentImportData() accepts onto the payment of $quote, as
      * selectPaymentMethod() does, without a save, and keep the backup copy.
      *
+     * @param ApiPaymentData|null $additionalData
      * @throws \Mage_Core_Exception when the method is not available for the cart, or refuses the data
      */
     public function importPaymentData(\Mage_Sales_Model_Quote $quote, string $methodCode, ?array $additionalData, int $checks): void
@@ -1447,6 +1465,10 @@ class Mage_Checkout_Service_Cart
         $this->backupPaymentAdditionalData($quote->getPayment(), $paymentData);
     }
 
+    /**
+     * @param ApiPaymentData|null $additionalData
+     * @return array<string, scalar|null>
+     */
     public function buildPaymentImportData(string $methodCode, ?array $additionalData, int $checks): array
     {
         // assignData() puts these flat keys straight onto the quote payment. The paypal_*
@@ -1479,6 +1501,8 @@ class Mage_Checkout_Service_Cart
      * Keep the accepted client data, which importData() delivers flat and the save then drops
      * unless the method owns a column for it. Nesting keeps it away from assignData() and from
      * any top-level additional_information lookup.
+     *
+     * @param array<string, scalar|null> $paymentImportData
      */
     public function backupPaymentAdditionalData(\Mage_Sales_Model_Quote_Payment $payment, array $paymentImportData): void
     {
@@ -1685,7 +1709,7 @@ class Mage_Checkout_Service_Cart
      *
      * @param \Mage_Catalog_Model_Product $configurableProduct The parent configurable product
      * @param \Mage_Catalog_Model_Product $simpleProduct The child simple product
-     * @return array Attribute ID => Option Value ID mapping
+     * @return array<int, int|string> Attribute ID => Option Value ID mapping
      */
     private function getSuperAttributesForSimple(
         \Mage_Catalog_Model_Product $configurableProduct,

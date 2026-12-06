@@ -8,14 +8,15 @@
  * @package Mage_Catalog
  */
 
+/**
+ * @phpstan-import-type PriceRow from Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract
+ */
 class Mage_Catalog_Model_Product_Attribute_Backend_Tierprice extends Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract
 {
     /**
      * Retrieve resource instance
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Attribute_Backend_Tierprice
      */
-    protected function _getResource()
+    protected function _getResource(): Mage_Catalog_Model_Resource_Product_Attribute_Backend_Tierprice
     {
         return Mage::getResourceSingleton('catalog/product_attribute_backend_tierprice');
     }
@@ -23,11 +24,11 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Tierprice extends Mage_Catalo
     /**
      * Add price qty to unique fields
      *
-     * @param array $objectArray
-     * @return array
+     * @param PriceRow $objectArray
+     * @return array<string, float> the fields other than website and customer group that make a price unique, by name
      */
     #[\Override]
-    protected function _getAdditionalUniqueFields($objectArray)
+    protected function _getAdditionalUniqueFields(array $objectArray): array
     {
         $uniqueFields = parent::_getAdditionalUniqueFields($objectArray);
         $uniqueFields['qty'] = (float) $objectArray['price_qty'];
@@ -58,10 +59,9 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Tierprice extends Mage_Catalo
      * Whether tier price value fixed or percent of original price
      *
      * @param Mage_Catalog_Model_Product_Type_Price $priceObject
-     * @return bool
      */
     #[\Override]
-    protected function _isPriceFixed($priceObject)
+    protected function _isPriceFixed($priceObject): bool
     {
         return $priceObject->isTierPriceFixed();
     }

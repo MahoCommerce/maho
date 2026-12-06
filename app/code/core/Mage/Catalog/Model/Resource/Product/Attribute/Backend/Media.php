@@ -8,6 +8,16 @@
  * @package Mage_Catalog
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * One image of a product gallery, as a database row with these keys.
+ * - value_id: the ID of the gallery row
+ * - file: the path of the image below the media folder of the products
+ * - product_id: the product ID
+ * - label, position, disabled: the values of the store view, null when the store view has no own value
+ * - label_default, position_default, disabled_default: the values of the default store view
+ * @phpstan-type GalleryRow array<string, DbValue>
+ */
 class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Media extends Mage_Core_Model_Resource_Db_Abstract
 {
     public const string GALLERY_TABLE       = 'catalog/product_attribute_media_gallery';
@@ -26,11 +36,9 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Media extends Mage_C
     /**
      * Load gallery images for product using reusable select method
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param Mage_Catalog_Model_Product_Attribute_Backend_Media $object
-     * @return array
+     * @return list<GalleryRow>
      */
-    public function loadGallery($product, $object)
+    public function loadGallery(Mage_Catalog_Model_Product $product, Mage_Catalog_Model_Product_Attribute_Backend_Media $object): array
     {
         $eventObjectWrapper = new \Maho\DataObject(
             [
@@ -49,7 +57,7 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Media extends Mage_C
             $productIds = [$product->getId()];
         }
 
-        $select = $this->_getLoadGallerySelect($productIds, $product->getStoreId(), $object->getAttribute()->getId());
+        $select = $this->_getLoadGallerySelect($productIds, $product->getStoreId(), (int) $object->getAttribute()->getId());
 
         $adapter = $this->_getReadAdapter();
         $result = $adapter->fetchAll($select);
@@ -60,39 +68,40 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Media extends Mage_C
     /**
      * Remove duplicates
      *
-     * @param array $result
-     * @return $this
+     * @param array<int, GalleryRow> $result
+     * @param-out list<GalleryRow> $result
      */
-    protected function _removeDuplicates(&$result)
+    protected function _removeDuplicates(array &$result): static
     {
         $fileToId = [];
+        $unique = [];
 
-        foreach (array_keys($result) as $index) {
-            if (!isset($fileToId[$result[$index]['file']])) {
-                $fileToId[$result[$index]['file']] = $result[$index]['value_id'];
-            } elseif ($fileToId[$result[$index]['file']] != $result[$index]['value_id']) {
-                $this->deleteGallery($result[$index]['value_id']);
-                unset($result[$index]);
+        foreach ($result as $row) {
+            if (!isset($fileToId[$row['file']])) {
+                $fileToId[$row['file']] = $row['value_id'];
+            } elseif ($fileToId[$row['file']] != $row['value_id']) {
+                $this->deleteGallery((int) $row['value_id']);
+                continue;
             }
+            $unique[] = $row;
         }
 
-        $result = array_values($result);
+        $result = $unique;
         return $this;
     }
 
     /**
      * Insert gallery value to db and retrieve last id
      *
-     * @param array $data
-     * @return string
+     * @param array{attribute_id: int, entity_id: int, value: DbValue} $data the gallery attribute ID, the product ID and the path of the image file
      */
-    public function insertGallery($data)
+    public function insertGallery(array $data): int
     {
         $adapter = $this->_getWriteAdapter();
         $data    = $this->_prepareDataForTable(new \Maho\DataObject($data), $this->getMainTable());
         $adapter->insert($this->getMainTable(), $data);
 
-        return $adapter->lastInsertId($this->getMainTable());
+        return (int) $adapter->lastInsertId($this->getMainTable());
     }
 
     /**
@@ -112,10 +121,9 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Media extends Mage_C
     /**
      * Delete gallery value in db
      *
-     * @param array|int $valueId
-     * @return $this
+     * @param list<int>|int $valueId
      */
-    public function deleteGallery($valueId)
+    public function deleteGallery(array|int $valueId): static
     {
         if (is_array($valueId) && count($valueId) > 0) {
             $condition = $this->_getWriteAdapter()->quoteInto('value_id IN(?) ', $valueId);
@@ -132,10 +140,9 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Media extends Mage_C
     /**
      * Insert gallery value for store to db
      *
-     * @param array $data
-     * @return $this
+     * @param array<string, DbValue> $data
      */
-    public function insertGalleryValueInStore($data)
+    public function insertGalleryValueInStore(array $data): static
     {
         $data = $this->_prepareDataForTable(new \Maho\DataObject($data), $this->getTable(self::GALLERY_VALUE_TABLE));
         $this->_getWriteAdapter()->insert($this->getTable(self::GALLERY_VALUE_TABLE), $data);
@@ -150,7 +157,7 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Media extends Mage_C
      * @param int $storeId
      * @return $this
      */
-    public function deleteGalleryValueInStore($valueId, $storeId)
+    public function deleteGalleryValueInStore($valueId, $storeId): static
     {
         $adapter = $this->_getWriteAdapter();
 
@@ -167,14 +174,14 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Media extends Mage_C
     /**
      * Duplicates gallery db values
      *
-     * @param Mage_Catalog_Model_Product_Attribute_Backend_Media $object
-     * @param array $newFiles
-     * @param int $originalProductId
-     * @param int $newProductId
-     * @return $this
+     * @param array<array-key, string> $newFiles the path of each copied image file, by the value ID of its gallery row
      */
-    public function duplicate($object, $newFiles, $originalProductId, $newProductId)
-    {
+    public function duplicate(
+        Mage_Catalog_Model_Product_Attribute_Backend_Media $object,
+        array $newFiles,
+        ?int $originalProductId,
+        int $newProductId,
+    ): static {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getMainTable(), ['value_id', 'value'])
             ->where('attribute_id = ?', $object->getAttribute()->getId())
@@ -184,7 +191,7 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Media extends Mage_C
         // Duplicate main entries of gallery
         foreach ($this->_getReadAdapter()->fetchAll($select) as $row) {
             $data = [
-                'attribute_id' => $object->getAttribute()->getId(),
+                'attribute_id' => (int) $object->getAttribute()->getId(),
                 'entity_id'    => $newProductId,
                 'value'        => $newFiles[$row['value_id']] ?? $row['value'],
             ];
@@ -213,11 +220,9 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Media extends Mage_C
      * Get select to retrieve media gallery images
      * for given product IDs.
      *
-     * @param int $storeId
-     * @param int $attributeId
-     * @return Maho\Db\Select
+     * @param list<int|string> $productIds
      */
-    protected function _getLoadGallerySelect(array $productIds, $storeId, $attributeId)
+    protected function _getLoadGallerySelect(array $productIds, int $storeId, int $attributeId): Maho\Db\Select
     {
         $adapter = $this->_getReadAdapter();
 
@@ -253,7 +258,7 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Media extends Mage_C
      *
      * @return int
      */
-    protected function _getAttributeId()
+    protected function _getAttributeId(): ?int
     {
         if (is_null($this->_attributeId)) {
             $attribute = Mage::getModel('eav/entity_attribute')
@@ -267,10 +272,10 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Media extends Mage_C
     /**
      * Get media gallery set for given product IDs
      *
-     * @param int $storeId
-     * @return array
+     * @param list<int|string> $productIds
+     * @return list<GalleryRow>
      */
-    public function loadGallerySet(array $productIds, $storeId)
+    public function loadGallerySet(array $productIds, int $storeId): array
     {
         $select = $this->_getLoadGallerySelect($productIds, $storeId, $this->_getAttributeId());
 

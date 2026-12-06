@@ -13,6 +13,7 @@ declare(strict_types=1);
 use Mage_Adminhtml_Model_Config_Data as ConfigData;
 
 /**
+ * @phpstan-import-type ConfigGroups from Mage_Adminhtml_Model_Config_Data
  * @phpstan-type FieldInfo array{
  *     path: string,
  *     section: string,
@@ -145,7 +146,7 @@ class Mage_Core_Service_Config
      * Save the fields in $groups of the section $section, as the admin form sends them, at the website
      * code $website or the store view code $store, or at the default scope when both are empty.
      *
-     * @param array<string, array{fields?: array<string, array<string, mixed>>}> $groups
+     * @param ConfigGroups $groups
      * @throws Mage_Core_Exception
      */
     public function saveSection(string $section, string $website, string $store, array $groups): void

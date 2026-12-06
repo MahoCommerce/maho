@@ -19,13 +19,9 @@ class Mage_Wishlist_Model_Resource_Item extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Load item by wishlist, product and shared stores
      *
-     * @param Mage_Wishlist_Model_Item $object
-     * @param int $wishlistId
-     * @param int $productId
-     * @param array $sharedStores
-     * @return $this
+     * @param list<int> $sharedStores
      */
-    public function loadByProductWishlist($object, $wishlistId, $productId, $sharedStores)
+    public function loadByProductWishlist(Mage_Wishlist_Model_Item $object, int $wishlistId, int $productId, array $sharedStores): static
     {
         $adapter = $this->_getReadAdapter();
         $storeWhere = $adapter->quoteInto('store_id IN (?)', $sharedStores);

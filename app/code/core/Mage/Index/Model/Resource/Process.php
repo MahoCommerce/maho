@@ -24,7 +24,7 @@ class Mage_Index_Model_Resource_Process extends Mage_Core_Model_Resource_Db_Abst
      * @param string $status
      * @return $this
      */
-    public function updateEventStatus($processId, $eventId, $status)
+    public function updateEventStatus($processId, $eventId, $status): static
     {
         $adapter = $this->_getWriteAdapter();
         $condition = [
@@ -40,7 +40,7 @@ class Mage_Index_Model_Resource_Process extends Mage_Core_Model_Resource_Db_Abst
      *
      * @return $this
      */
-    public function endProcess(Mage_Index_Model_Process $process)
+    public function endProcess(Mage_Index_Model_Process $process): static
     {
         $data = [
             'status'    => Mage_Index_Model_Process::STATUS_PENDING,
@@ -55,7 +55,7 @@ class Mage_Index_Model_Resource_Process extends Mage_Core_Model_Resource_Db_Abst
      *
      * @return $this
      */
-    public function startProcess(Mage_Index_Model_Process $process)
+    public function startProcess(Mage_Index_Model_Process $process): static
     {
         $data = [
             'status'        => Mage_Index_Model_Process::STATUS_RUNNING,
@@ -70,7 +70,7 @@ class Mage_Index_Model_Resource_Process extends Mage_Core_Model_Resource_Db_Abst
      *
      * @return $this
      */
-    public function failProcess(Mage_Index_Model_Process $process)
+    public function failProcess(Mage_Index_Model_Process $process): static
     {
         $data = [
             'status'   => Mage_Index_Model_Process::STATUS_REQUIRE_REINDEX,
@@ -87,7 +87,7 @@ class Mage_Index_Model_Resource_Process extends Mage_Core_Model_Resource_Db_Abst
      * @param string $status
      * @return $this
      */
-    public function updateStatus($process, $status)
+    public function updateStatus($process, $status): static
     {
         $data = ['status' => $status];
         $this->_updateProcessData($process->getId(), $data);
@@ -96,11 +96,10 @@ class Mage_Index_Model_Resource_Process extends Mage_Core_Model_Resource_Db_Abst
 
     /**
      * Updates process data
-     * @param int $processId
-     * @param array $data
-     * @return $this
+     *
+     * @param array{status?: string, started_at?: string, ended_at?: string} $data
      */
-    protected function _updateProcessData($processId, $data)
+    protected function _updateProcessData(int|string $processId, array $data): static
     {
         $bind = ['process_id=?' => $processId];
         $this->_getWriteAdapter()->update($this->getMainTable(), $data, $bind);
@@ -113,7 +112,7 @@ class Mage_Index_Model_Resource_Process extends Mage_Core_Model_Resource_Db_Abst
      *
      * @return $this
      */
-    public function updateProcessStartDate(Mage_Index_Model_Process $process)
+    public function updateProcessStartDate(Mage_Index_Model_Process $process): static
     {
         $this->_updateProcessData($process->getId(), ['started_at' => Mage::app()->getLocale()->formatDateForDb('now')]);
         return $this;
@@ -124,7 +123,7 @@ class Mage_Index_Model_Resource_Process extends Mage_Core_Model_Resource_Db_Abst
      *
      * @return $this
      */
-    public function updateProcessEndDate(Mage_Index_Model_Process $process)
+    public function updateProcessEndDate(Mage_Index_Model_Process $process): static
     {
         $this->_updateProcessData($process->getId(), ['ended_at' => Mage::app()->getLocale()->formatDateForDb('now')]);
         return $this;
@@ -132,10 +131,8 @@ class Mage_Index_Model_Resource_Process extends Mage_Core_Model_Resource_Db_Abst
 
     /**
      * Whether transaction is already started
-     *
-     * @return bool
      */
-    public function isInTransaction()
+    public function isInTransaction(): bool
     {
         return $this->_getWriteAdapter()->getTransactionLevel() > 0;
     }

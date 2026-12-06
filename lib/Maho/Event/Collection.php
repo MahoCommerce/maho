@@ -82,10 +82,8 @@ class Collection
 
     /**
      * Register an event for this collection
-     *
-     * @return Collection
      */
-    public function addEvent(MahoEvent $event)
+    public function addEvent(MahoEvent $event): static
     {
         $this->_events[$event->getName()] = $event;
         return $this;
@@ -96,10 +94,8 @@ class Collection
      *
      * If observer has event_name property it will be registered for this specific event.
      * If not it will be registered as global observer
-     *
-     * @return Collection
      */
-    public function addObserver(Observer $observer)
+    public function addObserver(Observer $observer): static
     {
         $eventName = $observer->getEventName();
         if ($eventName) {
@@ -117,9 +113,8 @@ class Collection
      *
      * @param string $eventName
      * @param array<string, mixed> $data
-     * @return Collection
      */
-    public function dispatch($eventName, array $data = [])
+    public function dispatch($eventName, array $data = []): static
     {
         $event = $this->getEventByName($eventName);
         $event->addData($data)->dispatch();

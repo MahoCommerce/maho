@@ -13,8 +13,8 @@ class Mage_Page_Block_Switch extends Mage_Core_Block_Template
     protected ?bool $_storeInUrl = null;
 
     /**
-     * @return int
      * @throws Mage_Core_Model_Store_Exception
+     * @return int
      */
     public function getCurrentWebsiteId()
     {
@@ -22,8 +22,8 @@ class Mage_Page_Block_Switch extends Mage_Core_Block_Template
     }
 
     /**
-     * @return int
      * @throws Mage_Core_Model_Store_Exception
+     * @return int
      */
     public function getCurrentGroupId()
     {
@@ -150,10 +150,7 @@ class Mage_Page_Block_Switch extends Mage_Core_Block_Template
         return Mage::app()->getStore()->getCode();
     }
 
-    /**
-     * @return bool
-     */
-    public function isStoreInUrl()
+    public function isStoreInUrl(): bool
     {
         $this->_storeInUrl ??= Mage::getStoreConfigFlag(Mage_Core_Model_Store::XML_PATH_STORE_IN_URL);
         return $this->_storeInUrl;

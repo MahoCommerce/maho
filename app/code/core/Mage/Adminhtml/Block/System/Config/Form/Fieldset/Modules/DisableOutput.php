@@ -11,10 +11,11 @@
 class Mage_Adminhtml_Block_System_Config_Form_Fieldset_Modules_DisableOutput extends Mage_Adminhtml_Block_System_Config_Form_Fieldset
 {
     protected ?Mage_Adminhtml_Block_System_Config_Form_Field $_fieldRenderer = null;
+    /** @var list<array{label: string, value: int}>|null */
     protected ?array $_values = null;
 
     #[\Override]
-    public function render(\Maho\Data\Form\Element\AbstractElement $element)
+    public function render(\Maho\Data\Form\Element\AbstractElement $element): string
     {
         $html = $this->_getHeaderHtml($element);
 
@@ -48,6 +49,9 @@ class Mage_Adminhtml_Block_System_Config_Form_Fieldset_Modules_DisableOutput ext
         return $this->_fieldRenderer;
     }
 
+    /**
+     * @return list<array{label: string, value: int}>
+     */
     protected function _getValues(): array
     {
         if (empty($this->_values)) {

@@ -28,9 +28,8 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
      * Add entity filter
      *
      * @param   int|string $entity
-     * @return  Mage_Rating_Model_Resource_Rating_Collection
      */
-    public function addEntityFilter($entity)
+    public function addEntityFilter($entity): static
     {
         $adapter = $this->getConnection();
 
@@ -61,9 +60,8 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
      * set order by position field
      *
      * @param   string $dir
-     * @return  Mage_Rating_Model_Resource_Rating_Collection
      */
-    public function setPositionOrder($dir = 'ASC')
+    public function setPositionOrder($dir = 'ASC'): static
     {
         $this->setOrder('main_table.position', $dir);
         return $this;
@@ -72,10 +70,9 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
     /**
      * Set store filter
      *
-     * @param int|array $storeId
-     * @return $this
+     * @param int|string|array<int, int|string>|null $storeId
      */
-    public function setStoreFilter($storeId)
+    public function setStoreFilter(int|string|array|null $storeId): static
     {
         $adapter = $this->getConnection();
         if (!is_array($storeId)) {
@@ -108,7 +105,7 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
      *
      * @return $this
      */
-    public function addOptionToItems()
+    public function addOptionToItems(): static
     {
         $arrRatingId = $this->getColumnValues('rating_id');
 
@@ -133,7 +130,7 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
      * @param int $storeId
      * @return $this
      */
-    public function addEntitySummaryToItem($entityPkValue, $storeId)
+    public function addEntitySummaryToItem($entityPkValue, $storeId): static
     {
         $arrRatingId = $this->getColumnValues('rating_id');
         if (count($arrRatingId) == 0) {
@@ -196,7 +193,7 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
      * @param int $storeId
      * @return $this
      */
-    public function addRatingPerStoreName($storeId)
+    public function addRatingPerStoreName($storeId): static
     {
         $adapter = $this->getConnection();
         $ratingCodeCond = $adapter->getIfNullSql('title.value', 'main_table.rating_code');
@@ -214,7 +211,7 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
      *
      * @return $this
      */
-    public function addStoresToCollection()
+    public function addStoresToCollection(): static
     {
         if (!$this->_isCollectionLoaded) {
             return $this;

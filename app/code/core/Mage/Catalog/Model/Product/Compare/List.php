@@ -16,7 +16,7 @@ class Mage_Catalog_Model_Product_Compare_List extends \Maho\DataObject
      * @param int|Mage_Catalog_Model_Product $product
      * @return $this
      */
-    public function addProduct($product)
+    public function addProduct($product): static
     {
         /** @var Mage_Catalog_Model_Product_Compare_Item $item */
         $item = Mage::getModel('catalog/product_compare_item');
@@ -34,25 +34,21 @@ class Mage_Catalog_Model_Product_Compare_List extends \Maho\DataObject
     /**
      * Add products to compare list
      *
-     * @param array $productIds
+     * @param list<int> $productIds
      * @return $this
      */
-    public function addProducts($productIds)
+    public function addProducts(array $productIds): static
     {
-        if (is_array($productIds)) {
-            foreach ($productIds as $productId) {
-                $this->addProduct($productId);
-            }
+        foreach ($productIds as $productId) {
+            $this->addProduct($productId);
         }
         return $this;
     }
 
     /**
      * Retrieve Compare Items Collection
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Compare_Item_Collection
      */
-    public function getItemCollection()
+    public function getItemCollection(): Mage_Catalog_Model_Resource_Product_Compare_Item_Collection
     {
         return Mage::getResourceModel('catalog/product_compare_item_collection');
     }
@@ -63,7 +59,7 @@ class Mage_Catalog_Model_Product_Compare_List extends \Maho\DataObject
      * @param int|Mage_Catalog_Model_Product $product
      * @return $this
      */
-    public function removeProduct($product)
+    public function removeProduct($product): static
     {
         /** @var Mage_Catalog_Model_Product_Compare_Item $item */
         $item = Mage::getModel('catalog/product_compare_item');
@@ -83,7 +79,7 @@ class Mage_Catalog_Model_Product_Compare_List extends \Maho\DataObject
      * @param Mage_Catalog_Model_Product_Compare_Item $item
      * @return $this
      */
-    protected function _addVisitorToItem($item)
+    protected function _addVisitorToItem($item): static
     {
         $item->addVisitorId(Mage::getSingleton('log/visitor')->getVisitorId());
         if (Mage::getSingleton('customer/session')->isLoggedIn()) {

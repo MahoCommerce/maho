@@ -10,6 +10,7 @@
 
 /**
  * @extends Mage_Core_Model_Resource_Db_Abstract<Mage_Core_Model_Variable>
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  */
 class Mage_Core_Model_Resource_Variable extends Mage_Core_Model_Resource_Db_Abstract
 {
@@ -25,7 +26,7 @@ class Mage_Core_Model_Resource_Variable extends Mage_Core_Model_Resource_Db_Abst
      * @param string $code
      * @return $this
      */
-    public function loadByCode(Mage_Core_Model_Variable $object, $code)
+    public function loadByCode(Mage_Core_Model_Variable $object, $code): static
     {
         if ($result = $this->getVariableByCode($code, true, $object->getStoreId())) {
             $object->setData($result);
@@ -36,12 +37,9 @@ class Mage_Core_Model_Resource_Variable extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Retrieve variable data by code
      *
-     * @param string $code
-     * @param bool $withValue
-     * @param int $storeId
-     * @return array
+     * @return array<string, DbValue>|false
      */
-    public function getVariableByCode($code, $withValue = false, $storeId = 0)
+    public function getVariableByCode(string $code, bool $withValue = false, ?int $storeId = 0): array|false
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getMainTable())
@@ -56,7 +54,7 @@ class Mage_Core_Model_Resource_Variable extends Mage_Core_Model_Resource_Db_Abst
      * @param Mage_Core_Model_Variable $object
      */
     #[\Override]
-    protected function _afterSave(Mage_Core_Model_Abstract $object)
+    protected function _afterSave(Mage_Core_Model_Abstract $object): static
     {
         parent::_afterSave($object);
         if ($object->getUseDefaultValue()) {
@@ -104,7 +102,7 @@ class Mage_Core_Model_Resource_Variable extends Mage_Core_Model_Resource_Db_Abst
      * @param int $storeId
      * @return $this
      */
-    protected function _addValueToSelect(\Maho\Db\Select $select, $storeId = Mage_Core_Model_App::ADMIN_STORE_ID)
+    protected function _addValueToSelect(\Maho\Db\Select $select, $storeId = Mage_Core_Model_App::ADMIN_STORE_ID): static
     {
         $adapter = $this->_getReadAdapter();
         $ifNullPlainValue = $adapter->getCheckSql('store.plain_value IS NULL', 'def.plain_value', 'store.plain_value');

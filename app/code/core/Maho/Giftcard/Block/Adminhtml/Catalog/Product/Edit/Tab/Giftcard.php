@@ -72,7 +72,7 @@ class Maho_Giftcard_Block_Adminhtml_Catalog_Product_Edit_Tab_Giftcard extends Ma
      * Can show tab
      */
     #[\Override]
-    public function canShowTab()
+    public function canShowTab(): bool
     {
         return $this->getProduct()->getTypeId() === 'giftcard';
     }
@@ -81,7 +81,7 @@ class Maho_Giftcard_Block_Adminhtml_Catalog_Product_Edit_Tab_Giftcard extends Ma
      * Is tab hidden
      */
     #[\Override]
-    public function isHidden()
+    public function isHidden(): bool
     {
         return false;
     }

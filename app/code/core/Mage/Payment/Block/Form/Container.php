@@ -57,7 +57,7 @@ class Mage_Payment_Block_Form_Container extends Mage_Core_Block_Template
      * @param Mage_Payment_Model_Method_Abstract $method
      * @return $this
      */
-    protected function _assignMethod($method)
+    protected function _assignMethod($method): static
     {
         $method->setInfoInstance($this->getQuote()->getPayment());
         return $this;
@@ -70,7 +70,7 @@ class Mage_Payment_Block_Form_Container extends Mage_Core_Block_Template
      * @param   string $template
      * @return  $this
      */
-    public function setMethodFormTemplate($method = '', $template = '')
+    public function setMethodFormTemplate($method = '', $template = ''): static
     {
         if (!empty($method) && !empty($template)) {
             if ($block = $this->getChild('payment.method.' . $method)) {
@@ -83,9 +83,9 @@ class Mage_Payment_Block_Form_Container extends Mage_Core_Block_Template
     /**
      * Retrieve available payment methods
      *
-     * @return array
+     * @return list<Mage_Payment_Model_Method_Abstract>
      */
-    public function getMethods()
+    public function getMethods(): array
     {
         $methods = $this->getData('methods');
         if ($methods === null) {

@@ -11,6 +11,7 @@
 /**
  * @template TItem of Mage_Core_Model_Abstract = Mage_Core_Model_Abstract
  * @extends Mage_Sales_Model_Resource_Collection_Abstract<TItem>
+ * @phpstan-import-type SqlCondition from \Maho\Db\Adapter\AdapterInterface
  */
 abstract class Mage_Sales_Model_Resource_Order_Collection_Abstract extends Mage_Sales_Model_Resource_Collection_Abstract
 {
@@ -34,7 +35,7 @@ abstract class Mage_Sales_Model_Resource_Order_Collection_Abstract extends Mage_
      * @param Mage_Sales_Model_Order $order
      * @return $this
      */
-    public function setSalesOrder($order)
+    public function setSalesOrder($order): static
     {
         $this->_salesOrder = $order;
         if ($this->_eventPrefix && $this->_eventObject) {
@@ -61,10 +62,9 @@ abstract class Mage_Sales_Model_Resource_Order_Collection_Abstract extends Mage_
     /**
      * Add order filter
      *
-     * @param int|array|Mage_Sales_Model_Order $order
-     * @return $this
+     * @param int|string|SqlCondition|Mage_Sales_Model_Order|null $order
      */
-    public function setOrderFilter($order)
+    public function setOrderFilter(int|string|array|Mage_Sales_Model_Order|null $order): static
     {
         if ($order instanceof Mage_Sales_Model_Order) {
             $this->setSalesOrder($order);

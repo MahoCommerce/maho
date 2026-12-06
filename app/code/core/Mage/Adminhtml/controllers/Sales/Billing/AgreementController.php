@@ -133,7 +133,7 @@ class Mage_Adminhtml_Sales_Billing_AgreementController extends Mage_Adminhtml_Co
      *
      * @return Mage_Sales_Model_Billing_Agreement | false
      */
-    protected function _initBillingAgreement()
+    protected function _initBillingAgreement(): Mage_Sales_Model_Billing_Agreement|false
     {
         $agreementId = $this->getRequest()->getParam('agreement');
         $agreementModel = Mage::getModel('sales/billing_agreement')->load($agreementId);
@@ -152,7 +152,7 @@ class Mage_Adminhtml_Sales_Billing_AgreementController extends Mage_Adminhtml_Co
      *
      * @return $this
      */
-    protected function _initCustomer()
+    protected function _initCustomer(): static
     {
         $customerId = (int) $this->getRequest()->getParam('id');
         $customer = Mage::getModel('customer/customer');
@@ -167,11 +167,9 @@ class Mage_Adminhtml_Sales_Billing_AgreementController extends Mage_Adminhtml_Co
 
     /**
      * Retrieve adminhtml session
-     *
-     * @return Mage_Adminhtml_Model_Session
      */
     #[\Override]
-    protected function _getSession()
+    protected function _getSession(): Mage_Adminhtml_Model_Session
     {
         return Mage::getSingleton('adminhtml/session');
     }

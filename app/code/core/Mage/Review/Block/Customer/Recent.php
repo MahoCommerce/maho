@@ -1,6 +1,7 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -54,44 +55,33 @@ class Mage_Review_Block_Customer_Recent extends Mage_Core_Block_Template
         return $this->_getCollection();
     }
 
-    /**
-     * @return string
-     */
-    public function getReviewLink()
+    public function getReviewLink(): string
     {
         return Mage::getUrl('review/customer/view/');
     }
 
-    /**
-     * @return string
-     */
-    public function getProductLink()
+    public function getProductLink(): string
     {
         return Mage::getUrl('catalog/product/view/');
     }
 
     /**
      * @param string $date
-     * @return string
      */
-    public function dateFormat($date)
+    public function dateFormat($date): string
     {
         return $this->formatDate($date, Mage_Core_Model_Locale::FORMAT_TYPE_SHORT);
     }
 
-    /**
-     * @return string
-     */
-    public function getAllReviewsUrl()
+    public function getAllReviewsUrl(): string
     {
         return Mage::getUrl('review/customer');
     }
 
     /**
      * @param int $id
-     * @return string
      */
-    public function getReviewUrl($id)
+    public function getReviewUrl($id): string
     {
         return Mage::getUrl('review/customer/view', ['id' => $id]);
     }

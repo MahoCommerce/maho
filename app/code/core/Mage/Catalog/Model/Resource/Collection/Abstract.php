@@ -15,6 +15,7 @@
  * @package    Mage_Catalog
  * @template TItem of Mage_Catalog_Model_Abstract = Mage_Catalog_Model_Abstract
  * @extends Mage_Eav_Model_Entity_Collection_Abstract<TItem>
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  */
 class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Entity_Collection_Abstract
 {
@@ -31,7 +32,7 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
      * @param int|string|Mage_Core_Model_Store $store
      * @return $this
      */
-    public function setStore($store)
+    public function setStore($store): static
     {
         $this->setStoreId(Mage::app()->getStore($store)->getId());
         return $this;
@@ -43,7 +44,7 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
      * @param int|string|Mage_Core_Model_Store $storeId
      * @return $this
      */
-    public function setStoreId($storeId)
+    public function setStoreId($storeId): static
     {
         if ($storeId instanceof Mage_Core_Model_Store) {
             $storeId = $storeId->getId();
@@ -67,10 +68,8 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
 
     /**
      * Retrieve default store id
-     *
-     * @return int
      */
-    public function getDefaultStoreId()
+    public function getDefaultStoreId(): int
     {
         return Mage_Catalog_Model_Abstract::DEFAULT_STORE_ID;
     }
@@ -79,8 +78,8 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
      * Retrieve attributes load select
      *
      * @param string $table
-     * @param array|int $attributeIds
-     * @return Maho\Db\Select|Maho\Db\Select
+     * @param array<int|string|null> $attributeIds the attribute IDs, as the parent method declares them
+     * @return Maho\Db\Select
      * @throws Mage_Core_Exception
      */
     #[\Override]
@@ -180,11 +179,12 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
     }
 
     /**
-     * @param array $valueInfo
+     * @param array<string, DbValue> $valueInfo a row of the attribute values select, with the entity ID, the
+     *     attribute ID, the value and the store_value of the store, which is null when the store has no value
      * @return $this
      */
     #[\Override]
-    protected function _setItemAttributeValue($valueInfo)
+    protected function _setItemAttributeValue($valueInfo): static
     {
         parent::_setItemAttributeValue($valueInfo);
 
@@ -211,13 +211,13 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
      * @param string $method
      * @param object $attribute
      * @param string $tableAlias
-     * @param array $condition
+     * @param list<string> $condition the SQL conditions of the join
      * @param string $fieldCode
      * @param string $fieldAlias
      * @return $this
      */
     #[\Override]
-    protected function _joinAttributeToSelect($method, $attribute, $tableAlias, $condition, $fieldCode, $fieldAlias)
+    protected function _joinAttributeToSelect($method, $attribute, $tableAlias, $condition, $fieldCode, $fieldAlias): static
     {
         $storeId = $this->_joinAttributes[$fieldCode]['store_id'] ?? $this->getStoreId();
 

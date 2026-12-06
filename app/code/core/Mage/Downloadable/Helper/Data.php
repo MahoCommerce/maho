@@ -17,9 +17,8 @@ class Mage_Downloadable_Helper_Data extends Mage_Core_Helper_Abstract
      * Check is link shareable or not
      *
      * @param Mage_Downloadable_Model_Link | Mage_Downloadable_Model_Link_Purchased_Item $link
-     * @return bool
      */
-    public function getIsShareable($link)
+    public function getIsShareable($link): bool
     {
         $shareable = false;
         switch ($link->getIsShareable()) {
@@ -37,10 +36,8 @@ class Mage_Downloadable_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Return true if price in website scope
-     *
-     * @return bool
      */
-    public function getIsPriceWebsiteScope()
+    public function getIsPriceWebsiteScope(): bool
     {
         $scope =  (int) Mage::app()->getStore()->getConfig(Mage_Core_Model_Store::XML_PATH_PRICE_SCOPE);
         if ($scope == Mage_Core_Model_Store::PRICE_SCOPE_WEBSITE) {

@@ -20,9 +20,9 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
     /**
      * Product Type Price indexer resource models
      *
-     * @var array|null
+     * @var array<string, Mage_Catalog_Model_Resource_Product_Indexer_Price_Interface>|null
      */
-    protected $_indexers;
+    protected ?array $_indexers = null;
 
     #[\Override]
     protected function _construct(): void
@@ -34,10 +34,9 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
      * Retrieve parent ids and types by child id
      * Return array with key product_id and value as product type id
      *
-     * @param int $childId
-     * @return array
+     * @return array<int, string> the type ID of each parent product, by parent product ID
      */
-    public function getProductParentsByChild($childId)
+    public function getProductParentsByChild(int $childId): array
     {
         $write = $this->_getWriteAdapter();
         $select = $write->select()
@@ -58,7 +57,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
      *
      * @return $this
      */
-    public function catalogProductDelete(Mage_Index_Model_Event $event)
+    public function catalogProductDelete(Mage_Index_Model_Event $event): static
     {
         $data = $event->getNewData();
         if (empty($data['reindex_price_parent_ids'])) {
@@ -79,7 +78,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
                 $this->_getIndexer($parentType)->reindexEntity($entityIds);
             }
 
-            $this->_copyIndexDataToMainTable($parentIds);
+            $this->_copyIndexDataToMainTable($processIds);
         });
 
         return $this;
@@ -88,11 +87,10 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
     /**
      * Copy data from temporary index table to main table by defined ids
      *
-     * @param array $processIds
-     * @return $this
+     * @param array<int> $processIds the product IDs
      * @throws Exception
      */
-    protected function _copyIndexDataToMainTable($processIds)
+    protected function _copyIndexDataToMainTable(array $processIds): static
     {
         $write = $this->_getWriteAdapter();
         $this->beginTransaction();
@@ -124,9 +122,9 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
      *
      * @return $this
      */
-    public function catalogProductSave(Mage_Index_Model_Event $event)
+    public function catalogProductSave(Mage_Index_Model_Event $event): static
     {
-        $productId = $event->getEntityPk();
+        $productId = (int) $event->getEntityPk();
         $data = $event->getNewData();
 
         /**
@@ -143,19 +141,19 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
             $indexer = $this->_getIndexer($data['product_type_id']);
             $processIds = [$productId];
             if ($indexer->getIsComposite()) {
-                $this->_copyRelationIndexData($productId);
-                $this->_prepareTierPriceIndex($productId);
-                $this->_prepareGroupPriceIndex($productId);
-                $indexer->reindexEntity($productId);
+                $this->_copyRelationIndexData($processIds);
+                $this->_prepareTierPriceIndex($processIds);
+                $this->_prepareGroupPriceIndex($processIds);
+                $indexer->reindexEntity($processIds);
             } else {
                 $parentIds = $this->getProductParentsByChild($productId);
 
                 if ($parentIds) {
                     $processIds = array_merge($processIds, array_keys($parentIds));
-                    $this->_copyRelationIndexData(array_keys($parentIds), $productId);
+                    $this->_copyRelationIndexData(array_keys($parentIds), [$productId]);
                     $this->_prepareTierPriceIndex($processIds);
                     $this->_prepareGroupPriceIndex($processIds);
-                    $indexer->reindexEntity($productId);
+                    $indexer->reindexEntity([$productId]);
 
                     $parentByType = [];
                     foreach ($parentIds as $parentId => $parentType) {
@@ -166,9 +164,9 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
                         $this->_getIndexer($parentType)->reindexEntity($entityIds);
                     }
                 } else {
-                    $this->_prepareTierPriceIndex($productId);
-                    $this->_prepareGroupPriceIndex($productId);
-                    $indexer->reindexEntity($productId);
+                    $this->_prepareTierPriceIndex($processIds);
+                    $this->_prepareGroupPriceIndex($processIds);
+                    $indexer->reindexEntity($processIds);
                 }
             }
 
@@ -183,14 +181,14 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
      *
      * @return $this
      */
-    public function catalogProductMassAction(Mage_Index_Model_Event $event)
+    public function catalogProductMassAction(Mage_Index_Model_Event $event): static
     {
         $data = $event->getNewData();
         if (empty($data['reindex_price_product_ids'])) {
             return $this;
         }
 
-        $processIds = $data['reindex_price_product_ids'];
+        $processIds = array_map(intval(...), $data['reindex_price_product_ids']);
 
         $write  = $this->_getWriteAdapter();
         $select = $write->select()
@@ -223,16 +221,12 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
     /**
      * Reindex product prices for specified product ids
      *
-     * @param array | int $ids
-     * @return $this
+     * @param array<int> $ids the product IDs
      */
-    public function reindexProductIds($ids)
+    public function reindexProductIds(array $ids): static
     {
         if (empty($ids)) {
             return $this;
-        }
-        if (!is_array($ids)) {
-            $ids = [$ids];
         }
         self::runWithTmpTableLock(function () use ($ids): void {
             $this->clearTemporaryIndexTable();
@@ -307,10 +301,9 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
      * Retrieve Price indexer by Product Type
      *
      * @param string $productTypeId
-     * @return Mage_Catalog_Model_Resource_Product_Indexer_Price_Interface
      * @throws Mage_Core_Exception
      */
-    protected function _getIndexer($productTypeId)
+    protected function _getIndexer($productTypeId): Mage_Catalog_Model_Resource_Product_Indexer_Price_Interface
     {
         $types = $this->getTypeIndexers();
         if (!isset($types[$productTypeId])) {
@@ -325,7 +318,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
      * @return array<string, Mage_Catalog_Model_Resource_Product_Indexer_Price_Interface>
      * @throws \RuntimeException
      */
-    public function getTypeIndexers()
+    public function getTypeIndexers(): array
     {
         if (is_null($this->_indexers)) {
             $this->_indexers = [];
@@ -353,7 +346,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
      * @return $this
      */
     #[\Override]
-    public function reindexAll()
+    public function reindexAll(): static
     {
         $this->useIdxTable(true);
         // A partial reindex rebuilds the same website date, tier price and group price tables
@@ -397,10 +390,9 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
     /**
      * Prepare tier price index table
      *
-     * @param int|array $entityIds the entity ids limitation
-     * @return $this
+     * @param array<int>|null $entityIds the product IDs, or null for all products
      */
-    protected function _prepareTierPriceIndex($entityIds = null)
+    protected function _prepareTierPriceIndex(?array $entityIds = null): static
     {
         $write = $this->_getWriteAdapter();
         $table = $this->_getTierPriceIndexTable();
@@ -444,10 +436,9 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
     /**
      * Prepare group price index table
      *
-     * @param int|array $entityIds the entity ids limitation
-     * @return $this
+     * @param array<int>|null $entityIds the product IDs, or null for all products
      */
-    protected function _prepareGroupPriceIndex($entityIds = null)
+    protected function _prepareGroupPriceIndex(?array $entityIds = null): static
     {
         $write = $this->_getWriteAdapter();
         $table = $this->_getGroupPriceIndexTable();
@@ -491,11 +482,10 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
     /**
      * Copy relations product index from primary index to temporary index table by parent entity
      *
-     * @param array|int $parentIds
-     * @param array|int|null $excludeIds
-     * @return $this
+     * @param array<int> $parentIds the parent product IDs
+     * @param array<int>|null $excludeIds the child product IDs to skip
      */
-    protected function _copyRelationIndexData($parentIds, $excludeIds = null)
+    protected function _copyRelationIndexData(array $parentIds, ?array $excludeIds = null): static
     {
         $write    = $this->_getWriteAdapter();
         $children = $write->select()
@@ -529,7 +519,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
      *
      * @return $this
      */
-    protected function _prepareWebsiteDateTable()
+    protected function _prepareWebsiteDateTable(): static
     {
         $write = $this->_getWriteAdapter();
 

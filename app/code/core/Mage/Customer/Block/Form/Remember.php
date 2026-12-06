@@ -28,10 +28,8 @@ class Mage_Customer_Block_Form_Remember extends Mage_Core_Block_Template
 
     /**
      * Is "Remember Me" checked
-     *
-     * @return bool
      */
-    public function isRememberMeChecked()
+    public function isRememberMeChecked(): bool
     {
         return Mage::getStoreConfigFlag('web/cookie/remember_default');
     }

@@ -14,7 +14,7 @@ class Mage_Adminhtml_Block_Cms_Page_Edit_Tab_Content extends Mage_Adminhtml_Bloc
      * Load Wysiwyg on demand and Prepare layout
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         parent::_prepareLayout();
         if (Mage::getSingleton('cms/wysiwyg_config')->isEnabled()) {
@@ -106,7 +106,7 @@ class Mage_Adminhtml_Block_Cms_Page_Edit_Tab_Content extends Mage_Adminhtml_Bloc
      * @return true
      */
     #[\Override]
-    public function canShowTab()
+    public function canShowTab(): bool
     {
         return true;
     }
@@ -117,7 +117,7 @@ class Mage_Adminhtml_Block_Cms_Page_Edit_Tab_Content extends Mage_Adminhtml_Bloc
      * @return false
      */
     #[\Override]
-    public function isHidden()
+    public function isHidden(): bool
     {
         return false;
     }
@@ -126,9 +126,8 @@ class Mage_Adminhtml_Block_Cms_Page_Edit_Tab_Content extends Mage_Adminhtml_Bloc
      * Check permission for passed action
      *
      * @param string $action
-     * @return bool
      */
-    protected function _isAllowedAction($action)
+    protected function _isAllowedAction($action): bool
     {
         return Mage::getSingleton('admin/session')->isAllowed('cms/page/' . $action);
     }

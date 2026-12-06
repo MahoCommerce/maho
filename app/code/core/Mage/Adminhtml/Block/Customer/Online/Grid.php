@@ -28,7 +28,7 @@ class Mage_Adminhtml_Block_Customer_Online_Grid extends Mage_Adminhtml_Block_Wid
      * @return $this
      */
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         /** @var Mage_Log_Model_Resource_Visitor_Online_Collection $collection */
         $collection = Mage::getModel('log/visitor_online')

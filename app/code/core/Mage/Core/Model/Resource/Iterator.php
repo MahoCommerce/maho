@@ -13,11 +13,10 @@ class Mage_Core_Model_Resource_Iterator extends \Maho\DataObject
     /**
      * Walk over records fetched from query one by one using callback function
      *
-     * @param \Maho\Db\Statement\StatementInterface|\Maho\Db\Select|string $query
-     * @param \Maho\Db\Adapter\AdapterInterface $adapter
-     * @return $this
+     * @param array<callable> $callbacks
+     * @param array<string, mixed> $args
      */
-    public function walk($query, array $callbacks, array $args = [], $adapter = null)
+    public function walk(\Maho\Db\Statement\StatementInterface|\Maho\Db\Select|string $query, array $callbacks, array $args = [], ?\Maho\Db\Adapter\AdapterInterface $adapter = null): static
     {
         $stmt = $this->_getStatement($query, $adapter);
         $args['idx'] = 0;
@@ -40,10 +39,9 @@ class Mage_Core_Model_Resource_Iterator extends \Maho\DataObject
      *
      * @param \Maho\Db\Statement\StatementInterface|\Maho\Db\Select|string $query
      * @param \Maho\Db\Adapter\AdapterInterface $conn
-     * @return \Maho\Db\Statement\StatementInterface
      * @throws Mage_Core_Exception
      */
-    protected function _getStatement($query, $conn = null)
+    protected function _getStatement($query, $conn = null): \Maho\Db\Statement\StatementInterface
     {
         if ($query instanceof \Maho\Db\Statement\StatementInterface) {
             return $query;

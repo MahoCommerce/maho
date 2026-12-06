@@ -37,7 +37,7 @@ class Mage_Adminhtml_Block_Report_Shopcart_Abandoned extends Mage_Adminhtml_Bloc
     }
 
     #[\Override]
-    public function getGridHtml()
+    public function getGridHtml(): string
     {
         return $this->getStoreSwitcherHtml() . parent::getGridHtml();
     }

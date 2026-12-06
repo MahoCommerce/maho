@@ -145,9 +145,8 @@ class Excel extends AbstractParser
      * Retrieve Excel 2003 XML Document header XML fragment
      *
      * @param string $sheetName the Worksheet name
-     * @return string
      */
-    public function getHeaderXml($sheetName = '')
+    public function getHeaderXml($sheetName = ''): string
     {
         if (empty($sheetName)) {
             $sheetName = 'Sheet 1';
@@ -174,10 +173,8 @@ class Excel extends AbstractParser
 
     /**
      * Retrieve Excel 2003 XML Document footer XML fragment
-     *
-     * @return string
      */
-    public function getFooterXml()
+    public function getFooterXml(): string
     {
         return '</Table></Worksheet></Workbook>';
     }
@@ -186,9 +183,8 @@ class Excel extends AbstractParser
      * Convert an array to Excel 2003 XML Document a Row XML fragment
      *
      * @param array<array-key, scalar|null> $row
-     * @return string
      */
-    public function getRowXml(array $row)
+    public function getRowXml(array $row): string
     {
         $xmlHeader = '<' . '?xml version="1.0"?' . '>' . "\n";
         $xmlRegexp = '/^<cell><row>(.*)?<\/row><\/cell>\s?$/ms';

@@ -13,10 +13,8 @@ class Mage_Catalog_Model_Product_Media_Config
     /**
      * Filesystem directory path of product images
      * relatively to media folder
-     *
-     * @return string
      */
-    public function getBaseMediaPathAddition()
+    public function getBaseMediaPathAddition(): string
     {
         return 'catalog' . DS . 'product';
     }
@@ -24,10 +22,8 @@ class Mage_Catalog_Model_Product_Media_Config
     /**
      * Web-based directory path of product images
      * relatively to media folder
-     *
-     * @return string
      */
-    public function getBaseMediaUrlAddition()
+    public function getBaseMediaUrlAddition(): string
     {
         return 'catalog/product';
     }
@@ -35,10 +31,8 @@ class Mage_Catalog_Model_Product_Media_Config
     /**
      * Filesystem directory path of temporary product images
      * relatively to media folder
-     *
-     * @return string
      */
-    public function getBaseTmpMediaPathAddition()
+    public function getBaseTmpMediaPathAddition(): string
     {
         return 'tmp' . DS . $this->getBaseMediaPathAddition();
     }
@@ -46,10 +40,8 @@ class Mage_Catalog_Model_Product_Media_Config
     /**
      * Web-based directory path of temporary product images
      * relatively to media folder
-     *
-     * @return string
      */
-    public function getBaseTmpMediaUrlAddition()
+    public function getBaseTmpMediaUrlAddition(): string
     {
         return 'tmp/' . $this->getBaseMediaUrlAddition();
     }
@@ -78,44 +70,31 @@ class Mage_Catalog_Model_Product_Media_Config
         return \Maho\File\Uploader::joinPath($this->getBaseTmpMediaStoragePath(), $file);
     }
 
-    /**
-     * @return string
-     */
-    public function getBaseMediaPath()
+    public function getBaseMediaPath(): string
     {
         return Mage::getBaseDir('media') . DS . 'catalog' . DS . 'product';
     }
 
-    /**
-     * @return string
-     */
-    public function getBaseMediaUrl()
+    public function getBaseMediaUrl(): string
     {
         return Mage::getBaseUrl('media') . 'catalog/product';
     }
 
-    /**
-     * @return string
-     */
     #[\Deprecated(message: 'the file is on the media mount, use getBaseTmpMediaStoragePath()', since: '26.11')]
-    public function getBaseTmpMediaPath()
+    public function getBaseTmpMediaPath(): string
     {
         return Mage::getBaseDir('media') . DS . $this->getBaseTmpMediaPathAddition();
     }
 
-    /**
-     * @return string
-     */
-    public function getBaseTmpMediaUrl()
+    public function getBaseTmpMediaUrl(): string
     {
         return Mage::getBaseUrl('media') . $this->getBaseTmpMediaUrlAddition();
     }
 
     /**
      * @param string $file
-     * @return string
      */
-    public function getMediaUrl($file)
+    public function getMediaUrl($file): string
     {
         $file = $this->_prepareFileForUrl($file);
 
@@ -128,9 +107,8 @@ class Mage_Catalog_Model_Product_Media_Config
 
     /**
      * @param string $file
-     * @return string
      */
-    public function getMediaPath($file)
+    public function getMediaPath($file): string
     {
         $file = $this->_prepareFileForPath($file);
 
@@ -143,9 +121,8 @@ class Mage_Catalog_Model_Product_Media_Config
 
     /**
      * @param string $file
-     * @return string
      */
-    public function getTmpMediaUrl($file)
+    public function getTmpMediaUrl($file): string
     {
         $file = $this->_prepareFileForUrl($file);
 
@@ -161,9 +138,8 @@ class Mage_Catalog_Model_Product_Media_Config
      * relatively to media folder
      *
      * @param string $file
-     * @return string
      */
-    public function getTmpMediaShortUrl($file)
+    public function getTmpMediaShortUrl($file): string
     {
         $file = $this->_prepareFileForUrl($file);
 
@@ -178,9 +154,8 @@ class Mage_Catalog_Model_Product_Media_Config
      * Part of URL of product images relatively to media folder
      *
      * @param string $file
-     * @return string
      */
-    public function getMediaShortUrl($file)
+    public function getMediaShortUrl($file): string
     {
         $file = $this->_prepareFileForUrl($file);
 
@@ -193,10 +168,9 @@ class Mage_Catalog_Model_Product_Media_Config
 
     /**
      * @param string $file
-     * @return string
      */
     #[\Deprecated(message: 'the file is on the media mount, use getTmpMediaStoragePath()', since: '26.11')]
-    public function getTmpMediaPath($file)
+    public function getTmpMediaPath($file): string
     {
         $file = $this->_prepareFileForPath($file);
 
@@ -209,18 +183,16 @@ class Mage_Catalog_Model_Product_Media_Config
 
     /**
      * @param string $file
-     * @return string
      */
-    protected function _prepareFileForUrl($file)
+    protected function _prepareFileForUrl($file): string
     {
         return str_replace(DS, '/', $file);
     }
 
     /**
      * @param string $file
-     * @return string
      */
-    protected function _prepareFileForPath($file)
+    protected function _prepareFileForPath($file): string
     {
         return str_replace('/', DS, $file);
     }

@@ -57,7 +57,7 @@ class Mage_Api_Model_Server
      * @param string $handler Handler name
      * @return $this
      */
-    public function init(Mage_Api_Controller_Action $controller, $adapter = 'default', $handler = 'default')
+    public function init(Mage_Api_Controller_Action $controller, $adapter = 'default', $handler = 'default'): static
     {
         $this->initialize($adapter, $handler);
 
@@ -73,7 +73,7 @@ class Mage_Api_Model_Server
      * @param string $handler OPTIONAL Handler name (if not specified, it will be found from config)
      * @return $this
      */
-    public function initialize($adapterCode, $handler = null)
+    public function initialize($adapterCode, $handler = null): static
     {
         /** @var Mage_Api_Model_Config $helper */
         $helper   = Mage::getSingleton('api/config');
@@ -109,13 +109,14 @@ class Mage_Api_Model_Server
     /**
      * Run server
      */
-    public function run()
+    public function run(): void
     {
         $this->getAdapter()->run();
     }
 
     /**
      * Get Api name by Adapter
+     *
      * @return string
      */
     public function getApiName()

@@ -14,7 +14,7 @@ class Mage_Sales_Model_Order_Invoice_Total_Discount extends Mage_Sales_Model_Ord
      * @return $this
      */
     #[\Override]
-    public function collect(Mage_Sales_Model_Order_Invoice $invoice)
+    public function collect(Mage_Sales_Model_Order_Invoice $invoice): static
     {
         $invoice->setDiscountAmount(0);
         $invoice->setBaseDiscountAmount(0);

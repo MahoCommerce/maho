@@ -21,7 +21,7 @@ class Mage_Tag_Model_Resource_Indexer_Summary extends Mage_Catalog_Model_Resourc
      *
      * @return $this
      */
-    public function tagSave(Mage_Index_Model_Event $event)
+    public function tagSave(Mage_Index_Model_Event $event): static
     {
         $data = $event->getNewData();
         if (empty($data['tag_reindex_tag_id'])) {
@@ -35,7 +35,7 @@ class Mage_Tag_Model_Resource_Indexer_Summary extends Mage_Catalog_Model_Resourc
      *
      * @return $this
      */
-    public function tagRelationSave(Mage_Index_Model_Event $event)
+    public function tagRelationSave(Mage_Index_Model_Event $event): static
     {
         $data = $event->getNewData();
         if (empty($data['tag_reindex_tag_id'])) {
@@ -50,7 +50,7 @@ class Mage_Tag_Model_Resource_Indexer_Summary extends Mage_Catalog_Model_Resourc
      *
      * @return $this
      */
-    public function catalogProductSave(Mage_Index_Model_Event $event)
+    public function catalogProductSave(Mage_Index_Model_Event $event): static
     {
         $data = $event->getNewData();
         if (empty($data['tag_reindex_required'])) {
@@ -70,7 +70,7 @@ class Mage_Tag_Model_Resource_Indexer_Summary extends Mage_Catalog_Model_Resourc
      *
      * @return $this
      */
-    public function catalogProductDelete(Mage_Index_Model_Event $event)
+    public function catalogProductDelete(Mage_Index_Model_Event $event): static
     {
         $data = $event->getNewData();
         if (empty($data['tag_reindex_tag_ids'])) {
@@ -84,7 +84,7 @@ class Mage_Tag_Model_Resource_Indexer_Summary extends Mage_Catalog_Model_Resourc
      *
      * @return $this
      */
-    public function catalogProductMassAction(Mage_Index_Model_Event $event)
+    public function catalogProductMassAction(Mage_Index_Model_Event $event): static
     {
         $data = $event->getNewData();
         if (empty($data['tag_reindex_tag_ids'])) {
@@ -99,7 +99,7 @@ class Mage_Tag_Model_Resource_Indexer_Summary extends Mage_Catalog_Model_Resourc
      * @return $this
      */
     #[\Override]
-    public function reindexAll()
+    public function reindexAll(): static
     {
         return $this->aggregate();
     }
@@ -107,10 +107,10 @@ class Mage_Tag_Model_Resource_Indexer_Summary extends Mage_Catalog_Model_Resourc
     /**
      * Aggregate tags by specified ids
      *
-     * @param null|int|array $tagIds
+     * @param int|list<int>|null $tagIds
      * @return $this
      */
-    public function aggregate($tagIds = null)
+    public function aggregate(int|array|null $tagIds = null): static
     {
         $writeAdapter = $this->_getWriteAdapter();
         $this->beginTransaction();

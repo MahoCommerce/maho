@@ -23,9 +23,10 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
     /**
      * Modifier Callbacks
      *
-     * @var array
+     * @var array<string, string|Closure> the callback of each modifier, by modifier name. An empty text calls the PHP
+     *     function with the name of the modifier.
      */
-    protected $_modifiers = ['nl2br'  => ''];
+    protected array $_modifiers = ['nl2br'  => ''];
 
     protected ?int $_storeId = null;
 
@@ -58,7 +59,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      * @param bool $flag
      * @return $this
      */
-    public function setUseAbsoluteLinks($flag)
+    public function setUseAbsoluteLinks($flag): static
     {
         $this->_useAbsoluteLinks = $flag;
         return $this;
@@ -70,7 +71,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      * @param bool $plainTemplateMode
      * @return $this
      */
-    public function setPlainTemplateMode($plainTemplateMode)
+    public function setPlainTemplateMode($plainTemplateMode): static
     {
         $this->_plainTemplateMode = (bool) $plainTemplateMode;
         return $this;
@@ -78,10 +79,8 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
 
     /**
      * Getter
-     *
-     * @return bool
      */
-    public function getPlainTemplateMode()
+    public function getPlainTemplateMode(): bool
     {
         return $this->_plainTemplateMode;
     }
@@ -105,10 +104,9 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
     /**
      * Retrieve Block html directive
      *
-     * @param array $construction
-     * @return string
+     * @param array<int, string> $construction the regex match of the directive
      */
-    public function blockDirective($construction)
+    public function blockDirective(array $construction): string
     {
         $skipParams = ['type', 'id', 'output'];
         $blockParameters = $this->_getIncludeParameters($construction[2]);
@@ -150,17 +148,16 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
             $this->logDisallowedMethodCall($block, $method);
             $method = 'toHtml';
         }
-        return $block->$method();
+        return (string) $block->$method();
     }
 
     /**
      * Retrieve layout html directive
      *
-     * @param array $construction
-     * @return string
+     * @param array<int, string> $construction the regex match of the directive
      * @throws Mage_Core_Exception
      */
-    public function layoutDirective($construction)
+    public function layoutDirective(array $construction): string
     {
         $skipParams = ['handle', 'area'];
 
@@ -237,10 +234,9 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
     /**
      * Retrieve block parameters
      *
-     * @param mixed $value
-     * @return array
+     * @return array<string, string> the parameter values, by parameter name
      */
-    protected function _getBlockParameters($value)
+    protected function _getBlockParameters(string $value): array
     {
         $tokenizer = new \Maho\Filter\Template\Tokenizer\Parameter();
         $tokenizer->setString($value);
@@ -251,11 +247,10 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
     /**
      * Retrieve Skin URL directive
      *
-     * @param array $construction
-     * @return string
+     * @param array<int, string> $construction the regex match of the directive
      * @throws Exception
      */
-    public function skinDirective($construction)
+    public function skinDirective(array $construction): string
     {
         $params = $this->_getIncludeParameters($construction[2]);
         $params['_absolute'] = $this->_useAbsoluteLinks;
@@ -269,6 +264,8 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      * The icon comes from the Tabler set that ships with Maho, so content can carry an icon
      * the sanitizer would otherwise strip as inline SVG. Decorative by default (aria-hidden);
      * pass a label to expose it as an image.
+     *
+     * @param array<int, string> $construction the regex match of the directive
      */
     public function iconDirective(array $construction): string
     {
@@ -302,6 +299,8 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      *
      * Write the media query of a breakpoint preset, for the media attribute of a <source>. An
      * unknown preset gets a query that matches no device.
+     *
+     * @param array<int, string> $construction the regex match of the directive
      */
     public function breakpointDirective(array $construction): string
     {
@@ -313,10 +312,9 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
     /**
      * Retrieve media file URL directive
      *
-     * @param array $construction
-     * @return string
+     * @param array<int, string> $construction the regex match of the directive
      */
-    public function mediaDirective($construction)
+    public function mediaDirective(array $construction): string
     {
         $params = $this->_getIncludeParameters($construction[2]);
         return Mage::getBaseUrl('media') . $params['url'];
@@ -326,11 +324,10 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      * Retrieve store URL directive
      * Support url and direct_url properties
      *
-     * @param array $construction
-     * @return string
+     * @param array<int, string> $construction the regex match of the directive
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function storeDirective($construction)
+    public function storeDirective(array $construction): string
     {
         $params = $this->_getIncludeParameters($construction[2]);
         $params['_query'] ??= [];
@@ -359,10 +356,9 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      * Supported options:
      *     allowed_tags - Comma separated html tags that have not to be converted
      *
-     * @param array $construction
-     * @return string
+     * @param array<int, string> $construction the regex match of the directive
      */
-    public function htmlescapeDirective($construction)
+    public function htmlescapeDirective(array $construction): string
     {
         $params = $this->_getIncludeParameters($construction[2]);
         if (!isset($params['var'])) {
@@ -374,7 +370,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
             $allowedTags = preg_split('/\s*\,\s*/', $params['allowed_tags'], 0, PREG_SPLIT_NO_EMPTY);
         }
 
-        return Mage::helper('core')->escapeHtml($params['var'], $allowedTags);
+        return (string) Mage::helper('core')->escapeHtml($params['var'], $allowedTags);
     }
 
     /**
@@ -453,11 +449,10 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      * {{protocol http="http://url" https="https://url"}
      * also allow additional parameter "store"
      *
-     * @param array $construction
-     * @return string
+     * @param array<int, string> $construction the regex match of the directive
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function protocolDirective($construction)
+    public function protocolDirective(array $construction): string
     {
         $params = $this->_getIncludeParameters($construction[2]);
         $isSecure = Mage::app()->isCurrentlySecure();
@@ -467,9 +462,9 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
         }
         if (isset($params['http']) && isset($params['https'])) {
             if ($isSecure) {
-                return $params['https'];
+                return (string) $params['https'];
             }
-            return $params['http'];
+            return (string) $params['http'];
         }
 
         return $protocol;
@@ -478,17 +473,16 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
     /**
      * Store config directive
      *
-     * @param array $construction
-     * @return string
+     * @param array<int, string> $construction the regex match of the directive
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function configDirective($construction)
+    public function configDirective(array $construction): string
     {
         $configValue = '';
         $params = $this->_getIncludeParameters($construction[2]);
         $storeId = $this->getStoreId();
         if (isset($params['path']) && $this->_permissionVariable->isPathAllowed($params['path'])) {
-            $configValue = Mage::getStoreConfig($params['path'], $storeId);
+            $configValue = (string) Mage::getStoreConfig($params['path'], $storeId);
         }
         return $configValue;
     }
@@ -496,11 +490,10 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
     /**
      * Custom Variable directive
      *
-     * @param array $construction
-     * @return string
+     * @param array<int, string> $construction the regex match of the directive
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function customvarDirective($construction)
+    public function customvarDirective(array $construction): string
     {
         $customVarValue = '';
         $params = $this->_getIncludeParameters($construction[2]);
@@ -523,10 +516,9 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      * Syntax: {{inlinecss file=""}}  If this directive is used, the file will be stored on this object so that
      * it can be retrieved later
      *
-     * @param array $construction
-     * @return string
+     * @param array<int, string> $construction the regex match of the directive
      */
-    public function inlinecssDirective($construction)
+    public function inlinecssDirective(array $construction): string
     {
         $params = $this->_getIncludeParameters($construction[2]);
         if (isset($params['file'])) {
@@ -541,7 +533,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      * @param string $filename
      * @return $this
      */
-    protected function _setInlineCssFile($filename)
+    protected function _setInlineCssFile($filename): static
     {
         $this->_inlineCssFile = $filename;
         return $this;
@@ -562,10 +554,9 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      * Rewritten for logging exceptions
      *
      * @param string $value
-     * @return string
      */
     #[\Override]
-    public function filter($value)
+    public function filter($value): string
     {
         try {
             $value = parent::filter($value);

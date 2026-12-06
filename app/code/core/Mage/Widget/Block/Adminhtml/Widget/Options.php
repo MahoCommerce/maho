@@ -12,6 +12,8 @@ declare(strict_types=1);
 
 /**
  * WYSIWYG widget options form
+ *
+ * @phpstan-import-type WidgetParameters from Mage_Widget_Model_Widget_Instance
  */
 class Mage_Widget_Block_Adminhtml_Widget_Options extends Mage_Adminhtml_Block_Widget_Form
 {
@@ -30,7 +32,7 @@ class Mage_Widget_Block_Adminhtml_Widget_Options extends Mage_Adminhtml_Block_Wi
      * @return $this
      */
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         $this->getForm()->setUseContainer(false);
         $this->addFields();
@@ -39,11 +41,9 @@ class Mage_Widget_Block_Adminhtml_Widget_Options extends Mage_Adminhtml_Block_Wi
 
     /**
      * Form getter/instantiation
-     *
-     * @return \Maho\Data\Form
      */
     #[\Override]
-    public function getForm()
+    public function getForm(): \Maho\Data\Form
     {
         if ($this->_form instanceof \Maho\Data\Form) {
             return $this->_form;
@@ -55,10 +55,8 @@ class Mage_Widget_Block_Adminhtml_Widget_Options extends Mage_Adminhtml_Block_Wi
 
     /**
      * Fieldset getter/instantiation
-     *
-     * @return \Maho\Data\Form\Element\Fieldset
      */
-    public function getMainFieldset()
+    public function getMainFieldset(): \Maho\Data\Form\Element\Fieldset
     {
         if ($this->_getData('main_fieldset') instanceof \Maho\Data\Form\Element\Fieldset) {
             return $this->_getData('main_fieldset');
@@ -80,10 +78,8 @@ class Mage_Widget_Block_Adminhtml_Widget_Options extends Mage_Adminhtml_Block_Wi
 
     /**
      * Add fields to main fieldset based on specified widget type
-     *
-     * @return Mage_Adminhtml_Block_Widget_Form
      */
-    public function addFields()
+    public function addFields(): static
     {
         // get configuration node and translation helper
         if (!$this->getWidgetType()) {
@@ -208,6 +204,9 @@ class Mage_Widget_Block_Adminhtml_Widget_Options extends Mage_Adminhtml_Block_Wi
         return $value === null ? null : (string) $value;
     }
 
+    /**
+     * @return WidgetParameters|null
+     */
     public function getWidgetValues(): ?array
     {
         return $this->getData('widget_values');

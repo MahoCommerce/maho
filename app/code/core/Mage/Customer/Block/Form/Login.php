@@ -76,10 +76,8 @@ class Mage_Customer_Block_Form_Login extends Mage_Core_Block_Template
 
     /**
      * Retrieve form posting url
-     *
-     * @return string
      */
-    public function getPostActionUrl()
+    public function getPostActionUrl(): string
     {
         /** @var Mage_Customer_Helper_Data $helper */
         $helper = $this->helper('customer');
@@ -116,10 +114,8 @@ class Mage_Customer_Block_Form_Login extends Mage_Core_Block_Template
 
     /**
      * Retrieve password forgotten url
-     *
-     * @return string
      */
-    public function getForgotPasswordUrl()
+    public function getForgotPasswordUrl(): string
     {
         /** @var Mage_Customer_Helper_Data $helper */
         $helper = $this->helper('customer');
@@ -138,10 +134,8 @@ class Mage_Customer_Block_Form_Login extends Mage_Core_Block_Template
     /**
      * Can show the login form?
      * For mini login, which can be login from any page, which should be SSL enabled.
-     *
-     * @return bool
      */
-    public function canShowLogin()
+    public function canShowLogin(): bool
     {
         if (Mage::helper('customer')->isLoggedIn()) {
             return false;

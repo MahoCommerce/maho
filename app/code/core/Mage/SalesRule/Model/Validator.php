@@ -16,6 +16,13 @@ declare(strict_types=1);
  * Allows dispatching before and after events for each controller action
  *
  * @package    Mage_SalesRule
+ * The totals of the items that a cart fixed rule applies to, with these keys.
+ * - lines: for each quote item by object ID, the price, the base price, the total quantity, the quantity that the
+ *   rule applies to, and the row total and the base row total that the discount can take
+ * - items_price: the sum of the prices of the items
+ * - base_items_price: the same sum in the base currency
+ * - items_count: the number of the items
+ * @phpstan-type RuleItemTotals array{lines: array<int, array{float, float, float, float, ?float, ?float}>, items_price: float, base_items_price: float, items_count: int}
  */
 class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
 {
@@ -27,18 +34,18 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
     protected $_rules;
 
     /**
-     * Rounding deltas
+     * Rounding deltas, by discount percent
      *
-     * @var array
+     * @var array<string, float>
      */
-    protected $_roundingDeltas = [];
+    protected array $_roundingDeltas = [];
 
     /**
-     * Base rounding deltas
+     * Base rounding deltas, by discount percent
      *
-     * @var array
+     * @var array<string, float>
      */
-    protected $_baseRoundingDeltas = [];
+    protected array $_baseRoundingDeltas = [];
 
     /**
      * Quote address
@@ -56,17 +63,17 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
     protected $_isFirstTimeResetRun = true;
 
     /**
-     * Information about item totals for rules.
-     * @var array
+     * Information about item totals for rules, by rule ID
+     * @var array<int, RuleItemTotals>
      */
-    protected $_rulesItemTotals = [];
+    protected array $_rulesItemTotals = [];
 
     /**
      * Store information about addresses which cart fixed rule applied for
      *
-     * @var array
+     * @var array<int, int>
      */
-    protected $_cartFixedRuleUsedForAddress = [];
+    protected array $_cartFixedRuleUsedForAddress = [];
 
     /**
      * Defines if rule with stop further rules is already applied
@@ -100,9 +107,8 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      * @param   int $websiteId
      * @param   int $customerGroupId
      * @param   string $couponCode
-     * @return  Mage_SalesRule_Model_Validator
      */
-    public function init($websiteId, $customerGroupId, $couponCode)
+    public function init($websiteId, $customerGroupId, $couponCode): static
     {
         $this->setWebsiteId($websiteId)
             ->setCustomerGroupId($customerGroupId)
@@ -229,10 +235,8 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      * Quote item free shipping ability check
      * This process not affect information about applied rules, coupon code etc.
      * This information will be added during discount amounts processing
-     *
-     * @return  Mage_SalesRule_Model_Validator
      */
-    public function processFreeShipping(Mage_Sales_Model_Quote_Item_Abstract $item)
+    public function processFreeShipping(Mage_Sales_Model_Quote_Item_Abstract $item): static
     {
         $address = $this->_getAddress($item);
         $item->setFreeShipping(false);
@@ -268,7 +272,7 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function reset(Mage_Sales_Model_Quote_Address $address)
+    public function reset(Mage_Sales_Model_Quote_Address $address): static
     {
         if ($this->_isFirstTimeResetRun) {
             $address->setAppliedRuleIds('');
@@ -286,10 +290,9 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
     /**
      * Quote item discount calculation process
      *
-     * @return Mage_SalesRule_Model_Validator
      * @throws Mage_Core_Exception
      */
-    public function process(Mage_Sales_Model_Quote_Item_Abstract $item)
+    public function process(Mage_Sales_Model_Quote_Item_Abstract $item): static
     {
         $this->usedNativeProcess = true;
         $address = $this->_getAddress($item);
@@ -698,7 +701,7 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      * @param Mage_Sales_Model_Quote_Item_Abstract[] $items
      * @return $this
      */
-    public function processWeeeAmount(Mage_Sales_Model_Quote_Address $address, $items)
+    public function processWeeeAmount(Mage_Sales_Model_Quote_Address $address, $items): static
     {
         /** @var Mage_Weee_Helper_Data $helper */
         $helper = Mage::helper('weee');
@@ -803,9 +806,8 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      * @param string $key
      * @param float $amount
      * @param Mage_Core_Model_Store $store
-     * @return float
      */
-    protected function _roundWithDeltas($key, $amount, $store)
+    protected function _roundWithDeltas($key, $amount, $store): float
     {
         return $this->roundDiscountWithDelta((float) $amount, (string) $key, $store, $this->_roundingDeltas);
     }
@@ -816,13 +818,15 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      * @param string $key
      * @param float $amount
      * @param Mage_Core_Model_Store $store
-     * @return float
      */
-    protected function _roundWithDeltasForBase($key, $amount, $store)
+    protected function _roundWithDeltasForBase($key, $amount, $store): float
     {
         return $this->roundDiscountWithDelta((float) $amount, (string) $key, $store, $this->_baseRoundingDeltas);
     }
 
+    /**
+     * @param array<string, float> $deltas
+     */
     private function roundDiscountWithDelta(float $amount, string $key, Mage_Core_Model_Store $store, array &$deltas): float
     {
         if ($amount === 0.0) {
@@ -1111,10 +1115,8 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
 
     /**
      * Apply discounts to shipping amount
-     *
-     * @return  Mage_SalesRule_Model_Validator
      */
-    public function processShippingAmount(Mage_Sales_Model_Quote_Address $address)
+    public function processShippingAmount(Mage_Sales_Model_Quote_Address $address): static
     {
         $shippingAmount = $address->getShippingAmountForDiscount();
         if ($shippingAmount !== null) {
@@ -1196,26 +1198,14 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Merge two sets of ids
+     * Add the rule IDs in $a2 to the comma-separated rule IDs in $a1. Return the IDs separated by commas, each one time.
      *
-     * @param array|string $a1
-     * @param array|string $a2
-     * @param bool $asString
-     * @return ($asString is true ? string : array<int, string>)
+     * @param array<?int> $a2
      */
-    public function mergeIds($a1, $a2, $asString = true)
+    public function mergeIds(?string $a1, array $a2): string
     {
-        if (!is_array($a1)) {
-            $a1 = empty($a1) ? [] : explode(',', $a1);
-        }
-        if (!is_array($a2)) {
-            $a2 = empty($a2) ? [] : explode(',', $a2);
-        }
-        $a = array_unique(array_merge($a1, $a2));
-        if ($asString) {
-            $a = implode(',', $a);
-        }
-        return $a;
+        $a1 = empty($a1) ? [] : explode(',', $a1);
+        return implode(',', array_unique(array_merge($a1, $a2)));
     }
 
     /**
@@ -1246,7 +1236,7 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      * @param mixed $items
      * @return $this
      */
-    public function initTotals($items, Mage_Sales_Model_Quote_Address $address)
+    public function initTotals($items, Mage_Sales_Model_Quote_Address $address): static
     {
         $address->setCartFixedRules([]);
         $address->setData('cart_fixed_display_rules', []);
@@ -1264,8 +1254,8 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
                 && $this->_canProcessRule($rule, $address)
             ) {
                 $lines = [];
-                $ruleTotalItemsPrice = 0;
-                $ruleTotalBaseItemsPrice = 0;
+                $ruleTotalItemsPrice = 0.0;
+                $ruleTotalBaseItemsPrice = 0.0;
                 $validItemsCount = 0;
 
                 foreach ($this->getDiscountItems($items) as $item) {
@@ -1310,7 +1300,7 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    protected function _maintainAddressCouponCode($address, $rule)
+    protected function _maintainAddressCouponCode($address, $rule): static
     {
         /*
         Rule is a part of rules collection, which includes only rules with 'No Coupon' type or with validated coupon.
@@ -1329,9 +1319,8 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      *
      * @param   Mage_Sales_Model_Quote_Address $address
      * @param   Mage_SalesRule_Model_Rule $rule
-     * @return  Mage_SalesRule_Model_Validator
      */
-    protected function _addDiscountDescription($address, $rule)
+    protected function _addDiscountDescription($address, $rule): static
     {
         $description = $address->getDiscountDescriptionArray();
         $ruleLabel = $rule->getStoreLabel($address->getQuote()->getStore());
@@ -1368,8 +1357,8 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      * Return item original price
      *
      * @param Mage_Sales_Model_Quote_Item_Abstract $item
-     * @return float
      * @throws Mage_Core_Model_Store_Exception
+     * @return float
      */
     protected function _getItemOriginalPrice($item)
     {
@@ -1392,8 +1381,8 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      * Return item base original price
      *
      * @param Mage_Sales_Model_Quote_Item_Abstract $item
-     * @return float
      * @throws Mage_Core_Model_Store_Exception
+     * @return float
      */
     protected function _getItemBaseOriginalPrice($item)
     {
@@ -1405,9 +1394,8 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      *
      * @param Mage_Sales_Model_Quote_Item_Abstract $item
      * @param Mage_SalesRule_Model_Rule $rule
-     * @return float
      */
-    protected function _getItemQty($item, $rule)
+    protected function _getItemQty($item, $rule): float
     {
         return $this->getRuleQty((float) $item->getTotalQty(), $rule);
     }
@@ -1424,7 +1412,7 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      * @param string $separator
      * @return $this
      */
-    public function prepareDescription($address, $separator = ', ')
+    public function prepareDescription($address, $separator = ', '): static
     {
         $descriptionArray = $address->getDiscountDescriptionArray();
         /** @see Mage_SalesRule_Model_Validator::_getAddress */
@@ -1467,10 +1455,11 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
     /**
      * Return items list sorted by possibility to apply prioritized rules
      *
-     * @param array $items
-     * @return array $items
+     * @template TItem of Mage_Sales_Model_Quote_Item_Abstract
+     * @param array<TItem> $items
+     * @return array<TItem>
      */
-    public function sortItemsByPriority($items)
+    public function sortItemsByPriority(array $items): array
     {
         $itemsSorted = [];
         foreach ($this->_getRules() as $rule) {

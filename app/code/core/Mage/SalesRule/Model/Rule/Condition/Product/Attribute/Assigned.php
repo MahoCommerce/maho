@@ -27,31 +27,28 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Attribute_Assigned extends Mag
 
     /**
      * Operator select options hash
-     * @var array
+     * @var array<string, string>
      */
-    protected $_operatorSelectOptionsHash = null;
+    protected array $_operatorSelectOptionsHash = [];
 
     /**
      * A cached options list
-     * @var array|null
+     * @var list<SelectOption>|null
      */
-    protected $_cachedOperatorSelectOptionsCache = null;
+    protected ?array $_cachedOperatorSelectOptionsCache = null;
 
     /**
      * Initialize and retrieve a helper instance
-     * @return Mage_SalesRule_Helper_Data
      */
-    protected function _getHelper()
+    protected function _getHelper(): Mage_SalesRule_Helper_Data
     {
         return Mage::helper('salesrule');
     }
 
     /**
      * Retrieve a product instance and initialize if needed
-     *
-     * @return Mage_Catalog_Model_Product
      */
-    protected function _getProduct(\Maho\DataObject $object)
+    protected function _getProduct(\Maho\DataObject $object): Mage_Catalog_Model_Product
     {
         return $object->getProduct() instanceof Mage_Catalog_Model_Product
             ? $object->getProduct()
@@ -76,7 +73,7 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Attribute_Assigned extends Mag
      * @return list<SelectOption>
      */
     #[\Override]
-    public function getOperatorSelectOptions()
+    public function getOperatorSelectOptions(): array
     {
         if (is_null($this->_cachedOperatorSelectOptionsCache)) {
             $this->_cachedOperatorSelectOptionsCache = [];
@@ -101,11 +98,9 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Attribute_Assigned extends Mag
 
     /**
      * Validate a product, check whether the attribute is assigned to the product
-     *
-     * @return bool
      */
     #[\Override]
-    public function validate(\Maho\DataObject $object)
+    public function validate(\Maho\DataObject $object): bool
     {
         $product    = $this->_getProduct($object);
         $attributes = $product->getAttributes();
@@ -118,6 +113,7 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Attribute_Assigned extends Mag
 
     /**
      * Generate a condition html
+     *
      * @return string
      */
     #[\Override]

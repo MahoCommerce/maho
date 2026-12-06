@@ -8,6 +8,10 @@
  * @package Mage_ImportExport
  */
 
+/**
+ * @phpstan-import-type SourceRow from Mage_ImportExport_Model_Import_Adapter_Abstract
+ * @phpstan-type AddressAttributeParams array{id: int, code: string, table: string, is_required: ?bool, rules: array<string, int|string>|null, type: string, options: array<int|string, int|string>}
+ */
 class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_ImportExport_Model_Import_Entity_Abstract
 {
     /**
@@ -36,9 +40,9 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
      *  ],
      *  ...
      *
-     * @var array
+     * @var array<string, AddressAttributeParams>
      */
-    protected $_attributes = [];
+    protected array $_attributes = [];
 
     /**
      * Countrys and its regions.
@@ -54,9 +58,9 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
      *   ...
      * ]
      *
-     * @var array
+     * @var array<string, array<string, int>>
      */
-    protected $_countryRegions = [];
+    protected array $_countryRegions = [];
 
     /**
      * Customer import entity.
@@ -68,9 +72,9 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
     /**
      * Default addresses column names to appropriate customer attribute code.
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected static $_defaultAddressAttrMapping = [
+    protected static array $_defaultAddressAttrMapping = [
         self::COL_NAME_DEFAULT_BILLING  => 'default_billing',
         self::COL_NAME_DEFAULT_SHIPPING => 'default_shipping',
     ];
@@ -85,7 +89,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
     /**
      * Attributes with index (not label) value.
      *
-     * @var array
+     * @var list<string>
      */
     #[\Override]
     protected $_indexValueAttributes = ['country_id'];
@@ -93,7 +97,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
     /**
      * Validation failure message template definitions
      *
-     * @var array
+     * @var array<string, string>
      */
     #[\Override]
     protected $_messageTemplates = [self::ERROR_INVALID_REGION => 'Region is invalid'];
@@ -101,7 +105,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
     /**
      * Column names that holds values with particular meaning.
      *
-     * @var array
+     * @var list<string>
      */
     #[\Override]
     protected $_particularAttributes = [self::COL_NAME_DEFAULT_BILLING, self::COL_NAME_DEFAULT_SHIPPING];
@@ -109,9 +113,9 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
     /**
      * Region ID to region default name pairs.
      *
-     * @var array
+     * @var array<int, string>
      */
-    protected $_regions = [];
+    protected array $_regions = [];
 
     public function __construct(Mage_ImportExport_Model_Import_Entity_Customer $customer)
     {
@@ -129,11 +133,9 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
 
     /**
      * Import data rows.
-     *
-     * @return bool
      */
     #[\Override]
-    protected function _importData()
+    protected function _importData(): bool
     {
         /** @var Mage_Customer_Model_Customer $customer */
         $customer       = Mage::getModel('customer/customer');
@@ -268,7 +270,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
      *
      * @return $this
      */
-    protected function _initAttributes()
+    protected function _initAttributes(): static
     {
         $addrCollection = Mage::getResourceModel('customer/address_attribute_collection')
             ->addSystemHiddenFilter()
@@ -277,13 +279,11 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
         foreach ($addrCollection as $attribute) {
             $attributeCode = $attribute->getAttributeCode();
             $this->_attributes[self::getColNameForAttrCode($attributeCode)] = [
-                'id'          => $attribute->getId(),
+                'id'          => (int) $attribute->getId(),
                 'code'        => $attributeCode,
                 'table'       => $attribute->getBackend()->getTable(),
                 'is_required' => $attribute->getIsRequired(),
-                'rules'       => $attribute->getValidateRules()
-                    ? Mage::helper('core/unserializeArray')->unserialize($attribute->getValidateRules())
-                    : null,
+                'rules'       => $attribute->getValidateRules() ?: null,
                 'type'        => Mage_ImportExport_Model_Import::getAttributeType($attribute),
                 'options'     => $this->getAttributeOptions($attribute),
             ];
@@ -296,15 +296,16 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
      *
      * @return $this
      */
-    protected function _initCountryRegions()
+    protected function _initCountryRegions(): static
     {
         foreach (Mage::getResourceModel('directory/region_collection') as $regionRow) {
             $countryNormalized = strtolower($regionRow['country_id']);
             $regionCode = strtolower($regionRow['code']);
             $regionName = strtolower($regionRow['default_name']);
-            $this->_countryRegions[$countryNormalized][$regionCode] = $regionRow['region_id'];
-            $this->_countryRegions[$countryNormalized][$regionName] = $regionRow['region_id'];
-            $this->_regions[$regionRow['region_id']] = $regionRow['default_name'];
+            $regionId = (int) $regionRow['region_id'];
+            $this->_countryRegions[$countryNormalized][$regionCode] = $regionId;
+            $this->_countryRegions[$countryNormalized][$regionName] = $regionId;
+            $this->_regions[$regionId] = $regionRow['default_name'];
         }
         return $this;
     }
@@ -312,9 +313,9 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
     /**
      * Check address data availability in row data.
      *
-     * @return bool
+     * @param SourceRow $rowData
      */
-    protected function _isRowWithAddress(array $rowData)
+    protected function _isRowWithAddress(array $rowData): bool
     {
         return array_any(array_keys($this->_attributes), fn($colName) => isset($rowData[$colName]) && strlen($rowData[$colName]));
     }
@@ -322,9 +323,9 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
     /**
      * Save customer address attributes.
      *
-     * @return $this
+     * @param array<string, array<int, array<int, scalar|null>>> $attributesData
      */
-    protected function _saveAddressAttributes(array $attributesData)
+    protected function _saveAddressAttributes(array $attributesData): static
     {
         foreach ($attributesData as $tableName => $data) {
             $tableData = [];
@@ -347,10 +348,9 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
     /**
      * Update and insert data in entity table.
      *
-     * @param array $entityRows Rows for insert
-     * @return $this
+     * @param list<array{entity_id: int, entity_type_id: ?int, parent_id: int, created_at: string, updated_at: string}> $entityRows Rows for insert
      */
-    protected function _saveAddressEntity(array $entityRows)
+    protected function _saveAddressEntity(array $entityRows): static
     {
         if ($entityRows) {
             if (Mage_ImportExport_Model_Import::BEHAVIOR_APPEND != $this->_customer->getBehavior()) {
@@ -372,9 +372,9 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
     /**
      * Save customer default addresses.
      *
-     * @return $this
+     * @param array<string, array<int, array<int, int>>> $defaults
      */
-    protected function _saveCustomerDefaults(array $defaults)
+    protected function _saveCustomerDefaults(array $defaults): static
     {
         foreach ($defaults as $tableName => $data) {
             $tableData = [];
@@ -399,9 +399,8 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
      *
      * @static
      * @param string $attrCode
-     * @return string
      */
-    public static function getColNameForAttrCode($attrCode)
+    public static function getColNameForAttrCode($attrCode): string
     {
         return self::COL_NAME_PREFIX . $attrCode;
     }
@@ -410,20 +409,18 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
      * Customer default addresses column name to customer attribute mapping array.
      *
      * @static
-     * @return array
+     * @return array<string, string>
      */
-    public static function getDefaultAddressAttrMapping()
+    public static function getDefaultAddressAttrMapping(): array
     {
         return self::$_defaultAddressAttrMapping;
     }
 
     /**
      * EAV entity type code getter.
-     *
-     * @return string
      */
     #[\Override]
-    public function getEntityTypeCode()
+    public function getEntityTypeCode(): string
     {
         return 'customer_address';
     }
@@ -432,10 +429,9 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
      * Is attribute contains particular data (not plain entity attribute).
      *
      * @param string $attrCode
-     * @return bool
      */
     #[\Override]
-    public function isAttributeParticular($attrCode)
+    public function isAttributeParticular($attrCode): bool
     {
         return isset($this->_attributes[$attrCode]) || in_array($attrCode, $this->_particularAttributes);
     }
@@ -443,18 +439,17 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
     /**
      * Validate data row.
      *
-     * @param int $rowNum
-     * @return bool
+     * @param SourceRow $rowData
      */
     #[\Override]
-    public function validateRow(array $rowData, $rowNum)
+    public function validateRow(array $rowData, int $rowNum): bool
     {
         $rowIsValid = true;
 
         if ($this->_isRowWithAddress($rowData)) {
             foreach ($this->_attributes as $colName => $attrParams) {
                 if (isset($rowData[$colName]) && strlen($rowData[$colName])) {
-                    $rowIsValid &= $this->_customer->isAttributeValid($colName, $attrParams, $rowData, $rowNum);
+                    $rowIsValid = $this->_customer->isAttributeValid($colName, $attrParams, $rowData, $rowNum) && $rowIsValid;
                 } elseif ($attrParams['is_required']) {
                     $this->_customer->addRowError(
                         Mage_ImportExport_Model_Import_Entity_Customer::ERROR_VALUE_IS_REQUIRED,
@@ -486,10 +481,9 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
     /**
      * Get current scope
      *
-     * @param array $rowData
-     * @return int
+     * @param SourceRow $rowData
      */
-    protected function _getRowScope($rowData)
+    protected function _getRowScope(array $rowData): int
     {
         if (strlen(trim($rowData[Mage_ImportExport_Model_Import_Entity_Customer::COL_EMAIL]))) {
             $scope = Mage_ImportExport_Model_Import_Entity_Customer::SCOPE_DEFAULT;

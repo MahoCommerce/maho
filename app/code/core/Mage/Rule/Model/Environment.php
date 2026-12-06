@@ -17,7 +17,7 @@ class Mage_Rule_Model_Environment extends \Maho\DataObject
      *
      * @return $this
      */
-    public function collect()
+    public function collect(): static
     {
         $this->setNow(time());
 

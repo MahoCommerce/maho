@@ -35,7 +35,7 @@ class Mage_Sales_Model_Order_Shipment_Comment extends Mage_Sales_Model_Abstract
      *
      * @return  $this
      */
-    public function setShipment(Mage_Sales_Model_Order_Shipment $shipment)
+    public function setShipment(Mage_Sales_Model_Order_Shipment $shipment): static
     {
         $this->_shipment = $shipment;
         return $this;
@@ -71,7 +71,7 @@ class Mage_Sales_Model_Order_Shipment_Comment extends Mage_Sales_Model_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         parent::_beforeSave();
 

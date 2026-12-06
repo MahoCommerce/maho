@@ -20,7 +20,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Concat extends Mage_Admin
      * The export is a CSV or XML file, not HTML. Do not escape the value.
      */
     #[\Override]
-    public function renderExport(\Maho\DataObject $row)
+    public function renderExport(\Maho\DataObject $row): string
     {
         return $this->_concat($row);
     }

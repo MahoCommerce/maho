@@ -56,7 +56,7 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * @param int $type
      * @return $this
      */
-    public function setSelectCountSqlType($type)
+    public function setSelectCountSqlType($type): static
     {
         $this->_selectCountSqlType = $type;
         return $this;
@@ -85,7 +85,7 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * @param string $value
      * @return $this
      */
-    public function setProductEntityTableName($value)
+    public function setProductEntityTableName($value): static
     {
         $this->_productEntityTableName = $value;
         return $this;
@@ -107,7 +107,7 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * @param int $value
      * @return $this
      */
-    public function setProductEntityTypeId($value)
+    public function setProductEntityTypeId($value): static
     {
         $this->_productEntityTypeId = $value;
         return $this;
@@ -128,7 +128,7 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      *
      * @return $this
      */
-    protected function _joinFields()
+    protected function _joinFields(): static
     {
         $this->addAttributeToSelect('entity_id')
             ->addAttributeToSelect('name')
@@ -175,7 +175,7 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      *
      * @return $this
      */
-    public function addCartsCount()
+    public function addCartsCount(): static
     {
         $countSelect = clone $this->getSelect();
         $countSelect->reset();
@@ -209,7 +209,7 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * @param string $to
      * @return $this
      */
-    public function addOrdersCount($from = '', $to = '')
+    public function addOrdersCount($from = '', $to = ''): static
     {
         $orderItemTableName = $this->getTable('sales/order_item');
         $productFieldName   = sprintf('e.%s', $this->getProductEntityId());
@@ -245,7 +245,7 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * @param string $to
      * @return $this
      */
-    public function addOrderedQty($from = '', $to = '')
+    public function addOrderedQty($from = '', $to = ''): static
     {
         $adapter              = $this->getConnection();
         $compositeTypeIds     = Mage::getSingleton('catalog/product_type')->getCompositeTypes();
@@ -310,7 +310,7 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * @return $this
      */
     #[\Override]
-    public function setOrder($attribute, $dir = self::SORT_ORDER_DESC)
+    public function setOrder($attribute, $dir = self::SORT_ORDER_DESC): static
     {
         if (in_array($attribute, ['carts', 'orders', 'ordered_qty'])) {
             $this->getSelect()->order($attribute . ' ' . $dir);
@@ -328,7 +328,7 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * @param string $to
      * @return $this
      */
-    public function addViewsCount($from = '', $to = '')
+    public function addViewsCount($from = '', $to = ''): static
     {
         /**
          * Getting event type id for catalog_product_view event
@@ -379,7 +379,7 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * @param  string $to
      * @return string Formatted sql string
      */
-    protected function _prepareBetweenSql($fieldName, $from, $to)
+    protected function _prepareBetweenSql($fieldName, $from, $to): string
     {
         return sprintf(
             '(%s BETWEEN %s AND %s)',
@@ -392,19 +392,11 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Add store restrictions to product collection
      *
-     * @param  array $storeIds
-     * @param  array $websiteIds
-     * @return $this
+     * @param list<int> $storeIds
+     * @param list<int> $websiteIds
      */
-    public function addStoreRestrictions($storeIds, $websiteIds)
+    public function addStoreRestrictions(array $storeIds, array $websiteIds): static
     {
-        if (!is_array($storeIds)) {
-            $storeIds = [$storeIds];
-        }
-        if (!is_array($websiteIds)) {
-            $websiteIds = [$websiteIds];
-        }
-
         $filters = $this->_productLimitationFilters;
         if (isset($filters['store_id'])) {
             if (!in_array($filters['store_id'], $storeIds)) {

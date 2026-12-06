@@ -8,6 +8,9 @@
  * @package Mage_Catalog
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Catalog_Model_Resource_Layer_Filter_Decimal extends Mage_Core_Model_Resource_Db_Abstract
 {
     #[\Override]
@@ -24,7 +27,7 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Decimal extends Mage_Core_Model_R
      * @param int $index
      * @return $this
      */
-    public function applyFilterToCollection($filter, $range, $index)
+    public function applyFilterToCollection($filter, $range, $index): static
     {
         $collection = $filter->getLayer()->getProductCollection();
         $attribute  = $filter->getAttributeModel();
@@ -52,10 +55,9 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Decimal extends Mage_Core_Model_R
     /**
      * Retrieve array of minimal and maximal values
      *
-     * @param Mage_Catalog_Model_Layer_Filter_Decimal $filter
-     * @return array
+     * @return array{DbValue, DbValue} the minimum and the maximum value
      */
-    public function getMinMax($filter)
+    public function getMinMax(Mage_Catalog_Model_Layer_Filter_Decimal $filter): array
     {
         $select     = $this->_getSelect($filter);
         $adapter    = $this->_getReadAdapter();
@@ -106,11 +108,9 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Decimal extends Mage_Core_Model_R
     /**
      * Retrieve array with products counts per range
      *
-     * @param Mage_Catalog_Model_Layer_Filter_Decimal $filter
-     * @param int $range
-     * @return array
+     * @return array<int, int> the product counts by range index
      */
-    public function getCount($filter, $range)
+    public function getCount(Mage_Catalog_Model_Layer_Filter_Decimal $filter, float|int|string $range): array
     {
         $select     = $this->_getSelect($filter);
         $adapter    = $this->_getReadAdapter();
@@ -124,6 +124,6 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Decimal extends Mage_Core_Model_R
         ]);
         $select->group($rangeExpr);
 
-        return $adapter->fetchPairs($select);
+        return array_map(intval(...), $adapter->fetchPairs($select));
     }
 }

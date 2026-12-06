@@ -42,11 +42,9 @@ class Mage_SalesRule_Model_Coupon_Massgenerator extends Mage_Core_Model_Abstract
 
     /**
      * Generate coupon code
-     *
-     * @return string
      */
     #[\Override]
-    public function generateCode()
+    public function generateCode(): string
     {
         $format  = $this->getFormat();
         if (!$format) {
@@ -93,7 +91,7 @@ class Mage_SalesRule_Model_Coupon_Massgenerator extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function generatePool()
+    public function generatePool(): static
     {
         $this->_generatedCount = 0;
         $size = $this->getQty();
@@ -104,7 +102,7 @@ class Mage_SalesRule_Model_Coupon_Massgenerator extends Mage_Core_Model_Abstract
         /** @var Mage_SalesRule_Model_Coupon $coupon */
         $coupon = Mage::getModel('salesrule/coupon');
 
-        $chars = count(Mage::helper('salesrule/coupon')->getCharset($this->getFormat()));
+        $chars = count(Mage::helper('salesrule/coupon')->getCharset($this->getFormat() ?: Mage_SalesRule_Helper_Coupon::COUPON_FORMAT_ALPHANUMERIC));
         $length = (int) $this->getLength();
         $maxCodes = $chars ** $length;
         $probability = $size / $maxCodes;
@@ -147,10 +145,9 @@ class Mage_SalesRule_Model_Coupon_Massgenerator extends Mage_Core_Model_Abstract
     /**
      * Validate input
      *
-     * @param array $data
-     * @return bool
+     * @param array<string, int|string|null> $data the fields of the generator form, such as qty, rule_id, length and format
      */
-    public function validateData($data)
+    public function validateData(array $data): bool
     {
         return !empty($data) && !empty($data['qty']) && !empty($data['rule_id'])
             && !empty($data['length']) && !empty($data['format'])

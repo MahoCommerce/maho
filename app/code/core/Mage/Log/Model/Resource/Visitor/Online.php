@@ -21,7 +21,7 @@ class Mage_Log_Model_Resource_Visitor_Online extends Mage_Core_Model_Resource_Db
      *
      * @return $this
      */
-    public function prepare(Mage_Log_Model_Visitor_Online $object)
+    public function prepare(Mage_Log_Model_Visitor_Online $object): static
     {
         if (($object->getUpdateFrequency() + $object->getPrepareAt()) > time()) {
             return $this;

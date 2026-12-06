@@ -12,14 +12,17 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Checkbox extends Mage_Adm
 {
     #[\Override]
     protected ?int $_defaultWidth = 55;
+    /**
+     * @var array<array-key, int|string>|null
+     */
     protected ?array $_values = null;
 
     /**
      * Returns values of the column
      *
-     * @return array
+     * @return array<array-key, int|string>
      */
-    public function getValues()
+    public function getValues(): array
     {
         $this->_values ??= $this->getColumn()->getData('values') ?: [];
         return $this->_values;

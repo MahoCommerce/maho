@@ -10,28 +10,27 @@
 
 declare(strict_types=1);
 
+/**
+ * @extends Mage_Sales_Model_Order_Pdf_Abstract<Mage_Sales_Model_Order_Shipment>
+ */
 class Mage_Sales_Model_Order_Pdf_Shipment_Packaging extends Mage_Sales_Model_Order_Pdf_Abstract
 {
     protected int $y = 800;
 
     /**
      * Get layout handle for this PDF type
-     *
-     * @return string
      */
     #[\Override]
-    protected function _getLayoutHandle()
+    protected function _getLayoutHandle(): string
     {
         return 'sales_pdf_shipment_packaging';
     }
 
     /**
      * Get block name in layout
-     *
-     * @return string
      */
     #[\Override]
-    protected function _getBlockName()
+    protected function _getBlockName(): string
     {
         return 'sales.pdf.shipment.packaging';
     }
@@ -48,7 +47,7 @@ class Mage_Sales_Model_Order_Pdf_Shipment_Packaging extends Mage_Sales_Model_Ord
     /**
      * Format pdf file
      *
-     * @param array|\Maho\Data\Collection $shipments Array or collection of shipments
+     * @param array<Mage_Sales_Model_Order_Shipment>|\Maho\Data\Collection<Mage_Sales_Model_Order_Shipment> $shipments Array or collection of shipments
      */
     #[\Override]
     public function getPdf(array|\Maho\Data\Collection $shipments = []): string

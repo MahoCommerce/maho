@@ -12,6 +12,9 @@ use Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract as MassAction;
 
 class Mage_Adminhtml_Block_Sales_Order_Grid extends Mage_Adminhtml_Block_Widget_Grid
 {
+    /**
+     * @var array<string, string>|null
+     */
     protected ?array $orderStatusColors = null;
 
     public function __construct()
@@ -26,10 +29,8 @@ class Mage_Adminhtml_Block_Sales_Order_Grid extends Mage_Adminhtml_Block_Widget_
 
     /**
      * Retrieve collection class
-     *
-     * @return string
      */
-    protected function _getCollectionClass()
+    protected function _getCollectionClass(): string
     {
         return 'sales/order_grid_collection';
     }
@@ -145,7 +146,7 @@ class Mage_Adminhtml_Block_Sales_Order_Grid extends Mage_Adminhtml_Block_Widget_
      * @return $this
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function addRssFeedLink()
+    public function addRssFeedLink(): static
     {
         if ($this->isModuleOutputEnabled('Mage_Rss', 'sales')) {
             $storeId = null;
@@ -169,7 +170,7 @@ class Mage_Adminhtml_Block_Sales_Order_Grid extends Mage_Adminhtml_Block_Widget_
      * @return $this
      */
     #[\Override]
-    protected function _prepareMassaction()
+    protected function _prepareMassaction(): static
     {
         $this->setMassactionIdField('entity_id');
         $this->getMassactionBlock()->setFormFieldName('order_ids');
@@ -249,11 +250,8 @@ class Mage_Adminhtml_Block_Sales_Order_Grid extends Mage_Adminhtml_Block_Widget_
         return '';
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getGridUrl()
+    public function getGridUrl(): string
     {
         return $this->getUrl('*/*/grid', ['_current' => true]);
     }

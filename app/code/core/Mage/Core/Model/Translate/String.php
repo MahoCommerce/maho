@@ -27,7 +27,7 @@ class Mage_Core_Model_Translate_String extends Mage_Core_Model_Abstract
      * @param string $string
      * @return $this
      */
-    public function setString($string)
+    public function setString($string): static
     {
         $this->setData('string', $string);
         //$this->setData('string', strtolower($string));
@@ -67,11 +67,17 @@ class Mage_Core_Model_Translate_String extends Mage_Core_Model_Abstract
         return $this->setData('translate', $value);
     }
 
+    /**
+     * @return array<int, string|null>|null
+     */
     public function getStoreTranslations(): ?array
     {
         return $this->getData('store_translations');
     }
 
+    /**
+     * @param array<int, string|null>|null $value
+     */
     public function setStoreTranslations(?array $value): static
     {
         return $this->setData('store_translations', $value);

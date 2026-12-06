@@ -17,7 +17,7 @@
 abstract class Mage_Index_Model_Indexer_Abstract extends Mage_Core_Model_Abstract
 {
     /**
-     * @var array
+     * @var array<string, list<string>>
      */
     protected $_matchedEntities = [];
 
@@ -62,10 +62,8 @@ abstract class Mage_Index_Model_Indexer_Abstract extends Mage_Core_Model_Abstrac
 
     /**
      * Register data required by process in event object
-     *
-     * @return Mage_Index_Model_Indexer_Abstract
      */
-    public function register(Mage_Index_Model_Event $event)
+    public function register(Mage_Index_Model_Event $event): Mage_Index_Model_Indexer_Abstract
     {
         if ($this->matchEvent($event)) {
             $this->_registerEvent($event);
@@ -75,10 +73,8 @@ abstract class Mage_Index_Model_Indexer_Abstract extends Mage_Core_Model_Abstrac
 
     /**
      * Process event
-     *
-     * @return  Mage_Index_Model_Indexer_Abstract
      */
-    public function processEvent(Mage_Index_Model_Event $event)
+    public function processEvent(Mage_Index_Model_Event $event): Mage_Index_Model_Indexer_Abstract
     {
         if ($this->matchEvent($event)) {
             $this->_processEvent($event);
@@ -103,9 +99,8 @@ abstract class Mage_Index_Model_Indexer_Abstract extends Mage_Core_Model_Abstrac
      *
      * @param   string $entity
      * @param   string $type
-     * @return  bool
      */
-    public function matchEntityAndType($entity, $type)
+    public function matchEntityAndType($entity, $type): bool
     {
         if (!isset($this->_matchedEntities[$entity])) {
             return false;
@@ -129,10 +124,8 @@ abstract class Mage_Index_Model_Indexer_Abstract extends Mage_Core_Model_Abstrac
     /**
      * Try dynamically detect and call event handler from resource model.
      * Handler name will be generated from event entity and type code
-     *
-     * @return  Mage_Index_Model_Indexer_Abstract
      */
-    public function callEventHandler(Mage_Index_Model_Event $event)
+    public function callEventHandler(Mage_Index_Model_Event $event): Mage_Index_Model_Indexer_Abstract
     {
         if ($event->getEntity()) {
             $method = $this->_camelize($event->getEntity() . '_' . $event->getType());
@@ -149,10 +142,8 @@ abstract class Mage_Index_Model_Indexer_Abstract extends Mage_Core_Model_Abstrac
 
     /**
      * Disable resource table keys
-     *
-     * @return Mage_Index_Model_Indexer_Abstract
      */
-    public function disableKeys()
+    public function disableKeys(): Mage_Index_Model_Indexer_Abstract
     {
         if (empty($this->_resourceName)) {
             return $this;
@@ -168,10 +159,8 @@ abstract class Mage_Index_Model_Indexer_Abstract extends Mage_Core_Model_Abstrac
 
     /**
      * Enable resource table keys
-     *
-     * @return Mage_Index_Model_Indexer_Abstract
      */
-    public function enableKeys()
+    public function enableKeys(): Mage_Index_Model_Indexer_Abstract
     {
         if (empty($this->_resourceName)) {
             return $this;
@@ -220,6 +209,8 @@ abstract class Mage_Index_Model_Indexer_Abstract extends Mage_Core_Model_Abstrac
      * Return the entity ids that $event reindexes, [] when it has no work for this indexer,
      * or null when it must be processed alone. Read only the new data of $event: its data
      * object is not stored with a pending event.
+     *
+     * @return array<int|string>|null
      */
     public function getBatchEntityIds(Mage_Index_Model_Event $event): ?array
     {
@@ -236,6 +227,9 @@ abstract class Mage_Index_Model_Indexer_Abstract extends Mage_Core_Model_Abstrac
         $this->reindexEntity($entityIds);
     }
 
+    /**
+     * @param int|array<int> $entityIds
+     */
     public function reindexEntity(int|array $entityIds): self
     {
         if (!is_array($entityIds)) {
@@ -261,16 +255,25 @@ abstract class Mage_Index_Model_Indexer_Abstract extends Mage_Core_Model_Abstrac
         } elseif ($this->matchEntityAndType(Mage_Catalog_Model_Product::ENTITY, Mage_Index_Model_Event::TYPE_MASS_ACTION)) {
             // Create comprehensive mass action data object that all indexers expect
             $actionObject = new class ($entityIds) extends \Maho\DataObject {
+                /**
+                 * @param array<int> $productIds
+                 */
                 public function __construct(private array $productIds)
                 {
                     parent::__construct();
                 }
 
+                /**
+                 * @return array<int>
+                 */
                 public function getProductIds(): array
                 {
                     return $this->productIds;
                 }
 
+                /**
+                 * @return array{force_reindex_required: true}
+                 */
                 public function getAttributesData(): array
                 {
                     return ['force_reindex_required' => true];

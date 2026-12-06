@@ -35,20 +35,15 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Abstract extends Mage_Admi
         return (bool) $this->getCustomerId();
     }
 
-    /**
-     * @return bool
-     */
-    public function canDisplayItemQty()
+    public function canDisplayItemQty(): bool
     {
         return false;
     }
 
     /**
      * Retrieve availability removing items in block
-     *
-     * @return bool
      */
-    public function canRemoveItems()
+    public function canRemoveItems(): bool
     {
         return true;
     }
@@ -103,9 +98,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Abstract extends Mage_Admi
     /**
      * Retrieve all items
      *
-     * @return array
+     * @return array<array-key, \Maho\DataObject>
      */
-    public function getItems()
+    public function getItems(): array
     {
         $items = [];
         $collection = $this->getItemCollection();
@@ -156,10 +151,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Abstract extends Mage_Admi
         return false;
     }
 
-    /**
-     * @return bool
-     */
-    public function canDisplayPrice()
+    public function canDisplayPrice(): bool
     {
         return true;
     }

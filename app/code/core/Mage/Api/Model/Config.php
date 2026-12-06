@@ -30,7 +30,7 @@ class Mage_Api_Model_Config extends \Maho\Simplexml\Config
      *
      * @return $this
      */
-    protected function _construct()
+    protected function _construct(): static
     {
         if (Mage::app()->useCache('config_api')) {
             if ($this->loadCache()) {
@@ -49,10 +49,8 @@ class Mage_Api_Model_Config extends \Maho\Simplexml\Config
 
     /**
      * Retrieve adapter aliases from config.
-     *
-     * @return array
      */
-    public function getAdapterAliases()
+    public function getAdapterAliases(): array
     {
         $aliases = [];
 
@@ -67,10 +65,8 @@ class Mage_Api_Model_Config extends \Maho\Simplexml\Config
 
     /**
      * Retrieve all adapters
-     *
-     * @return array
      */
-    public function getAdapters()
+    public function getAdapters(): array
     {
         $adapters = [];
         foreach ($this->getNode('adapters')->children() as $adapterName => $adapter) {
@@ -85,10 +81,8 @@ class Mage_Api_Model_Config extends \Maho\Simplexml\Config
 
     /**
      * Retrieve active adapters
-     *
-     * @return array
      */
-    public function getActiveAdapters()
+    public function getActiveAdapters(): array
     {
         $adapters = [];
         foreach ($this->getAdapters() as $adapterName => $adapter) {
@@ -147,7 +141,7 @@ class Mage_Api_Model_Config extends \Maho\Simplexml\Config
      * @param string $parentName
      * @return $this
      */
-    public function loadAclResources(Mage_Api_Model_Acl $acl, $resource = null, $parentName = null)
+    public function loadAclResources(Mage_Api_Model_Acl $acl, $resource = null, $parentName = null): static
     {
         $resourceName = null;
         if (is_null($resource)) {
@@ -205,9 +199,8 @@ class Mage_Api_Model_Config extends \Maho\Simplexml\Config
 
     /**
      * @param string|null $resourceName
-     * @return array
      */
-    public function getFaults($resourceName = null)
+    public function getFaults($resourceName = null): array
     {
         if (is_null($resourceName)
             || !isset($this->getResources()->$resourceName)
@@ -236,10 +229,9 @@ class Mage_Api_Model_Config extends \Maho\Simplexml\Config
 
     /**
      * Retrieve cache object
-     * @return Mage_Core_Model_Cache
      */
     #[\Override]
-    public function getCache()
+    public function getCache(): \Mage_Core_Model_Cache
     {
         return Mage::app()->getCache();
     }
@@ -258,22 +250,22 @@ class Mage_Api_Model_Config extends \Maho\Simplexml\Config
      * @param string $data
      * @param string $id
      * @param array $tags
-     * @param int|false|null $lifetime
-     * @return bool|Mage_Core_Model_App
+     * @param int|null $lifetime
      */
     #[\Override]
-    protected function _saveCache($data, $id, $tags = [], $lifetime = false)
+    protected function _saveCache($data, $id, $tags = [], $lifetime = null): bool
     {
-        return Mage::app()->saveCache($data, $id, $tags, $lifetime);
+        Mage::app()->saveCache($data, $id, $tags, $lifetime);
+        return true;
     }
 
     /**
      * @param string $id
-     * @return Mage_Core_Model_App
      */
     #[\Override]
-    protected function _removeCache($id)
+    protected function _removeCache($id): bool
     {
-        return Mage::app()->removeCache($id);
+        Mage::app()->removeCache($id);
+        return true;
     }
 }

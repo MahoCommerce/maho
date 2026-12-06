@@ -44,9 +44,9 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
     /**
      * Stores assigned to queue, null until set or loaded.
      *
-     * @var array|null
+     * @var list<int>|null
      */
-    protected $_stores = null;
+    protected ?array $_stores = null;
 
     public const int STATUS_NEVER = 0;
     public const int STATUS_SENDING = 1;
@@ -93,10 +93,8 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
 
     /**
      * Return: is this queue newly created or not.
-     *
-     * @return bool
      */
-    public function isNew()
+    public function isNew(): bool
     {
         return (is_null($this->getQueueStatus()));
     }
@@ -120,7 +118,7 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
      * @param string|null $startAt start date of the mailing queue
      * @return $this
      */
-    public function setQueueStartAtByString($startAt)
+    public function setQueueStartAtByString($startAt): static
     {
         if (is_null($startAt) || $startAt == '') {
             $this->setQueueStartAt(null);
@@ -195,11 +193,8 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
 
     /**
      * Send messages to subscribers for this queue
-     *
-     * @param   int     $count
-     * @return $this
      */
-    public function sendPerSubscriber($count = 20, array $additionalVariables = [])
+    public function sendPerSubscriber(int $count = 20): static
     {
         if (!$this->isReadyToSend()) {
             return $this;
@@ -292,7 +287,7 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
      *
      * @return $this
      */
-    protected function _finishQueue()
+    protected function _finishQueue(): static
     {
         $this->setQueueFinishAt(Mage::app()->getLocale()->formatDateForDb('now'));
         $this->setQueueStatus(self::STATUS_SENT);
@@ -304,9 +299,9 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
     /**
      * Getter data for saving
      *
-     * @return array
+     * @return array{template_id: ?int, queue_status: ?int, queue_start_at: ?string, queue_finish_at: ?string}
      */
-    public function getDataForSave()
+    public function getDataForSave(): array
     {
         $data = [];
         $data['template_id'] = $this->getTemplateId();
@@ -319,9 +314,9 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
     /**
      * Add subscribers to queue.
      *
-     * @return $this
+     * @param list<int> $subscriberIds
      */
-    public function addSubscribersToQueue(array $subscriberIds)
+    public function addSubscribersToQueue(array $subscriberIds): static
     {
         $this->_getResource()->addSubscribersToQueue($this, $subscriberIds);
         return $this;
@@ -333,7 +328,7 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
      * @param bool|int|string $value
      * @return $this
      */
-    public function setSaveStoresFlag($value)
+    public function setSaveStoresFlag($value): static
     {
         $this->_saveStoresFlag = (bool) $value;
         return $this;
@@ -352,9 +347,9 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
     /**
      * Setter for stores of queue.
      *
-     * @return $this
+     * @param array<int|string> $storesIds
      */
-    public function setStores(array $storesIds)
+    public function setStores(array $storesIds): static
     {
         // Frozen once the campaign has started, like the resource-side guard:
         // caching stores that will never persist would make getStores() lie.
@@ -365,16 +360,16 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
         $this->setSaveStoresFlag(true);
         // Stores live outside _data, so save() would short-circuit without this
         $this->setDataChanges(true);
-        $this->_stores = $storesIds;
+        $this->_stores = array_values(array_map(intval(...), $storesIds));
         return $this;
     }
 
     /**
      * Getter for stores of queue.
      *
-     * @return array
+     * @return list<int>
      */
-    public function getStores()
+    public function getStores(): array
     {
         $this->_stores ??= $this->_getResource()->getStores($this);
 

@@ -18,18 +18,16 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Form extends Mage_Adminhtml_Block_
 
     /**
      * Retrieve url for loading blocks
-     * @return string
      */
-    public function getLoadBlockUrl()
+    public function getLoadBlockUrl(): string
     {
         return $this->getUrl('*/*/loadBlock');
     }
 
     /**
      * Retrieve url for form submiting
-     * @return string
      */
-    public function getSaveUrl()
+    public function getSaveUrl(): string
     {
         return $this->getUrl('*/*/save');
     }

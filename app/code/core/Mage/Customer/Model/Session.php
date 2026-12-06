@@ -43,10 +43,8 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Retrieve customer sharing configuration model
-     *
-     * @return Mage_Customer_Model_Config_Share
      */
-    public function getCustomerConfigShare()
+    public function getCustomerConfigShare(): Mage_Customer_Model_Config_Share
     {
         return Mage::getSingleton('customer/config_share');
     }
@@ -71,10 +69,8 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Set customer object and setting customer id in session
-     *
-     * @return  Mage_Customer_Model_Session
      */
-    public function setCustomer(Mage_Customer_Model_Customer $customer)
+    public function setCustomer(Mage_Customer_Model_Customer $customer): static
     {
         // check if customer is not confirmed
         if ($customer->isConfirmationRequired()) {
@@ -119,7 +115,7 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
      * @param int|null $id
      * @return $this
      */
-    public function setCustomerId($id)
+    public function setCustomerId($id): static
     {
         $this->setData('customer_id', $id);
         return $this;
@@ -144,7 +140,7 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
      * @param int|null $id
      * @return $this
      */
-    public function setCustomerGroupId($id)
+    public function setCustomerGroupId($id): static
     {
         $this->setData('customer_group_id', $id);
         return $this;
@@ -169,10 +165,8 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Checking customer login status
-     *
-     * @return bool
      */
-    public function isLoggedIn()
+    public function isLoggedIn(): bool
     {
         return (bool) $this->getId() && (bool) $this->checkCustomerId($this->getId());
     }
@@ -219,9 +213,8 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
      *
      * @param   string $username
      * @param   string $password
-     * @return  bool
      */
-    public function login(#[\SensitiveParameter] $username, #[\SensitiveParameter] $password, #[\SensitiveParameter] ?string $twofaVerificationCode = null)
+    public function login(#[\SensitiveParameter] $username, #[\SensitiveParameter] $password, #[\SensitiveParameter] ?string $twofaVerificationCode = null): bool
     {
         /** @var Mage_Customer_Model_Customer $customer */
         $customer = Mage::getModel('customer/customer')
@@ -238,7 +231,7 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
      * @param Mage_Customer_Model_Customer $customer
      * @return $this
      */
-    public function setCustomerAsLoggedIn($customer)
+    public function setCustomerAsLoggedIn($customer): static
     {
         $this->setCustomer($customer);
         $this->renewSession();
@@ -251,9 +244,8 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
      * Authorization customer by identifier
      *
      * @param   int $customerId
-     * @return  bool
      */
-    public function loginById($customerId)
+    public function loginById($customerId): bool
     {
         $customer = Mage::getModel('customer/customer')->load($customerId);
         if ($customer->getId()) {
@@ -327,7 +319,7 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
      *
      * @return $this
      */
-    public function logout()
+    public function logout(): static
     {
         if ($this->isLoggedIn()) {
             Mage::dispatchEvent('customer_logout', ['customer' => $this->getCustomer()]);
@@ -378,7 +370,7 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
      *
      * @return $this
      */
-    protected function _logout()
+    protected function _logout(): static
     {
         $this->setId(null);
         $this->unsRememberMe();
@@ -444,11 +436,17 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
         return $this->setData('add_action_referer', $value);
     }
 
+    /**
+     * @return array<string, mixed>|null
+     */
     public function getAddressFormData(bool $clear = false): ?array
     {
         return $this->getData('address_form_data', $clear ?: null);
     }
 
+    /**
+     * @param array<string, mixed>|null $value
+     */
     public function setAddressFormData(?array $value): static
     {
         return $this->setData('address_form_data', $value);
@@ -465,11 +463,17 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
         return $this->setData('before_url', $value);
     }
 
+    /**
+     * @return array<string, mixed>|null
+     */
     public function getBeforeWishlistRequest(bool $clear = false): ?array
     {
         return $this->getData('before_wishlist_request', $clear ?: null);
     }
 
+    /**
+     * @param array<string, mixed>|null $value
+     */
     public function setBeforeWishlistRequest(?array $value): static
     {
         return $this->setData('before_wishlist_request', $value);
@@ -486,11 +490,17 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
         return $this->setData('before_wishlist_url', $value);
     }
 
+    /**
+     * @return array<string, mixed>|null
+     */
     public function getCustomerFormData(bool $clear = false): ?array
     {
         return $this->getData('customer_form_data', $clear ?: null);
     }
 
+    /**
+     * @param array<string, mixed>|null $value
+     */
     public function setCustomerFormData(?array $value): static
     {
         return $this->setData('customer_form_data', $value);

@@ -21,9 +21,8 @@ class Mage_Api_Model_Server_Wsi_Handler extends Mage_Api_Model_Server_Handler_Ab
      *
      * @param string $function
      * @param array $args
-     * @return stdClass
      */
-    public function __call($function, $args)
+    public function __call($function, $args): stdClass
     {
         $args = $args[0];
 
@@ -70,10 +69,9 @@ class Mage_Api_Model_Server_Wsi_Handler extends Mage_Api_Model_Server_Handler_Ab
      *
      * @param string $username
      * @param string|null $apiKey
-     * @return stdClass
      */
     #[\Override]
-    public function login(#[\SensitiveParameter] $username, #[\SensitiveParameter] $apiKey = null)
+    public function login(#[\SensitiveParameter] $username, #[\SensitiveParameter] $apiKey = null): \stdClass
     {
         if (is_object($username)) {
             $apiKey = $username->apiKey;
@@ -121,7 +119,7 @@ class Mage_Api_Model_Server_Wsi_Handler extends Mage_Api_Model_Server_Handler_Ab
      * @param String $methodName
      * @return array of ReflectionParameter
      */
-    public function getMethodParams($modelName, $methodName)
+    public function getMethodParams($modelName, $methodName): array
     {
         $method = new ReflectionMethod($modelName, $methodName);
 
@@ -133,9 +131,8 @@ class Mage_Api_Model_Server_Wsi_Handler extends Mage_Api_Model_Server_Handler_Ab
      *
      * @param array $params
      * @param array $args
-     * @return array
      */
-    public function prepareArgs($params, $args)
+    public function prepareArgs($params, $args): array
     {
         $callArgs = [];
 
@@ -160,10 +157,9 @@ class Mage_Api_Model_Server_Wsi_Handler extends Mage_Api_Model_Server_Handler_Ab
      * End web service session
      *
      * @param stdClass|string $sessionId
-     * @return stdClass
      */
     #[\Override]
-    public function endSession($sessionId)
+    public function endSession($sessionId): \stdClass
     {
         $stdObject = new stdClass();
         $stdObject->result = parent::endSession($sessionId->sessionId);

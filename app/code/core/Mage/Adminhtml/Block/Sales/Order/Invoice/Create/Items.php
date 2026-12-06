@@ -61,10 +61,8 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_Create_Items extends Mage_Adminht
 
     /**
      * Get is submit button disabled or not
-     *
-     * @return bool
      */
-    public function getDisableSubmitButton()
+    public function getDisableSubmitButton(): bool
     {
         return $this->_disableSubmitButton;
     }
@@ -83,9 +81,9 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_Create_Items extends Mage_Adminht
     /**
      * Retrieve order totals block settings
      *
-     * @return array
+     * @return array<string, string|bool> the settings of the totals block, by name
      */
-    public function getOrderTotalData()
+    public function getOrderTotalData(): array
     {
         return [];
     }
@@ -93,9 +91,9 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_Create_Items extends Mage_Adminht
     /**
      * Retrieve order totalbar block data
      *
-     * @return array
+     * @return list<array{string, string, bool}> the label, the formatted amount and the grand total flag of each total of the bar
      */
-    public function getOrderTotalbarData()
+    public function getOrderTotalbarData(): array
     {
         $totalbarData = [];
         $this->setPriceDataObject($this->getInvoice()->getOrder());
@@ -135,9 +133,8 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_Create_Items extends Mage_Adminht
 
     /**
      * Check if capture operation is allowed in ACL
-     * @return bool
      */
-    public function isCaptureAllowed()
+    public function isCaptureAllowed(): bool
     {
         return Mage::getSingleton('admin/session')->isAllowed('sales/order/actions/capture');
     }

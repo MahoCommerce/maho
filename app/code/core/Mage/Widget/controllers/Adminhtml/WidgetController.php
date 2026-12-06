@@ -20,11 +20,10 @@ class Mage_Widget_Adminhtml_WidgetController extends Mage_Adminhtml_Controller_A
     {
         // save extra params for widgets insertion form
         $skipped = $this->getRequest()->getParam('skip_widgets');
-        if (is_string($skipped)) {
-            $skipped = Mage::getSingleton('widget/widget_config')->decodeWidgetsFromQuery($skipped);
-        }
-
-        Mage::register('skip_widgets', is_array($skipped) ? $skipped : []);
+        Mage::register(
+            'skip_widgets',
+            is_string($skipped) ? Mage::getSingleton('widget/widget_config')->decodeWidgetsFromQuery($skipped) : [],
+        );
         $this->loadLayout('empty')->renderLayout();
     }
 
@@ -43,8 +42,8 @@ class Mage_Widget_Adminhtml_WidgetController extends Mage_Adminhtml_Controller_A
                     if (isset($request['widget_type'])) {
                         $optionsBlock->setWidgetType($request['widget_type']);
                     }
-                    if (isset($request['values'])) {
-                        $optionsBlock->setWidgetValues($request['values']);
+                    if (isset($request['values']) && is_array($request['values'])) {
+                        $optionsBlock->setWidgetValues(array_filter($request['values'], is_string(...)));
                     }
                 }
                 $this->renderLayout();

@@ -120,7 +120,8 @@
         "symfony/ai-gemini-platform": "^1.0",
         "symfony/ai-mistral-platform": "^1.0",
         "symfony/ai-open-router-platform": "^1.0",
-        "symfony/ai-ollama-platform": "^1.0"
+        "symfony/ai-ollama-platform": "^1.0",
+        "tomasvotruba/type-coverage": "^2.5"
     },
     "suggest": {
         "ext-pdo_mysql": "Required for MySQL and MariaDB database support",

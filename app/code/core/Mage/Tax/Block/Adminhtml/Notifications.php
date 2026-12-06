@@ -28,6 +28,8 @@ class Mage_Tax_Block_Adminhtml_Notifications extends Mage_Adminhtml_Block_Templa
 
     /**
      * Initialize block instance
+     *
+     * @param array{factory?: Mage_Core_Model_Factory, app?: Mage_Core_Model_App, ...<string, mixed>} $args
      */
     public function __construct(array $args = [])
     {
@@ -41,9 +43,9 @@ class Mage_Tax_Block_Adminhtml_Notifications extends Mage_Adminhtml_Block_Templa
      * Return list of store names which have not compatible tax calculation type and price display settings.
      * Return true if settings are wrong for default store.
      *
-     * @return bool|array
+     * @return list<string>|true
      */
-    public function getStoresWithWrongDisplaySettings()
+    public function getStoresWithWrongDisplaySettings(): array|true
     {
         $defaultStoreId = Mage_Catalog_Model_Abstract::DEFAULT_STORE_ID;
         //check default store first
@@ -69,9 +71,9 @@ class Mage_Tax_Block_Adminhtml_Notifications extends Mage_Adminhtml_Block_Templa
      * Return list of store names which have not compatible tax calculation type and price display settings.
      * Return true if settings are wrong for default store.
      *
-     * @return array
+     * @return list<string>
      */
-    public function getStoresWithConflictingFptTaxConfigurationSettings()
+    public function getStoresWithConflictingFptTaxConfigurationSettings(): array
     {
         /** @var Mage_Weee_Helper_Data $weeeTaxHelper */
         $weeeTaxHelper = $this->_factory->getHelper('weee');
@@ -104,9 +106,8 @@ class Mage_Tax_Block_Adminhtml_Notifications extends Mage_Adminhtml_Block_Templa
      * Check if tax calculation type and price display settings are compatible
      *
      * @param mixed $store
-     * @return bool
      */
-    public function checkDisplaySettings($store = null)
+    public function checkDisplaySettings($store = null): bool
     {
         $model = $this->_factory->getSingleton('tax/config');
         if (!$model instanceof Mage_Tax_Model_Config) {
@@ -119,9 +120,9 @@ class Mage_Tax_Block_Adminhtml_Notifications extends Mage_Adminhtml_Block_Templa
      * Return list of store names where tax discount settings are compatible.
      * Return true if settings are wrong for default store.
      *
-     * @return bool|array
+     * @return list<string>|true
      */
-    public function getWebsitesWithWrongDiscountSettings()
+    public function getWebsitesWithWrongDiscountSettings(): array|true
     {
         $model = $this->_factory->getSingleton('tax/config');
         if (!$model instanceof Mage_Tax_Model_Config) {
@@ -148,9 +149,8 @@ class Mage_Tax_Block_Adminhtml_Notifications extends Mage_Adminhtml_Block_Templa
      * Get URL to ignore tax notifications
      *
      * @param string $section
-     * @return string
      */
-    public function getIgnoreTaxNotificationUrl($section)
+    public function getIgnoreTaxNotificationUrl($section): string
     {
         return $this->getUrl('adminhtml/tax/ignoreTaxNotification', ['section' => $section]);
     }
@@ -168,10 +168,8 @@ class Mage_Tax_Block_Adminhtml_Notifications extends Mage_Adminhtml_Block_Templa
 
     /**
      * Get tax management url
-     *
-     * @return string
      */
-    public function getManageUrl()
+    public function getManageUrl(): string
     {
         return $this->getUrl('adminhtml/system_config/edit/section/tax');
     }

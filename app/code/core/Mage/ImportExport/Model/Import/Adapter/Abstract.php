@@ -9,16 +9,18 @@
  */
 
 /**
- * @implements SeekableIterator<int, array<string, string>>
+ * @phpstan-type SourceRow array<string, scalar|null>
+ * @phpstan-type ArraySource array<int|string, array<int|string, scalar|null>>
+ * @implements SeekableIterator<int, SourceRow>
  */
 abstract class Mage_ImportExport_Model_Import_Adapter_Abstract implements SeekableIterator
 {
     /**
      * Column names array.
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_colNames;
+    protected array $_colNames = [];
 
     /**
      * Quantity of columns in first (column names) row.
@@ -30,9 +32,9 @@ abstract class Mage_ImportExport_Model_Import_Adapter_Abstract implements Seekab
     /**
      * Current row.
      *
-     * @var array|null
+     * @var list<scalar|null>|false|null
      */
-    protected $_currentRow = null;
+    protected array|false|null $_currentRow = null;
 
     /**
      * Current row number.
@@ -51,19 +53,16 @@ abstract class Mage_ImportExport_Model_Import_Adapter_Abstract implements Seekab
     /**
      * Adapter object constructor.
      *
-     * @param string $source Source file path.
+     * @param string|ArraySource $source Source file path or array data
      * @throws Mage_Core_Exception
      */
-    final public function __construct($source)
+    final public function __construct(string|array $source)
     {
         // Allow arrays for array adapter
         if (is_array($source)) {
             $this->_source = 'array(' . count($source) . ' rows)';
             $this->_handleArraySource($source);
         } else {
-            if (!is_string($source)) {
-                Mage::throwException(Mage::helper('importexport')->__('Source must be a string file path or array'));
-            }
             if (!is_readable($source)) {
                 Mage::throwException(Mage::helper('importexport')->__('%s file does not exists or is not readable', $source));
             }
@@ -73,7 +72,7 @@ abstract class Mage_ImportExport_Model_Import_Adapter_Abstract implements Seekab
         $this->_init();
 
         // validate column names consistency
-        if (is_array($this->_colNames) && !empty($this->_colNames)) {
+        if ($this->_colNames !== []) {
             $this->_colQuantity = count($this->_colNames);
 
             if (count(array_unique($this->_colNames)) != $this->_colQuantity) {
@@ -96,10 +95,8 @@ abstract class Mage_ImportExport_Model_Import_Adapter_Abstract implements Seekab
 
     /**
      * Method called as last step of object instance creation. Can be overridden in child classes.
-     *
-     * @return Mage_ImportExport_Model_Import_Adapter_Abstract
      */
-    protected function _init()
+    protected function _init(): Mage_ImportExport_Model_Import_Adapter_Abstract
     {
         return $this;
     }
@@ -107,10 +104,9 @@ abstract class Mage_ImportExport_Model_Import_Adapter_Abstract implements Seekab
     /**
      * Handle array source data. Override in array adapter.
      *
-     * @param array $source Array source data
-     * @return $this
+     * @param ArraySource $source Array source data
      */
-    protected function _handleArraySource($source)
+    protected function _handleArraySource(array $source): static
     {
         // Default implementation does nothing - override in array adapter
         return $this;
@@ -119,7 +115,7 @@ abstract class Mage_ImportExport_Model_Import_Adapter_Abstract implements Seekab
     /**
      * Return the current element.
      *
-     * @return array<string, string>
+     * @return SourceRow
      */
     #[\ReturnTypeWillChange]
     #[\Override]
@@ -136,9 +132,9 @@ abstract class Mage_ImportExport_Model_Import_Adapter_Abstract implements Seekab
     /**
      * Column names getter.
      *
-     * @return array
+     * @return list<string>
      */
-    public function getColNames()
+    public function getColNames(): array
     {
         return $this->_colNames;
     }
@@ -162,7 +158,7 @@ abstract class Mage_ImportExport_Model_Import_Adapter_Abstract implements Seekab
      */
     #[\ReturnTypeWillChange]
     #[\Override]
-    public function seek($position)
+    public function seek($position): void
     {
         Mage::throwException(Mage::helper('importexport')->__('Not implemented yet'));
     }
@@ -174,17 +170,15 @@ abstract class Mage_ImportExport_Model_Import_Adapter_Abstract implements Seekab
      */
     #[\ReturnTypeWillChange]
     #[\Override]
-    public function valid()
+    public function valid(): bool
     {
         return !empty($this->_currentRow);
     }
 
     /**
      * Check source file for validity.
-     *
-     * @return Mage_ImportExport_Model_Import_Adapter_Abstract
      */
-    public function validateSource()
+    public function validateSource(): Mage_ImportExport_Model_Import_Adapter_Abstract
     {
         return $this;
     }

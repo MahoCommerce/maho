@@ -22,6 +22,9 @@ class Mage_Adminhtml_Model_System_Config_Source_Email_Template extends \Maho\Dat
      */
     public const string XML_PATH_TEMPLATE_EMAIL = 'global/template/email/';
 
+    /**
+     * @return list<array{value: int|string, label: string}>
+     */
     public function toOptionArray(): array
     {
         if (!$collection = Mage::registry('config_system_email_template')) {

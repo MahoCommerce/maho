@@ -28,6 +28,8 @@ class Mage_Sitemap_Model_Sitemap extends Mage_Core_Model_Abstract
 
     /**
      * Array to store generated sitemap files for index
+     *
+     * @var list<array{filename: string, lastmod: string}>
      */
     protected array $_sitemapFiles = [];
 
@@ -98,11 +100,9 @@ class Mage_Sitemap_Model_Sitemap extends Mage_Core_Model_Abstract
 
     /**
      * Return full file name with path
-     *
-     * @return string
      */
     #[\Deprecated(message: 'the file is on the sitemaps mount, use getStoragePath()', since: '26.11')]
-    public function getPreparedFilename()
+    public function getPreparedFilename(): string
     {
         return $this->getPath() . $this->getSitemapFilename();
     }
@@ -176,7 +176,7 @@ class Mage_Sitemap_Model_Sitemap extends Mage_Core_Model_Abstract
      * @return $this
      * @throws Throwable
      */
-    public function generateXml()
+    public function generateXml(): static
     {
         $storeId = $this->getStoreId();
         $date = Mage::app()->getLocale()->todayUtc();
@@ -398,6 +398,8 @@ class Mage_Sitemap_Model_Sitemap extends Mage_Core_Model_Abstract
 
     /**
      * Write a single sitemap file for a collection page
+     *
+     * @param array<int, \Maho\DataObject> $items
      */
     public function writeSingleSitemapFile(string $type, array $items, string $baseUrl, string $lastmod, string $changefreq, float $priority, int $pageNumber, int $totalItems, int $maxUrlsPerFile): void
     {

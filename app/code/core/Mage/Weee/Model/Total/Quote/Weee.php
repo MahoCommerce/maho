@@ -8,6 +8,9 @@
  * @package Mage_Weee
  */
 
+/**
+ * @phpstan-import-type TotalConfig from Mage_Sales_Model_Quote_Address_Total_Abstract
+ */
 class Mage_Weee_Model_Total_Quote_Weee extends Mage_Tax_Model_Sales_Total_Quote_Tax
 {
     /**
@@ -41,7 +44,7 @@ class Mage_Weee_Model_Total_Quote_Weee extends Mage_Tax_Model_Sales_Total_Quote_
      * @return  $this
      */
     #[\Override]
-    public function collect(Mage_Sales_Model_Quote_Address $address)
+    public function collect(Mage_Sales_Model_Quote_Address $address): static
     {
         Mage_Sales_Model_Quote_Address_Total_Abstract::collect($address);
         $items = $this->_getAddressItems($address);
@@ -264,7 +267,7 @@ class Mage_Weee_Model_Total_Quote_Weee extends Mage_Tax_Model_Sales_Total_Quote_
      * @return $this
      */
     #[\Override]
-    protected function _recalculateParent(Mage_Sales_Model_Quote_Item_Abstract $item)
+    protected function _recalculateParent(Mage_Sales_Model_Quote_Item_Abstract $item): static
     {
         return $this;
     }
@@ -300,7 +303,7 @@ class Mage_Weee_Model_Total_Quote_Weee extends Mage_Tax_Model_Sales_Total_Quote_
      * @return  $this
      */
     #[\Override]
-    public function fetch(Mage_Sales_Model_Quote_Address $address)
+    public function fetch(Mage_Sales_Model_Quote_Address $address): static
     {
         return $this;
     }
@@ -309,22 +312,19 @@ class Mage_Weee_Model_Total_Quote_Weee extends Mage_Tax_Model_Sales_Total_Quote_
      * Process model configuration array.
      * This method can be used for changing totals collect sort order
      *
-     * @param   array $config
-     * @param   Mage_Core_Model_Store $store
-     * @return  array
+     * @param TotalConfig $config
+     * @return TotalConfig
      */
     #[\Override]
-    public function processConfigArray($config, $store)
+    public function processConfigArray(array $config, Mage_Core_Model_Store $store): array
     {
         return $config;
     }
 
     /**
      * Returns the model for calculation
-     *
-     * @return Mage_Tax_Model_Calculation
      */
-    protected function _getCalculator()
+    protected function _getCalculator(): Mage_Tax_Model_Calculation
     {
         return Mage::getSingleton('tax/calculation');
     }
@@ -351,7 +351,7 @@ class Mage_Weee_Model_Total_Quote_Weee extends Mage_Tax_Model_Sales_Total_Quote_
      * No aggregated label for fixed product tax
      */
     #[\Override]
-    public function getLabel()
+    public function getLabel(): string
     {
         return '';
     }

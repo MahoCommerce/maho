@@ -30,29 +30,24 @@ class Mage_Customer_Block_Widget_Name extends Mage_Customer_Block_Widget_Abstrac
      * Can show config value
      *
      * @param string $key
-     * @return bool
      */
-    protected function _showConfig($key)
+    protected function _showConfig($key): bool
     {
         return (bool) $this->getConfig($key);
     }
 
     /**
      * Can show prefix
-     *
-     * @return bool
      */
-    public function showPrefix()
+    public function showPrefix(): bool
     {
         return (bool) $this->_getAttribute('prefix')->getIsVisible();
     }
 
     /**
      * Define if prefix attribute is required
-     *
-     * @return bool
      */
-    public function isPrefixRequired()
+    public function isPrefixRequired(): bool
     {
         return (bool) $this->_getAttribute('prefix')->getIsRequired();
     }
@@ -60,9 +55,9 @@ class Mage_Customer_Block_Widget_Name extends Mage_Customer_Block_Widget_Abstrac
     /**
      * Retrieve name prefix drop-down options
      *
-     * @return array|bool
+     * @return array<string, string>|false
      */
-    public function getPrefixOptions()
+    public function getPrefixOptions(): array|false
     {
         /** @var Mage_Customer_Helper_Data $helper */
         $helper = $this->helper('customer');
@@ -76,40 +71,32 @@ class Mage_Customer_Block_Widget_Name extends Mage_Customer_Block_Widget_Abstrac
 
     /**
      * Define if middle name attribute can be shown
-     *
-     * @return bool
      */
-    public function showMiddlename()
+    public function showMiddlename(): bool
     {
         return (bool) $this->_getAttribute('middlename')->getIsVisible();
     }
 
     /**
      * Define if middlename attribute is required
-     *
-     * @return bool
      */
-    public function isMiddlenameRequired()
+    public function isMiddlenameRequired(): bool
     {
         return (bool) $this->_getAttribute('middlename')->getIsRequired();
     }
 
     /**
      * Define if suffix attribute can be shown
-     *
-     * @return bool
      */
-    public function showSuffix()
+    public function showSuffix(): bool
     {
         return (bool) $this->_getAttribute('suffix')->getIsVisible();
     }
 
     /**
      * Define if suffix attribute is required
-     *
-     * @return bool
      */
-    public function isSuffixRequired()
+    public function isSuffixRequired(): bool
     {
         return (bool) $this->_getAttribute('suffix')->getIsRequired();
     }
@@ -117,9 +104,9 @@ class Mage_Customer_Block_Widget_Name extends Mage_Customer_Block_Widget_Abstrac
     /**
      * Retrieve name suffix drop-down options
      *
-     * @return array|bool
+     * @return array<string, string>|false
      */
-    public function getSuffixOptions()
+    public function getSuffixOptions(): array|false
     {
         /** @var Mage_Customer_Helper_Data $helper */
         $helper = $this->helper('customer');
@@ -189,8 +176,8 @@ class Mage_Customer_Block_Widget_Name extends Mage_Customer_Block_Widget_Abstrac
      * Retrieve store attribute label
      *
      * @param string $attributeCode
-     * @return string
      * @throws Mage_Core_Model_Store_Exception
+     * @return string
      */
     public function getStoreLabel($attributeCode)
     {

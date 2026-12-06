@@ -52,10 +52,8 @@ class Mage_CatalogSearch_Model_Query extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve search collection
-     *
-     * @return Mage_CatalogSearch_Model_Resource_Search_Collection
      */
-    public function getSearchCollection()
+    public function getSearchCollection(): Mage_CatalogSearch_Model_Resource_Search_Collection
     {
         return Mage::getResourceModel('catalogsearch/search_collection');
     }
@@ -108,7 +106,7 @@ class Mage_CatalogSearch_Model_Query extends Mage_Core_Model_Abstract
      * @param string $text
      * @return $this
      */
-    public function loadByQuery($text)
+    public function loadByQuery($text): static
     {
         $this->_getResource()->loadByQuery($this, $text);
         $this->_afterLoad();
@@ -122,7 +120,7 @@ class Mage_CatalogSearch_Model_Query extends Mage_Core_Model_Abstract
      * @param string $text
      * @return $this
      */
-    public function loadByQueryText($text)
+    public function loadByQueryText($text): static
     {
         $this->_getResource()->loadByQueryText($this, $text);
         $this->_afterLoad();

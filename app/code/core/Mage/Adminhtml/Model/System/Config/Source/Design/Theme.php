@@ -20,6 +20,9 @@ class Mage_Adminhtml_Model_System_Config_Source_Design_Theme
         'design/theme/default',
     ];
 
+    /**
+     * @return list<array{value: string, label: string}>
+     */
     public function toOptionArray(): array
     {
         $themes = [];

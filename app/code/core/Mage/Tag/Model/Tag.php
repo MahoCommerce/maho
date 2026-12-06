@@ -64,7 +64,7 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    public function afterCommitCallback()
+    public function afterCommitCallback(): static
     {
         parent::afterCommitCallback();
         Mage::getSingleton('index/indexer')->processEntityAction(
@@ -81,7 +81,7 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
      * @param bool $flag
      * @return $this
      */
-    public function setAddBasePopularity($flag = true)
+    public function setAddBasePopularity($flag = true): static
     {
         $this->_addBasePopularity = $flag;
         return $this;
@@ -99,10 +99,8 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
 
     /**
      * Product event tags collection getter
-     *
-     * @return Mage_Tag_Model_Resource_Tag_Collection
      */
-    protected function _getProductEventTagsCollection(\Maho\Event\Observer $observer)
+    protected function _getProductEventTagsCollection(\Maho\Event\Observer $observer): \Mage_Tag_Model_Resource_Tag_Collection
     {
         return $this->getResourceCollection()
             ->joinRel()
@@ -147,7 +145,7 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
      * @param int $ratio
      * @return $this
      */
-    public function setRatio($ratio)
+    public function setRatio($ratio): static
     {
         $this->setData('ratio', $ratio);
         return $this;
@@ -157,7 +155,7 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
      * @param string $name
      * @return $this
      */
-    public function loadByName($name)
+    public function loadByName($name): static
     {
         $this->_getResource()->loadByName($this, $name);
         return $this;
@@ -166,7 +164,7 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
     /**
      * @return $this
      */
-    public function aggregate()
+    public function aggregate(): static
     {
         $this->_getResource()->aggregate($this);
         return $this;
@@ -178,7 +176,7 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
      */
     #[Maho\Config\Observer('catalog_controller_product_save_visibility_changed', area: 'adminhtml')]
     #[Maho\Config\Observer('catalog_controller_product_delete', area: 'adminhtml')]
-    public function productEventAggregate($observer)
+    public function productEventAggregate($observer): static
     {
         $this->_getProductEventTagsCollection($observer)->walk('aggregate');
         return $this;
@@ -191,7 +189,7 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[Maho\Config\Observer('catalog_product_delete_before', area: 'adminhtml')]
-    public function productDeleteEventAction($observer)
+    public function productDeleteEventAction($observer): static
     {
         $this->_getResource()->decrementProducts($this->_getProductEventTagsCollection($observer)->getAllIds());
         return $this;
@@ -221,58 +219,37 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
         return self::STATUS_DISABLED;
     }
 
-    /**
-     * @return Mage_Tag_Model_Resource_Product_Collection
-     */
-    public function getEntityCollection()
+    public function getEntityCollection(): Mage_Tag_Model_Resource_Product_Collection
     {
         return Mage::getResourceModel('tag/product_collection');
     }
 
-    /**
-     * @return Mage_Tag_Model_Resource_Customer_Collection
-     */
-    public function getCustomerCollection()
+    public function getCustomerCollection(): Mage_Tag_Model_Resource_Customer_Collection
     {
         return Mage::getResourceModel('tag/customer_collection');
     }
 
-    /**
-     * @return string
-     */
-    public function getTaggedProductsUrl()
+    public function getTaggedProductsUrl(): string
     {
         return Mage::getUrl('tag/product/list', ['tagId' => $this->getTagId()]);
     }
 
-    /**
-     * @return string
-     */
-    public function getViewTagUrl()
+    public function getViewTagUrl(): string
     {
         return Mage::getUrl('tag/customer/view', ['tagId' => $this->getTagId()]);
     }
 
-    /**
-     * @return string
-     */
-    public function getEditTagUrl()
+    public function getEditTagUrl(): string
     {
         return Mage::getUrl('tag/customer/edit', ['tagId' => $this->getTagId()]);
     }
 
-    /**
-     * @return string
-     */
-    public function getRemoveTagUrl()
+    public function getRemoveTagUrl(): string
     {
         return Mage::getUrl('tag/customer/remove', ['tagId' => $this->getTagId()]);
     }
 
-    /**
-     * @return Mage_Tag_Model_Resource_Popular_Collection
-     */
-    public function getPopularCollection()
+    public function getPopularCollection(): Mage_Tag_Model_Resource_Popular_Collection
     {
         return Mage::getResourceModel('tag/popular_collection');
     }
@@ -280,9 +257,9 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
     /**
      * Retrieves array of related product IDs
      *
-     * @return array
+     * @return list<int>
      */
-    public function getRelatedProductIds()
+    public function getRelatedProductIds(): array
     {
         return Mage::getModel('tag/tag_relation')
             ->setTagId($this->getTagId())
@@ -294,14 +271,11 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
 
     /**
      * Checks is available current tag in specified store
-     *
-     * @param int $storeId
-     * @return bool
      */
-    public function isAvailableInStore($storeId = null)
+    public function isAvailableInStore(?int $storeId = null): bool
     {
         $storeId ??= Mage::app()->getStore()->getId();
-        return in_array($storeId, $this->getVisibleInStoreIds());
+        return in_array($storeId, $this->getVisibleInStoreIds(), true);
     }
 
     /**
@@ -323,7 +297,7 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
      * @param int $storeId
      * @return string - relation add status
      */
-    public function saveRelation($productId, $customerId, $storeId)
+    public function saveRelation($productId, $customerId, $storeId): string
     {
         /** @var Mage_Tag_Model_Tag_Relation $relationModel */
         $relationModel = Mage::getModel('tag/tag_relation');
@@ -388,9 +362,8 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
      * Check whether product is already marked in store with tag
      *
      * @param Mage_Tag_Model_Tag_Relation $relationModel
-     * @return bool
      */
-    protected function _checkLinkBetweenTagProduct($relationModel)
+    protected function _checkLinkBetweenTagProduct($relationModel): bool
     {
         $customerId = $relationModel->getCustomerId();
         $relationModel->setCustomerId(null);
@@ -403,9 +376,8 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
      * Check whether product is already marked in store with tag by customer
      *
      * @param Mage_Tag_Model_Tag_Relation $relationModel
-     * @return bool
      */
-    protected function _checkLinkBetweenTagCustomerProduct($relationModel)
+    protected function _checkLinkBetweenTagCustomerProduct($relationModel): bool
     {
         return (count($this->_getLinkBetweenTagCustomerProduct($relationModel)->getProductIds()) > 0);
     }
@@ -414,9 +386,8 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
      * Get relation model for product marked in store with tag by customer
      *
      * @param Mage_Tag_Model_Tag_Relation $relationModel
-     * @return Mage_Tag_Model_Tag_Relation
      */
-    protected function _getLinkBetweenTagCustomerProduct($relationModel)
+    protected function _getLinkBetweenTagCustomerProduct($relationModel): Mage_Tag_Model_Tag_Relation
     {
         return Mage::getModel('tag/tag_relation')->loadByTagCustomer(
             $relationModel->getProductId(),
@@ -491,9 +462,15 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
         return $this->setData('status', $value);
     }
 
-    public function getStatusFilter(): array|int|string|null
+    public function getStatusFilter(): ?int
     {
-        return $this->getData('status_filter');
+        $value = $this->getData('status_filter');
+        return $value === null ? null : (int) $value;
+    }
+
+    public function setStatusFilter(?int $value): static
+    {
+        return $this->setData('status_filter', $value);
     }
 
     public function getStore(): ?int
@@ -518,11 +495,17 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
         return $this->setData('store_id', $value);
     }
 
-    public function getVisibleInStoreIds(): ?array
+    /**
+     * @return list<int>
+     */
+    public function getVisibleInStoreIds(): array
     {
-        return $this->getData('visible_in_store_ids');
+        return $this->getData('visible_in_store_ids') ?? [];
     }
 
+    /**
+     * @param list<int>|null $value
+     */
     public function setVisibleInStoreIds(?array $value): static
     {
         return $this->setData('visible_in_store_ids', $value);

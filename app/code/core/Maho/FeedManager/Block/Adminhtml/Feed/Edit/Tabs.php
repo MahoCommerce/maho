@@ -54,7 +54,7 @@ class Maho_FeedManager_Block_Adminhtml_Feed_Edit_Tabs extends Mage_Adminhtml_Blo
     }
 
     #[\Override]
-    protected function _afterToHtml($html)
+    protected function _afterToHtml($html): string
     {
         $html = parent::_afterToHtml($html);
 

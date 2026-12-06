@@ -8,6 +8,13 @@
  * @package Mage_Catalog
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ *
+ * A database row of a product attribute: the columns of the eav_attribute table, and this key.
+ * - store_label: the label of the attribute in the current store, or its frontend label when the store has no label
+ * @phpstan-type AttributeRow array<string, DbValue>
+ */
 class Mage_Catalog_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abstract
 {
     /**
@@ -36,7 +43,7 @@ class Mage_Catalog_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abs
      * @param int $storeId
      * @return $this
      */
-    public function setStoreId($storeId)
+    public function setStoreId($storeId): static
     {
         $this->_storeId = (int) $storeId;
         return $this;
@@ -69,9 +76,9 @@ class Mage_Catalog_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abs
     /**
      * Retrieve Product Attributes Used in Catalog Product listing
      *
-     * @return array
+     * @return list<AttributeRow> the attributes, with the columns of the catalog_eav_attribute table too
      */
-    public function getAttributesUsedInListing()
+    public function getAttributesUsedInListing(): array
     {
         $adapter = $this->_getReadAdapter();
         $storeLabelExpr = $adapter->getCheckSql('al.value IS NOT NULL', 'al.value', 'main_table.frontend_label');
@@ -96,9 +103,9 @@ class Mage_Catalog_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abs
     /**
      * Retrieve Used Product Attributes for Catalog Product Listing Sort By
      *
-     * @return array
+     * @return list<AttributeRow>
      */
-    public function getAttributesUsedForSortBy()
+    public function getAttributesUsedForSortBy(): array
     {
         $adapter = $this->_getReadAdapter();
         $storeLabelExpr = $adapter->getCheckSql('al.value IS NULL', 'main_table.frontend_label', 'al.value');

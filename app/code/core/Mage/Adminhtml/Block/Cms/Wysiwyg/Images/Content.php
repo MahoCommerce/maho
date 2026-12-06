@@ -62,20 +62,16 @@ class Mage_Adminhtml_Block_Cms_Wysiwyg_Images_Content extends Mage_Adminhtml_Blo
 
     /**
      * Files action source URL
-     *
-     * @return string
      */
-    public function getContentsUrl()
+    public function getContentsUrl(): string
     {
         return $this->getUrl('*/*/contents', ['type' => $this->getRequest()->getParam('type')]);
     }
 
     /**
      * Javascript setup object for filebrowser instance
-     *
-     * @return string
      */
-    public function getFilebrowserSetupObject()
+    public function getFilebrowserSetupObject(): string
     {
         $setupObject = new \Maho\DataObject();
 
@@ -101,68 +97,53 @@ class Mage_Adminhtml_Block_Cms_Wysiwyg_Images_Content extends Mage_Adminhtml_Blo
 
     /**
      * Main Media Library URL
-     *
-     * @return string
      */
-    public function getMediaLibraryUrl()
+    public function getMediaLibraryUrl(): string
     {
         return $this->getUrl('*/*/index');
     }
 
     /**
      * New directory action target URL
-     *
-     * @return string
      */
-    public function getNewfolderUrl()
+    public function getNewfolderUrl(): string
     {
         return $this->getUrl('*/*/newFolder');
     }
 
     /**
      * Delete directory action target URL
-     *
-     * @return string
      */
-    protected function getDeletefolderUrl()
+    protected function getDeletefolderUrl(): string
     {
         return $this->getUrl('*/*/deleteFolder');
     }
 
-    /**
-     * @return string
-     */
-    public function getDeleteFilesUrl()
+    public function getDeleteFilesUrl(): string
     {
         return $this->getUrl('*/*/deleteFiles');
     }
 
     /**
      * Edit image action target URL
-     *
-     * @return string
      */
-    public function getEditImageUrl()
+    public function getEditImageUrl(): string
     {
         return $this->getUrl('*/*/editImage');
     }
 
     /**
      * Get image URL action
-     *
-     * @return string
      */
-    public function getImageUrl()
+    public function getImageUrl(): string
     {
         return $this->getUrl('*/*/getImageUrl');
     }
 
     /**
      * New directory action target URL
-     *
-     * @return string
      */
-    public function getOnInsertUrl()
+    public function getOnInsertUrl(): string
     {
         return $this->getUrl('*/*/onInsert');
     }
@@ -188,6 +169,8 @@ class Mage_Adminhtml_Block_Cms_Wysiwyg_Images_Content extends Mage_Adminhtml_Blo
 
     /**
      * Get configured image file type from system config
+     *
+     * @return array{extension: string, mimeType: string, label: string}
      */
     public function getConfiguredImageFileType(): array
     {

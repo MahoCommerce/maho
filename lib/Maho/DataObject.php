@@ -117,7 +117,7 @@ class DataObject implements ArrayAccess, JsonSerializable
      *
      * @return $this
      */
-    protected function _prepareSyncFieldsMap()
+    protected function _prepareSyncFieldsMap(): static
     {
         $old2New = $this->_oldFieldsMap;
         $new2Old = array_flip($this->_oldFieldsMap);
@@ -149,10 +149,8 @@ class DataObject implements ArrayAccess, JsonSerializable
 
     /**
      * Get data change status
-     *
-     * @return bool
      */
-    public function hasDataChanges()
+    public function hasDataChanges(): bool
     {
         return $this->_hasDataChanges;
     }
@@ -163,7 +161,7 @@ class DataObject implements ArrayAccess, JsonSerializable
      * @param   string $name
      * @return  $this
      */
-    public function setIdFieldName($name)
+    public function setIdFieldName($name): static
     {
         $this->_idFieldName = $name;
         return $this;
@@ -198,7 +196,7 @@ class DataObject implements ArrayAccess, JsonSerializable
      * @param   mixed $value
      * @return  $this
      */
-    public function setId($value)
+    public function setId($value): static
     {
         if ($this->getIdFieldName()) {
             $this->setData($this->getIdFieldName(), $value);
@@ -216,7 +214,7 @@ class DataObject implements ArrayAccess, JsonSerializable
      * @param array<array-key, mixed> $arr
      * @return $this
      */
-    public function addData(array $arr)
+    public function addData(array $arr): static
     {
         foreach ($arr as $index => $value) {
             $this->setData($index, $value);
@@ -284,7 +282,7 @@ class DataObject implements ArrayAccess, JsonSerializable
      * @param string $key
      * @return $this
      */
-    public function unsetOldData($key = null)
+    public function unsetOldData($key = null): static
     {
         if (is_null($key)) {
             foreach (array_keys($this->_oldFieldsMap) as $key) {
@@ -437,9 +435,8 @@ class DataObject implements ArrayAccess, JsonSerializable
      * Otherwise checks if the specified attribute is set.
      *
      * @param string $key
-     * @return boolean
      */
-    public function hasData($key = '')
+    public function hasData($key = ''): bool
     {
         if (empty($key) || !is_string($key)) {
             return !empty($this->_data);
@@ -488,7 +485,7 @@ class DataObject implements ArrayAccess, JsonSerializable
      * @param   list<string> $elements
      * @return  array<string, mixed>
      */
-    protected function _prepareArray(&$arr, array $elements = [])
+    protected function _prepareArray(&$arr, array $elements = []): array
     {
         foreach ($elements as $element) {
             $arr[$element] ??= null;
@@ -503,9 +500,8 @@ class DataObject implements ArrayAccess, JsonSerializable
      * @param string $rootName name of the root element
      * @param bool $addOpenTag
      * @param bool $addCdata
-     * @return string
      */
-    protected function __toXml(array $arrAttributes = [], $rootName = 'item', $addOpenTag = false, $addCdata = true)
+    protected function __toXml(array $arrAttributes = [], $rootName = 'item', $addOpenTag = false, $addCdata = true): string
     {
         $xml = '';
         if ($addOpenTag) {
@@ -537,9 +533,8 @@ class DataObject implements ArrayAccess, JsonSerializable
      * @param string $rootName
      * @param bool $addOpenTag
      * @param bool $addCdata
-     * @return string
      */
-    public function toXml(array $arrAttributes = [], $rootName = 'item', $addOpenTag = false, $addCdata = true)
+    public function toXml(array $arrAttributes = [], $rootName = 'item', $addOpenTag = false, $addCdata = true): string
     {
         return $this->__toXml($arrAttributes, $rootName, $addOpenTag, $addCdata);
     }
@@ -550,7 +545,7 @@ class DataObject implements ArrayAccess, JsonSerializable
      * @param  list<string> $arrAttributes array of required attributes
      * @return string
      */
-    protected function __toJson(array $arrAttributes = [])
+    protected function __toJson(array $arrAttributes = []): string|false
     {
         $arrData = $this->toArray($arrAttributes);
         $json = json_encode($arrData);
@@ -563,7 +558,7 @@ class DataObject implements ArrayAccess, JsonSerializable
      * @param list<string> $arrAttributes
      * @return string
      */
-    public function toJson(array $arrAttributes = [])
+    public function toJson(array $arrAttributes = []): string|false
     {
         return $this->__toJson($arrAttributes);
     }
@@ -690,7 +685,6 @@ class DataObject implements ArrayAccess, JsonSerializable
 
     /**
      * Attribute setter (deprecated)
-     *
      * @param string $var
      * @param mixed $value
      */
@@ -702,10 +696,8 @@ class DataObject implements ArrayAccess, JsonSerializable
 
     /**
      * checks whether the object is empty
-     *
-     * @return boolean
      */
-    public function isEmpty()
+    public function isEmpty(): bool
     {
         if (empty($this->_data)) {
             return true;
@@ -720,9 +712,8 @@ class DataObject implements ArrayAccess, JsonSerializable
      * Uses cache to eliminate unnecessary preg_replace
      *
      * @param string $name
-     * @return string
      */
-    protected function _underscore($name)
+    protected function _underscore($name): string
     {
         if (isset(self::$_underscoreCache[$name])) {
             return self::$_underscoreCache[$name];
@@ -736,9 +727,8 @@ class DataObject implements ArrayAccess, JsonSerializable
 
     /**
      * @param string $name
-     * @return string
      */
-    protected function _camelize($name)
+    protected function _camelize($name): string
     {
         return uc_words($name, '');
     }
@@ -776,7 +766,7 @@ class DataObject implements ArrayAccess, JsonSerializable
      * @param boolean $value
      * @return $this
      */
-    public function setDataChanges($value)
+    public function setDataChanges($value): static
     {
         $this->_hasDataChanges = (bool) $value;
         return $this;
@@ -864,9 +854,8 @@ class DataObject implements ArrayAccess, JsonSerializable
 
     /**
      * @param string $field
-     * @return boolean
      */
-    public function isDirty($field = null)
+    public function isDirty($field = null): bool
     {
         if (empty($this->_dirty)) {
             return false;
@@ -882,7 +871,7 @@ class DataObject implements ArrayAccess, JsonSerializable
      * @param boolean $flag
      * @return $this
      */
-    public function flagDirty($field, $flag = true)
+    public function flagDirty($field, $flag = true): static
     {
         if (is_null($field)) {
             foreach ($this->getData() as $field => $value) {

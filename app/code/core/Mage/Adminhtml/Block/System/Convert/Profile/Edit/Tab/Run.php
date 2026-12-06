@@ -32,6 +32,9 @@ class Mage_Adminhtml_Block_System_Convert_Profile_Edit_Tab_Run extends Mage_Admi
         return $id === null ? null : (int) $id;
     }
 
+    /**
+     * @return list<string>
+     */
     public function getImportedFiles(): array
     {
         return Mage::helper('dataflow')->getImportFiles((string) $this->getParseType());

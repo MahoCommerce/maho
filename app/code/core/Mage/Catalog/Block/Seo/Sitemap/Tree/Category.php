@@ -18,6 +18,9 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Category extends Mage_Catalog_Block_Se
     protected int|float $_from = 0;
     protected int $_to = 0;
     protected int $_currentPage = 0;
+    /**
+     * @var array<int, array<int, array{path: ?string, children_count: int}>> the categories of each page, by page number and category ID
+     */
     protected array $_categoriesToPages = [];
     /**
      * Initialize categories collection
@@ -25,7 +28,7 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Category extends Mage_Catalog_Block_Se
      * @return $this
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $parent = Mage::getModel('catalog/category')
             ->setStoreId(Mage::app()->getStore()->getId())
@@ -66,7 +69,7 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Category extends Mage_Catalog_Block_Se
      *
      * @return $this
      */
-    public function prepareCategoriesToPages()
+    public function prepareCategoriesToPages(): static
     {
         $linesPerPage = Mage::getStoreConfig(self::XML_PATH_LINES_PER_PAGE);
         $tmpCollection = Mage::getModel('catalog/category')->getCollection()
@@ -81,7 +84,7 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Category extends Mage_Catalog_Block_Se
             $children = $item->getChildrenCount() + 1;
             $this->_total += $children;
             if (($children + $count) >= $linesPerPage) {
-                $categories[$page][$item->getId()] = [
+                $categories[$page][(int) $item->getId()] = [
                     'path' => $item->getPath(),
                     'children_count' => $this->_total,
                 ];
@@ -89,7 +92,7 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Category extends Mage_Catalog_Block_Se
                 $count = 0;
                 continue;
             }
-            $categories[$page][$item->getId()] = [
+            $categories[$page][(int) $item->getId()] = [
                 'path' => $item->getPath(),
                 'children_count' => $this->_total,
             ];
@@ -118,7 +121,7 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Category extends Mage_Catalog_Block_Se
      *
      * @return $this
      */
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         $_to = 0;
         $pathFilter = [];
@@ -145,7 +148,7 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Category extends Mage_Catalog_Block_Se
      * @param int $delta
      * @return int
      */
-    public function getLevel($item, $delta = 1)
+    public function getLevel($item, $delta = 1): int|float
     {
         return (int) ($item->getLevel() - $this->_storeRootCategoryLevel - 1) * $delta;
     }

@@ -13,10 +13,9 @@ class Mage_Widget_Model_Widget_Config extends \Maho\DataObject
     /**
      * Return config settings for widgets insertion plugin based on editor element config
      *
-     * @param \Maho\DataObject $config
-     * @return array
+     * @return array{widget_window_url: string}
      */
-    public function getPluginSettings($config)
+    public function getPluginSettings(\Maho\DataObject $config): array
     {
         return [
             'widget_window_url' => $this->getWidgetWindowUrl($config),
@@ -54,12 +53,11 @@ class Mage_Widget_Model_Widget_Config extends \Maho\DataObject
     /**
      * Encode list of widget types into query param
      *
-     * @param array $widgets List of widgets
+     * @param list<string> $widgets List of widgets
      * @return string Query param value
      */
-    public function encodeWidgetsToQuery($widgets)
+    public function encodeWidgetsToQuery(array $widgets): string
     {
-        $widgets = is_array($widgets) ? $widgets : [$widgets];
         $param = implode(',', $widgets);
         return Mage::helper('core')->urlEncode($param);
     }
@@ -68,9 +66,9 @@ class Mage_Widget_Model_Widget_Config extends \Maho\DataObject
      * Decode URL query param and return list of widgets
      *
      * @param string $queryParam Query param value to decode
-     * @return array Array of widget types
+     * @return list<string> Array of widget types
      */
-    public function decodeWidgetsFromQuery($queryParam)
+    public function decodeWidgetsFromQuery(string $queryParam): array
     {
         $param = Mage::helper('core')->urlDecode($queryParam);
         return preg_split('/\s*\,\s*/', $param, 0, PREG_SPLIT_NO_EMPTY);

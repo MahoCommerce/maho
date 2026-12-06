@@ -28,7 +28,7 @@ class Mage_ProductAlert_Model_Resource_Price_Collection extends Mage_Core_Model_
      * @param mixed $customer
      * @return $this
      */
-    public function addCustomerFilter($customer)
+    public function addCustomerFilter($customer): static
     {
         if (is_array($customer)) {
             $condition = $this->getConnection()->quoteInto('customer_id IN(?)', $customer);
@@ -47,7 +47,7 @@ class Mage_ProductAlert_Model_Resource_Price_Collection extends Mage_Core_Model_
      * @param mixed $website
      * @return $this
      */
-    public function addWebsiteFilter($website)
+    public function addWebsiteFilter($website): static
     {
         if (is_null($website) || $website == 0) {
             return $this;
@@ -69,7 +69,7 @@ class Mage_ProductAlert_Model_Resource_Price_Collection extends Mage_Core_Model_
      * @param string $sort
      * @return $this
      */
-    public function setCustomerOrder($sort = 'ASC')
+    public function setCustomerOrder($sort = 'ASC'): static
     {
         $this->getSelect()->order('customer_id ' . $sort);
         return $this;

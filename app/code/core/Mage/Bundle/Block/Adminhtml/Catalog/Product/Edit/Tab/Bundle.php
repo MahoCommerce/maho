@@ -18,18 +18,12 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle extends Mage_A
         $this->setTemplate('bundle/product/edit/bundle.phtml');
     }
 
-    /**
-     * @return string
-     */
-    public function getTabUrl()
+    public function getTabUrl(): string
     {
         return $this->getUrl('*/bundle_product_edit/form', ['_current' => true]);
     }
 
-    /**
-     * @return string
-     */
-    public function getTabClass()
+    public function getTabClass(): string
     {
         return 'ajax';
     }
@@ -64,7 +58,7 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle extends Mage_A
      *
      * @return bool
      */
-    public function isReadonly()
+    public function isReadonly(): ?bool
     {
         return $this->getProduct()->getCompositeReadonly();
     }
@@ -85,10 +79,7 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle extends Mage_A
         return $this->getChildHtml('options_box');
     }
 
-    /**
-     * @return string
-     */
-    public function getFieldSuffix()
+    public function getFieldSuffix(): string
     {
         return 'product';
     }
@@ -119,20 +110,14 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle extends Mage_A
         return Mage::helper('bundle')->__('Bundle Items');
     }
 
-    /**
-     * @return bool
-     */
     #[\Override]
-    public function canShowTab()
+    public function canShowTab(): bool
     {
         return true;
     }
 
-    /**
-     * @return bool
-     */
     #[\Override]
-    public function isHidden()
+    public function isHidden(): bool
     {
         return false;
     }

@@ -8,6 +8,9 @@
  * @package Mage_Tax
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Tax_Model_Resource_Calculation_Rate extends Mage_Core_Model_Resource_Db_Abstract
 {
     #[\Override]
@@ -22,7 +25,7 @@ class Mage_Tax_Model_Resource_Calculation_Rate extends Mage_Core_Model_Resource_
      * @return $this
      */
     #[\Override]
-    protected function _initUniqueFields()
+    protected function _initUniqueFields(): static
     {
         $this->_uniqueFields = [[
             'field' => ['code'],
@@ -36,7 +39,7 @@ class Mage_Tax_Model_Resource_Calculation_Rate extends Mage_Core_Model_Resource_
      *
      * @return $this
      */
-    public function deleteAllRates()
+    public function deleteAllRates(): static
     {
         $this->_getWriteAdapter()->delete($this->getMainTable());
         return $this;
@@ -45,10 +48,10 @@ class Mage_Tax_Model_Resource_Calculation_Rate extends Mage_Core_Model_Resource_
     /**
      * Check if this rate exists in rule
      *
-     * @param  int $rateId
-     * @return array
+     * @param int $rateId
+     * @return list<DbValue>
      */
-    public function isInRule($rateId)
+    public function isInRule($rateId): array
     {
         $adapter = $this->_getReadAdapter();
         $select  = $adapter->select()

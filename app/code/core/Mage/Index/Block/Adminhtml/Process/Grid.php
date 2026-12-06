@@ -46,7 +46,7 @@ class Mage_Index_Block_Adminhtml_Process_Grid extends Mage_Adminhtml_Block_Widge
      * @return $this
      */
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         $collection = Mage::getResourceModel('index/process_collection');
         $this->setCollection($collection);
@@ -61,7 +61,7 @@ class Mage_Index_Block_Adminhtml_Process_Grid extends Mage_Adminhtml_Block_Widge
      * @return $this
      */
     #[\Override]
-    protected function _afterLoadCollection()
+    protected function _afterLoadCollection(): static
     {
         /** @var Mage_Index_Model_Process $item */
         foreach ($this->_collection as $key => $item) {
@@ -85,7 +85,7 @@ class Mage_Index_Block_Adminhtml_Process_Grid extends Mage_Adminhtml_Block_Widge
      * @return $this
      */
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('indexer_code', [
             'header'    => Mage::helper('index')->__('Index'),
@@ -169,10 +169,8 @@ class Mage_Index_Block_Adminhtml_Process_Grid extends Mage_Adminhtml_Block_Widge
      * @param Mage_Index_Model_Process $row
      * @param Mage_Adminhtml_Block_Widget_Grid_Column $column
      * @param bool $isExport
-     *
-     * @return string
      */
-    public function decorateStatus($value, $row, $column, $isExport)
+    public function decorateStatus($value, $row, $column, $isExport): string
     {
         $class = '';
         switch ($row->getStatus()) {
@@ -196,10 +194,8 @@ class Mage_Index_Block_Adminhtml_Process_Grid extends Mage_Adminhtml_Block_Widge
      * @param Mage_Index_Model_Process $row
      * @param Mage_Adminhtml_Block_Widget_Grid_Column $column
      * @param bool $isExport
-     *
-     * @return string
      */
-    public function decorateUpdateRequired($value, $row, $column, $isExport)
+    public function decorateUpdateRequired($value, $row, $column, $isExport): string
     {
         $class = '';
         switch ($row->getUpdateRequired()) {
@@ -220,7 +216,6 @@ class Mage_Index_Block_Adminhtml_Process_Grid extends Mage_Adminhtml_Block_Widge
      * @param Mage_Index_Model_Process $row
      * @param Mage_Adminhtml_Block_Widget_Grid_Column $column
      * @param bool $isExport
-     *
      * @return string
      */
     public function decorateDate($value, $row, $column, $isExport)
@@ -243,7 +238,7 @@ class Mage_Index_Block_Adminhtml_Process_Grid extends Mage_Adminhtml_Block_Widge
      * @return $this
      */
     #[\Override]
-    protected function _prepareMassaction()
+    protected function _prepareMassaction(): static
     {
         $this->setMassactionIdField('process_id');
         $this->getMassactionBlock()->setFormFieldName('process');

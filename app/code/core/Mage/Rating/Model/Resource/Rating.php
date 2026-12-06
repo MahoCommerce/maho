@@ -9,6 +9,7 @@
  */
 
 /**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  * @extends Mage_Core_Model_Resource_Db_Abstract<Mage_Rating_Model_Rating>
  */
 class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abstract
@@ -27,7 +28,7 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
      * @return $this
      */
     #[\Override]
-    protected function _initUniqueFields()
+    protected function _initUniqueFields(): static
     {
         $this->_uniqueFields = [[
             'field' => 'rating_code',
@@ -66,7 +67,7 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
      * @return $this
      */
     #[\Override]
-    protected function _afterLoad(Mage_Core_Model_Abstract $object)
+    protected function _afterLoad(Mage_Core_Model_Abstract $object): static
     {
         parent::_afterLoad($object);
 
@@ -95,15 +96,14 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Retrieve store IDs related to given rating
      *
-     * @param  int $ratingId
-     * @return array
+     * @return list<int>
      */
-    public function getStores($ratingId)
+    public function getStores(int $ratingId): array
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getTable('rating/rating_store'), 'store_id')
             ->where('rating_id = ?', $ratingId);
-        return $this->_getReadAdapter()->fetchCol($select);
+        return array_map(intval(...), $this->_getReadAdapter()->fetchCol($select));
     }
 
     /**
@@ -112,7 +112,7 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
      * @return $this
      */
     #[\Override]
-    protected function _afterSave(Mage_Core_Model_Abstract $object)
+    protected function _afterSave(Mage_Core_Model_Abstract $object): static
     {
         parent::_afterSave($object);
 
@@ -207,7 +207,7 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
      * @return $this
      */
     #[\Override]
-    protected function _afterDelete(Mage_Core_Model_Abstract $object)
+    protected function _afterDelete(Mage_Core_Model_Abstract $object): static
     {
         parent::_afterDelete($object);
         if (!$this->isModuleEnabled('Mage_Review', 'rating')) {
@@ -227,11 +227,9 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Return array of rating summary
      *
-     * @param Mage_Rating_Model_Rating $object
-     * @param bool $onlyForCurrentStore
-     * @return array|Mage_Rating_Model_Rating
+     * @return ($onlyForCurrentStore is false ? list<Mage_Rating_Model_Rating> : Mage_Rating_Model_Rating)
      */
-    public function getEntitySummary($object, $onlyForCurrentStore = true)
+    public function getEntitySummary(Mage_Rating_Model_Rating $object, bool $onlyForCurrentStore = true): array|Mage_Rating_Model_Rating
     {
         $data = $this->_getEntitySummaryData($object);
 
@@ -284,10 +282,9 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Return data of rating summary
      *
-     * @param Mage_Rating_Model_Rating $object
-     * @return array
+     * @return list<array<string, DbValue>>
      */
-    protected function _getEntitySummaryData($object)
+    protected function _getEntitySummaryData(Mage_Rating_Model_Rating $object): array
     {
         $adapter     = $this->_getReadAdapter();
         $sumColumn   = new Maho\Db\Expr("SUM(rating_vote.{$adapter->quoteIdentifier('percent')})");
@@ -339,11 +336,9 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Review summary
      *
-     * @param Mage_Rating_Model_Rating $object
-     * @param bool $onlyForCurrentStore
-     * @return array|Mage_Rating_Model_Rating
+     * @return ($onlyForCurrentStore is false ? list<Mage_Rating_Model_Rating> : Mage_Rating_Model_Rating)
      */
-    public function getReviewSummary($object, $onlyForCurrentStore = true)
+    public function getReviewSummary(Mage_Rating_Model_Rating $object, bool $onlyForCurrentStore = true): array|Mage_Rating_Model_Rating
     {
         $adapter = $this->_getReadAdapter();
 
@@ -429,7 +424,7 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
      * @param int $productId
      * @return $this
      */
-    public function deleteAggregatedRatingsByProductId($productId)
+    public function deleteAggregatedRatingsByProductId($productId): static
     {
         $entityId = $this->getEntityIdByCode(Mage_Rating_Model_Rating::ENTITY_PRODUCT_CODE);
         $adapter  = $this->_getWriteAdapter();

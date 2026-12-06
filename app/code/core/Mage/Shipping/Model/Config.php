@@ -18,15 +18,17 @@ class Mage_Shipping_Model_Config extends \Maho\DataObject
     public const string XML_PATH_ORIGIN_CITY       = 'shipping/origin/city';
     public const string XML_PATH_ORIGIN_POSTCODE   = 'shipping/origin/postcode';
 
+    /**
+     * @var array<string, Mage_Shipping_Model_Carrier_Abstract>
+     */
     protected static array $_carriers = [];
 
     /**
-     * Retrieve active system carriers
+     * Return the carriers that are active in $store, keyed by the carrier code
      *
-     * @param   mixed $store
-     * @return  array
+     * @return array<string, Mage_Shipping_Model_Carrier_Abstract>
      */
-    public function getActiveCarriers($store = null)
+    public function getActiveCarriers(Mage_Core_Model_Store|int|string|null $store = null): array
     {
         $carriers = [];
         $config = Mage::getStoreConfig('carriers', $store);
@@ -47,7 +49,7 @@ class Mage_Shipping_Model_Config extends \Maho\DataObject
      * @param   mixed $store
      * @return  Mage_Shipping_Model_Carrier_Abstract[]
      */
-    public function getAllCarriers($store = null)
+    public function getAllCarriers($store = null): array
     {
         $carriers = [];
         $config = Mage::getStoreConfig('carriers', $store);
@@ -67,7 +69,7 @@ class Mage_Shipping_Model_Config extends \Maho\DataObject
      * @param   mixed $store
      * @return  Mage_Usa_Model_Shipping_Carrier_Abstract|false
      */
-    public function getCarrierInstance($carrierCode, $store = null)
+    public function getCarrierInstance($carrierCode, $store = null): \Mage_Shipping_Model_Carrier_Abstract|false
     {
         $carrierConfig =  Mage::getStoreConfig('carriers/' . $carrierCode, $store);
         if (!empty($carrierConfig)) {
@@ -79,12 +81,9 @@ class Mage_Shipping_Model_Config extends \Maho\DataObject
     /**
      * Get carrier model object
      *
-     * @param string $code
-     * @param array $config
-     * @param mixed $store
-     * @return Mage_Shipping_Model_Carrier_Abstract|false
+     * @param array{model?: string, ...<string, string|array<string, string>>} $config The configuration of the carrier under carriers/$code
      */
-    protected function _getCarrier($code, $config, $store = null)
+    protected function _getCarrier(string $code, array $config, Mage_Core_Model_Store|int|string|null $store = null): Mage_Shipping_Model_Carrier_Abstract|false
     {
         if (!isset($config['model'])) {
             return false;

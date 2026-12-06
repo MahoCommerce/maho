@@ -41,10 +41,8 @@ class Mage_Api_Model_Server_Adapter_Soap extends \Maho\DataObject implements Mag
 
     /**
      * Get wsdl config
-     *
-     * @return \Maho\DataObject
      */
-    protected function _getWsdlConfig()
+    protected function _getWsdlConfig(): \Maho\DataObject|Mage_Api_Model_Wsdl_Config
     {
         $wsdlConfig = new \Maho\DataObject();
         $queryParams = $this->getController()->getRequest()->getQuery();
@@ -65,7 +63,7 @@ class Mage_Api_Model_Server_Adapter_Soap extends \Maho\DataObject implements Mag
      * @return $this
      */
     #[\Override]
-    public function setHandler($handler)
+    public function setHandler($handler): static
     {
         $this->setData('handler', $handler);
         return $this;
@@ -88,7 +86,7 @@ class Mage_Api_Model_Server_Adapter_Soap extends \Maho\DataObject implements Mag
      * @return $this
      */
     #[\Override]
-    public function setController(Mage_Api_Controller_Action $controller)
+    public function setController(Mage_Api_Controller_Action $controller): static
     {
         $this->setData('controller', $controller);
         return $this;
@@ -121,7 +119,7 @@ class Mage_Api_Model_Server_Adapter_Soap extends \Maho\DataObject implements Mag
      * @throws SoapFault
      */
     #[\Override]
-    public function run()
+    public function run(): static
     {
         $apiConfigCharset = Mage::getStoreConfig('api/config/charset');
 
@@ -175,7 +173,7 @@ class Mage_Api_Model_Server_Adapter_Soap extends \Maho\DataObject implements Mag
      * @param string $message
      */
     #[\Override]
-    public function fault($code, $message)
+    public function fault($code, $message): void
     {
         if ($this->_extensionLoaded()) {
             throw new SoapFault($code, $message);
@@ -192,10 +190,8 @@ class Mage_Api_Model_Server_Adapter_Soap extends \Maho\DataObject implements Mag
 
     /**
      * Check whether Soap extension is loaded
-     *
-     * @return bool
      */
-    protected function _extensionLoaded()
+    protected function _extensionLoaded(): bool
     {
         return class_exists('SoapServer', false);
     }
@@ -205,9 +201,8 @@ class Mage_Api_Model_Server_Adapter_Soap extends \Maho\DataObject implements Mag
      *
      * @param array $params
      * @param bool $withAuth
-     * @return string
      */
-    protected function getWsdlUrl($params = null, $withAuth = true)
+    protected function getWsdlUrl($params = null, $withAuth = true): string
     {
         $urlModel = Mage::getModel('core/url')
             ->setUseSession(false);

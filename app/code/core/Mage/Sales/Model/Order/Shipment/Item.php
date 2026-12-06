@@ -15,7 +15,7 @@ declare(strict_types=1);
  * @method Mage_Sales_Model_Resource_Order_Shipment_Item getResource()
  * @method Mage_Sales_Model_Resource_Order_Shipment_Item_Collection getCollection()
  */
-class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract
+class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract implements Mage_Sales_Model_Order_DocumentItemInterface
 {
     #[\Override]
     protected $_eventPrefix = 'sales_shipment_item';
@@ -36,7 +36,7 @@ class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract
      *
      * @return  $this
      */
-    public function setShipment(Mage_Sales_Model_Order_Shipment $shipment)
+    public function setShipment(Mage_Sales_Model_Order_Shipment $shipment): static
     {
         $this->_shipment = $shipment;
         return $this;
@@ -47,7 +47,7 @@ class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract
      *
      * @return Mage_Sales_Model_Order_Shipment
      */
-    public function getShipment()
+    public function getShipment(): ?\Mage_Sales_Model_Order_Shipment
     {
         return $this->_shipment;
     }
@@ -57,7 +57,7 @@ class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract
      *
      * @return  $this
      */
-    public function setOrderItem(Mage_Sales_Model_Order_Item $item)
+    public function setOrderItem(Mage_Sales_Model_Order_Item $item): static
     {
         $this->_orderItem = $item;
         if ($this->getOrderItemId() != $item->getId()) {
@@ -71,6 +71,7 @@ class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract
      *
      * @return Mage_Sales_Model_Order_Item
      */
+    #[\Override]
     public function getOrderItem()
     {
         if (is_null($this->_orderItem)) {
@@ -91,7 +92,7 @@ class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function setQty($qty)
+    public function setQty($qty): static
     {
         if ($this->getOrderItem()->getIsQtyDecimal()) {
             $qty = (float) $qty;
@@ -117,7 +118,7 @@ class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function register()
+    public function register(): static
     {
         $this->getOrderItem()->setQtyShipped(
             $this->getOrderItem()->getQtyShipped() + $this->getQty(),
@@ -144,7 +145,7 @@ class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         parent::_beforeSave();
 
@@ -177,6 +178,7 @@ class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract
         return $this->setData('description', $value);
     }
 
+    #[\Override]
     public function getName(): ?string
     {
         $value = $this->getData('name');
@@ -188,6 +190,7 @@ class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract
         return $this->setData('name', $value);
     }
 
+    #[\Override]
     public function getOrderItemId(): ?int
     {
         $value = $this->getData('order_item_id');
@@ -221,6 +224,7 @@ class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract
         return $this->setData('price', $value);
     }
 
+    #[\Override]
     public function getProductId(): ?int
     {
         $value = $this->getData('product_id');
@@ -232,6 +236,7 @@ class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract
         return $this->setData('product_id', $value);
     }
 
+    #[\Override]
     public function getQty(): ?float
     {
         $value = $this->getData('qty');
@@ -249,6 +254,7 @@ class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract
         return $this->setData('row_total', $value);
     }
 
+    #[\Override]
     public function getSku(): ?string
     {
         $value = $this->getData('sku');

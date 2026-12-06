@@ -11,7 +11,7 @@
 class Mage_Adminhtml_Block_System_Config_Form_Field_Datetime extends Mage_Adminhtml_Block_System_Config_Form_Field
 {
     #[\Override]
-    protected function _getElementHtml(\Maho\Data\Form\Element\AbstractElement $element)
+    protected function _getElementHtml(\Maho\Data\Form\Element\AbstractElement $element): string
     {
         return Mage::helper('core')->formatTimezoneDate(
             Mage::app()->getLocale()->utcToStore(null, (int) $element->getValue()),

@@ -52,18 +52,16 @@ class Mage_Customer_Block_Widget_Abstract extends Mage_Core_Block_Template
 
     /**
      * @param string $field
-     * @return string
      */
-    public function getFieldId($field)
+    public function getFieldId($field): string
     {
         return sprintf($this->getFieldIdFormat(), $field);
     }
 
     /**
      * @param string $field
-     * @return string
      */
-    public function getFieldName($field)
+    public function getFieldName($field): string
     {
         return sprintf($this->getFieldNameFormat(), $field);
     }

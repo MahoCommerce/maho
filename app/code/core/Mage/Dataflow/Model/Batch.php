@@ -28,9 +28,9 @@ class Mage_Dataflow_Model_Batch extends Mage_Core_Model_Abstract
     /**
      * Field list collection array
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected $_fieldList = [];
+    protected array $_fieldList = [];
 
     /**
      * Dataflow batch io adapter
@@ -55,9 +55,9 @@ class Mage_Dataflow_Model_Batch extends Mage_Core_Model_Abstract
     /**
      * Retrieve prepared field list
      *
-     * @return array
+     * @return array<string, string>
      */
-    public function getFieldList()
+    public function getFieldList(): array
     {
         return $this->_fieldList;
     }
@@ -65,9 +65,9 @@ class Mage_Dataflow_Model_Batch extends Mage_Core_Model_Abstract
     /**
      * Parse row fields
      *
-     * @param array $row
+     * @param array<string, scalar|null> $row
      */
-    public function parseFieldList($row): void
+    public function parseFieldList(array $row): void
     {
         foreach (array_keys($row) as $fieldName) {
             if (!in_array($fieldName, $this->_fieldList)) {
@@ -92,7 +92,7 @@ class Mage_Dataflow_Model_Batch extends Mage_Core_Model_Abstract
     }
 
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         if (is_null($this->getData('created_at'))) {
             $this->setData('created_at', Mage::app()->getLocale()->formatDateForDb('now'));
@@ -101,7 +101,7 @@ class Mage_Dataflow_Model_Batch extends Mage_Core_Model_Abstract
     }
 
     #[\Override]
-    protected function _afterDelete()
+    protected function _afterDelete(): static
     {
         $this->getIoAdapter()->clear();
         return $this;
@@ -194,7 +194,7 @@ class Mage_Dataflow_Model_Batch extends Mage_Core_Model_Abstract
      * @param mixed $data
      * @return $this
      */
-    public function setParams($data)
+    public function setParams($data): static
     {
         $this->setData('params', serialize($data));
         return $this;

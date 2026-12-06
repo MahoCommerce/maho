@@ -26,7 +26,7 @@ class Mage_Shipping_Model_Carrier_Flatrate extends Mage_Shipping_Model_Carrier_A
      * @return Mage_Shipping_Model_Rate_Result|false
      */
     #[\Override]
-    public function collectRates(Mage_Shipping_Model_Rate_Request $request)
+    public function collectRates(Mage_Shipping_Model_Rate_Request $request): Mage_Shipping_Model_Rate_Result|false
     {
         if (!$this->getConfigFlag('active')) {
             return false;
@@ -62,9 +62,8 @@ class Mage_Shipping_Model_Carrier_Flatrate extends Mage_Shipping_Model_Carrier_A
             $shippingPrice = false;
         }
 
-        $shippingPrice = $this->getFinalPriceWithHandlingFee($shippingPrice);
-
         if ($shippingPrice !== false) {
+            $shippingPrice = $this->getFinalPriceWithHandlingFee($shippingPrice);
             $method = Mage::getModel('shipping/rate_result_method');
 
             $method->setCarrier('flatrate');
@@ -87,12 +86,12 @@ class Mage_Shipping_Model_Carrier_Flatrate extends Mage_Shipping_Model_Carrier_A
     }
 
     /**
-     * @return array
+     * @return array<string, string>
      */
     #[\Override]
-    public function getAllowedMethods()
+    public function getAllowedMethods(): array
     {
-        return ['flatrate' => $this->getConfigData('name')];
+        return ['flatrate' => (string) $this->getConfigData('name')];
     }
 
     public function getFreeBoxes(): ?float

@@ -45,7 +45,7 @@ class Mage_CatalogSearch_Block_Advanced_Form extends Mage_Core_Block_Template
      * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
      * @return string
      */
-    public function getAttributeLabel($attribute)
+    public function getAttributeLabel($attribute): ?string
     {
         return $attribute->getStoreLabel();
     }
@@ -56,7 +56,7 @@ class Mage_CatalogSearch_Block_Advanced_Form extends Mage_Core_Block_Template
      * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
      * @return string
      */
-    public function getAttributeValidationClass($attribute)
+    public function getAttributeValidationClass($attribute): ?string
     {
         return $attribute->getFrontendClass();
     }
@@ -81,9 +81,9 @@ class Mage_CatalogSearch_Block_Advanced_Form extends Mage_Core_Block_Template
     /**
      * Retrieve the list of available currencies
      *
-     * @return array
+     * @return array<string, string>
      */
-    public function getAvailableCurrencies()
+    public function getAvailableCurrencies(): array
     {
         $currencies = $this->getData('currencies');
         if (is_null($currencies)) {
@@ -97,10 +97,8 @@ class Mage_CatalogSearch_Block_Advanced_Form extends Mage_Core_Block_Template
 
     /**
      * Count available currencies
-     *
-     * @return int
      */
-    public function getCurrencyCount()
+    public function getCurrencyCount(): int
     {
         return count($this->getAvailableCurrencies());
     }
@@ -120,9 +118,8 @@ class Mage_CatalogSearch_Block_Advanced_Form extends Mage_Core_Block_Template
      * Retrieve attribute input type
      *
      * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
-     * @return  string
      */
-    public function getAttributeInputType($attribute)
+    public function getAttributeInputType($attribute): string
     {
         $dataType   = $attribute->getBackend()->getType();
         $imputType  = $attribute->getFrontend()->getInputType();
@@ -234,20 +231,16 @@ class Mage_CatalogSearch_Block_Advanced_Form extends Mage_Core_Block_Template
 
     /**
      * Retrieve advanced search model object
-     *
-     * @return Mage_CatalogSearch_Model_Advanced
      */
-    public function getModel()
+    public function getModel(): Mage_CatalogSearch_Model_Advanced
     {
         return Mage::getSingleton('catalogsearch/advanced');
     }
 
     /**
      * Retrieve search form action url
-     *
-     * @return string
      */
-    public function getSearchPostUrl()
+    public function getSearchPostUrl(): string
     {
         return $this->getUrl('*/*/result', ['_secure' => $this->_isSecure()]);
     }

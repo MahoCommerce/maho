@@ -137,9 +137,8 @@ class File extends \Maho\Io
      *
      * @param bool $exclusive
      * @param bool $blocking
-     * @return bool
      */
-    public function streamLock($exclusive = true, $blocking = true)
+    public function streamLock($exclusive = true, $blocking = true): bool
     {
         if (!$this->_streamHandler) {
             return false;
@@ -157,10 +156,8 @@ class File extends \Maho\Io
 
     /**
      * Unlock file
-     *
-     * @return bool
      */
-    public function streamUnlock()
+    public function streamUnlock(): bool
     {
         if (!$this->_streamHandler || !$this->_streamLocked) {
             return false;
@@ -173,9 +170,8 @@ class File extends \Maho\Io
      * Binary-safe file read
      *
      * @param int $length
-     * @return bool|string
      */
-    public function streamRead($length = 1024)
+    public function streamRead($length = 1024): false|string
     {
         if (!$this->_streamHandler) {
             return false;
@@ -203,9 +199,8 @@ class File extends \Maho\Io
      * Binary-safe file write
      *
      * @param string $str
-     * @return bool|int
      */
-    public function streamWrite($str)
+    public function streamWrite($str): false|int
     {
         if (!$this->_streamHandler) {
             return false;
@@ -219,9 +214,8 @@ class File extends \Maho\Io
      * @param array<int|string, string|int|float|bool|null> $row
      * @param string $delimiter
      * @param string $enclosure
-     * @return bool|int
      */
-    public function streamWriteCsv(array $row, $delimiter = ',', $enclosure = '"')
+    public function streamWriteCsv(array $row, $delimiter = ',', $enclosure = '"'): false|int
     {
         if (!$this->_streamHandler) {
             return false;
@@ -233,10 +227,8 @@ class File extends \Maho\Io
     /**
      * Close an open file pointer
      * Set chmod on a file
-     *
-     * @return bool
      */
-    public function streamClose()
+    public function streamClose(): bool
     {
         if (!$this->_streamHandler) {
             return false;
@@ -310,7 +302,7 @@ class File extends \Maho\Io
      * @return $this
      */
     #[\Override]
-    public function setAllowCreateFolders($flag)
+    public function setAllowCreateFolders($flag): static
     {
         $this->_allowCreateFolders = $flag;
         return $this;
@@ -362,9 +354,8 @@ class File extends \Maho\Io
      * Delete a directory recursively
      * @param string $dir
      * @param bool $recursive
-     * @return bool
      */
-    public static function rmdirRecursive($dir, $recursive = true)
+    public static function rmdirRecursive($dir, $recursive = true): bool
     {
         $result = true;
         if ($recursive) {
@@ -485,9 +476,8 @@ class File extends \Maho\Io
      * Check source is valid
      *
      * @param string|resource $src
-     * @return bool
      */
-    protected function _isValidSource($src)
+    protected function _isValidSource($src): bool
     {
         // In case of a string
         if (is_string($src)) {
@@ -508,9 +498,8 @@ class File extends \Maho\Io
      *
      * @param string $filename
      * @throws Exception
-     * @return bool
      */
-    protected function _isFilenameWriteable($filename)
+    protected function _isFilenameWriteable($filename): bool
     {
         $error = false;
         if ($this->_cwd) {
@@ -540,9 +529,8 @@ class File extends \Maho\Io
      * Check source is file
      *
      * @param string $src
-     * @return bool
      */
-    protected function _checkSrcIsFile($src)
+    protected function _checkSrcIsFile($src): bool
     {
         $result = false;
         if (is_string($src) && @is_readable($src) && is_file($src)) {
@@ -560,7 +548,7 @@ class File extends \Maho\Io
      *
      * @return int
      */
-    public function filePutContent($filename, $src)
+    public function filePutContent($filename, $src): int|false
     {
         if ($this->_cwd) {
             @chdir($this->_cwd);
@@ -610,9 +598,8 @@ class File extends \Maho\Io
      * Create destination folder
      *
      * @param string $path
-     * @return bool
      */
-    public function createDestinationDir($path)
+    public function createDestinationDir($path): bool
     {
         if (!$this->_allowCreateFolders) {
             return false;
@@ -626,9 +613,8 @@ class File extends \Maho\Io
      * @param string $folder
      * @param int $mode
      * @throws \Exception
-     * @return bool
      */
-    public function checkAndCreateFolder($folder, $mode = 0777)
+    public function checkAndCreateFolder($folder, $mode = 0777): bool
     {
         if (is_dir($folder)) {
             return true;
@@ -681,9 +667,8 @@ class File extends \Maho\Io
      *
      * @param string $src
      * @param string $dest
-     * @return bool
      */
-    public function cp($src, $dest)
+    public function cp($src, $dest): bool
     {
         $this->_assertInsideCwd($dest);
         if ($this->_cwd) {
@@ -803,9 +788,8 @@ class File extends \Maho\Io
      *
      * @param integer $mode
      * @access protected
-     * @return string
      */
-    protected function _parsePermissions($mode)
+    protected function _parsePermissions($mode): string
     {
         if ($mode & 0x1000) {
             $type = 'p';
@@ -862,9 +846,8 @@ class File extends \Maho\Io
      *
      * @param string $filename
      * @access protected
-     * @return string
      */
-    protected function _getFileOwner($filename)
+    protected function _getFileOwner($filename): string
     {
         if (!function_exists('posix_getpwuid')) {
             return 'n/a';

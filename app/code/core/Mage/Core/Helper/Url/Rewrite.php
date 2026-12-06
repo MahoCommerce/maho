@@ -31,9 +31,8 @@ class Mage_Core_Helper_Url_Rewrite extends Mage_Core_Helper_Abstract
      *
      * @throws Mage_Core_Exception
      * @param string $requestPath
-     * @return bool
      */
-    protected function _validateRequestPath($requestPath)
+    protected function _validateRequestPath($requestPath): bool
     {
         if (strlen($requestPath) > self::TARGET_PATH_ALLOWED_LENGTH) {
             throw new Mage_Core_Exception(
@@ -60,9 +59,8 @@ class Mage_Core_Helper_Url_Rewrite extends Mage_Core_Helper_Abstract
      * Either returns TRUE (success) or throws error (validation failed)
      *
      * @param string $requestPath
-     * @return bool
      */
-    public function validateRequestPath($requestPath)
+    public function validateRequestPath($requestPath): bool
     {
         $this->_validateRequestPath($requestPath);
         return true;
@@ -74,9 +72,8 @@ class Mage_Core_Helper_Url_Rewrite extends Mage_Core_Helper_Abstract
      *
      * @throws Mage_Core_Exception|Exception
      * @param string $suffix
-     * @return bool
      */
-    public function validateSuffix($suffix)
+    public function validateSuffix($suffix): bool
     {
         try {
             $this->_validateRequestPath($suffix); // Suffix itself must be a valid request path

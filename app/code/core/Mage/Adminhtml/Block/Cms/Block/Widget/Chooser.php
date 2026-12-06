@@ -13,9 +13,9 @@ class Mage_Adminhtml_Block_Cms_Block_Widget_Chooser extends Mage_Adminhtml_Block
     /**
      * Block construction, prepare grid params
      *
-     * @param array $arguments Object data
+     * @param array<string, mixed> $arguments Object data
      */
-    public function __construct($arguments = [])
+    public function __construct(array $arguments = [])
     {
         parent::__construct($arguments);
         $this->setDefaultSort('block_id');
@@ -28,9 +28,8 @@ class Mage_Adminhtml_Block_Cms_Block_Widget_Chooser extends Mage_Adminhtml_Block
      * Prepare chooser element HTML
      *
      * @param \Maho\Data\Form\Element\AbstractElement $element Form Element
-     * @return \Maho\Data\Form\Element\AbstractElement
      */
-    public function prepareElementHtml(\Maho\Data\Form\Element\AbstractElement $element)
+    public function prepareElementHtml(\Maho\Data\Form\Element\AbstractElement $element): \Maho\Data\Form\Element\AbstractElement
     {
         $uniqId = Mage::helper('core')->uniqHash($element->getId());
         $sourceUrl = $this->getUrl('*/cms_block_widget/chooser', ['uniq_id' => $uniqId]);
@@ -56,10 +55,8 @@ class Mage_Adminhtml_Block_Cms_Block_Widget_Chooser extends Mage_Adminhtml_Block
 
     /**
      * Grid Row JS Callback
-     *
-     * @return string
      */
-    public function getRowClickCallback()
+    public function getRowClickCallback(): string
     {
         $chooserJsObject = $this->getId();
         return '

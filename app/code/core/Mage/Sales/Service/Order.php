@@ -19,6 +19,8 @@ use Mage_Sales_Model_Resource_Order_Collection as OrderCollection;
 /**
  * Places orders from carts, finds orders, cancels and holds them, and keeps their history, for the admin, the
  * storefront and the API. Mage_Sales_Service_Order_Document invoices, ships and refunds them.
+ *
+ * @phpstan-import-type Package from Mage_Sales_Model_Order_Shipment
  */
 class Mage_Sales_Service_Order
 {
@@ -1092,8 +1094,7 @@ class Mage_Sales_Service_Order
      * Get order status history. A customer or guest reader gets only the entries that are
      * visible on the storefront; a backend reader gets every entry.
      *
-     * @param \Mage_Sales_Model_Order $order Order
-     * @return array Order notes
+     * @return list<array{note: ?string, status: ?string, createdAt: ?string, isCustomerNotified: bool, isVisibleOnFront: bool}>
      */
     public function getNotes(\Mage_Sales_Model_Order $order, bool $visibleOnly = false): array
     {
@@ -1143,7 +1144,7 @@ class Mage_Sales_Service_Order
     /**
      * @param array<int, float|string> $qtys
      * @param list<\Mage_Sales_Model_Order_Shipment_Track> $tracks
-     * @param array<int, array<string, mixed>>|null $packages
+     * @param array<int, Package>|null $packages
      */
     #[\Deprecated('Use Mage_Sales_Service_Order_Document::ship().', since: '27.1')]
     public function ship(

@@ -26,7 +26,7 @@ class Mage_Api2_Model_Auth_Adapter
      * @return $this
      * @throws Exception
      */
-    protected function _initAdapters()
+    protected function _initAdapters(): static
     {
         /** @var Mage_Api2_Helper_Data $helper */
         $helper = Mage::helper('api2');
@@ -49,10 +49,8 @@ class Mage_Api2_Model_Auth_Adapter
      * Process request and figure out an API user type and its identifier
      *
      * Returns stdClass object with two properties: type and id
-     *
-     * @return stdClass
      */
-    public function getUserParams(Mage_Api2_Model_Request $request)
+    public function getUserParams(Mage_Api2_Model_Request $request): stdClass
     {
         $this->_initAdapters();
 

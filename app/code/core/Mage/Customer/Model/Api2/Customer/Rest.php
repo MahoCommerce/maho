@@ -15,10 +15,8 @@ abstract class Mage_Customer_Model_Api2_Customer_Rest extends Mage_Customer_Mode
 {
     /**
      * Create customer
-     *
-     * @return string
      */
-    protected function _create(array $data)
+    protected function _create(array $data): string
     {
         /** @var Mage_Api2_Model_Resource_Validator_Eav $validator */
         $validator = Mage::getResourceModel('api2/validator_eav', ['resource' => $this]);
@@ -172,9 +170,8 @@ abstract class Mage_Customer_Model_Api2_Customer_Rest extends Mage_Customer_Mode
      *
      * @param int $id
      * @throws Mage_Api2_Exception
-     * @return Mage_Customer_Model_Customer
      */
-    protected function _loadCustomerById($id)
+    protected function _loadCustomerById($id): Mage_Customer_Model_Customer
     {
         /** @var Mage_Customer_Model_Customer $customer */
         $customer = Mage::getModel('customer/customer')->load($id);

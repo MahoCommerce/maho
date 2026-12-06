@@ -124,6 +124,7 @@ final class OrderProvider extends \Maho\ApiPlatform\Provider
     /**
      * Get current customer's orders (REST /customers/me/orders)
      *
+     * @param array<string, mixed> $context
      * @return TraversablePaginator<Order>
      */
     private function getMyOrders(array $context): TraversablePaginator
@@ -149,6 +150,7 @@ final class OrderProvider extends \Maho\ApiPlatform\Provider
     /**
      * Get order collection with pagination
      *
+     * @param array<string, mixed> $context
      * @return TraversablePaginator<Order>
      */
     private function getCollection(array $context): TraversablePaginator
@@ -327,7 +329,7 @@ final class OrderProvider extends \Maho\ApiPlatform\Provider
                     'unhold' => $order->canUnhold(),
                     'cancel' => $order->canCancel(),
                     'comment' => $order->canComment(),
-                ]));
+                ], static fn(bool $allowed): bool => $allowed));
 
                 // The carriers of the admin shipment tracking form (Mage_Adminhtml_Block_Sales_Order_Shipment_Create_Tracking)
                 foreach (\Mage::getSingleton('shipping/config')->getAllCarriers($order->getStoreId()) as $code => $carrier) {
@@ -400,6 +402,8 @@ final class OrderProvider extends \Maho\ApiPlatform\Provider
 
     /**
      * Map Maho order to prices array
+     *
+     * @return array<string, float|null>
      */
     private function mapPricesToArray(\Mage_Sales_Model_Order $order): array
     {

@@ -32,7 +32,7 @@ class Mage_Adminhtml_Sales_OrderController extends Mage_Adminhtml_Controller_Act
      *
      * @return $this
      */
-    protected function _initAction()
+    protected function _initAction(): static
     {
         $this->loadLayout()
             ->_setActiveMenu('sales/order')
@@ -46,7 +46,7 @@ class Mage_Adminhtml_Sales_OrderController extends Mage_Adminhtml_Controller_Act
      *
      * @return Mage_Sales_Model_Order | false
      */
-    protected function _initOrder()
+    protected function _initOrder(): Mage_Sales_Model_Order|false
     {
         try {
             $order = Mage::getService('sales/order')->getById((int) $this->getRequest()->getParam('order_id'));

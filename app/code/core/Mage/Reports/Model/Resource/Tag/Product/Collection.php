@@ -24,7 +24,7 @@ class Mage_Reports_Model_Resource_Tag_Product_Collection extends Mage_Tag_Model_
      *
      * @return $this
      */
-    public function addUniqueTagedCount()
+    public function addUniqueTagedCount(): static
     {
         $select = clone $this->getSelect();
 
@@ -42,7 +42,7 @@ class Mage_Reports_Model_Resource_Tag_Product_Collection extends Mage_Tag_Model_
      *
      * @return $this
      */
-    public function addAllTagedCount()
+    public function addAllTagedCount(): static
     {
         $this->getSelect()
             ->columns(['taged' => 'COUNT(relation.tag_id)']);
@@ -54,7 +54,7 @@ class Mage_Reports_Model_Resource_Tag_Product_Collection extends Mage_Tag_Model_
      *
      * @return $this
      */
-    public function addTagedCount()
+    public function addTagedCount(): static
     {
         $this->getSelect()
             ->columns(['taged' => 'COUNT(relation.tag_relation_id)']);
@@ -67,7 +67,7 @@ class Mage_Reports_Model_Resource_Tag_Product_Collection extends Mage_Tag_Model_
      *
      * @return $this
      */
-    public function addGroupByProduct()
+    public function addGroupByProduct(): static
     {
         $this->getSelect()
             ->group('relation.product_id');
@@ -81,7 +81,7 @@ class Mage_Reports_Model_Resource_Tag_Product_Collection extends Mage_Tag_Model_
      * @return $this
      */
     #[\Override]
-    public function addGroupByTag()
+    public function addGroupByTag(): static
     {
         $this->getSelect()
             ->group('relation.tag_id');
@@ -96,7 +96,7 @@ class Mage_Reports_Model_Resource_Tag_Product_Collection extends Mage_Tag_Model_
      * @param int $customerId
      * @return $this
      */
-    public function addProductFilter($customerId)
+    public function addProductFilter($customerId): static
     {
         $this->getSelect()
              ->where('relation.product_id = ?', (int) $customerId);
@@ -112,7 +112,7 @@ class Mage_Reports_Model_Resource_Tag_Product_Collection extends Mage_Tag_Model_
      * @return $this
      */
     #[\Override]
-    public function setOrder($attribute, $dir = self::SORT_ORDER_DESC)
+    public function setOrder($attribute, $dir = self::SORT_ORDER_DESC): static
     {
         if ($attribute == 'utaged' || $attribute == 'taged' || $attribute == 'tag_name') {
             $this->getSelect()->order($attribute . ' ' . $dir);
@@ -129,7 +129,7 @@ class Mage_Reports_Model_Resource_Tag_Product_Collection extends Mage_Tag_Model_
      * @return $this
      */
     #[\Override]
-    protected function _joinFields()
+    protected function _joinFields(): static
     {
         $this->addAttributeToSelect('name');
         $this->getSelect()

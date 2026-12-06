@@ -8,6 +8,16 @@
  * @package Mage_ImportExport
  */
 
+/**
+ * @phpstan-import-type SourceRow from Mage_ImportExport_Model_Import_Adapter_Abstract
+ * @phpstan-type NewSku array{entity_id: ?int, type_id: string, attr_set_id: int, attr_set_code: string}
+ * @phpstan-type OldSku array{type_id: string, attr_set_id: int, entity_id: int, supported_type: bool}
+ * @phpstan-type AttributeValues array<string, array<string, array<int|string, array<int, scalar|null>>>>
+ * @phpstan-type TierPriceRow array{all_groups: bool, customer_group_id: scalar|null, qty: scalar|null, value: scalar|null, website_id: int}
+ * @phpstan-type GroupPriceRow array{all_groups: bool, customer_group_id: scalar|null, value: scalar|null, website_id: int}
+ * @phpstan-type MediaGalleryRow array{attribute_id: scalar|null, label: scalar|null, position: scalar|null, disabled: scalar|null, value: scalar|null}
+ * @phpstan-import-type InsertRow from Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Model_Import_Entity_Abstract
 {
     /**
@@ -124,42 +134,42 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Pairs of attribute set ID-to-name.
      *
-     * @var array
+     * @var array<int, string>
      */
-    protected $_attrSetIdToName = [];
+    protected array $_attrSetIdToName = [];
 
     /**
      * Pairs of attribute set name-to-ID.
      *
-     * @var array
+     * @var array<string, int>
      */
-    protected $_attrSetNameToId = [];
+    protected array $_attrSetNameToId = [];
 
     /**
      * Categories text-path to ID hash.
      *
-     * @var array
+     * @var array<string, int>
      */
-    protected $_categories = [];
+    protected array $_categories = [];
 
     /**
      * Categories text-path to ID hash with roots checking.
      *
-     * @var array
+     * @var array<string, array<string, int>>
      */
-    protected $_categoriesWithRoots = [];
+    protected array $_categoriesWithRoots = [];
 
     /**
      * Customer groups ID-to-name.
      *
-     * @var array
+     * @var array<int, true>
      */
-    protected $_customerGroups = [];
+    protected array $_customerGroups = [];
 
     /**
      * Attributes with index (not label) value.
      *
-     * @var array
+     * @var list<string>
      */
     #[\Override]
     protected $_indexValueAttributes = [
@@ -173,9 +183,9 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Links attribute name-to-link type ID.
      *
-     * @var array
+     * @var array<string, int>
      */
-    protected $_linkNameToId = [
+    protected array $_linkNameToId = [
         '_links_related_'   => Mage_Catalog_Model_Product_Link::LINK_TYPE_RELATED,
         '_links_crosssell_' => Mage_Catalog_Model_Product_Link::LINK_TYPE_CROSSSELL,
         '_links_upsell_'    => Mage_Catalog_Model_Product_Link::LINK_TYPE_UPSELL,
@@ -184,7 +194,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Validation failure message template definitions
      *
-     * @var array
+     * @var array<string, string>
      */
     #[\Override]
     protected $_messageTemplates = [
@@ -224,9 +234,9 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      *     'attr_set_code'  => (string) attribute set code
      * ]
      *
-     * @var array
+     * @var array<string, NewSku>
      */
-    protected $_newSku = [];
+    protected array $_newSku = [];
 
     /**
      * Existing products SKU-related information in form of array:
@@ -238,14 +248,14 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      *     'supported_type' => (bool) is product type supported by current version of import module
      * ]
      *
-     * @var array
+     * @var array<string, OldSku>
      */
-    protected $_oldSku = [];
+    protected array $_oldSku = [];
 
     /**
      * Column names that holds values with particular meaning.
      *
-     * @var array
+     * @var list<string>
      */
     #[\Override]
     protected $_particularAttributes = [
@@ -264,9 +274,9 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Column names that holds images files names
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_imagesArrayKeys = [
+    protected array $_imagesArrayKeys = [
         '_media_image', 'image',
     ];
 
@@ -276,7 +286,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Permanent entity columns.
      *
-     * @var array
+     * @var list<string>
      */
     #[\Override]
     protected $_permanentAttributes = [self::COL_SKU];
@@ -284,37 +294,37 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Array of supported product types as keys with appropriate model object as value.
      *
-     * @var array
+     * @var array<string, Mage_ImportExport_Model_Import_Entity_Product_Type_Abstract>
      */
-    protected $_productTypeModels = [];
+    protected array $_productTypeModels = [];
 
     /**
      * All stores code-ID pairs.
      *
-     * @var array
+     * @var array<string, int>
      */
-    protected $_storeCodeToId = [];
+    protected array $_storeCodeToId = [];
 
     /**
      * Store ID to its website stores IDs.
      *
-     * @var array
+     * @var array<int, array<int, int>>
      */
-    protected $_storeIdToWebsiteStoreIds = [];
+    protected array $_storeIdToWebsiteStoreIds = [];
 
     /**
      * Website code-to-ID
      *
-     * @var array
+     * @var array<string, int>
      */
-    protected $_websiteCodeToId = [];
+    protected array $_websiteCodeToId = [];
 
     /**
      * Website code to store code-to-ID pairs which it consists.
      *
-     * @var array
+     * @var array<string, array<string, int>>
      */
-    protected $_websiteCodeToStoreIds = [];
+    protected array $_websiteCodeToStoreIds = [];
 
     /**
      * Media files uploader
@@ -348,7 +358,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      *
      * @return $this
      */
-    protected function _deleteProducts()
+    protected function _deleteProducts(): static
     {
         $productEntityTable = Mage::getModel('importexport/import_proxy_product_resource')->getEntityTable();
 
@@ -380,7 +390,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      * @return bool Result of operation.
      */
     #[\Override]
-    protected function _importData()
+    protected function _importData(): bool
     {
         if (Mage_ImportExport_Model_Import::BEHAVIOR_DELETE == $this->getBehavior()) {
             $this->_deleteProducts();
@@ -402,13 +412,13 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      *
      * @return $this
      */
-    protected function _initAttributeSets()
+    protected function _initAttributeSets(): static
     {
         foreach (Mage::getResourceModel('eav/entity_attribute_set_collection')
                 ->setEntityTypeFilter($this->_entityTypeId) as $attributeSet
         ) {
             /** @var Mage_Eav_Model_Entity_Attribute_Set $attributeSet */
-            $this->_attrSetNameToId[$attributeSet->getAttributeSetName()] = $attributeSet->getId();
+            $this->_attrSetNameToId[$attributeSet->getAttributeSetName()] = (int) $attributeSet->getId();
             $this->_attrSetIdToName[$attributeSet->getId()] = $attributeSet->getAttributeSetName();
         }
         return $this;
@@ -419,7 +429,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      *
      * @return $this
      */
-    protected function _initCategories()
+    protected function _initCategories(): static
     {
         $collection = Mage::getResourceModel('catalog/category_collection')->addNameToResult();
         /** @var Mage_Catalog_Model_Resource_Category_Collection $collection */
@@ -434,9 +444,9 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
                 $rootCategoryName = array_shift($path);
                 $this->_categoriesWithRoots[$rootCategoryName] ??= [];
                 $index = implode('/', $path);
-                $this->_categoriesWithRoots[$rootCategoryName][$index] = $category->getId();
+                $this->_categoriesWithRoots[$rootCategoryName][$index] = (int) $category->getId();
                 if ($pathSize > 2) {
-                    $this->_categories[$index] = $category->getId();
+                    $this->_categories[$index] = (int) $category->getId();
                 }
             }
         }
@@ -448,7 +458,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      *
      * @return $this
      */
-    protected function _initCustomerGroups()
+    protected function _initCustomerGroups(): static
     {
         foreach (Mage::getResourceModel('customer/group_collection') as $customerGroup) {
             $this->_customerGroups[$customerGroup->getId()] = true;
@@ -461,7 +471,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      *
      * @return $this
      */
-    protected function _initSkus()
+    protected function _initSkus(): static
     {
         $columns = ['entity_id', 'type_id', 'attribute_set_id', 'sku'];
         foreach (Mage::getModel('catalog/product')->getProductEntitiesInfo($columns) as $info) {
@@ -469,8 +479,8 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
             $sku = $info['sku'];
             $this->_oldSku[$sku] = [
                 'type_id'        => $typeId,
-                'attr_set_id'    => $info['attribute_set_id'],
-                'entity_id'      => $info['entity_id'],
+                'attr_set_id'    => (int) $info['attribute_set_id'],
+                'entity_id'      => (int) $info['entity_id'],
                 'supported_type' => isset($this->_productTypeModels[$typeId]),
             ];
         }
@@ -482,7 +492,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      *
      * @return $this
      */
-    protected function _initStores()
+    protected function _initStores(): static
     {
         foreach (Mage::app()->getStores() as $store) {
             $this->_storeCodeToId[$store->getCode()] = $store->getId();
@@ -497,7 +507,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      * @throws Exception
      * @return $this
      */
-    protected function _initTypeModels()
+    protected function _initTypeModels(): static
     {
         $config = Mage::getConfig()->getNode(self::CONFIG_KEY_PRODUCT_TYPES)->asCanonicalArray();
         foreach ($config as $type => $typeModel) {
@@ -519,7 +529,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
             );
         }
         // remove doubles
-        $this->_particularAttributes = array_unique($this->_particularAttributes);
+        $this->_particularAttributes = array_values(array_unique($this->_particularAttributes));
 
         return $this;
     }
@@ -529,10 +539,10 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      *
      * @return $this
      */
-    protected function _initWebsites()
+    protected function _initWebsites(): static
     {
         foreach (Mage::app()->getWebsites() as $website) {
-            $this->_websiteCodeToId[$website->getCode()] = $website->getId();
+            $this->_websiteCodeToId[$website->getCode()] = (int) $website->getId();
             $this->_websiteCodeToStoreIds[$website->getCode()] = array_flip($website->getStoreCodes());
         }
         return $this;
@@ -541,10 +551,9 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Check product category validity.
      *
-     * @param int $rowNum
-     * @return bool
+     * @param SourceRow $rowData
      */
-    protected function _isProductCategoryValid(array $rowData, $rowNum)
+    protected function _isProductCategoryValid(array $rowData, int $rowNum): bool
     {
         $emptyCategory = empty($rowData[self::COL_CATEGORY]);
         $emptyRootCategory = empty($rowData[self::COL_ROOT_CATEGORY]);
@@ -563,10 +572,9 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Check product website belonging.
      *
-     * @param int $rowNum
-     * @return bool
+     * @param SourceRow $rowData
      */
-    protected function _isProductWebsiteValid(array $rowData, $rowNum)
+    protected function _isProductWebsiteValid(array $rowData, int $rowNum): bool
     {
         if (!empty($rowData['_product_websites']) && !isset($this->_websiteCodeToId[$rowData['_product_websites']])) {
             $this->addRowError(self::ERROR_INVALID_WEBSITE, $rowNum);
@@ -579,10 +587,11 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      * Set valid attribute set and product type to rows with all scopes
      * to ensure that existing products doesn't changed.
      *
-     * @return array
+     * @param SourceRow $rowData
+     * @return SourceRow
      */
     #[\Override]
-    protected function _prepareRowForDb(array $rowData)
+    protected function _prepareRowForDb(array $rowData): array
     {
         $rowData = parent::_prepareRowForDb($rowData);
 
@@ -605,10 +614,9 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Check tier price data validity.
      *
-     * @param int $rowNum
-     * @return bool
+     * @param SourceRow $rowData
      */
-    protected function _isTierPriceValid(array $rowData, $rowNum)
+    protected function _isTierPriceValid(array $rowData, int $rowNum): bool
     {
         if ((isset($rowData['_tier_price_website']) && strlen($rowData['_tier_price_website']))
                 || (isset($rowData['_tier_price_customer_group']) && strlen($rowData['_tier_price_customer_group']))
@@ -643,10 +651,9 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Check group price data validity.
      *
-     * @param int $rowNum
-     * @return bool
+     * @param SourceRow $rowData
      */
-    protected function _isGroupPriceValid(array $rowData, $rowNum)
+    protected function _isGroupPriceValid(array $rowData, int $rowNum): bool
     {
         if ((isset($rowData['_group_price_website']) && strlen($rowData['_group_price_website']))
             || (isset($rowData['_group_price_customer_group']) && strlen($rowData['_group_price_customer_group']))
@@ -675,11 +682,9 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Check super products SKU
      *
-     * @param array $rowData
-     * @param int $rowNum
-     * @return bool
+     * @param SourceRow $rowData
      */
-    protected function _isSuperProductsSkuValid($rowData, $rowNum)
+    protected function _isSuperProductsSkuValid(array $rowData, int $rowNum): bool
     {
         if (!empty($rowData['_super_products_sku'])
             && (
@@ -696,10 +701,9 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Check product sku data.
      *
-     * @param int $rowNum
-     * @return bool
+     * @param SourceRow $rowData
      */
-    protected function _isProductSkuValid(array $rowData, $rowNum)
+    protected function _isProductSkuValid(array $rowData, int $rowNum): bool
     {
         if (isset($rowData['sku']) && $rowData['sku'] != Mage::helper('core')->stripTags($rowData['sku'])) {
             $this->addRowError(self::ERROR_INVALID_PRODUCT_SKU, $rowNum);
@@ -713,7 +717,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      *
      * @return $this
      */
-    protected function _saveCustomOptions()
+    protected function _saveCustomOptions(): static
     {
         /** @var Mage_Core_Model_Resource $coreResource */
         $coreResource   = Mage::getSingleton('core/resource');
@@ -1018,7 +1022,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      *
      * @return $this
      */
-    protected function _saveLinks()
+    protected function _saveLinks(): static
     {
         $resource       = Mage::getResourceModel('catalog/product_link');
         $mainTable      = $resource->getMainTable();
@@ -1120,9 +1124,9 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Save product attributes.
      *
-     * @return $this
+     * @param AttributeValues $attributesData
      */
-    protected function _saveProductAttributes(array $attributesData)
+    protected function _saveProductAttributes(array $attributesData): static
     {
         foreach ($attributesData as $tableName => $skuData) {
             $tableData = [];
@@ -1167,9 +1171,9 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Save product categories.
      *
-     * @return $this
+     * @param array<string, array<int, true>> $categoriesData
      */
-    protected function _saveProductCategories(array $categoriesData)
+    protected function _saveProductCategories(array $categoriesData): static
     {
         static $tableName = null;
 
@@ -1204,11 +1208,10 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Update and insert data in entity table.
      *
-     * @param array $entityRowsIn Row for insert
-     * @param array $entityRowsUp Row for update
-     * @return $this
+     * @param array<string, InsertRow> $entityRowsIn Row for insert
+     * @param list<InsertRow> $entityRowsUp Row for update
      */
-    protected function _saveProductEntity(array $entityRowsIn, array $entityRowsUp)
+    protected function _saveProductEntity(array $entityRowsIn, array $entityRowsUp): static
     {
         static $entityTable = null;
 
@@ -1229,7 +1232,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
                 ->from($entityTable, ['sku', 'entity_id'])
                 ->where('sku IN (?)', array_keys($entityRowsIn)));
             foreach ($newProducts as $sku => $newId) { // fill up entity_id for new products
-                $this->_newSku[$sku]['entity_id'] = $newId;
+                $this->_newSku[$sku]['entity_id'] = (int) $newId;
             }
         }
         return $this;
@@ -1240,7 +1243,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      *
      * @return $this
      */
-    protected function _saveProducts()
+    protected function _saveProducts(): static
     {
         $priceIsGlobal  = Mage::helper('catalog')->isPriceGlobal();
 
@@ -1418,14 +1421,11 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Prepare attributes data
      *
-     * @param array $rowData
-     * @param int $rowScope
-     * @param array $attributes
-     * @param string|null $rowSku
-     * @param int $rowStore
-     * @return array
+     * @param SourceRow $rowData
+     * @param AttributeValues $attributes
+     * @return AttributeValues
      */
-    protected function _prepareAttributes($rowData, $rowScope, $attributes, $rowSku, $rowStore)
+    protected function _prepareAttributes(array $rowData, int $rowScope, array $attributes, string $rowSku, int $rowStore): array
     {
         /** @var Mage_ImportExport_Model_Import_Proxy_Product $product */
         $product = Mage::getModel('importexport/import_proxy_product', $rowData);
@@ -1484,9 +1484,9 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Save product tier prices.
      *
-     * @return $this
+     * @param array<string, list<TierPriceRow>> $tierPriceData
      */
-    protected function _saveProductTierPrices(array $tierPriceData)
+    protected function _saveProductTierPrices(array $tierPriceData): static
     {
         static $tableName = null;
 
@@ -1523,9 +1523,9 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Save product group prices.
      *
-     * @return $this
+     * @param array<string, list<GroupPriceRow>> $groupPriceData
      */
-    protected function _saveProductGroupPrices(array $groupPriceData)
+    protected function _saveProductGroupPrices(array $groupPriceData): static
     {
         static $tableName = null;
 
@@ -1566,7 +1566,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     {
         if (is_null($this->_fileUploader)) {
             $this->_fileUploader    = new Mage_ImportExport_Model_Import_Uploader();
-            $this->_fileUploader->setTrustedMedia((bool) ($this->_parameters['trusted_media'] ?? false));
+            $this->_fileUploader->setTrustedMedia($this->_parameters['trusted_media'] ?? false);
             $this->_fileUploader->init();
 
             // With no media_dir the images are below import/ on the media mount, which has no local folder on a bucket
@@ -1602,9 +1602,9 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Save product media gallery.
      *
-     * @return $this
+     * @param array<string, list<MediaGalleryRow>> $mediaGalleryData
      */
-    protected function _saveMediaGallery(array $mediaGalleryData)
+    protected function _saveMediaGallery(array $mediaGalleryData): static
     {
         if (empty($mediaGalleryData)) {
             return $this;
@@ -1687,9 +1687,9 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Save product websites.
      *
-     * @return $this
+     * @param array<string, array<int, true>> $websiteData
      */
-    protected function _saveProductWebsites(array $websiteData)
+    protected function _saveProductWebsites(array $websiteData): static
     {
         static $tableName = null;
 
@@ -1813,6 +1813,8 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
 
     /**
      * Removes empty keys in case value is null or empty string
+     *
+     * @param SourceRow $rowData
      */
     protected function _filterRowData(array &$rowData): void
     {
@@ -1828,9 +1830,9 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Attribute set ID-to-name pairs getter.
      *
-     * @return array
+     * @return array<int, string>
      */
-    public function getAttrSetIdToName()
+    public function getAttrSetIdToName(): array
     {
         return $this->_attrSetIdToName;
     }
@@ -1849,10 +1851,9 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      * EAV entity type code getter.
      *
      * @abstract
-     * @return string
      */
     #[\Override]
-    public function getEntityTypeCode()
+    public function getEntityTypeCode(): string
     {
         return 'catalog_product';
     }
@@ -1860,9 +1861,9 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     /**
      * New products SKU data.
      *
-     * @return array
+     * @return array<string, NewSku>
      */
-    public function getNewSku()
+    public function getNewSku(): array
     {
         return $this->_newSku;
     }
@@ -1870,9 +1871,9 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Get next bunch of validatetd rows.
      *
-     * @return array|null
+     * @return array<int, SourceRow>|null
      */
-    public function getNextBunch()
+    public function getNextBunch(): ?array
     {
         return $this->_dataSourceModel->getNextBunch();
     }
@@ -1880,9 +1881,9 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Existing products SKU getter.
      *
-     * @return array
+     * @return array<string, OldSku>
      */
-    public function getOldSku()
+    public function getOldSku(): array
     {
         return $this->_oldSku;
     }
@@ -1890,9 +1891,9 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Obtain scope of the row from row data.
      *
-     * @return int
+     * @param SourceRow $rowData
      */
-    public function getRowScope(array $rowData)
+    public function getRowScope(array $rowData): int
     {
         if (isset($rowData[self::COL_SKU]) && strlen(trim($rowData[self::COL_SKU]))) {
             return self::SCOPE_DEFAULT;
@@ -1906,9 +1907,9 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     /**
      * All website codes to ID getter.
      *
-     * @return array
+     * @return array<string, int>
      */
-    public function getWebsiteCodes()
+    public function getWebsiteCodes(): array
     {
         return $this->_websiteCodeToId;
     }
@@ -1916,11 +1917,10 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Validate data row.
      *
-     * @param int $rowNum
-     * @return bool
+     * @param SourceRow $rowData
      */
     #[\Override]
-    public function validateRow(array $rowData, $rowNum)
+    public function validateRow(array $rowData, int $rowNum): bool
     {
         static $sku = null; // SKU is remembered through all product rows
 
@@ -2014,11 +2014,9 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Common validation
      *
-     * @param array $rowData
-     * @param int $rowNum
-     * @param string|false|null $sku
+     * @param SourceRow $rowData
      */
-    protected function _validate($rowData, $rowNum, $sku): void
+    protected function _validate(array $rowData, int $rowNum, string|false|null $sku): void
     {
         $this->_isProductWebsiteValid($rowData, $rowNum);
         $this->_isProductCategoryValid($rowData, $rowNum);
@@ -2033,9 +2031,9 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Check the stock columns of the row with the rules of the stock service.
      *
-     * @param int $rowNum
+     * @param SourceRow $rowData
      */
-    protected function _isStockDataValid(array $rowData, $rowNum): bool
+    protected function _isStockDataValid(array $rowData, int $rowNum): bool
     {
         if (self::SCOPE_DEFAULT != $this->getRowScope($rowData)) {
             return true;
@@ -2060,9 +2058,9 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Check that no date range of the row starts after it ends, as the product model does.
      *
-     * @param int $rowNum
+     * @param SourceRow $rowData
      */
-    protected function _isDateRangeValid(array $rowData, $rowNum): bool
+    protected function _isDateRangeValid(array $rowData, int $rowNum): bool
     {
         try {
             Mage_Catalog_Model_Product::assertDateRanges($rowData);
@@ -2074,10 +2072,8 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
 
     /**
      * Make each error of $e an error of the row.
-     *
-     * @param int $rowNum
      */
-    protected function _addInputErrors(Mage_Core_Exception_Input $e, $rowNum): bool
+    protected function _addInputErrors(Mage_Core_Exception_Input $e, int $rowNum): bool
     {
         foreach ($e->getErrors() as $error) {
             $this->addRowError(self::ERROR_INVALID_VALUE, $rowNum, $error['message']);
@@ -2089,9 +2085,9 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      * Get array of affected products
      *
      * @param bool $withImagesOnly Only the products whose rows set an image column
-     * @return array
+     * @return list<int>
      */
-    public function getAffectedEntityIds(bool $withImagesOnly = false)
+    public function getAffectedEntityIds(bool $withImagesOnly = false): array
     {
         $productIds = [];
         $productId = null;

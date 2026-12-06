@@ -79,7 +79,7 @@ class Node extends \Maho\DataObject
      * @param   string $idField
      * @return  $this
      */
-    public function setIdField($idField)
+    public function setIdField($idField): static
     {
         $this->_idField = $idField;
         return $this;
@@ -100,7 +100,7 @@ class Node extends \Maho\DataObject
      *
      * @return  $this
      */
-    public function setTree(Tree $tree)
+    public function setTree(Tree $tree): static
     {
         $this->_tree = $tree;
         return $this;
@@ -120,9 +120,8 @@ class Node extends \Maho\DataObject
      * Set node parent
      *
      * @param   Node $parent
-     * @return  Node
      */
-    public function setParent($parent)
+    public function setParent($parent): static
     {
         $this->_parent = $parent;
         return $this;
@@ -140,10 +139,8 @@ class Node extends \Maho\DataObject
 
     /**
      * Check node children
-     *
-     * @return bool
      */
-    public function hasChildren()
+    public function hasChildren(): bool
     {
         return $this->_childNodes->count() > 0;
     }
@@ -152,7 +149,7 @@ class Node extends \Maho\DataObject
      * @param int $level
      * @return $this
      */
-    public function setLevel($level)
+    public function setLevel($level): static
     {
         $this->setData('level', $level);
         return $this;
@@ -162,7 +159,7 @@ class Node extends \Maho\DataObject
      * @param int $path
      * @return $this
      */
-    public function setPathId($path)
+    public function setPathId($path): static
     {
         $this->setData('path_id', $path);
         return $this;
@@ -178,9 +175,8 @@ class Node extends \Maho\DataObject
      * Load node children
      *
      * @param   int  $recursionLevel
-     * @return  Node
      */
-    public function loadChildren($recursionLevel = 0)
+    public function loadChildren($recursionLevel = 0): static
     {
         $this->_tree->load($this, $recursionLevel);
         return $this;
@@ -200,7 +196,7 @@ class Node extends \Maho\DataObject
      * @param array<array-key, Node> $nodes
      * @return array<array-key, Node>
      */
-    public function getAllChildNodes(&$nodes = [])
+    public function getAllChildNodes(&$nodes = []): array
     {
         foreach ($this->_childNodes as $node) {
             $nodes[$node->getId()] = $node;
@@ -231,7 +227,7 @@ class Node extends \Maho\DataObject
      * @param Node|null $prevNode
      * @return $this
      */
-    public function appendChild($prevNode = null)
+    public function appendChild($prevNode = null): static
     {
         $this->_tree->appendChild($this, $prevNode);
         return $this;
@@ -242,7 +238,7 @@ class Node extends \Maho\DataObject
      * @param Node|null $prevNode
      * @return $this
      */
-    public function moveTo($parentNode, $prevNode = null)
+    public function moveTo($parentNode, $prevNode = null): static
     {
         $this->_tree->moveNodeTo($this, $parentNode, $prevNode);
         return $this;
@@ -253,7 +249,7 @@ class Node extends \Maho\DataObject
      * @param Node|null $prevNode
      * @return $this
      */
-    public function copyTo($parentNode, $prevNode = null)
+    public function copyTo($parentNode, $prevNode = null): static
     {
         $this->_tree->copyNodeTo($this, $parentNode, $prevNode);
         return $this;
@@ -263,7 +259,7 @@ class Node extends \Maho\DataObject
      * @param Node $childNode
      * @return $this
      */
-    public function removeChild($childNode)
+    public function removeChild($childNode): static
     {
         $this->_childNodes->delete($childNode);
         return $this;

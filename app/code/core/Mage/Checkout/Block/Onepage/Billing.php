@@ -41,10 +41,7 @@ class Mage_Checkout_Block_Onepage_Billing extends Mage_Checkout_Block_Onepage_Ab
         parent::_construct();
     }
 
-    /**
-     * @return bool
-     */
-    public function isUseBillingAddressForShipping()
+    public function isUseBillingAddressForShipping(): bool
     {
         if (($this->getQuote()->getIsVirtual())
             || !$this->getQuote()->getShippingAddress()->getSameAsBilling()
@@ -56,10 +53,8 @@ class Mage_Checkout_Block_Onepage_Billing extends Mage_Checkout_Block_Onepage_Ab
 
     /**
      * Return country collection
-     *
-     * @return Mage_Directory_Model_Resource_Country_Collection
      */
-    public function getCountries()
+    public function getCountries(): Mage_Directory_Model_Resource_Country_Collection
     {
         return Mage::getResourceModel('directory/country_collection')->loadByStore();
     }
@@ -147,10 +142,8 @@ class Mage_Checkout_Block_Onepage_Billing extends Mage_Checkout_Block_Onepage_Ab
 
     /**
      * Check is Quote items can ship to
-     *
-     * @return bool
      */
-    public function canShip()
+    public function canShip(): bool
     {
         return !$this->getQuote()->isVirtual();
     }
@@ -175,10 +168,8 @@ class Mage_Checkout_Block_Onepage_Billing extends Mage_Checkout_Block_Onepage_Ab
 
     /**
      * Check whether taxvat is enabled
-     *
-     * @return bool
      */
-    public function isTaxvatEnabled()
+    public function isTaxvatEnabled(): bool
     {
         return $this->_getTaxvat()->isEnabled();
     }

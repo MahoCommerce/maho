@@ -70,9 +70,11 @@ class ConfigurableSetup extends \Maho\ApiPlatform\Resource
     #[ApiProperty(identifier: true, description: 'Product ID')]
     public ?int $id = null;
 
+    /** @var list<string> */
     #[ApiProperty(description: 'Super attribute codes')]
     public array $superAttributes = [];
 
+    /** @var list<int> */
     #[ApiProperty(description: 'Child product IDs')]
     public array $childProductIds = [];
 }

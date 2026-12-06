@@ -27,10 +27,8 @@ class Mage_Eav_Model_Attribute_Data
     /**
      * Return attribute data model by attribute
      * Set entity to data model (need for work)
-     *
-     * @return Mage_Eav_Model_Attribute_Data_Abstract
      */
-    public static function factory(Mage_Eav_Model_Attribute $attribute, Mage_Core_Model_Abstract $entity)
+    public static function factory(Mage_Eav_Model_Attribute $attribute, Mage_Core_Model_Abstract $entity): Mage_Eav_Model_Attribute_Data_Abstract
     {
         $dataModelClass = $attribute->getDataModel();
         if (!empty($dataModelClass)) {

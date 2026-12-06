@@ -52,7 +52,7 @@ abstract class AbstractForm extends \Maho\DataObject
      * @param string $className
      * @return $this
      */
-    public function addType($type, $className)
+    public function addType($type, $className): static
     {
         $this->_types[$type] = $className;
         return $this;
@@ -74,7 +74,7 @@ abstract class AbstractForm extends \Maho\DataObject
      *
      * @return $this
      */
-    public function setReadonly(bool $readonly, bool $useDisabled = false)
+    public function setReadonly(bool $readonly, bool $useDisabled = false): static
     {
         if ($useDisabled) {
             $this->setDisabled($readonly);
@@ -95,7 +95,7 @@ abstract class AbstractForm extends \Maho\DataObject
      * @param string|false $after
      * @return $this
      */
-    public function addElement(AbstractElement $element, $after = null)
+    public function addElement(AbstractElement $element, $after = null): static
     {
         $element->setForm($this);
         $this->getElements()->add($element, $after);
@@ -149,10 +149,8 @@ abstract class AbstractForm extends \Maho\DataObject
      * @param string $elementId
      * @param ElementConfig $config
      * @param bool|string|null $after
-     *
-     * @return Element\Fieldset
      */
-    public function addFieldset($elementId, $config, $after = false)
+    public function addFieldset($elementId, $config, $after = false): Element\Fieldset
     {
         $element = new Element\Fieldset($config);
         $element->setId($elementId);
@@ -163,9 +161,8 @@ abstract class AbstractForm extends \Maho\DataObject
     /**
      * @param string $elementId
      * @param ElementConfig $config
-     * @return Element\Column
      */
-    public function addColumn($elementId, $config)
+    public function addColumn($elementId, $config): Element\Column
     {
         $element = new Element\Column($config);
         $element->setForm($this)

@@ -17,6 +17,7 @@
  *     value?: string,
  *     percent?: string,
  *     tax_calculation_rule_id?: int,
+ *     tax_calculation_rate_id?: int,
  *     process?: int,
  *     calculate_subtotal?: int,
  *     hidden?: int,
@@ -33,6 +34,8 @@
  *     priority: int,
  *     rule_id?: int,
  * }
+ * @phpstan-type CustomerTaxClassRate array{value: float, country: DbValue, state: DbValue, postcode: DbValue, product_class: DbValue}
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  * @phpstan-type CalculationStep array{
  *     rates: list<AppliedRate>,
  *     percent: float,
@@ -48,9 +51,9 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
     /**
      * Rates cache
      *
-     * @var array
+     * @var array<string, list<TaxRateRow>>
      */
-    protected $_ratesCache = [];
+    protected array $_ratesCache = [];
 
     /**
      * Primery key auto increment flag
@@ -72,7 +75,7 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
      * @param int $ruleId
      * @return $this
      */
-    public function deleteByRuleId($ruleId)
+    public function deleteByRuleId($ruleId): static
     {
         $conn = $this->_getWriteAdapter();
         $where = $conn->quoteInto('tax_calculation_rule_id = ?', (int) $ruleId);
@@ -82,28 +85,27 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
     }
 
     /**
-     * Retrieve distinct calculation
+     * Retrieve the distinct IDs in the column $field of the calculations of the rule $ruleId
      *
-     * @param  string $field
-     * @param  int $ruleId
-     * @return array
+     * @param int $ruleId
+     * @return list<int>
      */
-    public function getDistinct($field, $ruleId)
+    public function getDistinct(string $field, $ruleId): array
     {
         $select = $this->_getReadAdapter()->select();
         $select->from($this->getMainTable(), $field)
             ->where('tax_calculation_rule_id = ?', (int) $ruleId);
 
-        return $this->_getReadAdapter()->fetchCol($select);
+        return array_map(intval(...), $this->_getReadAdapter()->fetchCol($select));
     }
 
     /**
      * Get tax rate information: calculation process data and tax rate
      *
      * @param \Maho\DataObject $request
-     * @return array
+     * @return array{process: list<CalculationStep>, value: float|int}
      */
-    public function getRateInfo($request)
+    public function getRateInfo($request): array
     {
         $rates = $this->_getRates($request);
         return [
@@ -118,7 +120,7 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
      * @param \Maho\DataObject $request
      * @return int
      */
-    public function getRate($request)
+    public function getRate($request): float|int
     {
         return $this->_calculateRate($this->_getRates($request));
     }
@@ -222,7 +224,7 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
      * @param float|int $rate
      * @return int
      */
-    protected function _collectPercent($percent, $rate)
+    protected function _collectPercent($percent, $rate): int|float
     {
         return (100 + $percent) * ($rate / 100);
     }
@@ -262,10 +264,9 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
     /**
      * Create search templates for postcode
      *
-     * @param string $postcode
-     * @return array  $strArr
+     * @return list<string>
      */
-    protected function _createSearchPostCodeTemplates($postcode)
+    protected function _createSearchPostCodeTemplates(string $postcode): array
     {
         $len = Mage::helper('tax')->getPostCodeSubStringLength();
         $strlen = mb_strlen($postcode);
@@ -289,9 +290,9 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
      * Notice that productClassId due to optimization can be array of ids
      *
      * @param \Maho\DataObject $request
-     * @return array
+     * @return list<TaxRateRow>
      */
-    protected function _getRates($request)
+    protected function _getRates($request): array
     {
         // Extract params that influence our SELECT statement and use them to create cache key
         $storeId = Mage::app()->getStore($request->getStore())->getId();
@@ -421,19 +422,40 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
                    ->order('tax_postcode ' . Maho\Db\Select::SQL_DESC)
                    ->order('value ' . Maho\Db\Select::SQL_DESC);
 
-            $this->_ratesCache[$cacheKey] = $this->_getReadAdapter()->fetchAll($select);
+            $this->_ratesCache[$cacheKey] = array_map($this->_prepareRateRow(...), $this->_getReadAdapter()->fetchAll($select));
         }
 
         return $this->_ratesCache[$cacheKey];
     }
 
     /**
+     * Convert the columns of a rate row that the calculation reads to their PHP types
+     *
+     * @param array<string, DbValue> $row
+     * @return TaxRateRow
+     */
+    protected function _prepareRateRow(array $row): array
+    {
+        return [
+            ...$row,
+            'code' => (string) $row['code'],
+            'title' => (string) $row['title'],
+            'position' => (int) $row['position'],
+            'priority' => (int) $row['priority'],
+            'value' => (string) $row['value'],
+            'tax_calculation_rule_id' => (int) $row['tax_calculation_rule_id'],
+            'tax_calculation_rate_id' => (int) $row['tax_calculation_rate_id'],
+            'calculate_subtotal' => (int) $row['calculate_subtotal'],
+        ];
+    }
+
+    /**
      * Get rate ids applicable for some address
      *
      * @param \Maho\DataObject $request
-     * @return array
+     * @return list<int>
      */
-    public function getApplicableRateIds($request)
+    public function getApplicableRateIds($request): array
     {
         $countryId = $request->getCountryId();
         $regionId = $request->getRegionId();
@@ -447,23 +469,22 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
         $rangePostcode = $this->_getRangePostcode((string) $postcode);
         $expr = $this->_getWriteAdapter()->getCheckSql(
             'zip_is_range is NULL',
-            $this->_getPostcodeCondition($this->_createSearchPostCodeTemplates($postcode)),
+            $this->_getPostcodeCondition($this->_createSearchPostCodeTemplates((string) $postcode)),
             $rangePostcode !== null
                 ? $this->_getWriteAdapter()->quoteInto('? BETWEEN rate.zip_from AND rate.zip_to', $rangePostcode)
                 : '1 = 0',
         );
         $select->where($expr);
         $select->order('tax_calculation_rate_id');
-        return $this->_getReadAdapter()->fetchCol($select);
+        return array_map(intval(...), $this->_getReadAdapter()->fetchCol($select));
     }
 
     /**
      * Calculate rate
      *
-     * @param array $rates
-     * @return int
+     * @param list<TaxRateRow> $rates
      */
-    protected function _calculateRate($rates)
+    protected function _calculateRate(array $rates): float|int
     {
         $result      = 0;
         $currentRate = 0;
@@ -497,9 +518,9 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
      * Retrieve rate ids
      *
      * @param \Maho\DataObject $request
-     * @return array
+     * @return list<int>
      */
-    public function getRateIds($request)
+    public function getRateIds($request): array
     {
         $result = [];
         $rates  = $this->_getRates($request);
@@ -521,9 +542,9 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
      *
      * @param int $customerTaxClass
      * @param int|null $productTaxClass
-     * @return array
+     * @return list<CustomerTaxClassRate>
      */
-    public function getRatesByCustomerTaxClass($customerTaxClass, $productTaxClass = null)
+    public function getRatesByCustomerTaxClass($customerTaxClass, $productTaxClass = null): array
     {
         $adapter = $this->_getReadAdapter();
         $customerTaxClassId = (int) $customerTaxClass;

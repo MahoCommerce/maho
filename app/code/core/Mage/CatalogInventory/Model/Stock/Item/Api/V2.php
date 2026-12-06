@@ -18,10 +18,9 @@ class Mage_CatalogInventory_Model_Stock_Item_Api_V2 extends Mage_CatalogInventor
      *
      * @param string $productId
      * @param array $data
-     * @return bool
      */
     #[\Override]
-    public function update($productId, $data)
+    public function update($productId, $data): bool
     {
         /** @var Mage_Catalog_Model_Product $product */
         $product = Mage::getModel('catalog/product');
@@ -54,9 +53,8 @@ class Mage_CatalogInventory_Model_Stock_Item_Api_V2 extends Mage_CatalogInventor
      *
      * @param array $productIds
      * @param array $productData
-     * @return bool
      */
-    public function multiUpdate($productIds, $productData)
+    public function multiUpdate($productIds, $productData): bool
     {
         if (count($productIds) != count($productData)) {
             $this->_fault('multi_update_not_match');

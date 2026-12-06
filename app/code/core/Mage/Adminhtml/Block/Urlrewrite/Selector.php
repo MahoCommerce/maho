@@ -14,12 +14,14 @@ class Mage_Adminhtml_Block_Urlrewrite_Selector extends Mage_Core_Block_Template
      * List of available modes from source model
      * key => label
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected $_modes;
+    protected array $_modes;
 
     /**
      * Set block template and get available modes
+     *
+     * @param array<string, mixed> $args
      */
     public function __construct(array $args = [])
     {
@@ -35,9 +37,9 @@ class Mage_Adminhtml_Block_Urlrewrite_Selector extends Mage_Core_Block_Template
     /**
      * Available modes getter
      *
-     * @return array
+     * @return array<string, string>
      */
-    public function getModes()
+    public function getModes(): array
     {
         return $this->_modes;
     }
@@ -56,9 +58,8 @@ class Mage_Adminhtml_Block_Urlrewrite_Selector extends Mage_Core_Block_Template
      * Check whether selection is in specified mode
      *
      * @param string $mode
-     * @return bool
      */
-    public function isMode($mode)
+    public function isMode($mode): bool
     {
         return $this->getRequest()->has($mode);
     }

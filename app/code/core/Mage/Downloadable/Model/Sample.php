@@ -65,7 +65,7 @@ class Mage_Downloadable_Model_Sample extends Mage_Core_Model_Abstract
      *
      * @return string
      */
-    public function getUrl()
+    public function getUrl(): ?string
     {
         if ($this->getSampleUrl()) {
             return $this->getSampleUrl();
@@ -87,32 +87,28 @@ class Mage_Downloadable_Model_Sample extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve base tmp path
-     * @return string
      */
     #[\Deprecated(message: 'the file is on the downloadable mount, use getBaseTmpStoragePath()', since: '26.11')]
-    public static function getBaseTmpPath()
+    public static function getBaseTmpPath(): string
     {
         return Mage::getBaseDir('media') . DS . 'downloadable' . DS . 'tmp' . DS . 'samples';
     }
 
     /**
      * Retrieve sample files path
-     * @return string
      */
     #[\Deprecated(message: 'the file is on the downloadable mount, use getBaseStoragePath()', since: '26.11')]
-    public static function getBasePath()
+    public static function getBasePath(): string
     {
         return Mage::getBaseDir('media') . DS . 'downloadable' . DS . 'files' . DS . 'samples';
     }
 
     /**
-     * Retrieve links searchable data
+     * Retrieve samples searchable data
      *
-     * @param int $productId
-     * @param int $storeId
-     * @return array
+     * @return list<string>
      */
-    public function getSearchableData($productId, $storeId)
+    public function getSearchableData(int $productId, ?int $storeId): array
     {
         return $this->_getResource()
             ->getSearchableData($productId, $storeId);

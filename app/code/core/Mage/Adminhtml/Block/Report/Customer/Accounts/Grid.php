@@ -20,7 +20,7 @@ class Mage_Adminhtml_Block_Report_Customer_Accounts_Grid extends Mage_Adminhtml_
      * @return $this
      */
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         parent::_prepareCollection();
         $this->getCollection()->initReport('reports/accounts_collection');

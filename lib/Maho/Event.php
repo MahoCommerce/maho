@@ -46,10 +46,8 @@ class Event extends DataObject
 
     /**
      * Register an observer for the event
-     *
-     * @return Event
      */
-    public function addObserver(Observer $observer)
+    public function addObserver(Observer $observer): static
     {
         $this->getObservers()->addObserver($observer);
         return $this;
@@ -59,9 +57,8 @@ class Event extends DataObject
      * Removes an observer by its name
      *
      * @param string $observerName
-     * @return Event
      */
-    public function removeObserverByName($observerName)
+    public function removeObserverByName($observerName): static
     {
         $this->getObservers()->removeObserverByName($observerName);
         return $this;
@@ -69,10 +66,8 @@ class Event extends DataObject
 
     /**
      * Dispatches the event to registered observers
-     *
-     * @return Event
      */
-    public function dispatch()
+    public function dispatch(): static
     {
         $this->getObservers()->dispatch($this);
         return $this;

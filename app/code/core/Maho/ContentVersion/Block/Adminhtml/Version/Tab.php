@@ -64,14 +64,14 @@ class Maho_ContentVersion_Block_Adminhtml_Version_Tab extends Mage_Adminhtml_Blo
     }
 
     #[\Override]
-    public function canShowTab()
+    public function canShowTab(): bool
     {
         $model = Mage::registry($this->registryKey);
         return $model && $model->getId();
     }
 
     #[\Override]
-    public function isHidden()
+    public function isHidden(): bool
     {
         return !$this->canShowTab();
     }

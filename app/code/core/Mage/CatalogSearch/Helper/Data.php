@@ -8,6 +8,11 @@
  * @package Mage_CatalogSearch
  */
 
+/**
+ * The data that the search index keeps for a product: the values of each attribute by attribute code. A value
+ * is one value, or the values of the product and of its children by product ID.
+ * @phpstan-type ProductIndex array<string, scalar|null|array<int, scalar|null>>
+ */
 class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
 {
     /**
@@ -40,9 +45,9 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Note messages
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_messages = [];
+    protected array $_messages = [];
 
     /**
      * Is a maximum length cut
@@ -60,10 +65,8 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve search query parameter name
-     *
-     * @return string
      */
-    public function getQueryParamName()
+    public function getQueryParamName(): string
     {
         return self::QUERY_VAR_NAME;
     }
@@ -105,10 +108,8 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Is a minimum query length
-     *
-     * @return bool
      */
-    public function isMinQueryLength()
+    public function isMinQueryLength(): bool
     {
         $minQueryLength = $this->getMinQueryLength();
         $thisQueryLength = Mage::helper('core/string')->strlen($this->getQueryText());
@@ -191,9 +192,8 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
      * message when we submit form from secure page to unsecure
      *
      * @param   string $query
-     * @return  string
      */
-    public function getResultUrl($query = null)
+    public function getResultUrl($query = null): string
     {
         return $this->_getUrl('catalogsearch/result', [
             '_query' => [self::QUERY_VAR_NAME => $query],
@@ -203,10 +203,8 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve suggest url
-     *
-     * @return string
      */
-    public function getSuggestUrl()
+    public function getSuggestUrl(): string
     {
         return $this->_getUrl('catalogsearch/ajax/suggest', [
             '_secure' => Mage::app()->isCurrentlySecure(),
@@ -215,20 +213,16 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Get App
-     *
-     * @return Mage_Core_Model_App
      */
-    protected function _getApp()
+    protected function _getApp(): \Mage_Core_Model_App
     {
         return Mage::app();
     }
 
     /**
      * Retrieve advanced search URL
-     *
-     * @return string
      */
-    public function getAdvancedSearchUrl()
+    public function getAdvancedSearchUrl(): string
     {
         return $this->_getUrl('catalogsearch/advanced');
     }
@@ -272,7 +266,7 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
      * @param string $message
      * @return $this
      */
-    public function addNoteMessage($message)
+    public function addNoteMessage($message): static
     {
         $this->_messages[] = $message;
         return $this;
@@ -281,9 +275,9 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Set Note messages
      *
-     * @return $this
+     * @param list<string> $messages
      */
-    public function setNoteMessages(array $messages)
+    public function setNoteMessages(array $messages): static
     {
         $this->_messages = $messages;
         return $this;
@@ -292,9 +286,9 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Retrieve Current Note messages
      *
-     * @return array
+     * @return list<string>
      */
-    public function getNoteMessages()
+    public function getNoteMessages(): array
     {
         return $this->_messages;
     }
@@ -336,11 +330,9 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
      * Join index array to string by separator
      * Support 2 level array gluing
      *
-     * @param array $index
-     * @param string $separator
-     * @return string
+     * @param ProductIndex $index
      */
-    public function prepareIndexdata($index, $separator = ' ')
+    public function prepareIndexdata(array $index, string $separator = ' '): string
     {
         $_index = [];
         foreach ($index as $value) {

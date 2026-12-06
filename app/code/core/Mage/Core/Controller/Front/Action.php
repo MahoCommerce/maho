@@ -8,6 +8,9 @@
  * @package Mage_Core
  */
 
+/**
+ * @phpstan-import-type DownloadContent from Mage_Core_Controller_Varien_Action
+ */
 class Mage_Core_Controller_Front_Action extends Mage_Core_Controller_Varien_Action
 {
     /**
@@ -150,10 +153,8 @@ class Mage_Core_Controller_Front_Action extends Mage_Core_Controller_Varien_Acti
 
     /**
      * Translate a phrase
-     *
-     * @return string
      */
-    public function __()
+    public function __(): string
     {
         $args = func_get_args();
         $expr = new Mage_Core_Model_Translate_Expr((string) array_shift($args), $this->_getRealModuleName());
@@ -165,8 +166,7 @@ class Mage_Core_Controller_Front_Action extends Mage_Core_Controller_Varien_Acti
      * Declare headers and content file in response for file download
      *
      * @param string $fileName
-     * @param string|array $content set to null to avoid starting output, $contentLength should be set explicitly in
-     *                              that case
+     * @param string|DownloadContent $content
      * @param string $contentType
      * @param int $contentLength    explicit content length, if strlen($content) isn't applicable
      * @return $this
@@ -237,11 +237,9 @@ class Mage_Core_Controller_Front_Action extends Mage_Core_Controller_Varien_Acti
 
     /**
      * Check if form key validation is enabled.
-     *
-     * @return bool
      */
     #[\Deprecated(message: 'since 25.5.0')]
-    protected function _isFormKeyEnabled()
+    protected function _isFormKeyEnabled(): bool
     {
         return true;
     }

@@ -11,7 +11,7 @@
 class Mage_Install_WizardController extends Mage_Install_Controller_Action
 {
     #[\Override]
-    public function preDispatch()
+    public function preDispatch(): void
     {
         if (Mage::isInstalled()) {
             $this->setFlag('', self::FLAG_NO_DISPATCH, true);
@@ -373,15 +373,8 @@ class Mage_Install_WizardController extends Mage_Install_Controller_Action
         $step = Mage::getSingleton('install/wizard')->getStepByName('administrator');
         $adminData = $this->getRequest()->getPost('administrator');
 
-        $errors = [];
-
-        //preparing admin user model with data and validate it
-        $user = $this->_getInstaller()->validateAndPrepareAdministrator($adminData);
-        if (is_array($user)) {
-            $errors = $user;
-        }
-
-        if (!empty($errors)) {
+        $user = $this->_getInstaller()->prepareAdministrator($adminData);
+        if ($this->_getInstaller()->validateAdministrator($user) !== []) {
             Mage::getSingleton('install/session')->setAdminData($adminData);
             $this->getResponse()->setRedirect($step->getUrl());
             return false;

@@ -92,7 +92,7 @@ abstract class Mage_Core_Model_Message_Abstract
      * @param string $class
      * @return $this
      */
-    public function setClass($class)
+    public function setClass($class): static
     {
         $this->_class = $class;
         return $this;
@@ -102,16 +102,13 @@ abstract class Mage_Core_Model_Message_Abstract
      * @param string $method
      * @return $this
      */
-    public function setMethod($method)
+    public function setMethod($method): static
     {
         $this->_method = $method;
         return $this;
     }
 
-    /**
-     * @return string
-     */
-    public function toString()
+    public function toString(): string
     {
         return $this->getType() . ': ' . $this->getText();
     }
@@ -120,9 +117,8 @@ abstract class Mage_Core_Model_Message_Abstract
      * Set message identifier
      *
      * @param string $id
-     * @return Mage_Core_Model_Message_Abstract
      */
-    public function setIdentifier($id)
+    public function setIdentifier($id): Mage_Core_Model_Message_Abstract
     {
         $this->_identifier = $id;
         return $this;
@@ -142,9 +138,8 @@ abstract class Mage_Core_Model_Message_Abstract
      * Set message sticky status
      *
      * @param bool $isSticky
-     * @return Mage_Core_Model_Message_Abstract
      */
-    public function setIsSticky($isSticky = true)
+    public function setIsSticky($isSticky = true): Mage_Core_Model_Message_Abstract
     {
         $this->_isSticky = $isSticky;
         return $this;
@@ -152,10 +147,8 @@ abstract class Mage_Core_Model_Message_Abstract
 
     /**
      * Get whether message is sticky
-     *
-     * @return bool
      */
-    public function getIsSticky()
+    public function getIsSticky(): bool
     {
         return $this->_isSticky;
     }
@@ -186,9 +179,8 @@ abstract class Mage_Core_Model_Message_Abstract
      * Set code
      *
      * @param string $code
-     * @return Mage_Core_Model_Message_Abstract
      */
-    public function setCode($code)
+    public function setCode($code): Mage_Core_Model_Message_Abstract
     {
         $this->_code = $code;
         return $this;

@@ -12,11 +12,9 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_Transactions extends Mage_Adminh
 {
     /**
      * Retrieve grid url
-     *
-     * @return string
      */
     #[\Override]
-    public function getGridUrl()
+    public function getGridUrl(): string
     {
         return $this->getUrl('*/sales_order/transactions', ['_current' => true]);
     }
@@ -51,22 +49,18 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_Transactions extends Mage_Adminh
 
     /**
      * Check whether can show tab
-     *
-     * @return bool
      */
     #[\Override]
-    public function canShowTab()
+    public function canShowTab(): bool
     {
         return Mage::getSingleton('admin/session')->isAllowed('sales/transactions');
     }
 
     /**
      * Check whether tab is hidden
-     *
-     * @return bool
      */
     #[\Override]
-    public function isHidden()
+    public function isHidden(): bool
     {
         return !Mage::getSingleton('admin/session')->isAllowed('sales/transactions/fetch');
     }

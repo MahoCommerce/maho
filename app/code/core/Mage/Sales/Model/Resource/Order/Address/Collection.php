@@ -39,7 +39,7 @@ class Mage_Sales_Model_Resource_Order_Address_Collection extends Mage_Sales_Mode
      * @return $this
      */
     #[\Override]
-    protected function _afterLoad()
+    protected function _afterLoad(): static
     {
         parent::_afterLoad();
 

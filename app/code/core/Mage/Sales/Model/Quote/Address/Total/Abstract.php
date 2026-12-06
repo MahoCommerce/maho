@@ -8,6 +8,9 @@
  * @package Mage_Sales
  */
 
+/**
+ * @phpstan-type TotalConfig array{before: list<string>, after: list<string>, _code: string, ...<string, mixed>}
+ */
 abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
 {
     /**
@@ -40,9 +43,8 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
      * Set total code code name
      *
      * @param string $code
-     * @return Mage_Sales_Model_Quote_Address_Total_Abstract
      */
-    public function setCode($code)
+    public function setCode($code): Mage_Sales_Model_Quote_Address_Total_Abstract
     {
         $this->_code = $code;
         return $this;
@@ -73,7 +75,7 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
      *
      * @return $this
      */
-    public function collect(Mage_Sales_Model_Quote_Address $address)
+    public function collect(Mage_Sales_Model_Quote_Address $address): static
     {
         $this->_setAddress($address);
         /**
@@ -85,22 +87,20 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
     }
 
     /**
-     * Fetch (Retrieve data as array)
+     * Add the totals of this collector to $address
      *
-     * @return $this|array
+     * @return $this
      */
-    public function fetch(Mage_Sales_Model_Quote_Address $address)
+    public function fetch(Mage_Sales_Model_Quote_Address $address): static
     {
         $this->_setAddress($address);
-        return [];
+        return $this;
     }
 
     /**
      * Set address which can be used inside totals calculation
-     *
-     * @return  Mage_Sales_Model_Quote_Address_Total_Abstract
      */
-    protected function _setAddress(Mage_Sales_Model_Quote_Address $address)
+    protected function _setAddress(Mage_Sales_Model_Quote_Address $address): Mage_Sales_Model_Quote_Address_Total_Abstract
     {
         $this->_address = $address;
         return $this;
@@ -126,9 +126,8 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
      * Set total model amount value to address
      *
      * @param   float $amount
-     * @return  Mage_Sales_Model_Quote_Address_Total_Abstract
      */
-    protected function _setAmount($amount)
+    protected function _setAmount($amount): Mage_Sales_Model_Quote_Address_Total_Abstract
     {
         if ($this->_canSetAddressAmount) {
             $this->_getAddress()->setTotalAmount($this->getCode(), $amount);
@@ -140,9 +139,8 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
      * Set total model base amount value to address
      *
      * @param   float $baseAmount
-     * @return  Mage_Sales_Model_Quote_Address_Total_Abstract
      */
-    protected function _setBaseAmount($baseAmount)
+    protected function _setBaseAmount($baseAmount): Mage_Sales_Model_Quote_Address_Total_Abstract
     {
         if ($this->_canSetAddressAmount) {
             $this->_getAddress()->setBaseTotalAmount($this->getCode(), $baseAmount);
@@ -154,9 +152,8 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
      * Add total model amount value to address
      *
      * @param   float $amount
-     * @return  Mage_Sales_Model_Quote_Address_Total_Abstract
      */
-    protected function _addAmount($amount)
+    protected function _addAmount($amount): Mage_Sales_Model_Quote_Address_Total_Abstract
     {
         if ($this->_canAddAmountToAddress) {
             $this->_getAddress()->addTotalAmount($this->getCode(), $amount);
@@ -168,9 +165,8 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
      * Add total model base amount value to address
      *
      * @param   float $baseAmount
-     * @return  Mage_Sales_Model_Quote_Address_Total_Abstract
      */
-    protected function _addBaseAmount($baseAmount)
+    protected function _addBaseAmount($baseAmount): Mage_Sales_Model_Quote_Address_Total_Abstract
     {
         if ($this->_canAddAmountToAddress) {
             $this->_getAddress()->addBaseTotalAmount($this->getCode(), $baseAmount);
@@ -229,11 +225,10 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
      * Process model configuration array.
      * This method can be used for changing models apply sort order
      *
-     * @param   array $config
-     * @param   Mage_Core_Model_Store $store
-     * @return  array
+     * @param TotalConfig $config
+     * @return TotalConfig
      */
-    public function processConfigArray($config, $store)
+    public function processConfigArray(array $config, Mage_Core_Model_Store $store): array
     {
         return $config;
     }

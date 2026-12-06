@@ -19,7 +19,7 @@ class Mage_CatalogRule_Model_Rule_Action_Product extends Mage_Rule_Model_Action_
      * @return $this
      */
     #[\Override]
-    public function loadAttributeOptions()
+    public function loadAttributeOptions(): static
     {
         $this->setAttributeOption([
             'rule_price' => Mage::helper('cataloginventory')->__('Rule price'),
@@ -31,7 +31,7 @@ class Mage_CatalogRule_Model_Rule_Action_Product extends Mage_Rule_Model_Action_
      * @return $this
      */
     #[\Override]
-    public function loadOperatorOptions()
+    public function loadOperatorOptions(): static
     {
         $this->setOperatorOption([
             'to_fixed'   => static::$translate ? Mage::helper('cataloginventory')->__('To Fixed Value') : 'To Fixed Value',
@@ -42,11 +42,8 @@ class Mage_CatalogRule_Model_Rule_Action_Product extends Mage_Rule_Model_Action_
         return $this;
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function asHtml()
+    public function asHtml(): string
     {
         $html = $this->getTypeElement()->getHtml() . Mage::helper('catalogrule')->__("Update product's %s %s: %s", $this->getAttributeElement()->getHtml(), $this->getOperatorElement()->getHtml(), $this->getValueElement()->getHtml());
         $html .= $this->getRemoveLinkHtml();

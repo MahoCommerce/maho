@@ -20,7 +20,7 @@ class Mage_Reports_Model_Resource_Review_Collection extends Mage_Review_Model_Re
      * @param string|int $productId
      * @return $this
      */
-    public function addProductFilter($productId)
+    public function addProductFilter($productId): static
     {
         $this->addFieldToFilter('entity_pk_value', ['eq' => (int) $productId]);
 
@@ -51,7 +51,7 @@ class Mage_Reports_Model_Resource_Review_Collection extends Mage_Review_Model_Re
      * @return $this
      */
     #[\Override]
-    public function setOrder($attribute, $dir = self::SORT_ORDER_DESC)
+    public function setOrder($attribute, $dir = self::SORT_ORDER_DESC): static
     {
         if (in_array($attribute, ['nickname', 'title', 'detail', 'created_at'])) {
             $this->_select->order($attribute . ' ' . $dir);

@@ -1,6 +1,7 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -21,18 +22,16 @@ class Mage_Sales_Block_Order_Creditmemo_Items extends Mage_Sales_Block_Items_Abs
 
     /**
      * @param Mage_Sales_Model_Order_Creditmemo $creditmemo
-     * @return string
      */
-    public function getPrintCreditmemoUrl($creditmemo)
+    public function getPrintCreditmemoUrl($creditmemo): string
     {
         return Mage::getUrl('*/*/printCreditmemo', ['creditmemo_id' => $creditmemo->getId()]);
     }
 
     /**
      * @param Mage_Sales_Model_Order $order
-     * @return string
      */
-    public function getPrintAllCreditmemosUrl($order)
+    public function getPrintAllCreditmemosUrl($order): string
     {
         return Mage::getUrl('*/*/printCreditmemo', ['order_id' => $order->getId()]);
     }

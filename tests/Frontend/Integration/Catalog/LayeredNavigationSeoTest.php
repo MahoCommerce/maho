@@ -267,7 +267,7 @@ describe('Layered Navigation SEO', function () {
                     public array $items = [];
 
                     #[\Override]
-                    public function getItems()
+                    public function getItems(): array
                     {
                         return $this->items;
                     }

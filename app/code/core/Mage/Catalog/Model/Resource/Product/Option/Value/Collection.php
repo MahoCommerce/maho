@@ -25,7 +25,7 @@ class Mage_Catalog_Model_Resource_Product_Option_Value_Collection extends Mage_C
      * @param int $storeId
      * @return $this
      */
-    public function getValues($storeId)
+    public function getValues($storeId): static
     {
         $this->addPriceToResult($storeId)
              ->addTitleToResult($storeId);
@@ -39,7 +39,7 @@ class Mage_Catalog_Model_Resource_Product_Option_Value_Collection extends Mage_C
      * @param int $storeId
      * @return $this
      */
-    public function addTitlesToResult($storeId)
+    public function addTitlesToResult($storeId): static
     {
         $adapter = $this->getConnection();
         $optionTypePriceTable = $this->getTable('catalog/product_option_type_price');
@@ -107,7 +107,7 @@ class Mage_Catalog_Model_Resource_Product_Option_Value_Collection extends Mage_C
      * @param int $storeId
      * @return $this
      */
-    public function addTitleToResult($storeId)
+    public function addTitleToResult($storeId): static
     {
         $optionTitleTable = $this->getTable('catalog/product_option_type_title');
         $titleExpr = $this->getConnection()
@@ -140,7 +140,7 @@ class Mage_Catalog_Model_Resource_Product_Option_Value_Collection extends Mage_C
      * @param int $storeId
      * @return $this
      */
-    public function addPriceToResult($storeId)
+    public function addPriceToResult($storeId): static
     {
         $optionTypeTable = $this->getTable('catalog/product_option_type_price');
         $priceExpr = $this->getConnection()
@@ -183,35 +183,26 @@ class Mage_Catalog_Model_Resource_Product_Option_Value_Collection extends Mage_C
     /**
      * Add option filter
      *
-     * @param array $optionIds
-     * @param int $storeId
-     * @return $this
+     * @param list<int> $optionIds the IDs of the values
      */
-    public function getValuesByOption($optionIds, $storeId = null)
+    public function getValuesByOption(array $optionIds, ?int $storeId = null): static
     {
-        if (!is_array($optionIds)) {
-            $optionIds = [$optionIds];
-        }
-
         return $this->addFieldToFilter('main_table.option_type_id', ['in' => $optionIds]);
     }
 
     /**
      * Add option to filter
      *
-     * @param array|Mage_Catalog_Model_Product_Option|int $option
-     * @return $this
+     * @param list<int>|Mage_Catalog_Model_Product_Option $option the option, or a list of option IDs
      */
-    public function addOptionToFilter($option)
+    public function addOptionToFilter(array|Mage_Catalog_Model_Product_Option $option): static
     {
-        if (empty($option)) {
+        if ($option === []) {
             $this->addFieldToFilter('option_id', '');
         } elseif (is_array($option)) {
             $this->addFieldToFilter('option_id', ['in' => $option]);
-        } elseif ($option instanceof Mage_Catalog_Model_Product_Option) {
-            $this->addFieldToFilter('option_id', $option->getId());
         } else {
-            $this->addFieldToFilter('option_id', $option);
+            $this->addFieldToFilter('option_id', $option->getId());
         }
 
         return $this;

@@ -14,7 +14,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Checkboxes_Tree extends Mage_Adminht
     protected $_selectedIds = [];
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->setTemplate('catalog/category/checkboxes/tree.phtml');
         return $this;
@@ -29,23 +29,17 @@ class Mage_Adminhtml_Block_Catalog_Category_Checkboxes_Tree extends Mage_Adminht
     }
 
     /**
-     * @param array $ids
-     * @return $this
+     * @param array<string> $ids the IDs of the selected categories, as the request gives them
      */
-    public function setCategoryIds($ids)
+    public function setCategoryIds(array $ids): static
     {
-        if (empty($ids)) {
-            $ids = [];
-        } elseif (!is_array($ids)) {
-            $ids = [$ids];
-        }
         foreach ($ids as $key => &$id) {
             $id = (int) $id;
             if ($id <= 0) {
                 unset($ids[$key]);
             }
         }
-        $this->_selectedIds = array_unique($ids);
+        $this->_selectedIds = array_values(array_unique($ids));
         return $this;
     }
 
@@ -59,7 +53,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Checkboxes_Tree extends Mage_Adminht
     }
 
     #[\Override]
-    protected function _getNodeJson($node, $level = 1)
+    protected function _getNodeJson(\Maho\Data\Tree\Node $node, int $level = 1): array
     {
         $item = parent::_getNodeJson($node, $level);
         if (in_array($node->getId(), $this->getCategoryIds())) {
@@ -69,7 +63,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Checkboxes_Tree extends Mage_Adminht
     }
 
     #[\Override]
-    protected function _isParentSelectedCategory($node)
+    protected function _isParentSelectedCategory($node): bool
     {
         $allChildrenIds = array_keys($node->getAllChildNodes());
         $selectedChildren = array_intersect($this->getCategoryIds(), $allChildrenIds);

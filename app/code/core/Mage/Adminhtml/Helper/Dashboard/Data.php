@@ -32,10 +32,8 @@ class Mage_Adminhtml_Helper_Dashboard_Data extends Mage_Core_Helper_Data
 
     /**
      * Retrieve number of loaded stores
-     *
-     * @return int
      */
-    public function countStores()
+    public function countStores(): int
     {
         return count($this->getStores()->getItems());
     }
@@ -43,9 +41,9 @@ class Mage_Adminhtml_Helper_Dashboard_Data extends Mage_Core_Helper_Data
     /**
      * Prepare array with periods for dashboard graphs
      *
-     * @return array
+     * @return array<string, string> the labels, by period code
      */
-    public function getDatePeriods()
+    public function getDatePeriods(): array
     {
         return [
             '24h' => $this->__('Last 24 Hours'),
@@ -63,9 +61,8 @@ class Mage_Adminhtml_Helper_Dashboard_Data extends Mage_Core_Helper_Data
      * data, and it is not changed by someone else.
      *
      * @param string $data
-     * @return string
      */
-    public function getChartDataHash($data)
+    public function getChartDataHash($data): string
     {
         $secret = (string) Mage::getConfig()->getNode(Mage_Core_Model_App::XML_PATH_INSTALL_DATE);
         return md5($data . $secret);

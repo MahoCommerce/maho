@@ -20,10 +20,7 @@ class Mage_Downloadable_Block_Sales_Order_Email_Items_Order_Downloadable extends
      */
     protected $_purchased = null;
 
-    /**
-     * @return Mage_Downloadable_Model_Link_Purchased
-     */
-    public function getLinks()
+    public function getLinks(): Mage_Downloadable_Model_Link_Purchased
     {
         $this->_purchased = Mage::getModel('downloadable/link_purchased')
             ->load($this->getItem()->getOrder()->getId(), 'order_id');
@@ -47,9 +44,8 @@ class Mage_Downloadable_Block_Sales_Order_Email_Items_Order_Downloadable extends
 
     /**
      * @param Mage_Downloadable_Model_Link_Purchased_Item $item
-     * @return string
      */
-    public function getPurchasedLinkUrl($item)
+    public function getPurchasedLinkUrl($item): string
     {
         return $this->getUrl('downloadable/download/link', [
             'id'        => $item->getLinkHash(),

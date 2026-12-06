@@ -96,7 +96,7 @@ class Mage_Adminhtml_Model_Session_Quote extends Mage_Core_Model_Session_Abstrac
      * To enable quick switch of preconfigured customer
      * @return $this
      */
-    public function setCustomer(Mage_Customer_Model_Customer $customer)
+    public function setCustomer(Mage_Customer_Model_Customer $customer): static
     {
         $this->_customer = $customer;
         return $this;
@@ -158,11 +158,17 @@ class Mage_Adminhtml_Model_Session_Quote extends Mage_Core_Model_Session_Abstrac
         return $this->_order;
     }
 
+    /**
+     * @return list<int>|null
+     */
     public function getAllowQuoteItemsGiftMessage(bool $clear = false): ?array
     {
         return $this->getData('allow_quote_items_gift_message', $clear ?: null);
     }
 
+    /**
+     * @param list<int>|null $value
+     */
     public function setAllowQuoteItemsGiftMessage(?array $value): static
     {
         return $this->setData('allow_quote_items_gift_message', $value);

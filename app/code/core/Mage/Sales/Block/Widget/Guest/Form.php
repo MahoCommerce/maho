@@ -12,10 +12,8 @@ class Mage_Sales_Block_Widget_Guest_Form extends Mage_Core_Block_Template implem
 {
     /**
      * Check whether module is available
-     *
-     * @return bool
      */
-    public function isEnable()
+    public function isEnable(): bool
     {
         return !(Mage::getSingleton('customer/session')->isLoggedIn());
     }
@@ -41,9 +39,9 @@ class Mage_Sales_Block_Widget_Guest_Form extends Mage_Core_Block_Template implem
     /**
      * Get Form Options for Guest
      *
-     * @return array
+     * @return list<array{value: string, label: string}>
      */
-    protected function _getFormOptions()
+    protected function _getFormOptions(): array
     {
         $options = $this->getData('identifymeby_options');
         if (is_null($options)) {
@@ -64,10 +62,8 @@ class Mage_Sales_Block_Widget_Guest_Form extends Mage_Core_Block_Template implem
 
     /**
      * Return quick search form action url
-     *
-     * @return string
      */
-    public function getActionUrl()
+    public function getActionUrl(): string
     {
         return $this->getUrl('sales/guest/view', ['_secure' => $this->_isSecure()]);
     }

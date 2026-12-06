@@ -13,9 +13,9 @@ class Mage_ImportExport_Block_Adminhtml_Import_Frame_Result extends Mage_Adminht
     /**
      * JavaScript actions for response.
      *
-     * @var array
+     * @var array<string, array<int|string, string>>
      */
-    protected $_actions = [
+    protected array $_actions = [
         'clear'           => [], // remove element from DOM
         'innerHTML'       => [], // set innerHTML property (use: elementID => new content)
         'value'           => [], // set value for form element (use: elementID => new value)
@@ -28,9 +28,9 @@ class Mage_ImportExport_Block_Adminhtml_Import_Frame_Result extends Mage_Adminht
     /**
      * Validation messages.
      *
-     * @var array
+     * @var array{error: list<string>, success: list<string>, notice: list<string>}
      */
-    protected $_messages = [
+    protected array $_messages = [
         'error'   => [],
         'success' => [],
         'notice'  => [],
@@ -41,12 +41,9 @@ class Mage_ImportExport_Block_Adminhtml_Import_Frame_Result extends Mage_Adminht
     /**
      * Add action for response.
      *
-     * @param string $actionName
-     * @param string|array $elementId
-     * @param mixed $value OPTIONAL
-     * @return $this
+     * @param string|list<string> $elementId
      */
-    public function addAction($actionName, $elementId, $value = null)
+    public function addAction(string $actionName, string|array $elementId, ?string $value = null): static
     {
         if (isset($this->_actions[$actionName])) {
             if ($value === null) {
@@ -64,32 +61,19 @@ class Mage_ImportExport_Block_Adminhtml_Import_Frame_Result extends Mage_Adminht
         return $this;
     }
 
-    /**
-     * Add error message.
-     *
-     * @param string $message Error message
-     * @return $this
-     */
-    public function addError($message)
+    public function addError(string $message): static
     {
-        if (is_array($message)) {
-            foreach ($message as $row) {
-                $this->addError($row);
-            }
-        } else {
-            $this->_messages['error'][] = $message;
-        }
+        $this->_messages['error'][] = $message;
         return $this;
     }
 
     /**
      * Add notice message.
      *
-     * @param mixed $message Message text
+     * @param string|list<string> $message
      * @param bool $appendImportButton OPTIONAL Append import button to message?
-     * @return $this
      */
-    public function addNotice($message, $appendImportButton = false)
+    public function addNotice(string|array $message, bool $appendImportButton = false): static
     {
         if (is_array($message)) {
             foreach ($message as $row) {
@@ -105,20 +89,12 @@ class Mage_ImportExport_Block_Adminhtml_Import_Frame_Result extends Mage_Adminht
     /**
      * Add success message.
      *
-     * @param mixed $message Message text
      * @param bool $appendImportButton OPTIONAL Append import button to message?
-     * @return $this
      */
-    public function addSuccess($message, $appendImportButton = false)
+    public function addSuccess(string $message, bool $appendImportButton = false): static
     {
-        if (is_array($message)) {
-            foreach ($message as $row) {
-                $this->addSuccess($row);
-            }
-        } else {
-            $this->_messages['success'][] = $message;
-            $this->_appendImportButton = $this->_appendImportButton || $appendImportButton;
-        }
+        $this->_messages['success'][] = $message;
+        $this->_appendImportButton = $this->_appendImportButton || $appendImportButton;
         return $this;
     }
 
@@ -146,36 +122,30 @@ class Mage_ImportExport_Block_Adminhtml_Import_Frame_Result extends Mage_Adminht
 
     /**
      * Import start action URL.
-     *
-     * @return string
      */
-    public function getImportStartUrl()
+    public function getImportStartUrl(): string
     {
         return $this->getUrl('*/*/start');
     }
 
     /**
-     * Messages getter.
-     *
-     * @return array
+     * @return array{error: list<string>, success: list<string>, notice: list<string>}
      */
-    public function getMessages()
+    public function getMessages(): array
     {
         return $this->_messages;
     }
 
     /**
      * Messages rendered HTML getter.
-     *
-     * @return string
      */
-    public function getMessagesHtml()
+    public function getMessagesHtml(): string
     {
         /** @var Mage_Core_Block_Messages $messagesBlock */
         $messagesBlock = $this->_layout->createBlock('core/messages');
 
         foreach ($this->_messages as $priority => $messages) {
-            $method = "add{$priority}";
+            $method = 'add' . ucfirst($priority);
 
             foreach ($messages as $message) {
                 $messagesBlock->$method($message);
@@ -188,13 +158,11 @@ class Mage_ImportExport_Block_Adminhtml_Import_Frame_Result extends Mage_Adminht
 
     /**
      * Return response as JSON.
-     *
-     * @return string
      */
-    public function getResponseJson()
+    public function getResponseJson(): string
     {
         // add messages HTML if it is not already specified
-        if (!isset($this->_actions['import_validation_messages'])) {
+        if (!isset($this->_actions['innerHTML']['import_validation_messages'])) {
             $this->addAction('innerHTML', 'import_validation_messages', $this->getMessagesHtml());
         }
         return Mage::helper('core')->jsonEncode($this->_actions);

@@ -39,9 +39,9 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
     /**
      * Array with labels
      *
-     * @var array|null
+     * @var array<string, string>|null
      */
-    protected static $_labels                   = null;
+    protected static ?array $_labels            = null;
 
     #[\Override]
     protected function _construct()
@@ -117,7 +117,7 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
      * @return $this
      */
     #[\Override]
-    protected function _afterDeleteCommit()
+    protected function _afterDeleteCommit(): static
     {
         parent::_afterDeleteCommit();
         Mage::getSingleton('index/indexer')->indexEvents(
@@ -139,30 +139,24 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
 
     /**
      * Retrieve attribute is global scope flag
-     *
-     * @return bool
      */
-    public function isScopeGlobal()
+    public function isScopeGlobal(): bool
     {
         return $this->getIsGlobal() == self::SCOPE_GLOBAL;
     }
 
     /**
      * Retrieve attribute is website scope website
-     *
-     * @return bool
      */
-    public function isScopeWebsite()
+    public function isScopeWebsite(): bool
     {
         return $this->getIsGlobal() == self::SCOPE_WEBSITE;
     }
 
     /**
      * Retrieve attribute is store scope flag
-     *
-     * @return bool
      */
-    public function isScopeStore()
+    public function isScopeStore(): bool
     {
         return !$this->isScopeGlobal() && !$this->isScopeWebsite();
     }
@@ -299,7 +293,7 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
      * @return list<string>
      */
     #[\Override]
-    public function getApplyTo()
+    public function getApplyTo(): array
     {
         if ($this->getData('apply_to')) {
             if (is_array($this->getData('apply_to'))) {
@@ -330,10 +324,8 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
 
     /**
      * Check is allow for rule condition
-     *
-     * @return bool
      */
-    public function isAllowedForRuleCondition()
+    public function isAllowedForRuleCondition(): bool
     {
         $allowedInputTypes = ['text', 'multiselect', 'textarea', 'date', 'datetime', 'select', 'boolean', 'price'];
         return $this->getIsVisible() && in_array($this->getFrontendInput(), $allowedInputTypes);
@@ -358,22 +350,17 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
             : 'eav/entity_attribute_source_table';
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
     #[\Deprecated(message: 'since 26.1 use getDefaultSourceModel() instead')]
-    protected function _getDefaultSourceModel()
+    protected function _getDefaultSourceModel(): string
     {
         return $this->getDefaultSourceModel();
     }
 
     /**
      * Check is an attribute used in EAV index
-     *
-     * @return bool
      */
-    public function isIndexable()
+    public function isIndexable(): bool
     {
         // exclude price attribute
         if ($this->getAttributeCode() == 'price') {
@@ -405,7 +392,7 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
      *
      * @return string|false
      */
-    public function getIndexType()
+    public function getIndexType(): false|string
     {
         if (!$this->isIndexable()) {
             return false;
@@ -423,7 +410,7 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
      * @return $this
      */
     #[\Override]
-    public function afterCommitCallback()
+    public function afterCommitCallback(): static
     {
         parent::afterCommitCallback();
 
@@ -434,6 +421,9 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
         return $this;
     }
 
+    /**
+     * @param list<string>|string|null $value
+     */
     public function setApplyTo(array|string|null $value): static
     {
         return $this->setData('apply_to', $value);

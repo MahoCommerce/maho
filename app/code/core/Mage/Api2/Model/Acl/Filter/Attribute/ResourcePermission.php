@@ -139,7 +139,7 @@ class Mage_Api2_Model_Acl_Filter_Attribute_ResourcePermission implements Mage_Ap
      * @return $this
      */
     #[\Override]
-    public function setFilterValue($userType)
+    public function setFilterValue($userType): static
     {
         if (!array_key_exists($userType, Mage_Api2_Model_Auth_User::getUserTypes())) {
             throw new Exception('Unknown user type.');

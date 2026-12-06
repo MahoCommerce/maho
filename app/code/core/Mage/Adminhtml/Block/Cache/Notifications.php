@@ -13,9 +13,9 @@ class Mage_Adminhtml_Block_Cache_Notifications extends Mage_Adminhtml_Block_Temp
     /**
      * Get array of cache types which require data refresh
      *
-     * @return array
+     * @return list<string>
      */
-    public function getCacheTypesForRefresh()
+    public function getCacheTypesForRefresh(): array
     {
         $invalidatedTypes = Mage::app()->getCache()->getInvalidatedTypes();
         $res = [];
@@ -27,10 +27,8 @@ class Mage_Adminhtml_Block_Cache_Notifications extends Mage_Adminhtml_Block_Temp
 
     /**
      * Get index management url
-     *
-     * @return string
      */
-    public function getManageUrl()
+    public function getManageUrl(): string
     {
         return $this->getUrl('adminhtml/cache');
     }

@@ -15,10 +15,8 @@ interface ActionInterface
 {
     /**
      * Run current action
-     *
-     * @return AbstractAction
      */
-    public function run();
+    public function run(): AbstractAction;
 
     public function setProfile(\Maho\Convert\Profile\AbstractProfile $profile): static;
 

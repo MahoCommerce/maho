@@ -22,10 +22,8 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve checkout session model
-     *
-     * @return Mage_Checkout_Model_Session
      */
-    public function getCheckout()
+    public function getCheckout(): Mage_Checkout_Model_Session
     {
         return Mage::getSingleton('checkout/session');
     }
@@ -87,10 +85,8 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Get onepage checkout availability
-     *
-     * @return bool
      */
-    public function canOnepageCheckout()
+    public function canOnepageCheckout(): bool
     {
         return Mage::getStoreConfigFlag('checkout/options/onepage_checkout_enabled');
     }
@@ -133,10 +129,8 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Returns the helper for weee
-     *
-     * @return Mage_Weee_Helper_Data
      */
-    protected function _getWeeeHelper()
+    protected function _getWeeeHelper(): Mage_Weee_Helper_Data
     {
         return Mage::helper('weee');
     }
@@ -147,7 +141,7 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
      * @param Mage_Core_Model_Abstract|\Maho\DataObject $item
      * @return float
      */
-    public function getBasePriceInclTax($item)
+    public function getBasePriceInclTax($item): int|float
     {
         $qty = ($item->getQty() ?: (($item->getQtyOrdered() ?: 1)));
 
@@ -160,7 +154,7 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
      * @param Mage_Core_Model_Abstract|\Maho\DataObject $item
      * @return float
      */
-    public function getBaseSubtotalInclTax($item)
+    public function getBaseSubtotalInclTax($item): int|float
     {
         $tax = $item->getBaseTaxAmount() + $item->getBaseDiscountTaxCompensation()
             - $this->_getWeeeHelper()->getBaseTotalRowTaxAppliedForWeeeTax($item);
@@ -175,7 +169,7 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
      * @param string $checkoutType
      * @return $this
      */
-    public function sendPaymentFailedEmail($checkout, $message, $checkoutType = 'onepage')
+    public function sendPaymentFailedEmail($checkout, $message, $checkoutType = 'onepage'): static
     {
         $mailTemplate = Mage::getModel('core/email_template');
         /** @var Mage_Core_Model_Email_Template $mailTemplate */
@@ -255,17 +249,15 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * @param string $configPath
-     * @param int $storeId
-     * @return array|false
+     * @return list<string>
      */
-    protected function _getEmails($configPath, $storeId)
+    protected function _getEmails(string $configPath, ?int $storeId): array
     {
         $data = Mage::getStoreConfig($configPath, $storeId);
         if (!empty($data)) {
             return explode(',', $data);
         }
-        return false;
+        return [];
     }
 
     /**
@@ -316,10 +308,8 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Check if context is checkout
-     *
-     * @return bool
      */
-    public function isContextCheckout()
+    public function isContextCheckout(): bool
     {
         return (Mage::app()->getRequest()->getParam('context') == 'checkout');
     }

@@ -12,10 +12,6 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Price extends Mage_Adminh
 {
     #[\Override]
     protected ?int $_defaultWidth = 100;
-    /**
-     * Currency objects cache
-     */
-    protected static array $_currencies = [];
 
     #[\Override]
     public function render(\Maho\DataObject $row): string
@@ -55,9 +51,8 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Price extends Mage_Adminh
      * Returns rate for the row, 1 by default
      *
      * @param \Maho\DataObject $row
-     * @return float|int
      */
-    protected function _getRate($row)
+    protected function _getRate($row): float|int
     {
         if ($rate = $this->getColumn()->getRate()) {
             return (float) $rate;

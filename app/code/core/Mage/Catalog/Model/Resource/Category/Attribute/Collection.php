@@ -17,7 +17,7 @@ class Mage_Catalog_Model_Resource_Category_Attribute_Collection extends Mage_Eav
      * @return $this
      */
     #[\Override]
-    protected function _initSelect()
+    protected function _initSelect(): static
     {
         $this->getSelect()->from(['main_table' => $this->getResource()->getMainTable()])
             ->where('main_table.entity_type_id=?', Mage::getModel('eav/entity')->setType(Mage_Catalog_Model_Category::ENTITY)->getTypeId())
@@ -35,7 +35,7 @@ class Mage_Catalog_Model_Resource_Category_Attribute_Collection extends Mage_Eav
      * @return $this
      */
     #[\Override]
-    public function setEntityTypeFilter($typeId)
+    public function setEntityTypeFilter($typeId): static
     {
         return $this;
     }

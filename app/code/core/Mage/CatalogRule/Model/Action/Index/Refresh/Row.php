@@ -16,21 +16,12 @@ class Mage_CatalogRule_Model_Action_Index_Refresh_Row extends Mage_CatalogRule_M
     protected ?int $_productId = null;
 
     /**
-     * Constructor with parameters
-     * Array of arguments with keys
-     *  - 'connection' Maho\Db\Adapter\AdapterInterface
-     *  - 'factory' Mage_Core_Model_Factory
-     *  - 'resource' Mage_Core_Model_Resource_Db_Abstract
-     *  - 'app' Mage_Core_Model_App
-     *  - 'value' int|Mage_Catalog_Model_Product
+     * @param array{connection: Maho\Db\Adapter\AdapterInterface, factory: Mage_Core_Model_Factory, resource: Mage_Core_Model_Resource_Db_Abstract, app?: Mage_Core_Model_App, value: int} $args
      */
     public function __construct(array $args)
     {
         parent::__construct($args);
-        $productId = $args['value'] instanceof Mage_Catalog_Model_Product
-            ? $args['value']->getId()
-            : $args['value'];
-        $this->_productId = $productId === null ? null : (int) $productId;
+        $this->_productId = $args['value'];
     }
 
     /**
@@ -41,11 +32,9 @@ class Mage_CatalogRule_Model_Action_Index_Refresh_Row extends Mage_CatalogRule_M
 
     /**
      * Prepare temporary data
-     *
-     * @return Maho\Db\Select
      */
     #[\Override]
-    protected function _prepareTemporarySelect(Mage_Core_Model_Website $website)
+    protected function _prepareTemporarySelect(Mage_Core_Model_Website $website): \Maho\Db\Select
     {
         $select = parent::_prepareTemporarySelect($website);
         return $select->where('rp.product_id IN (?)', $this->_productId);

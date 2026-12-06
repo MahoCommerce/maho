@@ -15,6 +15,9 @@ class Mage_Adminhtml_Model_System_Config_Backend_Catalog_Inventory_Managestock e
      */
     protected $_stockStatusModel;
 
+    /**
+     * @param array{stock_status_model?: Mage_CatalogInventory_Model_Stock_Status} $parameters
+     */
     public function __construct(array $parameters = [])
     {
         if (!empty($parameters['stock_status_model'])) {
@@ -32,7 +35,7 @@ class Mage_Adminhtml_Model_System_Config_Backend_Catalog_Inventory_Managestock e
      * @return $this
      */
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         if ($this->getValue() != $this->getOldValue()) {
             $this->_stockStatusModel->rebuild();

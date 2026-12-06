@@ -15,10 +15,8 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
 
     /**
      * Retrieve customer session model object
-     *
-     * @return Mage_Customer_Model_Session
      */
-    protected function _getSession()
+    protected function _getSession(): Mage_Customer_Model_Session
     {
         return Mage::getSingleton('customer/session');
     }
@@ -29,7 +27,7 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
      * Check customer authentication for some actions
      */
     #[\Override]
-    public function preDispatch()
+    public function preDispatch(): static
     {
         parent::preDispatch();
 
@@ -381,7 +379,7 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
      * @return $this
      * @throws Mage_Core_Exception
      */
-    protected function _successProcessRegistration(Mage_Customer_Model_Customer $customer)
+    protected function _successProcessRegistration(Mage_Customer_Model_Customer $customer): static
     {
         $session = $this->_getSession();
         $magicLinkMode = Mage::helper('customer')->getMagicLinkRegistrationMode();
@@ -436,28 +434,23 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
     /**
      * Add session error method
      *
-     * @param string|array $errors
+     * @param list<string> $errors
      */
-    protected function _addSessionError($errors): void
+    protected function _addSessionError(array $errors): void
     {
         $session = $this->_getSession();
         $session->setCustomerFormData($this->getRequest()->getPost());
-        if (is_array($errors)) {
-            foreach ($errors as $errorMessage) {
-                $session->addError($errorMessage);
-            }
-        } else {
-            $session->addError($this->__('Invalid customer data'));
+        foreach ($errors as $errorMessage) {
+            $session->addError($errorMessage);
         }
     }
 
     /**
      * Validate customer data and return errors if they are
      *
-     * @param Mage_Customer_Model_Customer $customer
-     * @return array
+     * @return list<string>
      */
-    protected function _getCustomerErrors($customer)
+    protected function _getCustomerErrors(Mage_Customer_Model_Customer $customer): array
     {
         $errors = [];
         $request = $this->getRequest();
@@ -482,9 +475,8 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
      * Get Customer Form Initialized Model
      *
      * @param Mage_Customer_Model_Customer $customer
-     * @return Mage_Customer_Model_Form
      */
-    protected function _getCustomerForm($customer)
+    protected function _getCustomerForm($customer): Mage_Customer_Model_Form
     {
         $customerForm = Mage::getModel('customer/form');
         $customerForm->setFormCode('customer_account_create');
@@ -495,10 +487,9 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
     /**
      * Gets customer address
      *
-     * @param Mage_Customer_Model_Customer $customer
-     * @return array $errors
+     * @return list<string>
      */
-    protected function _getErrorsOnCustomerAddress($customer)
+    protected function _getErrorsOnCustomerAddress(Mage_Customer_Model_Customer $customer): array
     {
         $errors = [];
         $address = Mage::getModel('customer/address')->setCustomer($customer);
@@ -524,11 +515,10 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
      * register() for a new account and confirm() for a confirmed account.
      *
      * @param bool $isJustConfirmed not used
-     * @return string
      * @throws Mage_Core_Model_Store_Exception
      * @throws Mage_Core_Exception
      */
-    protected function _welcomeCustomer(Mage_Customer_Model_Customer $customer, $isJustConfirmed = false)
+    protected function _welcomeCustomer(Mage_Customer_Model_Customer $customer, $isJustConfirmed = false): string
     {
         $this->_getSession()->addSuccess(
             $this->__('Thank you for registering with %s.', Mage::app()->getStore()->getFrontendName()),
@@ -639,11 +629,9 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
     /**
      * Get Url method
      *
-     * @param string $url
-     * @param array $params
-     * @return string
+     * @param array{_secure?: bool, email?: string} $params
      */
-    protected function _getUrl($url, $params = [])
+    protected function _getUrl(string $url, array $params = []): string
     {
         return Mage::getUrl($url, $params);
     }
@@ -1106,24 +1094,11 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
     }
 
     /**
-     * Filtering posted data. Converting localized data if needed
-     *
-     * @param array $data
-     * @return array
-     */
-    protected function _filterPostData($data)
-    {
-        $data = $this->_filterDates($data, ['dob']);
-        return $data;
-    }
-
-    /**
      * Check whether VAT ID validation is enabled
      *
      * @param Mage_Core_Model_Store|string|int $store
-     * @return bool
      */
-    protected function _isVatValidationEnabled($store = null)
+    protected function _isVatValidationEnabled($store = null): bool
     {
         /** @var Mage_Customer_Helper_Address $helper */
         $helper = Mage::helper('customer/address');
@@ -1133,9 +1108,9 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
     /**
      * Get restore password params.
      *
-     * @return array array ($customerId, $resetPasswordToken)
+     * @return array{int, string} the customer ID and the reset password token
      */
-    protected function _getRestorePasswordParameters(Mage_Customer_Model_Session $session)
+    protected function _getRestorePasswordParameters(Mage_Customer_Model_Session $session): array
     {
         return [
             (int) $session->getData(self::CUSTOMER_ID_SESSION_NAME),
@@ -1150,7 +1125,7 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
      * @param  string $resetPasswordLinkToken
      * @return $this
      */
-    protected function _saveRestorePasswordParameters($customerId, $resetPasswordLinkToken)
+    protected function _saveRestorePasswordParameters($customerId, $resetPasswordLinkToken): static
     {
         $this->_getSession()
             ->setData(self::CUSTOMER_ID_SESSION_NAME, $customerId)

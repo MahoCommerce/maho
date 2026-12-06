@@ -18,6 +18,9 @@ declare(strict_types=1);
  * @method Mage_CatalogIndex_Model_Resource_Indexer_Price _getResource()
  * @method Mage_CatalogIndex_Model_Resource_Indexer_Price getResource()
  */
+/**
+ * @phpstan-import-type IndexRow from Mage_CatalogIndex_Model_Indexer_Interface
+ */
 class Mage_CatalogIndex_Model_Indexer_Tierprice extends Mage_CatalogIndex_Model_Indexer_Abstract
 {
     /**
@@ -44,10 +47,10 @@ class Mage_CatalogIndex_Model_Indexer_Tierprice extends Mage_CatalogIndex_Model_
     }
 
     /**
-     * @return array
+     * @return list<IndexRow>
      */
     #[\Override]
-    public function createIndexData(Mage_Catalog_Model_Product $object, ?Mage_Eav_Model_Entity_Attribute_Abstract $attribute = null)
+    public function createIndexData(Mage_Catalog_Model_Product $object, ?Mage_Eav_Model_Entity_Attribute_Abstract $attribute = null): array
     {
         $data = [];
 
@@ -83,11 +86,8 @@ class Mage_CatalogIndex_Model_Indexer_Tierprice extends Mage_CatalogIndex_Model_
         return $result;
     }
 
-    /**
-     * @return bool
-     */
     #[\Override]
-    protected function _isAttributeIndexable(Mage_Eav_Model_Entity_Attribute_Abstract $attribute)
+    protected function _isAttributeIndexable(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): bool
     {
         if ($attribute->getAttributeCode() != 'tier_price') {
             return false;
@@ -97,10 +97,10 @@ class Mage_CatalogIndex_Model_Indexer_Tierprice extends Mage_CatalogIndex_Model_
     }
 
     /**
-     * @return array
+     * @return array{attribute_code: string}
      */
     #[\Override]
-    protected function _getIndexableAttributeConditions()
+    protected function _getIndexableAttributeConditions(): array
     {
         $conditions = [];
         $conditions['attribute_code'] = 'tier_price';

@@ -20,9 +20,9 @@ class Mage_Catalog_Block_Product_Compare_List extends Mage_Catalog_Block_Product
     /**
      * Compare Products comparable attributes cache
      *
-     * @var array|null
+     * @var array<string, Mage_Eav_Model_Entity_Attribute_Abstract>|null
      */
-    protected $_attributes;
+    protected ?array $_attributes = null;
 
     /**
      * Flag which allow/disallow to use link for as low as price
@@ -103,9 +103,9 @@ class Mage_Catalog_Block_Product_Compare_List extends Mage_Catalog_Block_Product
     /**
      * Retrieve Product Compare Attributes
      *
-     * @return Mage_Eav_Model_Entity_Attribute_Abstract[]
+     * @return array<string, Mage_Eav_Model_Entity_Attribute_Abstract>
      */
-    public function getAttributes()
+    public function getAttributes(): array
     {
         $this->_attributes ??= $this->getItems()->getComparableAttributes();
 
@@ -138,10 +138,8 @@ class Mage_Catalog_Block_Product_Compare_List extends Mage_Catalog_Block_Product
 
     /**
      * Retrieve Print URL
-     *
-     * @return string
      */
-    public function getPrintUrl()
+    public function getPrintUrl(): string
     {
         return $this->getUrl('*/*/*', ['_current' => true, 'print' => 1]);
     }
@@ -152,7 +150,7 @@ class Mage_Catalog_Block_Product_Compare_List extends Mage_Catalog_Block_Product
      * @param int $id
      * @return $this
      */
-    public function setCustomerId($id)
+    public function setCustomerId($id): static
     {
         $this->_customerId = $id;
         return $this;

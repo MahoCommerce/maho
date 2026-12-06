@@ -206,7 +206,7 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit extends Mage_Adminhtml_Block
      * @param bool $value
      * @return $this
      */
-    public function setEditMode($value = true)
+    public function setEditMode($value = true): static
     {
         $this->_editMode = (bool) $value;
         return $this;
@@ -247,10 +247,7 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit extends Mage_Adminhtml_Block
             ->toHtml();
     }
 
-    /**
-     * @return string
-     */
-    public function getJsTemplateName()
+    public function getJsTemplateName(): string
     {
         $templateCode = $this->getModel()->getTemplateCode();
         if ($templateCode === null) {
@@ -261,20 +258,16 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit extends Mage_Adminhtml_Block
 
     /**
      * Return action url for form
-     *
-     * @return string
      */
-    public function getSaveUrl()
+    public function getSaveUrl(): string
     {
         return $this->getUrl('*/*/save');
     }
 
     /**
      * Return preview action url for form
-     *
-     * @return string
      */
-    public function getPreviewUrl()
+    public function getPreviewUrl(): string
     {
         return $this->getUrl('*/*/preview');
     }
@@ -291,20 +284,16 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit extends Mage_Adminhtml_Block
 
     /**
      * Return delete url for customer group
-     *
-     * @return string
      */
-    public function getDeleteUrl()
+    public function getDeleteUrl(): string
     {
         return $this->getUrl('*/*/delete', ['id' => $this->getRequest()->getParam('id')]);
     }
 
     /**
      * Retrieve Save As Flag
-     *
-     * @return string
      */
-    public function getSaveAsFlag()
+    public function getSaveAsFlag(): string
     {
         return $this->getRequest()->getParam('_save_as_flag') ? '1' : '';
     }

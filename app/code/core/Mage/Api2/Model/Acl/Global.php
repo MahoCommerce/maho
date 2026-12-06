@@ -18,10 +18,9 @@ class Mage_Api2_Model_Acl_Global
      *
      * @param string $resourceType
      * @param string $operation
-     * @return bool
      * @throws Mage_Api2_Exception
      */
-    public function isAllowed(Mage_Api2_Model_Auth_User_Abstract $apiUser, $resourceType, $operation)
+    public function isAllowed(Mage_Api2_Model_Auth_User_Abstract $apiUser, $resourceType, $operation): bool
     {
         // skip user without role, e.g. Customer
         if ($apiUser->getRole() === null) {

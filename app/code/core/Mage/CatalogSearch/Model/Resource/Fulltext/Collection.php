@@ -8,16 +8,19 @@
  * @package Mage_CatalogSearch
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog_Model_Resource_Product_Collection
 {
     public const string RELEVANCE_ORDER_NAME = 'relevance';
 
     /**
-     * Found data
+     * Relevance of each found product, by product ID
      *
-     * @var array|null
+     * @var array<int|string, DbValue|float>|null
      */
-    protected $_foundData = null;
+    protected ?array $_foundData = null;
 
     /**
      * Sort order by relevance
@@ -56,7 +59,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog
      * @param string $query
      * @return $this
      */
-    public function addSearchFilter($query)
+    public function addSearchFilter($query): static
     {
         return $this;
     }
@@ -78,11 +81,9 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog
 
     /**
      * Get collection size
-     *
-     * @return int
      */
     #[\Override]
-    public function getSize()
+    public function getSize(): int
     {
         if (!$this->_isSearchFiltersApplied) {
             $this->_applySearchFilters();
@@ -96,7 +97,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog
      *
      * @return $this
      */
-    protected function _applySearchFilters()
+    protected function _applySearchFilters(): static
     {
         $foundIds = $this->getFoundIds();
         if (!empty($foundIds)) {
@@ -112,9 +113,9 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog
     /**
      * Get found products ids
      *
-     * @return array
+     * @return list<int>
      */
-    public function getFoundIds()
+    public function getFoundIds(): array
     {
         if (is_null($this->_foundData)) {
             /** @var Mage_CatalogSearch_Model_Fulltext $preparedResult */
@@ -125,7 +126,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog
         if (isset($this->_orders[self::RELEVANCE_ORDER_NAME])) {
             $this->_resortFoundDataByRelevance();
         }
-        return array_keys($this->_foundData);
+        return array_map(intval(...), array_keys($this->_foundData));
     }
 
     /**
@@ -133,7 +134,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog
      *
      * @return $this
      */
-    protected function _resortFoundDataByRelevance()
+    protected function _resortFoundDataByRelevance(): static
     {
         if (is_array($this->_foundData)) {
             $data = [];
@@ -161,7 +162,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog
      * @return $this
      */
     #[\Override]
-    public function setOrder($attribute, $dir = 'desc')
+    public function setOrder($attribute, $dir = 'desc'): static
     {
         if ($attribute == 'relevance') {
             $this->_relevanceSortOrder = ($dir == 'asc') ? SORT_ASC : SORT_DESC;
@@ -177,7 +178,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog
      *
      * @return $this
      */
-    protected function _addRelevanceSorting()
+    protected function _addRelevanceSorting(): static
     {
         $foundIds = $this->getFoundIds();
         if (!$foundIds) {
@@ -203,7 +204,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog
      *
      * @return $this
      */
-    public function setGeneralDefaultQuery()
+    public function setGeneralDefaultQuery(): static
     {
         return $this;
     }
@@ -214,7 +215,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog
      * @return $this
      */
     #[\Override]
-    protected function _renderOrders()
+    protected function _renderOrders(): static
     {
         if (!$this->_isOrdersRendered) {
             foreach ($this->_orders as $attribute => $direction) {

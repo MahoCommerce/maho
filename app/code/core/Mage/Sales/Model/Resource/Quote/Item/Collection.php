@@ -23,9 +23,9 @@ class Mage_Sales_Model_Resource_Quote_Item_Collection extends Mage_Core_Model_Re
     /**
      * Product Ids array
      *
-     * @var array
+     * @var list<int>
      */
-    protected $_productIds   = [];
+    protected array $_productIds = [];
 
     #[\Override]
     protected function _construct()
@@ -35,10 +35,8 @@ class Mage_Sales_Model_Resource_Quote_Item_Collection extends Mage_Core_Model_Re
 
     /**
      * Retrieve store Id (From Quote)
-     *
-     * @return int
      */
-    public function getStoreId()
+    public function getStoreId(): int
     {
         return (int) $this->_quote->getStoreId();
     }
@@ -49,7 +47,7 @@ class Mage_Sales_Model_Resource_Quote_Item_Collection extends Mage_Core_Model_Re
      * @param Mage_Sales_Model_Quote $quote
      * @return $this
      */
-    public function setQuote($quote)
+    public function setQuote($quote): static
     {
         $this->_quote = $quote;
         $quoteId      = $quote->getId();
@@ -72,7 +70,7 @@ class Mage_Sales_Model_Resource_Quote_Item_Collection extends Mage_Core_Model_Re
      * @param int $productId
      * @return $this
      */
-    public function resetJoinQuotes($quotesTableName, $productId = null)
+    public function resetJoinQuotes($quotesTableName, $productId = null): static
     {
         $this->getSelect()->reset()
             ->from(
@@ -96,7 +94,7 @@ class Mage_Sales_Model_Resource_Quote_Item_Collection extends Mage_Core_Model_Re
      * @return $this
      */
     #[\Override]
-    protected function _afterLoad()
+    protected function _afterLoad(): static
     {
         parent::_afterLoad();
 
@@ -127,7 +125,7 @@ class Mage_Sales_Model_Resource_Quote_Item_Collection extends Mage_Core_Model_Re
      *
      * @return $this
      */
-    protected function _assignOptions()
+    protected function _assignOptions(): static
     {
         $itemIds = array_keys($this->_items);
         /** @var Mage_Sales_Model_Resource_Quote_Item_Option_Collection $optionCollection */
@@ -149,7 +147,7 @@ class Mage_Sales_Model_Resource_Quote_Item_Collection extends Mage_Core_Model_Re
      *
      * @return $this
      */
-    protected function _assignProducts()
+    protected function _assignProducts(): static
     {
         \Maho\Profiler::start('QUOTE:' . __METHOD__);
         $productIds = [];

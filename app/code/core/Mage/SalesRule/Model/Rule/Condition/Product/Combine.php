@@ -10,6 +10,7 @@
 
 /**
  * @phpstan-import-type ChildSelectOption from Mage_Rule_Model_Condition_Abstract
+ * @phpstan-import-type SelectOption from Mage_Rule_Model_Condition_Abstract
  */
 class Mage_SalesRule_Model_Rule_Condition_Product_Combine extends Mage_Rule_Model_Condition_Combine
 {
@@ -29,16 +30,15 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Combine extends Mage_Rule_Mode
     public const string PRODUCT_ATTRIBUTES_TYPE_ISSET = 'product_attribute_isset';
 
     /**
-     * Products attributes info
-     * @var array|null
+     * Products attributes info, by condition group and by condition key
+     * @var array<string, array<string, SelectOption>>|null
      */
-    protected $_productAttributesInfo = null;
+    protected ?array $_productAttributesInfo = null;
 
     /**
      * Initialize and retrieve a helper instance
-     * @return Mage_Catalog_Helper_Data
      */
-    protected function _getHelper()
+    protected function _getHelper(): Mage_Catalog_Helper_Data
     {
         return Mage::helper('catalog');
     }
@@ -46,9 +46,8 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Combine extends Mage_Rule_Mode
     /**
      * Check whether the attribute is a quote item attribute
      * @param string $attributeCode
-     * @return bool
      */
-    protected function _getIsQuoteItemAttribute($attributeCode)
+    protected function _getIsQuoteItemAttribute($attributeCode): bool
     {
         return str_starts_with($attributeCode, 'quote_item_');
     }
@@ -62,7 +61,7 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Combine extends Mage_Rule_Mode
      *
      * @return $this
      */
-    protected function _addAttributeToConditionGroup($conditionType, $conditionModel, $attributeCode, $attributeLabel)
+    protected function _addAttributeToConditionGroup($conditionType, $conditionModel, $attributeCode, $attributeLabel): static
     {
         if (!array_key_exists($conditionType, $this->_productAttributesInfo)) {
             $this->_productAttributesInfo[$conditionType] = [];
@@ -80,11 +79,10 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Combine extends Mage_Rule_Mode
 
     /**
      * Retrieve a conditions by group_id
-     * @param string $conditionsGroup
      *
-     * @return array
+     * @return array<string, SelectOption>
      */
-    protected function _getAttributeConditions($conditionsGroup)
+    protected function _getAttributeConditions(string $conditionsGroup): array
     {
         $this->_initializeProductAttributesInfo();
         return array_key_exists($conditionsGroup, $this->_productAttributesInfo)
@@ -96,7 +94,7 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Combine extends Mage_Rule_Mode
      * CHeck whether the product attribute information exists and initialize it if missing
      * @return $this
      */
-    protected function _initializeProductAttributesInfo()
+    protected function _initializeProductAttributesInfo(): static
     {
         if (is_null($this->_productAttributesInfo)) {
             $this->_productAttributesInfo = [];
@@ -177,7 +175,7 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Combine extends Mage_Rule_Mode
      * @return $this
      */
     #[\Override]
-    public function collectValidatedAttributes($productCollection)
+    public function collectValidatedAttributes($productCollection): static
     {
         foreach ($this->getConditions() as $condition) {
             $condition->collectValidatedAttributes($productCollection);

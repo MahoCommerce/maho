@@ -35,10 +35,8 @@ class Mage_Customer_Block_Form_Register extends Mage_Directory_Block_Data
 
     /**
      * Retrieve form posting url
-     *
-     * @return string
      */
-    public function getPostActionUrl()
+    public function getPostActionUrl(): string
     {
         /** @var Mage_Customer_Helper_Data $helper */
         $helper = $this->helper('customer');
@@ -122,10 +120,8 @@ class Mage_Customer_Block_Form_Register extends Mage_Directory_Block_Data
 
     /**
      *  Newsletter module availability
-     *
-     *  @return bool
      */
-    public function isNewsletterEnabled()
+    public function isNewsletterEnabled(): bool
     {
         return $this->isModuleOutputEnabled('Mage_Newsletter');
     }
@@ -149,7 +145,7 @@ class Mage_Customer_Block_Form_Register extends Mage_Directory_Block_Data
      * @param string|null $scope
      * @return $this
      */
-    public function restoreSessionData(Mage_Customer_Model_Form $form, $scope = null)
+    public function restoreSessionData(Mage_Customer_Model_Form $form, $scope = null): static
     {
         if ($this->getFormData()->getCustomerData()) {
             $request = $form->prepareRequest($this->getFormData()->getData());
@@ -162,10 +158,8 @@ class Mage_Customer_Block_Form_Register extends Mage_Directory_Block_Data
 
     /**
      * Retrieve minimum length of customer password
-     *
-     * @return int
      */
-    public function getMinPasswordLength()
+    public function getMinPasswordLength(): int
     {
         return Mage::getModel('customer/customer')->getMinPasswordLength();
     }

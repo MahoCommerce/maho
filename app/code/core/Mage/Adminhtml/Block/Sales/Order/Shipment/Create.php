@@ -44,11 +44,8 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Create extends Mage_Adminhtml_Bl
         );
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getBackUrl()
+    public function getBackUrl(): string
     {
         return $this->getUrl('*/sales_order/view', ['order_id' => $this->getShipment()->getOrderId()]);
     }

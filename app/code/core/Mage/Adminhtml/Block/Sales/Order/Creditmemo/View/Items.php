@@ -12,11 +12,9 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_View_Items extends Mage_Adminh
 {
     /**
      * Retrieve invoice order
-     *
-     * @return Mage_Sales_Model_Order
      */
     #[\Override]
-    public function getOrder()
+    public function getOrder(): Mage_Sales_Model_Order
     {
         return $this->getCreditmemo()->getOrder();
     }
@@ -35,9 +33,9 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_View_Items extends Mage_Adminh
     /**
      * Retrieve order totals block settings
      *
-     * @return array
+     * @return array{grand_total_title: string}
      */
-    public function getOrderTotalData()
+    public function getOrderTotalData(): array
     {
         return [
             'grand_total_title' => Mage::helper('sales')->__('Total Refund'),

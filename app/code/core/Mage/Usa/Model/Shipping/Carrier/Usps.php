@@ -8,6 +8,12 @@
  * @package Mage_Usa
  */
 
+/**
+ * @phpstan-import-type ContainerFilter from Mage_Usa_Model_Shipping_Carrier_Abstract
+ * @phpstan-import-type UspsRequest from Mage_Usa_Model_Shipping_Carrier_Usps_RestClient
+ * @phpstan-import-type UspsResponse from Mage_Usa_Model_Shipping_Carrier_Usps_RestClient
+ * @phpstan-import-type UspsTrackingEvent from Mage_Usa_Model_Shipping_Carrier_Usps_RestClient
+ */
 class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carrier_Abstract implements Mage_Shipping_Model_Carrier_Interface
 {
     /**
@@ -93,7 +99,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
     /**
      * Container types that could be customized for USPS carrier
      *
-     * @var array
+     * @var list<string>
      */
     #[\Override]
     protected $_customizableContainerTypes = ['VARIABLE', 'RECTANGULAR', 'NONRECTANGULAR'];
@@ -124,7 +130,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
      *
      * @return $this
      */
-    public function setRequest(Mage_Shipping_Model_Rate_Request $request)
+    public function setRequest(Mage_Shipping_Model_Rate_Request $request): static
     {
         $this->_request = $request;
 
@@ -255,11 +261,9 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
 
     /**
      * Get quotes
-     *
-     * @return Mage_Shipping_Model_Rate_Result
      */
     #[\Override]
-    protected function _getQuotes()
+    protected function _getQuotes(): \Mage_Shipping_Model_Rate_Result
     {
         return $this->_getRestQuotes();
     }
@@ -278,7 +282,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
         }
 
         // The setting keeps the merchant spelling ("lbs", "kgs"); the library expects an alias.
-        $sourceUnit = Mage_Core_Model_Locale::getStoreWeightUnit();
+        $sourceUnit = Mage_Core_Model_Locale::getStoreWeightUnit($this->getStore());
 
         // Not configured, unrecognized, or already in pounds: return as-is
         if ($sourceUnit === '' || $sourceUnit === Mage_Core_Model_Locale::WEIGHT_POUND) {
@@ -465,6 +469,8 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
     /**
      * Build Shipping Options API request (for both domestic and international)
      * Uses mailClass: 'ALL' to get all available services in a single API call
+     *
+     * @return UspsRequest
      */
     protected function buildShippingOptionsRequest(Maho\DataObject $r): array
     {
@@ -576,6 +582,8 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
 
     /**
      * Parse REST API response
+     *
+     * @param UspsResponse $response
      */
     protected function _parseRestResponse(array $response): Mage_Shipping_Model_Rate_Result
     {
@@ -1068,6 +1076,8 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
 
     /**
      * Get tracking using REST API
+     *
+     * @param array<string> $trackingData The tracking numbers
      */
     protected function _getRestTracking(array $trackingData): void
     {
@@ -1086,6 +1096,8 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
 
     /**
      * Parse REST tracking response with detailed events
+     *
+     * @param UspsResponse $response
      */
     protected function _parseRestTrackingResponse(string $trackingValue, array $response): void
     {
@@ -1133,9 +1145,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
                 ];
             }
 
-            if (!empty($progressDetail)) {
-                $tracking->setProgressdetail($progressDetail);
-            }
+            $tracking->setProgressdetail($progressDetail);
 
             $this->_result->append($tracking);
         } else {
@@ -1150,6 +1160,8 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
 
     /**
      * Format tracking event location
+     *
+     * @param UspsTrackingEvent $event
      */
     protected function formatTrackingLocation(array $event): string
     {
@@ -1201,15 +1213,15 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
     /**
      * Get allowed shipping methods
      *
-     * @return array
+     * @return array<string, string>
      */
     #[\Override]
-    public function getAllowedMethods()
+    public function getAllowedMethods(): array
     {
         $allowed = explode(',', $this->getConfigData('allowed_methods'));
         $arr = [];
         foreach ($allowed as $k) {
-            $arr[$k] = $this->getCodeValue('method', $k);
+            $arr[$k] = (string) $this->getCodeValue('method', $k);
         }
         return $arr;
     }
@@ -1221,7 +1233,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
      * @param string $countryId
      * @return string|false
      */
-    protected function _getCountryName($countryId)
+    protected function _getCountryName($countryId): string|false
     {
         $countries = [
             'AD' => 'Andorra',
@@ -1455,9 +1467,8 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
      * Clean service name from unsupported strings and characters
      *
      * @param  string $name
-     * @return string
      */
-    protected function _filterServiceName($name)
+    protected function _filterServiceName($name): string
     {
         $name = (string) preg_replace(
             ['~<[^/!][^>]+>.*</[^>]+>~sU', '~\<!--.*--\>~isU', '~<[^>]+>~is'],
@@ -1472,11 +1483,10 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
     /**
      * Do shipment request via REST API v3
      *
-     * @return \Maho\DataObject
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    protected function _doShipmentRequest(\Maho\DataObject $request)
+    protected function _doShipmentRequest(\Maho\DataObject $request): \Maho\DataObject
     {
         $result = new \Maho\DataObject();
 
@@ -1563,6 +1573,8 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
 
     /**
      * Build domestic label request data
+     *
+     * @return UspsRequest
      */
     protected function buildDomesticLabelRequest(\Maho\DataObject $request): array
     {
@@ -1648,6 +1660,8 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
 
     /**
      * Build international label request data
+     *
+     * @return UspsRequest
      */
     protected function buildInternationalLabelRequest(\Maho\DataObject $request): array
     {
@@ -1725,6 +1739,8 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
 
     /**
      * Build customs items for international shipments
+     *
+     * @return list<array{description: string, quantity: int, value: float, weight: float, originCountry: string, tariffNumber: string}>
      */
     protected function buildCustomsItems(\Maho\DataObject $request): array
     {
@@ -1760,6 +1776,8 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
 
     /**
      * Get extra services (like delivery confirmation)
+     *
+     * @return list<int>
      */
     protected function getExtraServices(\Maho\DataObject $request): array
     {
@@ -1775,6 +1793,8 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
 
     /**
      * Process label response from API
+     *
+     * @param UspsResponse $response
      */
     protected function processLabelResponse(\Maho\DataObject $result, array $response): void
     {
@@ -1805,10 +1825,10 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
     /**
      * Return container types of carrier
      *
-     * @return array
+     * @return array<int|string, string> the labels of the container types, by container code
      */
     #[\Override]
-    public function getContainerTypes(?\Maho\DataObject $params = null)
+    public function getContainerTypes(?\Maho\DataObject $params = null): array
     {
         if (is_null($params)) {
             return $this->_getAllowedContainers();
@@ -1818,6 +1838,8 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
 
     /**
      * Return all container types of carrier
+     *
+     * @return array<int|string, string> the labels of the container types, by container code
      */
     #[\Override]
     public function getContainerTypesAll(): array
@@ -1827,6 +1849,8 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
 
     /**
      * Return structured data of containers witch related with shipping methods
+     *
+     * @return array<int|string, ContainerFilter> the containers of each group of shipping methods
      */
     #[\Override]
     public function getContainerTypesFilter(): array
@@ -1837,10 +1861,10 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
     /**
      * Return delivery confirmation types of carrier
      *
-     * @return array
+     * @return array<int|string, string> the labels of the delivery confirmation types, by type code
      */
     #[\Override]
-    public function getDeliveryConfirmationTypes(?\Maho\DataObject $params = null)
+    public function getDeliveryConfirmationTypes(?\Maho\DataObject $params = null): array
     {
         if ($params == null) {
             return [];
@@ -1856,10 +1880,9 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
      * Check whether girth is allowed for the USPS
      *
      * @param null|string $countyDest
-     * @return bool
      */
     #[\Override]
-    public function isGirthAllowed($countyDest = null)
+    public function isGirthAllowed($countyDest = null): bool
     {
         return $this->_isUSCountry($countyDest) ? false : true;
     }
@@ -1867,10 +1890,10 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
     /**
      * Return content types of package
      *
-     * @return array
+     * @return array<string, string>
      */
     #[\Override]
-    public function getContentTypes(\Maho\DataObject $params)
+    public function getContentTypes(\Maho\DataObject $params): array
     {
         $countryShipper     = $params->getCountryShipper();
         $countryRecipient   = $params->getCountryRecipient();
@@ -1893,11 +1916,9 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
     /**
      * Parse zip from string to zip5-zip4
      *
-     * @param string $zipString
-     * @param bool $returnFull
-     * @return array
+     * @return array{string, string}
      */
-    protected function _parseZip($zipString, $returnFull = false)
+    protected function _parseZip(string $zipString, bool $returnFull = false): array
     {
         $zip4 = '';
         $zip5 = '';

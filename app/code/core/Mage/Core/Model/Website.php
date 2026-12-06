@@ -44,23 +44,23 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
     /**
      * Cache configuration array
      *
-     * @var array
+     * @var array<string, string|array<string, Mage_Core_Model_Config_Element>>
      */
-    protected $_configCache = [];
+    protected array $_configCache = [];
 
     /**
      * Website Group Coleection array
      *
-     * @var array|null
+     * @var array<int, Mage_Core_Model_Store_Group>|null
      */
-    protected $_groups;
+    protected ?array $_groups = null;
 
     /**
      * Website group ids array
      *
-     * @var array
+     * @var array<int, int>
      */
-    protected $_groupIds = [];
+    protected array $_groupIds = [];
 
     /**
      * The number of groups in a website
@@ -72,23 +72,23 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
     /**
      * Website Store collection array
      *
-     * @var array|null
+     * @var array<int, Mage_Core_Model_Store>|null
      */
-    protected $_stores;
+    protected ?array $_stores = null;
 
     /**
      * Website store ids array
      *
-     * @var array
+     * @var array<int, int>
      */
-    protected $_storeIds = [];
+    protected array $_storeIds = [];
 
     /**
      * Website store codes array
      *
-     * @var array
+     * @var array<int, string>
      */
-    protected $_storeCodes = [];
+    protected array $_storeCodes = [];
 
     /**
      * The number of stores in a website
@@ -118,10 +118,7 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
      */
     protected $_isCanDelete;
 
-    /**
-     * @var bool
-     */
-    private $_isReadOnly = false;
+    private bool $_isReadOnly = false;
 
     /**
      * init model
@@ -146,9 +143,8 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
      * Load website configuration
      *
      * @param   string $code
-     * @return  Mage_Core_Model_Website
      */
-    public function loadConfig($code)
+    public function loadConfig($code): static
     {
         if (!Mage::getConfig()->getNode('websites')) {
             return $this;
@@ -206,7 +202,7 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
         $this->_groups = [];
         $this->_groupsCount = 0;
         foreach ($this->getGroupCollection() as $group) {
-            $groupId = $group->getId();
+            $groupId = (int) $group->getId();
             $this->_groups[$groupId] = $group;
             $this->_groupIds[$groupId] = $groupId;
             if ($this->getDefaultGroupId() == $groupId) {
@@ -219,15 +215,14 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
     /**
      * Set website groups
      *
-     * @param array $groups
-     * @return $this
+     * @param array<Mage_Core_Model_Store_Group> $groups
      */
-    public function setGroups($groups)
+    public function setGroups(array $groups): static
     {
         $this->_groups = [];
         $this->_groupsCount = 0;
         foreach ($groups as $group) {
-            $groupId = $group->getId();
+            $groupId = (int) $group->getId();
             $this->_groups[$groupId] = $group;
             $this->_groupIds[$groupId] = $groupId;
             if ($this->getDefaultGroupId() == $groupId) {
@@ -247,7 +242,7 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
     {
         return Mage::getModel('core/store_group')
             ->getCollection()
-            ->addWebsiteFilter($this->getId());
+            ->addWebsiteFilter($this->getWebsiteId() ?? []);
     }
 
     /**
@@ -255,7 +250,7 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
      *
      * @return Mage_Core_Model_Store_Group[]
      */
-    public function getGroups()
+    public function getGroups(): ?array
     {
         if (is_null($this->_groups)) {
             $this->_loadGroups();
@@ -266,9 +261,9 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
     /**
      * Retrieve website group ids
      *
-     * @return array
+     * @return array<int, int>
      */
-    public function getGroupIds()
+    public function getGroupIds(): array
     {
         if (is_null($this->_groups)) {
             $this->_loadGroups();
@@ -327,9 +322,9 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
     /**
      * Set website stores
      *
-     * @param array $stores
+     * @param array<Mage_Core_Model_Store> $stores
      */
-    public function setStores($stores): void
+    public function setStores(array $stores): void
     {
         $this->_stores = [];
         $this->_storesCount = 0;
@@ -354,7 +349,7 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
     {
         return Mage::getModel('core/store')
             ->getCollection()
-            ->addWebsiteFilter($this->getId());
+            ->addWebsiteFilter($this->getWebsiteId() ?? []);
     }
 
     /**
@@ -362,7 +357,7 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
      *
      * @return Mage_Core_Model_Store[]
      */
-    public function getStores()
+    public function getStores(): ?array
     {
         if (is_null($this->_stores)) {
             $this->_loadStores();
@@ -373,9 +368,9 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
     /**
      * Retrieve website store ids
      *
-     * @return array
+     * @return array<int, int>
      */
-    public function getStoreIds()
+    public function getStoreIds(): array
     {
         if (is_null($this->_stores)) {
             $this->_loadStores();
@@ -386,9 +381,9 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
     /**
      * Retrieve website store codes
      *
-     * @return array
+     * @return array<int, string>
      */
-    public function getStoreCodes()
+    public function getStoreCodes(): array
     {
         if (is_null($this->_stores)) {
             $this->_loadStores();
@@ -426,10 +421,8 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve unique website-group-store key for collection with groups and stores
-     *
-     * @return string
      */
-    public function getWebsiteGroupStore()
+    public function getWebsiteGroupStore(): string
     {
         return implode('-', [$this->getWebsiteId(), $this->getGroupId(), $this->getStoreId()]);
     }
@@ -463,7 +456,7 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _afterDelete()
+    protected function _afterDelete(): static
     {
         Mage::app()->clearWebsiteCache($this->getId());
 
@@ -474,10 +467,8 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve website base currency code
-     *
-     * @return string
      */
-    public function getBaseCurrencyCode()
+    public function getBaseCurrencyCode(): string
     {
         if ($this->getConfig(Mage_Core_Model_Store::XML_PATH_PRICE_SCOPE)
             == Mage_Core_Model_Store::PRICE_SCOPE_GLOBAL
@@ -534,9 +525,8 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
      * Get/Set isReadOnly flag
      *
      * @param bool $value
-     * @return bool
      */
-    public function isReadOnly($value = null)
+    public function isReadOnly($value = null): bool
     {
         if ($value !== null) {
             $this->_isReadOnly = (bool) $value;

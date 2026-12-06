@@ -14,11 +14,9 @@ class Mage_Wishlist_Block_Customer_Wishlist_Item_Column_Comment extends Mage_Wis
 {
     /**
      * Retrieve column javascript code
-     *
-     * @return string
      */
     #[\Override]
-    public function getJs()
+    public function getJs(): string
     {
         /** @var Mage_Wishlist_Helper_Data $helper */
         $helper = $this->helper('wishlist');

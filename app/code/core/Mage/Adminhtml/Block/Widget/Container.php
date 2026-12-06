@@ -8,6 +8,15 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * The settings of a button of a container, with the attributes of the button and these keys.
+ * - onclick, on_click: the JavaScript of the click
+ * - element_name: the name of the button block in the layout
+ * - before_html, after_html: the HTML around the button
+ * - area: the area of the container that shows the button, such as header or footer
+ * - level: the group of the button. The container shows the buttons group by group.
+ * @phpstan-type ButtonData array{label?: string, title?: string, onclick?: string, on_click?: string, class?: string, id?: string, name?: string, element_name?: string, type?: string, style?: string, value?: string, disabled?: bool, aria_labelledby?: string, before_html?: string, after_html?: string, area?: string|null, sort_order?: int, level?: int}
+ */
 class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Template
 {
     /**
@@ -18,11 +27,11 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
     protected $_controller = 'empty';
 
     /**
-     * Array of buttons
+     * The data of each button, by level and by button ID. updateButton() can write any key.
      *
-     * @var array
+     * @var array<int, array<string, array<string, string|int|bool|null>>>
      */
-    protected $_buttons = [
+    protected array $_buttons = [
         -1  => [],
         0   => [],
         1   => [],
@@ -38,14 +47,10 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
     /**
      * Add a button
      *
-     * @param string $id
-     * @param array $data
-     * @param int $level
-     * @param int $sortOrder
+     * @param ButtonData $data
      * @param string|null $area area, that button should be displayed in ('header', 'footer', null)
-     * @return $this
      */
-    protected function _addButton($id, $data, $level = 0, $sortOrder = 0, $area = 'header')
+    protected function _addButton(string $id, array $data, int $level = 0, int $sortOrder = 0, ?string $area = 'header'): static
     {
         $this->_buttons[$level] ??= [];
         $this->_buttons[$level][$id] = $data;
@@ -61,14 +66,10 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
     /**
      * Public wrapper for protected _addButton method
      *
-     * @param string $id
-     * @param array $data
-     * @param int $level
-     * @param int $sortOrder
+     * @param ButtonData $data
      * @param string|null $area area, that button should be displayed in ('header', 'footer', null)
-     * @return $this
      */
-    public function addButton($id, $data, $level = 0, $sortOrder = 0, $area = 'header')
+    public function addButton(string $id, array $data, int $level = 0, int $sortOrder = 0, ?string $area = 'header'): static
     {
         return $this->_addButton($id, $data, $level, $sortOrder, $area);
     }
@@ -79,7 +80,7 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
      * @param string $id
      * @return $this
      */
-    protected function _removeButton($id)
+    protected function _removeButton($id): static
     {
         foreach ($this->_buttons as $level => $buttons) {
             if (isset($buttons[$id])) {
@@ -95,7 +96,7 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
      * @param string $id
      * @return $this
      */
-    public function removeButton($id)
+    public function removeButton($id): static
     {
         return $this->_removeButton($id);
     }
@@ -108,7 +109,7 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
      * @param mixed $data
      * @return $this
      */
-    protected function _updateButton($id, $key, $data)
+    protected function _updateButton($id, $key, $data): static
     {
         foreach ($this->_buttons as $level => $buttons) {
             if (isset($buttons[$id])) {
@@ -139,7 +140,7 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
      * @param mixed $data
      * @return $this
      */
-    public function updateButton($id, $key, $data)
+    public function updateButton($id, $key, $data): static
     {
         return $this->_updateButton($id, $key, $data);
     }
@@ -160,9 +161,8 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
      * Prepare block id for button's id
      *
      * @param string $id
-     * @return string
      */
-    protected function _prepareButtonBlockId($id)
+    protected function _prepareButtonBlockId($id): string
     {
         return $id . '_button';
     }
@@ -231,30 +231,24 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
 
     /**
      * Get header CSS class
-     *
-     * @return string
      */
-    public function getHeaderCssClass()
+    public function getHeaderCssClass(): string
     {
         return 'head-' . strtr($this->_controller, '_', '-');
     }
 
     /**
      * Get header HTML
-     *
-     * @return string
      */
-    public function getHeaderHtml()
+    public function getHeaderHtml(): string
     {
         return '<h3 class="' . $this->getHeaderCssClass() . '">' . $this->getHeaderText() . '</h3>';
     }
 
     /**
      * Check if there's anything to display in footer
-     *
-     * @return bool
      */
-    public function hasFooterButtons()
+    public function hasFooterButtons(): bool
     {
         foreach ($this->_buttons as $buttons) {
             foreach ($buttons as $data) {

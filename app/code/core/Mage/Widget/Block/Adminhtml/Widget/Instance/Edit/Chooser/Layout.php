@@ -15,14 +15,15 @@ declare(strict_types=1);
  */
 class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Layout extends Mage_Adminhtml_Block_Widget
 {
+    /** @var array<string, string> */
     protected array $_layoutHandles = [];
 
     /**
      * layout handles wildcar patterns
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_layoutHandlePatterns = [
+    protected array $_layoutHandlePatterns = [
         '^default$',
         '^catalog_category_*',
         '^catalog_product_*',
@@ -35,7 +36,7 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Layout extends Ma
      * @param string $pattern
      * @return $this
      */
-    public function addLayoutHandlePattern($pattern)
+    public function addLayoutHandlePattern($pattern): static
     {
         $this->_layoutHandlePatterns[] = $pattern;
         return $this;
@@ -44,9 +45,9 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Layout extends Ma
     /**
      * Getter
      *
-     * @return array
+     * @return list<string>
      */
-    public function getLayoutHandlePatterns()
+    public function getLayoutHandlePatterns(): array
     {
         return $this->_layoutHandlePatterns;
     }
@@ -93,11 +94,9 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Layout extends Ma
 
     /**
      * Prepare html output
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         $selectBlock = $this->getLayout()->createBlock('core/html_select')
             ->setName($this->getSelectName())
@@ -116,12 +115,9 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Layout extends Ma
     /**
      * Retrieve layout handles
      *
-     * @param string $area
-     * @param string $package
-     * @param string $theme
-     * @return array
+     * @return array<string, string>
      */
-    public function getLayoutHandles($area, $package, $theme)
+    public function getLayoutHandles(string $area, string $package, string $theme): array
     {
         if (empty($this->_layoutHandles)) {
             /** @var Mage_Core_Model_Layout_Update $update */
@@ -157,9 +153,8 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Layout extends Ma
      * Check if given layout handle allowed (do not match not allowed patterns)
      *
      * @param string $layoutHandle
-     * @return bool
      */
-    protected function _filterLayoutHandle($layoutHandle)
+    protected function _filterLayoutHandle($layoutHandle): bool
     {
         $wildCard = '/(' . implode(')|(', $this->getLayoutHandlePatterns()) . ')/';
         if (preg_match($wildCard, $layoutHandle)) {

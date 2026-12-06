@@ -51,11 +51,9 @@ class Mage_ImportExport_Model_Import_Adapter_Csv extends Mage_ImportExport_Model
 
     /**
      * Method called as last step of object instance creation. Can be overridden in child classes.
-     *
-     * @return Mage_ImportExport_Model_Import_Adapter_Abstract
      */
     #[\Override]
-    protected function _init()
+    protected function _init(): static
     {
         $this->_fileHandler = fopen($this->_source, 'r');
         $this->rewind();
@@ -69,7 +67,7 @@ class Mage_ImportExport_Model_Import_Adapter_Csv extends Mage_ImportExport_Model
      */
     #[\ReturnTypeWillChange]
     #[\Override]
-    public function next()
+    public function next(): void
     {
         $this->_currentRow = fgetcsv($this->_fileHandler, 0, $this->_delimiter, $this->_enclosure, $this->_escape);
         $this->_currentKey = $this->_currentRow ? $this->_currentKey + 1 : null;
@@ -82,11 +80,12 @@ class Mage_ImportExport_Model_Import_Adapter_Csv extends Mage_ImportExport_Model
      */
     #[\ReturnTypeWillChange]
     #[\Override]
-    public function rewind()
+    public function rewind(): void
     {
         // rewind resource, reset column names, read first row as current
         rewind($this->_fileHandler);
-        $this->_colNames = fgetcsv($this->_fileHandler, 0, $this->_delimiter, $this->_enclosure, $this->_escape);
+        $colNames = fgetcsv($this->_fileHandler, 0, $this->_delimiter, $this->_enclosure, $this->_escape);
+        $this->_colNames = $colNames === false ? [] : array_map(strval(...), $colNames);
         $this->_currentRow = fgetcsv($this->_fileHandler, 0, $this->_delimiter, $this->_enclosure, $this->_escape);
 
         if ($this->_currentRow) {
@@ -99,11 +98,10 @@ class Mage_ImportExport_Model_Import_Adapter_Csv extends Mage_ImportExport_Model
      *
      * @param int $position The position to seek to.
      * @throws OutOfBoundsException
-     * @return void
      */
     #[\ReturnTypeWillChange]
     #[\Override]
-    public function seek($position)
+    public function seek($position): void
     {
         if ($position != $this->_currentKey) {
             if ($position == 0) {

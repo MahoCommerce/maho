@@ -185,13 +185,13 @@ function salesGroupByApi2OrderResource(): Mage_Sales_Model_Api2_Order
 {
     return new class extends Mage_Sales_Model_Api2_Order {
         #[\Override]
-        public function _isTaxNameAllowed()
+        public function _isTaxNameAllowed(): bool
         {
             return true;
         }
 
         #[\Override]
-        public function _isTaxRateAllowed()
+        public function _isTaxRateAllowed(): bool
         {
             return true;
         }

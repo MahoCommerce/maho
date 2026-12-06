@@ -19,20 +19,20 @@ class ServiceOrderAdapterTestRewrite extends Mage_Sales_Model_Service_Order
     public static array $calls = [];
 
     #[\Override]
-    public function prepareInvoice($qtys = [])
+    public function prepareInvoice($qtys = []): Mage_Sales_Model_Order_Invoice
     {
         self::$calls[] = 'prepareInvoice';
         return parent::prepareInvoice($qtys);
     }
 
     #[\Override]
-    protected function _canShipItem($item, $qtys = [])
+    protected function _canShipItem($item, $qtys = []): bool
     {
         return $item->getSku() !== 'adapter-a' && parent::_canShipItem($item, $qtys);
     }
 
     #[\Override]
-    protected function _canRefundItem($item, $qtys = [], $invoiceQtysRefundLimits = [])
+    protected function _canRefundItem($item, $qtys = [], $invoiceQtysRefundLimits = []): bool
     {
         return $item->getSku() !== 'adapter-a' && parent::_canRefundItem($item, $qtys, $invoiceQtysRefundLimits);
     }

@@ -11,11 +11,11 @@
 class Mage_Admin_Helper_Block extends Mage_Core_Helper_Abstract
 {
     /**
-     * Types cache
+     * Types cache, by block type
      *
-     * @var array
+     * @var array<string, int>
      */
-    protected $_allowedTypes;
+    protected array $_allowedTypes;
 
     public function __construct()
     {
@@ -24,11 +24,9 @@ class Mage_Admin_Helper_Block extends Mage_Core_Helper_Abstract
 
     /**
      * Return true when $type is on the allowlist and the layout validator accepts a block of $type.
-     *
      * @param string $type
-     * @return bool
      */
-    public function isTypeAllowed($type)
+    public function isTypeAllowed($type): bool
     {
         return is_string($type) && isset($this->_allowedTypes[$type])
             && !Mage::getSingleton('core/layout_validator')->isBlockTypeDisallowed($type);
@@ -37,9 +35,9 @@ class Mage_Admin_Helper_Block extends Mage_Core_Helper_Abstract
     /**
      *  Get disallowed names for block
      *
-     * @return array
+     * @return list<string>
      */
-    public function getDisallowedBlockNames()
+    public function getDisallowedBlockNames(): array
     {
         return Mage::getResourceModel('admin/block')->getDisallowedBlockNames();
     }

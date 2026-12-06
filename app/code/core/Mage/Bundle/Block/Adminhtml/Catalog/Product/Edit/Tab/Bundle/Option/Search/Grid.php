@@ -145,37 +145,38 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option_Search_
     }
 
     /**
-     * @return string
      * @throws Exception
      */
     #[\Override]
-    public function getGridUrl()
+    public function getGridUrl(): string
     {
         return $this->getUrl('*/bundle_selection/grid', ['index' => $this->getIndex(), 'productss' => implode(',', $this->_getProducts())]);
     }
 
     /**
-     * @return array
-     * @throws Exception
+     * Return the IDs of the products that the request marks as selected.
+     *
+     * @return list<int>
      */
-    protected function _getSelectedProducts()
+    protected function _getSelectedProducts(): array
     {
-        return $this->getRequest()->getPost('selected_products', []);
+        $products = $this->getRequest()->getPost('selected_products');
+        return is_array($products) ? array_values(array_map(intval(...), $products)) : [];
     }
 
     /**
-     * @return array
-     * @throws Exception
+     * Return the IDs of the products that the option already has. The grid does not show these products.
+     *
+     * @return list<int>
      */
-    protected function _getProducts()
+    protected function _getProducts(): array
     {
-        if ($products = $this->getRequest()->getPost('products')) {
-            return $products;
+        $products = $this->getRequest()->getPost('products');
+        if (!is_array($products) || $products === []) {
+            $param = $this->getRequest()->getParam('productss');
+            $products = is_string($param) ? explode(',', $param) : [];
         }
-        if ($productss = $this->getRequest()->getParam('productss')) {
-            return explode(',', $productss);
-        }
-        return [];
+        return array_values(array_filter(array_map(intval(...), $products), fn(int $id): bool => $id !== 0));
     }
 
     /**
@@ -190,9 +191,9 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option_Search_
     /**
      * Retrieve array of allowed product types for bundle selection product
      *
-     * @return array
+     * @return list<string>
      */
-    public function getAllowedSelectionTypes()
+    public function getAllowedSelectionTypes(): array
     {
         return Mage::helper('bundle')->getAllowedSelectionTypes();
     }

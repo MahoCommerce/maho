@@ -1,6 +1,7 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2022-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -18,10 +19,8 @@ abstract class Mage_Downloadable_Model_Sales_Order_Pdf_Items_Abstract extends Ma
 
     /**
      * Return Purchased link for order item
-     *
-     * @return Mage_Downloadable_Model_Link_Purchased
      */
-    public function getLinks()
+    public function getLinks(): Mage_Downloadable_Model_Link_Purchased
     {
         $this->_purchasedLinks = Mage::getModel('downloadable/link_purchased')
             ->load($this->getOrder()->getId(), 'order_id');

@@ -146,20 +146,17 @@ class Maho_ShippingBridge_Model_Carrier extends Mage_Shipping_Model_Carrier_Abst
      * @return array<string, string>
      */
     #[\Override]
-    public function getAllowedMethods()
+    public function getAllowedMethods(): array
     {
         if ($this->_lastMethods) {
             return $this->_lastMethods;
         }
 
-        return ['shippingbridge' => $this->getConfigData('title')];
+        return ['shippingbridge' => (string) $this->getConfigData('title')];
     }
 
-    /**
-     * @return bool
-     */
     #[\Override]
-    public function isTrackingAvailable()
+    public function isTrackingAvailable(): bool
     {
         return true;
     }

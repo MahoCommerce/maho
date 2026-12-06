@@ -13,9 +13,9 @@ class Mage_Wishlist_Block_Customer_Sharing extends Mage_Core_Block_Template
     /**
      * Entered Data cache
      *
-     * @var array|null
+     * @var array<int|string, string>|null
      */
-    protected $_enteredData = null;
+    protected ?array $_enteredData = null;
 
     /**
      * Prepare Global Layout
@@ -23,7 +23,7 @@ class Mage_Wishlist_Block_Customer_Sharing extends Mage_Core_Block_Template
      * @return $this
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $headBlock = $this->getLayout()->getBlock('head');
         if ($headBlock) {
@@ -34,10 +34,8 @@ class Mage_Wishlist_Block_Customer_Sharing extends Mage_Core_Block_Template
 
     /**
      * Retrieve Send Form Action URL
-     *
-     * @return string
      */
-    public function getSendUrl()
+    public function getSendUrl(): string
     {
         return $this->getUrl('*/*/send');
     }
@@ -61,10 +59,8 @@ class Mage_Wishlist_Block_Customer_Sharing extends Mage_Core_Block_Template
 
     /**
      * Retrieve back button url
-     *
-     * @return string
      */
-    public function getBackUrl()
+    public function getBackUrl(): string
     {
         return $this->getUrl('*/*/index');
     }

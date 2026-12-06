@@ -13,13 +13,13 @@ uses(Tests\MahoFrontendTestCase::class);
 final class LayerStateSwatchTest_DataHelper extends Mage_ConfigurableSwatches_Helper_Data
 {
     #[\Override]
-    public function isEnabled()
+    public function isEnabled(): bool
     {
         return true;
     }
 
     #[\Override]
-    public function attrIsSwatchType($attr)
+    public function attrIsSwatchType($attr): bool
     {
         return true;
     }

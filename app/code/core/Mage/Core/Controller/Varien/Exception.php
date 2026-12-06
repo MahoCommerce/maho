@@ -10,25 +10,29 @@
 
 declare(strict_types=1);
 
+/**
+ * @phpstan-type ResultFlag array{string, string, bool}
+ * @phpstan-type ForwardParams array{string, ?string, ?string, array<string, string>}
+ * @phpstan-type RedirectParams array{string, array<string, mixed>}
+ */
 class Mage_Core_Controller_Varien_Exception extends Exception
 {
     public const string RESULT_FORWARD  = '_forward';
     public const string RESULT_REDIRECT = '_redirect';
 
     protected ?string $_resultCallback = null;
+    /** @var ForwardParams|RedirectParams|array{} */
     protected array $_resultCallbackParams = [];
     protected string $_defaultActionName    = 'noroute';
+    /** @var list<ResultFlag> */
     protected array $_flags                = [];
 
     /**
      * Prepare data for forwarding action
      *
-     * @param string $actionName
-     * @param string $controllerName
-     * @param string $moduleName
-     * @return $this
+     * @param array<string, string> $params
      */
-    public function prepareForward($actionName = null, $controllerName = null, $moduleName = null, array $params = [])
+    public function prepareForward(?string $actionName = null, ?string $controllerName = null, ?string $moduleName = null, array $params = []): static
     {
         $this->_resultCallback = self::RESULT_FORWARD;
         $actionName ??= $this->_defaultActionName;
@@ -39,11 +43,9 @@ class Mage_Core_Controller_Varien_Exception extends Exception
     /**
      * Prepare data for redirecting
      *
-     * @param string $path
-     * @param array $arguments
-     * @return $this
+     * @param array<string, mixed> $arguments
      */
-    public function prepareRedirect($path, $arguments = [])
+    public function prepareRedirect(string $path, array $arguments = []): static
     {
         $this->_resultCallback = self::RESULT_REDIRECT;
         $this->_resultCallbackParams = [$path, $arguments];
@@ -56,7 +58,7 @@ class Mage_Core_Controller_Varien_Exception extends Exception
      * @param string $actionName
      * @return $this
      */
-    public function prepareFork($actionName = null)
+    public function prepareFork($actionName = null): static
     {
         $actionName ??= $this->_defaultActionName;
         $this->_resultCallback = $actionName;
@@ -65,13 +67,8 @@ class Mage_Core_Controller_Varien_Exception extends Exception
 
     /**
      * Prepare a flag data
-     *
-     * @param string $action
-     * @param string $flag
-     * @param bool $value
-     * @return $this
      */
-    public function prepareFlag($action, $flag, $value)
+    public function prepareFlag(string $action, string $flag, bool $value): static
     {
         $this->_flags[] = [$action, $flag, $value];
         return $this;
@@ -80,9 +77,9 @@ class Mage_Core_Controller_Varien_Exception extends Exception
     /**
      * Return all set flags
      *
-     * @return array
+     * @return list<ResultFlag>
      */
-    public function getResultFlags()
+    public function getResultFlags(): array
     {
         return $this->_flags;
     }
@@ -90,13 +87,11 @@ class Mage_Core_Controller_Varien_Exception extends Exception
     /**
      * Return results as callback for a controller
      *
-     * @return array
+     * @return array{string, ForwardParams|RedirectParams|array{}}
      */
-    public function getResultCallback()
+    public function getResultCallback(): array
     {
-        if ($this->_resultCallback === null) {
-            $this->prepareFork();
-        }
+        $this->_resultCallback ??= $this->_defaultActionName;
         return [$this->_resultCallback, $this->_resultCallbackParams];
     }
 }

@@ -40,7 +40,7 @@ class Mage_Catalog_Model_Resource_Product_Link_Collection extends Mage_Core_Mode
      *
      * @return $this
      */
-    public function setLinkModel(Mage_Catalog_Model_Product_Link $linkModel)
+    public function setLinkModel(Mage_Catalog_Model_Product_Link $linkModel): static
     {
         $this->_linkModel = $linkModel;
         if ($linkModel->hasLinkTypeId()) {
@@ -64,7 +64,7 @@ class Mage_Catalog_Model_Resource_Product_Link_Collection extends Mage_Core_Mode
      *
      * @return $this
      */
-    public function setProduct(Mage_Catalog_Model_Product $product)
+    public function setProduct(Mage_Catalog_Model_Product $product): static
     {
         $this->_product = $product;
         return $this;
@@ -85,7 +85,7 @@ class Mage_Catalog_Model_Resource_Product_Link_Collection extends Mage_Core_Mode
      *
      * @return $this
      */
-    public function addLinkTypeIdFilter()
+    public function addLinkTypeIdFilter(): static
     {
         if ($this->_linkTypeId) {
             $this->addFieldToFilter('link_type_id', ['eq' => $this->_linkTypeId]);
@@ -98,7 +98,7 @@ class Mage_Catalog_Model_Resource_Product_Link_Collection extends Mage_Core_Mode
      *
      * @return $this
      */
-    public function addProductIdFilter()
+    public function addProductIdFilter(): static
     {
         if ($this->getProduct() && $this->getProduct()->getId()) {
             $this->addFieldToFilter('product_id', ['eq' => $this->getProduct()->getId()]);
@@ -111,7 +111,7 @@ class Mage_Catalog_Model_Resource_Product_Link_Collection extends Mage_Core_Mode
      *
      * @return $this
      */
-    public function joinAttributes()
+    public function joinAttributes(): static
     {
         if (!$this->getLinkModel()) {
             return $this;

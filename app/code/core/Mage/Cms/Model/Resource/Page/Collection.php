@@ -32,7 +32,7 @@ class Mage_Cms_Model_Resource_Page_Collection extends Mage_Core_Model_Resource_D
     }
 
     #[\Override]
-    public function toOptionArray()
+    public function toOptionArray(): array
     {
         return $this->_toOptionArray('identifier', 'title');
     }
@@ -41,9 +41,9 @@ class Mage_Cms_Model_Resource_Page_Collection extends Mage_Core_Model_Resource_D
      * Returns pairs identifier - title for unique identifiers
      * and pairs identifier|page_id - title for non-unique after first
      *
-     * @return array
+     * @return list<array{value: string, label: ?string}>
      */
-    public function toOptionIdArray()
+    public function toOptionIdArray(): array
     {
         $res = [];
         $existingIdentifiers = [];
@@ -72,7 +72,7 @@ class Mage_Cms_Model_Resource_Page_Collection extends Mage_Core_Model_Resource_D
      * @param bool $flag
      * @return $this
      */
-    public function setFirstStoreFlag($flag = false)
+    public function setFirstStoreFlag($flag = false): static
     {
         $this->_previewFlag = $flag;
         return $this;
@@ -119,7 +119,7 @@ class Mage_Cms_Model_Resource_Page_Collection extends Mage_Core_Model_Resource_D
      * @param bool $withAdmin
      * @return $this
      */
-    public function addStoreFilter($store, $withAdmin = true)
+    public function addStoreFilter($store, $withAdmin = true): static
     {
         if (!$this->getFlag('store_filter_added')) {
             if ($store instanceof Mage_Core_Model_Store) {

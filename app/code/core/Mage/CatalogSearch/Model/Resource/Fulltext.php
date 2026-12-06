@@ -8,6 +8,12 @@
  * @package Mage_CatalogSearch
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * A product that the search index reads, with the product ID, the product type code, in_stock, and the values
+ * of the static searchable attributes by attribute code.
+ * @phpstan-type SearchableProduct array{entity_id: int, type_id: string, ...<string, DbValue>}
+ */
 class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resource_Db_Abstract
 {
     public const string XML_PATH_INDEX_BATCH_SIZE = 'catalog/search/index_batch_size';
@@ -16,9 +22,9 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
     /**
      * Searchable attributes cache
      *
-     * @var array|null
+     * @var array<int, Mage_Catalog_Model_Resource_Eav_Attribute>|null
      */
-    protected $_searchableAttributes     = null;
+    protected ?array $_searchableAttributes = null;
 
     /**
      * Index values separator
@@ -28,18 +34,18 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
     protected $_separator                = '|';
 
     /**
-     * Array of DateTime objects per store
+     * Date formatters per store
      *
-     * @var array
+     * @var array<int, IntlDateFormatter>
      */
-    protected $_dates                    = [];
+    protected array $_dates              = [];
 
     /**
      * Product Type Instances cache
      *
-     * @var array
+     * @var array<string, Mage_Catalog_Model_Product_Type_Abstract>
      */
-    protected $_productTypes             = [];
+    protected array $_productTypes       = [];
 
     /**
      * Store search engine instance
@@ -49,9 +55,11 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
     protected $_engine                   = null;
 
     /**
-     * @var array
+     * Relevance of each found product, by product ID
+     *
+     * @var array<int|string, DbValue|float>
      */
-    protected $_foundData = [];
+    protected array $_foundData = [];
 
     #[\Override]
     protected function _construct(): void
@@ -73,11 +81,9 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
     /**
      * Regenerate search index for store(s)
      *
-     * @param  int|null $storeId
-     * @param  int|array|null $productIds
-     * @return $this
+     * @param list<int>|null $productIds the product IDs, or null for all products
      */
-    public function rebuildIndex($storeId = null, $productIds = null)
+    public function rebuildIndex(?int $storeId = null, ?array $productIds = null): static
     {
         if (!is_null($storeId)) {
             $this->_rebuildStoreIndex($storeId, $productIds);
@@ -129,10 +135,10 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
      * dropping the old table discards its accumulated FULLTEXT garbage wholesale
      * rather than leaving OPTIMIZE TABLE for someone to remember.
      *
-     * @param list<int|string> $storeIds
+     * @param list<int> $storeIds
      * @return $this
      */
-    protected function _rebuildViaShadowTable(array $storeIds)
+    protected function _rebuildViaShadowTable(array $storeIds): static
     {
         $adapter  = $this->_getWriteAdapter();
         $liveName = $this->getMainTable();
@@ -176,11 +182,9 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
     /**
      * Regenerate search index for specific store
      *
-     * @param int $storeId Store View Id
-     * @param int|array $productIds Product Entity Id
-     * @return $this
+     * @param list<int>|null $productIds the product IDs, or null for all products
      */
-    protected function _rebuildStoreIndex($storeId, $productIds = null)
+    protected function _rebuildStoreIndex(int $storeId, ?array $productIds = null): static
     {
         $this->cleanIndex($storeId, $productIds);
 
@@ -282,19 +286,17 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
     /**
      * Retrieve searchable products per store
      *
-     * @param int $storeId
-     * @param array|int $productIds
-     * @param int $lastProductId
-     * @param int $limit
-     * @return array
+     * @param list<string> $staticFields
+     * @param list<int>|null $productIds the product IDs, or null for all products
+     * @return list<SearchableProduct>
      */
     protected function _getSearchableProducts(
-        $storeId,
+        int $storeId,
         array $staticFields,
-        $productIds = null,
-        $lastProductId = 0,
-        $limit = 100,
-    ) {
+        ?array $productIds = null,
+        int $lastProductId = 0,
+        int $limit = 100,
+    ): array {
         $websiteId      = Mage::app()->getStore($storeId)->getWebsiteId();
         $writeAdapter   = $this->_getWriteAdapter();
 
@@ -339,7 +341,13 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
             'store_field'   => $storeId,
         ]);
 
-        return $writeAdapter->fetchAll($select);
+        $products = [];
+        foreach ($writeAdapter->fetchAll($select) as $row) {
+            $row['entity_id'] = (int) $row['entity_id'];
+            $row['type_id'] = (string) $row['type_id'];
+            $products[] = $row;
+        }
+        return $products;
     }
 
     /**
@@ -347,7 +355,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
      *
      * @return $this
      */
-    public function resetSearchResults()
+    public function resetSearchResults(): static
     {
         Mage::dispatchEvent('catalogsearch_reset_search_result');
         return $this;
@@ -356,11 +364,11 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
     /**
      * Delete search index data for store
      *
-     * @param int $storeId Store View Id
-     * @param int $productId Product Entity Id
+     * @param int|null $storeId Store View Id
+     * @param list<int>|null $productId the product IDs, or null for all products
      * @return $this
      */
-    public function cleanIndex($storeId = null, $productId = null)
+    public function cleanIndex($storeId = null, $productId = null): static
     {
         if ($this->_engine) {
             $this->_engine->cleanIndex($storeId, $productId);
@@ -377,7 +385,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
      * @param Mage_CatalogSearch_Model_Query $query
      * @return $this
      */
-    public function prepareResult($object, $queryText, $query)
+    public function prepareResult($object, $queryText, $query): static
     {
         $searchHelper = Mage::getResourceHelper('catalogsearch');
 
@@ -385,7 +393,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
         $searchType = $object->getSearchType($query->getStoreId());
 
         $minWordLength = (int) $query->getMinQueryLength();
-        $preparedTerms = $searchHelper->prepareTerms($queryText, $query->getMaxQueryWords(), $minWordLength);
+        $preparedTerms = $searchHelper->prepareTerms($queryText, (int) $query->getMaxQueryWords(), $minWordLength);
 
         $bind = [];
         $like = [];
@@ -474,19 +482,17 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
     /**
      * Retrieve found data
      *
-     * @return array
+     * @return array<int|string, DbValue|float>
      */
-    public function getFoundData()
+    public function getFoundData(): array
     {
         return $this->_foundData;
     }
 
     /**
      * Retrieve EAV Config Singleton
-     *
-     * @return Mage_Eav_Model_Config
      */
-    public function getEavConfig()
+    public function getEavConfig(): Mage_Eav_Model_Config
     {
         return Mage::getSingleton('eav/config');
     }
@@ -494,10 +500,9 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
     /**
      * Retrieve searchable attributes
      *
-     * @param string $backendType
-     * @return array
+     * @return array<int, Mage_Catalog_Model_Resource_Eav_Attribute> the attributes by attribute ID
      */
-    protected function _getSearchableAttributes($backendType = null)
+    protected function _getSearchableAttributes(?string $backendType = null): array
     {
         if (is_null($this->_searchableAttributes)) {
             $this->_searchableAttributes = [];
@@ -570,9 +575,8 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
      *
      * @param string $field
      * @param string $backendType
-     * @return string
      */
-    protected function _unifyField($field, $backendType = 'varchar')
+    protected function _unifyField($field, $backendType = 'varchar'): Maho\Db\Expr
     {
         $helper = Mage::getResourceHelper('catalogsearch');
 
@@ -588,10 +592,11 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
     /**
      * Load product(s) attributes
      *
-     * @param int $storeId
-     * @return array
+     * @param array<int, int> $productIds the product IDs, by product ID
+     * @param array<string, list<int>> $attributeTypes the attribute IDs, by backend type
+     * @return array<int, array<int, DbValue>> the attribute values by attribute ID, by product ID
      */
-    protected function _getProductAttributes($storeId, array $productIds, array $attributeTypes)
+    protected function _getProductAttributes(int $storeId, array $productIds, array $attributeTypes): array
     {
         $result  = [];
         $selects = [];
@@ -638,7 +643,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
             $select = $adapter->select()->union($selects, Maho\Db\Select::SQL_UNION_ALL);
             $query = $adapter->query($select);
             while ($row = $query->fetch()) {
-                $result[$row['entity_id']][$row['attribute_id']] = $row['value'];
+                $result[(int) $row['entity_id']][(int) $row['attribute_id']] = $row['value'];
             }
         }
 
@@ -664,7 +669,9 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
     }
 
     /**
-     * @return list<int|string>|null
+     * Return the IDs of the children of $productId, or null when the product type has no children
+     *
+     * @return list<int>|null
      */
     protected function _getProductChildrenIds(int $productId, string $typeId, ?int $websiteId = null): ?array
     {
@@ -690,7 +697,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
                 'website_field' => $websiteId,
             ]);
 
-            return $this->_getReadAdapter()->fetchCol($select);
+            return array_map(intval(...), $this->_getReadAdapter()->fetchCol($select));
         }
 
         return null;
@@ -700,8 +707,8 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
      * Return the children ids of each product in $products, with one query for each product type.
      * A product that is not composite gets null. A composite product without children gets an empty array.
      *
-     * @param list<array{entity_id: int|string, type_id: string}> $products
-     * @return array<int|string, list<int|string>|null>
+     * @param list<SearchableProduct> $products
+     * @return array<int, list<int>|null> the child product IDs, by product ID
      */
     protected function _getProductChildrenIdsBatch(array $products, ?int $websiteId = null): array
     {
@@ -746,7 +753,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
             ]);
 
             foreach ($adapter->fetchAll($select) as $row) {
-                $result[$row['parent_id']][] = $row['child_id'];
+                $result[(int) $row['parent_id']][] = (int) $row['child_id'];
             }
         }
 
@@ -763,13 +770,11 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
     }
 
     /**
-     * Return all product children ids
+     * Return the IDs of the children of $productId, or null when the product type has no children
      *
-     * @param int $productId Product Entity Id
-     * @param string $typeId Super Product Link Type
-     * @return array|null
+     * @return list<int>|null
      */
-    protected function _getProductChildIds($productId, $typeId)
+    protected function _getProductChildIds(int $productId, string $typeId): ?array
     {
         return $this->_getProductChildrenIds($productId, $typeId);
     }
@@ -785,12 +790,10 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
     /**
      * Prepare Fulltext index value for product
      *
-     * @param array $indexData
-     * @param array $productData
-     * @param int $storeId
-     * @return string
+     * @param array<int, array<int, DbValue>> $indexData the attribute values by attribute ID, by product ID
+     * @param SearchableProduct $productData
      */
-    protected function _prepareProductIndex($indexData, $productData, $storeId)
+    protected function _prepareProductIndex(array $indexData, array $productData, int $storeId): string
     {
         $index = [];
 
@@ -915,7 +918,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
      * @param string $index
      * @return $this
      */
-    protected function _saveProductIndex($productId, $storeId, $index)
+    protected function _saveProductIndex($productId, $storeId, $index): static
     {
         if ($this->_engine) {
             $this->_engine->saveEntityIndex($productId, $storeId, $index);
@@ -927,11 +930,9 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
     /**
      * Save Multiply Product indexes
      *
-     * @param int $storeId
-     * @param array $productIndexes
-     * @return $this
+     * @param array<int, string> $productIndexes the index text, by product ID
      */
-    protected function _saveProductIndexes($storeId, $productIndexes)
+    protected function _saveProductIndexes(int $storeId, array $productIndexes): static
     {
         if ($this->_engine) {
             $this->_engine->saveEntityIndexes($storeId, $productIndexes);
@@ -949,30 +950,19 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
      */
     protected function _getStoreDate($storeId, $date = null)
     {
-        if (!isset($this->_dates[$storeId])) {
-            $timezone = Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_TIMEZONE, $storeId);
-            $locale   = Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, $storeId);
-
-            $dateObj = new DateTime('now', new DateTimeZone($timezone));
-
-            // Get date format using IntlDateFormatter
-            $formatter = new IntlDateFormatter(
-                $locale,
-                IntlDateFormatter::SHORT,
-                IntlDateFormatter::NONE,
-            );
-            $dateFormat = $formatter->getPattern();
-
-            $this->_dates[$storeId] = [$dateObj, $dateFormat];
+        if (is_empty_date($date)) {
+            return null;
         }
 
-        if (!is_empty_date($date)) {
-            [$dateObj, $format] = $this->_dates[$storeId];
-            $dateObj->setDate($date, Mage_Core_Model_Locale::DATETIME_FORMAT);
+        // The value is a date of the catalog, so it keeps its day: the formatter does not convert the time zone
+        $this->_dates[$storeId] ??= new IntlDateFormatter(
+            Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, $storeId),
+            IntlDateFormatter::SHORT,
+            IntlDateFormatter::NONE,
+            'UTC',
+        );
+        $formatted = $this->_dates[$storeId]->format(new DateTimeImmutable($date, new DateTimeZone('UTC')));
 
-            return $dateObj->toString($format);
-        }
-
-        return null;
+        return $formatted === false ? null : $formatted;
     }
 }

@@ -22,9 +22,9 @@ abstract class Mage_Payment_Model_Billing_AgreementAbstract extends Mage_Core_Mo
     /**
      * Billing Agreement Errors
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_errors = [];
+    protected array $_errors = [];
 
     /**
      * Init billing agreement
@@ -62,10 +62,8 @@ abstract class Mage_Payment_Model_Billing_AgreementAbstract extends Mage_Core_Mo
 
     /**
      * Validate data before save
-     *
-     * @return bool
      */
-    public function isValid()
+    public function isValid(): bool
     {
         $this->_errors = [];
         if (is_null($this->getPaymentMethodInstance()) || !$this->getPaymentMethodInstance()->getCode()) {

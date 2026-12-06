@@ -15,10 +15,8 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve current url
-     *
-     * @return string
      */
-    public function getCurrentUrl()
+    public function getCurrentUrl(): string
     {
         $request = Mage::app()->getRequest();
         $port = $request->getServer('SERVER_PORT');
@@ -35,10 +33,8 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve current url in base64 encoding
-     *
-     * @return string
      */
-    public function getCurrentBase64Url()
+    public function getCurrentBase64Url(): string
     {
         return $this->urlEncode($this->getCurrentUrl());
     }
@@ -47,9 +43,8 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
      * Return encoded url
      *
      * @param null|string $url
-     * @return string
      */
-    public function getEncodedUrl($url = null)
+    public function getEncodedUrl($url = null): string
     {
         if (!$url) {
             $url = $this->getCurrentUrl();
@@ -85,9 +80,8 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
      * Formatting string
      *
      * @param string $string
-     * @return string
      */
-    protected function _prepareString($string)
+    protected function _prepareString($string): string
     {
         $string = preg_replace('#[^0-9a-z]+#i', '-', $string);
         $string = strtolower($string);
@@ -98,6 +92,8 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
 
     /**
      * Build a URL from the result of PHP's parse_url()
+     *
+     * @param array{scheme?: string, host?: string, port?: int, user?: string, pass?: string, path?: string, query?: string, fragment?: string} $parts
      */
     public function buildUrl(array $parts): string
     {
@@ -115,6 +111,8 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
 
     /**
      * Add, update, or remove multiple varien route params in URL
+     *
+     * @param array<string, scalar|null> $params the value of each param, by name; null or false removes the param
      */
     public function setRouteParams(string $url, array $params = []): string
     {
@@ -164,10 +162,9 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
      * Add query parameter into url
      *
      * @param string $url
-     * @param array $param ( 'key' => value )
-     * @return string
+     * @param array<string, string> $param the value of each query parameter, by name
      */
-    public function addRequestParam($url, $param)
+    public function addRequestParam($url, $param): string
     {
         $startDelimiter = (str_contains($url, '?')) ? '&' : '?';
 
@@ -349,8 +346,8 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
      * Retrieve decoding domain name from punycode
      *
      * @param string $url decode url from Punycode
-     * @return string
      * @throws Exception
+     * @return string
      */
     public function decodePunycode($url)
     {
@@ -367,9 +364,8 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
      * Check domain name for IDN using ACE prefix http://tools.ietf.org/html/rfc3490#section-5
      *
      * @param string $host domain name
-     * @return bool
      */
-    private function _isPunycode(string $host)
+    private function _isPunycode(string $host): bool
     {
         if (str_starts_with($host, 'xn--') || str_contains($host, '.xn--')
             || str_starts_with($host, 'XN--') || str_contains($host, '.XN--')

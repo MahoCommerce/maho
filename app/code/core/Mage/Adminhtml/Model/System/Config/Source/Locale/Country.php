@@ -10,6 +10,9 @@
 
 class Mage_Adminhtml_Model_System_Config_Source_Locale_Country
 {
+    /**
+     * @return list<array{value: string, label: string}>
+     */
     public function toOptionArray(): array
     {
         return Mage::app()->getLocale()->getOptionCountries();

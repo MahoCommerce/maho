@@ -13,16 +13,16 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
     /**
      * Available options
      *
-     * @var array|null
+     * @var array<string, array{required?: bool, comment: string}>|null
      */
-    protected $_options;
+    protected ?array $_options = null;
 
     /**
-     * Script arguments
+     * Script arguments. An argument without a value is true.
      *
-     * @var array
+     * @var array<string, string|true>
      */
-    protected $_args = [];
+    protected array $_args = [];
 
     /**
      * Installer data model to store data between installations steps
@@ -41,9 +41,9 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
     /**
      * Get available options list
      *
-     * @return array
+     * @return array<string, array{required?: bool, comment: string}>
      */
-    protected function _getOptions()
+    protected function _getOptions(): array
     {
         $this->_options ??= [
             'license_agreement_accepted'    => ['required' => true, 'comment' => ''],
@@ -75,12 +75,11 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
     /**
      * Set and validate arguments
      *
-     * @param array $args
-     * @return bool
+     * @param list<string> $args
      */
-    public function setArgs($args = null)
+    public function setArgs(array $args = []): bool
     {
-        if (empty($args)) {
+        if ($args === []) {
             // take server args
             $args = $_SERVER['argv'];
         }
@@ -166,7 +165,7 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
      * @param string $error
      * @return $this
      */
-    public function addError($error)
+    public function addError($error): static
     {
         $this->_getDataModel()->addError($error);
         return $this;
@@ -174,10 +173,8 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
 
     /**
      * Check if there were any errors
-     *
-     * @return bool
      */
-    public function hasErrors()
+    public function hasErrors(): bool
     {
         return (count($this->_getDataModel()->getErrors()) > 0);
     }
@@ -185,9 +182,9 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
     /**
      * Get all errors
      *
-     * @return array
+     * @return array<string>
      */
-    public function getErrors()
+    public function getErrors(): array
     {
         return $this->_getDataModel()->getErrors();
     }
@@ -199,9 +196,8 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
      * Case insensitive
      *
      * @param string $value
-     * @return bool
      */
-    protected function _checkFlag($value)
+    protected function _checkFlag($value): bool
     {
         return ($value == 1)
             || preg_match('/^(yes|y|true)$/i', $value);
@@ -220,10 +216,8 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
 
     /**
      * Init installation
-     *
-     * @return bool
      */
-    public function init(Mage_Core_Model_App $app)
+    public function init(Mage_Core_Model_App $app): bool
     {
         $this->_app = $app;
         $this->_getInstaller()->setDataModel($this->_getDataModel());
@@ -244,7 +238,7 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
      *
      * @return $this
      */
-    protected function _prepareData()
+    protected function _prepareData(): static
     {
         /**
          * Locale settings
@@ -289,10 +283,8 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
 
     /**
      * Install Magento
-     *
-     * @return bool
      */
-    public function install()
+    public function install(): bool
     {
         try {
             /**
@@ -344,7 +336,8 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
             /**
              * Validate entered data for administrator user
              */
-            $user = $installer->validateAndPrepareAdministrator($this->_getDataModel()->getAdminData());
+            $user = $installer->prepareAdministrator($this->_getDataModel()->getAdminData());
+            $installer->validateAdministrator($user);
 
             // @phpstan-ignore if.alwaysFalse (defensive check - errors can be added by sub-components)
             if ($this->hasErrors()) {
@@ -399,7 +392,7 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
      *
      * @return $this
      */
-    public function printOptions()
+    public function printOptions(): static
     {
         $options = [
             'locale'    => $this->_app->getLocale()->getOptionLocales(),
@@ -414,9 +407,8 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
      * Check if installer is run in shell, and redirect if run on web
      *
      * @param string $url fallback url to redirect to
-     * @return bool
      */
-    public function checkConsole($url = null)
+    public function checkConsole($url = null): bool
     {
         if (defined('STDIN') && defined('STDOUT') && (defined('STDERR'))) {
             return true;

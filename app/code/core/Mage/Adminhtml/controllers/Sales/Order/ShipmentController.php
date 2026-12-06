@@ -12,6 +12,8 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
 {
     /**
      * Initialize shipment items QTY
+     *
+     * @return array<int, string> the posted quantities, by order item ID
      */
     protected function _getItemQtys(): array
     {
@@ -22,10 +24,9 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
     /**
      * Initialize shipment model instance
      *
-     * @return Mage_Sales_Model_Order_Shipment|bool
      * @throws Mage_Core_Exception
      */
-    protected function _initShipment()
+    protected function _initShipment(): Mage_Sales_Model_Order_Shipment|bool
     {
         $this->_title($this->__('Sales'))->_title($this->__('Shipments'));
 
@@ -58,7 +59,7 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
      * @throws Exception
      */
     #[\Deprecated('No core code calls it. Use Mage_Sales_Service_Order_Document::cancelShipment().', since: '27.1')]
-    protected function _saveShipment($shipment)
+    protected function _saveShipment($shipment): static
     {
         $shipment->getOrder()->setIsInProcess();
         Mage::getModel('core/resource_transaction')
@@ -515,7 +516,7 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
     /**
      * Create ZIP archive with shipping labels
      *
-     * @param array $files Array of ['filename' => 'content'] pairs
+     * @param array<string, string> $files Array of ['filename' => 'content'] pairs
      * @param string $tempFilePrefix Prefix for temporary file
      * @return string ZIP file binary content
      * @throws \RuntimeException when the archive cannot be written
@@ -528,12 +529,12 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
     /**
      * Create ZIP archive containing multiple shipping labels
      *
-     * @param array $labelsContent Array of label content (PDF binary data)
+     * @param list<string> $labelsContent Array of label content (PDF binary data)
      * @param Mage_Sales_Model_Resource_Order_Shipment_Collection $shipments Shipment collection
      * @return string ZIP file binary content
      * @throws Mage_Core_Exception
      */
-    protected function createLabelsZip(array $labelsContent, $shipments): string
+    protected function createLabelsZip(array $labelsContent, Mage_Sales_Model_Resource_Order_Shipment_Collection $shipments): string
     {
         $files = [];
         $labelIndex = 0;
@@ -555,7 +556,7 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
      * @param string $filename
      * @return string|false
      */
-    protected function createPdfFromImageString($imageString, $filename = 'label')
+    protected function createPdfFromImageString($imageString, $filename = 'label'): string|false
     {
         $html = $this->createHtmlFromImageString($imageString);
         if (!$html) {
@@ -571,7 +572,7 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
      * @param string $imageString
      * @return string|false
      */
-    protected function createHtmlFromImageString($imageString)
+    protected function createHtmlFromImageString($imageString): false|string
     {
         $image = imagecreatefromstring($imageString);
         if (!$image) {
@@ -614,9 +615,8 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
      * Generate PDF from HTML using dompdf
      *
      * @param string $html
-     * @return string
      */
-    protected function _generatePdfFromHtml($html)
+    protected function _generatePdfFromHtml($html): string
     {
         $pdfModel = Mage::getModel('sales/order_pdf_invoice');
         return $pdfModel->generatePdfFromHtml($html);
@@ -624,11 +624,9 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
 
     /**
      * Return grid with shipping items for Ajax request
-     *
-     * @return Mage_Core_Controller_Response_Http
      */
     #[Maho\Config\Route('/admin/sales_order_shipment/getShippingItemsGrid')]
-    public function getShippingItemsGridAction()
+    public function getShippingItemsGridAction(): \Mage_Core_Controller_Response_Http
     {
         $this->_initShipment();
         return $this->getResponse()->setBody(

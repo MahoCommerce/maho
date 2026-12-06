@@ -171,9 +171,8 @@ class Uploader
      * After save logic
      *
      * @param  array<string, string|int> $result
-     * @return Uploader
      */
-    protected function _afterSave($result)
+    protected function _afterSave($result): static
     {
         return $this;
     }
@@ -292,9 +291,8 @@ class Uploader
      *
      * @param string $tmpPath
      * @param string $destPath
-     * @return bool
      */
-    protected function _moveFile($tmpPath, $destPath)
+    protected function _moveFile($tmpPath, $destPath): bool
     {
         return move_uploaded_file($tmpPath, $destPath);
     }
@@ -349,10 +347,8 @@ class Uploader
 
     /**
      * Returns extension of the uploaded file
-     *
-     * @return string
      */
-    public function getFileExtension()
+    public function getFileExtension(): string
     {
         return $this->_fileExists ? pathinfo($this->_file['name'], PATHINFO_EXTENSION) : '';
     }
@@ -364,9 +360,8 @@ class Uploader
      * @param object $callbackObject
      * @param string $callbackMethod    Method name of $callbackObject. It must
      *                                  have interface (string $tmpFilePath)
-     * @return Uploader
      */
-    public function addValidateCallback($callbackName, $callbackObject, $callbackMethod)
+    public function addValidateCallback($callbackName, $callbackObject, $callbackMethod): static
     {
         $this->_validateCallbacks[$callbackName] = [
             'object' => $callbackObject,
@@ -380,9 +375,8 @@ class Uploader
      *
      * @param string $callbackName
      * @access public
-     * @return Uploader
      */
-    public function removeValidateCallback($callbackName)
+    public function removeValidateCallback($callbackName): static
     {
         if (isset($this->_validateCallbacks[$callbackName])) {
             unset($this->_validateCallbacks[$callbackName]);
@@ -434,9 +428,8 @@ class Uploader
      *
      * @param array<string> $validTypes
      * @access public
-     * @return bool
      */
-    public function checkMimeType($validTypes = [])
+    public function checkMimeType($validTypes = []): bool
     {
         try {
             if (count($validTypes) > 0) {
@@ -467,9 +460,8 @@ class Uploader
      *
      * @param mixed $flag
      * @access public
-     * @return Uploader
      */
-    public function setAllowCreateFolders($flag)
+    public function setAllowCreateFolders($flag): static
     {
         $this->_allowCreateFolders = $flag;
         return $this;
@@ -480,9 +472,8 @@ class Uploader
      *
      * @param mixed $flag
      * @access public
-     * @return Uploader
      */
-    public function setAllowRenameFiles($flag)
+    public function setAllowRenameFiles($flag): static
     {
         $this->_allowRenameFiles = $flag;
         return $this;
@@ -493,9 +484,8 @@ class Uploader
      *
      * @param mixed $flag
      * @access public
-     * @return Uploader
      */
-    public function setFilesDispersion($flag)
+    public function setFilesDispersion($flag): static
     {
         $this->_enableFilesDispersion = $flag;
         return $this;
@@ -505,9 +495,8 @@ class Uploader
      * Filenames Case-sensitivity  setter
      *
      * @param mixed $flag
-     * @return Uploader
      */
-    public function setFilenamesCaseSensitivity($flag)
+    public function setFilenamesCaseSensitivity($flag): static
     {
         $this->_caseInsensitiveFilenames = $flag;
         return $this;
@@ -528,9 +517,8 @@ class Uploader
      * Set valid MIME-types.
      *
      * @param array<string> $mimeTypes
-     * @return Uploader
      */
-    public function setValidMimeTypes($mimeTypes = [])
+    public function setValidMimeTypes($mimeTypes = []): static
     {
         $this->_validMimeTypes = [];
         foreach ((array) $mimeTypes as $mimeType) {
@@ -543,9 +531,8 @@ class Uploader
      * Check if specified extension is allowed
      *
      * @param string $extension
-     * @return boolean
      */
-    public function checkAllowedExtension($extension)
+    public function checkAllowedExtension($extension): bool
     {
         if (!is_array($this->_allowedExtensions) || empty($this->_allowedExtensions)) {
             return true;

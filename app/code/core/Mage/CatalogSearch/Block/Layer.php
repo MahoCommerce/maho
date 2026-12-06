@@ -33,22 +33,18 @@ class Mage_CatalogSearch_Block_Layer extends Mage_Catalog_Block_Layer_View
 
     /**
      * Get layer object
-     *
-     * @return Mage_Catalog_Model_Layer
      */
     #[\Override]
-    public function getLayer()
+    public function getLayer(): Mage_Catalog_Model_Layer
     {
         return Mage::getSingleton('catalogsearch/layer');
     }
 
     /**
      * Check availability display layer block
-     *
-     * @return bool
      */
     #[\Override]
-    public function canShowBlock()
+    public function canShowBlock(): bool
     {
         $_isLNAllowedByEngine = Mage::helper('catalogsearch')->getEngine()->isLeyeredNavigationAllowed();
         if (!$_isLNAllowedByEngine) {

@@ -14,9 +14,8 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Abstract extends Mage
      * Retrieve catalog_product attribute instance by attribute code
      *
      * @param string $attributeCode
-     * @return Mage_Catalog_Model_Resource_Eav_Attribute
      */
-    protected function _getAttribute($attributeCode)
+    protected function _getAttribute($attributeCode): Mage_Catalog_Model_Resource_Eav_Attribute
     {
         /** @var Mage_Catalog_Model_Resource_Eav_Attribute $attribute */
         $attribute = Mage::getSingleton('eav/config')->getAttribute(Mage_Catalog_Model_Product::ENTITY, $attributeCode);
@@ -94,9 +93,8 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Abstract extends Mage
      * @param Maho\Db\Select $select              the select object
      * @param bool $store                           add default store join
      * @param string|Maho\Db\Expr $joinCondition    the limitation for website_id
-     * @return Mage_Catalog_Model_Resource_Product_Indexer_Abstract
      */
-    protected function _addWebsiteJoinToSelect($select, $store = true, $joinCondition = null)
+    protected function _addWebsiteJoinToSelect($select, $store = true, $joinCondition = null): Mage_Catalog_Model_Resource_Product_Indexer_Abstract
     {
         if (!is_null($joinCondition)) {
             $joinCondition = 'cw.website_id = ' . $joinCondition;
@@ -131,9 +129,8 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Abstract extends Mage
      * @param Maho\Db\Select $select          the select object
      * @param string|Maho\Db\Expr $website      the limitation of website_id
      * @param string|Maho\Db\Expr $product      the limitation of product_id
-     * @return Mage_Catalog_Model_Resource_Product_Indexer_Abstract
      */
-    protected function _addProductWebsiteJoinToSelect($select, $website, $product)
+    protected function _addProductWebsiteJoinToSelect($select, $website, $product): Mage_Catalog_Model_Resource_Product_Indexer_Abstract
     {
         $select->join(
             ['pw' => $this->getTable('catalog/product_website')],
@@ -145,28 +142,28 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Abstract extends Mage
     }
 
     /**
-     * Retrieve product relations by children
+     * Return the IDs of the parents of $childIds
      *
-     * @param int|array $childIds
-     * @return array
+     * @param int|string|array<int|string> $childIds the product ID of a child, or the IDs of the children
+     * @return list<int>
      */
-    public function getRelationsByChild($childIds)
+    public function getRelationsByChild($childIds): array
     {
         $write = $this->_getWriteAdapter();
         $select = $write->select()
             ->from($this->getTable('catalog/product_relation'), 'parent_id')
             ->where('child_id IN(?)', $childIds);
 
-        return $write->fetchCol($select);
+        return array_map(intval(...), $write->fetchCol($select));
     }
 
     /**
-     * Retrieve product relations by parents
+     * Return the IDs of the children of $parentIds
      *
-     * @param int|array $parentIds
-     * @return array
+     * @param int|array<int|string> $parentIds the product ID of a parent, or the IDs of the parents
+     * @return list<int>
      */
-    public function getRelationsByParent($parentIds)
+    public function getRelationsByParent($parentIds): array
     {
         if (!is_array($parentIds)) {
             $parentIds = [$parentIds];
@@ -178,7 +175,7 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Abstract extends Mage
             $select = $write->select()
                 ->from($this->getTable('catalog/product_relation'), 'child_id')
                 ->where('parent_id IN(?)', $parentIds);
-            $result = $write->fetchCol($select);
+            $result = array_map(intval(...), $write->fetchCol($select));
         }
 
         return $result;

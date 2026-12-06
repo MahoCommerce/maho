@@ -18,14 +18,15 @@ beforeEach(function (): void {
             ->onlyMethods(['getOptionValuesByOptionId'])
             ->getMock();
         $option->setId(7)->setType($type)->setTitle('Extras')->setIsRequire(false);
-        $option->method('getOptionValuesByOptionId')->willReturnCallback(function (mixed $valueIds) use ($prices): \Maho\Data\Collection {
-            $collection = new \Maho\Data\Collection();
+        $option->method('getOptionValuesByOptionId')->willReturnCallback(function (mixed $valueIds) use ($prices): Mage_Catalog_Model_Resource_Product_Option_Value_Collection {
+            $collection = Mage::getResourceModel('catalog/product_option_value_collection');
+            (fn() => $this->_setIsLoaded())->call($collection);
             $found = [];
             foreach ((array) $valueIds as $valueId) {
                 $valueId = is_scalar($valueId) ? (int) $valueId : 0;
                 if (isset($prices[$valueId]) && !isset($found[$valueId])) {
                     $found[$valueId] = true;
-                    $collection->addItem(new \Maho\DataObject(['id' => $valueId]));
+                    $collection->addItem((new Mage_Catalog_Model_Product_Option_Value())->setId($valueId));
                 }
             }
             return $collection;

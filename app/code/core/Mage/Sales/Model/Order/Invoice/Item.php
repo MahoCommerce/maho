@@ -14,7 +14,7 @@ declare(strict_types=1);
  * @method Mage_Sales_Model_Resource_Order_Invoice_Item _getResource()
  * @method Mage_Sales_Model_Resource_Order_Invoice_Item getResource()
  */
-class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract
+class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract implements Mage_Sales_Model_Order_DocumentItemInterface
 {
     #[\Override]
     protected $_eventPrefix = 'sales_invoice_item';
@@ -54,7 +54,7 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract
      *
      * @return  $this
      */
-    public function setInvoice(Mage_Sales_Model_Order_Invoice $invoice)
+    public function setInvoice(Mage_Sales_Model_Order_Invoice $invoice): static
     {
         $this->_invoice = $invoice;
         return $this;
@@ -75,7 +75,7 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract
      *
      * @return  $this
      */
-    public function setOrderItem(Mage_Sales_Model_Order_Item $item)
+    public function setOrderItem(Mage_Sales_Model_Order_Item $item): static
     {
         $this->_orderItem = $item;
         if ($this->getOrderItemId() != $item->getId()) {
@@ -89,6 +89,7 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract
      *
      * @return Mage_Sales_Model_Order_Item
      */
+    #[\Override]
     public function getOrderItem()
     {
         if (is_null($this->_orderItem)) {
@@ -108,7 +109,7 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract
      * @param   float $qty
      * @return  $this
      */
-    public function setQty($qty)
+    public function setQty($qty): static
     {
         if ($this->getOrderItem()->getIsQtyDecimal()) {
             $qty = (float) $qty;
@@ -136,7 +137,7 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function register()
+    public function register(): static
     {
         $orderItem = $this->getOrderItem();
         $orderItem->setQtyInvoiced($orderItem->getQtyInvoiced() + $this->getQty());
@@ -159,7 +160,7 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function cancel()
+    public function cancel(): static
     {
         $orderItem = $this->getOrderItem();
         $orderItem->setQtyInvoiced($orderItem->getQtyInvoiced() - $this->getQty());
@@ -182,7 +183,7 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function calcRowTotal()
+    public function calcRowTotal(): static
     {
         $invoice        = $this->getInvoice();
         $orderItem      = $this->getOrderItem();
@@ -211,10 +212,8 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract
 
     /**
      * Checking if the item is last
-     *
-     * @return bool
      */
-    public function isLast()
+    public function isLast(): bool
     {
         if ((string) (float) $this->getQty() == (string) (float) $this->getOrderItem()->getQtyToInvoice()) {
             return true;
@@ -228,7 +227,7 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         parent::_beforeSave();
 
@@ -245,7 +244,7 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         if (!$this->_orderItem == null) {
             $this->_orderItem->save();
@@ -431,6 +430,7 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract
         return $this->setData('base_price_incl_tax', $value);
     }
 
+    #[\Override]
     public function getQty(): ?float
     {
         $value = $this->getData('qty');
@@ -503,6 +503,7 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract
         return $this->setData('row_total_incl_tax', $value);
     }
 
+    #[\Override]
     public function getProductId(): ?int
     {
         $value = $this->getData('product_id');
@@ -514,6 +515,7 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract
         return $this->setData('product_id', $value);
     }
 
+    #[\Override]
     public function getOrderItemId(): ?int
     {
         $value = $this->getData('order_item_id');
@@ -558,6 +560,7 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract
         return $this->setData('weee_tax_applied', $value);
     }
 
+    #[\Override]
     public function getSku(): ?string
     {
         $value = $this->getData('sku');
@@ -569,6 +572,7 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract
         return $this->setData('sku', $value);
     }
 
+    #[\Override]
     public function getName(): ?string
     {
         $value = $this->getData('name');

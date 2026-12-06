@@ -30,9 +30,9 @@ class Mage_CatalogInventory_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * All product types registry in scope of quantity availability
      *
-     * @var array
+     * @var array<string, bool>|null
      */
-    protected static $_isQtyTypeIds;
+    protected static ?array $_isQtyTypeIds = null;
 
     /**
      * Check if quantity defined for specified product type
@@ -49,10 +49,9 @@ class Mage_CatalogInventory_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Get all registered product type ids and if quantity is defined for them
      *
-     * @param bool $filter
-     * @return array
+     * @return array<string, bool>
      */
-    public function getIsQtyTypeIds($filter = null)
+    public function getIsQtyTypeIds(?bool $filter = null): array
     {
         if (self::$_isQtyTypeIds === null) {
             self::$_isQtyTypeIds = [];
@@ -76,9 +75,9 @@ class Mage_CatalogInventory_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Retrieve inventory item options (used in config)
      *
-     * @return array
+     * @return list<string>
      */
-    public function getConfigItemOptions()
+    public function getConfigItemOptions(): array
     {
         return [
             'min_qty',
@@ -95,19 +94,16 @@ class Mage_CatalogInventory_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Display out of stock products option
-     *
-     * @return bool
      */
-    public function isShowOutOfStock()
+    public function isShowOutOfStock(): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_SHOW_OUT_OF_STOCK);
     }
 
     /**
      * Check if creditmemo items auto return option is enabled
-     * @return bool
      */
-    public function isAutoReturnEnabled()
+    public function isAutoReturnEnabled(): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_ITEM_AUTO_RETURN);
     }
@@ -115,10 +111,8 @@ class Mage_CatalogInventory_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Get 'Display product stock status' option value
      * Shows if it is necessary to show product stock status ('in stock'/'out of stock')
-     *
-     * @return bool
      */
-    public function isDisplayProductStockStatus()
+    public function isDisplayProductStockStatus(): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_DISPLAY_PRODUCT_STOCK_STATUS);
     }

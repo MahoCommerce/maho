@@ -57,7 +57,7 @@ class Collection
      *
      * @return $this
      */
-    public function addObserver(Observer $observer)
+    public function addObserver(Observer $observer): static
     {
         $this->_observers[$observer->getName()] = $observer;
         return $this;
@@ -69,7 +69,7 @@ class Collection
      * @param string $observerName
      * @return $this
      */
-    public function removeObserverByName($observerName)
+    public function removeObserverByName($observerName): static
     {
         unset($this->_observers[$observerName]);
         return $this;
@@ -80,7 +80,7 @@ class Collection
      *
      * @return $this
      */
-    public function dispatch(Event $event)
+    public function dispatch(Event $event): static
     {
         foreach ($this->_observers as $observer) {
             $observer->dispatch($event);

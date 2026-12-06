@@ -44,10 +44,8 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
 
     /**
      * Retrieve catalog helper
-     *
-     * @return Mage_Catalog_Helper_Data
      */
-    public function getHelper()
+    public function getHelper(): Mage_Catalog_Helper_Data
     {
         return Mage::helper('catalog');
     }
@@ -70,7 +68,7 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
      * @param string $dir
      * @return $this
      */
-    public function orderByPosition($dir = self::SORT_ORDER_ASC)
+    public function orderByPosition($dir = self::SORT_ORDER_ASC): static
     {
         $this->setOrder('position ', $dir);
         return $this;
@@ -78,10 +76,8 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
 
     /**
      * Retrieve Store Id
-     *
-     * @return int
      */
-    public function getStoreId()
+    public function getStoreId(): int
     {
         return (int) $this->_product->getStoreId();
     }
@@ -92,7 +88,7 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
      * @return $this
      */
     #[\Override]
-    protected function _afterLoad()
+    protected function _afterLoad(): static
     {
         parent::_afterLoad();
         \Maho\Profiler::start('TTT1:' . __METHOD__);
@@ -115,7 +111,7 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
      *
      * @return $this
      */
-    protected function _addProductAttributes()
+    protected function _addProductAttributes(): static
     {
         foreach ($this->_items as $item) {
             $productAttribute = $this->getProduct()->getTypeInstance(true)
@@ -130,7 +126,7 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
      *
      * @return $this
      */
-    public function _addAssociatedProductFilters()
+    public function _addAssociatedProductFilters(): static
     {
         /** @var Mage_Catalog_Model_Product_Type_Configurable $productType */
         $productType = $this->getProduct()->getTypeInstance(true);
@@ -143,7 +139,7 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
      *
      * @return $this
      */
-    protected function _loadLabels()
+    protected function _loadLabels(): static
     {
         if ($this->count()) {
             $useDefaultCheck = $this->getConnection()->getCheckSql(
@@ -188,7 +184,7 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
      *
      * @return $this
      */
-    protected function _loadPrices()
+    protected function _loadPrices(): static
     {
         if ($this->count()) {
             $pricings = [
@@ -243,7 +239,7 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
                     if (array_key_exists((string) $optionValue, $optionsByValue)) {
                         // If option available in associated product
                         $values[$item->getId() . ':' . $optionValue] ??= [
-                            'product_super_attribute_id' => $item->getId(),
+                            'product_super_attribute_id' => (int) $item->getId(),
                             'value_index'                => $optionValue,
                             'label'                      => $optionsByValue[$optionValue]['label'],
                             'default_label'              => $optionsByValue[$optionValue]['label'],

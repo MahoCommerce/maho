@@ -47,6 +47,8 @@ abstract class Mage_Install_Model_Installer_Db_Abstract
 
     /**
      * Set configuration data
+     *
+     * @param array<string, mixed> $config
      */
     public function setConfig(array $config): void
     {
@@ -55,6 +57,8 @@ abstract class Mage_Install_Model_Installer_Db_Abstract
 
     /**
      * Retrieve connection data from config
+     *
+     * @return array<string, mixed>
      */
     public function getConnectionData(): array
     {
@@ -93,6 +97,8 @@ abstract class Mage_Install_Model_Installer_Db_Abstract
 
     /**
      * Retrieve required PHP extension list for database
+     *
+     * @return list<string>
      */
     public function getRequiredExtensions(): array
     {

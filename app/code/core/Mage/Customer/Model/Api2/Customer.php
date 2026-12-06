@@ -17,11 +17,9 @@ class Mage_Customer_Model_Api2_Customer extends Mage_Api2_Model_Resource
 {
     /**
      * Resource specific method to retrieve attributes' codes. May be overridden in child.
-     *
-     * @return array
      */
     #[\Override]
-    protected function _getResourceAttributes()
+    protected function _getResourceAttributes(): array
     {
         return $this->getEavAttributes(Mage_Api2_Model_Auth_User_Admin::USER_TYPE != $this->getUserType(), true);
     }

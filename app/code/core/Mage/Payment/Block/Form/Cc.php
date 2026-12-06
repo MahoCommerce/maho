@@ -19,10 +19,8 @@ class Mage_Payment_Block_Form_Cc extends Mage_Payment_Block_Form
 
     /**
      * Retrieve payment configuration object
-     *
-     * @return Mage_Payment_Model_Config
      */
-    protected function _getConfig()
+    protected function _getConfig(): Mage_Payment_Model_Config
     {
         return Mage::getSingleton('payment/config');
     }
@@ -30,19 +28,17 @@ class Mage_Payment_Block_Form_Cc extends Mage_Payment_Block_Form
     /**
      * Retrieve availables credit card types
      *
-     * @return array
+     * @return array<string, string>
      */
-    public function getCcAvailableTypes()
+    public function getCcAvailableTypes(): array
     {
         $types = $this->_getConfig()->getCcTypes();
-        if ($method = $this->getMethod()) {
-            $availableTypes = $method->getConfigData('cctypes');
-            if ($availableTypes) {
-                $availableTypes = explode(',', $availableTypes);
-                foreach (array_keys($types) as $code) {
-                    if (!in_array($code, $availableTypes)) {
-                        unset($types[$code]);
-                    }
+        $availableTypes = $this->getMethod()->getConfigData('cctypes');
+        if ($availableTypes) {
+            $availableTypes = explode(',', $availableTypes);
+            foreach (array_keys($types) as $code) {
+                if (!in_array($code, $availableTypes)) {
+                    unset($types[$code]);
                 }
             }
         }
@@ -52,14 +48,13 @@ class Mage_Payment_Block_Form_Cc extends Mage_Payment_Block_Form
     /**
      * Retrieve credit card expire months
      *
-     * @return array
+     * @return array<int, string>
      */
-    public function getCcMonths()
+    public function getCcMonths(): array
     {
         $months = $this->getData('cc_months');
         if (is_null($months)) {
-            $months[0] =  $this->__('Month');
-            $months = array_merge($months, $this->_getConfig()->getMonths());
+            $months = [0 => $this->__('Month')] + $this->_getConfig()->getMonths();
             $this->setData('cc_months', $months);
         }
         return $months;
@@ -68,9 +63,9 @@ class Mage_Payment_Block_Form_Cc extends Mage_Payment_Block_Form
     /**
      * Retrieve credit card expire years
      *
-     * @return array
+     * @return array<int, int|string> the years by year, after the label "Year" at the key 0
      */
-    public function getCcYears()
+    public function getCcYears(): array
     {
         $years = $this->getData('cc_years');
         if (is_null($years)) {
@@ -83,28 +78,20 @@ class Mage_Payment_Block_Form_Cc extends Mage_Payment_Block_Form
 
     /**
      * Retrieve has verification configuration
-     *
-     * @return bool
      */
-    public function hasVerification()
+    public function hasVerification(): bool
     {
-        if ($this->getMethod()) {
-            $configData = $this->getMethod()->getConfigData('useccv');
-            if (is_null($configData)) {
-                return true;
-            }
-            return (bool) $configData;
+        $configData = $this->getMethod()->getConfigData('useccv');
+        if (is_null($configData)) {
+            return true;
         }
-        return true;
+        return (bool) $configData;
     }
 
     /*
-    * Whether switch/solo card type available
-    */
-    /**
-     * @return bool
+     * Whether switch/solo card type available
      */
-    public function hasSsCardType()
+    public function hasSsCardType(): bool
     {
         $availableTypes = explode(',', $this->getMethod()->getConfigData('cctypes'));
         $ssPresenations = array_intersect(['SS', 'SM', 'SO'], $availableTypes);
@@ -114,17 +101,15 @@ class Mage_Payment_Block_Form_Cc extends Mage_Payment_Block_Form
         return false;
     }
 
-    /*
-    * solo/switch card start year
-    * @return array
-    */
     /**
-     * @return array
+     * Retrieve the solo/switch card start years
+     *
+     * @return array<int, int|string> the years by year, after the label "Year" at the key 0
      */
-    public function getSsStartYears()
+    public function getSsStartYears(): array
     {
         $years = [];
-        $first = date('Y');
+        $first = (int) date('Y');
 
         for ($index = 5; $index >= 0; $index--) {
             $year = $first - $index;

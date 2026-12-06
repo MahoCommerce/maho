@@ -73,7 +73,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Pviewed extends Mage_Admin
      * @return false
      */
     #[\Override]
-    public function canRemoveItems()
+    public function canRemoveItems(): bool
     {
         return false;
     }

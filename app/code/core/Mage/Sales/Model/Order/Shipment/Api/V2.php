@@ -15,9 +15,8 @@ class Mage_Sales_Model_Order_Shipment_Api_V2 extends Mage_Sales_Model_Order_Ship
 {
     /**
      * @param array $data
-     * @return array
      */
-    protected function _prepareItemQtyData($data)
+    protected function _prepareItemQtyData($data): array
     {
         $_data = [];
         foreach ($data ?? [] as $item) {
@@ -36,7 +35,6 @@ class Mage_Sales_Model_Order_Shipment_Api_V2 extends Mage_Sales_Model_Order_Ship
      * @param string $comment
      * @param bool $notifyCustomer
      * @param bool $includeComment
-     * @return string|null
      */
     #[\Override]
     public function create(
@@ -45,7 +43,7 @@ class Mage_Sales_Model_Order_Shipment_Api_V2 extends Mage_Sales_Model_Order_Ship
         $comment = null,
         $notifyCustomer = false,
         $includeComment = false,
-    ) {
+    ): ?string {
         $order = Mage::getModel('sales/order')->loadByIncrementId($orderIncrementId);
         $itemsQty = $this->_prepareItemQtyData($itemsQty);
         /**
@@ -89,10 +87,9 @@ class Mage_Sales_Model_Order_Shipment_Api_V2 extends Mage_Sales_Model_Order_Ship
      * Retrieve allowed shipping carriers for specified order
      *
      * @param string $orderIncrementId
-     * @return array
      */
     #[\Override]
-    public function getCarriers($orderIncrementId)
+    public function getCarriers($orderIncrementId): array
     {
         $order = Mage::getModel('sales/order')->loadByIncrementId($orderIncrementId);
 

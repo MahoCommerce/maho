@@ -15,7 +15,7 @@ declare(strict_types=1);
  *
  * @package    Mage_Shipping
  *
- * @method array getAllowedMethods()
+ * @method array<int|string, string> getAllowedMethods()
  */
 abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
 {
@@ -27,9 +27,10 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
     protected $_code;
 
     /**
-     * Rates result
+     * The rates that a carrier reads from the response of its service. Each rate has the code of the method and its
+     * title and price.
      *
-     * @var array|null
+     * @var list<array{service: string, data: array{term: string|false, price_total: float|string}}>|null
      */
     protected $_rates;
 
@@ -57,7 +58,7 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
     /**
      * Container types that could be customized
      *
-     * @var array
+     * @var list<string>
      */
     protected $_customizableContainerTypes = [];
 
@@ -74,9 +75,9 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
     /**
      * Fields that should be replaced in debug with '***'
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_debugReplacePrivateDataKeys = [];
+    protected array $_debugReplacePrivateDataKeys = [];
 
     /**
      * Raw rate request data
@@ -133,10 +134,8 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
     /**
      * Do request to shipment
      * Implementation must be in overridden method
-     *
-     * @return \Maho\DataObject
      */
-    public function requestToShipment(Mage_Shipping_Model_Shipment_Request $request)
+    public function requestToShipment(Mage_Shipping_Model_Shipment_Request $request): \Maho\DataObject
     {
         return new \Maho\DataObject();
     }
@@ -146,9 +145,8 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
      * Implementation must be in overridden method
      *
      * @param mixed $request
-     * @return \Maho\DataObject
      */
-    public function returnOfShipment($request)
+    public function returnOfShipment($request): \Maho\DataObject
     {
         return new \Maho\DataObject();
     }
@@ -156,19 +154,19 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
     /**
      * Return container types of carrier
      *
-     * @return array
+     * @return array<int|string, string> the labels of the container types, by container code
      */
-    public function getContainerTypes(?\Maho\DataObject $params = null)
+    public function getContainerTypes(?\Maho\DataObject $params = null): array
     {
         return [];
     }
 
     /**
-     * Get allowed containers of carrier
+     * Return the label of each container type that the carrier allows for the method and the countries in $params
      *
-     * @return array
+     * @return array<int|string, string>
      */
-    protected function _getAllowedContainers(?\Maho\DataObject $params = null)
+    protected function _getAllowedContainers(?\Maho\DataObject $params = null): array
     {
         $containersAll = $this->getContainerTypesAll();
         if (empty($containersAll)) {
@@ -218,9 +216,9 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
     /**
      * Get Container Types, that could be customized
      *
-     * @return array
+     * @return array<int|string, string> the codes of the container types that the form shows with dimensions
      */
-    public function getCustomizableContainerTypes()
+    public function getCustomizableContainerTypes(): array
     {
         return $this->_customizableContainerTypes;
     }
@@ -228,9 +226,9 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
     /**
      * Return delivery confirmation types of carrier
      *
-     * @return array
+     * @return array<int|string, string> the labels of the delivery confirmation types, by type code
      */
-    public function getDeliveryConfirmationTypes(?\Maho\DataObject $params = null)
+    public function getDeliveryConfirmationTypes(?\Maho\DataObject $params = null): array
     {
         return [];
     }
@@ -281,10 +279,8 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
 
     /**
      * Determine whether current carrier enabled for activity
-     *
-     * @return bool
      */
-    public function isActive()
+    public function isActive(): bool
     {
         $active = $this->getConfigData('active');
         return $active == 1 || $active == 'true';
@@ -302,10 +298,8 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
 
     /**
      * Check if carrier has shipping tracking option available
-     *
-     * @return bool
      */
-    public function isTrackingAvailable()
+    public function isTrackingAvailable(): bool
     {
         return false;
     }
@@ -323,10 +317,8 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
 
     /**
      * Check if carrier has shipping label option available
-     *
-     * @return bool
      */
-    public function isShippingLabelsAvailable()
+    public function isShippingLabelsAvailable(): bool
     {
         return false;
     }
@@ -404,10 +396,8 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
     /**
      * Change the raw request so that the next _getQuotes() call quotes $freeMethod for the free method weight.
      * A carrier that quotes a reduced weight for its free method overrides this method and _getQuotes().
-     *
-     * @return void
      */
-    protected function _setFreeMethodRequest(string $freeMethod) {}
+    protected function _setFreeMethodRequest(string $freeMethod): void {}
 
     /**
      * Request the rates from the carrier. The default returns null, so _updateFreeMethodQuote() keeps the old price.
@@ -424,9 +414,8 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
      *
      * @param float $cost
      * @param string $method
-     * @return float|string
      */
-    public function getMethodPrice($cost, $method = '')
+    public function getMethodPrice($cost, $method = ''): float|string
     {
         return $method == $this->getConfigData($this->_freeMethod)
             && $this->getConfigFlag('free_shipping_enable')
@@ -441,7 +430,7 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
      * @param float $cost
      * @return float final price for shipping method
      */
-    public function getFinalPriceWithHandlingFee($cost)
+    public function getFinalPriceWithHandlingFee($cost): float
     {
         $handlingFee = (float) $this->getConfigData('handling_fee');
         $handlingType = $this->getConfigData('handling_type');
@@ -464,9 +453,8 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
      * @param float $cost
      * @param string $handlingType
      * @param float $handlingFee
-     * @return float
      */
-    protected function _getPerpackagePrice($cost, $handlingType, $handlingFee)
+    protected function _getPerpackagePrice($cost, $handlingType, $handlingFee): float
     {
         if ($handlingType == self::HANDLING_TYPE_PERCENT) {
             return ($cost + ($cost * $handlingFee / 100)) * $this->_numBoxes;
@@ -481,9 +469,8 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
      * @param float $cost
      * @param string $handlingType
      * @param float $handlingFee
-     * @return float
      */
-    protected function _getPerorderPrice($cost, $handlingType, $handlingFee)
+    protected function _getPerorderPrice($cost, $handlingType, $handlingFee): float
     {
         if ($handlingType == self::HANDLING_TYPE_PERCENT) {
             return ($cost * $this->_numBoxes) + ($cost * $this->_numBoxes * $handlingFee / 100);
@@ -514,29 +501,93 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
         $this->_numBoxes = 1;
         $weight = (float) $this->convertWeightToLbs($weight);
         $maxPackageWeight = (float) $this->getConfigData('max_package_weight');
-        if ($weight > $maxPackageWeight && $maxPackageWeight != 0) {
-            $this->_numBoxes = (int) ceil($weight / $maxPackageWeight);
-            $weight = $weight / $this->_numBoxes;
+        if ($maxPackageWeight > 0.0 && $weight > $maxPackageWeight) {
+            $boxes = $weight / $maxPackageWeight;
+            $this->_numBoxes = (int) ceil($boxes - 2 * PHP_FLOAT_EPSILON * $boxes);
+            $weight = min($weight / $this->_numBoxes, $maxPackageWeight);
         }
         return $weight;
     }
 
     /**
-     * Is state province required
-     *
-     * @return bool
+     * Return the quantity increment that the item ships in, or null when the item does not ship in whole increments.
      */
-    public function isStateProvinceRequired()
+    public function getShippingQtyIncrement(Mage_Sales_Model_Quote_Item_Abstract $item): ?float
+    {
+        $qtyIncrement = (float) $item->getProduct()->getStockItem()->getQtyIncrements();
+        if ($qtyIncrement <= 0.0) {
+            return null;
+        }
+        $incrementCount = $item->getTotalQty() / $qtyIncrement;
+        // Bundle selections can be ordered outside the product's quantity increments.
+        if ($item->getParentItem()
+            && abs($incrementCount - round($incrementCount)) > 2 * PHP_FLOAT_EPSILON * abs($incrementCount)
+        ) {
+            return null;
+        }
+        return $qtyIncrement;
+    }
+
+    /**
+     * Put the item weights into packages, so that each package is as heavy as possible.
+     *
+     * @param list<float|int|null> $items The weight of each item, in ascending order
+     * @return list<float> The weight of each package, in packing order
+     */
+    public static function packItemWeights(array $items, float $maxWeight): array
+    {
+        $pieces = [];
+        $sumWeight = 0;
+        $roundingTolerance = 2 * PHP_FLOAT_EPSILON * abs($maxWeight);
+
+        $reverseOrderItems = $items;
+        arsort($reverseOrderItems);
+
+        foreach ($reverseOrderItems as $key => $weight) {
+            if (!isset($items[$key])) {
+                continue;
+            }
+            unset($items[$key]);
+            $sumWeight = $weight;
+            $weightCorrection = 0.0;
+            foreach ($items as $keyItem => $weightItem) {
+                $weightToAdd = $weightItem - $weightCorrection;
+                $weightWithItem = $sumWeight + $weightToAdd;
+                if ($weightWithItem < $maxWeight - $roundingTolerance) {
+                    unset($items[$keyItem]);
+                    // Keep the float error of the last sum, and subtract it from the next item.
+                    $weightCorrection = ($weightWithItem - $sumWeight) - $weightToAdd;
+                    $sumWeight = $weightWithItem;
+                } elseif ($weightWithItem > $maxWeight + $roundingTolerance) {
+                    $pieces[] = (float) $sumWeight;
+                    break;
+                } else {
+                    unset($items[$keyItem]);
+                    $pieces[] = $maxWeight;
+                    $sumWeight = 0;
+                    break;
+                }
+            }
+        }
+        if ($sumWeight > 0) {
+            $pieces[] = (float) $sumWeight;
+        }
+
+        return $pieces;
+    }
+
+    /**
+     * Is state province required
+     */
+    public function isStateProvinceRequired(): bool
     {
         return false;
     }
 
     /**
      * Check if city option required
-     *
-     * @return bool
      */
-    public function isCityRequired()
+    public function isCityRequired(): bool
     {
         return false;
     }
@@ -545,9 +596,8 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
      * Determine whether zip-code is required for the country of destination
      *
      * @param string|null $countryId
-     * @return bool
      */
-    public function isZipCodeRequired($countryId = null)
+    public function isZipCodeRequired($countryId = null): bool
     {
         return false;
     }
@@ -597,9 +647,9 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
     /**
      * Return content types of package
      *
-     * @return array
+     * @return array<string, string> the labels of the content types, by content type code
      */
-    public function getContentTypes(\Maho\DataObject $params)
+    public function getContentTypes(\Maho\DataObject $params): array
     {
         return [];
     }
@@ -631,11 +681,17 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
         return $this->setData('active_flag', $value);
     }
 
+    /**
+     * @return array<int|string, string>|null
+     */
     public function getContainerTypesAll(): ?array
     {
         return $this->getData('container_types_all');
     }
 
+    /**
+     * @return array<int|string, array{containers: list<string>, filters: array<string, array{method: list<string>}>}>|null
+     */
     public function getContainerTypesFilter(): ?array
     {
         return $this->getData('container_types_filter');

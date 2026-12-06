@@ -159,11 +159,10 @@ class Mage_Catalog_Block_Product_Price extends Mage_Catalog_Block_Product_Abstra
      * Retrieve url for direct adding product to cart
      *
      * @param Mage_Catalog_Model_Product $product
-     * @param array $additional
-     * @return string
+     * @param array<mixed> $additional
      */
     #[\Override]
-    public function getAddToCartUrl($product, $additional = [])
+    public function getAddToCartUrl($product, $additional = []): string
     {
         return $this->getAddToCartUrlCustom($product, $additional);
     }
@@ -186,9 +185,8 @@ class Mage_Catalog_Block_Product_Price extends Mage_Catalog_Block_Product_Abstra
      * Get Product Price valid JS string
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return string
      */
-    public function getRealPriceJs($product)
+    public function getRealPriceJs($product): string
     {
         $html = $this->hasRealPriceHtml() ? $this->getRealPriceHtml() : $product->getRealPriceHtml();
         return Mage::helper('core')->jsonEncode($html);
@@ -197,10 +195,10 @@ class Mage_Catalog_Block_Product_Price extends Mage_Catalog_Block_Product_Abstra
     /**
      * Retrieve block cache tags
      *
-     * @return array
+     * @return list<string>
      */
     #[\Override]
-    public function getCacheTags()
+    public function getCacheTags(): array
     {
         return array_merge(parent::getCacheTags(), $this->getProduct()->getCacheIdTags());
     }
@@ -213,7 +211,7 @@ class Mage_Catalog_Block_Product_Price extends Mage_Catalog_Block_Product_Abstra
      * @param string|int|Mage_Core_Model_Config_Element $attribute
      * @return Mage_Eav_Model_Entity_Attribute_Abstract | false
      */
-    public function getProductAttribute($attribute)
+    public function getProductAttribute($attribute): \Mage_Eav_Model_Entity_Attribute_Abstract|false
     {
         return $this->getProduct()->getResource()->getAttribute($attribute);
     }
@@ -222,12 +220,11 @@ class Mage_Catalog_Block_Product_Price extends Mage_Catalog_Block_Product_Abstra
      * Retrieve url for direct adding product to cart with or without Form Key
      *
      * @param Mage_Catalog_Model_Product $product
-     * @param array $additional
+     * @param array<mixed> $additional
      * @param bool $addFormKey
-     * @return string
      */
     #[\Override]
-    public function getAddToCartUrlCustom($product, $additional = [], $addFormKey = true)
+    public function getAddToCartUrlCustom($product, $additional = [], $addFormKey = true): string
     {
         /** @var Mage_Checkout_Helper_Cart $helper */
         $helper = $this->helper('checkout/cart');

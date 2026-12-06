@@ -23,7 +23,7 @@ class Mage_SalesRule_Model_Rule_Condition_Address extends Mage_Rule_Model_Condit
      * @return $this
      */
     #[\Override]
-    public function loadAttributeOptions()
+    public function loadAttributeOptions(): static
     {
         $attributes = [
             'base_subtotal' => Mage::helper('salesrule')->__('Subtotal'),
@@ -53,11 +53,8 @@ class Mage_SalesRule_Model_Rule_Condition_Address extends Mage_Rule_Model_Condit
         return $element;
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getInputType()
+    public function getInputType(): string
     {
         return match ($this->getAttribute()) {
             'base_subtotal', 'weight', 'total_qty' => 'numeric',
@@ -66,11 +63,8 @@ class Mage_SalesRule_Model_Rule_Condition_Address extends Mage_Rule_Model_Condit
         };
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getValueElementType()
+    public function getValueElementType(): string
     {
         return match ($this->getAttribute()) {
             'shipping_method', 'payment_method', 'country_id', 'region_id' => 'select',
@@ -123,6 +117,9 @@ class Mage_SalesRule_Model_Rule_Condition_Address extends Mage_Rule_Model_Condit
         return parent::validate($address);
     }
 
+    /**
+     * @param array<string, string>|null $value
+     */
     public function setAttributeOption(?array $value): static
     {
         return $this->setData('attribute_option', $value);

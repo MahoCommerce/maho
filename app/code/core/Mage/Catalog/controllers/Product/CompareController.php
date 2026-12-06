@@ -23,7 +23,7 @@ class Mage_Catalog_Product_CompareController extends Mage_Core_Controller_Front_
      * @return $this
      */
     #[\Override]
-    public function preDispatch()
+    public function preDispatch(): static
     {
         parent::preDispatch();
 
@@ -46,7 +46,7 @@ class Mage_Catalog_Product_CompareController extends Mage_Core_Controller_Front_
         }
 
         if ($items) {
-            $items = explode(',', $items);
+            $items = array_map(intval(...), explode(',', $items));
             $list = Mage::getSingleton('catalog/product_compare_list');
             $list->addProducts($items);
             $this->_redirect('*/*/*');
@@ -164,7 +164,7 @@ class Mage_Catalog_Product_CompareController extends Mage_Core_Controller_Front_
      * @param int $id
      * @return $this
      */
-    public function setCustomerId($id)
+    public function setCustomerId($id): static
     {
         $this->_customerId = $id;
         return $this;
@@ -174,9 +174,8 @@ class Mage_Catalog_Product_CompareController extends Mage_Core_Controller_Front_
      * Check if product is available
      *
      * @param int $productId
-     * @return bool
      */
-    public function isProductAvailable($productId)
+    public function isProductAvailable($productId): bool
     {
         return Mage::getModel('catalog/product')->load($productId)->isAvailable();
     }

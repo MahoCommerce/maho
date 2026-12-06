@@ -44,7 +44,7 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
      * @param int $store
      * @return $this
      */
-    public function setStoreId($store)
+    public function setStoreId($store): static
     {
         $this->_storeId = $store;
         return $this;
@@ -73,10 +73,8 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
 
     /**
      * Ext Tree node key name
-     *
-     * @return string
      */
-    public function getTreeNodeName()
+    public function getTreeNodeName(): string
     {
         return 'node';
     }
@@ -107,7 +105,7 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
     {
         $relative = $this->idDecode($id);
         // Flysystem throws on a path that is not UTF-8 or has a control character, such as the decoded "root"
-        if ($relative === false || preg_match('#\p{C}#u', $relative) !== 0) {
+        if (preg_match('#\p{C}#u', $relative) !== 0) {
             return null;
         }
         $relative = trim(str_replace('\\', '/', $relative), '/');
@@ -122,9 +120,8 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
      *
      * @param string $path Original path
      * @param bool $trim Trim slashes or not
-     * @return string
      */
-    public function correctPath($path, $trim = true)
+    public function correctPath($path, $trim = true): string
     {
         $path = strtr($path, "\\\/", DS . DS);
         if ($trim) {
@@ -156,19 +153,16 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
      * Return file system path as Url string
      *
      * @param string $path
-     * @return string
      */
-    public function convertPathToUrl($path)
+    public function convertPathToUrl($path): string
     {
         return str_replace(DS, '/', $path);
     }
 
     /**
      * Check whether using static URLs is allowed
-     *
-     * @return bool
      */
-    public function isUsingStaticUrlsAllowed()
+    public function isUsingStaticUrlsAllowed(): bool
     {
         $checkResult = new stdClass();
         $checkResult->isAllowed = false;
@@ -184,9 +178,8 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
      *
      * @param string $filename Filename transferred via Ajax
      * @param string $alt Alt text for the image
-     * @return string
      */
-    public function getImageHtmlDeclaration($filename, $alt = '')
+    public function getImageHtmlDeclaration($filename, $alt = ''): string
     {
         $fileurl = $this->getCurrentUrl() . $filename;
         $mediaPath = $this->getCurrentPath() . '/' . $filename;
@@ -245,10 +238,8 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
 
     /**
      * Storage model singleton
-     *
-     * @return Mage_Cms_Model_Wysiwyg_Images_Storage
      */
-    public function getStorage()
+    public function getStorage(): Mage_Cms_Model_Wysiwyg_Images_Storage
     {
         return Mage::getSingleton('cms/wysiwyg_images_storage');
     }
@@ -257,9 +248,8 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
      * Encode string to valid HTML id element, based on base64 encoding
      *
      * @param string $string
-     * @return string
      */
-    public function idEncode($string)
+    public function idEncode($string): string
     {
         return strtr(base64_encode($string), '+/=', ':_-');
     }
@@ -268,9 +258,8 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
      * Revert operation to idEncode
      *
      * @param string $string
-     * @return string|false
      */
-    public function idDecode($string)
+    public function idDecode($string): string
     {
         $string = strtr($string, ':_-', '+/=');
         return base64_decode($string);

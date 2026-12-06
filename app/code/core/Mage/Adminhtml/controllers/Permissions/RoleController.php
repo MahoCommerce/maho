@@ -17,7 +17,7 @@ class Mage_Adminhtml_Permissions_RoleController extends Mage_Adminhtml_Controlle
      *
      * @return $this
      */
-    protected function _initAction()
+    protected function _initAction(): static
     {
         $this->loadLayout();
         $this->_setActiveMenu('system/acl/roles');
@@ -272,7 +272,7 @@ class Mage_Adminhtml_Permissions_RoleController extends Mage_Adminhtml_Controlle
      * @param int $roleId
      * @return true
      */
-    protected function _deleteUserFromRole($userId, $roleId)
+    protected function _deleteUserFromRole($userId, $roleId): bool
     {
         try {
             Mage::getModel('admin/user')
@@ -290,9 +290,8 @@ class Mage_Adminhtml_Permissions_RoleController extends Mage_Adminhtml_Controlle
      *
      * @param int $userId
      * @param int $roleId
-     * @return bool
      */
-    protected function _addUserToRole($userId, $roleId)
+    protected function _addUserToRole($userId, $roleId): bool
     {
         $user = Mage::getModel('admin/user')->load($userId);
         $user->setRoleId($roleId)->setUserId($userId);

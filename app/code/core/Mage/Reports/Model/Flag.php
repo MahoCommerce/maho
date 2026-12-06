@@ -27,7 +27,7 @@ class Mage_Reports_Model_Flag extends Mage_Core_Model_Flag
      * @param string $code
      * @return $this
      */
-    public function setReportFlagCode($code)
+    public function setReportFlagCode($code): static
     {
         $this->_flagCode = $code;
         return $this;

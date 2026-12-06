@@ -43,13 +43,6 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
     protected $_store = null;
 
     /**
-     * Shared store ids (website stores)
-     *
-     * @var array|null
-     */
-    protected $_storeIds = null;
-
-    /**
      * Entity cache tag
      *
      * @var string|bool|list<string>
@@ -80,7 +73,7 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
      * Save related items
      */
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         parent::_afterSave();
         if ($this->_itemCollection !== null) {
@@ -103,7 +96,7 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
      * @param bool $create Create wishlist if don't exists
      * @return $this
      */
-    public function loadByCustomer($customer, $create = false)
+    public function loadByCustomer($customer, $create = false): static
     {
         if ($customer instanceof Mage_Customer_Model_Customer) {
             $customerId = $customer->getId();
@@ -162,7 +155,7 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
      *
      * @return  $this
      */
-    public function setStore(Mage_Core_Model_Store $store)
+    public function setStore(Mage_Core_Model_Store $store): static
     {
         if ($this->getStoreId() != $store->getId()) {
             $this->setStoreId($store->getId());
@@ -173,9 +166,9 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
     /**
      * Get all available store ids for wishlist
      *
-     * @return array
+     * @return array<int, int>
      */
-    public function getSharedStoreIds()
+    public function getSharedStoreIds(): array
     {
         $ids = $this->_getData('shared_store_ids');
         if (is_null($ids) || !is_array($ids)) {
@@ -206,7 +199,7 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function generateSharingCode()
+    public function generateSharingCode(): static
     {
         $this->setSharingCode($this->_getSharingRandomCode());
         return $this;
@@ -214,20 +207,16 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve sharing code (random string)
-     *
-     * @return string
      */
-    protected function _getSharingRandomCode()
+    protected function _getSharingRandomCode(): string
     {
         return Mage::helper('core')->uniqHash();
     }
 
     /**
      * Retrieve wishlist has salable item(s)
-     *
-     * @return bool
      */
-    public function isSalable()
+    public function isSalable(): bool
     {
         foreach ($this->getItemsCollection() as $item) {
             if ($item->getProduct()->getIsSalable()) {
@@ -241,9 +230,8 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
      * Check customer is owner this wishlist
      *
      * @param int $customerId
-     * @return bool
      */
-    public function isOwner($customerId)
+    public function isOwner($customerId): bool
     {
         return $customerId == $this->getCustomerId();
     }
@@ -272,9 +260,9 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
     /**
      * Retrieve data for save
      *
-     * @return array
+     * @return array<string, int|string|null>
      */
-    public function getDataForSave()
+    public function getDataForSave(): array
     {
         $data = [];
         $data[$this->_getResource()->getCustomerIdFieldName()] = $this->getCustomerId();
@@ -328,10 +316,8 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve wishlist items count
-     *
-     * @return int
      */
-    public function getItemsCount()
+    public function getItemsCount(): int
     {
         return $this->getItemsCollection()->getSize();
     }
@@ -398,7 +384,7 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function removeAllItems()
+    public function removeAllItems(): static
     {
         foreach ($this->getItemsCollection() as $itemId => $item) {
             if (is_null($item->getId())) {
@@ -415,7 +401,7 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
      *
      * @return  $this
      */
-    public function addItem(Mage_Wishlist_Model_Item $item)
+    public function addItem(Mage_Wishlist_Model_Item $item): static
     {
         $item->setWishlist($this);
         if (!$item->getId()) {
@@ -500,9 +486,8 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
      *
      * @param   int $qty
      * @param   bool $forciblySetQty
-     * @return  Mage_Wishlist_Model_Item
      */
-    protected function _addCatalogProduct(Mage_Catalog_Model_Product $product, $qty = 1, $forciblySetQty = false)
+    protected function _addCatalogProduct(Mage_Catalog_Model_Product $product, $qty = 1, $forciblySetQty = false): Mage_Wishlist_Model_Item
     {
         $newItem = false;
         $item = $this->getItemByProduct($product);
@@ -554,14 +539,9 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
      *
      * For more options see Mage_Catalog_Helper_Product->addParamsToBuyRequest()
      *
-     * @param int|Mage_Wishlist_Model_Item $itemId
-     * @param \Maho\DataObject $buyRequest
-     * @param null|array|\Maho\DataObject $params
-     * @return $this
-     *
      * @see Mage_Catalog_Helper_Product::addParamsToBuyRequest()
      */
-    public function updateItem($itemId, $buyRequest, $params = null)
+    public function updateItem(int $itemId, \Maho\DataObject $buyRequest, ?\Maho\DataObject $params = null): static
     {
         $item = $this->getItemById($itemId);
         if (!$item) {
@@ -575,11 +555,7 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
             ->setStoreId($this->getStore()->getId())
             ->load($productId);
 
-        if (is_array($params)) {
-            $params = new \Maho\DataObject($params);
-        } elseif (!$params instanceof \Maho\DataObject) {
-            $params = new \Maho\DataObject();
-        }
+        $params ??= new \Maho\DataObject();
         $params->setCurrentConfig($item->getBuyRequest());
         $buyRequest = Mage::helper('catalog/product')->addParamsToBuyRequest($buyRequest, $params);
 

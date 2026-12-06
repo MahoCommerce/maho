@@ -25,22 +25,6 @@ class Mage_Core_Model_File_Uploader extends \Maho\File\Uploader
     protected $_fileNameMaxLength = 200;
 
     /**
-     * Save file to storage
-     *
-     * @param  array $result
-     * @return $this
-     */
-    #[\Override]
-    protected function _afterSave($result)
-    {
-        if (empty($result['path']) || empty($result['file'])) {
-            return $this;
-        }
-
-        return $this;
-    }
-
-    /**
      * Getter/Setter for _skipDbProcessing flag
      *
      * @param null|bool $flag
@@ -59,10 +43,9 @@ class Mage_Core_Model_File_Uploader extends \Maho\File\Uploader
      * Check protected/allowed extension
      *
      * @param string $extension
-     * @return bool
      */
     #[\Override]
-    public function checkAllowedExtension($extension)
+    public function checkAllowedExtension($extension): bool
     {
         //validate with protected file types
         /** @var Mage_Core_Model_File_Validator_NotProtectedExtension $validator */

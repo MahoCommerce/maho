@@ -8,6 +8,9 @@
  * @package Mage_Sales
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Sales_Model_Resource_Order extends Mage_Sales_Model_Resource_Order_Abstract
 {
     /**
@@ -55,7 +58,7 @@ class Mage_Sales_Model_Resource_Order extends Mage_Sales_Model_Resource_Order_Ab
      * @return $this
      */
     #[\Override]
-    protected function _initVirtualGridColumns()
+    protected function _initVirtualGridColumns(): static
     {
         parent::_initVirtualGridColumns();
         $adapter       = $this->getReadConnection();
@@ -90,12 +93,10 @@ class Mage_Sales_Model_Resource_Order extends Mage_Sales_Model_Resource_Order_Ab
     /**
      * Count existent products of order items by specified product types
      *
-     * @param int $orderId
-     * @param array $productTypeIds
-     * @param bool $isProductTypeIn
-     * @return array
+     * @param array<int|string> $productTypeIds
+     * @return array<int|string, DbValue> The number of items of each product type
      */
-    public function aggregateProductsByTypes($orderId, $productTypeIds = [], $isProductTypeIn = false)
+    public function aggregateProductsByTypes(int $orderId, array $productTypeIds = [], bool $isProductTypeIn = false): array
     {
         $adapter = $this->getReadConnection();
         $select  = $adapter->select()

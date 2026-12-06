@@ -30,11 +30,9 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Attributes_Extend ext
 
     /**
      * Get Element Html
-     *
-     * @return string
      */
     #[\Override]
-    public function getElementHtml()
+    public function getElementHtml(): string
     {
         $elementHtml = parent::getElementHtml();
 

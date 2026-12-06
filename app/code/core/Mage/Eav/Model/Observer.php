@@ -11,11 +11,10 @@ class Mage_Eav_Model_Observer
 {
     /**
      * @param \Maho\Event\Observer $event
-     * @return void
      * @throws Mage_Core_Model_Store_Exception
      */
     #[Maho\Config\Observer('controller_action_predispatch')]
-    public function onControllerActionPredispatch($event)
+    public function onControllerActionPredispatch($event): void
     {
         /** @var Mage_Core_Controller_Varien_Action $controllerAction */
         $controllerAction = $event->getData('controller_action');

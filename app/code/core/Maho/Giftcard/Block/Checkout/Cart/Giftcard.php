@@ -51,15 +51,6 @@ class Maho_Giftcard_Block_Checkout_Cart_Giftcard extends Mage_Core_Block_Templat
     public function canApplyGiftcard(): bool
     {
         $quote = $this->getQuote();
-
-        // Check if cart has gift card products
-        // (Gift cards cannot be purchased with gift cards)
-        foreach ($quote->getAllItems() as $item) {
-            if ($item->getProductType() === 'giftcard') {
-                return false;
-            }
-        }
-
-        return true;
+        return array_all($quote->getAllItems(), fn($item) => $item->getProductType() !== 'giftcard');
     }
 }

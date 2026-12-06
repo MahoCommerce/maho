@@ -59,9 +59,9 @@ class Mage_Sales_Model_Resource_Order_Status extends Mage_Core_Model_Resource_Db
     /**
      * Store labels getter
      *
-     * @return array
+     * @return array<int, string> The label of the status for each store ID
      */
-    public function getStoreLabels(Mage_Core_Model_Abstract $status)
+    public function getStoreLabels(Mage_Core_Model_Abstract $status): array
     {
         $select = $this->_getWriteAdapter()->select()
             ->from($this->_labelsTable, ['store_id', 'label'])
@@ -109,7 +109,7 @@ class Mage_Sales_Model_Resource_Order_Status extends Mage_Core_Model_Resource_Db
      * @param bool $isDefault
      * @return $this
      */
-    public function assignState($status, $state, $isDefault)
+    public function assignState($status, $state, $isDefault): static
     {
         if ($isDefault) {
             $this->_getWriteAdapter()->update(
@@ -136,7 +136,7 @@ class Mage_Sales_Model_Resource_Order_Status extends Mage_Core_Model_Resource_Db
      * @param string $state
      * @return $this
      */
-    public function unassignState($status, $state)
+    public function unassignState($status, $state): static
     {
         $select = $this->_getWriteAdapter()->select()
             ->from($this->_stateTable, ['qty' => new Maho\Db\Expr('COUNT(*)')])

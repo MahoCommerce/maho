@@ -45,7 +45,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View extends Mage_Adminhtml_Block_T
      *
      * @return Mage_Log_Model_Customer
      */
-    public function getCustomerLog()
+    public function getCustomerLog(): ?\Mage_Log_Model_Customer
     {
         if (!$this->_customerLog) {
             $this->_customerLog = Mage::getModel('log/customer')
@@ -59,17 +59,14 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View extends Mage_Adminhtml_Block_T
      *
      * @return string
      */
-    public function getCreateDate()
+    public function getCreateDate(): ?string
     {
         return ($date = $this->getCustomer()->getCreatedAt())
             ? $this->formatTimezoneDate($date, Mage_Core_Model_Locale::FORMAT_TYPE_MEDIUM, true)
             : null;
     }
 
-    /**
-     * @return string|null
-     */
-    public function getStoreCreateDate()
+    public function getStoreCreateDate(): ?string
     {
         if ($date = $this->getCustomer()->getCreatedAtTimestamp()) {
             $date = Mage::app()->getLocale()->utcToStore(
@@ -207,11 +204,8 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View extends Mage_Adminhtml_Block_T
         return Mage::helper('customer')->__('Customer View');
     }
 
-    /**
-     * @return bool
-     */
     #[\Override]
-    public function canShowTab()
+    public function canShowTab(): bool
     {
         if (Mage::registry('current_customer')->getId()) {
             return true;
@@ -219,11 +213,8 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View extends Mage_Adminhtml_Block_T
         return false;
     }
 
-    /**
-     * @return bool
-     */
     #[\Override]
-    public function isHidden()
+    public function isHidden(): bool
     {
         if (Mage::registry('current_customer')->getId()) {
             return false;

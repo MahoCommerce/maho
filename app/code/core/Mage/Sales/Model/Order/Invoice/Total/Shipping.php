@@ -8,13 +8,15 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 class Mage_Sales_Model_Order_Invoice_Total_Shipping extends Mage_Sales_Model_Order_Invoice_Total_Abstract
 {
     /**
      * @return $this
      */
     #[\Override]
-    public function collect(Mage_Sales_Model_Order_Invoice $invoice)
+    public function collect(Mage_Sales_Model_Order_Invoice $invoice): static
     {
         $invoice->setShippingAmount(0);
         $invoice->setBaseShippingAmount(0);

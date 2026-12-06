@@ -43,12 +43,10 @@ class Mage_Reports_Model_Event extends Mage_Core_Model_Abstract
     /**
      * Update customer type after customer login
      *
-     * @param int $visitorId
-     * @param int $customerId
-     * @param array $types
-     * @return $this
+     * @param array<int|string, int|string>|null $types The IDs of the event types to update, all the types that a
+     *                                                    customer login updates when null
      */
-    public function updateCustomerType($visitorId, $customerId, $types = null)
+    public function updateCustomerType(?int $visitorId, ?int $customerId, ?array $types = null): static
     {
         if (is_null($types)) {
             $types = [];
@@ -67,7 +65,7 @@ class Mage_Reports_Model_Event extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function clean()
+    public function clean(): static
     {
         $this->getResource()->clean($this);
         return $this;

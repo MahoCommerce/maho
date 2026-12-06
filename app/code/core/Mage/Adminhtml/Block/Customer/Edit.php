@@ -37,10 +37,7 @@ class Mage_Adminhtml_Block_Customer_Edit extends Mage_Adminhtml_Block_Widget_For
         }
     }
 
-    /**
-     * @return string
-     */
-    public function getCreateOrderUrl()
+    public function getCreateOrderUrl(): string
     {
         return $this->getUrl('*/sales_order_create/start', ['customer_id' => $this->getCustomerId()]);
     }
@@ -65,21 +62,16 @@ class Mage_Adminhtml_Block_Customer_Edit extends Mage_Adminhtml_Block_Widget_For
 
     /**
      * Prepare form html. Add block for configurable product modification interface
-     *
-     * @return string
      */
     #[\Override]
-    public function getFormHtml()
+    public function getFormHtml(): string
     {
         $html = parent::getFormHtml();
         $html .= $this->getLayout()->createBlock('adminhtml/catalog_product_composite_configure')->toHtml();
         return $html;
     }
 
-    /**
-     * @return string
-     */
-    public function getValidationUrl()
+    public function getValidationUrl(): string
     {
         return $this->getUrl('*/*/validate', ['_current' => true]);
     }
@@ -98,10 +90,7 @@ class Mage_Adminhtml_Block_Customer_Edit extends Mage_Adminhtml_Block_Widget_For
         return parent::_prepareLayout();
     }
 
-    /**
-     * @return string
-     */
-    protected function _getSaveAndContinueUrl()
+    protected function _getSaveAndContinueUrl(): string
     {
         return $this->getUrl('*/*/save', [
             '_current'  => true,

@@ -11,14 +11,10 @@
 class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Product_Option_Type_Default
 {
     /**
-     * Validate user input for option
-     *
      * @throws Mage_Core_Exception
-     * @param array $values All product option values, i.e. array (option_id => mixed, option_id => mixed...)
-     * @return $this
      */
     #[\Override]
-    public function validateUserValue($values)
+    public function validateUserValue(mixed $values): static
     {
         parent::validateUserValue($values);
 
@@ -102,10 +98,9 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
     #[\Override]
     public function prepareForCart()
     {
-        $option = $this->getOption();
         $value = $this->getUserValue();
 
-        if ($this->getIsValid() && $option !== null && $value !== null) {
+        if ($this->getIsValid() && $value !== null) {
             if (isset($value['date_internal']) && $value['date_internal'] != '') {
                 $this->_setInternalInRequest($value['date_internal']);
                 return $value['date_internal'];
@@ -216,12 +211,10 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
     /**
      * Parse user input value and return cart prepared value
      *
-     * @param string $optionValue
-     * @param array $productOptionValues Values for product option
-     * @return string|null
+     * @param array<int|string, int> $productOptionValues
      */
     #[\Override]
-    public function parseOptionValue($optionValue, $productOptionValues)
+    public function parseOptionValue(string $optionValue, array $productOptionValues): ?string
     {
         $timestamp = strtotime($optionValue);
         if ($timestamp === false || $timestamp == -1) {
@@ -236,10 +229,10 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
      * Prepare option value for info buy request
      *
      * @param string $optionValue
-     * @return mixed
+     * @return array<string, mixed>
      */
     #[\Override]
-    public function prepareOptionValueForRequest($optionValue)
+    public function prepareOptionValueForRequest($optionValue): array
     {
         $confItem = $this->getConfigurationItem();
         $infoBuyRequest = $confItem->getOptionByCode('info_buyRequest');
@@ -257,11 +250,9 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
     /**
      * Use Calendar on frontend or not
      * Always returns true as we only use native inputs now
-     *
-     * @return bool
      */
     #[\Deprecated(message: 'since 25.9.0')]
-    public function useCalendar()
+    public function useCalendar(): bool
     {
         return true;
     }
@@ -269,11 +260,9 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
     /**
      * Time Format
      * Always returns true for 24h format as native inputs handle this
-     *
-     * @return bool
      */
     #[\Deprecated(message: 'since 25.9.0')]
-    public function is24hTimeFormat()
+    public function is24hTimeFormat(): bool
     {
         return true;
     }
@@ -316,10 +305,8 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
 
     /**
      * Does option have date?
-     *
-     * @return bool
      */
-    protected function _dateExists()
+    protected function _dateExists(): bool
     {
         return in_array($this->getOption()->getType(), [
             Mage_Catalog_Model_Product_Option::OPTION_TYPE_DATE,
@@ -329,10 +316,8 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
 
     /**
      * Does option have time?
-     *
-     * @return bool
      */
-    protected function _timeExists()
+    protected function _timeExists(): bool
     {
         return in_array($this->getOption()->getType(), [
             Mage_Catalog_Model_Product_Option::OPTION_TYPE_DATE_TIME,

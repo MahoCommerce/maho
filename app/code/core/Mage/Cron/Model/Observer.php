@@ -8,6 +8,9 @@
  * @package Mage_Cron
  */
 
+/**
+ * @phpstan-import-type CompiledJob from Mage_Cron_Helper_Data
+ */
 class Mage_Cron_Model_Observer
 {
     public const string CACHE_KEY_LAST_SCHEDULE_GENERATE_AT   = 'cron_last_schedule_generate_at';
@@ -44,7 +47,7 @@ class Mage_Cron_Model_Observer
             return;
         }
 
-        Mage::app()->saveCache($now, self::CACHE_KEY_LAST_CRON_STATUS_CHECK, ['crontab'], null);
+        Mage::app()->saveCache($now, self::CACHE_KEY_LAST_CRON_STATUS_CHECK, ['crontab']);
 
         $resource = Mage::getSingleton('core/resource');
         $adapter = $resource->getConnection('core_read');
@@ -153,13 +156,11 @@ class Mage_Cron_Model_Observer
                 continue;
             }
             $schedule = $this->_getAlwaysJobSchedule($jobCode);
-            if ($schedule !== false) {
-                try {
-                    $this->_processCompiledJob($schedule, $jobDef, true);
-                } catch (\Throwable $e) {
-                    Mage::getService('cron/job')->recordError($schedule, $e);
-                    $schedule->save();
-                }
+            try {
+                $this->_processCompiledJob($schedule, $jobDef, true);
+            } catch (\Throwable $e) {
+                Mage::getService('cron/job')->recordError($schedule, $e);
+                $schedule->save();
             }
         }
     }
@@ -167,7 +168,7 @@ class Mage_Cron_Model_Observer
     /**
      * @return Mage_Cron_Model_Resource_Schedule_Collection
      */
-    public function getPendingSchedules()
+    public function getPendingSchedules(): ?\Mage_Cron_Model_Resource_Schedule_Collection
     {
         if (!$this->_pendingSchedules) {
             $this->_pendingSchedules = Mage::getModel('cron/schedule')->getCollection()
@@ -183,7 +184,7 @@ class Mage_Cron_Model_Observer
      *
      * @return $this
      */
-    public function generate()
+    public function generate(): static
     {
         /**
          * check if schedule generation is needed
@@ -212,7 +213,7 @@ class Mage_Cron_Model_Observer
         /**
          * save time schedules generation was ran with no expiration
          */
-        Mage::app()->saveCache(time(), self::CACHE_KEY_LAST_SCHEDULE_GENERATE_AT, ['crontab'], null);
+        Mage::app()->saveCache(time(), self::CACHE_KEY_LAST_SCHEDULE_GENERATE_AT, ['crontab']);
 
         return $this;
     }
@@ -220,11 +221,10 @@ class Mage_Cron_Model_Observer
     /**
      * Generate jobs for config information
      *
-     * @param   iterable<string, SimpleXMLElement> $jobs
-     * @param   array $exists
-     * @return  $this
+     * @param iterable<string, SimpleXMLElement> $jobs
+     * @param array<string, int> $exists
      */
-    protected function _generateJobs($jobs, $exists)
+    protected function _generateJobs(iterable $jobs, array $exists): static
     {
         $scheduleAheadFor = Mage::getStoreConfig(self::XML_PATH_SCHEDULE_AHEAD_FOR) * 60;
         $schedule = Mage::getModel('cron/schedule');
@@ -271,7 +271,7 @@ class Mage_Cron_Model_Observer
      *
      * @return $this
      */
-    public function cleanup()
+    public function cleanup(): static
     {
         // check if history cleanup is needed
         $lastCleanup = Mage::app()->loadCache(self::CACHE_KEY_LAST_HISTORY_CLEANUP_AT);
@@ -302,7 +302,7 @@ class Mage_Cron_Model_Observer
         }
 
         // save time history cleanup was ran with no expiration
-        Mage::app()->saveCache(time(), self::CACHE_KEY_LAST_HISTORY_CLEANUP_AT, ['crontab'], null);
+        Mage::app()->saveCache(time(), self::CACHE_KEY_LAST_HISTORY_CLEANUP_AT, ['crontab']);
 
         return $this;
     }
@@ -400,10 +400,7 @@ class Mage_Cron_Model_Observer
             return;
         }
 
-        $schedule = $this->_getAlwaysJobSchedule($jobCode);
-        if ($schedule !== false) {
-            $this->_processJob($schedule, $jobConfig, true);
-        }
+        $this->_processJob($this->_getAlwaysJobSchedule($jobCode), $jobConfig, true);
 
         return $this;
     }
@@ -427,6 +424,9 @@ class Mage_Cron_Model_Observer
 
     /**
      * Process a compiled (attribute-registered) cron job.
+     */
+    /**
+     * @param CompiledJob $jobDef
      */
     protected function _processCompiledJob(
         Mage_Cron_Model_Schedule $schedule,
@@ -500,6 +500,9 @@ class Mage_Cron_Model_Observer
         return $this;
     }
 
+    /**
+     * @param array<string, int> $exists
+     */
     protected function _generateCompiledJobs(array $exists): void
     {
         $scheduleAheadFor = Mage::getStoreConfig(self::XML_PATH_SCHEDULE_AHEAD_FOR) * 60;
@@ -545,9 +548,8 @@ class Mage_Cron_Model_Observer
      * Get job for task marked as always
      *
      * @param string $jobCode
-     * @return Mage_Cron_Model_Schedule
      */
-    protected function _getAlwaysJobSchedule($jobCode)
+    protected function _getAlwaysJobSchedule($jobCode): Mage_Cron_Model_Schedule
     {
         /** @var Mage_Cron_Model_Schedule $schedule */
         $schedule = Mage::getModel('cron/schedule')->load($jobCode, 'job_code');

@@ -8,14 +8,27 @@
  * @package Mage_ImportExport
  */
 
+/**
+ * @phpstan-type ExportResult array{rows: int, value: string, type?: string}
+ * The filter of an export: the value by attribute code. A date or a number attribute takes a list of the lowest and
+ * the highest value, and either one can be empty.
+ * @phpstan-type ExportFilter array<string, string|list<string>>
+ * The parameters of an export, with these keys. The others are the fields of the export form.
+ * - entity: the code of the entity type to export
+ * - file_format: the code of the file format
+ * - export_filter: the filter of the rows
+ * - skip_attr: the IDs of the attributes to leave out of the file
+ * - destination: the path of the file to write
+ * @phpstan-type ExportParameters array{entity?: string, file_format?: string, export_filter?: ExportFilter, skip_attr?: list<int>, destination?: ?string, ...<string, string|array<int|string, string>|null>}
+ */
 abstract class Mage_ImportExport_Model_Export_Entity_Abstract
 {
     /**
      * Attribute code to its values. Only attributes with options and only default store values used.
      *
-     * @var array
+     * @var array<string, array<int|string, int|string>>
      */
-    protected $_attributeValues = [];
+    protected array $_attributeValues = [];
 
     /**
      * Codes of the attributes that the export writes.
@@ -34,7 +47,7 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
     /**
      * Array of attributes codes which are disabled for export.
      *
-     * @var array
+     * @var list<string>
      */
     protected $_disabledAttrs = [];
 
@@ -48,14 +61,14 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
     /**
      * Error codes with arrays of corresponding row numbers.
      *
-     * @var array
+     * @var array<string, list<int>>
      */
-    protected $_errors = [];
+    protected array $_errors = [];
 
     /**
-     * @var array
+     * @var array<int, true>
      */
-    protected $_invalidRows = [];
+    protected array $_invalidRows = [];
 
     /**
      * Error counter.
@@ -72,44 +85,37 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
     protected $_errorsLimit = 100;
 
     /**
-     * Export filter data.
-     *
-     * @var array
-     */
-    protected $_filter = [];
-
-    /**
      * Attributes with index (not label) value.
      *
-     * @var array
+     * @var list<string>
      */
     protected $_indexValueAttributes = [];
 
     /**
      * Validation failure message template definitions.
      *
-     * @var array
+     * @var array<string, string>
      */
     protected $_messageTemplates = [];
 
     /**
      * Parameters.
      *
-     * @var array
+     * @var ExportParameters
      */
-    protected $_parameters = [];
+    protected array $_parameters = [];
 
     /**
      * Column names that holds values with particular meaning.
      *
-     * @var array
+     * @var list<string>
      */
     protected $_particularAttributes = [];
 
     /**
      * Permanent entity columns.
      *
-     * @var array
+     * @var list<string>
      */
     protected $_permanentAttributes = [];
 
@@ -137,23 +143,23 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
     /**
      * Array of pairs store ID to its code.
      *
-     * @var array
+     * @var array<int, string>
      */
-    protected $_storeIdToCode = [];
+    protected array $_storeIdToCode = [];
 
     /**
      * Store Id-to-website
      *
-     * @var array
+     * @var array<int, int>
      */
-    protected $_storeIdToWebsiteId = [];
+    protected array $_storeIdToWebsiteId = [];
 
     /**
      * Website ID-to-code.
      *
-     * @var array
+     * @var array<int, string>
      */
-    protected $_websiteIdToCode = [];
+    protected array $_websiteIdToCode = [];
 
     public function __construct()
     {
@@ -170,7 +176,7 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
      *
      * @return $this
      */
-    protected function _initWebsites()
+    protected function _initWebsites(): static
     {
         foreach (Mage::app()->getWebsites(true) as $website) {
             $this->_websiteIdToCode[$website->getId()] = $website->getCode();
@@ -183,14 +189,14 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
      *
      * @return $this
      */
-    protected function _initStores()
+    protected function _initStores(): static
     {
         foreach (Mage::app()->getStores(true) as $store) {
             $this->_storeIdToCode[$store->getId()]      = $store->getCode();
             $this->_storeIdToWebsiteId[$store->getId()] = $store->getWebsiteId();
         }
         ksort($this->_storeIdToCode); // to ensure that 'admin' store (ID is zero) goes first
-        sort($this->_storeIdToWebsiteId);
+        ksort($this->_storeIdToWebsiteId);
 
         return $this;
     }
@@ -198,9 +204,9 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
     /**
      * Get attributes codes which are appropriate for export.
      *
-     * @return array
+     * @return list<string>
      */
-    protected function _getExportAttrCodes()
+    protected function _getExportAttrCodes(): array
     {
         if ($this->attrCodes === null) {
             if (!empty($this->_parameters[Mage_ImportExport_Model_Export::FILTER_ELEMENT_SKIP])
@@ -226,10 +232,8 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
 
     /**
      * Initialize attribute option values.
-     *
-     * @return Mage_ImportExport_Model_Export_Entity_Abstract
      */
-    protected function _initAttrValues()
+    protected function _initAttrValues(): Mage_ImportExport_Model_Export_Entity_Abstract
     {
         foreach ($this->getAttributeCollection() as $attribute) {
             $this->_attributeValues[$attribute->getAttributeCode()] = $this->getAttributeOptions($attribute);
@@ -312,7 +316,7 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
      * @param int $errorRowNum Row number.
      * @return $this
      */
-    public function addRowError($errorCode, $errorRowNum)
+    public function addRowError($errorCode, $errorRowNum): static
     {
         $this->_errors[$errorCode][] = $errorRowNum + 1; // one added for human readability
         $this->_invalidRows[$errorRowNum] = true;
@@ -328,7 +332,7 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
      * @param string $message Message template
      * @return $this
      */
-    public function addMessageTemplate($errorCode, $message)
+    public function addMessageTemplate($errorCode, $message): static
     {
         $this->_messageTemplates[$errorCode] = $message;
 
@@ -347,16 +351,14 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
      * ]
      *
      * @throws Mage_Core_Exception
-     * @return array
+     * @return ExportResult
      */
-    abstract public function exportFile();
+    abstract public function exportFile(): array;
 
     /**
      * Clean up attribute collection.
-     *
-     * @return Mage_Eav_Model_Resource_Entity_Attribute_Collection
      */
-    public function filterAttributeCollection(Mage_Eav_Model_Resource_Entity_Attribute_Collection $collection)
+    public function filterAttributeCollection(Mage_Eav_Model_Resource_Entity_Attribute_Collection $collection): Mage_Eav_Model_Resource_Entity_Attribute_Collection
     {
         $collection->load();
 
@@ -370,17 +372,15 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
 
     /**
      * Entity attributes collection getter.
-     *
-     * @return Mage_Eav_Model_Resource_Entity_Attribute_Collection
      */
-    abstract public function getAttributeCollection();
+    abstract public function getAttributeCollection(): Mage_Eav_Model_Resource_Entity_Attribute_Collection;
 
     /**
      * Returns attributes all values in label-value or value-value pairs form. Labels are lower-cased.
      *
-     * @return array
+     * @return array<int|string, int|string>
      */
-    public function getAttributeOptions(Mage_Eav_Model_Entity_Attribute_Abstract $attribute)
+    public function getAttributeOptions(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): array
     {
         $options = [];
 
@@ -411,9 +411,8 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
      * EAV entity type code getter.
      *
      * @abstract
-     * @return string
      */
-    abstract public function getEntityTypeCode();
+    abstract public function getEntityTypeCode(): string;
 
     /**
      * Entity type ID getter.
@@ -428,9 +427,9 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
     /**
      * Returns error information.
      *
-     * @return array
+     * @return array<string, list<int>>
      */
-    public function getErrorMessages()
+    public function getErrorMessages(): array
     {
         $messages = [];
         foreach ($this->_errors as $errorCode => $errorRows) {
@@ -454,10 +453,8 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
 
     /**
      * Returns invalid rows count.
-     *
-     * @return int
      */
-    public function getInvalidRowsCount()
+    public function getInvalidRowsCount(): int
     {
         return count($this->_invalidRows);
     }
@@ -499,9 +496,9 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
     /**
      * Set parameters.
      *
-     * @return Mage_ImportExport_Model_Export_Entity_Abstract
+     * @param ExportParameters $parameters
      */
-    public function setParameters(array $parameters)
+    public function setParameters(array $parameters): static
     {
         $this->_parameters = $parameters;
 
@@ -510,10 +507,8 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
 
     /**
      * Writer model setter.
-     *
-     * @return Mage_ImportExport_Model_Export_Entity_Abstract
      */
-    public function setWriter(Mage_ImportExport_Model_Export_Adapter_Abstract $writer)
+    public function setWriter(Mage_ImportExport_Model_Export_Adapter_Abstract $writer): Mage_ImportExport_Model_Export_Entity_Abstract
     {
         $this->_writer = $writer;
 

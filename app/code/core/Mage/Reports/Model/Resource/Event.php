@@ -19,12 +19,9 @@ class Mage_Reports_Model_Resource_Event extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Update customer type after customer login
      *
-     * @param int $visitorId
-     * @param int $customerId
-     * @param array $types
-     * @return $this
+     * @param array<int|string, int|string> $types The IDs of the event types to update
      */
-    public function updateCustomerType(Mage_Reports_Model_Event $model, $visitorId, $customerId, $types = [])
+    public function updateCustomerType(Mage_Reports_Model_Event $model, ?int $visitorId, ?int $customerId, array $types = []): static
     {
         if ($types) {
             $this->_getWriteAdapter()->update(
@@ -45,19 +42,15 @@ class Mage_Reports_Model_Resource_Event extends Mage_Core_Model_Resource_Db_Abst
      * The collection id field is used without correlation, so it must be unique.
      * DESC ordering by event will be added to the collection
      *
-     * @param int $eventTypeId
-     * @param int $eventSubjectId
-     * @param int $subtype
-     * @param array $skipIds
-     * @return $this
+     * @param list<int|string> $skipIds The IDs of the objects to leave out
      */
     public function applyLogToCollection(
         Mage_Core_Model_Resource_Db_Collection_Abstract|Mage_Eav_Model_Entity_Collection_Abstract $collection,
-        $eventTypeId,
-        $eventSubjectId,
-        $subtype,
-        $skipIds = [],
-    ) {
+        int $eventTypeId,
+        ?int $eventSubjectId,
+        int $subtype,
+        array $skipIds = [],
+    ): static {
         $idFieldName = $collection->getResource()->getIdFieldName();
 
         $derivedSelect = $this->getReadConnection()->select()
@@ -65,16 +58,13 @@ class Mage_Reports_Model_Resource_Event extends Mage_Core_Model_Resource_Db_Abst
                 $this->getTable('reports/event'),
                 ['event_id' => new Maho\Db\Expr('MAX(event_id)'), 'object_id'],
             )
-            ->where('event_type_id = ?', (int) $eventTypeId)
+            ->where('event_type_id = ?', $eventTypeId)
             ->where('subject_id = ?', (int) $eventSubjectId)
-            ->where('subtype = ?', (int) $subtype)
+            ->where('subtype = ?', $subtype)
             ->where('store_id IN(?)', $this->getCurrentStoreIds())
             ->group('object_id');
 
         if ($skipIds) {
-            if (!is_array($skipIds)) {
-                $skipIds = [(int) $skipIds];
-            }
             $derivedSelect->where('object_id NOT IN(?)', $skipIds);
         }
 
@@ -92,10 +82,11 @@ class Mage_Reports_Model_Resource_Event extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Obtain all current store ids, depending on configuration
      *
-     * @return array
+     * @param array<int|string|null>|null $predefinedStoreIds The store IDs to use in the admin, all the stores when null
+     * @return list<int>
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getCurrentStoreIds(?array $predefinedStoreIds = null)
+    public function getCurrentStoreIds(?array $predefinedStoreIds = null): array
     {
         $stores = [];
         // get all or specified stores
@@ -118,11 +109,7 @@ class Mage_Reports_Model_Resource_Event extends Mage_Core_Model_Resource_Db_Abst
                 $stores[] = $store->getId();
             }
         }
-        foreach ($stores as $key => $store) {
-            $stores[$key] = (int) $store;
-        }
-
-        return $stores;
+        return array_map(intval(...), array_values($stores));
     }
 
     /**
@@ -130,7 +117,7 @@ class Mage_Reports_Model_Resource_Event extends Mage_Core_Model_Resource_Db_Abst
      *
      * @return $this
      */
-    public function clean(Mage_Reports_Model_Event $object)
+    public function clean(Mage_Reports_Model_Event $object): static
     {
         while (true) {
             $select = $this->_getReadAdapter()->select()

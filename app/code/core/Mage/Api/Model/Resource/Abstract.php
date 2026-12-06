@@ -72,20 +72,16 @@ class Mage_Api_Model_Resource_Abstract
 
     /**
      * Retrieve webservice session
-     *
-     * @return Mage_Api_Model_Session
      */
-    protected function _getSession()
+    protected function _getSession(): Mage_Api_Model_Session
     {
         return Mage::getSingleton('api/session');
     }
 
     /**
      * Retrieve webservice configuration
-     *
-     * @return Mage_Api_Model_Config
      */
-    protected function _getConfig()
+    protected function _getConfig(): Mage_Api_Model_Config
     {
         return Mage::getSingleton('api/config');
     }
@@ -95,7 +91,7 @@ class Mage_Api_Model_Resource_Abstract
      *
      * @return $this
      */
-    public function setResourceConfig(\Maho\Simplexml\Element $xml)
+    public function setResourceConfig(\Maho\Simplexml\Element $xml): static
     {
         $this->_resourceConfig = $xml;
         return $this;
@@ -113,10 +109,8 @@ class Mage_Api_Model_Resource_Abstract
 
     /**
      * Retrieve webservice server
-     *
-     * @return Mage_Api_Model_Server
      */
-    protected function _getServer()
+    protected function _getServer(): Mage_Api_Model_Server
     {
         return Mage::getSingleton('api/server');
     }

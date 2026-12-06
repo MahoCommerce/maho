@@ -8,6 +8,9 @@
  * @package Mage_Rating
  */
 
+/**
+ * @extends Mage_Core_Model_Resource_Db_Collection_Abstract<Mage_Rating_Model_Rating_Option>
+ */
 class Mage_Rating_Model_Resource_Rating_Option_Collection extends Mage_Core_Model_Resource_Db_Collection_Abstract
 {
     /**
@@ -30,10 +33,9 @@ class Mage_Rating_Model_Resource_Rating_Option_Collection extends Mage_Core_Mode
     /**
      * Add rating filter
      *
-     * @param   int|array $rating
-     * @return  $this
+     * @param int|string|array<int, int|string> $rating
      */
-    public function addRatingFilter($rating)
+    public function addRatingFilter(int|string|array $rating): static
     {
         if (is_numeric($rating)) {
             $this->addFilter('rating_id', $rating);
@@ -49,7 +51,7 @@ class Mage_Rating_Model_Resource_Rating_Option_Collection extends Mage_Core_Mode
      * @param   string $dir
      * @return  $this
      */
-    public function setPositionOrder($dir = 'ASC')
+    public function setPositionOrder($dir = 'ASC'): static
     {
         $this->setOrder('main_table.position', $dir);
         return $this;

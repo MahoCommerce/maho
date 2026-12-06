@@ -14,8 +14,8 @@ declare(strict_types=1);
  * @method Mage_Core_Model_Resource_Config_Data _getResource()
  * @method Mage_Core_Model_Resource_Config_Data getResource()
  * @method Mage_Core_Model_Resource_Config_Data_Collection getCollection()
- * @method array|bool|float|int|string|null getValue()
- * @method $this setValue(array|bool|float|int|string|null $value)
+ * @method array<array-key, mixed>|bool|float|int|string|null getValue()
+ * @method $this setValue(array<array-key, mixed>|bool|float|int|string|null $value)
  * @method $this unsConfigId()
  * @method $this unsValue()
  */
@@ -54,7 +54,7 @@ class Mage_Core_Model_Config_Data extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    public function afterLoad()
+    public function afterLoad(): static
     {
         $this->_afterLoad();
         return $this;
@@ -62,10 +62,8 @@ class Mage_Core_Model_Config_Data extends Mage_Core_Model_Abstract
 
     /**
      * Check if config data value was changed
-     *
-     * @return bool
      */
-    public function isValueChanged()
+    public function isValueChanged(): bool
     {
         return $this->getValue() != $this->getOldValue();
     }
@@ -128,6 +126,9 @@ class Mage_Core_Model_Config_Data extends Mage_Core_Model_Abstract
         return $this->setData('field_config', $value);
     }
 
+    /**
+     * @param array<string, mixed>|null $value the value of each field of the group, by field name, as the admin form sends it
+     */
     public function setFieldsetData(?array $value): static
     {
         return $this->setData('fieldset_data', $value);
@@ -143,6 +144,9 @@ class Mage_Core_Model_Config_Data extends Mage_Core_Model_Abstract
         return $this->setData('group_id', $value);
     }
 
+    /**
+     * @param array<string, array<string, mixed>>|null $value the fields and the nested groups of each group, by group code, as the admin form sends them
+     */
     public function setGroups(?array $value): static
     {
         return $this->setData('groups', $value);

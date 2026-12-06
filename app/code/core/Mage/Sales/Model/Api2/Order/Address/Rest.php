@@ -57,10 +57,8 @@ abstract class Mage_Sales_Model_Api2_Order_Address_Rest extends Mage_Sales_Model
 
     /**
      * Retrieve collection instances
-     *
-     * @return Mage_Sales_Model_Resource_Order_Address_Collection
      */
-    protected function _getCollectionForRetrieve()
+    protected function _getCollectionForRetrieve(): Mage_Sales_Model_Resource_Order_Address_Collection
     {
         /** @var Mage_Sales_Model_Resource_Order_Address_Collection $collection */
         $collection = Mage::getResourceModel('sales/order_address_collection');

@@ -12,20 +12,16 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
 {
     /**
      * Retrieve shopping cart model object
-     *
-     * @return Mage_Checkout_Model_Cart
      */
-    protected function _getCart()
+    protected function _getCart(): Mage_Checkout_Model_Cart
     {
         return Mage::getSingleton('checkout/cart');
     }
 
     /**
      * Get checkout session model instance
-     *
-     * @return Mage_Checkout_Model_Session
      */
-    protected function _getSession()
+    protected function _getSession(): Mage_Checkout_Model_Session
     {
         return Mage::getSingleton('checkout/session');
     }
@@ -46,7 +42,7 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
      * @return $this
      * @throws Mage_Core_Exception
      */
-    protected function _goBack()
+    protected function _goBack(): static
     {
         $returnUrl = $this->getRequest()->getParam('return_url');
         if ($returnUrl) {
@@ -77,7 +73,7 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
      *
      * @return Mage_Catalog_Model_Product|false
      */
-    protected function _initProduct()
+    protected function _initProduct(): Mage_Catalog_Model_Product|false
     {
         $productId = (int) $this->getRequest()->getParam('product');
         if ($productId) {
@@ -359,9 +355,6 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
             }
 
             $item = $cart->updateItem($id, new \Maho\DataObject($params));
-            if (is_string($item)) {
-                Mage::throwException($item);
-            }
             if ($item->getHasError()) {
                 Mage::throwException($item->getMessage());
             }
@@ -467,7 +460,7 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
             if (is_array($cartData)) {
                 foreach ($cartData as $index => $data) {
                     if (isset($data['qty'])) {
-                        $cartData[$index]['qty'] = Mage::app()->getLocale()->normalizeNumber(trim($data['qty']));
+                        $cartData[$index]['qty'] = (float) Mage::app()->getLocale()->normalizeNumber(trim($data['qty']));
                     }
                 }
                 $cart = $this->_getCart();
@@ -847,10 +840,8 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
 
     /**
      * Get customer session model
-     *
-     * @return Mage_Customer_Model_Session
      */
-    protected function _getCustomerSession()
+    protected function _getCustomerSession(): Mage_Customer_Model_Session
     {
         return Mage::getSingleton('customer/session');
     }

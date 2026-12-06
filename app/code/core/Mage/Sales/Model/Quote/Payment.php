@@ -37,7 +37,7 @@ class Mage_Sales_Model_Quote_Payment extends Mage_Payment_Model_Info
      *
      * @return  $this
      */
-    public function setQuote(Mage_Sales_Model_Quote $quote)
+    public function setQuote(Mage_Sales_Model_Quote $quote): static
     {
         $this->_quote = $quote;
         if ($this->getQuoteId() != $quote->getId()) {
@@ -51,7 +51,7 @@ class Mage_Sales_Model_Quote_Payment extends Mage_Payment_Model_Info
      *
      * @return Mage_Sales_Model_Quote
      */
-    public function getQuote()
+    public function getQuote(): ?\Mage_Sales_Model_Quote
     {
         return $this->_quote;
     }
@@ -61,10 +61,10 @@ class Mage_Sales_Model_Quote_Payment extends Mage_Payment_Model_Info
      * Method calls quote totals collect because payment method availability
      * can be related to quote totals
      *
+     * @param array<string, mixed> $data The payment form data, as the request gives it
      * @throws  Mage_Core_Exception
-     * @return  $this
      */
-    public function importData(array $data)
+    public function importData(array $data): static
     {
         $data = new \Maho\DataObject($data);
         Mage::dispatchEvent(
@@ -131,13 +131,9 @@ class Mage_Sales_Model_Quote_Payment extends Mage_Payment_Model_Info
      *
      * @return string
      */
-    public function getCheckoutRedirectUrl()
+    public function getCheckoutRedirectUrl(): ?string
     {
-        $method = $this->getMethodInstance();
-        if ($method) {
-            return $method->getCheckoutRedirectUrl();
-        }
-        return '';
+        return $this->getMethodInstance()->getCheckoutRedirectUrl();
     }
 
     /**
@@ -145,22 +141,16 @@ class Mage_Sales_Model_Quote_Payment extends Mage_Payment_Model_Info
      *
      * @return string
      */
-    public function getOrderPlaceRedirectUrl()
+    public function getOrderPlaceRedirectUrl(): ?string
     {
-        $method = $this->getMethodInstance();
-        if ($method) {
-            return $method->getOrderPlaceRedirectUrl();
-        }
-        return '';
+        return $this->getMethodInstance()->getOrderPlaceRedirectUrl();
     }
 
     /**
      * Retrieve payment method model object
-     *
-     * @return Mage_Payment_Model_Method_Abstract
      */
     #[\Override]
-    public function getMethodInstance()
+    public function getMethodInstance(): \Mage_Payment_Model_Method_Abstract
     {
         $method = parent::getMethodInstance();
         return $method->setStore($this->getQuote()->getStore());

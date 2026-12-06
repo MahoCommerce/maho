@@ -63,9 +63,8 @@ class Mage_Catalog_Model_Product_Api extends Mage_Catalog_Model_Api_Resource
      *
      * @param null|object|array $filters
      * @param string|int $store
-     * @return array
      */
-    public function items($filters = null, $store = null)
+    public function items($filters = null, $store = null): array
     {
         $collection = Mage::getModel('catalog/product')->getCollection()
             ->setStoreId($this->_getStoreId($store))
@@ -103,9 +102,8 @@ class Mage_Catalog_Model_Product_Api extends Mage_Catalog_Model_Api_Resource
      * @param string|int $store
      * @param array      $attributes
      * @param string     $identifierType
-     * @return array
      */
-    public function info($productId, $store = null, $attributes = null, $identifierType = null)
+    public function info($productId, $store = null, $attributes = null, $identifierType = null): array
     {
         // make sku flag case-insensitive
         if (!empty($identifierType)) {
@@ -199,11 +197,10 @@ class Mage_Catalog_Model_Product_Api extends Mage_Catalog_Model_Api_Resource
      * @param array $productData
      * @param string|int|null $store
      * @param string|null $identifierType
-     * @return bool
      * @throws Mage_Api_Exception
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function update($productId, $productData, $store = null, $identifierType = null)
+    public function update($productId, $productData, $store = null, $identifierType = null): bool
     {
         $product = $this->_getProduct($productId, $store, $identifierType);
 
@@ -301,9 +298,8 @@ class Mage_Catalog_Model_Product_Api extends Mage_Catalog_Model_Api_Resource
      * @param string $fromDate
      * @param string $toDate
      * @param string|int $store
-     * @return bool
      */
-    public function setSpecialPrice($productId, $specialPrice = null, $fromDate = null, $toDate = null, $store = null)
+    public function setSpecialPrice($productId, $specialPrice = null, $fromDate = null, $toDate = null, $store = null): bool
     {
         return $this->update($productId, [
             'special_price'     => $specialPrice,
@@ -317,9 +313,8 @@ class Mage_Catalog_Model_Product_Api extends Mage_Catalog_Model_Api_Resource
      *
      * @param int|string $productId
      * @param string|int $store
-     * @return array
      */
-    public function getSpecialPrice($productId, $store = null)
+    public function getSpecialPrice($productId, $store = null): array
     {
         $product = $this->_getProduct($productId, $store);
 
@@ -335,10 +330,9 @@ class Mage_Catalog_Model_Product_Api extends Mage_Catalog_Model_Api_Resource
      *
      * @param int|string $productId
      * @param string|null $identifierType
-     * @return bool
      * @throws Mage_Api_Exception
      */
-    public function delete($productId, $identifierType = null)
+    public function delete($productId, $identifierType = null): bool
     {
         $product = $this->_getProduct($productId, null, $identifierType);
 
@@ -356,9 +350,8 @@ class Mage_Catalog_Model_Product_Api extends Mage_Catalog_Model_Api_Resource
      *
      * @param  string $productType
      * @param  int $attributeSetId
-     * @return array
      */
-    public function getAdditionalAttributes($productType, $attributeSetId)
+    public function getAdditionalAttributes($productType, $attributeSetId): array
     {
         $this->_checkProductTypeExists($productType);
         $this->_checkProductAttributeSet($attributeSetId);

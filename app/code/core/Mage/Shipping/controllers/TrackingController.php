@@ -68,7 +68,7 @@ class Mage_Shipping_TrackingController extends Mage_Core_Controller_Front_Action
      *
      * @return Mage_Sales_Model_Order|false
      */
-    protected function _initOrder()
+    protected function _initOrder(): Mage_Sales_Model_Order|false
     {
         $id = $this->getRequest()->getParam('order_id');
 

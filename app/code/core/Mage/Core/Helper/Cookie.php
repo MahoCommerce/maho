@@ -51,6 +51,7 @@ class Mage_Core_Helper_Cookie extends Mage_Core_Helper_Abstract
     /**
      * Initializes store, cookie and website objects.
      *
+     * @param array{current_store?: Mage_Core_Model_Store, cookie_model?: Mage_Core_Model_Cookie, website?: Mage_Core_Model_Website} $data
      * @throws InvalidArgumentException
      */
     public function __construct(array $data = [])
@@ -76,10 +77,8 @@ class Mage_Core_Helper_Cookie extends Mage_Core_Helper_Abstract
 
     /**
      * Check if cookie restriction notice should be displayed
-     *
-     * @return bool
      */
-    public function isUserNotAllowSaveCookie()
+    public function isUserNotAllowSaveCookie(): bool
     {
         $acceptedSaveCookiesWebsites = $this->_getAcceptedSaveCookiesWebsites();
         return $this->_currentStore->getConfig(self::XML_PATH_COOKIE_RESTRICTION)
@@ -91,7 +90,7 @@ class Mage_Core_Helper_Cookie extends Mage_Core_Helper_Abstract
      *
      * @return string
      */
-    public function getAcceptedSaveCookiesWebsiteIds()
+    public function getAcceptedSaveCookiesWebsiteIds(): string|false
     {
         $acceptedSaveCookiesWebsites = $this->_getAcceptedSaveCookiesWebsites();
         $acceptedSaveCookiesWebsites[$this->_website->getId()] = 1;
@@ -99,33 +98,39 @@ class Mage_Core_Helper_Cookie extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Get accepted save cookies websites
+     * Return the websites where the visitor accepted cookies, as website ID => 1.
+     * Keep only the integer IDs from the cookie, because the cookie notice writes the list into a script.
      *
-     * @return array
+     * @return array<int, 1>
      */
-    protected function _getAcceptedSaveCookiesWebsites()
+    protected function _getAcceptedSaveCookiesWebsites(): array
     {
         $serializedList = $this->_cookieModel->get(self::IS_USER_ALLOWED_SAVE_COOKIE);
         $unSerializedList = $serializedList ? json_decode($serializedList, true) : null;
-        return is_array($unSerializedList) ? $unSerializedList : [];
+        if (!is_array($unSerializedList)) {
+            return [];
+        }
+        $accepted = [];
+        foreach ($unSerializedList as $websiteId => $isAccepted) {
+            if (is_int($websiteId) && $isAccepted) {
+                $accepted[$websiteId] = 1;
+            }
+        }
+        return $accepted;
     }
 
     /**
      * Get cookie restriction lifetime (in seconds)
-     *
-     * @return int
      */
-    public function getCookieRestrictionLifetime()
+    public function getCookieRestrictionLifetime(): int
     {
         return (int) $this->_currentStore->getConfig(self::XML_PATH_COOKIE_RESTRICTION_LIFETIME);
     }
 
     /**
      * Get cookie restriction notice cms block identifier
-     *
-     * @return string
      */
-    public function getCookieRestrictionNoticeCmsBlockIdentifier()
+    public function getCookieRestrictionNoticeCmsBlockIdentifier(): string
     {
         return self::COOKIE_RESTRICTION_NOTICE_CMS_BLOCK_IDENTIFIER;
     }

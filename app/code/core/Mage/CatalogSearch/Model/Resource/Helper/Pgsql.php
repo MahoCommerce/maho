@@ -6,6 +6,9 @@
  * @package Mage_CatalogSearch
  */
 
+/**
+ * @phpstan-import-type InsertRow from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_CatalogSearch_Model_Resource_Helper_Pgsql extends Mage_Eav_Model_Resource_Helper_Pgsql
 {
     /**
@@ -18,7 +21,7 @@ class Mage_CatalogSearch_Model_Resource_Helper_Pgsql extends Mage_Eav_Model_Reso
      * @param Maho\Db\Select $select
      * @return Maho\Db\Expr $select
      */
-    public function chooseFulltext($table, $alias, $select)
+    public function chooseFulltext($table, $alias, $select): \Maho\Db\Expr
     {
         // PostgreSQL full-text search using ts_rank
         // Note: This requires the data_index column to be searchable text
@@ -36,9 +39,9 @@ class Mage_CatalogSearch_Model_Resource_Helper_Pgsql extends Mage_Eav_Model_Reso
      *
      * @param string $str The source string
      * @param int $maxWordLength The maximum number of words
-     * @return array (0=>words, 1=>terms)
+     * @return array{0: list<string>, 1: array<int|string, string>} the quoted words, and the terms by word
      */
-    public function prepareTerms($str, $maxWordLength = 0, int $minWordLength = 0)
+    public function prepareTerms(string $str, int $maxWordLength = 0, int $minWordLength = 0): array
     {
         $terms = [];
         preg_match_all('/[\w]+/u', $str, $matches);
@@ -56,12 +59,12 @@ class Mage_CatalogSearch_Model_Resource_Helper_Pgsql extends Mage_Eav_Model_Reso
     /**
      * Use sql compatible with Full Text indexes
      *
-     * @param mixed $table The table to insert data into.
-     * @param array $data Column-value pairs or array of column-value pairs.
-     * @param array $fields update fields pairs or values
+     * @param string $table The table to insert data into.
+     * @param InsertRow|array<int, InsertRow> $data Column-value pairs or array of column-value pairs.
+     * @param array<int|string, string|int|float|\Maho\Db\Expr> $fields update fields pairs or values
      * @return int The number of affected rows.
      */
-    public function insertOnDuplicate($table, array $data, array $fields = [])
+    public function insertOnDuplicate(string $table, array $data, array $fields = []): int
     {
         return $this->_getWriteAdapter()->insertOnDuplicate($table, $data, $fields);
     }
@@ -71,10 +74,9 @@ class Mage_CatalogSearch_Model_Resource_Helper_Pgsql extends Mage_Eav_Model_Reso
      *
      * PostgreSQL doesn't have FIELD() function, use CASE WHEN instead
      *
-     * @param string $fieldName
-     * @return string
+     * @param list<int> $orderedIds the IDs, in the order of the result
      */
-    public function getFieldOrderExpression($fieldName, array $orderedIds)
+    public function getFieldOrderExpression(string $fieldName, array $orderedIds): string
     {
         if (empty($orderedIds)) {
             return '0';

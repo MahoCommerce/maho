@@ -1,6 +1,7 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2023 The OpenMage Contributors <https://openmage.org>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Adminhtml
@@ -13,7 +14,7 @@ class Mage_Adminhtml_Model_System_Config_Backend_Color extends Mage_Core_Model_C
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         /** @var Mage_Core_Model_Config_Element $config */
         $config = $this->getFieldConfig();

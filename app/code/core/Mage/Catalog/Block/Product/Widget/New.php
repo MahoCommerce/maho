@@ -93,10 +93,10 @@ class Mage_Catalog_Block_Product_Widget_New extends Mage_Catalog_Block_Product_N
     /**
      * Get key pieces for caching block content
      *
-     * @return array
+     * @return array<int|string, int|string|null>
      */
     #[\Override]
-    public function getCacheKeyInfo()
+    public function getCacheKeyInfo(): array
     {
         return array_merge(parent::getCacheKeyInfo(), [
             $this->getDisplayType(),
@@ -145,10 +145,8 @@ class Mage_Catalog_Block_Product_Widget_New extends Mage_Catalog_Block_Product_N
 
     /**
      * Return flag whether pager need to be shown or not
-     *
-     * @return bool
      */
-    public function showPager()
+    public function showPager(): bool
     {
         if (!$this->hasData('show_pager')) {
             $this->setData('show_pager', self::DEFAULT_SHOW_PAGER);

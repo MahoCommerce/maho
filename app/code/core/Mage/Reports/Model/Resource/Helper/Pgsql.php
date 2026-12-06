@@ -6,18 +6,19 @@
  * @package Mage_Reports
  */
 
+/**
+ * @phpstan-import-type InsertRow from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Reports_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Helper_Pgsql implements Mage_Reports_Model_Resource_Helper_Interface
 {
     /**
-     * Merge Index data
+     * Insert the row $data in $mainTable, or update the row that has the same unique key
      *
-     * @param string $mainTable
-     * @param array $data
-     * @param mixed $matchFields
-     * @return int
+     * @param InsertRow $data
+     * @param list<string> $matchFields
      */
     #[\Override]
-    public function mergeVisitorProductIndex($mainTable, $data, $matchFields)
+    public function mergeVisitorProductIndex(string $mainTable, array $data, array $matchFields): int
     {
         return $this->_getWriteAdapter()->insertOnDuplicate($mainTable, $data, array_keys($data));
     }
@@ -31,10 +32,9 @@ class Mage_Reports_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_
      * @param string $column
      * @param string $mainTable
      * @param string $aggregationTable
-     * @return Mage_Reports_Model_Resource_Helper_Pgsql
      */
     #[\Override]
-    public function updateReportRatingPos($type, $column, $mainTable, $aggregationTable)
+    public function updateReportRatingPos($type, $column, $mainTable, $aggregationTable): static
     {
         $adapter = $this->_getWriteAdapter();
 

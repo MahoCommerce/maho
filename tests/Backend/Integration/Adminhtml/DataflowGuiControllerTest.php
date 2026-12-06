@@ -59,14 +59,14 @@ function dataflowGuiController(string $action, array $params = [], ?array $post 
         }
 
         #[\Override]
-        protected function _redirect($path, $arguments = [])
+        protected function _redirect($path, $arguments = []): static
         {
             $this->redirects[] = $path;
             return $this;
         }
 
         #[\Override]
-        public function loadLayout($ids = null, $generateBlocks = true, $generateXml = true)
+        public function loadLayout($ids = null, $generateBlocks = true, $generateXml = true): static
         {
             return $this;
         }

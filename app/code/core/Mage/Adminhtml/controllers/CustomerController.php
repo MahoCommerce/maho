@@ -37,7 +37,7 @@ class Mage_Adminhtml_CustomerController extends Mage_Adminhtml_Controller_Action
      * @return $this
      * @throws Mage_Core_Exception
      */
-    protected function _initCustomer($idFieldName = 'id')
+    protected function _initCustomer($idFieldName = 'id'): static
     {
         $this->_title($this->__('Customers'))->_title($this->__('Manage Customers'));
 
@@ -798,18 +798,6 @@ class Mage_Adminhtml_CustomerController extends Mage_Adminhtml_Controller_Action
         }
 
         exit();
-    }
-
-    /**
-     * Filtering posted data. Converting localized data if needed
-     *
-     * @param array $data
-     * @return array
-     */
-    protected function _filterPostData($data)
-    {
-        $data['account'] = $this->_filterDates($data['account'], ['dob']);
-        return $data;
     }
 
     protected function getService(): Mage_Customer_Service_Customer

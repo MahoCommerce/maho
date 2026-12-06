@@ -11,10 +11,9 @@
 class Mage_Core_Model_Layout_Element extends \Maho\Simplexml\Element
 {
     /**
-     * @param array $args
-     * @return $this
+     * @param array<string, mixed> $args
      */
-    public function prepare($args)
+    public function prepare(array $args): static
     {
         switch ($this->getName()) {
             case 'layoutUpdate':
@@ -54,7 +53,7 @@ class Mage_Core_Model_Layout_Element extends \Maho\Simplexml\Element
     /**
      * @return false|string
      */
-    public function getBlockName()
+    public function getBlockName(): false|string
     {
         $tagName = (string) $this->getName();
         if ($tagName !== 'block' && $tagName !== 'reference' || empty($this['name'])) {
@@ -64,10 +63,9 @@ class Mage_Core_Model_Layout_Element extends \Maho\Simplexml\Element
     }
 
     /**
-     * @param array $args
-     * @return $this
+     * @param array<string, mixed> $args
      */
-    public function prepareBlock($args)
+    public function prepareBlock(array $args): static
     {
         $type = (string) $this['type'];
 
@@ -86,19 +84,17 @@ class Mage_Core_Model_Layout_Element extends \Maho\Simplexml\Element
     }
 
     /**
-     * @param array $args
-     * @return $this
+     * @param array<string, mixed> $args
      */
-    public function prepareReference($args)
+    public function prepareReference(array $args): static
     {
         return $this;
     }
 
     /**
-     * @param array $args
-     * @return $this
+     * @param array<string, mixed> $args
      */
-    public function prepareAction($args)
+    public function prepareAction(array $args): static
     {
         $parent = $this->getParent();
         $this->addAttribute('block', (string) $parent['name']);
@@ -107,10 +103,9 @@ class Mage_Core_Model_Layout_Element extends \Maho\Simplexml\Element
     }
 
     /**
-     * @param array $args
-     * @return $this
+     * @param array<string, mixed> $args
      */
-    public function prepareActionArgument($args)
+    public function prepareActionArgument(array $args): static
     {
         return $this;
     }

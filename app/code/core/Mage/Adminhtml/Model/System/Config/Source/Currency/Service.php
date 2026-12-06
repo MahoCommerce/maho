@@ -10,8 +10,14 @@
 
 class Mage_Adminhtml_Model_System_Config_Source_Currency_Service
 {
+    /**
+     * @var list<array{label: string, value: string}>|null
+     */
     protected ?array $_options = null;
 
+    /**
+     * @return list<array{label: string, value: string}>
+     */
     public function toOptionArray(bool $isMultiselect = false): array
     {
         if (!$this->_options) {

@@ -24,7 +24,7 @@ class Mage_Catalog_Block_Seo_Sitemap_Category extends Mage_Catalog_Block_Seo_Sit
      * @return $this
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $helper = Mage::helper('catalog/category');
         /** @var Mage_Catalog_Helper_Category $helper */
@@ -44,7 +44,7 @@ class Mage_Catalog_Block_Seo_Sitemap_Category extends Mage_Catalog_Block_Seo_Sit
         return $helper->getCategoryUrl($category);
     }
 
-    public function setCollection(array|Mage_Catalog_Model_Resource_Category_Collection|\Maho\Data\Collection|\Maho\Data\Tree\Node\Collection|null $value): static
+    public function setCollection(?\Maho\Data\Collection $value): static
     {
         return $this->setData('collection', $value);
     }

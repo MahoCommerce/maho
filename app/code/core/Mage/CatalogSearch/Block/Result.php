@@ -89,7 +89,7 @@ class Mage_CatalogSearch_Block_Result extends Mage_Core_Block_Template
      *
      * @return $this
      */
-    public function setListOrders()
+    public function setListOrders(): static
     {
         $category = Mage::getSingleton('catalog/layer')
             ->getCurrentCategory();
@@ -113,7 +113,7 @@ class Mage_CatalogSearch_Block_Result extends Mage_Core_Block_Template
      *
      * @return $this
      */
-    public function setListModes()
+    public function setListModes(): static
     {
         $this->getListBlock()
             ->setModes([
@@ -127,7 +127,7 @@ class Mage_CatalogSearch_Block_Result extends Mage_Core_Block_Template
      *
      * @return $this
      */
-    public function setListCollection()
+    public function setListCollection(): static
     {
         return $this;
     }
@@ -186,9 +186,9 @@ class Mage_CatalogSearch_Block_Result extends Mage_Core_Block_Template
     /**
      * Retrieve Note messages
      *
-     * @return array
+     * @return list<string>
      */
-    public function getNoteMessages()
+    public function getNoteMessages(): array
     {
         return Mage::helper('catalogsearch')->getNoteMessages();
     }

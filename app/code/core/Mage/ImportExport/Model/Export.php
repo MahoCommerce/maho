@@ -10,6 +10,9 @@
 
 declare(strict_types=1);
 
+/**
+ * @phpstan-import-type ExportResult from Mage_ImportExport_Model_Export_Entity_Abstract
+ */
 class Mage_ImportExport_Model_Export extends Mage_ImportExport_Model_Abstract
 {
     public const string FILTER_ELEMENT_GROUP = 'export_filter';
@@ -138,9 +141,9 @@ class Mage_ImportExport_Model_Export extends Mage_ImportExport_Model_Abstract
      * ]
      *
      * @throws Mage_Core_Exception
-     * @return array
+     * @return ExportResult
      */
-    public function exportFile()
+    public function exportFile(): array
     {
         if (isset($this->_data[self::FILTER_ELEMENT_GROUP])) {
             $this->addLogComment(Mage::helper('importexport')->__('Begin export of %s', $this->getEntity()));
@@ -183,9 +186,8 @@ class Mage_ImportExport_Model_Export extends Mage_ImportExport_Model_Abstract
      *
      * @static
      * @throws Exception
-     * @return string
      */
-    public static function getAttributeFilterType(Mage_Eav_Model_Entity_Attribute $attribute)
+    public static function getAttributeFilterType(Mage_Eav_Model_Entity_Attribute $attribute): string
     {
         if ($attribute->usesSource() || $attribute->getFilterOptions()) {
             return self::FILTER_TYPE_SELECT;
@@ -270,10 +272,8 @@ class Mage_ImportExport_Model_Export extends Mage_ImportExport_Model_Abstract
 
     /**
      * Return file name for downloading.
-     *
-     * @return string
      */
-    public function getFileName()
+    public function getFileName(): string
     {
         return $this->getEntity() . '_' . date('Ymd_His') . '.' . $this->_getWriter()->getFileExtension();
     }

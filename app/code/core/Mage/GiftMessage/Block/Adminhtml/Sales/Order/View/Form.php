@@ -1,6 +1,7 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2022-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -11,10 +12,8 @@ class Mage_GiftMessage_Block_Adminhtml_Sales_Order_View_Form extends Mage_Adminh
 {
     /**
      * Indicates that block can display gift message form
-     *
-     * @return bool
      */
-    public function canDisplayGiftmessageForm()
+    public function canDisplayGiftmessageForm(): bool
     {
         $order = Mage::registry('current_order');
         if ($order) {

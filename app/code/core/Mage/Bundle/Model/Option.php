@@ -24,10 +24,8 @@ class Mage_Bundle_Model_Option extends Mage_Core_Model_Abstract
 {
     /**
      * Default selection object
-     *
-     * @var Mage_Bundle_Model_Selection
      */
-    protected $_defaultSelection = null;
+    protected ?Mage_Catalog_Model_Product $_defaultSelection = null;
 
     #[\Override]
     protected function _construct()
@@ -51,10 +49,8 @@ class Mage_Bundle_Model_Option extends Mage_Core_Model_Abstract
 
     /**
      * Check Is Saleable Option
-     *
-     * @return bool
      */
-    public function isSaleable()
+    public function isSaleable(): bool
     {
         $saleable = 0;
         if ($this->getSelections()) {
@@ -70,10 +66,8 @@ class Mage_Bundle_Model_Option extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve default Selection object
-     *
-     * @return Mage_Bundle_Model_Selection
      */
-    public function getDefaultSelection()
+    public function getDefaultSelection(): ?Mage_Catalog_Model_Product
     {
         if (!$this->_defaultSelection && $this->getSelections()) {
             foreach ($this->getSelections() as $selection) {
@@ -84,18 +78,12 @@ class Mage_Bundle_Model_Option extends Mage_Core_Model_Abstract
             }
         }
         return $this->_defaultSelection;
-        /**
-         *         if (!$this->_defaultSelection && $this->getSelections()) {
-        return $this->_defaultSelection;
-         */
     }
 
     /**
      * Check is multi Option selection
-     *
-     * @return bool
      */
-    public function isMultiSelection()
+    public function isMultiSelection(): bool
     {
         if ($this->getType() == 'checkbox' || $this->getType() == 'multi') {
             return true;
@@ -106,11 +94,9 @@ class Mage_Bundle_Model_Option extends Mage_Core_Model_Abstract
     /**
      * Retrieve options searchable data
      *
-     * @param int $productId
-     * @param int $storeId
-     * @return array
+     * @return list<string>
      */
-    public function getSearchableData($productId, $storeId)
+    public function getSearchableData(int $productId, ?int $storeId): array
     {
         return $this->_getResource()
             ->getSearchableData($productId, $storeId);
@@ -122,7 +108,7 @@ class Mage_Bundle_Model_Option extends Mage_Core_Model_Abstract
      * @param int $selectionId
      * @return Mage_Catalog_Model_Product|false
      */
-    public function getSelectionById($selectionId)
+    public function getSelectionById($selectionId): Mage_Catalog_Model_Product|false
     {
         $selections = $this->getSelections();
         $i = count($selections);
@@ -178,11 +164,17 @@ class Mage_Bundle_Model_Option extends Mage_Core_Model_Abstract
         return $this->setData('required', $value);
     }
 
+    /**
+     * @return list<Mage_Catalog_Model_Product>|null
+     */
     public function getSelections(): ?array
     {
         return $this->getData('selections');
     }
 
+    /**
+     * @param list<Mage_Catalog_Model_Product>|null $value
+     */
     public function setSelections(?array $value): static
     {
         return $this->setData('selections', $value);

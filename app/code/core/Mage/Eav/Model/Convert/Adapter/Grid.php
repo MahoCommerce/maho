@@ -17,10 +17,7 @@ class Mage_Eav_Model_Convert_Adapter_Grid extends Mage_Dataflow_Model_Convert_Ad
      */
     protected $_entityType;
 
-    /**
-     * @return Mage_Eav_Model_Entity_Interface|null
-     */
-    public function getEntity()
+    public function getEntity(): ?\Mage_Eav_Model_Entity_Interface
     {
         if (!$this->_entity) {
             $entityType = $this->getVar('entity_type');

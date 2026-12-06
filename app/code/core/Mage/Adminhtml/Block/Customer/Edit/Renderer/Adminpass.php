@@ -14,11 +14,9 @@ class Mage_Adminhtml_Block_Customer_Edit_Renderer_Adminpass extends Mage_Adminht
 {
     /**
      * Render block
-     *
-     * @return string
      */
     #[\Override]
-    public function render(\Maho\Data\Form\Element\AbstractElement $element)
+    public function render(\Maho\Data\Form\Element\AbstractElement $element): string
     {
         $html  = '<tr id="' . $element->getHtmlId() . '_container">';
         $html .= '<td class="label">' . $element->getLabelHtml() . '</td>';
@@ -29,10 +27,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Renderer_Adminpass extends Mage_Adminht
         return $html;
     }
 
-    /**
-     * @return string
-     */
-    protected function _getScriptHtml(\Maho\Data\Form\Element\AbstractElement $element)
+    protected function _getScriptHtml(\Maho\Data\Form\Element\AbstractElement $element): string
     {
         return <<<SCRIPT
 <script>

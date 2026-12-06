@@ -24,7 +24,7 @@ class Mage_Core_Model_Resource_Design_Collection extends Mage_Core_Model_Resourc
      *
      * @return $this
      */
-    public function joinStore()
+    public function joinStore(): static
     {
         return $this->join(
             ['cs' => 'core/store'],
@@ -39,7 +39,7 @@ class Mage_Core_Model_Resource_Design_Collection extends Mage_Core_Model_Resourc
      * @param null|int|string|DateTime $date
      * @return $this
      */
-    public function addDateFilter($date = null)
+    public function addDateFilter($date = null): static
     {
         if (is_null($date)) {
             // date_from/date_to are admin-entered as store-local — compare in store TZ
@@ -56,10 +56,9 @@ class Mage_Core_Model_Resource_Design_Collection extends Mage_Core_Model_Resourc
     /**
      * Add store filter to collection
      *
-     * @param int|array $storeId
-     * @return $this
+     * @param array<int> $storeId
      */
-    public function addStoreFilter($storeId)
+    public function addStoreFilter(array $storeId): static
     {
         return $this->addFieldToFilter('store_id', ['in' => $storeId]);
     }

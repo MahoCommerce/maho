@@ -58,17 +58,13 @@ class Mage_Tag_Block_Customer_Recent extends Mage_Core_Block_Template
 
     /**
      * @param string $date
-     * @return string
      */
-    public function dateFormat($date)
+    public function dateFormat($date): string
     {
         return $this->formatDate($date, Mage_Core_Model_Locale::FORMAT_TYPE_SHORT);
     }
 
-    /**
-     * @return string
-     */
-    public function getAllTagsUrl()
+    public function getAllTagsUrl(): string
     {
         return Mage::getUrl('tag/customer');
     }

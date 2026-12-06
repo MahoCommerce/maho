@@ -11,12 +11,19 @@
 declare(strict_types=1);
 
 /**
+ * @phpstan-import-type OptionValueRow from Mage_Catalog_Model_Product_Option
+ *
  * @method Mage_Catalog_Model_Resource_Product_Option_Value_Collection getCollection()
  * @method Mage_Catalog_Model_Resource_Product_Option_Value _getResource()
  * @method Mage_Catalog_Model_Resource_Product_Option_Value getResource()
  */
 class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
 {
+    /**
+     * The value rows of the option save, as the admin form or the API sends them
+     *
+     * @var list<OptionValueRow>
+     */
     protected array $_values = [];
 
     protected ?Mage_Catalog_Model_Product $_product = null;
@@ -30,28 +37,26 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param array $value
-     * @return $this
+     * @param OptionValueRow $value
      */
-    public function addValue($value)
+    public function addValue(array $value): static
     {
         $this->_values[] = $value;
         return $this;
     }
 
     /**
-     * @return array
+     * @return list<OptionValueRow>
      */
-    public function getValues()
+    public function getValues(): array
     {
         return $this->_values;
     }
 
     /**
-     * @param array $values
-     * @return $this
+     * @param list<OptionValueRow> $values
      */
-    public function setValues($values)
+    public function setValues(array $values): static
     {
         $this->_values = $values;
         return $this;
@@ -60,7 +65,7 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
     /**
      * @return $this
      */
-    public function unsetValues()
+    public function unsetValues(): static
     {
         $this->_values = [];
         return $this;
@@ -69,7 +74,7 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
     /**
      * @return $this
      */
-    public function setOption(Mage_Catalog_Model_Product_Option $option)
+    public function setOption(Mage_Catalog_Model_Product_Option $option): static
     {
         $this->_option = $option;
         return $this;
@@ -78,7 +83,7 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
     /**
      * @return $this
      */
-    public function unsetOption()
+    public function unsetOption(): static
     {
         $this->_option = null;
         return $this;
@@ -87,7 +92,7 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
     /**
      * @return Mage_Catalog_Model_Product_Option
      */
-    public function getOption()
+    public function getOption(): ?\Mage_Catalog_Model_Product_Option
     {
         return $this->_option;
     }
@@ -96,7 +101,7 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
      * @param Mage_Catalog_Model_Product $product
      * @return $this
      */
-    public function setProduct($product)
+    public function setProduct($product): static
     {
         $this->_product = $product;
         return $this;
@@ -115,7 +120,7 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
      * @return $this
      * @throws Exception
      */
-    public function saveValues()
+    public function saveValues(): static
     {
         // An ID that is not a value of this option makes a new value, so a save never changes another option
         $ownValueIds = array_map(intval(...), $this->getCollection()->addOptionToFilter($this->getOption())->getAllIds());
@@ -171,12 +176,9 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param array $optionIds
-     * @param int $optionId
-     * @param int $storeId
-     * @return Mage_Catalog_Model_Resource_Product_Option_Value_Collection
+     * @param list<int> $optionIds the IDs of the values
      */
-    public function getValuesByOption($optionIds, $optionId, $storeId)
+    public function getValuesByOption(array $optionIds, ?int $optionId, ?int $storeId): Mage_Catalog_Model_Resource_Product_Option_Value_Collection
     {
         return Mage::getResourceModel('catalog/product_option_value_collection')
             ->addFieldToFilter('option_id', $optionId)
@@ -187,7 +189,7 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
      * @param int|string $optionId
      * @return $this
      */
-    public function deleteValue($optionId)
+    public function deleteValue($optionId): static
     {
         $this->getResource()->deleteValue($optionId);
         return $this;
@@ -197,7 +199,7 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
      * @param int $optionTypeId
      * @return $this
      */
-    public function deleteValues($optionTypeId)
+    public function deleteValues($optionTypeId): static
     {
         $this->getResource()->deleteValues($optionTypeId);
         return $this;
@@ -206,9 +208,9 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
     /**
      * Prepare array of option values for duplicate
      *
-     * @return array
+     * @return OptionValueRow
      */
-    public function prepareValueForDuplicate()
+    public function prepareValueForDuplicate(): array
     {
         $this->setOptionId(null);
         $this->setOptionTypeId(null);
@@ -223,7 +225,7 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
      * @param int $newOptionId
      * @return $this
      */
-    public function duplicate($oldOptionId, $newOptionId)
+    public function duplicate($oldOptionId, $newOptionId): static
     {
         $this->getResource()->duplicate($this, $oldOptionId, $newOptionId);
         return $this;

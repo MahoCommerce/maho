@@ -23,9 +23,8 @@ class Mage_Cms_Helper_Page extends Mage_Core_Helper_Abstract
      * Call from controller action
      *
      * @param string $pageId
-     * @return bool
      */
-    public function renderPage(Mage_Core_Controller_Front_Action $action, $pageId = null)
+    public function renderPage(Mage_Core_Controller_Front_Action $action, $pageId = null): bool
     {
         return $this->_renderPage($action, $pageId);
     }
@@ -35,9 +34,8 @@ class Mage_Cms_Helper_Page extends Mage_Core_Helper_Abstract
      *
      * @param string $pageId
      * @param bool $renderLayout
-     * @return bool
      */
-    protected function _renderPage(Mage_Core_Controller_Varien_Action  $action, $pageId = null, $renderLayout = true)
+    protected function _renderPage(Mage_Core_Controller_Varien_Action  $action, $pageId = null, $renderLayout = true): bool
     {
         $page = Mage::getSingleton('cms/page');
         if (!is_null($pageId) && $pageId !== $page->getId()) {
@@ -133,9 +131,8 @@ class Mage_Cms_Helper_Page extends Mage_Core_Helper_Abstract
      *
      * @param string $pageId
      * @param bool $renderLayout
-     * @return bool
      */
-    public function renderPageExtended(Mage_Core_Controller_Varien_Action $action, $pageId = null, $renderLayout = true)
+    public function renderPageExtended(Mage_Core_Controller_Varien_Action $action, $pageId = null, $renderLayout = true): bool
     {
         return $this->_renderPage($action, $pageId, $renderLayout);
     }
@@ -171,9 +168,8 @@ class Mage_Cms_Helper_Page extends Mage_Core_Helper_Abstract
      * Retrieve page direct URL
      *
      * @param string $pageId
-     * @return string|null
      */
-    public function getPageUrl($pageId = null)
+    public function getPageUrl($pageId = null): ?string
     {
         $page = Mage::getModel('cms/page');
         if (!is_null($pageId) && $pageId !== $page->getId()) {
@@ -190,22 +186,19 @@ class Mage_Cms_Helper_Page extends Mage_Core_Helper_Abstract
         return Mage::getUrl(null, ['_direct' => $page->getIdentifier()]);
     }
 
-    public static function getUsedInStoreConfigPaths(?array $paths = []): array
+    /**
+     * Return the configuration paths that can hold a CMS page, and the $paths.
+     *
+     * @param list<string> $paths
+     * @return list<string>
+     */
+    public static function getUsedInStoreConfigPaths(array $paths = []): array
     {
-        $searchPaths = [
+        return [
             self::XML_PATH_NO_ROUTE_PAGE,
             self::XML_PATH_HOME_PAGE,
             self::XML_PATH_NO_COOKIES_PAGE,
+            ...$paths,
         ];
-
-        if (is_array($paths) && $paths !== []) {
-            $searchPaths = array_merge($searchPaths, $paths);
-        }
-
-        if (is_null($paths)) {
-            $searchPaths = [];
-        }
-
-        return $searchPaths;
     }
 }

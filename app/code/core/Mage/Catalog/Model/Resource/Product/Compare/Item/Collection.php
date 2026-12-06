@@ -44,7 +44,7 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
      * @param int $customerId
      * @return $this
      */
-    public function setCustomerId($customerId)
+    public function setCustomerId($customerId): static
     {
         $this->_customerId = (int) $customerId;
         $this->_addJoinToSelect();
@@ -57,7 +57,7 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
      * @param int $visitorId
      * @return $this
      */
-    public function setVisitorId($visitorId)
+    public function setVisitorId($visitorId): static
     {
         $this->_visitorId = (int) $visitorId;
         $this->_addJoinToSelect();
@@ -87,9 +87,9 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
     /**
      * Retrieve condition for join filters
      *
-     * @return array
+     * @return array{customer_id: int}|array{visitor_id: int}|array{customer_id: array{null: true}, visitor_id: string}
      */
-    public function getConditionForJoin()
+    public function getConditionForJoin(): array
     {
         if ($this->getCustomerId()) {
             return ['customer_id' => $this->getCustomerId()];
@@ -107,7 +107,7 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
      *
      * @return $this
      */
-    public function _addJoinToSelect()
+    public function _addJoinToSelect(): static
     {
         $this->joinTable(
             ['t_compare' => 'catalog/compare_item'],
@@ -130,9 +130,9 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
     /**
      * Retrieve compare products attribute set ids
      *
-     * @return array
+     * @return list<int>
      */
-    protected function _getAttributeSetIds()
+    protected function _getAttributeSetIds(): array
     {
         // prepare compare items table conditions
         $compareConds = [
@@ -170,21 +170,22 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
                 implode(' AND ', $compareConds),
                 [],
             );
-        return $this->getConnection()->fetchCol($select);
+        return array_map(intval(...), $this->getConnection()->fetchCol($select));
     }
 
     /**
      * Retrieve attribute ids by set ids
      *
-     * @return array
+     * @param list<int> $setIds
+     * @return list<int>
      */
-    protected function _getAttributeIdsBySetIds(array $setIds)
+    protected function _getAttributeIdsBySetIds(array $setIds): array
     {
         $select = $this->getConnection()->select()
             ->distinct(true)
             ->from($this->getTable('eav/entity_attribute'), 'attribute_id')
             ->where('attribute_set_id IN(?)', $setIds);
-        return $this->getConnection()->fetchCol($select);
+        return array_map(intval(...), $this->getConnection()->fetchCol($select));
     }
 
     /**
@@ -229,7 +230,7 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
      *
      * @return $this
      */
-    public function loadComparableAttributes()
+    public function loadComparableAttributes(): static
     {
         $comparableAttributes = $this->getComparableAttributes();
         $attributes = [];
@@ -257,9 +258,9 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
     /**
      * Retrieve product ids from collection
      *
-     * @return array
+     * @return list<int|null>
      */
-    public function getProductIds()
+    public function getProductIds(): array
     {
         $ids = [];
         foreach ($this->getItems() as $item) {
@@ -275,7 +276,7 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
      * @return $this
      */
     #[\Override]
-    public function clear()
+    public function clear(): static
     {
         Mage::getResourceSingleton('catalog/product_compare_item')
             ->clearItems($this->getVisitorId(), $this->getCustomerId());

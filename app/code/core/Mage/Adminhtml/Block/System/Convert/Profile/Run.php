@@ -24,7 +24,7 @@ class Mage_Adminhtml_Block_System_Convert_Profile_Run extends Mage_Adminhtml_Blo
      * Preparing batch model (initialization)
      * @return $this
      */
-    protected function _prepareBatchModel()
+    protected function _prepareBatchModel(): static
     {
         if ($this->_batchModelPrepared) {
             return $this;
@@ -93,9 +93,8 @@ class Mage_Adminhtml_Block_System_Convert_Profile_Run extends Mage_Adminhtml_Blo
     }
     /**
      * Return a batch model config JSON
-     * @return string
      */
-    public function getBatchConfigJson()
+    public function getBatchConfigJson(): string
     {
         return Mage::helper('core')->jsonEncode(
             $this->getBatchConfig(),
@@ -129,9 +128,10 @@ class Mage_Adminhtml_Block_System_Convert_Profile_Run extends Mage_Adminhtml_Blo
     }
     /**
      * Generating exceptions data
-     * @return array
+     *
+     * @return list<array{style: string, src: string, message: string, position: ?string}>
      */
-    public function getExceptions()
+    public function getExceptions(): array
     {
         if (!is_null(parent::getExceptions())) {
             return parent::getExceptions();

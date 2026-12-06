@@ -8,6 +8,10 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * @phpstan-import-type NodeMeta from Mage_Adminhtml_Block_Catalog_Category_Abstract
+ * @phpstan-import-type ChildNodeJson from Mage_Adminhtml_Block_Catalog_Category_Abstract
+ */
 class Mage_Adminhtml_Block_Catalog_Category_Tree extends Mage_Adminhtml_Block_Catalog_Category_Abstract
 {
     public function __construct()
@@ -77,10 +81,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Tree extends Mage_Adminhtml_Block_Ca
         return $this->getChildHtml('store_switcher');
     }
 
-    /**
-     * @return string
-     */
-    public function getSwitchTreeUrl()
+    public function getSwitchTreeUrl(): string
     {
         return $this->getUrl(
             '*/catalog_category/tree',
@@ -88,10 +89,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Tree extends Mage_Adminhtml_Block_Ca
         );
     }
 
-    /**
-     * @return string
-     */
-    public function getMoveUrl()
+    public function getMoveUrl(): string
     {
         return $this->getUrl('*/catalog_category/move', ['store' => $this->getRequest()->getParam('store')]);
     }
@@ -116,6 +114,8 @@ class Mage_Adminhtml_Block_Catalog_Category_Tree extends Mage_Adminhtml_Block_Ca
 
     /**
      * Get root category information
+     *
+     * @return array{data: list<ChildNodeJson>, parameters: array{text: string, title: string, meta: list<NodeMeta>, allowDrag: false, allowDrop: bool, id: int, store_id: int, category_id: int, checked: bool, root_visible: bool, can_add_root: bool, expanded: bool}}
      */
     public function getRootTreeParameters(): array
     {
@@ -140,13 +140,8 @@ class Mage_Adminhtml_Block_Catalog_Category_Tree extends Mage_Adminhtml_Block_Ca
     }
 
     #[\Override]
-    protected function _getNodeJson($node, $level = 0)
+    protected function _getNodeJson(\Maho\Data\Tree\Node $node, int $level = 0): array
     {
-        // create a node from data array
-        if (is_array($node)) {
-            $node = new \Maho\Data\Tree\Node($node, 'entity_id', new \Maho\Data\Tree());
-        }
-
         $item = parent::_getNodeJson($node, $level);
 
         $allowMove = (bool) $this->_isCategoryMoveable($node);
@@ -181,10 +176,8 @@ class Mage_Adminhtml_Block_Catalog_Category_Tree extends Mage_Adminhtml_Block_Ca
 
     /**
      * Check availability of adding root category
-     *
-     * @return bool
      */
-    public function canAddRootCategory()
+    public function canAddRootCategory(): bool
     {
         if ($this->getStore()->getId() !== 0) {
             return false;
@@ -202,10 +195,8 @@ class Mage_Adminhtml_Block_Catalog_Category_Tree extends Mage_Adminhtml_Block_Ca
 
     /**
      * Check availability of adding sub category
-     *
-     * @return bool
      */
-    public function canAddSubCategory()
+    public function canAddSubCategory(): bool
     {
         $options = new \Maho\DataObject(['is_allow' => true]);
         Mage::dispatchEvent('adminhtml_catalog_category_tree_can_add_sub_category', [

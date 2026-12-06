@@ -17,28 +17,20 @@ class Mage_Catalog_Helper_Map extends Mage_Core_Helper_Abstract
     #[\Override]
     protected $_moduleName = 'Mage_Catalog';
 
-    /**
-     * @return string
-     */
-    public function getCategoryUrl()
+    public function getCategoryUrl(): string
     {
         return $this->_getUrl('catalog/seo_sitemap/category');
     }
 
-    /**
-     * @return string
-     */
-    public function getProductUrl()
+    public function getProductUrl(): string
     {
         return $this->_getUrl('catalog/seo_sitemap/product');
     }
 
     /**
      * Return true if category tree mode enabled
-     *
-     * @return bool
      */
-    public function getIsUseCategoryTreeMode()
+    public function getIsUseCategoryTreeMode(): bool
     {
         return (bool) Mage::getStoreConfigFlag(self::XML_PATH_USE_TREE_MODE);
     }

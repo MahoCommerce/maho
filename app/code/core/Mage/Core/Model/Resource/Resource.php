@@ -13,16 +13,16 @@ class Mage_Core_Model_Resource_Resource extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Database versions
      *
-     * @var array|null
+     * @var array<string, string>|null
      */
-    protected static $_versions        = null;
+    protected static ?array $_versions = null;
 
     /**
      * Resource data versions cache array
      *
-     * @var array|null
+     * @var array<string, string|null>|null
      */
-    protected static $_dataVersions    = null;
+    protected static ?array $_dataVersions = null;
 
     #[\Override]
     protected function _construct(): void
@@ -40,7 +40,7 @@ class Mage_Core_Model_Resource_Resource extends Mage_Core_Model_Resource_Db_Abst
      * @param string $needType Can be 'db' or 'data'
      * @return $this
      */
-    protected function _loadVersionData($needType)
+    protected function _loadVersionData($needType): static
     {
         if ((($needType == 'db') && is_null(self::$_versions))
             || (($needType == 'data') && is_null(self::$_dataVersions))
@@ -130,7 +130,7 @@ class Mage_Core_Model_Resource_Resource extends Mage_Core_Model_Resource_Db_Abst
      * @param string $version
      * @return $this
      */
-    public function setDataVersion($resName, $version)
+    public function setDataVersion($resName, $version): static
     {
         $data = [
             'code'          => $resName,

@@ -17,7 +17,7 @@ class Maho_Paypal_Model_Vault_Token extends Mage_Core_Model_Abstract
     }
 
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         parent::_beforeSave();
         $now = Mage::app()->getLocale()->formatDateForDb('now');

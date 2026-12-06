@@ -12,6 +12,7 @@
  * Builds the invoices, the shipments and the credit memos of one order through Mage_Sales_Service_Order_Document.
  * When a store rewrites this model, the service builds each document through the rewrite. New code calls
  * buildInvoice(), buildShipment() and buildCreditmemo() of the service, and does not create this model.
+ * The methods have no native return types, so that the rewrite of an extension without them still loads.
  */
 class Mage_Sales_Model_Service_Order
 {
@@ -34,7 +35,7 @@ class Mage_Sales_Model_Service_Order
     /**
      * @return $this
      */
-    public function setConvertor(Mage_Sales_Model_Convert_Order $convertor)
+    public function setConvertor(Mage_Sales_Model_Convert_Order $convertor): static
     {
         $this->_convertor = $convertor;
         return $this;
@@ -49,67 +50,57 @@ class Mage_Sales_Model_Service_Order
     }
 
     /**
-     * @param array $data
+     * @param array<int|string, mixed> $data
      * @return $this
      */
-    public function updateLocaleNumbers(&$data)
+    public function updateLocaleNumbers(array &$data): static
     {
-        if (is_array($data)) {
-            $data = $this->getDocumentService()->parseLocaleNumbers($data);
-        }
+        $data = $this->getDocumentService()->parseLocaleNumbers($data);
         return $this;
     }
 
     /**
      * @param mixed $value
-     * @return float|null
      */
-    protected function _getLocaleNumber($value)
+    protected function _getLocaleNumber($value): ?float
     {
         return Mage::app()->getLocale()->getNumber($value);
     }
 
     /**
-     * @param array $qtys
-     * @return Mage_Sales_Model_Order_Invoice
+     * @param array<int|string, mixed> $qtys Order item id => qty to invoice
      */
-    public function prepareInvoice($qtys = [])
+    public function prepareInvoice(array $qtys = []): \Mage_Sales_Model_Order_Invoice
     {
-        $qtys = (array) $qtys;
         $this->updateLocaleNumbers($qtys);
 
         return $this->getDocumentService()->buildInvoiceWith($this->_order, $qtys, $this->_convertor, $this->_canInvoiceItem(...));
     }
 
     /**
-     * @param array $qtys
-     * @return Mage_Sales_Model_Order_Shipment
+     * @param array<int|string, mixed> $qtys Order item id => qty to ship
      */
-    public function prepareShipment($qtys = [])
+    public function prepareShipment(array $qtys = []): \Mage_Sales_Model_Order_Shipment
     {
-        $qtys = (array) $qtys;
         $this->updateLocaleNumbers($qtys);
 
         return $this->getDocumentService()->buildShipmentWith($this->_order, $qtys, $this->_convertor, $this->_canShipItem(...));
     }
 
     /**
-     * @param array $data
-     * @return Mage_Sales_Model_Order_Creditmemo
+     * @param array<string, mixed> $data
      */
-    public function prepareCreditmemo($data = [])
+    public function prepareCreditmemo(array $data = []): \Mage_Sales_Model_Order_Creditmemo
     {
-        return $this->_buildCreditmemo(null, (array) $data);
+        return $this->_buildCreditmemo(null, $data);
     }
 
     /**
-     * @param Mage_Sales_Model_Order_Invoice $invoice
-     * @param array $data
-     * @return Mage_Sales_Model_Order_Creditmemo
+     * @param array<string, mixed> $data
      */
-    public function prepareInvoiceCreditmemo($invoice, $data = [])
+    public function prepareInvoiceCreditmemo(Mage_Sales_Model_Order_Invoice $invoice, array $data = []): \Mage_Sales_Model_Order_Creditmemo
     {
-        return $this->_buildCreditmemo($invoice, (array) $data);
+        return $this->_buildCreditmemo($invoice, $data);
     }
 
     /**
@@ -132,54 +123,44 @@ class Mage_Sales_Model_Service_Order
     }
 
     /**
-     * @param Mage_Sales_Model_Order_Creditmemo $creditmemo
-     * @param array $data
-     * @return void
+     * @param array<string, mixed> $data
      */
-    protected function _initCreditmemoData($creditmemo, $data)
+    protected function _initCreditmemoData(Mage_Sales_Model_Order_Creditmemo $creditmemo, array $data): void
     {
-        $this->getDocumentService()->setCreditmemoAmounts($creditmemo, (array) $data);
+        $this->getDocumentService()->setCreditmemoAmounts($creditmemo, $data);
     }
 
     /**
-     * @param Mage_Sales_Model_Order_Item $item
-     * @param array $qtys
-     * @return bool
+     * @param array<int|string, mixed> $qtys Order item id => qty to invoice
      */
-    protected function _canInvoiceItem($item, $qtys = [])
+    protected function _canInvoiceItem(Mage_Sales_Model_Order_Item $item, array $qtys = []): bool
     {
-        return $this->getDocumentService()->canInvoiceItem($item, (array) $qtys);
+        return $this->getDocumentService()->canInvoiceItem($item, $qtys);
     }
 
     /**
-     * @param Mage_Sales_Model_Order_Item $item
-     * @param array $qtys
-     * @return bool
+     * @param array<int|string, mixed> $qtys Order item id => qty to ship
      */
-    protected function _canShipItem($item, $qtys = [])
+    protected function _canShipItem(Mage_Sales_Model_Order_Item $item, array $qtys = []): bool
     {
-        return $this->getDocumentService()->canShipItem($item, (array) $qtys);
+        return $this->getDocumentService()->canShipItem($item, $qtys);
     }
 
     /**
-     * @param Mage_Sales_Model_Order_Item $item
-     * @param array $qtys
-     * @param array $invoiceQtysRefundLimits
-     * @return bool
+     * @param array<int|string, mixed> $qtys Order item id => qty to refund
+     * @param array<int|string, float> $invoiceQtysRefundLimits Order item id => qty of the invoice that is not refunded yet
      */
-    protected function _canRefundItem($item, $qtys = [], $invoiceQtysRefundLimits = [])
+    protected function _canRefundItem(Mage_Sales_Model_Order_Item $item, array $qtys = [], array $invoiceQtysRefundLimits = []): bool
     {
-        return $this->getDocumentService()->canRefundItem($item, (array) $qtys, (array) $invoiceQtysRefundLimits);
+        return $this->getDocumentService()->canRefundItem($item, $qtys, $invoiceQtysRefundLimits);
     }
 
     /**
-     * @param Mage_Sales_Model_Order_Item $item
-     * @param array $invoiceQtysRefundLimits
-     * @return bool
+     * @param array<int|string, float> $invoiceQtysRefundLimits Order item id => qty of the invoice that is not refunded yet
      */
-    protected function _canRefundNoDummyItem($item, $invoiceQtysRefundLimits = [])
+    protected function _canRefundNoDummyItem(Mage_Sales_Model_Order_Item $item, array $invoiceQtysRefundLimits = []): bool
     {
-        return $this->getDocumentService()->hasQtyToRefund($item, (array) $invoiceQtysRefundLimits);
+        return $this->getDocumentService()->hasQtyToRefund($item, $invoiceQtysRefundLimits);
     }
 
     private function getDocumentService(): Mage_Sales_Service_Order_Document

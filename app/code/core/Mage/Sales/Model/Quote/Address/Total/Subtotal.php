@@ -16,7 +16,7 @@ class Mage_Sales_Model_Quote_Address_Total_Subtotal extends Mage_Sales_Model_Quo
      * @return $this
      */
     #[\Override]
-    public function collect(Mage_Sales_Model_Quote_Address $address)
+    public function collect(Mage_Sales_Model_Quote_Address $address): static
     {
         parent::collect($address);
         $address->setTotalQty(0);
@@ -57,9 +57,8 @@ class Mage_Sales_Model_Quote_Address_Total_Subtotal extends Mage_Sales_Model_Quo
      *
      * @param Mage_Sales_Model_Quote_Address $address
      * @param Mage_Sales_Model_Quote_Item $item
-     * @return bool
      */
-    protected function _initItem($address, $item)
+    protected function _initItem($address, $item): bool
     {
         $product = $item->getProduct();
         $product->setCustomerGroupId($item->getQuote()->getCustomerGroupId());
@@ -107,7 +106,7 @@ class Mage_Sales_Model_Quote_Address_Total_Subtotal extends Mage_Sales_Model_Quo
      * @param  Mage_Core_Model_Abstract $item
      * @return $this
      */
-    protected function _removeItem($address, $item)
+    protected function _removeItem($address, $item): static
     {
         if ($item instanceof Mage_Sales_Model_Quote_Item && $address->getQuote()) {
             $address->getQuote()->removeItem($item->getId());
@@ -122,7 +121,7 @@ class Mage_Sales_Model_Quote_Address_Total_Subtotal extends Mage_Sales_Model_Quo
      * @return $this
      */
     #[\Override]
-    public function fetch(Mage_Sales_Model_Quote_Address $address)
+    public function fetch(Mage_Sales_Model_Quote_Address $address): static
     {
         $address->addTotal([
             'code'  => $this->getCode(),

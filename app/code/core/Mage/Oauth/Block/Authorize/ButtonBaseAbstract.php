@@ -17,34 +17,26 @@ abstract class Mage_Oauth_Block_Authorize_ButtonBaseAbstract extends Mage_Oauth_
 {
     /**
      * Get confirm url path
-     *
-     * @return string
      */
-    abstract public function getConfirmUrlPath();
+    abstract public function getConfirmUrlPath(): string;
 
     /**
      * Get reject url path
-     *
-     * @return string
      */
-    abstract public function getRejectUrlPath();
+    abstract public function getRejectUrlPath(): string;
 
     /**
      * Retrieve reject authorization url
-     *
-     * @return string
      */
-    public function getConfirmUrl()
+    public function getConfirmUrl(): string
     {
         return $this->getUrl($this->getConfirmUrlPath() . ($this->getIsSimple() ? 'Simple' : ''));
     }
 
     /**
      * Retrieve reject authorization url
-     *
-     * @return string
      */
-    public function getRejectUrl()
+    public function getRejectUrl(): string
     {
         return $this->getUrl($this->getRejectUrlPath() . ($this->getIsSimple() ? 'Simple' : ''));
     }

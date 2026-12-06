@@ -41,10 +41,8 @@ class Mage_Tax_Block_Sales_Order_Tax extends Mage_Core_Block_Template
 
     /**
      * Check if we need display full tax total info
-     *
-     * @return bool
      */
-    public function displayFullSummary()
+    public function displayFullSummary(): bool
     {
         return $this->_config->displaySalesFullSummary($this->getOrder()->getStore());
     }
@@ -64,7 +62,7 @@ class Mage_Tax_Block_Sales_Order_Tax extends Mage_Core_Block_Template
      *
      * @return $this
      */
-    public function initTotals()
+    public function initTotals(): static
     {
         /** @var Mage_Sales_Block_Order_Totals $parent */
         $parent = $this->getParentBlock();
@@ -91,7 +89,7 @@ class Mage_Tax_Block_Sales_Order_Tax extends Mage_Core_Block_Template
      * @param string $after
      * @return $this
      */
-    protected function _addTax($after = 'discount')
+    protected function _addTax($after = 'discount'): static
     {
         /** @var Mage_Sales_Block_Order_Totals $parent */
         $parent = $this->getParentBlock();
@@ -117,7 +115,7 @@ class Mage_Tax_Block_Sales_Order_Tax extends Mage_Core_Block_Template
     /**
      * @return $this
      */
-    protected function _initSubtotal()
+    protected function _initSubtotal(): static
     {
         $store  = $this->getStore();
         /** @var Mage_Sales_Block_Order_Totals $parent */
@@ -193,7 +191,7 @@ class Mage_Tax_Block_Sales_Order_Tax extends Mage_Core_Block_Template
     /**
      * @return $this
      */
-    protected function _initShipping()
+    protected function _initShipping(): static
     {
         $store  = $this->getStore();
         /** @var Mage_Sales_Block_Order_Totals $parent */
@@ -254,7 +252,7 @@ class Mage_Tax_Block_Sales_Order_Tax extends Mage_Core_Block_Template
     /**
      * @return $this
      */
-    protected function _initGrandTotal()
+    protected function _initGrandTotal(): static
     {
         $store  = $this->getStore();
         /** @var Mage_Sales_Block_Order_Totals $parent */

@@ -17,7 +17,7 @@ class Mage_Wishlist_Block_Customer_Wishlist_Item_Column_Cart extends Mage_Wishli
      *
      * @return float
      */
-    public function getAddToCartQty(Mage_Wishlist_Model_Item $item)
+    public function getAddToCartQty(Mage_Wishlist_Model_Item $item): float|int
     {
         $qty = $item->getQty();
         return $qty ?: 1;
@@ -25,11 +25,9 @@ class Mage_Wishlist_Block_Customer_Wishlist_Item_Column_Cart extends Mage_Wishli
 
     /**
      * Retrieve column related javascript code
-     *
-     * @return string
      */
     #[\Override]
-    public function getJs()
+    public function getJs(): string
     {
         $js = "
             function addWItemToCart(itemId) {

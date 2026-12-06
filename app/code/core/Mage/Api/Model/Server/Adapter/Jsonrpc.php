@@ -22,7 +22,7 @@ class Mage_Api_Model_Server_Adapter_Jsonrpc extends \Maho\DataObject implements 
      * @return $this
      */
     #[\Override]
-    public function setHandler($handler)
+    public function setHandler($handler): static
     {
         $this->setData('handler', $handler);
         return $this;
@@ -45,7 +45,7 @@ class Mage_Api_Model_Server_Adapter_Jsonrpc extends \Maho\DataObject implements 
      * @return $this
      */
     #[\Override]
-    public function setController(Mage_Api_Controller_Action $controller)
+    public function setController(Mage_Api_Controller_Action $controller): static
     {
         $this->setData('controller', $controller);
         return $this;
@@ -77,7 +77,7 @@ class Mage_Api_Model_Server_Adapter_Jsonrpc extends \Maho\DataObject implements 
      * @return $this
      */
     #[\Override]
-    public function run()
+    public function run(): static
     {
         $this->_jsonRpc = new Laminas\Json\Server\Server();
         $this->_jsonRpc->setClass($this->getHandler());

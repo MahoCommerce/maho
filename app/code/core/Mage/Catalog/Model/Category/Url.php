@@ -33,6 +33,8 @@ class Mage_Catalog_Model_Category_Url
 
     /**
      * Initialize Url model
+     *
+     * @param array{factory?: Mage_Catalog_Model_Factory} $args
      */
     public function __construct(array $args = [])
     {
@@ -75,9 +77,8 @@ class Mage_Catalog_Model_Category_Url
 
     /**
      * Returns category URL by which it can be accessed
-     * @return string
      */
-    protected function _getDirectUrl(Mage_Catalog_Model_Category $category)
+    protected function _getDirectUrl(Mage_Catalog_Model_Category $category): string
     {
         return $this->getUrlInstance()->getDirectUrl($category->getRequestPath());
     }

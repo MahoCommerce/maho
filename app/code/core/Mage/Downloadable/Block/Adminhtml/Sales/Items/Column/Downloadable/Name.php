@@ -1,6 +1,7 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2018-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -14,10 +15,7 @@ class Mage_Downloadable_Block_Adminhtml_Sales_Items_Column_Downloadable_Name ext
      */
     protected $_purchased = null;
 
-    /**
-     * @return Mage_Downloadable_Model_Link_Purchased
-     */
-    public function getLinks()
+    public function getLinks(): Mage_Downloadable_Model_Link_Purchased
     {
         $this->_purchased = Mage::getModel('downloadable/link_purchased')
             ->load($this->getItem()->getOrder()->getId(), 'order_id');

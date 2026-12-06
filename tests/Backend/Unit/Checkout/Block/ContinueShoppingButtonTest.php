@@ -12,19 +12,19 @@ uses(Tests\MahoBackendTestCase::class);
 class ContinueShoppingButtonCartStub extends Mage_Checkout_Block_Cart
 {
     #[\Override]
-    public function hasError()
+    public function hasError(): ?bool
     {
         return true;
     }
 
     #[\Override]
-    public function getItems()
+    public function getItems(): array
     {
         return [];
     }
 
     #[\Override]
-    public function getIsVirtual()
+    public function getIsVirtual(): bool
     {
         return true;
     }

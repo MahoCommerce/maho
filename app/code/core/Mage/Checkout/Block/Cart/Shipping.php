@@ -1,6 +1,7 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2022-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -11,15 +12,17 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
 {
     /**
      * Available Carriers Instances
-     * @var null|array
+     *
+     * @var list<Mage_Shipping_Model_Carrier_Abstract>|null
      */
-    protected $_carriers = null;
+    protected ?array $_carriers = null;
 
     /**
      * Estimate Rates
-     * @var array
+     *
+     * @var array<string, list<Mage_Sales_Model_Quote_Address_Rate>>
      */
-    protected $_rates = [];
+    protected array $_rates = [];
 
     /**
      * Address Model
@@ -31,9 +34,9 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
     /**
      * Get Estimate Rates
      *
-     * @return array
+     * @return array<string, list<Mage_Sales_Model_Quote_Address_Rate>>
      */
-    public function getEstimateRates()
+    public function getEstimateRates(): array
     {
         if (empty($this->_rates)) {
             $groups = $this->getAddress()->getGroupedAllShippingRates();
@@ -74,7 +77,7 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
      *
      * @return string
      */
-    public function getAddressShippingMethod()
+    public function getAddressShippingMethod(): ?string
     {
         return $this->getAddress()->getShippingMethod();
     }
@@ -84,7 +87,7 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
      *
      * @return string
      */
-    public function getEstimateCountryId()
+    public function getEstimateCountryId(): ?string
     {
         return $this->getAddress()->getCountryId();
     }
@@ -94,7 +97,7 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
      *
      * @return string
      */
-    public function getEstimatePostcode()
+    public function getEstimatePostcode(): ?string
     {
         return $this->getAddress()->getPostcode();
     }
@@ -104,17 +107,15 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
      *
      * @return string
      */
-    public function getEstimateCity()
+    public function getEstimateCity(): ?string
     {
         return $this->getAddress()->getCity();
     }
 
     /**
      * Get Estimate Region Id
-     *
-     * @return mixed
      */
-    public function getEstimateRegionId()
+    public function getEstimateRegionId(): ?int
     {
         return $this->getAddress()->getRegionId();
     }
@@ -131,10 +132,8 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
 
     /**
      * Show City in Shipping Estimation
-     *
-     * @return bool
      */
-    public function getCityActive()
+    public function getCityActive(): bool
     {
         return Mage::getStoreConfigFlag('carriers/dhl/active')
             || Mage::getStoreConfigFlag('carriers/dhlint/active');
@@ -142,10 +141,8 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
 
     /**
      * Show State in Shipping Estimation
-     *
-     * @return bool
      */
-    public function getStateActive()
+    public function getStateActive(): bool
     {
         return Mage::getStoreConfigFlag('carriers/dhl/active')
             || Mage::getStoreConfigFlag('carriers/tablerate/active')
@@ -185,9 +182,9 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
     /**
      * Obtain available carriers instances
      *
-     * @return array
+     * @return list<Mage_Shipping_Model_Carrier_Abstract>
      */
-    public function getCarriers()
+    public function getCarriers(): array
     {
         if ($this->_carriers === null) {
             $this->_carriers = [];
@@ -205,65 +202,40 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
 
     /**
      * Check if one of carriers require state/province
-     *
-     * @return bool
      */
-    public function isStateProvinceRequired()
+    public function isStateProvinceRequired(): bool
     {
-        foreach ($this->getCarriers() as $carrier) {
-            if ($carrier->isStateProvinceRequired()) {
-                return true;
-            }
-        }
-        return false;
+        return array_any($this->getCarriers(), fn($carrier) => $carrier->isStateProvinceRequired());
     }
 
     /**
      * Check if one of carriers require city
-     *
-     * @return bool
      */
-    public function isCityRequired()
+    public function isCityRequired(): bool
     {
-        foreach ($this->getCarriers() as $carrier) {
-            if ($carrier->isCityRequired()) {
-                return true;
-            }
-        }
-        return false;
+        return array_any($this->getCarriers(), fn($carrier) => $carrier->isCityRequired());
     }
 
     /**
      * Check if one of carriers require zip code
-     *
-     * @return bool
      */
-    public function isZipCodeRequired()
+    public function isZipCodeRequired(): bool
     {
-        foreach ($this->getCarriers() as $carrier) {
-            if ($carrier->isZipCodeRequired($this->getEstimateCountryId())) {
-                return true;
-            }
-        }
-        return false;
+        return array_any($this->getCarriers(), fn($carrier) => $carrier->isZipCodeRequired($this->getEstimateCountryId()));
     }
 
     /**
      * Return 'Estimate Shipping and Tax' form action url
-     *
-     * @return string
      */
-    public function getFormActionUrl()
+    public function getFormActionUrl(): string
     {
         return $this->getUrl('checkout/cart/estimatePost', ['_secure' => $this->_isSecure()]);
     }
 
     /**
      * Return 'Update Estimate Shipping and Tax' form action url
-     *
-     * @return string
      */
-    public function getUpdateFormActionUrl()
+    public function getUpdateFormActionUrl(): string
     {
         return $this->getUrl('checkout/cart/estimateUpdatePost', ['_secure' => $this->_isSecure()]);
     }

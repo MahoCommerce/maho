@@ -39,7 +39,7 @@ class Mage_Checkout_Block_Cart_Crosssell extends Mage_Catalog_Block_Product_Abst
                         ->load();
 
                     foreach ($collection as $item) {
-                        $ninProductIds[] = $item->getId();
+                        $ninProductIds[] = (int) $item->getId();
                         $items[] = $item;
                     }
                 }
@@ -66,10 +66,8 @@ class Mage_Checkout_Block_Cart_Crosssell extends Mage_Catalog_Block_Product_Abst
 
     /**
      * Count items
-     *
-     * @return int
      */
-    public function getItemCount()
+    public function getItemCount(): int
     {
         return count($this->getItems());
     }
@@ -77,16 +75,16 @@ class Mage_Checkout_Block_Cart_Crosssell extends Mage_Catalog_Block_Product_Abst
     /**
      * Get ids of products that are in cart
      *
-     * @return array
+     * @return list<int>
      */
-    protected function _getCartProductIds()
+    protected function _getCartProductIds(): array
     {
         $ids = $this->getData('_cart_product_ids');
         if (is_null($ids)) {
             $ids = [];
             foreach ($this->getQuote()->getAllItems() as $item) {
                 if ($product = $item->getProduct()) {
-                    $ids[] = $product->getId();
+                    $ids[] = (int) $product->getId();
                 }
             }
             $this->setData('_cart_product_ids', $ids);
@@ -98,9 +96,9 @@ class Mage_Checkout_Block_Cart_Crosssell extends Mage_Catalog_Block_Product_Abst
      * Retrieve Array of product ids which have special relation with products in Cart
      * For example simple product as part of Grouped product
      *
-     * @return array
+     * @return list<int>
      */
-    protected function _getCartProductIdsRel()
+    protected function _getCartProductIdsRel(): array
     {
         $productIds = [];
         foreach ($this->getQuote()->getAllItems() as $quoteItem) {
@@ -118,10 +116,8 @@ class Mage_Checkout_Block_Cart_Crosssell extends Mage_Catalog_Block_Product_Abst
 
     /**
      * Get last product ID that was added to cart and remove this information from session
-     *
-     * @return int|string|null
      */
-    protected function _getLastAddedProductId()
+    protected function _getLastAddedProductId(): int|string|null
     {
         return Mage::getSingleton('checkout/session')->getLastAddedProductId(true);
     }

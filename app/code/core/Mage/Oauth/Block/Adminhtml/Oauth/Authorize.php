@@ -15,11 +15,9 @@ class Mage_Oauth_Block_Adminhtml_Oauth_Authorize extends Mage_Oauth_Block_Author
 {
     /**
      * Retrieve admin form posting url
-     *
-     * @return string
      */
     #[\Override]
-    public function getPostActionUrl()
+    public function getPostActionUrl(): string
     {
         return $this->getUrl('*/*/*');
     }
@@ -48,11 +46,9 @@ class Mage_Oauth_Block_Adminhtml_Oauth_Authorize extends Mage_Oauth_Block_Author
 
     /**
      * Retrieve reject application authorization URL
-     *
-     * @return string
      */
     #[\Override]
-    public function getRejectUrlPath()
+    public function getRejectUrlPath(): string
     {
         return 'adminhtml/oauth_authorize/reject';
     }

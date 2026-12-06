@@ -17,6 +17,8 @@ declare(strict_types=1);
  *
  * @method Mage_Dataflow_Model_Resource_Profile _getResource()
  * @method Mage_Dataflow_Model_Resource_Profile getResource()
+ *
+ * @phpstan-type GuiData array<string, array<string, string|array<int|string, string|array<string, string>>>>
  */
 class Mage_Dataflow_Model_Profile extends Mage_Core_Model_Abstract
 {
@@ -34,16 +36,16 @@ class Mage_Dataflow_Model_Profile extends Mage_Core_Model_Abstract
     /**
      * Product table permanent attributes
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_productTablePermanentAttributes = ['sku'];
+    protected array $_productTablePermanentAttributes = ['sku'];
 
     /**
      * Customer table permanent attributes
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_customerTablePermanentAttributes = ['email', 'website'];
+    protected array $_customerTablePermanentAttributes = ['email', 'website'];
 
     #[\Override]
     protected function _construct()
@@ -70,7 +72,7 @@ class Mage_Dataflow_Model_Profile extends Mage_Core_Model_Abstract
     }
 
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         parent::_beforeSave();
         $actionsXML = $this->getData('actions_xml');
@@ -116,7 +118,7 @@ class Mage_Dataflow_Model_Profile extends Mage_Core_Model_Abstract
     }
 
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         if ($this->getGuiData() && is_string($this->getGuiData())) {
             try {
@@ -235,7 +237,7 @@ class Mage_Dataflow_Model_Profile extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function run()
+    public function run(): static
     {
         /**
          * Save history
@@ -560,11 +562,17 @@ class Mage_Dataflow_Model_Profile extends Mage_Core_Model_Abstract
         return $this->setData('entity_type', $value);
     }
 
+    /**
+     * @return GuiData|string|null
+     */
     public function getGuiData(): array|string|null
     {
         return $this->getData('gui_data');
     }
 
+    /**
+     * @param GuiData|string|null $value
+     */
     public function setGuiData(array|string|null $value): static
     {
         return $this->setData('gui_data', $value);

@@ -34,16 +34,13 @@ class Color extends AbstractElement
      * @return list<string>
      */
     #[\Override]
-    public function getHtmlAttributes()
+    public function getHtmlAttributes(): array
     {
         return ['type', 'title', 'class', 'style', 'oninput', 'disabled', 'readonly', 'tabindex'];
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getElementHtml()
+    public function getElementHtml(): string
     {
         $id = $this->getHtmlId();
         $originalData = $this->getData('original_data') ?? [];

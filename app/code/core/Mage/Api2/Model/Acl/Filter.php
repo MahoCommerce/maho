@@ -47,9 +47,8 @@ class Mage_Api2_Model_Acl_Filter
      *
      * @param array $allowedAttributes List of attributes available to use
      * @param array $data Associative array attribute to value
-     * @return array
      */
-    protected function _filter(array $allowedAttributes, array $data)
+    protected function _filter(array $allowedAttributes, array $data): array
     {
         foreach (array_keys($data) as $attribute) {
             if (!in_array($attribute, $allowedAttributes)) {
@@ -148,10 +147,8 @@ class Mage_Api2_Model_Acl_Filter
 
     /**
      * Filter data for write operations
-     *
-     * @return array
      */
-    public function in(array $requestData)
+    public function in(array $requestData): array
     {
         $allowedAttributes = $this->getAllowedAttributes(Mage_Api2_Model_Resource::OPERATION_ATTRIBUTE_WRITE);
 
@@ -160,10 +157,8 @@ class Mage_Api2_Model_Acl_Filter
 
     /**
      * Filter data before output
-     *
-     * @return array
      */
-    public function out(array $retrievedData)
+    public function out(array $retrievedData): array
     {
         return $this->_filter($this->getAttributesToInclude(), $retrievedData);
     }

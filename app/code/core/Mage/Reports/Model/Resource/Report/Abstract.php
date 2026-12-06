@@ -8,6 +8,9 @@
  * @package Mage_Reports
  */
 
+/**
+ * @phpstan-import-type QuoteValue from \Maho\Db\Adapter\AdapterInterface
+ */
 abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Model_Resource_Db_Abstract
 {
     /**
@@ -35,9 +38,8 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
      *
      * @param string $code
      * @param mixed $value
-     * @return Mage_Reports_Model_Resource_Report_Abstract
      */
-    protected function _setFlagData($code, $value = null)
+    protected function _setFlagData($code, $value = null): Mage_Reports_Model_Resource_Report_Abstract
     {
         $this->_getFlag()
             ->setReportFlagCode($code)
@@ -77,9 +79,8 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
      * Truncate table
      *
      * @param string $table
-     * @return Mage_Reports_Model_Resource_Report_Abstract
      */
-    protected function _truncateTable($table)
+    protected function _truncateTable($table): Mage_Reports_Model_Resource_Report_Abstract
     {
         if ($this->_getWriteAdapter()->getTransactionLevel() > 0) {
             $this->_getWriteAdapter()->delete($table);
@@ -99,7 +100,6 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
      * @param string|null $to
      * @param Maho\Db\Select|string|null $subSelect
      * @param bool $doNotUseTruncate
-     * @return Mage_Reports_Model_Resource_Report_Abstract
      */
     protected function _clearTableByDateRange(
         $table,
@@ -107,7 +107,7 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
         $to = null,
         $subSelect = null,
         $doNotUseTruncate = false,
-    ) {
+    ): Mage_Reports_Model_Resource_Report_Abstract {
         if ($from === null && $to === null && !$doNotUseTruncate) {
             $this->_truncateTable($table);
             return $this;
@@ -133,24 +133,18 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
     /**
      * Generate table date range select
      *
-     * @param string $table
-     * @param string $column
-     * @param string $whereColumn
-     * @param string|null $from
-     * @param string|null $to
-     * @param array $additionalWhere
-     * @param string $alias
-     * @return Maho\Db\Select
+     * @param list<string|array{string, QuoteValue}> $additionalWhere Each condition is an SQL string, or an SQL string
+     *                                                                 with a placeholder and its value
      */
     protected function _getTableDateRangeSelect(
-        $table,
-        $column,
-        $whereColumn,
-        $from = null,
-        $to = null,
-        $additionalWhere = [],
-        $alias = 'date_range_table',
-    ) {
+        string $table,
+        string $column,
+        string $whereColumn,
+        ?string $from = null,
+        ?string $to = null,
+        array $additionalWhere = [],
+        string $alias = 'date_range_table',
+    ): Maho\Db\Select {
         $adapter = $this->_getReadAdapter();
         $select  = $adapter->select()
             ->from(
@@ -230,30 +224,23 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
     /**
      * Generate table date range select
      *
-     * @param string $table
-     * @param string $relatedTable
-     * @param array $joinCondition
-     * @param string $column
-     * @param string $whereColumn
-     * @param string|null $from
-     * @param string|null $to
-     * @param array $additionalWhere
-     * @param string $alias
-     * @param string $relatedAlias
-     * @return Maho\Db\Select
+     * @param array<string, string> $joinCondition The primary key field of $relatedTable, keyed by the foreign key
+     *                                             field of $table
+     * @param list<string|array{string, QuoteValue}> $additionalWhere Each condition is an SQL string, or an SQL string
+     *                                                                 with a placeholder and its value
      */
     protected function _getTableDateRangeRelatedSelect(
-        $table,
-        $relatedTable,
-        $joinCondition,
-        $column,
-        $whereColumn,
-        $from = null,
-        $to = null,
-        $additionalWhere = [],
-        $alias = 'date_range_table',
-        $relatedAlias = 'related_date_range_table',
-    ) {
+        string $table,
+        string $relatedTable,
+        array $joinCondition,
+        string $column,
+        string $whereColumn,
+        ?string $from = null,
+        ?string $to = null,
+        array $additionalWhere = [],
+        string $alias = 'date_range_table',
+        string $relatedAlias = 'related_date_range_table',
+    ): Maho\Db\Select {
         $adapter = $this->_getReadAdapter();
         $joinConditionSql = [];
 
@@ -310,9 +297,8 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
      *
      * @param mixed $from
      * @param mixed $to
-     * @return Mage_Reports_Model_Resource_Report_Abstract
      */
-    protected function _checkDates(&$from, &$to)
+    protected function _checkDates(&$from, &$to): Mage_Reports_Model_Resource_Report_Abstract
     {
         if ($from !== null) {
             $from = Mage::app()->getLocale()->formatDateForDb($from);
@@ -328,15 +314,14 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
     /**
      * Retrieve query for attribute with timezone conversion
      *
-     * @param string|array $table
-     * @param string $column
+     * @param string|array<string, string> $table The table name, or the table name keyed by its alias
      * @param mixed $from
      * @param mixed $to
      * @param int|string|Mage_Core_Model_Store|null $store
      * @param bool $keepTime keep the time of the shifted value, for a report by hour; SQLite and PostgreSQL drop it otherwise
      * @return string
      */
-    public function getStoreTZOffsetQuery($table, $column, $from = null, $to = null, $store = null, bool $keepTime = false)
+    public function getStoreTZOffsetQuery(string|array $table, string $column, $from = null, $to = null, $store = null, bool $keepTime = false)
     {
         $column = $this->_getWriteAdapter()->quoteIdentifier($column);
 
@@ -380,14 +365,13 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
     }
 
     /**
-     * Retrieve transitions for offsets of given timezone
+     * Return the periods of each offset from UTC of $timezone between $from and $to, keyed by the offset in seconds
      *
-     * @param string $timezone
      * @param mixed $from
      * @param mixed $to
-     * @return array
+     * @return array<int, list<array{from: \Maho\Db\Expr, to: \Maho\Db\Expr}>>
      */
-    protected function _getTZOffsetTransitions($timezone, $from = null, $to = null)
+    protected function _getTZOffsetTransitions(string $timezone, $from = null, $to = null): array
     {
         $tzTransitions = [];
         try {
@@ -459,11 +443,10 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
     /**
      * Verifies the transition and the "to" timestamp
      *
-     * @param array      $transition
-     * @param int|string $to
-     * @return bool
+     * @param array{ts: int, time: string, offset: int, isdst: bool, abbr: string} $transition A transition that
+     *                                                                                        DateTimeZone::getTransitions() returns
      */
-    protected function _isValidTransition($transition, $to)
+    protected function _isValidTransition(array $transition, int $to): bool
     {
         $result         = true;
         $timeStamp      = $transition['ts'];

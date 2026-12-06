@@ -27,7 +27,7 @@ class Mage_Wishlist_Block_Customer_Sidebar extends Mage_Wishlist_Block_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _prepareCollection($collection)
+    protected function _prepareCollection($collection): static
     {
         $collection->setCurPage(1)
             ->setPageSize(3)
@@ -74,18 +74,16 @@ class Mage_Wishlist_Block_Customer_Sidebar extends Mage_Wishlist_Block_Abstract
      *
      * @return int
      */
-    public function getItemCount()
+    public function getItemCount(): ?int
     {
         return $this->_getHelper()->getItemCount();
     }
 
     /**
      * Check whether user has items in his wishlist
-     *
-     * @return bool
      */
     #[\Override]
-    public function hasWishlistItems()
+    public function hasWishlistItems(): bool
     {
         return $this->getItemCount() > 0;
     }
@@ -93,10 +91,10 @@ class Mage_Wishlist_Block_Customer_Sidebar extends Mage_Wishlist_Block_Abstract
     /**
      * Retrieve cache tags
      *
-     * @return array
+     * @return array<int, string>
      */
     #[\Override]
-    public function getCacheTags()
+    public function getCacheTags(): array
     {
         if ($this->getItemCount()) {
             $this->addModelTags($this->_getHelper()->getWishlist());

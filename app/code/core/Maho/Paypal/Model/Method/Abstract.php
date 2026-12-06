@@ -359,10 +359,7 @@ abstract class Maho_Paypal_Model_Method_Abstract extends Mage_Payment_Model_Meth
     protected function _getApiClient(): Maho_Paypal_Model_Api_Client
     {
         if ($this->_apiClient === null) {
-            $storeId = null;
-            if ($this->getInfoInstance()) {
-                $storeId = (int) $this->getInfoInstance()->getOrder()->getStoreId();
-            }
+            $storeId = (int) $this->getInfoInstance()->getOrder()->getStoreId();
             /** @var Maho_Paypal_Model_Api_Client $client */
             $client = Mage::getModel('paypal/api_client', $storeId ? ['store_id' => $storeId] : []);
             $this->_apiClient = $client;

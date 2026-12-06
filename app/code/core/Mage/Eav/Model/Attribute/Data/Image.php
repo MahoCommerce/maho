@@ -32,7 +32,7 @@ class Mage_Eav_Model_Attribute_Data_Image extends Mage_Eav_Model_Attribute_Data_
      * @return list<string>
      */
     #[\Override]
-    protected function _validateByRules($value)
+    protected function _validateByRules($value): array
     {
         $label  = Mage::helper('eav')->__($this->getAttribute()->getStoreLabel());
         $rules  = $this->getAttribute()->getValidateRules();
@@ -81,7 +81,7 @@ class Mage_Eav_Model_Attribute_Data_Image extends Mage_Eav_Model_Attribute_Data_
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function compactValue($value)
+    public function compactValue($value): static
     {
         if (is_array($value) && !$this->getIsAjaxRequest()) {
             $value = $this->_setImageTypeExtension($value);

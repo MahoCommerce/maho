@@ -32,7 +32,7 @@ class Mage_CatalogSearch_Model_Resource_Query_Collection extends Mage_Core_Model
      * @param mixed $store
      * @return $this
      */
-    public function setStoreId($store)
+    public function setStoreId($store): static
     {
         if ($store instanceof Mage_Core_Model_Store) {
             $store = $store->getId();
@@ -57,7 +57,7 @@ class Mage_CatalogSearch_Model_Resource_Query_Collection extends Mage_Core_Model
      * @param string $query
      * @return $this
      */
-    public function setQueryFilter($query)
+    public function setQueryFilter($query): static
     {
         $helper = Mage::getResourceHelper('core');
 
@@ -83,10 +83,11 @@ class Mage_CatalogSearch_Model_Resource_Query_Collection extends Mage_Core_Model
     /**
      * Set Popular Search Query Filter
      *
-     * @param int|array $storeIds
-     * @return $this
+     * When $storeIds is null, filter by the current store. When it is empty, do not filter by store.
+     *
+     * @param array<int>|''|null $storeIds the store IDs
      */
-    public function setPopularQueryFilter($storeIds = null)
+    public function setPopularQueryFilter(array|string|null $storeIds = null): static
     {
         $ifSynonymFor = new Maho\Db\Expr($this->getConnection()
             ->getCheckSql("synonym_for IS NOT NULL AND synonym_for != ''", 'synonym_for', 'query_text'));
@@ -103,7 +104,7 @@ class Mage_CatalogSearch_Model_Resource_Query_Collection extends Mage_Core_Model
             $this->addStoreFilter($storeIds);
             $this->getSelect()->where('num_results > 0');
         } elseif ($storeIds === null) {
-            $this->addStoreFilter(Mage::app()->getStore()->getId());
+            $this->addStoreFilter([(int) Mage::app()->getStore()->getId()]);
             $this->getSelect()->where('num_results > 0');
         }
 
@@ -117,7 +118,7 @@ class Mage_CatalogSearch_Model_Resource_Query_Collection extends Mage_Core_Model
      *
      * @return $this
      */
-    public function setRecentQueryFilter()
+    public function setRecentQueryFilter(): static
     {
         $this->setOrder('updated_at', 'desc');
         return $this;
@@ -126,14 +127,10 @@ class Mage_CatalogSearch_Model_Resource_Query_Collection extends Mage_Core_Model
     /**
      * Filter collection by specified store ids
      *
-     * @param array|int $storeIds
-     * @return $this
+     * @param array<int> $storeIds the store IDs
      */
-    public function addStoreFilter($storeIds)
+    public function addStoreFilter(array $storeIds): static
     {
-        if (!is_array($storeIds)) {
-            $storeIds = [$storeIds];
-        }
         $this->getSelect()->where('main_table.store_id IN (?)', $storeIds);
         return $this;
     }

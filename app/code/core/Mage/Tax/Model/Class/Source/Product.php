@@ -8,6 +8,9 @@
  * @package Mage_Tax
  */
 
+/**
+ * @phpstan-import-type SourceOption from Mage_Eav_Model_Entity_Attribute_Source_Interface
+ */
 class Mage_Tax_Model_Class_Source_Product extends Mage_Eav_Model_Entity_Attribute_Source_Abstract
 {
     #[\Override]
@@ -33,7 +36,7 @@ class Mage_Tax_Model_Class_Source_Product extends Mage_Eav_Model_Entity_Attribut
      * @return string|false
      */
     #[\Override]
-    public function getOptionText($value)
+    public function getOptionText($value): string|false
     {
         $options = $this->getAllOptions(false);
 
@@ -45,6 +48,9 @@ class Mage_Tax_Model_Class_Source_Product extends Mage_Eav_Model_Entity_Attribut
         return false;
     }
 
+    /**
+     * @return list<SourceOption>
+     */
     public function toOptionArray(): array
     {
         return $this->getAllOptions();

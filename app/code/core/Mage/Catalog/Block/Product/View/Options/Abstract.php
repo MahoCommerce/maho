@@ -46,10 +46,8 @@ abstract class Mage_Catalog_Block_Product_View_Options_Abstract extends Mage_Cor
 
     /**
      * Set option
-     *
-     * @return Mage_Catalog_Block_Product_View_Options_Abstract
      */
-    public function setOption(Mage_Catalog_Model_Product_Option $option)
+    public function setOption(Mage_Catalog_Model_Product_Option $option): Mage_Catalog_Block_Product_View_Options_Abstract
     {
         $this->_option = $option;
         return $this;
@@ -66,10 +64,9 @@ abstract class Mage_Catalog_Block_Product_View_Options_Abstract extends Mage_Cor
     }
 
     /**
-     * @return string
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getFormatedPrice()
+    public function getFormatedPrice(): string
     {
         if ($option = $this->getOption()) {
             return $this->_formatPrice([
@@ -83,12 +80,10 @@ abstract class Mage_Catalog_Block_Product_View_Options_Abstract extends Mage_Cor
     /**
      * Return formatted price
      *
-     * @param array $value
-     * @param bool $flag
-     * @return string
+     * @param array{is_percent: bool, pricing_value: float|int} $value
      * @throws Mage_Core_Model_Store_Exception
      */
-    protected function _formatPrice($value, $flag = true)
+    protected function _formatPrice(array $value, bool $flag = true): string
     {
         if ($value['pricing_value'] == 0) {
             return '';
@@ -132,8 +127,8 @@ abstract class Mage_Catalog_Block_Product_View_Options_Abstract extends Mage_Cor
      *
      * @param float $price
      * @param bool $includingTax
-     * @return float
      * @throws Mage_Core_Model_Store_Exception
+     * @return float
      */
     public function getPrice($price, $includingTax = null)
     {

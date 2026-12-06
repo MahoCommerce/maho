@@ -44,9 +44,8 @@ class Mage_Catalog_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
      *
      * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
      * @param array $attributes
-     * @return bool
      */
-    protected function _isAllowedAttribute($attribute, $attributes = null)
+    protected function _isAllowedAttribute($attribute, $attributes = null): bool
     {
         if (Mage::getSingleton('api/server')->getApiName() == 'rest') {
             if (!$this->_checkAttributeAcl($attribute)) {
@@ -92,9 +91,8 @@ class Mage_Catalog_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
      * @param  int|string $productId (SKU or ID)
      * @param  int|string $store
      * @param  string $identifierType
-     * @return Mage_Catalog_Model_Product
      */
-    protected function _getProduct($productId, $store = null, $identifierType = null)
+    protected function _getProduct($productId, $store = null, $identifierType = null): Mage_Catalog_Model_Product
     {
         $product = Mage::helper('catalog/product')->getProduct($productId, $this->_getStoreId($store), $identifierType);
         if (is_null($product->getId())) {

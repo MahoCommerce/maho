@@ -19,6 +19,8 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option_Selecti
 {
     /**
      * Initialize bundle option selection block
+     *
+     * @param array<string, mixed> $args
      */
     public function __construct(array $args = [])
     {
@@ -30,20 +32,16 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option_Selecti
 
     /**
      * Return field id
-     *
-     * @return string
      */
-    public function getFieldId()
+    public function getFieldId(): string
     {
         return 'bundle_selection';
     }
 
     /**
      * Return field name
-     *
-     * @return string
      */
-    public function getFieldName()
+    public function getFieldName(): string
     {
         return 'bundle_selections';
     }
@@ -113,30 +111,24 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option_Selecti
 
     /**
      * Return search url
-     *
-     * @return string
      */
-    public function getSelectionSearchUrl()
+    public function getSelectionSearchUrl(): string
     {
         return $this->getUrl('*/bundle_selection/search');
     }
 
     /**
      * Check if used website scope price
-     *
-     * @return bool
      */
-    public function isUsedWebsitePrice()
+    public function isUsedWebsitePrice(): bool
     {
         return !Mage::helper('catalog')->isPriceGlobal() && Mage::registry('product')->getStoreId();
     }
 
     /**
      * Retrieve price scope checkbox html
-     *
-     * @return string
      */
-    public function getCheckboxScopeHtml()
+    public function getCheckboxScopeHtml(): string
     {
         $checkboxHtml = '';
         if ($this->isUsedWebsitePrice()) {

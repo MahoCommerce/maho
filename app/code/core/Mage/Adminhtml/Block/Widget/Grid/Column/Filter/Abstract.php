@@ -8,6 +8,9 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * @phpstan-import-type SqlCondition from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Abstract extends Mage_Adminhtml_Block_Abstract implements Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Interface
 {
     /**
@@ -40,10 +43,8 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Abstract extends Mage_Admin
 
     /**
      * Retrieve html id of filter
-     *
-     * @return string
      */
-    protected function _getHtmlId()
+    protected function _getHtmlId(): string
     {
         return $this->getColumn()->getGrid()->getId() . '_'
             . $this->getColumn()->getGrid()->getVarNameFilter() . '_'
@@ -70,11 +71,13 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Abstract extends Mage_Admin
     }
 
     /**
-     * Retrieve condition
+     * Return the condition that the grid passes to addFieldToFilter() of its collection for this column, or null
+     * for no filter. The condition is an SQL condition array, such as ['like' => ...] or ['eq' => ...]. A filter
+     * whose collection reads a code of its own, such as the review type filter, returns an int.
      *
-     * @return array|int|null
+     * @return SqlCondition|int|null
      */
-    public function getCondition()
+    public function getCondition(): array|int|null
     {
         $helper = Mage::getResourceHelper('core');
         $likeExpression = $helper->addLikeEscape($this->getValue(), ['position' => 'any']);

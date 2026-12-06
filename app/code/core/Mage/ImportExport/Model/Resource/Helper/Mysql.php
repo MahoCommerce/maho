@@ -15,20 +15,15 @@ class Mage_ImportExport_Model_Resource_Helper_Mysql extends Mage_Core_Model_Reso
      */
     public const int DB_MAX_PACKET_SIZE        = 1048576; // Maximal packet length by default in MySQL
     public const float DB_MAX_PACKET_COEFFICIENT = 0.85; // The coefficient of useful data from maximum packet length
-
     /**
      * Semaphore to disable schema stats only once
-     *
-     * @var bool
      */
-    private static $instantInformationSchemaStatsExpiry = false;
+    private static bool $instantInformationSchemaStatsExpiry = false;
 
     /**
      * Returns maximum size of packet, that we can send to DB
-     *
-     * @return float
      */
-    public function getMaxDataSize()
+    public function getMaxDataSize(): float
     {
         $maxPacketData = $this->_getReadAdapter()->fetchRow('SHOW VARIABLES LIKE "max_allowed_packet"');
         $maxPacket = empty($maxPacketData['Value']) ? self::DB_MAX_PACKET_SIZE : $maxPacketData['Value'];
@@ -39,10 +34,9 @@ class Mage_ImportExport_Model_Resource_Helper_Mysql extends Mage_Core_Model_Reso
      * Returns next autoincrement value for a table
      *
      * @param string $tableName
-     * @return int
      * @throws Mage_Core_Exception
      */
-    public function getNextAutoincrement($tableName)
+    public function getNextAutoincrement($tableName): int
     {
         $adapter = $this->_getReadAdapter();
         $this->setInformationSchemaStatsExpiry();

@@ -38,7 +38,7 @@ class Mage_Adminhtml_Customer_Cart_Product_Composite_CartController extends Mage
      *
      * @return $this
      */
-    protected function _initData()
+    protected function _initData(): static
     {
         $customerId = (int) $this->getRequest()->getParam('customer_id');
         if (!$customerId) {
@@ -69,7 +69,7 @@ class Mage_Adminhtml_Customer_Cart_Product_Composite_CartController extends Mage
      * @return $this
      */
     #[Maho\Config\Route('/admin/customer_cart_product_composite_cart/configure')]
-    public function configureAction()
+    public function configureAction(): static
     {
         try {
             $this->_initData();
@@ -110,7 +110,7 @@ class Mage_Adminhtml_Customer_Cart_Product_Composite_CartController extends Mage
      * @return false
      */
     #[Maho\Config\Route('/admin/customer_cart_product_composite_cart/update')]
-    public function updateAction()
+    public function updateAction(): bool
     {
         try {
             $this->_initData();

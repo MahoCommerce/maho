@@ -28,7 +28,7 @@ class Mage_Catalog_Block_Category_View extends Mage_Core_Block_Template
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         parent::_prepareLayout();
 
@@ -197,19 +197,15 @@ class Mage_Catalog_Block_Category_View extends Mage_Core_Block_Template
         return Mage::getStoreConfig('rss/catalog/category');
     }
 
-    /**
-     * @return bool
-     */
-    public function isTopCategory()
+    public function isTopCategory(): bool
     {
         return $this->getCurrentCategory()->getLevel() == 2;
     }
 
     /**
-     * @return string
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getRssLink()
+    public function getRssLink(): string
     {
         return Mage::getUrl(
             'rss/catalog/category',
@@ -257,18 +253,16 @@ class Mage_Catalog_Block_Category_View extends Mage_Core_Block_Template
 
     /**
      * Check if category display mode is "Products Only"
-     * @return bool
      */
-    public function isProductMode()
+    public function isProductMode(): bool
     {
         return $this->getCurrentCategory()->getDisplayMode() == Mage_Catalog_Model_Category::DM_PRODUCT;
     }
 
     /**
      * Check if category display mode is "Static Block and Products"
-     * @return bool
      */
-    public function isMixedMode()
+    public function isMixedMode(): bool
     {
         return $this->getCurrentCategory()->getDisplayMode() == Mage_Catalog_Model_Category::DM_MIXED;
     }
@@ -276,10 +270,8 @@ class Mage_Catalog_Block_Category_View extends Mage_Core_Block_Template
     /**
      * Check if category display mode is "Static Block Only"
      * For anchor category with applied filter Static Block Only mode not allowed
-     *
-     * @return bool
      */
-    public function isContentMode()
+    public function isContentMode(): bool
     {
         $category = $this->getCurrentCategory();
         $res = false;
@@ -298,10 +290,10 @@ class Mage_Catalog_Block_Category_View extends Mage_Core_Block_Template
     /**
      * Retrieve block cache tags based on category
      *
-     * @return array
+     * @return list<string>
      */
     #[\Override]
-    public function getCacheTags()
+    public function getCacheTags(): array
     {
         return array_merge(parent::getCacheTags(), $this->getCurrentCategory()->getCacheIdTags());
     }

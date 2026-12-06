@@ -18,8 +18,12 @@ declare(strict_types=1);
  * @method Mage_CatalogIndex_Model_Resource_Indexer_Price _getResource()
  * @method Mage_CatalogIndex_Model_Resource_Indexer_Price getResource()
  */
+/**
+ * @phpstan-import-type IndexRow from Mage_CatalogIndex_Model_Indexer_Interface
+ */
 class Mage_CatalogIndex_Model_Indexer_Price extends Mage_CatalogIndex_Model_Indexer_Abstract
 {
+    /** @var iterable<Mage_Customer_Model_Group> */
     protected iterable $_customerGroups = [];
     #[\Override]
     protected bool $_processChildrenForConfigurable = false;
@@ -32,10 +36,10 @@ class Mage_CatalogIndex_Model_Indexer_Price extends Mage_CatalogIndex_Model_Inde
     }
 
     /**
-     * @return array
+     * @return list<IndexRow>
      */
     #[\Override]
-    public function createIndexData(Mage_Catalog_Model_Product $object, ?Mage_Eav_Model_Entity_Attribute_Abstract $attribute = null)
+    public function createIndexData(Mage_Catalog_Model_Product $object, ?Mage_Eav_Model_Entity_Attribute_Abstract $attribute = null): array
     {
         $data = [];
 
@@ -57,14 +61,11 @@ class Mage_CatalogIndex_Model_Indexer_Price extends Mage_CatalogIndex_Model_Inde
             return $result;
         }
 
-        return $data;
+        return [$data];
     }
 
-    /**
-     * @return bool
-     */
     #[\Override]
-    protected function _isAttributeIndexable(Mage_Eav_Model_Entity_Attribute_Abstract $attribute)
+    protected function _isAttributeIndexable(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): bool
     {
         if ($attribute->getFrontendInput() != 'price') {
             return false;
@@ -79,11 +80,8 @@ class Mage_CatalogIndex_Model_Indexer_Price extends Mage_CatalogIndex_Model_Inde
         return true;
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    protected function _getIndexableAttributeConditions()
+    protected function _getIndexableAttributeConditions(): string
     {
         return "frontend_input = 'price' AND attribute_code <> 'price'";
     }

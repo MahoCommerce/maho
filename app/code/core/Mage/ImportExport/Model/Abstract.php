@@ -35,25 +35,24 @@ abstract class Mage_ImportExport_Model_Abstract extends \Maho\DataObject
     /**
      * Fields that should be replaced in debug with '***'
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_debugReplacePrivateDataKeys = [];
+    protected array $_debugReplacePrivateDataKeys = [];
 
     /**
      * Contains all log information
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_logTrace = [];
+    protected array $_logTrace = [];
 
     /**
      * Log debug data to file.
      * Log file dir: var/log/import_export/%Y/%m/%d/%time%_%operation_type%_%entity_type%.log
      *
-     * @param mixed $debugData
-     * @return Mage_ImportExport_Model_Abstract
+     * @param string|list<string> $debugData
      */
-    public function addLogComment($debugData)
+    public function addLogComment(string|array $debugData): static
     {
         if (is_array($debugData)) {
             $this->_logTrace = array_merge($this->_logTrace, $debugData);
@@ -88,10 +87,8 @@ abstract class Mage_ImportExport_Model_Abstract extends \Maho\DataObject
 
     /**
      * Return human readable debug trace.
-     *
-     * @return string
      */
-    public function getFormatedLogTrace()
+    public function getFormatedLogTrace(): string
     {
         $trace = '';
         $lineNumber = 1;
@@ -105,9 +102,8 @@ abstract class Mage_ImportExport_Model_Abstract extends \Maho\DataObject
      * Sets debug mode
      *
      * @param bool $mode
-     * @return Mage_ImportExport_Model_Abstract
      */
-    public function setDebugMode($mode = true)
+    public function setDebugMode($mode = true): Mage_ImportExport_Model_Abstract
     {
         $this->_debugMode = (bool) $mode;
         return $this;

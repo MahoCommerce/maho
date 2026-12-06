@@ -14,7 +14,7 @@ declare(strict_types=1);
 class Mage_Adminhtml_Block_System_Config_Form_Field_Design_Package extends Mage_Adminhtml_Block_System_Config_Form_Field
 {
     #[\Override]
-    protected function _getElementHtml(\Maho\Data\Form\Element\AbstractElement $element)
+    protected function _getElementHtml(\Maho\Data\Form\Element\AbstractElement $element): string
     {
         $html = parent::_getElementHtml($element);
 
@@ -25,7 +25,7 @@ class Mage_Adminhtml_Block_System_Config_Form_Field_Design_Package extends Mage_
         $skinRoot = Mage::getBaseDir('skin') . DS . 'frontend';
         $map = [];
         foreach ($design->getPackageList() as $package) {
-            $designThemes = $design->getThemeList($package);
+            $designThemes = $design->getPackageThemeList($package);
             $skinThemes = Maho::listDirectories($skinRoot . DS . $package);
             sort($designThemes);
             sort($skinThemes);

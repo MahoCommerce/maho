@@ -14,6 +14,34 @@ declare(strict_types=1);
  * Order create model
  *
  * @package    Mage_Adminhtml
+ *
+ * The fields of a form as the admin posts them, by field code. A multiselect or a multiline field posts a list.
+ * @phpstan-type FormFields array<string, string|array<int|string, string>>
+ *
+ * The fields of an address form, by field code. The street is a list of lines. The model sets the flags,
+ * such as save_in_address_book, as a bool or an int.
+ * @phpstan-type AddressInput array<string, bool|int|string|array<int|string, string>>
+ *
+ * The posted fields of an order item, with these keys and the options of the product.
+ * - action: the move of the item, such as remove, cart or wishlist
+ * - custom_price: the price that the admin enters for the item
+ * - use_discount: set when the item takes the discounts
+ * - configured: set when the item has a new configuration
+ * - giftmessage: set when the item allows a gift message
+ * @phpstan-type ItemInput array{qty?: int|float|string, action?: string, custom_price?: string, use_discount?: string, configured?: string, giftmessage?: string, ...<string, mixed>}
+ *
+ * The actions that the sidebar of the order create page posts, with these keys.
+ * - add_order_item: the order items to add again, by order item ID
+ * - add_cart_item: the quantities of the cart items to move to the order, by cart item ID
+ * - add_wishlist_item: the wishlist items to move to the order, by wishlist item ID
+ * - add: the quantities of the products to add, by product ID
+ * - remove: the source of each item to remove (quote, cart, wishlist or compared), by item ID
+ * - empty_customer_cart: 1 to empty the cart of the customer
+ * @phpstan-type SidebarInput array{add_order_item?: array<int, string>, add_cart_item?: array<int, string>, add_wishlist_item?: array<int, string>, add?: array<int, string>, remove?: array<int, string>, empty_customer_cart?: string}
+ *
+ * The order form as the admin posts it: the customer account, the comment, the addresses, the shipping
+ * and payment methods and the coupon code, and other fields of the order.
+ * @phpstan-type OrderInput array{account?: FormFields, comment?: array<string, string>, billing_address?: AddressInput, shipping_address?: AddressInput, shipping_method?: string, payment_method?: string, coupon?: array{code?: string}, ...<string, string|array<int|string, string>>}
  */
 class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implements Mage_Checkout_Model_Cart_Interface
 {
@@ -100,9 +128,9 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
     /**
      * Array of validate errors
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_errors = [];
+    protected array $_errors = [];
 
     /**
      * Quote associated with the model
@@ -123,7 +151,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
      * @param bool $flag
      * @return $this
      */
-    public function setIsValidate($flag)
+    public function setIsValidate($flag): static
     {
         $this->_isValidate = (bool) $flag;
         return $this;
@@ -161,7 +189,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
      *
      * @return $this
      */
-    public function initRuleData()
+    public function initRuleData(): static
     {
         Mage::unregister('rule_data');
         Mage::register('rule_data', new \Maho\DataObject([
@@ -176,9 +204,8 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
      * Set collect totals flag for quote
      *
      * @param   bool $flag
-     * @return  Mage_Adminhtml_Model_Sales_Order_Create
      */
-    public function setRecollect($flag)
+    public function setRecollect($flag): static
     {
         $this->_needCollect = $flag;
         return $this;
@@ -187,10 +214,8 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
     /**
      * Recollect totals for customer cart.
      * Set recollect totals flag for quote
-     *
-     * @return  Mage_Adminhtml_Model_Sales_Order_Create
      */
-    public function recollectCart()
+    public function recollectCart(): static
     {
         if ($this->_needCollectCart === true) {
             $this->getCustomerCart()
@@ -207,7 +232,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
      * @return $this
      */
     #[\Override]
-    public function saveQuote()
+    public function saveQuote(): static
     {
         if (!$this->getQuote()->getId()) {
             return $this;
@@ -251,7 +276,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
      * @return $this
      */
     #[\Override]
-    public function setQuote(Mage_Sales_Model_Quote $quote)
+    public function setQuote(Mage_Sales_Model_Quote $quote): static
     {
         $this->_quote = $quote;
         return $this;
@@ -262,7 +287,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
      *
      * @return $this
      */
-    public function initFromOrder(Mage_Sales_Model_Order $order)
+    public function initFromOrder(Mage_Sales_Model_Order $order): static
     {
         $session = $this->getSession();
         if (!$order->getReordered()) {
@@ -568,9 +593,8 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
      * @param   int|Mage_Sales_Model_Quote_Item $item
      * @param   string $moveTo
      * @param   int|float|null $qty null moves the full quantity of the item
-     * @return  Mage_Adminhtml_Model_Sales_Order_Create
      */
-    public function moveQuoteItem($item, $moveTo, $qty = null)
+    public function moveQuoteItem($item, $moveTo, $qty = null): static
     {
         $item = $this->_getQuoteItem($item);
         if ($item) {
@@ -677,10 +701,9 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
     /**
      * Handle data sent from sidebar
      *
-     * @param array $data
-     * @return $this
+     * @param SidebarInput $data
      */
-    public function applySidebarData($data)
+    public function applySidebarData(array $data): static
     {
         if (isset($data['add_order_item'])) {
             foreach ($data['add_order_item'] as $orderItemId => $value) {
@@ -698,7 +721,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
                 $item = $this->getCustomerCart()->getItemById($itemId);
                 if ($item) {
                     try {
-                        $this->moveQuoteItem($item, 'order', $qty);
+                        $this->moveQuoteItem($item, 'order', (float) $qty);
                     } catch (Mage_Core_Exception $e) {
                         $this->getSession()->addError($e->getMessage());
                         continue;
@@ -738,9 +761,8 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
      *
      * @param   int $itemId
      * @param   string $from
-     * @return  Mage_Adminhtml_Model_Sales_Order_Create
      */
-    public function removeItem($itemId, $from)
+    public function removeItem($itemId, $from): static
     {
         switch ($from) {
             case 'quote':
@@ -772,9 +794,8 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
      * Remove quote item
      *
      * @param   int $item
-     * @return  Mage_Adminhtml_Model_Sales_Order_Create
      */
-    public function removeQuoteItem($item)
+    public function removeQuoteItem($item): static
     {
         $this->getQuote()->removeItem($item);
         $this->setRecollect(true);
@@ -787,11 +808,10 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
      * $config can be either buyRequest config, or just qty
      *
      * @param   int|Mage_Catalog_Model_Product $product
-     * @param \Maho\DataObject|array|int|float|string|null $config
-     * @return  Mage_Adminhtml_Model_Sales_Order_Create
+     * @param \Maho\DataObject|array<mixed>|int|float|string|null $config
      */
     #[\Override]
-    public function addProduct($product, $config = 1)
+    public function addProduct($product, $config = 1): static
     {
         if (!is_array($config) && !($config instanceof \Maho\DataObject)) {
             $config = ['qty' => $config];
@@ -842,9 +862,9 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
     /**
      * Add multiple products to current order quote
      *
-     * @return  Mage_Adminhtml_Model_Sales_Order_Create|Exception
+     * @param array<int, ItemInput> $products the posted fields, by product ID
      */
-    public function addProducts(array $products)
+    public function addProducts(array $products): static|Exception
     {
         foreach ($products as $productId => $config) {
             $config['qty'] = isset($config['qty']) ? (float) $config['qty'] : 1;
@@ -914,84 +934,80 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
     /**
      * Update quantity of order quote items
      *
-     * @param   array $data
-     * @return  Mage_Adminhtml_Model_Sales_Order_Create
+     * @param array<int, ItemInput> $data the posted fields, by quote item ID
      */
-    public function updateQuoteItems($data)
+    public function updateQuoteItems(array $data): static
     {
-        if (is_array($data)) {
-            try {
-                foreach ($data as $itemId => $info) {
-                    if (!empty($info['configured'])) {
-                        $item = $this->getQuote()->updateItem($itemId, new \Maho\DataObject($info));
-                        $itemQty = (float) $item->getQty();
-                    } else {
-                        $item       = $this->getQuote()->getItemById($itemId);
-                        $itemQty    = (float) $info['qty'];
-                    }
+        try {
+            foreach ($data as $itemId => $info) {
+                if (!empty($info['configured'])) {
+                    $item = $this->getQuote()->updateItem($itemId, new \Maho\DataObject($info));
+                    $itemQty = (float) $item->getQty();
+                } else {
+                    $item       = $this->getQuote()->getItemById($itemId);
+                    $itemQty    = (float) $info['qty'];
+                }
 
-                    if ($item) {
-                        if ($item->getProduct()->getStockItem()) {
-                            if (!$item->getProduct()->getStockItem()->getIsQtyDecimal()) {
-                                $itemQty = (int) $itemQty;
-                            } else {
-                                $item->setIsQtyDecimal();
-                            }
-                        }
-                        $itemQty    = $itemQty > 0 ? $itemQty : 1;
-                        if (isset($info['custom_price'])) {
-                            $itemPrice  = $this->_parseCustomPrice($info['custom_price']);
-                        } elseif ($item->isCustomItem()) {
-                            // A custom line has no catalog price to go back to, so it keeps its own price
-                            $itemPrice = $item->getOriginalCustomPrice();
+                if ($item) {
+                    if ($item->getProduct()->getStockItem()) {
+                        if (!$item->getProduct()->getStockItem()->getIsQtyDecimal()) {
+                            $itemQty = (int) $itemQty;
                         } else {
-                            $itemPrice = null;
+                            $item->setIsQtyDecimal();
                         }
-                        $noDiscount = !isset($info['use_discount']);
+                    }
+                    $itemQty    = $itemQty > 0 ? $itemQty : 1;
+                    if (isset($info['custom_price'])) {
+                        $itemPrice  = $this->_parseCustomPrice($info['custom_price']);
+                    } elseif ($item->isCustomItem()) {
+                        // A custom line has no catalog price to go back to, so it keeps its own price
+                        $itemPrice = $item->getOriginalCustomPrice();
+                    } else {
+                        $itemPrice = null;
+                    }
+                    $noDiscount = !isset($info['use_discount']);
 
-                        if (empty($info['action']) || !empty($info['configured'])) {
-                            $item->setQty($itemQty);
-                            $currentPrice = $item->getOriginalCustomPrice();
-                            if (($itemPrice === null) !== ($currentPrice === null) || (float) $itemPrice !== (float) $currentPrice) {
-                                // A new configuration can give a new line, which has no ID before the save
-                                if (!$item->getId()) {
-                                    $this->getQuote()->save();
-                                }
-                                Mage::getService('checkout/cart')->setCustomPrice(
-                                    $this->getQuote(),
-                                    (int) $item->getId(),
-                                    $itemPrice === null ? null : (float) $itemPrice,
-                                    Mage_Checkout_Model_Actor::Staff,
-                                );
+                    if (empty($info['action']) || !empty($info['configured'])) {
+                        $item->setQty($itemQty);
+                        $currentPrice = $item->getOriginalCustomPrice();
+                        if (($itemPrice === null) !== ($currentPrice === null) || (float) $itemPrice !== (float) $currentPrice) {
+                            // A new configuration can give a new line, which has no ID before the save
+                            if (!$item->getId()) {
+                                $this->getQuote()->save();
                             }
-                            $item->setNoDiscount($noDiscount);
-                            $item->getProduct()->setIsSuperMode();
-                            $item->getProduct()->unsSkipCheckRequiredOption();
-                            $item->checkData();
+                            Mage::getService('checkout/cart')->setCustomPrice(
+                                $this->getQuote(),
+                                (int) $item->getId(),
+                                $itemPrice === null ? null : (float) $itemPrice,
+                                Mage_Checkout_Model_Actor::Staff,
+                            );
                         }
-                        if (!empty($info['action'])) {
-                            $this->moveQuoteItem($item, $info['action'], $itemQty);
-                        }
+                        $item->setNoDiscount($noDiscount);
+                        $item->getProduct()->setIsSuperMode();
+                        $item->getProduct()->unsSkipCheckRequiredOption();
+                        $item->checkData();
+                    }
+                    if (!empty($info['action'])) {
+                        $this->moveQuoteItem($item, $info['action'], $itemQty);
                     }
                 }
-            } catch (Mage_Core_Exception $e) {
-                $this->recollectCart();
-                throw $e;
-            } catch (Exception $e) {
-                Mage::logException($e);
             }
+        } catch (Mage_Core_Exception $e) {
             $this->recollectCart();
+            throw $e;
+        } catch (Exception $e) {
+            Mage::logException($e);
         }
+        $this->recollectCart();
         return $this;
     }
 
     /**
      * Parse additional options and sync them with product options
      *
-     * @param string $additionalOptions
-     * @return array
+     * @return array{options: array<string>, additional_options: list<array{label: string, value: string}>}
      */
-    protected function _parseOptions(Mage_Sales_Model_Quote_Item $item, $additionalOptions)
+    protected function _parseOptions(Mage_Sales_Model_Quote_Item $item, string $additionalOptions): array
     {
         $productOptions = Mage::getSingleton('catalog/product_option_type_default')
             ->setProduct($item->getProduct())
@@ -1054,10 +1070,9 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
     /**
      * Assign options to item
      *
-     * @param array $options
-     * @return $this
+     * @param array{options: array<string>, additional_options: list<array{label: string, value: string}>} $options
      */
-    protected function _assignOptionsToItem(Mage_Sales_Model_Quote_Item $item, $options)
+    protected function _assignOptionsToItem(Mage_Sales_Model_Quote_Item $item, array $options): static
     {
         if ($optionIds = $item->getOptionByCode('option_ids')) {
             foreach (explode(',', $optionIds->getValue()) as $optionId) {
@@ -1104,10 +1119,9 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
     /**
      * Prepare options array for info buy request
      *
-     * @param Mage_Sales_Model_Quote_Item $item
-     * @return array
+     * @return array<int, mixed>
      */
-    protected function _prepareOptionsForRequest($item)
+    protected function _prepareOptionsForRequest(Mage_Sales_Model_Quote_Item $item): array
     {
         $newInfoOptions = [];
         if ($optionIds = $item->getOptionByCode('option_ids')) {
@@ -1119,7 +1133,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
                     ->setOption($option)
                     ->setQuoteItem($item);
 
-                $newInfoOptions[$optionId] = $group->prepareOptionValueForRequest($optionValue);
+                $newInfoOptions[(int) $optionId] = $group->prepareOptionValueForRequest($optionValue);
             }
         }
         return $newInfoOptions;
@@ -1134,10 +1148,8 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
 
     /**
      * Retrieve oreder quote shipping address
-     *
-     * @return Mage_Sales_Model_Quote_Address
      */
-    public function getShippingAddress()
+    public function getShippingAddress(): \Mage_Sales_Model_Quote_Address
     {
         return $this->getQuote()->getShippingAddress();
     }
@@ -1171,9 +1183,9 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
     /**
      * Put the fields of the address form of $data into $address.
      *
-     * @return $this
+     * @param AddressInput $data
      */
-    protected function _setQuoteAddress(Mage_Sales_Model_Quote_Address $address, array $data)
+    protected function _setQuoteAddress(Mage_Sales_Model_Quote_Address $address, array $data): static
     {
         $addressForm    = $this->_getCustomerAddressForm()
             ->setEntity($address)
@@ -1202,10 +1214,9 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
     }
 
     /**
-     * @param array|Mage_Sales_Model_Quote_Address $address
-     * @return $this
+     * @param AddressInput|Mage_Sales_Model_Quote_Address $address
      */
-    public function setShippingAddress($address)
+    public function setShippingAddress(array|Mage_Sales_Model_Quote_Address $address): static
     {
         if (is_array($address)) {
             $address = array_diff_key($address, array_flip(static::ADDRESS_LINK_FIELDS));
@@ -1244,18 +1255,16 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
 
     /**
      * Retrieve quote billing address
-     *
-     * @return Mage_Sales_Model_Quote_Address
      */
-    public function getBillingAddress()
+    public function getBillingAddress(): \Mage_Sales_Model_Quote_Address
     {
         return $this->getQuote()->getBillingAddress();
     }
 
     /**
-     * @return $this
+     * @param AddressInput|Mage_Sales_Model_Quote_Address $address
      */
-    public function setBillingAddress(array|Mage_Sales_Model_Quote_Address $address)
+    public function setBillingAddress(array|Mage_Sales_Model_Quote_Address $address): static
     {
         if (is_array($address)) {
             $address = array_diff_key($address, array_flip(static::ADDRESS_LINK_FIELDS));
@@ -1319,6 +1328,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
     /**
      * Give the quote the payment method and the payment data of $data, and save the quote.
      *
+     * @param FormFields $data
      * @throws Mage_Core_Exception when the method is not available for the quote, or refuses the data
      */
     public function setPaymentData(array $data): static
@@ -1346,6 +1356,9 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
         return $this;
     }
 
+    /**
+     * @param FormFields $accountData
+     */
     public function setAccountData(array $accountData): static
     {
         $customer   = $this->getQuote()->getCustomer();
@@ -1380,16 +1393,11 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
     /**
      * Parse data retrieved from request
      *
-     * @param   array $data
-     * @return  Mage_Adminhtml_Model_Sales_Order_Create
+     * @param OrderInput $data
      */
-    public function importPostData($data)
+    public function importPostData(array $data): static
     {
-        if (is_array($data)) {
-            $this->addData($data);
-        } else {
-            return $this;
-        }
+        $this->addData($data);
 
         if (isset($data['account'])) {
             $this->setAccountData($data['account']);
@@ -1446,7 +1454,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
      *
      * @return $this
      */
-    protected function _setCustomerData(Mage_Customer_Model_Customer $customer)
+    protected function _setCustomerData(Mage_Customer_Model_Customer $customer): static
     {
         $form = $this->_getCustomerForm();
         $form->setEntity($customer);
@@ -1476,7 +1484,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
      *
      * @return $this
      */
-    public function _prepareCustomer()
+    public function _prepareCustomer(): static
     {
         $quote = $this->getQuote();
 
@@ -1554,7 +1562,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
      * @return Mage_Sales_Model_Order
      * @throws Mage_Core_Exception
      */
-    public function createOrder()
+    public function createOrder(): ?\Mage_Sales_Model_Order
     {
         $this->_prepareCustomer();
         $this->_validate();
@@ -1634,7 +1642,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
      *
      * @return $this
      */
-    protected function _validate()
+    protected function _validate(): static
     {
         $customerId = $this->getSession()->getCustomerId();
         if (is_null($customerId)) {

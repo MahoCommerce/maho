@@ -25,40 +25,32 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config extends Mage_Ad
 
     /**
      * Retrieve Tab class (for loading)
-     *
-     * @return string
      */
-    public function getTabClass()
+    public function getTabClass(): string
     {
         return 'ajax';
     }
 
     /**
      * Check block is readonly
-     *
-     * @return bool
      */
-    public function isReadonly()
+    public function isReadonly(): bool
     {
         return (bool) $this->_getProduct()->getCompositeReadonly();
     }
 
     /**
      * Check whether attributes of configurable products can be editable
-     *
-     * @return bool
      */
-    public function isAttributesConfigurationReadonly()
+    public function isAttributesConfigurationReadonly(): bool
     {
         return (bool) $this->_getProduct()->getAttributesConfigurationReadonly();
     }
 
     /**
      * Check whether prices of configurable products can be editable
-     *
-     * @return bool
      */
-    public function isAttributesPricesReadonly()
+    public function isAttributesPricesReadonly(): bool
     {
         return $this->_getProduct()->getAttributesConfigurationReadonly()
             || (Mage::helper('catalog')->isPriceGlobal() && $this->isReadonly());
@@ -125,10 +117,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config extends Mage_Ad
 
     /**
      * Retrieve attributes data in JSON format
-     *
-     * @return string
      */
-    public function getAttributesJson()
+    public function getAttributesJson(): string
     {
         /** @var Mage_Catalog_Model_Product_Type_Configurable $productType */
         $productType = $this->_getProduct()->getTypeInstance(true);
@@ -157,10 +147,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config extends Mage_Ad
 
     /**
      * Retrieve Links in JSON format
-     *
-     * @return string
      */
-    public function getLinksJson()
+    public function getLinksJson(): string
     {
         /** @var Mage_Catalog_Model_Product_Type_Configurable $productType */
         $productType = $this->_getProduct()->getTypeInstance(true);
@@ -178,10 +166,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config extends Mage_Ad
     /**
      * Retrieve configurable settings
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @return array
+     * @return list<array{attribute_id: int, label: string, value_index: int}> the attribute ID and the option ID of each configurable value of $product
      */
-    public function getConfigurableSettings($product)
+    public function getConfigurableSettings(Mage_Catalog_Model_Product $product): array
     {
         $data = [];
         /** @var Mage_Catalog_Model_Product_Type_Configurable $productType */
@@ -189,9 +176,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config extends Mage_Ad
         $attributes = $productType->getUsedProductAttributes($this->_getProduct());
         foreach ($attributes as $attribute) {
             $data[] = [
-                'attribute_id' => $attribute->getId(),
+                'attribute_id' => (int) $attribute->getId(),
                 'label'        => $product->getAttributeText($attribute->getAttributeCode()),
-                'value_index'  => $product->getData($attribute->getAttributeCode()),
+                'value_index'  => (int) $product->getData($attribute->getAttributeCode()),
             ];
         }
 
@@ -220,10 +207,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config extends Mage_Ad
 
     /**
      * Retrieve Create New Empty Product URL
-     *
-     * @return string
      */
-    public function getNewEmptyProductUrl()
+    public function getNewEmptyProductUrl(): string
     {
         return $this->getUrl(
             '*/*/new',
@@ -238,10 +223,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config extends Mage_Ad
 
     /**
      * Retrieve Create New Product URL
-     *
-     * @return string
      */
-    public function getNewProductUrl()
+    public function getNewProductUrl(): string
     {
         return $this->getUrl(
             '*/*/new',
@@ -257,10 +240,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config extends Mage_Ad
 
     /**
      * Retrieve Quick create product URL
-     *
-     * @return string
      */
-    public function getQuickCreationUrl()
+    public function getQuickCreationUrl(): string
     {
         return $this->getUrl(
             '*/*/quickCreate',
@@ -272,10 +253,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config extends Mage_Ad
 
     /**
      * Retrieve Required attributes Ids (comma separated)
-     *
-     * @return string
      */
-    protected function _getRequiredAttributesIds()
+    protected function _getRequiredAttributesIds(): string
     {
         $attributesIds = [];
         /** @var Mage_Catalog_Model_Product_Type_Configurable $productType */
@@ -292,9 +271,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config extends Mage_Ad
      * Escape JavaScript string
      *
      * @param string $string
-     * @return string
      */
-    public function escapeJs($string)
+    public function escapeJs($string): string
     {
         return addcslashes($string, "'\r\n\\");
     }
@@ -323,32 +301,26 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config extends Mage_Ad
 
     /**
      * Can show tab flag
-     *
-     * @return bool
      */
     #[\Override]
-    public function canShowTab()
+    public function canShowTab(): bool
     {
         return true;
     }
 
     /**
      * Check is a hidden tab
-     *
-     * @return bool
      */
     #[\Override]
-    public function isHidden()
+    public function isHidden(): bool
     {
         return false;
     }
 
     /**
      * Show "Use default price" checkbox
-     *
-     * @return bool
      */
-    public function getShowUseDefaultPrice()
+    public function getShowUseDefaultPrice(): bool
     {
         return !Mage::helper('catalog')->isPriceGlobal()
             && $this->_getProduct()->getStoreId();

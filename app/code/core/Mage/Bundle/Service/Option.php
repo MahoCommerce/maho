@@ -16,6 +16,15 @@ use Mage_Catalog_Model_Product as Product;
 /**
  * A write saves the product with all its options and selections in the format of the admin product save, so the
  * bundle product type checks them and updates the product relations. The write uses the admin scope.
+ *
+ * @phpstan-import-type BundleOptionData from Mage_Catalog_Model_Product
+ * @phpstan-import-type BundleSelectionData from Mage_Catalog_Model_Product
+ * A selection that a client adds to a bundle option, with these keys.
+ * - product_id: the ID of the product of the selection
+ * - selection_price_value, selection_price_type: the price of the selection, fixed (0) or percent (1)
+ * - selection_can_change_qty, is_default: 1 when the customer can change the quantity, and when the selection is
+ *   selected first
+ * @phpstan-type NewSelection array{product_id: int, selection_qty: float, selection_price_value: float, selection_price_type: int, selection_can_change_qty: int, is_default: int, position: int}
  */
 class Mage_Bundle_Service_Option
 {
@@ -46,7 +55,7 @@ class Mage_Bundle_Service_Option
     /**
      * Save $option, a new option of $product or one from getById(), and add the selections $selections to it.
      *
-     * @param list<array{product_id: int, selection_qty: float, selection_price_value: float, selection_price_type: int, selection_can_change_qty: int, is_default: int, position: int}> $selections
+     * @param list<NewSelection> $selections
      * @param list<int>|null $websiteIds with a list, the product of each new selection must be in one of these websites
      * @throws Mage_Core_Exception_Input for an invalid option or selection
      * @throws Mage_Core_Exception_Forbidden for a selection product outside $websiteIds
@@ -69,7 +78,7 @@ class Mage_Bundle_Service_Option
     }
 
     /**
-     * @param list<array<string, mixed>> $newSelections
+     * @param list<NewSelection> $newSelections
      */
     private function write(Product $product, Option $target, array $newSelections, bool $delete): void
     {
@@ -81,7 +90,18 @@ class Mage_Bundle_Service_Option
             ->from($resource->getTableName('bundle/selection'), [...self::SELECTION_FIELDS, 'option_id'])
             ->where('parent_product_id = ?', (int) $product->getId())) as $row
         ) {
-            $selectionsByOption[(int) $row['option_id']][] = ['delete' => ''] + $row;
+            $selectionsByOption[(int) $row['option_id']][] = [
+                'delete' => '',
+                'selection_id' => (int) $row['selection_id'],
+                'option_id' => (int) $row['option_id'],
+                'product_id' => (int) $row['product_id'],
+                'position' => (int) $row['position'],
+                'is_default' => (int) $row['is_default'],
+                'selection_price_type' => (int) $row['selection_price_type'],
+                'selection_price_value' => (float) $row['selection_price_value'],
+                'selection_qty' => $row['selection_qty'] === null ? null : (float) $row['selection_qty'],
+                'selection_can_change_qty' => (int) $row['selection_can_change_qty'],
+            ];
         }
 
         $options = [];
@@ -115,11 +135,18 @@ class Mage_Bundle_Service_Option
     }
 
     /**
-     * @return array<string, mixed> $option in the format of the admin product save
+     * Return the fields of $option that it holds, in the format of the admin product save.
+     *
+     * @return BundleOptionData
      */
     private function toArray(Option $option): array
     {
-        $data = array_intersect_key($option->getData(), array_flip(self::OPTION_FIELDS));
+        $data = [];
+        foreach (self::OPTION_FIELDS as $field) {
+            if ($option->hasData($field)) {
+                $data[$field] = $option->getData($field);
+            }
+        }
         $data['option_id'] = $option->getId() ? (string) $option->getId() : '';
         $data['delete'] = '';
         return $data;

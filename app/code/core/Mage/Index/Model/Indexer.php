@@ -28,16 +28,16 @@ class Mage_Index_Model_Indexer
      * Current processing event(s)
      * In array case it should be [Entity type, Event type]
      *
-     * @var null|Mage_Index_Model_Event|array
+     * @var Mage_Index_Model_Event|array{0: ?string, 1: ?string}|null
      */
-    protected $_currentEvent = null;
+    protected Mage_Index_Model_Event|array|null $_currentEvent = null;
 
     /**
      * Array of errors
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_errors = [];
+    protected array $_errors = [];
 
     /**
      * Class constructor. Initialize index processes based on configuration
@@ -93,9 +93,10 @@ class Mage_Index_Model_Indexer
     /**
      * Function returns array of indexer's process with order by sort_order field
      *
-     * @return array
+     * @param list<string> $codes
+     * @return array<string, Mage_Index_Model_Process>
      */
-    public function getProcessesCollectionByCodes(array $codes)
+    public function getProcessesCollectionByCodes(array $codes): array
     {
         $processes = [];
         $this->_errors = [];
@@ -112,10 +113,8 @@ class Mage_Index_Model_Indexer
 
     /**
      * Return true if model has errors
-     *
-     * @return bool
      */
-    public function hasErrors()
+    public function hasErrors(): bool
     {
         return (bool) count($this->_errors);
     }
@@ -123,9 +122,9 @@ class Mage_Index_Model_Indexer
     /**
      * Return array of errors
      *
-     * @return array
+     * @return list<string>
      */
-    public function getErrors()
+    public function getErrors(): array
     {
         return $this->_errors;
     }
@@ -137,9 +136,8 @@ class Mage_Index_Model_Indexer
      * @param   null | string $entity
      * @param   null | string $type
      * @throws Exception
-     * @return  Mage_Index_Model_Indexer
      */
-    public function indexEvents($entity = null, $type = null)
+    public function indexEvents($entity = null, $type = null): static
     {
         Mage::dispatchEvent('start_index_events' . $this->_getEventTypeName($entity, $type));
 
@@ -175,10 +173,8 @@ class Mage_Index_Model_Indexer
 
     /**
      * Index one event by all processes
-     *
-     * @return  Mage_Index_Model_Indexer
      */
-    public function indexEvent(Mage_Index_Model_Event $event)
+    public function indexEvent(Mage_Index_Model_Event $event): static
     {
         $this->_runAll('safeProcessEvent', [$event]);
         return $this;
@@ -189,7 +185,7 @@ class Mage_Index_Model_Indexer
      *
      * @return $this
      */
-    public function registerEvent(Mage_Index_Model_Event $event)
+    public function registerEvent(Mage_Index_Model_Event $event): static
     {
         $this->_runAll('register', [$event]);
         return $this;
@@ -201,9 +197,8 @@ class Mage_Index_Model_Indexer
      * @param   string $entityType
      * @param   string $eventType
      * @param   bool $doSave
-     * @return  Mage_Index_Model_Event
      */
-    public function logEvent(\Maho\DataObject $entity, $entityType, $eventType, $doSave = true)
+    public function logEvent(\Maho\DataObject $entity, $entityType, $eventType, $doSave = true): Mage_Index_Model_Event
     {
         $event = Mage::getModel('index/event')
             ->setEntity($entityType)
@@ -296,10 +291,9 @@ class Mage_Index_Model_Indexer
      * Run by depends priority
      * Not recursive call is not implement
      *
-     * @param string $method
-     * @param array $args
+     * @param list<Mage_Index_Model_Event|string|null> $args
      */
-    protected function _runAll($method, $args): void
+    protected function _runAll(string $method, array $args): void
     {
         $checkLocks = $method != 'register';
         $processed = [];
@@ -341,7 +335,7 @@ class Mage_Index_Model_Indexer
      * @param bool $enable
      * @return $this
      */
-    protected function _changeKeyStatus($enable = true)
+    protected function _changeKeyStatus($enable = true): static
     {
         $processed = [];
         foreach ($this->getProcessesCollection() as $process) {
@@ -374,9 +368,8 @@ class Mage_Index_Model_Indexer
      *
      * @param mixed|Mage_Index_Model_Process $process
      * @param bool $enable
-     * @return bool
      */
-    protected function _changeProcessKeyStatus($process, $enable = true)
+    protected function _changeProcessKeyStatus($process, $enable = true): bool
     {
         $event = $this->_currentEvent;
         if ($process instanceof Mage_Index_Model_Process
@@ -403,7 +396,7 @@ class Mage_Index_Model_Indexer
      *
      * @return $this
      */
-    public function allowTableChanges()
+    public function allowTableChanges(): static
     {
         $this->_allowTableChanges = true;
         return $this;
@@ -414,7 +407,7 @@ class Mage_Index_Model_Indexer
      *
      * @return $this
      */
-    public function disallowTableChanges()
+    public function disallowTableChanges(): static
     {
         $this->_allowTableChanges = false;
         return $this;
@@ -425,9 +418,8 @@ class Mage_Index_Model_Indexer
      *
      * @param null|string $entityType
      * @param null|string $eventType
-     * @return string
      */
-    protected function _getEventTypeName($entityType = null, $eventType = null)
+    protected function _getEventTypeName($entityType = null, $eventType = null): string
     {
         $eventName = $entityType . '_' . $eventType;
         $eventName = trim($eventName, '_');

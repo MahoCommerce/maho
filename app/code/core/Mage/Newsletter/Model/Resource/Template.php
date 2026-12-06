@@ -25,7 +25,7 @@ class Mage_Newsletter_Model_Resource_Template extends Mage_Core_Model_Resource_D
      * @param string $templateCode
      * @return $this
      */
-    public function loadByCode(Mage_Newsletter_Model_Template $object, $templateCode)
+    public function loadByCode(Mage_Newsletter_Model_Template $object, $templateCode): static
     {
         $read = $this->_getReadAdapter();
         if ($read && !is_null($templateCode)) {
@@ -45,10 +45,8 @@ class Mage_Newsletter_Model_Resource_Template extends Mage_Core_Model_Resource_D
 
     /**
      * Check usage of template in queue
-     *
-     * @return bool
      */
-    public function checkUsageInQueue(Mage_Newsletter_Model_Template $template)
+    public function checkUsageInQueue(Mage_Newsletter_Model_Template $template): bool
     {
         if ($template->getTemplateActual() !== false && !$template->getIsSystem()) {
             $select = $this->_getReadAdapter()->select()
@@ -65,10 +63,8 @@ class Mage_Newsletter_Model_Resource_Template extends Mage_Core_Model_Resource_D
 
     /**
      * Check usage of template code in other templates
-     *
-     * @return bool
      */
-    public function checkCodeUsage(Mage_Newsletter_Model_Template $template)
+    public function checkCodeUsage(Mage_Newsletter_Model_Template $template): bool
     {
         if ($template->getTemplateActual() != 0 || is_null($template->getTemplateActual())) {
             $bind = [

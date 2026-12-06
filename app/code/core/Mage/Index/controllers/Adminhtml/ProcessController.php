@@ -10,6 +10,9 @@
 
 use Maho\Job\StepState;
 
+/**
+ * @phpstan-import-type ProgressRecord from Mage_Index_Model_Progress
+ */
 class Mage_Index_Adminhtml_ProcessController extends Mage_Adminhtml_Controller_Action
 {
     public const string ADMIN_RESOURCE = 'system/index';
@@ -19,7 +22,7 @@ class Mage_Index_Adminhtml_ProcessController extends Mage_Adminhtml_Controller_A
      *
      * @return Mage_Index_Model_Process|false
      */
-    protected function _initProcess()
+    protected function _initProcess(): \Mage_Index_Model_Process|false
     {
         try {
             return $this->processService()->getById((int) $this->getRequest()->getParam('process'));
@@ -186,6 +189,8 @@ class Mage_Index_Adminhtml_ProcessController extends Mage_Adminhtml_Controller_A
      *
      * The client gets the run token straight away and polls reindexStatus for the rest; a null
      * $processIds means every visible index.
+     *
+     * @param array<int|string>|null $processIds
      */
     protected function _startReindex(?array $processIds): void
     {
@@ -220,6 +225,8 @@ class Mage_Index_Adminhtml_ProcessController extends Mage_Adminhtml_Controller_A
 
     /**
      * Answer the client with $record now, and keep the request alive for the reindex.
+     *
+     * @param ProgressRecord $record
      */
     protected function _sendAndDetach(array $record): void
     {
@@ -238,6 +245,9 @@ class Mage_Index_Adminhtml_ProcessController extends Mage_Adminhtml_Controller_A
      * A worker killed mid-reindex never writes to its record again. Left alone the client would
      * poll a "running" run forever, so report it as interrupted once nothing holds the runner's
      * lock for the step, which only a live worker can be holding.
+     *
+     * @param ProgressRecord $record from Mage_Index_Model_Progress::read()
+     * @return ProgressRecord
      */
     protected function _detectInterruptedRun(array $record): array
     {

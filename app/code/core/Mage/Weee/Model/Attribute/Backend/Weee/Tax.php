@@ -13,20 +13,15 @@
  */
 class Mage_Weee_Model_Attribute_Backend_Weee_Tax extends Mage_Catalog_Model_Product_Attribute_Backend_Price
 {
-    /**
-     * @return string
-     */
-    public static function getBackendModelName()
+    public static function getBackendModelName(): string
     {
         return 'weee/attribute_backend_weee_tax';
     }
 
     /**
      * Retrieve resource model
-     *
-     * @return Mage_Weee_Model_Resource_Attribute_Backend_Weee_Tax
      */
-    protected function _getResource()
+    protected function _getResource(): Mage_Weee_Model_Resource_Attribute_Backend_Weee_Tax
     {
         $resource = Mage::getResourceSingleton(self::getBackendModelName());
         if (!$resource instanceof Mage_Weee_Model_Resource_Attribute_Backend_Weee_Tax) {
@@ -42,7 +37,7 @@ class Mage_Weee_Model_Attribute_Backend_Weee_Tax extends Mage_Catalog_Model_Prod
      * @return  $this
      */
     #[\Override]
-    public function validate($object)
+    public function validate($object): static
     {
         $taxes = $object->getData($this->getAttribute()->getName());
         if (empty($taxes)) {
@@ -75,7 +70,7 @@ class Mage_Weee_Model_Attribute_Backend_Weee_Tax extends Mage_Catalog_Model_Prod
      * @return  $this
      */
     #[\Override]
-    public function afterLoad($object)
+    public function afterLoad($object): static
     {
         $data = $this->_getResource()->loadProductData($object, $this->getAttribute());
 
@@ -108,7 +103,7 @@ class Mage_Weee_Model_Attribute_Backend_Weee_Tax extends Mage_Catalog_Model_Prod
      * @return $this
      */
     #[\Override]
-    public function afterSave($object)
+    public function afterSave($object): static
     {
         $orig = $object->getOrigData($this->getAttribute()->getName());
         $current = $object->getData($this->getAttribute()->getName());

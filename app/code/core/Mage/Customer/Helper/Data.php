@@ -161,10 +161,8 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Check customer is logged in
-     *
-     * @return bool
      */
-    public function isLoggedIn()
+    public function isLoggedIn(): bool
     {
         return Mage::getSingleton('customer/session')->isLoggedIn();
     }
@@ -206,7 +204,7 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @return Mage_Customer_Model_Resource_Group_Collection
      */
-    public function getGroups()
+    public function getGroups(): ?\Mage_Customer_Model_Resource_Group_Collection
     {
         if (empty($this->_groups)) {
             $this->_groups = Mage::getModel('customer/group')->getResourceCollection()
@@ -230,9 +228,8 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
      * Retrieve full customer name from provided object
      *
      * @param Mage_Newsletter_Model_Subscriber|Mage_Sales_Model_Order|Mage_Sales_Model_Quote $object
-     * @return string
      */
-    public function getFullCustomerName($object = null)
+    public function getFullCustomerName($object = null): string
     {
         $name = '';
         if (is_null($object)) {
@@ -267,20 +264,16 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve current customer name
-     *
-     * @return string
      */
-    public function getCustomerName()
+    public function getCustomerName(): string
     {
         return $this->getCustomer()->getName();
     }
 
     /**
      * Check customer has address
-     *
-     * @return bool
      */
-    public function customerHasAddresses()
+    public function customerHasAddresses(): bool
     {
         return count($this->getCustomer()->getAddresses()) > 0;
     }
@@ -288,13 +281,10 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
     /**************************************************************************
      * Customer urls
      */
-
     /**
      * Retrieve customer login url
-     *
-     * @return string
      */
-    public function getLoginUrl()
+    public function getLoginUrl(): string
     {
         return $this->_getUrl(self::ROUTE_ACCOUNT_LOGIN, $this->getLoginUrlParams());
     }
@@ -302,13 +292,16 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Retrieve parameters of customer login url
      *
-     * @return array
+     * @return array{referer?: string}
      */
-    public function getLoginUrlParams()
+    public function getLoginUrlParams(): array
     {
         $params = [];
 
         $referer = $this->_getRequest()->getParam(self::REFERER_QUERY_PARAM_NAME);
+        if (!is_string($referer)) {
+            $referer = null;
+        }
 
         if (!$referer && !Mage::getStoreConfigFlag(self::XML_PATH_CUSTOMER_LOGIN_REDIRECT_TO_DASHBOARD)
             && !Mage::getSingleton('customer/session')->getNoReferer()
@@ -345,10 +338,8 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve customer login POST URL
-     *
-     * @return string
      */
-    public function getLoginPostUrl()
+    public function getLoginPostUrl(): string
     {
         $params = [];
         if ($this->_getRequest()->getParam(self::REFERER_QUERY_PARAM_NAME)) {
@@ -361,50 +352,40 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve customer logout url
-     *
-     * @return string
      */
-    public function getLogoutUrl()
+    public function getLogoutUrl(): string
     {
         return $this->_getUrl('customer/account/logout');
     }
 
     /**
      * Retrieve customer dashboard url
-     *
-     * @return string
      */
-    public function getDashboardUrl()
+    public function getDashboardUrl(): string
     {
         return $this->_getUrl('customer/account');
     }
 
     /**
      * Retrieve customer account page url
-     *
-     * @return string
      */
-    public function getAccountUrl()
+    public function getAccountUrl(): string
     {
         return $this->_getUrl('customer/account');
     }
 
     /**
      * Retrieve customer register form url
-     *
-     * @return string
      */
-    public function getRegisterUrl()
+    public function getRegisterUrl(): string
     {
         return $this->_getUrl('customer/account/create');
     }
 
     /**
      * Retrieve customer register form post url
-     *
-     * @return string
      */
-    public function getRegisterPostUrl()
+    public function getRegisterPostUrl(): string
     {
         return $this->_getUrl('customer/account/createpost');
     }
@@ -416,30 +397,24 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve customer account edit form url
-     *
-     * @return string
      */
-    public function getEditUrl()
+    public function getEditUrl(): string
     {
         return $this->_getUrl('customer/account/edit');
     }
 
     /**
      * Retrieve customer edit POST URL
-     *
-     * @return string
      */
-    public function getEditPostUrl()
+    public function getEditPostUrl(): string
     {
         return $this->_getUrl('customer/account/editpost');
     }
 
     /**
      * Retrieve url of forgot password page
-     *
-     * @return string
      */
-    public function getForgotPasswordUrl()
+    public function getForgotPasswordUrl(): string
     {
         return $this->_getUrl('customer/account/forgotpassword');
     }
@@ -498,10 +473,8 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Check is confirmation required
-     *
-     * @return bool
      */
-    public function isConfirmationRequired()
+    public function isConfirmationRequired(): bool
     {
         return $this->getCustomer()->isConfirmationRequired();
     }
@@ -510,9 +483,8 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
      * Retrieve confirmation URL for Email
      *
      * @param string $email
-     * @return string
      */
-    public function getEmailConfirmationUrl(#[\SensitiveParameter] $email = null)
+    public function getEmailConfirmationUrl(#[\SensitiveParameter] $email = null): string
     {
         return $this->_getUrl('customer/account/confirmation', ['email' => $email]);
     }
@@ -533,9 +505,9 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
      * Retrieve name prefix dropdown options
      *
      * @param Mage_Core_Model_Store|int|string|null $store
-     * @return array|bool
+     * @return array<string, string>|false
      */
-    public function getNamePrefixOptions($store = null)
+    public function getNamePrefixOptions($store = null): array|false
     {
         return $this->_prepareNamePrefixSuffixOptions(
             Mage::helper('customer/address')->getConfig('prefix_options', $store),
@@ -546,9 +518,9 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
      * Retrieve name suffix dropdown options
      *
      * @param Mage_Core_Model_Store|int|string|null $store
-     * @return array|bool
+     * @return array<string, string>|false
      */
-    public function getNameSuffixOptions($store = null)
+    public function getNameSuffixOptions($store = null): array|false
     {
         return $this->_prepareNamePrefixSuffixOptions(
             Mage::helper('customer/address')->getConfig('suffix_options', $store),
@@ -558,12 +530,11 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Unserialize and clear name prefix or suffix options
      *
-     * @param string $options
-     * @return array|bool
+     * @return array<string, string>|false
      */
-    protected function _prepareNamePrefixSuffixOptions($options)
+    protected function _prepareNamePrefixSuffixOptions(?string $options): array|false
     {
-        $options = trim($options);
+        $options = trim($options ?? '');
         if (empty($options)) {
             return false;
         }
@@ -578,10 +549,8 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Generate unique token for reset password confirmation link
-     *
-     * @return string
      */
-    public function generateResetPasswordLinkToken()
+    public function generateResetPasswordLinkToken(): string
     {
         return Mage::helper('core')->uniqHash();
     }
@@ -590,9 +559,8 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
      * Generate unique token based on customer Id for reset password confirmation link
      *
      * @param int $customerId
-     * @return string
      */
-    public function generateResetPasswordLinkCustomerId($customerId)
+    public function generateResetPasswordLinkCustomerId($customerId): string
     {
         return Mage::helper('core')->uniqHash();
     }
@@ -676,20 +644,16 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve customer reset password link expiration period in days
-     *
-     * @return int
      */
-    public function getResetPasswordLinkExpirationPeriod()
+    public function getResetPasswordLinkExpirationPeriod(): int
     {
         return (int) Mage::getConfig()->getNode(self::XML_PATH_CUSTOMER_RESET_PASSWORD_LINK_EXPIRATION_PERIOD);
     }
 
     /**
      * Retrieve is require admin password on customer password change
-     *
-     * @return bool
      */
-    public function getIsRequireAdminUserToChangeUserPassword()
+    public function getIsRequireAdminUserToChangeUserPassword(): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_CUSTOMER_REQUIRE_ADMIN_USER_TO_CHANGE_USER_PASSWORD);
     }
@@ -698,9 +662,8 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
      * Get default customer group id
      *
      * @param Mage_Core_Model_Store|string|int $store
-     * @return int
      */
-    public function getDefaultCustomerGroupId($store = null)
+    public function getDefaultCustomerGroupId($store = null): int
     {
         return Mage::getStoreConfigAsInt(Mage_Customer_Model_Group::XML_PATH_DEFAULT_ID, $store);
     }
@@ -757,9 +720,8 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
      * @param string $customerCountryCode
      * @param \Maho\DataObject $vatValidationResult
      * @param Mage_Core_Model_Store|string|int $store
-     * @return null|int
      */
-    public function getCustomerGroupIdBasedOnVatNumber($customerCountryCode, $vatValidationResult, $store = null)
+    public function getCustomerGroupIdBasedOnVatNumber($customerCountryCode, $vatValidationResult, $store = null): ?int
     {
         $groupId = null;
 
@@ -786,10 +748,8 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
      * @param string $vatNumber
      * @param string $requesterCountryCode
      * @param string $requesterVatNumber
-     *
-     * @return \Maho\DataObject
      */
-    public function checkVatNumber($countryCode, $vatNumber, $requesterCountryCode = '', $requesterVatNumber = '')
+    public function checkVatNumber($countryCode, $vatNumber, $requesterCountryCode = '', $requesterVatNumber = ''): \Maho\DataObject
     {
         $vatCountryCode = $this->_getCountryCodeForVatNumber($countryCode);
         $normalizedVat = $this->normalizeVatNumber($vatNumber);
@@ -967,10 +927,8 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
      * @param string $vatNumber
      * @param string $requesterCountryCode
      * @param string $requesterVatNumber
-     *
-     * @return bool
      */
-    public function canCheckVatNumber($countryCode, $vatNumber, $requesterCountryCode, $requesterVatNumber)
+    public function canCheckVatNumber($countryCode, $vatNumber, $requesterCountryCode, $requesterVatNumber): bool
     {
         $result = true;
         /** @var Mage_Core_Helper_Data $coreHelper */
@@ -999,9 +957,8 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
      * @param string $customerCountryCode
      * @param \Maho\DataObject $vatValidationResult
      * @param Mage_Core_Model_Store|string|int|null $store
-     * @return null|string
      */
-    public function getCustomerVatClass($customerCountryCode, $vatValidationResult, $store = null)
+    public function getCustomerVatClass($customerCountryCode, $vatValidationResult, $store = null): string
     {
         $isVatNumberValid = $vatValidationResult->getIsValid();
 
@@ -1030,9 +987,8 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
      * @param Mage_Customer_Model_Address $customerAddress
      * @param bool $customerGroupAutoAssignDisabled
      * @param \Maho\DataObject $validationResult
-     * @return \Maho\DataObject
      */
-    public function getVatValidationUserMessage($customerAddress, $customerGroupAutoAssignDisabled, $validationResult)
+    public function getVatValidationUserMessage($customerAddress, $customerGroupAutoAssignDisabled, $validationResult): \Maho\DataObject
     {
         $isError = true;
         $customerVatClass = $this->getCustomerVatClass($customerAddress->getCountryId(), $validationResult);
@@ -1092,9 +1048,8 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
      * Create SOAP client based on VAT validation service WSDL
      *
      * @param bool $trace
-     * @return SoapClient
      */
-    protected function _createVatNumberValidationSoapClient($trace = false)
+    protected function _createVatNumberValidationSoapClient($trace = false): \SoapClient
     {
         return new SoapClient(self::VAT_VALIDATION_WSDL_URL, ['trace' => $trace]);
     }

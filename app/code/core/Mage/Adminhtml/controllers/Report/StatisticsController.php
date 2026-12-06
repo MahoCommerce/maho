@@ -59,7 +59,7 @@ class Mage_Adminhtml_Report_StatisticsController extends Mage_Adminhtml_Controll
      * @return $this
      */
     #[Maho\Config\Route('/admin/report_statistics/refreshRecent')]
-    public function refreshRecentAction()
+    public function refreshRecentAction(): static
     {
         try {
             $this->statisticsService()->refreshRecent($this->_getReportCodes(), $this->rateLimitCaller());
@@ -85,7 +85,7 @@ class Mage_Adminhtml_Report_StatisticsController extends Mage_Adminhtml_Controll
      * @return $this
      */
     #[Maho\Config\Route('/admin/report_statistics/refreshLifetime')]
-    public function refreshLifetimeAction()
+    public function refreshLifetimeAction(): static
     {
         try {
             $this->statisticsService()->refreshLifetime(

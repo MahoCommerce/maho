@@ -33,7 +33,7 @@ abstract class Io implements IoInterface
      * @param bool $flag
      * @return $this
      */
-    public function setAllowCreateFolders($flag)
+    public function setAllowCreateFolders($flag): static
     {
         $this->_allowCreateFolders = (bool) $flag;
         return $this;
@@ -58,9 +58,8 @@ abstract class Io implements IoInterface
 
     /**
      * @param mixed $path
-     * @return string
      */
-    public function getCleanPath($path)
+    public function getCleanPath($path): string
     {
         if (empty($path)) {
             return './';

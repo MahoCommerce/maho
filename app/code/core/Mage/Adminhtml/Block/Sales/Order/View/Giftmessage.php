@@ -50,7 +50,7 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
      * @return $this
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         if ($this->isModuleOutputEnabled('Mage_GiftMessage')) {
             $this->setChild(
@@ -84,7 +84,7 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
      * @param Mage_Sales_Model_Order $entity
      * @return $this
      */
-    public function setEntity(\Maho\DataObject $entity)
+    public function setEntity(\Maho\DataObject $entity): static
     {
         $this->_entity  = $entity;
         return $this;
@@ -161,10 +161,9 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
      * Retrieve real name for field
      *
      * @param string $name
-     * @return string
      * @throws Exception
      */
-    public function getFieldName($name)
+    public function getFieldName($name): string
     {
         return 'giftmessage[' . $this->getEntity()->getId() . '][' . $name . ']';
     }
@@ -173,10 +172,9 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
      * Retrieve real html id for field
      *
      * @param string $id
-     * @return string
      * @throws Exception
      */
-    public function getFieldId($id)
+    public function getFieldId($id): string
     {
         return $this->getFieldIdPrefix() . $id;
     }
@@ -184,10 +182,9 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
     /**
      * Retrieve field html id prefix
      *
-     * @return string
      * @throws Exception
      */
-    public function getFieldIdPrefix()
+    public function getFieldIdPrefix(): string
     {
         return 'giftmessage_order_' . $this->getEntity()->getId() . '_';
     }
@@ -198,7 +195,7 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
      * @return $this
      * @throws Exception
      */
-    protected function _initMessage()
+    protected function _initMessage(): static
     {
         /** @var Mage_GiftMessage_Helper_Message $helper */
         $helper = $this->helper('giftmessage/message');
@@ -231,10 +228,9 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
     }
 
     /**
-     * @return string
      * @throws Exception
      */
-    public function getSaveUrl()
+    public function getSaveUrl(): string
     {
         return $this->getUrl(
             '*/sales_order_view_giftmessage/save',
@@ -249,11 +245,10 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
     /**
      * Retrieve block html id
      *
-     * @return string
      * @throws Exception
      */
     #[\Override]
-    public function getHtmlId()
+    public function getHtmlId(): string
     {
         return substr($this->getFieldIdPrefix(), 0, -1);
     }
@@ -262,8 +257,8 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
      * Indicates that block can display giftmessages form
      *
      * TODO set return type
-     * @return bool
      * @throws Exception
+     * @return bool
      */
     public function canDisplayGiftmessage()
     {

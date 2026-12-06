@@ -37,7 +37,7 @@ class Mage_Newsletter_Model_Resource_Queue_Collection extends Mage_Core_Model_Re
     /**
      * @return $this
      */
-    public function addTemplateInfo()
+    public function addTemplateInfo(): static
     {
         $this->getSelect()->joinLeft(
             ['template' => $this->getTable('template')],
@@ -53,7 +53,7 @@ class Mage_Newsletter_Model_Resource_Queue_Collection extends Mage_Core_Model_Re
      *
      * @return $this
      */
-    protected function _addSubscriberInfoToSelect()
+    protected function _addSubscriberInfoToSelect(): static
     {
         $this->getSelect()->columns([
             'subscribers_sent'  => new Maho\Db\Expr($this->_getSubscribersSentExpr('main_table.queue_id')),
@@ -139,7 +139,7 @@ class Mage_Newsletter_Model_Resource_Queue_Collection extends Mage_Core_Model_Re
      *
      * @return $this
      */
-    public function addSubscribersInfo()
+    public function addSubscribersInfo(): static
     {
         $this->_addSubscribersFlag = true;
         return $this;
@@ -164,11 +164,9 @@ class Mage_Newsletter_Model_Resource_Queue_Collection extends Mage_Core_Model_Re
      * grid displays: counting queue_link rows here would hide every campaign
      * that has not started yet, the ones showing a projected audience.
      *
-     * @param string $field
-     * @param mixed $condition
-     * @return array
+     * @return list<int>
      */
-    protected function _getIdsFromLink($field, $condition)
+    protected function _getIdsFromLink(string $field, mixed $condition): array
     {
         $expr = $field === 'subscribers_sent'
             ? $this->_getSubscribersSentExpr('q.queue_id')
@@ -178,7 +176,7 @@ class Mage_Newsletter_Model_Resource_Queue_Collection extends Mage_Core_Model_Re
             ->from(['q' => $this->getMainTable()], 'queue_id')
             ->where($this->_getConditionSql($expr, $condition));
 
-        $idList = $this->getConnection()->fetchCol($select);
+        $idList = array_map(intval(...), $this->getConnection()->fetchCol($select));
 
         if (count($idList)) {
             return $idList;
@@ -211,7 +209,7 @@ class Mage_Newsletter_Model_Resource_Queue_Collection extends Mage_Core_Model_Re
      *
      * @return $this
      */
-    public function addOnlyForSendingFilter()
+    public function addOnlyForSendingFilter(): static
     {
         $this->getSelect()
             ->where('main_table.queue_status in (?)', [Mage_Newsletter_Model_Queue::STATUS_SENDING,
@@ -227,13 +225,16 @@ class Mage_Newsletter_Model_Resource_Queue_Collection extends Mage_Core_Model_Re
      *
      * @return $this
      */
-    public function addOnlyUnsentFilter()
+    public function addOnlyUnsentFilter(): static
     {
         $this->addFieldToFilter('main_table.queue_status', Mage_Newsletter_Model_Queue::STATUS_NEVER);
 
         return $this;
     }
 
+    /**
+     * @return list<array{value: int|string, label: string|null}>
+     */
     #[\Override]
     public function toOptionArray(): array
     {
@@ -243,10 +244,9 @@ class Mage_Newsletter_Model_Resource_Queue_Collection extends Mage_Core_Model_Re
     /**
      * Filter collection by specified store ids
      *
-     * @param array|int $storeIds
-     * @return $this
+     * @param list<int>|int $storeIds
      */
-    public function addStoreFilter($storeIds)
+    public function addStoreFilter(array|int $storeIds): static
     {
         if (!$this->_isStoreFilter) {
             $this->getSelect()->joinInner(

@@ -1,6 +1,7 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2022-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -12,12 +13,10 @@ class Mage_ImportExport_Model_Config
     /**
      * Get data about models from specified config key.
      *
-     * @static
-     * @param string $configKey
      * @throws Mage_Core_Exception
-     * @return array
+     * @return array<string, array{model: string, label: string}>
      */
-    public static function getModels($configKey)
+    public static function getModels(string $configKey): array
     {
         $entities = [];
 
@@ -36,12 +35,10 @@ class Mage_ImportExport_Model_Config
     /**
      * Get model params as combo-box options.
      *
-     * @static
-     * @param string $configKey
      * @param bool $withEmpty OPTIONAL Include 'Please Select' option or not
-     * @return array
+     * @return list<array{value: string, label: string}>
      */
-    public static function getModelsComboOptions($configKey, $withEmpty = false)
+    public static function getModelsComboOptions(string $configKey, bool $withEmpty = false): array
     {
         $options = [];
 
@@ -57,12 +54,10 @@ class Mage_ImportExport_Model_Config
     /**
      * Get model params as array of options.
      *
-     * @static
-     * @param string $configKey
      * @param bool $withEmpty OPTIONAL Include 'Please Select' option or not
-     * @return array
+     * @return array<int|string, string>
      */
-    public static function getModelsArrayOptions($configKey, $withEmpty = false)
+    public static function getModelsArrayOptions(string $configKey, bool $withEmpty = false): array
     {
         $options = [];
         if ($withEmpty) {

@@ -8,6 +8,13 @@
  * @package Mage_Core
  */
 
+/**
+ * An install or upgrade script of the module, with the version that it brings the module to and its path.
+ * @phpstan-type SqlFile array{toVersion: string, fileName: string}
+ * @phpstan-import-type Bind from \Maho\Db\Adapter\AdapterInterface
+ * @phpstan-import-type BindValue from \Maho\Db\Adapter\AdapterInterface
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Core_Model_Resource_Setup
 {
     public const string DEFAULT_SETUP_CONNECTION  = 'core_setup';
@@ -65,15 +72,16 @@ class Mage_Core_Model_Resource_Setup
     /**
      * Tables cache array
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected $_tables = [];
+    protected array $_tables = [];
     /**
      * Tables data cache array
      *
-     * @var array
+     * @var array<string, array<int|string, array<int|string, array<string, DbValue|BindValue>|false>>> the rows that
+     *     getTableRow() read, by table, by parent ID and by the ID or the code of the row. false means no row.
      */
-    protected $_setupCache = [];
+    protected array $_setupCache = [];
 
     /**
      * Flag which shows, that setup has hooked queries from DB adapter
@@ -151,7 +159,7 @@ class Mage_Core_Model_Resource_Setup
      * @param string $realTableName
      * @return $this
      */
-    public function setTable($tableName, $realTableName)
+    public function setTable($tableName, $realTableName): static
     {
         $this->_tables[$tableName] = $realTableName;
         return $this;
@@ -160,10 +168,9 @@ class Mage_Core_Model_Resource_Setup
     /**
      * Get table name (validated by db adapter) by table placeholder
      *
-     * @param string|array $tableName
-     * @return string
+     * @param string|array{string, string} $tableName
      */
-    public function getTable($tableName)
+    public function getTable(string|array $tableName): string
     {
         $cacheKey = $this->_getTableCacheName($tableName);
         $this->_tables[$cacheKey] ??= Mage::getSingleton('core/resource')->getTableName($tableName);
@@ -173,10 +180,9 @@ class Mage_Core_Model_Resource_Setup
     /**
      * Retrieve table name for cache
      *
-     * @param string|array $tableName
-     * @return string
+     * @param string|array{string, string} $tableName
      */
-    protected function _getTableCacheName($tableName)
+    protected function _getTableCacheName(string|array $tableName): string
     {
         if (is_array($tableName)) {
             return implode('_', $tableName);
@@ -186,10 +192,8 @@ class Mage_Core_Model_Resource_Setup
 
     /**
      * Get core resource resource model
-     *
-     * @return Mage_Core_Model_Resource_Resource
      */
-    protected function _getResource()
+    protected function _getResource(): Mage_Core_Model_Resource_Resource
     {
         return Mage::getResourceSingleton('core/resource');
     }
@@ -244,10 +248,7 @@ class Mage_Core_Model_Resource_Setup
         return $resources;
     }
 
-    /**
-     * @return bool
-     */
-    public static function applyAllUpdates()
+    public static function applyAllUpdates(): bool
     {
         Mage::app()->setUpdateMode(true);
         self::$_hadUpdates = false;
@@ -288,7 +289,7 @@ class Mage_Core_Model_Resource_Setup
      *
      * @return $this
      */
-    public function applyDataUpdates()
+    public function applyDataUpdates(): static
     {
         $dataVer = $this->_getResource()->getDataVersion($this->_resourceName);
         $configVer = (string) $this->_moduleConfig->version;
@@ -397,7 +398,7 @@ class Mage_Core_Model_Resource_Setup
      *
      * @return $this|true
      */
-    public function applyUpdates()
+    public function applyUpdates(): true|static
     {
         $dbVer = $this->_getResource()->getDbVersion($this->_resourceName);
         $configVer = (string) $this->_moduleConfig->version;
@@ -431,7 +432,7 @@ class Mage_Core_Model_Resource_Setup
      *
      * @return $this
      */
-    protected function _hookQueries()
+    protected function _hookQueries(): static
     {
         $this->_queriesHooked = true;
         /** @var Maho\Db\Adapter\Pdo\Mysql $adapter */
@@ -445,7 +446,7 @@ class Mage_Core_Model_Resource_Setup
      *
      * @return $this
      */
-    protected function _unhookQueries()
+    protected function _unhookQueries(): static
     {
         if (!$this->_queriesHooked) {
             return $this;
@@ -461,11 +462,9 @@ class Mage_Core_Model_Resource_Setup
      * Callback function, called on every query adapter processes.
      * Modifies SQL or tables, so that foreign keys will be set successfully
      *
-     * @param string $sql
-     * @param array $bind
-     * @return $this
+     * @param Bind $bind
      */
-    public function callbackQueryHook(&$sql, &$bind)
+    public function callbackQueryHook(string &$sql, array|int|string|float $bind): static
     {
         Mage::getSingleton('core/resource_setup_query_modifier', [$this->getConnection()])
             ->processQuery($sql, $bind);
@@ -478,7 +477,7 @@ class Mage_Core_Model_Resource_Setup
      * @param string $newVersion
      * @return $this
      */
-    protected function _installData($newVersion)
+    protected function _installData($newVersion): static
     {
         $oldVersion = $this->_modifyResourceDb(self::TYPE_DATA_INSTALL, '', $newVersion);
         $this->_modifyResourceDb(self::TYPE_DATA_UPGRADE, $oldVersion, $newVersion);
@@ -494,7 +493,7 @@ class Mage_Core_Model_Resource_Setup
      * @param string $newVersion
      * @return $this
      */
-    protected function _upgradeData($oldVersion, $newVersion)
+    protected function _upgradeData($oldVersion, $newVersion): static
     {
         $this->_modifyResourceDb('data-upgrade', $oldVersion, $newVersion);
         $this->_getResource()->setDataVersion($this->_resourceName, $newVersion);
@@ -508,7 +507,7 @@ class Mage_Core_Model_Resource_Setup
      * @param string $newVersion
      * @return $this
      */
-    protected function _installResourceDb($newVersion)
+    protected function _installResourceDb($newVersion): static
     {
         $oldVersion = $this->_modifyResourceDb(self::TYPE_DB_INSTALL, '', $newVersion);
         $this->_modifyResourceDb(self::TYPE_DB_UPGRADE, $oldVersion, $newVersion);
@@ -524,7 +523,7 @@ class Mage_Core_Model_Resource_Setup
      * @param string $newVersion
      * @return $this
      */
-    protected function _upgradeResourceDb($oldVersion, $newVersion)
+    protected function _upgradeResourceDb($oldVersion, $newVersion): static
     {
         $this->_modifyResourceDb(self::TYPE_DB_UPGRADE, $oldVersion, $newVersion);
         $this->_getResource()->setDbVersion($this->_resourceName, $newVersion);
@@ -539,7 +538,7 @@ class Mage_Core_Model_Resource_Setup
      * @param string $oldVersion
      * @return $this
      */
-    protected function _rollbackResourceDb($newVersion, $oldVersion)
+    protected function _rollbackResourceDb($newVersion, $oldVersion): static
     {
         $this->_modifyResourceDb(self::TYPE_DB_ROLLBACK, $newVersion, $oldVersion);
         return $this;
@@ -551,7 +550,7 @@ class Mage_Core_Model_Resource_Setup
      * @param string $version existing resource version
      * @return $this
      */
-    protected function _uninstallResourceDb($version)
+    protected function _uninstallResourceDb($version): static
     {
         $this->_modifyResourceDb(self::TYPE_DB_UNINSTALL, $version, '');
         return $this;
@@ -581,12 +580,9 @@ class Mage_Core_Model_Resource_Setup
     /**
      * Retrieve available Database install/upgrade files for current module
      *
-     * @param string $actionType
-     * @param string $fromVersion
-     * @param string $toVersion
-     * @return array
+     * @return list<SqlFile>
      */
-    protected function _getAvailableDbFiles($actionType, $fromVersion, $toVersion)
+    protected function _getAvailableDbFiles(string $actionType, string $fromVersion, string $toVersion): array
     {
         $resModel   = $this->_getConnectionEngine();
         $modName    = (string) $this->_moduleConfig[0]->getName();
@@ -623,12 +619,9 @@ class Mage_Core_Model_Resource_Setup
     /**
      * Retrieve available Data install/upgrade files for current module
      *
-     * @param string $actionType
-     * @param string $fromVersion
-     * @param string $toVersion
-     * @return array
+     * @return list<SqlFile>
      */
-    protected function _getAvailableDataFiles($actionType, $fromVersion, $toVersion)
+    protected function _getAvailableDataFiles(string $actionType, string $fromVersion, string $toVersion): array
     {
         $modName    = (string) $this->_moduleConfig[0]->getName();
         $resModel   = $this->_getConnectionEngine();
@@ -688,7 +681,7 @@ class Mage_Core_Model_Resource_Setup
      * @throws Mage_Core_Exception
      */
 
-    protected function _modifyResourceDb($actionType, $fromVersion, $toVersion)
+    protected function _modifyResourceDb($actionType, $fromVersion, $toVersion): string|false
     {
         $files = match ($actionType) {
             self::TYPE_DB_INSTALL, self::TYPE_DB_UPGRADE => $this->_getAvailableDbFiles($actionType, $fromVersion, $toVersion),
@@ -740,13 +733,10 @@ class Mage_Core_Model_Resource_Setup
     /**
      * Get data files for modifications
      *
-     * @param string $actionType
-     * @param string $fromVersion
-     * @param string $toVersion
-     * @param array $arrFiles
-     * @return array
+     * @param array<string, string> $arrFiles
+     * @return list<SqlFile>
      */
-    protected function _getModifySqlFiles($actionType, $fromVersion, $toVersion, $arrFiles)
+    protected function _getModifySqlFiles(string $actionType, string $fromVersion, string $toVersion, array $arrFiles): array
     {
         $arrRes = [];
         switch ($actionType) {
@@ -839,7 +829,7 @@ class Mage_Core_Model_Resource_Setup
      * @param int|string $parentId
      * @return $this
      */
-    public function deleteTableRow($table, $idField, $id, $parentField = null, $parentId = 0)
+    public function deleteTableRow($table, $idField, $id, $parentField = null, $parentId = 0): static
     {
         if (str_contains($table, '/')) {
             $table = $this->getTable($table);
@@ -863,16 +853,12 @@ class Mage_Core_Model_Resource_Setup
     /**
      * Update one or more fields of table row
      *
-     * @param string $table
-     * @param string $idField
      * @param string|int $id
-     * @param string|array $field
-     * @param mixed|null $value
-     * @param string $parentField
+     * @param string|array<string, BindValue> $field
+     * @param BindValue $value
      * @param string|int $parentId
-     * @return $this
      */
-    public function updateTableRow($table, $idField, $id, $field, $value = null, $parentField = null, $parentId = 0)
+    public function updateTableRow(string $table, string $idField, $id, string|array $field, $value = null, ?string $parentField = null, $parentId = 0): static
     {
         if (str_contains($table, '/')) {
             $table = $this->getTable($table);
@@ -904,9 +890,8 @@ class Mage_Core_Model_Resource_Setup
      * Check is table exists
      *
      * @param string $table
-     * @return bool
      */
-    public function tableExists($table)
+    public function tableExists($table): bool
     {
         if (str_contains($table, '/')) {
             $table = $this->getTable($table);
@@ -938,7 +923,7 @@ class Mage_Core_Model_Resource_Setup
      * @param string $scope (default|stores|websites|config)
      * @return $this
      */
-    public function deleteConfigData($path, $scope = null)
+    public function deleteConfigData($path, $scope = null): static
     {
         $where = ['path = ?' => $path];
         if (!is_null($scope)) {
@@ -954,7 +939,7 @@ class Mage_Core_Model_Resource_Setup
      * @param string $sql
      * @return $this
      */
-    public function run($sql)
+    public function run($sql): static
     {
         $this->getConnection()->multiQuery($sql);
         return $this;
@@ -965,7 +950,7 @@ class Mage_Core_Model_Resource_Setup
      *
      * @return $this
      */
-    public function startSetup()
+    public function startSetup(): static
     {
         $this->getConnection()->startSetup();
         return $this;
@@ -976,7 +961,7 @@ class Mage_Core_Model_Resource_Setup
      *
      * @return $this
      */
-    public function endSetup()
+    public function endSetup(): static
     {
         $this->getConnection()->endSetup();
         return $this;
@@ -985,12 +970,10 @@ class Mage_Core_Model_Resource_Setup
     /**
      * Retrieve 32bit UNIQUE HASH for a Table index
      *
-     * @param array|string $tableName
-     * @param array|string $fields
-     * @param string $indexType
-     * @return string
+     * @param string|array{string, string} $tableName
+     * @param string|array<string> $fields
      */
-    public function getIdxName($tableName, $fields, $indexType = '')
+    public function getIdxName(string|array $tableName, string|array $fields, string $indexType = ''): string
     {
         return Mage::getSingleton('core/resource')->getIdxName($tableName, $fields, $indexType);
     }
@@ -998,13 +981,12 @@ class Mage_Core_Model_Resource_Setup
     /**
      * Retrieve 32bit UNIQUE HASH for a Table foreign key
      *
-     * @param array|string $priTableName  the target table name
+     * @param string $priTableName  the target table name
      * @param string $priColumnName the target table column name
      * @param string $refTableName  the reference table name
      * @param string $refColumnName the reference table column name
-     * @return string
      */
-    public function getFkName($priTableName, $priColumnName, $refTableName, $refColumnName)
+    public function getFkName(string $priTableName, string $priColumnName, string $refTableName, string $refColumnName): string
     {
         return Mage::getSingleton('core/resource')
             ->getFkName($priTableName, $priColumnName, $refTableName, $refColumnName);
@@ -1026,7 +1008,7 @@ class Mage_Core_Model_Resource_Setup
      *
      * @return $this
      */
-    public function afterApplyAllUpdates()
+    public function afterApplyAllUpdates(): static
     {
         return $this;
     }

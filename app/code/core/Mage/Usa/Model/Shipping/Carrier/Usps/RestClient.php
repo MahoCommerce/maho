@@ -8,6 +8,34 @@
 
 declare(strict_types=1);
 
+/**
+ * The response aliases name only the keys that the carrier reads. Their types are the types of the USPS API.
+ * The other keys of a response go unread to the cache and the debug log.
+ * A request body holds values of the shipping request object of any type. The client gives it unread to json_encode().
+ *
+ * The JSON body of a request to the USPS API
+ * @phpstan-type UspsRequest array<string, mixed>
+ * An error that the USPS API returns
+ * @phpstan-type UspsError array{errors?: list<array{message?: string, detail?: string}>, message?: string}
+ * One rate of a USPS shipping option
+ * @phpstan-type UspsRateOption array{totalBasePrice?: float|int, totalPrice?: float|int, rates?: list<array{description?: string}>}
+ * One event of a USPS tracking result
+ * @phpstan-type UspsTrackingEvent array{eventType?: string, eventTimestamp?: string, eventCity?: string, eventState?: string, eventZIP?: string, eventCountry?: string}
+ * The decoded JSON body of a response of the USPS API
+ * @phpstan-type UspsResponse array{
+ *     error?: UspsError,
+ *     pricingOptions?: list<array{shippingOptions?: list<array{rateOptions?: list<UspsRateOption>}>}>,
+ *     trackingEvents?: list<UspsTrackingEvent>,
+ *     statusSummary?: string,
+ *     paymentAuthorizationToken?: string,
+ *     labelImage?: string,
+ *     trackingNumber?: string,
+ *     internationalTrackingNumber?: string,
+ *     content?: string,
+ *     contentType?: string,
+ *     ...<string, mixed>,
+ * }
+ */
 class Mage_Usa_Model_Shipping_Carrier_Usps_RestClient
 {
     private const string BASE_URL_PRODUCTION = 'https://apis.usps.com';
@@ -31,6 +59,9 @@ class Mage_Usa_Model_Shipping_Carrier_Usps_RestClient
 
     /**
      * Get shipping options (all available rates including flat-rate containers)
+     *
+     * @param UspsRequest $requestData
+     * @return UspsResponse
      */
     public function getShippingOptions(array $requestData): array
     {
@@ -43,6 +74,8 @@ class Mage_Usa_Model_Shipping_Carrier_Usps_RestClient
 
     /**
      * Get tracking information with detailed events
+     *
+     * @return UspsResponse
      */
     public function getTracking(string $trackingNumber): array
     {
@@ -55,6 +88,8 @@ class Mage_Usa_Model_Shipping_Carrier_Usps_RestClient
 
     /**
      * Create payment authorization token
+     *
+     * @param UspsRequest $paymentData
      */
     public function createPaymentAuthorization(array $paymentData): string
     {
@@ -83,6 +118,9 @@ class Mage_Usa_Model_Shipping_Carrier_Usps_RestClient
 
     /**
      * Create domestic label
+     *
+     * @param UspsRequest $labelData
+     * @return UspsResponse
      */
     public function createDomesticLabel(array $labelData): array
     {
@@ -100,6 +138,9 @@ class Mage_Usa_Model_Shipping_Carrier_Usps_RestClient
 
     /**
      * Create international label
+     *
+     * @param UspsRequest $labelData
+     * @return UspsResponse
      */
     public function createInternationalLabel(array $labelData): array
     {
@@ -117,6 +158,8 @@ class Mage_Usa_Model_Shipping_Carrier_Usps_RestClient
 
     /**
      * Extract error message from USPS API error response
+     *
+     * @param UspsResponse $errorData
      */
     private function extractErrorMessage(array $errorData): string
     {
@@ -146,6 +189,10 @@ class Mage_Usa_Model_Shipping_Carrier_Usps_RestClient
 
     /**
      * Make HTTP request to USPS REST API
+     *
+     * @param UspsRequest|null $data
+     * @param array<string, string> $additionalHeaders
+     * @return UspsResponse
      */
     private function makeRequest(string $method, string $endpoint, ?array $data, array $additionalHeaders = []): array
     {

@@ -15,10 +15,8 @@ class Mage_Tax_Block_Checkout_Grandtotal extends Mage_Checkout_Block_Total_Defau
 
     /**
      * Check if we have include tax amount between grandtotal incl/excl tax
-     *
-     * @return bool
      */
-    public function includeTax()
+    public function includeTax(): bool
     {
         if ($this->getTotal()->getAddress()->getGrandTotal()) {
             return Mage::getSingleton('tax/config')->displayCartTaxWithGrandTotal($this->getStore());
@@ -28,10 +26,8 @@ class Mage_Tax_Block_Checkout_Grandtotal extends Mage_Checkout_Block_Total_Defau
 
     /**
      * Get grandtotal exclude tax
-     *
-     * @return float
      */
-    public function getTotalExclTax()
+    public function getTotalExclTax(): float
     {
         $excl = $this->getTotal()->getAddress()->getGrandTotal() - $this->getTotal()->getAddress()->getTaxAmount();
         $excl = max($excl, 0);

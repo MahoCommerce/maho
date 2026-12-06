@@ -13,7 +13,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
     /**
      * Cache for selected tree nodes
      *
-     * list<\Maho\Data\Tree\Node>
+     * @var list<\Maho\Data\Tree\Node>|null the tree nodes of the categories of the product
      */
     protected ?array $_selectedNodes = null;
 
@@ -38,7 +38,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
      *
      * @return bool
      */
-    public function isReadonly()
+    public function isReadonly(): ?bool
     {
         return $this->getProduct()->getCategoriesReadonly();
     }
@@ -46,19 +46,17 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
     /**
      * Return array with category IDs which the product is assigned to
      *
-     * @return array
+     * @return list<int>
      */
-    protected function getCategoryIds()
+    protected function getCategoryIds(): array
     {
-        return $this->getProduct()->getCategoryIds();
+        return array_values(array_map(intval(...), $this->getProduct()->getCategoryIds()));
     }
 
     /**
      * Forms string out of getCategoryIds()
-     *
-     * @return string
      */
-    public function getIdsString()
+    public function getIdsString(): string
     {
         return implode(',', $this->getCategoryIds());
     }
@@ -87,7 +85,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
     }
 
     #[\Override]
-    protected function _getNodeJson($node, $level = 1)
+    protected function _getNodeJson(\Maho\Data\Tree\Node $node, int $level = 1): array
     {
         $item = parent::_getNodeJson($node, $level);
         if (in_array($node->getId(), $this->getCategoryIds())) {
@@ -100,33 +98,24 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
     }
 
     #[\Override]
-    protected function _isParentSelectedCategory($node)
+    protected function _isParentSelectedCategory($node): bool
     {
-        foreach ($this->_getSelectedNodes() as $selected) {
-            if ($selected) {
-                $pathIds = explode('/', $selected->getPathId());
-                if (in_array($node->getId(), $pathIds)) {
-                    return true;
-                }
-            }
-        }
-
-        return false;
+        return array_any($this->_getSelectedNodes(), fn(\Maho\Data\Tree\Node $selected): bool => in_array($node->getId(), explode('/', $selected->getPathId())));
     }
 
     /**
      * Returns array with nodes those are selected (contain current product)
      *
-     * @return array
+     * @return list<\Maho\Data\Tree\Node> the tree nodes of the categories of the product that the tree holds
      */
-    protected function _getSelectedNodes()
+    protected function _getSelectedNodes(): array
     {
         if ($this->_selectedNodes === null) {
             $this->_selectedNodes = [];
             $root = $this->getRoot();
             foreach ($this->getCategoryIds() as $categoryId) {
-                if ($root) {
-                    $this->_selectedNodes[] = $root->getTree()->getNodeById($categoryId);
+                if ($root && $node = $root->getTree()->getNodeById($categoryId)) {
+                    $this->_selectedNodes[] = $node;
                 }
             }
         }
@@ -138,10 +127,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
      * Returns URL for loading tree
      *
      * @param ?bool $expanded deprecated
-     * @return string
      */
     #[\Override]
-    public function getLoadTreeUrl($expanded = null)
+    public function getLoadTreeUrl($expanded = null): string
     {
         return $this->getUrl('*/*/categoriesJson', ['_current' => ['id', 'store']]);
     }

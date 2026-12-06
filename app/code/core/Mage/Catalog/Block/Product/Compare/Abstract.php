@@ -12,10 +12,8 @@ abstract class Mage_Catalog_Block_Product_Compare_Abstract extends Mage_Catalog_
 {
     /**
      * Retrieve Product Compare Helper
-     *
-     * @return Mage_Catalog_Helper_Product_Compare
      */
-    protected function _getHelper()
+    protected function _getHelper(): Mage_Catalog_Helper_Product_Compare
     {
         return Mage::helper('catalog/product_compare');
     }
@@ -24,9 +22,8 @@ abstract class Mage_Catalog_Block_Product_Compare_Abstract extends Mage_Catalog_
      * Retrieve Remove Item from Compare List URL
      *
      * @param Mage_Catalog_Model_Product $item
-     * @return string
      */
-    public function getRemoveUrl($item)
+    public function getRemoveUrl($item): string
     {
         return $this->_getHelper()->getRemoveUrl($item);
     }

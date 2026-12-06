@@ -8,6 +8,9 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * @phpstan-import-type Package from Mage_Sales_Model_Order_Shipment
+ */
 class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml_Block_Template
 {
     /**
@@ -22,10 +25,8 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
 
     /**
      * Configuration for popup window for packaging
-     *
-     * @return string
      */
-    public function getConfigDataJson()
+    public function getConfigDataJson(): string
     {
         $shipmentId = $this->getShipment()->getId();
         $shippingMethod = $this->getShipment()->getOrder()->getShippingMethod();
@@ -90,9 +91,9 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
     /**
      * Return container types of carrier
      *
-     * @return array
+     * @return array<int|string, string> the label of each container type, by its code at the carrier
      */
-    public function getContainers()
+    public function getContainers(): array
     {
         $order = $this->getShipment()->getOrder();
         $storeId = $this->getShipment()->getStoreId();
@@ -113,9 +114,9 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
     /**
      * Get codes of customizable container types of carrier
      *
-     * @return array
+     * @return list<string> the codes of the containers whose size the admin can enter
      */
-    protected function _getCustomizableContainers()
+    protected function _getCustomizableContainers(): array
     {
         $carrier = $this->getShipment()->getOrder()->getShippingCarrier();
         if ($carrier) {
@@ -162,9 +163,8 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
      * Return name of content type by its code
      *
      * @param string $code
-     * @return string
      */
-    public function getContentTypeByCode($code)
+    public function getContentTypeByCode($code): string
     {
         $contentTypes = $this->getContentTypes();
         if (!empty($contentTypes[$code])) {
@@ -176,11 +176,11 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
     /**
      * Get packed products in packages
      *
-     * @return array
+     * @return array<int, Package>
      */
-    public function getPackages()
+    public function getPackages(): array
     {
-        return $this->getShipment()->getPackages() ?: [];
+        return $this->getShipment()->getPackages() ?? [];
     }
 
     /**
@@ -206,10 +206,8 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
 
     /**
      * Can display customs value
-     *
-     * @return bool
      */
-    public function displayCustomsValue()
+    public function displayCustomsValue(): bool
     {
         $storeId = $this->getShipment()->getStoreId();
         $order = $this->getShipment()->getOrder();
@@ -228,9 +226,9 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
     /**
      * Return delivery confirmation types of current carrier
      *
-     * @return array
+     * @return array<int|string, string> the label of each confirmation type, by its code at the carrier
      */
-    public function getDeliveryConfirmationTypes()
+    public function getDeliveryConfirmationTypes(): array
     {
         $countryId = $this->getShipment()->getOrder()->getShippingAddress()->getCountryId();
         $carrier = $this->getShipment()->getOrder()->getShippingCarrier();
@@ -262,10 +260,8 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
 
     /**
      * Check whether girth is allowed for current carrier
-     *
-     * @return bool
      */
-    public function isGirthAllowed()
+    public function isGirthAllowed(): bool
     {
         $order = $this->getShipment()->getOrder();
         $carrier = $order->getShippingCarrier();
@@ -276,9 +272,9 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
     /**
      * Return content types of package
      *
-     * @return array
+     * @return array<int|string, string> the label of each content type, by its code at the carrier
      */
-    public function getContentTypes()
+    public function getContentTypes(): array
     {
         $order = $this->getShipment()->getOrder();
         $storeId = $this->getShipment()->getStoreId();
@@ -311,9 +307,8 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
      * Display formatted price
      *
      * @param float $price
-     * @return string
      */
-    public function displayPrice($price)
+    public function displayPrice($price): string
     {
         return $this->getShipment()->getOrder()->formatPriceTxt($price);
     }
@@ -336,7 +331,7 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
      * @param int $itemId
      * @return int|null
      */
-    public function getQtyOrderedItem($itemId)
+    public function getQtyOrderedItem($itemId): int|float|null
     {
         if ($itemId) {
             return $this->getShipment()->getOrder()->getItemById($itemId)->getQtyOrdered() * 1;

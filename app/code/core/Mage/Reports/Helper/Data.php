@@ -21,11 +21,8 @@ class Mage_Reports_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Return reports flag enabled.
-     *
-     * @return bool
      */
-
-    public function isReportsEnabled()
+    public function isReportsEnabled(): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_REPORTS_ENABLED);
     }
@@ -41,14 +38,12 @@ class Mage_Reports_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Retrieve array of intervals
+     * Return each day, month or year from $from to $to, as a date string in the format of $period
      *
-     * @param string $from
-     * @param string $to
-     * @param self::REPORT_PERIOD_TYPE_* $period
-     * @return array
+     * @param self::REPORT_PERIOD_TYPE_*|null $period
+     * @return list<string>
      */
-    public function getIntervals($from, $to, $period = self::REPORT_PERIOD_TYPE_DAY)
+    public function getIntervals(?string $from, ?string $to, ?string $period = self::REPORT_PERIOD_TYPE_DAY): array
     {
         $intervals = [];
         $dateStart = null;

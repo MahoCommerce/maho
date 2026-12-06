@@ -17,7 +17,7 @@ class Mage_Adminhtml_Cms_BlockController extends Mage_Adminhtml_Controller_Actio
      *
      * @return $this
      */
-    protected function _initAction()
+    protected function _initAction(): static
     {
         // load layout, set active menu and breadcrumbs
         $this->loadLayout()

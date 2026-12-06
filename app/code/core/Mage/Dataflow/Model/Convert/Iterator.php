@@ -8,6 +8,9 @@
  * @package Mage_Dataflow
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Dataflow_Model_Session_Adapter_Iterator extends Mage_Dataflow_Model_Convert_Adapter_Abstract
 {
     #[\Override]
@@ -97,6 +100,10 @@ function updateProgress(sessionId, idx, time, memory) {
 </script>';
     }
 
+    /**
+     * @param array{idx: int, row: array<string, DbValue>, memory?: string} $args
+     * @return array{}
+     */
     public function updateProgress(array $args): array
     {
         $memory = empty($args['memory']) ? '' : $args['memory'];
@@ -111,6 +118,7 @@ function updateProgress(sessionId, idx, time, memory) {
      * Create the model that $callback names, when it implements $interface. Do not create any other class.
      *
      * @param class-string $interface
+     * @return array{object, string}|false
      */
     protected function _parseCallback(mixed $callback, ?string $defaultMethod, string $interface): array|false
     {

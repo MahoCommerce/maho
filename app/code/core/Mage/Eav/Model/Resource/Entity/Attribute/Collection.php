@@ -43,7 +43,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      *
      * @return list<string>
      */
-    protected function _getLoadDataFields()
+    protected function _getLoadDataFields(): array
     {
         return [
             'attribute_id',
@@ -63,7 +63,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      *
      * @return $this
      */
-    public function useLoadDataFields()
+    public function useLoadDataFields(): static
     {
         $this->getSelect()->reset(Maho\Db\Select::COLUMNS);
         $this->getSelect()->columns($this->_getLoadDataFields());
@@ -77,7 +77,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      * @param  Mage_Eav_Model_Entity_Type | int $type
      * @return $this
      */
-    public function setEntityTypeFilter($type)
+    public function setEntityTypeFilter($type): static
     {
         if ($type instanceof Mage_Eav_Model_Entity_Type) {
             $additionalTable = $type->getAdditionalAttributeTable();
@@ -103,7 +103,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      * @param int $setId
      * @return $this
      */
-    public function setAttributeSetFilter($setId)
+    public function setAttributeSetFilter($setId): static
     {
         if (is_array($setId)) {
             if (!empty($setId)) {
@@ -133,7 +133,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      * @param array<int|string> $setIds
      * @return $this
      */
-    public function setAttributeSetsFilter(array $setIds)
+    public function setAttributeSetsFilter(array $setIds): static
     {
         $this->getSelect()->distinct(true);
         $this->join(
@@ -153,7 +153,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      * @param array<int|string> $setIds
      * @return $this
      */
-    public function setInAllAttributeSetsFilter(array $setIds)
+    public function setInAllAttributeSetsFilter(array $setIds): static
     {
         foreach ($setIds as $setId) {
             $setId = (int) $setId;
@@ -182,7 +182,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      * @param int $setId
      * @return $this
      */
-    public function setAttributeSetExcludeFilter($setId)
+    public function setAttributeSetExcludeFilter($setId): static
     {
         $this->join(
             'entity_attribute',
@@ -211,7 +211,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      * @param int $groupId
      * @return $this
      */
-    public function setAttributeGroupFilter($groupId)
+    public function setAttributeGroupFilter($groupId): static
     {
         $this->join(
             'entity_attribute',
@@ -229,7 +229,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      * @return $this
      */
     #[\Deprecated(message: 'grouping by a joined alias is not strict-GROUP-BY safe; filter with a subquery instead')]
-    public function addAttributeGrouping()
+    public function addAttributeGrouping(): static
     {
         $this->getSelect()->group('entity_attribute.attribute_id');
         return $this;
@@ -260,7 +260,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      *
      * @return $this
      */
-    public function addHasOptionsFilter()
+    public function addHasOptionsFilter(): static
     {
         $adapter = $this->getConnection();
         // Use a subquery instead of JOIN+GROUP BY to avoid ONLY_FULL_GROUP_BY violations
@@ -294,7 +294,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      * @param bool $flag
      * @return $this
      */
-    public function addSetInfo($flag = true)
+    public function addSetInfo($flag = true): static
     {
         $this->_addSetInfoFlag = (bool) $flag;
         return $this;
@@ -305,7 +305,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      *
      * @return $this
      */
-    protected function _addSetInfo()
+    protected function _addSetInfo(): static
     {
         if ($this->_addSetInfoFlag) {
             $attributeIds = [];
@@ -356,7 +356,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      * @return $this
      */
     #[\Override]
-    protected function _afterLoadData()
+    protected function _afterLoadData(): static
     {
         $this->_addSetInfo();
 
@@ -387,7 +387,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      * @param int $storeId
      * @return $this
      */
-    public function addStoreLabel($storeId)
+    public function addStoreLabel($storeId): static
     {
         // if not called previously
         if ($this->_addedStoreLabelsFlag === false) {

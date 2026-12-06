@@ -25,7 +25,7 @@ class Mage_Adminhtml_TagController extends Mage_Adminhtml_Controller_Action
      *
      * @return Mage_Tag_Model_Tag | false
      */
-    protected function _initTag()
+    protected function _initTag(): Mage_Tag_Model_Tag|false
     {
         $model = Mage::getModel('tag/tag');
         $storeId = $this->getRequest()->getParam('store');

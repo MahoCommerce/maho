@@ -12,16 +12,22 @@ class Mage_Adminhtml_Block_Report_Filter_Form extends Mage_Adminhtml_Block_Widge
 {
     /**
      * Report type options
+     *
+     * @var array<string, string>
      */
     protected array $_reportTypeOptions = [];
 
     /**
      * Report field visibility
+     *
+     * @var array<string, bool>
      */
     protected array $_fieldVisibility = [];
 
     /**
-     * Report field options
+     * The data of each field, by field ID and by data key
+     *
+     * @var array<string, array<string, mixed>>
      */
     protected array $_fieldOptions = [];
 
@@ -80,7 +86,7 @@ class Mage_Adminhtml_Block_Report_Filter_Form extends Mage_Adminhtml_Block_Widge
      * @param string $value
      * @return $this
      */
-    public function addReportTypeOption($key, $value)
+    public function addReportTypeOption($key, $value): static
     {
         $this->_reportTypeOptions[$key] = $this->__($value);
         return $this;

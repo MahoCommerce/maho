@@ -20,12 +20,6 @@ class Mage_Shipping_Model_Shipping
     public const string XML_PATH_STORE_ZIP          = 'shipping/origin/postcode';
     public const string XML_PATH_STORE_COUNTRY_ID   = 'shipping/origin/country_id';
 
-    /**
-     * Default shipping orig for requests
-     *
-     * @var array
-     */
-    protected $_orig = null;
 
     /**
      * Cached result
@@ -54,22 +48,13 @@ class Mage_Shipping_Model_Shipping
         return $this->_result;
     }
 
-    /**
-     * Set shipping orig data
-     *
-     * @param array $data
-     */
-    public function setOrigData($data): void
-    {
-        $this->_orig = $data;
-    }
 
     /**
      * Reset cached result
      *
      * @return $this
      */
-    public function resetResult()
+    public function resetResult(): static
     {
         $this->getResult()->reset();
         return $this;
@@ -77,10 +62,8 @@ class Mage_Shipping_Model_Shipping
 
     /**
      * Retrieve configuration model
-     *
-     * @return Mage_Shipping_Model_Config
      */
-    public function getConfig()
+    public function getConfig(): Mage_Shipping_Model_Config
     {
         return Mage::getSingleton('shipping/config');
     }
@@ -90,7 +73,7 @@ class Mage_Shipping_Model_Shipping
      *
      * @return $this
      */
-    public function collectRates(Mage_Shipping_Model_Rate_Request $request)
+    public function collectRates(Mage_Shipping_Model_Rate_Request $request): static
     {
         $storeId = $request->getStoreId();
         if (!$request->getOrig()) {
@@ -131,7 +114,7 @@ class Mage_Shipping_Model_Shipping
      * @param Mage_Shipping_Model_Rate_Request $request
      * @return $this
      */
-    public function collectCarrierRates($carrierCode, $request)
+    public function collectCarrierRates($carrierCode, $request): static
     {
         $carrier = $this->getCarrierByCode($carrierCode, $request->getStoreId());
         if (!$carrier) {
@@ -150,39 +133,9 @@ class Mage_Shipping_Model_Shipping
             if (!$result instanceof Mage_Shipping_Model_Rate_Result_Error) {
                 if ($carrier->getConfigData('shipment_requesttype')) {
                     $packages = $this->composePackagesForCarrier($carrier, $request);
-                    if (!empty($packages)) {
-                        $sumResults = [];
-                        foreach ($packages as $weight => $packageCount) {
-                            //clone carrier for multi-requests
-                            $carrierObj = clone $carrier;
-                            $request->setPackageWeight($weight);
-                            $result = $carrierObj->collectRates($request);
-                            if (!$result) {
-                                return $this;
-                            }
-                            $result->updateRatePrice($packageCount);
-                            $sumResults[] = $result;
-                        }
-                        if (count($sumResults) > 1) {
-                            $result = [];
-                            foreach ($sumResults as $res) {
-                                if (empty($result)) {
-                                    $result = $res;
-                                    continue;
-                                }
-                                foreach ($res->getAllRates() as $method) {
-                                    foreach ($result->getAllRates() as $resultMethod) {
-                                        if ($method->getMethod() == $resultMethod->getMethod()) {
-                                            $resultMethod->setPrice($method->getPrice() + $resultMethod->getPrice());
-                                            continue;
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    } else {
-                        $result = $carrier->collectRates($request);
-                    }
+                    $result = empty($packages)
+                        ? $carrier->collectRates($request)
+                        : $this->collectPackageRates($carrier, $request, $packages);
                 } else {
                     $result = $carrier->collectRates($request);
                 }
@@ -202,20 +155,95 @@ class Mage_Shipping_Model_Shipping
         return $this;
     }
 
+    /** @param array<int|string, int> $packages */
+    private function collectPackageRates(
+        Mage_Shipping_Model_Carrier_Abstract $carrier,
+        Mage_Shipping_Model_Rate_Request $request,
+        array $packages,
+    ): ?Mage_Shipping_Model_Rate_Result {
+        $result = Mage::getModel('shipping/rate_result');
+        $rates = null;
+        $errors = [];
+        $singlePackage = count($packages) === 1;
+        foreach ($packages as $weight => $packageCount) {
+            $packageRequest = clone $request;
+            $packageRequest->setPackageWeight((float) $weight);
+            $packageResult = (clone $carrier)->collectRates($packageRequest);
+            if ($packageResult instanceof Mage_Shipping_Model_Rate_Result_Error) {
+                $packageResult = Mage::getModel('shipping/rate_result')->append($packageResult);
+            }
+            if (!$packageResult instanceof Mage_Shipping_Model_Rate_Result) {
+                return null;
+            }
+            if ($singlePackage && $packageCount === 1) {
+                return $packageResult;
+            }
+
+            if ($packageResult->getError()) {
+                $result->setError(true);
+            }
+            foreach ($packageResult->getAllRates() as $rate) {
+                if ($rate instanceof Mage_Shipping_Model_Rate_Result_Error) {
+                    $errors[$rate->getCarrier() . '_' . $rate->getErrorMessage()] ??= $rate;
+                }
+            }
+
+            $packageRates = $this->pricePackageMethods($packageResult, $packageCount);
+            if ($rates === null) {
+                $rates = $packageRates;
+                continue;
+            }
+            $rates = array_intersect_key($rates, $packageRates);
+            foreach ($rates as $code => $rate) {
+                $packageRate = $packageRates[$code];
+                $rate->setPrice($rate->getPrice() + $packageRate->getPrice());
+                $cost = $rate->getCost();
+                $packageCost = $packageRate->getCost();
+                $rate->setCost($cost === null || $packageCost === null ? null : $cost + $packageCost);
+            }
+        }
+        foreach ($rates ?? [] as $rate) {
+            $result->append($rate);
+        }
+        foreach ($errors as $error) {
+            $result->append($error);
+        }
+        return $result;
+    }
+
+    /** @return array<string, Mage_Shipping_Model_Rate_Result_Method> */
+    private function pricePackageMethods(Mage_Shipping_Model_Rate_Result $packageResult, int $packageCount): array
+    {
+        $rates = [];
+        foreach ($packageResult->getAllRates() as $rate) {
+            if (!$rate instanceof Mage_Shipping_Model_Rate_Result_Method || $rate->getPrice() === null) {
+                continue;
+            }
+            $cost = $rate->getCost();
+            $rates[$rate->getCarrier() . '_' . $rate->getMethod()] = (clone $rate)
+                ->setPrice($rate->getPrice() * $packageCount)
+                ->setCost(is_numeric($cost) ? (float) $cost * $packageCount : null);
+        }
+        return $rates;
+    }
+
     /**
      * Compose Packages For Carrier.
      * Divides order into items and items into parts if it's necessary
      *
-     * @param Mage_Shipping_Model_Carrier_Abstract $carrier
-     * @param Mage_Shipping_Model_Rate_Request $request
-     * @return array [int, float]
+     * @return array<int|string, int> The count of packages, keyed by the weight of one package
      */
-    public function composePackagesForCarrier($carrier, $request)
+    public function composePackagesForCarrier(Mage_Shipping_Model_Carrier_Abstract $carrier, Mage_Shipping_Model_Rate_Request $request): array
     {
         $allItems   = $request->getAllItems();
         $fullItems  = [];
 
         $maxWeight  = (float) $carrier->getConfigData('max_package_weight');
+        $carrierUnitsPerStoreUnit = (float) $carrier->convertWeightToLbs(1.0);
+        if ($carrierUnitsPerStoreUnit > 0.0) {
+            $maxWeight /= $carrierUnitsPerStoreUnit;
+        }
+        $roundingTolerance = 2 * PHP_FLOAT_EPSILON * abs($maxWeight);
 
         foreach ($allItems as $item) {
             if ($item->getProductType() == Mage_Catalog_Model_Product_Type::TYPE_BUNDLE
@@ -242,22 +270,21 @@ class Mage_Shipping_Model_Shipping
             if ($item->getIsQtyDecimal() && $item->getProductType() != Mage_Catalog_Model_Product_Type::TYPE_BUNDLE) {
                 $stockItem = $item->getProduct()->getStockItem();
                 if ($stockItem->getIsDecimalDivided()) {
-                    if ($stockItem->getEnableQtyIncrements() && $stockItem->getQtyIncrements()) {
-                        $itemWeight = $itemWeight * $stockItem->getQtyIncrements();
-                        $qty        = round(($item->getWeight() / $itemWeight) * $qty);
+                    $qtyIncrement = $carrier->getShippingQtyIncrement($item);
+                    if ($qtyIncrement !== null) {
+                        $itemWeight *= $qtyIncrement;
+                        $qty        = round($item->getTotalQty() / $qtyIncrement);
                         $changeQty  = false;
                     } else {
                         $itemWeight = $itemWeight * $item->getQty();
-                        if ($itemWeight > $maxWeight) {
+                        if ($maxWeight > 0 && $itemWeight > $maxWeight) {
                             $qtyItem = floor($itemWeight / $maxWeight);
                             $decimalItems[] = ['weight' => $maxWeight, 'qty' => $qtyItem];
-                            $weightItem = Mage::helper('core')->getExactDivision($itemWeight, $maxWeight);
-                            if ($weightItem) {
-                                $decimalItems[] = ['weight' => $weightItem, 'qty' => 1];
+                            $weightItem = $itemWeight - $qtyItem * $maxWeight;
+                            if ($weightItem > 2 * PHP_FLOAT_EPSILON * $itemWeight) {
+                                $decimalItems[] = ['weight' => min($weightItem, $maxWeight), 'qty' => 1];
                             }
                             $checkWeight = false;
-                        } else {
-                            $itemWeight = $itemWeight * $item->getQty();
                         }
                     }
                 } else {
@@ -266,7 +293,10 @@ class Mage_Shipping_Model_Shipping
             }
 
             if ($checkWeight && $maxWeight && $itemWeight > $maxWeight) {
-                return [];
+                if ($itemWeight - $maxWeight > $roundingTolerance) {
+                    return [];
+                }
+                $itemWeight = $maxWeight;
             }
 
             if ($changeQty && !$item->getParentItem() && $item->getIsQtyDecimal()
@@ -295,56 +325,21 @@ class Mage_Shipping_Model_Shipping
      * Make pieces
      * Compose packeges list based on given items, so that each package is as heavy as possible
      *
-     * @param array $items
-     * @param float $maxWeight
-     * @return array
+     * @param list<float|int|null> $items The weight of each item, in ascending order
+     * @return array<int|string, int> The count of packages, keyed by the weight of one package
      */
-    protected function _makePieces($items, $maxWeight)
+    protected function _makePieces(array $items, float $maxWeight): array
     {
-        $pieces = [];
-        if (!empty($items)) {
-            $sumWeight = 0;
-
-            $reverseOrderItems = $items;
-            arsort($reverseOrderItems);
-
-            foreach ($reverseOrderItems as $key => $weight) {
-                if (!isset($items[$key])) {
-                    continue;
-                }
-                unset($items[$key]);
-                $sumWeight = $weight;
-                foreach ($items as $keyItem => $weightItem) {
-                    if (($sumWeight + $weightItem) < $maxWeight) {
-                        unset($items[$keyItem]);
-                        $sumWeight += $weightItem;
-                    } elseif (($sumWeight + $weightItem) > $maxWeight) {
-                        $pieces[] = (string) (float) $sumWeight;
-                        break;
-                    } else {
-                        unset($items[$keyItem]);
-                        $pieces[] = (string) (float) ($sumWeight + $weightItem);
-                        $sumWeight = 0;
-                        break;
-                    }
-                }
-            }
-            if ($sumWeight > 0) {
-                $pieces[] = (string) (float) $sumWeight;
-            }
-            $pieces = array_count_values($pieces);
-        }
-
-        return $pieces;
+        $pieces = Mage_Shipping_Model_Carrier_Abstract::packItemWeights($items, $maxWeight);
+        return array_count_values(array_map(fn(float $weight): string => (string) $weight, $pieces));
     }
 
     /**
      * Collect rates by address
      *
-     * @param null|bool|array $limitCarrier
-     * @return $this
+     * @param list<string>|string|null $limitCarrier
      */
-    public function collectRatesByAddress(\Maho\DataObject $address, $limitCarrier = null)
+    public function collectRatesByAddress(\Maho\DataObject $address, array|string|null $limitCarrier = null): static
     {
         /** @var Mage_Shipping_Model_Rate_Request $request */
         $request = Mage::getModel('shipping/rate_request');
@@ -375,7 +370,7 @@ class Mage_Shipping_Model_Shipping
      * @param string $code
      * @return $this
      */
-    public function setCarrierAvailabilityConfigField($code = 'active')
+    public function setCarrierAvailabilityConfigField($code = 'active'): static
     {
         $this->_availabilityConfigField = $code;
         return $this;
@@ -388,7 +383,7 @@ class Mage_Shipping_Model_Shipping
      * @param null|int $storeId
      * @return Mage_Shipping_Model_Carrier_Abstract|false
      */
-    public function getCarrierByCode($carrierCode, $storeId = null)
+    public function getCarrierByCode($carrierCode, $storeId = null): false|\Mage_Shipping_Model_Carrier_Abstract
     {
         if (!Mage::getStoreConfigFlag('carriers/' . $carrierCode . '/' . $this->_availabilityConfigField, $storeId)) {
             return false;
@@ -477,12 +472,7 @@ class Mage_Shipping_Model_Shipping
         $request->setRecipientAddressCountryCode($address->getCountryId());
         $request->setShippingMethod($shippingMethod->getMethod());
         $request->setPackageWeight($order->getWeight());
-        $packages = $orderShipment->getPackages();
-        // A DB-loaded shipment stores packages as JSON (see Mage_Sales_Model_Order_Shipment::_beforeSave())
-        if (is_string($packages)) {
-            $packages = Mage::helper('core')->jsonDecode($packages);
-        }
-        $request->setPackages($packages);
+        $request->setPackages($orderShipment->getPackages());
         $request->setBaseCurrencyCode($baseCurrencyCode);
         $request->setStoreId($shipmentStoreId);
 

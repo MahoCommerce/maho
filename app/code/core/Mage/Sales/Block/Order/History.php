@@ -28,7 +28,7 @@ class Mage_Sales_Block_Order_History extends Mage_Core_Block_Template
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         parent::_prepareLayout();
 
@@ -49,35 +49,29 @@ class Mage_Sales_Block_Order_History extends Mage_Core_Block_Template
 
     /**
      * @param Mage_Sales_Model_Order $order
-     * @return string
      */
-    public function getViewUrl($order)
+    public function getViewUrl($order): string
     {
         return $this->getUrl('*/*/view', ['order_id' => $order->getId()]);
     }
 
     /**
      * @param Mage_Sales_Model_Order $order
-     * @return string
      */
-    public function getTrackUrl($order)
+    public function getTrackUrl($order): string
     {
         return $this->getUrl('*/*/track', ['order_id' => $order->getId()]);
     }
 
     /**
      * @param Mage_Sales_Model_Order $order
-     * @return string
      */
-    public function getReorderUrl($order)
+    public function getReorderUrl($order): string
     {
         return $this->getUrl('*/*/reorder', ['order_id' => $order->getId()]);
     }
 
-    /**
-     * @return string
-     */
-    public function getBackUrl()
+    public function getBackUrl(): string
     {
         return $this->getUrl('customer/account/');
     }

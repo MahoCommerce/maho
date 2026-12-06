@@ -41,9 +41,10 @@ class Mage_Admin_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Class constructor
-     * @param array $parameters
+     *
+     * @param array{redirectPolicy?: Mage_Admin_Model_Redirectpolicy, response?: Mage_Core_Controller_Response_Http, factory?: Mage_Core_Model_Factory} $parameters
      */
-    public function __construct($parameters = [])
+    public function __construct(array $parameters = [])
     {
         parent::__construct();
         $this->_urlPolicy = (empty($parameters['redirectPolicy']))
@@ -132,9 +133,8 @@ class Mage_Admin_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Try to login user in admin
-     * @return Mage_Admin_Model_User|null
      */
-    public function login(#[\SensitiveParameter] string $username, #[\SensitiveParameter] string $password, ?Mage_Core_Controller_Request_Http $request = null, #[\SensitiveParameter] ?string $twofaVerificationCode = null)
+    public function login(#[\SensitiveParameter] string $username, #[\SensitiveParameter] string $password, ?Mage_Core_Controller_Request_Http $request = null, #[\SensitiveParameter] ?string $twofaVerificationCode = null): ?Mage_Admin_Model_User
     {
         if (empty($username) || empty($password)) {
             return null;
@@ -198,7 +198,7 @@ class Mage_Admin_Model_Session extends Mage_Core_Model_Session_Abstract
      * @param  Mage_Admin_Model_User $user
      * @return $this
      */
-    public function refreshAcl($user = null)
+    public function refreshAcl($user = null): static
     {
         $user ??= $this->getUser();
         if (!$user) {
@@ -253,9 +253,8 @@ class Mage_Admin_Model_Session extends Mage_Core_Model_Session_Abstract
      *
      * @param   string $resource
      * @param   string $privilege
-     * @return bool
      */
-    public function isAllowed($resource, $privilege = null)
+    public function isAllowed($resource, $privilege = null): bool
     {
         $user = $this->getUser();
         $acl = $this->getAcl();
@@ -281,10 +280,8 @@ class Mage_Admin_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Check if user is logged in
-     *
-     * @return bool
      */
-    public function isLoggedIn()
+    public function isLoggedIn(): bool
     {
         return $this->getUser() && $this->getUser()->getId();
     }
@@ -304,9 +301,8 @@ class Mage_Admin_Model_Session extends Mage_Core_Model_Session_Abstract
      * Setter whether the current/next page should be treated as first page after login
      *
      * @param bool $value
-     * @return static
      */
-    public function setIsFirstPageAfterLogin($value)
+    public function setIsFirstPageAfterLogin($value): static
     {
         $this->_isFirstPageAfterLogin = (bool) $value;
         return $this->setIsFirstVisit($this->_isFirstPageAfterLogin);
@@ -376,6 +372,9 @@ class Mage_Admin_Model_Session extends Mage_Core_Model_Session_Abstract
         return $this->setData('active_tab_id', $value);
     }
 
+    /**
+     * @param array<string, mixed>|false|null $value
+     */
     public function setAttributeData(array|false|null $value): static
     {
         return $this->setData('attribute_data', $value);

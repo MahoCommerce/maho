@@ -8,6 +8,12 @@
  * @package Mage_Checkout
  */
 
+/**
+ * @phpstan-type StepResult array{}|array{error: int, message: string|list<string>}
+ * The fields of one step of the onepage checkout form, as the browser posts them. An array is a field with several
+ * inputs, such as the lines of street.
+ * @phpstan-type StepPost array<string, string|array<int|string, string>>
+ */
 class Mage_Checkout_Model_Type_Onepage
 {
     /**
@@ -81,7 +87,7 @@ class Mage_Checkout_Model_Type_Onepage
      *
      * @return $this
      */
-    public function setQuote(Mage_Sales_Model_Quote $quote)
+    public function setQuote(Mage_Sales_Model_Quote $quote): static
     {
         $this->_quote = $quote;
         return $this;
@@ -102,16 +108,14 @@ class Mage_Checkout_Model_Type_Onepage
      *
      * @return $this
      */
-    public function initCheckout()
+    public function initCheckout(): static
     {
         $checkout = $this->getCheckout();
         $customerSession = $this->getCustomerSession();
-        if (is_array($checkout->getStepData())) {
-            foreach (array_keys($checkout->getStepData()) as $step) {
-                // Only billing is allowed initially, other steps unlock as checkout progresses
-                if ($step !== 'billing') {
-                    $checkout->setStepData($step, 'allow', false);
-                }
+        foreach (array_keys($checkout->getSteps() ?? []) as $step) {
+            // Only billing is allowed initially, other steps unlock as checkout progresses
+            if ($step !== 'billing') {
+                $checkout->setStepData($step, 'allow', false);
             }
         }
 
@@ -135,10 +139,8 @@ class Mage_Checkout_Model_Type_Onepage
 
     /**
      * Get quote checkout method
-     *
-     * @return string
      */
-    public function getCheckoutMethod()
+    public function getCheckoutMethod(): string
     {
         return Mage::helper('checkout')->getCheckoutMethod($this->getQuote());
     }
@@ -146,10 +148,10 @@ class Mage_Checkout_Model_Type_Onepage
     /**
      * Specify checkout method
      *
-     * @param   string $method
-     * @return  array
+     * @param string $method
+     * @return StepResult
      */
-    public function saveCheckoutMethod($method)
+    public function saveCheckoutMethod($method): array
     {
         if (empty($method)) {
             return ['error' => -1, 'message' => Mage::helper('checkout')->__('Invalid data.')];
@@ -164,9 +166,8 @@ class Mage_Checkout_Model_Type_Onepage
      * Get customer address by identifier
      *
      * @param   int $addressId
-     * @return  Mage_Customer_Model_Address
      */
-    public function getAddress($addressId)
+    public function getAddress($addressId): Mage_Customer_Model_Address
     {
         $address = Mage::getModel('customer/address')->load((int) $addressId);
         $address->explodeStreetAddress();
@@ -180,12 +181,12 @@ class Mage_Checkout_Model_Type_Onepage
      * Save billing address information to quote
      * This method is called by One Page Checkout JS (AJAX) while saving the billing information.
      *
-     * @param array $data
-     * @param int $customerAddressId
-     * @return array|true
+     * @param StepPost $data
+     * @param int|string|false|null $customerAddressId
+     * @return StepResult
      * @throws Mage_Core_Exception
      */
-    public function saveBilling($data, $customerAddressId)
+    public function saveBilling($data, $customerAddressId): array
     {
         if (empty($data)) {
             return ['error' => -1, 'message' => Mage::helper('checkout')->__('Invalid data.')];
@@ -251,6 +252,8 @@ class Mage_Checkout_Model_Type_Onepage
     /**
      * Put the fields of the address form of $data into $address. A field of the form that $data does not hold is
      * emptied.
+     *
+     * @param StepPost $data
      */
     protected function _importAddressForm(Mage_Sales_Model_Quote_Address $address, array $data): void
     {
@@ -278,9 +281,10 @@ class Mage_Checkout_Model_Type_Onepage
      * Validate customer data and set some its data for further usage in quote
      * Will return either true or array with error messages
      *
-     * @return true|array
+     * @param StepPost $data
+     * @return true|array{error: int, message: string}
      */
-    protected function _validateCustomerData(array $data)
+    protected function _validateCustomerData(array $data): true|array
     {
         $quote = $this->getQuote();
         // The billing form shows no customer fields to a logged-in customer, who could not fix an error
@@ -348,11 +352,11 @@ class Mage_Checkout_Model_Type_Onepage
     /**
      * Save checkout shipping address
      *
-     * @param array $data
-     * @param int $customerAddressId
-     * @return array
+     * @param StepPost $data
+     * @param int|string|false|null $customerAddressId
+     * @return StepResult
      */
-    public function saveShipping($data, $customerAddressId)
+    public function saveShipping($data, $customerAddressId): array
     {
         if (empty($data)) {
             return ['error' => -1, 'message' => Mage::helper('checkout')->__('Invalid data.')];
@@ -390,10 +394,10 @@ class Mage_Checkout_Model_Type_Onepage
     /**
      * Specify quote shipping method
      *
-     * @param   string $shippingMethod
-     * @return  array
+     * @param string $shippingMethod
+     * @return StepResult
      */
-    public function saveShippingMethod($shippingMethod)
+    public function saveShippingMethod($shippingMethod): array
     {
         if (empty($shippingMethod)) {
             return ['error' => -1, 'message' => Mage::helper('checkout')->__('Invalid shipping method.')];
@@ -414,11 +418,11 @@ class Mage_Checkout_Model_Type_Onepage
     /**
      * Specify quote payment method
      *
-     * @param   array $data
-     * @return  array
-     * @throws  Mage_Core_Exception when the method is not available for the cart, or refuses the data
+     * @param StepPost $data
+     * @return StepResult
+     * @throws Mage_Core_Exception when the method is not available for the cart, or refuses the data
      */
-    public function savePayment($data)
+    public function savePayment($data): array
     {
         if (empty($data)) {
             return ['error' => -1, 'message' => Mage::helper('checkout')->__('Invalid data.')];
@@ -433,6 +437,7 @@ class Mage_Checkout_Model_Type_Onepage
      * Specify the quote payment method without the data of its form, as the one-step checkout does when the customer
      * selects a method. Placing the order validates the payment data.
      *
+     * @return array{}
      * @throws Mage_Core_Exception when the method is not available for the cart
      */
     public function savePaymentMethod(string $methodCode): array
@@ -461,7 +466,7 @@ class Mage_Checkout_Model_Type_Onepage
      *
      * @return $this
      */
-    protected function _prepareGuestQuote()
+    protected function _prepareGuestQuote(): static
     {
         $quote = $this->getQuote();
         $quote->setCustomerId(null)
@@ -507,7 +512,7 @@ class Mage_Checkout_Model_Type_Onepage
      *
      * @return $this
      */
-    protected function _involveNewCustomer()
+    protected function _involveNewCustomer(): static
     {
         $customer = $this->getQuote()->getCustomer();
         if ($customer->isConfirmationRequired() && $customer->getConfirmation()) {
@@ -532,7 +537,7 @@ class Mage_Checkout_Model_Type_Onepage
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function saveOrder(?array $agreementIds = null)
+    public function saveOrder(?array $agreementIds = null): static
     {
         $this->validate();
         $isNewCustomer = false;
@@ -596,7 +601,7 @@ class Mage_Checkout_Model_Type_Onepage
      * @param int $websiteId
      * @return false|Mage_Customer_Model_Customer
      */
-    protected function _customerEmailExists(#[\SensitiveParameter] $email, $websiteId = null)
+    protected function _customerEmailExists(#[\SensitiveParameter] $email, $websiteId = null): false|Mage_Customer_Model_Customer
     {
         $customer = Mage::getModel('customer/customer');
         if ($websiteId) {
@@ -631,7 +636,7 @@ class Mage_Checkout_Model_Type_Onepage
      *
      * @return $this
      */
-    protected function _setCartCouponCode()
+    protected function _setCartCouponCode(): static
     {
         if ($couponCode = $this->getCheckout()->getCartCouponCode()) {
             $this->getQuote()->setCouponCode($couponCode);

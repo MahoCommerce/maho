@@ -8,6 +8,14 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ * One group price or tier price of the product, as the price attribute of the product holds it.
+ * - website_id: the website of the price, 0 for all websites
+ * - cust_group: the customer group ID
+ * - price_qty: the quantity from which a tier price applies, only in a tier price
+ * @phpstan-type PriceRow array{website_id: DbValue, cust_group: DbValue, price: DbValue, price_qty?: DbValue, ...<string, DbValue|bool>}
+ */
 abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstract extends Mage_Adminhtml_Block_Widget implements \Maho\Data\Form\Element\Renderer\RendererInterface
 {
     /**
@@ -18,18 +26,18 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
     protected $_element;
 
     /**
-     * Customer groups cache
+     * The code of each customer group, by group ID
      *
-     * @var array
+     * @var array<int, ?string>|null
      */
-    protected $_customerGroups;
+    protected ?array $_customerGroups = null;
 
     /**
-     * Websites cache
+     * The name and base currency of each website that the price rows can use, by website ID
      *
-     * @var array|null
+     * @var array<int, array{name: ?string, currency: string}>|null
      */
-    protected $_websites;
+    protected ?array $_websites = null;
 
     /**
      * Retrieve current product instance
@@ -58,7 +66,7 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
      *
      * @return $this
      */
-    public function setElement(\Maho\Data\Form\Element\AbstractElement $element)
+    public function setElement(\Maho\Data\Form\Element\AbstractElement $element): static
     {
         $this->_element = $element;
         return $this;
@@ -77,9 +85,9 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
     /**
      * Prepare group price values
      *
-     * @return array
+     * @return array<array-key, array{website_id: DbValue, cust_group: DbValue, price: DbValue, price_qty?: DbValue, readonly: bool, ...<string, DbValue|bool>}> the price rows of the product, each with readonly true when the admin cannot change it
      */
-    public function getValues()
+    public function getValues(): array
     {
         $values = [];
         $data = $this->getElement()->getValue();
@@ -100,10 +108,10 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
     /**
      * Sort values
      *
-     * @param array $data
-     * @return array
+     * @param array<array-key, PriceRow> $data
+     * @return array<array-key, PriceRow>
      */
-    protected function _sortValues($data)
+    protected function _sortValues(array $data): array
     {
         return $data;
     }
@@ -111,10 +119,9 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
     /**
      * Retrieve allowed customer groups
      *
-     * @param int|null $groupId  return name by customer group id
-     * @return array|string
+     * @return array<int, ?string> the code of each customer group, by group ID
      */
-    public function getCustomerGroups($groupId = null)
+    public function getCustomerGroups(): array
     {
         if ($this->_customerGroups === null) {
             if (!$this->isModuleEnabled('Mage_Customer', 'catalog')) {
@@ -129,39 +136,39 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
             }
         }
 
-        if ($groupId !== null) {
-            return $this->_customerGroups[$groupId] ?? [];
-        }
-
         return $this->_customerGroups;
+    }
+
+    /**
+     * Return the code of the customer group $groupId, or null when the block does not show this group
+     */
+    public function getCustomerGroupCode(int $groupId): ?string
+    {
+        return $this->getCustomerGroups()[$groupId] ?? null;
     }
 
     /**
      * Retrieve list of initial customer groups
      *
-     * @return array
+     * @return array<int, string> the groups that the form offers before the customer groups, such as all groups, by group ID
      */
-    protected function _getInitialCustomerGroups()
+    protected function _getInitialCustomerGroups(): array
     {
         return [];
     }
 
     /**
      * Retrieve number of websites
-     *
-     * @return int
      */
-    public function getWebsiteCount()
+    public function getWebsiteCount(): int
     {
         return count($this->getWebsites());
     }
 
     /**
      * Show website column and switcher for group price table
-     *
-     * @return bool
      */
-    public function isMultiWebsites()
+    public function isMultiWebsites(): bool
     {
         return !Mage::app()->isSingleStoreMode();
     }
@@ -169,9 +176,9 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
     /**
      * Retrieve allowed for edit websites
      *
-     * @return array
+     * @return array<int, array{name: ?string, currency: string}> the name and the base currency of each website, by website ID
      */
-    public function getWebsites()
+    public function getWebsites(): array
     {
         if (!is_null($this->_websites)) {
             return $this->_websites;
@@ -211,10 +218,8 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
 
     /**
      * Retrieve default value for customer group
-     *
-     * @return int
      */
-    public function getDefaultCustomerGroup()
+    public function getDefaultCustomerGroup(): int
     {
         return Mage_Customer_Model_Group::CUST_GROUP_ALL;
     }
@@ -293,10 +298,8 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
 
     /**
      * Show group prices grid website column
-     *
-     * @return bool
      */
-    public function isShowWebsiteColumn()
+    public function isShowWebsiteColumn(): bool
     {
         if ($this->isScopeGlobal() || Mage::app()->isSingleStoreMode()) {
             return false;
@@ -306,10 +309,8 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
 
     /**
      * Check is allow change website value for combination
-     *
-     * @return bool
      */
-    public function isAllowChangeWebsite()
+    public function isAllowChangeWebsite(): bool
     {
         if (!$this->isShowWebsiteColumn() || $this->getProduct()->getStoreId()) {
             return false;

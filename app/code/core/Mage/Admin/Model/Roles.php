@@ -31,20 +31,16 @@ class Mage_Admin_Model_Roles extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve users collection
-     *
-     * @return Mage_Admin_Model_Resource_Roles_User_Collection
      */
-    public function getUsersCollection()
+    public function getUsersCollection(): Mage_Admin_Model_Resource_Roles_User_Collection
     {
         return Mage::getResourceModel('admin/roles_user_collection');
     }
 
     /**
      * Return tree of acl resources
-     *
-     * @return \Maho\Simplexml\Element|array
      */
-    public function getResourcesTree()
+    public function getResourcesTree(): \Maho\Simplexml\Element
     {
         return $this->_buildResourcesArray(null, null, null, null, true);
     }
@@ -52,9 +48,9 @@ class Mage_Admin_Model_Roles extends Mage_Core_Model_Abstract
     /**
      * Return list of acl resources
      *
-     * @return \Maho\Simplexml\Element|array
+     * @return array<string, array{name: string, level: int}>
      */
-    public function getResourcesList()
+    public function getResourcesList(): array
     {
         return $this->_buildResourcesArray();
     }
@@ -62,9 +58,9 @@ class Mage_Admin_Model_Roles extends Mage_Core_Model_Abstract
     /**
      * Return list of acl resources in 2D format
      *
-     * @return \Maho\Simplexml\Element|array
+     * @return list<string>
      */
-    public function getResourcesList2D()
+    public function getResourcesList2D(): array
     {
         return $this->_buildResourcesArray(null, null, null, true);
     }
@@ -72,9 +68,9 @@ class Mage_Admin_Model_Roles extends Mage_Core_Model_Abstract
     /**
      * Return users for role
      *
-     * @return array|false
+     * @return list<int>
      */
-    public function getRoleUsers()
+    public function getRoleUsers(): array
     {
         return $this->getResource()->getRoleUsers($this);
     }
@@ -84,10 +80,10 @@ class Mage_Admin_Model_Roles extends Mage_Core_Model_Abstract
      *
      * @param  null|string $parentName
      * @param  null|int $level
-     * @param  null|mixed $represent2Darray
+     * @param  null|bool $represent2Darray
      * @param  bool $rawNodes
      * @param  string $module
-     * @return \Maho\Simplexml\Element|false|array
+     * @return ($rawNodes is true ? \Maho\Simplexml\Element : ($represent2Darray is null ? array<string, array{name: string, level: int}> : list<string>))
      */
     protected function _buildResourcesArray(
         ?\Maho\Simplexml\Element $resource = null,
@@ -99,6 +95,8 @@ class Mage_Admin_Model_Roles extends Mage_Core_Model_Abstract
     ) {
         static $result;
         if (is_null($resource)) {
+            // The recursive calls share $result, so each call from outside starts with an empty list
+            $result = [];
             $resource = Mage::getSingleton('admin/config')->getAdminhtmlConfig()->getNode('acl/resources');
             $resourceName = null;
             $level = -1;

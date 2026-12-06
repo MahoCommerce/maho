@@ -44,9 +44,9 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
     public const string ENTITY                         = 'cataloginventory_stock_item';
 
     /**
-     * @var array
+     * @var array<int, float>
      */
-    private $_minSaleQtyCache = [];
+    private array $_minSaleQtyCache = [];
 
     /**
      * @var float|false
@@ -114,10 +114,8 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve stock identifier
-     *
-     * @return int
      */
-    public function getStockId()
+    public function getStockId(): int
     {
         return 1;
     }
@@ -149,7 +147,7 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      * @param   float $qty
      * @return  $this
      */
-    public function subtractQty($qty)
+    public function subtractQty($qty): static
     {
         if ($this->canSubtractQty()) {
             $this->setQty($this->getQty() - $qty);
@@ -159,10 +157,8 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
 
     /**
      * Check if is possible subtract value from item qty
-     *
-     * @return bool
      */
-    public function canSubtractQty()
+    public function canSubtractQty(): bool
     {
         return $this->getManageStock() && Mage::getStoreConfigFlag(self::XML_PATH_CAN_SUBTRACT);
     }
@@ -173,7 +169,7 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      * @param float $qty
      * @return $this
      */
-    public function addQty($qty)
+    public function addQty($qty): static
     {
         if (!$this->getManageStock()) {
             return $this;
@@ -222,10 +218,8 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve minimal quantity available for item status in stock
-     *
-     * @return float
      */
-    public function getMinQty()
+    public function getMinQty(): float
     {
         return (float) ($this->getUseConfigMinQty() ? Mage::getStoreConfig(self::XML_PATH_MIN_QTY)
             : $this->getData('min_qty'));
@@ -247,7 +241,7 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      * @param int $value Value of customer group id
      * @return $this
      */
-    public function setCustomerGroupId($value)
+    public function setCustomerGroupId($value): static
     {
         $this->_customerGroupId = $value;
         return $this;
@@ -289,10 +283,8 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve Notify for Quantity Below data wrapper
-     *
-     * @return float
      */
-    public function getNotifyStockQty()
+    public function getNotifyStockQty(): float
     {
         if ($this->getUseConfigNotifyStockQty()) {
             return Mage::getStoreConfigAsFloat(self::XML_PATH_NOTIFY_STOCK_QTY);
@@ -302,10 +294,8 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve whether Quantity Increments is enabled
-     *
-     * @return bool
      */
-    public function getEnableQtyIncrements()
+    public function getEnableQtyIncrements(): bool
     {
         return $this->getUseConfigEnableQtyIncrements()
             ? Mage::getStoreConfigFlag(self::XML_PATH_ENABLE_QTY_INCREMENTS)
@@ -362,10 +352,8 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve can Back in stock
-     *
-     * @return bool
      */
-    public function getCanBackInStock()
+    public function getCanBackInStock(): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_CAN_BACK_IN_STOCK);
     }
@@ -375,9 +363,8 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      *
      * @param   float $qty
      * @throws  Mage_Core_Exception
-     * @return  bool
      */
-    public function checkQty($qty)
+    public function checkQty($qty): bool
     {
         if (!$this->getManageStock() || Mage::app()->getStore()->isAdmin()) {
             return true;
@@ -442,9 +429,8 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      * @param mixed $qty quantity of this item (item qty x parent item qty)
      * @param mixed $summaryQty quantity of this product
      * @param mixed $origQty original qty of item (not multiplied on parent item qty)
-     * @return \Maho\DataObject
      */
-    public function checkQuoteItemQty($qty, $summaryQty, $origQty = 0)
+    public function checkQuoteItemQty($qty, $summaryQty, $origQty = 0): \Maho\DataObject
     {
         $result = new \Maho\DataObject();
         $result->setHasError(false);
@@ -590,9 +576,8 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      * Check qty increments
      *
      * @param int|float $qty
-     * @return \Maho\DataObject
      */
-    public function checkQtyIncrements($qty)
+    public function checkQtyIncrements($qty): \Maho\DataObject
     {
         $result = new \Maho\DataObject();
         if ($this->getSuppressCheckQtyIncrements()) {
@@ -627,7 +612,7 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      * @param Mage_Catalog_Model_Resource_Product_Collection $productCollection
      * @return $this
      */
-    public function addCatalogInventoryToProductCollection($productCollection)
+    public function addCatalogInventoryToProductCollection($productCollection): static
     {
         $this->_getResource()->addCatalogInventoryToProductCollection($productCollection);
         return $this;
@@ -646,7 +631,7 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
         $itemError,
         $quoteError,
         $errorIndex = 'error',
-    ) {
+    ): static {
         $item->setHasError();
         $item->setMessage($itemError);
         $item->setQuoteMessage($quoteError);
@@ -660,7 +645,7 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         // see if quantity is defined for this item type
         $typeId = $this->getTypeId();
@@ -710,7 +695,7 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      * @param float|null $qty
      * @return bool true - item in stock | false - item out of stock
      */
-    public function verifyStock($qty = null)
+    public function verifyStock($qty = null): bool
     {
         $qty ??= $this->getQty();
         if ($this->getBackorders() == Mage_CatalogInventory_Model_Stock::BACKORDERS_NO && $qty <= $this->getMinQty()) {
@@ -725,7 +710,7 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      * @param float | null $qty
      * @return bool (true - if require, false - if not require)
      */
-    public function verifyNotification($qty = null)
+    public function verifyNotification($qty = null): bool
     {
         $qty ??= $this->getQty();
         return (float) $qty < $this->getNotifyStockQty();
@@ -746,7 +731,7 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      * @param Mage_Catalog_Model_Product $product
      * @return $this
      */
-    public function setProduct($product)
+    public function setProduct($product): static
     {
         $this->setProductId($product->getId())
             ->setProductName($product->getName())
@@ -813,7 +798,7 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      * Reset model data
      * @return $this
      */
-    public function reset()
+    public function reset(): static
     {
         if ($this->_productInstance) {
             $this->_productInstance = null;
@@ -827,7 +812,7 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      * @param bool $process
      * @return $this
      */
-    public function setProcessIndexEvents($process = true)
+    public function setProcessIndexEvents($process = true): static
     {
         $this->_processIndexEvents = $process;
         return $this;
@@ -839,7 +824,7 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    public function afterCommitCallback()
+    public function afterCommitCallback(): static
     {
         parent::afterCommitCallback();
 

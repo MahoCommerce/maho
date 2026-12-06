@@ -22,7 +22,7 @@ class Mage_Catalog_Block_Layer_Filter_Decimal extends Mage_Catalog_Block_Layer_F
      * @return $this
      */
     #[\Override]
-    protected function _prepareFilter()
+    protected function _prepareFilter(): static
     {
         $this->_filter->setAttributeModel($this->getAttributeModel());
         return $this;

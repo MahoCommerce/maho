@@ -34,10 +34,8 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute extends Ma
 
     /**
      * Retrieve Catalog Helper
-     *
-     * @return Mage_Catalog_Helper_Data
      */
-    public function getCatalogHelper()
+    public function getCatalogHelper(): Mage_Catalog_Helper_Data
     {
         return Mage::helper('catalog');
     }
@@ -48,7 +46,7 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute extends Ma
      * @param Mage_Catalog_Model_Product_Type_Configurable_Attribute $attribute
      * @return $this
      */
-    public function saveLabel($attribute)
+    public function saveLabel($attribute): static
     {
         $adapter = $this->_getWriteAdapter();
 
@@ -90,7 +88,7 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute extends Ma
      * @param Mage_Catalog_Model_Product_Type_Configurable_Attribute $attribute
      * @return $this
      */
-    public function savePrices($attribute)
+    public function savePrices($attribute): static
     {
         $write      = $this->_getWriteAdapter();
         // define website id scope
@@ -226,9 +224,9 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute extends Ma
      * Retrieve Used in Configurable Products Attributes
      *
      * @param int $setId The specific attribute set
-     * @return array
+     * @return list<int>
      */
-    public function getUsedAttributes($setId)
+    public function getUsedAttributes(int $setId): array
     {
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()
@@ -247,6 +245,6 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute extends Ma
             'type_id'          => Mage_Catalog_Model_Product_Type::TYPE_CONFIGURABLE,
         ];
 
-        return $adapter->fetchCol($select, $bind);
+        return array_map(intval(...), $adapter->fetchCol($select, $bind));
     }
 }

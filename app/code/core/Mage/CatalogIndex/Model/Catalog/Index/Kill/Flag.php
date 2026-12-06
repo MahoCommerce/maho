@@ -15,10 +15,7 @@ class Mage_CatalogIndex_Model_Catalog_Index_Kill_Flag extends Mage_Core_Model_Fl
     #[\Override]
     protected $_flagCode = 'catalogindex_kill';
 
-    /**
-     * @return bool
-     */
-    public function checkIsThisProcess()
+    public function checkIsThisProcess(): bool
     {
         return ($this->getFlagData() == getmypid());
     }

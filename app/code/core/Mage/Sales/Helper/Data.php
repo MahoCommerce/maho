@@ -26,7 +26,7 @@ class Mage_Sales_Helper_Data extends Mage_Core_Helper_Data
      * @param float $amount
      * @return $this
      */
-    public function checkQuoteAmount(Mage_Sales_Model_Quote $quote, $amount)
+    public function checkQuoteAmount(Mage_Sales_Model_Quote $quote, $amount): static
     {
         if (!$quote->getHasError() && ($amount >= self::MAXIMUM_AVAILABLE_NUMBER)) {
             $quote->setHasError(true);
@@ -41,9 +41,8 @@ class Mage_Sales_Helper_Data extends Mage_Core_Helper_Data
      * Check allow to send new order confirmation email
      *
      * @param mixed $store
-     * @return bool
      */
-    public function canSendNewOrderConfirmationEmail($store = null)
+    public function canSendNewOrderConfirmationEmail($store = null): bool
     {
         return Mage::getStoreConfigFlag(Mage_Sales_Model_Order::XML_PATH_EMAIL_ENABLED, $store);
     }
@@ -52,9 +51,8 @@ class Mage_Sales_Helper_Data extends Mage_Core_Helper_Data
      * Check allow to send new order email
      *
      * @param mixed $store
-     * @return bool
      */
-    public function canSendNewOrderEmail($store = null)
+    public function canSendNewOrderEmail($store = null): bool
     {
         return $this->canSendNewOrderConfirmationEmail($store);
     }
@@ -63,9 +61,8 @@ class Mage_Sales_Helper_Data extends Mage_Core_Helper_Data
      * Check allow to send order comment email
      *
      * @param mixed $store
-     * @return bool
      */
-    public function canSendOrderCommentEmail($store = null)
+    public function canSendOrderCommentEmail($store = null): bool
     {
         return Mage::getStoreConfigFlag(Mage_Sales_Model_Order::XML_PATH_UPDATE_EMAIL_ENABLED, $store);
     }
@@ -74,9 +71,8 @@ class Mage_Sales_Helper_Data extends Mage_Core_Helper_Data
      * Check allow to send new shipment email
      *
      * @param mixed $store
-     * @return bool
      */
-    public function canSendNewShipmentEmail($store = null)
+    public function canSendNewShipmentEmail($store = null): bool
     {
         return Mage::getStoreConfigFlag(Mage_Sales_Model_Order_Shipment::XML_PATH_EMAIL_ENABLED, $store);
     }
@@ -85,9 +81,8 @@ class Mage_Sales_Helper_Data extends Mage_Core_Helper_Data
      * Check allow to send shipment comment email
      *
      * @param mixed $store
-     * @return bool
      */
-    public function canSendShipmentCommentEmail($store = null)
+    public function canSendShipmentCommentEmail($store = null): bool
     {
         return Mage::getStoreConfigFlag(Mage_Sales_Model_Order_Shipment::XML_PATH_UPDATE_EMAIL_ENABLED, $store);
     }
@@ -96,9 +91,8 @@ class Mage_Sales_Helper_Data extends Mage_Core_Helper_Data
      * Check allow to send new invoice email
      *
      * @param mixed $store
-     * @return bool
      */
-    public function canSendNewInvoiceEmail($store = null)
+    public function canSendNewInvoiceEmail($store = null): bool
     {
         return Mage::getStoreConfigFlag(Mage_Sales_Model_Order_Invoice::XML_PATH_EMAIL_ENABLED, $store);
     }
@@ -107,9 +101,8 @@ class Mage_Sales_Helper_Data extends Mage_Core_Helper_Data
      * Check allow to send invoice comment email
      *
      * @param mixed $store
-     * @return bool
      */
-    public function canSendInvoiceCommentEmail($store = null)
+    public function canSendInvoiceCommentEmail($store = null): bool
     {
         return Mage::getStoreConfigFlag(Mage_Sales_Model_Order_Invoice::XML_PATH_UPDATE_EMAIL_ENABLED, $store);
     }
@@ -118,9 +111,8 @@ class Mage_Sales_Helper_Data extends Mage_Core_Helper_Data
      * Check allow to send new creditmemo email
      *
      * @param mixed $store
-     * @return bool
      */
-    public function canSendNewCreditmemoEmail($store = null)
+    public function canSendNewCreditmemoEmail($store = null): bool
     {
         return Mage::getStoreConfigFlag(Mage_Sales_Model_Order_Creditmemo::XML_PATH_EMAIL_ENABLED, $store);
     }
@@ -129,9 +121,8 @@ class Mage_Sales_Helper_Data extends Mage_Core_Helper_Data
      * Check allow to send creditmemo comment email
      *
      * @param mixed $store
-     * @return bool
      */
-    public function canSendCreditmemoCommentEmail($store = null)
+    public function canSendCreditmemoCommentEmail($store = null): bool
     {
         return Mage::getStoreConfigFlag(Mage_Sales_Model_Order_Creditmemo::XML_PATH_UPDATE_EMAIL_ENABLED, $store);
     }
@@ -139,16 +130,19 @@ class Mage_Sales_Helper_Data extends Mage_Core_Helper_Data
     /**
      * Get old field map
      *
-     * @param string $entityId
-     * @return array
+     * @return array<string, string> The new name of each old field name of $entityId
      */
-    public function getOldFieldMap($entityId)
+    public function getOldFieldMap(string $entityId): array
     {
         $node = Mage::getConfig()->getNode('global/sales/old_fields_map/' . $entityId);
         if ($node === false) {
             return [];
         }
-        return (array) $node;
+        $map = [];
+        foreach ($node->children() as $oldField => $newField) {
+            $map[$oldField] = (string) $newField;
+        }
+        return $map;
     }
 
     /**

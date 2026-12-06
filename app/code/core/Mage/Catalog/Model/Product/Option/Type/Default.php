@@ -11,8 +11,17 @@
 declare(strict_types=1);
 
 /**
- * @method array|int|string|null getUserValue()
- * @method $this setUserValue(array|int|string|null $value)
+ * One custom option of a cart or order item, as the option list of the item shows it (label, value, option_id).
+ * - value: the value to show
+ * - option_value: the value that the item stores, which the option type formats again
+ * @phpstan-type OptionInfo array{value: string|list<string>, option_value?: string, ...<array-key, string|int|bool|list<string>>}
+ * The custom options of a product, by option title. A title is an int key when it is numeric.
+ * - option_id: the ID of the option
+ * - values: the IDs of the values of a select option, by value title
+ * @phpstan-type ProductOptionMap array<int|string, array{option_id: int|string, values: array<int|string, int>}>
+ *
+ * @method array<int|string, mixed>|int|string|null getUserValue()
+ * @method $this setUserValue(array<int|string, mixed>|int|string|null $value)
  */
 class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
 {
@@ -31,9 +40,11 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
     protected $_product;
 
     /**
-     * @var    mixed
+     * The map of getProductOptions(), by product ID
+     *
+     * @var array<int, ProductOptionMap>
      */
-    protected $_productOptions = [];
+    protected array $_productOptions = [];
 
     /**
      * @var string|null
@@ -46,7 +57,7 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
      * @param Mage_Catalog_Model_Product_Option $option
      * @return $this
      */
-    public function setOption($option)
+    public function setOption($option): static
     {
         $this->_option = $option;
         return $this;
@@ -55,10 +66,9 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
     /**
      * Option Instance getter
      *
-     * @return Mage_Catalog_Model_Product_Option
      * @throws Mage_Core_Exception
      */
-    public function getOption()
+    public function getOption(): Mage_Catalog_Model_Product_Option
     {
         if ($this->_option instanceof Mage_Catalog_Model_Product_Option) {
             return $this->_option;
@@ -72,7 +82,7 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
      * @param Mage_Catalog_Model_Product $product
      * @return $this
      */
-    public function setProduct($product)
+    public function setProduct($product): static
     {
         $this->_product = $product;
         return $this;
@@ -82,9 +92,8 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
      * Product Instance getter
      *
      * @throws Mage_Core_Exception
-     * @return Mage_Catalog_Model_Product
      */
-    public function getProduct()
+    public function getProduct(): Mage_Catalog_Model_Product
     {
         if ($this->_product instanceof Mage_Catalog_Model_Product) {
             return $this->_product;
@@ -94,10 +103,8 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
 
     /**
      * Getter for Configuration Item Option
-     *
-     * @return Mage_Catalog_Model_Product_Configuration_Item_Option_Interface
      */
-    public function getConfigurationItemOption()
+    public function getConfigurationItemOption(): Mage_Catalog_Model_Product_Configuration_Item_Option_Interface
     {
         if ($this->_getData('configuration_item_option') instanceof Mage_Catalog_Model_Product_Configuration_Item_Option_Interface) {
             return $this->_getData('configuration_item_option');
@@ -113,10 +120,8 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
 
     /**
      * Getter for Configuration Item
-     *
-     * @return Mage_Catalog_Model_Product_Configuration_Item_Interface
      */
-    public function getConfigurationItem()
+    public function getConfigurationItem(): Mage_Catalog_Model_Product_Configuration_Item_Interface
     {
         if ($this->_getData('configuration_item') instanceof Mage_Catalog_Model_Product_Configuration_Item_Interface) {
             return $this->_getData('configuration_item');
@@ -132,10 +137,8 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
 
     /**
      * Getter for Buy Request
-     *
-     * @return \Maho\DataObject
      */
-    public function getRequest()
+    public function getRequest(): \Maho\DataObject
     {
         if ($this->_getData('request') instanceof \Maho\DataObject) {
             return $this->_getData('request');
@@ -155,13 +158,12 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
     }
 
     /**
-     * Validate user input for option
+     * Validate user input for option. $values holds the options of the buy request, by option ID, as the client
+     * sent them.
      *
      * @throws Mage_Core_Exception
-     * @param array $values All product option values, i.e. array (option_id => mixed, option_id => mixed...)
-     * @return $this
      */
-    public function validateUserValue($values)
+    public function validateUserValue(mixed $values): static
     {
         Mage::getSingleton('checkout/session')->setUseNotice(false);
 
@@ -179,10 +181,8 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
 
     /**
      * Check skip required option validation
-     *
-     * @return bool
      */
-    public function getSkipCheckRequiredOption()
+    public function getSkipCheckRequiredOption(): bool
     {
         return $this->getProduct()->getSkipCheckRequiredOption()
             || $this->getProcessMode() == Mage_Catalog_Model_Product_Type_Abstract::PROCESS_MODE_LITE;
@@ -204,10 +204,8 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
 
     /**
      * Flag to indicate that custom option has own customized output (blocks, native html etc.)
-     *
-     * @return bool
      */
-    public function isCustomizedView()
+    public function isCustomizedView(): bool
     {
         return false;
     }
@@ -226,12 +224,12 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
     /**
      * Return option html
      *
-     * @param array $optionInfo
-     * @return string|array
+     * @param OptionInfo $optionInfo
+     * @return string|list<string>
      */
-    public function getCustomizedView($optionInfo)
+    public function getCustomizedView(array $optionInfo): string|array
     {
-        return $optionInfo['value'] ?? $optionInfo;
+        return $optionInfo['value'];
     }
 
     /**
@@ -260,11 +258,9 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
     /**
      * Parse user input value and return cart prepared value, i.e. "one, two" => "1,2"
      *
-     * @param string $optionValue
-     * @param array $productOptionValues Values for product option
-     * @return string|null
+     * @param array<int|string, int> $productOptionValues The value IDs of the product option, by value title
      */
-    public function parseOptionValue($optionValue, $productOptionValues)
+    public function parseOptionValue(string $optionValue, array $productOptionValues): ?string
     {
         return $optionValue;
     }
@@ -311,27 +307,29 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
     }
 
     /**
-     * Return value => key all product options (using for parsing)
+     * Return the option ID and the value IDs of each custom option of the product, by option title. The value IDs
+     * are by value title.
      *
-     * @return array Array of Product custom options, reversing option values and option ids
+     * @return ProductOptionMap
      */
-    public function getProductOptions()
+    public function getProductOptions(): array
     {
-        if (!isset($this->_productOptions[$this->getProduct()->getId()])) {
+        $productId = (int) $this->getProduct()->getId();
+        if (!isset($this->_productOptions[$productId])) {
             foreach ($this->getProduct()->getOptions() as $option) {
-                $this->_productOptions[$this->getProduct()->getId()][$option->getTitle()] = ['option_id' => $option->getId()];
+                $optionValues = [];
                 if ($option->getGroupByType() == Mage_Catalog_Model_Product_Option::OPTION_GROUP_SELECT) {
-                    $optionValues = [];
                     foreach ($option->getValues() as $value) {
-                        $optionValues[$value->getTitle()] = $value->getId();
+                        $optionValues[$value->getTitle()] = (int) $value->getId();
                     }
-                    $this->_productOptions[$this->getProduct()->getId()][$option->getTitle()]['values'] = $optionValues;
-                } else {
-                    $this->_productOptions[$this->getProduct()->getId()][$option->getTitle()]['values'] = [];
                 }
+                $this->_productOptions[$productId][$option->getTitle()] = [
+                    'option_id' => $option->getId(),
+                    'values' => $optionValues,
+                ];
             }
         }
-        return $this->_productOptions[$this->getProduct()->getId()] ?? [];
+        return $this->_productOptions[$productId] ?? [];
     }
 
     /**

@@ -18,10 +18,8 @@ class Mage_Catalog_Model_Api2_Product_Website_Validator_Admin_Website extends Ma
      * If fails validation, then this method returns false, and
      * getErrors() will return an array of errors that explain why the
      * validation failed.
-     *
-     * @return bool
      */
-    public function isValidDataForWebsiteAssignmentToProduct(Mage_Catalog_Model_Product $product, array $data)
+    public function isValidDataForWebsiteAssignmentToProduct(Mage_Catalog_Model_Product $product, array $data): bool
     {
         // Validate website id
         if (!isset($data['website_id']) || !is_numeric($data['website_id'])) {
@@ -59,9 +57,8 @@ class Mage_Catalog_Model_Api2_Product_Website_Validator_Admin_Website extends Ma
      * @param Mage_Catalog_Model_Product $product
      * @param Mage_Core_Model_Website $website
      * @param array $data
-     * @return \Mage_Catalog_Model_Api2_Product_Website_Validator_Admin_Website
      */
-    protected function _addErrorsIfCopyToStoresDataIsNotValid($product, $website, $data)
+    protected function _addErrorsIfCopyToStoresDataIsNotValid($product, $website, $data): static
     {
         if (isset($data['copy_to_stores'])) {
             foreach ($data['copy_to_stores'] as $storeData) {
@@ -78,9 +75,8 @@ class Mage_Catalog_Model_Api2_Product_Website_Validator_Admin_Website extends Ma
      * @param Mage_Catalog_Model_Product $product
      * @param Mage_Core_Model_Website $website
      * @param array $storeData
-     * @return \Mage_Catalog_Model_Api2_Product_Website_Validator_Admin_Website
      */
-    protected function _checkStoreFrom($product, $website, $storeData)
+    protected function _checkStoreFrom($product, $website, $storeData): static
     {
         if (!isset($storeData['store_from']) || !is_numeric($storeData['store_from'])) {
             $this->_addError(sprintf(
@@ -115,9 +111,8 @@ class Mage_Catalog_Model_Api2_Product_Website_Validator_Admin_Website extends Ma
      *
      * @param Mage_Core_Model_Website $website
      * @param array $storeData
-     * @return \Mage_Catalog_Model_Api2_Product_Website_Validator_Admin_Website
      */
-    protected function _checkStoreTo($website, $storeData)
+    protected function _checkStoreTo($website, $storeData): static
     {
         if (!isset($storeData['store_to']) || !is_numeric($storeData['store_to'])) {
             $this->_addError(sprintf(
@@ -152,10 +147,8 @@ class Mage_Catalog_Model_Api2_Product_Website_Validator_Admin_Website extends Ma
      * If fails validation, then this method returns false, and
      * getErrors() will return an array of errors that explain why the
      * validation failed.
-     *
-     * @return bool
      */
-    public function isWebsiteAssignedToProduct(Mage_Core_Model_Website $website, Mage_Catalog_Model_Product $product)
+    public function isWebsiteAssignedToProduct(Mage_Core_Model_Website $website, Mage_Catalog_Model_Product $product): bool
     {
         if (!in_array($website->getId(), $product->getWebsiteIds())) {
             $this->_addError(sprintf(

@@ -39,11 +39,15 @@ class Mage_Tax_Model_Resource_Class_Collection extends Mage_Core_Model_Resource_
     /**
      * Retrieve option hash
      *
-     * @return array
+     * @return array<int, ?string>
      */
     #[\Override]
-    public function toOptionHash()
+    public function toOptionHash(): array
     {
-        return $this->_toOptionHash('class_id', 'class_name');
+        $hash = [];
+        foreach ($this as $class) {
+            $hash[(int) $class->getId()] = $class->getClassName();
+        }
+        return $hash;
     }
 }

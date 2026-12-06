@@ -8,14 +8,17 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * @phpstan-import-type ElementConfig from \Maho\Data\Form\Element\AbstractElement
+ */
 class Mage_Adminhtml_Block_Customer_Form_Element_File extends \Maho\Data\Form\Element\AbstractElement
 {
     /**
      * Initialize Form Element
      *
-     * @param array $attributes
+     * @param ElementConfig $attributes
      */
-    public function __construct($attributes = [])
+    public function __construct(array $attributes = [])
     {
         parent::__construct($attributes);
         $this->setType('file');
@@ -23,11 +26,9 @@ class Mage_Adminhtml_Block_Customer_Form_Element_File extends \Maho\Data\Form\El
 
     /**
      * Return Form Element HTML
-     *
-     * @return string
      */
     #[\Override]
-    public function getElementHtml()
+    public function getElementHtml(): string
     {
         $this->addClass('input-file');
         if ($this->getRequired()) {
@@ -49,10 +50,8 @@ class Mage_Adminhtml_Block_Customer_Form_Element_File extends \Maho\Data\Form\El
 
     /**
      * Return Delete File CheckBox HTML
-     *
-     * @return string
      */
-    protected function _getDeleteCheckboxHtml()
+    protected function _getDeleteCheckboxHtml(): string
     {
         $html = '';
         if ($this->getValue() && !$this->getRequired() && !is_array($this->getValue())) {
@@ -82,10 +81,8 @@ class Mage_Adminhtml_Block_Customer_Form_Element_File extends \Maho\Data\Form\El
 
     /**
      * Return Delete CheckBox SPAN Class name
-     *
-     * @return string
      */
-    protected function _getDeleteCheckboxSpanClass()
+    protected function _getDeleteCheckboxSpanClass(): string
     {
         return 'delete-file';
     }
@@ -102,10 +99,8 @@ class Mage_Adminhtml_Block_Customer_Form_Element_File extends \Maho\Data\Form\El
 
     /**
      * Return File preview link HTML
-     *
-     * @return string
      */
-    protected function _getPreviewHtml()
+    protected function _getPreviewHtml(): string
     {
         $html = '';
         if ($this->getValue() && !is_array($this->getValue())) {
@@ -126,10 +121,8 @@ class Mage_Adminhtml_Block_Customer_Form_Element_File extends \Maho\Data\Form\El
 
     /**
      * Return Hidden element with current value
-     *
-     * @return string
      */
-    protected function _getHiddenInput()
+    protected function _getHiddenInput(): string
     {
         return $this->_drawElementHtml('input', [
             'type'  => 'hidden',
@@ -144,7 +137,7 @@ class Mage_Adminhtml_Block_Customer_Form_Element_File extends \Maho\Data\Form\El
      *
      * @return string|false
      */
-    protected function _getPreviewUrl()
+    protected function _getPreviewUrl(): string|false
     {
         return Mage::helper('adminhtml')->getUrl('adminhtml/customer/viewfile', [
             'file'      => Mage::helper('core')->urlEncode($this->getValue()),
@@ -154,11 +147,9 @@ class Mage_Adminhtml_Block_Customer_Form_Element_File extends \Maho\Data\Form\El
     /**
      * Return Element HTML
      *
-     * @param string $element
-     * @param bool $closed
-     * @return string
+     * @param array<string, string|int|false> $attributes
      */
-    protected function _drawElementHtml($element, array $attributes, $closed = true)
+    protected function _drawElementHtml(string $element, array $attributes, bool $closed = true): string
     {
         $parts = [];
         foreach ($attributes as $k => $v) {

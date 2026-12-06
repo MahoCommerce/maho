@@ -8,6 +8,9 @@
  * @package Mage_ImportExport
  */
 
+/**
+ * @phpstan-import-type ExportRow from Mage_ImportExport_Model_Export_Adapter_Abstract
+ */
 class Mage_ImportExport_Model_Export_Adapter_Csv extends Mage_ImportExport_Model_Export_Adapter_Abstract
 {
     /** config string for escaping export */
@@ -58,11 +61,9 @@ class Mage_ImportExport_Model_Export_Adapter_Csv extends Mage_ImportExport_Model
 
     /**
      * Method called as last step of object instance creation. Can be overridden in child classes.
-     *
-     * @return Mage_ImportExport_Model_Export_Adapter_Abstract
      */
     #[\Override]
-    protected function _init()
+    protected function _init(): static
     {
         $this->_fileHandler = fopen($this->_destination, 'w');
         return $this;
@@ -70,22 +71,18 @@ class Mage_ImportExport_Model_Export_Adapter_Csv extends Mage_ImportExport_Model
 
     /**
      * MIME-type for 'Content-Type' header.
-     *
-     * @return string
      */
     #[\Override]
-    public function getContentType()
+    public function getContentType(): string
     {
         return 'text/csv';
     }
 
     /**
      * Return file extension for downloading.
-     *
-     * @return string
      */
     #[\Override]
-    public function getFileExtension()
+    public function getFileExtension(): string
     {
         return 'csv';
     }
@@ -93,11 +90,11 @@ class Mage_ImportExport_Model_Export_Adapter_Csv extends Mage_ImportExport_Model
     /**
      * Write row data to source file.
      *
+     * @param ExportRow $rowData
      * @throws Exception
-     * @return Mage_ImportExport_Model_Export_Adapter_Abstract
      */
     #[\Override]
-    public function writeRow(array $rowData)
+    public function writeRow(array $rowData): static
     {
         if ($this->_headerCols === null) {
             $this->setHeaderCols(array_keys($rowData));

@@ -17,7 +17,7 @@ class Mage_Adminhtml_Model_System_Config_Backend_Passwordlength extends Mage_Cor
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         if ((int) $this->getValue() < Mage_Core_Model_App::ABSOLUTE_MIN_PASSWORD_LENGTH) {
             Mage::throwException(Mage::helper('adminhtml')

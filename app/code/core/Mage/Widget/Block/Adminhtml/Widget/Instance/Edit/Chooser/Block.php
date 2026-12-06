@@ -27,19 +27,21 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Block extends Mag
      */
     protected $_layoutHandleUpdatesXml = null;
 
+    /** @var list<string> */
     protected array $_layoutHandle = [];
 
+    /** @var array<int|string, string|array{value: string, label: string}> the labels of the blocks by block name, after a first empty option */
     protected array $_blocks = [];
 
+    /** @var list<string> */
     protected array $_allowedBlocks = [];
 
     /**
      * Setter
      *
-     * @param array $allowedBlocks
-     * @return $this
+     * @param list<string> $allowedBlocks
      */
-    public function setAllowedBlocks($allowedBlocks)
+    public function setAllowedBlocks(array $allowedBlocks): static
     {
         $this->_allowedBlocks = $allowedBlocks;
         return $this;
@@ -51,7 +53,7 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Block extends Mag
      * @param string $block
      * @return $this
      */
-    public function addAllowedBlock($block)
+    public function addAllowedBlock($block): static
     {
         $this->_allowedBlocks[] = $block;
         return $this;
@@ -60,9 +62,9 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Block extends Mag
     /**
      * Getter
      *
-     * @return array
+     * @return list<string>
      */
-    public function getAllowedBlocks()
+    public function getAllowedBlocks(): array
     {
         return $this->_allowedBlocks;
     }
@@ -71,24 +73,23 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Block extends Mag
      * Setter
      * If string given exlopde to array by ',' delimiter
      *
-     * @param string|array $layoutHandle
-     * @return $this
+     * @param string|list<string> $layoutHandle
      */
-    public function setLayoutHandle($layoutHandle)
+    public function setLayoutHandle(string|array $layoutHandle): static
     {
         if (is_string($layoutHandle)) {
             $layoutHandle = explode(',', $layoutHandle);
         }
-        $this->_layoutHandle = array_merge(['default'], (array) $layoutHandle);
+        $this->_layoutHandle = array_merge(['default'], $layoutHandle);
         return $this;
     }
 
     /**
      * Getter
      *
-     * @return array
+     * @return list<string>
      */
-    public function getLayoutHandle()
+    public function getLayoutHandle(): array
     {
         return $this->_layoutHandle;
     }
@@ -135,11 +136,9 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Block extends Mag
 
     /**
      * Prepare html output
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         $selectBlock = $this->getLayout()->createBlock('core/html_select')
             ->setName('block')
@@ -154,9 +153,9 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Block extends Mag
     /**
      * Retrieve blocks array
      *
-     * @return array
+     * @return array<int|string, string|array{value: string, label: string}> the labels of the blocks by block name, after a first empty option
      */
-    public function getBlocks()
+    public function getBlocks(): array
     {
         if (empty($this->_blocks)) {
             $update = Mage::getModel('core/layout')->getUpdate();
@@ -225,9 +224,8 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Block extends Mag
      * Check whether given block match allowed block types
      *
      * @param Mage_Core_Model_Layout_Element $block
-     * @return bool
      */
-    protected function _filterBlock($block)
+    protected function _filterBlock($block): bool
     {
         if (!$this->getAllowedBlocks()) {
             return true;

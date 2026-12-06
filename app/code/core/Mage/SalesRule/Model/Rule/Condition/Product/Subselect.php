@@ -25,12 +25,11 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Subselect extends Mage_SalesRu
     }
 
     /**
-     * @param array $arr
+     * @param array<string, mixed> $arr
      * @param string $key
-     * @return $this
      */
     #[\Override]
-    public function loadArray($arr, $key = 'conditions')
+    public function loadArray($arr, $key = 'conditions'): static
     {
         $this->setAttribute($arr['attribute']);
         $this->setOperator($arr['operator']);
@@ -41,10 +40,9 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Subselect extends Mage_SalesRu
     /**
      * @param string $containerKey
      * @param string $itemKey
-     * @return string
      */
     #[\Override]
-    public function asXml($containerKey = 'conditions', $itemKey = 'condition')
+    public function asXml($containerKey = 'conditions', $itemKey = 'condition'): string
     {
         return '<attribute>' . $this->getAttribute() . '</attribute>'
             . '<operator>' . $this->getOperator() . '</operator>'
@@ -55,7 +53,7 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Subselect extends Mage_SalesRu
      * @return $this
      */
     #[\Override]
-    public function loadAttributeOptions()
+    public function loadAttributeOptions(): static
     {
         $this->setAttributeOption([
             'qty'  => Mage::helper('salesrule')->__('total quantity'),
@@ -68,7 +66,7 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Subselect extends Mage_SalesRu
      * @return $this
      */
     #[\Override]
-    public function loadValueOptions()
+    public function loadValueOptions(): static
     {
         return $this;
     }
@@ -77,7 +75,7 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Subselect extends Mage_SalesRu
      * @return $this
      */
     #[\Override]
-    public function loadOperatorOptions()
+    public function loadOperatorOptions(): static
     {
         $this->setOperatorOption([
             '=='  => static::$translate ? Mage::helper('rule')->__('is') : 'is',
@@ -92,20 +90,14 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Subselect extends Mage_SalesRu
         return $this;
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getValueElementType()
+    public function getValueElementType(): string
     {
         return 'text';
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function asHtml()
+    public function asHtml(): string
     {
         $html = $this->getTypeElement()->getHtml()
         . Mage::helper('salesrule')->__('If %s %s %s for a subselection of items in cart matching %s of these conditions:', $this->getAttributeElement()->getHtml(), $this->getOperatorElement()->getHtml(), $this->getValueElement()->getHtml(), $this->getAggregatorElement()->getHtml());
@@ -139,6 +131,9 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Subselect extends Mage_SalesRu
         return $this->validateAttribute($total);
     }
 
+    /**
+     * @param array<string, string>|null $value
+     */
     public function setAttributeOption(?array $value): static
     {
         return $this->setData('attribute_option', $value);

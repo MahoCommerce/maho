@@ -14,9 +14,8 @@ abstract class Mage_Sales_Controller_Abstract extends Mage_Core_Controller_Front
      * Check order view availability
      *
      * @param   Mage_Sales_Model_Order $order
-     * @return  bool
      */
-    protected function _canViewOrder($order)
+    protected function _canViewOrder($order): bool
     {
         return Mage::getService('sales/order')->isVisibleToCustomer($order, (int) Mage::getSingleton('customer/session')->getCustomerId());
     }
@@ -44,9 +43,8 @@ abstract class Mage_Sales_Controller_Abstract extends Mage_Core_Controller_Front
      * Try to load valid order by order_id and register it
      *
      * @param int $orderId
-     * @return bool
      */
-    protected function _loadValidOrder($orderId = null)
+    protected function _loadValidOrder($orderId = null): bool
     {
         $orderId ??= (int) $this->getRequest()->getParam('order_id');
         if (!$orderId) {

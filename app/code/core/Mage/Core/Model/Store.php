@@ -128,9 +128,9 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
     /**
      * Store configuration cache
      *
-     * @var array|null
+     * @var array<string, mixed>|null the configuration values, by configuration path
      */
-    protected $_configCache = null;
+    protected ?array $_configCache = null;
 
     /**
      * Config paths that this store read, whose value is or contains a value with an encrypted backend model.
@@ -143,30 +143,30 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
     /**
      * Base nodes of store configuration cache
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_configCacheBaseNodes = [];
+    protected array $_configCacheBaseNodes = [];
 
     /**
      * Directory cache
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected $_dirCache = [];
+    protected array $_dirCache = [];
 
     /**
      * URL cache
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected $_urlCache = [];
+    protected array $_urlCache = [];
 
     /**
      * Base URL cache
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected $_baseUrlCache = [];
+    protected array $_baseUrlCache = [];
 
     /**
      * Session entity
@@ -196,10 +196,8 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Readonly flag
-     *
-     * @var bool
      */
-    private $_isReadOnly = false;
+    private bool $_isReadOnly = false;
 
     /**
      * Initialize object
@@ -249,7 +247,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      * @param   string $code
      * @return  $this
      */
-    public function loadConfig($code)
+    public function loadConfig($code): static
     {
         if (is_numeric($code)) {
             foreach (Mage::getConfig()->getNode()->stores->children() as $storeCode => $store) {
@@ -307,9 +305,10 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Get the basic configuration nodes for this store view
-     * @return array
+     *
+     * @return array<string, mixed> the configuration values, by configuration path
      */
-    public function getConfigCache()
+    public function getConfigCache(): array
     {
         $data = [];
 
@@ -322,10 +321,10 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Sets the internal configuration cache for this store view
-     * @param array $data
-     * @return $this
+     *
+     * @param array<string, mixed> $data
      */
-    public function setConfigCache($data)
+    public function setConfigCache(array $data): static
     {
         $this->_configCache = $data;
         return $this;
@@ -340,7 +339,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      * @param mixed $value
      * @return $this
      */
-    public function setConfig($path, $value)
+    public function setConfig($path, $value): static
     {
         if (isset($this->_configCache[$path])) {
             $this->_configCache[$path] = $value;
@@ -366,9 +365,6 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      */
     public function getWebsite()
     {
-        if (is_null($this->getWebsiteId())) {
-            return false;
-        }
         $this->_website ??= Mage::app()->getWebsite($this->getWebsiteId());
         return $this->_website;
     }
@@ -472,10 +468,8 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve default base path
-     *
-     * @return string
      */
-    public function getDefaultBasePath()
+    public function getDefaultBasePath(): string
     {
         if (!isset($_SERVER['SCRIPT_NAME'])) {
             return '/';
@@ -486,11 +480,9 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
     /**
      * Retrieve url using store configuration specific
      *
-     * @param   string $route
-     * @param   array $params
-     * @return  string
+     * @param array<string, mixed> $params
      */
-    public function getUrl($route = '', $params = [])
+    public function getUrl(?string $route = '', array $params = []): string
     {
         /** @var Mage_Core_Model_Url $url */
         $url = Mage::getModel('core/url')
@@ -579,10 +571,8 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      * frontName (configured via admin/base_path or use_custom_admin_path) at the
      * routing layer, not with the store code. Adding the admin store's code on
      * top would produce doubled URLs like /admin/admin/index/index/.
-     *
-     * @return bool
      */
-    public function getStoreInUrl()
+    public function getStoreInUrl(): bool
     {
         if (!Mage::isInstalled() || $this->isAdmin()) {
             return false;
@@ -592,11 +582,9 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Get store identifier
-     *
-     * @return int|null
      */
     #[\Override]
-    public function getId()
+    public function getId(): ?int
     {
         $storeId = $this->_getData('store_id');
         return is_null($storeId) ? null : (int) $storeId;
@@ -604,10 +592,8 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Check if store is admin store
-     *
-     * @return bool
      */
-    public function isAdmin()
+    public function isAdmin(): bool
     {
         return $this->getId() == Mage_Core_Model_App::ADMIN_STORE_ID;
     }
@@ -640,10 +626,8 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve store base currency code
-     *
-     * @return string
      */
-    public function getBaseCurrencyCode()
+    public function getBaseCurrencyCode(): string
     {
         $configValue = $this->getConfig(self::XML_PATH_PRICE_SCOPE);
         if ($configValue == self::PRICE_SCOPE_GLOBAL) {
@@ -677,10 +661,8 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Get default store currency code
-     *
-     * @return string
      */
-    public function getDefaultCurrencyCode()
+    public function getDefaultCurrencyCode(): string
     {
         return $this->_normalizeCurrencyCode((string) $this->getConfig(Mage_Directory_Model_Currency::XML_PATH_CURRENCY_DEFAULT));
     }
@@ -710,7 +692,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      * @param   string $code
      * @return  $this
      */
-    public function setCurrentCurrencyCode($code)
+    public function setCurrentCurrencyCode($code): static
     {
         $code = $this->_normalizeCurrencyCode((string) $code);
         if (in_array($code, $this->getAvailableCurrencyCodes())) {
@@ -846,10 +828,9 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      * If base currency is not allowed in current website config scope,
      * then it can be disabled with $skipBaseNotAllowed
      *
-     * @param bool $skipBaseNotAllowed
-     * @return array
+     * @return array<int, string>
      */
-    public function getAvailableCurrencyCodes($skipBaseNotAllowed = false)
+    public function getAvailableCurrencyCodes(bool $skipBaseNotAllowed = false): array
     {
         $codes = $this->getData('available_currency_codes');
         if (is_null($codes)) {
@@ -966,9 +947,8 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      * Round price
      *
      * @param mixed $price
-     * @return double
      */
-    public function roundPrice($price)
+    public function roundPrice($price): float
     {
         return round((float) $price, 2);
     }
@@ -1010,10 +990,8 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve root category identifier
-     *
-     * @return int
      */
-    public function getRootCategoryId()
+    public function getRootCategoryId(): int
     {
         if (!$this->getGroup()) {
             return 0;
@@ -1038,29 +1016,22 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      */
     public function getGroup()
     {
-        if (is_null($this->getGroupId())) {
-            return false;
-        }
         $this->_group ??= Mage::getModel('core/store_group')->load($this->getGroupId());
         return $this->_group;
     }
 
     /**
      * Retrieve website identifier
-     *
-     * @return int
      */
-    public function getWebsiteId()
+    public function getWebsiteId(): int
     {
         return (int) $this->_getData('website_id');
     }
 
     /**
      * Retrieve group identifier
-     *
-     * @return int
      */
-    public function getGroupId()
+    public function getGroupId(): int
     {
         return (int) $this->_getData('group_id');
     }
@@ -1077,10 +1048,8 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Check if store can be deleted
-     *
-     * @return bool
      */
-    public function isCanDelete()
+    public function isCanDelete(): bool
     {
         if (!$this->getId()) {
             return false;
@@ -1093,9 +1062,8 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      * Retrieve current url for store
      *
      * @param bool|string $fromStore
-     * @return string
      */
-    public function getCurrentUrl($fromStore = true)
+    public function getCurrentUrl($fromStore = true): string
     {
         $requestString = Mage::getSingleton('core/url')->escape(
             ltrim(Mage::app()->getRequest()->getRequestString(), '/'),
@@ -1167,7 +1135,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _afterDelete()
+    protected function _afterDelete(): static
     {
         parent::_afterDelete();
         Mage::getConfig()->removeCache();
@@ -1180,7 +1148,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _afterDeleteCommit()
+    protected function _afterDeleteCommit(): static
     {
         parent::_afterDeleteCommit();
         Mage::getSingleton('index/indexer')->indexEvents(self::ENTITY, Mage_Index_Model_Event::TYPE_DELETE);
@@ -1192,7 +1160,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function resetConfig()
+    public function resetConfig(): static
     {
         Mage::getConfig()->reinit();
         $this->_dirCache        = [];
@@ -1207,9 +1175,8 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      * Get/Set isReadOnly flag
      *
      * @param bool $value
-     * @return bool
      */
-    public function isReadOnly($value = null)
+    public function isReadOnly($value = null): bool
     {
         if ($value !== null) {
             $this->_isReadOnly = (bool) $value;

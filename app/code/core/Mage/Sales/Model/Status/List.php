@@ -1,6 +1,7 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2019-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -12,15 +13,18 @@ declare(strict_types=1);
  * Service model for managing statuses information. Statuses are just records with code, message and any
  * additional data. The model helps to keep track and manipulate statuses, that different modules want to set
  * to owner object of this model.
+ *
+ * @phpstan-type StatusItem array{origin: string|null, code: int|null, message: string|null, additionalData: \Maho\DataObject|null}
+ * @phpstan-type StatusParams array{origin?: string|null, code?: int|null, message?: string|null}
  */
 class Mage_Sales_Model_Status_List
 {
     /**
      * Status information entities
      *
-     * @var array
+     * @var list<StatusItem>
      */
-    protected $_items = [];
+    protected array $_items = [];
 
     /**
      * Adds status information to the list of items.
@@ -31,7 +35,7 @@ class Mage_Sales_Model_Status_List
      * @param \Maho\DataObject|null $additionalData Any additional data, that caller would like to store
      * @return $this
      */
-    public function addItem($origin = null, $code = null, $message = null, $additionalData = null)
+    public function addItem($origin = null, $code = null, $message = null, $additionalData = null): static
     {
         $this->_items[] = [
             'origin' => $origin,
@@ -45,9 +49,9 @@ class Mage_Sales_Model_Status_List
     /**
      * Retrieves all items
      *
-     * @return array
+     * @return list<StatusItem>
      */
-    public function getItems()
+    public function getItems(): array
     {
         return $this->_items;
     }
@@ -58,10 +62,10 @@ class Mage_Sales_Model_Status_List
      * $params can have following keys (if not set - then any item is good for this key):
      *   'origin', 'code', 'message'
      *
-     * @param array $params
-     * @return array
+     * @param StatusParams $params
+     * @return list<StatusItem>
      */
-    public function removeItemsByParams($params)
+    public function removeItemsByParams(array $params): array
     {
         $items = $this->getItems();
         if (!$items) {
@@ -93,14 +97,11 @@ class Mage_Sales_Model_Status_List
      * Removes items at mentioned index/indexes.
      * Returns items removed.
      *
-     * @param int|array $indexes
-     * @return array
+     * @param list<int> $indexes
+     * @return list<StatusItem>
      */
-    public function removeItems($indexes)
+    public function removeItems(array $indexes): array
     {
-        if (!is_array($indexes)) {
-            $indexes = [$indexes];
-        }
         if (!$indexes) {
             return [];
         }
@@ -129,7 +130,7 @@ class Mage_Sales_Model_Status_List
      *
      * @return $this
      */
-    public function clear()
+    public function clear(): static
     {
         $this->_items = [];
         return $this;

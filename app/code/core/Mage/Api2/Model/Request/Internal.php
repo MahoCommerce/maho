@@ -48,7 +48,7 @@ class Mage_Api2_Model_Request_Internal extends Mage_Api2_Model_Request
      * @param array $data
      * @return Mage_Api2_Model_Request
      */
-    public function setBodyParams($data)
+    public function setBodyParams($data): static
     {
         $this->_bodyParams = $data;
         return $this;
@@ -60,7 +60,7 @@ class Mage_Api2_Model_Request_Internal extends Mage_Api2_Model_Request
      * @param string $method
      * @return $this
      */
-    public function setMethod($method)
+    public function setMethod($method): static
     {
         $availableMethod = ['GET', 'POST', 'PUT', 'DELETE'];
         if (in_array($method, $availableMethod)) {

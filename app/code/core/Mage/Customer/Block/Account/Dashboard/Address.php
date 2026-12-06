@@ -1,6 +1,7 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -43,26 +44,17 @@ class Mage_Customer_Block_Account_Dashboard_Address extends Mage_Core_Block_Temp
         return Mage::helper('customer')->__('You have not set a default billing address.');
     }
 
-    /**
-     * @return string
-     */
-    public function getPrimaryShippingAddressEditUrl()
+    public function getPrimaryShippingAddressEditUrl(): string
     {
         return Mage::getUrl('customer/address/edit', ['id' => $this->getCustomer()->getDefaultShipping()]);
     }
 
-    /**
-     * @return string
-     */
-    public function getPrimaryBillingAddressEditUrl()
+    public function getPrimaryBillingAddressEditUrl(): string
     {
         return Mage::getUrl('customer/address/edit', ['id' => $this->getCustomer()->getDefaultBilling()]);
     }
 
-    /**
-     * @return string
-     */
-    public function getAddressBookUrl()
+    public function getAddressBookUrl(): string
     {
         return $this->getUrl('customer/address/');
     }

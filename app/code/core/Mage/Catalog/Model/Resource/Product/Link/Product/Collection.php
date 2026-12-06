@@ -8,6 +8,9 @@
  * @package Mage_Catalog
  */
 
+/**
+ * @phpstan-import-type SqlCondition from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_Catalog_Model_Resource_Product_Collection
 {
     /**
@@ -63,7 +66,7 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
      *
      * @return $this
      */
-    public function setLinkModel(Mage_Catalog_Model_Product_Link $linkModel)
+    public function setLinkModel(Mage_Catalog_Model_Product_Link $linkModel): static
     {
         $this->_linkModel = $linkModel;
         if ($linkModel->getLinkTypeId()) {
@@ -77,7 +80,7 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
      *
      * @return $this
      */
-    public function setIsStrongMode()
+    public function setIsStrongMode(): static
     {
         $this->_isStrongMode = true;
         return $this;
@@ -98,7 +101,7 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
      *
      * @return $this
      */
-    public function setProduct(Mage_Catalog_Model_Product $product)
+    public function setProduct(Mage_Catalog_Model_Product $product): static
     {
         $this->_product = $product;
         if ($product->getId()) {
@@ -121,15 +124,11 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
     /**
      * Exclude products from filter
      *
-     * @param array $products
-     * @return $this
+     * @param array<int> $products the IDs of the products to exclude
      */
-    public function addExcludeProductFilter($products)
+    public function addExcludeProductFilter(array $products): static
     {
         if (!empty($products)) {
-            if (!is_array($products)) {
-                $products = [$products];
-            }
             $this->_hasLinkFilter = true;
             $this->getSelect()->where('links.linked_product_id NOT IN (?)', $products);
         }
@@ -139,10 +138,9 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
     /**
      * Add products to filter
      *
-     * @param array|int|string $products
-     * @return $this
+     * @param int|array<int> $products the product ID or a list of product IDs
      */
-    public function addProductFilter($products)
+    public function addProductFilter(int|array $products): static
     {
         if (!empty($products)) {
             if (!is_array($products)) {
@@ -160,7 +158,7 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
      *
      * @return $this
      */
-    public function setRandomOrder()
+    public function setRandomOrder(): static
     {
         $this->getSelect()->orderRand('main_table.entity_id');
         return $this;
@@ -172,7 +170,7 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
      * @param string $groupBy Kept for backward compatibility, now ignored
      * @return $this
      */
-    public function setGroupBy($groupBy = 'e.entity_id')
+    public function setGroupBy($groupBy = 'e.entity_id'): static
     {
         $this->getSelect()->distinct(true);
         return $this;
@@ -195,7 +193,7 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
      *
      * @return $this
      */
-    protected function _joinLinks()
+    protected function _joinLinks(): static
     {
         $select  = $this->getSelect();
         $adapter = $select->getAdapter();
@@ -234,7 +232,7 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
      * @param string $dir sort type asc|desc
      * @return $this
      */
-    public function setPositionOrder($dir = self::SORT_ORDER_ASC)
+    public function setPositionOrder($dir = self::SORT_ORDER_ASC): static
     {
         if ($this->_hasLinkFilter) {
             $this->getSelect()->order('position ' . $dir);
@@ -248,7 +246,7 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
      * @param string $dir sort type asc|desc
      * @return $this
      */
-    public function setAttributeSetIdOrder($dir = self::SORT_ORDER_ASC)
+    public function setAttributeSetIdOrder($dir = self::SORT_ORDER_ASC): static
     {
         $this->getSelect()
             ->joinLeft(
@@ -265,10 +263,8 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
      *
      * @param string $attributeCode
      * @param string $attributeType
-     *
-     * @return string
      */
-    protected function _getLinkAttributeTableAlias($attributeCode, $attributeType)
+    protected function _getLinkAttributeTableAlias($attributeCode, $attributeType): string
     {
         return sprintf('link_attribute_%s_%s', $attributeCode, $attributeType);
     }
@@ -278,7 +274,7 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
      *
      * @return $this
      */
-    public function joinAttributes()
+    public function joinAttributes(): static
     {
         if (!$this->getLinkModel()) {
             return $this;
@@ -323,12 +319,9 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
     /**
      * Add specific link model attribute to collection filter
      *
-     * @param string $attributeCode
-     * @param array|null $condition
-     *
-     * @return $this
+     * @param int|SqlCondition|null $condition
      */
-    public function addLinkModelFieldToFilter($attributeCode, $condition = null)
+    public function addLinkModelFieldToFilter(string $attributeCode, int|array|null $condition = null): static
     {
         if (!$this->getProduct() || !$this->getProduct()->getId()) {
             return $this;

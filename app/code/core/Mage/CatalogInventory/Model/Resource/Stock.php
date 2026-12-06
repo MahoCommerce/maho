@@ -8,6 +8,9 @@
  * @package Mage_CatalogInventory
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_CatalogInventory_Model_Resource_Stock extends Mage_Core_Model_Resource_Db_Abstract
 {
     /**
@@ -41,9 +44,9 @@ class Mage_CatalogInventory_Model_Resource_Stock extends Mage_Core_Model_Resourc
     /**
      * Product types that could have quantities
      *
-     * @var array
+     * @var list<string>|null
      */
-    protected $_configTypeIds;
+    protected ?array $_configTypeIds = null;
 
     /**
      * Notify for quantity below _configNotifyStockQty value
@@ -68,11 +71,9 @@ class Mage_CatalogInventory_Model_Resource_Stock extends Mage_Core_Model_Resourc
     /**
      * Lock product items
      *
-     * @param Mage_CatalogInventory_Model_Stock $stock
-     * @param int|array $productIds
-     * @return $this
+     * @param array<int> $productIds
      */
-    public function lockProductItems($stock, $productIds)
+    public function lockProductItems(Mage_CatalogInventory_Model_Stock $stock, array $productIds): static
     {
         $itemTable = $this->getTable('cataloginventory/stock_item');
         $select = $this->_getWriteAdapter()->select()
@@ -90,12 +91,10 @@ class Mage_CatalogInventory_Model_Resource_Stock extends Mage_Core_Model_Resourc
     /**
      * Get stock items data for requested products
      *
-     * @param Mage_CatalogInventory_Model_Stock $stock
-     * @param array $productIds
-     * @param bool $lockRows
-     * @return array
+     * @param list<int> $productIds
+     * @return list<array<string, DbValue>>
      */
-    public function getProductsStock($stock, $productIds, $lockRows = false)
+    public function getProductsStock(Mage_CatalogInventory_Model_Stock $stock, array $productIds, bool $lockRows = false): array
     {
         if (empty($productIds)) {
             return [];
@@ -127,12 +126,10 @@ class Mage_CatalogInventory_Model_Resource_Stock extends Mage_Core_Model_Resourc
     /**
      * Correct particular stock products qty based on operator
      *
-     * @param Mage_CatalogInventory_Model_Stock $stock
-     * @param array $productQtys
+     * @param array<int, float|int> $productQtys
      * @param string $operator +/-
-     * @return $this
      */
-    public function correctItemsQty($stock, $productQtys, $operator = '-')
+    public function correctItemsQty(Mage_CatalogInventory_Model_Stock $stock, array $productQtys, string $operator = '-'): static
     {
         if (empty($productQtys)) {
             return $this;
@@ -171,7 +168,7 @@ class Mage_CatalogInventory_Model_Resource_Stock extends Mage_Core_Model_Resourc
      * @param Mage_Catalog_Model_Resource_Product_Collection $collection
      * @return $this
      */
-    public function setInStockFilterToCollection($collection)
+    public function setInStockFilterToCollection($collection): static
     {
         $manageStock = Mage::getStoreConfig(Mage_CatalogInventory_Model_Stock_Item::XML_PATH_MANAGE_STOCK);
         $cond = [
@@ -318,10 +315,9 @@ class Mage_CatalogInventory_Model_Resource_Stock extends Mage_Core_Model_Resourc
     /**
      * Add low stock filter to product collection
      *
-     * @param array $fields
-     * @return $this
+     * @param array<int|string, string> $fields
      */
-    public function addLowStockFilter(Mage_Catalog_Model_Resource_Product_Collection $collection, $fields)
+    public function addLowStockFilter(Mage_Catalog_Model_Resource_Product_Collection $collection, array $fields): static
     {
         $this->_initConfig();
         $adapter = $collection->getSelect()->getAdapter();

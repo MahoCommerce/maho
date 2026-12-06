@@ -46,7 +46,7 @@ class Mage_Api_Model_Wsdl_Config_Base extends \Maho\Simplexml\Config
      * @param string $handler
      * @return $this
      */
-    public function setHandler($handler)
+    public function setHandler($handler): static
     {
         $this->_handler = $handler;
         return $this;
@@ -66,10 +66,9 @@ class Mage_Api_Model_Wsdl_Config_Base extends \Maho\Simplexml\Config
      * Processing file data
      *
      * @param string $text
-     * @return string
      */
     #[\Override]
-    public function processFileData($text)
+    public function processFileData($text): string
     {
         /** @var Mage_Core_Model_Email_Template_Filter $template */
         $template = Mage::getModel('core/email_template_filter');
@@ -85,7 +84,7 @@ class Mage_Api_Model_Wsdl_Config_Base extends \Maho\Simplexml\Config
      * @param string $file
      * @return $this
      */
-    public function addLoadedFile($file)
+    public function addLoadedFile($file): static
     {
         if (!in_array($file, $this->_loadedFiles)) {
             $this->_loadedFiles[] = $file;
@@ -98,7 +97,7 @@ class Mage_Api_Model_Wsdl_Config_Base extends \Maho\Simplexml\Config
      * @return $this|false
      */
     #[\Override]
-    public function loadFile($file)
+    public function loadFile($file): false|static
     {
         if (in_array($file, $this->_loadedFiles)) {
             return false;
@@ -117,7 +116,7 @@ class Mage_Api_Model_Wsdl_Config_Base extends \Maho\Simplexml\Config
      * @param string $value Variable value
      * @return $this
      */
-    public function setWsdlVariable($key, $value)
+    public function setWsdlVariable($key, $value): static
     {
         $this->_wsdlVariables->setData($key, $value);
 

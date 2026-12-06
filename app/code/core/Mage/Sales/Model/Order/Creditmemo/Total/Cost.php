@@ -18,7 +18,7 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Cost extends Mage_Sales_Model_Orde
      * @return $this
      */
     #[\Override]
-    public function collect(Mage_Sales_Model_Order_Creditmemo $creditmemo)
+    public function collect(Mage_Sales_Model_Order_Creditmemo $creditmemo): static
     {
         $baseRefundTotalCost = 0;
         foreach ($creditmemo->getAllItems() as $item) {

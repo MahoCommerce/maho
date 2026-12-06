@@ -8,6 +8,8 @@
  * @package Mage_Downloadable
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Core_Model_Resource_Db_Collection_Abstract<Mage_Downloadable_Model_Sample>
  */
@@ -23,17 +25,12 @@ class Mage_Downloadable_Model_Resource_Sample_Collection extends Mage_Core_Model
     }
 
     /**
-     * Method for product filter
-     *
-     * @param Mage_Catalog_Model_Product|array|integer|null $product
-     * @return $this
+     * Filter the samples by the ID of their product. The ID 0, as a new product has, matches nothing.
      */
-    public function addProductToFilter($product)
+    public function addProductToFilter(int $product): static
     {
         if (empty($product)) {
             $this->addFieldToFilter('product_id', '');
-        } elseif (is_array($product)) {
-            $this->addFieldToFilter('product_id', ['in' => $product]);
         } else {
             $this->addFieldToFilter('product_id', $product);
         }
@@ -47,7 +44,7 @@ class Mage_Downloadable_Model_Resource_Sample_Collection extends Mage_Core_Model
      * @param int $storeId
      * @return $this
      */
-    public function addTitleToResult($storeId = 0)
+    public function addTitleToResult($storeId = 0): static
     {
         $ifNullDefaultTitle = $this->getConnection()
             ->getIfNullSql('st.title', 'd.title');

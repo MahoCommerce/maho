@@ -18,16 +18,16 @@ class Mage_Log_Model_Cron extends Mage_Core_Model_Abstract
     /**
      * Error messages
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_errors = [];
+    protected array $_errors = [];
 
     /**
      * Send Log Clean Warnings
      *
      * @return $this
      */
-    protected function _sendLogCleanEmail()
+    protected function _sendLogCleanEmail(): static
     {
         if (!$this->_errors) {
             return $this;
@@ -56,7 +56,7 @@ class Mage_Log_Model_Cron extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[Maho\Config\CronJob('log_clean', configPath: 'crontab/jobs/log_clean/schedule/cron_expr')]
-    public function logClean()
+    public function logClean(): static
     {
         if (!Mage::getStoreConfigFlag(self::XML_PATH_LOG_CLEAN_ENABLED)) {
             return $this;
@@ -68,7 +68,7 @@ class Mage_Log_Model_Cron extends Mage_Core_Model_Abstract
             Mage::getModel('log/log')->clean();
         } catch (Exception $e) {
             $this->_errors[] = $e->getMessage();
-            $this->_errors[] = $e->getTrace();
+            $this->_errors[] = $e->getTraceAsString();
         }
 
         $this->_sendLogCleanEmail();

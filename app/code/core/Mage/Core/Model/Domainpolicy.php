@@ -48,10 +48,11 @@ class Mage_Core_Model_Domainpolicy
 
     /**
      * Mage_Core_Model_Domainpolicy constructor.
-     * @param array $options
+     *
+     * @param array{store?: Mage_Core_Model_Store} $options
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function __construct($options = [])
+    public function __construct(array $options = [])
     {
         $this->_store = $options['store'] ?? Mage::app()->getStore();
     }
@@ -62,7 +63,7 @@ class Mage_Core_Model_Domainpolicy
      * @return $this
      */
     #[Maho\Config\Observer('controller_action_predispatch')]
-    public function addDomainPolicyHeader(\Maho\Event\Observer $observer)
+    public function addDomainPolicyHeader(\Maho\Event\Observer $observer): static
     {
         $action = $observer->getControllerAction();
         $response = $action->getResponse();
@@ -108,20 +109,16 @@ class Mage_Core_Model_Domainpolicy
 
     /**
      * Get backend policy
-     *
-     * @return string|null
      */
-    public function getBackendPolicy()
+    public function getBackendPolicy(): ?string
     {
         return $this->_getDomainPolicyByCode((int) (string) $this->_store->getConfig(self::XML_DOMAIN_POLICY_BACKEND));
     }
 
     /**
      * Get frontend policy
-     *
-     * @return string|null
      */
-    public function getFrontendPolicy()
+    public function getFrontendPolicy(): ?string
     {
         return $this->_getDomainPolicyByCode((int) (string) $this->_store->getConfig(self::XML_DOMAIN_POLICY_FRONTEND));
     }

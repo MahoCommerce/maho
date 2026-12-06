@@ -27,7 +27,7 @@ class Mage_Cron_Model_Resource_Schedule_Collection extends Mage_Core_Model_Resou
      * @param string $dir
      * @return $this
      */
-    public function orderByScheduledAt($dir = self::SORT_ORDER_ASC)
+    public function orderByScheduledAt($dir = self::SORT_ORDER_ASC): static
     {
         $this->getSelect()->order('scheduled_at ' . $dir);
         return $this;

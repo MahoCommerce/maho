@@ -43,7 +43,7 @@ class Mage_Core_Model_Variable extends Mage_Core_Model_Abstract
      * @param int $storeId
      * @return $this
      */
-    public function setStoreId($storeId)
+    public function setStoreId($storeId): static
     {
         $this->_storeId = $storeId;
         return $this;
@@ -54,7 +54,7 @@ class Mage_Core_Model_Variable extends Mage_Core_Model_Abstract
      *
      * @return int
      */
-    public function getStoreId()
+    public function getStoreId(): ?int
     {
         return $this->_storeId;
     }
@@ -65,7 +65,7 @@ class Mage_Core_Model_Variable extends Mage_Core_Model_Abstract
      * @param string $code
      * @return $this
      */
-    public function loadByCode($code)
+    public function loadByCode($code): static
     {
         $this->getResource()->loadByCode($this, $code);
         // isCodeAllowed() compares the code with the original data, as after load()
@@ -154,10 +154,9 @@ class Mage_Core_Model_Variable extends Mage_Core_Model_Abstract
     /**
      * Retrieve variables option array
      *
-     * @param bool $withGroup
-     * @return array
+     * @return list<array{value: string, label: string}>|array{label: string, value: list<array{value: string, label: string}>}
      */
-    public function getVariablesOptionArray($withGroup = false)
+    public function getVariablesOptionArray(bool $withGroup = false): array
     {
         /** @var Mage_Core_Model_Resource_Variable_Collection $collection */
         $collection = $this->getCollection();

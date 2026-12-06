@@ -45,7 +45,7 @@ class Mage_Catalog_Block_Product_Compare_Sidebar extends Mage_Catalog_Block_Prod
      * @param Mage_Catalog_Model_Resource_Product_Compare_Item_Collection $collection
      * @return $this
      */
-    public function setItems($collection)
+    public function setItems($collection): static
     {
         $this->_itemsCollection = $collection;
         return $this;
@@ -53,30 +53,24 @@ class Mage_Catalog_Block_Product_Compare_Sidebar extends Mage_Catalog_Block_Prod
 
     /**
      * Retrieve compare product helper
-     *
-     * @return Mage_Catalog_Helper_Product_Compare
      */
-    public function getCompareProductHelper()
+    public function getCompareProductHelper(): Mage_Catalog_Helper_Product_Compare
     {
         return $this->_getHelper();
     }
 
     /**
      * Retrieve Clean Compared Items URL
-     *
-     * @return string
      */
-    public function getClearUrl()
+    public function getClearUrl(): string
     {
         return $this->_getHelper()->getClearListUrl();
     }
 
     /**
      * Retrieve Full Compare page URL
-     *
-     * @return string
      */
-    public function getCompareUrl()
+    public function getCompareUrl(): string
     {
         return $this->_getHelper()->getListUrl();
     }
@@ -84,10 +78,10 @@ class Mage_Catalog_Block_Product_Compare_Sidebar extends Mage_Catalog_Block_Prod
     /**
      * Retrieve block cache tags
      *
-     * @return array
+     * @return array<int, string>
      */
     #[\Override]
-    public function getCacheTags()
+    public function getCacheTags(): array
     {
         $compareItem = Mage::getModel('catalog/product_compare_item');
         foreach ($this->getItems() as $product) {

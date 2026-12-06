@@ -15,10 +15,7 @@ class Mage_Sales_Helper_Reorder extends Mage_Core_Helper_Data
     #[\Override]
     protected $_moduleName = 'Mage_Sales';
 
-    /**
-     * @return bool
-     */
-    public function isAllow()
+    public function isAllow(): bool
     {
         return $this->isAllowed();
     }
@@ -27,9 +24,8 @@ class Mage_Sales_Helper_Reorder extends Mage_Core_Helper_Data
      * Check if reorder is allowed for given store
      *
      * @param Mage_Core_Model_Store|int|null $store
-     * @return bool
      */
-    public function isAllowed($store = null)
+    public function isAllowed($store = null): bool
     {
         if (Mage::getStoreConfig(self::XML_PATH_SALES_REORDER_ALLOW, $store)) {
             return true;
@@ -38,10 +34,9 @@ class Mage_Sales_Helper_Reorder extends Mage_Core_Helper_Data
     }
 
     /**
-     * @return bool
      * @see Mage_Sales_Service_Order::canReorder()
      */
-    public function canReorder(Mage_Sales_Model_Order $order)
+    public function canReorder(Mage_Sales_Model_Order $order): bool
     {
         $actor = Mage::app()->getStore()->isAdmin() ? Mage_Checkout_Model_Actor::Staff : Mage_Checkout_Model_Actor::Customer;
         return Mage::getService('sales/order')->canReorder($order, $actor);

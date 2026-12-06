@@ -18,7 +18,7 @@ class Mage_Reports_Model_Resource_Product_Ordered_Collection extends Mage_Report
      * @return $this
      */
     #[\Override]
-    protected function _joinFields($from = '', $to = '')
+    protected function _joinFields($from = '', $to = ''): static
     {
         $this->addAttributeToSelect('*')
             ->addOrderedQty($from, $to)
@@ -37,10 +37,9 @@ class Mage_Reports_Model_Resource_Product_Ordered_Collection extends Mage_Report
     /**
      * Set store ids
      *
-     * @param array $storeIds
-     * @return $this
+     * @param list<int> $storeIds
      */
-    public function setStoreIds($storeIds)
+    public function setStoreIds(array $storeIds): static
     {
         $storeId = array_pop($storeIds);
         $this->setStoreId($storeId);

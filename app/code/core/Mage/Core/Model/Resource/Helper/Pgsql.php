@@ -6,6 +6,9 @@
  * @package Mage_Core
  */
 
+/**
+ * @phpstan-import-type LikeOptions from Mage_Core_Model_Resource_Helper_Abstract
+ */
 class Mage_Core_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Helper_Abstract
 {
     /**
@@ -13,10 +16,9 @@ class Mage_Core_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Hel
      * For PostgreSQL, we cast TEXT fields to ensure consistent handling.
      *
      * @param Maho\Db\Expr|string $field
-     * @return Maho\Db\Expr
      */
     #[\Override]
-    public function castField($field)
+    public function castField($field): \Maho\Db\Expr
     {
         return new Maho\Db\Expr($field . '::text');
     }
@@ -27,19 +29,16 @@ class Mage_Core_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Hel
      * @param string $column
      * @param string|array<string|Maho\Db\Expr>|null $groupAliasName
      * @param string $orderBy
-     * @return Maho\Db\Expr
      */
-    public function prepareColumn($column, $groupAliasName = null, $orderBy = null)
+    public function prepareColumn($column, $groupAliasName = null, $orderBy = null): \Maho\Db\Expr
     {
         return new Maho\Db\Expr((string) $column);
     }
 
     /**
      * Returns select query with analytic functions
-     *
-     * @return string
      */
-    public function getQueryUsingAnalyticFunction(\Maho\Db\Select $select)
+    public function getQueryUsingAnalyticFunction(\Maho\Db\Select $select): string
     {
         return $select->assemble();
     }
@@ -48,10 +47,9 @@ class Mage_Core_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Hel
      * Returns Insert From Select On Duplicate query with analytic functions
      *
      * @param string $table
-     * @param array $fields
-     * @return string
+     * @param list<string> $fields the columns of $table that the select fills, in the order of the select
      */
-    public function getInsertFromSelectUsingAnalytic(\Maho\Db\Select $select, $table, $fields)
+    public function getInsertFromSelectUsingAnalytic(\Maho\Db\Select $select, $table, $fields): string
     {
         return $select->insertFromSelect($table, $fields);
     }
@@ -71,9 +69,9 @@ class Mage_Core_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Hel
      * Returns array of quoted orders with direction
      *
      * @param bool $autoReset
-     * @return array
+     * @return list<string> the quoted ORDER BY terms of $select, each with its direction
      */
-    protected function _prepareOrder(\Maho\Db\Select $select, $autoReset = false)
+    protected function _prepareOrder(\Maho\Db\Select $select, $autoReset = false): array
     {
         $selectOrders = $select->getPart(Maho\Db\Select::ORDER);
         if (!$selectOrders) {
@@ -126,9 +124,9 @@ class Mage_Core_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Hel
      * Returns quoted group by fields
      *
      * @param bool $autoReset
-     * @return array
+     * @return list<string> the quoted GROUP BY fields of $select
      */
-    protected function _prepareGroup(\Maho\Db\Select $select, $autoReset = false)
+    protected function _prepareGroup(\Maho\Db\Select $select, $autoReset = false): array
     {
         $selectGroups = $select->getPart(Maho\Db\Select::GROUP);
         if (!$selectGroups) {
@@ -151,10 +149,10 @@ class Mage_Core_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Hel
      * Prepare and returns having array
      *
      * @param bool $autoReset
-     * @return array
+     * @return list<string> the HAVING conditions of $select, with each column expression replaced by its alias
      * @throws Mage_Core_Exception
      */
-    protected function _prepareHaving(\Maho\Db\Select $select, $autoReset = false)
+    protected function _prepareHaving(\Maho\Db\Select $select, $autoReset = false): array
     {
         $selectHavings = $select->getPart(Maho\Db\Select::HAVING);
         if (!$selectHavings) {
@@ -188,7 +186,9 @@ class Mage_Core_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Hel
      * Prepare select column list
      *
      * @param string $groupByCondition
-     * @return array
+     * @return array<int|string, array{0: string|null, 1: string|\Maho\Db\Expr, 2: string|null}> the columns of $select
+     *         as [table alias, column or expression, column alias]: by upper-case column alias, or by position
+     *         when the select has no FROM part
      * @throws Mage_Core_Exception
      */
     public function prepareColumnsList(\Maho\Db\Select $select, $groupByCondition = null)
@@ -267,9 +267,8 @@ class Mage_Core_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Hel
      *
      * @param  string|Maho\Db\Expr $startDate
      * @param  string|Maho\Db\Expr $endDate
-     * @return Maho\Db\Expr
      */
-    public function getDateDiff($startDate, $endDate)
+    public function getDateDiff($startDate, $endDate): \Maho\Db\Expr
     {
         $dateDiff = '((' . $endDate . ')::date - (' . $startDate . ')::date)';
         return new Maho\Db\Expr($dateDiff);
@@ -279,14 +278,12 @@ class Mage_Core_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Hel
      * Escapes and quotes LIKE value.
      * PostgreSQL uses backslash as the default escape character.
      *
-     * @param string $value
-     * @param array $options
-     * @return Maho\Db\Expr
+     * @param LikeOptions $options
      *
      * @see escapeLikeValue()
      */
     #[\Override]
-    public function addLikeEscape($value, $options = [])
+    public function addLikeEscape(string $value, array $options = []): Maho\Db\Expr
     {
         $value = $this->escapeLikeValue($value, $options);
         return new Maho\Db\Expr($this->_getReadAdapter()->quote($value));

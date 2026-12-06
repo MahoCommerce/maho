@@ -41,10 +41,9 @@ class Mage_Cms_Model_Wysiwyg_Config extends \Maho\DataObject
      * translator:              Helper to translate phrases in lib
      * files_browser_*:         Files Browser (media, images) settings
      *
-     * @param array $data constructor params to override default config values
-     * @return \Maho\DataObject
+     * @param array<string, mixed> $data constructor params to override default config values
      */
-    public function getConfig($data = [])
+    public function getConfig(array $data = []): \Maho\DataObject
     {
         $config = new \Maho\DataObject();
 
@@ -80,9 +79,7 @@ class Mage_Cms_Model_Wysiwyg_Config extends \Maho\DataObject
             ]);
         }
 
-        if (is_array($data)) {
-            $config->addData($data);
-        }
+        $config->addData($data);
 
         Mage::dispatchEvent('cms_wysiwyg_config_prepare', ['config' => $config]);
 
@@ -91,10 +88,8 @@ class Mage_Cms_Model_Wysiwyg_Config extends \Maho\DataObject
 
     /**
      * Check whether Wysiwyg is enabled or not
-     *
-     * @return bool
      */
-    public function isEnabled()
+    public function isEnabled(): bool
     {
         $storeId = $this->getStoreId();
         if (!is_null($storeId)) {
@@ -107,10 +102,8 @@ class Mage_Cms_Model_Wysiwyg_Config extends \Maho\DataObject
 
     /**
      * Check whether Wysiwyg is loaded on demand or not
-     *
-     * @return bool
      */
-    public function isHidden()
+    public function isHidden(): bool
     {
         return Mage::getStoreConfig('cms/wysiwyg/enabled') == self::WYSIWYG_HIDDEN;
     }

@@ -12,10 +12,8 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Abstract extends Mage_C
 {
     /**
      * Update Customer from visitor (Customer logged in)
-     *
-     * @return Mage_Reports_Model_Resource_Product_Index_Abstract
      */
-    public function updateCustomerFromVisitor(Mage_Reports_Model_Product_Index_Abstract $object)
+    public function updateCustomerFromVisitor(Mage_Reports_Model_Product_Index_Abstract $object): Mage_Reports_Model_Resource_Product_Index_Abstract
     {
         /**
          * Do nothing if customer not logged in
@@ -68,10 +66,8 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Abstract extends Mage_C
 
     /**
      * Purge visitor data by customer (logout)
-     *
-     * @return Mage_Reports_Model_Resource_Product_Index_Abstract
      */
-    public function purgeVisitorByCustomer(Mage_Reports_Model_Product_Index_Abstract $object)
+    public function purgeVisitorByCustomer(Mage_Reports_Model_Product_Index_Abstract $object): Mage_Reports_Model_Resource_Product_Index_Abstract
     {
         /**
          * Do nothing if customer not logged in
@@ -94,7 +90,7 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Abstract extends Mage_C
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function save(Mage_Core_Model_Abstract  $object)
+    public function save(Mage_Core_Model_Abstract  $object): static
     {
         if ($object->isDeleted()) {
             return $this->delete($object);
@@ -124,10 +120,8 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Abstract extends Mage_C
 
     /**
      * Clean index (visitor)
-     *
-     * @return Mage_Reports_Model_Resource_Product_Index_Abstract
      */
-    public function clean()
+    public function clean(): Mage_Reports_Model_Resource_Product_Index_Abstract
     {
         while (true) {
             $select = $this->_getReadAdapter()->select()
@@ -157,10 +151,9 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Abstract extends Mage_C
     /**
      * Add information about product ids to visitor/customer
      *
-     * @param array $productIds
-     * @return Mage_Reports_Model_Resource_Product_Index_Abstract
+     * @param array<int|string> $productIds
      */
-    public function registerIds(\Maho\DataObject $object, $productIds)
+    public function registerIds(\Maho\DataObject $object, array $productIds): static
     {
         $row = [
             'visitor_id'    => $object->getVisitorId(),

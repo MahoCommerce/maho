@@ -18,12 +18,14 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
     public const string XML_PATH_DESIGN_EMAIL_LOGO_HEIGHT     = 'design/email/logo_height';
     public const string XML_PATH_CSS_NON_INLINE_FILES         = 'design/email/css_non_inline';
 
+    /** @var array<string, string> the CSS of the files that each config path lists, by config path */
     protected array $_cssFileCache = [];
 
     /**
      * Get template code for template directive
      *
      * @param   string $configPath
+     * @param   array<string, mixed> $variables
      * @return  string
      */
     public function getTemplateByConfigPath($configPath, array $variables)
@@ -42,7 +44,7 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
      * should be used to load the email template
      * @return   $this|null
      */
-    public function loadByConfigPath($configPath)
+    public function loadByConfigPath($configPath): ?static
     {
         $templateId = Mage::getStoreConfig($configPath);
 
@@ -87,9 +89,8 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
      * Take logo from skin if custom logo is undefined
      *
      * @param  Mage_Core_Model_Store|int|string $store
-     * @return string
      */
-    protected function _getLogoUrl($store)
+    protected function _getLogoUrl($store): string
     {
         $store = Mage::app()->getStore($store);
         $fileName = $store->getConfig(self::XML_PATH_DESIGN_EMAIL_LOGO);
@@ -122,9 +123,9 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
     /**
      * Add variables that are used by transactional emails and newsletter emails
      *
-     * @param array $variables
+     * @param array<string, mixed> $variables
      * @param int $storeId
-     * @return array
+     * @return array<string, mixed>
      */
     protected function _addEmailVariables($variables, $storeId)
     {
@@ -183,9 +184,8 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
      * Load CSS content from filesystem
      *
      * @param string $filename
-     * @return string
      */
-    protected function _getCssFileContent($filename)
+    protected function _getCssFileContent($filename): string
     {
         $storeId = $this->getDesignConfig()->getStore();
         $area = $this->getDesignConfig()->getArea();
@@ -246,10 +246,8 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
     /**
      * Loads content of files with non-inline CSS styles and merges them with any CSS styles that are specified
      * within the <!--@styles @--> comments or in the Transactional Emails
-     *
-     * @return string
      */
-    protected function _getNonInlineCssTag()
+    protected function _getNonInlineCssTag(): string
     {
         $styleTagWrapper = "<style type=\"text/css\">\n%s\n</style>\n";
         // Load the no-inline CSS styles from theme so they can be included in the style tag

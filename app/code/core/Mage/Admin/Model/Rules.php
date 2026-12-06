@@ -43,7 +43,7 @@ class Mage_Admin_Model_Rules extends Mage_Core_Model_Abstract
      * Save rules relations to the database
      * @return $this
      */
-    public function saveRel()
+    public function saveRel(): static
     {
         $this->getResource()->saveRel($this);
         return $this;
@@ -51,9 +51,8 @@ class Mage_Admin_Model_Rules extends Mage_Core_Model_Abstract
 
     /**
      * Check if the current rule is allowed
-     * @return bool
      */
-    public function isAllowed()
+    public function isAllowed(): bool
     {
         return $this->getPermission() == self::RULE_PERMISSION_ALLOWED;
     }
@@ -110,11 +109,17 @@ class Mage_Admin_Model_Rules extends Mage_Core_Model_Abstract
         return $this->setData('resource_id', $value);
     }
 
+    /**
+     * @return list<string>|null
+     */
     public function getResources(): ?array
     {
         return $this->getData('resources');
     }
 
+    /**
+     * @param list<string>|null $value
+     */
     public function setResources(?array $value): static
     {
         return $this->setData('resources', $value);

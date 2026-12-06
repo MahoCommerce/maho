@@ -64,11 +64,9 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_Create_Items extends Mage_Admi
 
     /**
      * Retrieve invoice order
-     *
-     * @return Mage_Sales_Model_Order
      */
     #[\Override]
-    public function getOrder()
+    public function getOrder(): Mage_Sales_Model_Order
     {
         return $this->getCreditmemo()->getOrder();
     }
@@ -87,9 +85,9 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_Create_Items extends Mage_Admi
     /**
      * Retrieve order totals block settings
      *
-     * @return array
+     * @return array<string, string|bool> the settings of the totals block, by name
      */
-    public function getOrderTotalData()
+    public function getOrderTotalData(): array
     {
         return [];
     }
@@ -97,9 +95,9 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_Create_Items extends Mage_Admi
     /**
      * Retrieve order totalbar block data
      *
-     * @return array
+     * @return list<array{string, string, bool}> the label, the formatted amount and the grand total flag of each total of the bar
      */
-    public function getOrderTotalbarData()
+    public function getOrderTotalbarData(): array
     {
         $totalbarData = [];
         $this->setPriceDataObject($this->getOrder());
@@ -136,9 +134,8 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_Create_Items extends Mage_Admi
 
     /**
      * Whether to show 'Return to stock' column in creaditmemo grid
-     * @return bool
      */
-    public function canReturnItemsToStock()
+    public function canReturnItemsToStock(): bool
     {
         if (is_null($this->_canReturnToStock)) {
             if ($this->_canReturnToStock = Mage::getStoreConfigFlag(Mage_CatalogInventory_Model_Stock_Item::XML_PATH_CAN_SUBTRACT)) {

@@ -8,14 +8,17 @@
  * @package Mage_Adminhtml
  */
 
+/**
+ * @phpstan-import-type ChildNodeJson from Mage_Adminhtml_Block_Catalog_Category_Abstract
+ */
 class Mage_Adminhtml_Block_Urlrewrite_Category_Tree extends Mage_Adminhtml_Block_Catalog_Category_Abstract
 {
     /**
      * List of allowed category ids
      *
-     * @var array|null
+     * @var list<int>|null
      */
-    protected $_allowedCategoryIds = null;
+    protected ?array $_allowedCategoryIds = null;
 
     /**
      * Set custom template for the block
@@ -29,13 +32,13 @@ class Mage_Adminhtml_Block_Urlrewrite_Category_Tree extends Mage_Adminhtml_Block
     /**
      * Return array with category IDs which the product is assigned to
      *
-     * @return array
+     * @return list<int>|null
      */
-    protected function getCategoryIds()
+    protected function getCategoryIds(): ?array
     {
         $productId = Mage::app()->getRequest()->getParam('product');
         if ($productId && $this->_allowedCategoryIds === null) {
-            $this->_allowedCategoryIds = Mage::getModel('catalog/product')->setId($productId)->getCategoryIds();
+            $this->_allowedCategoryIds = array_values(array_map(intval(...), Mage::getModel('catalog/product')->setId($productId)->getCategoryIds()));
         }
         return $this->_allowedCategoryIds;
     }
@@ -43,12 +46,9 @@ class Mage_Adminhtml_Block_Urlrewrite_Category_Tree extends Mage_Adminhtml_Block
     /**
      * Get categories tree as recursive array
      *
-     * @param int $parentId
-     * @param bool $asJson
-     * @param int $recursionLevel
-     * @return ($asJson is true ? string : array)
+     * @return ($asJson is true ? string : list<ChildNodeJson>)
      */
-    public function getTreeArray($parentId = null, $asJson = false, $recursionLevel = null)
+    public function getTreeArray(?int $parentId = null, bool $asJson = false, ?int $recursionLevel = null): string|array
     {
         if ($recursionLevel !== null) {
             $this->setRecursionLevel($recursionLevel);
@@ -73,7 +73,7 @@ class Mage_Adminhtml_Block_Urlrewrite_Category_Tree extends Mage_Adminhtml_Block
     }
 
     #[\Override]
-    protected function _getNodeJson($node, $level = 1)
+    protected function _getNodeJson(\Maho\Data\Tree\Node $node, int $level = 1): array
     {
         $item = parent::_getNodeJson($node, $level);
         $item['cls'] = str_replace('no-active-category', 'active-category', $item['cls']);
@@ -90,7 +90,7 @@ class Mage_Adminhtml_Block_Urlrewrite_Category_Tree extends Mage_Adminhtml_Block
     }
 
     #[\Override]
-    protected function _isParentSelectedCategory($node)
+    protected function _isParentSelectedCategory($node): bool
     {
         if ($this->getCategoryIds() !== null) {
             $children = array_keys($node->getAllChildNodes());
@@ -103,10 +103,9 @@ class Mage_Adminhtml_Block_Urlrewrite_Category_Tree extends Mage_Adminhtml_Block
      * Returns URL for loading tree
      *
      * @param ?bool $expanded deprecated
-     * @return string
      */
     #[\Override]
-    public function getLoadTreeUrl($expanded = null)
+    public function getLoadTreeUrl($expanded = null): string
     {
         return $this->getUrl('*/*/categoriesJson', ['_current' => ['product']]);
     }

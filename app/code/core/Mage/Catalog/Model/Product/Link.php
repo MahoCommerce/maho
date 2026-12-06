@@ -15,6 +15,8 @@ declare(strict_types=1);
  *
  * @package    Mage_Catalog
  *
+ * @phpstan-import-type LinkAttribute from Mage_Catalog_Model_Resource_Product_Link
+ *
  * @method Mage_Catalog_Model_Resource_Product_Link _getResource()
  * @method Mage_Catalog_Model_Resource_Product_Link getResource()
  */
@@ -40,7 +42,7 @@ class Mage_Catalog_Model_Product_Link extends Mage_Core_Model_Abstract
     /**
      * @return $this
      */
-    public function useRelatedLinks()
+    public function useRelatedLinks(): static
     {
         $this->setLinkTypeId(self::LINK_TYPE_RELATED);
         return $this;
@@ -49,7 +51,7 @@ class Mage_Catalog_Model_Product_Link extends Mage_Core_Model_Abstract
     /**
      * @return $this
      */
-    public function useGroupedLinks()
+    public function useGroupedLinks(): static
     {
         $this->setLinkTypeId(self::LINK_TYPE_GROUPED);
         return $this;
@@ -58,7 +60,7 @@ class Mage_Catalog_Model_Product_Link extends Mage_Core_Model_Abstract
     /**
      * @return $this
      */
-    public function useUpSellLinks()
+    public function useUpSellLinks(): static
     {
         $this->setLinkTypeId(self::LINK_TYPE_UPSELL);
         return $this;
@@ -67,7 +69,7 @@ class Mage_Catalog_Model_Product_Link extends Mage_Core_Model_Abstract
     /**
      * @return $this
      */
-    public function useCrossSellLinks()
+    public function useCrossSellLinks(): static
     {
         $this->setLinkTypeId(self::LINK_TYPE_CROSSSELL);
         return $this;
@@ -86,9 +88,8 @@ class Mage_Catalog_Model_Product_Link extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve linked product collection
-     * @return Mage_Catalog_Model_Resource_Product_Link_Product_Collection
      */
-    public function getProductCollection()
+    public function getProductCollection(): Mage_Catalog_Model_Resource_Product_Link_Product_Collection
     {
         return Mage::getResourceModel('catalog/product_link_product_collection')
             ->setLinkModel($this);
@@ -96,19 +97,17 @@ class Mage_Catalog_Model_Product_Link extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve link collection
-     * @return Mage_Catalog_Model_Resource_Product_Link_Collection
      */
-    public function getLinkCollection()
+    public function getLinkCollection(): Mage_Catalog_Model_Resource_Product_Link_Collection
     {
         return Mage::getResourceModel('catalog/product_link_collection')
             ->setLinkModel($this);
     }
 
     /**
-     * @param int|null $type
-     * @return array
+     * @return list<LinkAttribute>
      */
-    public function getAttributes($type = null)
+    public function getAttributes(?int $type = null): array
     {
         $type ??= $this->getLinkTypeId();
         return $this->_getResource()->getAttributesByType($type);
@@ -118,9 +117,8 @@ class Mage_Catalog_Model_Product_Link extends Mage_Core_Model_Abstract
      * Save data for product relations
      *
      * @param   Mage_Catalog_Model_Product $product
-     * @return  Mage_Catalog_Model_Product_Link
      */
-    public function saveProductRelations($product)
+    public function saveProductRelations($product): static
     {
         $data = $product->getRelatedLinkData();
         if (!is_null($data)) {
@@ -143,7 +141,7 @@ class Mage_Catalog_Model_Product_Link extends Mage_Core_Model_Abstract
      * @param Mage_Catalog_Model_Product $product
      * @return $this
      */
-    public function saveGroupedLinks($product)
+    public function saveGroupedLinks($product): static
     {
         $data = $product->getGroupedLinkData();
         if (!is_null($data)) {

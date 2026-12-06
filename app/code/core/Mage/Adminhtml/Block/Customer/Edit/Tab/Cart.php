@@ -18,10 +18,9 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Cart extends Mage_Adminhtml_Block_W
     protected $_parentTemplate;
 
     /**
-     * Mage_Adminhtml_Block_Customer_Edit_Tab_Cart constructor.
-     * @param array $attributes
+     * @param array{website_id?: int|null, ...<string, mixed>} $attributes
      */
-    public function __construct($attributes = [])
+    public function __construct(array $attributes = [])
     {
         parent::__construct($attributes);
         $this->setUseAjax();
@@ -134,11 +133,8 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Cart extends Mage_Adminhtml_Block_W
         return Mage::registry('current_customer');
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getGridUrl()
+    public function getGridUrl(): string
     {
         return $this->getUrl('*/*/cart', ['_current' => true, 'website_id' => $this->getWebsiteId()]);
     }
@@ -147,7 +143,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Cart extends Mage_Adminhtml_Block_W
      * @return string
      * @throws Exception
      */
-    public function getGridParentHtml()
+    public function getGridParentHtml(): string|false
     {
         $templateName = Mage::getDesign()->getTemplateFilename($this->_parentTemplate, ['_relative' => true]);
         return $this->fetchView((string) $templateName);

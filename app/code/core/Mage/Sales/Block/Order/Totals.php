@@ -14,9 +14,9 @@ class Mage_Sales_Block_Order_Totals extends Mage_Core_Block_Template
      * Associated array of totals
      * [$totalCode => $totalObject]
      *
-     * @var array
+     * @var array<string, \Maho\DataObject>
      */
-    protected $_totals;
+    protected array $_totals = [];
     protected ?Mage_Sales_Model_Order $_order = null;
 
     /**
@@ -39,7 +39,7 @@ class Mage_Sales_Block_Order_Totals extends Mage_Core_Block_Template
      *
      * @return Mage_Sales_Model_Order
      */
-    public function getOrder()
+    public function getOrder(): ?\Mage_Sales_Model_Order
     {
         if ($this->_order === null) {
             if ($this->hasData('order')) {
@@ -57,7 +57,7 @@ class Mage_Sales_Block_Order_Totals extends Mage_Core_Block_Template
      * @param Mage_Sales_Model_Order $order
      * @return $this
      */
-    public function setOrder($order)
+    public function setOrder($order): static
     {
         $this->_order = $order;
         return $this;
@@ -78,7 +78,7 @@ class Mage_Sales_Block_Order_Totals extends Mage_Core_Block_Template
      *
      * @return $this
      */
-    protected function _initTotals()
+    protected function _initTotals(): static
     {
         $source = $this->getSource();
 
@@ -144,9 +144,8 @@ class Mage_Sales_Block_Order_Totals extends Mage_Core_Block_Template
      * Add new total to totals array after specific total or before last total by default
      *
      * @param   null|string $after accepted values: 'first', 'last'
-     * @return  Mage_Sales_Block_Order_Totals
      */
-    public function addTotal(\Maho\DataObject $total, $after = null)
+    public function addTotal(\Maho\DataObject $total, $after = null): static
     {
         if ($after !== null && $after != 'last' && $after != 'first') {
             $totals = [];
@@ -180,10 +179,9 @@ class Mage_Sales_Block_Order_Totals extends Mage_Core_Block_Template
     /**
      * Add new total to totals array before specific total or after first total by default
      *
-     * @param null|array|string $before
-     * @return  Mage_Sales_Block_Order_Totals
+     * @param string|list<string>|null $before The code of the total, or the codes of the totals in the order to try
      */
-    public function addTotalBefore(\Maho\DataObject $total, $before = null)
+    public function addTotalBefore(\Maho\DataObject $total, string|array|null $before = null): static
     {
         if ($before !== null) {
             if (!is_array($before)) {
@@ -227,11 +225,9 @@ class Mage_Sales_Block_Order_Totals extends Mage_Core_Block_Template
 
     /**
      * Delete total by specific
-     *
      * @param   string $code
-     * @return  Mage_Sales_Block_Order_Totals
      */
-    public function removeTotal($code)
+    public function removeTotal($code): static
     {
         unset($this->_totals[$code]);
         return $this;
@@ -242,10 +238,9 @@ class Mage_Sales_Block_Order_Totals extends Mage_Core_Block_Template
      * Array should have next structure
      * [$totalCode => $totalSortOrder]
      *
-     * @param   array $order
-     * @return  Mage_Sales_Block_Order_Totals
+     * @param array<string, int> $order
      */
-    public function applySortOrder($order)
+    public function applySortOrder(array $order): static
     {
         return $this;
     }
@@ -253,16 +248,14 @@ class Mage_Sales_Block_Order_Totals extends Mage_Core_Block_Template
     /**
      * get totals array for visualization
      *
-     * @param null|string $area
-     * @return array
+     * @return array<int|string, \Maho\DataObject> All the totals by code when $area is null, else the list of the totals of $area
      */
-    public function getTotals($area = null)
+    public function getTotals(?string $area = null): array
     {
         $totals = [];
         if ($area === null) {
             $totals = $this->_totals;
         } else {
-            $area = (string) $area;
             foreach ($this->_totals as $total) {
                 $totalArea = (string) $total->getArea();
                 if ($totalArea == $area) {

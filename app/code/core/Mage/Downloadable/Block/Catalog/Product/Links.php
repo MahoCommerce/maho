@@ -15,10 +15,7 @@ class Mage_Downloadable_Block_Catalog_Product_Links extends Mage_Catalog_Block_P
         return (bool) $this->getProduct()->getLinksPurchasedSeparately();
     }
 
-    /**
-     * @return bool
-     */
-    public function getLinkSelectionRequired()
+    public function getLinkSelectionRequired(): bool
     {
         /** @var Mage_Downloadable_Model_Product_Type $productType */
         $productType = $this->getProduct()->getTypeInstance(true);
@@ -38,7 +35,7 @@ class Mage_Downloadable_Block_Catalog_Product_Links extends Mage_Catalog_Block_P
     /**
      * @return list<Mage_Downloadable_Model_Link>
      */
-    public function getLinks()
+    public function getLinks(): ?array
     {
         /** @var Mage_Downloadable_Model_Product_Type $productType */
         $productType = $this->getProduct()->getTypeInstance(true);
@@ -59,10 +56,9 @@ class Mage_Downloadable_Block_Catalog_Product_Links extends Mage_Catalog_Block_P
 
     /**
      * @param Mage_Downloadable_Model_Link $link
-     * @return string
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getFormattedLinkPrice($link)
+    public function getFormattedLinkPrice($link): string
     {
         $price = $link->getPrice();
         $store = $this->getProduct()->getStore();
@@ -112,10 +108,7 @@ class Mage_Downloadable_Block_Catalog_Product_Links extends Mage_Catalog_Block_P
         return $helper::currencyByStore($price, $store, false);
     }
 
-    /**
-     * @return string
-     */
-    public function getJsonConfig()
+    public function getJsonConfig(): string
     {
         $config = [];
         $coreHelper = Mage::helper('core');
@@ -129,9 +122,8 @@ class Mage_Downloadable_Block_Catalog_Product_Links extends Mage_Catalog_Block_P
 
     /**
      * @param Mage_Downloadable_Model_Link $link
-     * @return string
      */
-    public function getLinkSamlpeUrl($link)
+    public function getLinkSamlpeUrl($link): string
     {
         return $this->getUrl('downloadable/download/linkSample', ['link_id' => $link->getId()]);
     }
@@ -151,10 +143,8 @@ class Mage_Downloadable_Block_Catalog_Product_Links extends Mage_Catalog_Block_P
 
     /**
      * Return true if target of link new window
-     *
-     * @return bool
      */
-    public function getIsOpenInNewWindow()
+    public function getIsOpenInNewWindow(): bool
     {
         return Mage::getStoreConfigFlag(Mage_Downloadable_Model_Link::XML_PATH_TARGET_NEW_WINDOW);
     }
@@ -163,9 +153,8 @@ class Mage_Downloadable_Block_Catalog_Product_Links extends Mage_Catalog_Block_P
      * Returns whether link checked by default or not
      *
      * @param Mage_Downloadable_Model_Link $link
-     * @return bool
      */
-    public function getIsLinkChecked($link)
+    public function getIsLinkChecked($link): bool
     {
         $configValue = $this->getProduct()->getPreconfiguredValues()->getLinks();
         if (!$configValue || !is_array($configValue)) {
@@ -179,9 +168,8 @@ class Mage_Downloadable_Block_Catalog_Product_Links extends Mage_Catalog_Block_P
      * Returns value for link's input checkbox - either 'checked' or ''
      *
      * @param Mage_Downloadable_Model_Link $link
-     * @return string
      */
-    public function getLinkCheckedValue($link)
+    public function getLinkCheckedValue($link): string
     {
         return $this->getIsLinkChecked($link) ? 'checked' : '';
     }

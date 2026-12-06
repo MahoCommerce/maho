@@ -19,10 +19,8 @@ class Mage_Catalog_Block_Product_View_Type_Configurable extends Mage_Catalog_Blo
 {
     /**
      * Get helper for calculation purposes
-     *
-     * @return Mage_Catalog_Helper_Product_Type_Composite
      */
-    protected function _getHelper()
+    protected function _getHelper(): Mage_Catalog_Helper_Product_Type_Composite
     {
         return $this->helper('catalog/product_type_composite');
     }
@@ -30,9 +28,9 @@ class Mage_Catalog_Block_Product_View_Type_Configurable extends Mage_Catalog_Blo
     /**
      * Get allowed attributes
      *
-     * @return array
+     * @return Mage_Catalog_Model_Product_Type_Configurable_Attribute[]
      */
-    public function getAllowAttributes()
+    public function getAllowAttributes(): \Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection|array
     {
         /** @var Mage_Catalog_Model_Product_Type_Configurable $productType */
         $productType = $this->getProduct()->getTypeInstance(true);
@@ -41,10 +39,8 @@ class Mage_Catalog_Block_Product_View_Type_Configurable extends Mage_Catalog_Blo
 
     /**
      * Check if allowed attributes have options
-     *
-     * @return bool
      */
-    public function hasOptions()
+    public function hasOptions(): bool
     {
         $attributes = $this->getAllowAttributes();
         if (count($attributes)) {
@@ -61,9 +57,9 @@ class Mage_Catalog_Block_Product_View_Type_Configurable extends Mage_Catalog_Blo
     /**
      * Get Allowed Products
      *
-     * @return array
+     * @return list<Mage_Catalog_Model_Product>
      */
-    public function getAllowProducts()
+    public function getAllowProducts(): array
     {
         if (!$this->hasAllowProducts()) {
             $products = [];
@@ -88,19 +84,17 @@ class Mage_Catalog_Block_Product_View_Type_Configurable extends Mage_Catalog_Blo
     /**
      * Returns additional values for js config, con be overridden by descendants
      *
-     * @return array
+     * @return array<string, bool>
      */
-    protected function _getAdditionalConfig()
+    protected function _getAdditionalConfig(): array
     {
         return [];
     }
 
     /**
      * Composes configuration for js
-     *
-     * @return string
      */
-    public function getJsonConfig()
+    public function getJsonConfig(): string
     {
         $attributes = [];
         $options    = [];
@@ -248,10 +242,12 @@ class Mage_Catalog_Block_Product_View_Type_Configurable extends Mage_Catalog_Blo
     /**
      * Validation of super product option
      *
-     * @param array $info
-     * @return bool
+     * @param array{id: int|string|null, code: string, label: string|null, options: list<array{id: int|string, label: string, price: float|null, oldPrice: string, products: list<int|string>}>} $info
+     *     the config of one attribute for the storefront script. id is the attribute ID, an option id is the option
+     *     ID, and products holds the IDs of the products that have the option. The JSON keeps the IDs in the form
+     *     that the database gives, so the script sees no change.
      */
-    protected function _validateAttributeInfo(&$info)
+    protected function _validateAttributeInfo(array &$info): bool
     {
         if (count($info['options']) > 0) {
             return true;

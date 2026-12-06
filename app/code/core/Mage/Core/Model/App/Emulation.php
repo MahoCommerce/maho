@@ -15,6 +15,9 @@ class Mage_Core_Model_App_Emulation
      */
     protected $_app;
 
+    /**
+     * @param array{app?: Mage_Core_Model_App} $args
+     */
     public function __construct(array $args = [])
     {
         $this->_app = empty($args['app']) ? Mage::app() : $args['app'];
@@ -78,7 +81,7 @@ class Mage_Core_Model_App_Emulation
      * @return $this
      */
     #[\Deprecated(message: 'use Mage_Core_Model_App::emulate()', since: '27.1')]
-    public function stopEnvironmentEmulation(\Maho\DataObject $initialEnvironmentInfo)
+    public function stopEnvironmentEmulation(\Maho\DataObject $initialEnvironmentInfo): static
     {
         $environment = $initialEnvironmentInfo->getData('environment');
         if (!$environment instanceof Mage_Core_Model_App_Environment) {

@@ -44,9 +44,8 @@ class Date extends AbstractElement
      * numeric values to timestamp limit
      *
      * @param string $value
-     * @return int
      */
-    protected function _toTimestamp($value)
+    protected function _toTimestamp($value): int
     {
         $value = (int) $value;
         if ($value > 3155760000) {
@@ -66,7 +65,7 @@ class Date extends AbstractElement
      * @param string $locale
      * @return $this
      */
-    public function setValue($value, $format = null, $locale = null)
+    public function setValue($value, $format = null, $locale = null): static
     {
         if (empty($value)) {
             $this->_value = '';
@@ -131,9 +130,8 @@ class Date extends AbstractElement
      * Format can be specified, or it will be taken from $this->getFormat()
      *
      * @param string $format (compatible with PHP DateTime)
-     * @return string
      */
-    public function getValue($format = null)
+    public function getValue($format = null): string
     {
         if (empty($this->_value)) {
             return '';
@@ -163,11 +161,9 @@ class Date extends AbstractElement
      * In order to output the date:
      * - the value must be instantiated (DateTime)
      * - output format must be set (compatible with PHP DateTime)
-     *
-     * @return string
      */
     #[\Override]
-    public function getElementHtml()
+    public function getElementHtml(): string
     {
         $this->addClass('input-text');
 

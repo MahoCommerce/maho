@@ -14,7 +14,7 @@ class Maho_Giftcard_Block_Sales_Order_Creditmemo_Totals extends Mage_Sales_Block
      * @return $this
      */
     #[\Override]
-    protected function _initTotals()
+    protected function _initTotals(): static
     {
         parent::_initTotals();
 

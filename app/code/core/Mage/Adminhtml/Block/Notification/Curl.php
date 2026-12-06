@@ -15,10 +15,13 @@ class Mage_Adminhtml_Block_Notification_Curl extends Mage_Adminhtml_Block_Templa
     /**
      * Information about cURL version.
      *
-     * @var array
+     * @var array{version: string, ...<string, int|string|list<string>|array<string, bool>>}|false
      */
-    protected $_curlVersion;
+    protected array|false $_curlVersion;
 
+    /**
+     * @param array<string, mixed> $args
+     */
     public function __construct(array $args = [])
     {
         parent::__construct($args);
@@ -27,10 +30,8 @@ class Mage_Adminhtml_Block_Notification_Curl extends Mage_Adminhtml_Block_Templa
 
     /**
      * Check cURL version and return true if system must show notification message.
-     *
-     * @return bool
      */
-    protected function _canShow()
+    protected function _canShow(): bool
     {
         $result = false;
         if ($this->getRequest()->getParam('section') == 'payment'

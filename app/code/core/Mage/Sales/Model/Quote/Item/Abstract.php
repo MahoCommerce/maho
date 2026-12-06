@@ -29,6 +29,8 @@ declare(strict_types=1);
  * @method bool hasOriginalCustomPrice()
  * @method $this unsPriceInclTax()
  * @method $this unsRowTotalInclTax()
+ * @phpstan-import-type CalculationStep from Mage_Tax_Model_Resource_Calculation
+ * @phpstan-import-type ProductOptions from Mage_Sales_Model_Order_Item
  */
 abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abstract implements Mage_Catalog_Model_Product_Configuration_Item_Interface
 {
@@ -47,14 +49,14 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
     protected $_children    = [];
 
     /**
-     * @var array
+     * @var array<int, string>
      */
-    protected $_messages    = [];
+    protected array $_messages = [];
 
     /**
-     * @var array
+     * @var array<string, Mage_Sales_Model_Quote_Item_Option>
      */
-    protected $_optionsByCode;
+    protected array $_optionsByCode = [];
 
     /**
      * Retrieve Quote instance
@@ -83,9 +85,7 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
          * Reset product final price because it related to custom options
          */
         $product->setFinalPrice(null);
-        if (is_array($this->_optionsByCode)) {
-            $product->setCustomOptions($this->_optionsByCode);
-        }
+        $product->setCustomOptions($this->_optionsByCode);
         return $product;
     }
 
@@ -93,11 +93,9 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
      * Returns special download params (if needed) for custom option with type = 'file'
      * Needed to implement Mage_Catalog_Model_Product_Configuration_Item_Interface.
      * Return null, as quote item needs no additional configuration.
-     *
-     * @return null|\Maho\DataObject
      */
     #[\Override]
-    public function getFileDownloadParams()
+    public function getFileDownloadParams(): ?\Maho\DataObject
     {
         return null;
     }
@@ -108,7 +106,7 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
      * @return  $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         parent::_beforeSave();
         if ($this->getParentItem()) {
@@ -167,32 +165,20 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
     }
 
     /**
-     * Adds message(s) for quote item. Duplicated messages are not added.
-     *
-     * @param  array|string $messages
-     * @return $this
+     * Add $message to the messages of the quote item, when the item does not have it yet.
      */
-    public function setMessage($messages)
+    public function setMessage(string $message): static
     {
-        $messagesExists = $this->getMessage(false);
-        if (!is_array($messages)) {
-            $messages = [$messages];
-        }
-        foreach ($messages as $message) {
-            if (!in_array($message, $messagesExists)) {
-                $this->addMessage($message);
-            }
+        if (!in_array($message, $this->_messages, true)) {
+            $this->addMessage($message);
         }
         return $this;
     }
 
     /**
      * Add message of quote item to array of messages
-     *
-     * @param   string $message
-     * @return  $this
      */
-    public function addMessage($message)
+    public function addMessage(string $message): static
     {
         $this->_messages[] = $message;
         return $this;
@@ -201,10 +187,10 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
     /**
      * Get messages array of quote item
      *
-     * @param   bool $string flag for converting messages to string
-     * @return  array|string
+     * @param bool $string flag for converting messages to string
+     * @return ($string is true ? string : array<int, string>)
      */
-    public function getMessage($string = true)
+    public function getMessage(bool $string = true): string|array
     {
         if ($string) {
             return implode("\n", $this->_messages);
@@ -218,7 +204,7 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
      * @param string $text
      * @return $this
      */
-    public function removeMessageByText($text)
+    public function removeMessageByText($text): static
     {
         foreach ($this->_messages as $key => $message) {
             if ($message == $text) {
@@ -233,7 +219,7 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
      *
      * @return $this
      */
-    public function clearMessage()
+    public function clearMessage(): static
     {
         $this->unsMessage(); // For older compatibility, when we kept message inside data array
         $this->_messages = [];
@@ -255,7 +241,7 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
      *
      * @return $this
      */
-    public function checkData()
+    public function checkData(): static
     {
         $this->setHasError(false);
         $this->clearMessage();
@@ -329,7 +315,7 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
      *
      * @return $this
      */
-    public function calcRowTotal()
+    public function calcRowTotal(): static
     {
         $qty        = $this->getTotalQty();
         // Round unit price before multiplying to prevent losing 1 cent on subtotal
@@ -509,7 +495,7 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
      * @param float|null $value
      * @return $this
      */
-    public function setConvertedPrice($value)
+    public function setConvertedPrice($value): static
     {
         $this->setCalculationPrice(null);
         $this->setData('converted_price', $value);
@@ -530,10 +516,8 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
     /**
      * Checking if there children calculated or parent item
      * when we have parent quote item and its children
-     *
-     * @return bool
      */
-    public function isChildrenCalculated()
+    public function isChildrenCalculated(): bool
     {
         if ($this->getParentItem()) {
             $calculate = $this->getParentItem()->getProduct()->getPriceType();
@@ -550,10 +534,8 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
     /**
      * Checking can we ship product separately (each child separately)
      * or each parent product item can be shipped only like one item
-     *
-     * @return bool
      */
-    public function isShipSeparately()
+    public function isShipSeparately(): bool
     {
         if ($this->getParentItem()) {
             $shipmentType = $this->getParentItem()->getProduct()->getShipmentType();
@@ -575,7 +557,7 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
      * @return  $this
      */
     #[\Deprecated(message: 'logic moved to tax totals calculation model')]
-    public function calcTaxAmount()
+    public function calcTaxAmount(): static
     {
         $store = $this->getStore();
 
@@ -1044,6 +1026,9 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
         return $this->setData('product', $value);
     }
 
+    /**
+     * @return ProductOptions|null
+     */
     public function getProductOrderOptions(): ?array
     {
         return $this->getData('product_order_options');
@@ -1154,6 +1139,9 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
         return $value === null ? null : (float) $value;
     }
 
+    /**
+     * @param list<CalculationStep>|null $value
+     */
     public function setTaxRates(?array $value): static
     {
         return $this->setData('tax_rates', $value);

@@ -11,6 +11,9 @@
 /**
  * Form element dependencies mapper
  * Assumes that one element may depend on other element values with the ability to create complex conditions
+ *
+ * @phpstan-import-type ConditionGroup from \Maho\Data\Form\Condition
+ * @phpstan-import-type FormCondition from \Maho\Data\Form\Condition
  */
 class Mage_Adminhtml_Block_Widget_Form_Element_Dependence extends Mage_Adminhtml_Block_Abstract
 {
@@ -22,30 +25,30 @@ class Mage_Adminhtml_Block_Widget_Form_Element_Dependence extends Mage_Adminhtml
     /**
      * Optional field alias to ID map
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected $_fields = [];
+    protected array $_fields = [];
 
     /**
      * Optional fallback field values for elements that are not present in form
      *
-     * @var array
+     * @var array<string, string|list<string>>
      */
-    protected $_fieldValues = [];
+    protected array $_fieldValues = [];
 
     /**
      * Key/value pairs of fields and their conditions to be visible
      *
-     * @var array
+     * @var array<string, FormCondition>
      */
-    protected $_depends = [];
+    protected array $_depends = [];
 
     /**
      * Additional configuration options for the dependencies javascript controller
      *
-     * @var array
+     * @var array<string, array<string, string|list<string>>|list<string>|object|string|int|float|bool|null>
      */
-    protected $_configOptions = [];
+    protected array $_configOptions = [];
 
     /**
      * Determine if the condition is a logical operator
@@ -60,6 +63,8 @@ class Mage_Adminhtml_Block_Widget_Form_Element_Dependence extends Mage_Adminhtml
      *
      * @see self::addComplexFieldDependence()
      * @param self::MODE_* $operator one of MODE_NOT, MODE_AND, MODE_OR, MODE_XOR
+     * @param FormCondition $condition
+     * @return ConditionGroup
      */
     public function createCondition(string $operator, array $condition): array
     {
@@ -92,6 +97,7 @@ class Mage_Adminhtml_Block_Widget_Form_Element_Dependence extends Mage_Adminhtml
      *
      * @param string $targetField field to be toggled
      * @param string $dependentField field that triggers the display of $targetField
+     * @param list<string|int|bool>|string|int|bool $refValues
      */
     public function addFieldDependence(string $targetField, string $dependentField, array|string|int|bool $refValues): static
     {
@@ -155,9 +161,9 @@ class Mage_Adminhtml_Block_Widget_Form_Element_Dependence extends Mage_Adminhtml
      *
      * @param string $targetField field to be toggled
      * @param self::MODE_* $operator one of MODE_NOT, MODE_AND, MODE_OR, MODE_XOR
-     * @return $this
+     * @param FormCondition $condition
      */
-    public function addComplexFieldDependence(string $targetField, string $operator, array $condition): self
+    public function addComplexFieldDependence(string $targetField, string $operator, array $condition): static
     {
         $this->_depends[$targetField][] = $this->createCondition($operator, $condition);
         return $this;
@@ -165,6 +171,8 @@ class Mage_Adminhtml_Block_Widget_Form_Element_Dependence extends Mage_Adminhtml
 
     /**
      * Return a field's full simple or complex field dependence condition
+     *
+     * @return FormCondition|null
      */
     public function getRawFieldDependence(string $targetField): ?array
     {
@@ -173,8 +181,10 @@ class Mage_Adminhtml_Block_Widget_Form_Element_Dependence extends Mage_Adminhtml
 
     /**
      * Set a field's full simple or complex field dependence condition
+     *
+     * @param FormCondition|ConditionGroup $condition
      */
-    public function setRawFieldDependence(string $targetField, array $condition): self
+    public function setRawFieldDependence(string $targetField, array $condition): static
     {
         // Complex conditions must be wrapped in an array
         if ($this->isLogicalOperator($condition['operator'] ?? null) && is_array($condition['condition'] ?? null)) {
@@ -200,7 +210,7 @@ class Mage_Adminhtml_Block_Widget_Form_Element_Dependence extends Mage_Adminhtml
      * @param string $fieldAlias alias to refer to this field by
      * @return $this
      */
-    public function addFieldMap($fieldId, $fieldAlias)
+    public function addFieldMap($fieldId, $fieldAlias): static
     {
         $this->_fields[$fieldAlias] = $fieldId;
         return $this;
@@ -210,8 +220,9 @@ class Mage_Adminhtml_Block_Widget_Form_Element_Dependence extends Mage_Adminhtml
      * Add configuration option to the javascript dependencies controller
      *
      * @see self::addConfigOptions()
+     * @param list<string>|object|string|int|float|bool|null $value
      */
-    public function addConfigOption(string $option, array|object|string|int|float|bool|null $value): self
+    public function addConfigOption(string $option, array|object|string|int|float|bool|null $value): static
     {
         $this->_configOptions[$option] = $value;
         return $this;
@@ -220,17 +231,16 @@ class Mage_Adminhtml_Block_Widget_Form_Element_Dependence extends Mage_Adminhtml
     /**
      * Add multiple configuration options to the javascript dependencies controller
      *
-     * @param array $options {
-     *     on_event: string,    // the event name that triggers condition evaluation, false to disable, defaults to "change"
-     *     field_map: array,    // key/value pairs of field aliases to their associated DOM IDs.
-     *     field_values: array, // key/value pairs of fallback values for fields not present in the form
-     *     keep_disabled: list<string>, // DOM IDs of fields that a condition hides and shows, and never enables
-     *     levels_up: int,      // deprecated: the number of ancestor elements to find the parent element to hide
-     *     can_edit_price: bool // deprecated: prevent enabling fields, only use if dependence block contains no other elements
-     * }
-     * @return $this
+     * on_event: the event name that triggers condition evaluation, false to disable, defaults to "change".
+     * field_map: key/value pairs of field aliases to their associated DOM IDs.
+     * field_values: key/value pairs of fallback values for fields not present in the form.
+     * keep_disabled: DOM IDs of fields that a condition hides and shows, and never enables.
+     * levels_up: deprecated, the number of ancestor elements to find the parent element to hide.
+     * can_edit_price: deprecated, prevent enabling fields, only use if dependence block contains no other elements.
+     *
+     * @param array{on_event?: string|false, field_map?: array<string, string>, field_values?: array<string, string|list<string>>, keep_disabled?: list<string>, levels_up?: int, can_edit_price?: bool} $options
      */
-    public function addConfigOptions(array $options)
+    public function addConfigOptions(array $options): static
     {
         $this->_configOptions = array_merge($this->_configOptions, $options);
         return $this;
@@ -249,11 +259,9 @@ class Mage_Adminhtml_Block_Widget_Form_Element_Dependence extends Mage_Adminhtml
 
     /**
      * Return script block to initialize the dependencies javascript controller
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         // The required option alone also needs the controller, which marks a field as required
         if (!$this->_depends && empty($this->_configOptions['required'])) {
@@ -264,10 +272,8 @@ class Mage_Adminhtml_Block_Widget_Form_Element_Dependence extends Mage_Adminhtml
 
     /**
      * Field dependencies JSON map generator
-     *
-     * @return string
      */
-    protected function _getDependsJson()
+    protected function _getDependsJson(): string
     {
         return Mage::helper('core')->jsonEncode($this->_depends);
     }

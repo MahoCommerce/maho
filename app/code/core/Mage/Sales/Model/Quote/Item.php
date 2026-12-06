@@ -16,6 +16,10 @@ declare(strict_types=1);
  * @method Mage_Sales_Model_Resource_Quote_Item_Collection getCollection()
  *
  * @method $this unsHasConfigurationUnavailableError()
+ *
+ * @phpstan-import-type StatusItem from Mage_Sales_Model_Status_List
+ * @phpstan-import-type StatusParams from Mage_Sales_Model_Status_List
+ * @phpstan-import-type ProductOptions from Mage_Sales_Model_Order_Item
  */
 class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
 {
@@ -47,24 +51,16 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
     /**
      * Item options array
      *
-     * @var array
+     * @var array<int, Mage_Sales_Model_Quote_Item_Option>
      */
-    protected $_options = [];
-
-    /**
-     * Item options by code cache
-     *
-     * @var array
-     */
-    #[\Override]
-    protected $_optionsByCode = [];
+    protected array $_options = [];
 
     /**
      * Not Represent options
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_notRepresentOptions = ['info_buyRequest'];
+    protected array $_notRepresentOptions = ['info_buyRequest'];
 
     /**
      * Flag stating that options were successfully saved
@@ -91,7 +87,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         parent::_beforeSave();
         $this->setIsVirtual($this->getProduct()->getIsVirtual());
@@ -106,7 +102,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      *
      * @return  $this
      */
-    public function setQuote(Mage_Sales_Model_Quote $quote)
+    public function setQuote(Mage_Sales_Model_Quote $quote): static
     {
         $this->_quote = $quote;
         if ($this->getQuoteId() != $quote->getId()) {
@@ -142,10 +138,8 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
 
     /**
      * Get Maho App instance
-     *
-     * @return Mage_Core_Model_App
      */
-    protected function _getApp()
+    protected function _getApp(): \Mage_Core_Model_App
     {
         return Mage::app();
     }
@@ -156,7 +150,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      * @param float $qty
      * @return $this
      */
-    public function addQty($qty)
+    public function addQty($qty): static
     {
         $oldQty = $this->getQty();
         $qty = $this->_prepareQty($qty);
@@ -197,15 +191,11 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
     }
 
     /**
-     * Retrieve option product with Qty
+     * Get the qty options of the item. The key is the ID of the product of the option.
      *
-     * Return array
-     * 'qty'        => the qty
-     * 'product'    => the product model
-     *
-     * @return array
+     * @return array<int, Mage_Sales_Model_Quote_Item_Option>
      */
-    public function getQtyOptions()
+    public function getQtyOptions(): array
     {
         $qtyOptions = $this->getData('qty_options');
         if (is_null($qtyOptions)) {
@@ -236,10 +226,9 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
     /**
      * Set option product with Qty
      *
-     * @param array $qtyOptions
-     * @return $this
+     * @param array<int, Mage_Sales_Model_Quote_Item_Option> $qtyOptions
      */
-    public function setQtyOptions($qtyOptions)
+    public function setQtyOptions(array $qtyOptions): static
     {
         return $this->setData('qty_options', $qtyOptions);
     }
@@ -325,9 +314,8 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      * Check product representation in item
      *
      * @param   Mage_Catalog_Model_Product $product
-     * @return  bool
      */
-    public function representProduct($product)
+    public function representProduct($product): bool
     {
         $itemProduct = $this->getProduct();
         if (!$product || $itemProduct->getId() != $product->getId()) {
@@ -363,11 +351,10 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      * First options array is prerogative
      * Second options array checked against first one
      *
-     * @param array $options1
-     * @param array $options2
-     * @return bool
+     * @param array<\Maho\DataObject> $options1
+     * @param array<\Maho\DataObject> $options2
      */
-    public function compareOptions($options1, $options2)
+    public function compareOptions(array $options1, array $options2): bool
     {
         foreach ($options1 as $option) {
             $code = $option->getCode();
@@ -388,9 +375,8 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      * Compare item
      *
      * @param   Mage_Sales_Model_Quote_Item $item
-     * @return  bool
      */
-    public function compare($item)
+    public function compare($item): bool
     {
         if ($this->getProductId() != $item->getProductId()) {
             return false;
@@ -470,10 +456,11 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
     /**
      * Convert Quote Item to array
      *
-     * @return array
+     * @param list<string> $arrAttributes
+     * @return array<array-key, mixed>
      */
     #[\Override]
-    public function toArray(array $arrAttributes = [])
+    public function toArray(array $arrAttributes = []): array
     {
         $data = parent::toArray($arrAttributes);
 
@@ -486,10 +473,9 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
     /**
      * Initialize quote item options
      *
-     * @param   array $options
-     * @return  $this
+     * @param array<\Maho\DataObject> $options
      */
-    public function setOptions($options)
+    public function setOptions(array $options): static
     {
         foreach ($options as $option) {
             $this->addOption($option);
@@ -500,9 +486,9 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
     /**
      * Get all item options
      *
-     * @return array
+     * @return array<int, Mage_Sales_Model_Quote_Item_Option>
      */
-    public function getOptions()
+    public function getOptions(): array
     {
         return $this->_options;
     }
@@ -510,9 +496,9 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
     /**
      * Get all item options as array with codes in array key
      *
-     * @return array
+     * @return array<string, Mage_Sales_Model_Quote_Item_Option>
      */
-    public function getOptionsByCode()
+    public function getOptionsByCode(): array
     {
         return $this->_optionsByCode;
     }
@@ -520,16 +506,15 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
     /**
      * Add option to item
      *
-     * @param Mage_Sales_Model_Quote_Item_Option|\Maho\DataObject|array $option
-     * @return $this
+     * @param \Maho\DataObject|array{code: string, value: string, product_id?: int|string} $option
      * @throws Mage_Core_Exception
      */
-    public function addOption($option)
+    public function addOption(\Maho\DataObject|array $option): static
     {
         if (is_array($option)) {
             $option = Mage::getModel('sales/quote_item_option')->setData($option)
                 ->setItem($this);
-        } elseif (($option instanceof \Maho\DataObject) && !($option instanceof Mage_Sales_Model_Quote_Item_Option)) {
+        } elseif (!$option instanceof Mage_Sales_Model_Quote_Item_Option) {
             $option = Mage::getModel('sales/quote_item_option')->setData($option->getData())
                 ->setProduct($option->getProduct())
                 ->setItem($this);
@@ -572,7 +557,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      * @param string $code
      * @return $this
      */
-    public function removeOption($code)
+    public function removeOption($code): static
     {
         $option = $this->getOptionByCode($code);
         if ($option) {
@@ -587,7 +572,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      * @param   Mage_Sales_Model_Quote_Item_Option $option
      * @return  $this
      */
-    protected function _addOptionCode($option)
+    protected function _addOptionCode($option): static
     {
         if (!isset($this->_optionsByCode[$option->getCode()])) {
             $this->_optionsByCode[$option->getCode()] = $option;
@@ -633,7 +618,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      *
      * @return $this
      */
-    protected function _saveItemOptions()
+    protected function _saveItemOptions(): static
     {
         foreach ($this->_options as $index => $option) {
             if ($option->isDeleted()) {
@@ -655,7 +640,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      * Ensures saving options in case when resource model was not changed
      */
     #[\Override]
-    public function save()
+    public function save(): static
     {
         $hasDataChanges = $this->hasDataChanges();
         $this->_flagOptionsSaved = false;
@@ -698,10 +683,8 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
     /**
      * Returns formatted buy request - object, holding request received from
      * product view page with keys and options for configured product
-     *
-     * @return \Maho\DataObject
      */
-    public function getBuyRequest()
+    public function getBuyRequest(): \Maho\DataObject
     {
         $option = $this->getOptionByCode('info_buyRequest');
         $buyRequest = new \Maho\DataObject($option
@@ -751,7 +734,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      *
      * @return $this
      */
-    protected function _clearErrorInfo()
+    protected function _clearErrorInfo(): static
     {
         $this->_errorInfos->clear();
         $this->_setHasError(false);
@@ -768,7 +751,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      * @param \Maho\DataObject|null $additionalData Any additional data, that caller would like to store
      * @return $this
      */
-    public function addErrorInfo($origin = null, $code = null, $message = null, $additionalData = null)
+    public function addErrorInfo($origin = null, $code = null, $message = null, $additionalData = null): static
     {
         $this->_errorInfos->addItem($origin, $code, $message, $additionalData);
         if ($message !== null) {
@@ -782,9 +765,9 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
     /**
      * Retrieves all error infos, associated with this item
      *
-     * @return array
+     * @return list<StatusItem>
      */
-    public function getErrorInfos()
+    public function getErrorInfos(): array
     {
         return $this->_errorInfos->getItems();
     }
@@ -794,10 +777,9 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      * $params can have following keys (if not set - then any item is good for this key):
      *   'origin', 'code', 'message'
      *
-     * @param array $params
-     * @return $this
+     * @param StatusParams $params
      */
-    public function removeErrorInfosByParams($params)
+    public function removeErrorInfosByParams(array $params): static
     {
         $removedItems = $this->_errorInfos->removeItemsByParams($params);
         foreach ($removedItems as $item) {
@@ -967,6 +949,9 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
         return $this->setData('product_id', $value);
     }
 
+    /**
+     * @param ProductOptions|null $value
+     */
     public function setProductOrderOptions(?array $value): static
     {
         return $this->setData('product_order_options', $value);

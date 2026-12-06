@@ -16,9 +16,9 @@ class Mage_Sales_Block_Items_Abstract extends Mage_Core_Block_Template
      * template => the template file
      * renderer => the block object
      *
-     * @var array
+     * @var array<string, array{block: string, template: string, renderer: Mage_Core_Block_Abstract|null}>
      */
-    protected $_itemRenders = [];
+    protected array $_itemRenders = [];
 
     /**
      * Initialize default item renderer
@@ -38,7 +38,7 @@ class Mage_Sales_Block_Items_Abstract extends Mage_Core_Block_Template
      * @param   string $template
      * @return  $this
      */
-    public function addItemRender($type, $block, $template)
+    public function addItemRender($type, $block, $template): static
     {
         $this->_itemRenders[$type] = [
             'block'     => $block,

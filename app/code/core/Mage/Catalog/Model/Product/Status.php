@@ -46,9 +46,9 @@ class Mage_Catalog_Model_Product_Status extends Mage_Core_Model_Abstract
     /**
      * Retrieve Visible Status Ids
      *
-     * @return array
+     * @return list<int>
      */
-    public function getVisibleStatusIds()
+    public function getVisibleStatusIds(): array
     {
         return [self::STATUS_ENABLED];
     }
@@ -57,9 +57,9 @@ class Mage_Catalog_Model_Product_Status extends Mage_Core_Model_Abstract
      * Retrieve Saleable Status Ids
      * Default Product Enable status
      *
-     * @return array
+     * @return list<int>
      */
-    public function getSaleableStatusIds()
+    public function getSaleableStatusIds(): array
     {
         return [self::STATUS_ENABLED];
     }
@@ -67,9 +67,9 @@ class Mage_Catalog_Model_Product_Status extends Mage_Core_Model_Abstract
     /**
      * Retrieve option array
      *
-     * @return array
+     * @return array<int, string> the labels, by status
      */
-    public static function getOptionArray()
+    public static function getOptionArray(): array
     {
         return [
             self::STATUS_ENABLED    => Mage::helper('catalog')->__('Enabled'),
@@ -77,6 +77,9 @@ class Mage_Catalog_Model_Product_Status extends Mage_Core_Model_Abstract
         ];
     }
 
+    /**
+     * @return array<int, string>
+     */
     public static function toOptionArray(): array
     {
         return self::getOptionArray();
@@ -85,9 +88,9 @@ class Mage_Catalog_Model_Product_Status extends Mage_Core_Model_Abstract
     /**
      * Retrieve option array with empty value
      *
-     * @return array
+     * @return array<int, array{value: '', label: ''}|string>
      */
-    public static function getAllOption()
+    public static function getAllOption(): array
     {
         $options = self::getOptionArray();
         array_unshift($options, ['value' => '', 'label' => '']);
@@ -97,9 +100,9 @@ class Mage_Catalog_Model_Product_Status extends Mage_Core_Model_Abstract
     /**
      * Retrieve option array with empty value
      *
-     * @return array
+     * @return list<array{value: int|'', label: string}>
      */
-    public static function getAllOptions()
+    public static function getAllOptions(): array
     {
         $res = [
             [
@@ -134,9 +137,8 @@ class Mage_Catalog_Model_Product_Status extends Mage_Core_Model_Abstract
      * @param   int $productId
      * @param   int $storeId
      * @param   int $value
-     * @return  Mage_Catalog_Model_Product_Status
      */
-    public function updateProductStatus($productId, $storeId, $value)
+    public function updateProductStatus($productId, $storeId, $value): static
     {
         Mage::getSingleton('catalog/product_action')
             ->updateAttributes([$productId], ['status' => $value], $storeId);
@@ -168,11 +170,10 @@ class Mage_Catalog_Model_Product_Status extends Mage_Core_Model_Abstract
      * Retrieve Product(s) status for store
      * Return array where key is product, value - status
      *
-     * @param int|array $productIds
-     * @param int $storeId
-     * @return array
+     * @param list<int> $productIds
+     * @return array<int, int> the statuses by product ID, -1 for a product that has no status
      */
-    public function getProductStatus($productIds, $storeId = null)
+    public function getProductStatus(array $productIds, ?int $storeId = null): array
     {
         return $this->getResource()->getProductStatus($productIds, $storeId);
     }
@@ -181,9 +182,8 @@ class Mage_Catalog_Model_Product_Status extends Mage_Core_Model_Abstract
      * Set attribute instance
      *
      * @param Mage_Catalog_Model_Resource_Eav_Attribute $attribute
-     * @return Mage_Catalog_Model_Product_Status
      */
-    public function setAttribute($attribute)
+    public function setAttribute($attribute): static
     {
         $this->_attribute = $attribute;
         return $this;
@@ -204,10 +204,9 @@ class Mage_Catalog_Model_Product_Status extends Mage_Core_Model_Abstract
      *
      * @param Mage_Catalog_Model_Resource_Product_Collection $collection
      * @param string $dir direction
-     * @return Mage_Catalog_Model_Product_Status
      * @throws Mage_Core_Exception
      */
-    public function addValueSortToCollection($collection, $dir = 'asc')
+    public function addValueSortToCollection($collection, $dir = 'asc'): static
     {
         $attributeCode  = $this->getAttribute()->getAttributeCode();
         $attributeId    = $this->getAttribute()->getId();

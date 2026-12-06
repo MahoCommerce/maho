@@ -23,7 +23,7 @@ class Mage_Sales_Model_Resource_Report_Shipping extends Mage_Sales_Model_Resourc
      * @param mixed $to
      * @return $this
      */
-    public function aggregate($from = null, $to = null)
+    public function aggregate($from = null, $to = null): static
     {
         // convert input dates to UTC to be comparable with DATETIME fields in DB
         $from = $this->_dateToUtc($from);
@@ -43,7 +43,7 @@ class Mage_Sales_Model_Resource_Report_Shipping extends Mage_Sales_Model_Resourc
      * @param mixed $to
      * @return $this
      */
-    protected function _aggregateByOrderCreatedAt($from, $to)
+    protected function _aggregateByOrderCreatedAt($from, $to): static
     {
         $table       = $this->getTable('sales/shipping_aggregated_order');
         $sourceTable = $this->getTable('sales/order');
@@ -147,7 +147,7 @@ class Mage_Sales_Model_Resource_Report_Shipping extends Mage_Sales_Model_Resourc
      * @param mixed $to
      * @return $this
      */
-    protected function _aggregateByShippingCreatedAt($from, $to)
+    protected function _aggregateByShippingCreatedAt($from, $to): static
     {
         $table       = $this->getTable('sales/shipping_aggregated');
         $sourceTable = $this->getTable('sales/invoice');

@@ -31,7 +31,7 @@ class Mage_Api2_Model_Dispatcher
      * @return $this
      * @throws Mage_Api2_Exception
      */
-    public function dispatch(Mage_Api2_Model_Request $request, Mage_Api2_Model_Response $response)
+    public function dispatch(Mage_Api2_Model_Request $request, Mage_Api2_Model_Response $response): static
     {
         if (!$request->getModel() || !$request->getApiType()) {
             throw new Mage_Api2_Exception(
@@ -62,10 +62,9 @@ class Mage_Api2_Model_Dispatcher
      * @param string $apiType API type
      * @param string $userType API User type (e.g. admin, customer, guest)
      * @param int $version Requested version
-     * @return Mage_Api2_Model_Resource
      * @throws Mage_Api2_Exception
      */
-    public static function loadResourceModel($model, $apiType, $userType, $version)
+    public static function loadResourceModel($model, $apiType, $userType, $version): Mage_Api2_Model_Resource
     {
         $class = strtr(
             self::RESOURCE_CLASS_TEMPLATE,
@@ -88,7 +87,7 @@ class Mage_Api2_Model_Dispatcher
      *
      * @return $this
      */
-    public function setApiUser(Mage_Api2_Model_Auth_User_Abstract $apiUser)
+    public function setApiUser(Mage_Api2_Model_Auth_User_Abstract $apiUser): static
     {
         $this->_apiUser = $apiUser;
 
@@ -114,10 +113,9 @@ class Mage_Api2_Model_Dispatcher
      *
      * @param string $resourceType
      * @param string|bool $requestedVersion
-     * @return int
      * @throws Mage_Api2_Exception
      */
-    public function getVersion($resourceType, $requestedVersion)
+    public function getVersion($resourceType, $requestedVersion): int
     {
         if ($requestedVersion !== false && !preg_match('/^[1-9]\d*$/', $requestedVersion)) {
             throw new Mage_Api2_Exception(
@@ -130,10 +128,8 @@ class Mage_Api2_Model_Dispatcher
 
     /**
      * Get config
-     *
-     * @return Mage_Api2_Model_Config
      */
-    public function getConfig()
+    public function getConfig(): Mage_Api2_Model_Config
     {
         return Mage::getModel('api2/config');
     }

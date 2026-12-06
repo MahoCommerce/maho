@@ -90,7 +90,7 @@ class Mage_Api2_Model_Acl_Global_Rule_ResourcePermission implements Mage_Api2_Mo
      * @return $this
      */
     #[\Override]
-    public function setFilterValue($role)
+    public function setFilterValue($role): static
     {
         if ($role && $role->getId()) {
             $this->_role = $role;

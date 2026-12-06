@@ -13,9 +13,9 @@ class Mage_Adminhtml_Block_Widget_Grid_Serializer extends Mage_Core_Block_Templa
     /**
      * Store grid input names to serialize
      *
-     * @var array
+     * @var list<string>
      */
-    private $_inputsToSerialize = [];
+    private array $_inputsToSerialize = [];
 
     /**
      * Set serializer template
@@ -23,7 +23,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Serializer extends Mage_Core_Block_Templa
      * @return $this
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): static
     {
         parent::_construct();
         $this->setTemplate('widget/grid/serializer.phtml');
@@ -33,9 +33,9 @@ class Mage_Adminhtml_Block_Widget_Grid_Serializer extends Mage_Core_Block_Templa
     /**
      * Register grid column input name to serialize
      *
-     * @param array|string $names
+     * @param list<string>|string $names
      */
-    public function addColumnInputName($names): void
+    public function addColumnInputName(array|string $names): void
     {
         if (is_array($names)) {
             foreach ($names as $name) {
@@ -51,23 +51,25 @@ class Mage_Adminhtml_Block_Widget_Grid_Serializer extends Mage_Core_Block_Templa
     /**
      * Get grid column input names to serialize
      *
-     * @param bool $asJSON
-     * @return array|string
+     * @return list<string>
      */
-    public function getColumnInputNames($asJSON = false)
+    public function getColumnInputNames(): array
     {
-        if ($asJSON) {
-            return Mage::helper('core')->jsonEncode($this->_inputsToSerialize);
-        }
         return $this->_inputsToSerialize;
     }
 
     /**
-     * Get object data as JSON
-     *
-     * @return string
+     * Get grid column input names to serialize, as JSON
      */
-    public function getDataAsJSON()
+    public function getColumnInputNamesJson(): string
+    {
+        return Mage::helper('core')->jsonEncode($this->_inputsToSerialize);
+    }
+
+    /**
+     * Get object data as JSON
+     */
+    public function getDataAsJSON(): string
     {
         $result = [];
         if ($serializeData = $this->getSerializeData()) {

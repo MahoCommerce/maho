@@ -28,9 +28,8 @@ class Mage_Checkout_Model_Cart_Product_Api extends Mage_Checkout_Model_Api_Resou
      * @param  int $quoteId
      * @param  array $productsData
      * @param  string|int $store
-     * @return bool
      */
-    public function add($quoteId, $productsData, $store = null)
+    public function add($quoteId, $productsData, $store = null): bool
     {
         $quote = $this->_getQuote($quoteId, $store);
         if (empty($store)) {
@@ -81,9 +80,8 @@ class Mage_Checkout_Model_Cart_Product_Api extends Mage_Checkout_Model_Api_Resou
      * @param  int $quoteId
      * @param  array $productsData
      * @param  string|int $store
-     * @return bool
      */
-    public function update($quoteId, $productsData, $store = null)
+    public function update($quoteId, $productsData, $store = null): bool
     {
         $quote = $this->_getQuote($quoteId, $store);
         if (empty($store)) {
@@ -138,9 +136,8 @@ class Mage_Checkout_Model_Cart_Product_Api extends Mage_Checkout_Model_Api_Resou
      * @param  int $quoteId
      * @param  array $productsData
      * @param  string|int $store
-     * @return bool
      */
-    public function remove($quoteId, $productsData, $store = null)
+    public function remove($quoteId, $productsData, $store = null): bool
     {
         $quote = $this->_getQuote($quoteId, $store);
         if (empty($store)) {
@@ -195,9 +192,8 @@ class Mage_Checkout_Model_Cart_Product_Api extends Mage_Checkout_Model_Api_Resou
     /**
      * @param  int $quoteId
      * @param  string|int $store
-     * @return array
      */
-    public function items($quoteId, $store = null)
+    public function items($quoteId, $store = null): array
     {
         $quote = $this->_getQuote($quoteId, $store);
         if (empty($store)) {
@@ -229,9 +225,8 @@ class Mage_Checkout_Model_Cart_Product_Api extends Mage_Checkout_Model_Api_Resou
      * @param  int $quoteId
      * @param  array $productsData
      * @param  string|int $store
-     * @return bool
      */
-    public function moveToCustomerQuote($quoteId, $productsData, $store = null)
+    public function moveToCustomerQuote($quoteId, $productsData, $store = null): bool
     {
         $quote = $this->_getQuote($quoteId, $store);
 

@@ -28,11 +28,9 @@ class Mage_Api2_Model_Auth_User_Customer extends Mage_Api2_Model_Auth_User_Abstr
 
     /**
      * Retrieve user type
-     *
-     * @return string
      */
     #[\Override]
-    public function getType()
+    public function getType(): string
     {
         return self::USER_TYPE;
     }
@@ -40,8 +38,8 @@ class Mage_Api2_Model_Auth_User_Customer extends Mage_Api2_Model_Auth_User_Abstr
     /**
      * Retrieve user role
      *
-     * @return int
      * @throws Mage_Api2_Exception
+     * @return int
      */
     #[\Override]
     public function getRole()

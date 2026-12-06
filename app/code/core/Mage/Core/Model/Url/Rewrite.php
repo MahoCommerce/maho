@@ -47,7 +47,7 @@ class Mage_Core_Model_Url_Rewrite extends Mage_Core_Model_Abstract implements Ma
      * @return $this
      */
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         if ($this->hasCategoryId()) {
             $this->_cacheTag = [Mage_Catalog_Model_Category::CACHE_TAG, Mage_Core_Model_Store_Group::CACHE_TAG];
@@ -62,11 +62,10 @@ class Mage_Core_Model_Url_Rewrite extends Mage_Core_Model_Abstract implements Ma
      * Load rewrite information for request
      * If $path is array - we must load possible records and choose one matching earlier record in array
      *
-     * @param   mixed $path
-     * @return  Mage_Core_Model_Url_Rewrite
+     * @param string|array<string> $path
      */
     #[\Override]
-    public function loadByRequestPath($path)
+    public function loadByRequestPath(string|array $path): static
     {
         $this->setId(null);
         $this->_getResource()->loadByRequestPath($this, $path);
@@ -80,7 +79,7 @@ class Mage_Core_Model_Url_Rewrite extends Mage_Core_Model_Abstract implements Ma
      * @param string $path
      * @return $this
      */
-    public function loadByIdPath($path)
+    public function loadByIdPath($path): static
     {
         $this->setId(null)->load($path, 'id_path');
         return $this;
@@ -113,96 +112,13 @@ class Mage_Core_Model_Url_Rewrite extends Mage_Core_Model_Abstract implements Ma
     }
 
     /**
-     * @param string|array $tags
-     * @return $this
-     */
-    public function loadByTags($tags)
-    {
-        $this->setId(null);
-
-        $loadTags = is_array($tags) ? $tags : explode(',', $tags);
-
-        $search = $this->getResourceCollection();
-        foreach ($loadTags as $k => $t) {
-            if (!is_numeric($k)) {
-                $t = $k . '=' . $t;
-            }
-            $search->addTagsFilter($t);
-        }
-        if (!is_null($this->getStoreId())) {
-            $search->addStoreFilter($this->getStoreId());
-        }
-
-        $search->setPageSize(1)->load();
-
-        if ($search->getSize() > 0) {
-            /** @var Mage_Core_Model_Url_Rewrite $rewrite */
-            foreach ($search as $rewrite) {
-                $this->setData($rewrite->getData());
-            }
-        }
-
-        return $this;
-    }
-
-    /**
      * @param string $key
-     * @return bool
      */
-    public function hasOption($key)
+    public function hasOption($key): bool
     {
         $optArr = explode(',', (string) $this->getOptions());
 
         return in_array($key, $optArr);
-    }
-
-    /**
-     * @param string|array $tags
-     * @return $this
-     */
-    public function addTag($tags)
-    {
-        $curTags = $this->getTags();
-
-        $addTags = is_array($tags) ? $tags : explode(',', $tags);
-
-        foreach ($addTags as $k => $t) {
-            if (!is_numeric($k)) {
-                $t = $k . '=' . $t;
-            }
-            if (!in_array($t, $curTags)) {
-                $curTags[] = $t;
-            }
-        }
-
-        $this->setTags($curTags);
-
-        return $this;
-    }
-
-    /**
-     * @param string|array $tags
-     * @return $this
-     */
-    public function removeTag($tags)
-    {
-        $curTags = $this->getTags();
-
-        $removeTags = is_array($tags) ? $tags : explode(',', $tags);
-
-        foreach ($removeTags as $k => $t) {
-            if (!is_numeric($k)) {
-                $t = $k . '=' . $t;
-            }
-            $key = array_search($t, $curTags);
-            if ($key !== false) {
-                unset($curTags[$key]);
-            }
-        }
-
-        $this->setTags($curTags);
-
-        return $this;
     }
 
     /**
@@ -293,16 +209,6 @@ class Mage_Core_Model_Url_Rewrite extends Mage_Core_Model_Abstract implements Ma
     public function setStoreId(?int $value): static
     {
         return $this->setData('store_id', $value);
-    }
-
-    public function getTags(): array|string|null
-    {
-        return $this->getData('tags');
-    }
-
-    public function setTags(array|string|null $value): static
-    {
-        return $this->setData('tags', $value);
     }
 
     public function getTargetPath(): ?string

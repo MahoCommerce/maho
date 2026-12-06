@@ -22,7 +22,7 @@ class Mage_Downloadable_Model_Resource_Sample extends Mage_Core_Model_Resource_D
      * @param Mage_Downloadable_Model_Sample $sampleObject
      * @return $this
      */
-    public function saveItemTitle($sampleObject)
+    public function saveItemTitle($sampleObject): static
     {
         $writeAdapter   = $this->_getWriteAdapter();
         $sampleTitleTable = $this->getTable('downloadable/sample_title');
@@ -66,19 +66,14 @@ class Mage_Downloadable_Model_Resource_Sample extends Mage_Core_Model_Resource_D
     }
 
     /**
-     * Delete data by item(s)
+     * Delete the samples with the IDs in $items, with their titles
      *
-     * @param Mage_Downloadable_Model_Sample|array|int $items
-     * @return $this
+     * @param list<int> $items
      */
-    public function deleteItems($items)
+    public function deleteItems(array $items): static
     {
         $writeAdapter = $this->_getWriteAdapter();
-        if ($items instanceof Mage_Downloadable_Model_Sample) {
-            $where = ['sample_id = ?'    => $items->getId()];
-        } else {
-            $where = ['sample_id in (?)' => $items];
-        }
+        $where = ['sample_id in (?)' => $items];
         $writeAdapter->delete(
             $this->getMainTable(),
             $where,
@@ -91,13 +86,11 @@ class Mage_Downloadable_Model_Resource_Sample extends Mage_Core_Model_Resource_D
     }
 
     /**
-     * Retrieve links searchable data
+     * Retrieve samples searchable data
      *
-     * @param int $productId
-     * @param int $storeId
-     * @return array
+     * @return list<string>
      */
-    public function getSearchableData($productId, $storeId)
+    public function getSearchableData(int $productId, ?int $storeId): array
     {
         $adapter = $this->_getReadAdapter();
         $ifNullDefaultTitle = $adapter->getIfNullSql('st.title', 'd.title');
@@ -119,6 +112,6 @@ class Mage_Downloadable_Model_Resource_Sample extends Mage_Core_Model_Resource_D
             ':product_id' => $productId,
         ];
 
-        return $adapter->fetchCol($select, $bind);
+        return array_map(strval(...), $adapter->fetchCol($select, $bind));
     }
 }

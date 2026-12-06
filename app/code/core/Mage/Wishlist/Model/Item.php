@@ -54,23 +54,23 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
     /**
      * Item options array
      *
-     * @var array
+     * @var array<int, Mage_Wishlist_Model_Item_Option>
      */
-    protected $_options             = [];
+    protected array $_options = [];
 
     /**
      * Item options by code cache
      *
-     * @var array
+     * @var array<string, Mage_Wishlist_Model_Item_Option>
      */
-    protected $_optionsByCode       = [];
+    protected array $_optionsByCode = [];
 
     /**
      * Not Represent options
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_notRepresentOptions = ['info_buyRequest'];
+    protected array $_notRepresentOptions = ['info_buyRequest'];
 
     /**
      * Flag stating that options were successfully saved
@@ -90,7 +90,7 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
      * @param float $qty
      * @return $this
      */
-    public function setQty($qty)
+    public function setQty($qty): static
     {
         $this->setData('qty', ($qty >= 0) ? $qty : 1);
         return $this;
@@ -110,11 +110,10 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
     /**
      * Check if two options array are identical
      *
-     * @param array $options1
-     * @param array $options2
-     * @return bool
+     * @param array<string, mixed> $options1
+     * @param array<string, mixed> $options2
      */
-    protected function _compareOptions($options1, $options2)
+    protected function _compareOptions(array $options1, array $options2): bool
     {
         $skipOptions = ['id', 'qty', 'return_url'];
         foreach ($options1 as $code => $value) {
@@ -134,7 +133,7 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
      * @param   Mage_Wishlist_Model_Item_Option $option
      * @return  $this
      */
-    protected function _addOptionCode($option)
+    protected function _addOptionCode($option): static
     {
         if (!isset($this->_optionsByCode[$option->getCode()])) {
             $this->_optionsByCode[$option->getCode()] = $option;
@@ -165,7 +164,7 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
      *
      * @return $this
      */
-    protected function _saveItemOptions()
+    protected function _saveItemOptions(): static
     {
         foreach ($this->_options as $index => $option) {
             if ($option->isDeleted()) {
@@ -187,7 +186,7 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
      * Ensures saving options in case when resource model was not changed
      */
     #[\Override]
-    public function save()
+    public function save(): static
     {
         $hasDataChanges = $this->hasDataChanges();
         $this->_flagOptionsSaved = false;
@@ -215,9 +214,8 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
      * Validate wish list item data
      *
      * @throws Mage_Core_Exception
-     * @return bool
      */
-    public function validate()
+    public function validate(): bool
     {
         if (!$this->getWishlistId()) {
             Mage::throwException(Mage::helper('wishlist')->__('Cannot specify wishlist.'));
@@ -235,7 +233,7 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         parent::_beforeSave();
 
@@ -258,12 +256,9 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
     /**
      * Load item by product, wishlist and shared stores
      *
-     * @param int $wishlistId
-     * @param int $productId
-     * @param array $sharedStores
-     * @return $this
+     * @param list<int> $sharedStores
      */
-    public function loadByProductWishlist($wishlistId, $productId, $sharedStores)
+    public function loadByProductWishlist(int $wishlistId, int $productId, array $sharedStores): static
     {
         $this->_getResource()->loadByProductWishlist($this, $wishlistId, $productId, $sharedStores);
         $this->_afterLoad();
@@ -313,7 +308,7 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
      * @throws Mage_Core_Exception see Mage_Checkout_Service_Cart::addProduct()
      */
     #[\Deprecated(message: 'use Mage_Wishlist_Service_Wishlist::moveToCart()', since: '27.1')]
-    public function addToCart(Mage_Checkout_Model_Cart $cart, $delete = false)
+    public function addToCart(Mage_Checkout_Model_Cart $cart, $delete = false): bool
     {
         $wishlist = Mage::getModel('wishlist/wishlist')->load($this->getWishlistId());
         Mage::getService('wishlist/wishlist')->moveToCart($wishlist, $this, $cart->getQuote(), keepItem: !$delete);
@@ -324,10 +319,8 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
      * Retrieve Product View Page URL
      *
      * If product has required options add special key to URL
-     *
-     * @return string
      */
-    public function getProductUrl()
+    public function getProductUrl(): string
     {
         $product = $this->getProduct();
         $query   = [];
@@ -342,10 +335,8 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
     /**
      * Returns formatted buy request - object, holding request received from
      * product view page with keys and options for configured product
-     *
-     * @return \Maho\DataObject
      */
-    public function getBuyRequest()
+    public function getBuyRequest(): \Maho\DataObject
     {
         $option = $this->getOptionByCode('info_buyRequest');
         $initialData = $option
@@ -365,17 +356,12 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
 
     /**
      * Merge data to item info_buyRequest option
-     *
-     * @param array|\Maho\DataObject $buyRequest
-     * @return $this
      */
-    public function mergeBuyRequest($buyRequest)
+    public function mergeBuyRequest(\Maho\DataObject $buyRequest): static
     {
-        if ($buyRequest instanceof \Maho\DataObject) {
-            $buyRequest = $buyRequest->getData();
-        }
+        $buyRequest = $buyRequest->getData();
 
-        if (empty($buyRequest) || !is_array($buyRequest)) {
+        if (empty($buyRequest)) {
             return $this;
         }
 
@@ -402,7 +388,7 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
      * @param \Maho\DataObject $buyRequest
      * @return $this
      */
-    public function setBuyRequest($buyRequest)
+    public function setBuyRequest($buyRequest): static
     {
         $buyRequest->setId($this->getId());
         $request = Mage::helper('core')->jsonEncode($buyRequest->getData());
@@ -415,9 +401,8 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
      *
      * @param   Mage_Catalog_Model_Product $product
      * @param \Maho\DataObject $buyRequest
-     * @return  bool
      */
-    public function isRepresent($product, $buyRequest)
+    public function isRepresent($product, $buyRequest): bool
     {
         if ($this->getProductId() != $product->getId()) {
             return false;
@@ -450,9 +435,8 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
      * Check product representation in item
      *
      * @param   Mage_Catalog_Model_Product $product
-     * @return  bool
      */
-    public function representProduct($product)
+    public function representProduct($product): bool
     {
         $itemProduct = $this->getProduct();
         if ($itemProduct->getId() != $product->getId()) {
@@ -476,15 +460,14 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
      * First options array is prerogative
      * Second options array checked against first one
      *
-     * @param array $options1
-     * @param array $options2
-     * @return bool
+     * @param array<string, \Maho\DataObject&Mage_Catalog_Model_Product_Configuration_Item_Option_Interface> $options1
+     * @param array<string, \Maho\DataObject&Mage_Catalog_Model_Product_Configuration_Item_Option_Interface> $options2
      */
-    public function compareOptions($options1, $options2)
+    public function compareOptions(array $options1, array $options2): bool
     {
         foreach ($options1 as $option) {
             $code = $option->getCode();
-            if (in_array($code, $this->_notRepresentOptions)) {
+            if (in_array($code, $this->_notRepresentOptions, true)) {
                 continue;
             }
             if (!isset($options2[$code])
@@ -500,10 +483,9 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
     /**
      * Initialize item options
      *
-     * @param   array $options
-     * @return  $this
+     * @param array<int|string, \Maho\DataObject> $options
      */
-    public function setOptions($options)
+    public function setOptions(array $options): static
     {
         foreach ($options as $option) {
             $this->addOption($option);
@@ -514,9 +496,9 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
     /**
      * Get all item options
      *
-     * @return array
+     * @return array<int, Mage_Wishlist_Model_Item_Option>
      */
-    public function getOptions()
+    public function getOptions(): array
     {
         return $this->_options;
     }
@@ -524,9 +506,9 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
     /**
      * Get all item options as array with codes in array key
      *
-     * @return array
+     * @return array<string, Mage_Wishlist_Model_Item_Option>
      */
-    public function getOptionsByCode()
+    public function getOptionsByCode(): array
     {
         return $this->_optionsByCode;
     }
@@ -534,22 +516,19 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
     /**
      * Add option to item
      *
-     * @param   array|Mage_Wishlist_Model_Item_Option $option
-     * @return  $this
+     * @param array{code: string, value: string}|\Maho\DataObject $option
      */
-    public function addOption($option)
+    public function addOption(array|\Maho\DataObject $option): static
     {
         if (is_array($option)) {
             $option = Mage::getModel('wishlist/item_option')->setData($option)
                 ->setItem($this);
         } elseif ($option instanceof Mage_Wishlist_Model_Item_Option) {
             $option->setItem($this);
-        } elseif ($option instanceof \Maho\DataObject) {
+        } else {
             $option = Mage::getModel('wishlist/item_option')->setData($option->getData())
                ->setProduct($option->getProduct())
                ->setItem($this);
-        } else {
-            Mage::throwException(Mage::helper('sales')->__('Invalid item option format.'));
         }
 
         $exOption = $this->getOptionByCode($option->getCode());
@@ -568,7 +547,7 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
      * @param string $code
      * @return $this
      */
-    public function removeOption($code)
+    public function removeOption($code): static
     {
         $option = $this->getOptionByCode($code);
         if ($option) {
@@ -594,10 +573,8 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
 
     /**
      * Returns whether Qty field is valid for this item
-     *
-     * @return bool
      */
-    public function canHaveQty()
+    public function canHaveQty(): bool
     {
         $product = $this->getProduct();
         return $product->getTypeId() != Mage_Catalog_Model_Product_Type_Grouped::TYPE_CODE;
@@ -622,11 +599,9 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
      * Needed to implement Mage_Catalog_Model_Product_Configuration_Item_Interface.
      *
      * We have to customize only controller url, so return it.
-     *
-     * @return \Maho\DataObject
      */
     #[\Override]
-    public function getFileDownloadParams()
+    public function getFileDownloadParams(): \Maho\DataObject
     {
         $params = new \Maho\DataObject();
         $params->setUrl($this->_customOptionDownloadUrl);
@@ -634,16 +609,10 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
     }
 
     /**
-     * Loads item together with its options (default load() method doesn't load options).
-     * If we need to load only some of options, then option code or array of option codes
-     * can be provided in $optionsFilter.
-     *
-     * @param int $id
-     * @param null|string|array $optionsFilter
-     *
-     * @return $this
+     * Load the item with the ID $id and its options. The load() method does not load the options.
+     * When $optionsFilter is set, load only the option with that code.
      */
-    public function loadWithOptions($id, $optionsFilter = null)
+    public function loadWithOptions(int|string $id, ?string $optionsFilter = null): static
     {
         $this->load($id);
         if (!$this->getId()) {

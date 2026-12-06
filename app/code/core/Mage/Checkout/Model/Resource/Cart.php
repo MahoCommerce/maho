@@ -8,6 +8,9 @@
  * @package Mage_Checkout
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Checkout_Model_Resource_Cart extends Mage_Core_Model_Resource_Db_Abstract
 {
     #[\Override]
@@ -19,10 +22,9 @@ class Mage_Checkout_Model_Resource_Cart extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Fetch items summary
      *
-     * @param int $quoteId
-     * @return array
+     * @return array<string, DbValue>
      */
-    public function fetchItemsSummary($quoteId)
+    public function fetchItemsSummary(int $quoteId): array
     {
         $read = $this->_getReadAdapter();
         $select = $read->select()
@@ -36,10 +38,9 @@ class Mage_Checkout_Model_Resource_Cart extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Fetch items
      *
-     * @param int $quoteId
-     * @return array
+     * @return list<array<string, DbValue>>
      */
-    public function fetchItems($quoteId)
+    public function fetchItems(int $quoteId): array
     {
         $read = $this->_getReadAdapter();
         $select = $read->select()
@@ -59,7 +60,7 @@ class Mage_Checkout_Model_Resource_Cart extends Mage_Core_Model_Resource_Db_Abst
      * @param int $quoteId
      * @return $this
      */
-    public function addExcludeProductFilter($collection, $quoteId)
+    public function addExcludeProductFilter($collection, $quoteId): static
     {
         // Skip filter if no quote ID - nothing to exclude
         if (empty($quoteId)) {

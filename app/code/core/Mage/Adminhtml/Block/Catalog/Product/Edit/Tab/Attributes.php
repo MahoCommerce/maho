@@ -14,7 +14,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Attributes extends Mage_Admi
      * Load Wysiwyg on demand and prepare layout
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         parent::_prepareLayout();
         if ($this->isModuleEnabled('Mage_Cms', 'catalog')
@@ -94,11 +94,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Attributes extends Mage_Admi
 
     /**
      * Retrieve additional element types
-     *
-     * @return array
      */
     #[\Override]
-    protected function _getAdditionalElementTypes()
+    protected function _getAdditionalElementTypes(): array
     {
         $result = [
             'price'    => Mage::getConfig()->getBlockClassName('adminhtml/catalog_product_helper_form_price'),

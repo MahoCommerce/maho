@@ -43,9 +43,9 @@ class Mage_SalesRule_Helper_Coupon extends Mage_Core_Helper_Abstract
     /**
      * Get all possible coupon codes formats
      *
-     * @return array
+     * @return array<string, string>
      */
-    public function getFormatsList()
+    public function getFormatsList(): array
     {
         return [
             self::COUPON_FORMAT_ALPHANUMERIC => $this->__('Alphanumeric'),
@@ -56,10 +56,8 @@ class Mage_SalesRule_Helper_Coupon extends Mage_Core_Helper_Abstract
 
     /**
      * Get default coupon code length
-     *
-     * @return int
      */
-    public function getDefaultLength()
+    public function getDefaultLength(): int
     {
         return Mage::getStoreConfigAsInt(self::XML_PATH_SALES_RULE_COUPON_LENGTH);
     }
@@ -96,10 +94,8 @@ class Mage_SalesRule_Helper_Coupon extends Mage_Core_Helper_Abstract
 
     /**
      * Get dashes occurrences frequency in coupon code
-     *
-     * @return int
      */
-    public function getDefaultDashInterval()
+    public function getDefaultDashInterval(): int
     {
         return Mage::getStoreConfigAsInt(self::XML_PATH_SALES_RULE_COUPON_DASH_INTERVAL);
     }
@@ -107,20 +103,17 @@ class Mage_SalesRule_Helper_Coupon extends Mage_Core_Helper_Abstract
     /**
      * Get Coupon's alphabet as array of chars
      *
-     * @param string $format
-     * @return array
+     * @return list<string>
      */
-    public function getCharset($format)
+    public function getCharset(string $format): array
     {
         return str_split((string) Mage::app()->getConfig()->getNode(sprintf(self::XML_CHARSET_NODE, $format)));
     }
 
     /**
      * Retrieve Separator from config
-     *
-     * @return string
      */
-    public function getCodeSeparator()
+    public function getCodeSeparator(): string
     {
         return (string) Mage::app()->getConfig()->getNode(self::XML_CHARSET_SEPARATOR);
     }

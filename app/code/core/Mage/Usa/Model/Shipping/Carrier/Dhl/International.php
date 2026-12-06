@@ -8,6 +8,9 @@
  * @package Mage_Usa
  */
 
+/**
+ * @phpstan-import-type ContainerFilter from Mage_Usa_Model_Shipping_Carrier_Abstract
+ */
 class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_Shipping_Carrier_Dhl_Abstract implements Mage_Shipping_Model_Carrier_Interface
 {
     /**
@@ -25,7 +28,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     /**
      * Container types that could be customized
      *
-     * @var array
+     * @var list<string>
      */
     #[\Override]
     protected $_customizableContainerTypes = [self::DHL_CONTENT_TYPE_NON_DOC];
@@ -68,14 +71,14 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     /**
      * Errors placeholder
      *
-     * @var array
+     * @var array<int|string, string> the error messages, by error code
      */
-    protected $_errors = [];
+    protected array $_errors = [];
 
     /**
      * Dhl rates result
      *
-     * @var array|null
+     * @var list<array{service: string, data: array{term: string|false, price_total: float|string}}>|null
      */
     #[\Override]
     protected $_rates = [];
@@ -103,6 +106,8 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
      */
     protected $_maxWeight = 70;
 
+    private bool $roundWeights = true;
+
     /**
      * Flag if response is for shipping label creating
      *
@@ -113,9 +118,9 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     /**
      * Request variables array
      *
-     * @var array
+     * @var array<string, array{code: string, setCode: string}>
      */
-    protected $_requestVariables = [
+    protected array $_requestVariables = [
         'id'                => ['code' => 'dhl_id',                'setCode' => 'id'],
         'password'          => ['code' => 'dhl_password',          'setCode' => 'password'],
         'account'           => ['code' => 'dhl_account',           'setCode' => 'account_nbr'],
@@ -261,7 +266,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
      *
      * @return $this
      */
-    public function setRequest(\Maho\DataObject $request)
+    public function setRequest(\Maho\DataObject $request): static
     {
         $this->_request = $request;
         $this->setStore($request->getStoreId());
@@ -363,10 +368,10 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     /**
      * Get allowed shipping methods
      *
-     * @return array
+     * @return array<string, string> the names of the shipping methods by method code, empty for a code that has no name
      */
     #[\Override]
-    public function getAllowedMethods()
+    public function getAllowedMethods(): array
     {
         $contentType = $this->getConfigData('content_type');
         if ($this->_isDomestic) {
@@ -388,7 +393,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
         }
         $methods = [];
         foreach ($allowedMethods as $method) {
-            $methods[$method] = $this->getDhlProductTitle($method);
+            $methods[$method] = (string) $this->getDhlProductTitle($method);
         }
         return $methods;
     }
@@ -446,10 +451,10 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     /**
      * Returns DHL shipment methods (depending on package content type, if necessary)
      *
-     * @param string $doc Package content type (doc/non-doc) see DHL_CONTENT_TYPE_* constants
-     * @return array
+     * @param ?string $doc Package content type (doc/non-doc) see DHL_CONTENT_TYPE_* constants
+     * @return array<int|string, string> the names of the DHL products, by product code
      */
-    public function getDhlProducts($doc)
+    public function getDhlProducts(?string $doc): array
     {
         $docType = [
             '2' => Mage::helper('usa')->__('Easy shop'),
@@ -505,9 +510,8 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
      * Returns title of DHL shipping method by its code
      *
      * @param string $code One-symbol code (see getDhlProducts())
-     * @return bool
      */
-    public function getDhlProductTitle($code)
+    public function getDhlProductTitle(string $code): string|false
     {
         $contentType = $this->getConfigData('content_type');
         $dhlProducts = $this->getDhlProducts($contentType);
@@ -520,9 +524,8 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
      * @param float $weight
      * @param bool $maxWeight
      * @param string|bool $configWeightUnit
-     * @return float
      */
-    protected function _getWeight($weight, $maxWeight = false, $configWeightUnit = false)
+    protected function _getWeight($weight, $maxWeight = false, $configWeightUnit = false): float
     {
         if ($maxWeight) {
             $configWeightUnit = Mage_Core_Model_Locale::WEIGHT_KILOGRAM;
@@ -534,26 +537,40 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
         $countryWeightUnit = $this->getCodeValue('dimensions_variables', $this->_getWeightUnit());
 
+        $weight = (float) $weight;
         if ($configWeightUnit != $countryWeightUnit) {
-            $weight = Mage::helper('usa')->convertMeasureWeight(
-                round((float) $weight, 3),
+            $weight = (float) Mage::helper('usa')->convertMeasureWeight(
+                $this->roundWeights ? round($weight, 3) : $weight,
                 $configWeightUnit,
                 $countryWeightUnit,
             );
         }
 
-        return round((float) $weight, 3);
+        return $this->roundWeights ? round($weight, 3) : $weight;
+    }
+
+    private function getUnroundedWeight(float $weight, bool $maxWeight = false): float
+    {
+        $roundWeights = $this->roundWeights;
+        $this->roundWeights = false;
+        try {
+            return (float) $this->_getWeight($weight, $maxWeight);
+        } finally {
+            $this->roundWeights = $roundWeights;
+        }
     }
 
     /**
      * Prepare items to pieces
      *
-     * @return array
+     * @return list<float> The weight of each piece
      */
-    protected function _getAllItems()
+    protected function _getAllItems(): array
     {
         $allItems   = $this->_request->getAllItems();
         $fullItems  = [];
+        $maxWeight = $this->getUnroundedWeight($this->_maxWeight, true);
+        $roundingTolerance = 2 * PHP_FLOAT_EPSILON * $maxWeight;
 
         foreach ($allItems as $item) {
             if ($item->getProductType() == Mage_Catalog_Model_Product_Type::TYPE_BUNDLE
@@ -564,7 +581,6 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
             $qty            = $item->getQty();
             $changeQty      = true;
-            $checkWeight    = true;
             $decimalItems   = [];
 
             if ($item->getParentItem()) {
@@ -576,36 +592,30 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
                     : $item->getParentItem()->getQty() * $item->getQty();
             }
 
-            $itemWeight = $item->getWeight();
+            $itemWeight = (float) $item->getWeight();
             if ($item->getIsQtyDecimal() && $item->getProductType() != Mage_Catalog_Model_Product_Type::TYPE_BUNDLE) {
                 $stockItem = $item->getProduct()->getStockItem();
                 if ($stockItem->getIsDecimalDivided()) {
-                    if ($stockItem->getEnableQtyIncrements() && $stockItem->getQtyIncrements()) {
-                        $itemWeight = $itemWeight * $stockItem->getQtyIncrements();
-                        $qty        = round(($item->getWeight() / $itemWeight) * $qty);
+                    $qtyIncrement = $this->getShippingQtyIncrement($item);
+                    if ($qtyIncrement !== null) {
+                        $itemWeight *= $qtyIncrement;
+                        $qty        = round($item->getTotalQty() / $qtyIncrement);
                         $changeQty  = false;
                     } else {
-                        $itemWeight = $this->_getWeight($itemWeight * $item->getQty());
-                        $maxWeight  = $this->_getWeight($this->_maxWeight, true);
-                        if ($itemWeight > $maxWeight) {
-                            $qtyItem = floor($itemWeight / $maxWeight);
+                        $itemWeight = $itemWeight * $item->getQty();
+                        $convertedWeight = $this->getUnroundedWeight($itemWeight);
+                        if ($convertedWeight - $maxWeight > $roundingTolerance) {
+                            $qtyItem = floor($convertedWeight / $maxWeight);
                             $decimalItems[] = ['weight' => $maxWeight, 'qty' => $qtyItem];
-                            $weightItem = Mage::helper('core')->getExactDivision($itemWeight, $maxWeight);
-                            if ($weightItem) {
+                            $weightItem = $convertedWeight - $qtyItem * $maxWeight;
+                            if ($weightItem > 2 * PHP_FLOAT_EPSILON * $convertedWeight) {
                                 $decimalItems[] = ['weight' => $weightItem, 'qty' => 1];
                             }
-                            $checkWeight = false;
-                        } else {
-                            $itemWeight = $itemWeight * $item->getQty();
                         }
                     }
                 } else {
                     $itemWeight = $itemWeight * $item->getQty();
                 }
-            }
-
-            if ($checkWeight && $this->_getWeight($itemWeight) > $this->_getWeight($this->_maxWeight, true)) {
-                return [];
             }
 
             if ($changeQty && !$item->getParentItem() && $item->getIsQtyDecimal()
@@ -622,7 +632,11 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
                     );
                 }
             } else {
-                $fullItems = array_merge($fullItems, array_fill(0, $qty, $this->_getWeight($itemWeight)));
+                $convertedWeight = $this->getUnroundedWeight($itemWeight);
+                if ($convertedWeight - $maxWeight > $roundingTolerance) {
+                    return [];
+                }
+                $fullItems = array_merge($fullItems, array_fill(0, $qty, min($convertedWeight, $maxWeight)));
             }
         }
         sort($fullItems);
@@ -635,60 +649,32 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
      */
     protected function _makePieces(SimpleXMLElement $nodeBkgDetails): void
     {
-        $divideOrderWeight = (string) $this->getConfigData('divide_order_weight');
         $nodePieces = $nodeBkgDetails->addChild('Pieces', '', '');
         $items = $this->_getAllItems();
-        $numberOfPieces = 0;
+        $divideOrderWeight = (bool) $this->getConfigData('divide_order_weight') && $items !== [];
 
-        if ($divideOrderWeight && !empty($items)) {
-            $maxWeight = $this->_getWeight($this->_maxWeight, true);
-            $sumWeight = 0;
-
-            $reverseOrderItems = $items;
-            arsort($reverseOrderItems);
-
-            foreach ($reverseOrderItems as $key => $weight) {
-                if (!isset($items[$key])) {
-                    continue;
-                }
-                unset($items[$key]);
-                $sumWeight = $weight;
-                foreach ($items as $keyItem => $weightItem) {
-                    if (($sumWeight + $weightItem) < $maxWeight) {
-                        unset($items[$keyItem]);
-                        $sumWeight += $weightItem;
-                    } elseif (($sumWeight + $weightItem) > $maxWeight) {
-                        $numberOfPieces++;
-                        $nodePiece = $nodePieces->addChild('Piece', '', '');
-                        $nodePiece->addChild('PieceID', (string) $numberOfPieces);
-                        $this->_addDimension($nodePiece);
-                        $nodePiece->addChild('Weight', (string) $sumWeight);
-                        break;
-                    } else {
-                        unset($items[$keyItem]);
-                        $numberOfPieces++;
-                        $sumWeight += $weightItem;
-                        $nodePiece = $nodePieces->addChild('Piece', '', '');
-                        $nodePiece->addChild('PieceID', (string) $numberOfPieces);
-                        $this->_addDimension($nodePiece);
-                        $nodePiece->addChild('Weight', (string) $sumWeight);
-                        $sumWeight = 0;
-                        break;
-                    }
-                }
-            }
-            if ($sumWeight > 0) {
-                $numberOfPieces++;
-                $nodePiece = $nodePieces->addChild('Piece', '', '');
-                $nodePiece->addChild('PieceID', (string) $numberOfPieces);
-                $this->_addDimension($nodePiece);
-                $nodePiece->addChild('Weight', (string) $sumWeight);
-            }
+        if ($divideOrderWeight) {
+            $pieceWeights = self::packItemWeights($items, $this->getUnroundedWeight($this->_maxWeight, true));
         } else {
+            $pieceWeights = [$this->_getWeight($this->_rawRequest->getWeight())];
+        }
+
+        $totalWeight = 0.0;
+        $previousRoundedWeight = 0;
+        $numberOfPieces = 0;
+        foreach ($pieceWeights as $pieceWeight) {
+            // The rounded piece weights must add up to the rounded weight of the shipment.
+            $totalWeight += $pieceWeight;
+            $roundedWeight = (int) round($totalWeight * 1000);
+            $weight = ($roundedWeight - $previousRoundedWeight) / 1000;
+            $previousRoundedWeight = $roundedWeight;
+            if ($divideOrderWeight && $weight <= 0) {
+                continue;
+            }
             $nodePiece = $nodePieces->addChild('Piece', '', '');
-            $nodePiece->addChild('PieceID', '1');
+            $nodePiece->addChild('PieceID', (string) ++$numberOfPieces);
             $this->_addDimension($nodePiece);
-            $nodePiece->addChild('Weight', (string) $this->_getWeight($this->_rawRequest->getWeight()));
+            $nodePiece->addChild('Weight', (string) $weight);
         }
 
         $handlingAction = $this->getConfigData('handling_action');
@@ -703,9 +689,8 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
      *
      * @param float $dimension
      * @param string|bool $configWeightUnit
-     * @return float
      */
-    protected function _getDimension($dimension, $configWeightUnit = false)
+    protected function _getDimension($dimension, $configWeightUnit = false): float
     {
         if (!$configWeightUnit) {
             $configWeightUnit = $this->getCodeValue('dimensions_variables', (string) $this->getConfigData('unit_of_measure'));
@@ -813,9 +798,8 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
      * Get shipping quotes from DHL service
      *
      * @param string $request
-     * @return string
      */
-    protected function _getQuotesFromServer($request)
+    protected function _getQuotesFromServer($request): string
     {
         $client = \Maho\Http\Client::create([
             'max_redirects' => 0,
@@ -832,10 +816,8 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Build quotes request XML object
-     *
-     * @return SimpleXMLElement
      */
-    protected function _buildQuotesRequestXml()
+    protected function _buildQuotesRequestXml(): \SimpleXMLElement
     {
         $rawRequest = $this->_rawRequest;
         $xmlStr = '<?xml version = "1.0" encoding = "UTF-8"?>'
@@ -890,9 +872,8 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
      * Set pick-up date in request XML object
      *
      * @param string $date
-     * @return SimpleXMLElement
      */
-    protected function _setQuotesRequestXmlDate(SimpleXMLElement $requestXml, $date)
+    protected function _setQuotesRequestXmlDate(SimpleXMLElement $requestXml, $date): SimpleXMLElement
     {
         $requestXml->GetQuote->BkgDetails->Date = $date;
         return $requestXml;
@@ -990,7 +971,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
      *
      * @return $this
      */
-    protected function _addRate(SimpleXMLElement $shipmentDetails)
+    protected function _addRate(SimpleXMLElement $shipmentDetails): static
     {
         if (isset($shipmentDetails->ProductShortName)
             && isset($shipmentDetails->ShippingCharge)
@@ -1074,9 +1055,8 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
      * Get Country Params by Country Code
      *
      * @param string $countryCode ISO 3166 Codes (Countries) A2
-     * @return \Maho\DataObject
      */
-    protected function getCountryParams($countryCode)
+    protected function getCountryParams($countryCode): \Maho\DataObject
     {
         if (empty($this->_countryParams)) {
             $moduleDirectory = Mage::getModuleDir('etc', 'Mage_Usa');
@@ -1137,7 +1117,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
      *
      * @return Mage_Shipping_Model_Rate_Result_Error|false
      */
-    protected function _showError()
+    protected function _showError(): Mage_Shipping_Model_Rate_Result_Error|false
     {
         $showMethod = $this->getConfigData('showmethod');
 
@@ -1156,10 +1136,10 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     /**
      * Return container types of carrier
      *
-     * @return array
+     * @return array<string, string>
      */
     #[\Override]
-    public function getContainerTypes(?\Maho\DataObject $params = null)
+    public function getContainerTypes(?\Maho\DataObject $params = null): array
     {
         return [
             self::DHL_CONTENT_TYPE_DOC      => Mage::helper('usa')->__('Documents'),
@@ -1211,9 +1191,8 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
      * Retrieve minimum allowed value for dimensions in given dimension unit
      *
      * @param string $dimensionUnit
-     * @return int
      */
-    protected function _getMinDimension($dimensionUnit)
+    protected function _getMinDimension($dimensionUnit): int
     {
         return $dimensionUnit == 'CENTIMETER' ? self::DIMENSION_MIN_CM : self::DIMENSION_MIN_IN;
     }
@@ -1529,9 +1508,9 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     /**
      * Send request for tracking
      *
-     * @param array $trackings
+     * @param array<string> $trackings
      */
-    protected function _getXMLTracking($trackings): void
+    protected function _getXMLTracking(array $trackings): void
     {
         $xmlStr = '<?xml version="1.0" encoding="UTF-8"?>'
             . '<req:KnownTrackingRequest'
@@ -1601,10 +1580,9 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     /**
      * Parse xml tracking response
      *
-     * @param array $trackings
-     * @param string $response
+     * @param array<string> $trackings
      */
-    protected function _parseXmlTrackingResponse($trackings, $response): void
+    protected function _parseXmlTrackingResponse(array $trackings, string $response): void
     {
         $errorTitle = Mage::helper('usa')->__('Unable to retrieve tracking');
         $resultArr = [];
@@ -1694,10 +1672,9 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
      * @param float $cost
      * @param string $handlingType
      * @param float $handlingFee
-     * @return float
      */
     #[\Override]
-    protected function _getPerpackagePrice($cost, $handlingType, $handlingFee)
+    protected function _getPerpackagePrice($cost, $handlingType, $handlingFee): float
     {
         if ($handlingType == Mage_Shipping_Model_Carrier_Abstract::HANDLING_TYPE_PERCENT) {
             return $cost + ($cost * $this->_numBoxes * $handlingFee / 100);
@@ -1708,11 +1685,9 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Do request to shipment
-     *
-     * @return \Maho\DataObject
      */
     #[\Override]
-    public function requestToShipment(Mage_Shipping_Model_Shipment_Request $request)
+    public function requestToShipment(Mage_Shipping_Model_Shipment_Request $request): \Maho\DataObject
     {
         $packages = $request->getPackages();
         if (!is_array($packages) || !$packages) {

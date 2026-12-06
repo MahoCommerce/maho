@@ -34,6 +34,8 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Wishlist extends Mage_Adminhtml_Blo
 
     /**
      * List of helpers to show options for product cells
+     *
+     * @var array<string, string>
      */
     protected array $_productHelpers = [];
 
@@ -221,11 +223,9 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Wishlist extends Mage_Adminhtml_Blo
 
     /**
      * Retrieve Grid URL
-     *
-     * @return string
      */
     #[\Override]
-    public function getGridUrl()
+    public function getGridUrl(): string
     {
         return $this->getUrl('*/*/wishlist', ['_current' => true, 'website_id' => $this->getWebsiteId()]);
     }
@@ -235,7 +235,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Wishlist extends Mage_Adminhtml_Blo
      *
      * @return string
      */
-    public function getGridParentHtml()
+    public function getGridParentHtml(): string|false
     {
         $templateName = Mage::getDesign()->getTemplateFilename($this->_parentTemplate, ['_relative' => true]);
         return $this->fetchView((string) $templateName);
@@ -255,7 +255,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Wishlist extends Mage_Adminhtml_Blo
      *
      * @return $this
      */
-    public function addProductConfigurationHelper($productType, $helperName)
+    public function addProductConfigurationHelper($productType, $helperName): static
     {
         $this->_productHelpers[$productType] = $helperName;
         return $this;
@@ -264,9 +264,9 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Wishlist extends Mage_Adminhtml_Blo
     /**
      * Returns array of product configuration helpers
      *
-     * @return array
+     * @return array<string, string>
      */
-    public function getProductConfigurationHelpers()
+    public function getProductConfigurationHelpers(): array
     {
         return $this->_productHelpers;
     }

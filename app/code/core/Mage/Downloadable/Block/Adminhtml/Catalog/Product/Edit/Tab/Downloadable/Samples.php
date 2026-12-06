@@ -34,7 +34,7 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Sa
      *
      * @return bool
      */
-    public function isReadonly()
+    public function isReadonly(): ?bool
     {
         return $this->getProduct()->getDownloadableReadonly();
     }
@@ -59,9 +59,9 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Sa
     /**
      * Retrieve samples array
      *
-     * @return array
+     * @return list<\Maho\DataObject>
      */
-    public function getSampleData()
+    public function getSampleData(): array
     {
         $samplesArr = [];
         /** @var Mage_Downloadable_Model_Product_Type $productType */
@@ -105,10 +105,8 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Sa
 
     /**
      * Check exists defined samples title
-     *
-     * @return bool
      */
-    public function getUsedDefault()
+    public function getUsedDefault(): bool
     {
         return $this->getProduct()->getAttributeDefaultValue('samples_title') === false;
     }
@@ -127,7 +125,7 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Sa
      * Prepare layout
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         parent::_prepareLayout();
         $this->setChild(

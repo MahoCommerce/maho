@@ -10,6 +10,9 @@
 
 class Mage_Weee_Model_Config_Source_Display
 {
+    /**
+     * @return list<array{value: int, label: string}>
+     */
     public function toOptionArray(): array
     {
         /**

@@ -31,6 +31,8 @@ declare(strict_types=1);
  * @method bool hasForcedCanCreditmemo()
  * @method bool hasShippingAddressId()
  * @method $this unsShippingAddressId()
+ *
+ * @phpstan-import-type AppliedTax from Mage_Sales_Model_Quote_Address
  */
 class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 {
@@ -148,6 +150,9 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      */
     protected $_creditmemos;
 
+    /**
+     * @var list<Mage_Core_Model_Abstract>
+     */
     protected array $_relatedObjects  = [];
     protected ?Mage_Directory_Model_Currency $_orderCurrency = null;
     protected ?Mage_Directory_Model_Currency $_baseCurrency = null;
@@ -155,9 +160,9 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     /**
      * Array of action flags for canUnhold, canEdit, etc.
      *
-     * @var array
+     * @var array<string, bool> the flag that allows or refuses each action, such as ship or invoice, by action name
      */
-    protected $_actionFlag = [];
+    protected array $_actionFlag = [];
 
     /**
      * Flag: if after order placing we can send new email to the customer.
@@ -201,7 +206,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * @return $this
      */
     #[\Override]
-    public function unsetData($key = null)
+    public function unsetData($key = null): static
     {
         parent::unsetData($key);
         if (is_null($key)) {
@@ -228,7 +233,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * @param bool $flag
      * @return $this
      */
-    public function setActionFlag($action, $flag)
+    public function setActionFlag($action, $flag): static
     {
         $this->_actionFlag[$action] = (bool) $flag;
         return $this;
@@ -250,7 +255,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * @param bool $flag
      * @return $this
      */
-    public function setCanSendNewEmailFlag($flag)
+    public function setCanSendNewEmailFlag($flag): static
     {
         $this->_canSendNewEmailFlag = (bool) $flag;
         return $this;
@@ -262,7 +267,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * @param string $incrementId
      * @return $this
      */
-    public function loadByIncrementId($incrementId)
+    public function loadByIncrementId($incrementId): static
     {
         return $this->loadByAttribute('increment_id', $incrementId);
     }
@@ -274,7 +279,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * @param string $value
      * @return $this
      */
-    public function loadByAttribute($attribute, $value)
+    public function loadByAttribute($attribute, $value): static
     {
         $this->load($value, $attribute);
         return $this;
@@ -297,10 +302,8 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve order cancel availability
-     *
-     * @return bool
      */
-    public function canCancel()
+    public function canCancel(): bool
     {
         if (!$this->_canVoidOrder()) {
             return false;
@@ -308,14 +311,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
         if ($this->canUnhold()) {  // $this->isPaymentReview()
             return false;
         }
-
-        $allInvoiced = true;
-        foreach ($this->getAllItems() as $item) {
-            if ($item->getQtyToInvoice()) {
-                $allInvoiced = false;
-                break;
-            }
-        }
+        $allInvoiced = array_all($this->getAllItems(), fn(\Mage_Sales_Model_Order_Item $item): bool => !$item->getQtyToInvoice());
         if ($allInvoiced) {
             return false;
         }
@@ -355,10 +351,8 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Check whether order could be canceled by states and flags
-     *
-     * @return bool
      */
-    protected function _canVoidOrder()
+    protected function _canVoidOrder(): bool
     {
         if ($this->canUnhold() || $this->isPaymentReview()) {
             return false;
@@ -368,10 +362,8 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve order invoice availability
-     *
-     * @return bool
      */
-    public function canInvoice()
+    public function canInvoice(): bool
     {
         if ($this->canUnhold() || $this->isPaymentReview()) {
             return false;
@@ -384,13 +376,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
         if ($this->getActionFlag(self::ACTION_FLAG_INVOICE) === false) {
             return false;
         }
-
-        foreach ($this->getAllItems() as $item) {
-            if ($item->getQtyToInvoice() > 0 && !$item->getLockedDoInvoice()) {
-                return true;
-            }
-        }
-        return false;
+        return array_any($this->getAllItems(), fn(\Mage_Sales_Model_Order_Item $item): bool => $item->getQtyToInvoice() > 0 && !$item->getLockedDoInvoice());
     }
 
     /**
@@ -398,7 +384,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      *
      * @return bool
      */
-    public function canCreditmemo()
+    public function canCreditmemo(): ?bool
     {
         if ($this->hasForcedCanCreditmemo()) {
             return $this->getForcedCanCreditmemo();
@@ -442,10 +428,8 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve order hold availability
-     *
-     * @return bool
      */
-    public function canHold()
+    public function canHold(): bool
     {
         $state = $this->getState();
         if ($this->isCanceled() || $this->isPaymentReview()
@@ -462,10 +446,8 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve order unhold availability
-     *
-     * @return bool
      */
-    public function canUnhold()
+    public function canUnhold(): bool
     {
         if ($this->getActionFlag(self::ACTION_FLAG_UNHOLD) === false || $this->isPaymentReview()) {
             return false;
@@ -475,10 +457,8 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Check if comment can be added to order history
-     *
-     * @return bool
      */
-    public function canComment()
+    public function canComment(): bool
     {
         if ($this->getActionFlag(self::ACTION_FLAG_COMMENT) === false) {
             return false;
@@ -488,10 +468,8 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve order shipment availability
-     *
-     * @return bool
      */
-    public function canShip()
+    public function canShip(): bool
     {
         if ($this->canUnhold() || $this->isPaymentReview()) {
             return false;
@@ -504,23 +482,14 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
         if ($this->getActionFlag(self::ACTION_FLAG_SHIP) === false) {
             return false;
         }
-
-        foreach ($this->getAllItems() as $item) {
-            if ($item->getQtyToShip() > 0 && !$item->getIsVirtual()
-                && !$item->getLockedDoShip()
-            ) {
-                return true;
-            }
-        }
-        return false;
+        return array_any($this->getAllItems(), fn(\Mage_Sales_Model_Order_Item $item): bool => $item->getQtyToShip() > 0 && !$item->getIsVirtual()
+            && !$item->getLockedDoShip());
     }
 
     /**
      * Retrieve order edit availability
-     *
-     * @return bool
      */
-    public function canEdit()
+    public function canEdit(): bool
     {
         if ($this->canUnhold()) {
             return false;
@@ -555,22 +524,18 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve order reorder availability
-     *
-     * @return bool
      */
-    public function canReorder()
+    public function canReorder(): bool
     {
         // The storefront cart cannot take a custom line, so an order needs a catalog line
         return $this->_canReorder(true)
-            && array_any($this->getItemsCollection()->getItems(), fn($item) => !$item->isCustomItem());
+            && array_any($this->getItemsCollection()->getItems(), fn(\Mage_Sales_Model_Order_Item $item): bool => !$item->isCustomItem());
     }
 
     /**
      * Check the ability to reorder ignoring the availability in stock or status of the ordered products
-     *
-     * @return bool
      */
-    public function canReorderIgnoreSalable()
+    public function canReorderIgnoreSalable(): bool
     {
         return $this->_canReorder(true);
     }
@@ -579,9 +544,8 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * Retrieve order reorder availability
      *
      * @param bool $ignoreSalable
-     * @return bool
      */
-    protected function _canReorder($ignoreSalable = false)
+    protected function _canReorder($ignoreSalable = false): bool
     {
         if ($this->canUnhold() || $this->isPaymentReview()) {
             return false;
@@ -617,40 +581,32 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * In this state order cannot be normally processed. Possible actions can be:
      * - accept or deny payment
      * - fetch transaction information
-     *
-     * @return bool
      */
-    public function isPaymentReview()
+    public function isPaymentReview(): bool
     {
         return $this->getState() === self::STATE_PAYMENT_REVIEW;
     }
 
     /**
      * Check whether payment can be accepted or denied
-     *
-     * @return bool
      */
-    public function canReviewPayment()
+    public function canReviewPayment(): bool
     {
         return $this->isPaymentReview() && $this->getPayment()->canReviewPayment();
     }
 
     /**
      * Check whether there can be a transaction update fetched for payment in review state
-     *
-     * @return bool
      */
-    public function canFetchPaymentReviewUpdate()
+    public function canFetchPaymentReviewUpdate(): bool
     {
         return $this->isPaymentReview() && $this->getPayment()->canFetchTransactionInfo();
     }
 
     /**
      * Retrieve order configuration model
-     *
-     * @return Mage_Sales_Model_Order_Config
      */
-    public function getConfig()
+    public function getConfig(): Mage_Sales_Model_Order_Config
     {
         return Mage::getSingleton('sales/order_config');
     }
@@ -660,7 +616,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      *
      * @return $this
      */
-    protected function _placePayment()
+    protected function _placePayment(): static
     {
         $this->getPayment()->place();
         return $this;
@@ -686,7 +642,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      *
      * @return  $this
      */
-    public function setBillingAddress(Mage_Sales_Model_Order_Address $address)
+    public function setBillingAddress(Mage_Sales_Model_Order_Address $address): static
     {
         $old = $this->getBillingAddress();
         if (!empty($old)) {
@@ -701,7 +657,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      *
      * @return  $this
      */
-    public function setShippingAddress(Mage_Sales_Model_Order_Address $address)
+    public function setShippingAddress(Mage_Sales_Model_Order_Address $address): static
     {
         $old = $this->getShippingAddress();
         if (!empty($old)) {
@@ -750,7 +706,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * @param bool $isCustomerNotified
      * @return $this
      */
-    public function setState($state, $status = false, $comment = '', $isCustomerNotified = null)
+    public function setState($state, $status = false, $comment = '', $isCustomerNotified = null): static
     {
         return $this->_setState($state, $status, $comment, $isCustomerNotified, true);
     }
@@ -773,7 +729,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
         $comment = '',
         $isCustomerNotified = null,
         $shouldProtectState = false,
-    ) {
+    ): static {
         // attempt to set the specified state
         if ($shouldProtectState) {
             if ($this->isStateProtected($state)) {
@@ -802,9 +758,8 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     /**
      * Whether specified state can be set from outside
      * @param string $state
-     * @return bool
      */
-    public function isStateProtected($state)
+    public function isStateProtected($state): bool
     {
         if (empty($state)) {
             return false;
@@ -836,9 +791,8 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      *
      * @param string $comment
      * @param bool|string $status
-     * @return Mage_Sales_Model_Order_Status_History
      */
-    public function addStatusHistoryComment($comment, $status = false)
+    public function addStatusHistoryComment($comment, $status = false): Mage_Sales_Model_Order_Status_History
     {
         if ($status === false) {
             $status = $this->getStatus();
@@ -864,7 +818,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * @param string $entityName
      * @return $this
      */
-    public function setHistoryEntityName($entityName)
+    public function setHistoryEntityName($entityName): static
     {
         $this->_historyEntityName = $entityName;
         return $this;
@@ -875,7 +829,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      *
      * @return $this
      */
-    public function place()
+    public function place(): static
     {
         Mage::dispatchEvent('sales_order_place_before', ['order' => $this]);
         $this->_placePayment();
@@ -887,7 +841,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function hold()
+    public function hold(): static
     {
         if (!$this->canHold()) {
             Mage::throwException(Mage::helper('sales')->__('Hold action is not available.'));
@@ -904,7 +858,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function unhold()
+    public function unhold(): static
     {
         if (!$this->canUnhold()) {
             Mage::throwException(Mage::helper('sales')->__('Unhold action is not available.'));
@@ -925,7 +879,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * @param string $comment
      * @return $this
      */
-    public function cancel($comment = '')
+    public function cancel($comment = ''): static
     {
         if ($this->canCancel()) {
             $this->getPayment()->cancel();
@@ -943,7 +897,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function registerCancellation($comment = '', $graceful = true)
+    public function registerCancellation($comment = '', $graceful = true): static
     {
         if ($this->canCancel() || $this->isPaymentReview()) {
             $cancelState = self::STATE_CANCELED;
@@ -983,9 +937,9 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     /**
      * Retrieve tracking numbers
      *
-     * @return array
+     * @return list<string>
      */
-    public function getTrackingNumbers()
+    public function getTrackingNumbers(): array
     {
         if ($this->getData('tracking_numbers')) {
             return explode(',', $this->getData('tracking_numbers'));
@@ -1070,7 +1024,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * @return $this
      * @throws Exception
      */
-    public function queueNewOrderEmail($forceMode = false)
+    public function queueNewOrderEmail($forceMode = false): static
     {
         $storeId = $this->getStore()->getId();
 
@@ -1145,7 +1099,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      *
      * @return $this
      */
-    public function sendNewOrderEmail()
+    public function sendNewOrderEmail(): static
     {
         $this->queueNewOrderEmail(true);
         return $this;
@@ -1160,7 +1114,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      *
      * @return $this
      */
-    public function queueOrderUpdateEmail($notifyCustomer = true, $comment = '', $forceMode = false)
+    public function queueOrderUpdateEmail($notifyCustomer = true, $comment = '', $forceMode = false): static
     {
         $storeId = $this->getStore()->getId();
 
@@ -1238,27 +1192,25 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      *
      * @return $this
      */
-    public function sendOrderUpdateEmail($notifyCustomer = true, $comment = '')
+    public function sendOrderUpdateEmail($notifyCustomer = true, $comment = ''): static
     {
         $this->queueOrderUpdateEmail($notifyCustomer, $comment, true);
         return $this;
     }
 
     /**
-     * @param string $configPath
-     * @return array|false
+     * @return list<string>
      */
-    protected function _getEmails($configPath)
+    protected function _getEmails(string $configPath): array
     {
         $data = Mage::getStoreConfig($configPath, $this->getStoreId());
         if (!empty($data)) {
             return explode(',', $data);
         }
-        return false;
+        return [];
     }
 
     /*********************** ADDRESSES ***************************/
-
     /**
      * @return Mage_Sales_Model_Resource_Order_Address_Collection
      */
@@ -1296,7 +1248,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * @return $this
      * @throws Exception
      */
-    public function addAddress(Mage_Sales_Model_Order_Address $address)
+    public function addAddress(Mage_Sales_Model_Order_Address $address): static
     {
         $address->setOrder($this)->setParentId($this->getId());
         if (!$address->getId()) {
@@ -1306,11 +1258,9 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     }
 
     /**
-     * @param array $filterByTypes
-     * @param bool $nonChildrenOnly
-     * @return Mage_Sales_Model_Resource_Order_Item_Collection
+     * @param list<string> $filterByTypes
      */
-    public function getItemsCollection($filterByTypes = [], $nonChildrenOnly = false)
+    public function getItemsCollection(array $filterByTypes = [], bool $nonChildrenOnly = false): Mage_Sales_Model_Resource_Order_Item_Collection
     {
         if (is_null($this->_items)) {
             $this->_items = Mage::getResourceModel('sales/order_item_collection')
@@ -1398,7 +1348,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     /**
      * @return Mage_Sales_Model_Order_Item[]
      */
-    public function getAllItems()
+    public function getAllItems(): array
     {
         $items = [];
         foreach ($this->getItemsCollection() as $item) {
@@ -1410,9 +1360,9 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     }
 
     /**
-     * @return array
+     * @return list<Mage_Sales_Model_Order_Item>
      */
-    public function getAllVisibleItems()
+    public function getAllVisibleItems(): array
     {
         $items = [];
         foreach ($this->getItemsCollection() as $item) {
@@ -1427,16 +1377,15 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * @param int $itemId
      * @return Mage_Sales_Model_Order_Item|null
      */
-    public function getItemById($itemId)
+    public function getItemById($itemId): ?\Maho\DataObject
     {
         return $this->getItemsCollection()->getItemById($itemId);
     }
 
     /**
      * @param int $quoteItemId
-     * @return Mage_Sales_Model_Order_Item|null
      */
-    public function getItemByQuoteItemId($quoteItemId)
+    public function getItemByQuoteItemId($quoteItemId): ?\Mage_Sales_Model_Order_Item
     {
         foreach ($this->getItemsCollection() as $item) {
             if ($item->getQuoteItemId() == $quoteItemId) {
@@ -1450,7 +1399,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * @return $this
      * @throws Exception
      */
-    public function addItem(Mage_Sales_Model_Order_Item $item)
+    public function addItem(Mage_Sales_Model_Order_Item $item): static
     {
         $item->setOrder($this);
         if (!$item->getId()) {
@@ -1460,7 +1409,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     }
 
     /*********************** PAYMENTS ***************************/
-
     /**
      * @return Mage_Sales_Model_Resource_Order_Payment_Collection
      */
@@ -1482,7 +1430,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     /**
      * @return Mage_Sales_Model_Order_Payment[]
      */
-    public function getAllPayments()
+    public function getAllPayments(): array
     {
         $payments = [];
         foreach ($this->getPaymentsCollection() as $payment) {
@@ -1511,7 +1459,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * @return $this
      * @throws Exception
      */
-    public function addPayment(Mage_Sales_Model_Order_Payment $payment)
+    public function addPayment(Mage_Sales_Model_Order_Payment $payment): static
     {
         $payment->setOrder($this)
             ->setParentId($this->getId());
@@ -1521,10 +1469,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
         return $this;
     }
 
-    /**
-     * @return Mage_Sales_Model_Order_Payment
-     */
-    public function setPayment(Mage_Sales_Model_Order_Payment $payment)
+    public function setPayment(Mage_Sales_Model_Order_Payment $payment): Mage_Sales_Model_Order_Payment
     {
         if (!$this->getIsMultiPayment() && ($old = $this->getPayment())) {
             $payment->setId($old->getId());
@@ -1534,7 +1479,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     }
 
     /*********************** STATUSES ***************************/
-
     /**
      * @param bool $reload
      * @return Mage_Sales_Model_Resource_Order_Status_History_Collection
@@ -1561,7 +1505,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      *
      * @return Mage_Sales_Model_Order_Status_History[]
      */
-    public function getAllStatusHistory()
+    public function getAllStatusHistory(): array
     {
         $history = [];
         foreach ($this->getStatusHistoryCollection() as $status) {
@@ -1575,9 +1519,9 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     /**
      * Return collection of visible on frontend order status history items.
      *
-     * @return array
+     * @return list<Mage_Sales_Model_Order_Status_History>
      */
-    public function getVisibleStatusHistory()
+    public function getVisibleStatusHistory(): array
     {
         $history = [];
         foreach ($this->getStatusHistoryCollection() as $status) {
@@ -1610,7 +1554,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      *
      * @return $this
      */
-    public function addStatusHistory(Mage_Sales_Model_Order_Status_History $history)
+    public function addStatusHistory(Mage_Sales_Model_Order_Status_History $history): static
     {
         $history->setOrder($this);
         $this->setStatus($history->getStatus());
@@ -1635,7 +1579,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      *
      * @return Mage_Directory_Model_Currency
      */
-    public function getOrderCurrency()
+    public function getOrderCurrency(): ?\Mage_Directory_Model_Currency
     {
         $this->_orderCurrency ??= Mage::getModel('directory/currency')->load($this->getOrderCurrencyCode());
         return $this->_orderCurrency;
@@ -1646,9 +1590,8 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      *
      * @param   float $price
      * @param   bool  $addBrackets
-     * @return  string
      */
-    public function formatPrice($price, $addBrackets = false)
+    public function formatPrice($price, $addBrackets = false): string
     {
         return $this->formatPricePrecision($price, 2, $addBrackets);
     }
@@ -1657,9 +1600,8 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * @param float $price
      * @param int $precision
      * @param bool $addBrackets
-     * @return string
      */
-    public function formatPricePrecision($price, $precision, $addBrackets = false)
+    public function formatPricePrecision($price, $precision, $addBrackets = false): string
     {
         return $this->getOrderCurrency()->formatPrecision($price, $precision, [], true, $addBrackets);
     }
@@ -1677,7 +1619,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      *
      * @return Mage_Directory_Model_Currency
      */
-    public function getBaseCurrency()
+    public function getBaseCurrency(): ?\Mage_Directory_Model_Currency
     {
         $this->_baseCurrency ??= Mage::getModel('directory/currency')->load($this->getBaseCurrencyCode());
         return $this->_baseCurrency;
@@ -1685,9 +1627,8 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * @param float $price
-     * @return string
      */
-    public function formatBasePrice($price)
+    public function formatBasePrice($price): string
     {
         return $this->formatBasePricePrecision($price, 2);
     }
@@ -1695,17 +1636,13 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     /**
      * @param float $price
      * @param int $precision
-     * @return string
      */
-    public function formatBasePricePrecision($price, $precision)
+    public function formatBasePricePrecision($price, $precision): string
     {
         return $this->getBaseCurrency()->formatPrecision($price, $precision);
     }
 
-    /**
-     * @return bool
-     */
-    public function isCurrencyDifferent()
+    public function isCurrencyDifferent(): bool
     {
         return $this->getOrderCurrencyCode() != $this->getBaseCurrencyCode();
     }
@@ -1715,7 +1652,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      *
      * @return float
      */
-    public function getTotalDue()
+    public function getTotalDue(): float|int
     {
         $total = $this->getGrandTotal() - $this->getTotalPaid();
         $total = Mage::app()->getStore($this->getStoreId())->roundPrice($total);
@@ -1727,7 +1664,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      *
      * @return float
      */
-    public function getBaseTotalDue()
+    public function getBaseTotalDue(): float|int
     {
         $total = $this->getBaseGrandTotal() - $this->getBaseTotalPaid();
         $total = Mage::app()->getStore($this->getStoreId())->roundPrice($total);
@@ -1846,20 +1783,16 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Check order invoices availability
-     *
-     * @return int
      */
-    public function hasInvoices()
+    public function hasInvoices(): int
     {
         return $this->getInvoiceCollection()->count();
     }
 
     /**
      * Check order shipments availability
-     *
-     * @return bool
      */
-    public function hasShipments()
+    public function hasShipments(): bool
     {
         $result = false;
         $shipmentsCollection = $this->getShipmentsCollection();
@@ -1871,10 +1804,8 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Check order creditmemos availability
-     *
-     * @return bool
      */
-    public function hasCreditmemos()
+    public function hasCreditmemos(): bool
     {
         $result = false;
         $creditmemosCollection = $this->getCreditmemosCollection();
@@ -1889,9 +1820,9 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      *
      * Used for order saving
      *
-     * @return array
+     * @return list<Mage_Core_Model_Abstract>
      */
-    public function getRelatedObjects()
+    public function getRelatedObjects(): array
     {
         return $this->_relatedObjects;
     }
@@ -1916,7 +1847,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      *
      * @return  $this
      */
-    public function addRelatedObject(Mage_Core_Model_Abstract $object)
+    public function addRelatedObject(Mage_Core_Model_Abstract $object): static
     {
         $this->_relatedObjects[] = $object;
         return $this;
@@ -1926,9 +1857,8 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * Get formatted order created date in store timezone
      *
      * @param   string $format date format type (short|medium|long|full)
-     * @return  string
      */
-    public function getCreatedAtFormated($format)
+    public function getCreatedAtFormated($format): string
     {
         return Mage::helper('core')->formatDate($this->getCreatedAtStoreDate(), $format, true);
     }
@@ -1936,7 +1866,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     /**
      * @return string
      */
-    public function getEmailCustomerNote()
+    public function getEmailCustomerNote(): ?string
     {
         if ($this->getCustomerNoteNotify()) {
             return $this->getCustomerNote();
@@ -1950,7 +1880,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         parent::_beforeSave();
         $this->_checkState();
@@ -2132,7 +2062,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      *
      * @return $this
      */
-    public function reset()
+    public function reset(): static
     {
         $this->unsetData();
         $this->_actionFlag = [];
@@ -2149,10 +2079,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
         return $this;
     }
 
-    /**
-     * @return bool
-     */
-    public function getIsNotVirtual()
+    public function getIsNotVirtual(): bool
     {
         return !$this->getIsVirtual();
     }
@@ -2169,31 +2096,29 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     /**
      * Create new invoice with maximum qty for invoice for each item
      *
-     * @param array $qtys
-     * @return Mage_Sales_Model_Order_Invoice
+     * @param array<int|string, mixed> $qtys the qty to invoice of each order item, by order item ID, as the request gives
+     *                                       them. An empty map invoices every item.
      */
-    public function prepareInvoice($qtys = [])
+    public function prepareInvoice(array $qtys = []): Mage_Sales_Model_Order_Invoice
     {
-        return Mage::getService('sales/order_document')->buildInvoice($this, (array) $qtys);
+        return Mage::getService('sales/order_document')->buildInvoice($this, $qtys);
     }
 
     /**
      * Create new shipment with maximum qty for shipping for each item
      *
-     * @param array $qtys
-     * @return Mage_Sales_Model_Order_Shipment
+     * @param array<int|string, mixed> $qtys the qty to ship of each order item, by order item ID, as the request gives
+     *                                       them. An empty map ships every item.
      */
-    public function prepareShipment($qtys = [])
+    public function prepareShipment(array $qtys = []): Mage_Sales_Model_Order_Shipment
     {
-        return Mage::getService('sales/order_document')->buildShipment($this, (array) $qtys);
+        return Mage::getService('sales/order_document')->buildShipment($this, $qtys);
     }
 
     /**
      * Check whether order is canceled
-     *
-     * @return bool
      */
-    public function isCanceled()
+    public function isCanceled(): bool
     {
         return ($this->getState() === self::STATE_CANCELED);
     }
@@ -2241,11 +2166,17 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
         return $this->setData('applied_rule_ids', $value);
     }
 
+    /**
+     * @return array<int|string, AppliedTax>|null the taxes of the order, by tax ID
+     */
     public function getAppliedTaxes(): ?array
     {
         return $this->getData('applied_taxes');
     }
 
+    /**
+     * @param array<int|string, AppliedTax>|null $value the taxes of the order, by tax ID
+     */
     public function setAppliedTaxes(?array $value): static
     {
         return $this->setData('applied_taxes', $value);

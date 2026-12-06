@@ -22,10 +22,8 @@ class Mage_Checkout_Block_Onepage_Payment extends Mage_Checkout_Block_Onepage_Ab
 
     /**
      * Getter
-     *
-     * @return float
      */
-    public function getQuoteBaseGrandTotal()
+    public function getQuoteBaseGrandTotal(): float
     {
         return (float) $this->getQuote()->getBaseGrandTotal();
     }

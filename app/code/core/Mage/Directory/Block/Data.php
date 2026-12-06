@@ -19,10 +19,9 @@ class Mage_Directory_Block_Data extends Mage_Core_Block_Template
 {
     /**
      * @codeCoverageIgnore
-     * @return string
      */
     #[\Deprecated]
-    public function getLoadrRegionUrl()
+    public function getLoadrRegionUrl(): string
     {
         return $this->getUrl('directory/json/childRegion');
     }

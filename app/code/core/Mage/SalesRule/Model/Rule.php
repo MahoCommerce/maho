@@ -99,23 +99,23 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
     /**
      * Rule's subordinate coupons
      *
-     * @var array of Mage_SalesRule_Model_Coupon
+     * @var array<Mage_SalesRule_Model_Coupon>|null
      */
-    protected $_coupons;
+    protected ?array $_coupons = null;
 
     /**
      * Coupon types cache for lazy getter
      *
-     * @var array
+     * @var array<int, string>|null
      */
-    protected $_couponTypes;
+    protected ?array $_couponTypes = null;
 
     /**
      * Store already validated addresses and validation results
      *
-     * @var array
+     * @var array<int, bool> the validation results, by address ID
      */
-    protected $_validatedAddresses = [];
+    protected array $_validatedAddresses = [];
 
     /**
      * Set resource model and Id field name
@@ -130,10 +130,8 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
 
     /**
      * Returns code mass generator instance for auto generated specific coupons
-     *
-     * @return Mage_Core_Model_Abstract|Mage_SalesRule_Model_Coupon_Massgenerator
      */
-    public static function getCouponMassGenerator()
+    public static function getCouponMassGenerator(): Mage_Core_Model_Abstract|Mage_SalesRule_Model_Coupon_Massgenerator
     {
         return Mage::getSingleton('salesrule/coupon_massgenerator');
     }
@@ -220,7 +218,7 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         $couponCode = trim((string) $this->getCouponCode());
         if (strlen($couponCode)
@@ -247,7 +245,7 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
      * @return $this
      */
     #[\Override]
-    public function loadPost(array $data)
+    public function loadPost(array $data): static
     {
         parent::loadPost($data);
 
@@ -260,22 +258,18 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
 
     /**
      * Get rule condition combine model instance
-     *
-     * @return Mage_SalesRule_Model_Rule_Condition_Combine
      */
     #[\Override]
-    public function getConditionsInstance()
+    public function getConditionsInstance(): Mage_SalesRule_Model_Rule_Condition_Combine
     {
         return Mage::getModel('salesrule/rule_condition_combine');
     }
 
     /**
      * Get rule condition product combine model instance
-     *
-     * @return Mage_SalesRule_Model_Rule_Condition_Product_Combine
      */
     #[\Override]
-    public function getActionsInstance()
+    public function getActionsInstance(): Mage_SalesRule_Model_Rule_Condition_Product_Combine
     {
         return Mage::getModel('salesrule/rule_condition_product_combine');
     }
@@ -330,13 +324,11 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
      * Get Rule label by specified store
      *
      * @param Mage_Core_Model_Store|int|bool|null $store
-     *
-     * @return string|bool
      */
-    public function getStoreLabel($store = null)
+    public function getStoreLabel($store = null): string|false
     {
         $storeId = Mage::app()->getStore($store)->getId();
-        $labels = (array) $this->getStoreLabels();
+        $labels = $this->getStoreLabels();
         if (isset($labels[$storeId])) {
             return $labels[$storeId];
         }
@@ -351,24 +343,24 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
     /**
      * Set if not yet and retrieve rule store labels
      *
-     * @return array
+     * @return array<int, string>
      */
-    public function getStoreLabels()
+    public function getStoreLabels(): array
     {
         if (!$this->hasStoreLabels()) {
-            $labels = $this->_getResource()->getStoreLabels($this->getId());
+            $labels = $this->_getResource()->getStoreLabels((int) $this->getId());
             $this->setStoreLabels($labels);
         }
 
-        return $this->_getData('store_labels');
+        return $this->getData('store_labels') ?? [];
     }
 
     /**
      * Retrieve subordinate coupons
      *
-     * @return array of Mage_SalesRule_Model_Coupon
+     * @return array<Mage_SalesRule_Model_Coupon>
      */
-    public function getCoupons()
+    public function getCoupons(): array
     {
         if ($this->_coupons === null) {
             $collection = Mage::getResourceModel('salesrule/coupon_collection');
@@ -381,9 +373,9 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
     /**
      * Retrieve coupon types
      *
-     * @return array
+     * @return array<int, string>
      */
-    public function getCouponTypes()
+    public function getCouponTypes(): array
     {
         if ($this->_couponTypes === null) {
             $this->_couponTypes = [
@@ -408,7 +400,6 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
      *
      * @param bool $saveNewlyCreated Whether or not to save newly created coupon
      * @param int $saveAttemptCount Number of attempts to save newly created coupon
-     *
      * @return Mage_SalesRule_Model_Coupon|null
      */
     public function acquireCoupon($saveNewlyCreated = true, $saveAttemptCount = 10)
@@ -461,9 +452,8 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
      * Check cached validation result for specific address
      *
      * @param   Mage_Sales_Model_Quote_Address $address
-     * @return  bool
      */
-    public function hasIsValidForAddress($address)
+    public function hasIsValidForAddress($address): bool
     {
         $addressId = $this->_getAddressId($address);
         if ($addressId === null) {
@@ -479,7 +469,7 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
      * @param   bool $validationResult
      * @return  $this
      */
-    public function setIsValidForAddress($address, $validationResult)
+    public function setIsValidForAddress($address, $validationResult): static
     {
         $addressId = $this->_getAddressId($address);
         if ($addressId === null) {
@@ -709,6 +699,9 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
         return $this->setData('stop_rules_processing', $value);
     }
 
+    /**
+     * @param array<int, string>|null $value
+     */
     public function setStoreLabels(?array $value): static
     {
         return $this->setData('store_labels', $value);

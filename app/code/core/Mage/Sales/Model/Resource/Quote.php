@@ -118,10 +118,8 @@ class Mage_Sales_Model_Resource_Quote extends Mage_Sales_Model_Resource_Abstract
      * Check is order increment id use in sales/order table
      *
      * @param string|int $orderIncrementId
-     *
-     * @return bool
      */
-    public function isOrderIncrementIdUsed($orderIncrementId)
+    public function isOrderIncrementIdUsed($orderIncrementId): bool
     {
         $adapter   = $this->_getReadAdapter();
         $bind      = [':increment_id' => (string) $orderIncrementId];
@@ -139,11 +137,9 @@ class Mage_Sales_Model_Resource_Quote extends Mage_Sales_Model_Resource_Abstract
     /**
      * Mark quotes - that depend on catalog price rules - to be recollected on demand
      *
-     *  @param  array|null $productIdList
-     *
-     * @return $this
+     * @param array<int|string>|null $productIdList When null, mark the quotes of every product that has a catalog rule price
      */
-    public function markQuotesRecollectByAffectedProduct($productIdList = null)
+    public function markQuotesRecollectByAffectedProduct(?array $productIdList = null): static
     {
         $writeAdapter = $this->_getWriteAdapter();
         $select = $writeAdapter->select();
@@ -179,10 +175,8 @@ class Mage_Sales_Model_Resource_Quote extends Mage_Sales_Model_Resource_Abstract
 
     /**
      * Mark quotes - that depend on catalog price rules - to be recollected on demand
-     *
-     * @return $this
      */
-    public function markQuotesRecollectOnCatalogRules()
+    public function markQuotesRecollectOnCatalogRules(): static
     {
         return $this->markQuotesRecollectByAffectedProduct();
     }
@@ -193,7 +187,7 @@ class Mage_Sales_Model_Resource_Quote extends Mage_Sales_Model_Resource_Abstract
      * @param Mage_Catalog_Model_Product $product
      * @return $this
      */
-    public function substractProductFromQuotes($product)
+    public function substractProductFromQuotes($product): static
     {
         $productId = (int) $product->getId();
         if (!$productId) {
@@ -227,19 +221,16 @@ class Mage_Sales_Model_Resource_Quote extends Mage_Sales_Model_Resource_Abstract
     }
 
     /**
-     * Mark recollect contain product(s) quotes
-     *
-     * @param array|int|Maho\Db\Expr $productIds
-     * @return $this
+     * Mark the quotes that contain $productId to be recollected
      */
-    public function markQuotesRecollect($productIds)
+    public function markQuotesRecollect(int $productId): static
     {
         $tableQuote = $this->getTable('sales/quote');
         $tableItem = $this->getTable('sales/quote_item');
         $subSelect = $this->_getReadAdapter()
             ->select()
             ->from($tableItem, ['entity_id' => 'quote_id'])
-            ->where('product_id IN (?)', $productIds)
+            ->where('product_id = ?', $productId)
             ->group('quote_id');
 
         $select = $this->_getReadAdapter()->select()->join(

@@ -9,6 +9,7 @@
  */
 
 /**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  * @template TModel of Mage_Core_Model_Abstract = Mage_Core_Model_Abstract
  * @extends Mage_Core_Model_Resource_Db_Abstract<TModel>
  */
@@ -17,9 +18,9 @@ abstract class Mage_ProductAlert_Model_Resource_Abstract extends Mage_Core_Model
     /**
      * Retrieve alert row by object parameters
      *
-     * @return array|false
+     * @return array<string, DbValue>|false
      */
-    protected function _getAlertRow(Mage_Core_Model_Abstract $object)
+    protected function _getAlertRow(Mage_Core_Model_Abstract $object): array|false
     {
         $adapter = $this->_getReadAdapter();
         if ($object->getCustomerId() && $object->getProductId() && $object->getWebsiteId()) {
@@ -40,10 +41,8 @@ abstract class Mage_ProductAlert_Model_Resource_Abstract extends Mage_Core_Model
 
     /**
      * Load object data by parameters
-     *
-     * @return Mage_ProductAlert_Model_Resource_Abstract
      */
-    public function loadByParam(Mage_Core_Model_Abstract $object)
+    public function loadByParam(Mage_Core_Model_Abstract $object): Mage_ProductAlert_Model_Resource_Abstract
     {
         $row = $this->_getAlertRow($object);
         if ($row) {
@@ -57,9 +56,8 @@ abstract class Mage_ProductAlert_Model_Resource_Abstract extends Mage_Core_Model
      *
      * @param int $customerId
      * @param int $websiteId
-     * @return Mage_ProductAlert_Model_Resource_Abstract
      */
-    public function deleteCustomer(Mage_Core_Model_Abstract $object, $customerId, $websiteId = null)
+    public function deleteCustomer(Mage_Core_Model_Abstract $object, $customerId, $websiteId = null): Mage_ProductAlert_Model_Resource_Abstract
     {
         $adapter = $this->_getWriteAdapter();
         $where   = [];

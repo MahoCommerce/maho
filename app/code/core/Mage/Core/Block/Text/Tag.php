@@ -19,22 +19,11 @@ class Mage_Core_Block_Text_Tag extends Mage_Core_Block_Text
         $this->setTagParams([]);
     }
 
-    /**
-     * @param string|array $param
-     * @param string|null $value
-     * @return $this
-     */
-    public function setTagParam($param, $value = null)
+    public function setTagParam(string $param, ?string $value = null): static
     {
-        if (is_array($param) && is_null($value)) {
-            foreach ($param as $k => $v) {
-                $this->setTagParam($k, $v);
-            }
-        } else {
-            $params = $this->getTagParams();
-            $params[$param] = $value;
-            $this->setTagParams($params);
-        }
+        $params = $this->getTagParams();
+        $params[$param] = $value;
+        $this->setTagParams($params);
         return $this;
     }
 
@@ -42,7 +31,7 @@ class Mage_Core_Block_Text_Tag extends Mage_Core_Block_Text
      * @param string $text
      * @return $this
      */
-    public function setContents($text)
+    public function setContents($text): static
     {
         $this->setTagContents($text);
         return $this;
@@ -79,11 +68,17 @@ class Mage_Core_Block_Text_Tag extends Mage_Core_Block_Text
         return $value === null ? null : (string) $value;
     }
 
+    /**
+     * @return array<string, string|null>|null
+     */
     public function getTagParams(): ?array
     {
         return $this->getData('tag_params');
     }
 
+    /**
+     * @param array<string, string|null>|null $value
+     */
     public function setTagParams(?array $value): static
     {
         return $this->setData('tag_params', $value);

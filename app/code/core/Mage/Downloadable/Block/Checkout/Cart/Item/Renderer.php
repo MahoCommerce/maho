@@ -1,6 +1,7 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2022-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -12,19 +13,17 @@ class Mage_Downloadable_Block_Checkout_Cart_Item_Renderer extends Mage_Checkout_
     /**
      * Retrieves item links options
      *
-     * @return array
+     * @return list<Mage_Downloadable_Model_Link>
      */
-    public function getLinks()
+    public function getLinks(): array
     {
         return Mage::helper('downloadable/catalog_product_configuration')->getLinks($this->getItem());
     }
 
     /**
      * Return title of links section
-     *
-     * @return string
      */
-    public function getLinksTitle()
+    public function getLinksTitle(): string
     {
         return Mage::helper('downloadable/catalog_product_configuration')->getLinksTitle($this->getProduct());
     }

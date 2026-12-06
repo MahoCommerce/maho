@@ -17,9 +17,8 @@ class Mage_Review_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * @param string $origDetail
-     * @return string
      */
-    public function getDetail($origDetail)
+    public function getDetail($origDetail): string
     {
         return nl2br(Mage::helper('core/string')->truncate($origDetail, 50));
     }
@@ -27,17 +26,13 @@ class Mage_Review_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * getDetailHtml return short detail info in HTML
      * @param string $origDetail Full detail info
-     * @return string
      */
-    public function getDetailHtml($origDetail)
+    public function getDetailHtml($origDetail): string
     {
         return nl2br(Mage::helper('core/string')->truncate($this->escapeHtml($origDetail), 50));
     }
 
-    /**
-     * @return bool
-     */
-    public function getIsGuestAllowToWrite()
+    public function getIsGuestAllowToWrite(): bool
     {
         return Mage::getService('review/review')->isGuestAllowed((int) Mage::app()->getStore()->getId());
     }
@@ -45,9 +40,9 @@ class Mage_Review_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Get review statuses with their codes
      *
-     * @return array
+     * @return array<int, string>
      */
-    public function getReviewStatuses()
+    public function getReviewStatuses(): array
     {
         return [
             Mage_Review_Model_Review::STATUS_APPROVED     => $this->__('Approved'),
@@ -59,9 +54,9 @@ class Mage_Review_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Get review statuses as option array
      *
-     * @return array
+     * @return list<array{value: int, label: string}>
      */
-    public function getReviewStatusesOptionArray()
+    public function getReviewStatusesOptionArray(): array
     {
         $result = [];
         foreach ($this->getReviewStatuses() as $k => $v) {

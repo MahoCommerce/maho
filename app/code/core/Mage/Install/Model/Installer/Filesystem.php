@@ -25,10 +25,8 @@ class Mage_Install_Model_Installer_Filesystem extends Mage_Install_Model_Install
 
     /**
      * Check file system by config
-     *
-     * @return bool
      */
-    protected function _checkFilesystem()
+    protected function _checkFilesystem(): bool
     {
         $res = true;
         $config = Mage::getSingleton('install/config')->getWritableFullPathsForCheck();
@@ -50,9 +48,8 @@ class Mage_Install_Model_Installer_Filesystem extends Mage_Install_Model_Install
      * @param  string $fullPath
      * @param  bool $recursive
      * @param  bool $existence
-     * @return bool
      */
-    protected function _checkFullPath($fullPath, $recursive, $existence)
+    protected function _checkFullPath($fullPath, $recursive, $existence): bool
     {
         $res = true;
         $setError = $existence && (is_dir($fullPath) && !isDirWriteable($fullPath) || !is_writable($fullPath))

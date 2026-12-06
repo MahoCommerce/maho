@@ -32,7 +32,7 @@ class Mage_Sales_Model_Order_Status extends Mage_Core_Model_Abstract
      * @param bool $isDefault make the status as default one for state
      * @return $this
      */
-    public function assignState($state, $isDefault = false)
+    public function assignState($state, $isDefault = false): static
     {
         $this->_getResource()->beginTransaction();
         try {
@@ -51,7 +51,7 @@ class Mage_Sales_Model_Order_Status extends Mage_Core_Model_Abstract
      * @param string  $state
      * @return $this
      */
-    public function unassignState($state)
+    public function unassignState($state): static
     {
         $this->_getResource()->beginTransaction();
         try {
@@ -67,9 +67,9 @@ class Mage_Sales_Model_Order_Status extends Mage_Core_Model_Abstract
     /**
      * Getter for status labels per store
      *
-     * @return array
+     * @return array<int, string> The label of the status for each store ID
      */
-    public function getStoreLabels()
+    public function getStoreLabels(): array
     {
         if ($this->hasData('store_labels')) {
             return $this->_getData('store_labels');
@@ -101,9 +101,8 @@ class Mage_Sales_Model_Order_Status extends Mage_Core_Model_Abstract
      * Load default status per state
      *
      * @param string $state
-     * @return Mage_Sales_Model_Order_Status
      */
-    public function loadDefaultByState($state)
+    public function loadDefaultByState($state): static
     {
         $this->load($state, 'default_state');
         return $this;

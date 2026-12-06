@@ -11,6 +11,13 @@
 declare(strict_types=1);
 
 /**
+ * One package of the admin packaging form. The form sends each value as a string.
+ * - params: the fields of the package, such as container, weight, length, width, height, weight_units,
+ *   dimension_units, customs_value and content_type. A carrier can add its own fields.
+ * - items: the packed items by order item ID, each with qty, customs_value, price, name, weight, product_id
+ *   and order_item_id.
+ * @phpstan-type Package array{params: array<string, string>, items: array<int, array<string, string>>}
+ *
  * @method Mage_Sales_Model_Resource_Order_Shipment _getResource()
  * @method Mage_Sales_Model_Resource_Order_Shipment getResource()
  * @method Mage_Sales_Model_Resource_Order_Shipment_Collection getCollection()
@@ -20,6 +27,9 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
     public const int STATUS_NEW      = 1;
     public const int STATUS_CANCELED = 2;
 
+    /**
+     * @var array<int, string>|null the label of each shipment status, by status ID
+     */
     protected static ?array $_statuses = null;
 
     public const string XML_PATH_EMAIL_TEMPLATE               = 'sales_email/shipment/template';
@@ -85,7 +95,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
      * @param string $incrementId
      * @return $this
      */
-    public function loadByIncrementId($incrementId)
+    public function loadByIncrementId($incrementId): static
     {
         $ids = $this->getCollection()
             ->addAttributeToFilter('increment_id', $incrementId)
@@ -103,7 +113,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
      *
      * @return  $this
      */
-    public function setOrder(Mage_Sales_Model_Order $order)
+    public function setOrder(Mage_Sales_Model_Order $order): static
     {
         $this->_order = $order;
         $this->setOrderId($order->getId())
@@ -113,20 +123,16 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve hash code of current order
-     *
-     * @return string
      */
-    public function getProtectCode()
+    public function getProtectCode(): string
     {
         return (string) $this->getOrder()->getProtectCode();
     }
 
     /**
      * Retrieve the order the shipment for created for
-     *
-     * @return Mage_Sales_Model_Order
      */
-    public function getOrder()
+    public function getOrder(): \Mage_Sales_Model_Order
     {
         if (!$this->_order instanceof Mage_Sales_Model_Order) {
             $this->_order = Mage::getModel('sales/order')->load($this->getOrderId());
@@ -160,7 +166,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function register()
+    public function register(): static
     {
         if ($this->getId()) {
             Mage::throwException(
@@ -187,6 +193,8 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve the shipment status id => label map
+     *
+     * @return array<int, string> the label of each shipment status, by status ID
      */
     public static function getStatuses(): array
     {
@@ -245,7 +253,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
     /**
      * @return Mage_Sales_Model_Order_Shipment_Item[]
      */
-    public function getAllItems()
+    public function getAllItems(): array
     {
         $items = [];
         foreach ($this->getItemsCollection() as $item) {
@@ -270,7 +278,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
      * @return $this
      * @throws Exception
      */
-    public function addItem(Mage_Sales_Model_Order_Shipment_Item $item)
+    public function addItem(Mage_Sales_Model_Order_Shipment_Item $item): static
     {
         $item->setShipment($this)
             ->setParentId($this->getId())
@@ -302,7 +310,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
     /**
      * @return Mage_Sales_Model_Order_Shipment_Track[]
      */
-    public function getAllTracks()
+    public function getAllTracks(): array
     {
         $tracks = [];
         foreach ($this->getTracksCollection() as $track) {
@@ -331,7 +339,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
      * @return $this
      * @throws Exception
      */
-    public function addTrack(Mage_Sales_Model_Order_Shipment_Track $track)
+    public function addTrack(Mage_Sales_Model_Order_Shipment_Track $track): static
     {
         $track->setShipment($this)
             ->setParentId($this->getId())
@@ -361,7 +369,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
      * @return $this
      * @throws Exception
      */
-    public function addComment($comment, $notify = false, $visibleOnFront = false)
+    public function addComment($comment, $notify = false, $visibleOnFront = false): static
     {
         if (!($comment instanceof Mage_Sales_Model_Order_Shipment_Comment)) {
             $comment = Mage::getModel('sales/order_shipment_comment')
@@ -412,7 +420,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
      * @param string $comment
      * @return $this
      */
-    public function sendEmail($notifyCustomer = true, $comment = '')
+    public function sendEmail($notifyCustomer = true, $comment = ''): static
     {
         $order = $this->getOrder();
         $storeId = $order->getStore()->getId();
@@ -502,7 +510,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
      * @param string $comment
      * @return $this
      */
-    public function sendUpdateEmail($notifyCustomer = true, $comment = '')
+    public function sendUpdateEmail($notifyCustomer = true, $comment = ''): static
     {
         $order = $this->getOrder();
         $storeId = $order->getStore()->getId();
@@ -565,16 +573,15 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
     }
 
     /**
-     * @param string $configPath
-     * @return array|false
+     * @return list<string>
      */
-    protected function _getEmails($configPath)
+    protected function _getEmails(string $configPath): array
     {
         $data = Mage::getStoreConfig($configPath, $this->getStoreId());
         if (!empty($data)) {
             return explode(',', $data);
         }
-        return false;
+        return [];
     }
 
     #[\Override]
@@ -586,13 +593,9 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
             );
         }
 
-        if (!$this->getOrderId() && $this->getOrder()) {
+        if (!$this->getOrderId()) {
             $this->setOrderId($this->getOrder()->getId());
             $this->setShippingAddressId($this->getOrder()->getShippingAddress()->getId());
-        }
-
-        if ($this->getPackages() && !is_scalar($this->getPackages())) {
-            $this->setPackages(Mage::helper('core')->jsonEncode($this->getPackages()));
         }
 
         return parent::_beforeSave();
@@ -649,7 +652,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
      * @param string $label   label representation (image or pdf file)
      * @return $this
      */
-    public function setShippingLabel($label)
+    public function setShippingLabel($label): static
     {
         $this->setData('shipping_label', $label);
         return $this;
@@ -740,12 +743,20 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
         return $this->setData('order_id', $value);
     }
 
-    public function getPackages(): array|string|null
+    /**
+     * Return the packages of the admin packaging form, by package number. The resource model stores them as JSON.
+     *
+     * @return array<int, Package>|null
+     */
+    public function getPackages(): ?array
     {
         return $this->getData('packages');
     }
 
-    public function setPackages(array|string|null $value): static
+    /**
+     * @param array<int, Package>|null $value
+     */
+    public function setPackages(?array $value): static
     {
         return $this->setData('packages', $value);
     }

@@ -24,10 +24,8 @@ class Mage_Payment_Block_Info_Cc extends Mage_Payment_Block_Info
 
     /**
      * Whether current payment method has credit card expiration info
-     *
-     * @return bool
      */
-    public function hasCcExpDate()
+    public function hasCcExpDate(): bool
     {
         return (int) $this->getInfo()->getCcExpMonth() || (int) $this->getInfo()->getCcExpYear();
     }
@@ -48,10 +46,8 @@ class Mage_Payment_Block_Info_Cc extends Mage_Payment_Block_Info
 
     /**
      * Retrieve CC expiration date
-     *
-     * @return DateTimeImmutable
      */
-    public function getCcExpDate()
+    public function getCcExpDate(): \DateTimeImmutable
     {
         return Mage::app()->getLocale()->utcToStore(null, 0)->setDate(
             (int) $this->getInfo()->getCcExpYear(),
@@ -62,12 +58,9 @@ class Mage_Payment_Block_Info_Cc extends Mage_Payment_Block_Info
 
     /**
      * Prepare credit card related payment info
-     *
-     * @param \Maho\DataObject|array $transport
-     * @return \Maho\DataObject
      */
     #[\Override]
-    protected function _prepareSpecificInformation($transport = null)
+    protected function _prepareSpecificInformation(?\Maho\DataObject $transport = null): \Maho\DataObject
     {
         if ($this->_paymentSpecificInformation !== null) {
             return $this->_paymentSpecificInformation;
@@ -98,9 +91,8 @@ class Mage_Payment_Block_Info_Cc extends Mage_Payment_Block_Info
      *
      * @param string $year
      * @param string $month
-     * @return string
      */
-    protected function _formatCardDate($year, $month)
+    protected function _formatCardDate($year, $month): string
     {
         return sprintf('%s/%s', sprintf('%02d', (int) $month), $year);
     }

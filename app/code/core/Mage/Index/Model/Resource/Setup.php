@@ -16,7 +16,7 @@ class Mage_Index_Model_Resource_Setup extends Mage_Core_Model_Resource_Setup
      * @return $this
      */
     #[\Override]
-    public function applyUpdates()
+    public function applyUpdates(): static
     {
         parent::applyUpdates();
         $this->_syncIndexes();
@@ -29,7 +29,7 @@ class Mage_Index_Model_Resource_Setup extends Mage_Core_Model_Resource_Setup
      *
      * @return $this
      */
-    protected function _syncIndexes()
+    protected function _syncIndexes(): static
     {
         $connection = $this->getConnection();
         if (!$connection) {

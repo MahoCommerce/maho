@@ -11,7 +11,7 @@ declare(strict_types=1);
 class Maho_Giftcard_Model_Total_Creditmemo extends Mage_Sales_Model_Order_Creditmemo_Total_Abstract
 {
     #[\Override]
-    public function collect(Mage_Sales_Model_Order_Creditmemo $creditmemo)
+    public function collect(Mage_Sales_Model_Order_Creditmemo $creditmemo): static
     {
         $order = $creditmemo->getOrder();
 

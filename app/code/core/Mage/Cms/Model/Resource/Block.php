@@ -8,6 +8,8 @@
  * @package Mage_Cms
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Core_Model_Resource_Db_Abstract<Mage_Cms_Model_Block>
  */
@@ -38,7 +40,7 @@ class Mage_Cms_Model_Resource_Block extends Mage_Core_Model_Resource_Db_Abstract
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $object)
+    protected function _beforeSave(Mage_Core_Model_Abstract $object): static
     {
         if (trim((string) $object->getData('identifier')) === '') {
             throw new Mage_Core_Exception_Input()->addError('identifier', Mage::helper('cms')->__('Identifier is required.'));
@@ -152,10 +154,8 @@ class Mage_Cms_Model_Resource_Block extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Check for unique of identifier of block to selected store(s).
-     *
-     * @return bool
      */
-    public function getIsUniqueBlockToStores(Mage_Core_Model_Abstract $object)
+    public function getIsUniqueBlockToStores(Mage_Core_Model_Abstract $object): bool
     {
         if (Mage::app()->isSingleStoreMode()) {
             $stores = [Mage_Core_Model_App::ADMIN_STORE_ID];
@@ -186,10 +186,9 @@ class Mage_Cms_Model_Resource_Block extends Mage_Core_Model_Resource_Db_Abstract
     /**
      * Get store ids to which specified item is assigned
      *
-     * @param int $id
-     * @return array
+     * @return list<int>
      */
-    public function lookupStoreIds($id)
+    public function lookupStoreIds(int|string $id): array
     {
         $adapter = $this->_getReadAdapter();
 
@@ -201,7 +200,7 @@ class Mage_Cms_Model_Resource_Block extends Mage_Core_Model_Resource_Db_Abstract
             ':block_id' => (int) $id,
         ];
 
-        return $adapter->fetchCol($select, $binds);
+        return array_map(intval(...), $adapter->fetchCol($select, $binds));
     }
 
     /**

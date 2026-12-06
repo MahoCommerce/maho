@@ -27,7 +27,7 @@ class Mage_Api_Model_Rules extends Mage_Core_Model_Abstract
     /**
      * @return $this
      */
-    public function update()
+    public function update(): static
     {
         $this->getResource()->update($this);
         return $this;
@@ -43,7 +43,7 @@ class Mage_Api_Model_Rules extends Mage_Core_Model_Abstract
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function saveRel()
+    public function saveRel(): static
     {
         $this->getResource()->saveRel($this);
         return $this;

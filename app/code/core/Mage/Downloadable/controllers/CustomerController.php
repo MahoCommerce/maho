@@ -14,7 +14,7 @@ class Mage_Downloadable_CustomerController extends Mage_Core_Controller_Front_Ac
      * Check customer authentication
      */
     #[\Override]
-    public function preDispatch()
+    public function preDispatch(): static
     {
         parent::preDispatch();
         if (!Mage::getStoreConfigFlag('customer/account/enabled_in_frontend')) {

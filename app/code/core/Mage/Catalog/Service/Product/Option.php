@@ -21,6 +21,13 @@ use Mage_Catalog_Model_Product_Option as Option;
  * A custom option has a title in each store view, as in the admin product form. Only the title can be changed in a
  * store view: when the product of a write is loaded in a store view, the write of an option saves only the titles of
  * the option and of its values in that store view, and refuses a change of another field.
+ *
+ * @phpstan-import-type ProductOptionData from Mage_Catalog_Model_Product
+ * @phpstan-import-type ProductOptionValueData from Mage_Catalog_Model_Product
+ * A value that a client gives to a custom option of the select type, with the fields that the client sent.
+ * option_type_id names an existing value, price_type is fixed or percent, and use_default lists the fields whose
+ * store view value goes back to the default value.
+ * @phpstan-type NewValue array{option_type_id?: int, title?: string, price?: float, price_type?: string, sku?: string, sort_order?: int, use_default?: list<string>}
  */
 class Mage_Catalog_Service_Product_Option
 {
@@ -311,19 +318,25 @@ class Mage_Catalog_Service_Product_Option
     }
 
     /**
-     * Return $option in the format of the admin product save. Each array in $newValues with an "option_type_id"
-     * changes that value of $values, an array without it adds a value, and the values that $newValues leaves out are
-     * deleted, as in the admin product form. A changed value keeps its ID and its store view titles.
+     * Return the fields of $option that it holds, in the format of the admin product save. Each array in $newValues
+     * with an "option_type_id" changes that value of $values, an array without it adds a value, and the values that
+     * $newValues leaves out are deleted, as in the admin product form. A changed value keeps its ID and its store view
+     * titles.
      *
      * @param list<Mage_Catalog_Model_Product_Option_Value> $values the values that the option has now
-     * @param list<array<string, mixed>>|null $newValues the values of the option after the save, or null to keep $values
-     * @return array<string, mixed>
+     * @param list<NewValue>|null $newValues the values of the option after the save, or null to keep $values
+     * @return ProductOptionData
      * @throws Mage_Core_Exception_Input when an "option_type_id" in $newValues is not the ID of a value in $values, or
      *     comes twice
      */
     private function toArray(Option $option, array $values, ?array $newValues): array
     {
-        $data = array_intersect_key($option->getData(), array_flip(self::FIELDS));
+        $data = [];
+        foreach (self::FIELDS as $field) {
+            if ($option->hasData($field)) {
+                $data[$field] = $option->getData($field);
+            }
+        }
         $data['option_id'] = (string) ($option->getId() ?: '0');
         $data['is_delete'] = '';
         if ($option->getGroupByType() !== Option::OPTION_GROUP_SELECT) {
@@ -344,26 +357,41 @@ class Mage_Catalog_Service_Product_Option
                     + ['title' => '', 'price' => 0.0, 'price_type' => 'fixed', 'sku' => '', 'sort_order' => $index, 'option_type_id' => '-1', 'is_delete' => ''];
                 continue;
             }
-            if (isset($used[(int) $row['option_type_id']])) {
+            if (isset($used[$row['option_type_id']])) {
                 $errors->addError('values', Mage::helper('catalog')->__('Value at index %s has the same ID as an earlier value', $index));
                 continue;
             }
-            $used[(int) $row['option_type_id']] = true;
-            $value = $current[(int) $row['option_type_id']] ?? null;
+            $used[$row['option_type_id']] = true;
+            $value = $current[$row['option_type_id']] ?? null;
             if ($value === null) {
                 $errors->addError('values', Mage::helper('catalog')->__('Value at index %s has an ID that is not a value of the option', $index));
                 continue;
             }
-            unset($current[(int) $value->getId()]);
-            $data['values'][] = $fields + array_intersect_key($value->getData(), array_flip(self::VALUE_FIELDS))
-                + ['option_type_id' => $value->getId(), 'is_delete' => ''];
+            unset($current[$row['option_type_id']]);
+            $data['values'][] = $fields + $this->toValueArray($value);
         }
         $errors->throwIfErrors();
         foreach ($current as $value) {
             $data['values'][] = $newValues === null
-                ? array_intersect_key($value->getData(), array_flip(self::VALUE_FIELDS)) + ['option_type_id' => $value->getId(), 'is_delete' => '']
-                : ['option_type_id' => $value->getId(), 'is_delete' => '1'];
+                ? $this->toValueArray($value)
+                : ['option_type_id' => (int) $value->getId(), 'is_delete' => '1'];
         }
         return $data;
+    }
+
+    /**
+     * Return the fields of $value that it holds, in the format of the admin product save.
+     *
+     * @return ProductOptionValueData
+     */
+    private function toValueArray(Mage_Catalog_Model_Product_Option_Value $value): array
+    {
+        $data = [];
+        foreach (self::VALUE_FIELDS as $field) {
+            if ($value->hasData($field)) {
+                $data[$field] = $value->getData($field);
+            }
+        }
+        return $data + ['option_type_id' => (int) $value->getId(), 'is_delete' => ''];
     }
 }

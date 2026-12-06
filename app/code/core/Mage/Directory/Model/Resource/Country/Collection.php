@@ -33,7 +33,7 @@ class Mage_Directory_Model_Resource_Country_Collection extends Mage_Core_Model_R
      * @return $this
      */
     #[\Override]
-    protected function _initSelect()
+    protected function _initSelect(): static
     {
         parent::_initSelect();
 
@@ -72,7 +72,7 @@ class Mage_Directory_Model_Resource_Country_Collection extends Mage_Core_Model_R
      * @param string|null $type Address type — 'shipping' to use the dedicated shipping country list
      * @return $this
      */
-    public function loadByStore($store = null, ?string $type = null)
+    public function loadByStore($store = null, ?string $type = null): static
     {
         $configPath = 'general/country/allow';
 
@@ -100,7 +100,7 @@ class Mage_Directory_Model_Resource_Country_Collection extends Mage_Core_Model_R
      * @param string|array<string> $iso
      * @return $this
      */
-    public function addCountryCodeFilter($countryCode, $iso = ['iso3', 'iso2'])
+    public function addCountryCodeFilter($countryCode, $iso = ['iso3', 'iso2']): static
     {
         if (!empty($countryCode)) {
             if (is_array($countryCode)) {
@@ -134,7 +134,7 @@ class Mage_Directory_Model_Resource_Country_Collection extends Mage_Core_Model_R
      * @param string|array<string> $countryId
      * @return $this
      */
-    public function addCountryIdFilter($countryId)
+    public function addCountryIdFilter($countryId): static
     {
         if (!empty($countryId)) {
             if (is_array($countryId)) {

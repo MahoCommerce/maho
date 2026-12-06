@@ -175,6 +175,8 @@ class Mage_Cron_Adminhtml_System_Tools_CronjobsController extends Mage_Adminhtml
 
     /**
      * Describe a schedule the way MahoJobDialog expects a step
+     *
+     * @return array{code: ?string, name: ?string, state: string, duration: ?int, message: ?string}
      */
     protected function _scheduleStep(Mage_Cron_Model_Schedule $schedule): array
     {

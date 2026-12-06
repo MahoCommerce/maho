@@ -18,6 +18,9 @@ declare(strict_types=1);
  * @method Mage_CatalogIndex_Model_Resource_Attribute _getResource()
  * @method Mage_CatalogIndex_Model_Resource_Attribute getResource()
  */
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_CatalogIndex_Model_Attribute extends Mage_Core_Model_Abstract
 {
     #[\Override]
@@ -28,22 +31,20 @@ class Mage_CatalogIndex_Model_Attribute extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param Mage_Eav_Model_Entity_Attribute $attribute
-     * @param string $filter
-     * @param int|array $entityFilter
-     * @return array
+     * Return the IDs of the products in $entityFilter that have the value $filter for $attribute
+     *
+     * @param list<int> $entityFilter the product IDs
+     * @return list<DbValue>
      */
-    public function getFilteredEntities($attribute, $filter, $entityFilter)
+    public function getFilteredEntities(Mage_Eav_Model_Entity_Attribute $attribute, string $filter, array $entityFilter): array
     {
         return $this->_getResource()->getFilteredEntities($attribute, $filter, $entityFilter);
     }
 
     /**
-     * @param Mage_Eav_Model_Entity_Attribute $attribute
-     * @param Maho\Db\Select $entityFilter
-     * @return array
+     * @return array<int|string, DbValue> the number of products by value
      */
-    public function getCount($attribute, $entityFilter)
+    public function getCount(Mage_Eav_Model_Entity_Attribute $attribute, Maho\Db\Select $entityFilter): array
     {
         return $this->_getResource()->getCount($attribute, $entityFilter);
     }
@@ -54,7 +55,7 @@ class Mage_CatalogIndex_Model_Attribute extends Mage_Core_Model_Abstract
      * @param string $value
      * @return $this
      */
-    public function applyFilterToCollection($collection, $attribute, $value)
+    public function applyFilterToCollection($collection, $attribute, $value): static
     {
         $this->_getResource()->applyFilterToCollection($collection, $attribute, $value);
         return $this;

@@ -25,9 +25,8 @@ class Mage_Sales_Model_Order_Shipment_Api extends Mage_Sales_Model_Api_Resource
      * Retrieve shipments by filters
      *
      * @param null|object|array $filters
-     * @return array
      */
-    public function items($filters = null)
+    public function items($filters = null): array
     {
         $shipments = [];
         $shipmentCollection = Mage::getResourceModel('sales/order_shipment_collection')
@@ -59,10 +58,9 @@ class Mage_Sales_Model_Order_Shipment_Api extends Mage_Sales_Model_Api_Resource
      * Retrieve shipment information
      *
      * @param string $shipmentIncrementId
-     * @return array
      * @throws Mage_Api_Exception
      */
-    public function info($shipmentIncrementId)
+    public function info($shipmentIncrementId): array
     {
         $shipment = Mage::getModel('sales/order_shipment')->loadByIncrementId($shipmentIncrementId);
 
@@ -98,7 +96,6 @@ class Mage_Sales_Model_Order_Shipment_Api extends Mage_Sales_Model_Api_Resource
      * @param string $comment
      * @param bool $notifyCustomer
      * @param bool $includeComment
-     * @return string|null
      */
     public function create(
         $orderIncrementId,
@@ -106,7 +103,7 @@ class Mage_Sales_Model_Order_Shipment_Api extends Mage_Sales_Model_Api_Resource
         $comment = null,
         $notifyCustomer = false,
         $includeComment = false,
-    ) {
+    ): ?string {
         $order = Mage::getModel('sales/order')->loadByIncrementId($orderIncrementId);
 
         /**
@@ -123,7 +120,7 @@ class Mage_Sales_Model_Order_Shipment_Api extends Mage_Sales_Model_Api_Resource
             $this->_fault('data_invalid', Mage::helper('sales')->__('Cannot do shipment for order.'));
         }
 
-        $shipment = $order->prepareShipment($itemsQty);
+        $shipment = $order->prepareShipment($itemsQty ?? []);
         if ($shipment) {
             $shipment->register();
             $shipment->addComment($comment, $notifyCustomer && $includeComment);
@@ -195,9 +192,8 @@ class Mage_Sales_Model_Order_Shipment_Api extends Mage_Sales_Model_Api_Resource
      *
      * @param string $shipmentIncrementId
      * @param int $trackId
-     * @return bool
      */
-    public function removeTrack($shipmentIncrementId, $trackId)
+    public function removeTrack($shipmentIncrementId, $trackId): bool
     {
         $shipment = Mage::getModel('sales/order_shipment')->loadByIncrementId($shipmentIncrementId);
 
@@ -223,9 +219,8 @@ class Mage_Sales_Model_Order_Shipment_Api extends Mage_Sales_Model_Api_Resource
      *
      * @param string $shipmentIncrementId
      * @param string $comment
-     * @return bool
      */
-    public function sendInfo($shipmentIncrementId, $comment = '')
+    public function sendInfo($shipmentIncrementId, $comment = ''): bool
     {
         $shipment = Mage::getModel('sales/order_shipment')->loadByIncrementId($shipmentIncrementId);
 
@@ -285,10 +280,9 @@ class Mage_Sales_Model_Order_Shipment_Api extends Mage_Sales_Model_Api_Resource
      * @param string $comment
      * @param bool $email
      * @param bool $includeInEmail
-     * @return bool
      */
     public function addComment($shipmentIncrementId, $comment, #[\SensitiveParameter]
-        $email = false, $includeInEmail = false)
+        $email = false, $includeInEmail = false): bool
     {
         $shipment = Mage::getModel('sales/order_shipment')->loadByIncrementId($shipmentIncrementId);
 
@@ -311,9 +305,8 @@ class Mage_Sales_Model_Order_Shipment_Api extends Mage_Sales_Model_Api_Resource
      * Retrieve allowed shipping carriers for specified order
      *
      * @param string $orderIncrementId
-     * @return array
      */
-    public function getCarriers($orderIncrementId)
+    public function getCarriers($orderIncrementId): array
     {
         $order = Mage::getModel('sales/order')->loadByIncrementId($orderIncrementId);
 
@@ -331,9 +324,8 @@ class Mage_Sales_Model_Order_Shipment_Api extends Mage_Sales_Model_Api_Resource
      * Retrieve shipping carriers for specified order
      *
      * @param Mage_Eav_Model_Entity_Abstract $object
-     * @return array
      */
-    protected function _getCarriers($object)
+    protected function _getCarriers($object): array
     {
         $carriers = [];
         $carrierInstances = Mage::getSingleton('shipping/config')->getAllCarriers(

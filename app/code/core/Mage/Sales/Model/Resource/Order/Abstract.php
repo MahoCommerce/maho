@@ -8,6 +8,9 @@
  * @package Mage_Sales
  */
 
+/**
+ * @phpstan-import-type InsertRow from \Maho\Db\Adapter\AdapterInterface
+ */
 abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model_Resource_Abstract
 {
     /**
@@ -40,18 +43,16 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
     protected $_entityTypeForIncrementId     = '';
 
     /**
-     * Grid virtual columns
+     * Grid virtual columns: each alias maps to the joined table, the join condition and the column
      *
-     * @var array|null
+     * @var array<string, array{string, array<string, string>, string|\Maho\Db\Expr}>|null
      */
-    protected $_virtualGridColumns           = null;
+    protected ?array $_virtualGridColumns = null;
 
     /**
-     * Grid columns
-     *
-     * @var array|null
+     * @var list<string>|null
      */
-    protected $_gridColumns                  = null;
+    protected ?array $_gridColumns = null;
 
     /**
      * @var string
@@ -66,13 +67,9 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
     /**
      * Add new virtual grid column
      *
-     * @param string $alias
-     * @param string $table
-     * @param array $joinCondition
-     * @param string $column
-     * @return $this
+     * @param array<string, string> $joinCondition Each column of the main table maps to a column of $table
      */
-    public function addVirtualGridColumn($alias, $table, $joinCondition, $column)
+    public function addVirtualGridColumn(string $alias, string $table, array $joinCondition, string|\Maho\Db\Expr $column): static
     {
         $table = $this->getTable($table);
 
@@ -92,15 +89,15 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
     /**
      * Retrieve virtual grid columns
      *
-     * @return array
+     * @return array<string, array{string, array<string, string>, string|\Maho\Db\Expr}>
      */
-    public function getVirtualGridColumns()
+    public function getVirtualGridColumns(): array
     {
         if ($this->_virtualGridColumns === null) {
             $this->_initVirtualGridColumns();
         }
 
-        return $this->_virtualGridColumns;
+        return $this->_virtualGridColumns ?? [];
     }
 
     /**
@@ -108,7 +105,7 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
      *
      * @return $this
      */
-    protected function _initVirtualGridColumns()
+    protected function _initVirtualGridColumns(): static
     {
         $this->_virtualGridColumns = [];
         if ($this->_eventPrefix && $this->_eventObject) {
@@ -122,14 +119,13 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
     /**
      * Update records in grid table
      *
-     * @param array|int $ids
-     * @return $this
+     * @param int|string|array<int|string>|null $ids
      */
-    public function updateGridRecords($ids)
+    public function updateGridRecords(int|string|array|null $ids): static
     {
         if ($this->_grid) {
             if (!is_array($ids)) {
-                $ids = [$ids];
+                $ids = $ids === null ? [] : [$ids];
             }
 
             if ($this->_eventPrefix && $this->_eventObject) {
@@ -156,12 +152,11 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
     /**
      * Retrieve update grid records select
      *
-     * @param array $ids
-     * @param array $flatColumnsToSelect
-     * @param array|null $gridColumns
-     * @return Maho\Db\Select
+     * @param array<int|string> $ids
+     * @param array<int, string> $flatColumnsToSelect
+     * @param list<string>|null $gridColumns
      */
-    public function getUpdateGridRecordsSelect($ids, &$flatColumnsToSelect, $gridColumns = null)
+    public function getUpdateGridRecordsSelect(array $ids, array &$flatColumnsToSelect, ?array $gridColumns = null): Maho\Db\Select
     {
         $flatColumns = array_keys($this->_getReadAdapter()
             ->describeTable(
@@ -184,11 +179,9 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
     /**
      * Join virtual grid columns to select
      *
-     * @param string $mainTableAlias
-     * @param array $columnsToSelect
-     * @return $this
+     * @param array<int, string> $columnsToSelect
      */
-    public function joinVirtualGridColumnsToSelect($mainTableAlias, \Maho\Db\Select $select, &$columnsToSelect)
+    public function joinVirtualGridColumnsToSelect(string $mainTableAlias, \Maho\Db\Select $select, array &$columnsToSelect): static
     {
         $adapter = $this->_getWriteAdapter();
         foreach ($this->getVirtualGridColumns() as $alias => $expression) {
@@ -209,7 +202,7 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
             $select->joinLeft(
                 [$tableAlias => $table],
                 implode(' AND ', $joinConditionExpr),
-                [$alias => str_replace('{{table}}', $tableAlias, $column)],
+                [$alias => str_replace('{{table}}', $tableAlias, (string) $column)],
             );
 
             $columnsToSelect[] = $alias;
@@ -221,9 +214,9 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
     /**
      * Retrieve list of grid columns
      *
-     * @return array
+     * @return list<string>
      */
-    public function getGridColumns()
+    public function getGridColumns(): array
     {
         if ($this->_gridColumns === null) {
             if ($this->_grid) {
@@ -254,10 +247,9 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
     /**
      * Before save object attribute
      *
-     * @param array|string $attribute
-     * @return $this
+     * @param array<string> $attribute
      */
-    protected function _beforeSaveAttribute(Mage_Core_Model_Abstract $object, $attribute)
+    protected function _beforeSaveAttribute(Mage_Core_Model_Abstract $object, array $attribute): static
     {
         if ($this->_eventObject && $this->_eventPrefix) {
             Mage::dispatchEvent($this->_eventPrefix . '_save_attribute_before', [
@@ -272,10 +264,9 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
     /**
      * After save object attribute
      *
-     * @param array|string $attribute
-     * @return $this
+     * @param array<string> $attribute
      */
-    protected function _afterSaveAttribute(Mage_Core_Model_Abstract $object, $attribute)
+    protected function _afterSaveAttribute(Mage_Core_Model_Abstract $object, array $attribute): static
     {
         if ($this->_eventObject && $this->_eventPrefix) {
             Mage::dispatchEvent($this->_eventPrefix . '_save_attribute_after', [
@@ -293,7 +284,7 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
      * @param string|string[]|Mage_Eav_Model_Entity_Attribute_Abstract $attribute
      * @return $this
      */
-    public function saveAttribute(Mage_Core_Model_Abstract $object, $attribute)
+    public function saveAttribute(Mage_Core_Model_Abstract $object, $attribute): static
     {
         if ($attribute instanceof Mage_Eav_Model_Entity_Attribute_Abstract) {
             $attribute = $attribute->getAttributeCode();
@@ -350,11 +341,9 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
     /**
      * Update field in table if model have been already saved
      *
-     * @param Mage_Core_Model_Abstract $object
-     * @param array $data
-     * @return $this
+     * @param InsertRow $data
      */
-    protected function _postSaveFieldsUpdate($object, $data)
+    protected function _postSaveFieldsUpdate(Mage_Core_Model_Abstract $object, array $data): static
     {
         if ($object->getId() && !empty($data)) {
             $table = $this->getMainTable();
@@ -375,7 +364,7 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
      * @param string $table
      * @return $this
      */
-    public function setMainTable($table)
+    public function setMainTable($table): static
     {
         $this->_mainTable = $table;
         return $this;
@@ -387,7 +376,7 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
      * @return $this
      */
     #[\Override]
-    public function save(Mage_Core_Model_Abstract $object)
+    public function save(Mage_Core_Model_Abstract $object): static
     {
         if (!$object->getForceObjectSave()) {
             parent::save($object);
@@ -403,7 +392,7 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
      * @param int $entityId
      * @return $this
      */
-    public function updateOnRelatedRecordChanged($field, $entityId)
+    public function updateOnRelatedRecordChanged($field, $entityId): static
     {
         $adapter = $this->_getWriteAdapter();
         $column = [];

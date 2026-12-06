@@ -21,10 +21,8 @@ class Mage_Sales_Helper_Guest extends Mage_Core_Helper_Data
 
     /**
      * Try to load valid order by $_POST or $_COOKIE
-     *
-     * @return bool|null
      */
-    public function loadValidOrder()
+    public function loadValidOrder(): bool
     {
         if (Mage::getSingleton('customer/session')->isLoggedIn()) {
             Mage::app()->getResponse()->setRedirect(Mage::getUrl('sales/order/history'));
@@ -96,10 +94,9 @@ class Mage_Sales_Helper_Guest extends Mage_Core_Helper_Data
      * Load the order that the cookie $cookie of the guest order form names.
      *
      * @param string|null $cookie
-     * @return null|Mage_Sales_Model_Order
      */
     #[\Deprecated('No core code calls it. Use Mage_Sales_Service_Order::findForGuestByProtectCode().', since: '27.1')]
-    protected function _loadOrderByCookie($cookie = null)
+    protected function _loadOrderByCookie($cookie = null): ?Mage_Sales_Model_Order
     {
         [$protectCode, $incrementId] = array_pad(explode(':', (string) base64_decode((string) $cookie)), 2, '');
         $order = $protectCode !== '' && $incrementId !== ''
@@ -111,10 +108,8 @@ class Mage_Sales_Helper_Guest extends Mage_Core_Helper_Data
 
     /**
      * Getter for $this->_cookieName
-     *
-     * @return string
      */
-    public function getCookieName()
+    public function getCookieName(): string
     {
         return $this->_cookieName;
     }

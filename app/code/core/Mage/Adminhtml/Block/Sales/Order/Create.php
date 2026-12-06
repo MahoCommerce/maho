@@ -55,21 +55,17 @@ class Mage_Adminhtml_Block_Sales_Order_Create extends Mage_Adminhtml_Block_Widge
 
     /**
      * Check access for cancel action
-     *
-     * @return bool
      */
-    protected function _isCanCancel()
+    protected function _isCanCancel(): bool
     {
         return Mage::getSingleton('admin/session')->isAllowed('sales/order/actions/cancel');
     }
 
     /**
      * Prepare header html
-     *
-     * @return string
      */
     #[\Override]
-    public function getHeaderHtml()
+    public function getHeaderHtml(): string
     {
         return '<div id="order-header">'
             . $this->getLayout()->createBlock('adminhtml/sales_order_create_header')->toHtml()
@@ -78,40 +74,30 @@ class Mage_Adminhtml_Block_Sales_Order_Create extends Mage_Adminhtml_Block_Widge
 
     /**
      * Prepare form html. Add block for configurable product modification interface
-     *
-     * @return string
      */
     #[\Override]
-    public function getFormHtml()
+    public function getFormHtml(): string
     {
         $html = parent::getFormHtml();
         $html .= $this->getLayout()->createBlock('adminhtml/catalog_product_composite_configure')->toHtml();
         return $html;
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getHeaderWidth()
+    public function getHeaderWidth(): string
     {
         return 'width: 70%;';
     }
 
     /**
      * Retrieve quote session object
-     *
-     * @return Mage_Adminhtml_Model_Session_Quote
      */
-    protected function _getSession()
+    protected function _getSession(): Mage_Adminhtml_Model_Session_Quote
     {
         return Mage::getSingleton('adminhtml/session_quote');
     }
 
-    /**
-     * @return string
-     */
-    public function getCancelUrl()
+    public function getCancelUrl(): string
     {
         if ($this->_getSession()->getOrder()->getId()) {
             $url = $this->getUrl('*/sales_order/view', [
@@ -126,11 +112,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create extends Mage_Adminhtml_Block_Widge
 
     /**
      * Get URL for back (reset) button
-     *
-     * @return string
      */
     #[\Override]
-    public function getBackUrl()
+    public function getBackUrl(): string
     {
         return $this->getUrl('*/' . $this->_controller . '/');
     }

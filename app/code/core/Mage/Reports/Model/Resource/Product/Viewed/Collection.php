@@ -13,9 +13,9 @@ class Mage_Reports_Model_Resource_Product_Viewed_Collection extends Mage_Reports
     /**
      * List of store ids for the current collection will be filtered by
      *
-     * @var array
+     * @var list<int|null>
      */
-    protected $_storeIds = [];
+    protected array $_storeIds = [];
 
     /**
      * Join fields
@@ -25,7 +25,7 @@ class Mage_Reports_Model_Resource_Product_Viewed_Collection extends Mage_Reports
      * @return $this
      */
     #[\Override]
-    protected function _joinFields($from = '', $to = '')
+    protected function _joinFields($from = '', $to = ''): static
     {
         $this->addAttributeToSelect('*')
             ->addViewsCount($from, $to);
@@ -39,7 +39,7 @@ class Mage_Reports_Model_Resource_Product_Viewed_Collection extends Mage_Reports
      * @param string $to
      * @return $this
      */
-    public function setDateRange($from, $to)
+    public function setDateRange($from, $to): static
     {
         $this->_reset()
             ->_joinFields($from, $to);
@@ -49,10 +49,9 @@ class Mage_Reports_Model_Resource_Product_Viewed_Collection extends Mage_Reports
     /**
      * Set store ids
      *
-     * @param array $storeIds
-     * @return $this
+     * @param list<int> $storeIds
      */
-    public function setStoreIds($storeIds)
+    public function setStoreIds(array $storeIds): static
     {
         $storeId = array_pop($storeIds);
         $this->setStoreId($storeId);
@@ -64,10 +63,9 @@ class Mage_Reports_Model_Resource_Product_Viewed_Collection extends Mage_Reports
     /**
      * Add store ids to filter 'report_event' data by store
      *
-     * @param array|int $storeIds
-     * @return $this
+     * @param list<int>|int|null $storeIds
      */
-    public function addStoreIds($storeIds)
+    public function addStoreIds(array|int|null $storeIds): static
     {
         if (is_array($storeIds)) {
             $this->_storeIds = array_merge($this->_storeIds, $storeIds);
@@ -82,7 +80,7 @@ class Mage_Reports_Model_Resource_Product_Viewed_Collection extends Mage_Reports
      *
      * @return $this
      */
-    protected function _applyStoreIds()
+    protected function _applyStoreIds(): static
     {
         $this->getSelect()->where('store_id IN(?)', $this->_storeIds);
         return $this;

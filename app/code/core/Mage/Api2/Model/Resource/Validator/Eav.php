@@ -108,9 +108,8 @@ class Mage_Api2_Model_Resource_Validator_Eav extends Mage_Api2_Model_Resource_Va
      * Validate attribute value for attributes with source models
      *
      * @param mixed $attrValue
-     * @return array|bool
      */
-    protected function _validateAttributeWithSource(Mage_Eav_Model_Entity_Attribute_Abstract $attribute, $attrValue)
+    protected function _validateAttributeWithSource(Mage_Eav_Model_Entity_Attribute_Abstract $attribute, $attrValue): array|true
     {
         $errors = [];
 
@@ -149,7 +148,7 @@ class Mage_Api2_Model_Resource_Validator_Eav extends Mage_Api2_Model_Resource_Va
      *
      * @return array Filtered data
      */
-    public function filter(array $data)
+    public function filter(array $data): array
     {
         return array_intersect_key($this->_eavForm->extractData($this->_eavForm->prepareRequest($data)), $data);
     }
@@ -163,9 +162,8 @@ class Mage_Api2_Model_Resource_Validator_Eav extends Mage_Api2_Model_Resource_Va
      * validation failed.
      *
      * @param bool $partial
-     * @return bool
      */
-    public function isValidData(array $data, $partial = false)
+    public function isValidData(array $data, $partial = false): bool
     {
         $errors = [];
         foreach ($this->_eavForm->getAttributes() as $attribute) {
@@ -198,11 +196,9 @@ class Mage_Api2_Model_Resource_Validator_Eav extends Mage_Api2_Model_Resource_Va
 
     /**
      * Returns an array of errors
-     *
-     * @return array
      */
     #[\Override]
-    public function getErrors()
+    public function getErrors(): array
     {
         // business asked to avoid additional validation message, so we filter it here
         $errors        = [];

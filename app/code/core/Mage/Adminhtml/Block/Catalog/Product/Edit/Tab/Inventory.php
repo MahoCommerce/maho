@@ -18,6 +18,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Inventory extends Mage_Admin
         $this->setTemplate('catalog/product/tab/inventory.phtml');
     }
 
+    /**
+     * @return list<array{value: int, label: string}>
+     */
     public function getBackordersOption(): array
     {
         if ($this->isModuleEnabled('Mage_CatalogInventory', 'catalog')) {
@@ -30,9 +33,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Inventory extends Mage_Admin
     /**
      * Retrieve stock option array
      *
-     * @return array
+     * @return list<array{value: int, label: string}>
      */
-    public function getStockOption()
+    public function getStockOption(): array
     {
         if ($this->isModuleEnabled('Mage_CatalogInventory', 'catalog')) {
             return Mage::getSingleton('cataloginventory/source_stock')->toOptionArray();
@@ -103,7 +106,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Inventory extends Mage_Admin
      *
      * @return bool
      */
-    public function isReadonly()
+    public function isReadonly(): ?bool
     {
         return $this->getProduct()->getInventoryReadonly();
     }

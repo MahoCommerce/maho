@@ -95,7 +95,7 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
      * @param string $scope
      * @return $this
      */
-    public function setRequestScope($scope)
+    public function setRequestScope($scope): static
     {
         $this->_requestScope = $scope;
         return $this;
@@ -108,7 +108,7 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
      * @param bool $flag
      * @return $this
      */
-    public function setRequestScopeOnly($flag)
+    public function setRequestScopeOnly($flag): static
     {
         $this->_requestScopeOnly = (bool) $flag;
         return $this;
@@ -119,7 +119,7 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
      *
      * @return $this
      */
-    public function setEntity(Mage_Core_Model_Abstract $entity)
+    public function setEntity(Mage_Core_Model_Abstract $entity): static
     {
         $this->_entity = $entity;
         return $this;
@@ -144,7 +144,7 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
      * @param array<string, mixed> $data The data of the entity, which the conditions of the attributes read
      * @return $this
      */
-    public function setExtractedData(array $data)
+    public function setExtractedData(array $data): static
     {
         $this->_extractedData = $data;
         return $this;
@@ -364,7 +364,7 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
      * @param bool $flag
      * @return $this
      */
-    public function setIsAjaxRequest($flag = true)
+    public function setIsAjaxRequest($flag = true): static
     {
         $this->_isAjax = (bool) $flag;
         return $this;

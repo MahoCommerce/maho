@@ -22,7 +22,7 @@ describe('stock_data keys that identify the stock item row', function () {
             public int $saved = 0;
 
             #[\Override]
-            public function addData(array $arr)
+            public function addData(array $arr): static
             {
                 $this->added[] = $arr;
                 return parent::addData($arr);

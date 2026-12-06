@@ -10,26 +10,25 @@
 
 declare(strict_types=1);
 
+/**
+ * @extends Mage_Sales_Model_Order_Pdf_Abstract<Mage_Sales_Model_Order_Creditmemo>
+ */
 class Mage_Sales_Model_Order_Pdf_Creditmemo extends Mage_Sales_Model_Order_Pdf_Abstract
 {
     /**
      * Get layout handle for creditmemo PDF
-     *
-     * @return string
      */
     #[\Override]
-    protected function _getLayoutHandle()
+    protected function _getLayoutHandle(): string
     {
         return 'sales_pdf_creditmemo';
     }
 
     /**
      * Get block name in layout
-     *
-     * @return string
      */
     #[\Override]
-    protected function _getBlockName()
+    protected function _getBlockName(): string
     {
         return 'sales.pdf.creditmemo';
     }
@@ -46,7 +45,7 @@ class Mage_Sales_Model_Order_Pdf_Creditmemo extends Mage_Sales_Model_Order_Pdf_A
     /**
      * Return PDF document
      *
-     * @param array|\Maho\Data\Collection $creditmemos Array or collection of creditmemos
+     * @param array<Mage_Sales_Model_Order_Creditmemo>|\Maho\Data\Collection<Mage_Sales_Model_Order_Creditmemo> $creditmemos Array or collection of creditmemos
      */
     #[\Override]
     public function getPdf(array|\Maho\Data\Collection $creditmemos = []): string

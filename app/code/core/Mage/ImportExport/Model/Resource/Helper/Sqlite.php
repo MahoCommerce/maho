@@ -18,10 +18,8 @@ class Mage_ImportExport_Model_Resource_Helper_Sqlite extends Mage_Core_Model_Res
     /**
      * Returns maximum size of packet, that we can send to DB
      * SQLite doesn't have the same limitations as MySQL
-     *
-     * @return float
      */
-    public function getMaxDataSize()
+    public function getMaxDataSize(): float
     {
         return floor(self::DB_MAX_PACKET_SIZE * self::DB_MAX_PACKET_COEFFICIENT);
     }
@@ -30,10 +28,9 @@ class Mage_ImportExport_Model_Resource_Helper_Sqlite extends Mage_Core_Model_Res
      * Returns next autoincrement value for a table
      *
      * @param string $tableName
-     * @return int
      * @throws Mage_Core_Exception
      */
-    public function getNextAutoincrement($tableName)
+    public function getNextAutoincrement($tableName): int
     {
         $adapter = $this->_getReadAdapter();
 

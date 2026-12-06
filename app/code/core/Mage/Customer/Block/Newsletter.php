@@ -18,10 +18,7 @@ class Mage_Customer_Block_Newsletter extends Mage_Customer_Block_Account_Dashboa
         $this->setTemplate('customer/form/newsletter.phtml');
     }
 
-    /**
-     * @return bool
-     */
-    public function getIsSubscribed()
+    public function getIsSubscribed(): bool
     {
         return $this->getSubscriptionObject()->isSubscribed();
     }

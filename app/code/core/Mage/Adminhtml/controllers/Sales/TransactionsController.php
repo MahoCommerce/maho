@@ -12,10 +12,8 @@ class Mage_Adminhtml_Sales_TransactionsController extends Mage_Adminhtml_Control
 {
     /**
      * Initialize payment transaction model
-     *
-     * @return Mage_Sales_Model_Order_Payment_Transaction | bool
      */
-    protected function _initTransaction()
+    protected function _initTransaction(): Mage_Sales_Model_Order_Payment_Transaction|bool
     {
         $txn = Mage::getModel('sales/order_payment_transaction')->load(
             $this->getRequest()->getParam('txn_id'),

@@ -37,7 +37,7 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
     /**
      * Store ids
      *
-     * @var int|array
+     * @var int|string|array<int|string|null>|null
      */
     protected $_storesIds          = 0;
 
@@ -63,18 +63,18 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
     protected $_isSubTotals        = false;
 
     /**
-     * Aggregated columns
+     * The SQL expression of each aggregated column, keyed by the column ID
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected $_aggregatedColumns  = [];
+    protected array $_aggregatedColumns = [];
 
     /**
      * Set array of columns that should be aggregated
      *
-     * @return $this
+     * @param array<string, string> $columns The SQL expression of each column, keyed by the column ID
      */
-    public function setAggregatedColumns(array $columns)
+    public function setAggregatedColumns(array $columns): static
     {
         $this->_aggregatedColumns = $columns;
         return $this;
@@ -83,9 +83,9 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
     /**
      * Retrieve array of columns that should be aggregated
      *
-     * @return array
+     * @return array<string, string>
      */
-    public function getAggregatedColumns()
+    public function getAggregatedColumns(): array
     {
         return $this->_aggregatedColumns;
     }
@@ -97,7 +97,7 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
      * @param mixed $to
      * @return $this
      */
-    public function setDateRange($from = null, $to = null)
+    public function setDateRange($from = null, $to = null): static
     {
         $this->_from = $from;
         $this->_to   = $to;
@@ -110,7 +110,7 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
      * @param string $period
      * @return $this
      */
-    public function setPeriod($period)
+    public function setPeriod($period): static
     {
         $this->_period = $period;
         return $this;
@@ -121,7 +121,7 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
      *
      * @return $this
      */
-    protected function _applyDateRangeFilter()
+    protected function _applyDateRangeFilter(): static
     {
         // Remember that field PERIOD is a DATE(YYYY-MM-DD) in all databases including Oracle
         if ($this->_from !== null) {
@@ -140,7 +140,7 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
      * @param mixed $storeIds (null, int|string, array, array may contain null)
      * @return $this
      */
-    public function addStoreFilter($storeIds)
+    public function addStoreFilter($storeIds): static
     {
         $this->_storesIds = $storeIds;
         return $this;
@@ -151,7 +151,7 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
      *
      * @return $this
      */
-    protected function _applyStoresFilterToSelect(\Maho\Db\Select $select)
+    protected function _applyStoresFilterToSelect(\Maho\Db\Select $select): static
     {
         $nullCheck = false;
         $storeIds  = $this->_storesIds;
@@ -183,7 +183,7 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
      *
      * @return $this
      */
-    protected function _applyStoresFilter()
+    protected function _applyStoresFilter(): static
     {
         return $this->_applyStoresFilterToSelect($this->getSelect());
     }
@@ -194,7 +194,7 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
      * @param bool $flag
      * @return $this
      */
-    public function setApplyFilters($flag)
+    public function setApplyFilters($flag): static
     {
         $this->_applyFilters = $flag;
         return $this;
@@ -235,7 +235,7 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
      *
      * @return $this
      */
-    protected function _applyCustomFilter()
+    protected function _applyCustomFilter(): static
     {
         return $this;
     }
@@ -277,16 +277,12 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
     /**
      * Set ids for store restrictions
      *
-     * @param  array $storeIds
-     * @return $this
+     * @param list<int> $storeIds
      * @see Mage_Reports_Model_Resource_Report_Product_Viewed_Collection
      * @see Mage_Sales_Model_Resource_Report_Bestsellers_Collection
      */
-    public function addStoreRestrictions($storeIds)
+    public function addStoreRestrictions(array $storeIds): static
     {
-        if (!is_array($storeIds)) {
-            $storeIds = [$storeIds];
-        }
         $currentStoreIds = $this->_storesIds;
         if (isset($currentStoreIds) && $currentStoreIds != Mage_Core_Model_App::ADMIN_STORE_ID
             && $currentStoreIds != [Mage_Core_Model_App::ADMIN_STORE_ID]

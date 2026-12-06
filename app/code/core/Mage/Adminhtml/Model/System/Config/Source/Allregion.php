@@ -10,9 +10,19 @@
 
 class Mage_Adminhtml_Model_System_Config_Source_Allregion
 {
+    /**
+     * @var array<string, string>|null the country names, by country ID
+     */
     protected ?array $_countries = null;
+
+    /**
+     * @var list<array{label: string, value: list<array{label: ?string, value: int}>}>|null the regions of each country, with the region IDs as values
+     */
     protected ?array $_options = null;
 
+    /**
+     * @return list<array{label: string, value: ''|list<array{label: ?string, value: int}>}> the regions of each country, with the region IDs as values
+     */
     public function toOptionArray(bool $isMultiselect = false): array
     {
         if (!$this->_options) {
@@ -26,7 +36,7 @@ class Mage_Adminhtml_Model_System_Config_Source_Allregion
             $countryRegions = [];
             $regionsCollection = Mage::getResourceModel('directory/region_collection')->load();
             foreach ($regionsCollection as $region) {
-                $countryRegions[$region->getCountryId()][$region->getId()] = $region->getDefaultName();
+                $countryRegions[$region->getCountryId()][(int) $region->getId()] = $region->getDefaultName();
             }
             uksort($countryRegions, $this->sortRegionCountries(...));
 

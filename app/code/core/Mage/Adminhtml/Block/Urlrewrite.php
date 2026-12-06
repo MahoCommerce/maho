@@ -31,10 +31,9 @@ class Mage_Adminhtml_Block_Urlrewrite extends Mage_Adminhtml_Block_Widget_Grid_C
      * Customize grid row URLs
      *
      * @see Mage_Adminhtml_Block_Urlrewrite_Selector
-     * @return string
      */
     #[\Override]
-    public function getCreateUrl()
+    public function getCreateUrl(): string
     {
         $modes = array_keys(Mage::getBlockSingleton('adminhtml/urlrewrite_selector')->getModes());
         return $this->getUrl('*/*/edit') . array_shift($modes);

@@ -42,9 +42,8 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
      * @param int|string $productId
      * @param string|int $store
      * @param string|null $identifierType
-     * @return array
      */
-    public function items($productId, $store = null, $identifierType = null)
+    public function items($productId, $store = null, $identifierType = null): array
     {
         $product = $this->_initProduct($productId, $store, $identifierType);
 
@@ -72,10 +71,9 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
      * @param string $file
      * @param string|int $store
      * @param string|null $identifierType
-     * @return array
      * @throws Mage_Api_Exception
      */
-    public function info($productId, $file, $store = null, $identifierType = null)
+    public function info($productId, $file, $store = null, $identifierType = null): array
     {
         $product = $this->_initProduct($productId, $store, $identifierType);
 
@@ -95,8 +93,8 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
      * @param array $data
      * @param string|int $store
      * @param string|null $identifierType
-     * @return string
      * @throws Mage_Api_Exception
+     * @return string
      */
     public function create($productId, $data, $store = null, $identifierType = null)
     {
@@ -188,10 +186,9 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
      * @param array $data
      * @param string|int $store
      * @param string|null $identifierType
-     * @return bool
      * @throws Mage_Api_Exception
      */
-    public function update($productId, $file, $data, $store = null, $identifierType = null)
+    public function update($productId, $file, $data, $store = null, $identifierType = null): bool
     {
         $data = $this->_prepareImageData($data);
 
@@ -275,10 +272,9 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
      * @param int|string $productId
      * @param string $file
      * @param string|null $identifierType
-     * @return bool
      * @throws Mage_Api_Exception
      */
-    public function remove($productId, $file, $identifierType = null)
+    public function remove($productId, $file, $identifierType = null): bool
     {
         $product = $this->_initProduct($productId, null, $identifierType);
 
@@ -303,9 +299,8 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
      * Retrieve image types (image, and any other media image attribute)
      *
      * @param int $setId
-     * @return array
      */
-    public function types($setId)
+    public function types($setId): array
     {
         $attributes = Mage::getModel('catalog/product')->getResource()
                 ->loadAllAttributes()
@@ -371,10 +366,8 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
     /**
      * Retrie
      * ve media config
-     *
-     * @return Mage_Catalog_Model_Product_Media_Config
      */
-    protected function _getMediaConfig()
+    protected function _getMediaConfig(): Mage_Catalog_Model_Product_Media_Config
     {
         return Mage::getSingleton('catalog/product_media_config');
     }
@@ -384,9 +377,8 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
      *
      * @param array $image
      * @param Mage_Catalog_Model_Product $product
-     * @return array
      */
-    protected function _imageToArray(&$image, $product)
+    protected function _imageToArray(&$image, $product): array
     {
         $result = [
             'file'      => $image['file'],
@@ -412,9 +404,8 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
      * @param int|string $productId
      * @param string|int $store
      * @param  string $identifierType
-     * @return Mage_Catalog_Model_Product
      */
-    protected function _initProduct($productId, $store = null, $identifierType = null)
+    protected function _initProduct($productId, $store = null, $identifierType = null): Mage_Catalog_Model_Product
     {
         $product = Mage::helper('catalog/product')->getProduct($productId, $this->_getStoreId($store), $identifierType);
         if (!$product->getId()) {

@@ -25,7 +25,7 @@ class Mage_Sales_Model_Resource_Quote_Address_Rate_Collection extends Mage_Core_
      * @param int $addressId
      * @return $this
      */
-    public function setAddressFilter($addressId)
+    public function setAddressFilter($addressId): static
     {
         if ($addressId) {
             $this->addFieldToFilter('address_id', $addressId);

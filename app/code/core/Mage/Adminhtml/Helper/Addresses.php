@@ -19,10 +19,8 @@ class Mage_Adminhtml_Helper_Addresses extends Mage_Core_Helper_Abstract
 
     /**
      * Check if number of street lines is non-zero
-     *
-     * @return Mage_Customer_Model_Attribute
      */
-    public function processStreetAttribute(Mage_Customer_Model_Attribute $attribute)
+    public function processStreetAttribute(Mage_Customer_Model_Attribute $attribute): Mage_Customer_Model_Attribute
     {
         if ($attribute->getScopeMultilineCount() <= 0) {
             $attribute->setScopeMultilineCount(self::DEFAULT_STREET_LINES_COUNT);

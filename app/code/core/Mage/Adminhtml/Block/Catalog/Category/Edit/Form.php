@@ -11,11 +11,11 @@
 class Mage_Adminhtml_Block_Catalog_Category_Edit_Form extends Mage_Adminhtml_Block_Catalog_Category_Abstract
 {
     /**
-     * Additional buttons on category page
+     * The child block name of each additional button, by button alias
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected $_additionalButtons = [];
+    protected array $_additionalButtons = [];
 
     public function __construct()
     {
@@ -75,10 +75,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Edit_Form extends Mage_Adminhtml_Blo
         return parent::_prepareLayout();
     }
 
-    /**
-     * @return string
-     */
-    public function getStoreConfigurationUrl()
+    public function getStoreConfigurationUrl(): string
     {
         $storeId = (int) $this->getRequest()->getParam('store');
         $params = [];
@@ -123,10 +120,8 @@ class Mage_Adminhtml_Block_Catalog_Category_Edit_Form extends Mage_Adminhtml_Blo
 
     /**
      * Retrieve additional buttons html
-     *
-     * @return string
      */
-    public function getAdditionalButtonsHtml()
+    public function getAdditionalButtonsHtml(): string
     {
         $html = '';
         foreach ($this->_additionalButtons as $childName) {
@@ -138,11 +133,9 @@ class Mage_Adminhtml_Block_Catalog_Category_Edit_Form extends Mage_Adminhtml_Blo
     /**
      * Add additional button
      *
-     * @param string $alias
-     * @param array $config
-     * @return $this
+     * @param array{label?: string, title?: string, id?: string, name?: string, element_name?: string, type?: string, class?: string, onclick?: string, on_click?: string, style?: string, value?: string, disabled?: bool, aria_labelledby?: string, before_html?: string, after_html?: string} $config
      */
-    public function addAdditionalButton($alias, $config)
+    public function addAdditionalButton(string $alias, array $config): static
     {
         if (isset($config['name'])) {
             $config['element_name'] = $config['name'];
@@ -161,7 +154,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Edit_Form extends Mage_Adminhtml_Blo
      * @param string $alias
      * @return $this
      */
-    public function removeAdditionalButton($alias)
+    public function removeAdditionalButton($alias): static
     {
         if (isset($this->_additionalButtons[$alias])) {
             $this->unsetChild($this->_additionalButtons[$alias]);
@@ -199,9 +192,9 @@ class Mage_Adminhtml_Block_Catalog_Category_Edit_Form extends Mage_Adminhtml_Blo
     }
 
     /**
-     * @return string
+     * @param array<string, mixed> $args
      */
-    public function getDeleteUrl(array $args = [])
+    public function getDeleteUrl(array $args = []): string
     {
         return $this->getUrl('*/*/delete', [
             '_current' => true, '_query' => false, ...$args,
@@ -209,9 +202,9 @@ class Mage_Adminhtml_Block_Catalog_Category_Edit_Form extends Mage_Adminhtml_Blo
     }
 
     /**
-     * @return string
+     * @param array<string, mixed> $args
      */
-    public function getResetUrl(array $args = [])
+    public function getResetUrl(array $args = []): string
     {
         return $this->getUrl($this->getCategory()->getId() ? '*/*/edit' : '*/*/add', [
             '_current' => true, '_query' => false, ...$args,
@@ -221,9 +214,9 @@ class Mage_Adminhtml_Block_Catalog_Category_Edit_Form extends Mage_Adminhtml_Blo
     /**
      * Return URL for refresh input element 'path' in form
      *
-     * @return string
+     * @param array<string, mixed> $args
      */
-    public function getRefreshPathUrl(array $args = [])
+    public function getRefreshPathUrl(array $args = []): string
     {
         $params = ['_current' => true];
         $params = array_merge($params, $args);
@@ -232,10 +225,8 @@ class Mage_Adminhtml_Block_Catalog_Category_Edit_Form extends Mage_Adminhtml_Blo
 
     /**
      * Return JSON for category edit product grid
-     *
-     * @return string
      */
-    public function getProductsInfoJson()
+    public function getProductsInfoJson(): string
     {
         $gridBlock = $this->getLayout()->getBlock('category.product.grid');
         if ($gridBlock && $gridJsObject = $gridBlock->getJsObjectName()) {
@@ -282,10 +273,8 @@ class Mage_Adminhtml_Block_Catalog_Category_Edit_Form extends Mage_Adminhtml_Blo
 
     /**
      * Check is Request from AJAX
-     *
-     * @return bool
      */
-    public function isAjax()
+    public function isAjax(): bool
     {
         return Mage::app()->getRequest()->isAjax();
     }

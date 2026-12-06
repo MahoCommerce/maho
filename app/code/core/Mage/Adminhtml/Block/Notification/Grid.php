@@ -73,7 +73,7 @@ class Mage_Adminhtml_Block_Notification_Grid extends Mage_Adminhtml_Block_Widget
      * @return $this
      */
     #[\Override]
-    protected function _prepareMassaction()
+    protected function _prepareMassaction(): static
     {
         $this->setMassactionIdField('notification_id');
         $this->getMassactionBlock()->setFormFieldName('notification');
@@ -100,7 +100,7 @@ class Mage_Adminhtml_Block_Notification_Grid extends Mage_Adminhtml_Block_Widget
     /**
      * @return false
      */
-    public function getRowClickCallback()
+    public function getRowClickCallback(): bool
     {
         return false;
     }

@@ -23,7 +23,7 @@ class Mage_Log_Helper_Data extends Mage_Core_Helper_Abstract
     protected $_logLevel;
 
     /**
-     * Mage_Log_Helper_Data constructor.
+     * @param array{log_level?: int} $data
      */
     public function __construct(array $data = [])
     {
@@ -32,10 +32,8 @@ class Mage_Log_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Are visitor should be logged
-     *
-     * @return bool
      */
-    public function isVisitorLogEnabled()
+    public function isVisitorLogEnabled(): bool
     {
         return $this->_logLevel == Mage_Log_Model_Adminhtml_System_Config_Source_Loglevel::LOG_LEVEL_VISITORS
         || $this->isAllVisitorLoggingEnabled();

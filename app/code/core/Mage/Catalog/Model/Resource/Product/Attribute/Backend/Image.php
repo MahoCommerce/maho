@@ -12,6 +12,9 @@ declare(strict_types=1);
 
 class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Image extends Mage_Eav_Model_Entity_Attribute_Backend_Abstract
 {
+    /**
+     * @return list<string>
+     */
     public function getAllowedExtensions(): array
     {
         return \Maho\Io\File::ALLOWED_IMAGES_EXTENSIONS;
@@ -23,7 +26,7 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Image extends Mage_E
      * @return $this
      */
     #[\Override]
-    public function afterSave($object)
+    public function afterSave($object): static
     {
         $name  = $this->getAttribute()->getName();
         $value = $object->getData($name);
@@ -72,7 +75,7 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Image extends Mage_E
      * @return $this
      */
     #[\Override]
-    public function beforeDelete($object)
+    public function beforeDelete($object): static
     {
         $fileName = $object->getData($this->getAttribute()->getName());
         if ($fileName) {

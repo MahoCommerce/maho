@@ -24,7 +24,7 @@ class Mage_Adminhtml_Tax_RuleController extends Mage_Adminhtml_Controller_Action
      * @return $this
      */
     #[Maho\Config\Route('/admin/tax_rule/index')]
-    public function indexAction()
+    public function indexAction(): static
     {
         $this->_title($this->__('Sales'))
              ->_title($this->__('Tax'))
@@ -162,10 +162,8 @@ class Mage_Adminhtml_Tax_RuleController extends Mage_Adminhtml_Controller_Action
 
     /**
      * Initialize action
-     *
-     * @return Mage_Adminhtml_Controller_Action
      */
-    protected function _initAction()
+    protected function _initAction(): static
     {
         $this->loadLayout()
             ->_setActiveMenu('sales/tax/rules')

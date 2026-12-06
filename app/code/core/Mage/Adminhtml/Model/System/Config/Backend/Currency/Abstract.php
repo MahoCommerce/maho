@@ -1,6 +1,7 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2022-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -19,32 +20,31 @@ abstract class Mage_Adminhtml_Model_System_Config_Backend_Currency_Abstract exte
     /**
      * Retrieve allowed currencies for current scope
      *
-     * @return array
+     * @return list<string>|null
      */
-    protected function _getAllowedCurrencies()
+    protected function _getAllowedCurrencies(): ?array
     {
         if ($this->getData('groups/options/fields/allow/inherit')) {
             return explode(',', Mage::getConfig()->getNode('currency/options/allow', $this->getScope(), $this->getScopeId()));
         }
-        return $this->getData('groups/options/fields/allow/value');
+        $allowed = $this->getData('groups/options/fields/allow/value');
+        return is_array($allowed) ? $allowed : null;
     }
 
     /**
      * Retrieve Installed Currencies
      *
-     * @return array
+     * @return list<string>
      */
-    protected function _getInstalledCurrencies()
+    protected function _getInstalledCurrencies(): array
     {
         return explode(',', Mage::getStoreConfig('system/currency/installed'));
     }
 
     /**
      * Retrieve Base Currency value for current scope
-     *
-     * @return string
      */
-    protected function _getCurrencyBase()
+    protected function _getCurrencyBase(): string
     {
         if (!$value = $this->getData('groups/options/fields/base/value')) {
             $value = Mage::getConfig()->getNode(
@@ -58,10 +58,8 @@ abstract class Mage_Adminhtml_Model_System_Config_Backend_Currency_Abstract exte
 
     /**
      * Retrieve Default desplay Currency value for current scope
-     *
-     * @return string
      */
-    protected function _getCurrencyDefault()
+    protected function _getCurrencyDefault(): string
     {
         if (!$value = $this->getData('groups/options/fields/default/value')) {
             $value = Mage::getConfig()->getNode(

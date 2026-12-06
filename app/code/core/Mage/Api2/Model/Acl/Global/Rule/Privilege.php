@@ -37,10 +37,8 @@ class Mage_Api2_Model_Acl_Global_Rule_Privilege
 
     /**
      * Get options in "key-value" format
-     *
-     * @return array
      */
-    public static function toArray()
+    public static function toArray(): array
     {
         return [
             Mage_Api2_Model_Resource::OPERATION_CREATE   => Mage::helper('api2')->__('Create'),

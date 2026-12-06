@@ -8,17 +8,19 @@
  * @package Mage_Widget
  */
 
+/**
+ * @phpstan-import-type WidgetParameters from Mage_Widget_Model_Widget_Instance
+ * @phpstan-import-type PageGroupPost from Mage_Widget_Model_Widget_Instance
+ */
 class Mage_Widget_Adminhtml_Widget_InstanceController extends Mage_Adminhtml_Controller_Action
 {
     public const string ADMIN_RESOURCE = 'cms/widget_instance';
 
     /**
      * Session getter
-     *
-     * @return Mage_Adminhtml_Model_Session
      */
     #[\Override]
-    protected function _getSession()
+    protected function _getSession(): Mage_Adminhtml_Model_Session
     {
         return Mage::getSingleton('adminhtml/session');
     }
@@ -28,7 +30,7 @@ class Mage_Widget_Adminhtml_Widget_InstanceController extends Mage_Adminhtml_Con
      *
      * @return $this
      */
-    protected function _initAction()
+    protected function _initAction(): static
     {
         $this->loadLayout()
             ->_setActiveMenu('cms/widget_instance')
@@ -46,10 +48,9 @@ class Mage_Widget_Adminhtml_Widget_InstanceController extends Mage_Adminhtml_Con
     /**
      * Init widget instance object and set it to registry
      *
-     * @return Mage_Widget_Model_Widget_Instance|bool
      * @throws Mage_Core_Exception
      */
-    protected function _initWidgetInstance()
+    protected function _initWidgetInstance(): Mage_Widget_Model_Widget_Instance|bool
     {
         $this->_title($this->__('CMS'))->_title($this->__('Widgets'));
 
@@ -158,7 +159,7 @@ class Mage_Widget_Adminhtml_Widget_InstanceController extends Mage_Adminhtml_Con
             return;
         }
         $widgetInstance->setTitle($this->getRequest()->getPost('title'))
-            ->setStoreIds($this->getRequest()->getPost('store_ids', [0]))
+            ->setStoreIds(array_values(array_map(intval(...), (array) $this->getRequest()->getPost('store_ids', [0]))))
             ->setSortOrder($this->getRequest()->getPost('sort_order', 0))
             ->setPageGroups($this->getRequest()->getPost('widget_instance'))
             ->setWidgetParameters($this->_prepareParameters());
@@ -254,7 +255,7 @@ class Mage_Widget_Adminhtml_Widget_InstanceController extends Mage_Adminhtml_Con
             $this->getResponse()->setBody('');
             return;
         }
-        $layout = $this->getRequest()->getParam('layout');
+        $layout = (string) $this->getRequest()->getParam('layout');
         $selected = $this->getRequest()->getParam('selected');
         $blocksChooser = $this->getLayout()
             ->createBlock('widget/adminhtml_widget_instance_edit_chooser_block')
@@ -288,17 +289,17 @@ class Mage_Widget_Adminhtml_Widget_InstanceController extends Mage_Adminhtml_Con
     }
 
     /**
-     * Prepare widget parameters
+     * Return the widget parameters of the POST data. In each array value, keep only the strings: the form sends no nested arrays.
      *
-     * @return array
+     * @return WidgetParameters
      */
-    protected function _prepareParameters()
+    protected function _prepareParameters(): array
     {
         $result = [];
         $parameters = $this->getRequest()->getPost('parameters');
         if (is_array($parameters) && count($parameters)) {
             foreach ($parameters as $key => $value) {
-                $result[Mage::helper('core')->stripTags($key)] = $value;
+                $result[Mage::helper('core')->stripTags($key)] = is_array($value) ? array_values(array_filter($value, is_string(...))) : $value;
             }
         }
         return $result;
@@ -307,11 +308,9 @@ class Mage_Widget_Adminhtml_Widget_InstanceController extends Mage_Adminhtml_Con
     /**
      * Validates update xml post data
      *
-     * @param Mage_Widget_Model_Widget_Instance $widgetInstance
-     * @param array $data
-     * @return bool
+     * @param array<string, string|array<int|string, string|PageGroupPost>> $data the POST data of the form
      */
-    protected function _validatePostData($widgetInstance, $data)
+    protected function _validatePostData(Mage_Widget_Model_Widget_Instance $widgetInstance, array $data): bool
     {
         $errorNo = true;
         if (!empty($data['widget_instance']) && is_array($data['widget_instance'])) {

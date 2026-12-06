@@ -30,7 +30,7 @@ class Mage_Core_Model_Resource_Store_Group_Collection extends Mage_Core_Model_Re
      *
      * @return $this
      */
-    public function setLoadDefault($loadDefault)
+    public function setLoadDefault($loadDefault): \Maho\Data\Collection
     {
         return $this->setFlag('load_default_store_group', (bool) $loadDefault);
     }
@@ -84,11 +84,9 @@ class Mage_Core_Model_Resource_Store_Group_Collection extends Mage_Core_Model_Re
     /**
      * Add filter by website to collection
      *
-     * @param int|array $website
-     *
-     * @return $this
+     * @param int|array<int> $website
      */
-    public function addWebsiteFilter($website)
+    public function addWebsiteFilter(int|array $website): static
     {
         return $this->addFieldToFilter('main_table.website_id', ['in' => $website]);
     }

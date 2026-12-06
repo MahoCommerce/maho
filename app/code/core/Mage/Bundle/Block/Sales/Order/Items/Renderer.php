@@ -8,13 +8,15 @@
  * @package Mage_Bundle
  */
 
+/**
+ * @phpstan-import-type SelectionAttributes from Mage_Bundle_Model_Product_Type
+ */
 class Mage_Bundle_Block_Sales_Order_Items_Renderer extends Mage_Sales_Block_Order_Item_Renderer_Default
 {
     /**
      * @param \Maho\DataObject|null $item
-     * @return bool
      */
-    public function isShipmentSeparately($item = null)
+    public function isShipmentSeparately($item = null): bool
     {
         if ($item) {
             if ($item->getOrderItem()) {
@@ -53,9 +55,8 @@ class Mage_Bundle_Block_Sales_Order_Items_Renderer extends Mage_Sales_Block_Orde
 
     /**
      * @param \Maho\DataObject|null $item
-     * @return bool
      */
-    public function isChildCalculated($item = null)
+    public function isChildCalculated($item = null): bool
     {
         if ($item) {
             if ($item->getOrderItem()) {
@@ -93,43 +94,38 @@ class Mage_Bundle_Block_Sales_Order_Items_Renderer extends Mage_Sales_Block_Orde
     }
 
     /**
-     * @param \Maho\DataObject|Mage_Sales_Model_Order_Item $item
-     * @return mixed|null
+     * Return the attributes of the bundle selection of $item, or null when its order item has none
+     *
+     * @return SelectionAttributes|null
      */
-    public function getSelectionAttributes($item)
+    public function getSelectionAttributes(Mage_Sales_Model_Order_Item|Mage_Sales_Model_Order_DocumentItemInterface $item): ?array
     {
-        if ($item instanceof Mage_Sales_Model_Order_Item) {
-            $options = $item->getProductOptions();
-        } else {
-            $options = $item->getOrderItem()->getProductOptions();
+        $orderItem = $item instanceof Mage_Sales_Model_Order_Item ? $item : $item->getOrderItem();
+        $options = $orderItem->getProductOptions();
+        if (!isset($options['bundle_selection_attributes'])) {
+            return null;
         }
-        if (isset($options['bundle_selection_attributes'])) {
-            return Mage::helper('core/string')->unserialize($options['bundle_selection_attributes']);
-        }
-        return null;
+        $attributes = Mage::helper('core/string')->unserialize($options['bundle_selection_attributes']);
+        return is_array($attributes) ? $attributes : null;
     }
 
-    /**
-     * @param Mage_Sales_Model_Order_Item $item
-     * @return string
-     */
-    public function getValueHtml($item)
+    public function getValueHtml(Mage_Sales_Model_Order_Item|Mage_Sales_Model_Order_DocumentItemInterface $item): string
     {
         if ($attributes = $this->getSelectionAttributes($item)) {
             return sprintf('%d', $attributes['qty']) . ' x '
-                . $this->escapeHtml($item->getName())
+                . $this->escapeHtml((string) $item->getName())
                 . ' ' . $this->getOrder()->formatPrice($attributes['price']);
         }
-        return $this->escapeHtml($item->getName());
+        return $this->escapeHtml((string) $item->getName());
     }
 
     /**
-     * Getting all available children for Invoice, Shipment or Credit Memo item
+     * Return the items of the invoice, the shipment or the credit memo of $item that belong to the same bundle as
+     * $item, by order item ID.
      *
-     * @param \Maho\DataObject $item
-     * @return array
+     * @return array<int, Mage_Sales_Model_Order_Invoice_Item|Mage_Sales_Model_Order_Shipment_Item|Mage_Sales_Model_Order_Creditmemo_Item>|null
      */
-    public function getChilds($item)
+    public function getChilds(Mage_Sales_Model_Order_DocumentItemInterface $item): ?array
     {
         $orderItems = [];
         $itemsArray = [];
@@ -157,9 +153,8 @@ class Mage_Bundle_Block_Sales_Order_Items_Renderer extends Mage_Sales_Block_Orde
 
     /**
      * @param Mage_Sales_Model_Order_Invoice_Item $item
-     * @return bool
      */
-    public function canShowPriceInfo($item)
+    public function canShowPriceInfo($item): bool
     {
         if (($item->getOrderItem()->getParentItem() && $this->isChildCalculated())
                 || (!$item->getOrderItem()->getParentItem() && !$this->isChildCalculated())

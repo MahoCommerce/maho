@@ -305,7 +305,10 @@ class Maho_ApiPlatform_Adminhtml_Apiplatform_OauthController extends Mage_Adminh
         }
 
         $this->loadLayout();
-        $this->getLayout()->getBlock('apiplatform.oauth.consent')?->setErrorMessage($e->getDescription());
+        $consent = $this->getLayout()->getBlock('apiplatform.oauth.consent');
+        if ($consent) {
+            $consent->setErrorMessage($e->getDescription());
+        }
         $this->renderLayout();
         $this->getResponse()->setHttpResponseCode($e->getHttpStatus());
     }

@@ -14,26 +14,19 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Billing_Method_Form extends Mage_P
      * Check payment method model
      *
      * @param Mage_Payment_Model_Method_Abstract|null $method
-     * @return bool
      */
     #[\Override]
-    protected function _canUseMethod($method)
+    protected function _canUseMethod($method): bool
     {
         return $method && $method->canUseInternal() && parent::_canUseMethod($method);
     }
 
     /**
      * Check existing of payment methods
-     *
-     * @return bool
      */
-    public function hasMethods()
+    public function hasMethods(): bool
     {
-        $methods = $this->getMethods();
-        if (is_array($methods) && count($methods)) {
-            return true;
-        }
-        return false;
+        return $this->getMethods() !== [];
     }
 
     /**

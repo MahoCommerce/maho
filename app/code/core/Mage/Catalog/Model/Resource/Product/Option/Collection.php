@@ -29,7 +29,7 @@ class Mage_Catalog_Model_Resource_Product_Option_Collection extends Mage_Core_Mo
      * @param int $storeId
      * @return $this
      */
-    public function getOptions($storeId)
+    public function getOptions($storeId): static
     {
         $this->addPriceToResult($storeId)
              ->addTitleToResult($storeId);
@@ -43,7 +43,7 @@ class Mage_Catalog_Model_Resource_Product_Option_Collection extends Mage_Core_Mo
      * @param int $storeId
      * @return $this
      */
-    public function addTitleToResult($storeId)
+    public function addTitleToResult($storeId): static
     {
         $productOptionTitleTable = $this->getTable('catalog/product_option_title');
         $adapter        = $this->getConnection();
@@ -79,7 +79,7 @@ class Mage_Catalog_Model_Resource_Product_Option_Collection extends Mage_Core_Mo
      * @param int $storeId
      * @return $this
      */
-    public function addPriceToResult($storeId)
+    public function addPriceToResult($storeId): static
     {
         $productOptionPriceTable = $this->getTable('catalog/product_option_price');
         $adapter        = $this->getConnection();
@@ -129,7 +129,7 @@ class Mage_Catalog_Model_Resource_Product_Option_Collection extends Mage_Core_Mo
      * @param int $storeId
      * @return $this
      */
-    public function addValuesToResult($storeId = null)
+    public function addValuesToResult($storeId = null): static
     {
         $storeId ??= Mage::app()->getStore()->getId();
         $optionIds = [];
@@ -161,10 +161,9 @@ class Mage_Catalog_Model_Resource_Product_Option_Collection extends Mage_Core_Mo
     /**
      * Add product_id filter to select
      *
-     * @param array|Mage_Catalog_Model_Product|int $product
-     * @return $this
+     * @param array<int|string>|Mage_Catalog_Model_Product|int|string|null $product the product, its ID or a list of product IDs
      */
-    public function addProductToFilter($product)
+    public function addProductToFilter(array|Mage_Catalog_Model_Product|int|string|null $product): static
     {
         if (empty($product)) {
             $this->addFieldToFilter('product_id', '');
@@ -185,7 +184,7 @@ class Mage_Catalog_Model_Resource_Product_Option_Collection extends Mage_Core_Mo
      * @param bool $required
      * @return $this
      */
-    public function addRequiredFilter($required = true)
+    public function addRequiredFilter($required = true): static
     {
         $this->addFieldToFilter('main_table.is_require', (string) $required);
         return $this;
@@ -197,7 +196,7 @@ class Mage_Catalog_Model_Resource_Product_Option_Collection extends Mage_Core_Mo
      * @param mixed $optionIds
      * @return $this
      */
-    public function addIdsToFilter($optionIds)
+    public function addIdsToFilter($optionIds): static
     {
         $this->addFieldToFilter('main_table.option_id', $optionIds);
         return $this;
@@ -208,7 +207,7 @@ class Mage_Catalog_Model_Resource_Product_Option_Collection extends Mage_Core_Mo
      *
      * @return $this
      */
-    public function reset()
+    public function reset(): static
     {
         return $this->_reset();
     }

@@ -31,9 +31,8 @@ abstract class Mage_Dataflow_Model_Convert_Adapter_Abstract extends Mage_Dataflo
      * Set resource for the adapter
      *
      * @param object $resource
-     * @return Mage_Dataflow_Model_Convert_Adapter_Abstract
      */
-    public function setResource($resource)
+    public function setResource($resource): Mage_Dataflow_Model_Convert_Adapter_Abstract
     {
         $this->_resource = $resource;
         return $this;

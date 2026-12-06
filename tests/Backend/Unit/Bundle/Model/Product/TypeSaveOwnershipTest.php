@@ -45,7 +45,7 @@ class BundleSaveOwnershipSelection extends Mage_Bundle_Model_Selection
 class BundleSaveOwnershipOptionCollection extends Mage_Bundle_Model_Resource_Option_Collection
 {
     #[\Override]
-    public function setProductIdFilter($productId)
+    public function setProductIdFilter($productId): static
     {
         return $this;
     }
@@ -69,10 +69,10 @@ class BundleSaveOwnershipSelectionResource extends Mage_Bundle_Model_Resource_Se
 class BundleSaveOwnershipBundleResource extends Mage_Bundle_Model_Resource_Bundle
 {
     #[\Override]
-    public function dropAllUnneededSelections($productId, $ids): void {}
+    public function dropAllUnneededSelections(int $productId, array $ids): void {}
 
     #[\Override]
-    public function saveProductRelations($parentId, $childIds)
+    public function saveProductRelations(int $parentId, array $childIds): static
     {
         return $this;
     }

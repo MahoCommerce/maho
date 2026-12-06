@@ -14,10 +14,8 @@ class Mage_Page_Block_Html_Welcome extends Mage_Core_Block_Template
 {
     /**
      * Get customer session
-     *
-     * @return Mage_Customer_Model_Session
      */
-    protected function _getSession()
+    protected function _getSession(): Mage_Customer_Model_Session
     {
         return Mage::getSingleton('customer/session');
     }
@@ -44,10 +42,10 @@ class Mage_Page_Block_Html_Welcome extends Mage_Core_Block_Template
     /**
      * Get tags array for saving cache
      *
-     * @return array
+     * @return array<int, string>
      */
     #[\Override]
-    public function getCacheTags()
+    public function getCacheTags(): array
     {
         if ($this->_getSession()->isLoggedIn()) {
             $this->addModelTags($this->_getSession()->getCustomer());

@@ -28,22 +28,18 @@ class Mage_Oauth_Block_Adminhtml_Oauth_Authorize_Button extends Mage_Oauth_Block
 
     /**
      * Retrieve confirm authorization url path
-     *
-     * @return string
      */
     #[\Override]
-    public function getConfirmUrlPath()
+    public function getConfirmUrlPath(): string
     {
         return 'adminhtml/oauth_authorize/confirm';
     }
 
     /**
      * Retrieve reject authorization url path
-     *
-     * @return string
      */
     #[\Override]
-    public function getRejectUrlPath()
+    public function getRejectUrlPath(): string
     {
         return 'adminhtml/oauth_authorize/reject';
     }

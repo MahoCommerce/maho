@@ -33,10 +33,8 @@ abstract class Mage_Api2_Model_Resource_Validator
 
     /**
      * Set an array of errors
-     *
-     * @return Mage_Api2_Model_Resource_Validator
      */
-    protected function _setErrors(array $data)
+    protected function _setErrors(array $data): Mage_Api2_Model_Resource_Validator
     {
         $this->_errors = array_values($data);
         return $this;
@@ -46,9 +44,8 @@ abstract class Mage_Api2_Model_Resource_Validator
      * Add errors
      *
      * @param array $errors
-     * @return Mage_Api2_Model_Resource_Validator
      */
-    protected function _addErrors($errors)
+    protected function _addErrors($errors): Mage_Api2_Model_Resource_Validator
     {
         foreach ($errors as $error) {
             $this->_addError($error);
@@ -60,9 +57,8 @@ abstract class Mage_Api2_Model_Resource_Validator
      * Add error
      *
      * @param string $error
-     * @return Mage_Api2_Model_Resource_Validator
      */
-    protected function _addError($error)
+    protected function _addError($error): Mage_Api2_Model_Resource_Validator
     {
         $this->_errors[] = $error;
         return $this;

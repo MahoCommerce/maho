@@ -36,7 +36,7 @@ class Checkboxes extends AbstractElement
      * @return list<string>
      */
     #[\Override]
-    public function getHtmlAttributes()
+    public function getHtmlAttributes(): array
     {
         return ['type', 'name', 'class', 'style', 'checked', 'onclick', 'onchange', 'disabled'];
     }
@@ -46,7 +46,7 @@ class Checkboxes extends AbstractElement
      *
      * @return list<array{label: mixed, value: mixed}>
      */
-    protected function _prepareValues()
+    protected function _prepareValues(): array
     {
         $options = [];
         $values  = [];
@@ -76,11 +76,9 @@ class Checkboxes extends AbstractElement
 
     /**
      * Retrieve HTML
-     *
-     * @return string
      */
     #[\Override]
-    public function getElementHtml()
+    public function getElementHtml(): string
     {
         $values = $this->_prepareValues();
 
@@ -174,12 +172,10 @@ class Checkboxes extends AbstractElement
     //        }
     //        return ;
     //    }
-
     /**
      * @param array{label: mixed, value: mixed} $option
-     * @return string
      */
-    protected function _optionToHtml($option)
+    protected function _optionToHtml($option): string
     {
         $id = $this->getHtmlId() . '_' . $this->_escape($option['value']);
 

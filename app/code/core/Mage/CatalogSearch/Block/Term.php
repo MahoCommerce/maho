@@ -11,9 +11,9 @@
 class Mage_CatalogSearch_Block_Term extends Mage_Core_Block_Template
 {
     /**
-     * @var array
+     * @var array<string, Mage_CatalogSearch_Model_Query>|null
      */
-    protected $_terms;
+    protected ?array $_terms = null;
     protected ?int $_minPopularity = null;
     protected ?int $_maxPopularity = null;
 
@@ -22,12 +22,12 @@ class Mage_CatalogSearch_Block_Term extends Mage_Core_Block_Template
      *
      * @return $this
      */
-    protected function _loadTerms()
+    protected function _loadTerms(): static
     {
         if (empty($this->_terms)) {
             $this->_terms = [];
             $terms = Mage::getResourceModel('catalogsearch/query_collection')
-                ->setPopularQueryFilter(Mage::app()->getStore()->getId())
+                ->setPopularQueryFilter([(int) Mage::app()->getStore()->getId()])
                 ->setPageSize(100)
                 ->load()
                 ->getItems();
@@ -61,9 +61,9 @@ class Mage_CatalogSearch_Block_Term extends Mage_Core_Block_Template
     }
 
     /**
-     * @return array
+     * @return array<string, Mage_CatalogSearch_Model_Query>
      */
-    public function getTerms()
+    public function getTerms(): array
     {
         $this->_loadTerms();
         return $this->_terms;
@@ -71,9 +71,8 @@ class Mage_CatalogSearch_Block_Term extends Mage_Core_Block_Template
 
     /**
      * @param \Maho\DataObject $obj
-     * @return string
      */
-    public function getSearchUrl($obj)
+    public function getSearchUrl($obj): string
     {
         $url = Mage::getModel('core/url');
         /*
@@ -87,7 +86,7 @@ class Mage_CatalogSearch_Block_Term extends Mage_Core_Block_Template
     /**
      * @return int
      */
-    public function getMaxPopularity()
+    public function getMaxPopularity(): ?int
     {
         return $this->_maxPopularity;
     }
@@ -95,7 +94,7 @@ class Mage_CatalogSearch_Block_Term extends Mage_Core_Block_Template
     /**
      * @return int
      */
-    public function getMinPopularity()
+    public function getMinPopularity(): ?int
     {
         return $this->_minPopularity;
     }

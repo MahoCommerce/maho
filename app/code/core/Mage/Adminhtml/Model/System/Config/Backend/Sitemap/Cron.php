@@ -13,7 +13,7 @@ class Mage_Adminhtml_Model_System_Config_Backend_Sitemap_Cron extends Mage_Core_
     public const string CRON_STRING_PATH = 'crontab/jobs/sitemap_generate/schedule/cron_expr';
 
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         $time = $this->getData('groups/generate/fields/time/value');
         $frequency = $this->getData('groups/generate/frequency/value');

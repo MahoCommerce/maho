@@ -12,16 +12,15 @@ declare(strict_types=1);
 
 class Mage_Core_Controller_Varien_Front extends \Maho\DataObject
 {
+    /** @var array<string, string|null> */
     protected array $_defaults = [];
 
     /**
      * Available routers array
      *
-     * @var array
+     * @var array<string, Mage_Core_Controller_Varien_Router_Abstract>
      */
-    protected $_routers = [];
-
-    protected array $_urlCache = [];
+    protected array $_routers = [];
 
     public const string XML_STORE_ROUTERS_PATH = 'web/routers';
 
@@ -32,11 +31,9 @@ class Mage_Core_Controller_Varien_Front extends \Maho\DataObject
     public const int MAX_FORWARD_ITERATIONS = 100;
 
     /**
-     * @param array|string $key
-     * @param string|null $value
-     * @return $this
+     * @param array<string, string|null>|string $key
      */
-    public function setDefault($key, $value = null)
+    public function setDefault(array|string $key, ?string $value = null): static
     {
         if (is_array($key)) {
             $this->_defaults = $key;
@@ -47,12 +44,11 @@ class Mage_Core_Controller_Varien_Front extends \Maho\DataObject
     }
 
     /**
-     * @param string|null $key
-     * @return array|false
+     * @return ($key is null ? array<string, string|null> : string|false)
      */
-    public function getDefault($key = null)
+    public function getDefault(?string $key = null): array|string|false
     {
-        if (is_null($key)) {
+        if ($key === null) {
             return $this->_defaults;
         }
         return $this->_defaults[$key] ?? false;
@@ -102,9 +98,9 @@ class Mage_Core_Controller_Varien_Front extends \Maho\DataObject
     /**
      * Retrieve routers collection
      *
-     * @return array
+     * @return array<string, Mage_Core_Controller_Varien_Router_Abstract>
      */
-    public function getRouters()
+    public function getRouters(): array
     {
         return $this->_routers;
     }
@@ -114,7 +110,7 @@ class Mage_Core_Controller_Varien_Front extends \Maho\DataObject
      *
      * @return $this
      */
-    public function init()
+    public function init(): static
     {
         Mage::dispatchEvent('controller_front_init_before', ['front' => $this]);
 
@@ -147,7 +143,7 @@ class Mage_Core_Controller_Varien_Front extends \Maho\DataObject
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function dispatch()
+    public function dispatch(): static
     {
         $request = $this->getRequest();
         $response = $this->getResponse();

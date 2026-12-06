@@ -19,10 +19,9 @@ class Mage_Catalog_Model_Category_Api_V2 extends Mage_Catalog_Model_Category_Api
      * @param int $categoryId
      * @param string|int $store
      * @param array $attributes
-     * @return array
      */
     #[\Override]
-    public function info($categoryId, $store = null, $attributes = null)
+    public function info($categoryId, $store = null, $attributes = null): array
     {
         $category = $this->_initCategory($categoryId, $store);
 
@@ -52,9 +51,9 @@ class Mage_Catalog_Model_Category_Api_V2 extends Mage_Catalog_Model_Category_Api
      * @param int $parentId
      * @param array $categoryData
      * @param int|string|null $store
-     * @return int
      * @throws Mage_Api_Exception
      * @throws Mage_Eav_Model_Entity_Attribute_Exception
+     * @return int
      */
     #[\Override]
     public function create($parentId, $categoryData, $store = null)
@@ -107,10 +106,9 @@ class Mage_Catalog_Model_Category_Api_V2 extends Mage_Catalog_Model_Category_Api
      * @param int $categoryId
      * @param array $categoryData
      * @param string|int $store
-     * @return bool
      */
     #[\Override]
-    public function update($categoryId, $categoryData, $store = null)
+    public function update($categoryId, $categoryData, $store = null): bool
     {
         $category = $this->_initCategory($categoryId, $store);
 

@@ -111,11 +111,6 @@ class Maho_Giftcard_Block_Adminhtml_Sales_Order_Create_Giftcard extends Mage_Adm
      */
     public function hasGiftcardProducts(): bool
     {
-        foreach ($this->getQuote()->getAllItems() as $item) {
-            if ($item->getProductType() === 'giftcard') {
-                return true;
-            }
-        }
-        return false;
+        return array_any($this->getQuote()->getAllItems(), fn($item) => $item->getProductType() === 'giftcard');
     }
 }

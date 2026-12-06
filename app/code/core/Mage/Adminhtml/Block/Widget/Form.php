@@ -69,10 +69,8 @@ class Mage_Adminhtml_Block_Widget_Form extends Mage_Adminhtml_Block_Widget
 
     /**
      * Get form HTML
-     *
-     * @return string
      */
-    public function getFormHtml()
+    public function getFormHtml(): string
     {
         if (is_object($this->getForm())) {
             return $this->getForm()->getHtml();
@@ -85,7 +83,7 @@ class Mage_Adminhtml_Block_Widget_Form extends Mage_Adminhtml_Block_Widget
      *
      * @return $this
      */
-    public function setForm(\Maho\Data\Form $form)
+    public function setForm(\Maho\Data\Form $form): static
     {
         $this->_form = $form;
         $this->_form->setParent($this);
@@ -213,11 +211,10 @@ class Mage_Adminhtml_Block_Widget_Form extends Mage_Adminhtml_Block_Widget
     /**
      * Set Fieldset to Form
      *
-     * @param array $attributes attributes that are to be added
-     * @param \Maho\Data\Form\Element\Fieldset $fieldset
-     * @param array $exclude attributes that should be skipped
+     * @param array<array-key, Mage_Eav_Model_Entity_Attribute_Abstract> $attributes attributes that are to be added
+     * @param list<string> $exclude attributes that should be skipped
      */
-    protected function _setFieldset($attributes, $fieldset, $exclude = []): void
+    protected function _setFieldset(array $attributes, \Maho\Data\Form\Element\Fieldset $fieldset, array $exclude = []): void
     {
         $this->_addElementTypes($fieldset);
         foreach ($attributes as $attribute) {
@@ -285,18 +282,17 @@ class Mage_Adminhtml_Block_Widget_Form extends Mage_Adminhtml_Block_Widget
     /**
      * Retrieve predefined additional element types
      *
-     * @return array
+     * @return array<string, string> the element class name by element type
      */
-    protected function _getAdditionalElementTypes()
+    protected function _getAdditionalElementTypes(): array
     {
         return [];
     }
 
     /**
      * @param \Maho\Data\Form\Element\AbstractElement $element
-     * @return string
      */
-    protected function _getAdditionalElementHtml($element)
+    protected function _getAdditionalElementHtml($element): string
     {
         return '';
     }

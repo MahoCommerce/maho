@@ -26,7 +26,7 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
      * @return list<string>
      */
     #[\Override]
-    protected function _getDefaultAttributes()
+    protected function _getDefaultAttributes(): array
     {
         return [
             'entity_type_id',
@@ -47,7 +47,7 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    protected function _beforeSave(\Maho\DataObject $customer)
+    protected function _beforeSave(\Maho\DataObject $customer): static
     {
         parent::_beforeSave($customer);
 
@@ -125,7 +125,7 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
      *
      * @return $this
      */
-    protected function _saveAddresses(Mage_Customer_Model_Customer $customer)
+    protected function _saveAddresses(Mage_Customer_Model_Customer $customer): static
     {
         $defaultBillingId  = $customer->getData('default_billing');
         $defaultShippingId = $customer->getData('default_shipping');
@@ -201,7 +201,7 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
      * @param bool $testOnly
      * @return $this
      */
-    public function loadByEmail(Mage_Customer_Model_Customer $customer, #[\SensitiveParameter] $email, $testOnly = false)
+    public function loadByEmail(Mage_Customer_Model_Customer $customer, #[\SensitiveParameter] $email, $testOnly = false): static
     {
         $adapter = $this->_getReadAdapter();
         $bind    = ['customer_email' => $email];
@@ -237,7 +237,7 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
      * @return $this
      */
     public function changePassword(Mage_Customer_Model_Customer $customer, #[\SensitiveParameter]
-        $newPassword)
+        $newPassword): static
     {
         $customer->setPassword($newPassword)->setPasswordCreatedAt(time());
         $this->saveAttribute($customer, 'password_hash');
@@ -247,10 +247,8 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
 
     /**
      * Check whether there are email duplicates of customers in global scope
-     *
-     * @return bool
      */
-    public function findEmailDuplicates()
+    public function findEmailDuplicates(): bool
     {
         $adapter = $this->_getReadAdapter();
         $select  = $adapter->select()
@@ -269,9 +267,8 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
      * Check customer by id
      *
      * @param int $customerId
-     * @return bool
      */
-    public function checkCustomerId($customerId)
+    public function checkCustomerId($customerId): bool
     {
         $adapter = $this->_getReadAdapter();
         $bind    = ['entity_id' => (int) $customerId];
@@ -310,7 +307,7 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
      * @return $this
      */
     #[\Override]
-    public function setNewIncrementId(\Maho\DataObject $object)
+    public function setNewIncrementId(\Maho\DataObject $object): static
     {
         if (Mage::getStoreConfig(Mage_Customer_Model_Customer::XML_PATH_GENERATE_HUMAN_FRIENDLY_ID)) {
             parent::setNewIncrementId($object);
@@ -327,7 +324,7 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
      * @param string $newResetPasswordLinkToken
      * @return $this
      */
-    public function changeResetPasswordLinkToken(Mage_Customer_Model_Customer $customer, $newResetPasswordLinkToken)
+    public function changeResetPasswordLinkToken(Mage_Customer_Model_Customer $customer, $newResetPasswordLinkToken): static
     {
         if (is_string($newResetPasswordLinkToken) && !empty($newResetPasswordLinkToken)) {
             $customer->setRpToken(hash('sha256', $newResetPasswordLinkToken));
@@ -351,7 +348,7 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
     public function changeResetPasswordLinkCustomerId(
         Mage_Customer_Model_Customer $customer,
         $newResetPasswordLinkCustomerId,
-    ) {
+    ): static {
         if (is_string($newResetPasswordLinkCustomerId) && !empty($newResetPasswordLinkCustomerId)) {
             $customer->setRpCustomerId($newResetPasswordLinkCustomerId);
             $this->saveAttribute($customer, 'rp_customer_id');

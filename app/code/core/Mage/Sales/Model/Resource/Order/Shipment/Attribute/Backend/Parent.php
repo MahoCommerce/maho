@@ -17,7 +17,7 @@ class Mage_Sales_Model_Resource_Order_Shipment_Attribute_Backend_Parent extends 
      * @return $this
      */
     #[\Override]
-    public function afterSave($object)
+    public function afterSave($object): static
     {
         parent::afterSave($object);
 

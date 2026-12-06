@@ -22,10 +22,8 @@ class Mage_Checkout_Helper_Cart extends Mage_Core_Helper_Url
 
     /**
      * Retrieve cart instance
-     *
-     * @return Mage_Checkout_Model_Cart
      */
-    public function getCart()
+    public function getCart(): Mage_Checkout_Model_Cart
     {
         return Mage::getSingleton('checkout/cart');
     }
@@ -33,11 +31,9 @@ class Mage_Checkout_Helper_Cart extends Mage_Core_Helper_Url
     /**
      * Retrieve url for add product to cart
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param array $additional
-     * @return string
+     * @param array<string, string> $additional the route parameters to add to the URL
      */
-    public function getAddUrl($product, $additional = [])
+    public function getAddUrl(Mage_Catalog_Model_Product $product, array $additional = []): string
     {
         return $this->getAddUrlCustom($product, $additional);
     }
@@ -46,9 +42,8 @@ class Mage_Checkout_Helper_Cart extends Mage_Core_Helper_Url
      * Retrieve url for remove product from cart
      *
      * @param   Mage_Sales_Model_Quote_Item $item
-     * @return  string
      */
-    public function getRemoveUrl($item)
+    public function getRemoveUrl($item): string
     {
         $params = [
             'id' => $item->getId(),
@@ -59,10 +54,8 @@ class Mage_Checkout_Helper_Cart extends Mage_Core_Helper_Url
 
     /**
      * Retrieve shopping cart url
-     *
-     * @return string
      */
-    public function getCartUrl()
+    public function getCartUrl(): string
     {
         return $this->_getUrl('checkout/cart');
     }
@@ -82,7 +75,7 @@ class Mage_Checkout_Helper_Cart extends Mage_Core_Helper_Url
      *
      * @return int
      */
-    public function getItemsCount()
+    public function getItemsCount(): int|float
     {
         return $this->getCart()->getItemsCount();
     }
@@ -92,7 +85,7 @@ class Mage_Checkout_Helper_Cart extends Mage_Core_Helper_Url
      *
      * @return float
      */
-    public function getItemsQty()
+    public function getItemsQty(): int|float
     {
         return $this->getCart()->getItemsQty();
     }
@@ -109,10 +102,8 @@ class Mage_Checkout_Helper_Cart extends Mage_Core_Helper_Url
 
     /**
      * Check quote for virtual products only
-     *
-     * @return bool
      */
-    public function getIsVirtualQuote()
+    public function getIsVirtualQuote(): bool
     {
         return $this->getQuote()->isVirtual();
     }
@@ -121,9 +112,8 @@ class Mage_Checkout_Helper_Cart extends Mage_Core_Helper_Url
      * Checks if customer should be redirected to shopping cart after adding a product
      *
      * @param int|string|Mage_Core_Model_Store $store
-     * @return bool
      */
-    public function getShouldRedirectToCart($store = null)
+    public function getShouldRedirectToCart($store = null): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_REDIRECT_TO_CART, $store);
     }
@@ -131,12 +121,9 @@ class Mage_Checkout_Helper_Cart extends Mage_Core_Helper_Url
     /**
      * Retrieve url for add product to cart with or without Form Key
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param array $additional
-     * @param bool $addFormKey
-     * @return string
+     * @param array<string, string> $additional the route parameters to add to the URL
      */
-    public function getAddUrlCustom($product, $additional = [], $addFormKey = true)
+    public function getAddUrlCustom(Mage_Catalog_Model_Product $product, array $additional = [], bool $addFormKey = true): string
     {
         $routeParams = [
             Mage_Core_Controller_Front_Action::PARAM_NAME_URL_ENCODED => Mage::helper('core')

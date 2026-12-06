@@ -97,7 +97,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Related extends Mage_Adminht
      *
      * @return bool
      */
-    public function isReadonly()
+    public function isReadonly(): ?bool
     {
         return $this->_getProduct()->getRelatedReadonly();
     }
@@ -207,23 +207,23 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Related extends Mage_Adminht
     /**
      * Retrieve selected related products
      *
-     * @return array
+     * @return list<int>
      */
-    protected function _getSelectedProducts()
+    protected function _getSelectedProducts(): array
     {
         $products = $this->getProductsRelated();
         if (!is_array($products)) {
-            $products = array_keys($this->getSelectedRelatedProducts());
+            return array_keys($this->getSelectedRelatedProducts());
         }
-        return $products;
+        return array_values(array_map(intval(...), $products));
     }
 
     /**
      * Retrieve related products
      *
-     * @return array
+     * @return array<int, array{position: ?int}> the link data of each selected product, by product ID
      */
-    public function getSelectedRelatedProducts()
+    public function getSelectedRelatedProducts(): array
     {
         $products = [];
         foreach (Mage::registry('current_product')->getRelatedProducts() as $product) {

@@ -8,6 +8,9 @@
  * @package Mage_Admin
  */
 
+/**
+ * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Admin_Model_Resource_Acl extends Mage_Core_Model_Resource_Db_Abstract
 {
     public const string ACL_ALL_RULES = 'all';
@@ -20,10 +23,8 @@ class Mage_Admin_Model_Resource_Acl extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Load ACL for the user
-     *
-     * @return Mage_Admin_Model_Acl
      */
-    public function loadAcl()
+    public function loadAcl(): Mage_Admin_Model_Acl
     {
         $acl = Mage::getModel('admin/acl');
 
@@ -62,9 +63,9 @@ class Mage_Admin_Model_Resource_Acl extends Mage_Core_Model_Resource_Db_Abstract
     /**
      * Load roles
      *
-     * @return $this
+     * @param list<array<string, DbValue>> $rolesArr
      */
-    public function loadRoles(Mage_Admin_Model_Acl $acl, array $rolesArr)
+    public function loadRoles(Mage_Admin_Model_Acl $acl, array $rolesArr): static
     {
         foreach ($rolesArr as $role) {
             $parent = ($role['parent_id'] > 0) ? Mage_Admin_Model_Acl::ROLE_TYPE_GROUP . $role['parent_id'] : null;
@@ -91,10 +92,10 @@ class Mage_Admin_Model_Resource_Acl extends Mage_Core_Model_Resource_Db_Abstract
     /**
      * Load rules
      *
-     * @return $this
+     * @param list<array<string, DbValue>> $rulesArr
      * @throws \RuntimeException
      */
-    public function loadRules(Mage_Admin_Model_Acl $acl, array $rulesArr)
+    public function loadRules(Mage_Admin_Model_Acl $acl, array $rulesArr): static
     {
         // A rule also applies to all child resources, so the rule of a parent resource must come before
         // the rules of its children. Else an allow on a parent replaces the deny rules of its children,

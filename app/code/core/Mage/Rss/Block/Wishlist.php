@@ -40,8 +40,8 @@ class Mage_Rss_Block_Wishlist extends Mage_Wishlist_Block_Abstract
     /**
      * Retrieve Wishlist model
      *
-     * @return Mage_Wishlist_Model_Wishlist
      * @throws Exception
+     * @return Mage_Wishlist_Model_Wishlist
      */
     #[\Override]
     protected function _getWishlist()
@@ -66,8 +66,8 @@ class Mage_Rss_Block_Wishlist extends Mage_Wishlist_Block_Abstract
     /**
      * Retrieve Customer instance
      *
-     * @return Mage_Customer_Model_Customer
      * @throws Exception
+     * @return Mage_Customer_Model_Customer
      */
     protected function _getCustomer()
     {
@@ -88,8 +88,8 @@ class Mage_Rss_Block_Wishlist extends Mage_Wishlist_Block_Abstract
     /**
      * Build wishlist rss feed title
      *
-     * @return string
      * @throws Exception
+     * @return string
      */
     protected function _getTitle()
     {
@@ -99,12 +99,11 @@ class Mage_Rss_Block_Wishlist extends Mage_Wishlist_Block_Abstract
     /**
      * Render block HTML
      *
-     * @return string
      * @throws Mage_Core_Exception
      * @throws Exception
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         /** @var Mage_Rss_Model_Rss $rssObj */
         $rssObj = Mage::getModel('rss/rss');
@@ -186,11 +185,10 @@ class Mage_Rss_Block_Wishlist extends Mage_Wishlist_Block_Abstract
      * Retrieve Product View URL
      *
      * @param Mage_Wishlist_Model_Item|Mage_Catalog_Model_Product $product
-     * @param array $additional
-     * @return string
+     * @param array<mixed> $additional
      */
     #[\Override]
-    public function getProductUrl($product, $additional = [])
+    public function getProductUrl($product, $additional = []): string
     {
         $additional['_rss'] = true;
         return parent::getProductUrl($product, $additional);

@@ -22,9 +22,9 @@ class Mage_Catalog_Helper_Product_Url extends Mage_Core_Helper_Url
     /**
      * Symbol convert table
      *
-     * @var array
+     * @var array<string, string> the replacements, by character
      */
-    protected $_convertTable = ['&amp;' => 'and', '@' => 'at', '©' => 'c', '®' => 'r', '™' => 'tm'];
+    protected array $_convertTable = ['&amp;' => 'and', '@' => 'at', '©' => 'c', '®' => 'r', '™' => 'tm'];
 
     /**
      * Check additional instruction for conversion table in configuration
@@ -42,9 +42,9 @@ class Mage_Catalog_Helper_Product_Url extends Mage_Core_Helper_Url
     /**
      * Get chars conversion table
      *
-     * @return array
+     * @return array<string, string> the replacements, by character
      */
-    public function getConvertTable()
+    public function getConvertTable(): array
     {
         return $this->_convertTable;
     }
@@ -55,9 +55,8 @@ class Mage_Catalog_Helper_Product_Url extends Mage_Core_Helper_Url
      * @param   string $string
      * @param   null|string $locale
      * @param   bool $lower
-     * @return  string
      */
-    public function format($string, $locale = null, $lower = true)
+    public function format($string, $locale = null, $lower = true): string
     {
         if ($string === null) {
             return '';

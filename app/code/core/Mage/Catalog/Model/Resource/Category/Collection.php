@@ -82,10 +82,10 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
     /**
      * Add Id filter
      *
-     * @param int|string|array $categoryIds
-     * @return $this
+     * @param string|array<int|string> $categoryIds the category IDs, or a text of category IDs separated by commas.
+     *     The tree gives the IDs of its nodes as array keys.
      */
-    public function addIdFilter($categoryIds)
+    public function addIdFilter(string|array $categoryIds): static
     {
         if (is_array($categoryIds)) {
             if (empty($categoryIds)) {
@@ -96,7 +96,7 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
             $condition = ['in' => $categoryIds];
         } elseif (is_numeric($categoryIds)) {
             $condition = $categoryIds;
-        } elseif (is_string($categoryIds)) {
+        } else {
             if ($categoryIds === '') {
                 // No IDs - use impossible condition to return no results
                 $this->getSelect()->where('1 = 0');
@@ -109,8 +109,6 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
                 return $this;
             }
             $condition = ['in' => $ids];
-        } else {
-            return $this;
         }
         $this->addFieldToFilter('entity_id', $condition);
         return $this;
@@ -122,7 +120,7 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
      * @param bool $flag
      * @return $this
      */
-    public function setLoadProductCount($flag)
+    public function setLoadProductCount($flag): static
     {
         $this->_loadWithProductCount = $flag;
         return $this;
@@ -155,7 +153,7 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
      * @param int $storeId
      * @return $this
      */
-    public function setProductStoreId($storeId)
+    public function setProductStoreId($storeId): static
     {
         $this->_productStoreId = $storeId;
         return $this;
@@ -180,7 +178,7 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
      * @return $this
      */
     #[\Override]
-    public function load($printQuery = false, $logQuery = false)
+    public function load($printQuery = false, $logQuery = false): static
     {
         if ($this->isLoaded()) {
             return $this;
@@ -211,12 +209,11 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
     /**
      * Load product count for specified items
      *
-     * @param array $items
+     * @param array<int|string, Mage_Catalog_Model_Category> $items the categories, with the keys of the collection items
      * @param bool $countRegular get product count for regular (non-anchor) categories
      * @param bool $countAnchor get product count for anchor categories
-     * @return $this
      */
-    public function loadProductCount($items, $countRegular = true, $countAnchor = true)
+    public function loadProductCount(array $items, bool $countRegular = true, bool $countAnchor = true): static
     {
         $anchor     = [];
         $regular    = [];
@@ -307,7 +304,7 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
      * @param string $regexp
      * @return $this
      */
-    public function addPathFilter($regexp)
+    public function addPathFilter($regexp): static
     {
         $this->addFieldToFilter('path', ['regexp' => $regexp]);
         return $this;
@@ -318,7 +315,7 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
      *
      * @return $this
      */
-    public function joinUrlRewrite()
+    public function joinUrlRewrite(): static
     {
         $this->_factory->getCategoryUrlRewriteHelper()
             ->joinTableToEavCollection($this, $this->_getCurrentStoreId());
@@ -328,10 +325,8 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
 
     /**
      * Retrieves store_id from current store
-     *
-     * @return int
      */
-    protected function _getCurrentStoreId()
+    protected function _getCurrentStoreId(): int
     {
         return (int) Mage::app()->getStore()->getId();
     }
@@ -342,7 +337,7 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
      * @param string $parent
      * @return $this
      */
-    public function addParentPathFilter($parent)
+    public function addParentPathFilter($parent): static
     {
         $this->addFieldToFilter('path', ['like' => "{$parent}/%"]);
         return $this;
@@ -353,7 +348,7 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
      *
      * @return $this
      */
-    public function addStoreFilter()
+    public function addStoreFilter(): static
     {
         $this->setProductStoreId($this->getStoreId());
         return $this;
@@ -364,7 +359,7 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
      *
      * @return $this
      */
-    public function addIsActiveFilter()
+    public function addIsActiveFilter(): static
     {
         $this->addAttributeToFilter('is_active', 1);
         Mage::dispatchEvent(
@@ -379,7 +374,7 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
      *
      * @return $this
      */
-    public function addNameToResult()
+    public function addNameToResult(): static
     {
         $this->addAttributeToSelect('name');
         return $this;
@@ -390,7 +385,7 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
      *
      * @return $this
      */
-    public function addUrlRewriteToResult()
+    public function addUrlRewriteToResult(): static
     {
         $this->joinUrlRewrite();
         return $this;
@@ -399,10 +394,9 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
     /**
      * Add category path filter
      *
-     * @param array|string $paths
-     * @return $this
+     * @param string|list<string> $paths
      */
-    public function addPathsFilter($paths)
+    public function addPathsFilter(string|array $paths): static
     {
         if (!is_array($paths)) {
             $paths = [$paths];
@@ -423,7 +417,7 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
      * @param int|string $level
      * @return $this
      */
-    public function addLevelFilter($level)
+    public function addLevelFilter($level): static
     {
         $this->addFieldToFilter('level', ['lteq' => $level]);
         return $this;
@@ -434,7 +428,7 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
      *
      * @return $this
      */
-    public function addRootLevelFilter()
+    public function addRootLevelFilter(): static
     {
         $this->addFieldToFilter('path', ['neq' => '1']);
         $this->addLevelFilter(1);
@@ -447,7 +441,7 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
      * @param string $field
      * @return $this
      */
-    public function addOrderField($field)
+    public function addOrderField($field): static
     {
         $this->setOrder($field, self::SORT_ORDER_ASC);
         return $this;

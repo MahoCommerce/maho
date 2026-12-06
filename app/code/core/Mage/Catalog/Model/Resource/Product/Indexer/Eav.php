@@ -13,9 +13,9 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav extends Mage_Catalog_Model
     /**
      * EAV Indexers by type
      *
-     * @var array|null
+     * @var array<string, Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract>|null
      */
-    protected $_types;
+    protected ?array $_types = null;
 
     #[\Override]
     protected function _construct(): void
@@ -26,9 +26,9 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav extends Mage_Catalog_Model
     /**
      * Retrieve array of EAV type indexers
      *
-     * @return array
+     * @return array<string, Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract>
      */
-    public function getIndexers()
+    public function getIndexers(): array
     {
         $this->_types ??= [
             'source'    => Mage::getResourceModel('catalog/product_indexer_eav_source'),
@@ -42,9 +42,8 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav extends Mage_Catalog_Model
      * Retrieve indexer instance by type
      *
      * @param string $type
-     * @return Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract
      */
-    public function getIndexer($type)
+    public function getIndexer($type): Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract
     {
         $indexers = $this->getIndexers();
         if (!isset($indexers[$type])) {
@@ -60,9 +59,9 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav extends Mage_Catalog_Model
      *
      * @return $this
      */
-    public function catalogProductSave(Mage_Index_Model_Event $event)
+    public function catalogProductSave(Mage_Index_Model_Event $event): static
     {
-        $productId = $event->getEntityPk();
+        $productId = (int) $event->getEntityPk();
         $data = $event->getNewData();
 
         /**
@@ -74,7 +73,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav extends Mage_Catalog_Model
 
         foreach ($this->getIndexers() as $indexer) {
             /** @var Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract $indexer */
-            $indexer->reindexEntities($productId);
+            $indexer->reindexEntities([$productId]);
         }
 
         return $this;
@@ -85,7 +84,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav extends Mage_Catalog_Model
      *
      * @return $this
      */
-    public function catalogProductDelete(Mage_Index_Model_Event $event)
+    public function catalogProductDelete(Mage_Index_Model_Event $event): static
     {
         $data = $event->getNewData();
         if (empty($data['reindex_eav_parent_ids'])) {
@@ -94,7 +93,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav extends Mage_Catalog_Model
 
         foreach ($this->getIndexers() as $indexer) {
             /** @var Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract $indexer */
-            $indexer->reindexEntities($data['reindex_eav_parent_ids']);
+            $indexer->reindexEntities(array_map(intval(...), $data['reindex_eav_parent_ids']));
         }
 
         return $this;
@@ -105,19 +104,21 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav extends Mage_Catalog_Model
      *
      * @return $this
      */
-    public function catalogProductMassAction(Mage_Index_Model_Event $event)
+    public function catalogProductMassAction(Mage_Index_Model_Event $event): static
     {
         $data = $event->getNewData();
         if (empty($data['reindex_eav_product_ids'])) {
             return $this;
         }
 
-        $this->reindexEntities($data['reindex_eav_product_ids']);
+        $this->reindexEntities(array_map(intval(...), $data['reindex_eav_product_ids']));
         return $this;
     }
 
     /**
      * Rebuild the EAV index rows of $productIds and of their parents
+     *
+     * @param array<int> $productIds
      */
     public function reindexEntities(array $productIds): static
     {
@@ -134,7 +135,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav extends Mage_Catalog_Model
      *
      * @return $this
      */
-    public function catalogEavAttributeSave(Mage_Index_Model_Event $event)
+    public function catalogEavAttributeSave(Mage_Index_Model_Event $event): static
     {
         $data = $event->getNewData();
         if (empty($data['reindex_attribute'])) {
@@ -154,7 +155,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav extends Mage_Catalog_Model
      * @return $this
      */
     #[\Override]
-    public function reindexAll()
+    public function reindexAll(): static
     {
         $this->useIdxTable(true);
         foreach ($this->getIndexers() as $indexer) {

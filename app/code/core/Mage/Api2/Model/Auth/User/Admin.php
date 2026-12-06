@@ -29,9 +29,9 @@ class Mage_Api2_Model_Auth_User_Admin extends Mage_Api2_Model_Auth_User_Abstract
     /**
      * Retrieve user role
      *
-     * @return int
      * @throws Exception
      * @throws Mage_Api2_Exception
+     * @return int
      */
     #[\Override]
     public function getRole()
@@ -65,11 +65,9 @@ class Mage_Api2_Model_Auth_User_Admin extends Mage_Api2_Model_Auth_User_Abstract
 
     /**
      * Retrieve user type
-     *
-     * @return string
      */
     #[\Override]
-    public function getType()
+    public function getType(): string
     {
         return self::USER_TYPE;
     }
@@ -81,7 +79,7 @@ class Mage_Api2_Model_Auth_User_Admin extends Mage_Api2_Model_Auth_User_Abstract
      * @return $this
      * @throws Exception
      */
-    public function setRole($role)
+    public function setRole($role): static
     {
         if ($this->_role) {
             throw new Exception('Admin role has been already set to ' . $this->_role . ' for user ID ' . $this->getUserId());

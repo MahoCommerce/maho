@@ -13,10 +13,7 @@ class Mage_Rss_Helper_Catalog extends Mage_Core_Helper_Abstract
     #[\Override]
     protected $_moduleName = 'Mage_Rss';
 
-    /**
-     * @return string
-     */
-    public function getTagFeedUrl()
+    public function getTagFeedUrl(): string
     {
         $url = '';
         if (Mage::getStoreConfig('rss/catalog/tag') && $this->_getRequest()->getParam('tagId')) {

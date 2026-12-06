@@ -8,6 +8,9 @@
  * @package Mage_Core
  */
 
+/**
+ * @phpstan-import-type ConnectionConfig from \Maho\Db\Adapter\AdapterInterface
+ */
 class Mage_Core_Model_Resource
 {
     public const string AUTO_UPDATE_CACHE_KEY  = 'DB_AUTOUPDATE';
@@ -22,9 +25,9 @@ class Mage_Core_Model_Resource
     /**
      * Instances of classes for connection types
      *
-     * @var array
+     * @var array<string, Mage_Core_Model_Resource_Type_Db>
      */
-    protected $_connectionTypes    = [];
+    protected array $_connectionTypes = [];
 
     /**
      * Instances of actual connections
@@ -36,23 +39,16 @@ class Mage_Core_Model_Resource
     /**
      * Names of actual connections that wait to set cache
      *
-     * @var array
+     * @var array<string, true>
      */
-    protected $_skippedConnections = [];
-
-    /**
-     * Registry of resource entities
-     *
-     * @var array
-     */
-    protected $_entities           = [];
+    protected array $_skippedConnections = [];
 
     /**
      * Mapped tables cache array
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected $_mappedTableNames;
+    protected array $_mappedTableNames = [];
 
     /**
      * Creates a connection to resource whenever needed
@@ -161,10 +157,9 @@ class Mage_Core_Model_Resource
      * transaction and no session state with the rest of the request. The caller
      * must close it.
      *
-     * @return Maho\Db\Adapter\AdapterInterface
      * @throws Mage_Core_Exception
      */
-    public function createUnsharedConnection(string $name = self::DEFAULT_WRITE_RESOURCE)
+    public function createUnsharedConnection(string $name = self::DEFAULT_WRITE_RESOURCE): Maho\Db\Adapter\AdapterInterface
     {
         $connConfig = Mage::getConfig()->getResourceConnectionConfig($name);
         if (!$connConfig) {
@@ -240,7 +235,7 @@ class Mage_Core_Model_Resource
      * @param string $type  the connection type
      * @return string|false
      */
-    protected function _getConnectionAdapterClassName($type)
+    protected function _getConnectionAdapterClassName($type): string|false
     {
         $config = Mage::getConfig()->getResourceTypeConfig($type);
         if (!empty($config->adapter)) {
@@ -263,10 +258,9 @@ class Mage_Core_Model_Resource
      * Create new connection adapter instance by connection type and config
      *
      * @param string $type the connection type
-     * @param Mage_Core_Model_Config_Element|array $config the connection configuration
-     * @return Maho\Db\Adapter\AdapterInterface|false
+     * @param Mage_Core_Model_Config_Element|ConnectionConfig $config the connection configuration
      */
-    protected function _newConnection($type, $config)
+    protected function _newConnection(string $type, Mage_Core_Model_Config_Element|array $config): Maho\Db\Adapter\AdapterInterface|false
     {
         if ($config instanceof Mage_Core_Model_Config_Element) {
             $config = $config->asArray();
@@ -297,9 +291,6 @@ class Mage_Core_Model_Resource
         if (!$connection) {
             $typeInstance = $this->getConnectionTypeInstance($type);
             $connection = $typeInstance->getConnection($config);
-            if (!$connection instanceof \Maho\Db\Adapter\AdapterInterface) {
-                $connection = false;
-            }
         }
 
         return $connection;
@@ -352,11 +343,10 @@ class Mage_Core_Model_Resource
     /**
      * Get resource table name, validated by db adapter
      *
-     * @param   string|array $modelEntity
-     * @return  string
+     * @param string|array{string, string} $modelEntity
      * @throws Mage_Core_Exception
      */
-    public function getTableName($modelEntity)
+    public function getTableName(string|array $modelEntity): string
     {
         $tableSuffix = null;
         if (is_array($modelEntity)) {
@@ -409,7 +399,7 @@ class Mage_Core_Model_Resource
      * @param string $mappedName
      * @return $this
      */
-    public function setMappedTableName($tableName, $mappedName)
+    public function setMappedTableName($tableName, $mappedName): static
     {
         $this->_mappedTableNames[$tableName] = $mappedName;
         return $this;
@@ -429,12 +419,9 @@ class Mage_Core_Model_Resource
     /**
      * Create new connection with custom config
      *
-     * @param string $name
-     * @param string $type
-     * @param array $config
-     * @return Maho\Db\Adapter\AdapterInterface
+     * @param ConnectionConfig $config
      */
-    public function createConnection($name, $type, $config)
+    public function createConnection(string $name, string $type, array $config): Maho\Db\Adapter\AdapterInterface|false
     {
         if (!isset($this->_connections[$name])) {
             $connection = $this->_newConnection($type, $config);
@@ -452,10 +439,7 @@ class Mage_Core_Model_Resource
         }
     }
 
-    /**
-     * @return int
-     */
-    public function getAutoUpdate()
+    public function getAutoUpdate(): int
     {
         return self::AUTO_UPDATE_ALWAYS;
         #return Mage::app()->loadCache(self::AUTO_UPDATE_CACHE_KEY);
@@ -465,7 +449,7 @@ class Mage_Core_Model_Resource
      * @param mixed $value
      * @return $this
      */
-    public function setAutoUpdate($value)
+    public function setAutoUpdate($value): static
     {
         #Mage::app()->saveCache($value, self::AUTO_UPDATE_CACHE_KEY);
         return $this;
@@ -473,12 +457,10 @@ class Mage_Core_Model_Resource
     /**
      * Retrieve 32bit UNIQUE HASH for a Table index
      *
-     * @param string $tableName
-     * @param array|string $fields
-     * @param string $indexType
-     * @return string
+     * @param string|array{string, string} $tableName
+     * @param string|array<string> $fields
      */
-    public function getIdxName($tableName, $fields, $indexType = Maho\Db\Adapter\AdapterInterface::INDEX_TYPE_INDEX)
+    public function getIdxName(string|array $tableName, string|array $fields, string $indexType = Maho\Db\Adapter\AdapterInterface::INDEX_TYPE_INDEX): string
     {
         return $this->getConnection(self::DEFAULT_READ_RESOURCE)
             ->getIndexName($this->getTableName($tableName), $fields, $indexType);
@@ -487,13 +469,12 @@ class Mage_Core_Model_Resource
     /**
      * Retrieve 32bit UNIQUE HASH for a Table foreign key
      *
-     * @param array|string $priTableName  the target table name
+     * @param string|array{string, string} $priTableName  the target table name
      * @param string $priColumnName the target table column name
-     * @param string $refTableName  the reference table name
+     * @param string|array{string, string} $refTableName  the reference table name
      * @param string $refColumnName the reference table column name
-     * @return string
      */
-    public function getFkName($priTableName, $priColumnName, $refTableName, $refColumnName)
+    public function getFkName(string|array $priTableName, string $priColumnName, string|array $refTableName, string $refColumnName): string
     {
         return $this->getConnection(self::DEFAULT_READ_RESOURCE)
             ->getForeignKeyName(

@@ -19,10 +19,7 @@ declare(strict_types=1);
  */
 class Mage_Bundle_Block_Catalog_Product_Price extends Mage_Catalog_Block_Product_Price
 {
-    /**
-     * @return bool
-     */
-    public function isRatesGraterThenZero()
+    public function isRatesGraterThenZero(): bool
     {
         $_request = Mage::getSingleton('tax/calculation')->getDefaultRateRequest();
         $_request->setProductClassId($this->getProduct()->getTaxClassId());

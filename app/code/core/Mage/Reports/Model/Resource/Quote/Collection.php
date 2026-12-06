@@ -8,6 +8,13 @@
  * @package Mage_Reports
  */
 
+/**
+ * The filter of the abandoned carts grid, with these keys. Each value is the text that the admin user typed.
+ * - customer_name: a part of the name of the customer
+ * - email: a part of the email address of the customer
+ * - subtotal: the lowest and the highest subtotal of the cart
+ * @phpstan-type AbandonedCartFilter array{customer_name?: string, email?: string, subtotal?: array{from?: string, to?: string}}
+ */
 class Mage_Reports_Model_Resource_Quote_Collection extends Mage_Sales_Model_Resource_Quote_Collection
 {
     public const int SELECT_COUNT_SQL_TYPE_CART = 1;
@@ -15,11 +22,11 @@ class Mage_Reports_Model_Resource_Quote_Collection extends Mage_Sales_Model_Reso
     protected int $_selectCountSqlType = 0;
 
     /**
-     * Join fields
+     * The SQL expression of each joined field, keyed by the field name
      *
-     * @var array
+     * @var array<string, string|\Maho\Db\Expr>
      */
-    protected $_joinedFields     = [];
+    protected array $_joinedFields = [];
 
     /**
      * Map
@@ -35,7 +42,7 @@ class Mage_Reports_Model_Resource_Quote_Collection extends Mage_Sales_Model_Reso
      * @param int $type
      * @return $this
      */
-    public function setSelectCountSqlType($type)
+    public function setSelectCountSqlType($type): static
     {
         $this->_selectCountSqlType = $type;
         return $this;
@@ -54,18 +61,17 @@ class Mage_Reports_Model_Resource_Quote_Collection extends Mage_Sales_Model_Reso
     /**
      * Prepare for abandoned report
      *
-     * @param array $storeIds
-     * @param array $filter
-     * @return $this
+     * @param array<int|string> $storeIds
+     * @param AbandonedCartFilter|null $filter
      */
-    public function prepareForAbandonedReport($storeIds, $filter = null)
+    public function prepareForAbandonedReport(array $storeIds, ?array $filter = null): static
     {
         $this->addFieldToFilter('items_count', ['neq' => '0'])
             ->addFieldToFilter('main_table.is_active', '1')
             ->addSubtotal($storeIds, $filter)
             ->addCustomerData($filter)
             ->setOrder('updated_at');
-        if (is_array($storeIds) && !empty($storeIds)) {
+        if (!empty($storeIds)) {
             $this->addFieldToFilter('store_id', ['in' => $storeIds]);
         }
 
@@ -77,7 +83,7 @@ class Mage_Reports_Model_Resource_Quote_Collection extends Mage_Sales_Model_Reso
      *
      * @return $this
      */
-    public function prepareForProductsInCarts()
+    public function prepareForProductsInCarts(): static
     {
         $productEntity          = Mage::getResourceSingleton('catalog/product_collection');
         $productAttrName        = $productEntity->getAttribute('name');
@@ -141,10 +147,9 @@ class Mage_Reports_Model_Resource_Quote_Collection extends Mage_Sales_Model_Reso
     /**
      * Add store ids to filter
      *
-     * @param array $storeIds
-     * @return $this
+     * @param array<int|string> $storeIds
      */
-    public function addStoreFilter($storeIds)
+    public function addStoreFilter(array $storeIds): static
     {
         $this->addFieldToFilter('store_id', ['in' => $storeIds]);
         return $this;
@@ -153,10 +158,9 @@ class Mage_Reports_Model_Resource_Quote_Collection extends Mage_Sales_Model_Reso
     /**
      * Add customer data
      *
-     * @param array|null $filter
-     * @return $this
+     * @param AbandonedCartFilter|null $filter
      */
-    public function addCustomerData($filter = null)
+    public function addCustomerData(?array $filter = null): static
     {
         $customerEntity          = Mage::getResourceSingleton('customer/customer');
         $attrFirstname           = $customerEntity->getAttribute('firstname');
@@ -230,11 +234,10 @@ class Mage_Reports_Model_Resource_Quote_Collection extends Mage_Sales_Model_Reso
     /**
      * Add subtotals
      *
-     * @param array|string $storeIds
-     * @param array $filter
-     * @return $this
+     * @param array<int|string>|string $storeIds Convert the subtotal to the global currency when this is an array
+     * @param AbandonedCartFilter|null $filter
      */
-    public function addSubtotal($storeIds = '', $filter = null)
+    public function addSubtotal(array|string $storeIds = '', ?array $filter = null): static
     {
         if (is_array($storeIds)) {
             $this->getSelect()->columns([
@@ -247,7 +250,7 @@ class Mage_Reports_Model_Resource_Quote_Collection extends Mage_Sales_Model_Reso
             $this->_joinedFields['subtotal'] = 'main_table.base_subtotal_with_discount';
         }
 
-        if ($filter && is_array($filter) && isset($filter['subtotal'])) {
+        if ($filter && isset($filter['subtotal'])) {
             if (isset($filter['subtotal']['from'])) {
                 $this->getSelect()->where(
                     $this->_joinedFields['subtotal'] . ' >= ?',

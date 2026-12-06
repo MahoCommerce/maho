@@ -46,6 +46,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Search_Grid extends Mage_Adminhtml
 
     /**
      * Retrieve quote object
+     *
      * @return Mage_Sales_Model_Quote
      */
     public function getQuote()
@@ -153,22 +154,20 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Search_Grid extends Mage_Adminhtml
         return parent::_prepareColumns();
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getGridUrl()
+    public function getGridUrl(): string
     {
         return $this->getUrl('*/*/loadBlock', ['block' => 'search_grid', '_current' => true, 'collapse' => null]);
     }
 
     /**
-     * @return array
+     * @return list<int>
      * @throws Exception
      */
-    protected function _getSelectedProducts()
+    protected function _getSelectedProducts(): array
     {
-        return $this->getRequest()->getPost('products', []);
+        $products = $this->getRequest()->getPost('products', []);
+        return is_array($products) ? array_values(array_map(intval(...), $products)) : [];
     }
 
     /**

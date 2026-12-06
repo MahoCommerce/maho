@@ -118,9 +118,8 @@ class Mage_Adminhtml_Block_System_Config_Form_Field extends Mage_Adminhtml_Block
      *
      * @param \Maho\Data\Form\Element\AbstractElement $element
      * @param string $html
-     * @return string
      */
-    protected function _decorateRowHtml($element, $html)
+    protected function _decorateRowHtml($element, $html): string
     {
         return '<div class="config-row" id="row_' . $element->getHtmlId() . '">' . $html . '</div>';
     }

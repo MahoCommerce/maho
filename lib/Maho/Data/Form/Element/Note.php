@@ -29,11 +29,8 @@ class Note extends AbstractElement
         //$this->setExtType('textfield');
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getElementHtml()
+    public function getElementHtml(): string
     {
         $html = '<span id="' . $this->getHtmlId() . '">' . $this->getText() . '</span>';
         $html .= $this->getAfterElementHtml();

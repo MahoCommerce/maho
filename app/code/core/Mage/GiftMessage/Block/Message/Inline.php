@@ -34,7 +34,7 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
      * @param mixed $entity
      * @return $this
      */
-    public function setEntity($entity)
+    public function setEntity($entity): static
     {
         $this->_entity = $entity;
         return $this;
@@ -42,10 +42,8 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
 
     /**
      * Get entity
-     *
-     * @return mixed
      */
-    public function getEntity()
+    public function getEntity(): ?\Maho\DataObject
     {
         return $this->_entity;
     }
@@ -56,7 +54,7 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
      * @param string $type
      * @return $this
      */
-    public function setType($type)
+    public function setType($type): static
     {
         $this->_type = $type;
         return $this;
@@ -67,17 +65,15 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
      *
      * @return string
      */
-    public function getType()
+    public function getType(): ?string
     {
         return $this->_type;
     }
 
     /**
      * Check if entity has gift message
-     *
-     * @return bool
      */
-    public function hasGiftMessage()
+    public function hasGiftMessage(): bool
     {
         return $this->getEntity()->getGiftMessageId() > 0;
     }
@@ -87,7 +83,7 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
      *
      * @return $this
      */
-    protected function _initMessage()
+    protected function _initMessage(): static
     {
         /** @var Mage_GiftMessage_Helper_Message $helper */
         $helper = $this->helper('giftmessage/message');
@@ -148,9 +144,9 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
     /**
      * Retrieve items
      *
-     * @return array
+     * @return list<Mage_Sales_Model_Quote_Item_Abstract>
      */
-    public function getItems()
+    public function getItems(): array
     {
         if (!$this->getData('items')) {
             $items = [];
@@ -173,55 +169,40 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
 
     /**
      * Retrieve additional url
-     *
-     * @return string
      */
-    public function getAdditionalUrl()
+    public function getAdditionalUrl(): string
     {
         return $this->getUrl('*/*/getAdditional');
     }
 
     /**
      * Check if items are available
-     *
-     * @return bool
      */
-    public function isItemsAvailable()
+    public function isItemsAvailable(): bool
     {
         return count($this->getItems()) > 0;
     }
 
     /**
      * Return items count
-     *
-     * @return int
      */
-    public function countItems()
+    public function countItems(): int
     {
         return count($this->getItems());
     }
 
     /**
      * Check if items has messages
-     *
-     * @return bool
      */
-    public function getItemsHasMesssages()
+    public function getItemsHasMesssages(): bool
     {
-        foreach ($this->getItems() as $item) {
-            if ($item->getGiftMessageId()) {
-                return true;
-            }
-        }
-        return false;
+        return array_any($this->getItems(), fn($item) => $item->getGiftMessageId());
     }
 
     /**
      * Check if entity has message
-     *
-     * @return bool
      */
-    public function getEntityHasMessage()
+    public function getEntityHasMessage(): bool
     {
         return $this->getEntity()->getGiftMessageId() > 0;
     }

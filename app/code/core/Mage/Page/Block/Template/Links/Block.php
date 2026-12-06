@@ -47,17 +47,13 @@ class Mage_Page_Block_Template_Links_Block extends Mage_Core_Block_Template
 
     /**
      * Li element params
-     *
-     * @var string
      */
-    protected $_liParams = null;
+    protected ?string $_liParams = null;
 
     /**
      * A element params
-     *
-     * @var string
      */
-    protected $_aParams = null;
+    protected ?string $_aParams = null;
 
     /**
      * Message before link text
@@ -112,9 +108,8 @@ class Mage_Page_Block_Template_Links_Block extends Mage_Core_Block_Template
      *
      * @param bool $value
      * return Mage_Page_Block_Template_Links_Block
-     * @return Mage_Page_Block_Template_Links_Block
      */
-    public function setIsFirst($value)
+    public function setIsFirst($value): static
     {
         $this->_isFirst = (bool) $value;
         return $this;
@@ -135,9 +130,8 @@ class Mage_Page_Block_Template_Links_Block extends Mage_Core_Block_Template
      *
      * @param bool $value
      * return Mage_Page_Block_Template_Links_Block
-     * @return Mage_Page_Block_Template_Links_Block
      */
-    public function setIsLast($value)
+    public function setIsLast($value): static
     {
         $this->_isLast = (bool) $value;
         return $this;
@@ -175,41 +169,24 @@ class Mage_Page_Block_Template_Links_Block extends Mage_Core_Block_Template
 
     /**
      * Prepare tag attributes
-     *
-     * @param string|array $params
-     * @return string
      */
-    protected function _prepareParams($params)
+    protected function _prepareParams(?string $params): string
     {
-        if (is_string($params)) {
-            return $params;
-        }
-        if (is_array($params)) {
-            $result = '';
-            foreach ($params as $key => $value) {
-                $result .= ' ' . $key . '="' . addslashes($value) . '"';
-            }
-            return $result;
-        }
-        return '';
+        return $params ?? '';
     }
 
     /**
      * Return Li Params
-     *
-     * @return string
      */
-    public function getLiParams()
+    public function getLiParams(): string
     {
         return $this->_prepareParams($this->_liParams);
     }
 
     /**
      * Return Link Tag Params
-     *
-     * @return string
      */
-    public function getAParams()
+    public function getAParams(): string
     {
         return $this->_prepareParams($this->_aParams);
     }

@@ -42,9 +42,9 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Array of product types that MAP enabled
      *
-     * @var array
+     * @var list<string>|null
      */
-    protected $_mapApplyToProductType = null;
+    protected ?array $_mapApplyToProductType = null;
 
     /**
      * Currently selected store ID if applicable
@@ -59,7 +59,7 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
      * @param int $store
      * @return $this
      */
-    public function setStoreId($store)
+    public function setStoreId($store): static
     {
         $this->_storeId = $store;
         return $this;
@@ -102,9 +102,8 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
      * Check is category link
      *
      * @param int $categoryId
-     * @return bool
      */
-    protected function _isCategoryLink($categoryId)
+    protected function _isCategoryLink($categoryId): bool
     {
         if ($this->getProduct()) {
             return true;
@@ -140,7 +139,7 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @return string
      */
-    public function getLastViewedUrl()
+    public function getLastViewedUrl(): ?string
     {
         if ($productId = Mage::getSingleton('catalog/session')->getLastViewedProductId()) {
             $product = Mage::getModel('catalog/product')->load($productId);
@@ -164,11 +163,9 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
      * Split SKU of an item by dashes and spaces
      * Words will not be broken, unless thir length is greater than $length
      *
-     * @param string $sku
-     * @param int $length
-     * @return array
+     * @return list<string>
      */
-    public function splitSku($sku, $length = 30)
+    public function splitSku(?string $sku, int $length = 30): array
     {
         return Mage::helper('core/string')->str_split($sku, $length, true, false, '[\-\s]');
     }
@@ -176,9 +173,9 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Retrieve attribute hidden fields
      *
-     * @return array
+     * @return array<string, list<string>> the hidden fields of the attribute form, by input type
      */
-    public function getAttributeHiddenFields()
+    public function getAttributeHiddenFields(): array
     {
         if (Mage::registry('attribute_type_hidden_fields')) {
             return Mage::registry('attribute_type_hidden_fields');
@@ -189,9 +186,9 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Retrieve attribute disabled types
      *
-     * @return array
+     * @return array<string, list<string>> the input types that the attribute form disables, by input type
      */
-    public function getAttributeDisabledTypes()
+    public function getAttributeDisabledTypes(): array
     {
         if (Mage::registry('attribute_type_disabled_types')) {
             return Mage::registry('attribute_type_disabled_types');
@@ -211,10 +208,8 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Is Global Price
-     *
-     * @return bool
      */
-    public function isPriceGlobal()
+    public function isPriceGlobal(): bool
     {
         return $this->getPriceScope() == self::PRICE_SCOPE_GLOBAL;
     }
@@ -392,39 +387,32 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
      * Indicate whether to save URL Rewrite History or not (create redirects to old URLs)
      *
      * @param null|string|bool|int|Mage_Core_Model_Store $storeId Store View
-     * @return bool
      */
-    public function shouldSaveUrlRewritesHistory($storeId = null)
+    public function shouldSaveUrlRewritesHistory($storeId = null): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_SEO_SAVE_HISTORY, $storeId);
     }
 
     /**
      * Check if the store is configured to use static URLs for media
-     *
-     * @return bool
      */
-    public function isUsingStaticUrlsAllowed()
+    public function isUsingStaticUrlsAllowed(): bool
     {
         return Mage::getStoreConfigFlag(self::CONFIG_USE_STATIC_URLS, $this->_storeId);
     }
 
     /**
      * Check if the parsing of URL directives is allowed for the catalog
-     *
-     * @return bool
      */
-    public function isUrlDirectivesParsingAllowed()
+    public function isUrlDirectivesParsingAllowed(): bool
     {
         return Mage::getStoreConfigFlag(self::CONFIG_PARSE_URL_DIRECTIVES, $this->_storeId);
     }
 
     /**
      * Retrieve template processor for catalog content
-     *
-     * @return \Maho\Filter\Template
      */
-    public function getPageTemplateProcessor()
+    public function getPageTemplateProcessor(): \Maho\Filter\Template
     {
         $model = (string) Mage::getConfig()->getNode(self::XML_PATH_CONTENT_TEMPLATE_FILTER);
         $model = Mage::getModel($model);
@@ -435,22 +423,24 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Initialize mapping for old and new field names
      *
-     * @return array
+     * @return array<string, string> the new field names, by old field name
      */
-    public function getOldFieldMap()
+    public function getOldFieldMap(): array
     {
         $node = Mage::getConfig()->getNode('global/catalog_product/old_fields_map');
         if ($node === false) {
             return [];
         }
-        return (array) $node;
+        $map = [];
+        foreach ($node->children() as $oldField => $newField) {
+            $map[$oldField] = (string) $newField;
+        }
+        return $map;
     }
     /**
      * Check if Minimum Advertised Price is enabled
-     *
-     * @return bool
      */
-    public function isMsrpEnabled()
+    public function isMsrpEnabled(): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_MSRP_ENABLED, $this->_storeId);
     }
@@ -467,10 +457,8 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Check if MAP apply to all products
-     *
-     * @return bool
      */
-    public function isMsrpApplyToAll()
+    public function isMsrpApplyToAll(): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_MSRP_APPLY_TO_ALL, $this->_storeId);
     }
@@ -560,9 +548,8 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
      * Check whether MAP applied to product Product Type
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return bool
      */
-    public function canApplyMsrpToProductType($product)
+    public function canApplyMsrpToProductType($product): bool
     {
         if ($this->_mapApplyToProductType === null) {
             /** @var Mage_Catalog_Model_Resource_Eav_Attribute $attribute */
@@ -607,9 +594,8 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Whether to display items count for each filter option
      * @param int $storeId Store view ID
-     * @return bool
      */
-    public function shouldDisplayProductCountOnLayer($storeId = null)
+    public function shouldDisplayProductCountOnLayer($storeId = null): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_DISPLAY_PRODUCT_COUNT, $storeId);
     }
@@ -618,7 +604,7 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
      * Validate file extensions against forbidden list
      *
      * @param string $extensions Comma-separated list of extensions
-     * @return array Array with 'allowed', 'forbidden', and 'original' keys
+     * @return array{allowed: list<string>, forbidden: list<string>, original: string}
      */
     public function validateFileExtensionsAgainstForbiddenList(string $extensions): array
     {

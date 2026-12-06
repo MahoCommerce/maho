@@ -15,41 +15,33 @@ class Mage_Customer_Model_Api2_Customer_Address extends Mage_Api2_Model_Resource
 {
     /**
      * Resource specific method to retrieve attributes' codes. May be overridden in child.
-     *
-     * @return array
      */
     #[\Override]
-    protected function _getResourceAttributes()
+    protected function _getResourceAttributes(): array
     {
         return $this->getEavAttributes(Mage_Api2_Model_Auth_User_Admin::USER_TYPE != $this->getUserType());
     }
 
     /**
      * Get customer address resource validator instance
-     *
-     * @return Mage_Customer_Model_Api2_Customer_Address_Validator
      */
-    protected function _getValidator()
+    protected function _getValidator(): Mage_Customer_Model_Api2_Customer_Address_Validator
     {
         return Mage::getModel('customer/api2_customer_address_validator', ['resource' => $this]);
     }
 
     /**
      * Is specified address a default billing address?
-     *
-     * @return bool
      */
-    protected function _isDefaultBillingAddress(Mage_Customer_Model_Address $address)
+    protected function _isDefaultBillingAddress(Mage_Customer_Model_Address $address): bool
     {
         return $address->getCustomer()->getDefaultBilling() == $address->getId();
     }
 
     /**
      * Is specified address a default shipping address?
-     *
-     * @return bool
      */
-    protected function _isDefaultShippingAddress(Mage_Customer_Model_Address $address)
+    protected function _isDefaultShippingAddress(Mage_Customer_Model_Address $address): bool
     {
         return $address->getCustomer()->getDefaultShipping() == $address->getId();
     }
@@ -83,9 +75,8 @@ class Mage_Customer_Model_Api2_Customer_Address extends Mage_Api2_Model_Resource
      * Load customer address by id
      *
      * @param int $id
-     * @return Mage_Customer_Model_Address
      */
-    protected function _loadCustomerAddressById($id)
+    protected function _loadCustomerAddressById($id): Mage_Customer_Model_Address
     {
         /** @var Mage_Customer_Model_Address $address */
         $address = Mage::getModel('customer/address')->load($id);
@@ -103,9 +94,8 @@ class Mage_Customer_Model_Api2_Customer_Address extends Mage_Api2_Model_Resource
      *
      * @param int $id
      * @throws Mage_Api2_Exception
-     * @return Mage_Customer_Model_Customer
      */
-    protected function _loadCustomerById($id)
+    protected function _loadCustomerById($id): Mage_Customer_Model_Customer
     {
         /** @var Mage_Customer_Model_Customer $customer */
         $customer = Mage::getModel('customer/customer')->load($id);

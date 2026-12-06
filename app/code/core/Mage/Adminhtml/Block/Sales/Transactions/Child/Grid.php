@@ -13,9 +13,9 @@ class Mage_Adminhtml_Block_Sales_Transactions_Child_Grid extends Mage_Adminhtml_
     /**
      * Columns, that should be removed from grid
      *
-     * @var array
+     * @var list<string>
      */
-    protected $_columnsToRemove = ['parent_id', 'parent_txn_id'];
+    protected array $_columnsToRemove = ['parent_id', 'parent_txn_id'];
 
     /**
      * Disable pager and filter

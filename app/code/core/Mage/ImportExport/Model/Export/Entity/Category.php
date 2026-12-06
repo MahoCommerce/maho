@@ -8,6 +8,9 @@
 
 declare(strict_types=1);
 
+/**
+ * @phpstan-import-type ExportResult from Mage_ImportExport_Model_Export_Entity_Abstract
+ */
 class Mage_ImportExport_Model_Export_Entity_Category extends Mage_ImportExport_Model_Export_Entity_Abstract
 {
     /**
@@ -26,14 +29,14 @@ class Mage_ImportExport_Model_Export_Entity_Category extends Mage_ImportExport_M
     /**
      * Category parent relationships cache.
      *
-     * @var array
+     * @var array<int, int>
      */
-    protected $_categoryParents = [];
+    protected array $_categoryParents = [];
 
     /**
      * Attributes that should use value index instead of label
      *
-     * @var array
+     * @var list<string>
      */
     #[\Override]
     protected $_indexValueAttributes = ['display_mode'];
@@ -41,23 +44,23 @@ class Mage_ImportExport_Model_Export_Entity_Category extends Mage_ImportExport_M
     /**
      * Attribute code to ID mapping for faster lookups.
      *
-     * @var array
+     * @var array<string, int>
      */
-    protected $_attributeCodeToId = [];
+    protected array $_attributeCodeToId = [];
 
     /**
      * Preloaded category attribute data by store.
      *
-     * @var array
+     * @var array<int, array<string, array<int, string|int|float|null>>>
      */
-    protected $_categoryAttributeData = [];
+    protected array $_categoryAttributeData = [];
 
     protected Mage_ImportExport_Model_Category_KeyMap $_keyMap;
 
     /**
      * Disabled attributes for export.
      *
-     * @var array
+     * @var list<string>
      */
     #[\Override]
     protected $_disabledAttrs = [
@@ -74,7 +77,7 @@ class Mage_ImportExport_Model_Export_Entity_Category extends Mage_ImportExport_M
     /**
      * Permanent attributes.
      *
-     * @var array
+     * @var list<string>
      */
     #[\Override]
     protected $_permanentAttributes = [self::COL_CATEGORY_ID, self::COL_PARENT_ID];
@@ -137,7 +140,7 @@ class Mage_ImportExport_Model_Export_Entity_Category extends Mage_ImportExport_M
     protected function _initAttributeMapping(): self
     {
         foreach ($this->getAttributeCollection() as $attribute) {
-            $this->_attributeCodeToId[$attribute->getAttributeCode()] = $attribute->getAttributeId();
+            $this->_attributeCodeToId[$attribute->getAttributeCode()] = (int) $attribute->getAttributeId();
         }
 
         return $this;
@@ -189,10 +192,10 @@ class Mage_ImportExport_Model_Export_Entity_Category extends Mage_ImportExport_M
     /**
      * Export data and return temporary file.
      *
-     * @return array
+     * @return ExportResult
      */
     #[\Override]
-    public function exportFile()
+    public function exportFile(): array
     {
         $writer = $this->getWriter();
         $validAttrCodes = $this->_getExportAttrCodes();
@@ -204,16 +207,11 @@ class Mage_ImportExport_Model_Export_Entity_Category extends Mage_ImportExport_M
 
         $this->_exportCategories();
 
-        $writeAdapter = $this->getWriter();
-        if ($writeAdapter instanceof Mage_ImportExport_Model_Export_Adapter_Abstract) {
-            return [
-                'rows'  => $this->_processedEntitiesCount,
-                'value' => $writeAdapter->getContents(),
-                'type'  => 'string',
-            ];
-        }
-
-        return [];
+        return [
+            'rows'  => $this->_processedEntitiesCount,
+            'value' => $writer->getContents(),
+            'type'  => 'string',
+        ];
     }
 
     /**
@@ -324,11 +322,9 @@ class Mage_ImportExport_Model_Export_Entity_Category extends Mage_ImportExport_M
 
     /**
      * Entity attributes collection getter.
-     *
-     * @return Mage_Catalog_Model_Resource_Category_Attribute_Collection
      */
     #[\Override]
-    public function getAttributeCollection()
+    public function getAttributeCollection(): Mage_Catalog_Model_Resource_Category_Attribute_Collection
     {
         return Mage::getResourceModel('catalog/category_attribute_collection');
     }
@@ -356,6 +352,9 @@ class Mage_ImportExport_Model_Export_Entity_Category extends Mage_ImportExport_M
 
     /**
      * Preload all category attribute data for batch processing.
+     *
+     * @param list<int> $categoryIds
+     * @param list<string> $attrCodes
      */
     protected function _preloadCategoryAttributeData(array $categoryIds, array $attrCodes): void
     {

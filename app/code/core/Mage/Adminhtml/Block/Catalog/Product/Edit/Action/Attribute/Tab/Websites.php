@@ -10,16 +10,25 @@
 
 class Mage_Adminhtml_Block_Catalog_Product_Edit_Action_Attribute_Tab_Websites extends Mage_Adminhtml_Block_Widget implements Mage_Adminhtml_Block_Widget_Tab_Interface
 {
+    /**
+     * @return array<int, Mage_Core_Model_Website>
+     */
     public function getWebsiteCollection(): array
     {
         return Mage::app()->getWebsites();
     }
 
+    /**
+     * @return array<int, Mage_Core_Model_Store_Group>
+     */
     public function getGroupCollection(Mage_Core_Model_Website $website): array
     {
         return $website->getGroups();
     }
 
+    /**
+     * @return array<int, Mage_Core_Model_Store>
+     */
     public function getStoreCollection(Mage_Core_Model_Store_Group $group): array
     {
         return $group->getStores();
@@ -38,13 +47,13 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Action_Attribute_Tab_Websites ex
     }
 
     #[\Override]
-    public function canShowTab()
+    public function canShowTab(): bool
     {
         return true;
     }
 
     #[\Override]
-    public function isHidden()
+    public function isHidden(): bool
     {
         return false;
     }

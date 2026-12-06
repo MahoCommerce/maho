@@ -26,11 +26,9 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
 
     /**
      * Prepare sql where by condition
-     *
-     * @return string
      */
     #[\Override]
-    public function prepareConditionSql()
+    public function prepareConditionSql(): string
     {
         $wheres = [];
         foreach ($this->getConditions() as $condition) {
@@ -97,7 +95,7 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
     /**
      * @return $this
      */
-    public function loadAggregatorOptions()
+    public function loadAggregatorOptions(): static
     {
         $this->setAggregatorOption([
             'all' => static::$translate ? Mage::helper('rule')->__('ALL') : 'ALL',
@@ -109,7 +107,7 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
     /**
      * @return list<SelectOption>
      */
-    public function getAggregatorSelectOptions()
+    public function getAggregatorSelectOptions(): array
     {
         $opt = [];
         foreach ((array) $this->getAggregatorOption() as $k => $v) {
@@ -155,7 +153,7 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
      * @return $this
      */
     #[\Override]
-    public function loadValueOptions()
+    public function loadValueOptions(): static
     {
         $this->setValueOption([
             1 => static::$translate ? Mage::helper('rule')->__('TRUE') : 'TRUE',
@@ -168,7 +166,7 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
      * @param Mage_Rule_Model_Condition_Abstract $condition
      * @return $this
      */
-    public function addCondition($condition)
+    public function addCondition($condition): static
     {
         $condition->setRule($this->getRule());
         $condition->setObject($this->getObject());
@@ -185,11 +183,8 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
         return $this;
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getValueElementType()
+    public function getValueElementType(): string
     {
         return 'select';
     }
@@ -228,10 +223,9 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
     /**
      * @param string $containerKey
      * @param string $itemKey
-     * @return string
      */
     #[\Override]
-    public function asXml($containerKey = 'conditions', $itemKey = 'condition')
+    public function asXml($containerKey = 'conditions', $itemKey = 'condition'): string
     {
         $xml = '<aggregator>' . $this->getAggregator() . '</aggregator>'
             . '<value>' . $this->getValue() . '</value>'
@@ -249,7 +243,7 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
      * @return $this
      */
     #[\Override]
-    public function loadArray($arr, $key = 'conditions')
+    public function loadArray($arr, $key = 'conditions'): static
     {
         $this->setAggregator($arr['aggregator'] ?? $arr['attribute'] ?? null)
             ->setValue($arr['value'] ?? $arr['operator'] ?? null);
@@ -307,11 +301,8 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
         return $element;
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function asHtmlRecursive()
+    public function asHtmlRecursive(): string
     {
         $html = $this->asHtml() . '<ul id="' . $this->getPrefix() . '__' . $this->getId() . '__children" class="rule-param-children">';
         foreach ($this->getConditions() as $cond) {
@@ -333,10 +324,9 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
 
     /**
      * @param int $level
-     * @return string
      */
     #[\Override]
-    public function asStringRecursive($level = 0)
+    public function asStringRecursive($level = 0): string
     {
         $str = parent::asStringRecursive($level);
         foreach ($this->getConditions() as $cond) {

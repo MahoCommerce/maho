@@ -21,9 +21,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Form_Address extends Mage_Adminhtm
      * Return Customer Address Collection as array
      * Ignore addresses when the country is not allowed
      *
-     * @return array
+     * @return array<int, Mage_Customer_Model_Address>
      */
-    public function getAddressCollection()
+    public function getAddressCollection(): array
     {
         $addresses = [];
         $countries = explode(',', Mage::getStoreConfig('general/country/allow', Mage::getSingleton('adminhtml/session_quote')->getStoreId()));
@@ -52,10 +52,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Form_Address extends Mage_Adminhtm
 
     /**
      * Return Customer Address Collection as JSON
-     *
-     * @return string
      */
-    public function getAddressCollectionJson()
+    public function getAddressCollectionJson(): string
     {
         $addressForm = $this->_getAddressForm();
         $data = [];
@@ -81,7 +79,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Form_Address extends Mage_Adminhtm
      * @return $this
      */
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         $fieldset = $this->_form->addFieldset('main', [
             'no_container' => true,
@@ -176,11 +174,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Form_Address extends Mage_Adminhtm
 
     /**
      * Add additional data to form element
-     *
-     * @return Mage_Adminhtml_Block_Sales_Order_Create_Form_Abstract
      */
     #[\Override]
-    protected function _addAdditionalFormElementData(\Maho\Data\Form\Element\AbstractElement $element)
+    protected function _addAdditionalFormElementData(\Maho\Data\Form\Element\AbstractElement $element): static
     {
         if ($element->getId() === 'region_id') {
             $element->setNoDisplay(true);

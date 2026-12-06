@@ -20,16 +20,22 @@ class Mage_Catalog_Block_Product_List_Upsell extends Mage_Catalog_Block_Product_
 
     protected int $_columnCount = 4;
 
+    /**
+     * @var array<Mage_Catalog_Model_Product>|null
+     */
     protected ?array $_items = null;
 
     protected ?Mage_Catalog_Model_Resource_Product_Link_Product_Collection $_itemCollection = null;
 
+    /**
+     * @var array<string, int> the item limits by item type, such as upsell or bundle
+     */
     protected array $_itemLimits = [];
 
     /**
      * @return $this
      */
-    protected function _prepareData()
+    protected function _prepareData(): static
     {
         $product = Mage::registry('product');
         /** @var Mage_Catalog_Model_Product $product */
@@ -58,7 +64,7 @@ class Mage_Catalog_Block_Product_List_Upsell extends Mage_Catalog_Block_Product_
         Mage::dispatchEvent('catalog_product_upsell', [
             'product'       => $product,
             'collection'    => $this->_itemCollection,
-            'limit'         => $this->getItemLimit(),
+            'limit'         => $this->getItemLimits(),
         ]);
 
         foreach ($this->_itemCollection as $product) {
@@ -81,7 +87,7 @@ class Mage_Catalog_Block_Product_List_Upsell extends Mage_Catalog_Block_Product_
     /**
      * @return Mage_Catalog_Model_Resource_Product_Link_Product_Collection
      */
-    public function getItemCollection()
+    public function getItemCollection(): ?\Mage_Catalog_Model_Resource_Product_Link_Product_Collection
     {
         return $this->_itemCollection;
     }
@@ -89,7 +95,7 @@ class Mage_Catalog_Block_Product_List_Upsell extends Mage_Catalog_Block_Product_
     /**
      * @return Mage_Catalog_Model_Product[]
      */
-    public function getItems()
+    public function getItems(): ?array
     {
         if (is_null($this->_items) && $this->getItemCollection()) {
             $this->_items = $this->getItemCollection()->getItems();
@@ -97,19 +103,15 @@ class Mage_Catalog_Block_Product_List_Upsell extends Mage_Catalog_Block_Product_
         return $this->_items;
     }
 
-    /**
-     * @return float
-     */
-    public function getRowCount()
+    public function getRowCount(): float
     {
         return ceil(count($this->getItemCollection()->getItems()) / $this->getColumnCount());
     }
 
     /**
-     * @param array $columns
      * @return $this
      */
-    public function setColumnCount($columns)
+    public function setColumnCount(int|string $columns): static
     {
         if ((int) $columns > 0) {
             $this->_columnCount = (int) $columns;
@@ -117,11 +119,8 @@ class Mage_Catalog_Block_Product_List_Upsell extends Mage_Catalog_Block_Product_
         return $this;
     }
 
-    /**
-     * @return int
-     */
     #[\Override]
-    public function getColumnCount()
+    public function getColumnCount(): int
     {
         return $this->_columnCount;
     }
@@ -150,7 +149,7 @@ class Mage_Catalog_Block_Product_List_Upsell extends Mage_Catalog_Block_Product_
      * @param int $limit
      * @return $this
      */
-    public function setItemLimit($type, $limit)
+    public function setItemLimit($type, $limit): static
     {
         if ((int) $limit > 0) {
             $this->_itemLimits[$type] = (int) $limit;
@@ -159,24 +158,28 @@ class Mage_Catalog_Block_Product_List_Upsell extends Mage_Catalog_Block_Product_
     }
 
     /**
-     * @param string $type
-     * @return array|int|mixed
+     * Return the limit of $type items that the block shows, or 0 for no limit
      */
-    public function getItemLimit($type = '')
+    public function getItemLimit(string $type): int
     {
-        if ($type == '') {
-            return $this->_itemLimits;
-        }
         return $this->_itemLimits[$type] ?? 0;
+    }
+
+    /**
+     * @return array<string, int>
+     */
+    public function getItemLimits(): array
+    {
+        return $this->_itemLimits;
     }
 
     /**
      * Get tags array for saving cache
      *
-     * @return array
+     * @return list<string>
      */
     #[\Override]
-    public function getCacheTags()
+    public function getCacheTags(): array
     {
         return array_merge(parent::getCacheTags(), $this->getItemsTags($this->getItems()));
     }

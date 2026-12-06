@@ -14,15 +14,16 @@ declare(strict_types=1);
  * Class Mage_Shipping_Model_Info
  *
  * @package    Mage_Shipping
+ * @phpstan-type TrackingDetail Mage_Shipping_Model_Tracking_Result_Abstract|array{title: ?string, number: ?string}|string
  */
 class Mage_Shipping_Model_Info extends \Maho\DataObject
 {
     /**
-     * Tracking info
+     * The details of each tracking number, keyed by the increment ID of the shipment
      *
-     * @var array
+     * @var array<int|string, list<TrackingDetail>>
      */
-    protected $_trackingInfo = [];
+    protected array $_trackingInfo = [];
 
     /**
      * Generating tracking info
@@ -32,7 +33,7 @@ class Mage_Shipping_Model_Info extends \Maho\DataObject
         /** @var Mage_Shipping_Helper_Data $helper */
         $helper = Mage::helper('shipping');
         $data = $helper->decodeTrackingHash($hash);
-        if (!empty($data) && $data['hash'] !== '') {
+        if ($data !== null && $data['hash'] !== '') {
             $this->setData($data['key'], $data['id']);
             $this->setProtectCode($data['hash']);
 
@@ -50,19 +51,17 @@ class Mage_Shipping_Model_Info extends \Maho\DataObject
     /**
      * Retrieve tracking info
      *
-     * @return array
+     * @return array<int|string, list<TrackingDetail>>
      */
-    public function getTrackingInfo()
+    public function getTrackingInfo(): array
     {
         return $this->_trackingInfo;
     }
 
     /**
      * Instantiate order model
-     *
-     * @return Mage_Sales_Model_Order|bool
      */
-    protected function _initOrder()
+    protected function _initOrder(): Mage_Sales_Model_Order|bool
     {
         $order = Mage::getModel('sales/order')->load($this->getOrderId());
 
@@ -75,10 +74,8 @@ class Mage_Shipping_Model_Info extends \Maho\DataObject
 
     /**
      * Instantiate ship model
-     *
-     * @return Mage_Sales_Model_Order_Shipment|bool
      */
-    protected function _initShipment()
+    protected function _initShipment(): Mage_Sales_Model_Order_Shipment|bool
     {
         /** @var Mage_Sales_Model_Order_Shipment $model */
         $model = Mage::getModel('sales/order_shipment');
@@ -101,9 +98,9 @@ class Mage_Shipping_Model_Info extends \Maho\DataObject
     /**
      * Retrieve all tracking by order id
      *
-     * @return array
+     * @return array<int|string, list<TrackingDetail>>
      */
-    public function getTrackingInfoByOrder()
+    public function getTrackingInfoByOrder(): array
     {
         $shipTrack = [];
         $order = $this->_initOrder();
@@ -128,9 +125,9 @@ class Mage_Shipping_Model_Info extends \Maho\DataObject
     /**
      * Retrieve all tracking by ship id
      *
-     * @return array
+     * @return array<int|string, list<TrackingDetail>>
      */
-    public function getTrackingInfoByShip()
+    public function getTrackingInfoByShip(): array
     {
         $shipTrack = [];
         $shipment = $this->_initShipment();
@@ -151,9 +148,9 @@ class Mage_Shipping_Model_Info extends \Maho\DataObject
     /**
      * Retrieve tracking by tracking entity id
      *
-     * @return array
+     * @return array<int|string, list<TrackingDetail>>
      */
-    public function getTrackingInfoByTrackId()
+    public function getTrackingInfoByTrackId(): array
     {
         $track = Mage::getModel('sales/order_shipment_track')->load($this->getTrackId());
         if ($track->getId() && $this->isProtectCodeValid($track->getProtectCode())) {

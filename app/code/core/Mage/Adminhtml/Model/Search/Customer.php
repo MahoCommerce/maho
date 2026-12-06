@@ -26,7 +26,7 @@ class Mage_Adminhtml_Model_Search_Customer extends \Maho\DataObject
      *
      * @return $this
      */
-    public function load()
+    public function load(): static
     {
         $arr = [];
 
@@ -80,6 +80,9 @@ class Mage_Adminhtml_Model_Search_Customer extends \Maho\DataObject
         return $value === null ? null : (string) $value;
     }
 
+    /**
+     * @param list<array{id: string, type: string, name: string, description: ?string, url: string}>|null $value
+     */
     public function setResults(?array $value): static
     {
         return $this->setData('results', $value);

@@ -22,51 +22,35 @@ class Mage_Customer_Block_Account_Dashboard extends Mage_Core_Block_Template
         return Mage::getSingleton('customer/session')->getCustomer();
     }
 
-    /**
-     * @return string
-     */
-    public function getAccountUrl()
+    public function getAccountUrl(): string
     {
         return Mage::getUrl('customer/account/edit', ['_secure' => true]);
     }
 
-    /**
-     * @return string
-     */
-    public function getAddressesUrl()
+    public function getAddressesUrl(): string
     {
         return Mage::getUrl('customer/address/index', ['_secure' => true]);
     }
 
     /**
      * @param Mage_Customer_Model_Address $address
-     * @return string
      */
-    public function getAddressEditUrl($address)
+    public function getAddressEditUrl($address): string
     {
         return Mage::getUrl('customer/address/edit', ['_secure' => true, 'id' => $address->getId()]);
     }
 
-    /**
-     * @return string
-     */
-    public function getOrdersUrl()
+    public function getOrdersUrl(): string
     {
         return Mage::getUrl('customer/order/index', ['_secure' => true]);
     }
 
-    /**
-     * @return string
-     */
-    public function getReviewsUrl()
+    public function getReviewsUrl(): string
     {
         return Mage::getUrl('review/customer/index', ['_secure' => true]);
     }
 
-    /**
-     * @return string
-     */
-    public function getWishlistUrl()
+    public function getWishlistUrl(): string
     {
         return Mage::helper('customer')->getWishlistUrl();
     }
@@ -79,17 +63,14 @@ class Mage_Customer_Block_Account_Dashboard extends Mage_Core_Block_Template
     /**
      * @return Mage_Newsletter_Model_Subscriber
      */
-    public function getSubscriptionObject()
+    public function getSubscriptionObject(): ?\Mage_Newsletter_Model_Subscriber
     {
         $this->_subscription ??= Mage::getModel('newsletter/subscriber')->loadByCustomer($this->getCustomer());
 
         return $this->_subscription;
     }
 
-    /**
-     * @return string
-     */
-    public function getManageNewsletterUrl()
+    public function getManageNewsletterUrl(): string
     {
         return $this->getUrl('*/newsletter/manage');
     }
@@ -124,10 +105,8 @@ class Mage_Customer_Block_Account_Dashboard extends Mage_Core_Block_Template
      * This method is copypasted in:
      * Mage_Wishlist_Block_Customer_Wishlist  - because of strange inheritance
      * Mage_Customer_Block_Address_Book - because of secure url
-     *
-     * @return string
      */
-    public function getBackUrl()
+    public function getBackUrl(): string
     {
         // the RefererUrl must be set in appropriate controller
         if ($this->getRefererUrl()) {

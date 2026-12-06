@@ -25,7 +25,7 @@ class Mage_CatalogInventory_Model_Resource_Stock_Item_Collection extends Mage_Co
      * @param mixed $stock
      * @return $this
      */
-    public function addStockFilter($stock)
+    public function addStockFilter($stock): static
     {
         if ($stock instanceof Mage_CatalogInventory_Model_Stock) {
             $this->addFieldToFilter('main_table.stock_id', $stock->getId());
@@ -64,7 +64,7 @@ class Mage_CatalogInventory_Model_Resource_Stock_Item_Collection extends Mage_Co
      * @param int $storeId
      * @return $this
      */
-    public function joinStockStatus($storeId = null)
+    public function joinStockStatus($storeId = null): static
     {
         $websiteId = Mage::app()->getStore($storeId)->getWebsiteId();
         $this->getSelect()->joinLeft(
@@ -84,7 +84,7 @@ class Mage_CatalogInventory_Model_Resource_Stock_Item_Collection extends Mage_Co
      * @param bool $isStockManagedInConfig
      * @return $this
      */
-    public function addManagedFilter($isStockManagedInConfig)
+    public function addManagedFilter($isStockManagedInConfig): static
     {
         if ($isStockManagedInConfig) {
             $this->getSelect()->where('(manage_stock = 1 OR use_config_manage_stock = 1)');
@@ -122,7 +122,7 @@ class Mage_CatalogInventory_Model_Resource_Stock_Item_Collection extends Mage_Co
     }
 
     #[\Override]
-    protected function _initSelect()
+    protected function _initSelect(): static
     {
         parent::_initSelect();
         $this->getSelect()->join(

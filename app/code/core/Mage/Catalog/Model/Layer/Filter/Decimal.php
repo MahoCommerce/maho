@@ -14,6 +14,7 @@ declare(strict_types=1);
  * Catalog Layer Decimal Attribute Filter Model
  *
  * @package    Mage_Catalog
+ * @phpstan-import-type FilterItemData from Mage_Catalog_Model_Layer_Filter_Abstract
  */
 class Mage_Catalog_Model_Layer_Filter_Decimal extends Mage_Catalog_Model_Layer_Filter_Abstract
 {
@@ -106,10 +107,8 @@ class Mage_Catalog_Model_Layer_Filter_Decimal extends Mage_Catalog_Model_Layer_F
 
     /**
      * Retrieve price aggreagation data cache key
-     *
-     * @return string
      */
-    protected function _getCacheKey()
+    protected function _getCacheKey(): string
     {
         return $this->getLayer()->getStateKey()
             . '_ATTR_' . $this->getAttributeModel()->getAttributeCode();
@@ -120,9 +119,8 @@ class Mage_Catalog_Model_Layer_Filter_Decimal extends Mage_Catalog_Model_Layer_F
      *
      * @param   int $range
      * @param   float $value
-     * @return  string
      */
-    protected function _renderItemLabel($range, $value)
+    protected function _renderItemLabel($range, $value): string
     {
         $from   = Mage::app()->getStore()->formatPrice(($value - 1) * $range, false);
         $to     = Mage::app()->getStore()->formatPrice($value * $range, false);
@@ -186,10 +184,9 @@ class Mage_Catalog_Model_Layer_Filter_Decimal extends Mage_Catalog_Model_Layer_F
     /**
      * Retrieve information about products count in range
      *
-     * @param int $range
-     * @return array
+     * @return array<int, int> the product counts by range index
      */
-    public function getRangeItemCounts($range)
+    public function getRangeItemCounts(float|int|string $range): array
     {
         $rangeKey = 'range_item_counts_' . $range;
         $items = $this->getData($rangeKey);
@@ -203,10 +200,10 @@ class Mage_Catalog_Model_Layer_Filter_Decimal extends Mage_Catalog_Model_Layer_F
     /**
      * Retrieve data for build decimal filter items
      *
-     * @return array
+     * @return list<FilterItemData>
      */
     #[\Override]
-    protected function _getItemsData()
+    protected function _getItemsData(): array
     {
         $key = $this->_getCacheKey();
 
