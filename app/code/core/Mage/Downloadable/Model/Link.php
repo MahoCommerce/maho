@@ -31,7 +31,7 @@ class Mage_Downloadable_Model_Link extends Mage_Core_Model_Abstract
     public const int LINK_SHAREABLE_CONFIG = 2;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('downloadable/link');
         parent::_construct();

@@ -58,7 +58,7 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
      * Object initialization
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('log/visitor');
         if ($this->_logCondition->isVisitorLoggingDisabled()) {

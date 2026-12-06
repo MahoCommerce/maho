@@ -29,7 +29,7 @@ class Mage_AdminNotification_Model_Inbox extends Mage_Core_Model_Abstract
     public const int SEVERITY_NOTICE   = 4;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('adminnotification/inbox');
     }

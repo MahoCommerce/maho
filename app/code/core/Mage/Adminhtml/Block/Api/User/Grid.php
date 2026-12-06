@@ -79,7 +79,7 @@ class Mage_Adminhtml_Block_Api_User_Grid extends Mage_Adminhtml_Block_Widget_Gri
     }
 
     #[\Override]
-    public function getGridUrl()
+    public function getGridUrl(): string
     {
         return $this->getUrl('*/*/roleGrid', []);
     }

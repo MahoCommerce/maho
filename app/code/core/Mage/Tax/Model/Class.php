@@ -22,7 +22,7 @@ class Mage_Tax_Model_Class extends Mage_Core_Model_Abstract
     public const string TAX_CLASS_TYPE_PRODUCT    = 'PRODUCT';
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('tax/class');
     }

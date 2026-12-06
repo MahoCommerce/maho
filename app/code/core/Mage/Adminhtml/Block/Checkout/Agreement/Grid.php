@@ -31,7 +31,7 @@ class Mage_Adminhtml_Block_Checkout_Agreement_Grid extends Mage_Adminhtml_Block_
     }
 
     #[\Override]
-    public function getGridUrl()
+    public function getGridUrl(): string
     {
         return $this->getUrl('*/*/grid', ['_current' => true]);
     }

@@ -14,7 +14,7 @@
 class Mage_Core_Model_Resource_Store_Collection extends Mage_Core_Model_Resource_Db_Collection_Abstract
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->setFlag('load_default_store', false);
         $this->_init('core/store');

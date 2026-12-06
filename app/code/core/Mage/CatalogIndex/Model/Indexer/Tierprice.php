@@ -37,7 +37,7 @@ class Mage_CatalogIndex_Model_Indexer_Tierprice extends Mage_CatalogIndex_Model_
     protected bool $_processChildren = false;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('catalogindex/indexer_price');
         $this->_currencyModel = Mage::getModel('directory/currency');

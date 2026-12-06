@@ -21,7 +21,7 @@ class Mage_Sales_Model_Quote_Item_Option extends Mage_Core_Model_Abstract implem
     protected ?Mage_Catalog_Model_Product $_product = null;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('sales/quote_item_option');
     }

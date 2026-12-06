@@ -31,7 +31,7 @@ class Mage_Wishlist_Model_Resource_Item_Option_Collection extends Mage_Core_Mode
      * Define resource model for collection
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('wishlist/item_option');
     }

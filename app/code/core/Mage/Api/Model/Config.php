@@ -241,7 +241,7 @@ class Mage_Api_Model_Config extends \Maho\Simplexml\Config
      * @return bool|mixed
      */
     #[\Override]
-    protected function _loadCache($id)
+    protected function _loadCache($id): mixed
     {
         return Mage::app()->loadCache($id);
     }

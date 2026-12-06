@@ -14,7 +14,7 @@ class Mage_Adminhtml_Block_Sales_Transactions_Detail_Grid extends Mage_Adminhtml
      * Initialize default sorting and html ID
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->setId('transactionDetailsGrid');
         $this->setPagerVisibility(false);

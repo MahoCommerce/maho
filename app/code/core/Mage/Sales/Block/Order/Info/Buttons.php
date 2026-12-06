@@ -11,7 +11,7 @@
 class Mage_Sales_Block_Order_Info_Buttons extends Mage_Core_Block_Template
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->setTemplate('sales/order/info/buttons.phtml');

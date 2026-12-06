@@ -35,7 +35,7 @@ class Mage_SalesRule_Model_Coupon_Massgenerator extends Mage_Core_Model_Abstract
      * Initialize resource
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('salesrule/coupon');
     }

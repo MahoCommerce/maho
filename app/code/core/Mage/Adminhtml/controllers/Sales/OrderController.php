@@ -22,7 +22,7 @@ class Mage_Adminhtml_Sales_OrderController extends Mage_Adminhtml_Controller_Act
      * Additional initialization
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->setUsedModuleName('Mage_Sales');
     }

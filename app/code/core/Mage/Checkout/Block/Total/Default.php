@@ -26,7 +26,7 @@ class Mage_Checkout_Block_Total_Default extends Mage_Checkout_Block_Cart_Totals
     protected $_store;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->setTemplate($this->_template);
         $this->_store = Mage::app()->getStore();

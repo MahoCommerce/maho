@@ -84,7 +84,7 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
      * Initialize user model
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('admin/user');
     }

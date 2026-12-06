@@ -16,7 +16,7 @@ class Mage_Adminhtml_SalesController extends Mage_Adminhtml_Controller_Action
      * Additional initialization
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->setUsedModuleName('Mage_Sales');
     }

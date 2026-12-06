@@ -94,7 +94,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
     protected array $_transactionAdditionalInfo = [];
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('sales/order_payment');
     }

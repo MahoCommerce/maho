@@ -17,7 +17,7 @@ class Maho_AccessibilityScan_Block_Adminhtml_Scan_View extends Mage_Adminhtml_Bl
     protected ?array $violationNumbers = null;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->setTemplate('accessibilityscan/scan/view.phtml');

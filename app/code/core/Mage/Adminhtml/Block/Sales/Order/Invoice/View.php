@@ -207,9 +207,8 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_View extends Mage_Adminhtml_Block
      * Check whether is allowed action
      *
      * @param string $action
-     * @return bool
      */
-    protected function _isAllowedAction($action)
+    protected function _isAllowedAction($action): bool
     {
         return $this->_session->isAllowed('sales/order/actions/' . $action);
     }

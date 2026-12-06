@@ -31,7 +31,7 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
     protected ?\Mage_Catalog_Model_Product_Option $_option = null;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('catalog/product_option_value');
     }

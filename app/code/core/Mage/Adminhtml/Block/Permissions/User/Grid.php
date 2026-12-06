@@ -76,7 +76,7 @@ class Mage_Adminhtml_Block_Permissions_User_Grid extends Mage_Adminhtml_Block_Wi
     }
 
     #[\Override]
-    public function getGridUrl()
+    public function getGridUrl(): string
     {
         //$uid = $this->getRequest()->getParam('user_id');
         return $this->getUrl('*/*/roleGrid', []);

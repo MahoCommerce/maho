@@ -71,7 +71,7 @@ class Maho_Giftcard_Block_Adminhtml_Giftcard_Edit_History extends Maho_Giftcard_
     }
 
     #[\Override]
-    public function getGridUrl()
+    public function getGridUrl(): string
     {
         $model = Mage::registry('current_giftcard');
         return $this->getUrl('*/*/historyGrid', [

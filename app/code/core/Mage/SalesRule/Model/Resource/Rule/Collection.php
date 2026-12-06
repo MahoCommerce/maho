@@ -37,7 +37,7 @@ class Mage_SalesRule_Model_Resource_Rule_Collection extends Mage_Rule_Model_Reso
      * Set resource model and determine field mapping
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('salesrule/rule');
         $this->_map['fields']['rule_id'] = 'main_table.rule_id';

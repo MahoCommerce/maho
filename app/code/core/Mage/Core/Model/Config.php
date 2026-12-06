@@ -649,7 +649,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * @return  string|false
      */
     #[\Override]
-    protected function _loadCache($id)
+    protected function _loadCache($id): mixed
     {
         return Mage::app()->loadCache($id);
     }

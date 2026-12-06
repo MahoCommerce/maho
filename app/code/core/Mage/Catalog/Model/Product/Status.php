@@ -27,7 +27,7 @@ class Mage_Catalog_Model_Product_Status extends Mage_Core_Model_Abstract
     protected $_attribute;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('catalog/product_status');
     }

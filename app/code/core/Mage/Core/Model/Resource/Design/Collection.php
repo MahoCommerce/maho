@@ -14,7 +14,7 @@ class Mage_Core_Model_Resource_Design_Collection extends Mage_Core_Model_Resourc
      * Core Design resource collection
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('core/design');
     }

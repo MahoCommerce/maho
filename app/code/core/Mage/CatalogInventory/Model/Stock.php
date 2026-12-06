@@ -31,7 +31,7 @@ class Mage_CatalogInventory_Model_Stock extends Mage_Core_Model_Abstract
     public const int DEFAULT_STOCK_ID          = 1;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('cataloginventory/stock');
     }

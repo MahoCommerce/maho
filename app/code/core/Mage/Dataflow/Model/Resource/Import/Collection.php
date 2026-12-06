@@ -16,7 +16,7 @@ class Mage_Dataflow_Model_Resource_Import_Collection extends Mage_Core_Model_Res
      * Define resource model and model
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('dataflow/import');
     }

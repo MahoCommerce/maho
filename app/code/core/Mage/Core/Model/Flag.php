@@ -29,7 +29,7 @@ class Mage_Core_Model_Flag extends Mage_Core_Model_Abstract
      * Set flag_code if it is specified in arguments
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         if ($this->hasData('flag_code')) {
             $this->_flagCode = $this->getData('flag_code');

@@ -56,7 +56,7 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
     protected $_frameEnd;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->setData('show_amounts', true);

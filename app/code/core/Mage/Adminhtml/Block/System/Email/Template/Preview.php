@@ -16,7 +16,7 @@ class Mage_Adminhtml_Block_System_Email_Template_Preview extends Mage_Adminhtml_
      * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): mixed
     {
         // The Transactional Email preview has no store view selector, so it renders in the default store view
         return Mage::app()->emulate((int) Mage::app()->getDefaultStoreView()->getId(), $this->renderTemplate(...));

@@ -554,7 +554,7 @@ class Mage_Eav_Model_Entity_Setup extends Mage_Core_Model_Resource_Setup
      * @param int $attributeSetId
      * @return string
      */
-    public function getDefaultAttributeGroupId($entityType, $attributeSetId = null)
+    public function getDefaultAttributeGroupId($entityType, $attributeSetId = null): mixed
     {
         $entityType = $this->getEntityTypeId($entityType);
         if (!is_numeric($attributeSetId)) {

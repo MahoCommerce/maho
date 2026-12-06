@@ -54,7 +54,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
     protected static ?array $_defaultTemplates = null;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('core/email_template');
     }
@@ -237,7 +237,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
      * @param   array<string, mixed> $variables
      * @return  string
      */
-    public function getProcessedTemplate(array $variables = [])
+    public function getProcessedTemplate(array $variables = []): mixed
     {
         $processor = $this->getTemplateFilter();
         $processor->setPlainTemplateMode($this->isPlain());
@@ -490,7 +490,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
      * @param   array<string, mixed> $variables
      * @return  string
      */
-    public function getProcessedTemplateSubject(array $variables)
+    public function getProcessedTemplateSubject(array $variables): mixed
     {
         $processor = $this->getTemplateFilter();
 

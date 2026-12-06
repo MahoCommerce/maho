@@ -28,7 +28,7 @@ class Mage_Admin_Model_Rules extends Mage_Core_Model_Abstract
     public const string RULE_PERMISSION_DENIED = 'deny';
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('admin/rules');
     }

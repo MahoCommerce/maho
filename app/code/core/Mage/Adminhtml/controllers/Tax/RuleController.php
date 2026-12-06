@@ -13,7 +13,7 @@ class Mage_Adminhtml_Tax_RuleController extends Mage_Adminhtml_Controller_Action
     public const string ADMIN_RESOURCE = 'sales/tax/rules';
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->setUsedModuleName('Mage_Tax');
     }

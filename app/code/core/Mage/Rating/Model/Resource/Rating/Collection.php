@@ -19,7 +19,7 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
     protected $_isStoreJoined = false;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('rating/rating');
     }

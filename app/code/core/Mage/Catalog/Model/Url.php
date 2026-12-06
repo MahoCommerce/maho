@@ -153,20 +153,16 @@ class Mage_Catalog_Model_Url
 
     /**
      * Retrieve Category model singleton
-     *
-     * @return Mage_Catalog_Model_Category
      */
-    public function getCategoryModel()
+    public function getCategoryModel(): Mage_Catalog_Model_Category
     {
         return $this->getResource()->getCategoryModel();
     }
 
     /**
      * Retrieve product model singleton
-     *
-     * @return Mage_Catalog_Model_Product
      */
-    public function getProductModel()
+    public function getProductModel(): Mage_Catalog_Model_Product
     {
         return $this->getResource()->getProductModel();
     }

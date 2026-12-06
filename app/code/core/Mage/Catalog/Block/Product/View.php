@@ -149,10 +149,9 @@ class Mage_Catalog_Block_Product_View extends Mage_Catalog_Block_Product_Abstrac
     /**
      * Check if product has required options
      *
-     * @return bool
      * @throws Mage_Core_Exception
      */
-    public function hasRequiredOptions()
+    public function hasRequiredOptions(): bool
     {
         return $this->getProduct()->getTypeInstance(true)->hasRequiredOptions($this->getProduct());
     }

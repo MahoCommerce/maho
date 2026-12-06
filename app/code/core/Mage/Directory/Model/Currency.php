@@ -43,7 +43,7 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
      * Class constructor
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('directory/currency');
     }

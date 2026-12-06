@@ -22,7 +22,7 @@ class Mage_Core_Model_Config_Options extends \Maho\DataObject
      * Initialize default values of the options
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $root = BP;
         $appRoot = $root . DS . 'app';

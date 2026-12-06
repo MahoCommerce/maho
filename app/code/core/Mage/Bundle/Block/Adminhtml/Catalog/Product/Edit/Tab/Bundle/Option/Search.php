@@ -18,7 +18,7 @@ declare(strict_types=1);
 class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option_Search extends Mage_Adminhtml_Block_Widget
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->setId('bundle_option_selection_search');
         $this->setTemplate('bundle/product/edit/bundle/option/search.phtml');

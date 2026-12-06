@@ -31,7 +31,7 @@ class Mage_Directory_Model_Resource_Region_Collection extends Mage_Core_Model_Re
      * Define main, country, locale region name tables
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('directory/region');
 

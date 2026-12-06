@@ -21,7 +21,7 @@ class Mage_Directory_Model_Resource_Country_Collection extends Mage_Core_Model_R
     protected string $_countryNameTable;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('directory/country');
         $this->_countryNameTable = $this->getTable('directory/country_name');

@@ -19,7 +19,7 @@ class Mage_Rss_Block_Order_New extends Mage_Core_Block_Template
     public const string CACHE_TAG = 'block_html_rss_order_new';
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->setCacheTags([self::CACHE_TAG]);
         /*

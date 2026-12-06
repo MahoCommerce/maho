@@ -14,7 +14,7 @@ class Mage_CatalogSearch_Block_Layer extends Mage_Catalog_Block_Layer_View
      * Internal constructor
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         Mage::register('current_layer', $this->getLayer(), true);

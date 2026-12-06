@@ -28,7 +28,7 @@ class Mage_Bundle_Model_Option extends Mage_Core_Model_Abstract
     protected ?Mage_Catalog_Model_Product $_defaultSelection = null;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('bundle/option');
         parent::_construct();

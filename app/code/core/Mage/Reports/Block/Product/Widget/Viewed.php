@@ -13,7 +13,7 @@ declare(strict_types=1);
 class Mage_Reports_Block_Product_Widget_Viewed extends Mage_Reports_Block_Product_Viewed implements Mage_Widget_Block_Interface
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->addColumnCountLayoutDepend('one_column', 5)

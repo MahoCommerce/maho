@@ -25,7 +25,7 @@ class Mage_Rss_Block_Catalog_Special extends Mage_Rss_Block_Catalog_Abstract
      * @throws Exception
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         /*
         * setting cache to save the rss for 10 minutes

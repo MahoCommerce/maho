@@ -25,7 +25,7 @@ class Mage_Sales_Model_Resource_Order_Creditmemo_Grid_Collection extends Mage_Sa
     protected $_eventObject    = 'order_creditmemo_grid_collection';
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->setMainTable('sales/creditmemo_grid');

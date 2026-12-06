@@ -24,7 +24,7 @@ class Mage_Rating_Model_Resource_Rating_Option_Collection extends Mage_Core_Mode
      * Define model
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('rating/rating_option');
         $this->_ratingVoteTable     = $this->getTable('rating/rating_option_vote');

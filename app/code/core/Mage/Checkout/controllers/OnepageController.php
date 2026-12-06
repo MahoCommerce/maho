@@ -111,10 +111,8 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
     /**
      * Return block content from the 'checkout_onepage_additional'
      * This is the additional content for shipping method
-     *
-     * @return string
      */
-    protected function _getAdditionalHtml()
+    protected function _getAdditionalHtml(): string
     {
         $layout = $this->getLayout();
         $update = $layout->getUpdate();

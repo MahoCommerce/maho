@@ -28,7 +28,7 @@ class Mage_Sales_Model_Order_Creditmemo_Item extends Mage_Core_Model_Abstract im
     protected ?Mage_Sales_Model_Order_Item $_orderItem = null;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('sales/order_creditmemo_item');
     }

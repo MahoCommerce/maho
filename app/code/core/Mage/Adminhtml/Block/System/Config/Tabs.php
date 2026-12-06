@@ -18,7 +18,7 @@ class Mage_Adminhtml_Block_System_Config_Tabs extends Mage_Adminhtml_Block_Widge
     protected array $_tabs = [];
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->setId('system_config_tabs');
         $this->setTitle(Mage::helper('adminhtml')->__('Configuration'));

@@ -29,7 +29,7 @@ class Mage_CatalogIndex_Model_Indexer_Price extends Mage_CatalogIndex_Model_Inde
     protected bool $_processChildrenForConfigurable = false;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('catalogindex/indexer_price');
         $this->_customerGroups = Mage::getModel('customer/group')->getCollection();

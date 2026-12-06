@@ -34,7 +34,7 @@ class Mage_Tax_Block_Sales_Order_Tax extends Mage_Core_Block_Template
      * Initialize configuration object
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_config = Mage::getSingleton('tax/config');
     }

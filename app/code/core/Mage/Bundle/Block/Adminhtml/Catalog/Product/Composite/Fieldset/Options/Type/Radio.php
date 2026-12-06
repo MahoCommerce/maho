@@ -16,7 +16,7 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Composite_Fieldset_Options_Typ
      * Set template
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->setTemplate('bundle/product/composite/fieldset/options/type/radio.phtml');
     }

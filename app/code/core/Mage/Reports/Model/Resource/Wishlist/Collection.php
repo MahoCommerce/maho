@@ -21,7 +21,7 @@ class Mage_Reports_Model_Resource_Wishlist_Collection extends Mage_Core_Model_Re
     protected $_wishlistTable;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('wishlist/wishlist');
         $this->setWishlistTable($this->getTable('wishlist/wishlist'));
@@ -77,7 +77,7 @@ class Mage_Reports_Model_Resource_Wishlist_Collection extends Mage_Core_Model_Re
      *
      * @return false|string|null
      */
-    public function getSharedCount()
+    public function getSharedCount(): mixed
     {
         /** @var Mage_Customer_Model_Resource_Customer_Collection $collection */
         $collection = Mage::getResourceModel('customer/customer_collection');

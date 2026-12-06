@@ -42,7 +42,7 @@ class Mage_Sitemap_Model_Sitemap extends Mage_Core_Model_Abstract
      * Init model
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('sitemap/sitemap');
     }

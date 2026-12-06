@@ -23,7 +23,7 @@ class Mage_Wishlist_Model_Item_Option extends Mage_Core_Model_Abstract implement
     protected ?Mage_Catalog_Model_Product $_product = null;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('wishlist/item_option');
     }

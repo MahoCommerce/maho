@@ -17,7 +17,7 @@ class Mage_Adminhtml_Block_Page_Footer extends Mage_Adminhtml_Block_Template
     public const string LOCALE_CACHE_TAG      = 'adminhtml';
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->setTemplate('page/footer.phtml');
         $this->setShowProfiler(true);

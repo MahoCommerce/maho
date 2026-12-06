@@ -65,7 +65,7 @@ class Mage_Directory_Block_Adminhtml_Region_Edit_Tab_Translations_Grid extends M
     }
 
     #[\Override]
-    public function getGridUrl()
+    public function getGridUrl(): string
     {
         return $this->getUrl('*/*/translationGrid', ['_current' => true]);
     }

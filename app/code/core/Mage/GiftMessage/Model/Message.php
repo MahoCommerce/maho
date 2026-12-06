@@ -36,7 +36,7 @@ class Mage_GiftMessage_Model_Message extends Mage_Core_Model_Abstract
     ];
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('giftmessage/message');
     }

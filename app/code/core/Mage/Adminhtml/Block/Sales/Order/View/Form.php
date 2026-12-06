@@ -13,7 +13,7 @@ declare(strict_types=1);
 class Mage_Adminhtml_Block_Sales_Order_View_Form extends Mage_Adminhtml_Block_Template
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->setTemplate('sales/order/view/form.phtml');

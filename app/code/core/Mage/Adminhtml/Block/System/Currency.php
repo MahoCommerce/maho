@@ -11,7 +11,7 @@
 class Mage_Adminhtml_Block_System_Currency extends Mage_Adminhtml_Block_Template
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->setTemplate('system/currency/rates.phtml');
     }

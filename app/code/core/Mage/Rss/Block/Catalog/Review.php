@@ -22,7 +22,7 @@ class Mage_Rss_Block_Catalog_Review extends Mage_Rss_Block_Abstract
      * Initialize cache
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->setCacheTags([self::CACHE_TAG]);
         /*

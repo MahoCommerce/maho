@@ -69,11 +69,9 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_Create_Items extends Mage_Adminht
 
     /**
      * Retrieve invoice order
-     *
-     * @return Mage_Sales_Model_Order
      */
     #[\Override]
-    public function getOrder()
+    public function getOrder(): Mage_Sales_Model_Order
     {
         return $this->getInvoice()->getOrder();
     }

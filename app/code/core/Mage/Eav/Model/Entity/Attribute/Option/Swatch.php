@@ -16,7 +16,7 @@ declare(strict_types=1);
 class Mage_Eav_Model_Entity_Attribute_Option_Swatch extends Mage_Core_Model_Abstract
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('eav/entity_attribute_option_swatch');
     }

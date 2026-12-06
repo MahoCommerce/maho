@@ -26,7 +26,7 @@ class Mage_Customer_Block_Form_Attributes extends Mage_Core_Block_Template
     protected ?Mage_Customer_Model_Form $form = null;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->setTemplate('customer/form/attributes.phtml');

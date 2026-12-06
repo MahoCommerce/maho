@@ -121,7 +121,7 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
      * Set resource model and Id field name
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->_init('salesrule/rule');

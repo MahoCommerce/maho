@@ -11,7 +11,7 @@
 class Mage_Adminhtml_Block_Catalog_Product_Attribute_Set_Main extends Mage_Eav_Block_Adminhtml_Attribute_Set_Edit
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         Mage::helper('core/js')->addTranslateData([
             'All products of this set will be deleted! Type "confirm" to proceed.',

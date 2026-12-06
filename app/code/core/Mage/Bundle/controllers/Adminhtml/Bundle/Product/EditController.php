@@ -11,7 +11,7 @@
 class Mage_Bundle_Adminhtml_Bundle_Product_EditController extends Mage_Adminhtml_Catalog_ProductController
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->setUsedModuleName('Mage_Bundle');
     }

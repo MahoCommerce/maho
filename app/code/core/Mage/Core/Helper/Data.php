@@ -736,10 +736,9 @@ XML;
      *
      * @param string $encodedValue
      * @param bool $associative When true, JSON objects will be returned as associative arrays
-     * @return mixed
      * @throws JsonException
      */
-    public function jsonDecode($encodedValue, $associative = true)
+    public function jsonDecode($encodedValue, $associative = true): mixed
     {
         $encodedValue = match ($encodedValue) {
             null => 'null',

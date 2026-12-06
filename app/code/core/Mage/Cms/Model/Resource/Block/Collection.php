@@ -19,7 +19,7 @@ class Mage_Cms_Model_Resource_Block_Collection extends Mage_Core_Model_Resource_
      * Define resource model
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('cms/block');
         $this->_map['fields']['store'] = 'store_table.store_id';

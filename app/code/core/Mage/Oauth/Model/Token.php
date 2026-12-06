@@ -42,7 +42,7 @@ class Mage_Oauth_Model_Token extends Mage_Core_Model_Abstract
      * Initialize resource model
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('oauth/token');
     }

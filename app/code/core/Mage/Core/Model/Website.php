@@ -124,7 +124,7 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
      * init model
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('core/website');
     }

@@ -82,7 +82,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Alerts_Stock extends Mage_Ad
     }
 
     #[\Override]
-    public function getGridUrl()
+    public function getGridUrl(): string
     {
         $productId = $this->getRequest()->getParam('id');
         $storeId   = $this->getRequest()->getParam('store', 0);

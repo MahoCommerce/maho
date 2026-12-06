@@ -16,7 +16,7 @@ class Mage_Sales_Block_Order_Info extends Mage_Core_Block_Template
     protected array $_links = [];
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->setTemplate('sales/order/info.phtml');

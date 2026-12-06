@@ -156,7 +156,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * Initialize customer model
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('customer/customer');
     }

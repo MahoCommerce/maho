@@ -25,7 +25,7 @@ class Mage_Sales_Model_Resource_Order_Shipment_Grid_Collection extends Mage_Sale
     protected $_eventObject    = 'order_shipment_grid_collection';
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->setMainTable('sales/shipment_grid');

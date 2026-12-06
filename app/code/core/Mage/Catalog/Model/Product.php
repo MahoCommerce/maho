@@ -380,10 +380,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Get product price through type instance
-     *
-     * @return float|null
      */
-    public function getPrice()
+    public function getPrice(): ?float
     {
         if ($this->_calculatePrice || !$this->getData('price')) {
             return $this->getPriceModel()->getPrice($this);
@@ -946,7 +944,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      *
      * @return float
      */
-    public function getMinimalPrice()
+    public function getMinimalPrice(): mixed
     {
         return max($this->_getData('minimal_price'), 0);
     }

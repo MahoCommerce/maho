@@ -19,7 +19,7 @@ class Mage_Adminhtml_Block_Api_Roles extends Mage_Adminhtml_Block_Template
         $this->setTemplate('api/roles.phtml');
     }
 
-    public function getAddNewUrl()
+    public function getAddNewUrl(): string
     {
         return $this->getUrl('*/*/editrole');
     }

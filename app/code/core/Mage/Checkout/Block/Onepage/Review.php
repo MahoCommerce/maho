@@ -11,7 +11,7 @@
 class Mage_Checkout_Block_Onepage_Review extends Mage_Checkout_Block_Onepage_Abstract
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->getCheckout()->setStepData('review', [
             'label'     => Mage::helper('checkout')->__('Order Review'),

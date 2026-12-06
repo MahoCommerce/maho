@@ -26,7 +26,7 @@ class Mage_Customer_Model_Address extends Mage_Customer_Model_Address_Abstract
     protected ?Mage_Customer_Model_Customer $_customer = null;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('customer/address');
     }

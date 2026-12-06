@@ -11,7 +11,7 @@
 class Mage_Checkout_Block_Onepage_Shipping_Method extends Mage_Checkout_Block_Onepage_Abstract
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->getCheckout()->setStepData('shipping_method', [
             'label'     => Mage::helper('checkout')->__('Shipping Method'),

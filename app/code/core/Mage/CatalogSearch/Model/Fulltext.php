@@ -25,7 +25,7 @@ class Mage_CatalogSearch_Model_Fulltext extends Mage_Core_Model_Abstract
     public const string XML_PATH_CATALOG_SEARCH_BOOST_SKU  = 'catalog/search/boost_sku_matches';
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('catalogsearch/fulltext');
     }

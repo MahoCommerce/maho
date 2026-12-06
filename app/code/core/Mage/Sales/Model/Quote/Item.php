@@ -75,7 +75,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
     protected $_errorInfos = null;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('sales/quote_item');
         $this->_errorInfos = Mage::getModel('sales/status_list');

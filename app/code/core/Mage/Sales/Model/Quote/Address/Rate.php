@@ -20,7 +20,7 @@ class Mage_Sales_Model_Quote_Address_Rate extends Mage_Shipping_Model_Rate_Abstr
     protected ?\Mage_Sales_Model_Quote_Address $_address = null;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('sales/quote_address_rate');
     }

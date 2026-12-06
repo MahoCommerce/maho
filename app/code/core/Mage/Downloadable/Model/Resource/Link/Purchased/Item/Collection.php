@@ -19,7 +19,7 @@ class Mage_Downloadable_Model_Resource_Link_Purchased_Item_Collection extends Ma
      * Init resource model
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('downloadable/link_purchased_item');
     }

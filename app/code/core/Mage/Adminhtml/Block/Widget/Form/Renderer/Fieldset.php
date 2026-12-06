@@ -15,7 +15,7 @@ class Mage_Adminhtml_Block_Widget_Form_Renderer_Fieldset extends Mage_Adminhtml_
     protected ?\Maho\Data\Form\Element\AbstractElement $_element = null;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->setTemplate('widget/form/renderer/fieldset.phtml');
     }

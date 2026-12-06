@@ -63,7 +63,7 @@ class Mage_Eav_Block_Adminhtml_Attribute_Edit extends Mage_Adminhtml_Block_Widge
     }
 
     #[\Override]
-    public function getFormActionUrl()
+    public function getFormActionUrl(): string
     {
         return $this->getUrl('*/*/save', ['_current' => true, 'back' => null]);
     }

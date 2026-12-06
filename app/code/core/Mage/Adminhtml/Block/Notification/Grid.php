@@ -13,7 +13,7 @@ use Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract as MassAction;
 class Mage_Adminhtml_Block_Notification_Grid extends Mage_Adminhtml_Block_Widget_Grid
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->setSaveParametersInSession(true);
         $this->setId('notificationGrid');

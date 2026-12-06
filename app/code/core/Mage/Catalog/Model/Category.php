@@ -123,7 +123,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
      * Initialize resource mode
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('catalog/category');
     }

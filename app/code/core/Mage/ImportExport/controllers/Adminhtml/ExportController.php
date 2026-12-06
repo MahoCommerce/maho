@@ -23,7 +23,7 @@ class Mage_ImportExport_Adminhtml_ExportController extends Mage_Adminhtml_Contro
      * Custom constructor.
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         // Define module dependent translate
         $this->setUsedModuleName('Mage_ImportExport');

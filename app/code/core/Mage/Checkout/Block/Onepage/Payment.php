@@ -11,7 +11,7 @@
 class Mage_Checkout_Block_Onepage_Payment extends Mage_Checkout_Block_Onepage_Abstract
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->getCheckout()->setStepData('payment', [
             'label'     => $this->__('Payment Information'),

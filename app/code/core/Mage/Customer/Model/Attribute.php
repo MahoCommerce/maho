@@ -44,7 +44,7 @@ class Mage_Customer_Model_Attribute extends Mage_Eav_Model_Attribute
      * Init resource model
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('customer/attribute');
     }

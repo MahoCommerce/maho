@@ -145,7 +145,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
      * Sets necessary data
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         if ($this->getConfigData('content_type') == self::DHL_CONTENT_TYPE_DOC) {
             $this->_freeMethod = 'free_method_doc';

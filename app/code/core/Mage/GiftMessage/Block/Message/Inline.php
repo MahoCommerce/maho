@@ -22,7 +22,7 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
     protected ?Mage_GiftMessage_Model_Message $_giftMessage = null;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->setTemplate('giftmessage/inline.phtml');

@@ -19,7 +19,7 @@ class Mage_Tax_Model_Resource_Calculation_Rate_Collection extends Mage_Core_Mode
     public const int TAX_RULES_CHUNK_SIZE = 1000;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('tax/calculation_rate');
     }

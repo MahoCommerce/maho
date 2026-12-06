@@ -50,7 +50,7 @@ class Mage_CatalogSearch_Model_Advanced extends Mage_Core_Model_Abstract
     protected $_productCollection;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_getEngine();
         $this->_init('catalogsearch/advanced');

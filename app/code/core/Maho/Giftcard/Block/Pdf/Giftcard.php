@@ -22,7 +22,7 @@ class Maho_Giftcard_Block_Pdf_Giftcard extends Mage_Core_Block_Pdf
     protected ?string $_originalTheme = null;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->setTemplate('maho/giftcard/pdf/giftcard.phtml');

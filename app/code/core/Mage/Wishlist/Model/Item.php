@@ -78,7 +78,7 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
     protected ?bool $_flagOptionsSaved = null;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_cacheTag = 'wishlist_item';
         $this->_init('wishlist/item');

@@ -13,7 +13,7 @@ class Mage_Adminhtml_Catalog_Product_Action_AttributeController extends Mage_Adm
     public const string ADMIN_RESOURCE = 'catalog/update_attributes';
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         // Define module dependent translate
         $this->setUsedModuleName('Mage_Catalog');

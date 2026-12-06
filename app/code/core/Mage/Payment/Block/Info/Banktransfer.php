@@ -20,7 +20,7 @@ class Mage_Payment_Block_Info_Banktransfer extends Mage_Payment_Block_Info
     protected $_instructions;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->setTemplate('payment/info/banktransfer.phtml');

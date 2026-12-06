@@ -45,7 +45,7 @@ class Mage_Api2_Model_Acl_Global_Role extends Mage_Core_Model_Abstract
     protected $_permissionModel;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('api2/acl_global_role');
     }

@@ -29,7 +29,7 @@ class Mage_SalesRule_Model_Coupon extends Mage_Core_Model_Abstract
     protected $_rule;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->_init('salesrule/coupon');

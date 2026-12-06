@@ -58,7 +58,7 @@ class Mage_Customer_Model_Group extends Mage_Core_Model_Abstract
     protected static array $_taxClassIds = [];
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('customer/group');
     }

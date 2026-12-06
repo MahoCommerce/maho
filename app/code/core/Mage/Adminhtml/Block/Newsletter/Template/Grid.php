@@ -20,7 +20,7 @@ class Mage_Adminhtml_Block_Newsletter_Template_Grid extends Mage_Adminhtml_Block
     }
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->setEmptyText(Mage::helper('newsletter')->__('No Templates Found'));
     }

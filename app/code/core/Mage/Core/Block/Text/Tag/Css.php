@@ -13,7 +13,7 @@ declare(strict_types=1);
 class Mage_Core_Block_Text_Tag_Css extends Mage_Core_Block_Text_Tag
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->setTagName('link');

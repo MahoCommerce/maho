@@ -42,7 +42,7 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
     public const int MAX_DETAIL_LENGTH = 65535;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('review/review');
     }

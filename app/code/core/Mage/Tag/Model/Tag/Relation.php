@@ -30,7 +30,7 @@ class Mage_Tag_Model_Tag_Relation extends Mage_Core_Model_Abstract
     public const string ENTITY = 'tag_relation';
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('tag/tag_relation');
     }

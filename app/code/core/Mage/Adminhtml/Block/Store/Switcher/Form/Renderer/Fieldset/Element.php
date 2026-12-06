@@ -21,7 +21,7 @@ class Mage_Adminhtml_Block_Store_Switcher_Form_Renderer_Fieldset_Element extends
     protected $_element;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->setTemplate('store/switcher/form/renderer/fieldset/element.phtml');
     }

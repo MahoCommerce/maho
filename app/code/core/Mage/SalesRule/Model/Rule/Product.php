@@ -13,7 +13,7 @@ declare(strict_types=1);
 class Mage_SalesRule_Model_Rule_Product extends Mage_Core_Model_Abstract
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->_init('salesrule/rule_product');

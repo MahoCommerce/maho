@@ -26,7 +26,7 @@ class Mage_Sales_Model_Resource_Order_Creditmemo_Comment_Collection extends Mage
     protected $_eventObject    = 'order_creditmemo_comment_collection';
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->_init('sales/order_creditmemo_comment');

@@ -13,10 +13,8 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_View_Comments extends Mage_Adminh
 {
     /**
      * Retrieve invoice order
-     *
-     * @return Mage_Sales_Model_Order
      */
-    public function getOrder()
+    public function getOrder(): Mage_Sales_Model_Order
     {
         return $this->getInvoice()->getOrder();
     }

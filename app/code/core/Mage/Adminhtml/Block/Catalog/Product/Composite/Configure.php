@@ -18,7 +18,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Composite_Configure extends Mage_Admi
      * Set template
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->setTemplate('catalog/product/composite/configure.phtml');
     }
