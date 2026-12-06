@@ -151,45 +151,9 @@ class Mage_Shipping_Model_Shipping
             if (!$result instanceof Mage_Shipping_Model_Rate_Result_Error) {
                 if ($carrier->getConfigData('shipment_requesttype')) {
                     $packages = $this->composePackagesForCarrier($carrier, $request);
-<<<<<<< HEAD
-                    if (!empty($packages)) {
-                        $sumResults = [];
-                        foreach ($packages as $weight => $packageCount) {
-                            //clone carrier for multi-requests
-                            $carrierObj = clone $carrier;
-                            $request->setPackageWeight($weight);
-                            $result = $carrierObj->collectRates($request);
-                            if (!$result) {
-                                return $this;
-                            }
-                            $result->updateRatePrice($packageCount);
-                            $sumResults[] = $result;
-                        }
-                        if (count($sumResults) > 1) {
-                            $result = [];
-                            foreach ($sumResults as $res) {
-                                if (empty($result)) {
-                                    $result = $res;
-                                    continue;
-                                }
-                                foreach ($res->getAllRates() as $method) {
-                                    foreach ($result->getAllRates() as $resultMethod) {
-                                        if ($method->getMethod() == $resultMethod->getMethod()) {
-                                            $resultMethod->setPrice($method->getPrice() + $resultMethod->getPrice());
-                                            continue;
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    } else {
-                        $result = $carrier->collectRates($request);
-                    }
-=======
                     $result = empty($packages)
                         ? $carrier->collectRates($request)
                         : $this->collectPackageRates($carrier, $request, $packages);
->>>>>>> a3474408 (Fixed checkout shipping estimates for fractional quantities and split shipments (#2005))
                 } else {
                     $result = $carrier->collectRates($request);
                 }

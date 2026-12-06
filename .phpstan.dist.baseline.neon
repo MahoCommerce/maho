@@ -12727,12 +12727,6 @@ parameters:
 			path: app/code/core/Mage/Shipping/Model/Carrier/Abstract.php
 
 		-
-			rawMessage: 'Property Mage_Shipping_Model_Carrier_Abstract::$_numBoxes (int) does not accept float.'
-			identifier: assign.propertyType
-			count: 1
-			path: app/code/core/Mage/Shipping/Model/Carrier/Abstract.php
-
-		-
 			rawMessage: 'Method Mage_Shipping_Model_Carrier_Freeshipping::_updateFreeMethodQuote() has no return type specified.'
 			identifier: missingType.return
 			count: 1
