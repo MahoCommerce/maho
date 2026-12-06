@@ -24,10 +24,8 @@ abstract class Mage_Checkout_Block_Onepage_Abstract extends Mage_Core_Block_Temp
 
     /**
      * Get logged in customer
-     *
-     * @return Mage_Customer_Model_Customer
      */
-    public function getCustomer()
+    public function getCustomer(): Mage_Customer_Model_Customer
     {
         if (empty($this->_customer)) {
             $this->_customer = Mage::getSingleton('customer/session')->getCustomer();
@@ -99,9 +97,8 @@ abstract class Mage_Checkout_Block_Onepage_Abstract extends Mage_Core_Block_Temp
     /* */
     /**
      * @param string $type
-     * @return string
      */
-    public function getAddressesHtmlSelect($type)
+    public function getAddressesHtmlSelect($type): string
     {
         if ($this->isCustomerLoggedIn()) {
             $options = [];
@@ -141,10 +138,9 @@ abstract class Mage_Checkout_Block_Onepage_Abstract extends Mage_Core_Block_Temp
 
     /**
      * @param string $type Address type ('billing' or 'shipping')
-     * @return string
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getCountryHtmlSelect($type)
+    public function getCountryHtmlSelect($type): string
     {
         return Mage::getBlockSingleton('directory/data')->getCountryHtmlSelect(
             $this->getAddress()->getCountryId(),
@@ -157,9 +153,8 @@ abstract class Mage_Checkout_Block_Onepage_Abstract extends Mage_Core_Block_Temp
 
     /**
      * @param string $type
-     * @return string
      */
-    public function getRegionHtmlSelect($type)
+    public function getRegionHtmlSelect($type): string
     {
         $select = $this->getLayout()->createBlock('core/html_select')
             ->setName($type . '[region]')

@@ -22,15 +22,13 @@ class Mage_Sales_Model_Order_Status_History extends Mage_Sales_Model_Abstract
 
     /**
      * Order instance
-     *
-     * @var Mage_Sales_Model_Order
      */
-    protected $_order;
+    protected ?Mage_Sales_Model_Order $_order = null;
 
     #[\Override]
-    protected $_eventPrefix = 'sales_order_status_history';
+    protected string $_eventPrefix = 'sales_order_status_history';
     #[\Override]
-    protected $_eventObject = 'status_history';
+    protected string $_eventObject = 'status_history';
 
     #[\Override]
     protected function _construct(): void
@@ -65,7 +63,7 @@ class Mage_Sales_Model_Order_Status_History extends Mage_Sales_Model_Abstract
      * @param  mixed $flag OPTIONAL (notification is not applicable by default)
      * @return $this
      */
-    public function setIsCustomerNotified($flag = null)
+    public function setIsCustomerNotified($flag = null): static
     {
         $flag ??= self::CUSTOMER_NOTIFICATION_NOT_APPLICABLE;
 
@@ -92,10 +90,8 @@ class Mage_Sales_Model_Order_Status_History extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve status label
-     *
-     * @return string
      */
-    public function getStatusLabel()
+    public function getStatusLabel(): string
     {
         if ($this->getOrder()) {
             return $this->getOrder()->getConfig()->getStatusLabel($this->getStatus());

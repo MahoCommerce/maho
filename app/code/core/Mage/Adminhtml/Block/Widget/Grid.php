@@ -34,10 +34,8 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Collection object
-     *
-     * @var \Maho\Data\Collection|null
      */
-    protected $_collection = null;
+    protected ?\Maho\Data\Collection $_collection = null;
 
     /**
      * Page and sorting var names
@@ -48,25 +46,13 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     protected string $_varNameDir = 'dir';
     protected string $_varNameFilter = 'filter';
 
-    /**
-     * @var int
-     */
-    protected $_defaultLimit    = 20;
+    protected int $_defaultLimit    = 20;
 
-    /**
-     * @var int
-     */
-    protected $_defaultPage     = 1;
+    protected int $_defaultPage     = 1;
 
-    /**
-     * @var string|false
-     */
-    protected $_defaultSort     = false;
+    protected string|false $_defaultSort     = false;
 
-    /**
-     * @var string
-     */
-    protected $_defaultDir      = 'DESC';
+    protected string $_defaultDir      = 'DESC';
 
     /**
      * @var array<string, int|string>
@@ -79,78 +65,55 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Export flag
-     *
-     * @var bool
      */
-    protected $_isExport = false;
+    protected bool $_isExport = false;
 
     /**
      * Empty grid text
-     *
-     * @var string|null
      */
-    protected $_emptyText;
+    protected ?string $_emptyText = null;
 
     /**
      * Empty grid text CSS class
-     *
-     * @var string|null
      */
-    protected $_emptyTextCss = 'a-center';
+    protected ?string $_emptyTextCss = 'a-center';
 
     /**
      * Pager visibility
-     *
-     * @var bool
      */
-    protected $_pagerVisibility = true;
+    protected bool $_pagerVisibility = true;
 
     /**
      * Column headers visibility
-     *
-     * @var bool
      */
-    protected $_headersVisibility = true;
+    protected bool $_headersVisibility = true;
 
     /**
      * Filter visibility
-     *
-     * @var bool
      */
-    protected $_filterVisibility = true;
+    protected bool $_filterVisibility = true;
 
     /**
      * Massage block visibility
-     *
-     * @var bool
      */
-    protected $_messageBlockVisibility = false;
+    protected bool $_messageBlockVisibility = false;
 
-    /**
-     * @var bool
-     */
-    protected $_saveParametersInSession = false;
+    protected bool $_saveParametersInSession = false;
 
     /**
      * Count totals
-     *
-     * @var bool
      */
-    protected $_countTotals = false;
+    protected bool $_countTotals = false;
 
     /**
      * Count subtotals
-     *
-     * @var bool
      */
-    protected $_countSubTotals = false;
+    protected bool $_countSubTotals = false;
 
     /**
      * Totals
-     *
-     * @var \Maho\DataObject
      */
-    protected $_varTotals;
+    protected ?\Maho\DataObject $_varTotals = null;
 
     /**
      * @var array<array-key, \Maho\DataObject>
@@ -164,31 +127,23 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Rows per page for import
-     *
-     * @var int
      */
-    protected $_exportPageSize = 1000;
+    protected int $_exportPageSize = 1000;
 
     /**
      * Massaction row id field
-     *
-     * @var string
      */
-    protected $_massactionIdField = null;
+    protected ?string $_massactionIdField = null;
 
     /**
      * Massaction row id filter
-     *
-     * @var string
      */
-    protected $_massactionIdFilter = null;
+    protected ?string $_massactionIdFilter = null;
 
     /**
      * Massaction block name
-     *
-     * @var string
      */
-    protected $_massactionBlockName = 'adminhtml/widget_grid_massaction';
+    protected string $_massactionBlockName = 'adminhtml/widget_grid_massaction';
 
     /**
      * @var list<\Maho\DataObject>
@@ -211,10 +166,8 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Label for empty cell
-     *
-     * @var string
      */
-    protected $_emptyCellLabel = '';
+    protected string $_emptyCellLabel = '';
 
     /**
      * @var array{index: array<string, array<string, GridColumnSetting>>, type: array<string, array<string, GridColumnSetting>>}|null
@@ -269,26 +222,17 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
         return parent::_prepareLayout();
     }
 
-    /**
-     * @return string
-     */
-    public function getExportButtonHtml()
+    public function getExportButtonHtml(): string
     {
         return $this->getChildHtml('export_button');
     }
 
-    /**
-     * @return string
-     */
-    public function getResetFilterButtonHtml()
+    public function getResetFilterButtonHtml(): string
     {
         return $this->getChildHtml('reset_filter_button');
     }
 
-    /**
-     * @return string
-     */
-    public function getSearchButtonHtml()
+    public function getSearchButtonHtml(): string
     {
         return $this->getChildHtml('search_button');
     }
@@ -499,7 +443,7 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
      * @param   string $columnId
      * @return  Mage_Adminhtml_Block_Widget_Grid_Column|false
      */
-    public function getColumn($columnId)
+    public function getColumn($columnId): Mage_Adminhtml_Block_Widget_Grid_Column|false
     {
         if (!empty($this->_columns[$columnId])) {
             return $this->_columns[$columnId];
@@ -861,10 +805,8 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Return visibility of column headers
-     *
-     * @return bool
      */
-    public function getHeadersVisibility()
+    public function getHeadersVisibility(): bool
     {
         return $this->_headersVisibility;
     }
@@ -881,10 +823,8 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Return visibility of pager
-     *
-     * @return bool
      */
-    public function getPagerVisibility()
+    public function getPagerVisibility(): bool
     {
         return $this->_pagerVisibility;
     }
@@ -901,10 +841,8 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Return visibility of filter
-     *
-     * @return bool
      */
-    public function getFilterVisibility()
+    public function getFilterVisibility(): bool
     {
         return $this->_filterVisibility;
     }
@@ -921,10 +859,8 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Return visibility of filter
-     *
-     * @return bool
      */
-    public function getMessageBlockVisibility()
+    public function getMessageBlockVisibility(): bool
     {
         return $this->_messageBlockVisibility;
     }
@@ -991,11 +927,9 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     /**
      * Add new export type to grid
      *
-     * @param   string $url
-     * @param   string $label
      * @return  $this
      */
-    public function addExportType($url, $label): static
+    public function addExportType(string $url, string $label): static
     {
         $this->_exportTypes[] = new \Maho\DataObject(
             [
@@ -1020,10 +954,9 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
      * Returns url for RSS
      * Can be overloaded in descendant classes to perform custom changes to url passed to addRssList()
      *
-     * @param string $url
      * @throws Mage_Core_Model_Store_Exception
      */
-    protected function _getRssUrl($url): string
+    protected function _getRssUrl(string $url): string
     {
         $urlModel = Mage::getModel('core/url');
         if (Mage::app()->getStore()->getStoreInUrl()) {
@@ -1036,12 +969,10 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     /**
      * Add new rss list to grid
      *
-     * @param string $url
-     * @param string $label
      * @return  $this
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function addRssList($url, $label): static
+    public function addRssList(string $url, string $label): static
     {
         $this->_rssLists[] = new \Maho\DataObject(
             [
@@ -1054,10 +985,8 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Retrieve grid HTML
-     *
-     * @return string
      */
-    public function getHtml()
+    public function getHtml(): string
     {
         return $this->toHtml();
     }
@@ -1327,7 +1256,7 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
      *
      * @param \Maho\Convert\Parser\Xml\Excel $parser
      */
-    protected function _exportExcelItem(\Maho\DataObject $item, \Maho\Io\File $adapter, $parser = null): void
+    protected function _exportExcelItem(\Maho\DataObject $item, \Maho\Io\File $adapter, ?\Maho\Convert\Parser\Xml\Excel $parser = null): void
     {
         $parser ??= new \Maho\Convert\Parser\Xml\Excel();
 
@@ -1583,10 +1512,8 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Retrieve massaction block name
-     *
-     * @return string
      */
-    public function getMassactionBlockName()
+    public function getMassactionBlockName(): string
     {
         return $this->_massactionBlockName;
     }
@@ -1613,10 +1540,7 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
         return $this->getChild('massaction');
     }
 
-    /**
-     * @return string
-     */
-    public function getMassactionBlockHtml()
+    public function getMassactionBlockHtml(): string
     {
         return $this->getChildHtml('massaction');
     }
@@ -1717,10 +1641,8 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Return count subtotals
-     *
-     * @return bool
      */
-    public function getCountSubTotals()
+    public function getCountSubTotals(): bool
     {
         return $this->_countSubTotals;
     }
@@ -1740,9 +1662,8 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
      * Retrieve subtotal item
      *
      * @param \Maho\DataObject $item
-     * @return \Maho\DataObject|string
      */
-    public function getSubTotalItem($item)
+    public function getSubTotalItem($item): \Maho\DataObject|string
     {
         foreach ($this->_subtotals as $subtotalItem) {
             foreach ($this->_groupedColumn as $groupedColumn) {
@@ -1872,10 +1793,8 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Retrieve label for empty cell
-     *
-     * @return string
      */
-    public function getEmptyCellLabel()
+    public function getEmptyCellLabel(): string
     {
         return $this->_emptyCellLabel;
     }

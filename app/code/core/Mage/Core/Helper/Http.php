@@ -13,7 +13,7 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
     public const string XML_NODE_REMOTE_ADDR_HEADERS  = 'global/remote_addr_headers';
 
     #[\Override]
-    protected $_moduleName = 'Mage_Core';
+    protected ?string $_moduleName = 'Mage_Core';
 
     /**
      * Remote address cache
@@ -165,9 +165,8 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
      * Retrieve HTTP HOST
      *
      * @param bool $clean clean non UTF-8 characters
-     * @return string
      */
-    public function getHttpHost(bool $clean = true)
+    public function getHttpHost(bool $clean = true): string
     {
         return $this->_getHttpCleanValue('HTTP_HOST', $clean);
     }
@@ -176,9 +175,8 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
      * Retrieve HTTP USER AGENT
      *
      * @param bool $clean clean non UTF-8 characters
-     * @return string
      */
-    public function getHttpUserAgent(bool $clean = true)
+    public function getHttpUserAgent(bool $clean = true): string
     {
         return $this->_getHttpCleanValue('HTTP_USER_AGENT', $clean);
     }
@@ -187,9 +185,8 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
      * Retrieve HTTP ACCEPT LANGUAGE
      *
      * @param bool $clean clean non UTF-8 characters
-     * @return string
      */
-    public function getHttpAcceptLanguage(bool $clean = true)
+    public function getHttpAcceptLanguage(bool $clean = true): string
     {
         return $this->_getHttpCleanValue('HTTP_ACCEPT_LANGUAGE', $clean);
     }
@@ -198,9 +195,8 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
      * Retrieve HTTP ACCEPT CHARSET
      *
      * @param bool $clean clean non UTF-8 characters
-     * @return string
      */
-    public function getHttpAcceptCharset(bool $clean = true)
+    public function getHttpAcceptCharset(bool $clean = true): string
     {
         return $this->_getHttpCleanValue('HTTP_ACCEPT_CHARSET', $clean);
     }
@@ -209,9 +205,8 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
      * Retrieve HTTP REFERER
      *
      * @param bool $clean clean non UTF-8 characters
-     * @return string
      */
-    public function getHttpReferer(bool $clean = true)
+    public function getHttpReferer(bool $clean = true): string
     {
         return $this->_getHttpCleanValue('HTTP_REFERER', $clean);
     }

@@ -15,17 +15,11 @@ declare(strict_types=1);
  */
 class Mage_Sales_Model_Resource_Order_Creditmemo_Comment_Collection extends Mage_Sales_Model_Resource_Order_Comment_Collection_Abstract
 {
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_eventPrefix    = 'sales_order_creditmemo_comment_collection';
+    protected string $_eventPrefix    = 'sales_order_creditmemo_comment_collection';
 
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_eventObject    = 'order_creditmemo_comment_collection';
+    protected string $_eventObject    = 'order_creditmemo_comment_collection';
 
     #[\Override]
     protected function _construct(): void
@@ -39,7 +33,7 @@ class Mage_Sales_Model_Resource_Order_Creditmemo_Comment_Collection extends Mage
      *
      * @return $this
      */
-    public function setCreditmemoFilter(int $creditmemoId)
+    public function setCreditmemoFilter(int $creditmemoId): static
     {
         return $this->setParentFilter($creditmemoId);
     }

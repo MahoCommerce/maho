@@ -15,10 +15,8 @@ class Mage_CatalogInventory_Model_Resource_Stock extends Mage_Core_Model_Resourc
 {
     /**
      * Is initialized configuration flag
-     *
-     * @var bool
      */
-    protected $_isConfig;
+    protected ?bool $_isConfig = null;
 
     /**
      * Manage Stock flag
@@ -57,10 +55,8 @@ class Mage_CatalogInventory_Model_Resource_Stock extends Mage_Core_Model_Resourc
 
     /**
      * Catalog Inventory Stock instance
-     *
-     * @var Mage_CatalogInventory_Model_Stock
      */
-    protected $_stock;
+    protected ?Mage_CatalogInventory_Model_Stock $_stock = null;
 
     #[\Override]
     protected function _construct(): void

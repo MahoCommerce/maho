@@ -22,61 +22,45 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
 {
     /**
      * Product is composite
-     *
-     * @var bool
      */
     #[\Override]
-    protected $_isComposite = true;
+    protected bool $_isComposite = true;
 
     /**
      * Cache key for Options Collection
-     *
-     * @var string
      */
-    protected $_keyOptionsCollection        = '_cache_instance_options_collection';
+    protected string $_keyOptionsCollection        = '_cache_instance_options_collection';
 
     /**
      * Cache key for Selections Collection
-     *
-     * @var string
      */
-    protected $_keySelectionsCollection     = '_cache_instance_selections_collection';
+    protected string $_keySelectionsCollection     = '_cache_instance_selections_collection';
 
     /**
      * Cache key for used Selections
-     *
-     * @var string
      */
-    protected $_keyUsedSelections           = '_cache_instance_used_selections';
+    protected string $_keyUsedSelections           = '_cache_instance_used_selections';
 
     /**
      * Cache key for used selections ids
-     *
-     * @var string
      */
-    protected $_keyUsedSelectionsIds        = '_cache_instance_used_selections_ids';
+    protected string $_keyUsedSelectionsIds        = '_cache_instance_used_selections_ids';
 
     /**
      * Cache key for used options
-     *
-     * @var string
      */
-    protected $_keyUsedOptions              = '_cache_instance_used_options';
+    protected string $_keyUsedOptions              = '_cache_instance_used_options';
 
     /**
      * Cache key for used options ids
-     *
-     * @var string
      */
-    protected $_keyUsedOptionsIds           = '_cache_instance_used_options_ids';
+    protected string $_keyUsedOptionsIds           = '_cache_instance_used_options_ids';
 
     /**
      * Product is configurable
-     *
-     * @var bool
      */
     #[\Override]
-    protected $_canConfigure                = true;
+    protected bool $_canConfigure                = true;
 
     /**
      * Return relation info about used products
@@ -121,11 +105,9 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
 
     /**
      * Return product sku based on sku_type attribute
-     *
-     * @return string
      */
     #[\Override]
-    public function getSku(?Mage_Catalog_Model_Product $product = null)
+    public function getSku(?Mage_Catalog_Model_Product $product = null): string
     {
         $sku = parent::getSku($product);
 
@@ -573,7 +555,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     /**
      * Checking if we can sale this bundle
      *
-     * @param Mage_Catalog_Model_Product $product
+     * @param Mage_Catalog_Model_Product|null $product
      */
     #[\Override]
     public function isSalable($product = null): bool
@@ -812,11 +794,9 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
 
     /**
      * Retrieve message for specify option(s)
-     *
-     * @return string
      */
     #[\Override]
-    public function getSpecifyOptionMessage()
+    public function getSpecifyOptionMessage(): string
     {
         return Mage::helper('bundle')->__('Please specify product option(s).');
     }
@@ -829,7 +809,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
      */
     protected function hasManySelectionsInSingleChoiceOption(array $selectionOptionIds, Mage_Bundle_Model_Resource_Option_Collection $optionsCollection): bool
     {
-        return array_any(array_count_values($selectionOptionIds), fn($count, $optionId) => $count > 1 && !$optionsCollection->getItemById($optionId)?->isMultiSelection());
+        return array_any(array_count_values($selectionOptionIds), fn(int $count, int|string $optionId) => $count > 1 && !$optionsCollection->getItemById($optionId)?->isMultiSelection());
     }
 
     /**
@@ -984,7 +964,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     /**
      * Return true if product has options
      *
-     * @param Mage_Catalog_Model_Product $product
+     * @param Mage_Catalog_Model_Product|null $product
      */
     #[\Override]
     public function hasOptions($product = null): bool
@@ -1140,7 +1120,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     /**
      * Check if product can be configured
      *
-     * @param Mage_Catalog_Model_Product $product
+     * @param Mage_Catalog_Model_Product|null $product
      */
     #[\Override]
     public function canConfigure($product = null): bool
@@ -1154,7 +1134,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
      * Check if Minimum Advertise Price is enabled at least in one option
      *
      * @param Mage_Catalog_Model_Product $product
-     * @param int $visibility
+     * @param int|string|null $visibility
      */
     #[\Override]
     public function isMapEnabledInOptions($product, $visibility = null): null

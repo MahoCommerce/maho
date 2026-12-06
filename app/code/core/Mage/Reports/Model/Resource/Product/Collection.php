@@ -19,24 +19,18 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Product entity table name
-     *
-     * @var string
      */
-    protected $_productEntityTableName;
+    protected ?string $_productEntityTableName = null;
 
     /**
      * Product entity type identifier
-     *
-     * @var int
      */
-    protected $_productEntityTypeId;
+    protected ?int $_productEntityTypeId = null;
 
     /**
      * select count
-     *
-     * @var int
      */
-    protected $_selectCountSqlType               = 0;
+    protected int $_selectCountSqlType               = 0;
 
     /**
      * Init main class options
@@ -81,10 +75,9 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Set product entity table name
      *
-     * @param string $value
      * @return $this
      */
-    public function setProductEntityTableName($value): static
+    public function setProductEntityTableName(string $value): static
     {
         $this->_productEntityTableName = $value;
         return $this;

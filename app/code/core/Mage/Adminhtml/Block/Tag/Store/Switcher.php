@@ -10,11 +10,8 @@
 
 class Mage_Adminhtml_Block_Tag_Store_Switcher extends Mage_Adminhtml_Block_Store_Switcher
 {
-    /**
-     * @var bool
-     */
     #[\Override]
-    protected $_hasDefaultOption = false;
+    protected bool $_hasDefaultOption = false;
 
     /**
      * Set overridden params

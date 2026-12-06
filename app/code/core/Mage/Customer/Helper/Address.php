@@ -20,7 +20,7 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
     public const string XML_PATH_VAT_FRONTEND_VISIBILITY          = 'customer/create_account/vat_frontend_visibility';
 
     #[\Override]
-    protected $_moduleName = 'Mage_Customer';
+    protected ?string $_moduleName = 'Mage_Customer';
 
     /**
      * Array of Customer Address Attributes
@@ -85,10 +85,8 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
 
     /**
      * Return Number of Lines in a Street Address for store
-     *
-     * @return int
      */
-    public function getStreetLines(Mage_Core_Model_Store|int|string|null $store = null)
+    public function getStreetLines(Mage_Core_Model_Store|int|string|null $store = null): int
     {
         $websiteId = Mage::app()->getStore($store)->getWebsiteId();
         if (!isset($this->_streetLines[$websiteId])) {
@@ -104,10 +102,7 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
         return $this->_streetLines[$websiteId];
     }
 
-    /**
-     * @return string
-     */
-    public function getFormat(string $code)
+    public function getFormat(string $code): string
     {
         $format = Mage::getSingleton('customer/address_config')->getFormatByCode($code);
         return $format->getRenderer() ? $format->getRenderer()->getFormat() : '';
@@ -226,7 +221,7 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
      *
      * @param Mage_Core_Model_Store|string|int $store
      */
-    public function isVatValidationEnabled($store = null): bool
+    public function isVatValidationEnabled(Mage_Core_Model_Store|string|int|null $store = null): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_VAT_VALIDATION_ENABLED, $store);
     }
@@ -244,17 +239,15 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
      *
      * @param Mage_Core_Model_Store|string|int $store
      */
-    public function getValidateOnEachTransaction($store = null): bool
+    public function getValidateOnEachTransaction(Mage_Core_Model_Store|string|int|null $store = null): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_VIV_ON_EACH_TRANSACTION, $store);
     }
 
     /**
      * Retrieve customer address type on which tax calculation must be based
-     *
-     * @param Mage_Core_Model_Store|string|int|null $store
      */
-    public function getTaxCalculationAddressType($store = null): string
+    public function getTaxCalculationAddressType(Mage_Core_Model_Store|string|int|null $store = null): string
     {
         return (string) Mage::getStoreConfig(self::XML_PATH_VIV_TAX_CALCULATION_ADDRESS_TYPE, $store);
     }

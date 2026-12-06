@@ -22,17 +22,13 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
 
     /**
      * Store id
-     *
-     * @var int|null
      */
-    protected $_storeId;
+    protected ?int $_storeId = null;
 
     /**
      * Website id
-     *
-     * @var int|null
      */
-    protected $_websiteId;
+    protected ?int $_websiteId = null;
     /**
      * Cache types which should be invalidated
      *
@@ -277,6 +273,6 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
         if (!is_array($result)) {
             return [];
         }
-        return array_filter($result, fn($value, $key) => is_string($key) && is_string($value), ARRAY_FILTER_USE_BOTH);
+        return array_filter($result, fn($value, int|string $key) => is_string($key) && is_string($value), ARRAY_FILTER_USE_BOTH);
     }
 }

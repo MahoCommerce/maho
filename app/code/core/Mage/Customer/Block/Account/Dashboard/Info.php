@@ -10,15 +10,9 @@
 
 class Mage_Customer_Block_Account_Dashboard_Info extends Mage_Core_Block_Template
 {
-    /**
-     * @var Mage_Newsletter_Model_Subscriber|null
-     */
-    private $_subscription;
+    private ?Mage_Newsletter_Model_Subscriber $_subscription = null;
 
-    /**
-     * @return Mage_Customer_Model_Customer
-     */
-    public function getCustomer()
+    public function getCustomer(): Mage_Customer_Model_Customer
     {
         return Mage::getSingleton('customer/session')->getCustomer();
     }
@@ -43,10 +37,8 @@ class Mage_Customer_Block_Account_Dashboard_Info extends Mage_Core_Block_Templat
 
     /**
      * Get Customer Subscription Object Information
-     *
-     * @return Mage_Newsletter_Model_Subscriber
      */
-    public function getSubscriptionObject()
+    public function getSubscriptionObject(): Mage_Newsletter_Model_Subscriber
     {
         $this->_subscription ??= Mage::getModel('newsletter/subscriber')->loadByCustomer(
             Mage::getSingleton('customer/session')->getCustomer(),
@@ -65,10 +57,8 @@ class Mage_Customer_Block_Account_Dashboard_Info extends Mage_Core_Block_Templat
 
     /**
      *  Newsletter module availability
-     *
-     *  @return bool
      */
-    public function isNewsletterEnabled()
+    public function isNewsletterEnabled(): bool
     {
         return $this->getLayout()->getBlockSingleton('customer/form_register')->isNewsletterEnabled();
     }

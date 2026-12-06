@@ -11,7 +11,7 @@
 class Mage_CurrencySymbol_Helper_Data extends Mage_Core_Helper_Data
 {
     #[\Override]
-    protected $_moduleName = 'Mage_CurrencySymbol';
+    protected ?string $_moduleName = 'Mage_CurrencySymbol';
 
     /**
      * Get currency display options

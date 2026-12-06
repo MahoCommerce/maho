@@ -13,7 +13,7 @@ declare(strict_types=1);
 class Mage_Sitemap_Helper_Data extends Mage_Core_Helper_Abstract
 {
     #[\Override]
-    protected $_moduleName = 'Mage_Sitemap';
+    protected ?string $_moduleName = 'Mage_Sitemap';
 
     /**
      * Mount path of the sitemap file that $requestPath names: the index file of a sitemap of any

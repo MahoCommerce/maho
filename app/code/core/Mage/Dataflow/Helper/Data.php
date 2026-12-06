@@ -13,7 +13,7 @@ declare(strict_types=1);
 class Mage_Dataflow_Helper_Data extends Mage_Core_Helper_Abstract
 {
     #[\Override]
-    protected $_moduleName = 'Mage_Dataflow';
+    protected ?string $_moduleName = 'Mage_Dataflow';
 
     /**
      * The mount and the folder on it for a profile path relative to the Maho root: var/export is

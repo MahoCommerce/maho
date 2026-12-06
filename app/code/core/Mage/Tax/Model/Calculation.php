@@ -93,16 +93,14 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      *
      * @var Mage_Customer_Model_Customer|false
      */
-    protected $_customer = null;
+    protected Mage_Customer_Model_Customer|false|null $_customer = null;
 
     protected ?int $_defaultCustomerTaxClass = null;
 
     /**
      * Tax helper
-     *
-     * @var Mage_Tax_Helper_Data
      */
-    protected $_taxHelper;
+    protected ?Mage_Tax_Helper_Data $_taxHelper = null;
 
     #[\Override]
     protected function _construct(): void
@@ -144,7 +142,7 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      *
      * @return Mage_Customer_Model_Customer|false
      */
-    public function getCustomer()
+    public function getCustomer(): Mage_Customer_Model_Customer|false
     {
         if ($this->_customer === null) {
             $session = Mage::getSingleton('customer/session');
@@ -259,10 +257,8 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
 
     /**
      * Get cache key value for specific tax rate request
-     *
-     * @param \Maho\DataObject $request
      */
-    protected function _getRequestCacheKey($request): string
+    protected function _getRequestCacheKey(\Maho\DataObject $request): string
     {
         $key = $request->getStore() ? $request->getStore()->getId() . '|' : '';
         $key .= $request->getProductClassId() . '|' . $request->getCustomerClassId() . '|'
@@ -277,9 +273,8 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      *
      * @param \Maho\DataObject $request
      * @param Mage_Core_Model_Store|null $store
-     * @return float
      */
-    public function getStoreRate($request, $store = null)
+    public function getStoreRate($request, $store = null): float
     {
         $storeRequest = $this->getRateOriginRequest($store)
             ->setProductClassId($request->getProductClassId());
@@ -293,9 +288,8 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      *
      * @param Mage_Sales_Model_Quote_Item_Abstract $item
      * @param null|Mage_Core_Model_Store $store
-     * @return float
      */
-    public function getStoreRateForItem($item, $store = null)
+    public function getStoreRateForItem($item, $store = null): float
     {
         $storeRequest = $this->getRateOriginRequest($store)
             ->setProductClassId($item->getProduct()->getTaxClassId());
@@ -580,13 +574,9 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      * Calculate rated tax abount based on price and tax rate.
      * If you are using price including tax $priceIncludeTax should be true.
      *
-     * @param   float $price
      * @param   float $taxRate
-     * @param   bool $priceIncludeTax
-     * @param   bool $round
-     * @return  float
      */
-    public function calcTaxAmount($price, $taxRate, $priceIncludeTax = false, $round = true)
+    public function calcTaxAmount(float $price, $taxRate, bool $priceIncludeTax = false, bool $round = true): float
     {
         $taxRate = $taxRate / 100;
 
@@ -605,11 +595,8 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
 
     /**
      * Truncate number to specified precision
-     *
-     * @param   float $price
-     * @param   int $precision
      */
-    public function truncate($price, $precision = 4): float
+    public function truncate(float $price, int $precision = 4): float
     {
         $exp = 10 ** $precision;
         $price = floor($price * $exp) / $exp;
@@ -618,11 +605,8 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
 
     /**
      * Round tax amount
-     *
-     * @param   float $price
-     * @return  float
      */
-    public function round($price)
+    public function round(float $price): float
     {
         return Mage::app()->getStore()->roundPrice($price);
     }

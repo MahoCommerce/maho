@@ -22,14 +22,12 @@ class Mage_Bundle_Model_Resource_Option_Collection extends Mage_Core_Model_Resou
      *
      * @var list<int|string>|null
      */
-    protected $_itemIds;
+    protected ?array $_itemIds = null;
 
     /**
      * True when selections a
-     *
-     * @var bool
      */
-    protected $_selectionsAppended   = false;
+    protected bool $_selectionsAppended   = false;
 
     /**
      * Init model and resource model
@@ -46,7 +44,7 @@ class Mage_Bundle_Model_Resource_Option_Collection extends Mage_Core_Model_Resou
      * @param int $storeId
      * @return $this
      */
-    public function joinValues($storeId): static
+    public function joinValues(?int $storeId): static
     {
         $this->getSelect()
             ->joinLeft(

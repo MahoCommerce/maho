@@ -19,10 +19,8 @@ class Mage_Catalog_Helper_Product_Url_Rewrite extends Mage_Core_Helper_Abstract 
 
     /**
      * Resource instance
-     *
-     * @var Mage_Core_Model_Resource
      */
-    protected $_resource;
+    protected ?Mage_Core_Model_Resource $_resource = null;
 
     /**
      * Initialize resource and connection instances
@@ -40,8 +38,8 @@ class Mage_Catalog_Helper_Product_Url_Rewrite extends Mage_Core_Helper_Abstract 
      * Prepare and return select
      *
      * @param list<int> $productIds
-     * @param int $categoryId
-     * @param int $storeId
+     * @param int|string $categoryId
+     * @param int|null $storeId
      */
     #[\Override]
     public function getTableSelect(array $productIds, $categoryId, $storeId): \Maho\Db\Select

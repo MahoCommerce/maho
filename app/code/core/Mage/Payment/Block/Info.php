@@ -19,10 +19,8 @@ class Mage_Payment_Block_Info extends Mage_Core_Block_Template
 {
     /**
      * Payment rendered specific information
-     *
-     * @var \Maho\DataObject|null
      */
-    protected $_paymentSpecificInformation = null;
+    protected ?\Maho\DataObject $_paymentSpecificInformation = null;
 
     #[\Override]
     protected function _construct()
@@ -47,19 +45,16 @@ class Mage_Payment_Block_Info extends Mage_Core_Block_Template
 
     /**
      * Retrieve payment method model
-     *
-     * @return Mage_Payment_Model_Method_Abstract
      */
-    public function getMethod()
+    public function getMethod(): Mage_Payment_Model_Method_Abstract
     {
         return $this->getInfo()->getMethodInstance();
     }
 
     /**
      * Render as PDF
-     * @return string
      */
-    public function toPdf()
+    public function toPdf(): string
     {
         $this->setTemplate('payment/info/pdf/default.phtml');
         return $this->toHtml();

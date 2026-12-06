@@ -18,11 +18,9 @@ class Mage_Reports_Model_Product_Index_Compared extends Mage_Reports_Model_Produ
 {
     /**
      * Cache key name for Count of product index
-     *
-     * @var string
      */
     #[\Override]
-    protected $_countCacheKey   = 'product_index_compared_count';
+    protected ?string $_countCacheKey   = 'product_index_compared_count';
 
     #[\Override]
     protected function _construct(): void

@@ -34,9 +34,9 @@ declare(strict_types=1);
 class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 {
     #[\Override]
-    protected $_eventPrefix = 'sales_quote';
+    protected string $_eventPrefix = 'sales_quote';
     #[\Override]
-    protected $_eventObject = 'quote';
+    protected string $_eventObject = 'quote';
 
     /**
      * Model cache tag for clear cache in after save and after delete
@@ -46,14 +46,12 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      * @var string|bool|list<string>
      */
     #[\Override]
-    protected $_cacheTag = 'quote';
+    protected string|bool|array $_cacheTag = 'quote';
 
     /**
      * Quote customer model object
-     *
-     * @var Mage_Customer_Model_Customer|null
      */
-    protected $_customer;
+    protected ?Mage_Customer_Model_Customer $_customer = null;
 
     /**
      * Quote addresses collection
@@ -62,17 +60,13 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     /**
      * Quote items collection
-     *
-     * @var Mage_Sales_Model_Resource_Quote_Item_Collection|null
      */
-    protected $_items = null;
+    protected ?Mage_Sales_Model_Resource_Quote_Item_Collection $_items = null;
 
     /**
      * Quote payments
-     *
-     * @var Mage_Sales_Model_Resource_Quote_Payment_Collection|null
      */
-    protected $_payments = null;
+    protected ?Mage_Sales_Model_Resource_Quote_Payment_Collection $_payments = null;
 
     /**
      * Different groups of error infos
@@ -83,10 +77,8 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     /**
      * Whether quote should not be saved
-     *
-     * @var bool
      */
-    protected $_preventSaving = false;
+    protected bool $_preventSaving = false;
 
     /**
      * Init resource model
@@ -395,10 +387,8 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve customer model object
-     *
-     * @return Mage_Customer_Model_Customer
      */
-    public function getCustomer()
+    public function getCustomer(): Mage_Customer_Model_Customer
     {
         if (is_null($this->_customer)) {
             $this->_customer = Mage::getModel('customer/customer');
@@ -932,11 +922,8 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      * Add product to quote
      *
      * return error message if product type instance can't prepare product
-     *
-     * @param null|float|\Maho\DataObject $request
-     * @return Mage_Sales_Model_Quote_Item|string
      */
-    public function addProduct(Mage_Catalog_Model_Product $product, $request = null)
+    public function addProduct(Mage_Catalog_Model_Product $product, float|\Maho\DataObject|null $request = null): Mage_Sales_Model_Quote_Item|string
     {
         return $this->addProductAdvanced(
             $product,
@@ -1134,10 +1121,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     }
 
     /*********************** PAYMENTS ***************************/
-    /**
-     * @return Mage_Sales_Model_Resource_Quote_Payment_Collection
-     */
-    public function getPaymentsCollection()
+    public function getPaymentsCollection(): Mage_Sales_Model_Resource_Quote_Payment_Collection
     {
         if (is_null($this->_payments)) {
             $this->_payments = Mage::getModel('sales/quote_payment')->getCollection()
@@ -1171,7 +1155,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      * @param int $paymentId
      * @return false|Mage_Sales_Model_Quote_Payment
      */
-    public function getPaymentById($paymentId)
+    public function getPaymentById($paymentId): false|Mage_Sales_Model_Quote_Payment
     {
         foreach ($this->getPaymentsCollection() as $payment) {
             if ($payment->getId() == $paymentId) {
@@ -1341,10 +1325,9 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     /**
      * @param string $message
-     * @param string $index
      * @return $this
      */
-    public function addMessage($message, $index = 'error'): static
+    public function addMessage(?string $message, string $index = 'error'): static
     {
         $messages = $this->getData('messages');
         $messages ??= [];
@@ -1398,7 +1381,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    protected function _setHasError(bool $flag)
+    protected function _setHasError(bool $flag): static
     {
         return $this->setData('has_error', $flag);
     }
@@ -1447,7 +1430,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      * @param \Maho\DataObject|null $additionalData Any additional data, that caller would like to store
      * @return $this
      */
-    public function addErrorInfo($type = 'error', $origin = null, $code = null, $message = null, $additionalData = null): static
+    public function addErrorInfo($type = 'error', ?string $origin = null, ?int $code = null, $message = null, ?\Maho\DataObject $additionalData = null): static
     {
         $this->_errorInfoGroups[$type] ??= Mage::getModel('sales/status_list');
 
@@ -1496,11 +1479,9 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     /**
      * Removes message by text
      *
-     * @param string $type
-     * @param string $text
      * @return $this
      */
-    public function removeMessageByText($type, $text): static
+    public function removeMessageByText(string $type, string $text): static
     {
         $messages = $this->getData('messages');
         $messages ??= [];
@@ -1726,10 +1707,8 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     /**
      * Check is allow Guest Checkout
-     *
-     * @return bool
      */
-    public function isAllowedGuestCheckout()
+    public function isAllowedGuestCheckout(): bool
     {
         return Mage::helper('checkout')->isAllowedGuestCheckout($this, $this->getStoreId());
     }
@@ -1765,7 +1744,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     /**
      * @return $this
      */
-    public function setCouponCode(?string $couponCode)
+    public function setCouponCode(?string $couponCode): static
     {
         return $this->setData('coupon_code', $couponCode);
     }

@@ -24,19 +24,13 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
     public const string CACHE_TAG      = 'store_group';
 
     #[\Override]
-    protected $_cacheTag = true;
+    protected string|bool|array $_cacheTag = true;
 
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_eventPrefix = 'store_group';
+    protected string $_eventPrefix = 'store_group';
 
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_eventObject = 'store_group';
+    protected string $_eventObject = 'store_group';
 
     /**
      * Group Store collection array
@@ -61,24 +55,18 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
 
     /**
      * The number of stores in a group
-     *
-     * @var int
      */
-    protected $_storesCount = 0;
+    protected int $_storesCount = 0;
 
     /**
      * Group default store
-     *
-     * @var Mage_Core_Model_Store
      */
-    protected $_defaultStore;
+    protected ?Mage_Core_Model_Store $_defaultStore = null;
 
     /**
      * Website model
-     *
-     * @var Mage_Core_Model_Website|null
      */
-    protected $_website;
+    protected ?Mage_Core_Model_Website $_website = null;
 
     private bool $_isReadOnly = false;
 
@@ -134,10 +122,8 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve new (not loaded) Store collection object with group filter
-     *
-     * @return Mage_Core_Model_Resource_Store_Collection
      */
-    public function getStoreCollection()
+    public function getStoreCollection(): Mage_Core_Model_Resource_Store_Collection
     {
         return Mage::getModel('core/store')
             ->getCollection()
@@ -183,10 +169,7 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
         return $this->_storeCodes;
     }
 
-    /**
-     * @return int
-     */
-    public function getStoresCount()
+    public function getStoresCount(): int
     {
         if (is_null($this->_stores)) {
             $this->_loadStores();
@@ -216,9 +199,8 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
      * If group has no stores - null is returned
      *
      * @param string $locale
-     * @return Mage_Core_Model_Store|null
      */
-    public function getDefaultStoreByLocale($locale)
+    public function getDefaultStoreByLocale($locale): ?Mage_Core_Model_Store
     {
         if ($this->getDefaultStore() && $this->getDefaultStore()->getLocaleCode() == $locale) {
             return $this->getDefaultStore();
@@ -259,7 +241,7 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
      *
      * @return Mage_Core_Model_Website|false
      */
-    public function getWebsite()
+    public function getWebsite(): Mage_Core_Model_Website|false
     {
         if (is_null($this->getWebsiteId())) {
             return false;

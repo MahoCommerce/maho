@@ -81,7 +81,7 @@ class Mage_Eav_Model_Attribute_Data_Select extends Mage_Eav_Model_Attribute_Data
      * @return $this
      */
     #[\Override]
-    public function restoreValue($value)
+    public function restoreValue($value): static
     {
         return $this->compactValue($value);
     }
@@ -92,7 +92,7 @@ class Mage_Eav_Model_Attribute_Data_Select extends Mage_Eav_Model_Attribute_Data
      * @param int|string $value
      * @return string|list<string>|false
      */
-    protected function _getOptionText($value)
+    protected function _getOptionText($value): string|array|false
     {
         return $this->getAttribute()->getSource()->getOptionText($value);
     }

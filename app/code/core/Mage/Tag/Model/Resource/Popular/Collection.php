@@ -25,7 +25,7 @@ class Mage_Tag_Model_Resource_Popular_Collection extends Mage_Core_Model_Resourc
      * @param int $storeId
      * @return $this
      */
-    public function joinFields($storeId = 0): static
+    public function joinFields(?int $storeId = 0): static
     {
         $this->getSelect()
             ->reset()

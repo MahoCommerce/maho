@@ -16,23 +16,19 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Grouped extends Mage_Im
      * @var list<string>
      */
     #[\Override]
-    protected $_particularAttributes = [
+    protected array $_particularAttributes = [
         '_associated_sku', '_associated_default_qty', '_associated_position',
     ];
 
     /**
      * Import model behavior
-     *
-     * @var string|null
      */
-    protected $_behavior;
+    protected ?string $_behavior = null;
 
     /**
      * Retrieve model behavior
-     *
-     * @return string
      */
-    public function getBehavior()
+    public function getBehavior(): string
     {
         $this->_behavior ??= Mage_ImportExport_Model_Import::getDataSourceModel()->getBehavior();
         return $this->_behavior;

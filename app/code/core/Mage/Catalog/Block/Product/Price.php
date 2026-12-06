@@ -23,10 +23,8 @@ class Mage_Catalog_Block_Product_Price extends Mage_Catalog_Block_Product_Abstra
 {
     /**
      * Price display type
-     *
-     * @var int
      */
-    protected $_priceDisplayType = null;
+    protected ?int $_priceDisplayType = null;
 
     /**
      * The id suffix
@@ -72,10 +70,8 @@ class Mage_Catalog_Block_Product_Price extends Mage_Catalog_Block_Product_Abstra
 
     /**
      * Returns the id suffix
-     *
-     * @return string
      */
-    public function getIdSuffix()
+    public function getIdSuffix(): string
     {
         return $this->_idSuffix;
     }
@@ -169,11 +165,9 @@ class Mage_Catalog_Block_Product_Price extends Mage_Catalog_Block_Product_Abstra
 
     /**
      * Prevent displaying if the price is not available
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         if (!$this->getProduct() || $this->getProduct()->getCanShowPrice() === false) {
             return '';

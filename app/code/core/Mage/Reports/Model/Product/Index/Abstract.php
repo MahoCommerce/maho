@@ -22,10 +22,8 @@ abstract class Mage_Reports_Model_Product_Index_Abstract extends Mage_Core_Model
 {
     /**
      * Cache key name for Count of product index
-     *
-     * @var string
      */
-    protected $_countCacheKey;
+    protected ?string $_countCacheKey = null;
 
     /**
      * Save object data

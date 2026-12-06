@@ -17,10 +17,8 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
 
     /**
      * Resource instance
-     *
-     * @var Mage_Catalog_Model_Resource_Layer_Filter_Attribute|null
      */
-    protected $_resource;
+    protected ?Mage_Catalog_Model_Resource_Layer_Filter_Attribute $_resource = null;
 
     /**
      * Option values currently applied for a multi-select attribute filter. A numeric option value is an int,
@@ -41,10 +39,8 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
 
     /**
      * Retrieve resource instance
-     *
-     * @return Mage_Catalog_Model_Resource_Layer_Filter_Attribute
      */
-    protected function _getResource()
+    protected function _getResource(): Mage_Catalog_Model_Resource_Layer_Filter_Attribute
     {
         $this->_resource ??= Mage::getResourceModel('catalog/layer_filter_attribute');
         return $this->_resource;
@@ -54,9 +50,8 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
      * Get option text from frontend model by option id
      *
      * @param   int|string $optionId
-     * @return  string|bool
      */
-    protected function _getOptionText($optionId)
+    protected function _getOptionText($optionId): string|bool
     {
         return $this->getAttributeModel()->getFrontend()->getOption($optionId);
     }
@@ -231,10 +226,9 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
     /**
      * Check whether specified attribute can be used in LN
      *
-     * @param Mage_Catalog_Model_Resource_Eav_Attribute $attribute
      * @return int
      */
-    protected function _getIsFilterableAttribute($attribute): ?int
+    protected function _getIsFilterableAttribute(Mage_Catalog_Model_Resource_Eav_Attribute $attribute): ?int
     {
         return $attribute->getIsFilterable();
     }

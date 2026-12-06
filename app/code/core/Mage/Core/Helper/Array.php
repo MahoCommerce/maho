@@ -13,7 +13,7 @@ declare(strict_types=1);
 class Mage_Core_Helper_Array extends Mage_Core_Helper_Abstract
 {
     #[\Override]
-    protected $_moduleName = 'Mage_Core';
+    protected ?string $_moduleName = 'Mage_Core';
 
     /**
      * Merge array recursive without overwrite keys.

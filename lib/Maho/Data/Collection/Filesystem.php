@@ -35,63 +35,47 @@ class Filesystem extends Collection
      *
      * @var array<string, string>
      */
-    protected $_targetDirs = [];
+    protected array $_targetDirs = [];
 
     /**
      * Whether to collect files
-     *
-     * @var bool
      */
-    protected $_collectFiles = true;
+    protected bool $_collectFiles = true;
 
     /**
      * Whether to collect directories before files
-     *
-     * @var bool
      */
-    protected $_dirsFirst = true;
+    protected bool $_dirsFirst = true;
 
     /**
      * Whether to collect recursively
-     *
-     * @var bool
      */
-    protected $_collectRecursively = true;
+    protected bool $_collectRecursively = true;
 
     /**
      * Whether to collect dirs
-     *
-     * @var bool
      */
-    protected $_collectDirs = false;
+    protected bool $_collectDirs = false;
 
     /**
      * Whether to collect children directory count
-     *
-     * @var bool
      */
-    protected $_collectSubdirCount = false;
+    protected bool $_collectSubdirCount = false;
 
     /**
      * Directory names regex pre-filter
-     *
-     * @var string
      */
-    protected $_allowedDirsMask  = '/^[a-z0-9\.\-\_]+$/i';
+    protected string $_allowedDirsMask  = '/^[a-z0-9\.\-\_]+$/i';
 
     /**
      * Filenames regex pre-filter
-     *
-     * @var string
      */
-    protected $_allowedFilesMask = '/^[a-z0-9\.\-\_]+\.[a-z0-9]+$/i';
+    protected string $_allowedFilesMask = '/^[a-z0-9\.\-\_]+\.[a-z0-9]+$/i';
 
     /**
      * Disallowed filenames regex pre-filter match for better versatility
-     *
-     * @var string
      */
-    protected $_disallowedFilesMask = '';
+    protected string $_disallowedFilesMask = '';
 
     /**
      * Filter rendering helper variables
@@ -224,7 +208,7 @@ class Filesystem extends Collection
      *
      * @param string|array<string> $dir
      */
-    protected function _collectRecursive($dir): void
+    protected function _collectRecursive(string|array $dir): void
     {
         $collectedResult = [];
         if (!is_array($dir)) {
@@ -377,10 +361,9 @@ class Filesystem extends Collection
     /**
      * Generate item row basing on the filename
      *
-     * @param string $filename
      * @return FileRow
      */
-    protected function _generateRow($filename): array
+    protected function _generateRow(string $filename): array
     {
         $row = [
             'filename' => $filename,
@@ -462,9 +445,8 @@ class Filesystem extends Collection
      * Skips, if there is no filtered key in the row
      *
      * @param array{0: string, 1: mixed, 2: FileRow} $callbackParams
-     * @return bool
      */
-    protected function _invokeFilter(callable $callback, array $callbackParams)
+    protected function _invokeFilter(callable $callback, array $callbackParams): bool
     {
         [$field, , $row] = $callbackParams;
         if (!array_key_exists((string) $field, $row)) {
@@ -476,13 +458,12 @@ class Filesystem extends Collection
     /**
      * Fancy field filter
      *
-     * @param string $field
      * @param mixed $cond
      * @param string $type 'and' | 'or'
      * @see \Maho\Data\Collection\Db::addFieldToFilter()
      * @return $this
      */
-    public function addFieldToFilter($field, $cond, $type = 'and'): static
+    public function addFieldToFilter(string $field, $cond, string $type = 'and'): static
     {
         $inverted = true;
 
@@ -573,10 +554,9 @@ class Filesystem extends Collection
     /**
      * Render condition sign before element, if required
      *
-     * @param int $increment
      * @param bool $isAnd
      */
-    protected function _renderConditionBeforeFilterElement($increment, $isAnd): string
+    protected function _renderConditionBeforeFilterElement(int $increment, $isAnd): string
     {
         if (isset($this->_filterBrackets[$increment]) && ')' === $this->_filterBrackets[$increment]['value']) {
             return '';

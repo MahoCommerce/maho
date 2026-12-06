@@ -23,10 +23,8 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_Create_Form extends Mage_Admin
 
     /**
      * Retrieve source
-     *
-     * @return Mage_Sales_Model_Order_Creditmemo
      */
-    public function getSource()
+    public function getSource(): Mage_Sales_Model_Order_Creditmemo
     {
         return $this->getCreditmemo();
     }

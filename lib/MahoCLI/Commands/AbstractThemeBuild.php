@@ -220,7 +220,7 @@ abstract class AbstractThemeBuild extends BaseMahoCommand
             }
             $label = "{$entry['theme']}:{$entry['bundle']}";
             $process = new Process($args, MAHO_ROOT_DIR, null, null, null);
-            $process->start(function ($type, $buffer) use ($output, $label) {
+            $process->start(function (string $type, string $buffer) use ($output, $label) {
                 foreach (preg_split('/\R/', trim($buffer)) ?: [] as $line) {
                     if ($line !== '') {
                         $output->writeln("[{$label}] {$line}");

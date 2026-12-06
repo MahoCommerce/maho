@@ -15,11 +15,9 @@ class Mage_Sales_Model_Order_Invoice_Config extends Mage_Sales_Model_Order_Total
 {
     /**
      * Cache key for collectors
-     *
-     * @var string
      */
     #[\Override]
-    protected $_collectorsCacheKey = 'sorted_order_invoice_collectors';
+    protected ?string $_collectorsCacheKey = 'sorted_order_invoice_collectors';
 
     #[\Override]
     protected string $_totalModelClass = Mage_Sales_Model_Order_Invoice_Total_Abstract::class;

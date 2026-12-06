@@ -24,10 +24,8 @@ abstract class Mage_ImportExport_Model_Import_Adapter_Abstract implements Seekab
 
     /**
      * Quantity of columns in first (column names) row.
-     *
-     * @var int
      */
-    protected $_colQuantity;
+    protected ?int $_colQuantity = null;
 
     /**
      * Current row.
@@ -38,17 +36,13 @@ abstract class Mage_ImportExport_Model_Import_Adapter_Abstract implements Seekab
 
     /**
      * Current row number.
-     *
-     * @var int|null
      */
-    protected $_currentKey = null;
+    protected ?int $_currentKey = null;
 
     /**
      * Source file path.
-     *
-     * @var string
      */
-    protected $_source;
+    protected ?string $_source = null;
 
     /**
      * Adapter object constructor.

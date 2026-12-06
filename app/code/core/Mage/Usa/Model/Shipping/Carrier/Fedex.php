@@ -59,34 +59,26 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
 
     /**
      * Code of the carrier
-     *
-     * @var string
      */
     #[\Override]
-    protected $_code = self::CODE;
+    protected ?string $_code = self::CODE;
 
     /**
      * Rate request data
-     *
-     * @var Mage_Shipping_Model_Rate_Request|null
      */
-    protected $_request = null;
+    protected ?Mage_Shipping_Model_Rate_Request $_request = null;
 
     /**
      * Raw rate request data
-     *
-     * @var \Maho\DataObject|null
      */
     #[\Override]
-    protected $_rawRequest = null;
+    protected ?\Maho\DataObject $_rawRequest = null;
 
     /**
      * Rate result data
-     *
-     * @var Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null
      */
     #[\Override]
-    protected $_result = null;
+    protected Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null $_result = null;
 
     /**
      * Container types that could be customized for FedEx carrier
@@ -94,17 +86,15 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
      * @var list<string>
      */
     #[\Override]
-    protected $_customizableContainerTypes = ['YOUR_PACKAGING'];
+    protected array $_customizableContainerTypes = ['YOUR_PACKAGING'];
 
     protected ?Mage_Usa_Model_Shipping_Carrier_Fedex_RestClient $_restClient = null;
 
     /**
      * Collect and get rates
-     *
-     * @return Mage_Shipping_Model_Rate_Result|bool|null
      */
     #[\Override]
-    public function collectRates(Mage_Shipping_Model_Rate_Request $request)
+    public function collectRates(Mage_Shipping_Model_Rate_Request $request): Mage_Shipping_Model_Rate_Result|bool|null
     {
         if (!$this->getConfigFlag($this->_activeFlag)) {
             return false;
@@ -676,7 +666,7 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
      *
      *  @return string 3-digit currency code
      */
-    public function getCurrencyCode()
+    public function getCurrencyCode(): string
     {
         $codes = [
             'DOP' => 'RDD', // Dominican Peso
@@ -877,10 +867,8 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
 
     /**
      * Get tracking response
-     *
-     * @return string
      */
-    public function getResponse()
+    public function getResponse(): string
     {
         $statuses = '';
         if ($this->_result instanceof Mage_Shipping_Model_Tracking_Result) {

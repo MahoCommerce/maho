@@ -85,8 +85,8 @@ class Mage_Reports_Model_Analytics_DailyTotals
         if ($daily === null
             || ($plan->scope !== null && !$daily->hasScope($plan->scope->code))
             || array_any($plan->metrics, static fn(Metric $metric): bool => !$daily->hasMetric($metric->code))
-            || array_any($request->dimensions, static fn($dimension): bool => !$daily->hasDimension($dimension->code))
-            || array_any($request->filters, static fn($filter): bool => !$daily->hasField($filter->field))
+            || array_any($request->dimensions, static fn(\Maho\Report\RequestDimension $dimension): bool => !$daily->hasDimension($dimension->code))
+            || array_any($request->filters, static fn(\Maho\Report\RequestFilter $filter): bool => !$daily->hasField($filter->field))
         ) {
             return null;
         }

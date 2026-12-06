@@ -12,10 +12,8 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Collection_Abstract ext
 {
     /**
      * Customer id
-     *
-     * @var null|int
      */
-    protected $_customerId = null;
+    protected ?int $_customerId = null;
 
     /**
      * List of ids
@@ -123,10 +121,8 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Collection_Abstract ext
 
     /**
      * Add order by "added at"
-     *
-     * @param string $dir
      */
-    public function setAddedAtOrder($dir = self::SORT_ORDER_DESC): Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
+    public function setAddedAtOrder(string $dir = self::SORT_ORDER_DESC): Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
     {
         if ($this->getFlag('is_idx_table_joined')) {
             $this->getSelect()->order('added_at ' . $dir);

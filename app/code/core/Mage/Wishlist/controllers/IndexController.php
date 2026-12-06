@@ -12,10 +12,8 @@ class Mage_Wishlist_IndexController extends Mage_Wishlist_Controller_Abstract
 {
     /**
      * If true, authentication in this controller (wishlist) could be skipped
-     *
-     * @var bool
      */
-    protected $_skipAuthentication = false;
+    protected bool $_skipAuthentication = false;
 
     /**
      * Extend preDispatch

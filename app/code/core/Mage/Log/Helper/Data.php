@@ -15,12 +15,9 @@ class Mage_Log_Helper_Data extends Mage_Core_Helper_Abstract
     public const string XML_PATH_LOG_ENABLED = 'system/log/enable_log';
 
     #[\Override]
-    protected $_moduleName = 'Mage_Log';
+    protected ?string $_moduleName = 'Mage_Log';
 
-    /**
-     * @var int
-     */
-    protected $_logLevel;
+    protected ?int $_logLevel = null;
 
     /**
      * @param array{log_level?: int} $data

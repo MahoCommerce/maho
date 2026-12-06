@@ -32,31 +32,27 @@ class DataObject implements ArrayAccess, JsonSerializable
 
     /**
      * Name of object id field
-     *
-     * @var string
      */
-    protected $_idFieldName = null;
+    protected ?string $_idFieldName = null;
 
     /**
      * Setter/Getter underscore transformation cache
      *
      * @var array<string, string>
      */
-    protected static $_underscoreCache = [];
+    protected static array $_underscoreCache = [];
 
     /**
      * Object delete flag
-     *
-     * @var boolean
      */
-    protected $_isDeleted = false;
+    protected bool $_isDeleted = false;
 
     /**
      * Map short fields names to its full names
      *
      * @var array<string, string>
      */
-    protected $_oldFieldsMap = [];
+    protected array $_oldFieldsMap = [];
 
     /**
      * Map of fields to sync to other fields upon changing their data
@@ -68,7 +64,7 @@ class DataObject implements ArrayAccess, JsonSerializable
     /**
      * @var array<string, true>
      */
-    protected $_dirty;
+    protected ?array $_dirty = null;
 
     /**
      * Constructor
@@ -134,10 +130,8 @@ class DataObject implements ArrayAccess, JsonSerializable
 
     /**
      * Set _isDeleted flag value (if $isDeleted param is defined) and return current flag value
-     *
-     * @return boolean
      */
-    public function isDeleted(?bool $isDeleted = null)
+    public function isDeleted(?bool $isDeleted = null): bool
     {
         $result = $this->_isDeleted;
         if (!is_null($isDeleted)) {
@@ -387,7 +381,7 @@ class DataObject implements ArrayAccess, JsonSerializable
      * @param mixed $args
      * @return $this
      */
-    public function setDataUsingMethod($key, $args = [])
+    public function setDataUsingMethod($key, $args = []): static
     {
         $method = 'set' . $this->_camelize($key);
         if (!method_exists($this, $method)) {
@@ -470,7 +464,7 @@ class DataObject implements ArrayAccess, JsonSerializable
      * @param list<string> $arrAttributes
      * @return array<array-key, mixed>
      */
-    public function toArray(array $arrAttributes = [])
+    public function toArray(array $arrAttributes = []): array
     {
         return $this->__toArray($arrAttributes);
     }
@@ -495,10 +489,8 @@ class DataObject implements ArrayAccess, JsonSerializable
      *
      * @param list<string> $arrAttributes array of required attributes
      * @param string $rootName name of the root element
-     * @param bool $addOpenTag
-     * @param bool $addCdata
      */
-    protected function __toXml(array $arrAttributes = [], $rootName = 'item', $addOpenTag = false, $addCdata = true): string
+    protected function __toXml(array $arrAttributes = [], string $rootName = 'item', bool $addOpenTag = false, bool $addCdata = true): string
     {
         $xml = '';
         if ($addOpenTag) {
@@ -602,10 +594,8 @@ class DataObject implements ArrayAccess, JsonSerializable
      * Public wrapper for __toString
      *
      * Will use $format as an template and substitute {{key}} for attributes
-     *
-     * @return string
      */
-    public function toString(string $format = '')
+    public function toString(string $format = ''): string
     {
         if (empty($format)) {
             $str = implode(', ', $this->getData());
@@ -623,11 +613,10 @@ class DataObject implements ArrayAccess, JsonSerializable
     /**
      * Set/Get attribute wrapper
      *
-     * @param   string $method
      * @param   list<mixed> $args
      * @return  mixed
      */
-    public function __call($method, $args)
+    public function __call(string $method, array $args)
     {
         switch (substr($method, 0, 3)) {
             case 'get':
@@ -667,10 +656,9 @@ class DataObject implements ArrayAccess, JsonSerializable
     /**
      * Attribute getter (deprecated)
      *
-     * @param string $var
      * @return mixed
      */
-    public function __get($var)
+    public function __get(string $var)
     {
         $var = $this->_underscore($var);
         return $this->getData($var);
@@ -678,10 +666,9 @@ class DataObject implements ArrayAccess, JsonSerializable
 
     /**
      * Attribute setter (deprecated)
-     * @param string $var
      * @param mixed $value
      */
-    public function __set($var, $value)
+    public function __set(string $var, $value)
     {
         $var = $this->_underscore($var);
         $this->setData($var, $value);
@@ -703,10 +690,8 @@ class DataObject implements ArrayAccess, JsonSerializable
      *
      * $this->setMyField($value) === $this->setData('my_field', $value)
      * Uses cache to eliminate unnecessary preg_replace
-     *
-     * @param string $name
      */
-    protected function _underscore($name): string
+    protected function _underscore(string $name): string
     {
         if (isset(self::$_underscoreCache[$name])) {
             return self::$_underscoreCache[$name];
@@ -718,10 +703,7 @@ class DataObject implements ArrayAccess, JsonSerializable
         return $result;
     }
 
-    /**
-     * @param string $name
-     */
-    protected function _camelize($name): string
+    protected function _camelize(string $name): string
     {
         return uc_words($name, '');
     }
@@ -732,12 +714,9 @@ class DataObject implements ArrayAccess, JsonSerializable
      * Each value is HTML-escaped, quotes included. Existing entities are not encoded again.
      *
      * @param   list<string> $attributes
-     * @param   string $valueSeparator
-     * @param   string $fieldSeparator
-     * @param   string $quote
      * @return  string
      */
-    public function serialize($attributes = [], $valueSeparator = '=', $fieldSeparator = ' ', $quote = '"')
+    public function serialize($attributes = [], string $valueSeparator = '=', string $fieldSeparator = ' ', string $quote = '"')
     {
         $data = [];
         if (empty($attributes)) {
@@ -771,7 +750,7 @@ class DataObject implements ArrayAccess, JsonSerializable
      * @param array<int, true> $objects
      * @return string|array<array-key, mixed>
      */
-    public function debug($data = null, &$objects = [])
+    public function debug($data = null, &$objects = []): string|array
     {
         if (is_null($data)) {
             $hash = spl_object_id($this);
@@ -857,10 +836,9 @@ class DataObject implements ArrayAccess, JsonSerializable
 
     /**
      * @param string $field
-     * @param boolean $flag
      * @return $this
      */
-    public function flagDirty($field, $flag = true): static
+    public function flagDirty($field, bool $flag = true): static
     {
         if (is_null($field)) {
             foreach ($this->getData() as $field => $value) {

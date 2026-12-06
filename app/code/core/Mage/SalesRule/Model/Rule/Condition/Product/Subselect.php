@@ -111,10 +111,9 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Subselect extends Mage_SalesRu
      * validate
      *
      * @param \Maho\DataObject $object Quote
-     * @return bool
      */
     #[\Override]
-    public function validate(\Maho\DataObject $object)
+    public function validate(\Maho\DataObject $object): bool
     {
         if (!$this->getConditions()) {
             return false;

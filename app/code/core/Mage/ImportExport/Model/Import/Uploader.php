@@ -142,10 +142,8 @@ class Mage_ImportExport_Model_Import_Uploader extends Mage_Core_Model_File_Uploa
 
     /**
      * Prepare information about the file for moving
-     *
-     * @param string $filePath
      */
-    protected function _setUploadFile($filePath): void
+    protected function _setUploadFile(string $filePath): void
     {
         if (!is_readable($filePath)) {
             Mage::throwException("File '{$filePath}' was not found or has read restriction.");
@@ -220,12 +218,10 @@ class Mage_ImportExport_Model_Import_Uploader extends Mage_Core_Model_File_Uploa
 
     /**
      * Set TMP file path prefix
-     *
-     * @param string $path
      */
-    public function setTmpDir($path): bool
+    public function setTmpDir(string $path): bool
     {
-        if (is_string($path) && is_readable($path)) {
+        if (is_readable($path)) {
             $this->_tmpDir = $path;
             return true;
         }

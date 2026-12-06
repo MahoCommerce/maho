@@ -12,38 +12,28 @@ class Mage_Catalog_Block_Layer_View extends Mage_Core_Block_Template
 {
     /**
      * State block name
-     *
-     * @var string
      */
-    protected $_stateBlockName;
+    protected ?string $_stateBlockName = null;
 
     /**
      * Category Block Name
-     *
-     * @var string
      */
-    protected $_categoryBlockName;
+    protected ?string $_categoryBlockName = null;
 
     /**
      * Attribute Filter Block Name
-     *
-     * @var string
      */
-    protected $_attributeFilterBlockName;
+    protected ?string $_attributeFilterBlockName = null;
 
     /**
      * Price Filter Block Name
-     *
-     * @var string
      */
-    protected $_priceFilterBlockName;
+    protected ?string $_priceFilterBlockName = null;
 
     /**
      * Decimal Filter Block Name
-     *
-     * @var string
      */
-    protected $_decimalFilterBlockName;
+    protected ?string $_decimalFilterBlockName = null;
 
     /**
      * Internal constructor
@@ -145,10 +135,8 @@ class Mage_Catalog_Block_Layer_View extends Mage_Core_Block_Template
 
     /**
      * Get layered navigation state html
-     *
-     * @return string
      */
-    public function getStateHtml()
+    public function getStateHtml(): string
     {
         return $this->getChildHtml('layer_state');
     }
@@ -198,7 +186,7 @@ class Mage_Catalog_Block_Layer_View extends Mage_Core_Block_Template
             return false;
         }
 
-        return array_any($this->getFilters(), fn($filter): bool => $filter->getItemsCount() > 0);
+        return array_any($this->getFilters(), fn(\Mage_Catalog_Block_Layer_Filter_Abstract $filter): bool => $filter->getItemsCount() > 0);
     }
 
     /**
@@ -221,10 +209,8 @@ class Mage_Catalog_Block_Layer_View extends Mage_Core_Block_Template
 
     /**
      * Get url for 'Clear All' link
-     *
-     * @return string
      */
-    public function getClearUrl()
+    public function getClearUrl(): string
     {
         return $this->getChild('layer_state')->getClearUrl();
     }

@@ -16,19 +16,13 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Newsletter extends Mage_Adminhtml_
         $this->setId('sales_order_create_newsletter');
     }
 
-    /**
-     * @return string
-     */
-    public function getHeaderText()
+    public function getHeaderText(): string
     {
         return Mage::helper('sales')->__('Newsletter Subscription');
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         $subscription = Mage::getModel('newsletter/subscriber')->loadByCustomer($this->getCustomer());
         if (!$subscription->isSubscribed()) {

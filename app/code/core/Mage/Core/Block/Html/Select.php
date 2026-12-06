@@ -211,10 +211,8 @@ class Mage_Core_Block_Html_Select extends Mage_Core_Block_Abstract
 
     /**
      * Alias for toHtml()
-     *
-     * @return string
      */
-    public function getHtml()
+    public function getHtml(): string
     {
         return $this->toHtml();
     }

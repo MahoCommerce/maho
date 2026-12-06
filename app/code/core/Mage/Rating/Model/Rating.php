@@ -52,12 +52,11 @@ class Mage_Rating_Model_Rating extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param int $optionId
      * @param int|string $entityPkValue
      * @param int $customerId
      * @return $this
      */
-    public function addOptionVote($optionId, $entityPkValue, $customerId = null): static
+    public function addOptionVote(int $optionId, int|string|null $entityPkValue, ?int $customerId = null): static
     {
         Mage::getModel('rating/rating_option')->setOptionId((int) $optionId)
             ->setRatingId($this->getId())
@@ -128,9 +127,8 @@ class Mage_Rating_Model_Rating extends Mage_Core_Model_Abstract
      * Get rating entity type id by code
      *
      * @param string $entityCode
-     * @return string
      */
-    public function getEntityIdByCode($entityCode)
+    public function getEntityIdByCode($entityCode): string
     {
         return $this->getResource()->getEntityIdByCode($entityCode);
     }

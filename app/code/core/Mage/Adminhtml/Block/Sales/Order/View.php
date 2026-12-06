@@ -201,11 +201,8 @@ class Mage_Adminhtml_Block_Sales_Order_View extends Mage_Adminhtml_Block_Widget_
         return $this->getOrder()->getId();
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getHeaderText()
+    public function getHeaderText(): string
     {
         if ($extOrderId = $this->getOrder()->getExtOrderId()) {
             $extOrderId = '[' . $extOrderId . '] ';
@@ -297,11 +294,9 @@ class Mage_Adminhtml_Block_Sales_Order_View extends Mage_Adminhtml_Block_Widget_
 
     /**
      * Return back url for view grid
-     *
-     * @return string
      */
     #[\Override]
-    public function getBackUrl()
+    public function getBackUrl(): string
     {
         if ($this->getOrder()->getBackUrl()) {
             return $this->getOrder()->getBackUrl();

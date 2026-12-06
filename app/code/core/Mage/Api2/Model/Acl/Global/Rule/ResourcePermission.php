@@ -13,25 +13,18 @@
  */
 class Mage_Api2_Model_Acl_Global_Rule_ResourcePermission implements Mage_Api2_Model_Acl_PermissionInterface
 {
-    /**
-     * @var array
-     */
-    protected $_resourcesPermissions;
+    protected ?array $_resourcesPermissions = null;
 
     /**
      * Role
-     *
-     * @var Mage_Api2_Model_Acl_Global_Role
      */
-    protected $_role;
+    protected ?Mage_Api2_Model_Acl_Global_Role $_role = null;
 
     /**
      * Get resources permissions for selected role
-     *
-     * @return array
      */
     #[\Override]
-    public function getResourcesPermissions()
+    public function getResourcesPermissions(): array
     {
         if ($this->_resourcesPermissions === null) {
             $roleConfigNodeName = $this->_role->getConfigNodeName();

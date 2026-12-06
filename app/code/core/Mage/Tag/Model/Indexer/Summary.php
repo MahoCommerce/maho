@@ -20,7 +20,7 @@ class Mage_Tag_Model_Indexer_Summary extends Mage_Index_Model_Indexer_Abstract
      * @var array<string, list<string>>
      */
     #[\Override]
-    protected $_matchedEntities = [
+    protected array $_matchedEntities = [
         Mage_Catalog_Model_Product::ENTITY => [
             Mage_Index_Model_Event::TYPE_SAVE,
             Mage_Index_Model_Event::TYPE_DELETE,
@@ -53,11 +53,9 @@ class Mage_Tag_Model_Indexer_Summary extends Mage_Index_Model_Indexer_Abstract
 
     /**
      * Retrieve Indexer description
-     *
-     * @return string
      */
     #[\Override]
-    public function getDescription()
+    public function getDescription(): string
     {
         return Mage::helper('tag')->__('Rebuild Tag aggregation data');
     }

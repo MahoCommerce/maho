@@ -15,17 +15,13 @@ class Mage_Catalog_Model_Layer_Filter_Category extends Mage_Catalog_Model_Layer_
 {
     /**
      * Active Category Id
-     *
-     * @var int|null
      */
-    protected $_categoryId;
+    protected ?int $_categoryId = null;
 
     /**
      * Applied Category
-     *
-     * @var Mage_Catalog_Model_Category
      */
-    protected $_appliedCategory = null;
+    protected ?Mage_Catalog_Model_Category $_appliedCategory = null;
 
     /**
      * Class constructor
@@ -136,10 +132,8 @@ class Mage_Catalog_Model_Layer_Filter_Category extends Mage_Catalog_Model_Layer_
 
     /**
      * Get selected category object
-     *
-     * @return Mage_Catalog_Model_Category
      */
-    public function getCategory()
+    public function getCategory(): Mage_Catalog_Model_Category
     {
         if (!is_null($this->_categoryId)) {
             $category = Mage::getModel('catalog/category')

@@ -41,7 +41,7 @@ class Mage_ImportExport_Model_Resource_Helper_Mysql extends Mage_Core_Model_Reso
         $this->setInformationSchemaStatsExpiry();
         $entityStatus = $adapter->showTableStatus($tableName);
 
-        if (empty($entityStatus) || !is_array($entityStatus)) {
+        if (empty($entityStatus)) {
             Mage::throwException(Mage::helper('importexport')->__('Cannot get table status for %s', $tableName));
         }
 

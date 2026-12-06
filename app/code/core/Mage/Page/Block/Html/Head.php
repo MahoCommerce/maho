@@ -147,7 +147,7 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
      * @param string $href URI for linked resource
      * @return $this
      */
-    public function addLinkRel($rel, $href): static
+    public function addLinkRel(string $rel, string $href): static
     {
         $this->addItem('link_rel', $href, 'rel="' . $rel . '"');
         return $this;
@@ -649,12 +649,7 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
         return is_file($filename);
     }
 
-    /**
-     * @param string $referenceName
-     * @param string|bool $before
-     * @param string $type
-     */
-    protected function _sortItems($referenceName, $before, $type): void
+    protected function _sortItems(string $referenceName, string|bool $before, string $type): void
     {
         // Convert string values ("true"/"false") to bool
         $before = filter_var($before, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);

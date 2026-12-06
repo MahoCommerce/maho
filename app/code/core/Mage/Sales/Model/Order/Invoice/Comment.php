@@ -18,10 +18,8 @@ class Mage_Sales_Model_Order_Invoice_Comment extends Mage_Sales_Model_Abstract
 {
     /**
      * Invoice instance
-     *
-     * @var Mage_Sales_Model_Order_Invoice
      */
-    protected $_invoice;
+    protected ?Mage_Sales_Model_Order_Invoice $_invoice = null;
 
     #[\Override]
     protected function _construct(): void

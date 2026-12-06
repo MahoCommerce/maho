@@ -102,7 +102,7 @@ class Mage_Log_Model_Resource_Visitor_Online_Collection extends Mage_Core_Model_
      *     ['attribute'=>'lastname', 'like'=>'test%'],
      * ]
      *
-     * @param string|list<string> $field
+     * @param list<string>|string|null $field
      * @param int|string|SqlCondition|null $condition
      * @see self::_getConditionSql for $condition
      */

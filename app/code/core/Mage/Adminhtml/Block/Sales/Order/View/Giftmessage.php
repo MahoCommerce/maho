@@ -12,10 +12,8 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
 {
     /**
      * Entity for editing of gift message
-     *
-     * @var Mage_Sales_Model_Order|null
      */
-    protected $_entity;
+    protected ?Mage_Sales_Model_Order $_entity = null;
 
     /**
      * Retrieve order model instance
@@ -29,10 +27,8 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
 
     /**
      * Giftmessage object
-     *
-     * @var Mage_GiftMessage_Model_Message|null
      */
-    protected $_giftMessage;
+    protected ?Mage_GiftMessage_Model_Message $_giftMessage = null;
 
     #[\Override]
     protected function _beforeToHtml()
@@ -66,10 +62,9 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
     }
 
     /**
-     * @return string
      * @throws Exception
      */
-    public function getSaveButtonHtml()
+    public function getSaveButtonHtml(): string
     {
         $this->getChild('save_button')->setOnclick(
             'GiftMessagesController.saveGiftMessage(\'' . $this->getHtmlId() . '\')',
@@ -108,10 +103,9 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
     /**
      * Retrieve default value for giftmessage sender
      *
-     * @return string
      * @throws Exception
      */
-    public function getDefaultSender()
+    public function getDefaultSender(): string
     {
         if (!$this->getEntity()) {
             return '';
@@ -127,10 +121,9 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
     /**
      * Retrieve default value for giftmessage recipient
      *
-     * @return string
      * @throws Exception
      */
-    public function getDefaultRecipient()
+    public function getDefaultRecipient(): string
     {
         if (!$this->getEntity()) {
             return '';
@@ -258,9 +251,8 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
      *
      * TODO set return type
      * @throws Exception
-     * @return bool
      */
-    public function canDisplayGiftmessage()
+    public function canDisplayGiftmessage(): bool
     {
         if (!$this->isModuleOutputEnabled('Mage_GiftMessage')) {
             return false;

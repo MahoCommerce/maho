@@ -45,11 +45,9 @@ class Mage_Checkout_Model_Cart_Coupon_Api extends Mage_Checkout_Model_Api_Resour
     }
 
     /**
-     * @param  int $quoteId
-     * @param  string $couponCode
      * @param  int|string $store
      */
-    protected function _applyCoupon($quoteId, $couponCode, $store = null): bool
+    protected function _applyCoupon(int $quoteId, string $couponCode, int|string|null $store = null): bool
     {
         $quote = $this->_getQuote($quoteId, $store);
 

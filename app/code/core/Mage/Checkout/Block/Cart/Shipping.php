@@ -26,10 +26,8 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
 
     /**
      * Address Model
-     *
-     * @var Mage_Sales_Model_Quote_Address
      */
-    protected $_address;
+    protected ?Mage_Sales_Model_Quote_Address $_address = null;
 
     /**
      * Get Estimate Rates
@@ -47,14 +45,10 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
 
     /**
      * Get Address Model
-     *
-     * @return Mage_Sales_Model_Quote_Address
      */
-    public function getAddress()
+    public function getAddress(): Mage_Sales_Model_Quote_Address
     {
-        if (is_null($this->_address)) {
-            $this->_address = $this->getQuote()->getShippingAddress();
-        }
+        $this->_address ??= $this->getQuote()->getShippingAddress();
         return $this->_address;
     }
 
@@ -122,10 +116,8 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
 
     /**
      * Get Estimate Region
-     *
-     * @return string
      */
-    public function getEstimateRegion()
+    public function getEstimateRegion(): string
     {
         return $this->getAddress()->getRegion();
     }
@@ -165,9 +157,8 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
      *
      * @param float $price
      * @param bool $flag
-     * @return float
      */
-    public function getShippingPrice($price, $flag)
+    public function getShippingPrice($price, $flag): float
     {
         /** @var Mage_Tax_Helper_Data $helper */
         $helper = $this->helper('tax');
@@ -205,7 +196,7 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
      */
     public function isStateProvinceRequired(): bool
     {
-        return array_any($this->getCarriers(), fn($carrier) => $carrier->isStateProvinceRequired());
+        return array_any($this->getCarriers(), fn(\Mage_Shipping_Model_Carrier_Abstract $carrier) => $carrier->isStateProvinceRequired());
     }
 
     /**
@@ -213,7 +204,7 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
      */
     public function isCityRequired(): bool
     {
-        return array_any($this->getCarriers(), fn($carrier) => $carrier->isCityRequired());
+        return array_any($this->getCarriers(), fn(\Mage_Shipping_Model_Carrier_Abstract $carrier) => $carrier->isCityRequired());
     }
 
     /**
@@ -221,7 +212,7 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
      */
     public function isZipCodeRequired(): bool
     {
-        return array_any($this->getCarriers(), fn($carrier) => $carrier->isZipCodeRequired($this->getEstimateCountryId()));
+        return array_any($this->getCarriers(), fn(\Mage_Shipping_Model_Carrier_Abstract $carrier) => $carrier->isZipCodeRequired($this->getEstimateCountryId()));
     }
 
     /**

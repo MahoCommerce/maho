@@ -15,17 +15,11 @@ declare(strict_types=1);
  */
 class Mage_Sales_Model_Resource_Quote_Address_Collection extends Mage_Core_Model_Resource_Db_Collection_Abstract
 {
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_eventPrefix    = 'sales_quote_address_collection';
+    protected string $_eventPrefix    = 'sales_quote_address_collection';
 
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_eventObject    = 'quote_address_collection';
+    protected string $_eventObject    = 'quote_address_collection';
 
     #[\Override]
     protected function _construct(): void

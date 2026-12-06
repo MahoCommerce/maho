@@ -21,11 +21,9 @@ class Mage_Eav_Model_Form_Fieldset extends Mage_Core_Model_Abstract
 {
     /**
      * Prefix of model events names
-     *
-     * @var string
      */
     #[\Override]
-    protected $_eventPrefix = 'eav_form_fieldset';
+    protected string $_eventPrefix = 'eav_form_fieldset';
 
     #[\Override]
     protected function _construct(): void
@@ -71,7 +69,7 @@ class Mage_Eav_Model_Form_Fieldset extends Mage_Core_Model_Abstract
      * @param array<int|string, string> $labels
      * @return $this
      */
-    public function setLabels(array $labels)
+    public function setLabels(array $labels): static
     {
         return $this->setData('labels', $labels);
     }
@@ -83,7 +81,7 @@ class Mage_Eav_Model_Form_Fieldset extends Mage_Core_Model_Abstract
      * @param string $label
      * @return $this
      */
-    public function setStoreLabel($storeId, $label)
+    public function setStoreLabel($storeId, $label): static
     {
         $labels = $this->getLabels();
         $labels[$storeId] = $label;

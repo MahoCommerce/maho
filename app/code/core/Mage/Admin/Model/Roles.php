@@ -17,11 +17,8 @@ declare(strict_types=1);
  */
 class Mage_Admin_Model_Roles extends Mage_Core_Model_Abstract
 {
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_eventPrefix = 'admin_roles';
+    protected string $_eventPrefix = 'admin_roles';
 
     #[\Override]
     protected function _construct(): void

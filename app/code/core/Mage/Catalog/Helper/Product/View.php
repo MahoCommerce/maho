@@ -15,7 +15,7 @@ class Mage_Catalog_Helper_Product_View extends Mage_Core_Helper_Abstract
     public int $ERR_BAD_CONTROLLER_INTERFACE = 2;
 
     #[\Override]
-    protected $_moduleName = 'Mage_Catalog';
+    protected ?string $_moduleName = 'Mage_Catalog';
 
     /**
      * Inits layout for viewing product page

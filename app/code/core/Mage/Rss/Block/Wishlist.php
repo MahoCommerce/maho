@@ -12,27 +12,22 @@ class Mage_Rss_Block_Wishlist extends Mage_Wishlist_Block_Abstract
 {
     /**
      * Customer instance
-     *
-     * @var Mage_Customer_Model_Customer|null
      */
-    protected $_customer;
+    protected ?Mage_Customer_Model_Customer $_customer = null;
 
     /**
      * Default MAP renderer type
-     *
-     * @var string
      */
     #[\Override]
-    protected $_mapRenderer = 'msrp_rss';
+    protected string $_mapRenderer = 'msrp_rss';
 
     /**
      * Flag price renderers as feed output so shared templates degrade to static markup
      *
-     * @param string $productType
-     * @return Mage_Core_Block_Template
+     * @param string|null $productType
      */
     #[\Override]
-    public function _preparePriceRenderer($productType)
+    public function _preparePriceRenderer($productType): Mage_Core_Block_Template
     {
         return parent::_preparePriceRenderer($productType)->setIsRssFeed(true);
     }
@@ -41,10 +36,9 @@ class Mage_Rss_Block_Wishlist extends Mage_Wishlist_Block_Abstract
      * Retrieve Wishlist model
      *
      * @throws Exception
-     * @return Mage_Wishlist_Model_Wishlist
      */
     #[\Override]
-    protected function _getWishlist()
+    protected function _getWishlist(): Mage_Wishlist_Model_Wishlist
     {
         if (is_null($this->_wishlist)) {
             $this->_wishlist = Mage::getModel('wishlist/wishlist');
@@ -67,9 +61,8 @@ class Mage_Rss_Block_Wishlist extends Mage_Wishlist_Block_Abstract
      * Retrieve Customer instance
      *
      * @throws Exception
-     * @return Mage_Customer_Model_Customer
      */
-    protected function _getCustomer()
+    protected function _getCustomer(): Mage_Customer_Model_Customer
     {
         if (is_null($this->_customer)) {
             $this->_customer = Mage::getModel('customer/customer');
@@ -89,9 +82,8 @@ class Mage_Rss_Block_Wishlist extends Mage_Wishlist_Block_Abstract
      * Build wishlist rss feed title
      *
      * @throws Exception
-     * @return string
      */
-    protected function _getTitle()
+    protected function _getTitle(): string
     {
         return Mage::helper('rss')->__('%s\'s Wishlist', $this->_getCustomer()->getName());
     }

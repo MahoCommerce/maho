@@ -19,10 +19,8 @@ class Mage_Sales_Model_Order_Shipment_Comment extends Mage_Sales_Model_Abstract
 {
     /**
      * Shipment instance
-     *
-     * @var Mage_Sales_Model_Order_Shipment
      */
-    protected $_shipment;
+    protected ?Mage_Sales_Model_Order_Shipment $_shipment = null;
 
     #[\Override]
     protected function _construct(): void

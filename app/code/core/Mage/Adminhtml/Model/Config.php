@@ -12,11 +12,8 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
 {
     public const string ENCRYPTED_BACKEND_MODEL = 'adminhtml/system_config_backend_encrypted';
 
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_cacheId = 'mage_adminhtml_config_system_xml';
+    protected ?string $_cacheId = 'mage_adminhtml_config_system_xml';
 
     protected ?\Maho\Simplexml\Config $_config = null;
 
@@ -129,7 +126,7 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
      * @param string $storeCode
      * @return \Maho\Simplexml\Element|void
      */
-    public function getSection($sectionCode = null, $websiteCode = null, $storeCode = null)
+    public function getSection(?string $sectionCode = null, ?string $websiteCode = null, ?string $storeCode = null)
     {
         if ($sectionCode) {
             return  $this->getSections()->$sectionCode;
@@ -143,12 +140,10 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
     }
 
     /**
-     * @param \Maho\Simplexml\Element $node
      * @param string $websiteCode
      * @param string $storeCode
-     * @param bool $isField
      */
-    public function hasChildren($node, $websiteCode = null, $storeCode = null, $isField = false): bool
+    public function hasChildren(\Maho\Simplexml\Element $node, $websiteCode = null, $storeCode = null, bool $isField = false): bool
     {
         $showTab = false;
         if ($storeCode) {
@@ -191,22 +186,22 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
     /**
      * Get translate module name
      *
-     * @param \Maho\Simplexml\Element|false|null $sectionNode
-     * @param \Maho\Simplexml\Element|false|null $groupNode
-     * @param \Maho\Simplexml\Element|false|null $fieldNode
+     * @param \Maho\Simplexml\Element|false|array<Maho\Simplexml\Element>|null $sectionNode
+     * @param \Maho\Simplexml\Element|false|array<Maho\Simplexml\Element>|null $groupNode
+     * @param \Maho\Simplexml\Element|false|array<Maho\Simplexml\Element>|null $fieldNode
      */
-    public function getAttributeModule($sectionNode = null, $groupNode = null, $fieldNode = null): string
+    public function getAttributeModule(\Maho\Simplexml\Element|false|array|null $sectionNode = null, \Maho\Simplexml\Element|false|array|null $groupNode = null, \Maho\Simplexml\Element|false|array|null $fieldNode = null): string
     {
         $moduleName = 'adminhtml';
-        if (is_object($sectionNode) && method_exists($sectionNode, 'attributes')) {
+        if ($sectionNode instanceof \Maho\Simplexml\Element) {
             $sectionAttributes = $sectionNode->attributes();
             $moduleName = isset($sectionAttributes['module']) ? (string) $sectionAttributes['module'] : $moduleName;
         }
-        if (is_object($groupNode) && method_exists($groupNode, 'attributes')) {
+        if ($groupNode instanceof \Maho\Simplexml\Element) {
             $groupAttributes = $groupNode->attributes();
             $moduleName = isset($groupAttributes['module']) ? (string) $groupAttributes['module'] : $moduleName;
         }
-        if (is_object($fieldNode) && method_exists($fieldNode, 'attributes')) {
+        if ($fieldNode instanceof \Maho\Simplexml\Element) {
             $fieldAttributes = $fieldNode->attributes();
             $moduleName = isset($fieldAttributes['module']) ? (string) $fieldAttributes['module'] : $moduleName;
         }
@@ -216,10 +211,8 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
 
     /**
      * System configuration section, fieldset or field label getter
-     *
-     * @return string
      */
-    public function getSystemConfigNodeLabel(string $sectionName, ?string $groupName = null, ?string $fieldName = null)
+    public function getSystemConfigNodeLabel(string $sectionName, ?string $groupName = null, ?string $fieldName = null): string
     {
         $sectionName = trim($sectionName, '/');
         $path = '//sections/' . $sectionName;

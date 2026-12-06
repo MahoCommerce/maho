@@ -27,7 +27,7 @@ class Maho_Captcha_Helper_Data extends Mage_Core_Helper_Abstract
     private const string OWNER_NONE = 'none';
 
     #[\Override]
-    protected $_moduleName = 'Maho_Captcha';
+    protected ?string $_moduleName = 'Maho_Captcha';
 
     /** @var array<string, bool> */
     protected static array $_payloadVerificationCache = [];

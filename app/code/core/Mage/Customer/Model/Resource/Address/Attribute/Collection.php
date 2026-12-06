@@ -14,9 +14,7 @@ class Mage_Customer_Model_Resource_Address_Attribute_Collection extends Mage_Cus
 {
     /**
      * Default attribute entity type code
-     *
-     * @var string
      */
     #[\Override]
-    protected $_entityTypeCode   = 'customer_address';
+    protected string $_entityTypeCode   = 'customer_address';
 }

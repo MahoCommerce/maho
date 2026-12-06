@@ -17,10 +17,8 @@ abstract class Mage_Sales_Model_Order_Pdf_Abstract extends \Maho\DataObject
 
     /**
      * Default total model
-     *
-     * @var string
      */
-    protected $_defaultTotalModel = 'sales/order_pdf_total_default';
+    protected string $_defaultTotalModel = 'sales/order_pdf_total_default';
 
     /**
      * Layout instance

@@ -20,11 +20,9 @@ class Mage_Adminhtml_Block_Sales_Order_Status_Assign extends Mage_Adminhtml_Bloc
 
     /**
      * Retrieve text for header element depending on loaded page
-     *
-     * @return string
      */
     #[\Override]
-    public function getHeaderText()
+    public function getHeaderText(): string
     {
         return Mage::helper('sales')->__('Assign Order Status to State');
     }

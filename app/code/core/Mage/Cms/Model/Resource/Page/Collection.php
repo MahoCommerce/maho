@@ -15,10 +15,8 @@ class Mage_Cms_Model_Resource_Page_Collection extends Mage_Core_Model_Resource_D
 {
     /**
      * Load data for preview flag
-     *
-     * @var bool
      */
-    protected $_previewFlag;
+    protected ?bool $_previewFlag = null;
 
     /**
      * Define resource model

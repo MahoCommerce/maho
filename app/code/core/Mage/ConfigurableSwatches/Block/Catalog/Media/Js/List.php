@@ -32,11 +32,9 @@ class Mage_ConfigurableSwatches_Block_Catalog_Media_Js_List extends Mage_Configu
 
     /**
      * Default to small image type
-     *
-     * @return string
      */
     #[\Override]
-    public function getImageType()
+    public function getImageType(): string
     {
         $type = parent::getImageType();
 
@@ -61,11 +59,9 @@ class Mage_ConfigurableSwatches_Block_Catalog_Media_Js_List extends Mage_Configu
     /**
      * Prevent actual block render if we are disabled, and i.e. via the module
      * config as opposed to the advanced module settings page
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         if (!Mage::getStoreConfigFlag(Mage_ConfigurableSwatches_Helper_Data::CONFIG_PATH_LIST_SWATCH_ATTRIBUTE)) {
             return '';

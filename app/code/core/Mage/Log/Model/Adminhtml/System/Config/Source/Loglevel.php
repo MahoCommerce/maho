@@ -26,10 +26,7 @@ class Mage_Log_Model_Adminhtml_System_Config_Source_Loglevel
      */
     public const int LOG_LEVEL_VISITORS = 2;
 
-    /**
-     * @var Mage_Log_Helper_Data
-     */
-    protected $_helper;
+    protected ?Mage_Log_Helper_Data $_helper = null;
 
     /**
      * @param array{helper?: Mage_Log_Helper_Data} $data

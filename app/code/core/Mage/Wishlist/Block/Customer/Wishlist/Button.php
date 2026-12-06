@@ -11,10 +11,8 @@ class Mage_Wishlist_Block_Customer_Wishlist_Button extends Mage_Core_Block_Templ
 {
     /**
      * Retrieve current wishlist
-     *
-     * @return Mage_Wishlist_Model_Wishlist
      */
-    public function getWishlist()
+    public function getWishlist(): Mage_Wishlist_Model_Wishlist
     {
         return Mage::helper('wishlist')->getWishlist();
     }

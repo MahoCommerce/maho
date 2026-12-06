@@ -34,9 +34,9 @@ class Maho_FeedManager_Model_Log extends Mage_Core_Model_Abstract
     public const string UPLOAD_STATUS_SKIPPED = 'skipped';
 
     #[\Override]
-    protected $_eventPrefix = 'feedmanager_log';
+    protected string $_eventPrefix = 'feedmanager_log';
     #[\Override]
-    protected $_eventObject = 'log';
+    protected string $_eventObject = 'log';
 
     #[\Override]
     protected function _construct(): void

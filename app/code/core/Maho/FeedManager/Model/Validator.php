@@ -441,8 +441,8 @@ class Maho_FeedManager_Model_Validator
     public function getAllMessages(): array
     {
         return array_merge(
-            array_map(fn($e) => "[ERROR] {$e}", $this->_errors),
-            array_map(fn($w) => "[WARNING] {$w}", $this->_warnings),
+            array_map(fn(string $e) => "[ERROR] {$e}", $this->_errors),
+            array_map(fn(string $w) => "[WARNING] {$w}", $this->_warnings),
         );
     }
 }

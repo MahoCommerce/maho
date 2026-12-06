@@ -24,7 +24,7 @@ class Maho_Revocation_Helper_Data extends Mage_Core_Helper_Abstract
     public const string XML_PATH_MERCHANT_RATE_LIMIT = 'system/rate_limit/revocation_merchant_notification';
 
     #[\Override]
-    protected $_moduleName = 'Maho_Revocation';
+    protected ?string $_moduleName = 'Maho_Revocation';
 
     public function isEnabled(mixed $store = null): bool
     {

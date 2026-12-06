@@ -14,30 +14,30 @@ declare(strict_types=1);
 abstract class Maho_Paypal_Model_Method_Abstract extends Mage_Payment_Model_Method_Abstract
 {
     #[\Override]
-    protected $_infoBlockType = 'paypal/payment_info';
+    protected string $_infoBlockType = 'paypal/payment_info';
 
     #[\Override]
-    protected $_isGateway = false;
+    protected bool $_isGateway = false;
     #[\Override]
-    protected $_canOrder = false;
+    protected bool $_canOrder = false;
     #[\Override]
-    protected $_canAuthorize = true;
+    protected bool $_canAuthorize = true;
     #[\Override]
-    protected $_canCapture = true;
+    protected bool $_canCapture = true;
     #[\Override]
-    protected $_canCapturePartial = true;
+    protected bool $_canCapturePartial = true;
     #[\Override]
-    protected $_canRefund = true;
+    protected bool $_canRefund = true;
     #[\Override]
-    protected $_canRefundInvoicePartial = true;
+    protected bool $_canRefundInvoicePartial = true;
     #[\Override]
-    protected $_canVoid = true;
+    protected bool $_canVoid = true;
     #[\Override]
-    protected $_canUseCheckout = true;
+    protected bool $_canUseCheckout = true;
     #[\Override]
-    protected $_canFetchTransactionInfo = true;
+    protected bool $_canFetchTransactionInfo = true;
     #[\Override]
-    protected $_isInitializeNeeded = true;
+    protected bool $_isInitializeNeeded = true;
 
     protected ?Maho_Paypal_Model_Api_Client $_apiClient = null;
     protected ?Maho_Paypal_Model_Config $_config = null;

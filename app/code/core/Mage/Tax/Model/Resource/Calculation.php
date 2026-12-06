@@ -57,11 +57,9 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
 
     /**
      * Primery key auto increment flag
-     *
-     * @var bool
      */
     #[\Override]
-    protected $_isPkAutoIncrement = false;
+    protected bool $_isPkAutoIncrement = false;
 
     #[\Override]
     protected function _construct(): void
@@ -531,11 +529,9 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
     /**
      * Retrieve rates by customer tax class
      *
-     * @param int $customerTaxClass
-     * @param int|null $productTaxClass
      * @return list<CustomerTaxClassRate>
      */
-    public function getRatesByCustomerTaxClass($customerTaxClass, $productTaxClass = null): array
+    public function getRatesByCustomerTaxClass(int $customerTaxClass, ?int $productTaxClass = null): array
     {
         $adapter = $this->_getReadAdapter();
         $customerTaxClassId = (int) $customerTaxClass;

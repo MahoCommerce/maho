@@ -22,7 +22,7 @@ class Mage_Adminhtml_Block_Sales_Order_Status_Assign_Form extends Mage_Adminhtml
      * @return $this
      */
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         $form   = new \Maho\Data\Form([
             'id'        => 'edit_form',

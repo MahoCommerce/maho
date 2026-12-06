@@ -46,11 +46,9 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Tierprice extends Mage_Catalo
 
     /**
      * Error message when duplicates
-     *
-     * @return string
      */
     #[\Override]
-    protected function _getDuplicateErrorMessage()
+    protected function _getDuplicateErrorMessage(): string
     {
         return Mage::helper('catalog')->__('Duplicate website tier price customer group and quantity.');
     }

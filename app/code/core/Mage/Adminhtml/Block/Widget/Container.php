@@ -21,10 +21,8 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
 {
     /**
      * So-called "container controller" to specify group of blocks participating in some action
-     *
-     * @var string
      */
-    protected $_controller = 'empty';
+    protected string $_controller = 'empty';
 
     /**
      * The data of each button, by level and by button ID. updateButton() can write any key.
@@ -39,10 +37,8 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
 
     /**
      * Header text
-     *
-     * @var string
      */
-    protected $_headerText = 'Container Widget Header';
+    protected string $_headerText = 'Container Widget Header';
 
     /**
      * Add a button
@@ -102,12 +98,10 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
     /**
      * Update specified button property
      *
-     * @param string $id
-     * @param string $key
      * @param mixed $data
      * @return $this
      */
-    protected function _updateButton($id, $key, $data): static
+    protected function _updateButton(string $id, string $key, $data): static
     {
         foreach ($this->_buttons as $level => $buttons) {
             if (isset($buttons[$id])) {
@@ -133,12 +127,10 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
     /**
      * Public wrapper for protected _updateButton method
      *
-     * @param string $id
-     * @param string $key
      * @param mixed $data
      * @return $this
      */
-    public function updateButton($id, $key, $data): static
+    public function updateButton(string $id, string $key, $data): static
     {
         return $this->_updateButton($id, $key, $data);
     }
@@ -157,20 +149,16 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
 
     /**
      * Prepare block id for button's id
-     *
-     * @param string $id
      */
-    protected function _prepareButtonBlockId($id): string
+    protected function _prepareButtonBlockId(string $id): string
     {
         return $id . '_button';
     }
 
     /**
      * Adding child block with specified child's id.
-     *
-     * @return Mage_Adminhtml_Block_Widget_Button
      */
-    protected function _addButtonChildBlock(string $childId)
+    protected function _addButtonChildBlock(string $childId): Mage_Adminhtml_Block_Widget_Button
     {
         $block = $this->getLayout()->createBlock('adminhtml/widget_button');
         $this->setChild($childId, $block);
@@ -259,11 +247,9 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
 
     /**
      * Prepare html output
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         Mage::dispatchEvent('adminhtml_widget_container_html_before', ['block' => $this]);
         return parent::_toHtml();

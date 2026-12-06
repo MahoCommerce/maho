@@ -44,7 +44,7 @@ class Mage_Catalog_Model_Api2_Product_Rest_Admin_V1 extends Mage_Catalog_Model_A
      *
      * @param bool $dropOrigKeys if true - return array as indexed array
      */
-    protected function _filterOutArrayKeys(array $array, array $keys, $dropOrigKeys = false): array
+    protected function _filterOutArrayKeys(array $array, array $keys, bool $dropOrigKeys = false): array
     {
         $isIndexedArray = is_array(reset($array));
         if ($isIndexedArray) {
@@ -66,11 +66,9 @@ class Mage_Catalog_Model_Api2_Product_Rest_Admin_V1 extends Mage_Catalog_Model_A
 
     /**
      * Retrieve list of products
-     *
-     * @return array
      */
     #[\Override]
-    protected function _retrieveCollection()
+    protected function _retrieveCollection(): array
     {
         /** @var Mage_Catalog_Model_Resource_Product_Collection $collection */
         $collection = Mage::getResourceModel('catalog/product_collection');
@@ -207,9 +205,8 @@ class Mage_Catalog_Model_Api2_Product_Rest_Admin_V1 extends Mage_Catalog_Model_A
 
     /**
      * Determine if stock management is enabled
-     * @param array $stockData
      */
-    protected function _isManageStockEnabled($stockData): bool
+    protected function _isManageStockEnabled(array $stockData): bool
     {
         if (!(isset($stockData['use_config_manage_stock']) && $stockData['use_config_manage_stock'])) {
             $manageStock = isset($stockData['manage_stock']) && $stockData['manage_stock'];
@@ -223,22 +220,16 @@ class Mage_Catalog_Model_Api2_Product_Rest_Admin_V1 extends Mage_Catalog_Model_A
 
     /**
      * Check if value from config is used
-     *
-     * @param array $data
-     * @param string $field
      */
-    protected function _isConfigValueUsed($data, $field): bool
+    protected function _isConfigValueUsed(array $data, string $field): bool
     {
         return isset($data["use_config_$field"]) && $data["use_config_$field"];
     }
 
     /**
      * Set additional data before product save
-     *
-     * @param Mage_Catalog_Model_Product $product
-     * @param array $productData
      */
-    protected function _prepareDataForSave($product, $productData)
+    protected function _prepareDataForSave(Mage_Catalog_Model_Product $product, array $productData)
     {
         if (isset($productData['stock_data'])) {
             if (!$product->isObjectNew() && !isset($productData['stock_data']['manage_stock'])) {
@@ -337,9 +328,8 @@ class Mage_Catalog_Model_Api2_Product_Rest_Admin_V1 extends Mage_Catalog_Model_A
      * Filter out fields if Use Config Settings option used
      *
      * @param array $data
-     * @param array $fields
      */
-    protected function _filterConfigValueUsed(&$data, $fields)
+    protected function _filterConfigValueUsed(&$data, array $fields)
     {
         foreach ($fields as $field) {
             if ($this->_isConfigValueUsed($data, $field)) {
@@ -351,10 +341,9 @@ class Mage_Catalog_Model_Api2_Product_Rest_Admin_V1 extends Mage_Catalog_Model_A
     /**
      * Check if attribute is allowed
      *
-     * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
      * @param array $attributes
      */
-    protected function _isAllowedAttribute($attribute, $attributes = null): bool
+    protected function _isAllowedAttribute(Mage_Eav_Model_Entity_Attribute_Abstract $attribute, ?array $attributes = null): bool
     {
         $isAllowed = true;
         if (is_array($attributes)

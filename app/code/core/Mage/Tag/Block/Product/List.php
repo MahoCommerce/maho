@@ -14,10 +14,8 @@ class Mage_Tag_Block_Product_List extends Mage_Core_Block_Template
 
     /**
      * Unique Html Id
-     *
-     * @var string|null
      */
-    protected $_uniqueHtmlId = null;
+    protected ?string $_uniqueHtmlId = null;
 
     /**
      * @throws Mage_Core_Model_Store_Exception
@@ -39,7 +37,7 @@ class Mage_Tag_Block_Product_List extends Mage_Core_Block_Template
     /**
      * @return int|false
      */
-    public function getProductId()
+    public function getProductId(): int|false
     {
         if ($product = Mage::registry('current_product')) {
             return $product->getId();
@@ -108,9 +106,8 @@ class Mage_Tag_Block_Product_List extends Mage_Core_Block_Template
      * Generate unique html id
      *
      * @param string $prefix
-     * @return string
      */
-    public function getUniqueHtmlId($prefix = '')
+    public function getUniqueHtmlId($prefix = ''): string
     {
         $this->_uniqueHtmlId ??= Mage::helper('core/data')->uniqHash($prefix);
         return $this->_uniqueHtmlId;

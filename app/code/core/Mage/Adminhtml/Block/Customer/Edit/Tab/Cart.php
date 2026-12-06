@@ -12,10 +12,7 @@ declare(strict_types=1);
 
 class Mage_Adminhtml_Block_Customer_Edit_Tab_Cart extends Mage_Adminhtml_Block_Widget_Grid
 {
-    /**
-     * @var string
-     */
-    protected $_parentTemplate;
+    protected ?string $_parentTemplate = null;
 
     /**
      * @param array{website_id?: int|null, ...<string, mixed>} $attributes

@@ -18,10 +18,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery extends \Maho\Dat
 
     /**
      * Prepares content block
-     *
-     * @return string
      */
-    public function getContentHtml()
+    public function getContentHtml(): string
     {
         /** @var Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery_Content $content */
         $content = Mage::getSingleton('core/layout')

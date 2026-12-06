@@ -12,10 +12,8 @@ class Mage_Adminhtml_Block_System_Store_Tree extends Mage_Adminhtml_Block_Widget
 {
     /**
      * Cell Template
-     *
-     * @var Mage_Adminhtml_Block_Template
      */
-    protected $_cellTemplate;
+    protected ?Mage_Adminhtml_Block_Template $_cellTemplate = null;
 
     /**
      * Internal constructor, that is called from real constructor
@@ -33,7 +31,7 @@ class Mage_Adminhtml_Block_System_Store_Tree extends Mage_Adminhtml_Block_Widget
      * @return $this
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->_cellTemplate = $this->getLayout()
             ->createBlock('adminhtml/template')
@@ -91,20 +89,16 @@ class Mage_Adminhtml_Block_System_Store_Tree extends Mage_Adminhtml_Block_Widget
 
     /**
      * Create new cell template
-     *
-     * @return Mage_Adminhtml_Block_Template
      */
-    protected function _createCellTemplate()
+    protected function _createCellTemplate(): Mage_Adminhtml_Block_Template
     {
         return clone($this->_cellTemplate);
     }
 
     /**
      * Render website
-     *
-     * @return string
      */
-    public function renderWebsite(Mage_Core_Model_Website $website)
+    public function renderWebsite(Mage_Core_Model_Website $website): string
     {
         return $this->_createCellTemplate()
             ->setObject($website)
@@ -115,10 +109,8 @@ class Mage_Adminhtml_Block_System_Store_Tree extends Mage_Adminhtml_Block_Widget
 
     /**
      * Render store group
-     *
-     * @return string
      */
-    public function renderStoreGroup(Mage_Core_Model_Store_Group $storeGroup)
+    public function renderStoreGroup(Mage_Core_Model_Store_Group $storeGroup): string
     {
         $rootCategory = Mage::getModel('catalog/category')->load($storeGroup->getRootCategoryId());
         return $this->_createCellTemplate()
@@ -130,10 +122,8 @@ class Mage_Adminhtml_Block_System_Store_Tree extends Mage_Adminhtml_Block_Widget
 
     /**
      * Render store
-     *
-     * @return string
      */
-    public function renderStore(Mage_Core_Model_Store $store)
+    public function renderStore(Mage_Core_Model_Store $store): string
     {
         $cell = $this->_createCellTemplate()
             ->setObject($store)

@@ -105,9 +105,8 @@ class Mage_Checkout_Model_Cart_Api extends Mage_Checkout_Model_Api_Resource
      * @param  int $quoteId
      * @param  int|string $store
      * @param  array $agreements
-     * @return string
      */
-    public function createOrder($quoteId, $store = null, $agreements = null)
+    public function createOrder($quoteId, $store = null, $agreements = null): string
     {
         $requiredAgreements = Mage::helper('checkout')->getRequiredAgreementIds();
         if (!empty($requiredAgreements)) {

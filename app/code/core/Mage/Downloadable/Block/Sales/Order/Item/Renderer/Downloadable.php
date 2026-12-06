@@ -10,10 +10,7 @@
 
 class Mage_Downloadable_Block_Sales_Order_Item_Renderer_Downloadable extends Mage_Sales_Block_Order_Item_Renderer_Default
 {
-    /**
-     * @var Mage_Downloadable_Model_Link_Purchased
-     */
-    protected $_purchasedLinks = null;
+    protected ?Mage_Downloadable_Model_Link_Purchased $_purchasedLinks = null;
 
     public function getLinks(): Mage_Downloadable_Model_Link_Purchased
     {

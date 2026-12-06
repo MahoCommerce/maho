@@ -39,10 +39,9 @@ class Mage_Wishlist_Block_Share_Email_Items extends Mage_Wishlist_Block_Abstract
      *
      * @param Mage_Wishlist_Model_Item|Mage_Catalog_Model_Product $product
      * @param array<mixed> $additional
-     * @return string
      */
     #[\Override]
-    public function getProductUrl($product, $additional = [])
+    public function getProductUrl($product, $additional = []): string
     {
         $additional['_store_to_url'] = true;
         return parent::getProductUrl($product, $additional);
@@ -53,10 +52,9 @@ class Mage_Wishlist_Block_Share_Email_Items extends Mage_Wishlist_Block_Abstract
      *
      * @param Mage_Catalog_Model_Product $product
      * @param array<mixed> $additional
-     * @return string
      */
     #[\Override]
-    public function getAddToCartUrl($product, $additional = [])
+    public function getAddToCartUrl($product, $additional = []): string
     {
         return $this->getAddToCartUrlCustom($product, $additional);
     }
@@ -97,10 +95,9 @@ class Mage_Wishlist_Block_Share_Email_Items extends Mage_Wishlist_Block_Abstract
      * @param Mage_Catalog_Model_Product $product
      * @param array<mixed> $additional
      * @param bool $addFormKey
-     * @return string
      */
     #[\Override]
-    public function getAddToCartUrlCustom($product, $additional = [], $addFormKey = true)
+    public function getAddToCartUrlCustom($product, $additional = [], $addFormKey = true): string
     {
         $additional['nocookie'] = 1;
         $additional['_store_to_url'] = true;

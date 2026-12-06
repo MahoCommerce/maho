@@ -14,10 +14,8 @@ class Mage_Core_Model_Resource_Email_Template_Collection extends Mage_Core_Model
 {
     /**
      * Template table name
-     *
-     * @var string
      */
-    protected $_templateTable;
+    protected ?string $_templateTable = null;
 
     /**
      * Define resource table

@@ -232,7 +232,7 @@ final class Request
 
     public function hasDimension(string $code): bool
     {
-        return array_any($this->dimensions, fn($dimension) => $dimension->code === $code);
+        return array_any($this->dimensions, fn(\Maho\Report\RequestDimension $dimension) => $dimension->code === $code);
     }
 
     /**

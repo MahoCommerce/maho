@@ -424,7 +424,7 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
      * @param string $filename File basename
      * @return string|false Thumbnail path or false for errors
      */
-    public function resizeOnTheFly($filename): false|string
+    public function resizeOnTheFly(string $filename): false|string
     {
         $filename = (string) $filename;
         if ($filename === '' || basename(str_replace('\\', '/', $filename)) !== $filename) {

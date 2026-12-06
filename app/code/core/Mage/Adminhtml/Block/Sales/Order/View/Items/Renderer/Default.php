@@ -55,10 +55,8 @@ class Mage_Adminhtml_Block_Sales_Order_View_Items_Renderer_Default extends Mage_
      * Indicates that block can display giftmessages form
      *
      * TODO set return type
-     *
-     * @return bool
      */
-    public function canDisplayGiftmessage()
+    public function canDisplayGiftmessage(): bool
     {
         if (!$this->isModuleOutputEnabled('Mage_GiftMessage')) {
             return false;
@@ -76,10 +74,9 @@ class Mage_Adminhtml_Block_Sales_Order_View_Items_Renderer_Default extends Mage_
      * Display susbtotal price including tax
      *
      * @param \Maho\DataObject $item
-     * @return string
      */
     #[\Override]
-    public function displaySubtotalInclTax($item)
+    public function displaySubtotalInclTax($item): string
     {
         /** @var Mage_Checkout_Helper_Data $helper */
         $helper = $this->helper('checkout');
@@ -91,11 +88,9 @@ class Mage_Adminhtml_Block_Sales_Order_View_Items_Renderer_Default extends Mage_
 
     /**
      * Display item price including tax
-     *
-     * @return string
      */
     #[\Override]
-    public function displayPriceInclTax(\Maho\DataObject $item)
+    public function displayPriceInclTax(\Maho\DataObject $item): string
     {
         /** @var Mage_Checkout_Helper_Data $helper */
         $helper = $this->helper('checkout');

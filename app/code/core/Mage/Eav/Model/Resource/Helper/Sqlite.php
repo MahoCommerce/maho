@@ -13,7 +13,7 @@ class Mage_Eav_Model_Resource_Helper_Sqlite extends Mage_Core_Model_Resource_Hel
      *
      * @var array<string, string>
      */
-    protected $_ddlColumnTypes = [
+    protected array $_ddlColumnTypes = [
         Maho\Db\Ddl\Table::TYPE_BOOLEAN       => 'integer',
         Maho\Db\Ddl\Table::TYPE_TINYINT       => 'integer',
         Maho\Db\Ddl\Table::TYPE_SMALLINT      => 'integer',
@@ -40,10 +40,8 @@ class Mage_Eav_Model_Resource_Helper_Sqlite extends Mage_Core_Model_Resource_Hel
 
     /**
      * Prepares value fields for unions depend on type
-     *
-     * @return string
      */
-    public function prepareEavAttributeValue(string $value, string $eavType)
+    public function prepareEavAttributeValue(string $value, string $eavType): string
     {
         return $value;
     }
@@ -52,10 +50,8 @@ class Mage_Eav_Model_Resource_Helper_Sqlite extends Mage_Core_Model_Resource_Hel
      * Wrap value for GROUP BY compatibility
      *
      * SQLite is lenient like MySQL with GROUP BY, so no wrapping is needed.
-     *
-     * @return string|Maho\Db\Expr
      */
-    public function wrapForGroupBy(Maho\Db\Expr|string $value)
+    public function wrapForGroupBy(Maho\Db\Expr|string $value): string|Maho\Db\Expr
     {
         return $value;
     }

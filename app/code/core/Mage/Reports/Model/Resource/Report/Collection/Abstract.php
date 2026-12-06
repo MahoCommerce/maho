@@ -29,10 +29,8 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
 
     /**
      * Period
-     *
-     * @var string
      */
-    protected $_period             = null;
+    protected ?string $_period             = null;
 
     /**
      * Store ids
@@ -43,24 +41,18 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
 
     /**
      * Does filters should be applied
-     *
-     * @var bool
      */
-    protected $_applyFilters       = true;
+    protected bool $_applyFilters       = true;
 
     /**
      * Is totals
-     *
-     * @var bool
      */
-    protected $_isTotals           = false;
+    protected bool $_isTotals           = false;
 
     /**
      * Is subtotals
-     *
-     * @var bool
      */
-    protected $_isSubTotals        = false;
+    protected bool $_isSubTotals        = false;
 
     /**
      * The SQL expression of each aggregated column, keyed by the column ID
@@ -93,11 +85,9 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
     /**
      * Set date range
      *
-     * @param mixed $from
-     * @param mixed $to
      * @return $this
      */
-    public function setDateRange($from = null, $to = null): static
+    public function setDateRange(?string $from = null, ?string $to = null): static
     {
         $this->_from = $from;
         $this->_to   = $to;
@@ -107,10 +97,9 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
     /**
      * Set period
      *
-     * @param string $period
      * @return $this
      */
-    public function setPeriod($period): static
+    public function setPeriod(string $period): static
     {
         $this->_period = $period;
         return $this;

@@ -34,10 +34,8 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
 
     /**
      * Join URL rewrites data to collection flag
-     *
-     * @var bool
      */
-    protected $_joinUrlRewriteIntoCollection     = false;
+    protected bool $_joinUrlRewriteIntoCollection     = false;
 
     /**
      * Inactive categories ids
@@ -48,10 +46,8 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
 
     /**
      * store id
-     *
-     * @var int
      */
-    protected $_storeId                          = null;
+    protected ?int $_storeId                          = null;
 
     /**
      * @var list<int>
@@ -96,9 +92,7 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
      */
     public function getStoreId()
     {
-        if ($this->_storeId === null) {
-            $this->_storeId = Mage::app()->getStore()->getId();
-        }
+        $this->_storeId ??= Mage::app()->getStore()->getId();
         return $this->_storeId;
     }
 
@@ -353,12 +347,10 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
     /**
      * Move tree before
      *
-     * @param \Maho\DataObject $category
-     * @param \Maho\Data\Tree\Node $newParent
      * @param \Maho\Data\Tree\Node $prevNode
      * @return $this
      */
-    protected function _beforeMove($category, $newParent, $prevNode): static
+    protected function _beforeMove(\Maho\DataObject $category, \Maho\Data\Tree\Node $newParent, ?\Maho\Data\Tree\Node $prevNode): static
     {
         Mage::dispatchEvent('catalog_category_tree_move_before', [
             'category'      => $category,
@@ -374,7 +366,7 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
      *
      * @param \Maho\DataObject $category
      * @param \Maho\Data\Tree\Node $newParent
-     * @param \Maho\Data\Tree\Node $prevNode
+     * @param Maho\Data\Tree\Node|null $prevNode
      */
     #[\Override]
     public function move($category, $newParent, $prevNode = null): void
@@ -393,12 +385,10 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
     /**
      * Move tree after
      *
-     * @param \Maho\DataObject $category
-     * @param \Maho\Data\Tree\Node $newParent
      * @param \Maho\Data\Tree\Node $prevNode
      * @return $this
      */
-    protected function _afterMove($category, $newParent, $prevNode): static
+    protected function _afterMove(\Maho\DataObject $category, \Maho\Data\Tree\Node $newParent, ?\Maho\Data\Tree\Node $prevNode): static
     {
         Mage::app()->cleanCache([Mage_Catalog_Model_Category::CACHE_TAG]);
 

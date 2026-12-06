@@ -16,7 +16,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Attribute_Grid extends Mage_Eav_Block
      * @return $this
      */
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         $collection = Mage::getResourceModel('catalog/product_attribute_collection')
             ->addVisibleFilter();

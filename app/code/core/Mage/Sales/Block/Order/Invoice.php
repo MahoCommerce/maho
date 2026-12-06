@@ -35,10 +35,7 @@ class Mage_Sales_Block_Order_Invoice extends Mage_Sales_Block_Order_Invoice_Item
         return parent::_prepareLayout();
     }
 
-    /**
-     * @return string
-     */
-    public function getPaymentInfoHtml()
+    public function getPaymentInfoHtml(): string
     {
         return $this->getChildHtml('payment_info');
     }
@@ -56,10 +53,8 @@ class Mage_Sales_Block_Order_Invoice extends Mage_Sales_Block_Order_Invoice_Item
 
     /**
      * Return back title for logged in and guest users
-     *
-     * @return string
      */
-    public function getBackTitle()
+    public function getBackTitle(): string
     {
         if (Mage::getSingleton('customer/session')->isLoggedIn()) {
             return Mage::helper('sales')->__('Back to My Orders');

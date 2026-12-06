@@ -19,22 +19,18 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Properties extends Ma
 {
     /**
      * Prepare label for tab
-     *
-     * @return string
      */
     #[\Override]
-    public function getTabLabel()
+    public function getTabLabel(): string
     {
         return Mage::helper('widget')->__('Widget Options');
     }
 
     /**
      * Prepare title for tab
-     *
-     * @return string
      */
     #[\Override]
-    public function getTabTitle()
+    public function getTabTitle(): string
     {
         return Mage::helper('widget')->__('Widget Options');
     }
@@ -88,7 +84,7 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Properties extends Ma
      * @return \Maho\Data\Form\Element\AbstractElement|false
      */
     #[\Override]
-    protected function _addField($parameter)
+    protected function _addField($parameter): \Maho\Data\Form\Element\AbstractElement|false
     {
         if ($parameter->getKey() != 'template') {
             return parent::_addField($parameter);

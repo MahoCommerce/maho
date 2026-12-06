@@ -140,10 +140,7 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract extends
         return $out;
     }
 
-    /**
-     * @return string|null
-     */
-    public function renderCss()
+    public function renderCss(): ?string
     {
         return $this->getColumn()->getCssClass();
     }

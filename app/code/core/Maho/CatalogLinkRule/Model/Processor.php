@@ -233,7 +233,7 @@ class Maho_CatalogLinkRule_Model_Processor
      * @param Maho\Db\Adapter\AdapterInterface $adapter
      * @param int[] $coveredProductIds
      */
-    protected function purgeOrphanRuleLinks($adapter, string $linkTable, int $linkTypeId, array $coveredProductIds): void
+    protected function purgeOrphanRuleLinks(\Maho\Db\Adapter\AdapterInterface|false $adapter, string $linkTable, int $linkTypeId, array $coveredProductIds): void
     {
         $withRuleLinks = $adapter->fetchCol(
             $adapter->select()
@@ -264,7 +264,7 @@ class Maho_CatalogLinkRule_Model_Processor
      * @return array<int, array{targets: list<int>, max_position: int}>
      */
     protected function getExistingLinks(
-        $adapter,
+        \Maho\Db\Adapter\AdapterInterface|false $adapter,
         string $linkTable,
         string $linkAttrTable,
         array $productIds,
@@ -309,7 +309,7 @@ class Maho_CatalogLinkRule_Model_Processor
         Maho_CatalogLinkRule_Model_Rule $rule,
         int $linkTypeId,
         int $positionAttrId,
-        $adapter,
+        \Maho\Db\Adapter\AdapterInterface|false $adapter,
         string $linkTable,
         string $linkAttrTable,
         array $existingTargetIds = [],

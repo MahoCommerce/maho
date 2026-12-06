@@ -14,18 +14,16 @@ class Mage_Page_Block_Switch extends Mage_Core_Block_Template
 
     /**
      * @throws Mage_Core_Model_Store_Exception
-     * @return int
      */
-    public function getCurrentWebsiteId()
+    public function getCurrentWebsiteId(): int
     {
         return Mage::app()->getStore()->getWebsiteId();
     }
 
     /**
      * @throws Mage_Core_Model_Store_Exception
-     * @return int
      */
-    public function getCurrentGroupId()
+    public function getCurrentGroupId(): int
     {
         return Mage::app()->getStore()->getGroupId();
     }
@@ -142,10 +140,9 @@ class Mage_Page_Block_Switch extends Mage_Core_Block_Template
     }
 
     /**
-     * @return string
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getCurrentStoreCode()
+    public function getCurrentStoreCode(): string
     {
         return Mage::app()->getStore()->getCode();
     }

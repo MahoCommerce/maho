@@ -14,15 +14,9 @@
  */
 class Mage_Adminhtml_Block_Report_Grid_Abstract extends Mage_Adminhtml_Block_Widget_Grid
 {
-    /**
-     * @var string
-     */
-    protected $_resourceCollectionName  = '';
+    protected string $_resourceCollectionName  = '';
 
-    /**
-     * @var string|null
-     */
-    protected $_currentCurrencyCode     = null;
+    protected ?string $_currentCurrencyCode     = null;
 
     /**
      * @var list<string>
@@ -38,10 +32,8 @@ class Mage_Adminhtml_Block_Report_Grid_Abstract extends Mage_Adminhtml_Block_Wid
 
     /**
      * Column for grid to be grouped by
-     *
-     * @var string|null
      */
-    protected $_columnGroupBy;
+    protected ?string $_columnGroupBy = null;
 
     /**
      * Mage_Adminhtml_Block_Report_Grid_Abstract constructor.
@@ -58,10 +50,7 @@ class Mage_Adminhtml_Block_Report_Grid_Abstract extends Mage_Adminhtml_Block_Wid
         $this->setEmptyCellLabel(Mage::helper('adminhtml')->__('No records found for this period.'));
     }
 
-    /**
-     * @return string
-     */
-    public function getResourceCollectionName()
+    public function getResourceCollectionName(): string
     {
         return $this->_resourceCollectionName;
     }
@@ -302,11 +291,10 @@ class Mage_Adminhtml_Block_Report_Grid_Abstract extends Mage_Adminhtml_Block_Wid
     /**
      * Add order status filter
      *
-     * @param Mage_Sales_Model_Resource_Report_Collection_Abstract $collection
      * @param \Maho\DataObject $filterData
      * @return $this
      */
-    protected function _addOrderStatusFilter($collection, $filterData): static
+    protected function _addOrderStatusFilter(Mage_Sales_Model_Resource_Report_Collection_Abstract $collection, $filterData): static
     {
         $collection->addOrderStatusFilter($filterData->getData('order_statuses'));
         return $this;

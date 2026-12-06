@@ -589,7 +589,7 @@ class Maho_OpenTelemetry_Model_Tracer
     private function _isBaggageHost(string $host): bool
     {
         $host = strtolower($host);
-        return array_any($this->_baggageHosts, fn($allowed) => $host === $allowed || str_ends_with($host, '.' . $allowed));
+        return array_any($this->_baggageHosts, fn(string $allowed) => $host === $allowed || str_ends_with($host, '.' . $allowed));
     }
 
     /**

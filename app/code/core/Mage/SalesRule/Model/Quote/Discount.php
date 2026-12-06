@@ -12,10 +12,8 @@ class Mage_SalesRule_Model_Quote_Discount extends Mage_Sales_Model_Quote_Address
 {
     /**
      * Discount calculation object
-     *
-     * @var Mage_SalesRule_Model_Validator
      */
-    protected $_calculator;
+    protected ?Mage_SalesRule_Model_Validator $_calculator = null;
 
     /**
      * Initialize discount collector
@@ -84,10 +82,9 @@ class Mage_SalesRule_Model_Quote_Discount extends Mage_Sales_Model_Quote_Address
     /**
      * Aggregate item discount information to address data and related properties
      *
-     * @param   Mage_Sales_Model_Quote_Item_Abstract $item
      * @return  $this
      */
-    protected function _aggregateItemDiscount($item): static
+    protected function _aggregateItemDiscount(Mage_Sales_Model_Quote_Item_Abstract $item): static
     {
         $this->_addAmount(-$item->getDiscountAmount());
         $this->_addBaseAmount(-$item->getBaseDiscountAmount());

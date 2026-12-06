@@ -14,24 +14,18 @@ class Mage_Adminhtml_Customer_Cart_Product_Composite_CartController extends Mage
 
     /**
      * Customer we're working with
-     *
-     * @var Mage_Customer_Model_Customer
      */
-    protected $_customer = null;
+    protected ?Mage_Customer_Model_Customer $_customer = null;
 
     /**
      * Quote we're working with
-     *
-     * @var Mage_Sales_Model_Quote
      */
-    protected $_quote = null;
+    protected ?Mage_Sales_Model_Quote $_quote = null;
 
     /**
      * Quote item we're working with
-     *
-     * @var Mage_Sales_Model_Quote_Item
      */
-    protected $_quoteItem = null;
+    protected ?Mage_Sales_Model_Quote_Item $_quoteItem = null;
 
     /**
      * Loads customer, quote and quote item by request params

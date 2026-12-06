@@ -15,17 +15,13 @@ class Mage_Directory_Model_Resource_Region_Collection extends Mage_Core_Model_Re
 {
     /**
      * Locale region name table name
-     *
-     * @var string
      */
-    protected $_regionNameTable;
+    protected ?string $_regionNameTable = null;
 
     /**
      * Country table name
-     *
-     * @var string
      */
-    protected $_countryTable;
+    protected ?string $_countryTable = null;
 
     /**
      * Define main, country, locale region name tables

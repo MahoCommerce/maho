@@ -18,7 +18,7 @@ class Helper
      *
      * @var array<string, string>
      */
-    protected static $_translateMap = [
+    protected static array $_translateMap = [
         'address'       => 'addr',
         'admin'         => 'adm',
         'attribute'     => 'attr',

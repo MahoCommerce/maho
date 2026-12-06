@@ -18,7 +18,7 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_Create_Items extends Mage_Adminht
      * @return $this
      */
     #[\Override]
-    protected function _beforeToHtml()
+    protected function _beforeToHtml(): static
     {
         $onclick = "submitAndReloadArea(document.getElementById('invoice_item_container'),'" . $this->getUpdateUrl() . "')";
         $this->setChild(
@@ -145,9 +145,8 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_Create_Items extends Mage_Adminht
 
     /**
      * Check if gateway is associated with invoice order
-     * @return bool
      */
-    public function isGatewayUsed()
+    public function isGatewayUsed(): bool
     {
         return $this->getInvoice()->getOrder()->getPayment()->getMethodInstance()->isGateway();
     }

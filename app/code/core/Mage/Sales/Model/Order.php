@@ -106,9 +106,9 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     public const string HISTORY_ENTITY_NAME = 'order';
 
     #[\Override]
-    protected $_eventPrefix = 'sales_order';
+    protected string $_eventPrefix = 'sales_order';
     #[\Override]
-    protected $_eventObject = 'order';
+    protected string $_eventObject = 'order';
 
     /**
      * @var Mage_Sales_Model_Resource_Order_Address_Collection|Mage_Sales_Model_Order_Address[]|null
@@ -130,20 +130,11 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      */
     protected $_statusHistory   = null;
 
-    /**
-     * @var Mage_Sales_Model_Resource_Order_Invoice_Collection|null
-     */
-    protected $_invoices;
+    protected ?Mage_Sales_Model_Resource_Order_Invoice_Collection $_invoices = null;
 
-    /**
-     * @var Mage_Sales_Model_Resource_Order_Shipment_Track_Collection|null
-     */
-    protected $_tracks;
+    protected ?Mage_Sales_Model_Resource_Order_Shipment_Track_Collection $_tracks = null;
 
-    /**
-     * @var Mage_Sales_Model_Resource_Order_Shipment_Collection|false|null
-     */
-    protected $_shipments;
+    protected Mage_Sales_Model_Resource_Order_Shipment_Collection|false|null $_shipments = null;
 
     /**
      * @var Mage_Sales_Model_Resource_Order_Creditmemo_Collection|Mage_Sales_Model_Order_Creditmemo[]|false|null
@@ -166,17 +157,13 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Flag: if after order placing we can send new email to the customer.
-     *
-     * @var bool
      */
-    protected $_canSendNewEmailFlag = true;
+    protected bool $_canSendNewEmailFlag = true;
 
     /**
      * Identifier for history item
-     *
-     * @var string
      */
-    protected $_historyEntityName = self::HISTORY_ENTITY_NAME;
+    protected string $_historyEntityName = self::HISTORY_ENTITY_NAME;
 
     #[\Override]
     protected function _construct(): void
@@ -219,9 +206,8 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * Retrieve can flag for action (edit, unhold, etc..)
      *
      * @param string $action
-     * @return bool|null
      */
-    public function getActionFlag($action)
+    public function getActionFlag($action): ?bool
     {
         return $this->_actionFlag[$action] ?? null;
     }
@@ -241,10 +227,8 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Return flag for order if it can sends new email to customer.
-     *
-     * @return bool
      */
-    public function getCanSendNewEmailFlag()
+    public function getCanSendNewEmailFlag(): bool
     {
         return $this->_canSendNewEmailFlag;
     }
@@ -264,10 +248,9 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     /**
      * Load order by system increment identifier
      *
-     * @param string $incrementId
      * @return $this
      */
-    public function loadByIncrementId($incrementId): static
+    public function loadByIncrementId(string $incrementId): static
     {
         return $this->loadByAttribute('increment_id', $incrementId);
     }
@@ -275,11 +258,9 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     /**
      * Load order by custom attribute value. Attribute value should be unique
      *
-     * @param string $attribute
-     * @param string $value
      * @return $this
      */
-    public function loadByAttribute($attribute, $value): static
+    public function loadByAttribute(string $attribute, string $value): static
     {
         $this->load($value, $attribute);
         return $this;
@@ -338,10 +319,8 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Getter whether the payment can be voided
-     *
-     * @return bool
      */
-    public function canVoidPayment()
+    public function canVoidPayment(): bool
     {
         if ($this->getPayment() === false) {
             return false;
@@ -714,19 +693,15 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * By default allows to set any state. Can also update status to default or specified value
      * Сomplete and closed states are encapsulated intentionally, see the _checkState()
      *
-     * @param string $state
-     * @param string|bool $status
-     * @param string $comment
      * @param bool $isCustomerNotified
-     * @param bool $shouldProtectState
      * @return $this
      */
     protected function _setState(
-        $state,
-        $status = false,
-        $comment = '',
-        $isCustomerNotified = null,
-        $shouldProtectState = false,
+        string $state,
+        string|bool $status = false,
+        string $comment = '',
+        ?bool $isCustomerNotified = null,
+        bool $shouldProtectState = false,
     ): static {
         // attempt to set the specified state
         if ($shouldProtectState) {
@@ -775,10 +750,8 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve label of order status
-     *
-     * @return string
      */
-    public function getStatusLabel()
+    public function getStatusLabel(): string
     {
         return $this->getConfig()->getStatusLabel($this->getStatus());
     }
@@ -790,7 +763,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * @param string $comment
      * @param bool|string $status
      */
-    public function addStatusHistoryComment($comment, $status = false): Mage_Sales_Model_Order_Status_History
+    public function addStatusHistoryComment(?string $comment, bool|string|null $status = false): Mage_Sales_Model_Order_Status_History
     {
         if ($status === false) {
             $status = $this->getStatus();
@@ -1106,13 +1079,11 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     /**
      * Queue email with order update information
      *
-     * @param bool $notifyCustomer
-     * @param string $comment
      * @param bool $forceMode if true then email will be sent regardless of the fact that it was already sent previously
      *
      * @return $this
      */
-    public function queueOrderUpdateEmail($notifyCustomer = true, $comment = '', $forceMode = false): static
+    public function queueOrderUpdateEmail(bool $notifyCustomer = true, string $comment = '', bool $forceMode = false): static
     {
         $storeId = $this->getStore()->getId();
 
@@ -1185,12 +1156,9 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     /**
      * Send email with order update information
      *
-     * @param bool $notifyCustomer
-     * @param string $comment
-     *
      * @return $this
      */
-    public function sendOrderUpdateEmail($notifyCustomer = true, $comment = ''): static
+    public function sendOrderUpdateEmail(bool $notifyCustomer = true, string $comment = ''): static
     {
         $this->queueOrderUpdateEmail($notifyCustomer, $comment, true);
         return $this;
@@ -1232,7 +1200,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * @param int|string $addressId
      * @return false|Mage_Sales_Model_Order_Address
      */
-    public function getAddressById($addressId)
+    public function getAddressById($addressId): false|Mage_Sales_Model_Order_Address
     {
         foreach ($this->getAddressesCollection() as $address) {
             if ($address->getId() == $addressId) {
@@ -1284,9 +1252,8 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * Get random items collection with related children
      *
      * @param int $limit
-     * @return Mage_Sales_Model_Resource_Order_Item_Collection
      */
-    public function getItemsRandomCollection($limit = 1)
+    public function getItemsRandomCollection($limit = 1): Mage_Sales_Model_Resource_Order_Item_Collection
     {
         return $this->_getItemsRandomCollection($limit);
     }
@@ -1295,21 +1262,16 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * Get random items collection without related children
      *
      * @param int $limit
-     * @return Mage_Sales_Model_Resource_Order_Item_Collection
      */
-    public function getParentItemsRandomCollection($limit = 1)
+    public function getParentItemsRandomCollection($limit = 1): Mage_Sales_Model_Resource_Order_Item_Collection
     {
         return $this->_getItemsRandomCollection($limit, true);
     }
 
     /**
      * Get random items collection with or without related children
-     *
-     * @param int $limit
-     * @param bool $nonChildrenOnly
-     * @return Mage_Sales_Model_Resource_Order_Item_Collection
      */
-    protected function _getItemsRandomCollection($limit, $nonChildrenOnly = false)
+    protected function _getItemsRandomCollection(int $limit, bool $nonChildrenOnly = false): Mage_Sales_Model_Resource_Order_Item_Collection
     {
         $collection = Mage::getModel('sales/order_item')->getCollection()
             ->setOrderFilter($this)
@@ -1441,9 +1403,8 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * @param int $paymentId
-     * @return bool|Mage_Sales_Model_Order_Payment
      */
-    public function getPaymentById($paymentId)
+    public function getPaymentById($paymentId): bool|Mage_Sales_Model_Order_Payment
     {
         foreach ($this->getPaymentsCollection() as $payment) {
             if ($payment->getId() == $paymentId) {
@@ -1534,7 +1495,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * @param int $statusId
      * @return false|Mage_Sales_Model_Order_Status_History
      */
-    public function getStatusHistoryById($statusId)
+    public function getStatusHistoryById($statusId): false|Mage_Sales_Model_Order_Status_History
     {
         foreach ($this->getStatusHistoryCollection() as $status) {
             if ($status->getId() == $statusId) {
@@ -1587,19 +1548,13 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * Get formatted price value including order currency rate to order website currency
      *
      * @param   float $price
-     * @param   bool  $addBrackets
      */
-    public function formatPrice($price, $addBrackets = false): string
+    public function formatPrice($price, bool $addBrackets = false): string
     {
         return $this->formatPricePrecision($price, 2, $addBrackets);
     }
 
-    /**
-     * @param float $price
-     * @param int $precision
-     * @param bool $addBrackets
-     */
-    public function formatPricePrecision($price, $precision, $addBrackets = false): string
+    public function formatPricePrecision(float $price, int $precision, bool $addBrackets = false): string
     {
         return $this->getOrderCurrency()->formatPrecision($price, $precision, [], true, $addBrackets);
     }
@@ -1628,11 +1583,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
         return $this->formatBasePricePrecision($price, 2);
     }
 
-    /**
-     * @param float $price
-     * @param int $precision
-     */
-    public function formatBasePricePrecision($price, $precision): string
+    public function formatBasePricePrecision(float $price, int $precision): string
     {
         return $this->getBaseCurrency()->formatPrecision($price, $precision);
     }
@@ -1712,10 +1663,8 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve order invoices collection
-     *
-     * @return Mage_Sales_Model_Resource_Order_Invoice_Collection
      */
-    public function getInvoicesCollection()
+    public function getInvoicesCollection(): Mage_Sales_Model_Resource_Order_Invoice_Collection
     {
         return $this->getInvoiceCollection();
     }
@@ -1725,7 +1674,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      *
      * @return Mage_Sales_Model_Resource_Order_Shipment_Collection|false
      */
-    public function getShipmentsCollection()
+    public function getShipmentsCollection(): Mage_Sales_Model_Resource_Order_Shipment_Collection|false
     {
         if (empty($this->_shipments)) {
             if ($this->getId()) {
@@ -1760,10 +1709,8 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve order tracking numbers collection
-     *
-     * @return Mage_Sales_Model_Resource_Order_Shipment_Track_Collection
      */
-    public function getTracksCollection()
+    public function getTracksCollection(): Mage_Sales_Model_Resource_Order_Shipment_Track_Collection
     {
         if (empty($this->_tracks)) {
             $this->_tracks = Mage::getResourceModel('sales/order_shipment_track_collection')
@@ -1824,10 +1771,8 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve customer name
-     *
-     * @return string
      */
-    public function getCustomerName()
+    public function getCustomerName(): string
     {
         if ($this->getCustomerFirstname()) {
             $customerName = Mage::helper('customer')->getFullCustomerName($this);

@@ -14,7 +14,7 @@ use PhpUnitsOfMeasure\PhysicalQuantity\Length;
 class Mage_Usa_Helper_Data extends Mage_Core_Helper_Abstract
 {
     #[\Override]
-    protected $_moduleName = 'Mage_Usa';
+    protected ?string $_moduleName = 'Mage_Usa';
 
     /**
      * Convert weight in different measure types
@@ -23,7 +23,7 @@ class Mage_Usa_Helper_Data extends Mage_Core_Helper_Abstract
      * @param  string $sourceWeightMeasure
      * @param  string $toWeightMeasure
      */
-    public function convertMeasureWeight($value, $sourceWeightMeasure, $toWeightMeasure): ?float
+    public function convertMeasureWeight($value, ?string $sourceWeightMeasure, ?string $toWeightMeasure): ?float
     {
         if ($value) {
             $mass = new Mass($value, $sourceWeightMeasure);
@@ -35,11 +35,10 @@ class Mage_Usa_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Convert dimensions in different measure types
      *
-     * @param  mixed $value
      * @param  string $sourceDimensionMeasure
      * @param  string $toDimensionMeasure
      */
-    public function convertMeasureDimension($value, $sourceDimensionMeasure, $toDimensionMeasure): ?float
+    public function convertMeasureDimension(float $value, $sourceDimensionMeasure, ?string $toDimensionMeasure): ?float
     {
         if ($value) {
             $length = new Length($value, $sourceDimensionMeasure);
@@ -89,7 +88,7 @@ class Mage_Usa_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @param string $shippingMethod
      */
-    public function displayGirthValue($shippingMethod): bool
+    public function displayGirthValue(string|\Maho\DataObject $shippingMethod): bool
     {
         if (in_array($shippingMethod, [
             'usps_0_FCLE', // First-Class Mail Large Envelope

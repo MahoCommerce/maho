@@ -12,10 +12,8 @@ class Mage_Sales_Model_Resource_Report_Bestsellers_Collection extends Mage_Sales
 {
     /**
      * Rating limit
-     *
-     * @var int
      */
-    protected $_ratingLimit        = 5;
+    protected int $_ratingLimit        = 5;
 
     /**
      * Columns for select
@@ -71,12 +69,8 @@ class Mage_Sales_Model_Resource_Report_Bestsellers_Collection extends Mage_Sales
 
     /**
      * Make select object for date boundary
-     *
-     * @param mixed $from
-     * @param mixed $to
-     * @return Maho\Db\Select
      */
-    protected function _makeBoundarySelect($from, $to)
+    protected function _makeBoundarySelect(string $from, string $to): Maho\Db\Select
     {
         $adapter = $this->getConnection();
         $cols    = $this->_getSelectedColumns();

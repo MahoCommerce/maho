@@ -16,10 +16,8 @@ class Mage_Eav_Model_Attribute_Data_File extends Mage_Eav_Model_Attribute_Data_A
 {
     /**
      * Validator for check not protected extensions
-     *
-     * @var Mage_Core_Model_File_Validator_NotProtectedExtension
      */
-    protected $_validatorNotProtectedExtensions;
+    protected ?Mage_Core_Model_File_Validator_NotProtectedExtension $_validatorNotProtectedExtensions = null;
 
     /**
      * Extract data from request and return value

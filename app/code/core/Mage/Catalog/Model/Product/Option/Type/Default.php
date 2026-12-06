@@ -27,17 +27,13 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
 {
     /**
      * Option Instance
-     *
-     * @var Mage_Catalog_Model_Product_Option
      */
-    protected $_option;
+    protected ?Mage_Catalog_Model_Product_Option $_option = null;
 
     /**
      * Product Instance
-     *
-     * @var Mage_Catalog_Model_Product
      */
-    protected $_product;
+    protected ?Mage_Catalog_Model_Product $_product = null;
 
     /**
      * The map of getProductOptions(), by product ID
@@ -46,10 +42,7 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
      */
     protected array $_productOptions = [];
 
-    /**
-     * @var string|null
-     */
-    protected $_formattedOptionValue = null;
+    protected ?string $_formattedOptionValue = null;
 
     /**
      * Option Instance setter
@@ -236,9 +229,8 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
      * Return printable option value
      *
      * @param string $optionValue Prepared for cart option value
-     * @return string
      */
-    public function getPrintableOptionValue($optionValue)
+    public function getPrintableOptionValue($optionValue): string
     {
         return $optionValue;
     }
@@ -281,9 +273,8 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
      *
      * @param string $optionValue Prepared for cart option value
      * @param float $basePrice For percent price type
-     * @return float
      */
-    public function getOptionPrice($optionValue, $basePrice)
+    public function getOptionPrice($optionValue, $basePrice): float
     {
         $option = $this->getOption();
 
@@ -338,9 +329,8 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
      * @param float $price Price of option
      * @param bool $isPercent Price type - percent or fixed
      * @param float $basePrice For percent price type
-     * @return float
      */
-    protected function _getChargableOptionPrice($price, $isPercent, $basePrice)
+    protected function _getChargableOptionPrice(float $price, bool $isPercent, float $basePrice): float
     {
         if ($isPercent) {
             return ($basePrice * $price / 100);

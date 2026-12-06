@@ -12,11 +12,9 @@ class Mage_Catalog_Block_Product_List_Upsell extends Mage_Catalog_Block_Product_
 {
     /**
      * Default MAP renderer type
-     *
-     * @var string
      */
     #[\Override]
-    protected $_mapRenderer = 'msrp_noform';
+    protected string $_mapRenderer = 'msrp_noform';
 
     protected int $_columnCount = 4;
 
@@ -78,7 +76,7 @@ class Mage_Catalog_Block_Product_List_Upsell extends Mage_Catalog_Block_Product_
      * @return $this
      */
     #[\Override]
-    protected function _beforeToHtml()
+    protected function _beforeToHtml(): static
     {
         $this->_prepareData();
         return parent::_beforeToHtml();

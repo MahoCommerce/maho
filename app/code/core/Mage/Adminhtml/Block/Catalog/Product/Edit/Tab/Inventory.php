@@ -126,20 +126,16 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Inventory extends Mage_Admin
 
     /**
      * Check Whether product type can have fractional quantity or not
-     *
-     * @return bool
      */
-    public function canUseQtyDecimals()
+    public function canUseQtyDecimals(): bool
     {
         return $this->getProduct()->getTypeInstance()->canUseQtyDecimals();
     }
 
     /**
      * Check if product type is virtual
-     *
-     * @return bool
      */
-    public function isVirtual()
+    public function isVirtual(): bool
     {
         return $this->getProduct()->getTypeInstance()->isVirtual();
     }

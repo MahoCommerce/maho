@@ -12,10 +12,8 @@ class Mage_Core_Model_Log_Adapter
 {
     /**
      * Store log file name
-     *
-     * @var string
      */
-    protected $_logFileName = '';
+    protected string $_logFileName = '';
 
     /**
      * Data to log

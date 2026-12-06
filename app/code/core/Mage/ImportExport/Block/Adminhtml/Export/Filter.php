@@ -19,10 +19,8 @@ class Mage_ImportExport_Block_Adminhtml_Export_Filter extends Mage_Adminhtml_Blo
 {
     /**
      * Helper object.
-     *
-     * @var Mage_Core_Helper_Abstract
      */
-    protected $_helper;
+    protected ?Mage_Core_Helper_Abstract $_helper = null;
 
     /**
      * Set grid parameters.
@@ -88,9 +86,8 @@ class Mage_ImportExport_Block_Adminhtml_Export_Filter extends Mage_Adminhtml_Blo
      * Multiselect field filter HTML with selected values
      *
      * @param mixed $value
-     * @return string
      */
-    protected function _getMultiSelectHtmlWithValue(Mage_Eav_Model_Entity_Attribute $attribute, $value)
+    protected function _getMultiSelectHtmlWithValue(Mage_Eav_Model_Entity_Attribute $attribute, $value): string
     {
         if ($attribute->getFilterOptions()) {
             $options = $attribute->getFilterOptions();
@@ -145,9 +142,8 @@ class Mage_ImportExport_Block_Adminhtml_Export_Filter extends Mage_Adminhtml_Blo
      * Select field filter HTML with selected value.
      *
      * @param mixed $value
-     * @return string
      */
-    protected function _getSelectHtmlWithValue(Mage_Eav_Model_Entity_Attribute $attribute, $value)
+    protected function _getSelectHtmlWithValue(Mage_Eav_Model_Entity_Attribute $attribute, $value): string
     {
         if ($attribute->getFilterOptions()) {
             $options = [];
@@ -236,9 +232,8 @@ class Mage_ImportExport_Block_Adminhtml_Export_Filter extends Mage_Adminhtml_Blo
      *
      * @param mixed $value
      * @param bool $isExport
-     * @return string
      */
-    public function decorateFilter($value, Mage_Eav_Model_Entity_Attribute $row, \Maho\DataObject $column, $isExport)
+    public function decorateFilter($value, Mage_Eav_Model_Entity_Attribute $row, \Maho\DataObject $column, $isExport): string
     {
         $value  = null;
         $values = $column->getValues();
@@ -283,10 +278,8 @@ class Mage_ImportExport_Block_Adminhtml_Export_Filter extends Mage_Adminhtml_Blo
 
     /**
      * Prepare collection by setting page number, sorting etc..
-     *
-     * @return Mage_Eav_Model_Resource_Entity_Attribute_Collection
      */
-    public function prepareCollection(Mage_Eav_Model_Resource_Entity_Attribute_Collection $collection)
+    public function prepareCollection(Mage_Eav_Model_Resource_Entity_Attribute_Collection $collection): Mage_Eav_Model_Resource_Entity_Attribute_Collection
     {
         $this->_collection = $collection;
 

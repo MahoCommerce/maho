@@ -43,11 +43,8 @@ class Mage_Sales_Block_Order_Recent extends Mage_Core_Block_Template
         return $this->getUrl('sales/order/track', ['order_id' => $order->getId()]);
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         if ($this->getOrders()->getSize() > 0) {
             return parent::_toHtml();

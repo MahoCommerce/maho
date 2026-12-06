@@ -143,7 +143,7 @@ class Mage_Bundle_Block_Adminhtml_Sales_Order_View_Items_Renderer extends Mage_A
     /**
      * @param Mage_Sales_Model_Order_Item $item
      */
-    public function canShowPriceInfo($item): bool
+    public function canShowPriceInfo(?\Mage_Sales_Model_Order_Item $item): bool
     {
         if (($item->getParentItem() && $this->isChildCalculated())
                 || (!$item->getParentItem() && !$this->isChildCalculated())

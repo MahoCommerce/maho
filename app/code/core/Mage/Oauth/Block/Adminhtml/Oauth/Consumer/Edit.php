@@ -15,10 +15,8 @@ class Mage_Oauth_Block_Adminhtml_Oauth_Consumer_Edit extends Mage_Adminhtml_Bloc
 {
     /**
      * Consumer model
-     *
-     * @var Mage_Oauth_Model_Consumer
      */
-    protected $_model;
+    protected ?Mage_Oauth_Model_Consumer $_model = null;
 
     /**
      * Get consumer model
@@ -27,9 +25,7 @@ class Mage_Oauth_Block_Adminhtml_Oauth_Consumer_Edit extends Mage_Adminhtml_Bloc
      */
     public function getModel()
     {
-        if ($this->_model === null) {
-            $this->_model = Mage::registry('current_consumer');
-        }
+        $this->_model ??= Mage::registry('current_consumer');
         return $this->_model;
     }
 
@@ -68,11 +64,9 @@ class Mage_Oauth_Block_Adminhtml_Oauth_Consumer_Edit extends Mage_Adminhtml_Bloc
 
     /**
      * Get header text
-     *
-     * @return string
      */
     #[\Override]
-    public function getHeaderText()
+    public function getHeaderText(): string
     {
         if ($this->getModel()->getId()) {
             return $this->__('Edit Consumer');

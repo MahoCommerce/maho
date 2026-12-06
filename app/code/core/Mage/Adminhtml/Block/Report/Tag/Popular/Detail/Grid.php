@@ -22,7 +22,7 @@ class Mage_Adminhtml_Block_Report_Tag_Popular_Detail_Grid extends Mage_Adminhtml
      * @return $this
      */
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         /** @var Mage_Reports_Model_Resource_Tag_Customer_Collection $collection */
         $collection = Mage::getResourceModel('reports/tag_customer_collection');
@@ -41,7 +41,7 @@ class Mage_Adminhtml_Block_Report_Tag_Popular_Detail_Grid extends Mage_Adminhtml
      * @return $this
      */
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('firstname', [
             'header'    => Mage::helper('reports')->__('First Name'),

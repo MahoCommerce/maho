@@ -16,31 +16,23 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 {
     /**
      * Category tree object
-     *
-     * @var Mage_Catalog_Model_Resource_Category_Tree
      */
-    protected $_tree;
+    protected ?Mage_Catalog_Model_Resource_Category_Tree $_tree = null;
 
     /**
      * Catalog products table name
-     *
-     * @var string
      */
-    protected $_categoryProductTable;
+    protected ?string $_categoryProductTable = null;
 
     /**
      * Id of 'is_active' category attribute
-     *
-     * @var int
      */
-    protected $_isActiveAttributeId      = null;
+    protected ?int $_isActiveAttributeId      = null;
 
     /**
      * Store id
-     *
-     * @var int|null
      */
-    protected $_storeId                  = null;
+    protected ?int $_storeId                  = null;
 
     /**
      * Class constructor
@@ -88,10 +80,8 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Retrieve category tree object
-     *
-     * @return Mage_Catalog_Model_Resource_Category_Tree
      */
-    protected function _getTree()
+    protected function _getTree(): Mage_Catalog_Model_Resource_Category_Tree
     {
         if (!$this->_tree) {
             $this->_tree = Mage::getResourceModel('catalog/category_tree')
@@ -185,7 +175,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
             }
             $object->setPath($object->getPath() . '/');
 
-            $toUpdateChild = array_filter(explode('/', $object->getPath()), fn($v) => $v !== '');
+            $toUpdateChild = array_filter(explode('/', $object->getPath()), fn(string $v) => $v !== '');
 
             if (!empty($toUpdateChild)) {
                 $this->_getWriteAdapter()->update(
@@ -228,10 +218,9 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Update path field
      *
-     * @param Mage_Catalog_Model_Category $object
      * @return $this
      */
-    protected function _savePath($object): static
+    protected function _savePath(Mage_Catalog_Model_Category $object): static
     {
         if ($object->getId()) {
             $this->_getWriteAdapter()->update(
@@ -273,10 +262,9 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Save category products relation
      *
-     * @param Mage_Catalog_Model_Category $category
      * @return $this
      */
-    protected function _saveCategoryProducts($category): static
+    protected function _saveCategoryProducts(Mage_Catalog_Model_Category $category): static
     {
         $category->setIsChangedProductList(false);
         $id = $category->getId();
@@ -584,10 +572,8 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Get "is_active" attribute identifier
-     *
-     * @return int
      */
-    protected function _getIsActiveAttributeId()
+    protected function _getIsActiveAttributeId(): int
     {
         if ($this->_isActiveAttributeId === null) {
             $attributeId = Mage::getSingleton('eav/config')
@@ -645,14 +631,9 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Retrieve categories
      *
-     * @param int $parent
-     * @param int $recursionLevel
-     * @param bool|string $sorted
-     * @param bool $asCollection
-     * @param bool $toLoad
      * @return ($asCollection is true ? Mage_Catalog_Model_Resource_Category_Collection : \Maho\Data\Tree\Node\Collection)
      */
-    public function getCategories($parent, $recursionLevel = 0, $sorted = false, $asCollection = false, $toLoad = true)
+    public function getCategories(int $parent, int $recursionLevel = 0, bool|string $sorted = false, bool $asCollection = false, bool $toLoad = true)
     {
         $tree = Mage::getResourceModel('catalog/category_tree');
         /** @var Mage_Catalog_Model_Resource_Category_Tree $tree */
@@ -673,7 +654,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      *
      * @return Mage_Catalog_Model_Category[]
      */
-    public function getParentCategories(Mage_Catalog_Model_Category $category)
+    public function getParentCategories(Mage_Catalog_Model_Category $category): array
     {
         $pathIds = array_reverse(explode(',', $category->getPathInStore()));
         return Mage::getResourceModel('catalog/category_collection')
@@ -712,10 +693,8 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Prepare base collection setup for get categories list
-     *
-     * @return Mage_Catalog_Model_Resource_Category_Collection
      */
-    protected function _getChildrenCategoriesBase(Mage_Catalog_Model_Category $category)
+    protected function _getChildrenCategoriesBase(Mage_Catalog_Model_Category $category): Mage_Catalog_Model_Resource_Category_Collection
     {
         $collection = $category->getCollection();
         $collection->addAttributeToSelect('url_key')
@@ -730,10 +709,8 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Return child categories
-     *
-     * @return Mage_Catalog_Model_Resource_Category_Collection
      */
-    public function getChildrenCategories(Mage_Catalog_Model_Category $category)
+    public function getChildrenCategories(Mage_Catalog_Model_Category $category): Mage_Catalog_Model_Resource_Category_Collection
     {
         $collection = $this->_getChildrenCategoriesBase($category);
         $collection->addAttributeToFilter('is_active', 1)
@@ -745,10 +722,8 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Return children categories lists with inactive
-     *
-     * @return Mage_Catalog_Model_Resource_Category_Collection
      */
-    public function getChildrenCategoriesWithInactive(Mage_Catalog_Model_Category $category)
+    public function getChildrenCategoriesWithInactive(Mage_Catalog_Model_Category $category): Mage_Catalog_Model_Resource_Category_Collection
     {
         $collection = $this->_getChildrenCategoriesBase($category);
         $collection->addFieldToFilter('parent_id', $category->getId());
@@ -759,11 +734,9 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Returns select for category's children.
      *
-     * @param Mage_Catalog_Model_Category $category
-     * @param bool $recursive
      * @return Maho\Db\Select
      */
-    protected function _getChildrenIdSelect($category, $recursive = true)
+    protected function _getChildrenIdSelect(Mage_Catalog_Model_Category $category, bool $recursive = true)
     {
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()
@@ -779,11 +752,9 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Return children ids of category
      *
-     * @param Mage_Catalog_Model_Category $category
-     * @param bool $recursive
      * @return list<int>
      */
-    public function getChildren($category, $recursive = true): array
+    public function getChildren(Mage_Catalog_Model_Category $category, bool $recursive = true): array
     {
         $attributeId  = (int) $this->_getIsActiveAttributeId();
         $backendTable = $this->getTable([$this->getEntityTablePrefix(), 'int']);
@@ -940,7 +911,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     public function getRootIds(): array
     {
         return array_map(
-            fn($store) => (int) $store->getRootCategoryId(),
+            fn(\Mage_Core_Model_Store_Group $store) => (int) $store->getRootCategoryId(),
             Mage::app()->getGroups(),
         );
     }

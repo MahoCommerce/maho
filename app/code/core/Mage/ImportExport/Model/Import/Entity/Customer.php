@@ -59,10 +59,8 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
 
     /**
      * Customer address import entity model.
-     *
-     * @var Mage_ImportExport_Model_Import_Entity_Customer_Address
      */
-    protected $_addressEntity;
+    protected ?Mage_ImportExport_Model_Import_Entity_Customer_Address $_addressEntity = null;
 
     /**
      * Customer attributes parameters.
@@ -87,10 +85,8 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
 
     /**
      * Customer account sharing. TRUE - is global, FALSE - is per website.
-     *
-     * @var bool
      */
-    protected $_customerGlobal;
+    protected ?bool $_customerGlobal = null;
 
     /**
      * Customer groups ID-to-name.
@@ -101,10 +97,8 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
 
     /**
      * Customer entity DB table name.
-     *
-     * @var string
      */
-    protected $_entityTable;
+    protected ?string $_entityTable = null;
 
     /**
      * Array of attribute codes which will be ignored in validation and import procedures.
@@ -121,7 +115,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
      * @var list<string>
      */
     #[\Override]
-    protected $_indexValueAttributes = ['group_id'];
+    protected array $_indexValueAttributes = ['group_id'];
 
     /**
      * Validation failure message template definitions
@@ -129,7 +123,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
      * @var array<string, string>
      */
     #[\Override]
-    protected $_messageTemplates = [
+    protected array $_messageTemplates = [
         self::ERROR_INVALID_WEBSITE      => 'Invalid value in Website column (website does not exists?)',
         self::ERROR_INVALID_EMAIL        => 'E-mail is invalid',
         self::ERROR_DUPLICATE_EMAIL_SITE => 'E-mail is duplicated in import file',
@@ -168,7 +162,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
      * @var list<string>
      */
     #[\Override]
-    protected $_particularAttributes = [self::COL_WEBSITE, self::COL_STORE];
+    protected array $_particularAttributes = [self::COL_WEBSITE, self::COL_STORE];
 
     /**
      * Permanent entity columns.
@@ -176,7 +170,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
      * @var list<string>
      */
     #[\Override]
-    protected $_permanentAttributes = [self::COL_EMAIL, self::COL_WEBSITE];
+    protected array $_permanentAttributes = [self::COL_EMAIL, self::COL_WEBSITE];
 
     /**
      * All stores code-ID pairs.

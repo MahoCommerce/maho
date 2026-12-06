@@ -20,14 +20,12 @@ class Mage_ConfigurableSwatches_Helper_Swatchdimensions extends Mage_Core_Helper
     public const string DIM_HEIGHT = 'height';
 
     #[\Override]
-    protected $_moduleName = 'Mage_ConfigurableSwatches';
+    protected ?string $_moduleName = 'Mage_ConfigurableSwatches';
 
     /**
      * The buffer between the "inner" and "outer" dimensions of a swatch
-     *
-     * @var int
      */
-    protected $_dimensionBuffer = 2;
+    protected int $_dimensionBuffer = 2;
 
     /**
      * Get any dimension

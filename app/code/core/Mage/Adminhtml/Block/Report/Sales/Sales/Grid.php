@@ -13,7 +13,7 @@ declare(strict_types=1);
 class Mage_Adminhtml_Block_Report_Sales_Sales_Grid extends Mage_Adminhtml_Block_Report_Grid_Abstract
 {
     #[\Override]
-    protected $_columnGroupBy = 'period';
+    protected ?string $_columnGroupBy = 'period';
 
     public function __construct()
     {

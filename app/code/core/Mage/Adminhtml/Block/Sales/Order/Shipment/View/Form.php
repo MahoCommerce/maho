@@ -31,20 +31,16 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_View_Form extends Mage_Adminhtml
 
     /**
      * Retrieve source
-     *
-     * @return Mage_Sales_Model_Order_Shipment
      */
-    public function getSource()
+    public function getSource(): Mage_Sales_Model_Order_Shipment
     {
         return $this->getShipment();
     }
 
     /**
      * Get create label button html
-     *
-     * @return string
      */
-    public function getCreateLabelButton()
+    public function getCreateLabelButton(): string
     {
         return $this->getLayout()
             ->createBlock('adminhtml/widget_button')
@@ -57,10 +53,8 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_View_Form extends Mage_Adminhtml
 
     /**
      * Get print label button html
-     *
-     * @return string
      */
-    public function getPrintLabelButton()
+    public function getPrintLabelButton(): string
     {
         $data = [];
         $data['shipment_id'] = $this->getShipment()->getId();
@@ -76,10 +70,8 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_View_Form extends Mage_Adminhtml
 
     /**
      * Show packages button html
-     *
-     * @return string
      */
-    public function getShowPackagesButton()
+    public function getShowPackagesButton(): string
     {
         return $this->getLayout()
             ->createBlock('adminhtml/widget_button')

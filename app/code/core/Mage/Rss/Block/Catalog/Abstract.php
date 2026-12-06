@@ -24,23 +24,19 @@ class Mage_Rss_Block_Catalog_Abstract extends Mage_Rss_Block_Abstract
 
     /**
      * Default values for price block and template
-     * @var string
      */
-    protected $_priceBlockDefaultTemplate = 'catalog/product/price.phtml';
+    protected string $_priceBlockDefaultTemplate = 'catalog/product/price.phtml';
     protected string $_priceBlockDefaultType = 'catalog/product_price';
 
     /**
      * Whether to show "As low as" as a link
-     * @var bool
      */
-    protected $_useLinkForAsLowAs = true;
+    protected bool $_useLinkForAsLowAs = true;
 
     /**
      * Default MAP renderer type
-     *
-     * @var string
      */
-    protected $_mapRenderer = 'msrp_rss';
+    protected string $_mapRenderer = 'msrp_rss';
 
     /**
      * Return Price Block renderer for specified product type
@@ -66,9 +62,8 @@ class Mage_Rss_Block_Catalog_Abstract extends Mage_Rss_Block_Abstract
      * Return template for Price Block renderer
      *
      * @param string $productTypeId Catalog Product type
-     * @return string
      */
-    protected function _getPriceBlockTemplate($productTypeId)
+    protected function _getPriceBlockTemplate(?string $productTypeId): string
     {
         if (!isset($this->_priceBlockTypes[$productTypeId])) {
             return $this->_priceBlockDefaultTemplate;
@@ -87,9 +82,8 @@ class Mage_Rss_Block_Catalog_Abstract extends Mage_Rss_Block_Abstract
      * @param Mage_Catalog_Model_Product $product
      * @param bool $displayMinimalPrice Display "As low as" etc.
      * @param string $idSuffix Suffix for HTML containers
-     * @return string
      */
-    public function getPriceHtml($product, $displayMinimalPrice = false, $idSuffix = '')
+    public function getPriceHtml($product, $displayMinimalPrice = false, $idSuffix = ''): string
     {
         $typeId = $product->getTypeId();
         if (Mage::helper('catalog')->canApplyMsrp($product)) {

@@ -19,11 +19,9 @@ class Mage_Eav_Model_Form_Element extends Mage_Core_Model_Abstract
 {
     /**
      * Prefix of model events names
-     *
-     * @var string
      */
     #[\Override]
-    protected $_eventPrefix = 'eav_form_element';
+    protected string $_eventPrefix = 'eav_form_element';
 
     #[\Override]
     protected function _construct(): void

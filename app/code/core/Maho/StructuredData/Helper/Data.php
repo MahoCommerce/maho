@@ -13,7 +13,7 @@ declare(strict_types=1);
 class Maho_StructuredData_Helper_Data extends Mage_Core_Helper_Abstract
 {
     #[\Override]
-    protected $_moduleName = 'Maho_StructuredData';
+    protected ?string $_moduleName = 'Maho_StructuredData';
 
     public const string XML_PATH_ENABLED = 'catalog/structured_data/enabled';
     public const string XML_PATH_PRODUCT_INCLUDE_REVIEWS = 'catalog/structured_data/product/include_reviews';

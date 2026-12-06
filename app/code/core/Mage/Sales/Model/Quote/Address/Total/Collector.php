@@ -27,26 +27,20 @@ class Mage_Sales_Model_Quote_Address_Total_Collector extends Mage_Sales_Model_Co
 
     /**
      * Corresponding store object
-     *
-     * @var Mage_Core_Model_Store
      */
-    protected $_store;
+    protected ?Mage_Core_Model_Store $_store = null;
 
     /**
      * Configuration path where to collect registered totals
-     *
-     * @var string
      */
     #[\Override]
-    protected $_totalsConfigNode = 'global/sales/quote/totals';
+    protected ?string $_totalsConfigNode = 'global/sales/quote/totals';
 
     /**
      * Cache key for collectors
-     *
-     * @var string
      */
     #[\Override]
-    protected $_collectorsCacheKey = 'sorted_quote_collectors';
+    protected ?string $_collectorsCacheKey = 'sorted_quote_collectors';
 
     /**
      * Init corresponding total models

@@ -19,18 +19,15 @@ class Mage_Payment_Model_Method_Free extends Mage_Payment_Model_Method_Abstract
 
     /**
      * Payment Method features
-     * @var bool
      */
     #[\Override]
-    protected $_canAuthorize = true;
+    protected bool $_canAuthorize = true;
 
     /**
      * Payment code name
-     *
-     * @var string
      */
     #[\Override]
-    protected $_code = 'free';
+    protected ?string $_code = 'free';
 
     /**
      * Check whether method is available
@@ -72,11 +69,9 @@ class Mage_Payment_Model_Method_Free extends Mage_Payment_Model_Method_Abstract
 
     /**
      * Get config payment action, do nothing if status is pending
-     *
-     * @return string|null
      */
     #[\Override]
-    public function getConfigPaymentAction()
+    public function getConfigPaymentAction(): ?string
     {
         return $this->getConfigData('order_status') == 'pending' ? null : parent::getConfigPaymentAction();
     }

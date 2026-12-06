@@ -28,10 +28,8 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
 
     /**
      * Index values separator
-     *
-     * @var string
      */
-    protected $_separator                = '|';
+    protected string $_separator                = '|';
 
     /**
      * Date formatters per store
@@ -49,10 +47,8 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
 
     /**
      * Store search engine instance
-     *
-     * @var object
      */
-    protected $_engine                   = null;
+    protected ?object $_engine                   = null;
 
     /**
      * Relevance of each found product, by product ID
@@ -70,10 +66,8 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
 
     /**
      * Return options separator
-     *
-     * @return string
      */
-    public function getSeparator()
+    public function getSeparator(): string
     {
         return $this->_separator;
     }
@@ -368,7 +362,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
      * @param list<int>|null $productId the product IDs, or null for all products
      * @return $this
      */
-    public function cleanIndex($storeId = null, $productId = null): static
+    public function cleanIndex(?int $storeId = null, ?array $productId = null): static
     {
         if ($this->_engine) {
             $this->_engine->cleanIndex($storeId, $productId);
@@ -380,12 +374,9 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
     /**
      * Prepare results for query
      *
-     * @param Mage_CatalogSearch_Model_Fulltext $object
-     * @param string $queryText
-     * @param Mage_CatalogSearch_Model_Query $query
      * @return $this
      */
-    public function prepareResult($object, $queryText, $query): static
+    public function prepareResult(Mage_CatalogSearch_Model_Fulltext $object, string $queryText, Mage_CatalogSearch_Model_Query $query): static
     {
         $searchHelper = Mage::getResourceHelper('catalogsearch');
 
@@ -404,7 +395,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
             $helper = Mage::getResourceHelper('core');
             $words = array_filter(
                 Mage::helper('core/string')->splitWords($queryText, true),
-                fn($word) => mb_strlen($word) >= $minWordLength,
+                fn(string $word) => mb_strlen($word) >= $minWordLength,
             );
             foreach (array_slice($words, 0, (int) $query->getMaxQueryWords() ?: null) as $word) {
                 $like[] = $helper->getCILike('s.data_index', $word, ['position' => 'any']);
@@ -572,11 +563,8 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
 
     /**
      * Returns expression for field unification
-     *
-     * @param string $field
-     * @param string $backendType
      */
-    protected function _unifyField($field, $backendType = 'varchar'): Maho\Db\Expr
+    protected function _unifyField(string $field, string $backendType = 'varchar'): Maho\Db\Expr
     {
         $helper = Mage::getResourceHelper('catalogsearch');
 
@@ -652,11 +640,8 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
 
     /**
      * Retrieve Product Type Instance
-     *
-     * @param string $typeId
-     * @return Mage_Catalog_Model_Product_Type_Abstract
      */
-    protected function _getProductTypeInstance($typeId)
+    protected function _getProductTypeInstance(string $typeId): Mage_Catalog_Model_Product_Type_Abstract
     {
         if (!isset($this->_productTypes[$typeId])) {
             $productEmulator = $this->_getProductEmulator();
@@ -858,10 +843,9 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
      *
      * @param int $attributeId
      * @param mixed $value
-     * @param int $storeId
      * @return mixed
      */
-    protected function _getAttributeValue($attributeId, $value, $storeId)
+    protected function _getAttributeValue(int|string|null $attributeId, $value, int $storeId)
     {
         $attribute = $this->_getSearchableAttribute($attributeId);
         if (!$attribute->getIsSearchable()) {
@@ -941,11 +925,9 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
     /**
      * Retrieve Date value for store
      *
-     * @param int $storeId
      * @param string $date
-     * @return string|null
      */
-    protected function _getStoreDate($storeId, $date = null)
+    protected function _getStoreDate(int $storeId, $date = null): ?string
     {
         if (is_empty_date($date)) {
             return null;

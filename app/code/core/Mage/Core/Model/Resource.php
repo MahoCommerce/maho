@@ -53,10 +53,9 @@ class Mage_Core_Model_Resource
     /**
      * Creates a connection to resource whenever needed
      *
-     * @param string $name
      * @return Maho\Db\Adapter\AdapterInterface|false
      */
-    public function getConnection($name)
+    public function getConnection(string $name): Maho\Db\Adapter\AdapterInterface|false
     {
         if (isset($this->_connections[$name])) {
             $connection = $this->_connections[$name];
@@ -106,7 +105,7 @@ class Mage_Core_Model_Resource
      *
      * @return Maho\Db\Adapter\AdapterInterface[]|false
      */
-    public function getConnections()
+    public function getConnections(): array|false
     {
         return $this->_connections;
     }
@@ -298,10 +297,9 @@ class Mage_Core_Model_Resource
     /**
      * Retrieve default connection name by required connection name
      *
-     * @param string $requiredConnectionName
      * @return Maho\Db\Adapter\AdapterInterface|false
      */
-    protected function _getDefaultConnection($requiredConnectionName)
+    protected function _getDefaultConnection(string $requiredConnectionName): Maho\Db\Adapter\AdapterInterface|false
     {
         if (str_contains($requiredConnectionName, 'read')) {
             return $this->getConnection(self::DEFAULT_READ_RESOURCE);
@@ -313,10 +311,8 @@ class Mage_Core_Model_Resource
      * Get connection type instance
      *
      * Creates new if doesn't exist
-     *
-     * @return Mage_Core_Model_Resource_Type_Db
      */
-    public function getConnectionTypeInstance(string $type)
+    public function getConnectionTypeInstance(string $type): Mage_Core_Model_Resource_Type_Db
     {
         if (!isset($this->_connectionTypes[$type])) {
             $config = Mage::getConfig()->getResourceTypeConfig($type);
@@ -328,10 +324,8 @@ class Mage_Core_Model_Resource
 
     /**
      * Get resource entity
-     *
-     * @return SimpleXMLElement|\Maho\Simplexml\Config
      */
-    public function getEntity(string $model, string $entity)
+    public function getEntity(string $model, string $entity): SimpleXMLElement|\Maho\Simplexml\Config
     {
         return Mage::getConfig()->getNode()->global->models->$model->entities->{$entity};
     }
@@ -401,11 +395,8 @@ class Mage_Core_Model_Resource
 
     /**
      * Get mapped table name
-     *
-     * @param string $tableName
-     * @return bool|string
      */
-    public function getMappedTableName($tableName)
+    public function getMappedTableName(string $tableName): bool|string
     {
         return $this->_mappedTableNames[$tableName] ?? false;
     }

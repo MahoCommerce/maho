@@ -30,11 +30,9 @@ class Mage_Api_Model_Server_Adapter_Jsonrpc extends \Maho\DataObject implements 
 
     /**
      * Retrieve handler class name for webservice
-     *
-     * @return string
      */
     #[\Override]
-    public function getHandler()
+    public function getHandler(): string
     {
         return $this->getData('handler');
     }

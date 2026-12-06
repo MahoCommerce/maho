@@ -15,11 +15,9 @@ class Mage_Reports_Model_Resource_Product_Downloads_Collection extends Mage_Cata
 {
     /**
      * Identifier field name
-     *
-     * @var string
      */
     #[\Override]
-    protected $_idFieldName    = 'link_id';
+    protected ?string $_idFieldName    = 'link_id';
     /**
      * Add downloads summary grouping by product
      *
@@ -84,7 +82,7 @@ class Mage_Reports_Model_Resource_Product_Downloads_Collection extends Mage_Cata
     /**
      * Add filtering
      *
-     * @param string|list<string> $field
+     * @param list<string>|string|null $field
      * @param int|string|SqlCondition|null $condition
      */
     #[\Override]

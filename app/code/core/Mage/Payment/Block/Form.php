@@ -25,10 +25,8 @@ class Mage_Payment_Block_Form extends Mage_Core_Block_Template
 
     /**
      * Retrieve payment method code
-     *
-     * @return string
      */
-    public function getMethodCode()
+    public function getMethodCode(): string
     {
         return $this->getMethod()->getCode();
     }
@@ -46,10 +44,8 @@ class Mage_Payment_Block_Form extends Mage_Core_Block_Template
 
     /**
      * Check whether current payment method can create billing agreement
-     *
-     * @return bool
      */
-    public function canCreateBillingAgreement()
+    public function canCreateBillingAgreement(): bool
     {
         return $this->getMethod()->canCreateBillingAgreement();
     }

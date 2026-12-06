@@ -27,12 +27,9 @@ class Mage_Rule_Model_Resource_Rule_Condition_SqlBuilder
     /**
      * Convert operator for sql where
      *
-     * @param string $field
-     * @param string $operator
      * @param array<int|string>|string|int|float|bool|null $value
-     * @return string
      */
-    public function getOperatorCondition($field, $operator, $value)
+    public function getOperatorCondition(string $field, string $operator, array|string|int|float|bool|null $value): string
     {
         // Handle FIND_IN_SET operators separately (database-agnostic)
         if (in_array($operator, ['()', '!()', '[]', '![]'])) {

@@ -43,10 +43,9 @@ class Uploader
     /**
      * Uploaded file mime type
      *
-     * @var string
      * @access protected
      */
-    protected $_fileMimeType;
+    protected ?string $_fileMimeType = null;
 
     /**
      * Upload type. Used to right handle $_FILES array.
@@ -54,24 +53,22 @@ class Uploader
      * @var int Uploader::SINGLE_STYLE|Uploader::MULTIPLE_STYLE
      * @access protected
      */
-    protected $_uploadType;
+    protected ?int $_uploadType = null;
 
     /**
      * The name of uploaded file. By default it is original file name, but when
      * we will change file name, this variable will be changed too.
      *
-     * @var string
      * @access protected
      */
-    protected $_uploadedFileName;
+    protected ?string $_uploadedFileName = null;
 
     /**
      * The name of destination directory
      *
-     * @var string
      * @access protected
      */
-    protected $_uploadedFileDir;
+    protected ?string $_uploadedFileDir = null;
 
     /**
      * If this variable is set to TRUE, our library will be able to automatically create
@@ -110,10 +107,9 @@ class Uploader
     protected $_caseInsensitiveFilenames = true;
 
     /**
-     * @var string
      * @access protected
      */
-    protected $_dispretionPath = null;
+    protected ?string $_dispretionPath = null;
 
     protected bool $_fileExists = false;
 
@@ -125,7 +121,7 @@ class Uploader
      *
      * @var list<string>
      */
-    protected $_validMimeTypes = [];
+    protected array $_validMimeTypes = [];
 
     /**
      * Validate callbacks storage
@@ -133,7 +129,7 @@ class Uploader
      * @var array<string, array{object: object, method: string}>
      * @access protected
      */
-    protected $_validateCallbacks = [];
+    protected array $_validateCallbacks = [];
 
     public const int SINGLE_STYLE = 0;
     public const int MULTIPLE_STYLE = 1;
@@ -144,7 +140,7 @@ class Uploader
      * @var array<string, string|int>|bool Array with file info keys: path, file. Result is
      *                      FALSE when file not uploaded
      */
-    protected $_result;
+    protected array|bool|null $_result = null;
 
     /**
      * Read the file $fileId from $_FILES. A subclass for a file that is already on the server passes null and sets the file.
@@ -172,7 +168,7 @@ class Uploader
      *
      * @param  array<string, string|int> $result
      */
-    protected function _afterSave($result): static
+    protected function _afterSave(array $result): static
     {
         return $this;
     }
@@ -186,7 +182,7 @@ class Uploader
      * @access public
      * @return array<string, string|int>|false
      */
-    public function save($destinationFolder, $newFileName = null)
+    public function save($destinationFolder, $newFileName = null): array|false
     {
         $this->_validateFile();
 
@@ -290,9 +286,8 @@ class Uploader
      * Move files from TMP folder into destination folder
      *
      * @param string $tmpPath
-     * @param string $destPath
      */
-    protected function _moveFile($tmpPath, $destPath): bool
+    protected function _moveFile(string|int $tmpPath, string $destPath): bool
     {
         return move_uploaded_file($tmpPath, $destPath);
     }
@@ -400,11 +395,8 @@ class Uploader
 
     /**
      * Convert filename to lowercase in case of case-insensitive file names
-     *
-     * @param string $fileName
-     * @return string
      */
-    public function correctFileNameCase($fileName)
+    public function correctFileNameCase(string $fileName): string
     {
         if ($this->_caseInsensitiveFilenames) {
             return strtolower($fileName);
@@ -426,7 +418,7 @@ class Uploader
      * @param array<string> $validTypes
      * @access public
      */
-    public function checkMimeType($validTypes = []): bool
+    public function checkMimeType(array $validTypes = []): bool
     {
         try {
             if (count($validTypes) > 0) {
@@ -455,10 +447,9 @@ class Uploader
     /**
      * Used to set {@link _allowCreateFolders} value
      *
-     * @param mixed $flag
      * @access public
      */
-    public function setAllowCreateFolders($flag): static
+    public function setAllowCreateFolders(true $flag): static
     {
         $this->_allowCreateFolders = $flag;
         return $this;
@@ -467,10 +458,9 @@ class Uploader
     /**
      * Used to set {@link _allowRenameFiles} value
      *
-     * @param mixed $flag
      * @access public
      */
-    public function setAllowRenameFiles($flag): static
+    public function setAllowRenameFiles(bool $flag): static
     {
         $this->_allowRenameFiles = $flag;
         return $this;
@@ -479,10 +469,9 @@ class Uploader
     /**
      * Used to set {@link _enableFilesDispersion} value
      *
-     * @param mixed $flag
      * @access public
      */
-    public function setFilesDispersion($flag): static
+    public function setFilesDispersion(bool $flag): static
     {
         $this->_enableFilesDispersion = $flag;
         return $this;
@@ -490,10 +479,8 @@ class Uploader
 
     /**
      * Filenames Case-sensitivity  setter
-     *
-     * @param mixed $flag
      */
-    public function setFilenamesCaseSensitivity($flag): static
+    public function setFilenamesCaseSensitivity(false $flag): static
     {
         $this->_caseInsensitiveFilenames = $flag;
         return $this;

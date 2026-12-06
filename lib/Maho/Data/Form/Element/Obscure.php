@@ -15,10 +15,7 @@ use Maho\Data\Form\Element\AbstractElement;
 
 class Obscure extends Password
 {
-    /**
-     * @var string
-     */
-    protected $_obscuredValue = '******';
+    protected string $_obscuredValue = '******';
 
     /**
      * Hide value to make sure it will not show in HTML

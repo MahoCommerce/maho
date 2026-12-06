@@ -191,11 +191,8 @@ class Mage_Tag_Model_Api extends Mage_Catalog_Model_Api_Resource
 
     /**
      * Check data before add
-     *
-     * @param array $data
-     * @return array
      */
-    protected function _prepareDataForAdd($data)
+    protected function _prepareDataForAdd(array $data): array
     {
         if (!isset($data['product_id']) || !isset($data['tag'])
             || !isset($data['customer_id']) || !isset($data['store'])
@@ -208,11 +205,8 @@ class Mage_Tag_Model_Api extends Mage_Catalog_Model_Api_Resource
 
     /**
      * Check data before update
-     *
-     * @param array $data
-     * @return array
      */
-    protected function _prepareDataForUpdate($data)
+    protected function _prepareDataForUpdate(array $data): array
     {
         // $data should contain at least one field to change
         if (!(isset($data['name']) || isset($data['status']) || isset($data['base_popularity']))) {

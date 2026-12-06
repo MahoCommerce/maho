@@ -127,10 +127,8 @@ class Mage_Sales_Block_Order_Item_Renderer_Default extends Mage_Core_Block_Templ
 
     /**
      * Return sku of order item.
-     *
-     * @return string
      */
-    public function getSku()
+    public function getSku(): string
     {
         /*if ($this->getOrderItem()->getProductType() == Mage_Catalog_Model_Product_Type::TYPE_CONFIGURABLE) {
             return $this->getOrderItem()->getProductOptionByCode('simple_sku');

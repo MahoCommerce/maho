@@ -17,9 +17,9 @@ class Mage_CatalogRule_Block_Product_Widget_Onsale extends Mage_Catalog_Block_Pr
     public const string DEFAULT_ORDER = 'newest';
 
     #[\Override]
-    protected $_pageVarName = 'os';
+    protected string $_pageVarName = 'os';
     #[\Override]
-    protected $_cacheKeyPrefix = 'CATALOGRULE_PRODUCT_WIDGET_ONSALE';
+    protected string $_cacheKeyPrefix = 'CATALOGRULE_PRODUCT_WIDGET_ONSALE';
 
     /**
      * Optional catalog price rule id to restrict the list to. Empty = all active rules.

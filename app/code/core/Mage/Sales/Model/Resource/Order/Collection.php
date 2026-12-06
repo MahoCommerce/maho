@@ -15,17 +15,11 @@
  */
 class Mage_Sales_Model_Resource_Order_Collection extends Mage_Sales_Model_Resource_Collection_Abstract
 {
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_eventPrefix    = 'sales_order_collection';
+    protected string $_eventPrefix    = 'sales_order_collection';
 
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_eventObject    = 'order_collection';
+    protected string $_eventObject    = 'order_collection';
 
     #[\Override]
     protected function _construct()
@@ -70,12 +64,11 @@ class Mage_Sales_Model_Resource_Order_Collection extends Mage_Sales_Model_Resour
     /**
      * Reset left join
      *
-     * @param int $limit
-     * @param int $offset
-     * @return Maho\Db\Select
+     * @param int|null $limit
+     * @param int|null $offset
      */
     #[\Override]
-    protected function _getAllIdsSelect($limit = null, $offset = null)
+    protected function _getAllIdsSelect($limit = null, $offset = null): Maho\Db\Select
     {
         $idsSelect = parent::_getAllIdsSelect($limit, $offset);
         $idsSelect->resetJoinLeft();

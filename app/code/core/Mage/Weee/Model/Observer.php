@@ -159,10 +159,8 @@ class Mage_Weee_Model_Observer extends Mage_Core_Model_Abstract
 
     /**
      * Get empty select object
-     *
-     * @return Maho\Db\Select
      */
-    protected function _getSelect()
+    protected function _getSelect(): Maho\Db\Select
     {
         return Mage::getSingleton('weee/tax')->getResource()->getReadConnection()->select();
     }

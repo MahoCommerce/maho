@@ -47,10 +47,8 @@ class Mage_Adminhtml_Block_System_Store_Store extends Mage_Adminhtml_Block_Widge
 
     /**
      * Retrieve grid
-     *
-     * @return string
      */
-    public function getGridHtml()
+    public function getGridHtml(): string
     {
         return $this->getLayout()->createBlock('adminhtml/system_store_tree')->toHtml();
     }

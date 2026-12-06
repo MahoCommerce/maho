@@ -20,32 +20,24 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
 {
     /**
      * Tax module helper
-     *
-     * @var Mage_Tax_Helper_Data
      */
-    protected $_helper;
+    protected ?Mage_Tax_Helper_Data $_helper = null;
 
     /**
      * Tax calculation model
-     *
-     * @var Mage_Tax_Model_Calculation
      */
-    protected $_calculator;
+    protected ?Mage_Tax_Model_Calculation $_calculator = null;
 
     /**
      * Tax configuration object
-     *
-     * @var Mage_Tax_Model_Config
      */
-    protected $_config;
+    protected ?Mage_Tax_Model_Config $_config = null;
 
     /**
      * Flag which is initialized when collect method is start.
      * Is used for checking if store tax and customer tax requests are similar
-     *
-     * @var bool
      */
-    protected $_areTaxRequestsSimilar = false;
+    protected bool $_areTaxRequestsSimilar = false;
 
     /**
      * Array for the rounding deltas
@@ -61,10 +53,7 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
      */
     protected array $_baseRoundingDeltas = [];
 
-    /**
-     * @var Mage_Core_Model_Store
-     */
-    protected $_store;
+    protected ?Mage_Core_Model_Store $_store = null;
 
     /**
      * Hidden taxes array
@@ -75,10 +64,8 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
 
     /**
      * Weee helper class
-     *
-     * @var Mage_Weee_Helper_Data
      */
-    protected $_weeeHelper;
+    protected ?Mage_Weee_Helper_Data $_weeeHelper = null;
 
     /**
      * Class constructor
@@ -251,10 +238,8 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
      * Check if price include tax should be used for calculations.
      * We are using price include tax just in case when catalog prices are including tax
      * and customer tax request is same as store tax request
-     *
-     * @return bool
      */
-    protected function _usePriceIncludeTax(Mage_Core_Model_Store|bool|int|string|null $store)
+    protected function _usePriceIncludeTax(Mage_Core_Model_Store|bool|int|string|null $store): bool
     {
         if ($this->_config->priceIncludesTax($store) || $this->_config->getNeedUsePriceExcludeTax()) {
             return $this->_areTaxRequestsSimilar;
@@ -263,15 +248,14 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
     }
 
     /**
-     * @param float $rate
      * @param list<CalculationStep> $appliedRates
      * @param string $taxId
      */
     protected function _calculateShippingTaxByRate(
         Mage_Sales_Model_Quote_Address $address,
-        $rate,
+        float $rate,
         array $appliedRates,
-        $taxId = null,
+        ?string $taxId = null,
     ): void {
         $inclTax = $address->getIsShippingInclTax();
         $shipping = $address->getShippingTaxable();
@@ -357,10 +341,9 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
     /**
      * Tax calculation for shipping price
      *
-     * @param \Maho\DataObject $taxRateRequest
      * @return $this
      */
-    protected function _calculateShippingTax(Mage_Sales_Model_Quote_Address $address, $taxRateRequest): static
+    protected function _calculateShippingTax(Mage_Sales_Model_Quote_Address $address, \Maho\DataObject $taxRateRequest): static
     {
         $taxRateRequest->setProductClassId($this->_config->getShippingTaxClass($this->_store));
         $rate = $this->_calculator->getRate($taxRateRequest);
@@ -386,10 +369,9 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
     /**
      * Calculate address tax amount based on one unit price and tax amount
      *
-     * @param \Maho\DataObject $taxRateRequest
      * @return $this
      */
-    protected function _unitBaseCalculation(Mage_Sales_Model_Quote_Address $address, $taxRateRequest): static
+    protected function _unitBaseCalculation(Mage_Sales_Model_Quote_Address $address, \Maho\DataObject $taxRateRequest): static
     {
         $items = $this->_getAddressItems($address);
         $itemTaxGroups = [];
@@ -430,18 +412,14 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
     }
 
     /**
-     * @param Mage_Sales_Model_Quote_Address $address
-     * @param Mage_Sales_Model_Quote_Item_Abstract $item
-     * @param \Maho\DataObject $taxRateRequest
      * @param array<int|string, list<CalculationStep>> $itemTaxGroups
-     * @param bool $catalogPriceInclTax
      */
     protected function _unitBaseProcessItemTax(
-        $address,
-        $item,
-        $taxRateRequest,
+        Mage_Sales_Model_Quote_Address $address,
+        Mage_Sales_Model_Quote_Item_Abstract $item,
+        \Maho\DataObject $taxRateRequest,
         array &$itemTaxGroups,
-        $catalogPriceInclTax,
+        bool $catalogPriceInclTax,
     ): void {
         $taxRateRequest->setProductClassId($item->getProduct()->getTaxClassId());
         $rate = $this->_calculator->getRate($taxRateRequest);
@@ -506,19 +484,16 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
     /**
      * Calculate unit tax amount based on unit price
      *
-     * @param   Mage_Sales_Model_Quote_Item_Abstract $item
-     * @param   float $rate
      * @param array<int|string, RateTaxGroup>|null $taxGroups
      * @param   string $taxId
-     * @param   bool $recalculateRowTotalInclTax
      * @return  $this
      */
     protected function _calcUnitTaxAmount(
-        $item,
-        $rate,
+        Mage_Sales_Model_Quote_Item_Abstract $item,
+        float $rate,
         ?array &$taxGroups = null,
-        $taxId = null,
-        $recalculateRowTotalInclTax = false,
+        ?string $taxId = null,
+        bool $recalculateRowTotalInclTax = false,
     ): static {
         $qty = $item->getTotalQty();
         $inclTax = $item->getIsPriceInclTax();
@@ -659,10 +634,9 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
     /**
      * Calculate address total tax based on row total
      *
-     * @param \Maho\DataObject $taxRateRequest
      * @return $this
      */
-    protected function _rowBaseCalculation(Mage_Sales_Model_Quote_Address $address, $taxRateRequest): static
+    protected function _rowBaseCalculation(Mage_Sales_Model_Quote_Address $address, \Maho\DataObject $taxRateRequest): static
     {
         $items = $this->_getAddressItems($address);
         $itemTaxGroups = [];
@@ -703,13 +677,9 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
     }
 
     /**
-     * @param Mage_Sales_Model_Quote_Address $address
-     * @param Mage_Sales_Model_Quote_Item_Abstract $item
-     * @param \Maho\DataObject $taxRateRequest
      * @param array<int|string, list<CalculationStep>> $itemTaxGroups
-     * @param bool $catalogPriceInclTax
      */
-    protected function _rowBaseProcessItemTax($address, $item, $taxRateRequest, array &$itemTaxGroups, $catalogPriceInclTax): void
+    protected function _rowBaseProcessItemTax(Mage_Sales_Model_Quote_Address $address, Mage_Sales_Model_Quote_Item_Abstract $item, \Maho\DataObject $taxRateRequest, array &$itemTaxGroups, bool $catalogPriceInclTax): void
     {
         $taxRateRequest->setProductClassId($item->getProduct()->getTaxClassId());
         $rate = $this->_calculator->getRate($taxRateRequest);
@@ -771,19 +741,16 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
     /**
      * Calculate item tax amount based on row total
      *
-     * @param   Mage_Sales_Model_Quote_Item_Abstract $item
-     * @param   float $rate
      * @param array<int|string, RateTaxGroup>|null $taxGroups
      * @param   string $taxId
-     * @param   bool $recalculateRowTotalInclTax
      * @return  $this
      */
     protected function _calcRowTaxAmount(
-        $item,
-        $rate,
+        Mage_Sales_Model_Quote_Item_Abstract $item,
+        float $rate,
         ?array &$taxGroups = null,
-        $taxId = null,
-        $recalculateRowTotalInclTax = false,
+        ?string $taxId = null,
+        bool $recalculateRowTotalInclTax = false,
     ): static {
         $inclTax = $item->getIsPriceInclTax();
         $subtotal = $item->getTaxableAmount();
@@ -929,10 +896,9 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
     /**
      * Calculate address total tax based on address subtotal
      *
-     * @param \Maho\DataObject $taxRateRequest
      * @return  $this
      */
-    protected function _totalBaseCalculation(Mage_Sales_Model_Quote_Address $address, $taxRateRequest): static
+    protected function _totalBaseCalculation(Mage_Sales_Model_Quote_Address $address, \Maho\DataObject $taxRateRequest): static
     {
         $items = $this->_getAddressItems($address);
         $store = $address->getQuote()->getStore();
@@ -1048,19 +1014,15 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
     /**
      * Aggregate row totals per tax rate in array
      *
-     * @param   Mage_Sales_Model_Quote_Item_Abstract $item
-     * @param   float $rate
      * @param array<int|string, TotalTaxGroup> $taxGroups
-     * @param null|string $taxId
-     * @param bool $recalculateRowTotalInclTax
      * @return  $this
      */
     protected function _aggregateTaxPerRate(
-        $item,
-        $rate,
+        Mage_Sales_Model_Quote_Item_Abstract $item,
+        float $rate,
         array &$taxGroups,
-        $taxId = null,
-        $recalculateRowTotalInclTax = false,
+        ?string $taxId = null,
+        bool $recalculateRowTotalInclTax = false,
     ): static {
         $inclTax = $item->getIsPriceInclTax();
         $rateKey = ($taxId == null) ? (string) $rate : $taxId;
@@ -1429,13 +1391,9 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
     /**
      * Round price based on previous rounding operation delta
      *
-     * @param float $price
-     * @param string $rate
      * @param bool $direction price including or excluding tax
-     * @param string $type
-     * @return float
      */
-    protected function _deltaRound($price, $rate, $direction, $type = 'regular')
+    protected function _deltaRound(float $price, string $rate, ?bool $direction, string $type = 'regular'): float
     {
         if ($price) {
             $rate = (string) $rate;
@@ -1473,14 +1431,13 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
      * @param list<CalculationStep|FixedTaxStep> $applied
      * @param   float $amount
      * @param   float $baseAmount
-     * @param   float|null $rate
      */
     protected function _saveAppliedTaxes(
         Mage_Sales_Model_Quote_Address $address,
         array $applied,
-        $amount,
-        $baseAmount,
-        $rate,
+        ?float $amount,
+        ?float $baseAmount,
+        ?float $rate,
     ): void {
         $previouslyAppliedTaxes = $address->getAppliedTaxes();
         $process = count($previouslyAppliedTaxes);
@@ -1610,11 +1567,9 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
 
     /**
      * Get Tax label
-     *
-     * @return string
      */
     #[\Override]
-    public function getLabel()
+    public function getLabel(): string
     {
         return Mage::helper('tax')->__('Tax');
     }

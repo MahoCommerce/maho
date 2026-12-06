@@ -37,10 +37,8 @@ class Mage_Bundle_Block_Checkout_Cart_Item_Renderer extends Mage_Checkout_Block_
 
     /**
      * Get selection quantity
-     *
-     * @return float
      */
-    protected function _getSelectionQty(int $selectionId)
+    protected function _getSelectionQty(int $selectionId): float
     {
         return Mage::helper('bundle/catalog_product_configuration')->getSelectionQty($this->getProduct(), $selectionId);
     }

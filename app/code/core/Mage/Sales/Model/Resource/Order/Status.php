@@ -15,17 +15,13 @@ class Mage_Sales_Model_Resource_Order_Status extends Mage_Core_Model_Resource_Db
 {
     /**
      * Status labels table
-     *
-     * @var string
      */
-    protected $_labelsTable;
+    protected ?string $_labelsTable = null;
 
     /**
      * Status state table
-     *
-     * @var string
      */
-    protected $_stateTable;
+    protected ?string $_stateTable = null;
 
     #[\Override]
     protected function _construct(): void
@@ -105,11 +101,9 @@ class Mage_Sales_Model_Resource_Order_Status extends Mage_Core_Model_Resource_Db
      * Assign order status to order state
      *
      * @param string $status
-     * @param string $state
-     * @param bool $isDefault
      * @return $this
      */
-    public function assignState($status, $state, $isDefault): static
+    public function assignState(?string $status, string $state, bool $isDefault): static
     {
         if ($isDefault) {
             $this->_getWriteAdapter()->update(
@@ -133,10 +127,9 @@ class Mage_Sales_Model_Resource_Order_Status extends Mage_Core_Model_Resource_Db
      * Unassign order status from order state
      *
      * @param string $status
-     * @param string $state
      * @return $this
      */
-    public function unassignState($status, $state): static
+    public function unassignState(?string $status, string $state): static
     {
         $select = $this->_getWriteAdapter()->select()
             ->from($this->_stateTable, ['qty' => new Maho\Db\Expr('COUNT(*)')])

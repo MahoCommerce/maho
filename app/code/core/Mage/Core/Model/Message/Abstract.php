@@ -171,10 +171,8 @@ abstract class Mage_Core_Model_Message_Abstract
 
     /**
      * Set code
-     *
-     * @param string $code
      */
-    public function setCode($code): Mage_Core_Model_Message_Abstract
+    public function setCode(string $code): Mage_Core_Model_Message_Abstract
     {
         $this->_code = $code;
         return $this;

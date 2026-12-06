@@ -24,10 +24,8 @@ class Mage_GiftMessage_Block_Adminhtml_Sales_Order_Create_Items extends Mage_Adm
      * Indicates that block can display gift messages form
      *
      * TODO set return type
-     *
-     * @return bool
      */
-    public function canDisplayGiftMessage()
+    public function canDisplayGiftMessage(): bool
     {
         $item = $this->getItem();
         if (!$item) {
@@ -45,10 +43,8 @@ class Mage_GiftMessage_Block_Adminhtml_Sales_Order_Create_Items extends Mage_Adm
 
     /**
      * Return form html
-     *
-     * @return string
      */
-    public function getFormHtml()
+    public function getFormHtml(): string
     {
         return $this->getLayout()->createBlock('adminhtml/sales_order_create_giftmessage_form')
             ->setEntity($this->getItem())

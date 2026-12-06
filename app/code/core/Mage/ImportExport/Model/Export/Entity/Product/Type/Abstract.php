@@ -15,21 +15,21 @@ abstract class Mage_ImportExport_Model_Export_Entity_Product_Type_Abstract
      *
      * @var array<string, array<string, string>>
      */
-    protected $_attributeOverrides = [];
+    protected array $_attributeOverrides = [];
 
     /**
      * Array of attributes codes which are disabled for export.
      *
      * @var list<string>
      */
-    protected $_disabledAttrs = [];
+    protected array $_disabledAttrs = [];
 
     /**
      * Attributes with index (not label) value.
      *
      * @var list<string>
      */
-    protected $_indexValueAttributes = [];
+    protected array $_indexValueAttributes = [];
 
     /**
      * Return disabled attributes codes.

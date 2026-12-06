@@ -62,7 +62,7 @@ class Mage_Sitemap_Model_Robots_Group
      */
     public function hasAgent(string $agent): bool
     {
-        return array_any($this->agents, fn($known) => strcasecmp($known, trim($agent)) === 0);
+        return array_any($this->agents, fn(string $known) => strcasecmp($known, trim($agent)) === 0);
     }
 
     public function addRule(string $rule): self
@@ -96,7 +96,7 @@ class Mage_Sitemap_Model_Robots_Group
     public function hasRule(string $rule): bool
     {
         $needle = self::normalizeRule($rule);
-        return array_any($this->rules, fn($known) => self::normalizeRule($known) === $needle);
+        return array_any($this->rules, fn(string $known) => self::normalizeRule($known) === $needle);
     }
 
     public function toString(): string

@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 class Mage_Catalog_Model_Resource_Helper_Mysql extends Mage_Eav_Model_Resource_Helper_Mysql
 {
     /**

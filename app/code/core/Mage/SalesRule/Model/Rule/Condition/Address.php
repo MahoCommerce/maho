@@ -42,11 +42,8 @@ class Mage_SalesRule_Model_Rule_Condition_Address extends Mage_Rule_Model_Condit
         return $this;
     }
 
-    /**
-     * @return \Maho\Data\Form\Element\AbstractElement
-     */
     #[\Override]
-    public function getAttributeElement()
+    public function getAttributeElement(): \Maho\Data\Form\Element\AbstractElement
     {
         $element = parent::getAttributeElement();
         $element->setShowAsText(true);

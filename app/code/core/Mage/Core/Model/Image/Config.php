@@ -161,7 +161,7 @@ class Mage_Core_Model_Image_Config
      */
     public function getStoreIds(): array
     {
-        return array_values(array_map(fn($store): int => (int) $store->getId(), Mage::app()->getStores()));
+        return array_values(array_map(fn(\Mage_Core_Model_Store $store): int => (int) $store->getId(), Mage::app()->getStores()));
     }
 
     protected function buildSettings(string $entity, int $storeId): Mage_Core_Model_Image_Settings

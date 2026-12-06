@@ -10,10 +10,7 @@
 
 class Mage_Downloadable_Block_Adminhtml_Sales_Items_Column_Downloadable_Name extends Mage_Adminhtml_Block_Sales_Items_Column_Name
 {
-    /**
-     * @var Mage_Downloadable_Model_Link_Purchased
-     */
-    protected $_purchased = null;
+    protected ?Mage_Downloadable_Model_Link_Purchased $_purchased = null;
 
     public function getLinks(): Mage_Downloadable_Model_Link_Purchased
     {

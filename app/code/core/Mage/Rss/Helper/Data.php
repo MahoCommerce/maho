@@ -20,7 +20,7 @@ class Mage_Rss_Helper_Data extends Mage_Core_Helper_Abstract
     public const string XML_PATH_RSS_ADMIN_ORDER_NEW_PERIOD    = 'rss/admin_order/new_period';
 
     #[\Override]
-    protected $_moduleName = 'Mage_Rss';
+    protected ?string $_moduleName = 'Mage_Rss';
 
     protected Mage_Rss_Model_Session $_rssSession;
 

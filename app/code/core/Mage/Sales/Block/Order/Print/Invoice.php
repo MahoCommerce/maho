@@ -38,10 +38,7 @@ class Mage_Sales_Block_Order_Print_Invoice extends Mage_Sales_Block_Items_Abstra
         return Mage::getUrl('*/*/print');
     }
 
-    /**
-     * @return string
-     */
-    public function getPaymentInfoHtml()
+    public function getPaymentInfoHtml(): string
     {
         return $this->getChildHtml('payment_info');
     }
@@ -66,7 +63,7 @@ class Mage_Sales_Block_Order_Print_Invoice extends Mage_Sales_Block_Items_Abstra
      * @return $this
      */
     #[\Override]
-    protected function _prepareItem(Mage_Core_Block_Abstract $renderer)
+    protected function _prepareItem(Mage_Core_Block_Abstract $renderer): static
     {
         $renderer->setPrintStatus(true);
         return parent::_prepareItem($renderer);
@@ -76,9 +73,8 @@ class Mage_Sales_Block_Order_Print_Invoice extends Mage_Sales_Block_Items_Abstra
      * Get html of invoice totlas block
      *
      * @param   Mage_Sales_Model_Order_Invoice $invoice
-     * @return  string
      */
-    public function getInvoiceTotalsHtml($invoice)
+    public function getInvoiceTotalsHtml($invoice): string
     {
         $html = '';
         $totals = $this->getChild('invoice_totals');

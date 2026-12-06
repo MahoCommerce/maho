@@ -15,7 +15,7 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
     public const string XML_PATH_GUEST_CHECKOUT = 'checkout/options/guest_checkout';
 
     #[\Override]
-    protected $_moduleName = 'Mage_Checkout';
+    protected ?string $_moduleName = 'Mage_Checkout';
 
     /** @var array<string, list<int>> */
     protected array $_agreements = [];
@@ -139,7 +139,7 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
      * @param Mage_Core_Model_Abstract|\Maho\DataObject $item
      * @return float
      */
-    public function getBasePriceInclTax($item): int|float
+    public function getBasePriceInclTax(?\Maho\DataObject $item): int|float
     {
         $qty = ($item->getQty() ?: (($item->getQtyOrdered() ?: 1)));
 
@@ -152,7 +152,7 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
      * @param Mage_Core_Model_Abstract|\Maho\DataObject $item
      * @return float
      */
-    public function getBaseSubtotalInclTax($item): int|float
+    public function getBaseSubtotalInclTax(?\Maho\DataObject $item): int|float
     {
         $tax = $item->getBaseTaxAmount() + $item->getBaseDiscountTaxCompensation()
             - $this->_getWeeeHelper()->getBaseTotalRowTaxAppliedForWeeeTax($item);

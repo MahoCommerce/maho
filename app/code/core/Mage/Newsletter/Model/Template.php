@@ -24,17 +24,13 @@ class Mage_Newsletter_Model_Template extends Mage_Core_Model_Email_Template_Abst
 {
     /**
      * Template Text Preprocessed flag
-     *
-     * @var bool
      */
-    protected $_preprocessFlag = false;
+    protected bool $_preprocessFlag = false;
 
     /**
      * Mail object
-     *
-     * @var Symfony\Component\Mime\Email|null
      */
-    protected $_mail;
+    protected ?Symfony\Component\Mime\Email $_mail = null;
 
     /**
      * Initialize resource model

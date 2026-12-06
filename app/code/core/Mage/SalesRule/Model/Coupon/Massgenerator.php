@@ -27,9 +27,8 @@ class Mage_SalesRule_Model_Coupon_Massgenerator extends Mage_Core_Model_Abstract
 
     /**
      * Count of generated Coupons
-     * @var int
      */
-    protected $_generatedCount = 0;
+    protected int $_generatedCount = 0;
 
     /**
      * Initialize resource
@@ -157,10 +156,8 @@ class Mage_SalesRule_Model_Coupon_Massgenerator extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve count of generated Coupons
-     *
-     * @return int
      */
-    public function getGeneratedCount()
+    public function getGeneratedCount(): int
     {
         return $this->_generatedCount;
     }

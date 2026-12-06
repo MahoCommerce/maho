@@ -19,7 +19,6 @@ class Mage_Api_Model_Acl_Assert_Time implements Mage_Api_Model_Acl_Assert_Interf
      * Assert time
      *
      * @param string|null $privilege
-     * @return bool|null
      */
     #[\Override]
     public function assert(
@@ -27,15 +26,14 @@ class Mage_Api_Model_Acl_Assert_Time implements Mage_Api_Model_Acl_Assert_Interf
         ?Mage_Api_Model_Acl_Role $role = null,
         ?Mage_Api_Model_Acl_Resource $resource = null,
         $privilege = null,
-    ) {
+    ): ?bool {
         return $this->_isCleanTime(time());
     }
 
     /**
-     * @param int $time
      * @return bool|null
      */
-    protected function _isCleanTime($time)
+    protected function _isCleanTime(int $time)
     {
         // ...
     }

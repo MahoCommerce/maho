@@ -17,15 +17,12 @@ declare(strict_types=1);
  */
 class Mage_Sales_Model_Order_Address extends Mage_Customer_Model_Address_Abstract
 {
-    /**
-     * @var Mage_Sales_Model_Order
-     */
-    protected $_order;
+    protected ?Mage_Sales_Model_Order $_order = null;
 
     #[\Override]
-    protected $_eventPrefix = 'sales_order_address';
+    protected string $_eventPrefix = 'sales_order_address';
     #[\Override]
-    protected $_eventObject = 'address';
+    protected string $_eventObject = 'address';
 
     /**
      * Initialize resource

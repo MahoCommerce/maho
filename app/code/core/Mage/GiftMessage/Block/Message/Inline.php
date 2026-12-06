@@ -93,10 +93,8 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
 
     /**
      * Get default value for From field
-     *
-     * @return string
      */
-    public function getDefaultFrom()
+    public function getDefaultFrom(): string
     {
         if (Mage::getSingleton('customer/session')->isLoggedIn()) {
             return Mage::getSingleton('customer/session')->getCustomer()->getName();
@@ -196,7 +194,7 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
      */
     public function getItemsHasMesssages(): bool
     {
-        return array_any($this->getItems(), fn($item) => $item->getGiftMessageId());
+        return array_any($this->getItems(), fn(\Mage_Sales_Model_Quote_Item_Abstract $item) => $item->getGiftMessageId());
     }
 
     /**
@@ -224,10 +222,8 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
 
     /**
      * Check availability of giftmessages for specified entity
-     *
-     * @return bool|int
      */
-    public function isMessagesAvailable()
+    public function isMessagesAvailable(): bool|int
     {
         /** @var Mage_GiftMessage_Helper_Message $helper */
         $helper = $this->helper('giftmessage/message');
@@ -238,9 +234,8 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
      * Check availability of giftmessages for specified entity item
      *
      * @param Mage_Sales_Model_Quote_Item $item
-     * @return bool|int
      */
-    public function isItemMessagesAvailable($item)
+    public function isItemMessagesAvailable($item): bool|int
     {
         return Mage::helper('giftmessage/message')->isMessagesAvailable('item', $item);
     }

@@ -12,17 +12,13 @@ class Mage_Wishlist_Model_Resource_Wishlist extends Mage_Core_Model_Resource_Db_
 {
     /**
      * Store wishlist items count
-     *
-     * @var null|int
      */
-    protected $_itemsCount = null;
+    protected ?int $_itemsCount = null;
 
     /**
      * Store customer ID field name
-     *
-     * @var string
      */
-    protected $_customerIdFieldName = 'customer_id';
+    protected string $_customerIdFieldName = 'customer_id';
 
     #[\Override]
     protected function _construct(): void
@@ -63,10 +59,8 @@ class Mage_Wishlist_Model_Resource_Wishlist extends Mage_Core_Model_Resource_Db_
 
     /**
      * Getter for customer ID field name
-     *
-     * @return string
      */
-    public function getCustomerIdFieldName()
+    public function getCustomerIdFieldName(): string
     {
         return $this->_customerIdFieldName;
     }

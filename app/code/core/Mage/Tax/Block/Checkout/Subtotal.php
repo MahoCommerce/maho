@@ -20,11 +20,9 @@ class Mage_Tax_Block_Checkout_Subtotal extends Mage_Checkout_Block_Total_Default
 
     /**
      * The factory instance to get helper
-     *
-     * @var Mage_Core_Model_Factory|null
      */
     #[\Override]
-    protected $_factory;
+    protected ?Mage_Core_Model_Factory $_factory = null;
 
     /**
      * Initialize factory instance

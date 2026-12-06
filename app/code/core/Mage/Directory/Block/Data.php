@@ -49,10 +49,9 @@ class Mage_Directory_Block_Data extends Mage_Core_Block_Template
      * @param string $id
      * @param string $title
      * @param string|null $type Address type ('shipping' or 'billing') to filter the country list
-     * @return string
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getCountryHtmlSelect($defValue = null, $name = 'country_id', $id = 'country', $title = 'Country', ?string $type = null)
+    public function getCountryHtmlSelect($defValue = null, $name = 'country_id', $id = 'country', $title = 'Country', ?string $type = null): string
     {
         $defValue ??= $this->getCountryId();
         $cacheKey = 'DIRECTORY_COUNTRY_SELECT_STORE_' . Mage::app()->getStore()->getCode()
@@ -94,10 +93,9 @@ class Mage_Directory_Block_Data extends Mage_Core_Block_Template
     }
 
     /**
-     * @return string
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getRegionHtmlSelect()
+    public function getRegionHtmlSelect(): string
     {
         $cacheKey = 'DIRECTORY_REGION_SELECT_STORE' . Mage::app()->getStore()->getId();
         if (Mage::app()->useCache('config') && $cache = Mage::app()->loadCache($cacheKey)) {

@@ -35,7 +35,7 @@ class Maho_PrivacyCenter_Helper_Data extends Mage_Core_Helper_Abstract
     public const string STORAGE_MOUNT = 'privacy_exports';
 
     #[\Override]
-    protected $_moduleName = 'Maho_PrivacyCenter';
+    protected ?string $_moduleName = 'Maho_PrivacyCenter';
 
     public function isEnabled(mixed $store = null): bool
     {

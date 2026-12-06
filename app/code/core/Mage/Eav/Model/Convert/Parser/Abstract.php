@@ -44,10 +44,9 @@ abstract class Mage_Eav_Model_Convert_Parser_Abstract extends Mage_Dataflow_Mode
     }
 
     /**
-     * @return string
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getStoreCode(int $storeId)
+    public function getStoreCode(int $storeId): string
     {
         return Mage::app()->getStore($storeId ?: 0)->getCode();
     }

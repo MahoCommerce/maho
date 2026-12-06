@@ -30,17 +30,13 @@ class Mage_Newsletter_Model_Resource_Subscriber extends Mage_Core_Model_Resource
 
     /**
      * Name of subscriber link DB table
-     *
-     * @var string
      */
-    protected $_subscriberLinkTable;
+    protected ?string $_subscriberLinkTable = null;
 
     /**
      * Name of scope for error messages
-     *
-     * @var string
      */
-    protected $_messagesScope          = 'newsletter/session';
+    protected string $_messagesScope          = 'newsletter/session';
 
     #[\Override]
     protected function _construct(): void
@@ -53,10 +49,8 @@ class Mage_Newsletter_Model_Resource_Subscriber extends Mage_Core_Model_Resource
 
     /**
      * Set error messages scope
-     *
-     * @param string $scope
      */
-    public function setMessagesScope($scope): void
+    public function setMessagesScope(string $scope): void
     {
         $this->_messagesScope = $scope;
     }
@@ -123,7 +117,7 @@ class Mage_Newsletter_Model_Resource_Subscriber extends Mage_Core_Model_Resource
      * @throws Mage_Core_Exception_Input
      */
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $object)
+    protected function _beforeSave(Mage_Core_Model_Abstract $object): static
     {
         if (!$object->getId() || $object->dataHasChangedFor('subscriber_email')) {
             $core = Mage::helper('core');

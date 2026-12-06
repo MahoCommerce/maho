@@ -88,42 +88,31 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      * @var string|bool|list<string>
      */
     #[\Override]
-    protected $_cacheTag    = true;
+    protected string|bool|array $_cacheTag    = true;
 
     /**
      * Event prefix for model events
-     *
-     * @var string
      */
     #[\Override]
-    protected $_eventPrefix = 'store';
+    protected string $_eventPrefix = 'store';
 
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_eventObject = 'store';
+    protected string $_eventObject = 'store';
 
     /**
      * Price filter
-     *
-     * @var Mage_Directory_Model_Currency_Filter|\Maho\Filter\Sprintf|null
      */
-    protected $_priceFilter;
+    protected Mage_Directory_Model_Currency_Filter|\Maho\Filter\Sprintf|null $_priceFilter = null;
 
     /**
      * Website model
-     *
-     * @var Mage_Core_Model_Website|null
      */
-    protected $_website;
+    protected ?Mage_Core_Model_Website $_website = null;
 
     /**
      * Group model
-     *
-     * @var Mage_Core_Model_Store_Group|null
      */
-    protected $_group;
+    protected ?Mage_Core_Model_Store_Group $_group = null;
 
     /**
      * Store configuration cache
@@ -175,24 +164,18 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Flag that shows that backend URLs are secure
-     *
-     * @var bool|null
      */
-    protected $_isAdminSecure = null;
+    protected ?bool $_isAdminSecure = null;
 
     /**
      * Flag that shows that frontend URLs are secure
-     *
-     * @var bool|null
      */
-    protected $_isFrontSecure = null;
+    protected ?bool $_isFrontSecure = null;
 
     /**
      * Store frontend name
-     *
-     * @var string|null
      */
-    protected $_frontendName = null;
+    protected ?string $_frontendName = null;
 
     /**
      * Readonly flag
@@ -362,7 +345,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      *
      * @return Mage_Core_Model_Website|false
      */
-    public function getWebsite()
+    public function getWebsite(): Mage_Core_Model_Website|false
     {
         $this->_website ??= Mage::app()->getWebsite($this->getWebsiteId());
         return $this->_website;
@@ -498,9 +481,8 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      *
      * @param self::URL_TYPE_* $type
      * @param bool|null $secure
-     * @return string
      */
-    public function getBaseUrl($type = self::URL_TYPE_LINK, $secure = null)
+    public function getBaseUrl($type = self::URL_TYPE_LINK, $secure = null): string
     {
         $cacheKey = $type . '/' . (is_null($secure) ? 'null' : ($secure ? 'true' : 'false'));
         if (!isset($this->_baseUrlCache[$cacheKey])) {
@@ -599,10 +581,8 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Check if backend URLs should be secure
-     *
-     * @return bool
      */
-    public function isAdminUrlSecure()
+    public function isAdminUrlSecure(): bool
     {
         $this->_isAdminSecure ??= (bool) (int) (string) Mage::getConfig()
             ->getNode(Mage_Core_Model_Url::XML_PATH_SECURE_IN_ADMIN);
@@ -611,10 +591,8 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Check if frontend URLs should be secure
-     *
-     * @return bool
      */
-    public function isFrontUrlSecure()
+    public function isFrontUrlSecure(): bool
     {
         $this->_isFrontSecure ??= Mage::getStoreConfigFlag(
             Mage_Core_Model_Url::XML_PATH_SECURE_IN_FRONT,
@@ -747,10 +725,8 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      *
      * Resolved through getCurrentCurrency(), so the code and the currency
      * object can never name different currencies.
-     *
-     * @return string
      */
-    public function getCurrentCurrencyCode()
+    public function getCurrentCurrencyCode(): string
     {
         return $this->getCurrentCurrency()->getCode();
     }
@@ -969,10 +945,8 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Get store price filter
-     *
-     * @return Mage_Directory_Model_Currency_Filter|\Maho\Filter\Sprintf
      */
-    public function getPriceFilter()
+    public function getPriceFilter(): Mage_Directory_Model_Currency_Filter|\Maho\Filter\Sprintf
     {
         if (!$this->_priceFilter) {
             if ($this->getBaseCurrency() && $this->getCurrentCurrency()) {
@@ -1013,7 +987,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      *
      * @return Mage_Core_Model_Store_Group|false
      */
-    public function getGroup()
+    public function getGroup(): Mage_Core_Model_Store_Group|false
     {
         $this->_group ??= Mage::getModel('core/store_group')->load($this->getGroupId());
         return $this->_group;

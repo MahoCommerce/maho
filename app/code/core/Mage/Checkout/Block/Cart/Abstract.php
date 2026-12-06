@@ -82,10 +82,8 @@ abstract class Mage_Checkout_Block_Cart_Abstract extends Mage_Core_Block_Templat
 
     /**
      * Get logged in customer
-     *
-     * @return Mage_Customer_Model_Customer
      */
-    public function getCustomer()
+    public function getCustomer(): Mage_Customer_Model_Customer
     {
         $this->_customer ??= Mage::getSingleton('customer/session')->getCustomer();
         return $this->_customer;
@@ -123,10 +121,8 @@ abstract class Mage_Checkout_Block_Cart_Abstract extends Mage_Core_Block_Templat
 
     /**
      * Get item row html
-     *
-     * @return  string
      */
-    public function getItemHtml(Mage_Sales_Model_Quote_Item $item)
+    public function getItemHtml(Mage_Sales_Model_Quote_Item $item): string
     {
         $renderer = $this->getItemRenderer($item->getProductType())->setItem($item);
         return $renderer->toHtml();

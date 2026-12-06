@@ -16,7 +16,7 @@ class Mage_Checkout_Block_Onepage_Payment_Info extends Mage_Payment_Block_Info_C
      * @return Mage_Payment_Model_Info|false
      */
     #[\Override]
-    public function getPaymentInfo()
+    public function getPaymentInfo(): Mage_Payment_Model_Info|false
     {
         $info = Mage::getSingleton('checkout/session')->getQuote()->getPayment();
         if ($info->getMethod()) {
@@ -25,11 +25,8 @@ class Mage_Checkout_Block_Onepage_Payment_Info extends Mage_Payment_Block_Info_C
         return false;
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         $html = '';
         if ($block = $this->getChild($this->_getInfoBlockName())) {

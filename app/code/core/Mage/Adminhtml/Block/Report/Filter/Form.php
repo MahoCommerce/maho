@@ -47,9 +47,8 @@ class Mage_Adminhtml_Block_Report_Filter_Form extends Mage_Adminhtml_Block_Widge
      *
      * @param string $fieldId Field id
      * @param bool $defaultVisibility Default field visibility
-     * @return bool
      */
-    public function getFieldVisibility($fieldId, $defaultVisibility = true)
+    public function getFieldVisibility($fieldId, $defaultVisibility = true): bool
     {
         if (!array_key_exists($fieldId, $this->_fieldVisibility)) {
             return $defaultVisibility;
@@ -98,7 +97,7 @@ class Mage_Adminhtml_Block_Report_Filter_Form extends Mage_Adminhtml_Block_Widge
      * @return $this
      */
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         $actionUrl = $this->getUrl('*/*/sales');
         $form = new \Maho\Data\Form(
@@ -170,7 +169,7 @@ class Mage_Adminhtml_Block_Report_Filter_Form extends Mage_Adminhtml_Block_Widge
      * @return $this
      */
     #[\Override]
-    protected function _initFormValues()
+    protected function _initFormValues(): static
     {
         $this->getForm()->addValues($this->getFilterData()->getData());
         return parent::_initFormValues();
@@ -182,7 +181,7 @@ class Mage_Adminhtml_Block_Report_Filter_Form extends Mage_Adminhtml_Block_Widge
      * @return $this
      */
     #[\Override]
-    protected function _beforeToHtml()
+    protected function _beforeToHtml(): static
     {
         $result = parent::_beforeToHtml();
 

@@ -224,22 +224,20 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
     /**
      * Process children stock status
      *
-     * @param int $productId
      * @param string $productType
      * @param int|float $qty
      * @param int $status
-     * @param int $stockId
      * @param int $websiteId
      *
      * @return $this
      */
     protected function _processChildren(
-        $productId,
+        int $productId,
         $productType,
-        $qty = 0,
-        $status = self::STATUS_IN_STOCK,
-        $stockId = 1,
-        $websiteId = null,
+        int|float|null $qty = 0,
+        int|bool|null $status = self::STATUS_IN_STOCK,
+        int $stockId = 1,
+        ?int $websiteId = null,
     ): static {
         if ($status == self::STATUS_OUT_OF_STOCK) {
             $this->saveProductStatus($productId, $status, $qty, $stockId, $websiteId);
@@ -345,7 +343,7 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
      * @param int|null $websiteId
      * @return $this
      */
-    public function saveProductStatus($productId, $status, $qty = 0, $stockId = 1, $websiteId = null): static
+    public function saveProductStatus($productId, int|bool|null $status, int|float|null $qty = 0, $stockId = 1, int|string|null $websiteId = null): static
     {
         $this->getResource()->saveProductStatus($this, $productId, $status, $qty, $stockId, $websiteId);
         return $this;
@@ -403,12 +401,8 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
 
     /**
      * Add information about stock status to product collection
-     *
-     * @param   Mage_Catalog_Model_Resource_Product_Collection $productCollection
-     * @param   int|null $websiteId
-     * @param   int|null $stockId
      */
-    public function addStockStatusToProducts($productCollection, $websiteId = null, $stockId = null): static
+    public function addStockStatusToProducts(Mage_Catalog_Model_Resource_Product_Collection $productCollection, ?int $websiteId = null, ?int $stockId = null): static
     {
         $stockId ??= Mage_CatalogInventory_Model_Stock::DEFAULT_STOCK_ID;
         if ($websiteId === null) {

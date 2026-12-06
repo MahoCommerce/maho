@@ -61,26 +61,20 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
 
     /**
      * Prefix of model events
-     *
-     * @var string
      */
     #[\Override]
-    protected $_eventPrefix = 'sales_quote_address';
+    protected string $_eventPrefix = 'sales_quote_address';
 
     /**
      * Name of event object
-     *
-     * @var string
      */
     #[\Override]
-    protected $_eventObject = 'quote_address';
+    protected string $_eventObject = 'quote_address';
 
     /**
      * Quote object
-     *
-     * @var Mage_Sales_Model_Quote
      */
-    protected $_quote = null;
+    protected ?Mage_Sales_Model_Quote $_quote = null;
 
     /**
      * Sales Quote address rates
@@ -91,10 +85,8 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
 
     /**
      * Total models collector
-     *
-     * @var Mage_Sales_Model_Quote_Address_Total_Collector
      */
-    protected $_totalCollector = null;
+    protected ?Mage_Sales_Model_Quote_Address_Total_Collector $_totalCollector = null;
 
     /**
      * Total data as array
@@ -258,9 +250,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      */
     public function getQuote()
     {
-        if (is_null($this->_quote)) {
-            $this->_quote = Mage::getModel('sales/quote')->load($this->getQuoteId());
-        }
+        $this->_quote ??= Mage::getModel('sales/quote')->load($this->getQuoteId());
         return $this->_quote;
     }
 
@@ -362,7 +352,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      * @return Mage_Sales_Model_Quote_Item[]
      */
     #[\Deprecated(message: 'there are no nominal items, use getAllItems()', since: '26.11')]
-    public function getAllNonNominalItems()
+    public function getAllNonNominalItems(): array
     {
         return $this->getAllItems();
     }
@@ -423,7 +413,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      * @param int $itemId
      * @return Mage_Sales_Model_Quote_Item|false
      */
-    public function getValidItemById($itemId)
+    public function getValidItemById($itemId): Mage_Sales_Model_Quote_Item|false
     {
         foreach ($this->getAllItems() as $item) {
             if ($item->getId() == $itemId) {
@@ -504,7 +494,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      * @param   int $rateId
      * @return  Mage_Sales_Model_Quote_Address_Rate | false
      */
-    public function getShippingRateById($rateId)
+    public function getShippingRateById($rateId): Mage_Sales_Model_Quote_Address_Rate|false
     {
         foreach ($this->getShippingRatesCollection() as $rate) {
             if ($rate->getId() == $rateId) {
@@ -520,7 +510,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      * @param   string $code
      * @return  Mage_Sales_Model_Quote_Address_Rate|false
      */
-    public function getShippingRateByCode($code)
+    public function getShippingRateByCode($code): Mage_Sales_Model_Quote_Address_Rate|false
     {
         foreach ($this->getShippingRatesCollection() as $rate) {
             // A rate removeAllShippingRates() marked deleted precedes the fresh
@@ -769,17 +759,13 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
 
     /**
      * Get totals collector model
-     *
-     * @return Mage_Sales_Model_Quote_Address_Total_Collector
      */
-    public function getTotalCollector()
+    public function getTotalCollector(): Mage_Sales_Model_Quote_Address_Total_Collector
     {
-        if ($this->_totalCollector === null) {
-            $this->_totalCollector = Mage::getSingleton(
-                'sales/quote_address_total_collector',
-                ['store' => $this->getQuote()->getStore()],
-            );
-        }
+        $this->_totalCollector ??= Mage::getSingleton(
+            'sales/quote_address_total_collector',
+            ['store' => $this->getQuote()->getStore()],
+        );
         return $this->_totalCollector;
     }
 
@@ -907,7 +893,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      * @param bool $alreadyExclTax
      * @return $this
      */
-    public function setShippingAmount($value, $alreadyExclTax = false)
+    public function setShippingAmount($value, $alreadyExclTax = false): static
     {
         return $this->setData('shipping_amount', $value);
     }
@@ -919,7 +905,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      * @param bool $alreadyExclTax
      * @return $this
      */
-    public function setBaseShippingAmount($value, $alreadyExclTax = false)
+    public function setBaseShippingAmount($value, $alreadyExclTax = false): static
     {
         return $this->setData('base_shipping_amount', $value);
     }
@@ -990,9 +976,8 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      * Get total amount value by code
      *
      * @param   string $code
-     * @return  float
      */
-    public function getTotalAmount($code)
+    public function getTotalAmount($code): float
     {
         return $this->_totalAmounts[$code] ?? 0;
     }
@@ -1001,9 +986,8 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      * Get total amount value by code in base store curncy
      *
      * @param   string $code
-     * @return  float
      */
-    public function getBaseTotalAmount($code)
+    public function getBaseTotalAmount($code): float
     {
         return $this->_baseTotalAmounts[$code] ?? 0;
     }

@@ -133,50 +133,40 @@ class Mage_Adminhtml_Block_Newsletter_Queue_Edit extends Mage_Adminhtml_Block_Te
 
     /**
      * Retrieve Preview Button HTML
-     *
-     * @return string
      */
-    public function getPreviewButtonHtml()
+    public function getPreviewButtonHtml(): string
     {
         return $this->getChildHtml('preview_button');
     }
 
     /**
      * Retrieve Save Button HTML
-     *
-     * @return string
      */
-    public function getSaveButtonHtml()
+    public function getSaveButtonHtml(): string
     {
         return $this->getChildHtml('save_button');
     }
 
     /**
      * Retrieve Reset Button HTML
-     *
-     * @return string
      */
-    public function getResetButtonHtml()
+    public function getResetButtonHtml(): string
     {
         return $this->getChildHtml('reset_button');
     }
 
     /**
      * Retrieve Back Button HTML
-     *
-     * @return string
      */
-    public function getBackButtonHtml()
+    public function getBackButtonHtml(): string
     {
         return $this->getChildHtml('back_button');
     }
 
     /**
      * Retrieve Resume Button HTML
-     *
-     * @return string
      */
-    public function getResumeButtonHtml()
+    public function getResumeButtonHtml(): string
     {
         return $this->getChildHtml('save_and_resume');
     }
@@ -194,10 +184,8 @@ class Mage_Adminhtml_Block_Newsletter_Queue_Edit extends Mage_Adminhtml_Block_Te
 
     /**
      * Getter for single store mode check
-     *
-     * @return bool
      */
-    protected function isSingleStoreMode()
+    protected function isSingleStoreMode(): bool
     {
         return Mage::app()->isSingleStoreMode();
     }
@@ -230,10 +218,8 @@ class Mage_Adminhtml_Block_Newsletter_Queue_Edit extends Mage_Adminhtml_Block_Te
 
     /**
      * Getter for header text
-     *
-     * @return string
      */
-    public function getHeaderText()
+    public function getHeaderText(): string
     {
         return ($this->getIsPreview() ? Mage::helper('newsletter')->__('View Newsletter') : Mage::helper('newsletter')->__('Edit Newsletter'));
     }

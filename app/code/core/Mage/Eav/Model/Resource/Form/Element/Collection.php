@@ -24,7 +24,7 @@ class Mage_Eav_Model_Resource_Form_Element_Collection extends Mage_Core_Model_Re
      *
      * @return $this
      */
-    public function addTypeFilter(Mage_Eav_Model_Form_Type|int $type)
+    public function addTypeFilter(Mage_Eav_Model_Form_Type|int $type): static
     {
         if ($type instanceof Mage_Eav_Model_Form_Type) {
             $type = $type->getId();
@@ -38,7 +38,7 @@ class Mage_Eav_Model_Resource_Form_Element_Collection extends Mage_Core_Model_Re
      *
      * @return $this
      */
-    public function addFieldsetFilter(Mage_Eav_Model_Form_Fieldset|int $fieldset)
+    public function addFieldsetFilter(Mage_Eav_Model_Form_Fieldset|int $fieldset): static
     {
         if ($fieldset instanceof Mage_Eav_Model_Form_Fieldset) {
             $fieldset = $fieldset->getId();
@@ -52,7 +52,7 @@ class Mage_Eav_Model_Resource_Form_Element_Collection extends Mage_Core_Model_Re
      *
      * @return $this
      */
-    public function addAttributeFilter(Mage_Eav_Model_Entity_Attribute_Abstract|int $attribute)
+    public function addAttributeFilter(Mage_Eav_Model_Entity_Attribute_Abstract|int $attribute): static
     {
         if ($attribute instanceof Mage_Eav_Model_Entity_Attribute_Abstract) {
             $attribute = $attribute->getId();

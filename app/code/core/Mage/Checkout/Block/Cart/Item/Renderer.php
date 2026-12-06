@@ -21,25 +21,20 @@ declare(strict_types=1);
  */
 class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
 {
-    /** @var Mage_Checkout_Model_Session */
-    protected $_checkoutSession;
+    protected ?Mage_Checkout_Model_Session $_checkoutSession = null;
     protected ?Mage_Sales_Model_Quote_Item $_item = null;
     protected ?string $_productUrl = null;
     protected ?Mage_Catalog_Helper_Image $_productThumbnail = null;
 
     /**
      * Whether qty will be converted to number
-     *
-     * @var bool
      */
-    protected $_strictQtyMode = true;
+    protected bool $_strictQtyMode = true;
 
     /**
      * Check, whether product URL rendering should be ignored
-     *
-     * @var bool
      */
-    protected $_ignoreProductUrl = false;
+    protected bool $_ignoreProductUrl = false;
 
     /**
      * Set item for render
@@ -123,10 +118,8 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
 
     /**
      * Retrieve URL to item Product
-     *
-     * @return string
      */
-    public function getProductUrl()
+    public function getProductUrl(): string
     {
         if (!is_null($this->_productUrl)) {
             return $this->_productUrl;
@@ -192,10 +185,8 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
 
     /**
      * Get item delete url
-     *
-     * @return string
      */
-    public function getDeleteUrl()
+    public function getDeleteUrl(): string
     {
         return $this->getDeleteUrlCustom();
     }
@@ -281,9 +272,7 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
      */
     public function getCheckoutSession()
     {
-        if ($this->_checkoutSession === null) {
-            $this->_checkoutSession = Mage::getSingleton('checkout/session');
-        }
+        $this->_checkoutSession ??= Mage::getSingleton('checkout/session');
         return $this->_checkoutSession;
     }
 
@@ -371,9 +360,8 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
      * Get html for MAP product enabled
      *
      * @param Mage_Sales_Model_Quote_Item $item
-     * @return string
      */
-    public function getMsrpHtml($item)
+    public function getMsrpHtml($item): string
     {
         return $this->getLayout()->createBlock('catalog/product_price')
             ->setTemplate('catalog/product/price_msrp_item.phtml')
@@ -408,10 +396,8 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
     /**
      * Common code to be called by product renders of gift registry to create a block, which is be used to
      * generate html for mrsp price
-     *
-     * @return Mage_Catalog_Block_Product_Price
      */
-    protected function _preparePriceBlock(Mage_Catalog_Model_Product $product)
+    protected function _preparePriceBlock(Mage_Catalog_Model_Product $product): Mage_Catalog_Block_Product_Price
     {
         return $this->getLayout()
             ->createBlock('catalog/product_price')
@@ -422,10 +408,8 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
 
     /**
      *  Common code to be called by product renders of gift registry to  generate final html block
-     *
-     * @return string
      */
-    protected function _getPriceContent(Mage_Catalog_Model_Product $product)
+    protected function _getPriceContent(Mage_Catalog_Model_Product $product): string
     {
         return $this->getLayout()->createBlock('catalog/product_price')
             ->setTemplate('catalog/product/price_msrp.phtml')

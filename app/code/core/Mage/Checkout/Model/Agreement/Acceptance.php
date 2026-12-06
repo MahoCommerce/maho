@@ -21,10 +21,10 @@ class Mage_Checkout_Model_Agreement_Acceptance extends Mage_Core_Model_Abstract
     public const string CONTEXT_ACCOUNT = 'account';
 
     #[\Override]
-    protected $_eventPrefix = 'checkout_agreement_acceptance';
+    protected string $_eventPrefix = 'checkout_agreement_acceptance';
 
     #[\Override]
-    protected $_eventObject = 'acceptance';
+    protected string $_eventObject = 'acceptance';
 
     #[\Override]
     protected function _construct(): void

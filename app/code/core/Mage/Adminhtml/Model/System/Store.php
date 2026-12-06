@@ -301,9 +301,8 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
      * Retrieve Website name by Id
      *
      * @param int $websiteId
-     * @return string|null
      */
-    public function getWebsiteName($websiteId)
+    public function getWebsiteName($websiteId): ?string
     {
         foreach ($this->_websiteCollection as $website) {
             if ($website->getId() == $websiteId) {
@@ -317,9 +316,8 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
      * Retrieve Group name by Id
      *
      * @param int $groupId
-     * @return string|null
      */
-    public function getGroupName($groupId)
+    public function getGroupName($groupId): ?string
     {
         foreach ($this->_groupCollection as $group) {
             if ($group->getId() == $groupId) {
@@ -333,9 +331,8 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
      * Retrieve Store name by Id
      *
      * @param int $storeId
-     * @return string|null
      */
-    public function getStoreName($storeId)
+    public function getStoreName($storeId): ?string
     {
         if (isset($this->_storeCollection[$storeId])) {
             return $this->_storeCollection[$storeId]->getName();
@@ -416,7 +413,7 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
      * @param string $type
      * @return $this
      */
-    public function reload($type = null): static
+    public function reload(?string $type = null): static
     {
         if (is_null($type)) {
             $this->_loadWebsiteCollection();

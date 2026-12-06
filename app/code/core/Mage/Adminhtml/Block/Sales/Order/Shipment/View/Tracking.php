@@ -51,10 +51,8 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_View_Tracking extends Mage_Admin
 
     /**
      * Retrieve save button html
-     *
-     * @return string
      */
-    public function getSaveButtonHtml()
+    public function getSaveButtonHtml(): string
     {
         return $this->getChildHtml('save_button');
     }
@@ -98,7 +96,7 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_View_Tracking extends Mage_Admin
     /**
      * @return false|string
      */
-    public function getCarrierTitle(?string $code)
+    public function getCarrierTitle(?string $code): false|string
     {
         if ($carrier = Mage::getSingleton('shipping/config')->getCarrierInstance($code)) {
             return $carrier->getConfigData('title');

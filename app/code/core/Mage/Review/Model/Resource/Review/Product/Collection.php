@@ -22,17 +22,13 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
 
     /**
      * Review store table
-     *
-     * @var string
      */
-    protected $_reviewStoreTable;
+    protected ?string $_reviewStoreTable = null;
 
     /**
      * Add store data flag
-     *
-     * @var bool
      */
-    protected $_addStoreDataFlag     = false;
+    protected bool $_addStoreDataFlag     = false;
 
     /**
      * Filter by stores for the collection
@@ -185,10 +181,9 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
     /**
      * Add status filter
      *
-     * @param mixed $status
      * @return $this
      */
-    public function addStatusFilter($status): static
+    public function addStatusFilter(int $status): static
     {
         $this->getSelect()
             ->where('rt.status_id = ?', $status);

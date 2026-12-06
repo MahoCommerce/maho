@@ -24,20 +24,11 @@ class Mage_Admin_Model_Session extends Mage_Core_Model_Session_Abstract
      */
     protected $_isFirstPageAfterLogin;
 
-    /**
-     * @var Mage_Admin_Model_Redirectpolicy
-     */
-    protected $_urlPolicy;
+    protected ?Mage_Admin_Model_Redirectpolicy $_urlPolicy = null;
 
-    /**
-     * @var Mage_Core_Controller_Response_Http
-     */
-    protected $_response;
+    protected ?Mage_Core_Controller_Response_Http $_response = null;
 
-    /**
-     * @var Mage_Core_Model_Factory
-     */
-    protected $_factory;
+    protected ?Mage_Core_Model_Factory $_factory = null;
 
     /**
      * Class constructor
@@ -198,7 +189,7 @@ class Mage_Admin_Model_Session extends Mage_Core_Model_Session_Abstract
      * @param  Mage_Admin_Model_User $user
      * @return $this
      */
-    public function refreshAcl($user = null): static
+    public function refreshAcl(?Mage_Admin_Model_User $user = null): static
     {
         $user ??= $this->getUser();
         if (!$user) {
@@ -318,13 +309,8 @@ class Mage_Admin_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Login failed process
-     *
-     * @param Exception $e
-     * @param Mage_Core_Controller_Request_Http|null $request
-     * @param string $username
-     * @param string $message
      */
-    protected function _loginFailed($e, $request, #[\SensitiveParameter] $username, $message): void
+    protected function _loginFailed(Exception $e, ?Mage_Core_Controller_Request_Http $request, #[\SensitiveParameter] string $username, string $message): void
     {
         try {
             Mage::dispatchEvent('admin_session_user_login_failed', [

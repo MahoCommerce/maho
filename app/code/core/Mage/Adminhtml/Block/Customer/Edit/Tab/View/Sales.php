@@ -26,10 +26,8 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View_Sales extends Mage_Adminhtml_B
 
     /**
      * Currency model
-     *
-     * @var Mage_Directory_Model_Currency
      */
-    protected $_currency;
+    protected ?Mage_Directory_Model_Currency $_currency = null;
 
     public function __construct()
     {

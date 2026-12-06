@@ -191,11 +191,8 @@ class Mage_Checkout_Model_Cart_Customer_Api extends Mage_Checkout_Model_Api_Reso
 
     /**
      * Prepare customer entered data for implementing
-     *
-     * @param array $data
-     * @return array
      */
-    protected function _prepareCustomerData($data)
+    protected function _prepareCustomerData(array $data): array
     {
         foreach ($this->_attributesMap['quote_customer'] as $attributeAlias => $attributeCode) {
             if (isset($data[$attributeAlias])) {
@@ -208,10 +205,8 @@ class Mage_Checkout_Model_Cart_Customer_Api extends Mage_Checkout_Model_Api_Reso
 
     /**
      * Prepare customer entered data for implementing
-     *
-     * @param  array $data
      */
-    protected function _prepareCustomerAddressData($data): ?array
+    protected function _prepareCustomerAddressData(array $data): ?array
     {
         if (!is_array($data) || !is_array($data[0])) {
             return null;

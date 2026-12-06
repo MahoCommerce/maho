@@ -30,9 +30,9 @@ class Maho_FeedManager_Model_AttributeMapping extends Mage_Core_Model_Abstract
     public const string SOURCE_TYPE_TAXONOMY = 'taxonomy';
 
     #[\Override]
-    protected $_eventPrefix = 'feedmanager_attribute_mapping';
+    protected string $_eventPrefix = 'feedmanager_attribute_mapping';
     #[\Override]
-    protected $_eventObject = 'attribute_mapping';
+    protected string $_eventObject = 'attribute_mapping';
 
     #[\Override]
     protected function _construct(): void

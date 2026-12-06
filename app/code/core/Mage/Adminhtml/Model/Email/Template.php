@@ -92,7 +92,7 @@ class Mage_Adminhtml_Model_Email_Template extends Mage_Core_Model_Email_Template
      * @return $this
      */
     #[\Override]
-    protected function _afterDelete()
+    protected function _afterDelete(): static
     {
         $paths = $this->getSystemConfigPathsWhereUsedCurrently();
         foreach ($paths as $path) {

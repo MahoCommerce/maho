@@ -11,7 +11,7 @@ declare(strict_types=1);
 class Maho_FeedManager_Helper_Date extends Mage_Core_Helper_Abstract
 {
     #[\Override]
-    protected $_moduleName = 'Maho_FeedManager';
+    protected ?string $_moduleName = 'Maho_FeedManager';
 
     /**
      * Format a UTC datetime string as ISO 8601 with timezone offset

@@ -32,18 +32,14 @@ class Mage_Catalog_Block_Product_Widget_New extends Mage_Catalog_Block_Product_N
 
     /**
      * Instance of pager block
-     *
-     * @var Mage_Catalog_Block_Product_Widget_Html_Pager
      */
-    protected $_pager;
+    protected ?Mage_Catalog_Block_Product_Widget_Html_Pager $_pager = null;
 
     /**
      * Default product amount per row
-     *
-     * @var int
      */
     #[\Override]
-    protected $_defaultColumnCount = 5;
+    protected int $_defaultColumnCount = 5;
 
     /**
      * Initialize block's cache and template settings
@@ -57,11 +53,9 @@ class Mage_Catalog_Block_Product_Widget_New extends Mage_Catalog_Block_Product_N
 
     /**
      * Product collection initialize process
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Collection|Object|\Maho\Data\Collection
      */
     #[\Override]
-    protected function _getProductCollection()
+    protected function _getProductCollection(): object
     {
         $collection = match ($this->getDisplayType()) {
             self::DISPLAY_TYPE_NEW_PRODUCTS => parent::_getProductCollection(),
@@ -72,10 +66,8 @@ class Mage_Catalog_Block_Product_Widget_New extends Mage_Catalog_Block_Product_N
 
     /**
      * Prepare collection for recent product list
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Collection|Object|\Maho\Data\Collection
      */
-    protected function _getRecentlyAddedProductsCollection()
+    protected function _getRecentlyAddedProductsCollection(): object
     {
         /** @var Mage_Catalog_Model_Resource_Product_Collection $collection */
         $collection = Mage::getResourceModel('catalog/product_collection');
@@ -156,10 +148,8 @@ class Mage_Catalog_Block_Product_Widget_New extends Mage_Catalog_Block_Product_N
 
     /**
      * Render pagination HTML
-     *
-     * @return string
      */
-    public function getPagerHtml()
+    public function getPagerHtml(): string
     {
         if ($this->showPager()) {
             if (!$this->_pager) {

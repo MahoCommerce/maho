@@ -11,7 +11,7 @@
 class Mage_Catalog_Helper_Output extends Mage_Core_Helper_Abstract
 {
     #[\Override]
-    protected $_moduleName = 'Mage_Catalog';
+    protected ?string $_moduleName = 'Mage_Catalog';
 
     /**
      * Array of existing handlers
@@ -22,39 +22,26 @@ class Mage_Catalog_Helper_Output extends Mage_Core_Helper_Abstract
 
     /**
      * Template processor instance
-     *
-     * @var \Maho\Filter\Template
      */
-    protected $_templateProcessor = null;
+    protected ?\Maho\Filter\Template $_templateProcessor = null;
 
     public function __construct()
     {
         Mage::dispatchEvent('catalog_helper_output_construct', ['helper' => $this]);
     }
 
-    /**
-     * @return \Maho\Filter\Template
-     */
-    protected function _getTemplateProcessor()
+    protected function _getTemplateProcessor(): \Maho\Filter\Template
     {
-        if ($this->_templateProcessor === null) {
-            $this->_templateProcessor = Mage::helper('catalog')->getPageTemplateProcessor();
-        }
+        $this->_templateProcessor ??= Mage::helper('catalog')->getPageTemplateProcessor();
 
         return $this->_templateProcessor;
     }
 
     /**
      * Adding method handler
-     *
-     * @param   string $method
-     * @param   object $handler
      */
-    public function addHandler($method, $handler): static
+    public function addHandler(string $method, object $handler): static
     {
-        if (!is_object($handler)) {
-            return $this;
-        }
         $method = strtolower($method);
 
         $this->_handlers[$method] ??= [];

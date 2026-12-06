@@ -102,22 +102,18 @@ class Mage_Api2_Block_Adminhtml_Roles_Tab_Users extends Mage_Adminhtml_Block_Wid
 
     /**
      * Get tab label
-     *
-     * @return string
      */
     #[\Override]
-    public function getTabLabel()
+    public function getTabLabel(): string
     {
         return Mage::helper('api2')->__('Role Users');
     }
 
     /**
      * Get tab title
-     *
-     * @return string
      */
     #[\Override]
-    public function getTabTitle()
+    public function getTabTitle(): string
     {
         return $this->getTabLabel();
     }
@@ -142,11 +138,9 @@ class Mage_Api2_Block_Adminhtml_Roles_Tab_Users extends Mage_Adminhtml_Block_Wid
 
     /**
      * Render block only when not hidden
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         if (!$this->isHidden()) {
             return parent::_toHtml();
@@ -180,9 +174,8 @@ class Mage_Api2_Block_Adminhtml_Roles_Tab_Users extends Mage_Adminhtml_Block_Wid
      * Get users
      *
      * @param bool $json
-     * @return array|string
      */
-    public function getUsers($json = false)
+    public function getUsers($json = false): array|string
     {
         $users = $this->getData('users');
 

@@ -10,10 +10,7 @@
 
 class Mage_Tag_Block_Customer_Recent extends Mage_Core_Block_Template
 {
-    /**
-     * @var Mage_Tag_Model_Resource_Product_Collection
-     */
-    protected $_collection;
+    protected ?Mage_Tag_Model_Resource_Product_Collection $_collection = null;
 
     #[\Override]
     protected function _construct(): void
@@ -45,18 +42,12 @@ class Mage_Tag_Block_Customer_Recent extends Mage_Core_Block_Template
         return $this->_collection;
     }
 
-    /**
-     * @return Mage_Tag_Model_Resource_Product_Collection
-     */
-    public function getCollection()
+    public function getCollection(): Mage_Tag_Model_Resource_Product_Collection
     {
         return $this->_getCollection();
     }
 
-    /**
-     * @param string $date
-     */
-    public function dateFormat($date): string
+    public function dateFormat(string $date): string
     {
         return $this->formatDate($date, Mage_Core_Model_Locale::FORMAT_TYPE_SHORT);
     }
@@ -66,11 +57,8 @@ class Mage_Tag_Block_Customer_Recent extends Mage_Core_Block_Template
         return Mage::getUrl('tag/customer');
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         if ($this->_collection->getSize() > 0) {
             return parent::_toHtml();

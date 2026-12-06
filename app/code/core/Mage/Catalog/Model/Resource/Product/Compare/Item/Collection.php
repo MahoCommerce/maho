@@ -12,17 +12,13 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
 {
     /**
      * Customer Filter
-     *
-     * @var int
      */
-    protected $_customerId               = 0;
+    protected int $_customerId               = 0;
 
     /**
      * Visitor Filter
-     *
-     * @var int
      */
-    protected $_visitorId                = 0;
+    protected int $_visitorId                = 0;
 
     /**
      * Comparable attributes cache

@@ -11,17 +11,15 @@
 class Mage_Adminhtml_Helper_Dashboard_Data extends Mage_Core_Helper_Data
 {
     #[\Override]
-    protected $_moduleName = 'Mage_Adminhtml';
+    protected ?string $_moduleName = 'Mage_Adminhtml';
 
     protected ?Mage_Core_Model_Locale $_locale = null;
     protected ?Mage_Core_Model_Resource_Store_Collection $_stores = null;
 
     /**
      * Retrieve stores configured in system.
-     *
-     * @return Mage_Core_Model_Resource_Store_Collection
      */
-    public function getStores()
+    public function getStores(): Mage_Core_Model_Resource_Store_Collection
     {
         if (!$this->_stores) {
             $this->_stores = Mage::app()->getStore()->getResourceCollection()->load();

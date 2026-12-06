@@ -13,7 +13,7 @@ declare(strict_types=1);
 class Mage_Rating_Helper_Data extends Mage_Core_Helper_Abstract
 {
     #[\Override]
-    protected $_moduleName = 'Mage_Rating';
+    protected ?string $_moduleName = 'Mage_Rating';
 
     /**
      * Render a read-only star rating from a 0-100 summary percentage,

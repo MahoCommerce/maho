@@ -29,7 +29,7 @@ class Mage_CatalogInventory_Model_Indexer_Stock extends Mage_Index_Model_Indexer
      * @var array<string, list<string>>
      */
     #[\Override]
-    protected $_matchedEntities = [
+    protected array $_matchedEntities = [
         Mage_CatalogInventory_Model_Stock_Item::ENTITY => [
             Mage_Index_Model_Event::TYPE_SAVE,
         ],
@@ -81,11 +81,9 @@ class Mage_CatalogInventory_Model_Indexer_Stock extends Mage_Index_Model_Indexer
 
     /**
      * Retrieve Indexer description
-     *
-     * @return string
      */
     #[\Override]
-    public function getDescription()
+    public function getDescription(): string
     {
         return Mage::helper('cataloginventory')->__('Index Product Stock Status');
     }

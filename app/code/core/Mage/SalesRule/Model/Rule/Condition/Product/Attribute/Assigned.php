@@ -113,11 +113,9 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Attribute_Assigned extends Mag
 
     /**
      * Generate a condition html
-     *
-     * @return string
      */
     #[\Override]
-    public function asHtml()
+    public function asHtml(): string
     {
         return $this->_getHelper()->__(
             'Attribute "%s" %s %s %s',

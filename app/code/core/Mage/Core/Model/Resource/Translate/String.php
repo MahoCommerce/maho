@@ -128,12 +128,11 @@ class Mage_Core_Model_Resource_Translate_String extends Mage_Core_Model_Resource
     /**
      * Delete translates
      *
-     * @param string $string
      * @param string $locale
      * @param int|null $storeId
      * @return $this
      */
-    public function deleteTranslate($string, $locale = null, $storeId = null): static
+    public function deleteTranslate(string $string, ?string $locale = null, $storeId = null): static
     {
         $locale ??= Mage::app()->getLocale()->getLocaleCode();
 

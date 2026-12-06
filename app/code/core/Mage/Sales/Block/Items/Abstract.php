@@ -53,9 +53,8 @@ class Mage_Sales_Block_Items_Abstract extends Mage_Core_Block_Template
      * Retrieve item renderer block
      *
      * @param string $type
-     * @return Mage_Core_Block_Abstract
      */
-    public function getItemRenderer($type)
+    public function getItemRenderer($type): Mage_Core_Block_Abstract
     {
         if (!isset($this->_itemRenders[$type])) {
             $type = 'default';
@@ -95,10 +94,8 @@ class Mage_Sales_Block_Items_Abstract extends Mage_Core_Block_Template
 
     /**
      * Get item row html
-     *
-     * @return  string
      */
-    public function getItemHtml(\Maho\DataObject $item)
+    public function getItemHtml(\Maho\DataObject $item): string
     {
         $type = $this->_getItemType($item);
 

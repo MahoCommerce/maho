@@ -105,7 +105,7 @@ final class Maho
     public static function toRelativePath(string $path): string
     {
         $paths = array_column(self::getInstalledPackages(), 'path');
-        usort($paths, fn($a, $b) => strlen($b) <=> strlen($a));
+        usort($paths, fn(string $a, string $b) => strlen($b) <=> strlen($a));
 
         foreach ($paths as $installPath) {
             if (str_starts_with($path, $installPath)) {
@@ -185,7 +185,7 @@ final class Maho
             $composerClassLoader->add($prefix, $paths, true);
         }
 
-        $requireFile = \Closure::bind(static function ($file) {
+        $requireFile = \Closure::bind(static function (string $file) {
             require_once $file;
         }, null, null);
 

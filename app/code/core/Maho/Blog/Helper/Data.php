@@ -9,7 +9,7 @@
 class Maho_Blog_Helper_Data extends Mage_Core_Helper_Abstract
 {
     #[\Override]
-    protected $_moduleName = 'Maho_Blog';
+    protected ?string $_moduleName = 'Maho_Blog';
 
     /**
      * Return $setId, or the default set of $entityType when $setId is 0.

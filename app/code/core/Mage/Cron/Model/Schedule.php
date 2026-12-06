@@ -55,10 +55,8 @@ class Mage_Cron_Model_Schedule extends Mage_Core_Model_Abstract
      * Checks the observer's cron expression against time
      *
      * Supports $this->setCronExpr('* 0-5,10-59/5 2-10,15-25 january-june/2 mon-fri')
-     *
-     * @param string|int $time
      */
-    public function trySchedule($time): bool
+    public function trySchedule(string|int $time): bool
     {
         $e = $this->getCronExprArr();
         if (!$e || !$time) {
@@ -99,7 +97,7 @@ class Mage_Cron_Model_Schedule extends Mage_Core_Model_Abstract
 
         // handle multiple options
         if (str_contains($expr, ',')) {
-            return array_any(explode(',', $expr), fn($e) => $this->matchCronExpression($e, $num));
+            return array_any(explode(',', $expr), fn(string $e) => $this->matchCronExpression($e, $num));
         }
 
         // handle modulus
@@ -145,7 +143,7 @@ class Mage_Cron_Model_Schedule extends Mage_Core_Model_Abstract
      * @param int|string $value
      * @return int|string|false
      */
-    public function getNumeric($value)
+    public function getNumeric($value): int|string|false
     {
         static $data = [
             'jan' => 1,
@@ -190,10 +188,8 @@ class Mage_Cron_Model_Schedule extends Mage_Core_Model_Abstract
      *
      * @param string $oldStatus
      * This is used to implement locking for cron jobs.
-     *
-     * @return bool
      */
-    public function tryLockJob($oldStatus = self::STATUS_PENDING)
+    public function tryLockJob(string $oldStatus = self::STATUS_PENDING): bool
     {
         $result = $this->_getResource()->trySetJobStatusAtomic($this->getId(), self::STATUS_RUNNING, $oldStatus);
         if ($result) {

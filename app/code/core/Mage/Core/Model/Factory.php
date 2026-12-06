@@ -19,10 +19,8 @@ class Mage_Core_Model_Factory
 
     /**
      * Config instance
-     *
-     * @var Mage_Core_Model_Config
      */
-    protected $_config;
+    protected ?Mage_Core_Model_Config $_config = null;
 
     /**
      * Initialize factory

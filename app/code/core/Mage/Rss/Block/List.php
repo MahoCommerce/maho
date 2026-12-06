@@ -24,7 +24,7 @@ class Mage_Rss_Block_List extends Mage_Core_Block_Template
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         /** @var Mage_Page_Block_Html_Head $head */
         $head   = $this->getLayout()->getBlock('head');
@@ -81,10 +81,7 @@ class Mage_Rss_Block_List extends Mage_Core_Block_Template
         return Mage::app()->getStore()->getId();
     }
 
-    /**
-     * @return int
-     */
-    public function getCurrentCustomerGroupId()
+    public function getCurrentCustomerGroupId(): int
     {
         return Mage::getSingleton('customer/session')->getCustomerGroupId();
     }

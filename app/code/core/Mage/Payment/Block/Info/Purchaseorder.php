@@ -19,11 +19,8 @@ class Mage_Payment_Block_Info_Purchaseorder extends Mage_Payment_Block_Info
         $this->setTemplate('payment/info/purchaseorder.phtml');
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function toPdf()
+    public function toPdf(): string
     {
         $this->setTemplate('payment/info/pdf/purchaseorder.phtml');
         return $this->toHtml();

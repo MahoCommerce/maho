@@ -15,38 +15,28 @@ class Mage_Dataflow_Model_Batch_Io
 
     /**
      * Dataflow Batch model
-     *
-     * @var Mage_Dataflow_Model_Batch
      */
-    protected $_batchModel;
+    protected ?Mage_Dataflow_Model_Batch $_batchModel = null;
 
     /**
      * Full path to tmp dir
-     *
-     * @var string|null
      */
-    protected $_path;
+    protected ?string $_path = null;
 
     /**
      * Filename
-     *
-     * @var string|null
      */
-    protected $_filename;
+    protected ?string $_filename = null;
 
     /**
      * Varien IO File class
-     *
-     * @var \Maho\Io\File|null
      */
-    protected $_ioFile;
+    protected ?\Maho\Io\File $_ioFile = null;
 
     /**
      * size of file
-     *
-     * @var int
      */
-    protected $_fileSize = 0;
+    protected int $_fileSize = 0;
 
     /**
      * Init model (required)
@@ -61,10 +51,8 @@ class Mage_Dataflow_Model_Batch_Io
 
     /**
      * Retrieve real path to tmp dir
-     *
-     * @return string
      */
-    public function getPath()
+    public function getPath(): string
     {
         if (is_null($this->_path)) {
             $this->_path = $this->getIoAdapter()->getCleanPath(Mage::getBaseDir('tmp'));
@@ -87,10 +75,8 @@ class Mage_Dataflow_Model_Batch_Io
 
     /**
      * Retrieve Io File Adapter
-     *
-     * @return \Maho\Io\File
      */
-    public function getIoAdapter()
+    public function getIoAdapter(): \Maho\Io\File
     {
         $this->_ioFile ??= new \Maho\Io\File();
         return $this->_ioFile;
@@ -163,10 +149,8 @@ class Mage_Dataflow_Model_Batch_Io
 
     /**
      * Get writed file size
-     *
-     * @return int
      */
-    public function getFileSize()
+    public function getFileSize(): int
     {
         return $this->_fileSize;
     }

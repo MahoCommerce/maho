@@ -14,10 +14,8 @@ class Mage_Directory_Model_Currency_Import_Frankfurter extends Mage_Directory_Mo
 
     /**
      * URL template for currency rates import (the service needs no credentials)
-     *
-     * @var string
      */
-    protected $_url = 'https://api.frankfurter.dev/v2/rates?base=EUR&quotes={{SYMBOLS}}';
+    protected string $_url = 'https://api.frankfurter.dev/v2/rates?base=EUR&quotes={{SYMBOLS}}';
 
     #[\Override]
     protected function _getTimeout(): int

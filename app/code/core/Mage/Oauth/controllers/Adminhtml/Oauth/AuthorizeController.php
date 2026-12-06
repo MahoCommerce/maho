@@ -15,10 +15,8 @@ class Mage_Oauth_Adminhtml_Oauth_AuthorizeController extends Mage_Adminhtml_Cont
 {
     /**
      * Session name
-     *
-     * @var string
      */
-    protected $_sessionName = 'admin/session';
+    protected string $_sessionName = 'admin/session';
 
     /**
      * Only the entry pages are public: an external consumer redirects the admin's browser here

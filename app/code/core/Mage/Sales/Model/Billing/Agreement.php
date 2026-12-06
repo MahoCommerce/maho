@@ -57,7 +57,7 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
      * @return $this
      */
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         if (!empty($this->_relatedOrders)) {
             $this->_saveOrderRelations();
@@ -67,10 +67,8 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
 
     /**
      * Retrieve billing agreement status label
-     *
-     * @return string
      */
-    public function getStatusLabel()
+    public function getStatusLabel(): string
     {
         return match ($this->getStatus()) {
             self::STATUS_ACTIVE => Mage::helper('sales')->__('Active'),
@@ -105,7 +103,7 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
      *
      * @param int $customerIdSession
      */
-    public function canPerformAction($customerIdSession): bool
+    public function canPerformAction(int|string|null $customerIdSession): bool
     {
         // Get the customer id from billing agreement and compare to logged in customer id
         return (int) $this->getCustomerId() === (int) $customerIdSession;

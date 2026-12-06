@@ -28,10 +28,8 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
 
     /**
      * Get current active quote instance
-     *
-     * @return Mage_Sales_Model_Quote
      */
-    protected function _getQuote()
+    protected function _getQuote(): Mage_Sales_Model_Quote
     {
         return $this->_getCart()->getQuote();
     }

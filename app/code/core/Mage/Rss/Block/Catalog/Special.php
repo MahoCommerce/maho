@@ -15,10 +15,8 @@ class Mage_Rss_Block_Catalog_Special extends Mage_Rss_Block_Catalog_Abstract
 {
     /**
      * DateTime object for date comparisons
-     *
-     * @var DateTime|null
      */
-    protected static $_currentDate = null;
+    protected static ?DateTime $_currentDate = null;
 
     /**
      * @throws Mage_Core_Model_Store_Exception

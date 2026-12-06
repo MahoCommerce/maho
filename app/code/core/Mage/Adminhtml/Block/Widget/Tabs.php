@@ -39,10 +39,8 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
 
     /**
      * For sorting tabs.
-     *
-     * @var int
      */
-    protected $_tabPosition = 100;
+    protected int $_tabPosition = 100;
 
     /**
      * Active tab key
@@ -66,10 +64,8 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
 
     /**
      * retrieve destination html element id
-     *
-     * @return string
      */
-    public function getDestElementId()
+    public function getDestElementId(): string
     {
         return $this->_destElementId;
     }
@@ -208,11 +204,10 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
     /**
      * Find the root parent Tab ID recursively.
      *
-     * @param string $currentAfterTabId
      * @param int $degree Degrees of separation between child and root parent.
      * @return string The parent tab ID.
      */
-    protected function _getRootParentTabId($currentAfterTabId, &$degree)
+    protected function _getRootParentTabId(string $currentAfterTabId, &$degree): string
     {
         if (array_key_exists($currentAfterTabId, $this->_afterTabIds)) {
             $degree++;
@@ -277,11 +272,7 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
         return ($withPrefix ? $this->getId() . '_' : '') . $tab->getId();
     }
 
-    /**
-     * @param \Maho\DataObject|Mage_Adminhtml_Block_Widget_Tab_Interface $tab
-     * @return bool
-     */
-    public function canShowTab($tab)
+    public function canShowTab(\Maho\DataObject|Mage_Adminhtml_Block_Widget_Tab_Interface $tab): bool
     {
         if ($tab instanceof Mage_Adminhtml_Block_Widget_Tab_Interface) {
             return $tab->canShowTab();
@@ -332,9 +323,8 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
 
     /**
      * @param \Maho\DataObject|Mage_Adminhtml_Block_Widget_Tab_Interface $tab
-     * @return string
      */
-    public function getTabClass($tab)
+    public function getTabClass($tab): string
     {
         if ($tab instanceof Mage_Adminhtml_Block_Widget_Tab_Interface) {
             if (method_exists($tab, 'getTabClass')) {

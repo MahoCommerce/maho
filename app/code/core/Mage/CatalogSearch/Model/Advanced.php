@@ -40,14 +40,12 @@ class Mage_CatalogSearch_Model_Advanced extends Mage_Core_Model_Abstract
      *
      * @var object|Mage_CatalogSearch_Model_Resource_Fulltext_Engine
      */
-    protected $_engine;
+    protected ?object $_engine = null;
 
     /**
      * Found products collection
-     *
-     * @var Mage_CatalogSearch_Model_Resource_Advanced_Collection|null
      */
-    protected $_productCollection;
+    protected ?Mage_CatalogSearch_Model_Resource_Advanced_Collection $_productCollection = null;
 
     #[\Override]
     protected function _construct(): void
@@ -56,10 +54,7 @@ class Mage_CatalogSearch_Model_Advanced extends Mage_Core_Model_Abstract
         $this->_init('catalogsearch/advanced');
     }
 
-    /**
-     * @return Mage_CatalogSearch_Model_Resource_Fulltext_Engine|object
-     */
-    protected function _getEngine()
+    protected function _getEngine(): object
     {
         if ($this->_engine == null) {
             $this->_engine = Mage::helper('catalogsearch')->getEngine();
@@ -80,10 +75,8 @@ class Mage_CatalogSearch_Model_Advanced extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve array of attributes used in advanced search
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Attribute_Collection
      */
-    public function getAttributes()
+    public function getAttributes(): Mage_Catalog_Model_Resource_Product_Attribute_Collection
     {
         /** @var Mage_Catalog_Model_Resource_Product_Attribute_Collection $attributes */
         $attributes = $this->getData('attributes');
@@ -275,10 +268,8 @@ class Mage_CatalogSearch_Model_Advanced extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve advanced search product collection
-     *
-     * @return Mage_CatalogSearch_Model_Resource_Advanced_Collection
      */
-    public function getProductCollection()
+    public function getProductCollection(): Mage_CatalogSearch_Model_Resource_Advanced_Collection
     {
         if (is_null($this->_productCollection)) {
             /** @var Mage_CatalogSearch_Model_Resource_Advanced_Collection $collection */

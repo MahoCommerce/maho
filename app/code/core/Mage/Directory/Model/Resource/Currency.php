@@ -18,10 +18,8 @@ class Mage_Directory_Model_Resource_Currency extends Mage_Core_Model_Resource_Db
 
     /**
      * Currency rate table
-     *
-     * @var string
      */
-    protected $_currencyRateTable;
+    protected ?string $_currencyRateTable = null;
 
     /**
      * Currency rate cache array, keyed by the uppercased codes
@@ -41,11 +39,8 @@ class Mage_Directory_Model_Resource_Currency extends Mage_Core_Model_Resource_Db
      * Retrieve currency rate (only base=>allowed)
      *
      * Null means there is no rate to convert with, never a rate of one.
-     *
-     * @param Mage_Directory_Model_Currency|string $currencyFrom
-     * @param Mage_Directory_Model_Currency|string $currencyTo
      */
-    public function getRate($currencyFrom, $currencyTo): ?float
+    public function getRate(Mage_Directory_Model_Currency|string $currencyFrom, Mage_Directory_Model_Currency|string $currencyTo): ?float
     {
         $currencyFrom = $this->_currencyCode($currencyFrom);
         $currencyTo   = $this->_currencyCode($currencyTo);
@@ -75,11 +70,8 @@ class Mage_Directory_Model_Resource_Currency extends Mage_Core_Model_Resource_Db
      * Retrieve currency rate (base=>allowed or allowed=>base)
      *
      * Null means there is no rate to convert with, never a rate of one.
-     *
-     * @param Mage_Directory_Model_Currency|string $currencyFrom
-     * @param Mage_Directory_Model_Currency|string $currencyTo
      */
-    public function getAnyRate($currencyFrom, $currencyTo): ?float
+    public function getAnyRate(Mage_Directory_Model_Currency|string $currencyFrom, Mage_Directory_Model_Currency|string $currencyTo): ?float
     {
         $rate = $this->getRate($currencyFrom, $currencyTo);
         if ($rate !== null) {
@@ -156,9 +148,9 @@ class Mage_Directory_Model_Resource_Currency extends Mage_Core_Model_Resource_Db
      * @param array<string, array<string, float|int|string|null>> $rates
      * @return int the number of currency pairs stored
      */
-    public function saveRates($rates): int
+    public function saveRates(array $rates): int
     {
-        if (is_array($rates) && count($rates)) {
+        if (count($rates)) {
             $adapter = $this->_getWriteAdapter();
             $data    = [];
             foreach ($rates as $currencyCode => $rate) {
@@ -242,7 +234,7 @@ class Mage_Directory_Model_Resource_Currency extends Mage_Core_Model_Resource_Db
      *
      * @return ($currency is array ? array<string, array<string, float>> : array<string, float>)
      */
-    public function getCurrencyRates($currency, array|string $toCurrencies): array
+    public function getCurrencyRates(string|array $currency, array|string $toCurrencies): array
     {
         $rates = [];
         if (is_array($currency)) {

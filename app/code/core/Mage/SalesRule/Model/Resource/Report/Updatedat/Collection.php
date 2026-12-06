@@ -14,9 +14,7 @@ class Mage_SalesRule_Model_Resource_Report_Updatedat_Collection extends Mage_Sal
 {
     /**
      * Aggregated Data Table
-     *
-     * @var string
      */
     #[\Override]
-    protected $_aggregationTable = 'salesrule/coupon_aggregated_updated';
+    protected string $_aggregationTable = 'salesrule/coupon_aggregated_updated';
 }

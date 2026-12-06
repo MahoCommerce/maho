@@ -14,7 +14,7 @@
 class Mage_CatalogInventory_Helper_Minsaleqty extends Mage_Core_Helper_Abstract
 {
     #[\Override]
-    protected $_moduleName = 'Mage_CatalogInventory';
+    protected ?string $_moduleName = 'Mage_CatalogInventory';
 
     /**
      * Retrieve fixed qty value
@@ -137,10 +137,9 @@ class Mage_CatalogInventory_Helper_Minsaleqty extends Mage_Core_Helper_Abstract
     /**
      * Retrieve min_sale_qty value from config
      *
-     * @param int $customerGroupId
      * @param mixed $store
      */
-    public function getConfigValue($customerGroupId, $store = null): ?float
+    public function getConfigValue(int $customerGroupId, $store = null): ?float
     {
         $value = $this->_unserializeValue((string) Mage::getStoreConfig(Mage_CatalogInventory_Model_Stock_Item::XML_PATH_MIN_SALE_QTY, $store));
         $groupId = array_key_exists($customerGroupId, $value) ? $customerGroupId : Mage_Customer_Model_Group::CUST_GROUP_ALL;

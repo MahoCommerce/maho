@@ -36,10 +36,8 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
 
     /**
      * Flag for check carriers for activity
-     *
-     * @var string
      */
-    protected $_activeFlag = 'active';
+    protected string $_activeFlag = 'active';
 
     /**
      * Set flag for check carriers for activity
@@ -265,7 +263,7 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
      * @param string|object $name  service name or object with implemented __toString() method
      * @return string              prepared service name
      */
-    protected function _prepareServiceName($name): string
+    protected function _prepareServiceName(string|object $name): string
     {
         $name = html_entity_decode((string) $name);
         $name = strip_tags(preg_replace('#&\w+;#', '', $name));

@@ -76,7 +76,7 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
      * @var list<string>
      */
     #[\Override]
-    protected $_permanentAttributes = [self::COL_SKU];
+    protected array $_permanentAttributes = [self::COL_SKU];
 
     /**
      * Array of supported product types as keys with appropriate model object as value.

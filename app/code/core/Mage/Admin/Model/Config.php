@@ -12,10 +12,8 @@ class Mage_Admin_Model_Config extends \Maho\Simplexml\Config
 {
     /**
      * adminhtml.xml merged config
-     *
-     * @var \Maho\Simplexml\Config
      */
-    protected $_adminhtmlConfig;
+    protected ?\Maho\Simplexml\Config $_adminhtmlConfig = null;
 
     /**
      * Load config from merged adminhtml.xml files
@@ -51,7 +49,7 @@ class Mage_Admin_Model_Config extends \Maho\Simplexml\Config
      * @param string $parentName
      * @return $this
      */
-    public function loadAclResources(Mage_Admin_Model_Acl $acl, $resource = null, $parentName = null): static
+    public function loadAclResources(Mage_Admin_Model_Acl $acl, Mage_Core_Model_Config_Element|\Maho\Simplexml\Element|null $resource = null, ?string $parentName = null): static
     {
         if (is_null($resource)) {
             $resource = $this->getAdminhtmlConfig()->getNode('acl/resources');
@@ -90,7 +88,7 @@ class Mage_Admin_Model_Config extends \Maho\Simplexml\Config
      * @param string $name
      * @return false|SimpleXMLElement|\Maho\Simplexml\Element|Mage_Core_Model_Config_Element
      */
-    public function getAclAssert($name = '')
+    public function getAclAssert($name = ''): false|SimpleXMLElement|\Maho\Simplexml\Element|Mage_Core_Model_Config_Element
     {
         $asserts = $this->getNode('admin/acl/asserts');
         if ($name === '') {
@@ -105,7 +103,7 @@ class Mage_Admin_Model_Config extends \Maho\Simplexml\Config
      *
      * @return false|SimpleXMLElement|\Maho\Simplexml\Element
      */
-    public function getAclPrivilegeSet(string $name = '')
+    public function getAclPrivilegeSet(string $name = ''): false|SimpleXMLElement|\Maho\Simplexml\Element
     {
         $sets = $this->getNode('admin/acl/privilegeSets');
         if ($name === '') {
@@ -127,10 +125,8 @@ class Mage_Admin_Model_Config extends \Maho\Simplexml\Config
 
     /**
      * Get menu item label by item path
-     *
-     * @return string
      */
-    public function getMenuItemLabel(string $path)
+    public function getMenuItemLabel(string $path): string
     {
         $moduleName = 'adminhtml';
         $menuNode = $this->getAdminhtmlConfig()->getNode('menu/' . str_replace('/', '/children/', trim($path, '/')));

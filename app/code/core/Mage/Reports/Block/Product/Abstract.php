@@ -14,39 +14,29 @@ abstract class Mage_Reports_Block_Product_Abstract extends Mage_Catalog_Block_Pr
 {
     /**
      * Product Index model name
-     *
-     * @var string
      */
-    protected $_indexName;
+    protected ?string $_indexName = null;
 
     /**
      * Product Index model instance
-     *
-     * @var Mage_Reports_Model_Product_Index_Abstract|null
      */
-    protected $_indexModel;
+    protected ?Mage_Reports_Model_Product_Index_Abstract $_indexModel = null;
 
     /**
      * Product Index Collection
-     *
-     * @var Mage_Reports_Model_Resource_Product_Index_Collection_Abstract|null
      */
-    protected $_collection;
+    protected ?Mage_Reports_Model_Resource_Product_Index_Collection_Abstract $_collection = null;
 
     /**
      * Defines whether specified products ids order should be used
-     *
-     * @var bool
      */
-    protected $_useProductIdsOrder = false;
+    protected bool $_useProductIdsOrder = false;
 
     /**
      * Default product amount per row
-     *
-     * @var int
      */
     #[\Override]
-    protected $_defaultColumnCount = 5;
+    protected int $_defaultColumnCount = 5;
 
     /**
      * Retrieve page size
@@ -75,9 +65,8 @@ abstract class Mage_Reports_Block_Product_Abstract extends Mage_Catalog_Block_Pr
      * Retrieve Product Index model instance
      *
      * @throws \RuntimeException
-     * @return Mage_Reports_Model_Product_Index_Abstract
      */
-    protected function _getModel()
+    protected function _getModel(): Mage_Reports_Model_Product_Index_Abstract
     {
         if (is_null($this->_indexModel)) {
             if (is_null($this->_indexName)) {
@@ -106,10 +95,8 @@ abstract class Mage_Reports_Block_Product_Abstract extends Mage_Catalog_Block_Pr
 
     /**
      * Retrieve Index Product Collection
-     *
-     * @return Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
      */
-    public function getItemsCollection()
+    public function getItemsCollection(): Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
     {
         if (is_null($this->_collection)) {
             $attributes = Mage::getSingleton('catalog/config')->getProductAttributes();

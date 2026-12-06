@@ -33,7 +33,7 @@ class Mage_Core_Model_Url_Rewrite extends Mage_Core_Model_Abstract implements Ma
      * @var string|bool|list<string>
      */
     #[\Override]
-    protected $_cacheTag = false;
+    protected string|bool|array $_cacheTag = false;
 
     #[\Override]
     protected function _construct(): void
@@ -79,7 +79,7 @@ class Mage_Core_Model_Url_Rewrite extends Mage_Core_Model_Abstract implements Ma
      * @param string $path
      * @return $this
      */
-    public function loadByIdPath($path): static
+    public function loadByIdPath(?string $path): static
     {
         $this->setId(null)->load($path, 'id_path');
         return $this;

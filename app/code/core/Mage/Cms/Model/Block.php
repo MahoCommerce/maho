@@ -19,9 +19,9 @@ class Mage_Cms_Model_Block extends Mage_Core_Model_Abstract
 {
     public const string CACHE_TAG     = 'cms_block';
     #[\Override]
-    protected $_cacheTag = 'cms_block';
+    protected string|bool|array $_cacheTag = 'cms_block';
     #[\Override]
-    protected $_eventPrefix = 'cms_block';
+    protected string $_eventPrefix = 'cms_block';
 
     #[\Override]
     protected function _construct(): void
@@ -36,7 +36,7 @@ class Mage_Cms_Model_Block extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $needle = 'block_id="' . $this->getBlockId() . '"';
         if (!str_contains((string) $this->getContent(), $needle)) {

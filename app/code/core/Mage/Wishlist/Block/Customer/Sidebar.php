@@ -12,10 +12,8 @@ class Mage_Wishlist_Block_Customer_Sidebar extends Mage_Wishlist_Block_Abstract
 {
     /**
      * Retrieve block title
-     *
-     * @return string
      */
-    public function getTitle()
+    public function getTitle(): string
     {
         return $this->__('My Wishlist <small>(%d)</small>', $this->getItemCount());
     }
@@ -39,11 +37,9 @@ class Mage_Wishlist_Block_Customer_Sidebar extends Mage_Wishlist_Block_Abstract
 
     /**
      * Prepare before to html
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         if ($this->getItemCount()) {
             return parent::_toHtml();

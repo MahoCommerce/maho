@@ -32,16 +32,11 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
 
     protected bool $_plainTemplateMode = false;
 
-    /**
-     * @var bool|string
-     */
-    protected $_inlineCssFile = false;
+    protected bool|string $_inlineCssFile = false;
 
-    /** @var Mage_Admin_Model_Variable */
-    protected $_permissionVariable;
+    protected ?Mage_Admin_Model_Variable $_permissionVariable = null;
 
-    /** @var Mage_Admin_Model_Block */
-    protected $_permissionBlock;
+    protected ?Mage_Admin_Model_Block $_permissionBlock = null;
 
     /**
      * Setup callbacks for filters
@@ -59,7 +54,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      * @param bool $flag
      * @return $this
      */
-    public function setUseAbsoluteLinks($flag): static
+    public function setUseAbsoluteLinks(?bool $flag): static
     {
         $this->_useAbsoluteLinks = $flag;
         return $this;
@@ -424,10 +419,8 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
 
     /**
      * Escape specified string
-     *
-     * @return string
      */
-    public function modifierEscape(string $value, string $type = 'html')
+    public function modifierEscape(string $value, string $type = 'html'): string
     {
         return match ($type) {
             'html' => htmlspecialchars($value, ENT_QUOTES),
@@ -538,10 +531,8 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
 
     /**
      * Get filename of CSS file to inline
-     *
-     * @return bool|string
      */
-    public function getInlineCssFile()
+    public function getInlineCssFile(): bool|string
     {
         return $this->_inlineCssFile;
     }
@@ -569,10 +560,9 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      *
      * @param string $value raw parameters
      * @param string|null $default default value
-     * @return string
      */
     #[\Override]
-    protected function _getVariable($value, $default = '{no_value_defined}')
+    protected function _getVariable($value, $default = '{no_value_defined}'): string
     {
         try {
             return parent::_getVariable($value, $default);

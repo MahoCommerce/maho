@@ -177,12 +177,11 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
     /**
      * Retrieve select object for loading base entity row
      *
-     * @param Mage_Customer_Model_Customer $object
+     * @param Mage_Core_Model_Abstract $object
      * @param mixed $rowId
-     * @return Maho\Db\Select
      */
     #[\Override]
-    protected function _getLoadRowSelect($object, $rowId)
+    protected function _getLoadRowSelect($object, $rowId): Maho\Db\Select
     {
         $select = parent::_getLoadRowSelect($object, $rowId);
         if ($object->getWebsiteId() && $object->getSharingConfig()->isWebsiteScope()) {
@@ -197,11 +196,9 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
      *
      * @throws Mage_Core_Exception
      *
-     * @param string $email
-     * @param bool $testOnly
      * @return $this
      */
-    public function loadByEmail(Mage_Customer_Model_Customer $customer, #[\SensitiveParameter] $email, $testOnly = false): static
+    public function loadByEmail(Mage_Customer_Model_Customer $customer, #[\SensitiveParameter] string $email, bool $testOnly = false): static
     {
         $adapter = $this->_getReadAdapter();
         $bind    = ['customer_email' => $email];
@@ -233,11 +230,10 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
     /**
      * Change customer password
      *
-     * @param string $newPassword
      * @return $this
      */
     public function changePassword(Mage_Customer_Model_Customer $customer, #[\SensitiveParameter]
-        $newPassword): static
+        string $newPassword): static
     {
         $customer->setPassword($newPassword)->setPasswordCreatedAt(time());
         $this->saveAttribute($customer, 'password_hash');
@@ -318,12 +314,11 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
      * Stores the hash of a new reset password link token and its creation time. The rp_token of the customer is
      * the hash too. The store never keeps the token itself.
      *
-     * @param string $newResetPasswordLinkToken
      * @return $this
      */
-    public function changeResetPasswordLinkToken(Mage_Customer_Model_Customer $customer, $newResetPasswordLinkToken): static
+    public function changeResetPasswordLinkToken(Mage_Customer_Model_Customer $customer, string $newResetPasswordLinkToken): static
     {
-        if (is_string($newResetPasswordLinkToken) && !empty($newResetPasswordLinkToken)) {
+        if ($newResetPasswordLinkToken !== '') {
             $customer->setRpToken(hash('sha256', $newResetPasswordLinkToken));
             $currentDate = Mage::app()->getLocale()->formatDateForDb('now');
             $customer->setRpTokenCreatedAt($currentDate);
@@ -338,15 +333,14 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
      *
      * Stores new reset password link customer Id
      *
-     * @param string $newResetPasswordLinkCustomerId
      * @return $this
      * @throws Exception
      */
     public function changeResetPasswordLinkCustomerId(
         Mage_Customer_Model_Customer $customer,
-        $newResetPasswordLinkCustomerId,
+        string $newResetPasswordLinkCustomerId,
     ): static {
-        if (is_string($newResetPasswordLinkCustomerId) && !empty($newResetPasswordLinkCustomerId)) {
+        if ($newResetPasswordLinkCustomerId !== '' && $newResetPasswordLinkCustomerId !== '0') {
             $customer->setRpCustomerId($newResetPasswordLinkCustomerId);
             $this->saveAttribute($customer, 'rp_customer_id');
         }

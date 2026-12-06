@@ -17,10 +17,7 @@ declare(strict_types=1);
  */
 class Mage_Downloadable_Block_Sales_Order_Email_Items_Downloadable extends Mage_Sales_Block_Order_Email_Items_Default
 {
-    /**
-     * @var Mage_Downloadable_Model_Link_Purchased
-     */
-    protected $_purchased = null;
+    protected ?Mage_Downloadable_Model_Link_Purchased $_purchased = null;
 
     public function getLinks(): Mage_Downloadable_Model_Link_Purchased
     {

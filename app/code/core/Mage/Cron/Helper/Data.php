@@ -18,7 +18,7 @@ declare(strict_types=1);
 class Mage_Cron_Helper_Data extends Mage_Core_Helper_Abstract
 {
     #[\Override]
-    protected $_moduleName = 'Mage_Cron';
+    protected ?string $_moduleName = 'Mage_Cron';
 
     /**
      * @return array<string, ConfiguredJob>

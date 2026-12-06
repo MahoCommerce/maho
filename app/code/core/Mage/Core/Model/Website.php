@@ -27,19 +27,13 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
     /** A website code: letters (a-z), digits (0-9) and underscores, starting with a letter. */
     public const string CODE_PATTERN = '/^[a-z]+[a-z0-9_]*$/';
     #[\Override]
-    protected $_cacheTag = true;
+    protected string|bool|array $_cacheTag = true;
 
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_eventPrefix = 'website';
+    protected string $_eventPrefix = 'website';
 
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_eventObject = 'website';
+    protected string $_eventObject = 'website';
 
     /**
      * Cache configuration array
@@ -64,10 +58,8 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * The number of groups in a website
-     *
-     * @var int
      */
-    protected $_groupsCount;
+    protected ?int $_groupsCount = null;
 
     /**
      * Website Store collection array
@@ -92,31 +84,23 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * The number of stores in a website
-     *
-     * @var int
      */
-    protected $_storesCount = 0;
+    protected int $_storesCount = 0;
 
     /**
      * Website default group
-     *
-     * @var Mage_Core_Model_Store_Group
      */
-    protected $_defaultGroup;
+    protected ?Mage_Core_Model_Store_Group $_defaultGroup = null;
 
     /**
      * Website default store
-     *
-     * @var Mage_Core_Model_Store
      */
-    protected $_defaultStore;
+    protected ?Mage_Core_Model_Store $_defaultStore = null;
 
     /**
      * is can delete website
-     *
-     * @var bool|null
      */
-    protected $_isCanDelete;
+    protected ?bool $_isCanDelete = null;
 
     private bool $_isReadOnly = false;
 
@@ -233,10 +217,8 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve new (not loaded) Group collection object with website filter
-     *
-     * @return Mage_Core_Model_Resource_Store_Group_Collection
      */
-    public function getGroupCollection()
+    public function getGroupCollection(): Mage_Core_Model_Resource_Store_Group_Collection
     {
         return Mage::getModel('core/store_group')
             ->getCollection()
@@ -340,10 +322,8 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve new (not loaded) Store collection object with website filter
-     *
-     * @return Mage_Core_Model_Resource_Store_Collection
      */
-    public function getStoreCollection()
+    public function getStoreCollection(): Mage_Core_Model_Resource_Store_Collection
     {
         return Mage::getModel('core/store')
             ->getCollection()
@@ -391,10 +371,8 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve number stores in a website
-     *
-     * @return int
      */
-    public function getStoresCount()
+    public function getStoresCount(): int
     {
         if (is_null($this->_stores)) {
             $this->_loadStores();
@@ -404,10 +382,8 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * is can delete website
-     *
-     * @return bool
      */
-    public function isCanDelete()
+    public function isCanDelete(): bool
     {
         if ($this->_isReadOnly || !$this->getId()) {
             return false;
@@ -512,9 +488,8 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
      * Select fields website_id, store_id
      *
      * @param bool $withDefault include/exclude default admin website
-     * @return Maho\Db\Select
      */
-    public function getDefaultStoresSelect($withDefault = false)
+    public function getDefaultStoresSelect($withDefault = false): Maho\Db\Select
     {
         return $this->getResource()->getDefaultStoresSelect($withDefault);
     }

@@ -16,31 +16,23 @@ class Mage_Eav_Model_Resource_Form_Attribute_Collection extends Mage_Core_Model_
 {
     /**
      * Current module pathname
-     *
-     * @var string
      */
-    protected $_moduleName = '';
+    protected string $_moduleName = '';
 
     /**
      * Current EAV entity type code
-     *
-     * @var string
      */
-    protected $_entityTypeCode = '';
+    protected string $_entityTypeCode = '';
 
     /**
      * Current store instance
-     *
-     * @var Mage_Core_Model_Store
      */
-    protected $_store;
+    protected ?Mage_Core_Model_Store $_store = null;
 
     /**
      * Eav Entity Type instance
-     *
-     * @var Mage_Eav_Model_Entity_Type
      */
-    protected $_entityType;
+    protected ?Mage_Eav_Model_Entity_Type $_entityType = null;
 
     /**
      * @throws Mage_Core_Exception
@@ -61,10 +53,8 @@ class Mage_Eav_Model_Resource_Form_Attribute_Collection extends Mage_Core_Model_
      *
      * Get table, where website-dependent attribute parameters are stored
      * If realization doesn't demand this functionality, let this function just return null
-     *
-     * @return string|null
      */
-    protected function _getEavWebsiteTable()
+    protected function _getEavWebsiteTable(): ?string
     {
         return null;
     }
@@ -87,9 +77,7 @@ class Mage_Eav_Model_Resource_Form_Attribute_Collection extends Mage_Core_Model_
      */
     public function getStore()
     {
-        if ($this->_store === null) {
-            $this->_store = Mage::app()->getStore();
-        }
+        $this->_store ??= Mage::app()->getStore();
         return $this->_store;
     }
 
@@ -123,7 +111,7 @@ class Mage_Eav_Model_Resource_Form_Attribute_Collection extends Mage_Core_Model_
      *
      * @return $this
      */
-    public function addFormCodeFilter(string $code)
+    public function addFormCodeFilter(string $code): static
     {
         return $this->addFieldToFilter('main_table.form_code', $code);
     }
@@ -145,10 +133,9 @@ class Mage_Eav_Model_Resource_Form_Attribute_Collection extends Mage_Core_Model_
     /**
      * Set order by attribute sort order
      *
-     * @param string $direction
      * @return $this
      */
-    public function setSortOrder($direction = self::SORT_ORDER_ASC)
+    public function setSortOrder(string $direction = self::SORT_ORDER_ASC): static
     {
         $this->setOrder('ea.is_user_defined', self::SORT_ORDER_ASC);
         return $this->setOrder('ca.sort_order', $direction);

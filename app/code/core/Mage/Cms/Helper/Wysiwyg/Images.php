@@ -17,26 +17,22 @@ use Maho\Storage\Mount;
 class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
 {
     #[\Override]
-    protected $_moduleName = 'Mage_Cms';
+    protected ?string $_moduleName = 'Mage_Cms';
 
     /**
      * Current directory path
-     * @var string|null
      */
-    protected $_currentPath;
+    protected ?string $_currentPath = null;
 
     /**
      * Current directory URL
-     * @var string
      */
-    protected $_currentUrl;
+    protected ?string $_currentUrl = null;
 
     /**
      * Currently selected store ID if applicable
-     *
-     * @var int
      */
-    protected $_storeId = null;
+    protected ?int $_storeId = null;
 
     /**
      * Set a specified store ID value
@@ -63,10 +59,8 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
 
     /**
      * Images Storage base URL
-     *
-     * @return string
      */
-    public function getBaseUrl()
+    public function getBaseUrl(): string
     {
         return Mage::getBaseUrl('media');
     }
@@ -177,7 +171,7 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
      * @param string $filename Filename transferred via Ajax
      * @param string $alt Alt text for the image
      */
-    public function getImageHtmlDeclaration($filename, $alt = ''): string
+    public function getImageHtmlDeclaration(string $filename, $alt = ''): string
     {
         $fileurl = $this->getCurrentUrl() . $filename;
         $mediaPath = $this->getCurrentPath() . '/' . $filename;
@@ -223,10 +217,8 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
 
     /**
      * Return URL based on current selected directory or root directory for startup
-     *
-     * @return string
      */
-    public function getCurrentUrl()
+    public function getCurrentUrl(): string
     {
         if (!$this->_currentUrl) {
             $this->_currentUrl = Mage::app()->getStore($this->_storeId)->getBaseUrl('media') . $this->getCurrentPath() . '/';
@@ -264,11 +256,10 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
     /**
      * Reduce filename by replacing some characters with dots
      *
-     * @param string $filename
      * @param int $maxLength Maximum filename
      * @return string Truncated filename
      */
-    public function getShortFilename($filename, $maxLength = 20)
+    public function getShortFilename(string $filename, int $maxLength = 20): string
     {
         if (strlen($filename) <= $maxLength) {
             return $filename;

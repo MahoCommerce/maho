@@ -12,64 +12,48 @@ class Mage_Reports_Model_Resource_Product_Lowstock_Collection extends Mage_Repor
 {
     /**
      * CatalogInventory Stock Item Resource instance
-     *
-     * @var Mage_CatalogInventory_Model_Resource_Stock_Item
      */
-    protected $_inventoryItemResource      = null;
+    protected ?Mage_CatalogInventory_Model_Resource_Stock_Item $_inventoryItemResource      = null;
 
     /**
      * Flag about is joined CatalogInventory Stock Item
-     *
-     * @var bool
      */
-    protected $_inventoryItemJoined        = false;
+    protected bool $_inventoryItemJoined        = false;
 
     /**
      * Alias for CatalogInventory Stock Item Table
-     *
-     * @var string
      */
-    protected $_inventoryItemTableAlias    = 'lowstock_inventory_item';
+    protected string $_inventoryItemTableAlias    = 'lowstock_inventory_item';
 
     /**
      * Retrieve CatalogInventory Stock Item Resource instance
-     *
-     * @return Mage_CatalogInventory_Model_Resource_Stock_Item
      */
-    protected function _getInventoryItemResource()
+    protected function _getInventoryItemResource(): Mage_CatalogInventory_Model_Resource_Stock_Item
     {
-        if ($this->_inventoryItemResource === null) {
-            $this->_inventoryItemResource = Mage::getResourceSingleton('cataloginventory/stock_item');
-        }
+        $this->_inventoryItemResource ??= Mage::getResourceSingleton('cataloginventory/stock_item');
         return $this->_inventoryItemResource;
     }
 
     /**
      * Retrieve CatalogInventory Stock Item Table
-     *
-     * @return string
      */
-    protected function _getInventoryItemTable()
+    protected function _getInventoryItemTable(): string
     {
         return $this->_getInventoryItemResource()->getMainTable();
     }
 
     /**
      * Retrieve CatalogInventory Stock Item Table Id field name
-     *
-     * @return string
      */
-    protected function _getInventoryItemIdField()
+    protected function _getInventoryItemIdField(): string
     {
         return $this->_getInventoryItemResource()->getIdFieldName();
     }
 
     /**
      * Retrieve alias for CatalogInventory Stock Item Table
-     *
-     * @return string
      */
-    protected function _getInventoryItemTableAlias()
+    protected function _getInventoryItemTableAlias(): string
     {
         return $this->_inventoryItemTableAlias;
     }
@@ -77,11 +61,10 @@ class Mage_Reports_Model_Resource_Product_Lowstock_Collection extends Mage_Repor
     /**
      * Add catalog inventory stock item field to select
      *
-     * @param string $field
      * @param string $alias
      * @return $this
      */
-    protected function _addInventoryItemFieldToSelect($field, $alias = null): static
+    protected function _addInventoryItemFieldToSelect(string $field, ?string $alias = null): static
     {
         if (empty($alias)) {
             $alias = $field;
@@ -179,7 +162,7 @@ class Mage_Reports_Model_Resource_Product_Lowstock_Collection extends Mage_Repor
      * @param int|null $storeId
      * @return $this
      */
-    public function useManageStockFilter($storeId = null): static
+    public function useManageStockFilter(int|string|null $storeId = null): static
     {
         $this->joinInventoryItem();
         $manageStockExpr = $this->getConnection()->getCheckSql(
@@ -197,7 +180,7 @@ class Mage_Reports_Model_Resource_Product_Lowstock_Collection extends Mage_Repor
      * @param int $storeId
      * @return $this
      */
-    public function useNotifyStockQtyFilter($storeId = null): static
+    public function useNotifyStockQtyFilter(int|string|null $storeId = null): static
     {
         $this->joinInventoryItem(['qty']);
         $notifyStockExpr = $this->getConnection()->getCheckSql(

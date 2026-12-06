@@ -15,24 +15,17 @@ class Mage_Shipping_Model_Carrier_Tablerate extends Mage_Shipping_Model_Carrier_
 {
     /**
      * code name
-     *
-     * @var string
      */
     #[\Override]
-    protected $_code = 'tablerate';
+    protected ?string $_code = 'tablerate';
 
-    /**
-     * @var bool
-     */
     #[\Override]
-    protected $_isFixed = true;
+    protected bool $_isFixed = true;
 
     /**
      * Default condition name
-     *
-     * @var string
      */
-    protected $_default_condition_name = 'package_weight';
+    protected string $_default_condition_name = 'package_weight';
 
     /**
      * Condition names

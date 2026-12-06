@@ -30,19 +30,15 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Prefix of model events
-     *
-     * @var string
      */
     #[\Override]
-    protected $_eventPrefix = 'customer_address';
+    protected string $_eventPrefix = 'customer_address';
 
     /**
      * Name of event object
-     *
-     * @var string
      */
     #[\Override]
-    protected $_eventObject = 'customer_address';
+    protected string $_eventObject = 'customer_address';
 
     /**
      * List of errors
@@ -269,10 +265,8 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve country model
-     *
-     * @return Mage_Directory_Model_Country
      */
-    public function getCountryModel()
+    public function getCountryModel(): Mage_Directory_Model_Country
     {
         $countryId = (string) $this->getCountryId();
         self::$_countryModels[$countryId] ??= Mage::getModel('directory/country')
@@ -285,9 +279,8 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
      * Retrieve region model
      *
      * @param int|string|null $region
-     * @return Mage_Directory_Model_Region
      */
-    public function getRegionModel($region = null)
+    public function getRegionModel($region = null): Mage_Directory_Model_Region
     {
         $region ??= $this->getRegionId();
 
@@ -298,10 +291,8 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve HTML address format
-     *
-     * @return \Maho\DataObject
      */
-    public function getHtmlFormat()
+    public function getHtmlFormat(): \Maho\DataObject
     {
         return $this->getConfig()->getFormatByCode('html');
     }
@@ -317,9 +308,8 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * @param string $type
-     * @return string|null
      */
-    public function format($type)
+    public function format($type): ?string
     {
         if (!($formatType = $this->getConfig()->getFormatByCode($type))
             || !$formatType->getRenderer()
@@ -457,10 +447,9 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
     /**
      * Add error
      *
-     * @param string $error
      * @return $this
      */
-    public function addError($error): static
+    public function addError(string $error): static
     {
         $this->_errors[] = $error;
         return $this;

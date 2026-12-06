@@ -21,14 +21,12 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
     public const string XML_PATH_CATALOGINVENTORY_SHOW_OUT_OF_STOCK = 'cataloginventory/options/show_out_of_stock';
 
     #[\Override]
-    protected $_moduleName = 'Mage_Wishlist';
+    protected ?string $_moduleName = 'Mage_Wishlist';
 
     /**
      * Currently logged in customer
-     *
-     * @var Mage_Customer_Model_Customer
      */
-    protected $_currentCustomer = null;
+    protected ?Mage_Customer_Model_Customer $_currentCustomer = null;
 
     /**
      * Customer Wishlist instance
@@ -39,10 +37,8 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Wishlist Items Collection
-     *
-     * @var Mage_Wishlist_Model_Resource_Item_Collection|null
      */
-    protected $_wishlistItemCollection = null;
+    protected ?Mage_Wishlist_Model_Resource_Item_Collection $_wishlistItemCollection = null;
 
     /**
      * Retrieve customer session
@@ -80,10 +76,8 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve current customer
-     *
-     * @return Mage_Customer_Model_Customer|null
      */
-    public function getCustomer()
+    public function getCustomer(): ?Mage_Customer_Model_Customer
     {
         if (!$this->_currentCustomer && $this->_getCustomerSession()->isLoggedIn()) {
             $this->_currentCustomer = $this->_getCustomerSession()->getCustomer();
@@ -147,10 +141,8 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve wishlist items collection
-     *
-     * @return Mage_Wishlist_Model_Resource_Item_Collection
      */
-    public function getWishlistItemCollection()
+    public function getWishlistItemCollection(): Mage_Wishlist_Model_Resource_Item_Collection
     {
         $this->_wishlistItemCollection ??= $this->_createWishlistItemCollection();
         return $this->_wishlistItemCollection;
@@ -183,10 +175,8 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve URL for removing item from wishlist
-     *
-     * @param Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item
      */
-    public function getRemoveUrl($item): string
+    public function getRemoveUrl(Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item): string
     {
         return $this->getRemoveUrlCustom($item);
     }
@@ -203,10 +193,8 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve url for adding product to wishlist
-     *
-     * @param Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item
      */
-    public function getAddUrl($item): string|false
+    public function getAddUrl(Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item): string|false
     {
         return $this->getAddUrlWithParams($item);
     }
@@ -216,7 +204,7 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @param int $itemId
      */
-    public function getMoveFromCartUrl($itemId): string
+    public function getMoveFromCartUrl(int|string|null $itemId): string
     {
         return $this->_getUrl('wishlist/index/fromcart', ['item' => $itemId]);
     }
@@ -255,20 +243,16 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve URL for adding item to shopping cart
-     *
-     * @param string|Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item
      */
-    public function getAddToCartUrl($item): string
+    public function getAddToCartUrl(string|Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item): string
     {
         return $this->getAddToCartUrlCustom($item);
     }
 
     /**
      * Retrieve URL for adding item to shoping cart from shared wishlist
-     *
-     * @param string|Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item
      */
-    public function getSharedAddToCartUrl($item): string
+    public function getSharedAddToCartUrl(string|Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item): string
     {
         $continueUrl  = Mage::helper('core')->urlEncode(Mage::getUrl('*/*/*', [
             '_current'      => true,
@@ -286,10 +270,8 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve URL of the shared wishlist page holding the given item
-     *
-     * @param string|Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item
      */
-    public function getSharedWishlistUrl($item): string
+    public function getSharedWishlistUrl(string|Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item): string
     {
         return $this->_getUrlStore($item)->getUrl('wishlist/shared/index', [
             'code' => $this->getWishlist()->getSharingCode(),
@@ -327,10 +309,8 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve customer name
-     *
-     * @return string|null
      */
-    public function getCustomerName()
+    public function getCustomerName(): ?string
     {
         $customer = $this->_getCurrentCustomer();
         if ($customer) {
@@ -372,20 +352,16 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve default empty comment message
-     *
-     * @return string
      */
-    public function defaultCommentString()
+    public function defaultCommentString(): string
     {
         return $this->__('Please, enter your comments...');
     }
 
     /**
      * Retrieve default empty comment message
-     *
-     * @return string
      */
-    public function getDefaultWishlistName()
+    public function getDefaultWishlistName(): string
     {
         return $this->__('Wishlist');
     }
@@ -454,11 +430,8 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve URL for removing item from wishlist with params with or without Form Key
-     *
-     * @param Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item
-     * @param bool $addFormKey
      */
-    public function getRemoveUrlCustom($item, $addFormKey = true): string
+    public function getRemoveUrlCustom(Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item, bool $addFormKey = true): string
     {
         $params = [
             'item' => $item->getWishlistItemId(),
@@ -472,11 +445,8 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve URL for adding item to shopping cart with or without Form Key
-     *
-     * @param string|Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item
-     * @param bool $addFormKey
      */
-    public function getAddToCartUrlCustom($item, $addFormKey = true): string
+    public function getAddToCartUrlCustom(string|Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item, bool $addFormKey = true): string
     {
         $continueUrl  = Mage::helper('core')->urlEncode(
             $this->_getUrl('*/*/*', [

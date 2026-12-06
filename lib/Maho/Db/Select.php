@@ -278,7 +278,7 @@ class Select implements \Stringable
      * @param  array<int|string, string|Expr|Select|null>|string|Expr $cols The columns to add
      * @param  string $afterCorrelationName OPTIONAL place the columns after this correlation
      */
-    protected function _tableCols($correlationName, $cols, $afterCorrelationName = null): void
+    protected function _tableCols(?string $correlationName, array|string|Expr $cols, ?string $afterCorrelationName = null): void
     {
         if (!is_array($cols)) {
             $cols = [$cols];
@@ -860,10 +860,10 @@ class Select implements \Stringable
     /**
      * Find table name in condition (where, column)
      *
-     * @param string $table
+     * @param string|list<\Maho\Db\Expr|\Maho\Db\Select|string>|\Maho\Db\Expr|\Maho\Db\Select $table
      * @param string|Expr $cond
      */
-    protected function _findTableInCond($table, $cond): bool
+    protected function _findTableInCond(string|array|\Maho\Db\Expr|\Maho\Db\Select $table, string|Expr|null $cond): bool
     {
         $cond  = (string) $cond;
         $quote = '`';
@@ -876,7 +876,7 @@ class Select implements \Stringable
         $result   = 0;
         $needle   = [];
         while (is_int($result)) {
-            $result = strpos($cond, $table . '.', $position);
+            $result = strpos($cond, (string) ($table . '.'), $position);
             if (is_int($result)) {
                 $needle[] = $result;
                 $position = ($result + strlen($table) + 1);
@@ -952,7 +952,7 @@ class Select implements \Stringable
                 // Convert table name to string
                 $tableNameStr = $table['tableName'];
                 if (is_array($tableNameStr)) {
-                    $tableNameStr = implode('.', array_map(fn($part) => $this->_adapter->quoteIdentifier($part), $tableNameStr));
+                    $tableNameStr = implode('.', array_map(fn(string|\Maho\Db\Expr|\Maho\Db\Select $part) => $this->_adapter->quoteIdentifier($part), $tableNameStr));
                 } elseif ($tableNameStr instanceof Expr) {
                     $tableNameStr = (string) $tableNameStr;
                 } elseif ($tableNameStr instanceof Select) {

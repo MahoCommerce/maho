@@ -15,45 +15,33 @@ class Mage_Rating_Model_Resource_Rating_Option extends Mage_Core_Model_Resource_
 {
     /**
      * Review table
-     *
-     * @var string
      */
-    protected $_reviewTable;
+    protected ?string $_reviewTable = null;
 
     /**
      * Rating option table
-     *
-     * @var string
      */
-    protected $_ratingOptionTable;
+    protected ?string $_ratingOptionTable = null;
 
     /**
      * Rating vote table
-     *
-     * @var string
      */
-    protected $_ratingVoteTable;
+    protected ?string $_ratingVoteTable = null;
 
     /**
      * Aggregate table
-     *
-     * @var string
      */
-    protected $_aggregateTable;
+    protected ?string $_aggregateTable = null;
 
     /**
      * Review store table
-     *
-     * @var string
      */
-    protected $_reviewStoreTable;
+    protected ?string $_reviewStoreTable = null;
 
     /**
      * Rating store table
-     *
-     * @var string
      */
-    protected $_ratingStoreTable;
+    protected ?string $_ratingStoreTable = null;
 
     /**
      * Option data
@@ -85,10 +73,9 @@ class Mage_Rating_Model_Resource_Rating_Option extends Mage_Core_Model_Resource_
     /**
      * Add vote
      *
-     * @param Mage_Rating_Model_Rating_Option $option
      * @return $this
      */
-    public function addVote($option): static
+    public function addVote(Mage_Rating_Model_Rating_Option $option): static
     {
         $adapter = $this->_getWriteAdapter();
         $optionData = $this->loadDataById($option->getId());
@@ -146,7 +133,7 @@ class Mage_Rating_Model_Resource_Rating_Option extends Mage_Core_Model_Resource_
      * @param int $ratingId
      * @param int $entityPkValue
      */
-    public function aggregateEntityByRatingId($ratingId, $entityPkValue): void
+    public function aggregateEntityByRatingId(?int $ratingId, ?int $entityPkValue): void
     {
         $readAdapter  = $this->_getReadAdapter();
         $writeAdapter = $this->_getWriteAdapter();

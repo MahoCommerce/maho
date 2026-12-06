@@ -31,35 +31,31 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
      *
      * @var array<string, mixed>
      */
-    protected $_defaultValues = [];
+    protected array $_defaultValues = [];
 
     /**
      * This array contains codes of attributes which have value in current store
      *
      * @var array<string, true>
      */
-    protected $_storeValuesFlags = [];
+    protected array $_storeValuesFlags = [];
 
     /**
      * Locked attributes
      *
      * @var array<string, true>
      */
-    protected $_lockedAttributes = [];
+    protected array $_lockedAttributes = [];
 
     /**
      * Is model deletable
-     *
-     * @var bool
      */
-    protected $_isDeleteable = true;
+    protected bool $_isDeleteable = true;
 
     /**
      * Is model readonly
-     *
-     * @var bool
      */
-    protected $_isReadonly = false;
+    protected bool $_isReadonly = false;
 
     /**
      * Lock attribute
@@ -424,10 +420,8 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Checks model is deletable
-     *
-     * @return bool
      */
-    public function isDeleteable()
+    public function isDeleteable(): bool
     {
         return $this->_isDeleteable;
     }
@@ -446,10 +440,8 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Checks model is deletable
-     *
-     * @return bool
      */
-    public function isReadonly()
+    public function isReadonly(): bool
     {
         return $this->_isReadonly;
     }

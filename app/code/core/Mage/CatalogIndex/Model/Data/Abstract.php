@@ -50,17 +50,15 @@ class Mage_CatalogIndex_Model_Data_Abstract extends Mage_Core_Model_Abstract
 {
     /**
      * Product Type instance
-     *
-     * @var Mage_Catalog_Model_Product_Type_Abstract|Mage_Core_Model_Abstract|null
      */
-    protected $_typeInstance;
+    protected Mage_Catalog_Model_Product_Type_Abstract|Mage_Core_Model_Abstract|null $_typeInstance = null;
 
     /**
      * Defines when product type has children
      *
      * @var array<int, bool>|false
      */
-    protected $_haveChildren = [
+    protected array|false $_haveChildren = [
         Mage_CatalogIndex_Model_Retreiver::CHILDREN_FOR_TIERS => true,
         Mage_CatalogIndex_Model_Retreiver::CHILDREN_FOR_PRICES => true,
         Mage_CatalogIndex_Model_Retreiver::CHILDREN_FOR_ATTRIBUTES => true,
@@ -68,10 +66,8 @@ class Mage_CatalogIndex_Model_Data_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Defines when product type has parents
-     *
-     * @var bool
      */
-    protected $_haveParents = true;
+    protected bool $_haveParents = true;
 
     public const int LINK_GET_CHILDREN = 1;
     public const int LINK_GET_PARENTS = 2;

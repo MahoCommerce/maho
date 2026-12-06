@@ -15,10 +15,8 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction_Collection extends Mag
 {
     /**
      * Order ID filter
-     *
-     * @var int
      */
-    protected $_orderId                = null;
+    protected ?int $_orderId                = null;
 
     /**
      * Columns of order info that should be selected
@@ -43,17 +41,13 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction_Collection extends Mag
 
     /**
      * Payment ID filter
-     *
-     * @var int
      */
-    protected $_paymentId              = null;
+    protected ?int $_paymentId              = null;
 
     /**
      * Parent ID filter
-     *
-     * @var int
      */
-    protected $_parentId               = null;
+    protected ?int $_parentId               = null;
 
     /**
      * Filter by transaction type
@@ -64,11 +58,9 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction_Collection extends Mag
 
     /**
      * Order field for setOrderFilter
-     *
-     * @var string
      */
     #[\Override]
-    protected $_orderField             = 'order_id';
+    protected string $_orderField             = 'order_id';
 
     /**
      * Initialize collection items factory class

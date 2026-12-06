@@ -48,42 +48,32 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
 
     /**
      * Code of the carrier
-     *
-     * @var string
      */
     #[\Override]
-    protected $_code = self::CODE;
+    protected ?string $_code = self::CODE;
 
     /**
      * Rate request data
-     *
-     * @var Mage_Shipping_Model_Rate_Request|null
      */
-    protected $_request = null;
+    protected ?Mage_Shipping_Model_Rate_Request $_request = null;
 
     /**
      * Raw rate request data
-     *
-     * @var \Maho\DataObject|null
      */
     #[\Override]
-    protected $_rawRequest = null;
+    protected ?\Maho\DataObject $_rawRequest = null;
 
 
     /**
      * Raw rate tracking request data
-     *
-     * @var \Maho\DataObject|null
      */
-    protected $_rawTrackRequest = null;
+    protected ?\Maho\DataObject $_rawTrackRequest = null;
 
     /**
      * Rate result data
-     *
-     * @var Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null
      */
     #[\Override]
-    protected $_result = null;
+    protected Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null $_result = null;
 
     /**
      * REST API client
@@ -102,15 +92,13 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
      * @var list<string>
      */
     #[\Override]
-    protected $_customizableContainerTypes = ['VARIABLE', 'RECTANGULAR', 'NONRECTANGULAR'];
+    protected array $_customizableContainerTypes = ['VARIABLE', 'RECTANGULAR', 'NONRECTANGULAR'];
 
     /**
      * Collect and get rates
-     *
-     * @return Mage_Shipping_Model_Rate_Result|bool|null
      */
     #[\Override]
-    public function collectRates(Mage_Shipping_Model_Rate_Request $request)
+    public function collectRates(Mage_Shipping_Model_Rate_Request $request): Mage_Shipping_Model_Rate_Result|bool|null
     {
         if (!$this->getConfigFlag($this->_activeFlag)) {
             return false;
@@ -1185,10 +1173,8 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
 
     /**
      * Get tracking response
-     *
-     * @return string
      */
-    public function getResponse()
+    public function getResponse(): string
     {
         $statuses = '';
         if ($this->_result instanceof Mage_Shipping_Model_Tracking_Result) {

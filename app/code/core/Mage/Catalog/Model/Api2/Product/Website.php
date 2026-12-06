@@ -16,10 +16,9 @@ class Mage_Catalog_Model_Api2_Product_Website extends Mage_Api2_Model_Resource
     /**
      * Load product by id
      *
-     * @param int $id
      * @throws Mage_Api2_Exception
      */
-    protected function _loadProductById($id): Mage_Catalog_Model_Product
+    protected function _loadProductById(int $id): Mage_Catalog_Model_Product
     {
         /** @var Mage_Catalog_Model_Product $product */
         $product = Mage::getModel('catalog/product')->load($id);
@@ -32,10 +31,9 @@ class Mage_Catalog_Model_Api2_Product_Website extends Mage_Api2_Model_Resource
     /**
      * Load website by id
      *
-     * @param int $id
      * @throws Mage_Api2_Exception
      */
-    protected function _loadWebsiteById($id): Mage_Core_Model_Website
+    protected function _loadWebsiteById(int $id): Mage_Core_Model_Website
     {
         /** @var Mage_Core_Model_Website $website */
         $website = Mage::getModel('core/website')->load($id);

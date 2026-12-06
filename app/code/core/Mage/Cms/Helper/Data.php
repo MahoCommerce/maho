@@ -15,7 +15,7 @@ class Mage_Cms_Helper_Data extends Mage_Core_Helper_Abstract
     public const string XML_NODE_ALLOWED_STREAM_WRAPPERS  = 'global/cms/allowed_stream_wrappers';
 
     #[\Override]
-    protected $_moduleName = 'Mage_Cms';
+    protected ?string $_moduleName = 'Mage_Cms';
 
     /**
      * Retrieve Template processor for Page Content

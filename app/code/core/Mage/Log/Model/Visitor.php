@@ -21,25 +21,13 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
 
     protected bool $_skipRequestLogging = false;
 
-    /**
-     * @var Mage_Log_Helper_Data
-     */
-    protected $_logCondition;
+    protected ?Mage_Log_Helper_Data $_logCondition = null;
 
-    /**
-     * @var Mage_Core_Helper_Http
-     */
-    protected $_httpHelper;
+    protected ?Mage_Core_Helper_Http $_httpHelper = null;
 
-    /**
-     * @var Mage_Core_Model_Config
-     */
-    protected $_config;
+    protected ?Mage_Core_Model_Config $_config = null;
 
-    /**
-     * @var Mage_Core_Model_Session
-     */
-    protected $_session;
+    protected ?Mage_Core_Model_Session $_session = null;
 
     /**
      * @param array{http_helper?: Mage_Core_Helper_Http, config?: Mage_Core_Model_Config, log_condition?: Mage_Log_Helper_Data, session?: Mage_Core_Model_Session, ...<string, mixed>} $data

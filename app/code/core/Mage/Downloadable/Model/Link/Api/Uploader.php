@@ -12,10 +12,8 @@ class Mage_Downloadable_Model_Link_Api_Uploader extends \Maho\ApiPlatform\Servic
 {
     /**
      * Filename prefix
-     *
-     * @var string
      */
-    protected $_filePrefix = 'Api';
+    protected string $_filePrefix = 'Api';
 
     public const string DEFAULT_FILE_TYPE = 'application/octet-stream';
 

@@ -12,10 +12,8 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
 {
     /**
      * Layout Update module
-     *
-     * @var Mage_Core_Model_Layout_Update
      */
-    protected $_update;
+    protected ?Mage_Core_Model_Layout_Update $_update = null;
 
     /**
      * Blocks registry
@@ -33,10 +31,8 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
 
     /**
      * Layout area (f.e. admin, frontend)
-     *
-     * @var string
      */
-    protected $_area;
+    protected ?string $_area = null;
 
     /**
      * Helper blocks cache for this layout
@@ -47,10 +43,8 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
 
     /**
      * Flag to have blocks' output go directly to browser as oppose to return result
-     *
-     * @var bool
      */
-    protected $_directOutput = false;
+    protected bool $_directOutput = false;
 
     /** @var list<array{block: string, method: string}> */
     protected array $invalidActions
@@ -114,10 +108,8 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
 
     /**
      * Retrieve derect output flag
-     *
-     * @return bool
      */
-    public function getDirectOutput()
+    public function getDirectOutput(): bool
     {
         return $this->_directOutput;
     }
@@ -383,11 +375,9 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
     /**
      * Save block in blocks registry
      *
-     * @param string $name
-     * @param Mage_Core_Block_Abstract $block
      * @return $this
      */
-    public function setBlock($name, $block): static
+    public function setBlock(string $name, Mage_Core_Block_Abstract $block): static
     {
         $this->_blocks[$name] = $block;
         return $this;
@@ -396,10 +386,9 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
     /**
      * Remove block from registry
      *
-     * @param string $name
      * @return $this
      */
-    public function unsetBlock($name): static
+    public function unsetBlock(string $name): static
     {
         unset($this->_blocks[$name]);
         return $this;
@@ -483,10 +472,9 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
     /**
      * Get block object by name
      *
-     * @param string $name
      * @return Mage_Core_Block_Abstract|false
      */
-    public function getBlock($name)
+    public function getBlock(string $name): Mage_Core_Block_Abstract|false
     {
         return $this->_blocks[$name] ?? false;
     }
@@ -494,11 +482,9 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
     /**
      * Add a block to output
      *
-     * @param string $blockName
-     * @param string $method
      * @return $this
      */
-    public function addOutputBlock($blockName, $method = 'toHtml'): static
+    public function addOutputBlock(string $blockName, string $method = 'toHtml'): static
     {
         //$this->_output[] = array($blockName, $method);
         $this->_output[$blockName] = [$blockName, $method];
@@ -570,7 +556,7 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
      * @param   string $name
      * @return  Mage_Core_Helper_Abstract|false
      */
-    public function helper($name)
+    public function helper($name): Mage_Core_Helper_Abstract|false
     {
         $helper = Mage::helper($name);
         if ($helper === false) {
@@ -586,10 +572,8 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
      * 1) "module" attribute in the element
      * 2) "module" attribute in any ancestor element
      * 3) layout handle name - first 1 or 2 parts (namespace is determined automatically)
-     *
-     * @return string
      */
-    public static function findTranslationModuleName(\Maho\Simplexml\Element $node)
+    public static function findTranslationModuleName(\Maho\Simplexml\Element $node): string
     {
         $result = $node->getAttribute('module');
         if ($result) {

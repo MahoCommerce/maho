@@ -86,10 +86,8 @@ class Mage_Checkout_Block_Cart_Sidebar extends Mage_Checkout_Block_Cart_Minicart
     /**
      * Get subtotal, including tax.
      * Will return > 0 only if appropriate config settings are enabled.
-     *
-     * @return float
      */
-    public function getSubtotalInclTax()
+    public function getSubtotalInclTax(): float
     {
         if (!Mage::getSingleton('tax/config')->displayCartSubtotalBoth()) {
             return 0;
@@ -99,10 +97,8 @@ class Mage_Checkout_Block_Cart_Sidebar extends Mage_Checkout_Block_Cart_Minicart
 
     /**
      * Get shipping tax amount
-     *
-     * @return float
      */
-    protected function _getShippingTaxAmount()
+    protected function _getShippingTaxAmount(): float
     {
         $quote = $this->getCustomQuote() ?: $this->getQuote();
         return $quote->getShippingAddress()->getShippingTaxAmount();
@@ -207,14 +203,10 @@ class Mage_Checkout_Block_Cart_Sidebar extends Mage_Checkout_Block_Cart_Minicart
     /**
      * Deserialize renders from string
      *
-     * @param string $renders
      * @return $this
      */
-    public function deserializeRenders($renders): static
+    public function deserializeRenders(string $renders): static
     {
-        if (!is_string($renders)) {
-            return $this;
-        }
 
         $renders = explode('|', $renders);
         while (!empty($renders)) {

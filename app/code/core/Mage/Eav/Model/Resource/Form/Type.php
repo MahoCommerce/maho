@@ -41,10 +41,9 @@ class Mage_Eav_Model_Resource_Form_Type extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Retrieve form type entity types
      *
-     * @param Mage_Eav_Model_Form_Type $object
      * @return list<int|string> The entity type IDs
      */
-    public function getEntityTypes($object)
+    public function getEntityTypes(Mage_Eav_Model_Form_Type $object): array
     {
         $objectId = $object->getId();
         if (!$objectId) {
@@ -110,7 +109,7 @@ class Mage_Eav_Model_Resource_Form_Type extends Mage_Core_Model_Resource_Db_Abst
      *
      * @return list<array<string, DbValue>>
      */
-    public function getFormTypesByAttribute(Mage_Eav_Model_Entity_Attribute_Abstract|int $attribute)
+    public function getFormTypesByAttribute(Mage_Eav_Model_Entity_Attribute_Abstract|int $attribute): array
     {
         if ($attribute instanceof Mage_Eav_Model_Entity_Attribute_Abstract) {
             $attribute = $attribute->getId();

@@ -70,17 +70,13 @@ class Mage_Oauth_Model_Server
 
     /**
      * Consumer object
-     *
-     * @var Mage_Oauth_Model_Consumer
      */
-    protected $_consumer;
+    protected ?Mage_Oauth_Model_Consumer $_consumer = null;
 
     /**
      * Error code to error messages pairs
-     *
-     * @var array
      */
-    protected $_errors = [
+    protected array $_errors = [
         self::ERR_VERSION_REJECTED          => 'version_rejected',
         self::ERR_PARAMETER_ABSENT          => 'parameter_absent',
         self::ERR_PARAMETER_REJECTED        => 'parameter_rejected',
@@ -100,10 +96,8 @@ class Mage_Oauth_Model_Server
 
     /**
      * Error code to HTTP error code
-     *
-     * @var array
      */
-    protected $_errorsToHttpCode = [
+    protected array $_errorsToHttpCode = [
         self::ERR_VERSION_REJECTED          => self::HTTP_BAD_REQUEST,
         self::ERR_PARAMETER_ABSENT          => self::HTTP_BAD_REQUEST,
         self::ERR_PARAMETER_REJECTED        => self::HTTP_BAD_REQUEST,
@@ -123,45 +117,33 @@ class Mage_Oauth_Model_Server
 
     /**
      * Request parameters
-     *
-     * @var array
      */
-    protected $_params = [];
+    protected array $_params = [];
 
     /**
      * Protocol parameters
-     *
-     * @var array
      */
-    protected $_protocolParams = [];
+    protected array $_protocolParams = [];
 
     /**
      * Request object
-     *
-     * @var Mage_Core_Controller_Request_Http|Mage_Core_Controller_Request_Http
      */
-    protected $_request;
+    protected ?Mage_Core_Controller_Request_Http $_request = null;
 
     /**
      * Request type: initiate, permanent token request or authorized one
-     *
-     * @var string
      */
-    protected $_requestType;
+    protected ?string $_requestType = null;
 
     /**
      * Response object
-     *
-     * @var Mage_Core_Controller_Response_Http
      */
-    protected $_response = null;
+    protected ?Mage_Core_Controller_Response_Http $_response = null;
 
     /**
      * Token object
-     *
-     * @var Mage_Oauth_Model_Token
      */
-    protected $_token;
+    protected ?Mage_Oauth_Model_Token $_token = null;
 
     /**
      * Internal constructor not depended on params
@@ -256,10 +238,8 @@ class Mage_Oauth_Model_Server
 
     /**
      * Retrieve response object
-     *
-     * @return Mage_Core_Controller_Response_Http
      */
-    protected function _getResponse()
+    protected function _getResponse(): Mage_Core_Controller_Response_Http
     {
         if ($this->_response === null) {
             $this->setResponse(Mage::app()->getResponse());
@@ -333,10 +313,8 @@ class Mage_Oauth_Model_Server
 
     /**
      * Is attribute is referred to oAuth protocol?
-     *
-     * @param string $attrName
      */
-    protected function _isProtocolParameter($attrName): bool
+    protected function _isProtocolParameter(string $attrName): bool
     {
         return (bool) preg_match('/oauth_[a-z_-]+/', $attrName);
     }
@@ -405,7 +383,7 @@ class Mage_Oauth_Model_Server
      * @param string $message Exception message
      * @param int $code Exception code
      */
-    protected function _throwException($message = '', $code = 0): never
+    protected function _throwException(string $message = '', int $code = 0): never
     {
         throw Mage::exception('Mage_Oauth', $message, $code);
     }
@@ -439,7 +417,7 @@ class Mage_Oauth_Model_Server
      * @param string $nonce Nonce string
      * @param string|int $timestamp UNIX Timestamp
      */
-    protected function _validateNonce($nonce, $timestamp)
+    protected function _validateNonce(string $nonce, string|int $timestamp)
     {
         $timestamp = (int) $timestamp;
 
@@ -798,9 +776,8 @@ class Mage_Oauth_Model_Server
      *
      * @param int $userId Authorization user identifier
      * @param string $userType Authorization user type
-     * @return Mage_Oauth_Model_Token
      */
-    public function authorizeToken(int $userId, string $userType)
+    public function authorizeToken(int $userId, string $userType): Mage_Oauth_Model_Token
     {
         $token = $this->checkAuthorizeRequest();
 
@@ -811,10 +788,8 @@ class Mage_Oauth_Model_Server
 
     /**
      * Validate request with access token for specified URL
-     *
-     * @return Mage_Oauth_Model_Token
      */
-    public function checkAccessRequest()
+    public function checkAccessRequest(): Mage_Oauth_Model_Token
     {
         $this->_processRequest(self::REQUEST_RESOURCE);
 
@@ -823,10 +798,8 @@ class Mage_Oauth_Model_Server
 
     /**
      * Check authorize request for validity and return token
-     *
-     * @return Mage_Oauth_Model_Token
      */
-    public function checkAuthorizeRequest()
+    public function checkAuthorizeRequest(): Mage_Oauth_Model_Token
     {
         if (!$this->_request->isGet()) {
             Mage::throwException('Request is not GET');

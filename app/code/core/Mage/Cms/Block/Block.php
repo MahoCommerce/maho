@@ -28,12 +28,11 @@ class Mage_Cms_Block_Block extends Mage_Core_Block_Abstract
     /**
      * Prepare Content HTML
      *
-     * @return string
      * @throws Mage_Core_Model_Store_Exception
      * @throws Exception
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         $blockId = $this->getBlockId();
         $html = '';

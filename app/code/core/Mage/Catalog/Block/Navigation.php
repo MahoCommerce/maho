@@ -12,17 +12,15 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
 {
     /**
      * Category instance
-     *
-     * @var Mage_Catalog_Model_Category|null
      */
-    protected $_categoryInstance;
+    protected ?Mage_Catalog_Model_Category $_categoryInstance = null;
 
     /**
      * Current category key
      *
      * @var int|string
      */
-    protected $_currentCategoryKey;
+    protected int|string|null $_currentCategoryKey = null;
 
     /**
      * Array of level position counters
@@ -33,10 +31,8 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
 
     /**
      * Current child categories collection
-     *
-     * @var Mage_Catalog_Model_Resource_Category_Collection
      */
-    protected $_currentChildCategories;
+    protected ?Mage_Catalog_Model_Resource_Category_Collection $_currentChildCategories = null;
 
     /**
      * Set cache data
@@ -111,10 +107,8 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
 
     /**
      * Retrieve child categories of current category
-     *
-     * @return Mage_Catalog_Model_Resource_Category_Collection
      */
-    public function getCurrentChildCategories()
+    public function getCurrentChildCategories(): Mage_Catalog_Model_Resource_Category_Collection
     {
         if ($this->_currentChildCategories === null) {
             $layer = Mage::getSingleton('catalog/layer');
@@ -140,10 +134,8 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
 
     /**
      * Retrieve category instance
-     *
-     * @return Mage_Catalog_Model_Category
      */
-    protected function _getCategoryInstance()
+    protected function _getCategoryInstance(): Mage_Catalog_Model_Category
     {
         $this->_categoryInstance ??= Mage::getModel('catalog/category');
         return $this->_categoryInstance;
@@ -153,9 +145,8 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
      * Get url for category data
      *
      * @param \Maho\DataObject $category
-     * @return string
      */
-    public function getCategoryUrl($category)
+    public function getCategoryUrl($category): string
     {
         if ($category instanceof Mage_Catalog_Model_Category) {
             $url = $category->getUrl();
@@ -170,10 +161,8 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
 
     /**
      * Return item position representation in menu tree
-     *
-     * @param int $level
      */
-    protected function _getItemPosition($level): string
+    protected function _getItemPosition(int $level): string
     {
         if ($level == 0) {
             $zeroLevelPosition = isset($this->_itemLevelPositions[$level]) ? $this->_itemLevelPositions[$level] + 1 : 1;
@@ -197,7 +186,6 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
     /**
      * Render category to html
      *
-     * @param \Maho\Data\Tree\Node $category
      * @param int $level Nesting level number
      * @param bool $isLast Whether ot not this item is last, affects list item class
      * @param bool $isFirst Whether ot not this item is first, affects list item class
@@ -207,14 +195,14 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
      * @param bool $noEventAttributes Whether ot not to add on* attributes to list item
      */
     protected function _renderCategoryMenuItemHtml(
-        $category,
-        $level = 0,
-        $isLast = false,
-        $isFirst = false,
-        $isOutermost = false,
-        $outermostItemClass = '',
-        $childrenWrapClass = '',
-        $noEventAttributes = false,
+        \Maho\Data\Tree\Node $category,
+        int $level = 0,
+        bool $isLast = false,
+        bool $isFirst = false,
+        bool $isOutermost = false,
+        string $outermostItemClass = '',
+        string $childrenWrapClass = '',
+        bool $noEventAttributes = false,
     ): string {
         if (!$category->getIsActive()) {
             return '';
@@ -314,7 +302,7 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
     /**
      * @return Mage_Catalog_Model_Category|false
      */
-    public function getCurrentCategory()
+    public function getCurrentCategory(): Mage_Catalog_Model_Category|false
     {
         if (Mage::getSingleton('catalog/layer')) {
             return Mage::getSingleton('catalog/layer')->getCurrentCategory();

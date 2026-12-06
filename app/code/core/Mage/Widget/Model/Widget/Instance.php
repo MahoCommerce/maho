@@ -60,18 +60,13 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
     /** @var array<string, string> */
     protected array $_specificEntitiesLayoutHandles = [];
 
-    /**
-     * @var \Maho\Simplexml\Element
-     */
-    protected $_widgetConfigXml = null;
+    protected ?\Maho\Simplexml\Element $_widgetConfigXml = null;
 
     /**
      * Prefix of model events names
-     *
-     * @var string
      */
     #[\Override]
-    protected $_eventPrefix = 'widget_widget_instance';
+    protected string $_eventPrefix = 'widget_widget_instance';
 
     /**
      * Internal Constructor
@@ -180,10 +175,8 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
 
     /**
      * Validate widget instance data
-     *
-     * @return string|bool
      */
-    public function validate()
+    public function validate(): string|bool
     {
         if ($this->isCompleteToCreate()) {
             if (!$this->isTypeDeclared()) {
@@ -372,10 +365,8 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
 
     /**
      * Load widget XML config and merge with theme widget config
-     *
-     * @return \Maho\Simplexml\Element|null
      */
-    public function getWidgetConfig()
+    public function getWidgetConfig(): ?\Maho\Simplexml\Element
     {
         if ($this->_widgetConfigXml === null) {
             $this->_widgetConfigXml = Mage::getSingleton('widget/widget')
@@ -801,7 +792,7 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
                 return false;
             }
         }
-        return array_all($requiredAttributes, fn($attribute) => $element->getAttribute($attribute) !== '');
+        return array_all($requiredAttributes, fn(string $attribute) => $element->getAttribute($attribute) !== '');
     }
 
     /**

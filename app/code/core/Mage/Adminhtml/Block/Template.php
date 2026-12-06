@@ -32,9 +32,8 @@ class Mage_Adminhtml_Block_Template extends Mage_Core_Block_Template
      * Deleting script tags from string
      *
      * @param string $html
-     * @return string
      */
-    public function maliciousCodeFilter($html)
+    public function maliciousCodeFilter($html): string
     {
         return Mage::getSingleton('core/input_filter_maliciousCode')->filter($html);
     }

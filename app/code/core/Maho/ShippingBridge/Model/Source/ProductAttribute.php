@@ -35,7 +35,7 @@ class Maho_ShippingBridge_Model_Source_ProductAttribute
             ];
         }
 
-        usort($options, fn($a, $b) => strnatcasecmp($a['label'], $b['label']));
+        usort($options, fn(array $a, array $b) => strnatcasecmp($a['label'], $b['label']));
 
         return $options;
     }

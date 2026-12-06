@@ -17,21 +17,16 @@ abstract class Mage_Eav_Model_Attribute extends Mage_Eav_Model_Entity_Attribute
      * Override it
      */
     //const MODULE_NAME = 'Mage_Eav';
-
     /**
      * Prefix of model events object
-     *
-     * @var string
      */
     #[\Override]
-    protected $_eventObject = 'attribute';
+    protected string $_eventObject = 'attribute';
 
     /**
      * Active Website instance
-     *
-     * @var Mage_Core_Model_Website|null
      */
-    protected $_website;
+    protected ?Mage_Core_Model_Website $_website = null;
 
     /**
      * Set active website instance
@@ -46,10 +41,8 @@ abstract class Mage_Eav_Model_Attribute extends Mage_Eav_Model_Entity_Attribute
 
     /**
      * Return active website instance
-     *
-     * @return Mage_Core_Model_Website
      */
-    public function getWebsite()
+    public function getWebsite(): Mage_Core_Model_Website
     {
         $this->_website ??= Mage::app()->getWebsite();
         return $this->_website;

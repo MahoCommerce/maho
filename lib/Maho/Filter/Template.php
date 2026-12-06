@@ -54,7 +54,7 @@ class Template
      *
      * @var array<string, mixed>
      */
-    protected $_templateVars = [];
+    protected array $_templateVars = [];
 
     /**
      * Template processor
@@ -269,7 +269,7 @@ class Template
      * @param string $value raw parameters
      * @return array<string, mixed>
      */
-    protected function _getIncludeParameters($value): array
+    protected function _getIncludeParameters(string $value): array
     {
         $tokenizer = new Parameter();
         $tokenizer->setString($value);
@@ -289,7 +289,7 @@ class Template
      * @param string|null $default default value
      * @return string
      */
-    protected function _getVariable($value, $default = '{no_value_defined}')
+    protected function _getVariable(string $value, ?string $default = '{no_value_defined}')
     {
         \Maho\Profiler::start('email_template_proccessing_variables');
         $result = $default;

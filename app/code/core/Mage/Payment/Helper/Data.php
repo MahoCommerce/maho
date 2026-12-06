@@ -28,7 +28,7 @@ class Mage_Payment_Helper_Data extends Mage_Core_Helper_Abstract
     public const string XML_PATH_PAYMENT_GROUPS = 'global/payment/groups';
 
     #[\Override]
-    protected $_moduleName = 'Mage_Payment';
+    protected ?string $_moduleName = 'Mage_Payment';
 
     /**
      * Retrieve the class name of the payment method's model
@@ -119,10 +119,8 @@ class Mage_Payment_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve payment information block
-     *
-     * @return  Mage_Core_Block_Template|Mage_Core_Block_Abstract
      */
-    public function getInfoBlock(Mage_Payment_Model_Info|false $info)
+    public function getInfoBlock(Mage_Payment_Model_Info|false $info): Mage_Core_Block_Template|Mage_Core_Block_Abstract
     {
         $method = $info === false ? $this->__('No Data Found') : $info->getMethod();
         $block = null;

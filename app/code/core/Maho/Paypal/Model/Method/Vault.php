@@ -11,13 +11,13 @@ declare(strict_types=1);
 class Maho_Paypal_Model_Method_Vault extends Maho_Paypal_Model_Method_Abstract
 {
     #[\Override]
-    protected $_code = Maho_Paypal_Model_Config::METHOD_VAULT;
+    protected ?string $_code = Maho_Paypal_Model_Config::METHOD_VAULT;
 
     #[\Override]
-    protected $_formBlockType = 'paypal/checkout_vault_form';
+    protected string $_formBlockType = 'paypal/checkout_vault_form';
 
     #[\Override]
-    protected $_canUseInternal = true;
+    protected bool $_canUseInternal = true;
 
     #[\Override]
     public function isAvailable($quote = null): bool

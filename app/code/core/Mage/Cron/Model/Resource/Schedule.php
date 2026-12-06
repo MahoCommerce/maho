@@ -22,10 +22,8 @@ class Mage_Cron_Model_Resource_Schedule extends Mage_Core_Model_Resource_Db_Abst
      * This method is used to implement locking for cron jobs.
      *
      * @param int $scheduleId
-     * @param String $newStatus
-     * @param String $currentStatus
      */
-    public function trySetJobStatusAtomic($scheduleId, $newStatus, $currentStatus): bool
+    public function trySetJobStatusAtomic(int|string|null $scheduleId, string $newStatus, string $currentStatus): bool
     {
         $write = $this->_getWriteAdapter();
         $result = $write->update(

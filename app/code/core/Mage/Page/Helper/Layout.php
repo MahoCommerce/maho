@@ -11,7 +11,7 @@
 class Mage_Page_Helper_Layout extends Mage_Core_Helper_Abstract
 {
     #[\Override]
-    protected $_moduleName = 'Mage_Page';
+    protected ?string $_moduleName = 'Mage_Page';
 
     /**
      * Apply page layout handle
@@ -69,7 +69,7 @@ class Mage_Page_Helper_Layout extends Mage_Core_Helper_Abstract
      *
      * @return \Maho\DataObject|false
      */
-    public function getCurrentPageLayout()
+    public function getCurrentPageLayout(): \Maho\DataObject|false
     {
         if ($this->getLayout()->getBlock('root')
             && $this->getLayout()->getBlock('root')->getLayoutCode()

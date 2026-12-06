@@ -22,10 +22,8 @@ class Mage_Core_Model_Layout_Update
 
     /**
      * Layout Update Simplexml Element Class Name
-     *
-     * @var string
      */
-    protected $_elementClass;
+    protected ?string $_elementClass = null;
 
     /**
      * @var SimpleXMLElement
@@ -34,17 +32,13 @@ class Mage_Core_Model_Layout_Update
 
     /**
      * Cache key
-     *
-     * @var string
      */
-    protected $_cacheId;
+    protected ?string $_cacheId = null;
 
     /**
      * Cache prefix
-     *
-     * @var string
      */
-    protected $_cachePrefix;
+    protected ?string $_cachePrefix = null;
 
     /**
      * Cumulative array of update XML strings
@@ -76,10 +70,7 @@ class Mage_Core_Model_Layout_Update
         }
     }
 
-    /**
-     * @return string
-     */
-    public function getElementClass()
+    public function getElementClass(): string
     {
         if (!$this->_elementClass) {
             $this->_elementClass = Mage::getConfig()->getModelClassName('core/layout_element');
@@ -162,10 +153,8 @@ class Mage_Core_Model_Layout_Update
 
     /**
      * Get cache id
-     *
-     * @return string
      */
-    public function getCacheId()
+    public function getCacheId(): string
     {
         if (!$this->_cacheId) {
             $this->_cacheId = 'LAYOUT_' . Mage::app()->getStore()->getId() . md5(implode('__', $this->getHandles()));
@@ -270,10 +259,9 @@ class Mage_Core_Model_Layout_Update
     /**
      * Merge layout update by handle
      *
-     * @param string $handle
      * @return $this
      */
-    public function merge($handle): static
+    public function merge(string $handle): static
     {
         $this->fetchPackageLayoutUpdates($handle);
         if (Mage::isInstalled()) {
@@ -314,10 +302,9 @@ class Mage_Core_Model_Layout_Update
     }
 
     /**
-     * @param string $handle
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function fetchPackageLayoutUpdates($handle): bool
+    public function fetchPackageLayoutUpdates(string $handle): bool
     {
         $profilerKey = 'layout/package_update: ' . $handle;
         \Maho\Profiler::start($profilerKey);
@@ -334,10 +321,7 @@ class Mage_Core_Model_Layout_Update
         return true;
     }
 
-    /**
-     * @param string $handle
-     */
-    public function fetchDbLayoutUpdates($handle): bool
+    public function fetchDbLayoutUpdates(string $handle): bool
     {
         $profilerKey = 'layout/db_update: ' . $handle;
         \Maho\Profiler::start($profilerKey);
@@ -360,10 +344,9 @@ class Mage_Core_Model_Layout_Update
     /**
      * Get update string
      *
-     * @param string $handle
      * @return mixed
      */
-    protected function _getUpdateString($handle)
+    protected function _getUpdateString(string $handle)
     {
         return Mage::getResourceModel('core/layout')->fetchUpdatesByHandle($handle);
     }
@@ -392,13 +375,9 @@ class Mage_Core_Model_Layout_Update
     /**
      * Collect and merge layout updates from file
      *
-     * @param string $area
-     * @param string $package
-     * @param string $theme
-     * @param int|null $storeId
      * @return SimpleXMLElement
      */
-    public function getFileLayoutUpdatesXml($area, $package, $theme, $storeId = null): \SimpleXMLElement|false
+    public function getFileLayoutUpdatesXml(string $area, string $package, string $theme, ?int $storeId = null): \SimpleXMLElement|false
     {
         $storeId ??= Mage::app()->getStore()->getId();
         /** @var Mage_Core_Model_Design_Package $design */

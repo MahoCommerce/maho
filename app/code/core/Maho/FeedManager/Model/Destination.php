@@ -30,9 +30,9 @@ class Maho_FeedManager_Model_Destination extends Mage_Core_Model_Abstract
     public const string STATUS_FAILED = 'failed';
 
     #[\Override]
-    protected $_eventPrefix = 'feedmanager_destination';
+    protected string $_eventPrefix = 'feedmanager_destination';
     #[\Override]
-    protected $_eventObject = 'destination';
+    protected string $_eventObject = 'destination';
 
     #[\Override]
     protected function _construct(): void

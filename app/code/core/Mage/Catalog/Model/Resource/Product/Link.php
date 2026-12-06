@@ -19,10 +19,8 @@ class Mage_Catalog_Model_Resource_Product_Link extends Mage_Core_Model_Resource_
 {
     /**
      * Product Link Attributes Table
-     *
-     * @var string
      */
-    protected $_attributesTable;
+    protected ?string $_attributesTable = null;
 
     #[\Override]
     protected function _construct(): void
@@ -108,11 +106,9 @@ class Mage_Catalog_Model_Resource_Product_Link extends Mage_Core_Model_Resource_
     /**
      * Prepare link attribute value by attribute type
      *
-     * @param string $type
-     * @param mixed $value
      * @return mixed
      */
-    protected function _prepareAttributeValue($type, $value)
+    protected function _prepareAttributeValue(string $type, float|int|string $value)
     {
         if ($type == 'int') {
             $value = (int) $value;
@@ -148,9 +144,8 @@ class Mage_Catalog_Model_Resource_Product_Link extends Mage_Core_Model_Resource_
      * Returns table for link attribute by attribute type
      *
      * @param string $type
-     * @return string
      */
-    public function getAttributeTypeTable($type)
+    public function getAttributeTypeTable($type): string
     {
         return $this->getTable('catalog/product_link_attribute_' . $type);
     }

@@ -23,7 +23,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Checkboxes_Tree extends Mage_Adminht
     /**
      * @return list<int>
      */
-    public function getCategoryIds()
+    public function getCategoryIds(): array
     {
         return $this->_selectedIds;
     }
@@ -63,7 +63,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Checkboxes_Tree extends Mage_Adminht
     }
 
     #[\Override]
-    protected function _isParentSelectedCategory($node): bool
+    protected function _isParentSelectedCategory(\Maho\DataObject $node): bool
     {
         $allChildrenIds = array_keys($node->getAllChildNodes());
         $selectedChildren = array_intersect($this->getCategoryIds(), $allChildrenIds);

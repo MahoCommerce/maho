@@ -49,10 +49,8 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
 
     /**
      * New and old data namespace. Used for separate processes data
-     *
-     * @var string
      */
-    protected $_dataNamespace = null;
+    protected ?string $_dataNamespace = null;
 
     /**
      * Process object which currently working with event
@@ -123,7 +121,7 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
      * @param Mage_Index_Model_Process::EVENT_STATUS_* $status
      * @return $this
      */
-    public function addProcessId($processId, $status = Mage_Index_Model_Process::EVENT_STATUS_NEW): static
+    public function addProcessId(int|string|null $processId, string $status = Mage_Index_Model_Process::EVENT_STATUS_NEW): static
     {
         $this->_processIds[$processId] = $status;
         return $this;

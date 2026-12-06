@@ -12,17 +12,13 @@ class Mage_Rss_IndexController extends Mage_Rss_Controller_Abstract
 {
     /**
      * Current wishlist
-     *
-     * @var Mage_Wishlist_Model_Wishlist|null
      */
-    protected $_wishlist;
+    protected ?Mage_Wishlist_Model_Wishlist $_wishlist = null;
 
     /**
      * Current customer
-     *
-     * @var Mage_Customer_Model_Customer|null
      */
-    protected $_customer;
+    protected ?Mage_Customer_Model_Customer $_customer = null;
 
     /**
      * Index action
@@ -96,10 +92,8 @@ class Mage_Rss_IndexController extends Mage_Rss_Controller_Abstract
 
     /**
      * Retrieve Wishlist model
-     *
-     * @return Mage_Wishlist_Model_Wishlist|null
      */
-    protected function _getWishlist()
+    protected function _getWishlist(): ?Mage_Wishlist_Model_Wishlist
     {
         if (is_null($this->_wishlist)) {
             $this->_wishlist = Mage::getModel('wishlist/wishlist');
@@ -117,10 +111,8 @@ class Mage_Rss_IndexController extends Mage_Rss_Controller_Abstract
 
     /**
      * Retrieve Customer instance
-     *
-     * @return Mage_Customer_Model_Customer
      */
-    protected function _getCustomer()
+    protected function _getCustomer(): Mage_Customer_Model_Customer
     {
         if (is_null($this->_customer)) {
             $this->_customer = Mage::getModel('customer/customer');

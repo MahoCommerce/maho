@@ -55,30 +55,18 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
      */
     public const string HISTORY_ENTITY_NAME = 'shipment';
 
-    /**
-     * @var Mage_Sales_Model_Resource_Order_Shipment_Item_Collection|null
-     */
-    protected $_items;
+    protected ?Mage_Sales_Model_Resource_Order_Shipment_Item_Collection $_items = null;
 
-    /**
-     * @var Mage_Sales_Model_Resource_Order_Shipment_Track_Collection|null
-     */
-    protected $_tracks;
+    protected ?Mage_Sales_Model_Resource_Order_Shipment_Track_Collection $_tracks = null;
 
-    /**
-     * @var Mage_Sales_Model_Order
-     */
-    protected $_order;
+    protected ?Mage_Sales_Model_Order $_order = null;
 
-    /**
-     * @var Mage_Sales_Model_Resource_Order_Shipment_Comment_Collection|null
-     */
-    protected $_comments;
+    protected ?Mage_Sales_Model_Resource_Order_Shipment_Comment_Collection $_comments = null;
 
     #[\Override]
-    protected $_eventPrefix = 'sales_order_shipment';
+    protected string $_eventPrefix = 'sales_order_shipment';
     #[\Override]
-    protected $_eventObject = 'shipment';
+    protected string $_eventObject = 'shipment';
 
     /**
      * Initialize shipment resource model
@@ -92,10 +80,9 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
     /**
      * Load shipment by increment id
      *
-     * @param string $incrementId
      * @return $this
      */
-    public function loadByIncrementId($incrementId): static
+    public function loadByIncrementId(string $incrementId): static
     {
         $ids = $this->getCollection()
             ->addAttributeToFilter('increment_id', $incrementId)
@@ -232,10 +219,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
         return $this;
     }
 
-    /**
-     * @return Mage_Sales_Model_Resource_Order_Shipment_Item_Collection
-     */
-    public function getItemsCollection()
+    public function getItemsCollection(): Mage_Sales_Model_Resource_Order_Shipment_Item_Collection
     {
         if (empty($this->_items)) {
             $this->_items = Mage::getResourceModel('sales/order_shipment_item_collection')
@@ -289,10 +273,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
         return $this;
     }
 
-    /**
-     * @return Mage_Sales_Model_Resource_Order_Shipment_Track_Collection
-     */
-    public function getTracksCollection()
+    public function getTracksCollection(): Mage_Sales_Model_Resource_Order_Shipment_Track_Collection
     {
         if (empty($this->_tracks)) {
             $this->_tracks = Mage::getResourceModel('sales/order_shipment_track_collection')
@@ -325,7 +306,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
      * @param int $trackId
      * @return Mage_Sales_Model_Order_Shipment_Track|false
      */
-    public function getTrackById($trackId)
+    public function getTrackById($trackId): Mage_Sales_Model_Order_Shipment_Track|false
     {
         foreach ($this->getTracksCollection() as $track) {
             if ($track->getId() == $trackId) {
@@ -362,14 +343,10 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
      * Adds comment to shipment with additional possibility to send it to customer via email
      * and show it in customer account
      *
-     * @param Mage_Sales_Model_Order_Shipment_Comment|string $comment
-     * @param bool $notify
-     * @param bool $visibleOnFront
-     *
      * @return $this
      * @throws Exception
      */
-    public function addComment($comment, $notify = false, $visibleOnFront = false): static
+    public function addComment(Mage_Sales_Model_Order_Shipment_Comment|string $comment, bool $notify = false, bool $visibleOnFront = false): static
     {
         if (!($comment instanceof Mage_Sales_Model_Order_Shipment_Comment)) {
             $comment = Mage::getModel('sales/order_shipment_comment')
@@ -389,9 +366,8 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
 
     /**
      * @param bool $reload
-     * @return Mage_Sales_Model_Resource_Order_Shipment_Comment_Collection
      */
-    public function getCommentsCollection($reload = false)
+    public function getCommentsCollection($reload = false): Mage_Sales_Model_Resource_Order_Shipment_Comment_Collection
     {
         if (is_null($this->_comments) || $reload) {
             $this->_comments = Mage::getResourceModel('sales/order_shipment_comment_collection')
@@ -416,11 +392,9 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
     /**
      * Send email with shipment data
      *
-     * @param bool $notifyCustomer
-     * @param string $comment
      * @return $this
      */
-    public function sendEmail($notifyCustomer = true, $comment = ''): static
+    public function sendEmail(bool $notifyCustomer = true, string $comment = ''): static
     {
         $order = $this->getOrder();
         $storeId = $order->getStore()->getId();
@@ -506,11 +480,9 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
     /**
      * Send email with shipment update information
      *
-     * @param bool $notifyCustomer
-     * @param string $comment
      * @return $this
      */
-    public function sendUpdateEmail($notifyCustomer = true, $comment = ''): static
+    public function sendUpdateEmail(bool $notifyCustomer = true, string $comment = ''): static
     {
         $order = $this->getOrder();
         $storeId = $order->getStore()->getId();
@@ -637,11 +609,9 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve store model instance
-     *
-     * @return Mage_Core_Model_Store
      */
     #[\Override]
-    public function getStore()
+    public function getStore(): Mage_Core_Model_Store
     {
         return $this->getOrder()->getStore();
     }

@@ -286,11 +286,9 @@ class Mage_CatalogInventory_Model_Resource_Indexer_Stock extends Mage_Catalog_Mo
 
     /**
      * Retrieve temporary index table name
-     *
-     * @return string
      */
     #[\Override]
-    public function getIdxTable(?string $table = null)
+    public function getIdxTable(?string $table = null): string
     {
         if ($this->useIdxTable()) {
             return $this->getTable('cataloginventory/stock_status_indexer_idx');

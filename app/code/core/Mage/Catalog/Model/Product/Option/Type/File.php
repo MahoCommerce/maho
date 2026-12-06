@@ -50,9 +50,8 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
 
     /**
      * Url for custom option download controller
-     * @var string
      */
-    protected $_customOptionDownloadUrl = 'sales/download/downloadCustomOption';
+    protected string $_customOptionDownloadUrl = 'sales/download/downloadCustomOption';
 
     #[\Override]
     public function isCustomizedView(): bool
@@ -557,10 +556,9 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
      * Return formatted option value ready to edit, ready to parse
      *
      * @param string $optionValue Prepared for cart option value
-     * @return string
      */
     #[\Override]
-    public function getEditableOptionValue($optionValue)
+    public function getEditableOptionValue($optionValue): string
     {
         try {
             $value = Mage::helper('core/unserializeArray')->unserialize($optionValue);

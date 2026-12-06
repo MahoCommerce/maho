@@ -12,17 +12,13 @@ class Mage_Adminhtml_Block_Cms_Wysiwyg_Images_Content_Files extends Mage_Adminht
 {
     /**
      * Files collection object
-     *
-     * @var \Maho\Data\Collection
      */
-    protected $_filesCollection;
+    protected ?\Maho\Data\Collection $_filesCollection = null;
 
     /**
      * Prepared Files collection for current directory
-     *
-     * @return \Maho\Data\Collection
      */
-    public function getFiles()
+    public function getFiles(): \Maho\Data\Collection
     {
         if (!$this->_filesCollection) {
             $this->_filesCollection = Mage::getSingleton('cms/wysiwyg_images_storage')->getFilesCollection(Mage::helper('cms/wysiwyg_images')->getCurrentPath(), $this->_getMediaType());

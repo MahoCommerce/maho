@@ -1130,7 +1130,7 @@ class Maho_FeedManager_Model_Mapper
             return $galleryImages;
         }
 
-        return array_values(array_filter($galleryImages, fn($url) => $url !== $mainImageUrl));
+        return array_values(array_filter($galleryImages, fn(string $url) => $url !== $mainImageUrl));
     }
 
     /**

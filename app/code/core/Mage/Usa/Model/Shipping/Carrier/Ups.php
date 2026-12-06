@@ -55,41 +55,31 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
 
     /**
      * Code of the carrier
-     *
-     * @var string
      */
     #[\Override]
-    protected $_code = self::CODE;
+    protected ?string $_code = self::CODE;
 
     /**
      * Rate request data
-     *
-     * @var Mage_Shipping_Model_Rate_Request|null
      */
-    protected $_request = null;
+    protected ?Mage_Shipping_Model_Rate_Request $_request = null;
 
     /**
      * Raw rate request data
-     *
-     * @var \Maho\DataObject|null
      */
     #[\Override]
-    protected $_rawRequest = null;
+    protected ?\Maho\DataObject $_rawRequest = null;
 
     /**
      * Rate result data
-     *
-     * @var Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null
      */
     #[\Override]
-    protected $_result = null;
+    protected Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null $_result = null;
 
     /**
      * Tracking result data
-     *
-     * @var Mage_Shipping_Model_Tracking_Result|null
      */
-    protected $_trackingResult = null;
+    protected ?Mage_Shipping_Model_Tracking_Result $_trackingResult = null;
 
     /** @var array<string, string> */
     protected array $_defaultUrls = [
@@ -112,11 +102,10 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
      * @var list<string>
      */
     #[\Override]
-    protected $_customizableContainerTypes = ['CP', 'CSP'];
+    protected array $_customizableContainerTypes = ['CP', 'CSP'];
 
-    /** @return Mage_Shipping_Model_Rate_Result|bool|null */
     #[\Override]
-    public function collectRates(Mage_Shipping_Model_Rate_Request $request)
+    public function collectRates(Mage_Shipping_Model_Rate_Request $request): Mage_Shipping_Model_Rate_Result|bool|null
     {
         if (!$this->getConfigFlag($this->_activeFlag)) {
             return false;
@@ -636,9 +625,8 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
      * Get tracking
      *
      * @param mixed $trackings
-     * @return Mage_Shipping_Model_Tracking_Result|null
      */
-    public function getTracking($trackings)
+    public function getTracking($trackings): ?Mage_Shipping_Model_Tracking_Result
     {
         if (!is_array($trackings)) {
             $trackings = [$trackings];
@@ -652,9 +640,8 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
      * Get REST tracking
      *
      * @param string[] $trackings
-     * @return Mage_Shipping_Model_Tracking_Result|null
      */
-    protected function _getRestTracking(array $trackings)
+    protected function _getRestTracking(array $trackings): ?Mage_Shipping_Model_Tracking_Result
     {
         $url = $this->getConfigData('tracking_rest_url');
         if (!$url) {
@@ -714,10 +701,9 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
     /**
      * Parse REST tracking response
      *
-     * @param string $trackingValue
      * @param string $jsonResponse
      */
-    protected function _parseRestTrackingResponse($trackingValue, $jsonResponse): void
+    protected function _parseRestTrackingResponse(string $trackingValue, string|true $jsonResponse): void
     {
         $errorTitle = 'For some reason we can\'t retrieve tracking info right now.';
         $resultArr = [];
@@ -814,10 +800,8 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
 
     /**
      * Get tracking response
-     *
-     * @return string
      */
-    public function getResponse()
+    public function getResponse(): string
     {
         if ($this->_trackingResult === null) {
             $trackings = [];
@@ -981,9 +965,8 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
      * @param string $countryCode
      * @param string $regionCode
      * @param string $postCode
-     * @return string
      */
-    private function getNormalizedCountryCode($countryCode, $regionCode, $postCode)
+    private function getNormalizedCountryCode($countryCode, $regionCode, $postCode): string
     {
         //for UPS, puerto rico state for US will assume as puerto rico country
         if ($countryCode == self::USA_COUNTRY_ID && ($postCode == '00912' || $regionCode == self::PUERTORICO_COUNTRY_ID)) {

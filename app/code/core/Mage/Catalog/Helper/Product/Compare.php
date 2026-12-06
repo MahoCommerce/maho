@@ -18,58 +18,34 @@
 class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
 {
     #[\Override]
-    protected $_moduleName = 'Mage_Catalog';
+    protected ?string $_moduleName = 'Mage_Catalog';
 
     /**
      * Product Compare Items Collection
-     *
-     * @var Mage_Catalog_Model_Resource_Product_Compare_Item_Collection
      */
-    protected $_itemCollection;
+    protected ?Mage_Catalog_Model_Resource_Product_Compare_Item_Collection $_itemCollection = null;
 
     /**
      * Product Comapare Items Collection has items flag
-     *
-     * @var bool
      */
-    protected $_hasItems;
+    protected ?bool $_hasItems = null;
 
     /**
      * Customer id
-     *
-     * @var null|int
      */
-    protected $_customerId = null;
+    protected ?int $_customerId = null;
 
-    /**
-     * @var Mage_Log_Helper_Data
-     */
-    protected $_logCondition;
+    protected ?Mage_Log_Helper_Data $_logCondition = null;
 
-    /**
-     * @var Mage_Catalog_Model_Session
-     */
-    protected $_catalogSession;
+    protected ?Mage_Catalog_Model_Session $_catalogSession = null;
 
-    /**
-     * @var Mage_Customer_Model_Session
-     */
-    protected $_customerSession;
+    protected ?Mage_Customer_Model_Session $_customerSession = null;
 
-    /**
-     * @var Mage_Core_Model_Session
-     */
-    protected $_coreSession;
+    protected ?Mage_Core_Model_Session $_coreSession = null;
 
-    /**
-     * @var Mage_Log_Model_Visitor
-     */
-    protected $_logVisitor;
+    protected ?Mage_Log_Model_Visitor $_logVisitor = null;
 
-    /**
-     * @var Mage_Catalog_Model_Product_Visibility
-     */
-    protected $_productVisibility;
+    protected ?Mage_Catalog_Model_Product_Visibility $_productVisibility = null;
 
     /**
      * @param array{log_condition?: Mage_Log_Helper_Data, catalog_session?: Mage_Catalog_Model_Session, customer_session?: Mage_Customer_Model_Session, core_session?: Mage_Core_Model_Session, product_visibility?: Mage_Catalog_Model_Product_Visibility, log_visitor?: Mage_Log_Model_Visitor} $data
@@ -124,10 +100,8 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
 
     /**
      * Retrieve url for adding product to conpare list
-     *
-     * @param   Mage_Catalog_Model_Product $product
      */
-    public function getAddUrl($product): string
+    public function getAddUrl(Mage_Catalog_Model_Product $product): string
     {
         return $this->getAddUrlCustom($product);
     }
@@ -150,10 +124,8 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
 
     /**
      * Retrieve remove item from compare list url
-     *
-     * @param   Mage_Catalog_Model_Product $item
      */
-    public function getRemoveUrl($item): string
+    public function getRemoveUrl(Mage_Catalog_Model_Product $item): string
     {
         $params = [
             'product' => $item->getId(),
@@ -175,10 +147,8 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
 
     /**
      * Retrieve compare list items collection
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Compare_Item_Collection
      */
-    public function getItemCollection()
+    public function getItemCollection(): Mage_Catalog_Model_Resource_Product_Compare_Item_Collection
     {
         if (!$this->_itemCollection) {
             $this->_itemCollection = Mage::getResourceModel('catalog/product_compare_item_collection')
@@ -288,9 +258,8 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
      * Retrieve url for adding product to conpare list with or without Form Key
      *
      * @param Mage_Catalog_Model_Product $product
-     * @param bool $addFormKey
      */
-    public function getAddUrlCustom($product, $addFormKey = true): string
+    public function getAddUrlCustom($product, bool $addFormKey = true): string
     {
         if (!$this->isEnabled()) {
             return '';
@@ -315,11 +284,8 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
 
     /**
      * Retrieve add to cart url with or without Form Key
-     *
-     * @param Mage_Catalog_Model_Product $product
-     * @param bool $addFormKey
      */
-    public function getAddToCartUrlCustom($product, $addFormKey = true): string
+    public function getAddToCartUrlCustom(Mage_Catalog_Model_Product $product, bool $addFormKey = true): string
     {
         $beforeCompareUrl = $this->_catalogSession->getBeforeCompareUrl();
         $params = [

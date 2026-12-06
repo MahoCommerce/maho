@@ -99,12 +99,9 @@ abstract class AbstractElement extends AbstractForm
     protected ?string $_type = null;
     protected ?AbstractForm $_form = null;
     #[\Override]
-    protected $_elements;
+    protected ?Collection $_elements = null;
 
-    /**
-     * @var RendererInterface
-     */
-    protected $_renderer;
+    protected ?RendererInterface $_renderer = null;
 
     /**
      * AbstractElement constructor.
@@ -224,10 +221,9 @@ abstract class AbstractElement extends AbstractForm
     }
 
     /**
-     * @param string $class
      * @return $this
      */
-    public function addClass($class): static
+    public function addClass(string $class): static
     {
         $oldClass = $this->getClass();
         $this->setClass($oldClass . ' ' . $class);
@@ -362,10 +358,7 @@ abstract class AbstractElement extends AbstractForm
         return $html;
     }
 
-    /**
-     * @return string
-     */
-    public function toHtml()
+    public function toHtml(): string
     {
         return $this->getHtml();
     }
@@ -374,7 +367,7 @@ abstract class AbstractElement extends AbstractForm
      * @param list<string> $attributes
      */
     #[\Override]
-    public function serialize($attributes = [], $valueSeparator = '=', $fieldSeparator = ' ', $quote = '"')
+    public function serialize($attributes = [], string $valueSeparator = '=', string $fieldSeparator = ' ', string $quote = '"')
     {
         if (in_array('disabled', $attributes) && !empty($this->_data['disabled'])) {
             $this->_data['disabled'] = 'disabled';
@@ -424,10 +417,9 @@ abstract class AbstractElement extends AbstractForm
      * Add specified values to element values
      *
      * @param string|int|array<array-key, string> $values
-     * @param bool $overwrite
      * @return $this
      */
-    public function addElementValues($values, $overwrite = false): static
+    public function addElementValues(string|int|array|null $values, bool $overwrite = false): static
     {
         if (empty($values) || (is_string($values) && trim($values) == '')) {
             return $this;

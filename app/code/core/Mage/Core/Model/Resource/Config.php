@@ -151,7 +151,7 @@ class Mage_Core_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abstra
      * @param int $scopeId
      * @return $this
      */
-    public function saveConfig($path, $value, $scope, $scopeId): static
+    public function saveConfig($path, $value, $scope, ?int $scopeId): static
     {
         $writeAdapter = $this->_getWriteAdapter();
         $select = $writeAdapter->select()

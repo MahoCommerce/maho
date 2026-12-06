@@ -26,38 +26,30 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
 {
     /**
      * Store rule combine conditions model
-     *
-     * @var Mage_Rule_Model_Condition_Combine|null
      */
-    protected $_conditions;
+    protected ?Mage_Rule_Model_Condition_Combine $_conditions = null;
 
     /**
      * Store rule actions model
      *
      * @var Mage_Rule_Model_Action_Collection|Mage_Rule_Model_Condition_Combine
      */
-    protected $_actions;
+    protected Mage_Rule_Model_Action_Collection|Mage_Rule_Model_Condition_Combine|null $_actions = null;
 
     /**
      * Store rule form instance
-     *
-     * @var \Maho\Data\Form
      */
-    protected $_form;
+    protected ?\Maho\Data\Form $_form = null;
 
     /**
      * Is model can be deleted flag
-     *
-     * @var bool
      */
-    protected $_isDeleteable = true;
+    protected bool $_isDeleteable = true;
 
     /**
      * Is model readonly
-     *
-     * @var bool
      */
-    protected $_isReadonly = false;
+    protected bool $_isReadonly = false;
 
     /**
      * Getter for rule combine conditions instance
@@ -236,10 +228,8 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Reset rule combine conditions
-     *
-     * @param null|Mage_Rule_Model_Condition_Combine $conditions
      */
-    protected function _resetConditions($conditions = null): Mage_Rule_Model_Abstract
+    protected function _resetConditions(?Mage_Rule_Model_Condition_Combine $conditions = null): Mage_Rule_Model_Abstract
     {
         $conditions ??= $this->getConditionsInstance();
         $conditions->setRule($this)->setId('1')->setPrefix('conditions');
@@ -262,10 +252,8 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Rule form getter
-     *
-     * @return \Maho\Data\Form
      */
-    public function getForm()
+    public function getForm(): \Maho\Data\Form
     {
         if (!$this->_form) {
             $this->_form = new \Maho\Data\Form();
@@ -301,7 +289,7 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
      * @param array<string, mixed> $data
      * @return array<string, mixed>
      */
-    protected function _convertFlatToRecursive(array $data)
+    protected function _convertFlatToRecursive(array $data): array
     {
         $arr = [];
         foreach ($data as $key => $value) {
@@ -331,10 +319,8 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Validate rule conditions to determine if rule can run
-     *
-     * @return bool
      */
-    public function validate(\Maho\DataObject $object)
+    public function validate(\Maho\DataObject $object): bool
     {
         return $this->getConditions()->validate($object);
     }
@@ -344,7 +330,7 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
      *
      * @return true|list<string> - return true if validation passed successfully. Array with errors description otherwise
      */
-    public function validateData(\Maho\DataObject $object)
+    public function validateData(\Maho\DataObject $object): true|array
     {
         $result   = [];
         $fromDate = $toDate = null;
@@ -485,10 +471,8 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Check availability to delete rule
-     *
-     * @return bool
      */
-    public function isDeleteable()
+    public function isDeleteable(): bool
     {
         return $this->_isDeleteable;
     }
@@ -506,10 +490,8 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Check if rule is readonly
-     *
-     * @return bool
      */
-    public function isReadonly()
+    public function isReadonly(): bool
     {
         return $this->_isReadonly;
     }

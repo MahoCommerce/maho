@@ -112,7 +112,7 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
     /** @var array<string, array<string, NumberFormatter>> the currency formatters, by locale code and currency code */
     protected static array $_currencyCache = [];
     /** @var NumberFormatter[] */
-    protected static $_numberFormatterCache = [];
+    protected static array $_numberFormatterCache = [];
 
     /**
      * Set default locale code

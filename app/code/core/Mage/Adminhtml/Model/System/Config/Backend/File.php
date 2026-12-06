@@ -12,10 +12,8 @@ class Mage_Adminhtml_Model_System_Config_Backend_File extends Mage_Core_Model_Co
 {
     /**
      * Upload max file size in kilobytes
-     *
-     * @var int
      */
-    protected $_maxFileSize = 0;
+    protected int $_maxFileSize = 0;
 
     /**
      * Save uploaded file before saving config value
@@ -141,7 +139,7 @@ class Mage_Adminhtml_Model_System_Config_Backend_File extends Mage_Core_Model_Co
      *
      * @param string $path
      */
-    protected function _prependScopeInfo($path): string
+    protected function _prependScopeInfo(string|int $path): string
     {
         $scopeInfo = $this->getScope();
         if ($this->getScope() != 'default') {

@@ -87,9 +87,8 @@ class Mage_Catalog_Model_Convert_Parser_Product extends Mage_Eav_Model_Convert_P
 
     /**
      * @param int $storeId
-     * @return Mage_Catalog_Model_Resource_Product_Collection
      */
-    public function getCollection($storeId)
+    public function getCollection($storeId): Mage_Catalog_Model_Resource_Product_Collection
     {
         if (!isset($this->_collections[$storeId])) {
             $this->_collections[$storeId] = Mage::getResourceModel('catalog/product_collection');

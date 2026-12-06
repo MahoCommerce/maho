@@ -15,10 +15,8 @@ class Mage_Api2_Model_Auth_Adapter
 {
     /**
      * Adapter models
-     *
-     * @var array
      */
-    protected $_adapters = [];
+    protected array $_adapters = [];
 
     /**
      * Load adapters configuration and create adapters models

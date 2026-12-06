@@ -129,9 +129,8 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
      * Return name of container type by its code
      *
      * @param string $code
-     * @return string
      */
-    public function getContainerTypeByCode($code)
+    public function getContainerTypeByCode($code): string
     {
         $carrier = $this->getShipment()->getOrder()->getShippingCarrier();
         if ($carrier) {
@@ -145,9 +144,8 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
      * Return name of delivery confirmation type by its code
      *
      * @param string $code
-     * @return string
      */
-    public function getDeliveryConfirmationTypeByCode($code)
+    public function getDeliveryConfirmationTypeByCode($code): string
     {
         $countryId = $this->getShipment()->getOrder()->getShippingAddress()->getCountryId();
         $carrier = $this->getShipment()->getOrder()->getShippingCarrier();
@@ -188,9 +186,8 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
      *
      * @param int $itemId
      * @param string $itemsOf
-     * @return \Maho\DataObject
      */
-    public function getShipmentItem($itemId, $itemsOf)
+    public function getShipmentItem($itemId, $itemsOf): \Maho\DataObject
     {
         $items = $this->getShipment()->getAllItems();
         foreach ($items as $item) {
@@ -241,10 +238,8 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
 
     /**
      * Print button for creating pdf
-     *
-     * @return string
      */
-    public function getPrintButton()
+    public function getPrintButton(): string
     {
         $data = [];
         $data['shipment_id'] = $this->getShipment()->getId();
@@ -294,10 +289,8 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
 
     /**
      * Get Currency Code for Custom Value
-     *
-     * @return string
      */
-    public function getCustomValueCurrencyCode()
+    public function getCustomValueCurrencyCode(): string
     {
         $orderInfo = $this->getShipment()->getOrder();
         return $orderInfo->getBaseCurrency()->getCurrencyCode();
@@ -315,9 +308,8 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
      * Display formatted customs price
      *
      * @param float $price
-     * @return string
      */
-    public function displayCustomsPrice($price)
+    public function displayCustomsPrice($price): string
     {
         $orderInfo = $this->getShipment()->getOrder();
         return $orderInfo->getBaseCurrency()->formatTxt($price);

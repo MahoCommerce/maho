@@ -38,10 +38,8 @@ class Mage_ConfigurableSwatches_Block_Catalog_Product_View_Type_Configurable_Swa
 
     /**
      * Set one-time data on the renderer
-     *
-     * @param string $jsonConfig
      */
-    protected function _init($jsonConfig): void
+    protected function _init(string $jsonConfig): void
     {
         if (!$this->_initDone) {
             $this->setJsonConfig($jsonConfig);

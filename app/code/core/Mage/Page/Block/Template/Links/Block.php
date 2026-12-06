@@ -8,42 +8,34 @@
  * @package Mage_Page
  */
 
+declare(strict_types=1);
+
 class Mage_Page_Block_Template_Links_Block extends Mage_Core_Block_Template
 {
     /**
      * First link flag
-     *
-     * @var bool
      */
-    protected $_isFirst = false;
+    protected bool $_isFirst = false;
 
     /**
      * Last link flag
-     *
-     * @var bool
      */
-    protected $_isLast = false;
+    protected bool $_isLast = false;
 
     /**
      * Link label
-     *
-     * @var string
      */
-    protected $_label = null;
+    protected ?string $_label = null;
 
     /**
      * Link url
-     *
-     * @var string
      */
-    protected $_url = null;
+    protected ?string $_url = null;
 
     /**
      * Link title
-     *
-     * @var string
      */
-    protected $_title = null;
+    protected ?string $_title = null;
 
     /**
      * Li element params
@@ -57,23 +49,18 @@ class Mage_Page_Block_Template_Links_Block extends Mage_Core_Block_Template
 
     /**
      * Message before link text
-     *
-     * @var string
      */
-    protected $_beforeText = null;
+    protected ?string $_beforeText = null;
 
     /**
      * Message after link text
-     *
-     * @var string
      */
-    protected $_afterText = null;
+    protected ?string $_afterText = null;
 
     /**
      * Position in link list
-     * @var int
      */
-    protected $_position = 0;
+    protected int $_position = 0;
 
     /**
      * Set default template
@@ -95,10 +82,8 @@ class Mage_Page_Block_Template_Links_Block extends Mage_Core_Block_Template
 
     /**
      * Return first position flag
-     *
-     * @return bool
      */
-    public function getIsFirst()
+    public function getIsFirst(): bool
     {
         return $this->_isFirst;
     }
@@ -117,10 +102,8 @@ class Mage_Page_Block_Template_Links_Block extends Mage_Core_Block_Template
 
     /**
      * Return last position flag
-     *
-     * @return bool
      */
-    public function getIsLast()
+    public function getIsLast(): bool
     {
         return $this->_isLast;
     }

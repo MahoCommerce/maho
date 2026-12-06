@@ -912,7 +912,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
                 ];
             }
 
-            $childIds = array_map(fn($c) => $c->getId(), $childProducts);
+            $childIds = array_map(fn(\Mage_Catalog_Model_Product $c) => $c->getId(), $childProducts);
             $stockByChild = $this->batchLoadStockItems($childIds);
             // Load the group prices once, as each variant is priced on a clone of the parent
             $product->getPriceModel()->getGroupPrice($product);
@@ -948,7 +948,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
         // $product->getOptions() returns an associative array keyed by id,
         // which PHP serializes to a JSON object rather than an array. Clients
         // expect a list they can iterate.
-        $dto->customOptions = array_values(array_map(fn($opt) => [
+        $dto->customOptions = array_values(array_map(fn(\Mage_Catalog_Model_Product_Option $opt) => [
             'id' => (int) $opt->getId(),
             'title' => $opt->getTitle(),
             'type' => $opt->getType(),
@@ -967,7 +967,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
         // preserves the gallery image IDs as keys, producing a JSON object
         // rather than a list. Reset to a plain ordered list.
         $images = $product->getMediaGalleryImages();
-        $dto->mediaGallery = $images ? array_values(array_map(fn($img) => [
+        $dto->mediaGallery = $images ? array_values(array_map(fn(\Maho\DataObject $img) => [
             'url' => $mediaConfig->getMediaUrl($img->getFile()),
             'label' => $img->getLabel() ?: null,
             'position' => (int) $img->getPosition(),
@@ -1007,7 +1007,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
                         'position' => (int) ($child->getPosition() ?: 0),
                     ];
                 }
-                usort($dto->groupedProducts, fn($a, $b) => $a['position'] <=> $b['position']);
+                usort($dto->groupedProducts, fn(array $a, array $b) => $a['position'] <=> $b['position']);
             }
         }
 
@@ -1137,7 +1137,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
                     ];
                 }
             }
-            usort($dto->tierPrices, fn($a, $b) => $a['qty'] <=> $b['qty']);
+            usort($dto->tierPrices, fn(array $a, array $b) => $a['qty'] <=> $b['qty']);
         }
 
         // Additional visible attributes (specifications tab)
@@ -1418,7 +1418,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
                 $selections[] = $selData;
             }
 
-            usort($selections, fn($a, $b) => $a['position'] <=> $b['position']);
+            usort($selections, fn(array $a, array $b) => $a['position'] <=> $b['position']);
             $result[] = [
                 'id' => $optionId,
                 'title' => $option->getDefaultTitle() ?: $option->getTitle(),
@@ -1429,7 +1429,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
             ];
         }
 
-        usort($result, fn($a, $b) => $a['position'] <=> $b['position']);
+        usort($result, fn(array $a, array $b) => $a['position'] <=> $b['position']);
         return $result;
     }
 }

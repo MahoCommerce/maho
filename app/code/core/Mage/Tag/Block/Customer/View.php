@@ -14,17 +14,13 @@ class Mage_Tag_Block_Customer_View extends Mage_Catalog_Block_Product_Abstract
 {
     /**
      * Tagged Product Collection
-     *
-     * @var Mage_Tag_Model_Resource_Product_Collection|null
      */
-    protected $_collection;
+    protected ?Mage_Tag_Model_Resource_Product_Collection $_collection = null;
 
     /**
      * Current Tag object
-     *
-     * @var Mage_Tag_Model_Tag|null
      */
-    protected $_tagInfo;
+    protected ?Mage_Tag_Model_Tag $_tagInfo = null;
 
     /**
      * Initialize block
@@ -38,10 +34,8 @@ class Mage_Tag_Block_Customer_View extends Mage_Catalog_Block_Product_Abstract
 
     /**
      * Retrieve current Tag object
-     *
-     * @return Mage_Tag_Model_Tag
      */
-    public function getTagInfo()
+    public function getTagInfo(): Mage_Tag_Model_Tag
     {
         $this->_tagInfo ??= Mage::getModel('tag/tag')
             ->load($this->getTagId());
@@ -89,30 +83,24 @@ class Mage_Tag_Block_Customer_View extends Mage_Catalog_Block_Product_Abstract
 
     /**
      * Retrieve Toolbar block HTML
-     *
-     * @return string
      */
-    public function getToolbarHtml()
+    public function getToolbarHtml(): string
     {
         return $this->getChildHtml('toolbar');
     }
 
     /**
      * Retrieve Current Mode
-     *
-     * @return string
      */
-    public function getMode()
+    public function getMode(): string
     {
         return $this->getChild('toolbar')->getCurrentMode();
     }
 
     /**
      * Retrieve Tagged product(s) collection
-     *
-     * @return Mage_Tag_Model_Resource_Product_Collection
      */
-    protected function _getCollection()
+    protected function _getCollection(): Mage_Tag_Model_Resource_Product_Collection
     {
         $this->_collection ??= Mage::getModel('tag/tag')
             ->getEntityCollection()

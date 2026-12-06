@@ -17,38 +17,28 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
 {
     /**
      * Category table
-     *
-     * @var string
      */
-    protected $_categoryTable;
+    protected ?string $_categoryTable = null;
 
     /**
      * Category product table
-     *
-     * @var string
      */
-    protected $_categoryProductTable;
+    protected ?string $_categoryProductTable = null;
 
     /**
      * Product website table
-     *
-     * @var string
      */
-    protected $_productWebsiteTable;
+    protected ?string $_productWebsiteTable = null;
 
     /**
      * Store table
-     *
-     * @var string
      */
-    protected $_storeTable;
+    protected ?string $_storeTable = null;
 
     /**
      * Group table
-     *
-     * @var string
      */
-    protected $_groupTable;
+    protected ?string $_groupTable = null;
 
     /**
      * Array of info about stores
@@ -971,7 +961,7 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
      *
      * @return string temporary table name
      */
-    protected function _prepareEnabledProductsVisibility(int $websiteId, int $storeId)
+    protected function _prepareEnabledProductsVisibility(int $websiteId, int $storeId): string
     {
         $statusAttribute = Mage::getSingleton('eav/config')->getAttribute(Mage_Catalog_Model_Product::ENTITY, 'status');
         $visibilityAttribute = Mage::getSingleton('eav/config')
@@ -1037,10 +1027,8 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
 
     /**
      * Retrieve temporary table of category enabled products
-     *
-     * @return string
      */
-    protected function _getEnabledProductsTemporaryTable()
+    protected function _getEnabledProductsTemporaryTable(): string
     {
         if ($this->useIdxTable()) {
             return $this->getTable('catalog/category_product_enabled_indexer_idx');
@@ -1090,7 +1078,7 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
     /**
      * @return string temporary table name
      */
-    protected function _prepareAnchorCategories(int $storeId, string $rootPath)
+    protected function _prepareAnchorCategories(int $storeId, string $rootPath): string
     {
         $isAnchorAttribute = Mage::getSingleton('eav/config')
             ->getAttribute(Mage_Catalog_Model_Category::ENTITY, 'is_anchor');
@@ -1135,10 +1123,8 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
 
     /**
      * Retrieve temporary table of anchor categories
-     *
-     * @return string
      */
-    protected function _getAnchorCategoriesTemporaryTable()
+    protected function _getAnchorCategoriesTemporaryTable(): string
     {
         if ($this->useIdxTable()) {
             return $this->getTable('catalog/category_anchor_indexer_idx');
@@ -1148,10 +1134,8 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
 
     /**
      * Retrieve temporary table of anchor categories products
-     *
-     * @return string
      */
-    protected function _getAnchorCategoriesProductsTemporaryTable()
+    protected function _getAnchorCategoriesProductsTemporaryTable(): string
     {
         if ($this->useIdxTable()) {
             return $this->getTable('catalog/category_anchor_products_indexer_idx');
@@ -1161,11 +1145,9 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
 
     /**
      * Retrieve temporary decimal index table name
-     *
-     * @return string
      */
     #[\Override]
-    public function getIdxTable(?string $table = null)
+    public function getIdxTable(?string $table = null): string
     {
         if ($this->useIdxTable()) {
             return $this->getTable('catalog/category_product_indexer_idx');

@@ -27,10 +27,9 @@ class Mage_Checkout_Model_Api_Resource_Customer extends Mage_Checkout_Model_Api_
     public const string MODE_GUEST    = Mage_Checkout_Model_Type_Onepage::METHOD_GUEST;
 
     /**
-     * @param int $customerId
      * @throws Mage_Api_Exception
      */
-    protected function _getCustomer($customerId): Mage_Customer_Model_Customer
+    protected function _getCustomer(int $customerId): Mage_Customer_Model_Customer
     {
         /** @var Mage_Customer_Model_Customer $customer */
         $customer = Mage::getModel('customer/customer')
@@ -44,10 +43,8 @@ class Mage_Checkout_Model_Api_Resource_Customer extends Mage_Checkout_Model_Api_
 
     /**
      * Get customer address by identifier
-     *
-     * @param   int $addressId
      */
-    protected function _getCustomerAddress($addressId): Mage_Customer_Model_Address
+    protected function _getCustomerAddress(int $addressId): Mage_Customer_Model_Address
     {
         $address = Mage::getModel('customer/address')->load((int) $addressId);
         if (is_null($address->getId())) {

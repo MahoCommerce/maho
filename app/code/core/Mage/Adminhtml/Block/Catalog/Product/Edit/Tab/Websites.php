@@ -83,9 +83,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Websites extends Mage_Adminh
      * Retrieve store name by its ID
      *
      * @param int $storeId
-     * @return null|string
      */
-    public function getStoreName($storeId)
+    public function getStoreName($storeId): ?string
     {
         return Mage::app()->getStore($storeId)->getName();
     }

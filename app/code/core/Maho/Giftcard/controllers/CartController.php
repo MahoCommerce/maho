@@ -260,10 +260,8 @@ class Maho_Giftcard_CartController extends Mage_Core_Controller_Front_Action
 
     /**
      * Get quote
-     *
-     * @return Mage_Sales_Model_Quote
      */
-    protected function _getQuote()
+    protected function _getQuote(): Mage_Sales_Model_Quote
     {
         return Mage::getSingleton('checkout/session')->getQuote();
     }

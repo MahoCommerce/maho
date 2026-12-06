@@ -10,5 +10,5 @@ declare(strict_types=1);
 class Maho_ShippingBridge_Helper_Data extends Mage_Core_Helper_Abstract
 {
     #[\Override]
-    protected $_moduleName = 'Maho_ShippingBridge';
+    protected ?string $_moduleName = 'Maho_ShippingBridge';
 }

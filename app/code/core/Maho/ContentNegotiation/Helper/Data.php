@@ -25,7 +25,7 @@ class Maho_ContentNegotiation_Helper_Data extends Mage_Core_Helper_Abstract
     public const string ROOT_FILE = 'index.md';
 
     #[\Override]
-    protected $_moduleName = 'Maho_ContentNegotiation';
+    protected ?string $_moduleName = 'Maho_ContentNegotiation';
 
     private bool $suffixStripped = false;
 

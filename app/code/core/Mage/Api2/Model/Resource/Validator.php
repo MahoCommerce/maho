@@ -26,10 +26,8 @@ abstract class Mage_Api2_Model_Resource_Validator
 {
     /**
      * Array of validation failure errors.
-     *
-     * @var array
      */
-    protected $_errors = [];
+    protected array $_errors = [];
 
     /**
      * Set an array of errors
@@ -42,10 +40,8 @@ abstract class Mage_Api2_Model_Resource_Validator
 
     /**
      * Add errors
-     *
-     * @param array $errors
      */
-    protected function _addErrors($errors): Mage_Api2_Model_Resource_Validator
+    protected function _addErrors(array $errors): Mage_Api2_Model_Resource_Validator
     {
         foreach ($errors as $error) {
             $this->_addError($error);
@@ -55,10 +51,8 @@ abstract class Mage_Api2_Model_Resource_Validator
 
     /**
      * Add error
-     *
-     * @param string $error
      */
-    protected function _addError($error): Mage_Api2_Model_Resource_Validator
+    protected function _addError(string $error): Mage_Api2_Model_Resource_Validator
     {
         $this->_errors[] = $error;
         return $this;
@@ -71,10 +65,8 @@ abstract class Mage_Api2_Model_Resource_Validator
      *
      * If isValidData() was never called or if the most recent isValidData() call
      * returned true, then this method returns an empty array.
-     *
-     * @return array
      */
-    public function getErrors()
+    public function getErrors(): array
     {
         return $this->_errors;
     }

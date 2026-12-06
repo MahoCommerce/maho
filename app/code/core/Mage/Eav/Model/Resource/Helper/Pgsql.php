@@ -13,7 +13,7 @@ class Mage_Eav_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Help
      *
      * @var array<string, string>
      */
-    protected $_ddlColumnTypes = [
+    protected array $_ddlColumnTypes = [
         Maho\Db\Ddl\Table::TYPE_BOOLEAN       => 'boolean',
         Maho\Db\Ddl\Table::TYPE_SMALLINT      => 'smallint',
         Maho\Db\Ddl\Table::TYPE_INTEGER       => 'integer',
@@ -31,23 +31,16 @@ class Mage_Eav_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Help
 
     /**
      * Returns columns for select
-     *
-     * @param string $tableAlias
-     * @param string $eavType
      */
-    public function attributeSelectFields($tableAlias, $eavType): string
+    public function attributeSelectFields(string $tableAlias, string $eavType): string
     {
         return '*';
     }
 
     /**
      * Prepares value fields for unions depend on type
-     *
-     * @param string $value
-     * @param string $eavType
-     * @return string
      */
-    public function prepareEavAttributeValue($value, $eavType)
+    public function prepareEavAttributeValue(string $value, string $eavType): string
     {
         return $value;
     }
@@ -59,10 +52,8 @@ class Mage_Eav_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Help
      * For EAV queries where we GROUP BY entity_id and attribute_id, columns from
      * LEFT JOINed tables (like t_d.value, t_s.value) need to be wrapped in MAX()
      * to satisfy PostgreSQL's strict GROUP BY requirements.
-     *
-     * @param string|Maho\Db\Expr $value
      */
-    public function wrapForGroupBy($value): \Maho\Db\Expr
+    public function wrapForGroupBy(string|Maho\Db\Expr $value): \Maho\Db\Expr
     {
         return new Maho\Db\Expr("MAX($value)");
     }
@@ -96,10 +87,8 @@ class Mage_Eav_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Help
      * In PostgreSQL, CAST('' AS INTEGER) fails with "invalid input syntax",
      * unlike MySQL which returns 0. Use NULLIF to handle empty strings,
      * and COALESCE to return 0 for NULL/empty values.
-     *
-     * @param string|Maho\Db\Expr $expression
      */
-    public function getCastToIntExpression($expression): \Maho\Db\Expr
+    public function getCastToIntExpression(string|Maho\Db\Expr $expression): \Maho\Db\Expr
     {
         // NULLIF converts empty strings to NULL, then COALESCE returns 0 for NULL
         // The TRIM ensures we also handle whitespace-only strings

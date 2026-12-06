@@ -18,11 +18,9 @@ class Mage_Reports_Model_Product_Index_Viewed extends Mage_Reports_Model_Product
 {
     /**
      * Cache key name for Count of product index
-     *
-     * @var string
      */
     #[\Override]
-    protected $_countCacheKey   = 'product_index_viewed_count';
+    protected ?string $_countCacheKey   = 'product_index_viewed_count';
 
     /**
      * Initialize resource model

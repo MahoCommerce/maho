@@ -15,7 +15,7 @@ class Mage_Eav_Helper_Data extends Mage_Core_Helper_Abstract
     public const string XML_PATH_VALIDATOR_DATA_INPUT_TYPES = 'general/validator_data/input_types';
 
     #[\Override]
-    protected $_moduleName = 'Mage_Eav';
+    protected ?string $_moduleName = 'Mage_Eav';
 
     /**
      * @var array<string, array<string, list<string>>>
@@ -72,7 +72,7 @@ class Mage_Eav_Helper_Data extends Mage_Core_Helper_Abstract
      * @param string $entityTypeCode
      * @return list<array{value: string, label: string}>
      */
-    public function getFrontendClasses($entityTypeCode): array
+    public function getFrontendClasses(?string $entityTypeCode): array
     {
         $_defaultClasses = $this->_getDefaultFrontendClasses();
         if (isset($this->_entityTypeFrontendClasses[$entityTypeCode])) {
@@ -104,7 +104,7 @@ class Mage_Eav_Helper_Data extends Mage_Core_Helper_Abstract
      * @param string $entityTypeCode
      * @return array<string, list<string>> The locked fields by attribute code
      */
-    public function getAttributeLockedFields($entityTypeCode)
+    public function getAttributeLockedFields(?string $entityTypeCode): array
     {
         if (!$entityTypeCode) {
             return [];

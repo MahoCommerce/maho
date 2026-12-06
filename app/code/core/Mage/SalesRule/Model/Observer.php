@@ -185,7 +185,7 @@ class Mage_SalesRule_Model_Observer
      * @param string $attributeCode
      * @return $this
      */
-    protected function _checkSalesRulesAvailability($attributeCode): static
+    protected function _checkSalesRulesAvailability(?string $attributeCode): static
     {
         /** @var Mage_SalesRule_Model_Resource_Rule_Collection $collection */
         $collection = Mage::getResourceModel('salesrule/rule_collection')
@@ -218,7 +218,7 @@ class Mage_SalesRule_Model_Observer
      * @param Mage_Rule_Model_Condition_Combine $combine
      * @param string $attributeCode
      */
-    protected function _removeAttributeFromConditions($combine, $attributeCode): void
+    protected function _removeAttributeFromConditions(\Mage_Rule_Model_Condition_Combine|\Mage_Rule_Model_Action_Collection $combine, ?string $attributeCode): void
     {
         $conditions = $combine->getConditions();
         foreach ($conditions as $conditionId => $condition) {

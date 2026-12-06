@@ -23,20 +23,16 @@ class Mage_Api_Model_Wsdl_Config extends Mage_Api_Model_Wsdl_Config_Base
 
     /**
      * Return wsdl content
-     *
-     * @return string|bool
      */
-    public function getWsdlContent()
+    public function getWsdlContent(): string|bool
     {
         return $this->_xml->asXML();
     }
 
     /**
      * Return namespaces with their prefix
-     *
-     * @return array
      */
-    public static function getNamespacesPrefix()
+    public static function getNamespacesPrefix(): array
     {
         if (is_null(self::$_namespacesPrefix)) {
             self::$_namespacesPrefix = [];

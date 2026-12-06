@@ -22,7 +22,7 @@ class Mage_Cms_Model_Attribute extends Mage_Eav_Model_Entity_Attribute
     public const array RESERVED_CODES = ['stores', 'store_id', 'form_key', 'back'];
 
     #[\Override]
-    protected $_eventPrefix = 'cms_page_attribute';
+    protected string $_eventPrefix = 'cms_page_attribute';
 
     /**
      * Every page uses the default set, whose groups give the order and the titles of the fields.

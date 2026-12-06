@@ -50,11 +50,9 @@ class Mage_Weee_Model_Resource_Attribute_Backend_Weee_Tax extends Mage_Core_Mode
     /**
      * Delete product data
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
      * @return $this
      */
-    public function deleteProductData($product, $attribute): static
+    public function deleteProductData(Mage_Catalog_Model_Product $product, Mage_Eav_Model_Entity_Attribute_Abstract $attribute): static
     {
         $where = [
             'entity_id = ?'    => (int) $product->getId(),

@@ -72,10 +72,8 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Decimal extends Mage_Core_Model_R
     /**
      * Retrieve clean select with joined index table
      * Joined table has index
-     *
-     * @return Maho\Db\Select
      */
-    protected function _getSelect(Mage_Catalog_Model_Layer_Filter_Decimal $filter)
+    protected function _getSelect(Mage_Catalog_Model_Layer_Filter_Decimal $filter): Maho\Db\Select
     {
         $collection = $filter->getLayer()->getProductCollection();
 

@@ -36,7 +36,7 @@ abstract class Mage_Rule_Model_Resource_Rule_Collection_Abstract extends Mage_Co
      *
      * @var array<string, AssociatedEntityInfo>
      */
-    protected $_associatedEntitiesMap = [];
+    protected array $_associatedEntitiesMap = [];
 
     /**
      * Add website ids to rules data
@@ -96,7 +96,7 @@ abstract class Mage_Rule_Model_Resource_Rule_Collection_Abstract extends Mage_Co
     /**
      * Provide support for website id filter
      *
-     * @param string|list<string> $field
+     * @param list<string>|string|null $field
      * @param int|string|SqlCondition|null $condition
      *
      * @return $this

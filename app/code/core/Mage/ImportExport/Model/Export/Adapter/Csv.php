@@ -18,27 +18,21 @@ class Mage_ImportExport_Model_Export_Adapter_Csv extends Mage_ImportExport_Model
 
     /**
      * Field delimiter.
-     *
-     * @var string
      */
     #[\Override]
-    protected $_delimiter = ',';
+    protected ?string $_delimiter = ',';
 
     /**
      * Field enclosure character.
-     *
-     * @var string
      */
     #[\Override]
-    protected $_enclosure = '"';
+    protected ?string $_enclosure = '"';
 
     /**
      * Field escape character.
-     *
-     * @var string
      */
     #[\Override]
-    protected $_escape = '\\';
+    protected ?string $_escape = '\\';
 
     /**
      * Source file handler.

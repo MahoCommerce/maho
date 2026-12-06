@@ -23,7 +23,7 @@ class Date extends AbstractElement
     /**
      * @var DateTimeInterface|string
      */
-    protected $_value;
+    protected DateTimeInterface|string|null $_value = null;
 
     /**
      * Date constructor.
@@ -143,10 +143,8 @@ class Date extends AbstractElement
 
     /**
      * Get value instance, if any
-     *
-     * @return DateTimeInterface|string|null
      */
-    public function getValueInstance()
+    public function getValueInstance(): DateTimeInterface|string|null
     {
         if (empty($this->_value)) {
             return null;

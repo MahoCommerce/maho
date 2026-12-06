@@ -47,34 +47,22 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Toolbar_Add extends Mage_Adminhtml_
         return parent::_prepareLayout();
     }
 
-    /**
-     * @return string
-     */
-    protected function _getHeader()
+    protected function _getHeader(): string
     {
         return Mage::helper('eav')->__('Add New Attribute Set');
     }
 
-    /**
-     * @return string
-     */
-    protected function getSaveButtonHtml()
+    protected function getSaveButtonHtml(): string
     {
         return $this->getChildHtml('save_button');
     }
 
-    /**
-     * @return string
-     */
-    protected function getBackButtonHtml()
+    protected function getBackButtonHtml(): string
     {
         return $this->getChildHtml('back_button');
     }
 
-    /**
-     * @return string
-     */
-    protected function getFormHtml()
+    protected function getFormHtml(): string
     {
         return $this->getChildHtml('setForm');
     }

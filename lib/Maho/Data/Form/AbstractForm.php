@@ -27,17 +27,15 @@ abstract class AbstractForm extends \Maho\DataObject
 {
     /**
      * Form level elements collection
-     *
-     * @var Collection|null
      */
-    protected $_elements;
+    protected ?Collection $_elements = null;
 
     /**
      * Element type classes
      *
      * @var array<string, string>
      */
-    protected $_types = [];
+    protected array $_types = [];
 
     /**
      * @param ElementConfig $attributes
@@ -48,20 +46,15 @@ abstract class AbstractForm extends \Maho\DataObject
     }
 
     /**
-     * @param string $type
-     * @param string $className
      * @return $this
      */
-    public function addType($type, $className): static
+    public function addType(string $type, string $className): static
     {
         $this->_types[$type] = $className;
         return $this;
     }
 
-    /**
-     * @return Collection
-     */
-    public function getElements()
+    public function getElements(): Collection
     {
         if (empty($this->_elements)) {
             $this->_elements = new Collection($this);
@@ -146,11 +139,9 @@ abstract class AbstractForm extends \Maho\DataObject
     }
 
     /**
-     * @param string $elementId
      * @param ElementConfig $config
-     * @param bool|string|null $after
      */
-    public function addFieldset($elementId, $config, $after = false): Element\Fieldset
+    public function addFieldset(string $elementId, $config, bool|string|null $after = false): Element\Fieldset
     {
         $element = new Element\Fieldset($config);
         $element->setId($elementId);
@@ -159,10 +150,9 @@ abstract class AbstractForm extends \Maho\DataObject
     }
 
     /**
-     * @param string $elementId
      * @param ElementConfig $config
      */
-    public function addColumn($elementId, $config): Element\Column
+    public function addColumn(string $elementId, $config): Element\Column
     {
         $element = new Element\Column($config);
         $element->setForm($this)
@@ -176,7 +166,7 @@ abstract class AbstractForm extends \Maho\DataObject
      * @return array{config: mixed, formElements: list<array<array-key, mixed>>}
      */
     #[\Override]
-    public function __toArray(array $arrAttributes = [])
+    public function __toArray(array $arrAttributes = []): array
     {
         $res = [];
         $res['config']  = $this->getData();

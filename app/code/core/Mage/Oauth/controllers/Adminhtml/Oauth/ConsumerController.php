@@ -257,10 +257,8 @@ class Mage_Oauth_Adminhtml_Oauth_ConsumerController extends Mage_Adminhtml_Contr
 
     /**
      * Get form data
-     *
-     * @return array
      */
-    protected function _getFormData()
+    protected function _getFormData(): array
     {
         return $this->_getSession()->getData('consumer_data', true);
     }
@@ -268,10 +266,9 @@ class Mage_Oauth_Adminhtml_Oauth_ConsumerController extends Mage_Adminhtml_Contr
     /**
      * Set form data
      *
-     * @param array $data
      * @return $this
      */
-    protected function _setFormData($data): static
+    protected function _setFormData(array $data): static
     {
         $this->_getSession()->setData('consumer_data', $data);
         return $this;

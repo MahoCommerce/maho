@@ -39,7 +39,7 @@ class Mage_Eav_Model_Attribute_Data_Multiline extends Mage_Eav_Model_Attribute_D
      * @return true|list<string>
      */
     #[\Override]
-    public function validateValue($value)
+    public function validateValue($value): true|array
     {
         $errors     = [];
         $attribute  = $this->getAttribute();

@@ -12,19 +12,15 @@ class Mage_Adminhtml_Block_Report_Product_Viewed_Grid extends Mage_Adminhtml_Blo
 {
     /**
      * Column for grid to be grouped by
-     *
-     * @var string|null
      */
     #[\Override]
-    protected $_columnGroupBy = 'period';
+    protected ?string $_columnGroupBy = 'period';
 
     /**
      * Grid resource collection name
-     *
-     * @var string
      */
     #[\Override]
-    protected $_resourceCollectionName  = 'reports/report_product_viewed_collection';
+    protected string $_resourceCollectionName  = 'reports/report_product_viewed_collection';
 
     /**
      * Init grid parameters
@@ -41,7 +37,7 @@ class Mage_Adminhtml_Block_Report_Product_Viewed_Grid extends Mage_Adminhtml_Blo
      * @return $this
      */
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('period', [
             'header'        => Mage::helper('adminhtml')->__('Period'),

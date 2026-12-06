@@ -13,38 +13,25 @@
  */
 class Mage_Sales_Model_Resource_Order extends Mage_Sales_Model_Resource_Order_Abstract
 {
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_eventPrefix                  = 'sales_order_resource';
+    protected string $_eventPrefix                  = 'sales_order_resource';
 
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_eventObject                  = 'resource';
+    protected string $_eventObject                  = 'resource';
 
     /**
      * Is grid
-     *
-     * @var boolean
      */
     #[\Override]
-    protected $_grid                         = true;
+    protected bool $_grid                         = true;
 
-    /**
-     * @var bool
-     */
     #[\Override]
-    protected $_useIncrementId               = true;
+    protected bool $_useIncrementId               = true;
 
     /**
      * Entity code for increment id
-     *
-     * @var string
      */
-    protected $_entityCodeForIncrementId     = 'order';
+    protected string $_entityCodeForIncrementId     = 'order';
 
     #[\Override]
     protected function _construct(): void

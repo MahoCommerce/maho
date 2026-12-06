@@ -19,10 +19,8 @@ class Mage_Catalog_Helper_Category_Url_Rewrite extends Mage_Core_Helper_Abstract
 
     /**
      * Resource instance
-     *
-     * @var Mage_Core_Model_Resource
      */
-    protected $_resource;
+    protected ?Mage_Core_Model_Resource $_resource = null;
 
     /**
      * Initialize resource and connection instances

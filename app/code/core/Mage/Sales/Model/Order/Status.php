@@ -83,9 +83,8 @@ class Mage_Sales_Model_Order_Status extends Mage_Core_Model_Abstract
      * Get status label by store
      *
      * @param mixed $store
-     * @return string
      */
-    public function getStoreLabel($store = null)
+    public function getStoreLabel($store = null): string
     {
         $store = Mage::app()->getStore($store);
         if (!$store->isAdmin()) {

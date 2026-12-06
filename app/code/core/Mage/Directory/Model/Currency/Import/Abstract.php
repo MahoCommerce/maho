@@ -20,7 +20,7 @@ abstract class Mage_Directory_Model_Currency_Import_Abstract
     /**
      * @var list<string>
      */
-    protected $_messages = [];
+    protected array $_messages = [];
 
     /**
      * Retrieve currency codes
@@ -56,10 +56,10 @@ abstract class Mage_Directory_Model_Currency_Import_Abstract
      *
      * @param   array<string, array<string, float|null>> $rates
      */
-    protected function _saveRates($rates): Mage_Directory_Model_Currency_Import_Abstract
+    protected function _saveRates(array $rates): Mage_Directory_Model_Currency_Import_Abstract
     {
         // An empty answer from a service is not an error, but saveRates() rejects an empty set
-        if (!is_array($rates) || !$rates) {
+        if (!$rates) {
             return $this;
         }
 
@@ -102,11 +102,7 @@ abstract class Mage_Directory_Model_Currency_Import_Abstract
         return $data;
     }
 
-    /**
-     * @param float $number
-     * @return float
-     */
-    protected function _numberFormat($number)
+    protected function _numberFormat(float $number): float
     {
         return $number;
     }
@@ -114,7 +110,7 @@ abstract class Mage_Directory_Model_Currency_Import_Abstract
     /**
      * @return list<string>
      */
-    public function getMessages()
+    public function getMessages(): array
     {
         return $this->_messages;
     }

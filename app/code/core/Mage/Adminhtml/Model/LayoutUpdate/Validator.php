@@ -22,10 +22,8 @@ class Mage_Adminhtml_Model_LayoutUpdate_Validator
 
     /**
      * The Varien SimpleXml object
-     *
-     * @var \Maho\Simplexml\Element
      */
-    protected $_value;
+    protected ?\Maho\Simplexml\Element $_value = null;
 
     /**
      * XPath expression for checking layout update
@@ -41,10 +39,7 @@ class Mage_Adminhtml_Model_LayoutUpdate_Validator
      */
     protected array $_disallowedBlock = [];
 
-    /**
-     * @var Mage_Core_Model_Layout_Validator
-     */
-    protected $_validator;
+    protected ?Mage_Core_Model_Layout_Validator $_validator = null;
 
     /**
      * Protected expressions
@@ -83,9 +78,8 @@ class Mage_Adminhtml_Model_LayoutUpdate_Validator
      *
      * @throws Exception            Throw exception when xml object is not
      *                              instance of \Maho\Simplexml\Element
-     * @param \Maho\Simplexml\Element|string $value
      */
-    public function isValid($value): bool
+    public function isValid(\Maho\Simplexml\Element|string $value): bool
     {
         return $this->_validator->isValid($value);
     }

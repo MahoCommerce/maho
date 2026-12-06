@@ -18,10 +18,8 @@ class Mage_Catalog_Model_Template_Filter extends \Maho\Filter\Template
 {
     /**
      * Use absolute links flag
-     *
-     * @var bool
      */
-    protected $_useAbsoluteLinks = false;
+    protected bool $_useAbsoluteLinks = false;
 
     /**
      * Set use absolute links flag

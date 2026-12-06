@@ -84,66 +84,48 @@ class Mage_Core_Model_App
 
     /**
      * Application store object
-     *
-     * @var Mage_Core_Model_Store|null
      */
-    protected $_store;
+    protected ?Mage_Core_Model_Store $_store = null;
 
     /**
      * Application website object
-     *
-     * @var Mage_Core_Model_Website|null
      */
-    protected $_website;
+    protected ?Mage_Core_Model_Website $_website = null;
 
     /**
      * Application location object
-     *
-     * @var Mage_Core_Model_Locale
      */
-    protected $_locale;
+    protected ?Mage_Core_Model_Locale $_locale = null;
 
     /**
      * Application translate object
-     *
-     * @var Mage_Core_Model_Translate
      */
-    protected $_translator;
+    protected ?Mage_Core_Model_Translate $_translator = null;
 
     /**
      * Application design package object
-     *
-     * @var Mage_Core_Model_Design_Package
      */
-    protected $_design;
+    protected ?Mage_Core_Model_Design_Package $_design = null;
 
     /**
      * Application layout object
-     *
-     * @var Mage_Core_Model_Layout
      */
-    protected $_layout;
+    protected ?Mage_Core_Model_Layout $_layout = null;
 
     /**
      * Application configuration object
-     *
-     * @var Mage_Core_Model_Config
      */
-    protected $_config;
+    protected ?Mage_Core_Model_Config $_config = null;
 
     /**
      * Application front controller
-     *
-     * @var Mage_Core_Controller_Varien_Front
      */
-    protected $_frontController;
+    protected ?Mage_Core_Controller_Varien_Front $_frontController = null;
 
     /**
      * Cache object
-     *
-     * @var Mage_Core_Model_Cache
      */
-    protected $_cache;
+    protected ?Mage_Core_Model_Cache $_cache = null;
 
     /**
      * Websites cache
@@ -164,19 +146,14 @@ class Mage_Core_Model_App
      *
      * @var Mage_Core_Model_Store[]
      */
-    protected $_stores = [];
+    protected array $_stores = [];
 
     /**
      * is a single store mode
-     *
-     * @var bool
      */
-    protected $_isSingleStore;
+    protected ?bool $_isSingleStore = null;
 
-    /**
-     * @var bool
-     */
-    protected $_isSingleStoreAllowed = true;
+    protected bool $_isSingleStoreAllowed = true;
 
     /**
      * Default store code
@@ -187,17 +164,13 @@ class Mage_Core_Model_App
 
     /**
      * Request object
-     *
-     * @var Mage_Core_Controller_Request_Http|null
      */
-    protected $_request;
+    protected ?Mage_Core_Controller_Request_Http $_request = null;
 
     /**
      * Response object
-     *
-     * @var Mage_Core_Controller_Response_Http|null
      */
-    protected $_response;
+    protected ?Mage_Core_Controller_Response_Http $_response = null;
 
     /**
      * Events cache
@@ -208,24 +181,18 @@ class Mage_Core_Model_App
 
     /**
      * Update process run flag
-     *
-     * @var bool
      */
-    protected $_updateMode = false;
+    protected bool $_updateMode = false;
 
     /**
      * Cache locked flag
-     *
-     * @var null|bool
      */
-    protected $_isCacheLocked = null;
+    protected ?bool $_isCacheLocked = null;
 
     /**
      * Flag for Maho installation status
-     *
-     * @var null|bool
      */
-    protected $_isInstalled = null;
+    protected ?bool $_isInstalled = null;
 
     /**
      * Whether the declarative schema declares changes the database lacks
@@ -786,11 +753,8 @@ class Mage_Core_Model_App
 
     /**
      * Retrieve store code or null by store group
-     *
-     * @param int $group
-     * @return string|null
      */
-    protected function _getStoreByGroup($group)
+    protected function _getStoreByGroup(int $group): ?string
     {
         if (!isset($this->_groups[$group])) {
             return null;
@@ -805,9 +769,8 @@ class Mage_Core_Model_App
      * Retrieve store code or null by website
      *
      * @param int|string $website
-     * @return string|null
      */
-    protected function _getStoreByWebsite($website)
+    protected function _getStoreByWebsite(int|string|null $website): ?string
     {
         if (!isset($this->_websites[$website])) {
             return null;
@@ -821,10 +784,9 @@ class Mage_Core_Model_App
     /**
      * Set current default store
      *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      * @return $this
      */
-    public function setCurrentStore($store): static
+    public function setCurrentStore(string|bool|int|Mage_Core_Model_Store|null $store): static
     {
         $this->_currentStore = $store;
         return $this;
@@ -896,10 +858,9 @@ class Mage_Core_Model_App
     /**
      * Loading application area
      *
-     * @param   string $code
      * @return  $this
      */
-    public function loadArea($code): static
+    public function loadArea(string $code): static
     {
         $this->getArea($code)->load();
         return $this;
@@ -918,11 +879,8 @@ class Mage_Core_Model_App
 
     /**
      * Retrieve application area
-     *
-     * @param   string $code
-     * @return  Mage_Core_Model_App_Area
      */
-    public function getArea($code)
+    public function getArea(string $code): Mage_Core_Model_App_Area
     {
         $this->_areas[$code] ??= new Mage_Core_Model_App_Area($code, $this);
         return $this->_areas[$code];
@@ -933,9 +891,8 @@ class Mage_Core_Model_App
      *
      * @param null|string|bool|int|Mage_Core_Model_Store $id
      * @throws Mage_Core_Model_Store_Exception
-     * @return Mage_Core_Model_Store|null
      */
-    public function getStore($id = null)
+    public function getStore($id = null): ?Mage_Core_Model_Store
     {
         $this->_isInstalled ??= Mage::isInstalled();
 
@@ -997,10 +954,7 @@ class Mage_Core_Model_App
         return $stores;
     }
 
-    /**
-     * @return Mage_Core_Model_Store
-     */
-    protected function _getDefaultStore()
+    protected function _getDefaultStore(): Mage_Core_Model_Store
     {
         if (empty($this->_store)) {
             $this->_store = Mage::getModel('core/store')
@@ -1012,10 +966,8 @@ class Mage_Core_Model_App
 
     /**
      * Retrieve default store for default group and website
-     *
-     * @return Mage_Core_Model_Store|null
      */
-    public function getDefaultStoreView()
+    public function getDefaultStoreView(): ?Mage_Core_Model_Store
     {
         foreach ($this->getWebsites() as $website) {
             if ($website->getIsDefault()) {
@@ -1122,10 +1074,8 @@ class Mage_Core_Model_App
 
     /**
      * Retrieve application locale object
-     *
-     * @return Mage_Core_Model_Locale
      */
-    public function getLocale()
+    public function getLocale(): Mage_Core_Model_Locale
     {
         if (!$this->_locale) {
             $this->_locale = Mage::getSingleton('core/locale');
@@ -1135,10 +1085,8 @@ class Mage_Core_Model_App
 
     /**
      * Retrieve layout object
-     *
-     * @return Mage_Core_Model_Layout
      */
-    public function getLayout()
+    public function getLayout(): Mage_Core_Model_Layout
     {
         if (!$this->_layout) {
             if ($this->getFrontController()->getAction()) {
@@ -1152,10 +1100,8 @@ class Mage_Core_Model_App
 
     /**
      * Retrieve translate object
-     *
-     * @return Mage_Core_Model_Translate
      */
-    public function getTranslator()
+    public function getTranslator(): Mage_Core_Model_Translate
     {
         if (!$this->_translator) {
             $this->_translator = Mage::getSingleton('core/translate');
@@ -1251,10 +1197,9 @@ class Mage_Core_Model_App
     /**
      * Remove cache
      *
-     * @param   string $id
      * @return  $this
      */
-    public function removeCache($id): static
+    public function removeCache(string $id): static
     {
         $this->_cache->remove($id);
         return $this;
@@ -1357,10 +1302,8 @@ class Mage_Core_Model_App
 
     /**
      * Retrieve response object
-     *
-     * @return Mage_Core_Controller_Response_Http
      */
-    public function getResponse()
+    public function getResponse(): Mage_Core_Controller_Response_Http
     {
         if (empty($this->_response)) {
             $this->_response = new Mage_Core_Controller_Response_Http();
@@ -1385,7 +1328,7 @@ class Mage_Core_Model_App
      * @param string $area
      * @return $this
      */
-    public function addEventArea($area): static
+    public function addEventArea(?string $area): static
     {
         $this->_events[$area] ??= [];
         return $this;
@@ -1487,13 +1430,10 @@ class Mage_Core_Model_App
      * Performs non-existent observer method calls protection
      *
      * @param object $object
-     * @param string $method
-     * @param \Maho\Event\Observer $observer
-     * @param string $observerName
      * @return $this
      * @throws Mage_Core_Exception
      */
-    protected function _callObserverMethod($object, $method, $observer, $observerName = 'undefined'): static
+    protected function _callObserverMethod(object|false $object, string $method, \Maho\Event\Observer $observer, string $observerName = 'undefined'): static
     {
         if (is_object($object) && method_exists($object, $method)) {
             $object->$method($observer);
@@ -1562,19 +1502,15 @@ class Mage_Core_Model_App
         $this->_updateMode = $value;
     }
 
-    /**
-     * @return bool
-     */
-    public function getUpdateMode()
+    public function getUpdateMode(): bool
     {
         return $this->_updateMode;
     }
 
     /**
-     * @param string $text
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function throwStoreException($text = ''): never
+    public function throwStoreException(string $text = ''): never
     {
         throw new Mage_Core_Model_Store_Exception($text);
     }
@@ -1642,10 +1578,8 @@ class Mage_Core_Model_App
 
     /**
      *  Unset website by id from app cache
-     *
-     * @param null|bool|int|string|Mage_Core_Model_Website $id
      */
-    public function clearWebsiteCache($id = null): void
+    public function clearWebsiteCache(bool|int|string|Mage_Core_Model_Website|null $id = null): void
     {
         if (is_null($id)) {
             $id = $this->getStore()->getWebsiteId();

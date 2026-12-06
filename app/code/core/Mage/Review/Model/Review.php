@@ -19,11 +19,9 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
 {
     /**
      * Event prefix for observer
-     *
-     * @var string
      */
     #[\Override]
-    protected $_eventPrefix = 'review';
+    protected string $_eventPrefix = 'review';
 
     /**
      * Review entity codes
@@ -61,9 +59,8 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
      * @param int $entityPkValue
      * @param bool $approvedOnly
      * @param int $storeId
-     * @return string
      */
-    public function getTotalReviews($entityPkValue, $approvedOnly = false, $storeId = 0)
+    public function getTotalReviews($entityPkValue, $approvedOnly = false, $storeId = 0): string
     {
         return $this->getResource()->getTotalReviews($entityPkValue, $approvedOnly, $storeId);
     }
@@ -140,7 +137,7 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _afterDeleteCommit()
+    protected function _afterDeleteCommit(): static
     {
         $this->getResource()->afterDeleteCommit($this);
         return parent::_afterDeleteCommit();
@@ -149,10 +146,9 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
     /**
      * Append review summary to product collection
      *
-     * @param Mage_Catalog_Model_Resource_Product_Collection $collection
      * @return $this
      */
-    public function appendSummary($collection): static
+    public function appendSummary(Mage_Catalog_Model_Resource_Product_Collection $collection): static
     {
         $entityIds = [];
         foreach ($collection->getItems() as $item) {
@@ -189,7 +185,7 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    protected function _beforeDelete()
+    protected function _beforeDelete(): static
     {
         $this->_protectFromNonAdmin();
         return parent::_beforeDelete();

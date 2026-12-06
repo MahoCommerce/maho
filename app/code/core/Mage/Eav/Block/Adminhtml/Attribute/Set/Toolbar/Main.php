@@ -33,10 +33,7 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Toolbar_Main extends Mage_Adminhtml
         return parent::_prepareLayout();
     }
 
-    /**
-     * @return string
-     */
-    protected function getNewButtonHtml()
+    protected function getNewButtonHtml(): string
     {
         return $this->getChildHtml('addButton');
     }

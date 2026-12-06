@@ -21,7 +21,7 @@ class Collection
      *
      * @var array<string, Observer>
      */
-    protected $_observers;
+    protected ?array $_observers = null;
 
     /**
      * Initializes observers
@@ -43,10 +43,8 @@ class Collection
 
     /**
      * Returns observer by its name
-     *
-     * @return Observer
      */
-    public function getObserverByName(string $observerName)
+    public function getObserverByName(string $observerName): Observer
     {
         return $this->_observers[$observerName];
     }

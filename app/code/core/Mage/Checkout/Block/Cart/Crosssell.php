@@ -12,10 +12,8 @@ class Mage_Checkout_Block_Cart_Crosssell extends Mage_Catalog_Block_Product_Abst
 {
     /**
      * Items quantity will be capped to this value
-     *
-     * @var int
      */
-    protected $_maxItemCount = 4;
+    protected int $_maxItemCount = 4;
 
     /**
      * Get crosssell items
@@ -134,10 +132,8 @@ class Mage_Checkout_Block_Cart_Crosssell extends Mage_Catalog_Block_Product_Abst
 
     /**
      * Get crosssell products collection
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Link_Product_Collection
      */
-    protected function _getCollection()
+    protected function _getCollection(): Mage_Catalog_Model_Resource_Product_Link_Product_Collection
     {
         $collection = Mage::getModel('catalog/product_link')->useCrossSellLinks()
             ->getProductCollection()

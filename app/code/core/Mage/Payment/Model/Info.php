@@ -74,9 +74,8 @@ class Mage_Payment_Model_Info extends Mage_Core_Model_Abstract
      * Encrypt data
      *
      * @param   string $data
-     * @return  string
      */
-    public function encrypt($data)
+    public function encrypt($data): string
     {
         if ($data) {
             return Mage::helper('core')->encrypt($data);
@@ -88,9 +87,8 @@ class Mage_Payment_Model_Info extends Mage_Core_Model_Abstract
      * Decrypt data
      *
      * @param   string $data
-     * @return  string
      */
-    public function decrypt($data)
+    public function decrypt($data): string
     {
         if ($data) {
             return Mage::helper('core')->decrypt($data);
@@ -140,7 +138,7 @@ class Mage_Payment_Model_Info extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function unsAdditionalInformation(?string $key = null)
+    public function unsAdditionalInformation(?string $key = null): static
     {
         if ($key && isset($this->_additionalInformation[$key])) {
             unset($this->_additionalInformation[$key]);

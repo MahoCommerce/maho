@@ -86,10 +86,9 @@ class Mage_Api_Model_Server_Wsi_Handler extends Mage_Api_Model_Server_Handler_Ab
     /**
      * Return called class and method names
      *
-     * @param String $apiPath
      * @return array|void
      */
-    protected function _getResourceName($apiPath)
+    protected function _getResourceName(string $apiPath)
     {
         [$resourceName, $methodName] = explode('.', $apiPath);
 

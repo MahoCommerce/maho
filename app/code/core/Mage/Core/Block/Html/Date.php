@@ -72,10 +72,7 @@ class Mage_Core_Block_Html_Date extends Mage_Core_Block_Template
         return htmlspecialchars($this->getValue());
     }
 
-    /**
-     * @return string
-     */
-    public function getHtml()
+    public function getHtml(): string
     {
         return $this->toHtml();
     }

@@ -111,10 +111,9 @@ class Mage_Checkout_Block_Cart extends Mage_Checkout_Block_Cart_Abstract
      * Return HTML of checkout method (link, button etc.)
      *
      * @param string $name Block name in layout
-     * @return string
      * @throws Mage_Core_Exception
      */
-    public function getMethodHtml($name)
+    public function getMethodHtml($name): string
     {
         $block = $this->getLayout()->getBlock($name);
         if (!$block) {

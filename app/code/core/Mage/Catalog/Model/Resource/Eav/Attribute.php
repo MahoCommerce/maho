@@ -25,16 +25,10 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
 
     public const string XML_PATH_ALLOWED_HTML_TAGS = 'system/catalog/frontend/allowed_html_tags_list';
 
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_eventPrefix                     = 'catalog_entity_attribute';
-    /**
-     * @var string
-     */
+    protected string $_eventPrefix                     = 'catalog_entity_attribute';
     #[\Override]
-    protected $_eventObject                     = 'attribute';
+    protected string $_eventObject                     = 'attribute';
 
     /**
      * Array with labels
@@ -56,7 +50,7 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $this->setData('modulePrefix', self::MODULE_NAME);
         if (Mage::getModel('catalog/product')->isReservedAttribute($this)) {

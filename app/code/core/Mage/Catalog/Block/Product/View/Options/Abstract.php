@@ -12,17 +12,13 @@ abstract class Mage_Catalog_Block_Product_View_Options_Abstract extends Mage_Cor
 {
     /**
      * Product object
-     *
-     * @var Mage_Catalog_Model_Product
      */
-    protected $_product;
+    protected ?Mage_Catalog_Model_Product $_product = null;
 
     /**
      * Product option object
-     *
-     * @var Mage_Catalog_Model_Product_Option
      */
-    protected $_option;
+    protected ?Mage_Catalog_Model_Product_Option $_option = null;
 
     /**
      * Set Product object
@@ -128,9 +124,8 @@ abstract class Mage_Catalog_Block_Product_View_Options_Abstract extends Mage_Cor
      * @param float $price
      * @param bool $includingTax
      * @throws Mage_Core_Model_Store_Exception
-     * @return float
      */
-    public function getPrice($price, $includingTax = null)
+    public function getPrice($price, $includingTax = null): float
     {
         if (!is_null($includingTax)) {
             $price = Mage::helper('tax')->getPrice($this->getProduct(), $price, true);

@@ -10,11 +10,8 @@
 
 class Mage_Adminhtml_Block_System_Config_Form_Field_Export extends \Maho\Data\Form\Element\AbstractElement
 {
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getElementHtml()
+    public function getElementHtml(): string
     {
         $buttonBlock = $this->getForm()->getParent()->getLayout()->createBlock('adminhtml/widget_button');
 

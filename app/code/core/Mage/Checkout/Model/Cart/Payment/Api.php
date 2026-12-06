@@ -15,10 +15,8 @@ class Mage_Checkout_Model_Cart_Payment_Api extends Mage_Checkout_Model_Api_Resou
 {
     /**
      * Normalize payment data from SOAP (stdClass) or REST (array) into a plain array.
-     *
-     * @param array|object $data
      */
-    protected function _preparePaymentData($data): array
+    protected function _preparePaymentData(array|object $data): array
     {
         if (is_object($data)) {
             $data = get_object_vars($data);
@@ -36,11 +34,7 @@ class Mage_Checkout_Model_Cart_Payment_Api extends Mage_Checkout_Model_Api_Resou
         return $data;
     }
 
-    /**
-     * @param  Mage_Payment_Model_Method_Abstract $method
-     * @param  Mage_Sales_Model_Quote $quote
-     */
-    protected function _canUsePaymentMethod($method, $quote): bool
+    protected function _canUsePaymentMethod(Mage_Payment_Model_Method_Abstract $method, Mage_Sales_Model_Quote $quote): bool
     {
         if (!($method->isGateway() || $method->canUseInternal())) {
             return false;
@@ -68,10 +62,7 @@ class Mage_Checkout_Model_Cart_Payment_Api extends Mage_Checkout_Model_Api_Resou
         return true;
     }
 
-    /**
-     * @param Mage_Payment_Model_Method_Abstract $method
-     */
-    protected function _getPaymentMethodAvailableCcTypes($method): ?array
+    protected function _getPaymentMethodAvailableCcTypes(Mage_Payment_Model_Method_Abstract $method): ?array
     {
         $ccTypes = Mage::getSingleton('payment/config')->getCcTypes();
         $raw = $method->getConfigData('cctypes');

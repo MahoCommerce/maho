@@ -25,10 +25,8 @@ class Mage_CatalogSearch_Block_Result extends Mage_Core_Block_Template
 
     /**
      * Retrieve query model object
-     *
-     * @return Mage_CatalogSearch_Model_Query
      */
-    protected function _getQuery()
+    protected function _getQuery(): Mage_CatalogSearch_Model_Query
     {
         /** @var Mage_CatalogSearch_Helper_Data $helper */
         $helper = $this->helper('catalogsearch');
@@ -66,10 +64,8 @@ class Mage_CatalogSearch_Block_Result extends Mage_Core_Block_Template
 
     /**
      * Retrieve additional blocks html
-     *
-     * @return string
      */
-    public function getAdditionalHtml()
+    public function getAdditionalHtml(): string
     {
         return $this->getLayout()->getBlock('search_result_list')->getChildHtml('additional');
     }
@@ -134,10 +130,8 @@ class Mage_CatalogSearch_Block_Result extends Mage_Core_Block_Template
 
     /**
      * Retrieve Search result list HTML output
-     *
-     * @return string
      */
-    public function getProductListHtml()
+    public function getProductListHtml(): string
     {
         return $this->getChildHtml('search_result_list');
     }

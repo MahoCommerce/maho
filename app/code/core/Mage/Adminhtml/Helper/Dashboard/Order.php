@@ -11,7 +11,7 @@
 class Mage_Adminhtml_Helper_Dashboard_Order extends Mage_Adminhtml_Helper_Dashboard_Abstract
 {
     #[\Override]
-    protected $_moduleName = 'Mage_Adminhtml';
+    protected ?string $_moduleName = 'Mage_Adminhtml';
 
     #[\Override]
     protected function _initCollection(): void

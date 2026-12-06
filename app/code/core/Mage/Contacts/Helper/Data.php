@@ -14,7 +14,7 @@ class Mage_Contacts_Helper_Data extends Mage_Core_Helper_Abstract
     public const string XML_PATH_API_ENABLED = 'contacts/api/enabled';
 
     #[\Override]
-    protected $_moduleName = 'Mage_Contacts';
+    protected ?string $_moduleName = 'Mage_Contacts';
 
     public function isEnabled(): bool
     {

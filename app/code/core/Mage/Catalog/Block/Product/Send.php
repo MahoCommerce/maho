@@ -12,11 +12,8 @@ class Mage_Catalog_Block_Product_Send extends Mage_Catalog_Block_Product_Abstrac
 {
     /**
      * Retrieve username for form field
-     *
-     * @return string
      */
-
-    public function getUserName()
+    public function getUserName(): string
     {
         return Mage::getSingleton('customer/session')->getCustomer()->getName();
     }
@@ -35,10 +32,7 @@ class Mage_Catalog_Block_Product_Send extends Mage_Catalog_Block_Product_Abstrac
         return $this->getRequest()->getParam('id');
     }
 
-    /**
-     * @return int
-     */
-    public function getMaxRecipients()
+    public function getMaxRecipients(): int
     {
         $sendToFriendModel = Mage::registry('send_to_friend_model');
         return $sendToFriendModel->getMaxRecipients();

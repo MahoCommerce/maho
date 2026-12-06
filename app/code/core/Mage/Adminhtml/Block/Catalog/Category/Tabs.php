@@ -12,10 +12,8 @@ class Mage_Adminhtml_Block_Catalog_Category_Tabs extends Mage_Adminhtml_Block_Wi
 {
     /**
      * Default Attribute Tab Block
-     *
-     * @var string
      */
-    protected $_attributeTabBlock = 'adminhtml/catalog_category_tab_attributes';
+    protected string $_attributeTabBlock = 'adminhtml/catalog_category_tab_attributes';
 
     /**
      * Initialize Tabs
@@ -49,10 +47,8 @@ class Mage_Adminhtml_Block_Catalog_Category_Tabs extends Mage_Adminhtml_Block_Wi
 
     /**
      * Getting attribute block name for tabs
-     *
-     * @return string
      */
-    public function getAttributeTabBlock()
+    public function getAttributeTabBlock(): string
     {
         if ($block = $this->getCatalogHelper()->getCategoryAttributeTabBlock()) {
             return $block;
@@ -66,7 +62,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Tabs extends Mage_Adminhtml_Block_Wi
      * @return $this
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $categoryAttributes = $this->getCategory()->getAttributes();
         if (!$this->getCategory()->getId()) {

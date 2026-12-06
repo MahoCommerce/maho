@@ -53,7 +53,7 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract extends Mage
     /**
      * @var string[]
      */
-    protected static $needsConfirm = [
+    protected static array $needsConfirm = [
         self::CANCEL_ORDER,
         self::HOLD_ORDER,
         self::UNHOLD_ORDER,
@@ -106,9 +106,8 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract extends Mage
      * Retrieve massaction item with id $itemId
      *
      * @param string $itemId
-     * @return Mage_Adminhtml_Block_Widget_Grid_Massaction_Item|null
      */
-    public function getItem($itemId)
+    public function getItem($itemId): ?Mage_Adminhtml_Block_Widget_Grid_Massaction_Item
     {
         return $this->_items[$itemId] ?? null;
     }
@@ -216,10 +215,8 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract extends Mage
 
     /**
      * Retrieve apply button html
-     *
-     * @return string
      */
-    public function getApplyButtonHtml()
+    public function getApplyButtonHtml(): string
     {
         return $this->getButtonHtml($this->__('Submit'), $this->getJsObjectName() . '.apply()');
     }

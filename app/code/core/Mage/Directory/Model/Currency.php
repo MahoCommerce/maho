@@ -30,7 +30,7 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
     /**
      * @var Mage_Directory_Model_Currency_Filter - currency filter
      */
-    protected $_filter;
+    protected ?Mage_Directory_Model_Currency_Filter $_filter = null;
 
     /**
      * Currency rates a caller has set, which win over the ones in the table
@@ -181,11 +181,10 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
      * Convert price to currency format
      *
      * @param float $price
-     * @param null|string|Mage_Directory_Model_Currency $toCurrency
      * @throws Mage_Core_Exception
      */
     #[\Deprecated(message: 'use Mage_Directory_Helper_Data::convert(), which names both currencies')]
-    public function convert($price, $toCurrency = null): float
+    public function convert(float|string $price, string|Mage_Directory_Model_Currency|null $toCurrency = null): float
     {
         if ($toCurrency === null) {
             return (float) $price;
@@ -205,10 +204,8 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
 
     /**
      * Get currency filter
-     *
-     * @return Mage_Directory_Model_Currency_Filter
      */
-    public function getFilter()
+    public function getFilter(): Mage_Directory_Model_Currency_Filter
     {
         if (!$this->_filter) {
             $this->_filter = new Mage_Directory_Model_Currency_Filter($this->getCode());
@@ -233,18 +230,14 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
     /**
      * Apply currency format to number with specific rounding precision
      *
-     * @param   float $price
-     * @param   int $precision
      * @param   array{precision?: int, currency?: string} $options
-     * @param   bool $includeContainer
-     * @param   bool $addBrackets
      */
     public function formatPrecision(
-        $price,
-        $precision,
-        $options = [],
-        $includeContainer = true,
-        $addBrackets = false,
+        float $price,
+        int $precision,
+        array $options = [],
+        bool $includeContainer = true,
+        bool $addBrackets = false,
     ): string {
         $options['precision'] ??= $precision;
         if ($includeContainer) {
@@ -257,14 +250,10 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
     /**
      * Returns the formatted price
      *
-     * @param float $price
      * @param null|array{precision?: int, currency?: string} $options
      */
-    public function formatTxt($price, $options = []): string
+    public function formatTxt(float $price, ?array $options = []): string
     {
-        if (!is_numeric($price)) {
-            $price = Mage::app()->getLocale()->getNumber($price);
-        }
 
         return Mage::app()->getLocale()->formatCurrency($price, $options['currency'] ?? $this->getCode());
     }
@@ -290,7 +279,7 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
      *
      * @return array<int, string>
      */
-    public function getConfigAllowCurrencies()
+    public function getConfigAllowCurrencies(): array
     {
         $allowedCurrencies = $this->_getResource()->getConfigCurrencies($this, self::XML_PATH_CURRENCY_ALLOW);
         $appBaseCurrencyCode = Mage::app()->getBaseCurrencyCode();

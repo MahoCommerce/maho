@@ -12,10 +12,8 @@ class Mage_Customer_Block_Address_Renderer_Default extends Mage_Core_Block_Abstr
 {
     /**
      * Format type object
-     *
-     * @var \Maho\DataObject
      */
-    protected $_type;
+    protected ?\Maho\DataObject $_type = null;
 
     /**
      * Retrieve format type object

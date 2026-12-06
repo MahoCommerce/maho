@@ -16,7 +16,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Carts extends Mage_Adminhtml_Block_
      * @return $this
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $sharedWebsiteIds = Mage::registry('current_customer')->getSharedWebsiteIds();
         $isShared = count($sharedWebsiteIds) > 1;
@@ -37,11 +37,9 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Carts extends Mage_Adminhtml_Block_
 
     /**
      * Just get child blocks html
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         Mage::dispatchEvent('adminhtml_block_html_before', ['block' => $this]);
         return $this->getChildHtml();

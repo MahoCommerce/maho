@@ -12,17 +12,13 @@ class Mage_SalesRule_Model_Resource_Report_Collection extends Mage_Sales_Model_R
 {
     /**
      * Period format for report (day, month, year)
-     *
-     * @var Maho\Db\Expr
      */
-    protected $_periodFormat;
+    protected ?Maho\Db\Expr $_periodFormat = null;
 
     /**
      * Aggregated Data Table
-     *
-     * @var string
      */
-    protected $_aggregationTable = 'salesrule/coupon_aggregated';
+    protected string $_aggregationTable = 'salesrule/coupon_aggregated';
 
     /**
      * array of columns that should be aggregated

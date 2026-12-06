@@ -35,10 +35,8 @@ class Mage_Downloadable_Model_Sample extends Mage_Core_Model_Abstract
 
     /**
      * Return sample files path
-     *
-     * @return string
      */
-    public static function getSampleDir()
+    public static function getSampleDir(): string
     {
         return Mage::getBaseDir();
     }

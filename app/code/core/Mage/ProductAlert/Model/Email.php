@@ -16,24 +16,18 @@ class Mage_ProductAlert_Model_Email extends Mage_Core_Model_Abstract
 
     /**
      * Type
-     *
-     * @var string
      */
-    protected $_type = 'price';
+    protected string $_type = 'price';
 
     /**
      * Website Model
-     *
-     * @var Mage_Core_Model_Website|null
      */
-    protected $_website;
+    protected ?Mage_Core_Model_Website $_website = null;
 
     /**
      * Customer model
-     *
-     * @var Mage_Customer_Model_Customer|null
      */
-    protected $_customer;
+    protected ?Mage_Customer_Model_Customer $_customer = null;
 
     /**
      * Products collection where changed price
@@ -51,17 +45,13 @@ class Mage_ProductAlert_Model_Email extends Mage_Core_Model_Abstract
 
     /**
      * Price block
-     *
-     * @var Mage_ProductAlert_Block_Email_Price|null
      */
-    protected $_priceBlock;
+    protected ?Mage_ProductAlert_Block_Email_Price $_priceBlock = null;
 
     /**
      * Stock block
-     *
-     * @var Mage_ProductAlert_Block_Email_Stock|null
      */
-    protected $_stockBlock;
+    protected ?Mage_ProductAlert_Block_Email_Stock $_stockBlock = null;
 
     /**
      * Set model type
@@ -75,10 +65,8 @@ class Mage_ProductAlert_Model_Email extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve model type
-     *
-     * @return string
      */
-    public function getType()
+    public function getType(): string
     {
         return $this->_type;
     }

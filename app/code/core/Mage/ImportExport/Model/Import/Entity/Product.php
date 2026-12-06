@@ -172,7 +172,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      * @var list<string>
      */
     #[\Override]
-    protected $_indexValueAttributes = [
+    protected array $_indexValueAttributes = [
         'status',
         'tax_class_id',
         'visibility',
@@ -197,7 +197,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      * @var array<string, string>
      */
     #[\Override]
-    protected $_messageTemplates = [
+    protected array $_messageTemplates = [
         self::ERROR_INVALID_SCOPE                => 'Invalid value in Scope column',
         self::ERROR_INVALID_WEBSITE              => 'Invalid value in Website column (website does not exists?)',
         self::ERROR_INVALID_STORE                => 'Invalid value in Store column (store does not exists?)',
@@ -258,7 +258,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      * @var list<string>
      */
     #[\Override]
-    protected $_particularAttributes = [
+    protected array $_particularAttributes = [
         '_store', '_attribute_set', '_type', self::COL_CATEGORY, self::COL_ROOT_CATEGORY, '_product_websites',
         '_tier_price_website', '_tier_price_customer_group', '_tier_price_qty', '_tier_price_price',
         '_links_related_sku', '_group_price_website', '_group_price_customer_group', '_group_price_price',
@@ -289,7 +289,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      * @var list<string>
      */
     #[\Override]
-    protected $_permanentAttributes = [self::COL_SKU];
+    protected array $_permanentAttributes = [self::COL_SKU];
 
     /**
      * Array of supported product types as keys with appropriate model object as value.
@@ -328,10 +328,8 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
 
     /**
      * Media files uploader
-     *
-     * @var Mage_ImportExport_Model_Import_Uploader|null
      */
-    protected $_fileUploader;
+    protected ?Mage_ImportExport_Model_Import_Uploader $_fileUploader = null;
 
     /**
      * url_key attribute id

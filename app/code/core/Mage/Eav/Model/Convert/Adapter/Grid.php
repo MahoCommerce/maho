@@ -12,10 +12,7 @@ class Mage_Eav_Model_Convert_Adapter_Grid extends Mage_Dataflow_Model_Convert_Ad
 {
     protected ?\Mage_Eav_Model_Entity_Interface $_entity = null;
 
-    /**
-     * @var string
-     */
-    protected $_entityType;
+    protected ?string $_entityType = null;
 
     public function getEntity(): ?\Mage_Eav_Model_Entity_Interface
     {

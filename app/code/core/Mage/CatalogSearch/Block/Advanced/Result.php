@@ -94,10 +94,7 @@ class Mage_CatalogSearch_Block_Advanced_Result extends Mage_Core_Block_Template
         return $this->getData('result_count');
     }
 
-    /**
-     * @return string
-     */
-    public function getProductListHtml()
+    public function getProductListHtml(): string
     {
         return $this->getChildHtml('search_result_list');
     }

@@ -19,24 +19,20 @@ class Mage_Eav_Model_Entity_Type extends Mage_Core_Model_Abstract
 {
     /**
      * Collection of attributes
-     *
-     * @var Mage_Eav_Model_Resource_Entity_Attribute_Collection
      */
-    protected $_attributes;
+    protected ?Mage_Eav_Model_Resource_Entity_Attribute_Collection $_attributes = null;
 
     /**
      * Array of attributes
      *
      * @var array<int|string, Mage_Eav_Model_Resource_Entity_Attribute_Collection>
      */
-    protected $_attributesBySet             = [];
+    protected array $_attributesBySet             = [];
 
     /**
      * Collection of sets
-     *
-     * @var Mage_Eav_Model_Resource_Entity_Attribute_Set_Collection|null
      */
-    protected $_sets;
+    protected ?Mage_Eav_Model_Resource_Entity_Attribute_Set_Collection $_sets = null;
 
     #[\Override]
     protected function _construct(): void
@@ -60,9 +56,8 @@ class Mage_Eav_Model_Entity_Type extends Mage_Core_Model_Abstract
      * Retrieve entity type attributes collection
      *
      * @param int|null $setId
-     * @return Mage_Eav_Model_Resource_Entity_Attribute_Collection
      */
-    public function getAttributeCollection($setId = null)
+    public function getAttributeCollection($setId = null): Mage_Eav_Model_Resource_Entity_Attribute_Collection
     {
         if ($setId === null && $this->_attributes !== null) {
             return $this->_attributes;
@@ -115,10 +110,8 @@ class Mage_Eav_Model_Entity_Type extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve entity tpe sets collection
-     *
-     * @return Mage_Eav_Model_Resource_Entity_Attribute_Set_Collection
      */
-    public function getAttributeSetCollection()
+    public function getAttributeSetCollection(): Mage_Eav_Model_Resource_Entity_Attribute_Set_Collection
     {
         if (empty($this->_sets)) {
             $this->_sets = Mage::getModel('eav/entity_attribute_set')->getResourceCollection()
@@ -134,7 +127,7 @@ class Mage_Eav_Model_Entity_Type extends Mage_Core_Model_Abstract
      * @return false|string
      * @throws Exception
      */
-    public function fetchNewIncrementId($storeId = null)
+    public function fetchNewIncrementId($storeId = null): false|string
     {
         if (!$this->getIncrementModel()) {
             return false;
@@ -234,10 +227,8 @@ class Mage_Eav_Model_Entity_Type extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve entity table prefix name
-     *
-     * @return string|null
      */
-    public function getValueTablePrefix()
+    public function getValueTablePrefix(): ?string
     {
         $prefix = $this->getEntityTablePrefix();
         if ($prefix) {

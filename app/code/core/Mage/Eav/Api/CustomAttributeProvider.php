@@ -71,8 +71,8 @@ final class CustomAttributeProvider extends \Maho\ApiPlatform\Provider
     {
         $attributes = array_values(\Maho\ApiPlatform\Service\CustomAttributes::userDefined($entityType->getEntityTypeCode()));
         usort($attributes, fn($a, $b): int => strcmp((string) $a->getAttributeCode(), (string) $b->getAttributeCode()));
-        $sets = $this->getSetsOf(array_map(fn($attribute): int => (int) $attribute->getId(), $attributes));
-        return array_map(fn($attribute) => $this->toCustomAttribute($attribute, $sets), $attributes);
+        $sets = $this->getSetsOf(array_map(fn(\Mage_Eav_Model_Entity_Attribute_Abstract $attribute): int => (int) $attribute->getId(), $attributes));
+        return array_map(fn(\Mage_Eav_Model_Entity_Attribute_Abstract $attribute) => $this->toCustomAttribute($attribute, $sets), $attributes);
     }
 
     /**

@@ -18,18 +18,15 @@ class Mage_CatalogIndex_Model_Resource_Data_Abstract extends Mage_Core_Model_Res
 {
     /**
      * Link select object
-     *
-     * @var Maho\Db\Select
      */
-    protected $_linkSelect           = null;
+    protected ?Maho\Db\Select $_linkSelect           = null;
 
     /**
      * Set link select
      *
-     * @param Maho\Db\Select $select
      * @return $this
      */
-    protected function _setLinkSelect($select): static
+    protected function _setLinkSelect(Maho\Db\Select $select): static
     {
         $this->_linkSelect = $select;
         return $this;

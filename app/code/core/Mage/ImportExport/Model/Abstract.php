@@ -21,16 +21,13 @@ abstract class Mage_ImportExport_Model_Abstract extends \Maho\DataObject
 
     /**
      * Enable logging
-     *
-     * @var bool
      */
-    protected $_debugMode = false;
+    protected bool $_debugMode = false;
 
     /**
      * Logger instance
-     * @var Mage_Core_Model_Log_Adapter
      */
-    protected $_logInstance;
+    protected ?Mage_Core_Model_Log_Adapter $_logInstance = null;
 
     /**
      * Fields that should be replaced in debug with '***'

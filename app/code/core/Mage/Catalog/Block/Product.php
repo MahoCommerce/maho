@@ -51,9 +51,8 @@ class Mage_Catalog_Block_Product extends Mage_Core_Block_Template
 
     /**
      * @param Mage_Catalog_Model_Product $product
-     * @return string
      */
-    public function getPriceHtml($product)
+    public function getPriceHtml($product): string
     {
         $this->setTemplate('catalog/product/price.phtml');
         $this->setProduct($product);

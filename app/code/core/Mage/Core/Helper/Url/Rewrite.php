@@ -22,7 +22,7 @@ class Mage_Core_Helper_Url_Rewrite extends Mage_Core_Helper_Abstract
     public const int TARGET_PATH_ALLOWED_LENGTH = 255;
 
     #[\Override]
-    protected $_moduleName = 'Mage_Core';
+    protected ?string $_moduleName = 'Mage_Core';
 
     /**
      * Core func to validate request path
@@ -30,9 +30,8 @@ class Mage_Core_Helper_Url_Rewrite extends Mage_Core_Helper_Abstract
      * that can be checked to by wrapper func to alternate error message
      *
      * @throws Mage_Core_Exception
-     * @param string $requestPath
      */
-    protected function _validateRequestPath($requestPath): bool
+    protected function _validateRequestPath(string $requestPath): bool
     {
         if (strlen($requestPath) > self::TARGET_PATH_ALLOWED_LENGTH) {
             throw new Mage_Core_Exception(

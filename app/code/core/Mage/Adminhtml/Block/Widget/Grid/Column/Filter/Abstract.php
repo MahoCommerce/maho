@@ -33,10 +33,8 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Abstract extends Mage_Admin
 
     /**
      * Retrieve html name of filter
-     *
-     * @return string
      */
-    protected function _getHtmlName()
+    protected function _getHtmlName(): string
     {
         return $this->getColumn()->getId();
     }

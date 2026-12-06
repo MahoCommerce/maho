@@ -41,7 +41,7 @@ final class ConfigurableSetupProvider extends \Maho\ApiPlatform\Provider
         // Get super attributes
         $configurableAttributes = $typeInstance->getConfigurableAttributesAsArray($product);
         $dto->superAttributes = array_map(
-            fn($attr) => $attr['attribute_code'],
+            fn(array $attr) => $attr['attribute_code'],
             $configurableAttributes,
         );
 

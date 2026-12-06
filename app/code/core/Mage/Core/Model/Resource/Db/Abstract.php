@@ -40,10 +40,8 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
 
     /**
      * Resource model name that contains entities (names of tables)
-     *
-     * @var string
      */
-    protected $_resourceModel;
+    protected ?string $_resourceModel = null;
 
     /**
      * Tables used in this resource model
@@ -61,24 +59,18 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
 
     /**
      * Main table primary key field name
-     *
-     * @var string
      */
-    protected $_idFieldName;
+    protected ?string $_idFieldName = null;
 
     /**
      * Primery key auto increment flag
-     *
-     * @var bool
      */
-    protected $_isPkAutoIncrement = true;
+    protected bool $_isPkAutoIncrement = true;
 
     /**
      * Use is object new method for save of object
-     *
-     * @var bool
      */
-    protected $_useIsObjectNew = false;
+    protected bool $_useIsObjectNew = false;
 
     /**
      * Main table unique keys field names
@@ -93,7 +85,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      *
      * @var list<UniqueField>|null
      */
-    protected $_uniqueFields = null;
+    protected ?array $_uniqueFields = null;
 
     /**
      * Serializable fields declaration
@@ -107,15 +99,12 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      *
      * @var array<string, array{0: mixed, 1: mixed, 2?: bool}>
      */
-    protected $_serializableFields = [];
+    protected array $_serializableFields = [];
 
     /**
      * Standard resource model initialization
-     *
-     * @param string $mainTable
-     * @param string $idFieldName
      */
-    protected function _init($mainTable, $idFieldName): void
+    protected function _init(string $mainTable, string $idFieldName): void
     {
         $this->_setMainTable($mainTable, $idFieldName);
     }
@@ -136,11 +125,9 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      * Set main entity table name and primary key field name
      * If field name is omitted {table_name}_id will be used
      *
-     * @param string $mainTable
-     * @param string|null $idFieldName
      * @return $this
      */
-    protected function _setMainTable($mainTable, $idFieldName = null): static
+    protected function _setMainTable(string $mainTable, ?string $idFieldName = null): static
     {
         $mainTableArr = explode('/', $mainTable);
 
@@ -160,10 +147,8 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
 
     /**
      * Get primary key field name
-     *
-     * @return string
      */
-    public function getIdFieldName()
+    public function getIdFieldName(): string
     {
         if (empty($this->_idFieldName)) {
             Mage::throwException(Mage::helper('core')->__('Empty identifier field name'));
@@ -174,10 +159,8 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
     /**
      * Returns main table name - extracted from "module/table" style and
      * validated by db adapter
-     *
-     * @return string
      */
-    public function getMainTable()
+    public function getMainTable(): string
     {
         if (empty($this->_mainTable)) {
             Mage::throwException(Mage::helper('core')->__('Empty main table name'));
@@ -231,10 +214,8 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
 
     /**
      * Retrieve table name for the entity separated value
-     *
-     * @return string
      */
-    public function getValueTable(string $entityName, string $valueType)
+    public function getValueTable(string $entityName, string $valueType): string
     {
         return $this->getTable([$entityName, $valueType]);
     }
@@ -244,7 +225,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      *
      * @return Maho\Db\Adapter\AdapterInterface|false
      */
-    protected function _getConnection(string $connectionName)
+    protected function _getConnection(string $connectionName): Maho\Db\Adapter\AdapterInterface|false
     {
         if (isset($this->_connections[$connectionName])) {
             return $this->_connections[$connectionName];
@@ -497,7 +478,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      *
      * @return list<UniqueField>
      */
-    public function getUniqueFields()
+    public function getUniqueFields(): array
     {
         if (is_null($this->_uniqueFields)) {
             $this->_initUniqueFields();
@@ -529,17 +510,16 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
         }
 
         $fields = $this->_getReadAdapter()->describeTable($this->getMainTable());
-        return array_any(array_keys($fields), fn($field) => $object->getOrigData($field) != $object->getData($field));
+        return array_any(array_keys($fields), fn(string $field) => $object->getOrigData($field) != $object->getData($field));
     }
 
     /**
      * Prepare value for save
      *
      * @param mixed $value
-     * @param string $type
      * @return mixed
      */
-    protected function _prepareValueForSave($value, $type)
+    protected function _prepareValueForSave($value, string $type)
     {
         return $this->_prepareTableValueForSave($value, $type);
     }
@@ -696,7 +676,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      * @param string|list<string> $table
      * @return array<string, int|string|null>|int|string|null|false
      */
-    public function getChecksum($table)
+    public function getChecksum(string|array $table): array|int|string|false|null
     {
         if (!$this->_getReadAdapter()) {
             return false;

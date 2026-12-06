@@ -61,10 +61,10 @@ class Mage_Sales_Model_Resource_Order_Status_Collection extends Mage_Core_Model_
     /**
      * add state code filter to collection
      *
-     * @param string $state
      * @return $this
+     * @param string|list<string>|null $state
      */
-    public function addStateFilter($state): static
+    public function addStateFilter(string|array|null $state): static
     {
         $this->joinStates();
         $this->getSelect()->where('state_table.state=?', $state);

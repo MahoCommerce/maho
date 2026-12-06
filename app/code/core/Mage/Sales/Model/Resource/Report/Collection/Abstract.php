@@ -17,7 +17,7 @@ class Mage_Sales_Model_Resource_Report_Collection_Abstract extends Mage_Reports_
      *
      * @var string|list<string>|null
      */
-    protected $_orderStatus = null;
+    protected string|array|null $_orderStatus = null;
 
     /**
      * Set status filter

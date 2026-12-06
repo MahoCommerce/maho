@@ -19,21 +19,16 @@ class Collection
      *
      * @var array<string, MahoEvent>
      */
-    protected $_events;
+    protected ?array $_events = null;
 
     /**
      * Global observers
      *
      * For example regex observers will watch all events that
-     *
-     * @var ObserverCollection
      */
-    protected $_observers;
+    protected ?ObserverCollection $_observers = null;
 
-    /**
-     * @var ObserverCollection
-     */
-    protected $_globalObservers;
+    protected ?ObserverCollection $_globalObservers = null;
 
     /**
      * Initializes global observers collection
@@ -68,11 +63,8 @@ class Collection
      * Returns event by its name
      *
      * If event doesn't exist creates new one and returns it
-     *
-     * @param string $eventName
-     * @return MahoEvent
      */
-    public function getEventByName($eventName)
+    public function getEventByName(string $eventName): MahoEvent
     {
         if (!isset($this->_events[$eventName])) {
             $this->addEvent(new MahoEvent(['name' => $eventName]));

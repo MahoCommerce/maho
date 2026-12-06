@@ -238,7 +238,7 @@ class Mage_Core_Model_Layout_Validator
     {
         return array_any(
             $xml->xpath('//@method') ?: [],
-            fn($method) => $this->getMethodName((string) $method) === 'setarea',
+            fn(\Maho\Simplexml\Element $method) => $this->getMethodName((string) $method) === 'setarea',
         );
     }
 
@@ -371,7 +371,7 @@ class Mage_Core_Model_Layout_Validator
         if (!$this->isClassName($className)) {
             return false;
         }
-        return array_any($this->adminhtmlBlockClasses, fn($adminhtmlBlockClass) => is_a($className, $adminhtmlBlockClass, true));
+        return array_any($this->adminhtmlBlockClasses, fn(string $adminhtmlBlockClass) => is_a($className, $adminhtmlBlockClass, true));
     }
 
     /**

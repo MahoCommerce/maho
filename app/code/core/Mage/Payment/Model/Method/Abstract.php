@@ -60,75 +60,50 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
         return Mage::app()->getStore()->isAdmin() ? self::CHECKS_INTERNAL : self::CHECKS_CHECKOUT;
     }
 
-    /**
-     * @var string
-     */
-    protected $_code;
+    protected ?string $_code = null;
 
-    /**
-     * @var string
-     */
-    protected $_formBlockType = 'payment/form';
+    protected string $_formBlockType = 'payment/form';
 
-    /**
-     * @var string
-     */
-    protected $_infoBlockType = 'payment/info';
+    protected string $_infoBlockType = 'payment/info';
 
     /**
      * Payment Method features
-     * @var bool
      */
-    protected $_isGateway                   = false;
+    protected bool $_isGateway                   = false;
 
-    /** @var bool */
-    protected $_canOrder                    = false;
+    protected bool $_canOrder                    = false;
 
-    /** @var bool */
-    protected $_canAuthorize                = false;
+    protected bool $_canAuthorize                = false;
 
-    /** @var bool */
-    protected $_canCapture                  = false;
+    protected bool $_canCapture                  = false;
 
-    /** @var bool */
-    protected $_canCapturePartial           = false;
+    protected bool $_canCapturePartial           = false;
 
-    /** @var bool */
-    protected $_canCaptureOnce              = false;
+    protected bool $_canCaptureOnce              = false;
 
-    /** @var bool */
-    protected $_canRefund                   = false;
+    protected bool $_canRefund                   = false;
 
-    /** @var bool */
-    protected $_canRefundInvoicePartial     = false;
+    protected bool $_canRefundInvoicePartial     = false;
 
-    /** @var bool */
-    protected $_canVoid                     = false;
+    protected bool $_canVoid                     = false;
 
-    /** @var bool */
-    protected $_canUseInternal              = true;
+    protected bool $_canUseInternal              = true;
 
-    /** @var bool */
-    protected $_canUseCheckout              = true;
+    protected bool $_canUseCheckout              = true;
 
-    /** @var bool */
-    protected $_isInitializeNeeded          = false;
+    protected bool $_isInitializeNeeded          = false;
 
-    /** @var bool */
-    protected $_canFetchTransactionInfo     = false;
+    protected bool $_canFetchTransactionInfo     = false;
 
-    /** @var bool */
-    protected $_canReviewPayment            = false;
+    protected bool $_canReviewPayment            = false;
 
-    /** @var bool */
-    protected $_canCreateBillingAgreement   = false;
+    protected bool $_canCreateBillingAgreement   = false;
 
     /**
      * Whether a captured transaction may be voided by this gateway
      * This may happen when amount is captured, but not settled
-     * @var bool
      */
-    protected $_canCancelInvoice        = false;
+    protected bool $_canCancelInvoice        = false;
 
     /**
      * Fields that should be replaced in debug with '***'
@@ -139,80 +114,64 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
 
     /**
      * Check order availability
-     *
-     * @return bool
      */
-    public function canOrder()
+    public function canOrder(): bool
     {
         return $this->_canOrder;
     }
 
     /**
      * Check authorise availability
-     *
-     * @return bool
      */
-    public function canAuthorize()
+    public function canAuthorize(): bool
     {
         return $this->_canAuthorize;
     }
 
     /**
      * Check capture availability
-     *
-     * @return bool
      */
-    public function canCapture()
+    public function canCapture(): bool
     {
         return $this->_canCapture;
     }
 
     /**
      * Check partial capture availability
-     *
-     * @return bool
      */
-    public function canCapturePartial()
+    public function canCapturePartial(): bool
     {
         return $this->_canCapturePartial;
     }
 
     /**
      * Check whether capture can be performed once and no further capture possible
-     *
-     * @return bool
      */
-    public function canCaptureOnce()
+    public function canCaptureOnce(): bool
     {
         return $this->_canCaptureOnce;
     }
 
     /**
      * Check refund availability
-     *
-     * @return bool
      */
-    public function canRefund()
+    public function canRefund(): bool
     {
         return $this->_canRefund;
     }
 
     /**
      * Check partial refund availability for invoice
-     *
-     * @return bool
      */
-    public function canRefundPartialPerInvoice()
+    public function canRefundPartialPerInvoice(): bool
     {
         return $this->_canRefundInvoicePartial;
     }
 
     /**
      * Check void availability
-     *
-     * @return  bool
      */
-    public function canVoid(\Maho\DataObject $payment)
+    public function canVoid(\Maho\DataObject $payment): bool
     {
         return $this->_canVoid;
     }
@@ -220,20 +179,16 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
     /**
      * Using internal pages for input payment data
      * Can be used in admin
-     *
-     * @return bool
      */
-    public function canUseInternal()
+    public function canUseInternal(): bool
     {
         return $this->_canUseInternal;
     }
 
     /**
      * Can be used in regular checkout
-     *
-     * @return bool
      */
-    public function canUseCheckout()
+    public function canUseCheckout(): bool
     {
         return $this->_canUseCheckout;
     }
@@ -248,20 +203,16 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
 
     /**
      * Check fetch transaction info availability
-     *
-     * @return bool
      */
-    public function canFetchTransactionInfo()
+    public function canFetchTransactionInfo(): bool
     {
         return $this->_canFetchTransactionInfo;
     }
 
     /**
      * Check whether payment method instance can create billing agreements
-     *
-     * @return bool
      */
-    public function canCreateBillingAgreement()
+    public function canCreateBillingAgreement(): bool
     {
         return $this->_canCreateBillingAgreement;
     }
@@ -278,20 +229,16 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
 
     /**
      * Retrieve payment system relation flag
-     *
-     * @return bool
      */
-    public function isGateway()
+    public function isGateway(): bool
     {
         return $this->_isGateway;
     }
 
     /**
      * flag if we need to run payment initialize while order place
-     *
-     * @return bool
      */
-    public function isInitializeNeeded()
+    public function isInitializeNeeded(): bool
     {
         return $this->_isInitializeNeeded;
     }
@@ -301,7 +248,7 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
      *
      * @param string $country
      */
-    public function canUseForCountry($country): bool
+    public function canUseForCountry(?string $country): bool
     {
         /*
         for specific country, the flag will set up as 1
@@ -317,10 +264,8 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
 
     /**
      * Check method for processing with base currency
-     *
-     * @param string $currencyCode
      */
-    public function canUseForCurrency($currencyCode): bool
+    public function canUseForCurrency(string $currencyCode): bool
     {
         return true;
     }
@@ -356,20 +301,16 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
 
     /**
      * Retrieve block type for method form generation
-     *
-     * @return string
      */
-    public function getFormBlockType()
+    public function getFormBlockType(): string
     {
         return $this->_formBlockType;
     }
 
     /**
      * Retrieve block type for display method information
-     *
-     * @return string
      */
-    public function getInfoBlockType()
+    public function getInfoBlockType(): string
     {
         return $this->_infoBlockType;
     }
@@ -465,11 +406,8 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
      * Set refund transaction id to payment object for informational purposes
      * Candidate to be deprecated:
      * there can be multiple refunds per payment, thus payment.refund_transaction_id doesn't make big sense
-     *
-     * @param Mage_Sales_Model_Order_Invoice $invoice
-     * @param Mage_Sales_Model_Order_Payment $payment
      */
-    public function processBeforeRefund($invoice, $payment): Mage_Payment_Model_Method_Abstract
+    public function processBeforeRefund(Mage_Sales_Model_Order_Invoice $invoice, Mage_Sales_Model_Order_Payment $payment): Mage_Payment_Model_Method_Abstract
     {
         $payment->setRefundTransactionId($invoice->getTransactionId());
         return $this;
@@ -527,10 +465,8 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
 
     /**
      * Whether this method can accept or deny payment
-     *
-     * @return bool
      */
-    public function canReviewPayment(Mage_Payment_Model_Info $payment)
+    public function canReviewPayment(Mage_Payment_Model_Info $payment): bool
     {
         return $this->_canReviewPayment;
     }
@@ -616,9 +552,8 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
      * Check whether payment method can be used
      *
      * @param Mage_Sales_Model_Quote|null $quote
-     * @return bool
      */
-    public function isAvailable($quote = null)
+    public function isAvailable($quote = null): bool
     {
         $checkResult = new stdClass();
         $isActive = (bool) (int) $this->getConfigData('active', $quote ? $quote->getStoreId() : null);

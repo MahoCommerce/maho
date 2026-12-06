@@ -158,8 +158,8 @@ class Mage_Reports_Model_Analytics_Validator
     {
         $metric = $dataset->getMetric($code);
         if ($metric->formula !== null) {
-            return array_any(\Maho\Report\Formula::parse($metric->formula)->references(), fn($reference) => $this->metricIsPersonal($dataset, $reference));
+            return array_any(\Maho\Report\Formula::parse($metric->formula)->references(), fn(string $reference) => $this->metricIsPersonal($dataset, $reference));
         }
-        return array_any([$metric->field, $metric->condition], fn($field) => $field !== null && $dataset->getField($field)->personal);
+        return array_any([$metric->field, $metric->condition], fn(?string $field) => $field !== null && $dataset->getField($field)->personal);
     }
 }

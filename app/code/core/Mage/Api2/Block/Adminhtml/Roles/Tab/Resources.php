@@ -19,17 +19,13 @@ class Mage_Api2_Block_Adminhtml_Roles_Tab_Resources extends Mage_Adminhtml_Block
 {
     /**
      * Role model
-     *
-     * @var Mage_Api2_Model_Acl_Global_Role
      */
-    protected $_role;
+    protected ?Mage_Api2_Model_Acl_Global_Role $_role = null;
 
     /**
      * Tree model
-     *
-     * @var Mage_Api2_Model_Acl_Global_Rule_Tree|false
      */
-    protected $_treeModel = false;
+    protected Mage_Api2_Model_Acl_Global_Rule_Tree|false $_treeModel = false;
 
     public function __construct()
     {
@@ -79,10 +75,8 @@ class Mage_Api2_Block_Adminhtml_Roles_Tab_Resources extends Mage_Adminhtml_Block
 
     /**
      * Check if everything is allowed
-     *
-     * @return bool
      */
-    public function getEverythingAllowed()
+    public function getEverythingAllowed(): bool
     {
         $this->_prepareTreeModel();
         return $this->_treeModel->getEverythingAllowed();
@@ -90,22 +84,18 @@ class Mage_Api2_Block_Adminhtml_Roles_Tab_Resources extends Mage_Adminhtml_Block
 
     /**
      * Get tab label
-     *
-     * @return string
      */
     #[\Override]
-    public function getTabLabel()
+    public function getTabLabel(): string
     {
         return Mage::helper('api2')->__('Role API Resources');
     }
 
     /**
      * Get tab title
-     *
-     * @return string
      */
     #[\Override]
-    public function getTabTitle()
+    public function getTabTitle(): string
     {
         return $this->getTabLabel();
     }

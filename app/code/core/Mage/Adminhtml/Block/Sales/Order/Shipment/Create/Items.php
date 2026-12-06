@@ -21,11 +21,9 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Create_Items extends Mage_Adminh
 
     /**
      * Retrieve source
-     *
-     * @return Mage_Sales_Model_Order_Shipment
      */
     #[\Override]
-    public function getSource()
+    public function getSource(): Mage_Sales_Model_Order_Shipment
     {
         return $this->getShipment();
     }
@@ -66,10 +64,8 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Create_Items extends Mage_Adminh
 
     /**
      * Retrieve HTML of update button
-     *
-     * @return string
      */
-    public function getUpdateButtonHtml()
+    public function getUpdateButtonHtml(): string
     {
         return $this->getChildHtml('update_button');
     }

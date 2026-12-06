@@ -21,10 +21,8 @@ class Mage_Catalog_Model_Product_Status extends Mage_Core_Model_Abstract
 
     /**
      * Reference to the attribute instance
-     *
-     * @var Mage_Catalog_Model_Resource_Eav_Attribute
      */
-    protected $_attribute;
+    protected ?Mage_Catalog_Model_Resource_Eav_Attribute $_attribute = null;
 
     #[\Override]
     protected function _construct(): void
@@ -36,9 +34,8 @@ class Mage_Catalog_Model_Product_Status extends Mage_Core_Model_Abstract
      * Retrieve Product Attribute by code
      *
      * @param string $attributeCode
-     * @return Mage_Eav_Model_Entity_Attribute_Abstract
      */
-    public function getProductAttribute($attributeCode)
+    public function getProductAttribute($attributeCode): Mage_Eav_Model_Entity_Attribute_Abstract
     {
         return $this->_getResource()->getProductAttribute($attributeCode);
     }

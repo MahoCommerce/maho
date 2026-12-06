@@ -68,10 +68,9 @@ class Mage_Core_Model_Resource_Resource extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Get Module version from DB
      *
-     * @param string $resName
      * @return string|false
      */
-    public function getDbVersion($resName)
+    public function getDbVersion(string $resName): string|false
     {
         if (!$this->_getReadAdapter()) {
             return false;
@@ -82,12 +81,8 @@ class Mage_Core_Model_Resource_Resource extends Mage_Core_Model_Resource_Db_Abst
 
     /**
      * Set module version into DB
-     *
-     * @param string $resName
-     * @param string $version
-     * @return int
      */
-    public function setDbVersion($resName, $version)
+    public function setDbVersion(string $resName, string $version): int
     {
         $dbModuleInfo = [
             'code'    => $resName,
@@ -109,10 +104,9 @@ class Mage_Core_Model_Resource_Resource extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Get resource data version
      *
-     * @param string $resName
      * @return string|false
      */
-    public function getDataVersion($resName)
+    public function getDataVersion(string $resName): string|false
     {
         if (!$this->_getReadAdapter()) {
             return false;
@@ -126,11 +120,9 @@ class Mage_Core_Model_Resource_Resource extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Specify resource data version
      *
-     * @param string $resName
-     * @param string $version
      * @return $this
      */
-    public function setDataVersion($resName, $version): static
+    public function setDataVersion(string $resName, string $version): static
     {
         $data = [
             'code'          => $resName,

@@ -15,7 +15,7 @@ class Mage_Catalog_Helper_Map extends Mage_Core_Helper_Abstract
     public const string XML_PATH_USE_TREE_MODE = 'catalog/sitemap/tree_mode';
 
     #[\Override]
-    protected $_moduleName = 'Mage_Catalog';
+    protected ?string $_moduleName = 'Mage_Catalog';
 
     public function getCategoryUrl(): string
     {

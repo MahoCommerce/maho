@@ -17,45 +17,33 @@ class Mage_Log_Model_Resource_Customer extends Mage_Core_Model_Resource_Db_Abstr
 {
     /**
      * Visitor data table name
-     *
-     * @var string
      */
-    protected $_visitorTable;
+    protected ?string $_visitorTable = null;
 
     /**
      * Visitor info data table
-     *
-     * @var string
      */
-    protected $_visitorInfoTable;
+    protected ?string $_visitorInfoTable = null;
 
     /**
      * Customer data table
-     *
-     * @var string
      */
-    protected $_customerTable;
+    protected ?string $_customerTable = null;
 
     /**
      * Url info data table
-     *
-     * @var string
      */
-    protected $_urlInfoTable;
+    protected ?string $_urlInfoTable = null;
 
     /**
      * Log URL data table name.
-     *
-     * @var string
      */
-    protected $_urlTable;
+    protected ?string $_urlTable = null;
 
     /**
      * Log quote data table name.
-     *
-     * @var string
      */
-    protected $_quoteTable;
+    protected ?string $_quoteTable = null;
 
     #[\Override]
     protected function _construct(): void

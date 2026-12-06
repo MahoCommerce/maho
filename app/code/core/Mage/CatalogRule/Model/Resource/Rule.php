@@ -25,7 +25,7 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
      * @var array<string, AssociatedEntityInfo>
      */
     #[\Override]
-    protected $_associatedEntitiesMap = [
+    protected array $_associatedEntitiesMap = [
         'website' => [
             'associations_table' => 'catalogrule/website',
             'rule_id_field'      => 'rule_id',
@@ -40,17 +40,13 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
 
     /**
      * Factory instance
-     *
-     * @var Mage_Core_Model_Factory
      */
-    protected $_factory;
+    protected ?Mage_Core_Model_Factory $_factory = null;
 
     /**
      * App instance
-     *
-     * @var Mage_Core_Model_App
      */
-    protected $_app;
+    protected ?Mage_Core_Model_App $_app = null;
 
     /**
      * @param array{factory?: Mage_Core_Model_Factory, app?: Mage_Core_Model_App} $args
@@ -313,10 +309,8 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
 
     /**
      * Get DB resource statement for processing query result
-     *
-     * @return \Maho\Db\Statement\StatementInterface
      */
-    protected function _getRuleProductsStmt(int $fromDate, int $toDate, ?int $productId = null, ?int $websiteId = null)
+    protected function _getRuleProductsStmt(int $fromDate, int $toDate, ?int $productId = null, ?int $websiteId = null): \Maho\Db\Statement\StatementInterface
     {
         $read = $this->_getReadAdapter();
         /**
@@ -412,7 +406,7 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
      * @throws Exception
      * @return $this
      */
-    public function applyAllRules($product = null): static
+    public function applyAllRules(int|Mage_Catalog_Model_Product|null $product = null): static
     {
         $this->_reindexCatalogRule($product);
         return $this;
@@ -423,7 +417,7 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
      *
      * @param int|Mage_Catalog_Model_Product $product
      */
-    protected function _reindexCatalogRule($product = null): void
+    protected function _reindexCatalogRule(int|Mage_Catalog_Model_Product|null $product = null): void
     {
         $indexerCode = 'catalogrule/action_index_refresh';
         $value = null;

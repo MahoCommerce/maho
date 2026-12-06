@@ -15,44 +15,33 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
 {
     /**
      * Review table
-     *
-     * @var string
      */
-    protected $_reviewTable;
+    protected ?string $_reviewTable = null;
 
     /**
      * Review detail table
-     *
-     * @var string
      */
-    protected $_reviewDetailTable;
+    protected ?string $_reviewDetailTable = null;
 
     /**
      * Review status table
-     *
-     * @var string
      */
-    protected $_reviewStatusTable;
+    protected ?string $_reviewStatusTable = null;
 
     /**
      * Review entity table
-     *
-     * @var string
      */
-    protected $_reviewEntityTable;
+    protected ?string $_reviewEntityTable = null;
 
     /**
      * Review store table
-     *
-     * @var string
      */
-    protected $_reviewStoreTable;
+    protected ?string $_reviewStoreTable = null;
 
     /**
      * Add store data flag
-     * @var bool
      */
-    protected $_addStoreDataFlag   = false;
+    protected bool $_addStoreDataFlag   = false;
 
     /**
      * Define module
@@ -130,11 +119,10 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
     /**
      * Add entity filter
      *
-     * @param int|string $entity
      * @param int $pkValue
      * @return $this
      */
-    public function addEntityFilter($entity, $pkValue): static
+    public function addEntityFilter(int|string $entity, $pkValue): static
     {
         if (is_numeric($entity)) {
             $this->addFilter(

@@ -11,14 +11,12 @@
 class Mage_AdminNotification_Helper_Data extends Mage_Core_Helper_Abstract
 {
     #[\Override]
-    protected $_moduleName = 'Mage_AdminNotification';
+    protected ?string $_moduleName = 'Mage_AdminNotification';
 
     /**
      * Last Notice object
-     *
-     * @var Mage_AdminNotification_Model_Inbox|null
      */
-    protected $_latestNotice;
+    protected ?Mage_AdminNotification_Model_Inbox $_latestNotice = null;
 
     /**
      * count of unread notes by type
@@ -39,10 +37,8 @@ class Mage_AdminNotification_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve latest notice model
-     *
-     * @return Mage_AdminNotification_Model_Inbox
      */
-    public function getLatestNotice()
+    public function getLatestNotice(): Mage_AdminNotification_Model_Inbox
     {
         $this->_latestNotice ??= Mage::getModel('adminnotification/inbox')->loadLatestNotice();
         return $this->_latestNotice;
@@ -50,10 +46,8 @@ class Mage_AdminNotification_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve count of unread notes by type
-     *
-     * @return int
      */
-    public function getUnreadNoticeCount(int $severity)
+    public function getUnreadNoticeCount(int $severity): int
     {
         $this->_unreadNoticeCounts ??= Mage::getModel('adminnotification/inbox')->getNoticeStatus();
         return $this->_unreadNoticeCounts[$severity] ?? 0;

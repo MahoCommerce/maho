@@ -36,10 +36,8 @@ class Mage_Eav_Model_Attribute_Data_Datetime extends Mage_Eav_Model_Attribute_Da
 
     /**
      * Get Locale
-     *
-     * @return Mage_Core_Model_Locale
      */
-    protected function _getLocale()
+    protected function _getLocale(): Mage_Core_Model_Locale
     {
         return Mage::app()->getLocale();
     }

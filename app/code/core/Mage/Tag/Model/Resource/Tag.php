@@ -38,11 +38,9 @@ class Mage_Tag_Model_Resource_Tag extends Mage_Core_Model_Resource_Db_Abstract
     /**
      * Loading tag by name
      *
-     * @param Mage_Tag_Model_Tag $model
-     * @param string $name
      * @return false|void
      */
-    public function loadByName($model, $name)
+    public function loadByName(Mage_Tag_Model_Tag $model, string $name)
     {
         if ($name) {
             $read = $this->_getReadAdapter();
@@ -259,9 +257,8 @@ class Mage_Tag_Model_Resource_Tag extends Mage_Core_Model_Resource_Db_Abstract
      * Replacing our buffer array with new statistics and incoming data.
      *
      * @param Mage_Tag_Model_Tag $object
-     * @return Mage_Tag_Model_Tag
      */
-    public function aggregate($object)
+    public function aggregate($object): Mage_Tag_Model_Tag
     {
         $tagId   = (int) $object->getId();
         $storeId = (int) $object->getStore();

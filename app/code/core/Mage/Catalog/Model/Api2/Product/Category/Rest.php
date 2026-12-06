@@ -73,10 +73,8 @@ abstract class Mage_Catalog_Model_Api2_Product_Category_Rest extends Mage_Catalo
 
     /**
      * Get assigned categories ids
-     *
-     * @return array
      */
-    protected function _getCategoryIds()
+    protected function _getCategoryIds(): array
     {
         return $this->_getProduct()->getCategoryCollection()->addIsActiveFilter()->getAllIds();
     }

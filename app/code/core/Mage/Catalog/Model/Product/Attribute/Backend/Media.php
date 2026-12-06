@@ -197,10 +197,8 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
 
     /**
      * Retrieve renamed image name
-     *
-     * @return string
      */
-    public function getRenamedImage(string $file)
+    public function getRenamedImage(string $file): string
     {
         return $this->_renamedImages[$file] ?? $file;
     }
@@ -445,10 +443,9 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
     /**
      * Remove image from gallery
      *
-     * @param string $file
      * @return $this
      */
-    public function removeImage(Mage_Catalog_Model_Product $product, $file): static
+    public function removeImage(Mage_Catalog_Model_Product $product, string $file): static
     {
         $attrCode = $this->getAttribute()->getAttributeCode();
 
@@ -536,10 +533,8 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
 
     /**
      * Retrieve resource model
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Attribute_Backend_Media|object
      */
-    protected function _getResource()
+    protected function _getResource(): object
     {
         return Mage::getResourceSingleton('catalog/product_attribute_backend_media');
     }
@@ -640,10 +635,9 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
     }
 
     /**
-     * @param Mage_Catalog_Model_Product $object
      * @return $this
      */
-    public function duplicate($object): static
+    public function duplicate(Mage_Catalog_Model_Product $object): static
     {
         $attrCode = $this->getAttribute()->getAttributeCode();
         $mediaGalleryData = $object->getData($attrCode);

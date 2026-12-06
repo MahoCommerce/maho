@@ -12,17 +12,13 @@ class Mage_CatalogSearch_Model_Resource_Search_Collection extends Mage_Catalog_M
 {
     /**
      * Attribute collection
-     *
-     * @var Mage_Catalog_Model_Resource_Product_Attribute_Collection
      */
-    protected $_attributesCollection;
+    protected ?Mage_Catalog_Model_Resource_Product_Attribute_Collection $_attributesCollection = null;
 
     /**
      * Search query
-     *
-     * @var string
      */
-    protected $_searchQuery;
+    protected ?string $_searchQuery = null;
 
     /**
      * Add search query filter
@@ -30,7 +26,7 @@ class Mage_CatalogSearch_Model_Resource_Search_Collection extends Mage_Catalog_M
      * @param string $query
      * @return $this
      */
-    public function addSearchFilter($query): static
+    public function addSearchFilter(?string $query): static
     {
         $this->_searchQuery = $query;
         $this->addFieldToFilter('entity_id', ['in' => new Maho\Db\Expr($this->_getSearchEntityIdsSql($query))]);
@@ -145,7 +141,7 @@ class Mage_CatalogSearch_Model_Resource_Search_Collection extends Mage_Catalog_M
      *
      * @return false|Maho\Db\Select
      */
-    protected function _getSearchInOptionSql(string $query)
+    protected function _getSearchInOptionSql(string $query): false|Maho\Db\Select
     {
         $attributeIds    = [];
         $attributeTables = [];

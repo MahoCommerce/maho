@@ -342,10 +342,8 @@ class Mage_Sales_Model_Observer
 
     /**
      * Retrieve sales address (order or quote) on which tax calculation must be based
-     *
-     * @return Mage_Customer_Model_Address_Abstract|null
      */
-    protected function _getVatRequiredSalesAddress(Mage_Core_Model_Abstract $salesModel, Mage_Core_Model_Store|int|string|null $store = null)
+    protected function _getVatRequiredSalesAddress(Mage_Core_Model_Abstract $salesModel, Mage_Core_Model_Store|int|string|null $store = null): ?Mage_Customer_Model_Address_Abstract
     {
         $configAddressType = Mage::helper('customer/address')->getTaxCalculationAddressType($store);
         return match ($configAddressType) {

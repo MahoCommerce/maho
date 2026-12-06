@@ -12,10 +12,8 @@ class Mage_SalesRule_Model_Quote_Freeshipping extends Mage_Sales_Model_Quote_Add
 {
     /**
      * Discount calculation object
-     *
-     * @var Mage_SalesRule_Model_Validator
      */
-    protected $_calculator;
+    protected ?Mage_SalesRule_Model_Validator $_calculator = null;
 
     public function __construct()
     {

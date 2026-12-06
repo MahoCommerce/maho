@@ -18,17 +18,13 @@ class Mage_Api_Model_Server_Adapter_Soap extends \Maho\DataObject implements Mag
 {
     /**
      * Wsdl config
-     *
-     * @var \Maho\DataObject
      */
-    protected $wsdlConfig = null;
+    protected ?\Maho\DataObject $wsdlConfig = null;
 
     /**
      * Soap server
-     *
-     * @var LaminasSoapServer
      */
-    protected $_soap = null;
+    protected ?LaminasSoapServer $_soap = null;
 
     /**
      * Internal constructor
@@ -71,11 +67,9 @@ class Mage_Api_Model_Server_Adapter_Soap extends \Maho\DataObject implements Mag
 
     /**
      * Retrieve handler class name for webservice
-     *
-     * @return string
      */
     #[\Override]
-    public function getHandler()
+    public function getHandler(): string
     {
         return $this->getData('handler');
     }

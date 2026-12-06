@@ -35,10 +35,8 @@ class Mage_Paygate_Block_Authorizenet_Form_Cc extends Mage_Payment_Block_Form
 
     /**
      * Retrieve payment method form block
-     *
-     * @return Mage_Payment_Block_Form_Cc
      */
-    public function getMethodFormBlock()
+    public function getMethodFormBlock(): Mage_Payment_Block_Form_Cc
     {
         return $this->getLayout()->createBlock('payment/form_cc')
             ->setMethod($this->getMethod());
@@ -46,10 +44,8 @@ class Mage_Paygate_Block_Authorizenet_Form_Cc extends Mage_Payment_Block_Form
 
     /**
      * Cards info block
-     *
-     * @return Mage_Paygate_Block_Authorizenet_Info_Cc
      */
-    public function getCardsBlock()
+    public function getCardsBlock(): Mage_Paygate_Block_Authorizenet_Info_Cc
     {
         return $this->getLayout()->createBlock('paygate/authorizenet_info_cc')
             ->setMethod($this->getMethod())
@@ -76,11 +72,9 @@ class Mage_Paygate_Block_Authorizenet_Form_Cc extends Mage_Payment_Block_Form
 
     /**
      * Render block HTML
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         $this->setChild('cards', $this->getCardsBlock());
         $this->setChild('method_form_block', $this->getMethodFormBlock());
@@ -102,7 +96,7 @@ class Mage_Paygate_Block_Authorizenet_Form_Cc extends Mage_Payment_Block_Form
      *
      * @return string|false
      */
-    public function getPartialAuthorizationConfirmationMessage()
+    public function getPartialAuthorizationConfirmationMessage(): string|false
     {
         $lastActionState = $this->getMethod()->getPartialAuthorizationLastActionState();
         if ($lastActionState == Mage_Paygate_Model_Authorizenet::PARTIAL_AUTH_LAST_SUCCESS) {
@@ -144,30 +138,24 @@ class Mage_Paygate_Block_Authorizenet_Form_Cc extends Mage_Payment_Block_Form
 
     /**
      * Return cancel confirmation message
-     *
-     * @return string
      */
-    public function getCancelConfirmationMessage()
+    public function getCancelConfirmationMessage(): string
     {
         return $this->__('Are you sure you want to cancel your payment? Click OK to cancel your payment and release the amount on hold. Click Cancel to enter another credit card and continue with your payment.');
     }
 
     /**
      * Return flag - is partial authorization process started
-     *
-     * @return bool
      */
-    public function isPartialAuthorization()
+    public function isPartialAuthorization(): bool
     {
         return $this->getMethod()->isPartialAuthorization();
     }
 
     /**
      * Return HTML content for creating admin panel`s button
-     *
-     * @return string
      */
-    public function getCancelButtonHtml()
+    public function getCancelButtonHtml(): string
     {
         $cancelButton = $this->getLayout()->createBlock('adminhtml/widget_button')
             ->setData([

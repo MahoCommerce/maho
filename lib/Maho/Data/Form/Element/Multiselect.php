@@ -137,7 +137,7 @@ class Multiselect extends AbstractElement
      * @param array<string, mixed> $option
      * @param array<mixed> $selected
      */
-    protected function _optionToHtml($option, $selected): string
+    protected function _optionToHtml($option, array $selected): string
     {
         $html = '<option value="' . $this->_escape($option['value']) . '"';
         $html .= isset($option['title']) ? 'title="' . $this->_escape($option['title']) . '"' : '';

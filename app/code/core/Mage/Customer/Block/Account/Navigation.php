@@ -15,10 +15,7 @@ class Mage_Customer_Block_Account_Navigation extends Mage_Core_Block_Template
      */
     protected array $_links = [];
 
-    /**
-     * @var false|string
-     */
-    protected $_activeLink = false;
+    protected false|string $_activeLink = false;
 
     /**
      * @param array<string, mixed> $urlParams

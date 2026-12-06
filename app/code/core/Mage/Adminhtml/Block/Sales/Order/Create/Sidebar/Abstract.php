@@ -15,17 +15,13 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Abstract extends Mage_Admi
 {
     /**
      * Default Storage action on selected item
-     *
-     * @var string
      */
-    protected $_sidebarStorageAction = 'add';
+    protected string $_sidebarStorageAction = 'add';
 
     /**
      * Return name of sidebar storage action
-     *
-     * @return string
      */
-    public function getSidebarStorageAction()
+    public function getSidebarStorageAction(): string
     {
         return $this->_sidebarStorageAction;
     }

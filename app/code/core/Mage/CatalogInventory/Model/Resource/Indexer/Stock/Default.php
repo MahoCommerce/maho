@@ -12,17 +12,13 @@ class Mage_CatalogInventory_Model_Resource_Indexer_Stock_Default extends Mage_Ca
 {
     /**
      * Current Product Type Id
-     *
-     * @var string|null
      */
-    protected $_typeId;
+    protected ?string $_typeId = null;
 
     /**
      * Product Type is composite flag
-     *
-     * @var bool
      */
-    protected $_isComposite    = false;
+    protected bool $_isComposite    = false;
 
     #[\Override]
     protected function _construct(): void
@@ -98,10 +94,8 @@ class Mage_CatalogInventory_Model_Resource_Indexer_Stock_Default extends Mage_Ca
 
     /**
      * Check product type is composite
-     *
-     * @return bool
      */
-    public function getIsComposite()
+    public function getIsComposite(): bool
     {
         return $this->_isComposite;
     }
@@ -239,11 +233,9 @@ class Mage_CatalogInventory_Model_Resource_Indexer_Stock_Default extends Mage_Ca
 
     /**
      * Retrieve temporary index table name
-     *
-     * @return string
      */
     #[\Override]
-    public function getIdxTable(?string $table = null)
+    public function getIdxTable(?string $table = null): string
     {
         if ($this->useIdxTable()) {
             return $this->getTable('cataloginventory/stock_status_indexer_idx');

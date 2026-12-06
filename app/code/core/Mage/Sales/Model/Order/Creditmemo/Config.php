@@ -15,11 +15,9 @@ class Mage_Sales_Model_Order_Creditmemo_Config extends Mage_Sales_Model_Order_To
 {
     /**
      * Cache key for collectors
-     *
-     * @var string
      */
     #[\Override]
-    protected $_collectorsCacheKey = 'sorted_order_creditmemo_collectors';
+    protected ?string $_collectorsCacheKey = 'sorted_order_creditmemo_collectors';
 
     #[\Override]
     protected string $_totalModelClass = Mage_Sales_Model_Order_Creditmemo_Total_Abstract::class;

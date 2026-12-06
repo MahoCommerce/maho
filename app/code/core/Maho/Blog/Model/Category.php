@@ -19,10 +19,10 @@ class Maho_Blog_Model_Category extends Mage_Core_Model_Abstract
     public const int ROOT_PARENT_ID = 0;
 
     #[\Override]
-    protected $_eventPrefix = 'blog_category';
+    protected string $_eventPrefix = 'blog_category';
 
     #[\Override]
-    protected $_cacheTag = self::ENTITY;
+    protected string|bool|array $_cacheTag = self::ENTITY;
 
 
     #[\Override]

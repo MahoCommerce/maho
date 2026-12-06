@@ -18,27 +18,16 @@ abstract class Mage_ImportExport_Model_Export_Adapter_Abstract
      */
     protected $_fileHandler;
 
-    /**
-     * @var string
-     */
-    protected $_delimiter;
+    protected ?string $_delimiter = null;
 
-    /**
-     * @var string
-     */
-    protected $_enclosure;
+    protected ?string $_enclosure = null;
 
-    /**
-     * @var string
-     */
-    protected $_escape;
+    protected ?string $_escape = null;
 
     /**
      * Destination file path.
-     *
-     * @var string
      */
-    protected $_destination;
+    protected ?string $_destination = null;
 
     /**
      * Header columns names.
@@ -49,10 +38,8 @@ abstract class Mage_ImportExport_Model_Export_Adapter_Abstract
 
     /**
      * Count of rows
-     *
-     * @var int
      */
-    protected $_rowsCount = 0;
+    protected int $_rowsCount = 0;
 
     /**
      * Adapter object constructor.
@@ -127,10 +114,8 @@ abstract class Mage_ImportExport_Model_Export_Adapter_Abstract
 
     /**
      * Get count of wrote lines
-     *
-     * @return int
      */
-    public function getRowsCount()
+    public function getRowsCount(): int
     {
         return $this->_rowsCount;
     }

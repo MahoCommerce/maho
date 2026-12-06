@@ -27,10 +27,7 @@ class Mage_Core_Model_Encryption
     public const int KEY_LENGTH_BINARY = SODIUM_CRYPTO_SECRETBOX_KEYBYTES;
     public const int KEY_LENGTH_HEX = self::KEY_LENGTH_BINARY * 2;
 
-    /**
-     * @var Mage_Core_Helper_Data
-     */
-    protected $_helper;
+    protected ?Mage_Core_Helper_Data $_helper = null;
 
     /**
      * Set helper instance
@@ -51,10 +48,9 @@ class Mage_Core_Model_Encryption
      * integer - a random with specified length will be generated
      * string
      *
-     * @param string $password
      * @param mixed $salt
      */
-    public function getHash(#[\SensitiveParameter] $password, $salt = false): string
+    public function getHash(#[\SensitiveParameter] string $password, $salt = false): string
     {
         if (is_int($salt)) {
             $salt = $this->_helper->getRandomString($salt);
@@ -99,7 +95,7 @@ class Mage_Core_Model_Encryption
      * @param string $hash
      * @throws Exception
      */
-    public function validateHash(#[\SensitiveParameter] $password, #[\SensitiveParameter] $hash): bool
+    public function validateHash(#[\SensitiveParameter] ?string $password, #[\SensitiveParameter] ?string $hash): bool
     {
         if (strlen($password) > self::MAXIMUM_PASSWORD_LENGTH) {
             return false;
@@ -118,7 +114,7 @@ class Mage_Core_Model_Encryption
      * @param string $hash
      * @param int $version
      */
-    public function validateHashByVersion(#[\SensitiveParameter] $password, #[\SensitiveParameter] $hash, $version = self::HASH_VERSION_MD5): bool
+    public function validateHashByVersion(#[\SensitiveParameter] ?string $password, #[\SensitiveParameter] ?string $hash, $version = self::HASH_VERSION_MD5): bool
     {
         if ($version == self::HASH_VERSION_LATEST) {
             return password_verify($password, $hash);

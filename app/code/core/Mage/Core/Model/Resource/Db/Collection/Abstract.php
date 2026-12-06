@@ -19,52 +19,44 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
 
     /**
      * Model name
-     *
-     * @var string
      */
-    protected $_model;
+    protected ?string $_model = null;
 
     /**
      * Resource model name
-     *
-     * @var string
      */
-    protected $_resourceModel;
+    protected ?string $_resourceModel = null;
 
     /**
      * Resource instance
-     *
-     * @var Mage_Core_Model_Resource_Db_Abstract|null
      */
-    protected $_resource;
+    protected ?Mage_Core_Model_Resource_Db_Abstract $_resource = null;
 
     /**
      * Fields to select in query
      *
      * @var array<int|string, string>|null the fields of the main table, by alias, or by position for a field without alias
      */
-    protected $_fieldsToSelect         = null;
+    protected ?array $_fieldsToSelect         = null;
 
     /**
      * Fields initial fields to select like id_field
      *
      * @var list<string>|null
      */
-    protected $_initialFieldsToSelect  = null;
+    protected ?array $_initialFieldsToSelect  = null;
 
     /**
      * Fields to select changed flag
-     *
-     * @var bool
      */
-    protected $_fieldsToSelectChanged  = false;
+    protected bool $_fieldsToSelectChanged  = false;
 
     /**
      * Store joined tables here
      *
      * @var array<string, true> the aliases of the joined tables
      */
-    protected $_joinedTables           = [];
+    protected array $_joinedTables           = [];
 
     /**
      * Collection main table
@@ -75,32 +67,24 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
 
     /**
      * Reset items data changed flag
-     *
-     * @var bool
      */
-    protected $_resetItemsDataChanged   = false;
+    protected bool $_resetItemsDataChanged   = false;
 
     /**
      * Name prefix of events that are dispatched by model
-     *
-     * @var string
      */
-    protected $_eventPrefix = '';
+    protected string $_eventPrefix = '';
 
     /**
      * Name of event parameter
-     *
-     * @var string
      */
-    protected $_eventObject = '';
+    protected string $_eventObject = '';
 
     /**
      * Use analytic function flag
      * If true - allows to prepare final select with analytic function
-     *
-     * @var bool
      */
-    protected $_useAnalyticFunction         = false;
+    protected bool $_useAnalyticFunction         = false;
 
     /**
      * Collection constructor
@@ -140,10 +124,9 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
     /**
      * Set main collection table
      *
-     * @param string $table
      * @return $this
      */
-    public function setMainTable($table): static
+    public function setMainTable(string $table): static
     {
         if (str_contains($table, '/')) {
             $table = $this->getTable($table);
@@ -278,10 +261,9 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
      * Add field to select
      *
      * @param string|array<int|string, string> $field a field, or the fields by alias or by position
-     * @param string|null $alias
      * @return $this
      */
-    public function addFieldToSelect($field, $alias = null): static
+    public function addFieldToSelect(string|array $field, ?string $alias = null): static
     {
         if ($field === '*') { // If we will select all fields
             $this->_fieldsToSelect = null;
@@ -319,12 +301,10 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
      * Example: ('sub_total', 'SUM({{revenue}})', 'revenue')
      * For some functions like SUM use groupByAttribute.
      *
-     * @param string $alias
-     * @param string $expression
      * @param string|array<string, string> $fields the field of each placeholder of $expression, by placeholder name
      * @return $this
      */
-    public function addExpressionFieldToSelect($alias, $expression, $fields): static
+    public function addExpressionFieldToSelect(string $alias, string $expression, string|array $fields): static
     {
         // validate alias
         if (!is_array($fields)) {
@@ -449,9 +429,8 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
      * Retrieve table name
      *
      * @param string $table
-     * @return string
      */
-    public function getTable($table)
+    public function getTable($table): string
     {
         return $this->getResource()->getTable($table);
     }
@@ -660,7 +639,7 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
      * @return list<string>
      */
     #[\Override]
-    protected function _getCacheTags()
+    protected function _getCacheTags(): array
     {
         $tags = parent::_getCacheTags();
         $tags[] = self::CACHE_TAG;
@@ -671,13 +650,9 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
      * Format Date to internal database date format
      *
      * @see Mage_Core_Model_Locale::formatDateForDb()
-     *
-     * @param int|string|DateTime|bool $date
-     * @param bool $withTime
-     * @return string|null
      */
     #[\Deprecated(message: 'since 26.5 Use Mage::app()->getLocale()->formatDateForDb() or now() instead')]
-    public function formatDate($date, $withTime = true)
+    public function formatDate(int|string|DateTime|bool $date, bool $withTime = true): ?string
     {
         if ($date === true) {
             return Mage::app()->getLocale()->formatDateForDb('now', $withTime);

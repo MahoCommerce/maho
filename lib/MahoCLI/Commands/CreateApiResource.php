@@ -48,7 +48,7 @@ class CreateApiResource extends BaseMahoCommand
 
         // ---- Module ----
         $module = $module
-            ?: $io->ask('Module name (e.g., Maho_Blog)', null, function ($v) {
+            ?: $io->ask('Module name (e.g., Maho_Blog)', null, function (?string $v) {
                 if (!$v || !preg_match('/^[A-Z][A-Za-z0-9]+_[A-Z][A-Za-z0-9]+$/', $v)) {
                     throw new \RuntimeException('Module name must look like Vendor_Module (e.g., Maho_Blog)');
                 }
@@ -73,7 +73,7 @@ class CreateApiResource extends BaseMahoCommand
 
         // ---- Resource short name ----
         $resourceName = $resourceName
-            ?: $io->ask('Resource short name in StudlyCase (e.g., BlogPost)', null, function ($v) {
+            ?: $io->ask('Resource short name in StudlyCase (e.g., BlogPost)', null, function (?string $v) {
                 if (!$v || !preg_match('/^[A-Z][A-Za-z0-9]+$/', $v)) {
                     throw new \RuntimeException('Resource name must be StudlyCase (e.g., BlogPost)');
                 }
@@ -86,7 +86,7 @@ class CreateApiResource extends BaseMahoCommand
 
         // ---- Model alias ----
         $modelAlias = $modelAlias
-            ?: $io->ask('Model alias (e.g., blog/post)', null, function ($v) {
+            ?: $io->ask('Model alias (e.g., blog/post)', null, function (?string $v) {
                 if (!$v || !preg_match('#^[a-z0-9_]+/[a-z0-9_]+$#', $v)) {
                     throw new \RuntimeException('Model alias must look like group/model (e.g., blog/post)');
                 }

@@ -14,18 +14,14 @@ class Mage_Eav_Model_Entity_Attribute_Exception extends Mage_Core_Exception
 {
     /**
      * Eav entity attribute
-     *
-     * @var string
      */
-    protected $_attributeCode;
+    protected ?string $_attributeCode = null;
 
     /**
      * Eav entity attribute part
      * attribute|backend|frontend|source
-     *
-     * @var string
      */
-    protected $_part;
+    protected ?string $_part = null;
 
     /**
      * Set Eav entity attribute
@@ -33,7 +29,7 @@ class Mage_Eav_Model_Entity_Attribute_Exception extends Mage_Core_Exception
      * @param string $attribute
      * @return $this
      */
-    public function setAttributeCode($attribute): static
+    public function setAttributeCode(?string $attribute): static
     {
         $this->_attributeCode = $attribute;
         return $this;

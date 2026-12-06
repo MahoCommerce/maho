@@ -53,10 +53,9 @@ class Mage_Catalog_Model_Category_Api_V2 extends Mage_Catalog_Model_Category_Api
      * @param int|string|null $store
      * @throws Mage_Api_Exception
      * @throws Mage_Eav_Model_Entity_Attribute_Exception
-     * @return int
      */
     #[\Override]
-    public function create($parentId, $categoryData, $store = null)
+    public function create($parentId, $categoryData, $store = null): int
     {
         $parentCategory = $this->_initCategory($parentId, $store);
 

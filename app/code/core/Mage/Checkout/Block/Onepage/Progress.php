@@ -50,10 +50,7 @@ class Mage_Checkout_Block_Onepage_Progress extends Mage_Checkout_Block_Onepage_A
         return $this->getQuote()->getShippingAddress()->getShippingAmount();
     }
 
-    /**
-     * @return string
-     */
-    public function getPaymentHtml()
+    public function getPaymentHtml(): string
     {
         return $this->getChildHtml('payment_info');
     }
@@ -101,9 +98,8 @@ class Mage_Checkout_Block_Onepage_Progress extends Mage_Checkout_Block_Onepage_A
 
     /**
      * @param float $price
-     * @return string|float
      */
-    public function formatPrice($price)
+    public function formatPrice(?float $price): string|float
     {
         return $this->getQuote()->getStore()->formatPrice($price);
     }

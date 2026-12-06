@@ -23,10 +23,9 @@ class Mage_Core_Model_Resource_Variable extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Load variable by code
      *
-     * @param string $code
      * @return $this
      */
-    public function loadByCode(Mage_Core_Model_Variable $object, $code): static
+    public function loadByCode(Mage_Core_Model_Variable $object, string $code): static
     {
         if ($result = $this->getVariableByCode($code, true, $object->getStoreId())) {
             $object->setData($result);
@@ -102,7 +101,7 @@ class Mage_Core_Model_Resource_Variable extends Mage_Core_Model_Resource_Db_Abst
      * @param int $storeId
      * @return $this
      */
-    protected function _addValueToSelect(\Maho\Db\Select $select, $storeId = Mage_Core_Model_App::ADMIN_STORE_ID): static
+    protected function _addValueToSelect(\Maho\Db\Select $select, ?int $storeId = Mage_Core_Model_App::ADMIN_STORE_ID): static
     {
         $adapter = $this->_getReadAdapter();
         $ifNullPlainValue = $adapter->getCheckSql('store.plain_value IS NULL', 'def.plain_value', 'store.plain_value');

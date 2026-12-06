@@ -17,7 +17,7 @@ class Mage_ImportExport_Model_Resource_Import_Data extends Mage_Core_Model_Resou
     /**
      * @var Iterator<int, array{string}>|null
      */
-    protected $_iterator = null;
+    protected ?Iterator $_iterator = null;
 
     #[\Override]
     protected function _construct(): void
@@ -58,10 +58,8 @@ class Mage_ImportExport_Model_Resource_Import_Data extends Mage_Core_Model_Resou
 
     /**
      * Clean all bunches from table.
-     *
-     * @return int
      */
-    public function cleanBunches()
+    public function cleanBunches(): int
     {
         return $this->_getWriteAdapter()->delete($this->getMainTable());
     }

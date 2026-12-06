@@ -19,50 +19,34 @@
  */
 class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model_Resource_Collection_Abstract
 {
-    /**
-     * @var string
-     */
-    protected $_eventPrefix              = 'catalog_category_collection';
+    protected string $_eventPrefix              = 'catalog_category_collection';
 
-    /**
-     * @var string
-     */
-    protected $_eventObject              = 'category_collection';
+    protected string $_eventObject              = 'category_collection';
 
     /**
      * Name of product table
-     *
-     * @var string
      */
-    protected $_productTable;
+    protected ?string $_productTable = null;
 
     /**
      * Store id, that we should count products on
-     *
-     * @var int|null
      */
-    protected $_productStoreId;
+    protected ?int $_productStoreId = null;
 
     /**
      * Name of product website table
-     *
-     * @var string
      */
-    protected $_productWebsiteTable;
+    protected ?string $_productWebsiteTable = null;
 
     /**
      * Load with product count flag
-     *
-     * @var bool
      */
-    protected $_loadWithProductCount     = false;
+    protected bool $_loadWithProductCount     = false;
 
     /**
      * Catalog factory instance
-     *
-     * @var Mage_Catalog_Model_Factory
      */
-    protected $_factory;
+    protected ?Mage_Catalog_Model_Factory $_factory = null;
 
     public function __construct()
     {
@@ -102,7 +86,7 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
                 $this->getSelect()->where('1 = 0');
                 return $this;
             }
-            $ids = array_filter(explode(',', $categoryIds), fn($id) => $id !== '');
+            $ids = array_filter(explode(',', $categoryIds), fn(string $id) => $id !== '');
             if (empty($ids)) {
                 // No IDs - use impossible condition to return no results
                 $this->getSelect()->where('1 = 0');
@@ -117,10 +101,9 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
     /**
      * Set flag for loading product count
      *
-     * @param bool $flag
      * @return $this
      */
-    public function setLoadProductCount($flag): static
+    public function setLoadProductCount(bool $flag): static
     {
         $this->_loadWithProductCount = $flag;
         return $this;
@@ -153,7 +136,7 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
      * @param int $storeId
      * @return $this
      */
-    public function setProductStoreId($storeId): static
+    public function setProductStoreId(?int $storeId): static
     {
         $this->_productStoreId = $storeId;
         return $this;
@@ -161,10 +144,8 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
 
     /**
      * Get id of the store that we should count products on
-     *
-     * @return int
      */
-    public function getProductStoreId()
+    public function getProductStoreId(): int
     {
         $this->_productStoreId ??= Mage_Catalog_Model_Abstract::DEFAULT_STORE_ID;
         return $this->_productStoreId;

@@ -15,10 +15,8 @@ class Mage_Eav_Model_Convert_Adapter_Entity extends Mage_Dataflow_Model_Convert_
 {
     /**
      * Current store model
-     *
-     * @var Mage_Core_Model_Store|null
      */
-    protected $_store;
+    protected ?Mage_Core_Model_Store $_store = null;
 
     /** @var list<SqlCondition> Each condition names its attribute in the key attribute */
     protected array $_filter = [];

@@ -15,11 +15,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Cart extends Mage_Adminhtm
 {
     /**
      * Storage action on selected item
-     *
-     * @var string
      */
     #[\Override]
-    protected $_sidebarStorageAction = 'add_cart_item';
+    protected string $_sidebarStorageAction = 'add_cart_item';
 
     #[\Override]
     protected function _construct(): void
@@ -29,10 +27,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Cart extends Mage_Adminhtm
         $this->setDataId('cart');
     }
 
-    /**
-     * @return string
-     */
-    public function getHeaderText()
+    public function getHeaderText(): string
     {
         return Mage::helper('sales')->__('Shopping Cart');
     }

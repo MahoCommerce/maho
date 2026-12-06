@@ -14,7 +14,7 @@ declare(strict_types=1);
 class Maho_Paypal_Helper_Data extends Mage_Core_Helper_Abstract
 {
     #[\Override]
-    protected $_moduleName = 'Maho_Paypal';
+    protected ?string $_moduleName = 'Maho_Paypal';
 
     /**
      * Per-order lock preventing the webhook and the JS controller from

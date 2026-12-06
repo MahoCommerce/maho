@@ -15,10 +15,8 @@ class Mage_Reports_Model_Resource_Wishlist_Collection extends Mage_Core_Model_Re
 {
     /**
      * Wishlist table name
-     *
-     * @var string
      */
-    protected $_wishlistTable;
+    protected ?string $_wishlistTable = null;
 
     #[\Override]
     protected function _construct(): void
@@ -29,10 +27,9 @@ class Mage_Reports_Model_Resource_Wishlist_Collection extends Mage_Core_Model_Re
     /**
      * Set wishlist table name
      *
-     * @param string $value
      * @return $this
      */
-    public function setWishlistTable($value): static
+    public function setWishlistTable(string $value): static
     {
         $this->_wishlistTable = $value;
         return $this;

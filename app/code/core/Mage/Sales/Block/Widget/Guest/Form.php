@@ -20,10 +20,8 @@ class Mage_Sales_Block_Widget_Guest_Form extends Mage_Core_Block_Template implem
 
     /**
      * Select element for choosing registry type
-     *
-     * @return string
      */
-    public function getTypeSelectHtml()
+    public function getTypeSelectHtml(): string
     {
         $select = $this->getLayout()->createBlock('core/html_select')
             ->setData([

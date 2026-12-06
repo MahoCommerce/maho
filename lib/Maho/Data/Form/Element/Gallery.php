@@ -172,10 +172,7 @@ EndSCRIPT;
         return $this->getData('name');
     }
 
-    /**
-     * @return string
-     */
-    public function getParentName()
+    public function getParentName(): string
     {
         return parent::getName();
     }

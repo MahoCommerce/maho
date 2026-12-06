@@ -263,9 +263,8 @@ HTML;
 
     /**
      * @param Maho_Giftcard_Model_Giftcard $model
-     * @param Maho_Giftcard_Helper_Data $helper
      */
-    protected function _getQrBarcodeHtml($model, $helper): string
+    protected function _getQrBarcodeHtml($model, Maho_Giftcard_Helper_Data $helper): string
     {
         $html = '<div style="display: flex; gap: 20px; align-items: flex-start;">';
 

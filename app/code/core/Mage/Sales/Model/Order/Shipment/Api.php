@@ -150,9 +150,8 @@ class Mage_Sales_Model_Order_Shipment_Api extends Mage_Sales_Model_Api_Resource
      * @param string $title
      * @param string $trackNumber
      * @param null|float $weight
-     * @return int
      */
-    public function addTrack($shipmentIncrementId, $carrier, $title, $trackNumber, $weight = null)
+    public function addTrack($shipmentIncrementId, $carrier, $title, $trackNumber, $weight = null): int
     {
         $shipment = Mage::getModel('sales/order_shipment')->loadByIncrementId($shipmentIncrementId);
 
@@ -322,10 +321,8 @@ class Mage_Sales_Model_Order_Shipment_Api extends Mage_Sales_Model_Api_Resource
 
     /**
      * Retrieve shipping carriers for specified order
-     *
-     * @param Mage_Eav_Model_Entity_Abstract $object
      */
-    protected function _getCarriers($object): array
+    protected function _getCarriers(Mage_Eav_Model_Entity_Abstract $object): array
     {
         $carriers = [];
         $carrierInstances = Mage::getSingleton('shipping/config')->getAllCarriers(

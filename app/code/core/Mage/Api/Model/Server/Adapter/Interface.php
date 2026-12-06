@@ -24,10 +24,8 @@ interface Mage_Api_Model_Server_Adapter_Interface
 
     /**
      * Retrieve handler class name for webservice
-     *
-     * @return string
      */
-    public function getHandler();
+    public function getHandler(): string;
 
     /**
      * Set webservice api controller

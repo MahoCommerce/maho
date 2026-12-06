@@ -33,72 +33,58 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      *
      * @var array<string, Mage_Core_Block_Abstract|false>
      */
-    protected $_priceBlock = [];
+    protected array $_priceBlock = [];
 
     /**
      * Default price block
-     *
-     * @var string
      */
-    protected $_block = 'catalog/product_price';
+    protected string $_block = 'catalog/product_price';
 
     /**
      * Price template
-     *
-     * @var string
      */
-    protected $_priceBlockDefaultTemplate = 'catalog/product/price.phtml';
+    protected string $_priceBlockDefaultTemplate = 'catalog/product/price.phtml';
 
     /**
      * Tier price template
-     *
-     * @var string
      */
-    protected $_tierPriceDefaultTemplate = 'catalog/product/view/tierprices.phtml';
+    protected string $_tierPriceDefaultTemplate = 'catalog/product/view/tierprices.phtml';
 
     /**
      * The block type and the template of the price block of each product type. An empty value uses the default.
      *
      * @var array<string, array{block: string, template: string}>
      */
-    protected $_priceBlockTypes = [];
+    protected array $_priceBlockTypes = [];
 
     /**
      * Flag which allow/disallow to use link for as low as price.
      * Off by default: in listings the whole tile already links to the
      * product, so a nested anchor is redundant (RSS keeps its own flag).
-     *
-     * @var bool
      */
-    protected $_useLinkForAsLowAs = false;
+    protected bool $_useLinkForAsLowAs = false;
 
     /**
      * Review block instance
-     *
-     * @var null|Mage_Review_Block_Helper
      */
-    protected $_reviewsHelperBlock;
+    protected ?Mage_Review_Block_Helper $_reviewsHelperBlock = null;
 
     /**
      * Default product amount per row
-     *
-     * @var int
      */
-    protected $_defaultColumnCount = 3;
+    protected int $_defaultColumnCount = 3;
 
     /**
      * Product amount per row depending on custom page layout of category
      *
      * @var array<string, int>
      */
-    protected $_columnCountLayoutDepend = [];
+    protected array $_columnCountLayoutDepend = [];
 
     /**
      * Default MAP renderer type
-     *
-     * @var string
      */
-    protected $_mapRenderer = 'msrp';
+    protected string $_mapRenderer = 'msrp';
 
     /**
      * Get catalog product helper
@@ -114,9 +100,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      *
      * @param Mage_Catalog_Model_Product $product
      * @param RouteParams $additional
-     * @return string
      */
-    public function getAddToCartUrl($product, array $additional = [])
+    public function getAddToCartUrl($product, array $additional = []): string
     {
         return $this->getAddToCartUrlCustom($product, $additional);
     }
@@ -140,9 +125,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      *
      * @param Mage_Catalog_Model_Product $product
      * @param RouteParams $additional
-     * @return string
      */
-    public function getSubmitUrl($product, array $additional = [])
+    public function getSubmitUrl($product, array $additional = []): string
     {
         return $this->getSubmitUrlCustom($product, $additional);
     }
@@ -151,9 +135,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * Return link to Add to Wishlist
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return string
      */
-    public function getAddToWishlistUrl($product)
+    public function getAddToWishlistUrl($product): string
     {
         return $this->getAddToWishlistUrlCustom($product);
     }
@@ -184,7 +167,7 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * @param string $productTypeId
      * @return mixed
      */
-    protected function _getPriceBlock($productTypeId)
+    protected function _getPriceBlock(?string $productTypeId)
     {
         if (!isset($this->_priceBlock[$productTypeId])) {
             $block = $this->_block;
@@ -204,7 +187,7 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * @param string $productTypeId
      * @return string
      */
-    protected function _getPriceBlockTemplate($productTypeId)
+    protected function _getPriceBlockTemplate(?string $productTypeId)
     {
         if (!isset($this->_priceBlockTypes[$productTypeId])) {
             return $this->_priceBlockDefaultTemplate;
@@ -221,9 +204,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * Prepares and returns block to render some product type
      *
      * @param string $productType
-     * @return Mage_Core_Block_Template
      */
-    public function _preparePriceRenderer($productType)
+    public function _preparePriceRenderer(?string $productType): Mage_Core_Block_Template
     {
         return $this->_getPriceBlock($productType)
             ->setTemplate($this->_getPriceBlockTemplate($productType))
@@ -236,9 +218,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * @param Mage_Catalog_Model_Product $product
      * @param bool $displayMinimalPrice
      * @param string $idSuffix
-     * @return string
      */
-    public function getPriceHtml($product, $displayMinimalPrice = false, $idSuffix = '')
+    public function getPriceHtml($product, $displayMinimalPrice = false, $idSuffix = ''): string
     {
         $typeId = $product->getTypeId();
         if (Mage::helper('catalog')->canApplyMsrp($product)) {
@@ -281,14 +262,13 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      *
      * @param string|false $templateType
      * @param bool $displayIfNoReviews
-     * @return string
      * @throws Mage_Core_Model_Store_Exception
      */
     public function getReviewsSummaryHtml(
         Mage_Catalog_Model_Product $product,
         $templateType = false,
         $displayIfNoReviews = false,
-    ) {
+    ): string {
         if ($this->_initReviewsHelperBlock()) {
             return $this->_reviewsHelperBlock->getSummaryHtml($product, $templateType, $displayIfNoReviews);
         }
@@ -361,9 +341,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      *
      * @param null|Mage_Catalog_Model_Product $product
      * @param null|Mage_Catalog_Model_Product $parent
-     * @return string
      */
-    public function getTierPriceHtml($product = null, $parent = null)
+    public function getTierPriceHtml($product = null, $parent = null): string
     {
         $product ??= $this->getProduct();
         return $this->_getPriceBlock($product->getTypeId())
@@ -379,10 +358,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * This method exists to make the code more testable.
      * By having a protected wrapper for the final method toHtml, we can 'mock' out this method
      * when unit testing
-     *
-     * @return string
      */
-    protected function callParentToHtml()
+    protected function callParentToHtml(): string
     {
         return $this->toHtml();
     }
@@ -451,10 +428,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * Add all attributes and apply pricing logic to products collection
      * to get correct values in different products lists.
      * E.g. crosssells, upsells, new products, recently viewed
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Collection
      */
-    protected function _addProductAttributesAndPrices(Mage_Catalog_Model_Resource_Product_Collection $collection)
+    protected function _addProductAttributesAndPrices(Mage_Catalog_Model_Resource_Product_Collection $collection): Mage_Catalog_Model_Resource_Product_Collection
     {
         return $collection
             ->addPriceData()
@@ -489,9 +464,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      *
      * @param Mage_Catalog_Model_Product $product
      * @param RouteParams $additional the route params
-     * @return string
      */
-    public function getProductUrl($product, array $additional = [])
+    public function getProductUrl($product, array $additional = []): string
     {
         if ($this->hasProductUrl($product)) {
             $additional['_escape'] ??= true;
@@ -515,10 +489,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
 
     /**
      * Retrieve product amount per row
-     *
-     * @return int
      */
-    public function getColumnCount()
+    public function getColumnCount(): int
     {
         if (!$this->_getData('column_count')) {
             $pageLayout = $this->getPageLayout();
@@ -566,9 +538,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * Retrieve row size depends on page layout
      *
      * @param string $pageLayout
-     * @return int|null
      */
-    public function getColumnCountLayoutDepend($pageLayout)
+    public function getColumnCountLayoutDepend($pageLayout): ?int
     {
         return $this->_columnCountLayoutDepend[$pageLayout] ?? null;
     }
@@ -702,9 +673,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * @param Mage_Catalog_Model_Product $product
      * @param RouteParams $additional
      * @param bool $addFormKey
-     * @return string
      */
-    public function getSubmitUrlCustom($product, array $additional = [], $addFormKey = true)
+    public function getSubmitUrlCustom($product, array $additional = [], $addFormKey = true): string
     {
         $submitRouteData = $this->getData('submit_route_data');
         if ($submitRouteData) {

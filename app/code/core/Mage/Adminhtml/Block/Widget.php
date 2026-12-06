@@ -27,10 +27,7 @@ class Mage_Adminhtml_Block_Widget extends Mage_Adminhtml_Block_Template
         return $this->getData('id');
     }
 
-    /**
-     * @return string
-     */
-    public function getHtmlId()
+    public function getHtmlId(): string
     {
         return $this->getId();
     }
@@ -60,9 +57,8 @@ class Mage_Adminhtml_Block_Widget extends Mage_Adminhtml_Block_Template
      * @param string $onclick
      * @param string $class
      * @param string $id
-     * @return string
      */
-    public function getButtonHtml($label, $onclick, $class = '', $id = null)
+    public function getButtonHtml($label, $onclick, $class = '', $id = null): string
     {
         return $this->getLayout()->createBlock('adminhtml/widget_button')
             ->setData([

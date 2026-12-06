@@ -64,7 +64,7 @@ class Mage_CatalogInventory_Model_Resource_Stock_Item_Collection extends Mage_Co
      * @param int $storeId
      * @return $this
      */
-    public function joinStockStatus($storeId = null): static
+    public function joinStockStatus(?int $storeId = null): static
     {
         $websiteId = Mage::app()->getStore($storeId)->getWebsiteId();
         $this->getSelect()->joinLeft(
@@ -99,7 +99,7 @@ class Mage_CatalogInventory_Model_Resource_Stock_Item_Collection extends Mage_Co
      *
      * @return $this
      */
-    public function addQtyFilter(string $comparsionMethod, float $qty)
+    public function addQtyFilter(string $comparsionMethod, float $qty): static
     {
         $methods = [
             '<'  => 'lt',

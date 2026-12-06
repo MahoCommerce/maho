@@ -12,21 +12,17 @@ class Mage_Payment_Model_Method_Cashondelivery extends Mage_Payment_Model_Method
 {
     /**
      * Payment method code
-     *
-     * @var string
      */
     #[\Override]
-    protected $_code  = 'cashondelivery';
+    protected ?string $_code  = 'cashondelivery';
 
     /**
      * Cash On Delivery payment block paths
-     *
-     * @var string
      */
     #[\Override]
-    protected $_formBlockType = 'payment/form_cashondelivery';
+    protected string $_formBlockType = 'payment/form_cashondelivery';
     #[\Override]
-    protected $_infoBlockType = 'payment/info';
+    protected string $_infoBlockType = 'payment/info';
 
     /**
      * Get instructions text from config

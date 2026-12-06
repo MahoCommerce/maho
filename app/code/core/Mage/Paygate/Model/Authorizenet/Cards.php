@@ -25,10 +25,8 @@ class Mage_Paygate_Model_Authorizenet_Cards
 
     /**
      * Payment instance
-     *
-     * @var Mage_Payment_Model_Info
      */
-    protected $_payment = null;
+    protected ?Mage_Payment_Model_Info $_payment = null;
 
     /**
      * Set payment instance for storing credit card information and partial authorizations

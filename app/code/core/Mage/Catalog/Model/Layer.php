@@ -26,10 +26,8 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
 
     /**
      * Key which can be used for load/save aggregation data
-     *
-     * @var string
      */
-    protected $_stateKey = null;
+    protected ?string $_stateKey = null;
 
     /**
      * Get data aggregation object
@@ -41,16 +39,12 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
 
     /**
      * Get layer state key
-     *
-     * @return string
      */
-    public function getStateKey()
+    public function getStateKey(): string
     {
-        if ($this->_stateKey === null) {
-            $this->_stateKey = 'STORE_' . Mage::app()->getStore()->getId()
-                . '_CAT_' . $this->getCurrentCategory()->getId()
-                . '_CUSTGROUP_' . Mage::helper('customer')->getCurrentGroupId();
-        }
+        $this->_stateKey ??= 'STORE_' . Mage::app()->getStore()->getId()
+            . '_CAT_' . $this->getCurrentCategory()->getId()
+            . '_CUSTGROUP_' . Mage::helper('customer')->getCurrentGroupId();
 
         return $this->_stateKey;
     }
@@ -72,10 +66,8 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
 
     /**
      * Retrieve current layer product collection
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Collection
      */
-    public function getProductCollection()
+    public function getProductCollection(): Mage_Catalog_Model_Resource_Product_Collection
     {
         $categoryId = (int) $this->getCurrentCategory()->getId();
         if (isset($this->_productCollections[$categoryId])) {
@@ -214,17 +206,15 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
                 }
             }
         }
-        uasort($attributes, fn($a, $b) => $a->getPosition() - $b->getPosition());
+        uasort($attributes, fn(Mage_Catalog_Model_Resource_Eav_Attribute $a, Mage_Catalog_Model_Resource_Eav_Attribute $b) => $a->getPosition() - $b->getPosition());
 
         return $attributes;
     }
 
     /**
      * Prepare attribute for use in layered navigation
-     *
-     * @return  Mage_Eav_Model_Entity_Attribute
      */
-    protected function _prepareAttribute(Mage_Eav_Model_Entity_Attribute $attribute)
+    protected function _prepareAttribute(Mage_Eav_Model_Entity_Attribute $attribute): Mage_Eav_Model_Entity_Attribute
     {
         Mage::getResourceSingleton('catalog/product')->getAttribute($attribute);
         return $attribute;
@@ -232,10 +222,8 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
 
     /**
      * Add filters to attribute collection
-     *
-     * @return  Mage_Catalog_Model_Resource_Product_Attribute_Collection
      */
-    protected function _prepareAttributeCollection(Mage_Catalog_Model_Resource_Product_Attribute_Collection $collection)
+    protected function _prepareAttributeCollection(Mage_Catalog_Model_Resource_Product_Attribute_Collection $collection): Mage_Catalog_Model_Resource_Product_Attribute_Collection
     {
         $collection->addIsFilterableFilter();
         return $collection;

@@ -28,17 +28,13 @@ class Mage_Sales_Block_Billing_Agreement_View extends Mage_Core_Block_Template
 
     /**
      * Related orders collection
-     *
-     * @var Mage_Sales_Model_Resource_Order_Collection|null
      */
-    protected $_relatedOrders = null;
+    protected ?Mage_Sales_Model_Resource_Order_Collection $_relatedOrders = null;
 
     /**
      * Retrieve related orders collection
-     *
-     * @return Mage_Sales_Model_Resource_Order_Collection
      */
-    public function getRelatedOrders()
+    public function getRelatedOrders(): Mage_Sales_Model_Resource_Order_Collection
     {
         $this->_relatedOrders ??= Mage::getService('sales/order')->addVisibleToCustomerFilter(
             Mage::getResourceModel('sales/order_collection')->addFieldToSelect('*'),
@@ -122,11 +118,9 @@ class Mage_Sales_Block_Billing_Agreement_View extends Mage_Core_Block_Template
 
     /**
      * Set data to block
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         $this->_loadPaymentMethods();
         $this->setBackUrl($this->getUrl('*/billing_agreement/'));

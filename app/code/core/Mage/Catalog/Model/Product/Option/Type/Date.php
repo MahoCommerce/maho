@@ -153,10 +153,9 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
      * Return formatted option value for quote option
      *
      * @param string $optionValue Prepared for cart option value
-     * @return string
      */
     #[\Override]
-    public function getFormattedOptionValue($optionValue)
+    public function getFormattedOptionValue($optionValue): string
     {
         if ($this->_formattedOptionValue === null) {
             if ($this->getOption()->getType() == Mage_Catalog_Model_Product_Option::OPTION_TYPE_DATE) {
@@ -180,10 +179,9 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
      * Return printable option value
      *
      * @param string $optionValue Prepared for cart option value
-     * @return string
      */
     #[\Override]
-    public function getPrintableOptionValue($optionValue)
+    public function getPrintableOptionValue($optionValue): string
     {
         return $this->getFormattedOptionValue($optionValue);
     }
@@ -192,10 +190,9 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
      * Return formatted option value ready to edit, ready to parse
      *
      * @param string $optionValue Prepared for cart option value
-     * @return string
      */
     #[\Override]
-    public function getEditableOptionValue($optionValue)
+    public function getEditableOptionValue($optionValue): string
     {
         return $this->getFormattedOptionValue($optionValue);
     }

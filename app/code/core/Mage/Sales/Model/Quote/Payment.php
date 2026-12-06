@@ -20,9 +20,9 @@ declare(strict_types=1);
 class Mage_Sales_Model_Quote_Payment extends Mage_Payment_Model_Info
 {
     #[\Override]
-    protected $_eventPrefix = 'sales_quote_payment';
+    protected string $_eventPrefix = 'sales_quote_payment';
     #[\Override]
-    protected $_eventObject = 'payment';
+    protected string $_eventObject = 'payment';
 
     protected ?\Mage_Sales_Model_Quote $_quote = null;
 

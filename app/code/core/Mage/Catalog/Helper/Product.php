@@ -23,14 +23,12 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
     public const int DEFAULT_QTY                           = 1;
 
     #[\Override]
-    protected $_moduleName = 'Mage_Catalog';
+    protected ?string $_moduleName = 'Mage_Catalog';
 
     /**
      * Flag that shows if Maho has to check product to be salable (enabled and/or inStock)
-     *
-     * @var bool
      */
-    protected $_skipSaleableCheck = false;
+    protected bool $_skipSaleableCheck = false;
 
     /**
      * Cache for product rewrite suffix
@@ -88,10 +86,8 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
 
     /**
      * Retrieve product final price
-     *
-     * @return  float
      */
-    public function getFinalPrice(Mage_Catalog_Model_Product $product)
+    public function getFinalPrice(Mage_Catalog_Model_Product $product): float
     {
         return $product->getFinalPrice();
     }
@@ -117,20 +113,14 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
         return $url;
     }
 
-    /**
-     * @return string
-     */
     #[\Deprecated(message: 'a product has one image, use getImageUrl()', since: '26.11')]
-    public function getSmallImageUrl(Mage_Catalog_Model_Product $product)
+    public function getSmallImageUrl(Mage_Catalog_Model_Product $product): string
     {
         return $this->getImageUrl($product);
     }
 
-    /**
-     * @return string
-     */
     #[\Deprecated(message: 'a product has one image, use getImageUrl()', since: '26.11')]
-    public function getThumbnailUrl(Mage_Catalog_Model_Product $product)
+    public function getThumbnailUrl(Mage_Catalog_Model_Product $product): string
     {
         return $this->getImageUrl($product);
     }
@@ -179,7 +169,7 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
      *
      * @param int $storeId
      */
-    public function getProductUrlSuffix($storeId = null): string
+    public function getProductUrlSuffix(?int $storeId = null): string
     {
         $storeId ??= Mage::app()->getStore()->getId();
 
@@ -341,11 +331,10 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
      * Prepares product options by buyRequest: retrieves values and assigns them as default.
      * Also parses and adds product management related values - e.g. qty
      *
-     * @param  Mage_Catalog_Model_Product $product
      * @param \Maho\DataObject $buyRequest
      * @return $this
      */
-    public function prepareProductOptions($product, $buyRequest): static
+    public function prepareProductOptions(Mage_Catalog_Model_Product $product, $buyRequest): static
     {
         $optionValues = $product->processBuyRequest($buyRequest);
         $optionValues->setQty($buyRequest->getQty());
@@ -451,10 +440,8 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
 
     /**
      * Get flag that shows if Maho has to check product to be saleable (enabled and/or inStock)
-     *
-     * @return bool
      */
-    public function getSkipSaleableCheck()
+    public function getSkipSaleableCheck(): bool
     {
         return $this->_skipSaleableCheck;
     }
@@ -462,10 +449,9 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
     /**
      * Gets minimal sales quantity
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return float|null
      */
-    public function getMinimalQty($product): int|float|null
+    public function getMinimalQty(Mage_Catalog_Model_Product $product): int|float|null
     {
         $stockItem = $product->getStockItem();
         if ($stockItem && $stockItem->getMinSaleQty()) {
@@ -498,11 +484,9 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
     /**
      * Get default product value by field name
      *
-     * @param string $fieldName
      * @param string $productType
-     * @return int
      */
-    public function getDefaultProductValue($fieldName, $productType)
+    public function getDefaultProductValue(string $fieldName, ?string $productType): int
     {
         $fieldData = $this->getFieldset($fieldName) ? (array) $this->getFieldset($fieldName) : null;
         if (!empty($fieldData)

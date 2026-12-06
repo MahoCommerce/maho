@@ -111,10 +111,7 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
         return $maps ?: [];
     }
 
-    /**
-     * @return string
-     */
-    public function getAddMapButtonHtml()
+    public function getAddMapButtonHtml(): string
     {
         if (!$this->_addMapButtonHtml) {
             $this->_addMapButtonHtml = $this->getLayout()->createBlock('adminhtml/widget_button')->setType('button')
@@ -124,10 +121,7 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
         return $this->_addMapButtonHtml;
     }
 
-    /**
-     * @return string
-     */
-    public function getRemoveMapButtonHtml()
+    public function getRemoveMapButtonHtml(): string
     {
         if (!$this->_removeMapButtonHtml) {
             $this->_removeMapButtonHtml = $this->getLayout()->createBlock('adminhtml/widget_button')->setType('button')
@@ -258,10 +252,7 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
         return $this->_getStoreModel()->getStoreCollection();
     }
 
-    /**
-     * @return string
-     */
-    public function getShortDateFormat()
+    public function getShortDateFormat(): string
     {
         if (!$this->_shortDateFormat) {
             $this->_shortDateFormat = Mage::app()->getLocale()->getDateFormat(

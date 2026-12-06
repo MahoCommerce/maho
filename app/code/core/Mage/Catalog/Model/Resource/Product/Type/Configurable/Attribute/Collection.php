@@ -15,24 +15,18 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
 {
     /**
      * Configurable attributes label table name
-     *
-     * @var string
      */
-    protected $_labelTable;
+    protected ?string $_labelTable = null;
 
     /**
      * Configurable attributes price table name
-     *
-     * @var string
      */
-    protected $_priceTable;
+    protected ?string $_priceTable = null;
 
     /**
      * Product instance
-     *
-     * @var Mage_Catalog_Model_Product
      */
-    protected $_product;
+    protected ?Mage_Catalog_Model_Product $_product = null;
 
     #[\Override]
     protected function _construct(): void
@@ -53,10 +47,9 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
     /**
      * Set Product filter (Configurable)
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return $this
      */
-    public function setProductFilter($product)
+    public function setProductFilter(Mage_Catalog_Model_Product $product): static
     {
         $this->_product = $product;
         return $this->addFieldToFilter('product_id', $product->getId());
@@ -65,10 +58,9 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
     /**
      * Set order collection by Position
      *
-     * @param string $dir
      * @return $this
      */
-    public function orderByPosition($dir = self::SORT_ORDER_ASC): static
+    public function orderByPosition(string $dir = self::SORT_ORDER_ASC): static
     {
         $this->setOrder('position ', $dir);
         return $this;
@@ -253,7 +245,7 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
                 }
             }
 
-            uasort($values, fn($a, $b) => $a['order'] - $b['order']);
+            uasort($values, fn(array $a, array $b) => $a['order'] - $b['order']);
 
             foreach ($pricings[0] as $pricing) {
                 // Adding pricing to options

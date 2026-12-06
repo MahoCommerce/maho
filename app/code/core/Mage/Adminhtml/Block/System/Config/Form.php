@@ -26,30 +26,22 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
 
     /**
      * Adminhtml config data instance
-     *
-     * @var Mage_Adminhtml_Model_Config_Data
      */
-    protected $_configDataObject;
+    protected ?Mage_Adminhtml_Model_Config_Data $_configDataObject = null;
 
-    /**
-     * @var \Maho\Simplexml\Element
-     */
-    protected $_configRoot;
+    protected ?\Maho\Simplexml\Element $_configRoot = null;
 
-    /**
-     * @var Mage_Adminhtml_Model_Config
-     */
-    protected $_configFields;
+    protected ?Mage_Adminhtml_Model_Config $_configFields = null;
 
     /**
      * @var Mage_Adminhtml_Block_System_Config_Form_Fieldset|false
      */
-    protected $_defaultFieldsetRenderer;
+    protected Mage_Adminhtml_Block_System_Config_Form_Fieldset|false|null $_defaultFieldsetRenderer = null;
 
     /**
      * @var Mage_Adminhtml_Block_System_Config_Form_Field|false
      */
-    protected $_defaultFieldRenderer;
+    protected Mage_Adminhtml_Block_System_Config_Form_Field|false|null $_defaultFieldRenderer = null;
 
     /**
      * @var array<string, \Maho\Data\Form\Element\Fieldset>
@@ -465,10 +457,8 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
 
     /**
      * Return config root node for current scope
-     *
-     * @return \Maho\Simplexml\Element
      */
-    public function getConfigRoot()
+    public function getConfigRoot(): \Maho\Simplexml\Element
     {
         if (empty($this->_configRoot)) {
             $this->_configRoot = Mage::getSingleton('adminhtml/config_data')->getConfigRoot();
@@ -478,11 +468,8 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
 
     /**
      * Set "original_data" array to the element, composed from nodes with scalar values
-     *
-     * @param \Maho\Data\Form\Element\AbstractElement $field
-     * @param \Maho\Simplexml\Element $xmlElement
      */
-    protected function _prepareFieldOriginalData($field, $xmlElement): void
+    protected function _prepareFieldOriginalData(\Maho\Data\Form\Element\AbstractElement $field, \Maho\Simplexml\Element $xmlElement): void
     {
         $originalData = [];
         foreach ($xmlElement as $key => $value) {
@@ -525,12 +512,8 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
 
     /**
      * Prepare additional comment for field like tooltip
-     *
-     * @param Mage_Core_Model_Config_Element $element
-     * @param string $helper
-     * @return string
      */
-    protected function _prepareFieldTooltip($element, $helper)
+    protected function _prepareFieldTooltip(Mage_Core_Model_Config_Element $element, string $helper): string
     {
         if ($element->tooltip) {
             return Mage::helper($helper)->__((string) $element->tooltip);
@@ -606,10 +589,8 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
 
     /**
      * Checking field visibility
-     *
-     * @param \Maho\Simplexml\Element $field
      */
-    protected function _canShowField($field): bool
+    protected function _canShowField(\Maho\Simplexml\Element $field): bool
     {
         $ifModuleEnabled = trim((string) $field->if_module_enabled);
         if ($ifModuleEnabled && !$this->isModuleEnabled($ifModuleEnabled)) {
@@ -649,9 +630,8 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
      * Retrieve label for scope
      *
      * @param Mage_Core_Model_Config_Element $element
-     * @return string
      */
-    public function getScopeLabel($element)
+    public function getScopeLabel($element): string
     {
         if ((int) $element->show_in_store === 1) {
             return $this->_scopeLabels[self::SCOPE_STORES];

@@ -38,7 +38,7 @@ class Mage_SalesRule_Helper_Coupon extends Mage_Core_Helper_Abstract
     public const string XML_CHARSET_SEPARATOR = 'global/salesrule/coupon/separator';
 
     #[\Override]
-    protected $_moduleName = 'Mage_SalesRule';
+    protected ?string $_moduleName = 'Mage_SalesRule';
 
     /**
      * Get all possible coupon codes formats

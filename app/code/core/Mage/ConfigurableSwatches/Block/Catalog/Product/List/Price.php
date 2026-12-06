@@ -73,11 +73,9 @@ class Mage_ConfigurableSwatches_Block_Catalog_Product_List_Price extends Mage_Co
 
     /**
      * Disable output if all preconditions doesn't meet
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         /** @var Mage_ConfigurableSwatches_Helper_List_Price $helper */
         $helper = $this->helper('configurableswatches/list_price');

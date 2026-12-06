@@ -36,61 +36,45 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
 
     /**
      * Cache key for Used Product Attribute Ids
-     *
-     * @var string
      */
-    protected $_usedProductAttributeIds = '_cache_instance_used_product_attribute_ids';
+    protected string $_usedProductAttributeIds = '_cache_instance_used_product_attribute_ids';
 
     /**
      * Cache key for Used Product Attributes
-     *
-     * @var string
      */
-    protected $_usedProductAttributes   = '_cache_instance_used_product_attributes';
+    protected string $_usedProductAttributes   = '_cache_instance_used_product_attributes';
 
     /**
      * Cache key for Used Attributes
-     *
-     * @var string
      */
-    protected $_usedAttributes          = '_cache_instance_used_attributes';
+    protected string $_usedAttributes          = '_cache_instance_used_attributes';
 
     /**
      * Cache key for configurable attributes
-     *
-     * @var string
      */
-    protected $_configurableAttributes  = '_cache_instance_configurable_attributes';
+    protected string $_configurableAttributes  = '_cache_instance_configurable_attributes';
 
     /**
      * Cache key for Used product ids
-     *
-     * @var string
      */
-    protected $_usedProductIds          = '_cache_instance_product_ids';
+    protected string $_usedProductIds          = '_cache_instance_product_ids';
 
     /**
      * Cache key for used products
-     *
-     * @var string
      */
-    protected $_usedProducts            = '_cache_instance_products';
+    protected string $_usedProducts            = '_cache_instance_products';
 
     /**
      * Product is composite
-     *
-     * @var bool
      */
     #[\Override]
-    protected $_isComposite             = true;
+    protected bool $_isComposite             = true;
 
     /**
      * Product is configurable
-     *
-     * @var bool
      */
     #[\Override]
-    protected $_canConfigure            = true;
+    protected bool $_canConfigure            = true;
 
     /**
      * Product attributes to include on the children of configurable products
@@ -286,10 +270,8 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
 
     /**
      * Retrieve configurable attribute collection
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
      */
-    public function getConfigurableAttributeCollection(?Mage_Catalog_Model_Product $product = null)
+    public function getConfigurableAttributeCollection(?Mage_Catalog_Model_Product $product = null): Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
     {
         return Mage::getResourceModel('catalog/product_type_configurable_attribute_collection')
             ->setProductFilter($this->getProduct($product));
@@ -503,7 +485,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
     /**
      * Check is product available for sale
      *
-     * @param Mage_Catalog_Model_Product $product
+     * @param Mage_Catalog_Model_Product|null $product
      */
     #[\Override]
     public function isSalable($product = null): bool
@@ -732,11 +714,9 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
 
     /**
      * Retrieve message for specify option(s)
-     *
-     * @return string
      */
     #[\Override]
-    public function getSpecifyOptionMessage()
+    public function getSpecifyOptionMessage(): string
     {
         return Mage::helper('catalog')->__('Please specify the product\'s option(s).');
     }
@@ -768,10 +748,9 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      * Check is virtual product
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return bool
      */
     #[\Override]
-    public function isVirtual($product = null)
+    public function isVirtual($product = null): bool
     {
         if (!$productOption = $this->getProduct($product)->getCustomOption('simple_product')) {
             return parent::isVirtual($product);
@@ -787,7 +766,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
     /**
      * Return true if product has options
      *
-     * @param  Mage_Catalog_Model_Product $product
+     * @param  Mage_Catalog_Model_Product|null $product
      */
     #[\Override]
     public function hasOptions($product = null): bool
@@ -864,11 +843,9 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
 
     /**
      * Get sku of product
-     *
-     * @return string
      */
     #[\Override]
-    public function getSku(?Mage_Catalog_Model_Product $product = null)
+    public function getSku(?Mage_Catalog_Model_Product $product = null): string
     {
         /** @var Mage_Sales_Model_Quote_Item_Option $simpleOption */
         $simpleOption = $this->getProduct($product)->getCustomOption('simple_product');
@@ -905,7 +882,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      * Check if Minimum Advertise Price is enabled at least in one option
      *
      * @param Mage_Catalog_Model_Product $product
-     * @param int $visibility
+     * @param int|string|null $visibility
      */
     #[\Override]
     public function isMapEnabledInOptions($product, $visibility = null): null

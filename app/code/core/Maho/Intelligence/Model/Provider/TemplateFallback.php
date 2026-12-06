@@ -112,7 +112,7 @@ class Maho_Intelligence_Model_Provider_TemplateFallback
             ];
         }
 
-        usort($overrides, fn($a, $b) => strcmp($a['template'], $b['template']));
+        usort($overrides, fn(array $a, array $b) => strcmp($a['template'], $b['template']));
 
         return $overrides;
     }

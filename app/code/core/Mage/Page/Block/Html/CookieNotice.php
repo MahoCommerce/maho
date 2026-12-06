@@ -11,10 +11,8 @@ class Mage_Page_Block_Html_CookieNotice extends Mage_Core_Block_Template
 {
     /**
      * Get content for cookie restriction block
-     *
-     * @return string
      */
-    public function getCookieRestrictionBlockContent()
+    public function getCookieRestrictionBlockContent(): string
     {
         $blockIdentifier = Mage::helper('core/cookie')->getCookieRestrictionNoticeCmsBlockIdentifier();
         $block = Mage::getModel('cms/block')->setStoreId(Mage::app()->getStore()->getId());

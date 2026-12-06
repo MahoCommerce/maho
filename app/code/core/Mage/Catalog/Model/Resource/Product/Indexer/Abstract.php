@@ -12,10 +12,8 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Abstract extends Mage
 {
     /**
      * Retrieve catalog_product attribute instance by attribute code
-     *
-     * @param string $attributeCode
      */
-    protected function _getAttribute($attributeCode): Mage_Catalog_Model_Resource_Eav_Attribute
+    protected function _getAttribute(string $attributeCode): Mage_Catalog_Model_Resource_Eav_Attribute
     {
         /** @var Mage_Catalog_Model_Resource_Eav_Attribute $attribute */
         $attribute = Mage::getSingleton('eav/config')->getAttribute(Mage_Catalog_Model_Product::ENTITY, $attributeCode);
@@ -27,7 +25,6 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Abstract extends Mage
      * attribute value definition
      * If $condition is not empty apply limitation for select
      *
-     * @param Maho\Db\Select $select
      * @param string $attrCode               the attribute code
      * @param string|Maho\Db\Expr $entity    the entity field or expression for condition
      * @param string|Maho\Db\Expr $store     the store field or expression for condition
@@ -35,7 +32,7 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Abstract extends Mage
      * @param bool $required                 if required or has condition used INNER join, else - LEFT
      * @return Maho\Db\Expr                  the attribute value expression
      */
-    protected function _addAttributeToSelect($select, $attrCode, $entity, $store, $condition = null, $required = false)
+    protected function _addAttributeToSelect(Maho\Db\Select $select, string $attrCode, string|Maho\Db\Expr $entity, string|Maho\Db\Expr $store, string|Maho\Db\Expr|null $condition = null, bool $required = false): Maho\Db\Expr
     {
         $attribute      = $this->_getAttribute($attrCode);
         $attributeId    = $attribute->getAttributeId();
@@ -94,7 +91,7 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Abstract extends Mage
      * @param bool $store                           add default store join
      * @param string|Maho\Db\Expr $joinCondition    the limitation for website_id
      */
-    protected function _addWebsiteJoinToSelect($select, $store = true, $joinCondition = null): Mage_Catalog_Model_Resource_Product_Indexer_Abstract
+    protected function _addWebsiteJoinToSelect(Maho\Db\Select $select, bool $store = true, string|Maho\Db\Expr|null $joinCondition = null): Mage_Catalog_Model_Resource_Product_Indexer_Abstract
     {
         if (!is_null($joinCondition)) {
             $joinCondition = 'cw.website_id = ' . $joinCondition;
@@ -130,7 +127,7 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Abstract extends Mage
      * @param string|Maho\Db\Expr $website      the limitation of website_id
      * @param string|Maho\Db\Expr $product      the limitation of product_id
      */
-    protected function _addProductWebsiteJoinToSelect($select, $website, $product): Mage_Catalog_Model_Resource_Product_Indexer_Abstract
+    protected function _addProductWebsiteJoinToSelect(Maho\Db\Select $select, string|Maho\Db\Expr $website, string|Maho\Db\Expr $product): Mage_Catalog_Model_Resource_Product_Indexer_Abstract
     {
         $select->join(
             ['pw' => $this->getTable('catalog/product_website')],

@@ -20,10 +20,8 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
 {
     /**
      * Rule condition SQL builder
-     *
-     * @var Mage_Rule_Model_Resource_Rule_Condition_SqlBuilder
      */
-    protected $_ruleResourceHelper;
+    protected ?Mage_Rule_Model_Resource_Rule_Condition_SqlBuilder $_ruleResourceHelper = null;
 
     /**
      * All attribute values as array in form:
@@ -41,14 +39,12 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
      *
      * @var array<int|string, array<int|string, DbValue>>|null
      */
-    protected $_entityAttributeValues = null;
+    protected ?array $_entityAttributeValues = null;
 
     /**
      * Attribute data key that indicates whether it should be used for rules
-     *
-     * @var string
      */
-    protected $_isUsedForRuleProperty = 'is_used_for_promo_rules';
+    protected string $_isUsedForRuleProperty = 'is_used_for_promo_rules';
 
     /**
      * Customize default operator input by type mapper for some types
@@ -56,7 +52,7 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
      * @return array<string, list<string>>
      */
     #[\Override]
-    public function getDefaultOperatorInputByType()
+    public function getDefaultOperatorInputByType(): array
     {
         if ($this->_defaultOperatorInputByType === null) {
             parent::getDefaultOperatorInputByType();
@@ -89,11 +85,9 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
 
     /**
      * Prepare sql where by condition
-     *
-     * @return string
      */
     #[\Override]
-    public function prepareConditionSql()
+    public function prepareConditionSql(): string
     {
         $alias     = 'cpf';
         $attribute = $this->getAttribute();
@@ -120,10 +114,8 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
 
     /**
      * Rule condition SQL builder getter
-     *
-     * @return Mage_Rule_Model_Resource_Rule_Condition_SqlBuilder
      */
-    public function getRuleResourceHelper()
+    public function getRuleResourceHelper(): Mage_Rule_Model_Resource_Rule_Condition_SqlBuilder
     {
         if (!$this->_ruleResourceHelper) {
             $this->_ruleResourceHelper = Mage::getModel('rule/resource_rule_condition_sqlBuilder');
@@ -296,11 +288,9 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
 
     /**
      * Retrieve attribute element
-     *
-     * @return \Maho\Data\Form\Element\AbstractElement
      */
     #[\Override]
-    public function getAttributeElement()
+    public function getAttributeElement(): \Maho\Data\Form\Element\AbstractElement
     {
         $element = parent::getAttributeElement();
         $element->setShowAsText(true);
@@ -457,11 +447,9 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
 
     /**
      * Validate product attribute value for condition
-     *
-     * @return bool
      */
     #[\Override]
-    public function validate(\Maho\DataObject $object)
+    public function validate(\Maho\DataObject $object): bool
     {
         $attrCode = $this->getAttribute();
         if (!($object instanceof Mage_Catalog_Model_Product)) {
@@ -517,11 +505,9 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
 
     /**
      * Get correct operator for validation
-     *
-     * @return string
      */
     #[\Override]
-    public function getOperatorForValidate()
+    public function getOperatorForValidate(): string
     {
         return $this->correctOperator($this->getOperator(), $this->getInputType());
     }

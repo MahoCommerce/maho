@@ -13,11 +13,10 @@ class Mage_Catalog_Model_Product_Option_Observer
     /**
      * Copy quote custom option files to order custom option files
      *
-     * @param \Maho\DataObject $observer
      * @return $this
      */
     #[Maho\Config\Observer('sales_convert_quote_item_to_order_item')]
-    public function copyQuoteFilesToOrderFiles($observer): static
+    public function copyQuoteFilesToOrderFiles(\Maho\DataObject $observer): static
     {
         /** @var Mage_Sales_Model_Quote_Item $quoteItem */
         $quoteItem = $observer->getEvent()->getItem();

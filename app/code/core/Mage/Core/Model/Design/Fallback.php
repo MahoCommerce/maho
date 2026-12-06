@@ -13,15 +13,9 @@
  */
 class Mage_Core_Model_Design_Fallback
 {
-    /**
-     * @var Mage_Core_Model_Design_Config
-     */
-    protected $_config = null;
+    protected ?Mage_Core_Model_Design_Config $_config = null;
 
-    /**
-     * @var Mage_Core_Model_Store|null
-     */
-    protected $_store = null;
+    protected ?Mage_Core_Model_Store $_store = null;
 
     /**
      * Use for caching fallback schemes
@@ -59,7 +53,7 @@ class Mage_Core_Model_Design_Fallback
      * @param string|int|Mage_Core_Model_Store $store
      * @return $this
      */
-    public function setStore($store): static
+    public function setStore(string|int|\Mage_Core_Model_Store|null $store): static
     {
         if (!$store instanceof Mage_Core_Model_Store) {
             $store = Mage::app()->getStore($store);

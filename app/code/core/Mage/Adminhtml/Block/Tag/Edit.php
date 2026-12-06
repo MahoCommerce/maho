@@ -46,11 +46,9 @@ class Mage_Adminhtml_Block_Tag_Edit extends Mage_Adminhtml_Block_Widget_Form_Con
 
     /**
      * Retrieve Header text
-     *
-     * @return string
      */
     #[\Override]
-    public function getHeaderText()
+    public function getHeaderText(): string
     {
         if (Mage::registry('current_tag')->getId()) {
             return Mage::helper('tag')->__(
@@ -63,10 +61,8 @@ class Mage_Adminhtml_Block_Tag_Edit extends Mage_Adminhtml_Block_Widget_Form_Con
 
     /**
      * Retrieve Accordions HTML
-     *
-     * @return string
      */
-    public function getAcordionsHtml()
+    public function getAcordionsHtml(): string
     {
         return $this->getChildHtml('accordion');
     }
@@ -91,30 +87,24 @@ class Mage_Adminhtml_Block_Tag_Edit extends Mage_Adminhtml_Block_Widget_Form_Con
 
     /**
      * Retrieve Assigned Tags Accordion HTML
-     *
-     * @return string
      */
-    public function getTagAssignAccordionHtml()
+    public function getTagAssignAccordionHtml(): string
     {
         return $this->getChildHtml('tag_assign_accordion');
     }
 
     /**
      * Retrieve Store Switcher HTML
-     *
-     * @return string
      */
-    public function getStoreSwitcherHtml()
+    public function getStoreSwitcherHtml(): string
     {
         return $this->getChildHtml('store_switcher');
     }
 
     /**
      * Check whether it is single store mode
-     *
-     * @return bool
      */
-    public function isSingleStoreMode()
+    public function isSingleStoreMode(): bool
     {
         return Mage::app()->isSingleStoreMode();
     }

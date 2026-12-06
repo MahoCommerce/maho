@@ -34,10 +34,9 @@ class Mage_Catalog_Model_Product_Option_Value_Api_V2 extends Mage_Catalog_Model_
      *
      * @param string $valueId
      * @param int|string|null $store
-     * @return array
      */
     #[\Override]
-    public function info($valueId, $store = null)
+    public function info($valueId, $store = null): array
     {
         return Mage::helper('api')->wsiArrayPacker(
             parent::info($valueId, $store),

@@ -35,7 +35,7 @@ class Mage_Catalog_Model_Product_Condition extends \Maho\DataObject implements M
     }
 
     /**
-     * @param Maho\Db\Adapter\AdapterInterface $dbAdapter
+     * @param Maho\Db\Adapter\AdapterInterface|false $dbAdapter
      */
     #[\Override]
     public function getIdsSelect($dbAdapter): \Maho\Db\Select|string

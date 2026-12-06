@@ -23,7 +23,7 @@ class Mage_Catalog_Model_Resource_Product_Option_Value extends Mage_Core_Model_R
      * @return $this
      */
     #[\Override]
-    protected function _afterSave(Mage_Core_Model_Abstract $object)
+    protected function _afterSave(Mage_Core_Model_Abstract $object): static
     {
         $this->_saveValuePrices($object);
         $this->_saveValueTitles($object);
@@ -81,7 +81,7 @@ class Mage_Catalog_Model_Resource_Product_Option_Value extends Mage_Core_Model_R
             $storeIds = Mage::app()->getStore($object->getStoreId())
                 ->getWebsite()
                 ->getStoreIds();
-            if (is_array($storeIds)) {
+            if ($storeIds !== []) {
                 foreach ($storeIds as $storeId) {
                     $select = $this->_getReadAdapter()->select()
                         ->from($priceTable, 'option_type_id')
@@ -195,7 +195,7 @@ class Mage_Catalog_Model_Resource_Product_Option_Value extends Mage_Core_Model_R
      * @param int|string $optionId
      * @return $this
      */
-    public function deleteValue($optionId): static
+    public function deleteValue(int|string|null $optionId): static
     {
         $statement = $this->_getReadAdapter()->select()
             ->from($this->getTable('catalog/product_option_type_value'))
@@ -245,7 +245,7 @@ class Mage_Catalog_Model_Resource_Product_Option_Value extends Mage_Core_Model_R
      * @param int $oldOptionId
      * @param int $newOptionId
      */
-    public function duplicate(Mage_Catalog_Model_Product_Option_Value $object, $oldOptionId, $newOptionId): Mage_Catalog_Model_Product_Option_Value
+    public function duplicate(Mage_Catalog_Model_Product_Option_Value $object, $oldOptionId, int|string $newOptionId): Mage_Catalog_Model_Product_Option_Value
     {
         $writeAdapter = $this->_getWriteAdapter();
         $readAdapter  = $this->_getReadAdapter();

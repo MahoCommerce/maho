@@ -11,7 +11,7 @@
 class Mage_ConfigurableSwatches_Helper_Productimg extends Mage_Core_Helper_Abstract
 {
     #[\Override]
-    protected $_moduleName = 'Mage_ConfigurableSwatches';
+    protected ?string $_moduleName = 'Mage_ConfigurableSwatches';
 
     /**
      * This array stores product images and separates them:
@@ -62,12 +62,9 @@ class Mage_ConfigurableSwatches_Helper_Productimg extends Mage_Core_Helper_Abstr
     /**
      * Determine if the passed text matches the label of any of the passed product's images
      *
-     * @param string $text
-     * @param Mage_Catalog_Model_Product $product
      * @param string $type
-     * @return \Maho\DataObject|null
      */
-    public function getProductImgByLabel($text, $product, $type = null)
+    public function getProductImgByLabel(string $text, Mage_Catalog_Model_Product $product, ?string $type = null): ?\Maho\DataObject
     {
         $this->indexProductImages($product);
 
@@ -133,7 +130,7 @@ class Mage_ConfigurableSwatches_Helper_Productimg extends Mage_Core_Helper_Abstr
                 return; //nothing to do here
             }
 
-            $imageHaystack = array_map(fn($value) => Mage_ConfigurableSwatches_Helper_Data::normalizeKey($value['label']), $mediaGallery['images']);
+            $imageHaystack = array_map(fn(array $value) => Mage_ConfigurableSwatches_Helper_Data::normalizeKey($value['label']), $mediaGallery['images']);
 
             foreach ($searchValues as $label) {
                 $imageKeys = [];
@@ -167,21 +164,19 @@ class Mage_ConfigurableSwatches_Helper_Productimg extends Mage_Core_Helper_Abstr
      * Return the appropriate swatch URL for the given value (matches against product's image labels)
      *
      * @param Mage_Catalog_Model_Product $product
-     * @param string $value
      * @param int $width
      * @param int $height
      * @param string $swatchType
      * @param string $fallbackFileExt
-     * @return string
      */
     public function getSwatchUrl(
         $product,
-        $value,
+        string $value,
         $width,
         $height,
         &$swatchType,
-        $fallbackFileExt = null,
-    ) {
+        ?string $fallbackFileExt = null,
+    ): string {
         $url = '';
         $swatchType = 'none';
 
@@ -260,10 +255,10 @@ class Mage_ConfigurableSwatches_Helper_Productimg extends Mage_Core_Helper_Abstr
      */
     public function getGlobalSwatchUrl(
         $object,
-        $value,
-        $width = self::SWATCH_DEFAULT_WIDTH,
-        $height = self::SWATCH_DEFAULT_HEIGHT,
-        $fileExt = null,
+        ?string $value,
+        int|float|null $width = self::SWATCH_DEFAULT_WIDTH,
+        int|float|null $height = self::SWATCH_DEFAULT_HEIGHT,
+        ?string $fileExt = null,
     ) {
         $swatch = $this->getGlobalSwatch($object, (string) $value, (int) $width, (int) $height, $fileExt);
         return match ($swatch['type'] ?? null) {

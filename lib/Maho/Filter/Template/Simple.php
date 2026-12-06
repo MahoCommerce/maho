@@ -18,17 +18,13 @@ class Simple extends DataObject
 {
     /**
      * Start tag for variable in template
-     *
-     * @var string
      */
-    protected $_startTag = '{{';
+    protected string $_startTag = '{{';
 
     /**
      * End tag for variable in template
-     *
-     * @var string
      */
-    protected $_endTag = '}}';
+    protected string $_endTag = '}}';
 
     /**
      * Define start tag and end tag

@@ -23,17 +23,15 @@ class Form extends AbstractForm
 {
     /**
      * All form elements collection
-     *
-     * @var ElementCollection
      */
-    protected $_allElements;
+    protected ?ElementCollection $_allElements = null;
 
     /**
      * form elements index
      *
      * @var array<string, Form\Element\AbstractElement>
      */
-    protected $_elementsIndex;
+    protected ?array $_elementsIndex = null;
 
     protected static ?\Maho\Data\Form\Element\Renderer\RendererInterface $_defaultElementRenderer = null;
     protected static ?\Maho\Data\Form\Element\Renderer\RendererInterface $_defaultFieldsetRenderer = null;
@@ -208,10 +206,8 @@ class Form extends AbstractForm
 
     /**
      * @param string $name
-     * @param string $suffix
-     * @return string
      */
-    public function addSuffixToName($name, $suffix)
+    public function addSuffixToName($name, string $suffix): string
     {
         if (!$name) {
             return $suffix;

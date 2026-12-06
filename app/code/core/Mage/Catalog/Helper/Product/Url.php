@@ -11,7 +11,7 @@
 class Mage_Catalog_Helper_Product_Url extends Mage_Core_Helper_Url
 {
     #[\Override]
-    protected $_moduleName = 'Mage_Catalog';
+    protected ?string $_moduleName = 'Mage_Catalog';
 
     /** @var array<string, bool>|null */
     protected static ?array $_transliteratorIds = null;

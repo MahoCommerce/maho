@@ -20,71 +20,67 @@ class Cache
 {
     /**
      * Singleton instance
-     *
-     * @var Cache|null
      */
-    protected static $_instance;
+    protected static ?Cache $_instance = null;
 
     /**
      * Running object index for anonymous objects
-     *
-     * @var integer
      */
-    protected $_idx = 0;
+    protected int $_idx = 0;
 
     /**
      * Array of objects
      *
      * @var array<string, object>
      */
-    protected $_objects = [];
+    protected array $_objects = [];
 
     /**
      * SPL object hashes
      *
      * @var array<int, string>
      */
-    protected $_hashes = [];
+    protected array $_hashes = [];
 
     /**
      * SPL hashes by object
      *
      * @var array<string, int>
      */
-    protected $_objectHashes = [];
+    protected array $_objectHashes = [];
 
     /**
      * Objects by tags for cleanup
      *
      * @var array<string, array<string, true>>
      */
-    protected $_tags = [];
+    protected array $_tags = [];
 
     /**
      * Tags by objects
      *
      * @var array<string, array<string, true>>
      */
-    protected $_objectTags = [];
+    protected array $_objectTags = [];
 
     /**
      * References to objects
      *
      * @var array<string, string>
      */
-    protected $_references = [];
+    protected array $_references = [];
 
     /**
      * References by object
      *
      * @var array<string, array<string, true>>
      */
-    protected $_objectReferences = [];
+    protected array $_objectReferences = [];
 
     /**
      * @var array<string, array<string, true>>
      */
-    protected $_referencesByObject = [];
+    protected array $_referencesByObject = [];
 
     /**
      * Debug data such as backtrace per class
@@ -95,10 +91,8 @@ class Cache
 
     /**
      * Singleton factory
-     *
-     * @return Cache
      */
-    public static function singleton()
+    public static function singleton(): Cache
     {
         if (!self::$_instance) {
             self::$_instance = new self();
@@ -129,7 +123,7 @@ class Cache
      * @param array<string>|string $tags
      * @return string|false
      */
-    public function save($object, $idx = null, $tags = null)
+    public function save($object, $idx = null, $tags = null): string|false
     {
         //Maho\Profiler::start('OBJECT_SAVE');
         if (!is_object($object)) {
@@ -176,9 +170,8 @@ class Cache
      * Add a reference to an object
      *
      * @param string|array<string> $refName
-     * @param string $idx
      */
-    public function reference($refName, $idx): bool
+    public function reference(string|array $refName, string $idx): bool
     {
         if (is_array($refName)) {
             foreach ($refName as $ref) {
@@ -273,20 +266,16 @@ class Cache
 
     /**
      * Check whether object id exists in registry
-     * @param string $idx
      */
-    public function has($idx): bool
+    public function has(string $idx): bool
     {
         return isset($this->_objects[$idx]) || isset($this->_references[$idx]);
     }
 
     /**
      * Find an object id
-     *
-     * @param object $object
-     * @return string|boolean
      */
-    public function find($object)
+    public function find(object $object): string|bool
     {
         foreach ($this->_objects as $idx => $obj) {
             if ($object === $obj) {
@@ -392,7 +381,7 @@ class Cache
      *
      * @return array<string, object>
      */
-    public function getAllObjects()
+    public function getAllObjects(): array
     {
         return $this->_objects;
     }
@@ -402,7 +391,7 @@ class Cache
      *
      * @return array<string, array<string, true>>
      */
-    public function getAllTags()
+    public function getAllTags(): array
     {
         return $this->_tags;
     }
@@ -412,7 +401,7 @@ class Cache
      *
      * @return array<string, array<string, true>>
      */
-    public function getAllTagsByObject()
+    public function getAllTagsByObject(): array
     {
         return $this->_objectTags;
     }
@@ -422,7 +411,7 @@ class Cache
      *
      * @return array<string, string>
      */
-    public function getAllReferences()
+    public function getAllReferences(): array
     {
         return $this->_references;
     }
@@ -432,7 +421,7 @@ class Cache
      *
      * @return array<string, array<string, true>>
      */
-    public function getAllReferencesByObject()
+    public function getAllReferencesByObject(): array
     {
         return $this->_referencesByObject;
     }

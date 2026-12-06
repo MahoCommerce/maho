@@ -15,7 +15,7 @@ declare(strict_types=1);
 class Mage_Adminhtml_Helper_Uploader extends Mage_Core_Helper_Abstract
 {
     #[\Override]
-    protected $_moduleName = 'Mage_Adminhtml';
+    protected ?string $_moduleName = 'Mage_Adminhtml';
 
     public function getPostMaxSize(): string
     {

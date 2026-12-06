@@ -19,10 +19,8 @@ class Mage_CatalogInventory_Block_Adminhtml_Form_Field_Customergroup extends Mag
 
     /**
      * Flag whether to add group all option or no
-     *
-     * @var bool
      */
-    protected $_addGroupAllOption = true;
+    protected bool $_addGroupAllOption = true;
 
     /**
      * Retrieve allowed customer groups

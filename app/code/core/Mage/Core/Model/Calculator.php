@@ -12,17 +12,13 @@ class Mage_Core_Model_Calculator
 {
     /**
      * Delta collected during rounding steps
-     *
-     * @var float
      */
-    protected $_delta = 0.0;
+    protected float $_delta = 0.0;
 
     /**
      * Store instance
-     *
-     * @var Mage_Core_Model_Store|null
      */
-    protected $_store = null;
+    protected ?Mage_Core_Model_Store $_store = null;
 
     /**
      * Initialize calculator
@@ -41,9 +37,8 @@ class Mage_Core_Model_Calculator
      * Round price considering delta
      *
      * @param bool $negative Indicates if we perform addition (true) or subtraction (false) of rounded value
-     * @return float
      */
-    public function deltaRound(float $price, bool $negative = false)
+    public function deltaRound(float $price, bool $negative = false): float
     {
         $roundedPrice = $price;
         if ($roundedPrice) {

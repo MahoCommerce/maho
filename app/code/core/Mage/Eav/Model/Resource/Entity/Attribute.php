@@ -22,7 +22,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
      *
      * @var array<int|string, array<string, array<string, DbValue>>>
      */
-    protected static $_entityAttributes     = [];
+    protected static array $_entityAttributes     = [];
 
     #[\Override]
     protected function _construct(): void
@@ -449,17 +449,15 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
      *
      * @return array<string, ColumnDescription>
      */
-    public function describeTable(string $table)
+    public function describeTable(string $table): array
     {
         return $this->_getReadAdapter()->describeTable($table);
     }
 
     /**
      * Retrieve additional attribute table name for specified entity type
-     *
-     * @return string
      */
-    public function getAdditionalAttributeTable(int $entityTypeId)
+    public function getAdditionalAttributeTable(int $entityTypeId): string
     {
         return Mage::getResourceSingleton('eav/entity_type')->getAdditionalAttributeTable($entityTypeId);
     }
@@ -520,7 +518,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
      * @param array<int|string> $attributeIds
      * @return list<int|string>
      */
-    public function getValidAttributeIds(array $attributeIds)
+    public function getValidAttributeIds(array $attributeIds): array
     {
         $adapter   = $this->_getReadAdapter();
         $select    = $adapter->select()

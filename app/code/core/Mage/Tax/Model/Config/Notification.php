@@ -17,10 +17,8 @@ class Mage_Tax_Model_Config_Notification extends Mage_Core_Model_Config_Data
 {
     /**
      * Factory instance
-     *
-     * @var Mage_Core_Model_Factory
      */
-    protected $_factory;
+    protected ?Mage_Core_Model_Factory $_factory = null;
 
     /**
      * Initialize class instance

@@ -40,10 +40,7 @@ class Mage_Sales_Block_Order_Info extends Mage_Core_Block_Template
         return parent::_prepareLayout();
     }
 
-    /**
-     * @return string
-     */
-    public function getPaymentInfoHtml()
+    public function getPaymentInfoHtml(): string
     {
         return $this->getChildHtml('payment_info');
     }

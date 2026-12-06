@@ -16,7 +16,7 @@ uses(Tests\MahoBackendTestCase::class);
 class ServiceQuoteAdapterTestKeepsCart extends Mage_Sales_Model_Service_Quote
 {
     #[\Override]
-    protected $_shouldInactivateQuote = false;
+    protected bool $_shouldInactivateQuote = false;
 }
 
 class ServiceQuoteAdapterTestRefuses extends Mage_Sales_Model_Service_Quote

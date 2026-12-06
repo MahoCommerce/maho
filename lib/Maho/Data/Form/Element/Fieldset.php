@@ -21,17 +21,13 @@ class Fieldset extends AbstractElement
 {
     /**
      * Sort child elements by specified data key
-     *
-     * @var string
      */
-    protected $_sortChildrenByKey = '';
+    protected string $_sortChildrenByKey = '';
 
     /**
      * Children sort direction
-     *
-     * @var int
      */
-    protected $_sortChildrenDirection = SORT_ASC;
+    protected int $_sortChildrenDirection = SORT_ASC;
 
     /**
      * @param ElementConfig $attributes
@@ -94,10 +90,9 @@ class Fieldset extends AbstractElement
      * @param string $type
      * @param ElementConfig $config
      * @param string|false $after
-     * @return AbstractElement
      */
     #[\Override]
-    public function addField($elementId, $type, $config, $after = false)
+    public function addField($elementId, $type, $config, $after = false): AbstractElement
     {
         $element = parent::addField($elementId, $type, $config, $after);
         if ($renderer = Form::getFieldsetElementRenderer()) {

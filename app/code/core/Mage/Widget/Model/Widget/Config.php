@@ -26,9 +26,8 @@ class Mage_Widget_Model_Widget_Config extends \Maho\DataObject
      * Return Widgets Insertion Plugin Window URL
      *
      * @param \Maho\DataObject $config Editor element config
-     * @return string
      */
-    public function getWidgetWindowUrl($config)
+    public function getWidgetWindowUrl($config): string
     {
         $params = [];
 

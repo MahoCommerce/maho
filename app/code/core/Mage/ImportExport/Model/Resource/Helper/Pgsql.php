@@ -6,6 +6,8 @@
  * @package Mage_ImportExport
  */
 
+declare(strict_types=1);
+
 class Mage_ImportExport_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Helper_Pgsql
 {
     /**
@@ -24,10 +26,9 @@ class Mage_ImportExport_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Reso
     /**
      * Returns next autoincrement value for a table
      *
-     * @param string $tableName
      * @throws Mage_Core_Exception
      */
-    public function getNextAutoincrement($tableName): int
+    public function getNextAutoincrement(string $tableName): int
     {
         $adapter = $this->_getReadAdapter();
 
@@ -72,10 +73,8 @@ class Mage_ImportExport_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Reso
 
     /**
      * Get the primary key column name for a table
-     *
-     * @param string $tableName
      */
-    protected function _getPrimaryKeyColumn($tableName): ?string
+    protected function _getPrimaryKeyColumn(string $tableName): ?string
     {
         $adapter = $this->_getReadAdapter();
         $describe = $adapter->describeTable($tableName);

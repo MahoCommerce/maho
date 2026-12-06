@@ -11,11 +11,11 @@
 class Mage_Payment_Model_Method_Checkmo extends Mage_Payment_Model_Method_Abstract
 {
     #[\Override]
-    protected $_code  = 'checkmo';
+    protected ?string $_code  = 'checkmo';
     #[\Override]
-    protected $_formBlockType = 'payment/form_checkmo';
+    protected string $_formBlockType = 'payment/form_checkmo';
     #[\Override]
-    protected $_infoBlockType = 'payment/info_checkmo';
+    protected string $_infoBlockType = 'payment/info_checkmo';
 
     /**
      * Assign data to info model instance

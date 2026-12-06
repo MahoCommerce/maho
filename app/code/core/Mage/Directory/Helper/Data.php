@@ -28,21 +28,17 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
     public const string XML_PATH_DISPLAY_ALL_STATES = 'general/region/display_all';
 
     #[\Override]
-    protected $_moduleName = 'Mage_Directory';
+    protected ?string $_moduleName = 'Mage_Directory';
 
     /**
      * Country collection
-     *
-     * @var Mage_Directory_Model_Resource_Country_Collection
      */
-    protected $_countryCollection;
+    protected ?Mage_Directory_Model_Resource_Country_Collection $_countryCollection = null;
 
     /**
      * Region collection
-     *
-     * @var Mage_Directory_Model_Resource_Region_Collection
      */
-    protected $_regionCollection;
+    protected ?Mage_Directory_Model_Resource_Region_Collection $_regionCollection = null;
 
     /**
      * Json representation of regions data
@@ -67,17 +63,13 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Factory instance
-     *
-     * @var Mage_Core_Model_Factory
      */
-    protected $_factory;
+    protected ?Mage_Core_Model_Factory $_factory = null;
 
     /**
      * Application instance
-     *
-     * @var Mage_Core_Model_App
      */
-    protected $_app;
+    protected ?Mage_Core_Model_App $_app = null;
 
     /**
      * @param array{factory?: Mage_Core_Model_Factory, app?: Mage_Core_Model_App} $args
@@ -92,9 +84,8 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
      * Retrieve region collection
      * @param string|array<string>|null $countryFilter If string, accepts iso2_code; if array, accepts iso2_code[].
      * @throws Mage_Core_Exception
-     * @return Mage_Directory_Model_Resource_Region_Collection
      */
-    public function getRegionCollection(array|string|null $countryFilter = null)
+    public function getRegionCollection(array|string|null $countryFilter = null): Mage_Directory_Model_Resource_Region_Collection
     {
         if (!$this->_regionCollection) {
             $this->_regionCollection = Mage::getModel('directory/region')->getResourceCollection()
@@ -108,9 +99,8 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
      * Retrieve country collection
      *
      * @throws Mage_Core_Exception
-     * @return Mage_Directory_Model_Resource_Country_Collection
      */
-    public function getCountryCollection()
+    public function getCountryCollection(): Mage_Directory_Model_Resource_Country_Collection
     {
         if (!$this->_countryCollection) {
             /** @var Mage_Directory_Model_Resource_Country_Collection $collection */
@@ -379,7 +369,7 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @param string $countryId
      */
-    public function isRegionRequired($countryId): bool
+    public function isRegionRequired(?string $countryId): bool
     {
         $countyList = $this->getCountriesWithStatesRequired();
         if (!is_array($countyList)) {

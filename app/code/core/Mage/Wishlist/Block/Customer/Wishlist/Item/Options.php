@@ -76,11 +76,9 @@ class Mage_Wishlist_Block_Customer_Wishlist_Item_Options extends Mage_Wishlist_B
 
     /**
      * Retrieve block template
-     *
-     * @return string
      */
     #[\Override]
-    public function getTemplate()
+    public function getTemplate(): string
     {
         $template = parent::getTemplate();
         if ($template) {
@@ -101,11 +99,9 @@ class Mage_Wishlist_Block_Customer_Wishlist_Item_Options extends Mage_Wishlist_B
 
     /**
      * Render block html
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         $this->setOptionList($this->getConfiguredOptions());
 

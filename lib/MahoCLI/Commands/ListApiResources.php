@@ -43,14 +43,14 @@ class ListApiResources extends BaseMahoCommand
 
         // Apply filters
         if ($moduleFilter) {
-            $resources = array_filter($resources, fn($r) => strcasecmp($r['module'], $moduleFilter) === 0);
+            $resources = array_filter($resources, fn(array $r) => strcasecmp($r['module'], $moduleFilter) === 0);
         }
         if ($sectionFilter) {
-            $resources = array_filter($resources, fn($r) => strcasecmp($r['section'], $sectionFilter) === 0);
+            $resources = array_filter($resources, fn(array $r) => strcasecmp($r['section'], $sectionFilter) === 0);
         }
 
         // Sort by module, then resource name
-        usort($resources, fn($a, $b) => [$a['module'], $a['resource']] <=> [$b['module'], $b['resource']]);
+        usort($resources, fn(array $a, array $b) => [$a['module'], $a['resource']] <=> [$b['module'], $b['resource']]);
 
         if ($json) {
             $output->writeln(Mage::helper('core')->jsonEncode($resources));

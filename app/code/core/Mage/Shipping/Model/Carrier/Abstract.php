@@ -21,10 +21,8 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
 {
     /**
      * Carrier's code
-     *
-     * @var string
      */
-    protected $_code;
+    protected ?string $_code = null;
 
     /**
      * The rates that a carrier reads from the response of its service. Each rate has the code of the method and its
@@ -32,35 +30,29 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
      *
      * @var list<array{service: string, data: array{term: string|false, price_total: float|string}}>|null
      */
-    protected $_rates;
+    protected ?array $_rates = null;
 
     /**
      * Number of boxes in package
-     *
-     * @var int
      */
-    protected $_numBoxes = 1;
+    protected int $_numBoxes = 1;
 
     /**
      * Free Method config path
-     *
-     * @var string
      */
-    protected $_freeMethod = 'free_method';
+    protected string $_freeMethod = 'free_method';
 
     /**
      * Whether this carrier has fixed rates calculation
-     *
-     * @var bool
      */
-    protected $_isFixed = false;
+    protected bool $_isFixed = false;
 
     /**
      * Container types that could be customized
      *
      * @var list<string>
      */
-    protected $_customizableContainerTypes = [];
+    protected array $_customizableContainerTypes = [];
 
     public const string USA_COUNTRY_ID = 'US';
     public const string CANADA_COUNTRY_ID = 'CA';
@@ -81,17 +73,13 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
 
     /**
      * Raw rate request data
-     *
-     * @var \Maho\DataObject|null
      */
-    protected $_rawRequest;
+    protected ?\Maho\DataObject $_rawRequest = null;
 
     /**
      * Rate result data
-     *
-     * @var Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null
      */
-    protected $_result;
+    protected Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null $_result = null;
 
     /**
      * Retrieve information from carrier configuration
@@ -288,10 +276,8 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
 
     /**
      * Whether this carrier has fixed rates calculation
-     *
-     * @return bool
      */
-    public function isFixed()
+    public function isFixed(): bool
     {
         return $this->_isFixed;
     }
@@ -449,12 +435,8 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
 
     /**
      * Get final price for shipping method with handling fee per package
-     *
-     * @param float $cost
-     * @param string $handlingType
-     * @param float $handlingFee
      */
-    protected function _getPerpackagePrice($cost, $handlingType, $handlingFee): float
+    protected function _getPerpackagePrice(float $cost, string $handlingType, float $handlingFee): float
     {
         if ($handlingType == self::HANDLING_TYPE_PERCENT) {
             return ($cost + ($cost * $handlingFee / 100)) * $this->_numBoxes;
@@ -465,12 +447,8 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
 
     /**
      * Get final price for shipping method with handling fee per order
-     *
-     * @param float $cost
-     * @param string $handlingType
-     * @param float $handlingFee
      */
-    protected function _getPerorderPrice($cost, $handlingType, $handlingFee): float
+    protected function _getPerorderPrice(float $cost, string $handlingType, float $handlingFee): float
     {
         if ($handlingType == self::HANDLING_TYPE_PERCENT) {
             return ($cost * $this->_numBoxes) + ($cost * $this->_numBoxes * $handlingFee / 100);

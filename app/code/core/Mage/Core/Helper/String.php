@@ -21,12 +21,9 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
     public const int MAX_SEARCH_WORDS = 10;
 
     #[\Override]
-    protected $_moduleName = 'Mage_Core';
+    protected ?string $_moduleName = 'Mage_Core';
 
-    /**
-     * @var Mage_Core_Helper_Array
-     */
-    protected $_arrayHelper;
+    protected ?Mage_Core_Helper_Array $_arrayHelper = null;
 
     /**
      * Truncate a string to a certain length if necessary, appending the $etc string.
@@ -34,12 +31,9 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
      *
      * @param string|null $string
      * @param int $length
-     * @param string $etc
      * @param string &$remainder
-     * @param bool $breakWords
-     * @return string
      */
-    public function truncate($string, $length = 80, $etc = '...', &$remainder = '', $breakWords = true)
+    public function truncate($string, $length = 80, string $etc = '...', &$remainder = '', bool $breakWords = true): string
     {
         $remainder = '';
         if (is_null($string) || $length == 0) {
@@ -96,13 +90,8 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
 
     /**
      * Split string and appending $insert string after $needle
-     *
-     * @param string $str
-     * @param int $length
-     * @param string $needle
-     * @param string $insert
      */
-    public function splitInjection($str, $length = 50, $needle = '-', $insert = ' '): string
+    public function splitInjection(string $str, int $length = 50, string $needle = '-', string $insert = ' '): string
     {
         $str = $this->str_split($str, $length);
         $newStr = '';
@@ -284,12 +273,9 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
     /**
      * Find position of first occurrence of a string
      *
-     * @param string $haystack
-     * @param string $needle
-     * @param int $offset
      * @return int|false
      */
-    public function strpos($haystack, $needle, $offset = 0): int|false
+    public function strpos(string $haystack, string $needle, int $offset = 0): int|false
     {
         return iconv_strpos((string) $haystack, (string) $needle, $offset, self::ICONV_CHARSET);
     }
@@ -457,22 +443,16 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
 
     /**
      * Remove subkey part from key
-     *
-     * @param string $key
-     * @param string $subKeyBrackets
      */
-    protected function _removeSubkeyPartFromKey($key, $subKeyBrackets): string
+    protected function _removeSubkeyPartFromKey(string $key, string $subKeyBrackets): string
     {
         return substr($key, 0, strrpos($key, $subKeyBrackets));
     }
 
     /**
      * Get last part key from query array
-     *
-     * @param string $key
-     * @param bool $withBrackets
      */
-    protected function _getLastSubkey($key, $withBrackets = true): string
+    protected function _getLastSubkey(string $key, bool $withBrackets = true): string
     {
         $subKey = '';
         $leftBracketSymbol  = '[';
@@ -508,10 +488,8 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
 
     /**
      * Get Array Helper
-     *
-     * @return Mage_Core_Helper_Array
      */
-    public function getArrayHelper()
+    public function getArrayHelper(): Mage_Core_Helper_Array
     {
         if (!$this->_arrayHelper) {
             $this->_arrayHelper = Mage::helper('core/array');

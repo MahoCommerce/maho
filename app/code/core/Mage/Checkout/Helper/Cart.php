@@ -18,7 +18,7 @@ class Mage_Checkout_Helper_Cart extends Mage_Core_Helper_Url
     public const int COUPON_CODE_MAX_LENGTH = 255;
 
     #[\Override]
-    protected $_moduleName = 'Mage_Checkout';
+    protected ?string $_moduleName = 'Mage_Checkout';
 
     /**
      * Retrieve cart instance
@@ -90,10 +90,8 @@ class Mage_Checkout_Helper_Cart extends Mage_Core_Helper_Url
 
     /**
      * Get shopping cart items summary (inchlude config settings)
-     *
-     * @return float
      */
-    public function getSummaryCount()
+    public function getSummaryCount(): float
     {
         return $this->getCart()->getSummaryQty();
     }

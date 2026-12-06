@@ -141,12 +141,11 @@ class Mage_Customer_Model_Resource_Customer_Collection extends Mage_Eav_Model_En
     /**
      * Reset left join
      *
-     * @param int $limit
-     * @param int $offset
-     * @return Maho\Db\Select
+     * @param int|null $limit
+     * @param int|null $offset
      */
     #[\Override]
-    protected function _getAllIdsSelect($limit = null, $offset = null)
+    protected function _getAllIdsSelect($limit = null, $offset = null): Maho\Db\Select
     {
         $idsSelect = parent::_getAllIdsSelect($limit, $offset);
         $idsSelect->resetJoinLeft();

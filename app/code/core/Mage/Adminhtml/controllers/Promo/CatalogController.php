@@ -18,10 +18,8 @@ class Mage_Adminhtml_Promo_CatalogController extends Mage_Adminhtml_Controller_A
 
     /**
      * Dirty rules notice message
-     *
-     * @var string
      */
-    protected $_dirtyRulesNoticeMessage;
+    protected ?string $_dirtyRulesNoticeMessage = null;
 
     protected function _initAction(): static
     {
@@ -250,10 +248,8 @@ class Mage_Adminhtml_Promo_CatalogController extends Mage_Adminhtml_Controller_A
 
     /**
      * Get dirty rules notice message
-     *
-     * @return string
      */
-    public function getDirtyRulesNoticeMessage()
+    public function getDirtyRulesNoticeMessage(): string
     {
         $defaultMessage = Mage::helper('catalogrule')->__('There are rules that have been changed but were not applied. Please, click Apply Rules in order to see immediate effect in the catalog.');
         return $this->_dirtyRulesNoticeMessage ?: $defaultMessage;

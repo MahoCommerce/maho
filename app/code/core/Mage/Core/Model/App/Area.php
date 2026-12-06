@@ -29,17 +29,13 @@ class Mage_Core_Model_App_Area
 
     /**
      * Area code
-     *
-     * @var string
      */
-    protected $_code;
+    protected ?string $_code = null;
 
     /**
      * Area application
-     *
-     * @var Mage_Core_Model_App
      */
-    protected $_application;
+    protected ?Mage_Core_Model_App $_application = null;
 
     /**
      * Mage_Core_Model_App_Area constructor.
@@ -82,10 +78,8 @@ class Mage_Core_Model_App_Area
 
     /**
      * Loading part of area
-     *
-     * @param   string $part
      */
-    protected function _loadPart($part): static
+    protected function _loadPart(string $part): static
     {
         if (isset($this->_loadedParts[$part])) {
             return $this;

@@ -21,11 +21,8 @@ declare(strict_types=1);
  */
 class Mage_Api_Model_User extends Mage_Core_Model_Abstract
 {
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_eventPrefix = 'api_user';
+    protected string $_eventPrefix = 'api_user';
 
     #[\Override]
     protected function _construct(): void
@@ -109,10 +106,8 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Get user roles
-     *
-     * @return array
      */
-    public function getRoles()
+    public function getRoles(): array
     {
         return $this->_getResource()->_getRoles($this);
     }
@@ -290,19 +285,16 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
      * Check if user is assigned to role
      *
      * @param int|Mage_Core_Model_Abstract $user
-     * @return array
      */
-    public function hasAssigned2Role($user)
+    public function hasAssigned2Role($user): array
     {
         return $this->getResource()->hasAssigned2Role($user);
     }
 
     /**
      * Retrieve encoded api key
-     *
-     * @param string $apiKey
      */
-    protected function _getEncodedApiKey(#[\SensitiveParameter] $apiKey): string
+    protected function _getEncodedApiKey(#[\SensitiveParameter] string $apiKey): string
     {
         return Mage::helper('core')->getHashPassword($apiKey);
     }

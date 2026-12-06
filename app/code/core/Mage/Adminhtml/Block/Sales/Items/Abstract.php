@@ -26,10 +26,8 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
 
     /**
      * Flag - if it is set method canEditQty will return value of it
-     *
-     * @var bool | null
      */
-    protected $_canEditQty = null;
+    protected ?bool $_canEditQty = null;
 
     /**
      * Init block
@@ -77,9 +75,8 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
      * Retrieve item renderer block
      *
      * @param string $type
-     * @return Mage_Core_Block_Abstract
      */
-    public function getItemRenderer($type)
+    public function getItemRenderer($type): Mage_Core_Block_Abstract
     {
         if (!isset($this->_itemRenders[$type])) {
             $type = 'default';
@@ -105,7 +102,7 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
      * @param string $compositePart
      * @return false|Mage_Core_Block_Abstract
      */
-    public function getColumnRenderer($column, $compositePart = '')
+    public function getColumnRenderer($column, $compositePart = ''): false|Mage_Core_Block_Abstract
     {
         if (isset($this->_columnRenders[$column . '_' . $compositePart])) {
             $column .= '_' . $compositePart;
@@ -122,10 +119,8 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
 
     /**
      * Retrieve rendered item html content
-     *
-     * @return string
      */
-    public function getItemHtml(\Maho\DataObject $item)
+    public function getItemHtml(\Maho\DataObject $item): string
     {
         if ($item->getOrderItem()) {
             $type = $item->getOrderItem()->getProductType();
@@ -141,10 +136,8 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
 
     /**
      * Retrieve rendered item extra info html content
-     *
-     * @return string
      */
-    public function getItemExtraInfoHtml(\Maho\DataObject $item)
+    public function getItemExtraInfoHtml(\Maho\DataObject $item): string
     {
         $extraInfoBlock = $this->getChild('order_item_extra_info');
         if ($extraInfoBlock) {
@@ -160,9 +153,8 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
      *
      * @param string $column the column key
      * @param string $field the custom item field
-     * @return string
      */
-    public function getColumnHtml(\Maho\DataObject $item, $column, $field = null)
+    public function getColumnHtml(\Maho\DataObject $item, $column, $field = null): string
     {
         if ($item->getOrderItem()) {
             $block = $this->getColumnRenderer($column, $item->getOrderItem()->getProductType());
@@ -230,10 +222,8 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
 
     /**
      * Retrieve price attribute html content
-     *
-     * @return string
      */
-    public function displayPriceAttribute(string $code, bool $strong = false, string $separator = '<br>')
+    public function displayPriceAttribute(string $code, bool $strong = false, string $separator = '<br>'): string
     {
         if ($code == 'tax_amount' && $this->getOrder()->getRowTaxDisplayPrecision()) {
             return $this->displayRoundedPrices(
@@ -257,11 +247,8 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
      *
      * @param float $basePrice
      * @param float $price
-     * @param bool $strong
-     * @param string $separator
-     * @return string
      */
-    public function displayPrices($basePrice, $price, $strong = false, $separator = '<br>')
+    public function displayPrices($basePrice, $price, bool $strong = false, string $separator = '<br>'): string
     {
         return $this->displayRoundedPrices($basePrice, $price, 2, $strong, $separator);
     }
@@ -271,12 +258,8 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
      *
      * @param   float $basePrice
      * @param   float $price
-     * @param   int $precision
-     * @param   bool $strong
-     * @param   string $separator
-     * @return  string
      */
-    public function displayRoundedPrices($basePrice, $price, $precision = 2, $strong = false, $separator = '<br>')
+    public function displayRoundedPrices($basePrice, $price, int $precision = 2, bool $strong = false, string $separator = '<br>'): string
     {
         if ($this->getOrder()->isCurrencyDifferent()) {
             $res = '';
@@ -294,10 +277,8 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
 
     /**
      * Retrieve include tax html formatted content
-     *
-     * @return string
      */
-    public function displayPriceInclTax(\Maho\DataObject $item)
+    public function displayPriceInclTax(\Maho\DataObject $item): string
     {
         $qty = ($item->getQtyOrdered() ?: (($item->getQty() ?: 1)));
         $baseTax = ($item->getBaseTaxBeforeDiscount() ?: (($item->getBaseTaxAmount() ?: 0)));
@@ -319,10 +300,8 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
 
     /**
      * Retrieve subtotal price include tax html formatted content
-     *
-     * @return string
      */
-    public function displaySubtotalInclTax(Maho\DataObject $item)
+    public function displaySubtotalInclTax(Maho\DataObject $item): string
     {
         $baseTax = ($item->getBaseTaxBeforeDiscount() ?: (($item->getBaseTaxAmount() ?: 0)));
         $tax = ($item->getTaxBeforeDiscount() ?: (($item->getTaxAmount() ?: 0)));
@@ -510,14 +489,10 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
 
     /**
      * Return true if can ship partially
-     *
-     * @param Mage_Sales_Model_Order|null $order
      */
-    public function canShipPartially($order = null): bool
+    public function canShipPartially(?Mage_Sales_Model_Order $order = null): bool
     {
-        if (is_null($order) || !$order instanceof Mage_Sales_Model_Order) {
-            $order = Mage::registry('current_shipment')->getOrder();
-        }
+        $order ??= Mage::registry('current_shipment')->getOrder();
         $value = $order->getCanShipPartially();
         if (!is_null($value) && !$value) {
             return false;
@@ -527,14 +502,10 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
 
     /**
      * Return true if can ship items partially
-     *
-     * @param Mage_Sales_Model_Order|null $order
      */
-    public function canShipPartiallyItem($order = null): bool
+    public function canShipPartiallyItem(?Mage_Sales_Model_Order $order = null): bool
     {
-        if (is_null($order) || !$order instanceof Mage_Sales_Model_Order) {
-            $order = Mage::registry('current_shipment')->getOrder();
-        }
+        $order ??= Mage::registry('current_shipment')->getOrder();
         $value = $order->getCanShipPartiallyItem();
         if (!is_null($value) && !$value) {
             return false;

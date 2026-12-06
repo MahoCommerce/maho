@@ -38,10 +38,8 @@ abstract class Mage_Adminhtml_Block_Sales_Order_Create_Abstract extends Mage_Adm
 
     /**
      * Retrieve customer model object
-     *
-     * @return Mage_Customer_Model_Customer
      */
-    public function getCustomer()
+    public function getCustomer(): Mage_Customer_Model_Customer
     {
         return $this->_getSession()->getCustomer();
     }
@@ -56,10 +54,8 @@ abstract class Mage_Adminhtml_Block_Sales_Order_Create_Abstract extends Mage_Adm
 
     /**
      * Retrieve store model object
-     *
-     * @return Mage_Core_Model_Store
      */
-    public function getStore()
+    public function getStore(): Mage_Core_Model_Store
     {
         return $this->_getSession()->getStore();
     }

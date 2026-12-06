@@ -94,13 +94,7 @@ class Mage_Rating_Model_Resource_Rating_Option_Vote_Collection extends Mage_Core
             $storeId = Mage::app()->getStore()->getId();
         }
 
-        if (is_array($storeId)) {
-            $condition = $adapter->prepareSqlCondition('store.store_id', [
-                'in' => $storeId,
-            ]);
-        } else {
-            $condition = $adapter->quoteInto('store.store_id = ?', $storeId);
-        }
+        $condition = $adapter->quoteInto('store.store_id = ?', $storeId);
 
         $this->getSelect()
             ->join(

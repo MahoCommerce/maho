@@ -19,11 +19,10 @@ class Mage_Rating_Block_Entity_Detailed extends Mage_Core_Block_Template
     }
 
     /**
-     * @return string
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         $entityId = Mage::app()->getRequest()->getParam('id');
         if ((int) $entityId <= 0) {

@@ -186,7 +186,7 @@ class Maho_FeedManager_Model_Rule_Condition_Product extends Mage_Rule_Model_Cond
      * @return array<string, string>
      */
     #[\Override]
-    public function getDefaultOperatorOptions()
+    public function getDefaultOperatorOptions(): array
     {
         if ($this->_defaultOperatorOptions === null) {
             $this->_defaultOperatorOptions = parent::getDefaultOperatorOptions();

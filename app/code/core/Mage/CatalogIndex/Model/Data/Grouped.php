@@ -17,11 +17,9 @@ class Mage_CatalogIndex_Model_Data_Grouped extends Mage_CatalogIndex_Model_Data_
 {
     /**
      * Defines when product type has parents
-     *
-     * @var bool
      */
     #[\Override]
-    protected $_haveParents = false;
+    protected bool $_haveParents = false;
 
     #[\Override]
     protected function _construct(): void

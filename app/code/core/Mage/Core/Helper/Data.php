@@ -57,7 +57,7 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
     public const int DIVIDE_EPSILON = 10000;
 
     #[\Override]
-    protected $_moduleName = 'Mage_Core';
+    protected ?string $_moduleName = 'Mage_Core';
 
     /**
      * @var Mage_Core_Model_Encryption
@@ -108,11 +108,9 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @param   float $value
      * @param   int|Mage_Core_Model_Store $store
-     * @param   bool $format
-     * @param   bool $includeContainer
      * @return  mixed
      */
-    public static function currencyByStore($value, $store = null, $format = true, $includeContainer = true)
+    public static function currencyByStore($value, int|Mage_Core_Model_Store|null $store = null, bool $format = true, bool $includeContainer = true)
     {
         try {
             if (!($store instanceof Mage_Core_Model_Store)) {
@@ -175,7 +173,7 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
      * @param   string                      $format   See Mage_Core_Model_Locale::FORMAT_TYPE_* constants
      * @param   bool                        $withTime Whether to include time
      */
-    public function formatDate($date = null, $format = Mage_Core_Model_Locale::FORMAT_TYPE_SHORT, $withTime = false): string
+    public function formatDate($date = null, string $format = Mage_Core_Model_Locale::FORMAT_TYPE_SHORT, bool $withTime = false): string
     {
         return $this->formatTimezoneDate($date, $format, $withTime);
     }
@@ -439,7 +437,7 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
      * @param string $hash
      * @throws Exception
      */
-    public function validateHash(#[\SensitiveParameter] $password, $hash): bool
+    public function validateHash(#[\SensitiveParameter] ?string $password, ?string $hash): bool
     {
         return $this->getEncryptor()->validateHash($password, $hash);
     }
@@ -716,7 +714,7 @@ XML;
      * @return mixed
      * @throws JsonException
      */
-    public function jsonDecode($encodedValue, $associative = true)
+    public function jsonDecode($encodedValue, bool $associative = true)
     {
         $encodedValue = match ($encodedValue) {
             null => 'null',
@@ -776,10 +774,8 @@ XML;
 
     /**
      * Retrieve merchant country code
-     *
-     * @param Mage_Core_Model_Store|string|int|null $store
      */
-    public function getMerchantCountryCode($store = null): string
+    public function getMerchantCountryCode(Mage_Core_Model_Store|string|int|null $store = null): string
     {
         return (string) Mage::getStoreConfig(self::XML_PATH_MERCHANT_COUNTRY_CODE, $store);
     }
@@ -796,9 +792,8 @@ XML;
      * Check whether specified country is in EU countries list
      *
      * @param string $countryCode
-     * @param null|int $storeId
      */
-    public function isCountryInEU($countryCode, $storeId = null): bool
+    public function isCountryInEU(?string $countryCode, ?int $storeId = null): bool
     {
         $euCountries = explode(',', Mage::getStoreConfig(self::XML_PATH_EU_COUNTRIES_LIST, $storeId));
         return in_array($countryCode, $euCountries);
@@ -810,7 +805,7 @@ XML;
      * @param float|int $dividend
      * @param float|int $divisor
      */
-    public function getExactDivision($dividend, $divisor): float|int
+    public function getExactDivision(float|int|string|null $dividend, float|int|null $divisor): float|int
     {
         $epsilon = $divisor / self::DIVIDE_EPSILON;
 
@@ -846,12 +841,12 @@ XML;
     /**
      * UnEscapes CSV data
      *
-     * @param mixed $data
+     * @param list<string|null>|array<string, bool|float|int|string|null> $data
      * @return mixed array
      */
-    public function unEscapeCSVData($data)
+    public function unEscapeCSVData(array $data)
     {
-        if (is_array($data) && Mage::getStoreConfigFlag(Mage_ImportExport_Model_Export_Adapter_Csv::CONFIG_ESCAPING_FLAG)) {
+        if (Mage::getStoreConfigFlag(Mage_ImportExport_Model_Export_Adapter_Csv::CONFIG_ESCAPING_FLAG)) {
             foreach ($data as $key => $value) {
                 $value = (string) $value;
 

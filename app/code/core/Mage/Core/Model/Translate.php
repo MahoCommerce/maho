@@ -32,10 +32,8 @@ class Mage_Core_Model_Translate
 
     /**
      * Locale name
-     *
-     * @var string|null
      */
-    protected $_locale;
+    protected ?string $_locale = null;
 
     /**
      * Translator configuration array
@@ -48,10 +46,8 @@ class Mage_Core_Model_Translate
 
     /**
      * Cache identifier
-     *
-     * @var string|null
      */
-    protected $_cacheId;
+    protected ?string $_cacheId = null;
 
     /**
      * Translation data
@@ -209,7 +205,7 @@ class Mage_Core_Model_Translate
     /**
      * @param string $string
      */
-    protected function _prepareDataString($string): string
+    protected function _prepareDataString(string|int $string): string
     {
         return str_replace('""', '"', $string);
     }
@@ -239,11 +235,9 @@ class Mage_Core_Model_Translate
     /**
      * Retrieve translation file for module
      *
-     * @param string $module
-     * @param string $fileName
      * @return string
      */
-    protected function _getModuleFilePath($module, $fileName): string|false
+    protected function _getModuleFilePath(string $module, string $fileName): string|false
     {
         return Maho::findFile("app/locale/{$this->getLocale()}/{$fileName}");
     }
@@ -277,10 +271,8 @@ class Mage_Core_Model_Translate
 
     /**
      * Retrieve locale
-     *
-     * @return string
      */
-    public function getLocale()
+    public function getLocale(): string
     {
         $this->_locale ??= Mage::app()->getLocale()->getLocaleCode();
         return $this->_locale;
@@ -385,11 +377,9 @@ class Mage_Core_Model_Translate
     /**
      * Retrieve translated template file
      *
-     * @param string $file
-     * @param string $type
      * @param string $localeCode
      */
-    public function getTemplateFile($file, $type, $localeCode = null): string
+    public function getTemplateFile(string $file, string $type, $localeCode = null): string
     {
         if (is_null($localeCode) || preg_match('/[^a-zA-Z_]/', $localeCode)) {
             $localeCode = $this->getLocale();
@@ -420,10 +410,8 @@ class Mage_Core_Model_Translate
 
     /**
      * Retrieve cache identifier
-     *
-     * @return string
      */
-    public function getCacheId()
+    public function getCacheId(): string
     {
         if (is_null($this->_cacheId)) {
             $this->_cacheId = 'translate';
@@ -487,10 +475,8 @@ class Mage_Core_Model_Translate
      * Return translated string from text.
      *
      * @param string $text
-     * @param string $code
-     * @return string
      */
-    protected function _getTranslatedString($text, $code)
+    protected function _getTranslatedString($text, string $code): string
     {
         if (array_key_exists($code, $this->getData())) {
             $translated = $this->_data[$code];

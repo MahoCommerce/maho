@@ -1032,7 +1032,7 @@ class Mage_Sales_Service_Order_Document
         }
         $qtys = $this->parseLocaleNumbers($qtys);
         if ($item->getHasChildren()) {
-            return array_any($item->getChildrenItems(), fn($child) => empty($qtys) ? $child->getQtyToInvoice() > 0 : ($qtys[$child->getId()] ?? 0) > 0);
+            return array_any($item->getChildrenItems(), fn(\Mage_Sales_Model_Order_Item $child) => empty($qtys) ? $child->getQtyToInvoice() > 0 : ($qtys[$child->getId()] ?? 0) > 0);
         }
         if ($parent = $item->getParentItem()) {
             return empty($qtys) ? $parent->getQtyToInvoice() > 0 : ($qtys[$parent->getId()] ?? 0) > 0;
@@ -1088,7 +1088,7 @@ class Mage_Sales_Service_Order_Document
         }
         $qtys = $this->parseLocaleNumbers($qtys);
         if ($item->getHasChildren()) {
-            return array_any($item->getChildrenItems(), fn($child) => empty($qtys) ? $this->hasQtyToRefund($child, $invoiceQtysRefundLimits) : ($qtys[$child->getId()] ?? 0) > 0);
+            return array_any($item->getChildrenItems(), fn(\Mage_Sales_Model_Order_Item $child) => empty($qtys) ? $this->hasQtyToRefund($child, $invoiceQtysRefundLimits) : ($qtys[$child->getId()] ?? 0) > 0);
         }
         if ($parent = $item->getParentItem()) {
             return empty($qtys) ? $this->hasQtyToRefund($parent, $invoiceQtysRefundLimits) : ($qtys[$parent->getId()] ?? 0) > 0;

@@ -49,10 +49,8 @@ class Mage_Rss_Model_Observer
 
     /**
      * Cleaning cache
-     *
-     * @param string $tag
      */
-    protected function _cleanCache($tag): void
+    protected function _cleanCache(string $tag): void
     {
         if (Mage::helper('rss')->isRssEnabled()) {
             $this->_app->cleanCache([$tag]);

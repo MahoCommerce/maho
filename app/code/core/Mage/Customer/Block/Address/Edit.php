@@ -55,10 +55,8 @@ class Mage_Customer_Block_Address_Edit extends Mage_Directory_Block_Data
 
     /**
      * Generate name block html
-     *
-     * @return string
      */
-    public function getNameBlockHtml()
+    public function getNameBlockHtml(): string
     {
         $nameBlock = $this->getLayout()
             ->createBlock('customer/widget_name')
@@ -111,11 +109,8 @@ class Mage_Customer_Block_Address_Edit extends Mage_Directory_Block_Data
         return $this->_address;
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getCountryId()
+    public function getCountryId(): string
     {
         if ($countryId = $this->getAddress()->getCountryId()) {
             return $countryId;
@@ -162,10 +157,7 @@ class Mage_Customer_Block_Address_Edit extends Mage_Directory_Block_Data
         return $this->getAddress()->getId() && $this->getAddress()->getId() == $defaultShipping;
     }
 
-    /**
-     * @return Mage_Customer_Model_Customer
-     */
-    public function getCustomer()
+    public function getCustomer(): Mage_Customer_Model_Customer
     {
         return Mage::getSingleton('customer/session')->getCustomer();
     }

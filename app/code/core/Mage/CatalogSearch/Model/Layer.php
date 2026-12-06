@@ -17,11 +17,9 @@ class Mage_CatalogSearch_Model_Layer extends Mage_Catalog_Model_Layer
 
     /**
      * Get current layer product collection
-     *
-     * @return Mage_CatalogSearch_Model_Resource_Fulltext_Collection
      */
     #[\Override]
-    public function getProductCollection()
+    public function getProductCollection(): Mage_CatalogSearch_Model_Resource_Fulltext_Collection
     {
         $categoryId = (int) $this->getCurrentCategory()->getId();
         if (isset($this->_productCollections[$categoryId])) {
@@ -58,16 +56,12 @@ class Mage_CatalogSearch_Model_Layer extends Mage_Catalog_Model_Layer
 
     /**
      * Get layer state key
-     *
-     * @return string
      */
     #[\Override]
-    public function getStateKey()
+    public function getStateKey(): string
     {
-        if ($this->_stateKey === null) {
-            $this->_stateKey = 'Q_' . Mage::helper('catalogsearch')->getQuery()->getId()
-                . '_' . parent::getStateKey();
-        }
+        $this->_stateKey ??= 'Q_' . Mage::helper('catalogsearch')->getQuery()->getId()
+            . '_' . parent::getStateKey();
         return $this->_stateKey;
     }
 
@@ -87,11 +81,9 @@ class Mage_CatalogSearch_Model_Layer extends Mage_Catalog_Model_Layer
 
     /**
      * Add filters to attribute collection
-     *
-     * @return  Mage_Catalog_Model_Resource_Product_Attribute_Collection
      */
     #[\Override]
-    protected function _prepareAttributeCollection(Mage_Catalog_Model_Resource_Product_Attribute_Collection $collection)
+    protected function _prepareAttributeCollection(Mage_Catalog_Model_Resource_Product_Attribute_Collection $collection): Mage_Catalog_Model_Resource_Product_Attribute_Collection
     {
         $collection->addIsFilterableInSearchFilter()
             ->addVisibleFilter();
@@ -109,11 +101,9 @@ class Mage_CatalogSearch_Model_Layer extends Mage_Catalog_Model_Layer
 
     /**
      * Prepare attribute for use in layered navigation
-     *
-     * @return  Mage_Eav_Model_Entity_Attribute
      */
     #[\Override]
-    protected function _prepareAttribute(Mage_Eav_Model_Entity_Attribute $attribute)
+    protected function _prepareAttribute(Mage_Eav_Model_Entity_Attribute $attribute): Mage_Eav_Model_Entity_Attribute
     {
         $attribute = parent::_prepareAttribute($attribute);
         $attribute->setIsFilterable(Mage_Catalog_Model_Layer_Filter_Attribute::OPTIONS_ONLY_WITH_RESULTS);

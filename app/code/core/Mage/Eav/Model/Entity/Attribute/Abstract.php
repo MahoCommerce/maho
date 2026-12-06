@@ -25,59 +25,45 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
 
     /**
      * Attribute name
-     *
-     * @var string
      */
-    protected $_name;
+    protected ?string $_name = null;
 
     /**
      * Entity instance
-     *
-     * @var Mage_Eav_Model_Entity_Abstract
      */
-    protected $_entity;
+    protected ?Mage_Eav_Model_Entity_Abstract $_entity = null;
 
     /**
      * Backend instance
-     *
-     * @var Mage_Eav_Model_Entity_Attribute_Backend_Abstract|null
      */
-    protected $_backend;
+    protected ?Mage_Eav_Model_Entity_Attribute_Backend_Abstract $_backend = null;
 
     /**
      * Frontend instance
-     *
-     * @var Mage_Eav_Model_Entity_Attribute_Frontend_Abstract|null
      */
-    protected $_frontend;
+    protected ?Mage_Eav_Model_Entity_Attribute_Frontend_Abstract $_frontend = null;
 
     /**
      * Source instance
-     *
-     * @var Mage_Eav_Model_Entity_Attribute_Source_Abstract|null
      */
-    protected $_source;
+    protected ?Mage_Eav_Model_Entity_Attribute_Source_Abstract $_source = null;
 
     /**
      * Attribute id cache
      *
      * @var array<string, int|string|false>
      */
-    protected $_attributeIdCache            = [];
+    protected array $_attributeIdCache            = [];
 
     /**
      * Attribute data table name
-     *
-     * @var string
      */
-    protected $_dataTable                   = null;
+    protected ?string $_dataTable                   = null;
 
     /**
      * Attribute validation flag
-     *
-     * @var bool
      */
-    protected $_attributeValidationPassed   = false;
+    protected bool $_attributeValidationPassed   = false;
 
     #[\Override]
     protected function _construct()
@@ -169,7 +155,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
      * @param mixed $data
      * @return $this
      */
-    public function setAttributeCode($data)
+    public function setAttributeCode($data): static
     {
         return $this->setData('attribute_code', $data);
     }
@@ -187,7 +173,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
      * @param mixed $data
      * @return $this
      */
-    public function setAttributeModel($data)
+    public function setAttributeModel($data): static
     {
         return $this->setData('attribute_model', $data);
     }
@@ -204,7 +190,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
      * @param mixed $data
      * @return $this
      */
-    public function setBackendType($data)
+    public function setBackendType($data): static
     {
         return $this->setData('backend_type', $data);
     }
@@ -221,7 +207,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
      * @param mixed $data
      * @return $this
      */
-    public function setBackendModel($data)
+    public function setBackendModel($data): static
     {
         return $this->setData('backend_model', $data);
     }
@@ -238,7 +224,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
      * @param mixed $data
      * @return $this
      */
-    public function setBackendTable($data)
+    public function setBackendTable($data): static
     {
         return $this->setData('backend_table', $data);
     }
@@ -327,17 +313,15 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
      * @param   string $name
      * @return  $this
      */
-    public function setName($name)
+    public function setName($name): static
     {
         return $this->setData('attribute_code', $name);
     }
 
     /**
      * Retrieve entity type
-     *
-     * @return Mage_Eav_Model_Entity_Type
      */
-    public function getEntityType()
+    public function getEntityType(): Mage_Eav_Model_Entity_Type
     {
         return Mage::getSingleton('eav/config')->getEntityType($this->getEntityTypeId());
     }
@@ -364,10 +348,8 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
 
     /**
      * Retrieve entity type
-     *
-     * @return string
      */
-    public function getEntityIdField()
+    public function getEntityIdField(): string
     {
         return $this->getEntity()->getValueEntityIdField();
     }
@@ -488,10 +470,8 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
 
     /**
      * Check if attribute is valid
-     *
-     * @return bool
      */
-    public function isAttributeValidationPassed()
+    public function isAttributeValidationPassed(): bool
     {
         return $this->_attributeValidationPassed;
     }

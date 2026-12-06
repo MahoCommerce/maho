@@ -423,7 +423,7 @@ INSTRUCTIONS;
             return $paths;
         }
 
-        return array_filter($paths, fn($info) => str_starts_with($info['path'], $section . '/'));
+        return array_filter($paths, fn(array $info) => str_starts_with($info['path'], $section . '/'));
     }
 
     /**

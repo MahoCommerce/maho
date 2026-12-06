@@ -38,10 +38,7 @@ class Mage_Sales_Block_Order_Print_Creditmemo extends Mage_Sales_Block_Items_Abs
         return Mage::getUrl('*/*/print');
     }
 
-    /**
-     * @return string
-     */
-    public function getPaymentInfoHtml()
+    public function getPaymentInfoHtml(): string
     {
         return $this->getChildHtml('payment_info');
     }
@@ -66,7 +63,7 @@ class Mage_Sales_Block_Order_Print_Creditmemo extends Mage_Sales_Block_Items_Abs
      * @return $this
      */
     #[\Override]
-    protected function _prepareItem(Mage_Core_Block_Abstract $renderer)
+    protected function _prepareItem(Mage_Core_Block_Abstract $renderer): static
     {
         $renderer->setPrintStatus(true);
         return parent::_prepareItem($renderer);
@@ -76,9 +73,8 @@ class Mage_Sales_Block_Order_Print_Creditmemo extends Mage_Sales_Block_Items_Abs
      * Get Creditmemo totals block html gor specific creditmemo
      *
      * @param   Mage_Sales_Model_Order_Creditmemo $creditmemo
-     * @return  string
      */
-    public function getTotalsHtml($creditmemo)
+    public function getTotalsHtml($creditmemo): string
     {
         $totals = $this->getChild('creditmemo_totals');
         $html = '';

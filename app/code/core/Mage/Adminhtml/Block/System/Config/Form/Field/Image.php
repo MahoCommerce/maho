@@ -12,10 +12,9 @@ class Mage_Adminhtml_Block_System_Config_Form_Field_Image extends \Maho\Data\For
 {
     /**
      * Get image preview url
-     * @return string
      */
     #[\Override]
-    protected function _getUrl()
+    protected function _getUrl(): string
     {
         $url = parent::_getUrl();
 

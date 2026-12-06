@@ -20,31 +20,23 @@ class Mage_Api2_Model_Resource_Validator_Eav extends Mage_Api2_Model_Resource_Va
 
     /**
      * Form path
-     *
-     * @var string
      */
-    protected $_formPath;
+    protected ?string $_formPath = null;
 
     /**
      * Entity model
-     *
-     * @var Mage_Core_Model_Abstract
      */
-    protected $_entity;
+    protected ?Mage_Core_Model_Abstract $_entity = null;
 
     /**
      * Form code
-     *
-     * @var string
      */
-    protected $_formCode;
+    protected ?string $_formCode = null;
 
     /**
      * Eav form model
-     *
-     * @var Mage_Eav_Model_Form
      */
-    protected $_eavForm;
+    protected ?Mage_Eav_Model_Form $_eavForm = null;
 
     /**
      * Construct. Set all depends.

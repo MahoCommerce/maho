@@ -15,23 +15,18 @@ class Mage_Catalog_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
 {
     /**
      * Default ignored attribute codes
-     *
-     * @var array
      */
-    protected $_ignoredAttributeCodes = ['entity_id', 'attribute_set_id', 'entity_type_id'];
+    protected array $_ignoredAttributeCodes = ['entity_id', 'attribute_set_id', 'entity_type_id'];
 
     /**
      * Default ignored attribute types
-     *
-     * @var array
      */
-    protected $_ignoredAttributeTypes = [];
+    protected array $_ignoredAttributeTypes = [];
 
     /**
      * Field name in session for saving store id
-     * @var string
      */
-    protected $_storeIdSessionField   = 'store_id';
+    protected string $_storeIdSessionField   = 'store_id';
 
     /**
      * Name of resource model in ACL list
@@ -42,10 +37,9 @@ class Mage_Catalog_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
     /**
      * Check is attribute allowed
      *
-     * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
      * @param array $attributes
      */
-    protected function _isAllowedAttribute($attribute, $attributes = null): bool
+    protected function _isAllowedAttribute(Mage_Eav_Model_Entity_Attribute_Abstract $attribute, ?array $attributes = null): bool
     {
         if (Mage::getSingleton('api/server')->getApiName() == 'rest') {
             if (!$this->_checkAttributeAcl($attribute)) {
@@ -69,9 +63,8 @@ class Mage_Catalog_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
      * it uses set session or admin store
      *
      * @param string|int $store
-     * @return int
      */
-    protected function _getStoreId($store = null)
+    protected function _getStoreId(string|int|null $store = null): int
     {
         $store ??= $this->_getSession()->hasData($this->_storeIdSessionField)
                     ? $this->_getSession()->getData($this->_storeIdSessionField) : 0;
@@ -105,9 +98,8 @@ class Mage_Catalog_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
      * Set current store for catalog.
      *
      * @param string|int $store
-     * @return int
      */
-    public function currentStore($store = null)
+    public function currentStore($store = null): int
     {
         if (!is_null($store)) {
             try {

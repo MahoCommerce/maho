@@ -19,10 +19,8 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
     /**
      * Flag to enable translation for loadOperatorOptions/loadValueOptions/loadAggregatorOptions/getDefaultOperatorOptions
      * It's useless to translate these data on frontend
-     *
-     * @var bool
      */
-    protected static $translate;
+    protected static ?bool $translate = null;
 
     public function __construct()
     {
@@ -43,10 +41,7 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
         }
     }
 
-    /**
-     * @return \Maho\Data\Form
-     */
-    public function getForm()
+    public function getForm(): \Maho\Data\Form
     {
         return $this->getRule()->getForm();
     }
@@ -204,10 +199,7 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
         return $this->asHtml();
     }
 
-    /**
-     * @return \Maho\Data\Form\Element\AbstractElement
-     */
-    public function getTypeElement()
+    public function getTypeElement(): \Maho\Data\Form\Element\AbstractElement
     {
         return $this->getForm()->addField('action:' . $this->getId() . ':type', 'hidden', [
             'name' => 'rule[actions][' . $this->getId() . '][type]',
@@ -216,10 +208,7 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
         ]);
     }
 
-    /**
-     * @return \Maho\Data\Form\Element\AbstractElement
-     */
-    public function getAttributeElement()
+    public function getAttributeElement(): \Maho\Data\Form\Element\AbstractElement
     {
         $element = $this->getForm()->addField('action:' . $this->getId() . ':attribute', 'select', [
             'name' => 'rule[actions][' . $this->getId() . '][attribute]',
@@ -236,10 +225,7 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
         return $element;
     }
 
-    /**
-     * @return \Maho\Data\Form\Element\AbstractElement
-     */
-    public function getOperatorElement()
+    public function getOperatorElement(): \Maho\Data\Form\Element\AbstractElement
     {
         $element = $this->getForm()->addField('action:' . $this->getId() . ':operator', 'select', [
             'name' => 'rule[actions][' . $this->getId() . '][operator]',
@@ -256,10 +242,7 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
         return $element;
     }
 
-    /**
-     * @return \Maho\Data\Form\Element\AbstractElement
-     */
-    public function getValueElement()
+    public function getValueElement(): \Maho\Data\Form\Element\AbstractElement
     {
         $element = $this->getForm()->addField('action:' . $this->getId() . ':value', 'text', [
             'name' => 'rule[actions][' . $this->getId() . '][value]',
@@ -287,18 +270,12 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
         return '<span class="rule-param"><a href="javascript:void(0)" class="rule-param-remove">' . $icon . '</a></span>';
     }
 
-    /**
-     * @return string
-     */
-    public function asString(string $format = '')
+    public function asString(string $format = ''): string
     {
         return '';
     }
 
-    /**
-     * @return string
-     */
-    public function asStringRecursive(int $level = 0)
+    public function asStringRecursive(int $level = 0): string
     {
         return str_pad('', $level * 3, ' ', STR_PAD_LEFT) . $this->asString();
     }

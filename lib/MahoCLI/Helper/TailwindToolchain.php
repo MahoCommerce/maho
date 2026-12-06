@@ -80,7 +80,7 @@ class TailwindToolchain
         }
 
         $process = new Process($installCommand, MAHO_ROOT_DIR, null, null, self::INSTALL_TIMEOUT);
-        $process->run(function ($type, $buffer) use ($io) {
+        $process->run(function (string $type, string $buffer) use ($io) {
             $io->write($buffer);
         });
         if (!$process->isSuccessful() || !is_file($binary)) {

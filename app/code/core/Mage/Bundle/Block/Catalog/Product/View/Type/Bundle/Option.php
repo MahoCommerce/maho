@@ -19,17 +19,13 @@ class Mage_Bundle_Block_Catalog_Product_View_Type_Bundle_Option extends Mage_Bun
 {
     /**
      * Show if option has a single selection
-     *
-     * @var bool|null
      */
-    protected $_showSingle = null;
+    protected ?bool $_showSingle = null;
 
     /**
      * Check if option has a single selection
-     *
-     * @return bool
      */
-    protected function _showSingle()
+    protected function _showSingle(): bool
     {
         if (is_null($this->_showSingle)) {
             $option     = $this->getOption();
@@ -105,10 +101,8 @@ class Mage_Bundle_Block_Catalog_Product_View_Type_Bundle_Option extends Mage_Bun
 
     /**
      * Define if selection is selected
-     *
-     * @param  Mage_Catalog_Model_Product $selection
      */
-    protected function _isSelected($selection): bool
+    protected function _isSelected(Mage_Catalog_Model_Product $selection): bool
     {
         $selectedOptions = $this->_getSelectedOptions();
         if ($selectedOptions === null) {

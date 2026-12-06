@@ -14,10 +14,7 @@ class Mage_Customer_Block_Account_Dashboard extends Mage_Core_Block_Template
 {
     protected ?Mage_Newsletter_Model_Subscriber $_subscription = null;
 
-    /**
-     * @return Mage_Customer_Model_Customer
-     */
-    public function getCustomer()
+    public function getCustomer(): Mage_Customer_Model_Customer
     {
         return Mage::getSingleton('customer/session')->getCustomer();
     }
@@ -75,10 +72,7 @@ class Mage_Customer_Block_Account_Dashboard extends Mage_Core_Block_Template
         return $this->getUrl('*/newsletter/manage');
     }
 
-    /**
-     * @return string
-     */
-    public function getSubscriptionText()
+    public function getSubscriptionText(): string
     {
         if ($this->getSubscriptionObject()->isSubscribed()) {
             return Mage::helper('customer')->__('You are currently subscribed to our newsletter.');
@@ -90,7 +84,7 @@ class Mage_Customer_Block_Account_Dashboard extends Mage_Core_Block_Template
     /**
      * @return false|Mage_Customer_Model_Address[]
      */
-    public function getPrimaryAddresses()
+    public function getPrimaryAddresses(): false|array
     {
         $addresses = $this->getCustomer()->getPrimaryAddresses();
         if (empty($addresses)) {

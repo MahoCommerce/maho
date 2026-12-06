@@ -10,10 +10,7 @@
 
 class Mage_Review_Block_Customer_Recent extends Mage_Core_Block_Template
 {
-    /**
-     * @var Mage_Review_Model_Resource_Review_Product_Collection
-     */
-    protected $_collection;
+    protected ?Mage_Review_Model_Resource_Review_Product_Collection $_collection = null;
 
     public function __construct()
     {
@@ -44,10 +41,7 @@ class Mage_Review_Block_Customer_Recent extends Mage_Core_Block_Template
         return $this->_collection;
     }
 
-    /**
-     * @return Mage_Review_Model_Resource_Review_Product_Collection
-     */
-    public function getCollection()
+    public function getCollection(): Mage_Review_Model_Resource_Review_Product_Collection
     {
         return $this->_getCollection();
     }
@@ -62,10 +56,7 @@ class Mage_Review_Block_Customer_Recent extends Mage_Core_Block_Template
         return Mage::getUrl('catalog/product/view/');
     }
 
-    /**
-     * @param string $date
-     */
-    public function dateFormat($date): string
+    public function dateFormat(string $date): string
     {
         return $this->formatDate($date, Mage_Core_Model_Locale::FORMAT_TYPE_SHORT);
     }

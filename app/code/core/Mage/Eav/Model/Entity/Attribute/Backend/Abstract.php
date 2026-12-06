@@ -16,10 +16,8 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
 {
     /**
      * Reference to the attribute instance
-     *
-     * @var Mage_Eav_Model_Entity_Attribute_Abstract
      */
-    protected $_attribute;
+    protected ?Mage_Eav_Model_Entity_Attribute_Abstract $_attribute = null;
 
     /**
      * PK value_id for loaded entity (for faster updates)
@@ -35,10 +33,8 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
 
     /**
      * Table name for this attribute
-     *
-     * @var string
      */
-    protected $_table;
+    protected ?string $_table = null;
 
     /**
      * Name of the entity_id field for the value table of this attribute
@@ -265,7 +261,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
      * @return $this
      */
     #[\Override]
-    public function afterSave($object)
+    public function afterSave($object): static
     {
         return $this;
     }

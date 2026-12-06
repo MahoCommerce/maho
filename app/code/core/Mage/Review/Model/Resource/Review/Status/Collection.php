@@ -14,10 +14,8 @@ class Mage_Review_Model_Resource_Review_Status_Collection extends Mage_Core_Mode
 {
     /**
      * Review status table
-     *
-     * @var string
      */
-    protected $_reviewStatusTable;
+    protected ?string $_reviewStatusTable = null;
 
     /**
      * Collection model initialization

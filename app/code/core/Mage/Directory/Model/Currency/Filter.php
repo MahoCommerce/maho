@@ -12,17 +12,13 @@ class Mage_Directory_Model_Currency_Filter
 {
     /**
      * Rate value
-     *
-     * @var float
      */
-    protected $_rate;
+    protected ?float $_rate = null;
 
     /**
      * Currency NumberFormatter object
-     *
-     * @var NumberFormatter
      */
-    protected $_currency;
+    protected ?NumberFormatter $_currency = null;
 
     /**
      * Mage_Directory_Model_Currency_Filter constructor.

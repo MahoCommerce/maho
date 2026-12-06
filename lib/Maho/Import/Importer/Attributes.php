@@ -102,7 +102,7 @@ class Attributes extends AbstractImporter
             $rows[$line] = $row;
         }
         // A store label may name an attribute the file defines further down, or one already in the store
-        $defined = array_column(array_filter($rows, static fn($row) => ($row['store_code'] ?? '') === ''), 'code');
+        $defined = array_column(array_filter($rows, static fn(array $row) => ($row['store_code'] ?? '') === ''), 'code');
         foreach ($rows as $line => $row) {
             if (($row['store_code'] ?? '') !== '' && !in_array($row['code'], $defined, true)) {
                 $this->at($file, $line, fn() => $this->resolver->attributeId($row['code']));

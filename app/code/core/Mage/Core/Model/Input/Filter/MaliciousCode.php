@@ -85,7 +85,7 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
      *
      * @param \Maho\Filter\Template $renderer the processor that will render this content
      */
-    public static function getDirectivePattern($renderer): string
+    public static function getDirectivePattern(\Maho\Filter\Template $renderer): string
     {
         $keywords = array_filter(
             self::DIRECTIVE_KEYWORDS,
@@ -196,10 +196,9 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
      *                              appropriate for article-style content, not for content whose
      *                              links are internal navigation
      * @param \Maho\Filter\Template|null $renderer the processor that will render this content
-     * @return string
      * @throws Mage_Core_Exception
      */
-    public function filterPreservingDirectives($content, $applyLinkFilter = false, $renderer = null)
+    public function filterPreservingDirectives($content, $applyLinkFilter = false, $renderer = null): string
     {
         $directives = [];
         $masked = (string) $content;
@@ -233,13 +232,12 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
      * so the filter removes every directive rather than keeping it.
      *
      * @param list<string> $fields
-     * @param \Maho\Filter\Template|null $renderer
      */
     public function sanitizeFields(
         \Maho\DataObject $object,
         array $fields,
         bool $applyLinkFilter = false,
-        $renderer = null,
+        ?\Maho\Filter\Template $renderer = null,
     ): void {
         $removed = [];
         foreach ($fields as $field) {

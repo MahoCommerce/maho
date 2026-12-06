@@ -15,17 +15,13 @@ class Mage_Api_Model_Resource_Roles extends Mage_Core_Model_Resource_Db_Abstract
 {
     /**
      * User table name
-     *
-     * @var string
      */
-    protected $_usersTable;
+    protected ?string $_usersTable = null;
 
     /**
      * Rule table name
-     *
-     * @var string
      */
-    protected $_ruleTable;
+    protected ?string $_ruleTable = null;
 
     #[\Override]
     protected function _construct(): void
@@ -101,10 +97,8 @@ class Mage_Api_Model_Resource_Roles extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Get role users
-     *
-     * @return array
      */
-    public function getRoleUsers(Mage_Api_Model_Roles $role)
+    public function getRoleUsers(Mage_Api_Model_Roles $role): array
     {
         $adapter = $this->_getReadAdapter();
         $select  = $adapter->select()

@@ -152,10 +152,8 @@ class Mage_Api_Model_Wsdl_Config_Element extends \Maho\Simplexml\Element
 
     /**
      * Return children of all namespaces
-     *
-     * @param \Maho\Simplexml\Element $source
      */
-    protected static function _getChildren($source): array
+    protected static function _getChildren(\Maho\Simplexml\Element $source): array
     {
         $children = [];
         $namespaces = $source->getNamespaces(true);

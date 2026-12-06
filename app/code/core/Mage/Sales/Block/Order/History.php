@@ -39,10 +39,7 @@ class Mage_Sales_Block_Order_History extends Mage_Core_Block_Template
         return $this;
     }
 
-    /**
-     * @return string
-     */
-    public function getPagerHtml()
+    public function getPagerHtml(): string
     {
         return $this->getChildHtml('pager');
     }

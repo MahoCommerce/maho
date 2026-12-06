@@ -30,25 +30,21 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
      * @var string|bool|list<string>
      */
     #[\Override]
-    protected $_cacheTag = 'catalog_compare_item';
+    protected string|bool|array $_cacheTag = 'catalog_compare_item';
 
     /**
      * Prefix of model events names
-     *
-     * @var string
      */
     #[\Override]
-    protected $_eventPrefix = 'catalog_compare_item';
+    protected string $_eventPrefix = 'catalog_compare_item';
 
     /**
      * Parameter name in event
      *
      * In observe method you can use $observer->getEvent()->getItem() in this case
-     *
-     * @var string
      */
     #[\Override]
-    protected $_eventObject = 'item';
+    protected string $_eventObject = 'item';
 
     #[\Override]
     protected function _construct(): void
@@ -132,10 +128,9 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
     /**
      * Set product data
      *
-     * @param mixed $product
      * @return $this
      */
-    public function addProductData($product): static
+    public function addProductData(int|\Mage_Catalog_Model_Product $product): static
     {
         if ($product instanceof Mage_Catalog_Model_Product) {
             $this->setProductId($product->getId());

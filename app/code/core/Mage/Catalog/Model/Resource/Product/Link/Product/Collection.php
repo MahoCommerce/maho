@@ -15,38 +15,28 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
 {
     /**
      * Store product model
-     *
-     * @var Mage_Catalog_Model_Product
      */
-    protected $_product;
+    protected ?Mage_Catalog_Model_Product $_product = null;
 
     /**
      * Store product link model
-     *
-     * @var Mage_Catalog_Model_Product_Link
      */
-    protected $_linkModel;
+    protected ?Mage_Catalog_Model_Product_Link $_linkModel = null;
 
     /**
      * Store link type id
-     *
-     * @var int
      */
-    protected $_linkTypeId;
+    protected ?int $_linkTypeId = null;
 
     /**
      * Store strong mode flag that determine if needed for inner join or left join of linked products
-     *
-     * @var bool
      */
-    protected $_isStrongMode;
+    protected ?bool $_isStrongMode = null;
 
     /**
      * Store flag that determine if product filter was enabled
-     *
-     * @var bool
      */
-    protected $_hasLinkFilter  = false;
+    protected bool $_hasLinkFilter  = false;
 
     /**
      * Skip duplicate items when DISTINCT deduplication is active, which can happen
@@ -232,7 +222,7 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
      * @param string $dir sort type asc|desc
      * @return $this
      */
-    public function setPositionOrder($dir = self::SORT_ORDER_ASC): static
+    public function setPositionOrder(string $dir = self::SORT_ORDER_ASC): static
     {
         if ($this->_hasLinkFilter) {
             $this->getSelect()->order('position ' . $dir);
@@ -246,7 +236,7 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
      * @param string $dir sort type asc|desc
      * @return $this
      */
-    public function setAttributeSetIdOrder($dir = self::SORT_ORDER_ASC): static
+    public function setAttributeSetIdOrder(string $dir = self::SORT_ORDER_ASC): static
     {
         $this->getSelect()
             ->joinLeft(
@@ -260,11 +250,8 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
 
     /**
      * Get table alias for link model attribute
-     *
-     * @param string $attributeCode
-     * @param string $attributeType
      */
-    protected function _getLinkAttributeTableAlias($attributeCode, $attributeType): string
+    protected function _getLinkAttributeTableAlias(string $attributeCode, string $attributeType): string
     {
         return sprintf('link_attribute_%s_%s', $attributeCode, $attributeType);
     }

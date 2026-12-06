@@ -44,7 +44,7 @@ class Mage_Adminhtml_Model_System_Config_Backend_Customer_Address_Street extends
      * @return $this
      */
     #[\Override]
-    protected function _afterDelete()
+    protected function _afterDelete(): static
     {
         $result = parent::_afterDelete();
 

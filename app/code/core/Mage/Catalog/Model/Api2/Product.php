@@ -18,10 +18,9 @@ class Mage_Catalog_Model_Api2_Product extends Mage_Api2_Model_Resource
      *
      * @param string $userType
      * @param string $operation
-     * @return array
      */
     #[\Override]
-    public function getAvailableAttributes($userType, $operation)
+    public function getAvailableAttributes($userType, $operation): array
     {
         $attributes = $this->getAvailableAttributesFromConfig();
         /** @var Mage_Eav_Model_Entity_Type $entityType */
@@ -49,10 +48,8 @@ class Mage_Catalog_Model_Api2_Product extends Mage_Api2_Model_Resource
 
     /**
      * Define if attribute should be visible for passed user type
-     *
-     * @param string $userType
      */
-    protected function _isAttributeVisible(Mage_Catalog_Model_Resource_Eav_Attribute $attribute, $userType): bool
+    protected function _isAttributeVisible(Mage_Catalog_Model_Resource_Eav_Attribute $attribute, string $userType): bool
     {
         $isAttributeVisible = false;
         if ($userType == Mage_Api2_Model_Auth_User_Admin::USER_TYPE) {

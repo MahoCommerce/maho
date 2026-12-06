@@ -15,7 +15,7 @@ class Mage_CatalogInventory_Block_Qtyincrements extends Mage_Core_Block_Template
      *
      * @var float|false
      */
-    protected $_qtyIncrements;
+    protected float|false|null $_qtyIncrements = null;
 
     /**
      * Retrieve current product object

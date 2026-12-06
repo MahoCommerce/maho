@@ -181,9 +181,8 @@ class Mage_Widget_Model_Widget extends \Maho\DataObject
      * Return filtered list of widgets as SimpleXml object
      *
      * @param array<string, string|int> $filters Key-value array of filters for widget node properties
-     * @return \Maho\Simplexml\Element
      */
-    public function getWidgetsXml(array $filters = [])
+    public function getWidgetsXml(array $filters = []): \Maho\Simplexml\Element
     {
         $widgets = $this->getXmlConfig()->getNode();
         $result = clone $widgets;

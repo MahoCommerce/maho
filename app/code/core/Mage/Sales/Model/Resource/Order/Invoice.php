@@ -10,35 +10,26 @@
 
 class Mage_Sales_Model_Resource_Order_Invoice extends Mage_Sales_Model_Resource_Order_Abstract
 {
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_eventPrefix                  = 'sales_order_invoice_resource';
+    protected string $_eventPrefix                  = 'sales_order_invoice_resource';
 
     /**
      * Is grid available
-     *
-     * @var bool
      */
     #[\Override]
-    protected $_grid                         = true;
+    protected bool $_grid                         = true;
 
     /**
      * Flag for using of increment id
-     *
-     * @var bool
      */
     #[\Override]
-    protected $_useIncrementId               = true;
+    protected bool $_useIncrementId               = true;
 
     /**
      * Entity code for increment id (Eav entity code)
-     *
-     * @var string
      */
     #[\Override]
-    protected $_entityTypeForIncrementId     = 'invoice';
+    protected string $_entityTypeForIncrementId     = 'invoice';
 
     #[\Override]
     protected function _construct(): void
