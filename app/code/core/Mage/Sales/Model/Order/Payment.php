@@ -901,9 +901,10 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * Prevents transaction double processing
      * Updates payment totals, updates order status and adds proper comments
      *
+     * @param float $amount
      * @return $this
      */
-    protected function _order(float $amount): static
+    protected function _order($amount): static
     {
         // update totals
         $amount = $this->_formatAmount($amount, true);
@@ -1363,8 +1364,10 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
     /**
      * Update transaction ids for further processing
      * If no transactions were set before invoking, may generate an "offline" transaction id
+     *
+     * @param Mage_Sales_Model_Order_Payment_Transaction|false $transactionBasedOn
      */
-    protected function _generateTransactionId(string $type, Mage_Sales_Model_Order_Payment_Transaction|false $transactionBasedOn = false): void
+    protected function _generateTransactionId(string $type, $transactionBasedOn = false): void
     {
         if (!$this->getParentTransactionId() && !$this->getTransactionId() && $transactionBasedOn) {
             $this->setParentTransactionId($transactionBasedOn->getTxnId());

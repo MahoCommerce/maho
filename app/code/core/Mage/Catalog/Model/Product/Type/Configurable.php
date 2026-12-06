@@ -220,7 +220,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      * @param  Mage_Catalog_Model_Product $product
      * @return Mage_Catalog_Model_Resource_Eav_Attribute[]
      */
-    public function getUsedProductAttributes(?Mage_Catalog_Model_Product $product = null)
+    public function getUsedProductAttributes($product = null)
     {
         if (!$this->getProduct($product)->hasData($this->_usedProductAttributes)) {
             $usedProductAttributes = [];

@@ -1592,8 +1592,9 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * @param float $price
+     * @param int $precision
      */
-    public function formatPricePrecision($price, int $precision, bool $addBrackets = false): string
+    public function formatPricePrecision($price, $precision, bool $addBrackets = false): string
     {
         return $this->getOrderCurrency()->formatPrecision($price, $precision, [], true, $addBrackets);
     }
@@ -1624,8 +1625,9 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * @param float $price
+     * @param int $precision
      */
-    public function formatBasePricePrecision($price, int $precision): string
+    public function formatBasePricePrecision($price, $precision): string
     {
         return $this->getBaseCurrency()->formatPrecision($price, $precision);
     }

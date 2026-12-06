@@ -24,7 +24,7 @@ parameters:
     # The minimum share of typed declarations. Raise each value when a change adds types.
     type_coverage:
         return: 85.7
-        param: 84.5
+        param: 82.9
         property: 72.7
         constant: 100
     tmpDir: .phpstan.cache

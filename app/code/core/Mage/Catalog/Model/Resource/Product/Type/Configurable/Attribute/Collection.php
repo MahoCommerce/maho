@@ -53,9 +53,10 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
     /**
      * Set Product filter (Configurable)
      *
+     * @param Mage_Catalog_Model_Product $product
      * @return $this
      */
-    public function setProductFilter(Mage_Catalog_Model_Product $product)
+    public function setProductFilter($product)
     {
         $this->_product = $product;
         return $this->addFieldToFilter('product_id', $product->getId());

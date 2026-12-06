@@ -308,9 +308,10 @@ class Mage_Core_Model_Design_Package
     }
 
     /**
+     * @param string $type
      * @return string
      */
-    public function getTheme(string $type)
+    public function getTheme($type)
     {
         if (empty($this->_theme[$type])) {
             $this->_theme[$type] = Mage::getStoreConfig('design/theme/' . $type, $this->getStore());

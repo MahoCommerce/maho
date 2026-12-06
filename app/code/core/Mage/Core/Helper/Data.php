@@ -112,7 +112,7 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
      * @param   bool $includeContainer
      * @return  mixed
      */
-    public static function currencyByStore($value, Mage_Core_Model_Store|int|null $store = null, $format = true, $includeContainer = true)
+    public static function currencyByStore($value, $store = null, $format = true, $includeContainer = true)
     {
         try {
             if (!($store instanceof Mage_Core_Model_Store)) {
@@ -741,7 +741,7 @@ XML;
      * @param Mage_Core_Model_Store|string|int $store
      * @return string
      */
-    public function getDefaultCountry(Mage_Core_Model_Store|int|string|null $store = null)
+    public function getDefaultCountry($store = null)
     {
         return Mage::getStoreConfig(self::XML_PATH_DEFAULT_COUNTRY, $store);
     }

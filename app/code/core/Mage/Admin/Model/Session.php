@@ -198,7 +198,7 @@ class Mage_Admin_Model_Session extends Mage_Core_Model_Session_Abstract
      * @param  Mage_Admin_Model_User $user
      * @return $this
      */
-    public function refreshAcl(?Mage_Admin_Model_User $user = null): static
+    public function refreshAcl($user = null): static
     {
         $user ??= $this->getUser();
         if (!$user) {

@@ -205,9 +205,11 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
 
     /**
      * A bundle with a dynamic price takes its price from its children, so it has no custom options.
+     *
+     * @param Mage_Catalog_Model_Product|null $product
      */
     #[\Override]
-    public function allowsCustomOptions(?Mage_Catalog_Model_Product $product = null): bool
+    public function allowsCustomOptions($product = null): bool
     {
         $priceType = $this->getProduct($product)->getPriceType();
         return $priceType === null || (int) $priceType !== Mage_Bundle_Model_Product_Price::PRICE_TYPE_DYNAMIC;

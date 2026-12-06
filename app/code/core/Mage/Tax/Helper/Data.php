@@ -327,16 +327,20 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Check if we need display price include and exclude tax for order/invoice subtotal
+     *
+     * @param null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function displaySalesSubtotalBoth(Mage_Core_Model_Store|bool|int|string|null $store = null): bool
+    public function displaySalesSubtotalBoth($store = null): bool
     {
         return $this->_config->displaySalesSubtotalBoth($store);
     }
 
     /**
      * Check if we need display price include tax for order/invoice subtotal
+     *
+     * @param null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function displaySalesSubtotalInclTax(Mage_Core_Model_Store|bool|int|string|null $store = null): bool
+    public function displaySalesSubtotalInclTax($store = null): bool
     {
         return $this->_config->displaySalesSubtotalInclTax($store);
     }
@@ -361,8 +365,10 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Get prices javascript format json
+     *
+     * @param   null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function getPriceFormat(Mage_Core_Model_Store|bool|int|string|null $store = null): string
+    public function getPriceFormat($store = null): string
     {
         if (!$store) {
             return Mage::helper('core')->jsonEncode($this->_app->getLocale()->getJsPriceFormat());
@@ -379,8 +385,10 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      * Get all tax rates JSON for all product tax classes of specific store
      *
      * [value_{$productTaxClassId} => $rate]
+     *
+     * @param null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function getAllRatesByProductClass(Mage_Core_Model_Store|bool|int|string|null $store = null): string
+    public function getAllRatesByProductClass($store = null): string
     {
         return $this->_getAllRatesByProductClass($store);
     }
@@ -411,6 +419,8 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      * @param Mage_Catalog_Model_Product|\Maho\DataObject $product
      * @param float $price inputted product price
      * @param bool $includingTax return price include tax flag
+     * @param null|Mage_Customer_Model_Address $shippingAddress
+     * @param null|Mage_Customer_Model_Address $billingAddress
      * @param null|int $ctc customer tax class
      * @param null|Mage_Core_Model_Store $store
      * @param bool $priceIncludesTax flag what price parameter contain tax
@@ -421,8 +431,8 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
         $product,
         $price,
         $includingTax = null,
-        ?Mage_Customer_Model_Address $shippingAddress = null,
-        ?Mage_Customer_Model_Address $billingAddress = null,
+        $shippingAddress = null,
+        $billingAddress = null,
         $ctc = null,
         $store = null,
         $priceIncludesTax = null,
@@ -579,8 +589,10 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Check if we have display in catalog prices including and excluding tax
+     *
+     * @param null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function displayBothPrices(Mage_Core_Model_Store|bool|int|string|null $store = null): bool
+    public function displayBothPrices($store = null): bool
     {
         return $this->getPriceDisplayType($store) == Mage_Tax_Model_Config::DISPLAY_TYPE_BOTH;
     }
@@ -808,9 +820,10 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Get configuration setting "Apply Discount On Prices Including Tax" value
      *
+     * @param null|string|bool|int|Mage_Core_Model_Store $store
      * @return bool 0|1
      */
-    public function discountTax(Mage_Core_Model_Store|bool|int|string|null $store = null): bool
+    public function discountTax($store = null): bool
     {
         return $this->_config->discountTax($store);
     }
@@ -957,9 +970,10 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Returns the array of tax rates for the order
      *
+     * @param Mage_Sales_Model_Order $order
      * @return array{totalRecords: int, items: list<array<array-key, mixed>>}|array<array-key, array<array-key, mixed>>
      */
-    protected function _getTaxRateSubtotals(Mage_Sales_Model_Order $order): array
+    protected function _getTaxRateSubtotals($order): array
     {
         return Mage::getModel('tax/sales_order_tax')->getCollection()->loadByOrder($order)->toArray();
     }
@@ -1065,8 +1079,10 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Return whether cross border trade is enabled or not
+     *
+     * @param  null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function isCrossBorderTradeEnabled(Mage_Core_Model_Store|bool|int|string|null $store = null): bool
+    public function isCrossBorderTradeEnabled($store = null): bool
     {
         return (bool) $this->_config->crossBorderTradeEnabled($store);
     }

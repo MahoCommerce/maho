@@ -61,9 +61,10 @@ class Mage_Bundle_Model_Resource_Selection_Collection extends Mage_Catalog_Model
     /**
      * Join website scope prices to collection, override default prices
      *
+     * @param int $websiteId
      * @return $this
      */
-    public function joinPrices(int $websiteId): static
+    public function joinPrices($websiteId): static
     {
         $adapter = $this->getConnection();
         $priceType = $adapter->getCheckSql(

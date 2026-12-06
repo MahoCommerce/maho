@@ -509,8 +509,10 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
 
     /**
      * Is attribute contains particular data (not plain entity attribute).
+     *
+     * @param string $attrCode
      */
-    public function isAttributeParticular(string $attrCode): bool
+    public function isAttributeParticular($attrCode): bool
     {
         return in_array($attrCode, $this->_particularAttributes);
     }

@@ -75,9 +75,10 @@ class Mage_Catalog_Model_Product_Compare_List extends \Maho\DataObject
     /**
      * Add visitor and customer data to compare item
      *
+     * @param Mage_Catalog_Model_Product_Compare_Item $item
      * @return $this
      */
-    protected function _addVisitorToItem(Mage_Catalog_Model_Product_Compare_Item $item): static
+    protected function _addVisitorToItem($item): static
     {
         $item->addVisitorId(Mage::getSingleton('log/visitor')->getVisitorId());
         if (Mage::getSingleton('customer/session')->isLoggedIn()) {

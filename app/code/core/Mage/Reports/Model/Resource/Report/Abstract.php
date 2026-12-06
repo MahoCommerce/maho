@@ -176,9 +176,10 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
      * Make condition for using in where section
      * from select statement with single date column
      *
+     * @param string $periodColumn
      * @return string|false
      */
-    protected function _makeConditionFromDateRangeSelect(Maho\Db\Select|string $select, string $periodColumn)
+    protected function _makeConditionFromDateRangeSelect(Maho\Db\Select|string $select, $periodColumn)
     {
         static $selectResultCache = [];
         $cacheKey = (string) $select;

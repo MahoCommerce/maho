@@ -78,9 +78,11 @@ class Mage_Wishlist_Block_Share_Email_Items extends Mage_Wishlist_Block_Abstract
 
     /**
      * Check whether wishlist item has description
+     *
+     * @param Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item
      */
     #[\Override]
-    public function hasDescription(Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item): bool
+    public function hasDescription($item): bool
     {
         $hasDescription = parent::hasDescription($item);
         if ($hasDescription) {

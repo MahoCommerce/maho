@@ -121,9 +121,10 @@ abstract class Mage_Eav_Model_Form
     /**
      * Set current store
      *
+     * @param Mage_Core_Model_Store|string|int $store
      * @return $this
      */
-    public function setStore(Mage_Core_Model_Store|int|string $store): static
+    public function setStore($store): static
     {
         $this->_store = Mage::app()->getStore($store);
         return $this;
@@ -448,9 +449,10 @@ abstract class Mage_Eav_Model_Form
     /**
      * Set is AJAX Request flag
      *
+     * @param bool $flag
      * @return $this
      */
-    public function setIsAjaxRequest(bool $flag = true): static
+    public function setIsAjaxRequest($flag = true): static
     {
         $this->_isAjax = (bool) $flag;
         return $this;
@@ -500,8 +502,10 @@ abstract class Mage_Eav_Model_Form
 
     /**
      * Whether the specified attribute needs to skip rendering/validation
+     *
+     * @param Mage_Eav_Model_Attribute $attribute
      */
-    protected function _isAttributeOmitted(Mage_Eav_Model_Attribute $attribute): bool
+    protected function _isAttributeOmitted($attribute): bool
     {
         if ($this->_ignoreInvisible && !$attribute->getIsVisible()) {
             return true;

@@ -201,9 +201,10 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
     /**
      * Removes message by text
      *
+     * @param string $text
      * @return $this
      */
-    public function removeMessageByText(string $text): static
+    public function removeMessageByText($text): static
     {
         foreach ($this->_messages as $key => $message) {
             if ($message == $text) {

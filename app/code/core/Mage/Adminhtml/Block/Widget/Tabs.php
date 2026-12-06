@@ -278,9 +278,10 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
     }
 
     /**
+     * @param \Maho\DataObject|Mage_Adminhtml_Block_Widget_Tab_Interface $tab
      * @return bool
      */
-    public function canShowTab(Mage_Adminhtml_Block_Widget_Tab_Interface|Maho\DataObject $tab)
+    public function canShowTab($tab)
     {
         if ($tab instanceof Mage_Adminhtml_Block_Widget_Tab_Interface) {
             return $tab->canShowTab();

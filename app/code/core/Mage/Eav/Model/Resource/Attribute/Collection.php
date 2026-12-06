@@ -62,9 +62,10 @@ abstract class Mage_Eav_Model_Resource_Attribute_Collection extends Mage_Eav_Mod
     /**
      * Set Website scope
      *
+     * @param Mage_Core_Model_Website|int $website
      * @return $this
      */
-    public function setWebsite(Mage_Core_Model_Website|int $website): static
+    public function setWebsite($website): static
     {
         $this->_website = Mage::app()->getWebsite($website);
         $this->addBindParam('scope_website_id', $this->_website->getId());

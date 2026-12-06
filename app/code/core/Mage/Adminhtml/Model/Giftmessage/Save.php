@@ -239,9 +239,10 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
     /**
      * Retrieve is gift message available for item (product)
      *
+     * @param \Maho\DataObject $item
      * @return bool
      */
-    public function isGiftMessagesAvailable(Maho\DataObject $item)
+    public function isGiftMessagesAvailable($item)
     {
         return Mage::helper('giftmessage/message')->getIsMessagesAvailable(
             'item',
@@ -285,9 +286,10 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
     /**
      * Retrieve mapped type for entity
      *
+     * @param string $type
      * @return string
      */
-    protected function _getMappedType(string $type): ?string
+    protected function _getMappedType($type): ?string
     {
         $map = [
             'main'          =>  'quote',

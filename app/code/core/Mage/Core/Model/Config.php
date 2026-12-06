@@ -852,8 +852,10 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Define if module is allowed
+     *
+     * @param  string $moduleName
      */
-    protected function _isAllowedModule(string $moduleName): bool
+    protected function _isAllowedModule($moduleName): bool
     {
         if (empty($this->_allowedModules)) {
             return true;
@@ -1127,9 +1129,10 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Get module config node
      *
+     * @param string $moduleName
      * @return Mage_Core_Model_Config_Element
      */
-    public function getModuleConfig(string $moduleName = '')
+    public function getModuleConfig($moduleName = '')
     {
         $modules = $this->getNode('modules');
         if ($moduleName === '') {
@@ -1174,8 +1177,10 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Get module directory by directory type
+     *
+     * @param   string $moduleName
      */
-    public function getModuleDir(string $type, string $moduleName): string
+    public function getModuleDir(string $type, $moduleName): string
     {
         $codePool = (string) $this->getModuleConfig($moduleName)->codePool;
         $dir = $this->getOptions()->getCodeDir() . DS . $codePool . DS . uc_words($moduleName, DS);

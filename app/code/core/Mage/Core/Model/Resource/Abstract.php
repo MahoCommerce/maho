@@ -228,9 +228,10 @@ abstract class Mage_Core_Model_Resource_Abstract
     /**
      * Prepare value for save
      *
+     * @param string $type
      * @return mixed
      */
-    protected function _prepareTableValueForSave(mixed $value, string $type)
+    protected function _prepareTableValueForSave(mixed $value, $type)
     {
         if ($type == 'decimal' || $type == 'numeric' || $type == 'float') {
             return Mage::app()->getLocale()->getNumber($value);

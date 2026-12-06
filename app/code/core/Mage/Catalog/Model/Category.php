@@ -755,8 +755,10 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Check category id existing
+     *
+     * @param   int $id
      */
-    public function checkId(int $id): bool
+    public function checkId($id): bool
     {
         return (bool) $this->_getResource()->checkId($id);
     }

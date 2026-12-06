@@ -193,9 +193,11 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
 
     /**
      * Check method for processing with base currency
+     *
+     * @param string $currencyCode
      */
     #[\Override]
-    public function canUseForCurrency(string $currencyCode): bool
+    public function canUseForCurrency($currencyCode): bool
     {
         if (!in_array($currencyCode, $this->getAcceptedCurrencyCodes())) {
             return false;
@@ -500,12 +502,13 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
     /**
      * Send request with new payment to gateway
      *
+     * @param Mage_Sales_Model_Order_Payment $payment
      * @param float $amount
      * @param self::REQUEST_TYPE_AUTH_* $requestType
      * @return $this
      * @throws Mage_Core_Exception
      */
-    protected function _place(Mage_Sales_Model_Order_Payment $payment, $amount, $requestType): static
+    protected function _place($payment, $amount, $requestType): static
     {
         $payment->setAnetTransType($requestType);
         $payment->setAmount($amount);
@@ -598,11 +601,12 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
     /**
      * Send request with new payment to gateway during partial authorization process
      *
+     * @param Mage_Sales_Model_Order_Payment $payment
      * @param float $amount
      * @param self::REQUEST_TYPE_AUTH_* $requestType
      * @return $this
      */
-    protected function _partialAuthorization(Mage_Sales_Model_Order_Payment $payment, $amount, $requestType): static
+    protected function _partialAuthorization($payment, $amount, $requestType): static
     {
         $payment->setAnetTransType($requestType);
 
@@ -670,8 +674,10 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
 
     /**
      * Return true if there are authorized transactions
+     *
+     * @param Mage_Payment_Model_Info $payment
      */
-    protected function _isPreauthorizeCapture(Mage_Payment_Model_Info $payment): bool
+    protected function _isPreauthorizeCapture($payment): bool
     {
         if ($this->getCardsStorage()->getCardsCount() <= 0) {
             return false;
@@ -690,10 +696,11 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
     /**
      * Send capture request to gateway for capture authorized transactions
      *
+     * @param Mage_Sales_Model_Order_Payment $payment
      * @param float $requestedAmount
      * @return $this
      */
-    protected function _preauthorizeCapture(Mage_Sales_Model_Order_Payment $payment, $requestedAmount): static
+    protected function _preauthorizeCapture($payment, $requestedAmount): static
     {
         $cardsStorage = $this->getCardsStorage($payment);
 
@@ -743,10 +750,12 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
     /**
      * Send capture request to gateway for capture authorized transactions of card
      *
+     * @param Mage_Sales_Model_Order_Payment $payment
      * @param float $amount
+     * @param \Maho\DataObject $card
      * @return Mage_Sales_Model_Order_Payment_Transaction
      */
-    protected function _preauthorizeCaptureCardTransaction(Mage_Sales_Model_Order_Payment $payment, $amount, Maho\DataObject $card)
+    protected function _preauthorizeCaptureCardTransaction($payment, $amount, $card)
     {
         $authTransactionId = $card->getLastTransId();
         $authTransaction = $payment->getTransaction($authTransactionId);
@@ -808,9 +817,11 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
     /**
      * Void the card transaction through gateway
      *
+     * @param Mage_Sales_Model_Order_Payment $payment
+     * @param \Maho\DataObject $card
      * @return Mage_Sales_Model_Order_Payment_Transaction
      */
-    protected function _voidCardTransaction(Mage_Sales_Model_Order_Payment $payment, Maho\DataObject $card)
+    protected function _voidCardTransaction($payment, $card)
     {
         $authTransactionId = $card->getLastTransId();
         $authTransaction = $payment->getTransaction($authTransactionId);
@@ -906,9 +917,11 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
     /**
      * Refund the card transaction through gateway
      *
+     * @param Mage_Sales_Model_Order_Payment $payment
+     * @param \Maho\DataObject $card
      * @return Mage_Sales_Model_Order_Payment_Transaction
      */
-    protected function _refundCardTransaction(Mage_Sales_Model_Order_Payment $payment, float $amount, Maho\DataObject $card)
+    protected function _refundCardTransaction($payment, float $amount, $card)
     {
         /**
          * Card has last transaction with type "refund" when all captured amount is refunded.
@@ -982,8 +995,10 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
 
     /**
      * Init cards storage model
+     *
+     * @param Mage_Payment_Model_Info $payment
      */
-    protected function _initCardsStorage(Mage_Payment_Model_Info $payment): void
+    protected function _initCardsStorage($payment): void
     {
         $this->_cardsStorage = Mage::getModel('paygate/authorizenet_cards')->setPayment($payment);
     }
@@ -1009,7 +1024,7 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
      * @param Mage_Payment_Model_Info $payment
      * @return bool
      */
-    public function isPartialAuthorization(?Mage_Payment_Model_Info $payment = null)
+    public function isPartialAuthorization($payment = null)
     {
         $payment ??= $this->getInfoInstance();
         return $payment->getAdditionalInformation($this->_splitTenderIdKey);
@@ -1085,8 +1100,11 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
 
     /**
      * Set split_tender_id to quote payment if needed
+     *
+     * @param Mage_Paygate_Model_Authorizenet_Result $response
+     * @param Mage_Sales_Model_Order_Payment $orderPayment
      */
-    protected function _processPartialAuthorizationResponse(Mage_Paygate_Model_Authorizenet_Result $response, Mage_Sales_Model_Order_Payment $orderPayment): bool
+    protected function _processPartialAuthorizationResponse($response, $orderPayment): bool
     {
         if (!$response->getSplitTenderId()) {
             return false;
@@ -1395,9 +1413,10 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
     /**
      * Reset assigned data in payment info model
      *
+     * @param Mage_Payment_Model_Info $payment
      * @return $this
      */
-    private function _clearAssignedData(Mage_Payment_Model_Info $payment): static
+    private function _clearAssignedData($payment): static
     {
         $payment->setCcType(null)
             ->setCcOwner(null)

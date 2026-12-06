@@ -425,8 +425,10 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
 
     /**
      * Check whether girth is allowed for the carrier
+     *
+     * @param null|string $countyDest
      */
-    public function isGirthAllowed(?string $countyDest = null): bool
+    public function isGirthAllowed($countyDest = null): bool
     {
         return false;
     }

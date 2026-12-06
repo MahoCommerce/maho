@@ -19,11 +19,12 @@ class Mage_Bundle_Helper_Catalog_Product_Configuration extends Mage_Core_Helper_
     /**
      * Get selection quantity
      *
+     * @param Mage_Catalog_Model_Product $product
      * @param int $selectionId
      *
      * @return float
      */
-    public function getSelectionQty(Mage_Catalog_Model_Product $product, $selectionId)
+    public function getSelectionQty($product, $selectionId)
     {
         $selectionQty = $product->getCustomOption('selection_qty_' . $selectionId);
         if ($selectionQty) {

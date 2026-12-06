@@ -183,8 +183,10 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve URL for removing item from wishlist
+     *
+     * @param Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item
      */
-    public function getRemoveUrl(Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item): string
+    public function getRemoveUrl($item): string
     {
         return $this->getRemoveUrlCustom($item);
     }
@@ -201,8 +203,10 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve url for adding product to wishlist
+     *
+     * @param Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item
      */
-    public function getAddUrl(Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item): string|false
+    public function getAddUrl($item): string|false
     {
         return $this->getAddUrlWithParams($item);
     }
@@ -219,8 +223,10 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve url for updating product in wishlist
+     *
+     * @param Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item
      */
-    public function getUpdateUrl(Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item): string|false
+    public function getUpdateUrl($item): string|false
     {
         $itemId = null;
         if ($item instanceof Mage_Catalog_Model_Product) {
@@ -452,8 +458,10 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve URL for removing item from wishlist with params with or without Form Key
+     *
+     * @param Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item
      */
-    public function getRemoveUrlCustom(Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item, bool $addFormKey = true): string
+    public function getRemoveUrlCustom($item, bool $addFormKey = true): string
     {
         $params = [
             'item' => $item->getWishlistItemId(),

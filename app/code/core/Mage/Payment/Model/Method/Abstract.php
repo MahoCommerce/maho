@@ -317,8 +317,10 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
 
     /**
      * Check method for processing with base currency
+     *
+     * @param string $currencyCode
      */
-    public function canUseForCurrency(string $currencyCode): bool
+    public function canUseForCurrency($currencyCode): bool
     {
         return true;
     }
@@ -463,8 +465,11 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
      * Set refund transaction id to payment object for informational purposes
      * Candidate to be deprecated:
      * there can be multiple refunds per payment, thus payment.refund_transaction_id doesn't make big sense
+     *
+     * @param Mage_Sales_Model_Order_Invoice $invoice
+     * @param Mage_Sales_Model_Order_Payment $payment
      */
-    public function processBeforeRefund(Mage_Sales_Model_Order_Invoice $invoice, Mage_Sales_Model_Order_Payment $payment): Mage_Payment_Model_Method_Abstract
+    public function processBeforeRefund($invoice, $payment): Mage_Payment_Model_Method_Abstract
     {
         $payment->setRefundTransactionId($invoice->getTransactionId());
         return $this;
@@ -609,9 +614,10 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
     /**
      * Check whether payment method can be used
      *
+     * @param Mage_Sales_Model_Quote|null $quote
      * @return bool
      */
-    public function isAvailable(?Mage_Sales_Model_Quote $quote = null)
+    public function isAvailable($quote = null)
     {
         $checkResult = new stdClass();
         $isActive = (bool) (int) $this->getConfigData('active', $quote ? $quote->getStoreId() : null);

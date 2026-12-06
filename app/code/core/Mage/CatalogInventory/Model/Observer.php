@@ -173,9 +173,11 @@ class Mage_CatalogInventory_Model_Observer
     /**
      * Prepare stock item data for save
      *
+     * @param Mage_CatalogInventory_Model_Stock_Item $item
+     * @param Mage_Catalog_Model_Product $product
      * @return $this
      */
-    protected function _prepareItemForSave(Mage_CatalogInventory_Model_Stock_Item $item, Mage_Catalog_Model_Product $product): static
+    protected function _prepareItemForSave($item, $product): static
     {
         /** @var Mage_CatalogInventory_Service_Stock $service */
         $service = Mage::getService('cataloginventory/stock');

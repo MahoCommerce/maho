@@ -69,16 +69,20 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Check if weee tax amount should be discounted
+     *
+     * @param   bool|int|Mage_Core_Model_Store|null|string $store
      */
-    public function isDiscounted(Mage_Core_Model_Store|bool|int|string|null $store = null): bool
+    public function isDiscounted($store = null): bool
     {
         return Mage::getStoreConfigFlag('tax/weee/discount', $store);
     }
 
     /**
      * Check if weee tax amount should be taxable
+     *
+     * @param   bool|int|Mage_Core_Model_Store|null|string $store
      */
-    public function isTaxable(Mage_Core_Model_Store|bool|int|string|null $store = null): bool
+    public function isTaxable($store = null): bool
     {
         return Mage::getStoreConfig('tax/weee/apply_vat', $store) == self::TAXED
             || Mage::getStoreConfig('tax/weee/apply_vat', $store) == self::LOADED_AND_DISPLAY_WITH_TAX;
@@ -86,8 +90,10 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Returns true if default store tax is already applied to the FPT(weee)
+     *
+     * @param bool|int|Mage_Core_Model_Store|null|string $store
      */
-    public function isTaxIncluded(Mage_Core_Model_Store|bool|int|string|null $store = null): bool
+    public function isTaxIncluded($store = null): bool
     {
         return Mage::getStoreConfig('tax/weee/apply_vat', $store) == self::LOADED_AND_DISPLAY_WITH_TAX;
     }
@@ -95,17 +101,20 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Get Weee Tax Configuration Type
      *
+     * @param   bool|int|Mage_Core_Model_Store|null|string $store
      * @return  int
      */
-    public function getTaxType(Mage_Core_Model_Store|bool|int|string|null $store = null)
+    public function getTaxType($store = null)
     {
         return Mage::getStoreConfig('tax/weee/apply_vat', $store);
     }
 
     /**
      * Check if weee tax amount should be included to subtotal
+     *
+     * @param   bool|int|Mage_Core_Model_Store|null|string $store
      */
-    public function includeInSubtotal(Mage_Core_Model_Store|bool|int|string|null $store = null): bool
+    public function includeInSubtotal($store = null): bool
     {
         return Mage::getStoreConfigFlag('tax/weee/include_in_subtotal', $store);
     }
@@ -465,8 +474,10 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Returns original amount
+     *
+     * @param Mage_Catalog_Model_Product $product
      */
-    public function getOriginalAmount(Mage_Catalog_Model_Product $product): float|int
+    public function getOriginalAmount($product): float|int
     {
         if ($this->isEnabled()) {
             return Mage::getModel('weee/tax')->getWeeeAmount($product, null, null, null, false, true);
@@ -534,9 +545,10 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Check if fixed taxes are used in system
      *
+     * @param bool|int|Mage_Core_Model_Store|null|string $store
      * @return bool
      */
-    public function isEnabled(Mage_Core_Model_Store|bool|int|string|null $store = null)
+    public function isEnabled($store = null)
     {
         if ($store == null && $this->_store) {
             //This is needed when order is created from backend
@@ -570,8 +582,10 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Check if the configuration for the particular store causes conflicts
+     *
+     * @param Mage_Core_Model_Store|null $store
      */
-    public function validateCatalogPricesAndFptConfiguration(?Mage_Core_Model_Store $store = null): bool
+    public function validateCatalogPricesAndFptConfiguration($store = null): bool
     {
         // Check the configuration - Weee enabled and catalog display
         $priceIncludesTax = Mage::helper('tax')->priceIncludesTax($store);
@@ -702,9 +716,10 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Get the Total tax applied for Weee
      *
+     * @param Mage_Core_Model_Abstract|\Maho\DataObject $item
      * @return float
      */
-    public function getTotalRowTaxAppliedForWeeeTax(Maho\DataObject $item): int|float
+    public function getTotalRowTaxAppliedForWeeeTax($item): int|float
     {
         $weeeTaxAppliedAmounts = $this->getApplied($item);
         $totalTaxForWeeeTax = 0;
@@ -718,9 +733,10 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Get the Total tax applied in base for Weee
      *
+     * @param Mage_Core_Model_Abstract|\Maho\DataObject $item
      * @return float
      */
-    public function getBaseTotalRowTaxAppliedForWeeeTax(Maho\DataObject $item): int|float
+    public function getBaseTotalRowTaxAppliedForWeeeTax($item): int|float
     {
         $weeeTaxAppliedAmounts = $this->getApplied($item);
         $totalTaxForWeeeTax = 0;

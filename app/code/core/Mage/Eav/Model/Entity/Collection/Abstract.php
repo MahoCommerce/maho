@@ -436,10 +436,11 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      *
      * For some functions like SUM use groupByAttribute.
      *
+     * @param string|Maho\Db\Expr $expression
      * @param string|array<string> $attribute
      * @return $this
      */
-    public function addExpressionAttributeToSelect(string $alias, Maho\Db\Expr|string $expression, array|string $attribute): static
+    public function addExpressionAttributeToSelect(string $alias, $expression, array|string $attribute): static
     {
         // validate alias
         if (isset($this->_joinFields[$alias])) {
@@ -1069,10 +1070,11 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
     }
 
     /**
+     * @param Maho\Db\Select $select
      * @param string $type
      * @return Maho\Db\Select
      */
-    protected function _addLoadAttributesSelectValues(Maho\Db\Select $select, string $table, $type)
+    protected function _addLoadAttributesSelectValues($select, string $table, $type)
     {
         $helper = Mage::getResourceHelper('eav');
         $select->columns([

@@ -412,10 +412,11 @@ class Collection implements IteratorAggregate, Countable
      *
      * Returns array with results of callback for each item
      *
+     * @param string|callable $callback
      * @param list<mixed> $args
      * @return array<array-key, mixed>
      */
-    public function walk(callable|string $callback, array $args = []): array
+    public function walk($callback, array $args = []): array
     {
         $results = [];
         $useItemCallback = is_string($callback) && !str_contains($callback, '::');

@@ -226,7 +226,7 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
      *
      * @param Mage_Core_Model_Store|string|int $store
      */
-    public function isVatValidationEnabled(Mage_Core_Model_Store|int|string|null $store = null): bool
+    public function isVatValidationEnabled($store = null): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_VAT_VALIDATION_ENABLED, $store);
     }
@@ -244,15 +244,17 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
      *
      * @param Mage_Core_Model_Store|string|int $store
      */
-    public function getValidateOnEachTransaction(Mage_Core_Model_Store|int|string|null $store = null): bool
+    public function getValidateOnEachTransaction($store = null): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_VIV_ON_EACH_TRANSACTION, $store);
     }
 
     /**
      * Retrieve customer address type on which tax calculation must be based
+     *
+     * @param Mage_Core_Model_Store|string|int|null $store
      */
-    public function getTaxCalculationAddressType(Mage_Core_Model_Store|int|string|null $store = null): string
+    public function getTaxCalculationAddressType($store = null): string
     {
         return (string) Mage::getStoreConfig(self::XML_PATH_VIV_TAX_CALCULATION_ADDRESS_TYPE, $store);
     }

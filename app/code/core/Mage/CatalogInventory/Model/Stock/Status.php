@@ -400,8 +400,12 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
 
     /**
      * Add information about stock status to product collection
+     *
+     * @param   Mage_Catalog_Model_Resource_Product_Collection $productCollection
+     * @param   int|null $websiteId
+     * @param   int|null $stockId
      */
-    public function addStockStatusToProducts(Mage_Catalog_Model_Resource_Product_Collection $productCollection, ?int $websiteId = null, ?int $stockId = null): static
+    public function addStockStatusToProducts($productCollection, $websiteId = null, $stockId = null): static
     {
         $stockId ??= Mage_CatalogInventory_Model_Stock::DEFAULT_STOCK_ID;
         if ($websiteId === null) {

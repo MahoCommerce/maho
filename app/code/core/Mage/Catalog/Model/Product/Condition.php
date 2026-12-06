@@ -18,10 +18,11 @@ declare(strict_types=1);
 class Mage_Catalog_Model_Product_Condition extends \Maho\DataObject implements Mage_Catalog_Model_Product_Condition_Interface
 {
     /**
+     * @param Mage_Catalog_Model_Resource_Product_Collection $collection
      * @return $this
      */
     #[\Override]
-    public function applyToCollection(Mage_Catalog_Model_Resource_Product_Collection $collection): static
+    public function applyToCollection($collection): static
     {
         if ($this->getTable() && $this->getPkFieldName()) {
             $collection->joinTable(

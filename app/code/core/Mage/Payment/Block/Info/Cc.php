@@ -88,8 +88,11 @@ class Mage_Payment_Block_Info_Cc extends Mage_Payment_Block_Info
 
     /**
      * Format year/month on the credit card
+     *
+     * @param string $year
+     * @param string $month
      */
-    protected function _formatCardDate(string $year, string $month): string
+    protected function _formatCardDate($year, $month): string
     {
         return sprintf('%s/%s', sprintf('%02d', (int) $month), $year);
     }

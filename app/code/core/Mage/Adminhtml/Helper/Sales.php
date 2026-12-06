@@ -16,10 +16,11 @@ class Mage_Adminhtml_Helper_Sales extends Mage_Core_Helper_Abstract
     /**
      * Display price attribute value in base order currency and in place order currency
      *
+     * @param \Maho\DataObject $dataObject
      * @param   bool $strong
      * @return  string
      */
-    public function displayPriceAttribute(Maho\DataObject $dataObject, string $code, $strong = false, string $separator = '<br>')
+    public function displayPriceAttribute($dataObject, string $code, $strong = false, string $separator = '<br>')
     {
         return $this->displayPrices(
             $dataObject,
@@ -69,9 +70,10 @@ class Mage_Adminhtml_Helper_Sales extends Mage_Core_Helper_Abstract
     /**
      * Filter collection by removing not available product types
      *
+     * @param Mage_Catalog_Model_Resource_Product_Collection $collection
      * @return Mage_Catalog_Model_Resource_Product_Collection
      */
-    public function applySalableProductTypesFilter(Mage_Catalog_Model_Resource_Product_Collection $collection)
+    public function applySalableProductTypesFilter($collection)
     {
         $productTypes = Mage::getConfig()->getNode('adminhtml/sales/order/create/available_product_types')->asArray();
         $productTypes = array_keys($productTypes);

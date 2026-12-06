@@ -269,9 +269,10 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
      *
      * @param   float $basePrice
      * @param   float $price
+     * @param   int $precision
      * @return  string
      */
-    public function displayRoundedPrices($basePrice, $price, int $precision = 2, bool $strong = false, string $separator = '<br>')
+    public function displayRoundedPrices($basePrice, $price, $precision = 2, bool $strong = false, string $separator = '<br>')
     {
         if ($this->getOrder()->isCurrencyDifferent()) {
             $res = '';

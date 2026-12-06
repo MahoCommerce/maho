@@ -554,8 +554,9 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * Check whether the attribute is Applicable to the object
      *
      * @param TModel $object
+     * @param   Mage_Eav_Model_Entity_Attribute_Abstract $attribute
      */
-    protected function _isApplicableAttribute($object, Mage_Eav_Model_Entity_Attribute_Abstract $attribute): bool
+    protected function _isApplicableAttribute($object, $attribute): bool
     {
         return true;
     }
@@ -918,9 +919,10 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
     /**
      * Load model attributes data
      *
+     * @param Mage_Core_Model_Abstract|\Maho\DataObject $object
      * @return $this
      */
-    protected function _loadModelAttributes(Maho\DataObject $object): static
+    protected function _loadModelAttributes($object): static
     {
         if (!$object->getId()) {
             return $this;
@@ -998,10 +1000,11 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
     /**
      * Retrieve select object for loading entity attributes values
      *
+     * @param \Maho\DataObject $object
      * @param string $table
      * @return Maho\Db\Select
      */
-    protected function _getLoadAttributesSelect(Maho\DataObject $object, $table)
+    protected function _getLoadAttributesSelect($object, $table)
     {
         return $this->_getReadAdapter()->select()
             ->from($table, [])
@@ -1011,11 +1014,12 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
     /**
      * Adds Columns prepared for union
      *
+     * @param Maho\Db\Select $select
      * @param string $table
      * @param string $type
      * @return Maho\Db\Select
      */
-    protected function _addLoadAttributesSelectFields(Maho\Db\Select $select, $table, $type)
+    protected function _addLoadAttributesSelectFields($select, $table, $type)
     {
         $helper = Mage::getResourceHelper('eav');
         $select->columns($helper->attributeSelectFields($table, $type));
@@ -1029,7 +1033,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * @param   array<string, DbValue> $valueRow
      * @return  $this
      */
-    protected function _setAttributeValue($object, array $valueRow): static
+    protected function _setAttributeValue($object, $valueRow): static
     {
         $attribute = $this->getAttribute($valueRow['attribute_id']);
         if ($attribute) {
@@ -1329,10 +1333,11 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
     /**
      * Insert entity attribute value
      *
+     * @param \Maho\DataObject $object
      * @param   Mage_Eav_Model_Entity_Attribute_Abstract $attribute
      * @return  $this
      */
-    protected function _insertAttribute(Maho\DataObject $object, $attribute, mixed $value)
+    protected function _insertAttribute($object, $attribute, mixed $value)
     {
         return $this->_saveAttribute($object, $attribute, $value);
     }
@@ -1340,10 +1345,11 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
     /**
      * Update entity attribute value
      *
+     * @param \Maho\DataObject $object
      * @param   Mage_Eav_Model_Entity_Attribute_Abstract $attribute
      * @return  $this
      */
-    protected function _updateAttribute(Maho\DataObject $object, $attribute, mixed $valueId, mixed $value)
+    protected function _updateAttribute($object, $attribute, mixed $valueId, mixed $value)
     {
         return $this->_saveAttribute($object, $attribute, $value);
     }
@@ -1353,9 +1359,11 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      *
      * Collect for mass save
      *
+     * @param Mage_Core_Model_Abstract|\Maho\DataObject $object
+     * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
      * @return $this
      */
-    protected function _saveAttribute(Maho\DataObject $object, Mage_Eav_Model_Entity_Attribute_Abstract $attribute, mixed $value)
+    protected function _saveAttribute($object, $attribute, mixed $value)
     {
         $table = $attribute->getBackend()->getTable();
         $this->_attributeValuesToSave[$table] ??= [];
@@ -1423,10 +1431,12 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
     /**
      * Delete entity attribute values
      *
+     * @param \Maho\DataObject $object
+     * @param   string $table
      * @param   list<array{attribute_id: int, value_id: ?int}> $info
      * @return  $this
      */
-    protected function _deleteAttributes(Maho\DataObject $object, string $table, array $info): static
+    protected function _deleteAttributes($object, $table, $info): static
     {
         $valueIds = [];
         foreach ($info as $itemData) {

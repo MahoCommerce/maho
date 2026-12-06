@@ -261,8 +261,10 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
 
     /**
      * Get cache key value for specific tax rate request
+     *
+     * @param \Maho\DataObject $request
      */
-    protected function _getRequestCacheKey(Maho\DataObject $request): string
+    protected function _getRequestCacheKey($request): string
     {
         $key = $request->getStore() ? $request->getStore()->getId() . '|' : '';
         $key .= $request->getProductClassId() . '|' . $request->getCustomerClassId() . '|'
@@ -472,9 +474,10 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
     /**
      * Gets the tax rates by type
      *
+     * @param \Maho\DataObject $request
      * @return array<int, ?float>
      */
-    protected function _getRates(Maho\DataObject $request, string $fieldName, string $type): array
+    protected function _getRates($request, string $fieldName, string $type): array
     {
         $result = [];
         $classes = Mage::getModel('tax/class')->getCollection()

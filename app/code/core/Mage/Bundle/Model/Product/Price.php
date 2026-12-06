@@ -525,12 +525,14 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
     /**
      * Apply tier price for bundle
      *
+     * @param Mage_Catalog_Model_Product $product
      * @param float|null $qty
+     * @param float $finalPrice
      * @throws Mage_Core_Model_Store_Exception
      * @return  float
      */
     #[\Override]
-    protected function _applyTierPrice(Mage_Catalog_Model_Product $product, $qty, float $finalPrice)
+    protected function _applyTierPrice($product, $qty, $finalPrice)
     {
         if (is_null($qty)) {
             return $finalPrice;

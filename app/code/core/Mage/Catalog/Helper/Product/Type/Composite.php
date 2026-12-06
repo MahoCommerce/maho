@@ -16,10 +16,11 @@ class Mage_Catalog_Helper_Product_Type_Composite extends Mage_Core_Helper_Abstra
     /**
      * Calculation real price
      *
+     * @param Mage_Catalog_Model_Product $product
      * @param float $price
      * @param bool $isPercent
      */
-    public function preparePrice(Mage_Catalog_Model_Product $product, $price, $isPercent = false, ?int $storeId = null): string
+    public function preparePrice($product, $price, $isPercent = false, ?int $storeId = null): string
     {
         if ($isPercent && !empty($price)) {
             $price = $product->getFinalPrice() * $price / 100;
@@ -31,10 +32,11 @@ class Mage_Catalog_Helper_Product_Type_Composite extends Mage_Core_Helper_Abstra
     /**
      * Calculation price before special price
      *
+     * @param Mage_Catalog_Model_Product $product
      * @param float $price
      * @param bool $isPercent
      */
-    public function prepareOldPrice(Mage_Catalog_Model_Product $product, $price, $isPercent = false, ?int $storeId = null): string
+    public function prepareOldPrice($product, $price, $isPercent = false, ?int $storeId = null): string
     {
         if ($isPercent && !empty($price)) {
             $price = $product->getPrice() * $price / 100;

@@ -620,8 +620,9 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * Prepare child block before generate html
      *
      * @param   string $name
+     * @param   Mage_Core_Block_Abstract $child
      */
-    protected function _beforeChildToHtml($name, Mage_Core_Block_Abstract $child): void {}
+    protected function _beforeChildToHtml($name, $child): void {}
 
     /**
      * Retrieve block html
@@ -1064,9 +1065,11 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
 
     /**
      * Retrieve formatting timezone date
+     *
+     * @param string|int|DateTimeInterface|null $date
      */
     public function formatTimezoneDate(
-        DateTimeInterface|int|string|null $date = null,
+        $date = null,
         string $format = Mage_Core_Model_Locale::FORMAT_TYPE_SHORT,
         bool $withTime = false,
         bool $useTimezone = true,
@@ -1079,10 +1082,11 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
     /**
      * Retrieve formatting time
      *
+     * @param   string|DateTimeInterface|null $time
      * @param   string $format
      * @return  string
      */
-    public function formatTime(DateTimeInterface|string|null $time = null, $format = Mage_Core_Model_Locale::FORMAT_TYPE_SHORT, bool $showDate = false)
+    public function formatTime($time = null, $format = Mage_Core_Model_Locale::FORMAT_TYPE_SHORT, bool $showDate = false)
     {
         /** @var Mage_Core_Helper_Data $helper */
         $helper = $this->helper('core');

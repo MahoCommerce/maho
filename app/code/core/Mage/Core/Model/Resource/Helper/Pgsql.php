@@ -14,9 +14,11 @@ class Mage_Core_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Hel
     /**
      * Returns expression for field unification.
      * For PostgreSQL, we cast TEXT fields to ensure consistent handling.
+     *
+     * @param Maho\Db\Expr|string $field
      */
     #[\Override]
-    public function castField(Maho\Db\Expr|string $field): \Maho\Db\Expr
+    public function castField($field): \Maho\Db\Expr
     {
         return new Maho\Db\Expr($field . '::text');
     }
@@ -27,7 +29,7 @@ class Mage_Core_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Hel
      * @param string|array<string|Maho\Db\Expr>|null $groupAliasName
      * @param string $orderBy
      */
-    public function prepareColumn(string $column, array|string|null $groupAliasName = null, ?string $orderBy = null): \Maho\Db\Expr
+    public function prepareColumn(string $column, $groupAliasName = null, ?string $orderBy = null): \Maho\Db\Expr
     {
         return new Maho\Db\Expr((string) $column);
     }

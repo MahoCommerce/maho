@@ -228,9 +228,10 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Update path field
      *
+     * @param Mage_Catalog_Model_Category $object
      * @return $this
      */
-    protected function _savePath(Mage_Catalog_Model_Category $object): static
+    protected function _savePath($object): static
     {
         if ($object->getId()) {
             $this->_getWriteAdapter()->update(
@@ -272,9 +273,10 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Save category products relation
      *
+     * @param Mage_Catalog_Model_Category $category
      * @return $this
      */
-    protected function _saveCategoryProducts(Mage_Catalog_Model_Category $category): static
+    protected function _saveCategoryProducts($category): static
     {
         $category->setIsChangedProductList(false);
         $id = $category->getId();
@@ -514,9 +516,10 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Check if category id exist
      *
+     * @param int $entityId
      * @return string
      */
-    public function checkId(int $entityId)
+    public function checkId($entityId)
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getEntityTable(), 'entity_id')
@@ -757,10 +760,11 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Returns select for category's children.
      *
+     * @param Mage_Catalog_Model_Category $category
      * @param bool $recursive
      * @return Maho\Db\Select
      */
-    protected function _getChildrenIdSelect(Mage_Catalog_Model_Category $category, $recursive = true)
+    protected function _getChildrenIdSelect($category, $recursive = true)
     {
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()
@@ -776,10 +780,11 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Return children ids of category
      *
+     * @param Mage_Catalog_Model_Category $category
      * @param bool $recursive
      * @return list<int>
      */
-    public function getChildren(Mage_Catalog_Model_Category $category, $recursive = true): array
+    public function getChildren($category, $recursive = true): array
     {
         $attributeId  = (int) $this->_getIsActiveAttributeId();
         $backendTable = $this->getTable([$this->getEntityTablePrefix(), 'int']);

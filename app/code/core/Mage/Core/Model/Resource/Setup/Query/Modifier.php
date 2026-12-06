@@ -81,9 +81,10 @@ class Mage_Core_Model_Resource_Setup_Query_Modifier
      * Replaces first occurrence of $needle in a $haystack
      *
      * @param string $haystack
+     * @param string $replacement
      * @return string
      */
-    protected function _firstReplace($haystack, string $needle, string $replacement, bool $caseInsensitive = false)
+    protected function _firstReplace($haystack, string $needle, $replacement, bool $caseInsensitive = false)
     {
         $pos = $caseInsensitive ? stripos($haystack, $needle) : strpos($haystack, $needle);
         if ($pos === false) {

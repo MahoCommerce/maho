@@ -84,10 +84,11 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Properties extends Ma
     /**
      * Add field to Options form based on option configuration
      *
+     * @param \Maho\DataObject $parameter
      * @return \Maho\Data\Form\Element\AbstractElement|false
      */
     #[\Override]
-    protected function _addField(Maho\DataObject $parameter)
+    protected function _addField($parameter)
     {
         if ($parameter->getKey() != 'template') {
             return parent::_addField($parameter);

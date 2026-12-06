@@ -75,9 +75,6 @@ class Mage_Payment_Model_Method_Unavailable extends Mage_Payment_Model_Method_Ab
         return false;
     }
 
-    /**
-     * @param ?Mage_Sales_Model_Quote $quote
-     */
     #[\Override]
     public function isAvailable($quote = null): bool
     {

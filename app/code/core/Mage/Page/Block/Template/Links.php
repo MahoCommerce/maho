@@ -91,10 +91,11 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
     /**
      * Add link into collection
      *
+     * @param \Maho\DataObject $link
      * @param int $position
      * @return $this
      */
-    protected function _addIntoPosition(Maho\DataObject $link, $position): static
+    protected function _addIntoPosition($link, $position): static
     {
         $this->_links[$this->_getNewPosition($position)] = $link;
 

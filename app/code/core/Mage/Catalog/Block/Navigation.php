@@ -129,8 +129,10 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
 
     /**
      * Check whether specified category is active
+     *
+     * @param \Maho\DataObject $category
      */
-    public function isCategoryActive(Maho\DataObject $category): bool
+    public function isCategoryActive($category): bool
     {
         return $this->getCurrentCategory()
             ? in_array($category->getId(), $this->getCurrentCategory()->getPathIds()) : false;
@@ -193,6 +195,7 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
     /**
      * Render category to html
      *
+     * @param \Maho\Data\Tree\Node $category
      * @param int $level Nesting level number
      * @param bool $isLast Whether ot not this item is last, affects list item class
      * @param bool $isFirst Whether ot not this item is first, affects list item class
@@ -202,7 +205,7 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
      * @param bool $noEventAttributes Whether ot not to add on* attributes to list item
      */
     protected function _renderCategoryMenuItemHtml(
-        Maho\Data\Tree\Node $category,
+        $category,
         int $level = 0,
         bool $isLast = false,
         bool $isFirst = false,

@@ -135,10 +135,12 @@ class Mage_Catalog_Model_Product_Type_Price
     /**
      * Apply tier price for product if not return price that was before
      *
+     * @param   Mage_Catalog_Model_Product $product
      * @param   float|null $qty
+     * @param   float $finalPrice
      * @return  float
      */
-    protected function _applyTierPrice(Mage_Catalog_Model_Product $product, $qty, float $finalPrice)
+    protected function _applyTierPrice($product, $qty, $finalPrice)
     {
         if (is_null($qty)) {
             return $finalPrice;
@@ -259,8 +261,10 @@ class Mage_Catalog_Model_Product_Type_Price
 
     /**
      * Count how many tier prices we have for the product
+     *
+     * @param   Mage_Catalog_Model_Product $product
      */
-    public function getTierPriceCount(Mage_Catalog_Model_Product $product): int
+    public function getTierPriceCount($product): int
     {
         $price = $product->getTierPrice();
         return count($price);

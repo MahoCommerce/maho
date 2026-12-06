@@ -260,8 +260,11 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
 
     /**
      * Get table alias for link model attribute
+     *
+     * @param string $attributeCode
+     * @param string $attributeType
      */
-    protected function _getLinkAttributeTableAlias(string $attributeCode, string $attributeType): string
+    protected function _getLinkAttributeTableAlias($attributeCode, $attributeType): string
     {
         return sprintf('link_attribute_%s_%s', $attributeCode, $attributeType);
     }

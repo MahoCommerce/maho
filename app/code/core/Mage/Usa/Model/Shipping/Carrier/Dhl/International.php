@@ -1371,9 +1371,11 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     /**
      * Generation Shipment Details Node according to origin region
      *
+     * @param SimpleXMLElement $xml
      * @param Mage_Shipping_Model_Rate_Request|\Maho\DataObject $rawRequest
+     * @param string $originRegion
      */
-    protected function _shipmentDetails(SimpleXMLElement $xml, $rawRequest, string $originRegion = ''): void
+    protected function _shipmentDetails($xml, $rawRequest, $originRegion = ''): void
     {
         $nodeShipmentDetails = $xml->addChild('ShipmentDetails', '', '');
         $nodeShipmentDetails->addChild('NumberOfPieces', (string) count($rawRequest->getPackages()));

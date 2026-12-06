@@ -25,8 +25,10 @@ class Mage_CatalogSearch_Model_Resource_Advanced extends Mage_Core_Model_Resourc
     /**
      * Prepare response object and dispatch prepare price event
      * Return response object
+     *
+     * @param Maho\Db\Select $select
      */
-    protected function _dispatchPreparePriceEvent(Maho\Db\Select $select): \Maho\DataObject
+    protected function _dispatchPreparePriceEvent($select): \Maho\DataObject
     {
         // prepare response object for event
         $response = new \Maho\DataObject();

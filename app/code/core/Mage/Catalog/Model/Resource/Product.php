@@ -66,9 +66,10 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
     /**
      * Retrieve product website identifiers
      *
+     * @param Mage_Catalog_Model_Product|int $product
      * @return list<int> the website IDs of the product
      */
-    public function getWebsiteIds(Mage_Catalog_Model_Product|int $product): array
+    public function getWebsiteIds($product): array
     {
         $adapter = $this->_getReadAdapter();
 
@@ -207,9 +208,10 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
     /**
      * Save product website relations
      *
+     * @param Mage_Catalog_Model_Product $product
      * @return $this
      */
-    protected function _saveWebsiteIds(Mage_Catalog_Model_Product $product): static
+    protected function _saveWebsiteIds($product): static
     {
         $websiteIds = $product->getWebsiteIds();
 

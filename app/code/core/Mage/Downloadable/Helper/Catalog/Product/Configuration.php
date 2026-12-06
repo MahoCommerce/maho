@@ -41,8 +41,10 @@ class Mage_Downloadable_Helper_Catalog_Product_Configuration extends Mage_Core_H
 
     /**
      * Retrieves product links section title
+     *
+     * @param Mage_Catalog_Model_Product $product
      */
-    public function getLinksTitle(Mage_Catalog_Model_Product $product): string
+    public function getLinksTitle($product): string
     {
         $title = $product->getLinksTitle();
         if (strlen($title)) {

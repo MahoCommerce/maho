@@ -112,7 +112,10 @@ class Mage_Eav_Model_Config
         return $this;
     }
 
-    public function setCurrentStoreId(false|int|null $storeId): void
+    /**
+     * @param int|false|null $storeId
+     */
+    public function setCurrentStoreId($storeId): void
     {
         $this->_currentStoreId = $storeId;
     }
@@ -207,10 +210,11 @@ class Mage_Eav_Model_Config
     }
 
     /**
+     * @param Mage_Eav_Model_Entity_Type $entityType
      * @param int $storeId
      * @throws Exception
      */
-    protected function _loadEntityAttributes(Mage_Eav_Model_Entity_Type $entityType, $storeId): void
+    protected function _loadEntityAttributes($entityType, $storeId): void
     {
         // preload attributes in array form to avoid instantiating
         // models for every attribute even if it is never accessed

@@ -798,16 +798,20 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
 
     /**
      * Round the amount with deltas collected
+     *
+     * @param Mage_Core_Model_Store $store
      */
-    protected function _roundWithDeltas(string $key, float $amount, Mage_Core_Model_Store $store): float
+    protected function _roundWithDeltas(string $key, float $amount, $store): float
     {
         return $this->roundDiscountWithDelta((float) $amount, (string) $key, $store, $this->_roundingDeltas);
     }
 
     /**
      * Round the amount with deltas collected
+     *
+     * @param Mage_Core_Model_Store $store
      */
-    protected function _roundWithDeltasForBase(string $key, float $amount, Mage_Core_Model_Store $store): float
+    protected function _roundWithDeltasForBase(string $key, float $amount, $store): float
     {
         return $this->roundDiscountWithDelta((float) $amount, (string) $key, $store, $this->_baseRoundingDeltas);
     }
@@ -1283,9 +1287,12 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
     /**
      * Set coupon code to address if $rule contains validated coupon
      *
+     * @param  Mage_Sales_Model_Quote_Address $address
+     * @param  Mage_SalesRule_Model_Rule $rule
+     *
      * @return $this
      */
-    protected function _maintainAddressCouponCode(Mage_Sales_Model_Quote_Address $address, Mage_SalesRule_Model_Rule $rule): static
+    protected function _maintainAddressCouponCode($address, $rule): static
     {
         /*
         Rule is a part of rules collection, which includes only rules with 'No Coupon' type or with validated coupon.
@@ -1301,8 +1308,11 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
 
     /**
      * Add rule discount description label to address object
+     *
+     * @param   Mage_Sales_Model_Quote_Address $address
+     * @param   Mage_SalesRule_Model_Rule $rule
      */
-    protected function _addDiscountDescription(Mage_Sales_Model_Quote_Address $address, Mage_SalesRule_Model_Rule $rule): static
+    protected function _addDiscountDescription($address, $rule): static
     {
         $description = $address->getDiscountDescriptionArray();
         $ruleLabel = $rule->getStoreLabel($address->getQuote()->getStore());
@@ -1369,8 +1379,11 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
 
     /**
      * Return discount item qty
+     *
+     * @param Mage_Sales_Model_Quote_Item_Abstract $item
+     * @param Mage_SalesRule_Model_Rule $rule
      */
-    protected function _getItemQty(Mage_Sales_Model_Quote_Item_Abstract $item, Mage_SalesRule_Model_Rule $rule): float
+    protected function _getItemQty($item, $rule): float
     {
         return $this->getRuleQty((float) $item->getTotalQty(), $rule);
     }

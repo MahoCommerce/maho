@@ -385,9 +385,10 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
     /**
      * Get category name
      *
+     * @param \Maho\DataObject $node
      * @return string
      */
-    public function buildNodeName(Maho\DataObject $node)
+    public function buildNodeName($node)
     {
         return $this->escapeHtml($node->getName());
     }
@@ -395,9 +396,10 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
     /**
      * Get the metadata chips rendered next to the node label
      *
+     * @param \Maho\DataObject $node
      * @return list<array{key: string, value: string, title: string, visible: bool}>
      */
-    public function buildNodeMeta(Maho\DataObject $node): array
+    public function buildNodeMeta($node): array
     {
         $helper = Mage::helper('catalog');
         $meta = [

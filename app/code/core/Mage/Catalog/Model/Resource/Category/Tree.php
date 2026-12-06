@@ -355,10 +355,12 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
     /**
      * Move tree before
      *
+     * @param \Maho\DataObject $category
+     * @param \Maho\Data\Tree\Node $newParent
      * @param \Maho\Data\Tree\Node $prevNode
      * @return $this
      */
-    protected function _beforeMove(Maho\DataObject $category, Maho\Data\Tree\Node $newParent, $prevNode): static
+    protected function _beforeMove($category, $newParent, $prevNode): static
     {
         Mage::dispatchEvent('catalog_category_tree_move_before', [
             'category'      => $category,
@@ -393,10 +395,12 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
     /**
      * Move tree after
      *
+     * @param \Maho\DataObject $category
+     * @param \Maho\Data\Tree\Node $newParent
      * @param \Maho\Data\Tree\Node $prevNode
      * @return $this
      */
-    protected function _afterMove(Maho\DataObject $category, Maho\Data\Tree\Node $newParent, $prevNode): static
+    protected function _afterMove($category, $newParent, $prevNode): static
     {
         Mage::app()->cleanCache([Mage_Catalog_Model_Category::CACHE_TAG]);
 

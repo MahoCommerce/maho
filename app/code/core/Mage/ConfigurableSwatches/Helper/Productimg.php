@@ -63,10 +63,11 @@ class Mage_ConfigurableSwatches_Helper_Productimg extends Mage_Core_Helper_Abstr
      * Determine if the passed text matches the label of any of the passed product's images
      *
      * @param string $text
+     * @param Mage_Catalog_Model_Product $product
      * @param string $type
      * @return \Maho\DataObject|null
      */
-    public function getProductImgByLabel($text, Mage_Catalog_Model_Product $product, ?string $type = null)
+    public function getProductImgByLabel($text, $product, ?string $type = null)
     {
         $this->indexProductImages($product);
 
@@ -165,6 +166,7 @@ class Mage_ConfigurableSwatches_Helper_Productimg extends Mage_Core_Helper_Abstr
     /**
      * Return the appropriate swatch URL for the given value (matches against product's image labels)
      *
+     * @param Mage_Catalog_Model_Product $product
      * @param string $value
      * @param int $width
      * @param int $height
@@ -173,7 +175,7 @@ class Mage_ConfigurableSwatches_Helper_Productimg extends Mage_Core_Helper_Abstr
      * @return string
      */
     public function getSwatchUrl(
-        Mage_Catalog_Model_Product $product,
+        $product,
         $value,
         $width,
         $height,

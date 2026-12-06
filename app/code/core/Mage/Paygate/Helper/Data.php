@@ -46,16 +46,18 @@ class Mage_Paygate_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Return message for gateway transaction request
      *
+     * @param Mage_Payment_Model_Info $payment
      * @param string $requestType
      * @param string $lastTransactionId
+     * @param \Maho\DataObject $card
      * @param float|false $amount
      * @param string|false $exception
      */
     public function getTransactionMessage(
-        Mage_Payment_Model_Info $payment,
+        $payment,
         $requestType,
         $lastTransactionId,
-        Maho\DataObject $card,
+        $card,
         $amount = false,
         $exception = false,
     ): ?string {
@@ -72,17 +74,19 @@ class Mage_Paygate_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Return message for gateway transaction request
      *
+     * @param Mage_Payment_Model_Info $payment
      * @param string $requestType
      * @param string|null $lastTransactionId
+     * @param \Maho\DataObject $card
      * @param float|false $amount
      * @param string|false $exception
      * @param string|false $additionalMessage Custom message, which will be added to the end of generated message
      */
     public function getExtendedTransactionMessage(
-        Mage_Payment_Model_Info $payment,
+        $payment,
         $requestType,
         $lastTransactionId,
-        Maho\DataObject $card,
+        $card,
         $amount = false,
         $exception = false,
         $additionalMessage = false,
@@ -143,10 +147,11 @@ class Mage_Paygate_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Format price with currency sign
+     * @param  Mage_Payment_Model_Info $payment
      * @param float $amount
      * @return string
      */
-    protected function _formatPrice(Mage_Payment_Model_Info $payment, $amount)
+    protected function _formatPrice($payment, $amount)
     {
         return $payment->getOrder()->getBaseCurrency()->formatTxt($amount);
     }
