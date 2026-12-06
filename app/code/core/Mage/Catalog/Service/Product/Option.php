@@ -68,8 +68,10 @@ class Mage_Catalog_Service_Product_Option
      *
      * When $product is loaded in a store view, an option from getById() keeps its fields and gets the title of the
      * store view, and each array in "values" is the store view title of one value: its "option_type_id" names the
-     * value, and the values that the list leaves out keep their titles. A new option gets its title as the default
-     * title and as the title of the store view, as in the admin product form.
+     * value, and the values that the list leaves out keep their titles. A title that the option or an array holds
+     * becomes the title of the store view, also when it equals the title that the store view shows, as in the admin
+     * product form. Unset the data "title" of the option to keep its title. A new option gets its title as the
+     * default title and as the title of the store view, as in the admin product form.
      *
      * In a store view, the data "use_default" of an option from getById(), and the key "use_default" of an array in
      * "values", list the fields whose store view value goes back to the default value, as the "Use Default Value"
@@ -188,7 +190,8 @@ class Mage_Catalog_Service_Product_Option
         $helper = Mage::helper('catalog');
         $errors = new Mage_Core_Exception_Input();
         $optionUsesDefault = $this->usesDefaultTitle($option->getData('use_default'), null, $errors);
-        if (!$optionUsesDefault && trim((string) $option->getTitle()) === '') {
+        $hasTitle = $option->hasData('title');
+        if (!$optionUsesDefault && $hasTitle && trim((string) $option->getTitle()) === '') {
             $errors->addError('title', $helper->__('Title is required'));
         }
         $fields = array_diff(self::FIELDS, ['title']);
@@ -228,7 +231,7 @@ class Mage_Catalog_Service_Product_Option
             } elseif (array_key_exists('title', $row)) {
                 if (trim((string) $row['title']) === '') {
                     $errors->addError('values', $helper->__('Value at index %s must have a title', $index));
-                } elseif ($row['title'] !== $value->getTitle()) {
+                } else {
                     $values[] = $value->setData('title', (string) $row['title']);
                 }
             }
@@ -238,7 +241,7 @@ class Mage_Catalog_Service_Product_Option
         if ($optionUsesDefault) {
             $option->setData('scope', ['title' => true]);
         }
-        $this->saveTitles($optionUsesDefault || $option->dataHasChangedFor('title') ? $option : null, $values, (int) $product->getStoreId());
+        $this->saveTitles($optionUsesDefault || $hasTitle ? $option : null, $values, (int) $product->getStoreId());
         $product->cleanModelCache();
         return $this->getById($product, (int) $option->getId());
     }

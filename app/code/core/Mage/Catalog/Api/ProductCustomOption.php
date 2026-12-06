@@ -86,7 +86,7 @@ class ProductCustomOption extends \Maho\ApiPlatform\Resource
     #[ApiProperty(identifier: true, description: 'Option ID')]
     public ?int $id = null;
 
-    #[ApiProperty(description: 'Option title. With ?store= or X-Store-Code, the title of that store view: a write saves only the titles of the option and of its values in that store view, and refuses a change of another field')]
+    #[ApiProperty(description: 'Option title. With ?store= or X-Store-Code, the title of that store view: a write saves only the titles of the option and of its values in that store view, and refuses a change of another field. A title that the write sends becomes the title of the store view, also when it equals the default title; leave it out to keep the title')]
     public string $title = '';
 
     #[ApiProperty(description: 'Option type (field, area, drop_down, radio, checkbox, multiple, file, date, date_time, time)', extraProperties: [EnumSource::KEY => ['field', 'area', 'drop_down', 'radio', 'checkbox', 'multiple', 'file', 'date', 'date_time', 'time']])]

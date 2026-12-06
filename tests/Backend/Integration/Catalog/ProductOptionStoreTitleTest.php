@@ -266,3 +266,44 @@ it('accepts in a store view the prices that the store view shows, as GET returns
         ->and($savedField->getTitle())->toBe('Gravur')
         ->and($savedSelect->getValuesCollection()->getFirstItem()->getTitle())->toBe('Klein');
 });
+
+it('saves a store view title that equals the title the store view shows, as the admin product form does', function (): void {
+    $option = optionStoreTitleNew('Size', Mage_Catalog_Model_Product_Option::OPTION_TYPE_DROP_DOWN)->setData('values', [
+        ['title' => 'Small', 'price' => 0.0, 'price_type' => 'fixed', 'sku' => '', 'sort_order' => 0],
+    ]);
+    $optionId = (int) $this->service->save(optionStoreTitleProduct($this->productId, 0), $option)->getId();
+    $product = optionStoreTitleProduct($this->productId, $this->storeId);
+    $option = $this->service->getById($product, $optionId);
+    $small = (int) $option->getValuesCollection()->getFirstItem()->getId();
+
+    $this->service->save($product, $option->setTitle('Size')->setData('values', [['option_type_id' => $small, 'title' => 'Small']]));
+
+    expect(optionStoreTitleRows('catalog/product_option_title', 'option_id', $optionId))->toBe([0 => 'Size', $this->storeId => 'Size'])
+        ->and(optionStoreTitleRows('catalog/product_option_type_title', 'option_type_id', $small))->toBe([0 => 'Small', $this->storeId => 'Small']);
+});
+
+it('keeps the title of an option in a store view when the option holds no title', function (): void {
+    $option = optionStoreTitleNew('Size', Mage_Catalog_Model_Product_Option::OPTION_TYPE_DROP_DOWN)->setData('values', [
+        ['title' => 'Small', 'price' => 0.0, 'price_type' => 'fixed', 'sku' => '', 'sort_order' => 0],
+    ]);
+    $optionId = (int) $this->service->save(optionStoreTitleProduct($this->productId, 0), $option)->getId();
+    $product = optionStoreTitleProduct($this->productId, $this->storeId);
+    $option = $this->service->getById($product, $optionId);
+    $small = (int) $option->getValuesCollection()->getFirstItem()->getId();
+
+    $saved = $this->service->save($product, $option->unsetData('title')->setData('values', [['option_type_id' => $small, 'title' => 'Klein']]));
+
+    expect($saved->getTitle())->toBe('Size')
+        ->and(optionStoreTitleRows('catalog/product_option_title', 'option_id', $optionId))->toBe([0 => 'Size'])
+        ->and(optionStoreTitleRows('catalog/product_option_type_title', 'option_type_id', $small))->toBe([0 => 'Small', $this->storeId => 'Klein']);
+});
+
+it('saves a store view title that differs only as a string, as 01 from 1', function (): void {
+    $optionId = (int) $this->service->save(optionStoreTitleProduct($this->productId, 0), optionStoreTitleNew('1'))->getId();
+    $product = optionStoreTitleProduct($this->productId, $this->storeId);
+
+    $saved = $this->service->save($product, $this->service->getById($product, $optionId)->setTitle('01'));
+
+    expect($saved->getTitle())->toBe('01')
+        ->and(optionStoreTitleRows('catalog/product_option_title', 'option_id', $optionId))->toBe([0 => '1', $this->storeId => '01']);
+});

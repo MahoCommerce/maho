@@ -62,7 +62,7 @@ final class ProductCustomOptionProcessor extends \Maho\ApiPlatform\Processor
             return null;
         }
 
-        $this->applyBody($option, RequestInput::of($this->parseRequestBody($context['request'] ?? null)), $isNew);
+        $this->applyBody($option, RequestInput::of($this->parseRequestBody($context['request'] ?? null)), $isNew, (int) $product->getStoreId() !== \Mage_Core_Model_App::ADMIN_STORE_ID);
         try {
             $option = $service->save($product, $option);
         } catch (\Mage_Core_Exception_Input $e) {
@@ -74,11 +74,14 @@ final class ProductCustomOptionProcessor extends \Maho\ApiPlatform\Processor
 
     /**
      * Write the fields of $input into $option. A new option gets the default of each field that $input leaves out.
+     * In a store view, an option without a title in $input keeps its title: the service saves each title it holds.
      */
-    private function applyBody(Mage_Catalog_Model_Product_Option $option, RequestInput $input, bool $isNew): void
+    private function applyBody(Mage_Catalog_Model_Product_Option $option, RequestInput $input, bool $isNew, bool $inStoreView): void
     {
         if (($title = $input->string('title')) !== null || $isNew) {
             $option->setTitle($title ?? '');
+        } elseif ($inStoreView) {
+            $option->unsetData('title');
         }
         if (($type = $input->string('type')) !== null || $isNew) {
             $option->setType($type ?? '');

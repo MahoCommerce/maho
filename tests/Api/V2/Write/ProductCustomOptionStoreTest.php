@@ -504,3 +504,29 @@ it('accepts useDefault for a title that has no store view title', function (): v
         apiDelete("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", $token);
     }
 });
+
+it('keeps the default title of an option in a store view when the body has no title', function (): void {
+    $productId = fixtures('product_id');
+    $token = serviceToken(['products/write', 'products/delete']);
+    $create = apiPost("/api/rest/v2/products/{$productId}/custom-options", [
+        'title' => 'Size',
+        'type' => 'drop_down',
+        'values' => [['title' => 'Small']],
+    ], $token);
+    $optionId = $create['json']['id'];
+    $small = $create['json']['values'][0]['id'];
+
+    try {
+        $update = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", [
+            'values' => [['id' => $small, 'title' => 'Klein']],
+        ], $token, ['X-Store-Code' => OPTION_STORE_CODE]);
+        $default = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", ['title' => 'Dimension'], $token);
+
+        expect($update['status'])->toBe(200)
+            ->and($update['json']['title'])->toBe('Size')
+            ->and($default['status'])->toBe(200)
+            ->and(optionStoreRead($productId, $optionId, ['X-Store-Code' => OPTION_STORE_CODE])['title'])->toBe('Dimension');
+    } finally {
+        apiDelete("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", $token);
+    }
+});
